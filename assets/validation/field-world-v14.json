@@ -1,0 +1,138 @@
+{
+  "revision": 14,
+  "passed": 11,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "route checkpoints are circular in renderer, hit tests and high-speed segment crossings",
+      "passed": true
+    },
+    {
+      "name": "short-track requires eight checkpoints then a return across the start stripe",
+      "passed": true
+    },
+    {
+      "name": "five named mazes have distinct reproducible bent paths, dead ends and connected passage graphs",
+      "passed": true
+    },
+    {
+      "name": "maze walls occupy visible grid lines and are movable via soft segment snapping",
+      "passed": true
+    },
+    {
+      "name": "all presets including five mazes survive the portable field file contract",
+      "passed": true
+    },
+    {
+      "name": "low coffee cup has a connected curved handle, a real recessed bottom and consistent declared bounds",
+      "passed": true
+    },
+    {
+      "name": "the standard upper pusher knocks a resting ball off the low coffee cup without moving the fixed cup or robot",
+      "passed": true
+    },
+    {
+      "name": "explicit program wheel outputs override templates and work with speed zero",
+      "passed": true
+    },
+    {
+      "name": "program wheel commands retain power and connection constraints and manual override",
+      "passed": true
+    },
+    {
+      "name": "real block waits, turns, servo motion and live sensors use the same 120 Hz path at 0.01 s and 0.2 s frames",
+      "passed": true
+    },
+    {
+      "name": "program completion and a runtime pin error stop inside a coarse frame without residual drive or accumulated time",
+      "passed": true
+    }
+  ],
+  "measurements": {
+    "shortTrack": {
+      "checkpoints": 8,
+      "start": {
+        "x": 0.2199998996399308,
+        "z": -0.6910459569912705,
+        "yaw": -1.5730315812288032
+      },
+      "finish": {
+        "x": 0.04559999996831317,
+        "z": -0.6911987286973582
+      }
+    },
+    "mazes": [
+      {
+        "variant": 1,
+        "pathCells": 29,
+        "turns": 22,
+        "deadEnds": 8
+      },
+      {
+        "variant": 2,
+        "pathCells": 33,
+        "turns": 22,
+        "deadEnds": 8
+      },
+      {
+        "variant": 3,
+        "pathCells": 37,
+        "turns": 29,
+        "deadEnds": 9
+      },
+      {
+        "variant": 4,
+        "pathCells": 41,
+        "turns": 26,
+        "deadEnds": 5
+      },
+      {
+        "variant": 5,
+        "pathCells": 43,
+        "turns": 27,
+        "deadEnds": 6
+      }
+    ],
+    "mazeClearPassageM": 0.282,
+    "coffeeCup": {
+      "widthMm": 102,
+      "depthMm": 72,
+      "heightMm": 55,
+      "massEstimateG": 116.76519463361086
+    },
+    "cupPush": {
+      "displacementM": 0.2982260062749116,
+      "ballBottomM": -0.0000020184392280908625,
+      "servoAngle": 110
+    },
+    "programFixedStep": {
+      "framesSeconds": [
+        0.01,
+        0.2
+      ],
+      "substeps": 240,
+      "timeSeconds": 1.9999999999999953,
+      "pathM": 0.178295200568263,
+      "finalYaw": -0.9419132127326436,
+      "finalServo": 20,
+      "traceIdentical": true
+    }
+  },
+  "physicalDeviceTest": false,
+  "sourceSha256": {
+    "src/maze-layout-v14.js": "584c6c7414932fb529d5390c0fa999ce212dbe9f913ea77d364d86fcf753df11",
+    "src/field-catalog-v9.js": "b1140586868948d163f71de85b9769ba374960a4685f5da924b7079ca818005b",
+    "src/reference-courses-v13.js": "ddbe62c68e4981ad5c92d050e3845bb021b1befead5cd5c6f830651b9334acb4",
+    "src/field-runtime-v9.js": "d492ebac8af219f5d57d75768d6fcc09898d521cef2d1f181822e7dc8364a3c7",
+    "src/field-feedback-v12.js": "527476255a297c6e7b96638712e23ef0d7712564e4bfd8ee2f621e06af2ae46a",
+    "src/field-interaction-v10.js": "4e421cef2cb88fc8ff291098b05c87a8726d905aa9b5aef18baac9ed3dd4810c",
+    "src/field-properties-v10.js": "5874556298d59019a758704d17360d9fff250f8a895696d999ea1a80c67da896",
+    "src/field-geometry-v8.js": "3d170e23c4eb4ad90e2af3dd851a8bdecb7f7641203b8024505c64d3d7ca239f",
+    "src/scene.js": "d9cd006c3298fafd43f08d8eb0ae591bdd1abce27a9504d38863130f238a58d6",
+    "src/pusher-experiment-v6.js": "162689a7fcb366eb9c93b1bf545b0320af88d256f089873404381ed70f3647b5",
+    "src/physics.js": "8a6c15bfe919e43a0116f13be29f546e00e7b985f27f32f497b87706a5294191",
+    "src/program-runtime-v14.js": "c3016f9c673ea4457bc299169bde567d1d5d1fce6e83efdc415ae96546c2e644",
+    "src/program-definitions-v14.js": "8830d028c3159a5d3ea29f9bb7796ec603a341dd9da7fe4b530348ea029a8210",
+    "qa/field-world-v14.test.mjs": "1290ac279ce961533380a95dffbd4869fda4853d8f3a9ed8922fc8a5ffdc8427"
+  }
+}

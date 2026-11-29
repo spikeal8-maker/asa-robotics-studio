@@ -1,0 +1,194 @@
+{
+  "revision": 14,
+  "passed": 49,
+  "failed": 0,
+  "suites": [
+    {
+      "name": "field-world",
+      "passed": 11,
+      "failed": 0,
+      "report": "assets/validation/field-world-v14.json",
+      "checks": [
+        {
+          "name": "route checkpoints are circular in renderer, hit tests and high-speed segment crossings",
+          "passed": true
+        },
+        {
+          "name": "short-track requires eight checkpoints then a return across the start stripe",
+          "passed": true
+        },
+        {
+          "name": "five named mazes have distinct reproducible bent paths, dead ends and connected passage graphs",
+          "passed": true
+        },
+        {
+          "name": "maze walls occupy visible grid lines and are movable via soft segment snapping",
+          "passed": true
+        },
+        {
+          "name": "all presets including five mazes survive the portable field file contract",
+          "passed": true
+        },
+        {
+          "name": "low coffee cup has a connected curved handle, a real recessed bottom and consistent declared bounds",
+          "passed": true
+        },
+        {
+          "name": "the standard upper pusher knocks a resting ball off the low coffee cup without moving the fixed cup or robot",
+          "passed": true
+        },
+        {
+          "name": "explicit program wheel outputs override templates and work with speed zero",
+          "passed": true
+        },
+        {
+          "name": "program wheel commands retain power and connection constraints and manual override",
+          "passed": true
+        },
+        {
+          "name": "real block waits, turns, servo motion and live sensors use the same 120 Hz path at 0.01 s and 0.2 s frames",
+          "passed": true
+        },
+        {
+          "name": "program completion and a runtime pin error stop inside a coarse frame without residual drive or accumulated time",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "previews",
+      "passed": 7,
+      "failed": 0,
+      "report": "assets/validation/previews-v14.json",
+      "checks": [
+        "two ready cards represent complete compatible real assemblies, while chassis are single parts",
+        "ready preset creation never shares mutable placements or part choices",
+        "cached turntables are byte-identical to checked-in images rendered from the actual model sources",
+        "ball thumbnails share a physical scale: ping-pong is small, basketball nearly fills the frame",
+        "only one visible hovered robot turntable animates; leaving, hiding and disposal cancel all work",
+        "real 3D card activation never overrides clipping or continuously resets and redraws the camera",
+        "constructor exposes two ready robots ahead of separate chassis cards and selects through explicit kit actions"
+      ]
+    },
+    {
+      "name": "program",
+      "passed": 24,
+      "failed": 0,
+      "report": "assets/validation/program-v14.json",
+      "checks": [
+        "legacy field scenarios remain explicitly outside the block executor",
+        "simple wheel blocks drive independent signed wheels",
+        "Arduino pin outputs map to the same differential drivetrain",
+        "missing pinMode fails closed with stopped motors and a readable error",
+        "invalid PWM pin fails closed",
+        "wait uses simulation time and pause preserves its remaining duration",
+        "distance conditions select the configured branch from live sensor values",
+        "two line sensors are read independently in the Arduino template",
+        "servo blocks expose a target without mutating authored robot placement",
+        "empty loop finishes at zero speed",
+        "no-wait forever loop is bounded per frame and serial log is bounded",
+        "new workspace reference, reset, and time rollback restart execution",
+        "workspace import preserves separate modes and refuses unsupported blocks",
+        "oversized workspaces are refused before execution",
+        "all original ASA Lab SVG are byte exact against acquired source manifest",
+        "definitions use actual ASA Lab IDs, colours, messages and input names",
+        "circuit wires terminate at asset pin coordinates, no zero endpoints",
+        "block lookup finds nested sequence for reorder/delete without changing other trees",
+        "numeric block edit survives normalization, execution, code views and mode roundtrip",
+        "unconnected INPUT_PULLUP reads HIGH while INPUT reads LOW",
+        "program clocks accept 200 ms frames and paused servo does not override manual preview",
+        "Arduino rejects high-level wheel bypass and simple mode rejects raw pin reporters",
+        "legacy user C++ remains byte-exact through import, block edits, templates and mode changes",
+        "C++ generated templates compile with Arduino stubs; Python parses for both modes"
+      ]
+    },
+    {
+      "name": "controls",
+      "passed": 7,
+      "failed": 0,
+      "report": "assets/validation/controls-v14.json",
+      "checks": [
+        "whole-route width changes preserve geometry, start bars, pin marks and original data",
+        "actual whole-route width handler pauses, records undo and survives field export",
+        "actual command integration does not overwrite manual servo position after pause or stop",
+        "download current field produces portable JSON of authored positions without robot or program",
+        "download a saved gallery card exports that field without loading or altering the current field",
+        "current and saved-field gallery exports are distinct and share the portable file format",
+        "round checkpoints remain round after a saved-field exchange"
+      ]
+    }
+  ],
+  "sourceSha256": {
+    "src/maze-layout-v14.js": "584c6c7414932fb529d5390c0fa999ce212dbe9f913ea77d364d86fcf753df11",
+    "src/field-catalog-v9.js": "b1140586868948d163f71de85b9769ba374960a4685f5da924b7079ca818005b",
+    "src/reference-courses-v13.js": "ddbe62c68e4981ad5c92d050e3845bb021b1befead5cd5c6f830651b9334acb4",
+    "src/field-runtime-v9.js": "d492ebac8af219f5d57d75768d6fcc09898d521cef2d1f181822e7dc8364a3c7",
+    "src/field-feedback-v12.js": "527476255a297c6e7b96638712e23ef0d7712564e4bfd8ee2f621e06af2ae46a",
+    "src/field-interaction-v10.js": "4e421cef2cb88fc8ff291098b05c87a8726d905aa9b5aef18baac9ed3dd4810c",
+    "src/field-properties-v10.js": "5874556298d59019a758704d17360d9fff250f8a895696d999ea1a80c67da896",
+    "src/field-geometry-v8.js": "3d170e23c4eb4ad90e2af3dd851a8bdecb7f7641203b8024505c64d3d7ca239f",
+    "src/scene.js": "d9cd006c3298fafd43f08d8eb0ae591bdd1abce27a9504d38863130f238a58d6",
+    "src/pusher-experiment-v6.js": "162689a7fcb366eb9c93b1bf545b0320af88d256f089873404381ed70f3647b5",
+    "src/physics.js": "8a6c15bfe919e43a0116f13be29f546e00e7b985f27f32f497b87706a5294191",
+    "src/program-runtime-v14.js": "c3016f9c673ea4457bc299169bde567d1d5d1fce6e83efdc415ae96546c2e644",
+    "src/program-definitions-v14.js": "8830d028c3159a5d3ea29f9bb7796ec603a341dd9da7fe4b530348ea029a8210",
+    "qa/field-world-v14.test.mjs": "1290ac279ce961533380a95dffbd4869fda4853d8f3a9ed8922fc8a5ffdc8427",
+    "assets/validation/field-world-v14.json": "484706a7db9a71d664afb04aea06327ee6764730863a7c8db84531b86e7685bf",
+    "src/constructor-ui.js": "52f56308a4c0a2a2ba3b567441aa9687ef3c953308dec78e243b34b956ad97af",
+    "src/component-preview.js": "2314845f638b92e0f9f183f8b01fe28a70bd4eb143fde7c5692957311151245b",
+    "src/constructor-v3.css": "53b7c4256dc33a942e0cbbdee75482c21f823d6da00fdf02cc5eef8dcde0ee9e",
+    "src/ui-kit.js": "9989c792a3b118a8085d7757096ca80f0ced98f35c7ea28c24c2afb7d4af0e9d",
+    "src/robot-presets-v14.js": "7c26caad05040b407178fc0ff742b30f6a71bd61bcebd62c8eb4811b137071a7",
+    "src/robot-preset-preview-v14.js": "6ff3db607cc31e5466b08c947c288cf006d4e6086730c1e918c793825eaaabe2",
+    "src/robot-preset-sprites-v14.js": "a093709b14b0b084b4f40bbce3ea8d5d60172dcffe12429e7750d2c74f57199e",
+    "assets/previews/robot-presets-v14.json": "2b387496f5a1d7ce749b2069925c0bf048078ee108279e53d037b4fa432f4f20",
+    "assets/previews/robot-user-v14.webp": "aba0b40fab1c7e235ca2d767c49d797deaf61507cebe6e07ef25abaafe128750",
+    "assets/previews/robot-round-v14.webp": "600a198c2fbc5a1f87f0cc3c45d8433be8d3cdcc5439ad0ae2b7a9fcd3f692bb",
+    "qa/previews-v14.test.mjs": "6aef7fd01e423d71268523c3372cb2042beb50b865107bec5e3d00ab069d49d4",
+    "assets/validation/previews-v14.json": "081ad6322835309082c4fc46b4c6975cdde2f732fa2303cf3d1df36e872f4162",
+    "assets/asa-lab-v14/arduino-uno.svg": "c4bba011bb122735bf8e1d23d266e2c545e2575c5f17c650294ad0015117027d",
+    "assets/asa-lab-v14/battery-2x18650.svg": "f6ed1c5229e01f28f7d4a4a4d3f4a0d1b06aae9bb8350e3de43fb90730fbd50e",
+    "assets/asa-lab-v14/battery-9v.svg": "cd6409c78ff74a04cf4a12057ae81bab0ac4e7380fead77957ca094e738f43c5",
+    "assets/asa-lab-v14/battery-holder-aa-2.svg": "1131d2d2a1ec696dd98a2ae3267134d55388279706c95856f9e015a3c14fc1ce",
+    "assets/asa-lab-v14/battery-holder-aa-3.svg": "f69ea3086efa2c7611231372f26bd73efe58d5d07bb32de1fc45456973cba5dd",
+    "assets/asa-lab-v14/battery-holder-aa-4.svg": "43827c250571484d564acb53510298d76a63b3ba86dd6af22042a1af6a441d4a",
+    "assets/asa-lab-v14/battery-holder-aa-6.svg": "f4718f05ac97a73c483d7820964d902f5f7e91c4edf5f76e9cea94efb527b496",
+    "assets/asa-lab-v14/battery-holder-aa-8.svg": "7c08986d46a31487a55a365b6a913c8d69ff4f34a5cc8784c2b97995118b8e28",
+    "assets/asa-lab-v14/block-definitions.json": "4a42f0fe45cc2015bd1a7b23aaff7e01d2a95eb53dcd29b36bb4aafe496e68e7",
+    "assets/asa-lab-v14/gearmotor.svg": "03a40143d0b91ae5bd3f87f559a521f61ad1b161536d5b849899cf15296117dd",
+    "assets/asa-lab-v14/l298n-motor-driver.svg": "289c604c4ff4e1e74a733e2d01c18b2beab58721f6b4c5c369de37e34a425498",
+    "assets/asa-lab-v14/line-sensor-ky033.svg": "8b6ce4addeb41ecc7c4729f0e3e9f43003e7c2bb26bfc04cf56762f7e2b17340",
+    "assets/asa-lab-v14/provenance.json": "658bcfbf6bac1bb8cdb019797029b97bc4d2b832459ce1644f683a24e9155240",
+    "assets/asa-lab-v14/servo-motor.svg": "2227b5058f77028eae3909ba63f129cec1931e9be2962e2ff87f61c551fdd964",
+    "assets/asa-lab-v14/source/arduino-block-appearance.ts": "e3fa5761541067d80f4fbf27bee259ceee0f049dc34710048e1bf36f27b4727f",
+    "assets/asa-lab-v14/source/arduino-block-definitions.ts": "6ac8c99f29335c657c456ad677d7fa7b5b0c3e96772a017aea2b93475103ba0c",
+    "assets/asa-lab-v14/source/arduino-block-schema.ts": "4c56b3625f774ba32676e110b24efe9ee37365e5dde97ff65a8bca65e07edcb5",
+    "assets/asa-lab-v14/ultrasonic-hc-sr04.svg": "5120ca5300c1b86c618d7dd9c5d2c88eb6c52ba4478d2b3f5bb9d9b5b5ca65be",
+    "assets/asa-lab-v14/ultrasonic-sensor.svg": "fcca7e406eb6a949ea3c0edd7c46c10c4a4235bf9d880ae2dd1622d37c59d96f",
+    "docs/asa-lab-integration-v14.md": "3ce32d20d88e17f26993ed3bf99f442dd41e52d10b3c7104a9a92aea81cf7604",
+    "qa/build-asa-assets-v14.mjs": "dc41881f5d7500a56cfe1334b1353f9397c98f9b2e8c785ce33e1c6e084d8441",
+    "qa/program-v14.test.mjs": "afc6b12a9f4042767657de89bfaa2ddc955f1d24a7bc46f326fe6c2d13d7d5ec",
+    "src/editors.css": "5e26b8308b05b048a636eac65f746d3186eab4acc1d69959cecb7d8c1ea1ddeb",
+    "src/editors.js": "ef2df2a0b6ee58c79603d4c7a9cf8ed9cd2787a1a817ac5253515deec223c339",
+    "src/electronics-art-v14.js": "654ea4dcc4466b9f0e47f0a60ad29143c252060204ef6728460cdd1c60bc7853",
+    "src/electronics-view-v14.js": "668160dec7eae95fa3507587aa7fe9f132aa2b572e0c58d318e0c94a6b3df8cc",
+    "src/program-editor-v14.js": "d69e7c956140575f1857a9a9f111e0e03f91d0e57f1a6f7c83473702215c66b4",
+    "assets/validation/program-v14.json": "e0c6e60e79b64fba41052ba43a4e0ba64670aecf63d643968cd129dce20ce332",
+    "src/main.js": "7846bb016ead6002f606c1629ec532de2a7fc3d65fb66ac1846d834bb43fe0dc",
+    "src/field-controls-v14.js": "ede3ba5412116d34107999c0558e2872076d25a659142572bdd39ef86b37ab0e",
+    "src/field-ui-v9.js": "fe32bb2c0c1b8641a83fe21f68b29bf134edcaf8a424c862bd0eb7f0e36c796d",
+    "src/field-v14.css": "5d4d79e13da2fe7bc1759e9c1d6405fbefbec9bdc52c4b01fc583022aa9c7717",
+    "src/field-library-v12.js": "b491d8487f08fdd0e68498d8560e94980b15e7432a00af992f4f38fd6a3d461d",
+    "src/field-manager-ui-v12.js": "f6fd431d4dd25c30f4331639329ef6e46826521f7021dae1e7bd1ebf9a3ce6f0",
+    "qa/controls-v14.test.mjs": "e9649fb77df5a1bd4d1498bd1d2578aea81a70d12cd712dab34d5b25cab53235",
+    "assets/validation/controls-v14.json": "c857114245bc17a6fe47dc95d613ae3b1f924f2d8dc73ac6fd42add30766f5cb",
+    "src/index.html": "99baad7189daf0266bf8a00d956e559abccb5b121bc45d6d591d31222a3ee41c",
+    "build.mjs": "59d5a28b2739162d11c566fcafc16e4fee7964d4cc0d12679daad55fb0de4788",
+    "package.json": "720c07e4e94942674acee2917bd9103fdc0c093c896af5b7d1764161bf806e41",
+    "qa/collect-field-v14.mjs": "3aaa02f1d9d902de69cf24b26f473f09359047af0f22b260274f097ee8fe9e62",
+    "qa/package-v14.py": "ed58e06b3f0b8950f86ced4358f4bfc0d4d30a09db0491c27d6b1b826280fb00"
+  },
+  "scope": "Executed circular checkpoints, five maze variants, grid placement, coffee-cup contacts, full-robot previews, actual fixed SVG circuit, bounded block runtime, C++/Python generation, route width editing and field-file exchange. Legacy tests and real browser measurements are retained separately and not counted again. No physical robot or native touchscreen experiment.",
+  "physicalDeviceTest": false,
+  "nativeTouchGestureTest": false
+}

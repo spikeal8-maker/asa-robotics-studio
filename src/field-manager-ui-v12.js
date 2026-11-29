@@ -1,6 +1,6 @@
 import {icon} from './ui-kit.js';
 import {FIELD_PRESETS,createFieldPresetV9} from './field-catalog-v9.js';
-import {createFieldDocument,parseFieldDocument,fieldDocumentFingerprint,fieldDocumentPreviewSVG,createFieldLibrary,FIELD_DOCUMENT_LIMITS} from './field-library-v12.js';
+import {createFieldDocument,parseFieldDocument,fieldDocumentFingerprint,fieldDocumentPreviewSVG,fieldDocumentFilename,createFieldLibrary,FIELD_DOCUMENT_LIMITS} from './field-library-v12.js';
 
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const errorText=e=>typeof e==='string'?e:e?.message||'Не удалось выполнить действие с полем.';
@@ -60,7 +60,7 @@ export function createFieldWorkspaceManager(callbacks){
   loaded({name:f.libraryName||entry?.entry?.name,id:entry?.ok?entry.entry?.id:null,forceDirty:restored&&!entry?.entry});
   if(entry?.entry){cleanFingerprint=fieldDocumentFingerprint(entry.entry.document);refreshStatus();}
  }
- function nameDialog({title='Сохранить поле',value=currentName,submit='Сохранить',onSave}={}){
+ function nameDialog({title='Сохранить в мои поля',value=currentName,submit='Сохранить',onSave}={}){
   return new Promise(resolve=>{
    mount(title,'<form class="fm-name-form"><label>Название поля<input name="fieldName" aria-label="Название поля" maxlength="80" value="'+esc(value)+'" required autofocus autocomplete="off"></label><p class="fm-form-note">Сохранённые поля находятся в разделе «Мои поля» этого браузера. Для передачи или резервной копии скачайте файл поля.</p><p class="fm-error" role="alert" hidden></p><footer>'+action('cancel','close','Отмена')+'<button class="button primary" type="submit">'+icon('save',16)+esc(submit)+'</button></footer></form>',{onCancel:()=>resolve(false),onClick:e=>{if(e.target.closest('[data-fm-action="cancel"]'))close();}});
    overlay.querySelector('form').addEventListener('submit',e=>{
@@ -77,7 +77,7 @@ export function createFieldWorkspaceManager(callbacks){
    if(result.ok){currentId=result.entry.id;currentName=result.entry.name;initialDirty=false;metadata();cleanFingerprint=fieldDocumentFingerprint(snapshot());refreshStatus();callbacks.onMetadataChanged?.();}
    return result;
   }});
-  if(success&&!quiet)notify('Поле сохранено в «Мои поля»');return success;
+  if(success&&!quiet)notify('Сохранено в «Мои поля». Кнопка «Скачать» создаст файл для передачи.');return success;
  }
  function confirmReplacement(){
   refreshStatus();if(!summary.dirty)return Promise.resolve('discard');
@@ -93,9 +93,10 @@ export function createFieldWorkspaceManager(callbacks){
   if(currentId){const result=library.get(currentId);if(!result.ok||!result.entry){notify(errorText(result.error));return;}return requestDocument(result.entry.document,{id:result.entry.id,name:result.entry.name});}
   const f=state().field;return requestPreset(f.preset,{seed:f.seed||1});
  }
- function exportCurrent(){
-  try{const doc=snapshot(),blob=new Blob([JSON.stringify(doc,null,2)],{type:'application/json'}),safeName=doc.name.replace(/[\\/:*?"<>|]/g,'-').slice(0,70)||'ASA-Field';callbacks.download(blob,safeName+'.asa-field.json');notify('Файл поля скачан: его можно открыть в другой лаборатории');}catch(error){notify(error.message);}
+ function exportDocument(source){
+  try{const doc=createFieldDocument(source,{name:source.name}),blob=new Blob([JSON.stringify(doc,null,2)],{type:'application/json'});callbacks.download(blob,fieldDocumentFilename(doc));notify('Файл поля скачан. Передайте его и выберите «Открыть файл» на другом устройстве.');return true;}catch(error){notify(error.message);return false;}
  }
+ function exportCurrent(){return exportDocument(snapshot());}
  function importField(){
   const input=document.createElement('input');input.type='file';input.accept='.json,.asa-field.json,application/json';input.hidden=true;document.body.appendChild(input);
   input.addEventListener('change',async()=>{const file=input.files?.[0];input.remove();if(!file)return;try{if(file.size>FIELD_DOCUMENT_LIMITS.bytes)throw Error('Файл поля должен быть не больше 2 МиБ.');const doc=parseFieldDocument(await file.text());await requestDocument(doc);}catch(error){notify(error.message||'Не удалось открыть файл поля');}},{once:true});
@@ -108,8 +109,8 @@ export function createFieldWorkspaceManager(callbacks){
   body+='<div class="fm-gallery-scroll">'+(!result.ok?'<p class="fm-error" role="alert">'+esc(errorText(result.error))+'</p>':'');
   if(presets)body+='<div class="fm-field-grid">'+FIELD_PRESETS.map(p=>'<article class="fm-field-card"><button type="button" data-fm-preset="'+p.id+'" aria-label="Открыть поле: '+esc(p.label)+'"><span class="fm-field-image">'+builtinPreview(p)+'</span><span class="fm-field-description"><strong>'+esc(p.label)+'</strong><small>'+esc(p.description||'')+'</small></span></button></article>').join('')+'</div>';
   else if(!entries.length)body+='<div class="fm-empty">'+icon('field',36)+'<h3>Здесь будут ваши поля</h3><p>Расставьте предметы и сохраните поле. Его миниатюра появится в этом списке.</p>'+action('save-current','save','Сохранить текущее поле','primary')+'</div>';
-  else body+='<div class="fm-field-grid">'+entries.map(entry=>'<article class="fm-field-card"><button type="button" data-fm-load="'+esc(entry.id)+'" aria-label="Открыть своё поле: '+esc(entry.name)+'"><span class="fm-field-image">'+fieldDocumentPreviewSVG(entry.document,{label:entry.name})+'</span><span class="fm-field-description"><strong>'+esc(entry.name)+'</strong><small>'+esc(dimensions(entry.document.field))+' · '+countText(entry.document.objects.length)+'</small></span></button><div class="fm-entry-tools"><span>'+esc(new Date(entry.updatedAt).toLocaleDateString('ru-RU'))+'</span>'+iconAction('rename','pencil','Переименовать '+entry.name,entry.id)+iconAction('duplicate','duplicate','Дублировать '+entry.name,entry.id)+iconAction('delete','trash','Удалить '+entry.name,entry.id)+'</div></article>').join('')+'</div>';
-  return body+'</div><footer class="fm-gallery-footer"><span>Вид сверху · расположение всех предметов</span>'+action('import','upload','Открыть файл')+action('save-current','save','Сохранить поле','primary')+'</footer>';
+  else body+='<div class="fm-field-grid">'+entries.map(entry=>'<article class="fm-field-card"><button type="button" data-fm-load="'+esc(entry.id)+'" aria-label="Открыть своё поле: '+esc(entry.name)+'"><span class="fm-field-image">'+fieldDocumentPreviewSVG(entry.document,{label:entry.name})+'</span><span class="fm-field-description"><strong>'+esc(entry.name)+'</strong><small>'+esc(dimensions(entry.document.field))+' · '+countText(entry.document.objects.length)+'</small></span></button><div class="fm-entry-tools"><span>'+esc(new Date(entry.updatedAt).toLocaleDateString('ru-RU'))+'</span>'+iconAction('export-saved','download','Скачать поле: '+entry.name,entry.id)+iconAction('rename','pencil','Переименовать '+entry.name,entry.id)+iconAction('duplicate','duplicate','Дублировать '+entry.name,entry.id)+iconAction('delete','trash','Удалить '+entry.name,entry.id)+'</div></article>').join('')+'</div>';
+  return body+'</div><footer class="fm-gallery-footer"><span>Файл .asa-field.json можно передать другому человеку</span>'+action('import','upload','Открыть файл')+action('export-current','download','Скачать поле')+action('save-current','save','В мои поля','primary')+'</footer>';
  }
  function openGallery(tab){if(tab)galleryTab=tab;mount('Выберите поле',galleryHTML(),{large:true,onClick:galleryClick});}
  async function galleryClick(e){
@@ -117,8 +118,9 @@ export function createFieldWorkspaceManager(callbacks){
   const saved=e.target.closest('[data-fm-load]');if(saved){const result=library.get(saved.dataset.fmLoad);if(result.ok&&result.entry)await requestDocument(result.entry.document,{id:result.entry.id,name:result.entry.name});else notify(errorText(result.error));return;}
   const b=e.target.closest('[data-fm-action]'),a=b?.dataset.fmAction;if(!a)return;
   if(a.startsWith('tab-')){openGallery(a==='tab-saved'?'saved':'presets');return;}
-  if(a==='import'){importField();return;}if(a==='save-current'){if(await saveCurrent())openGallery('saved');return;}
+  if(a==='import'){importField();return;}if(a==='export-current'){exportCurrent();return;}if(a==='save-current'){if(await saveCurrent())openGallery('saved');return;}
   const id=b.dataset.fmEntry,result=id?library.get(id):null,entry=result?.entry;if(!entry)return;
+  if(a==='export-saved'){exportDocument(entry.document);return;}
   if(a==='rename'){
    if(await nameDialog({title:'Переименовать поле',value:entry.name,onSave:name=>{const r=library.save({...entry.document,name},{id});if(r.ok&&id===currentId){currentName=name;metadata();refreshStatus();callbacks.onMetadataChanged?.();}return r;}}))openGallery('saved');
   }else if(a==='duplicate'){const r=library.duplicate(id);if(r.ok)openGallery('saved');else notify(errorText(r.error));}

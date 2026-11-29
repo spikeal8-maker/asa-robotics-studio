@@ -7,6 +7,14 @@ import { addModelEdges, updateModelEdges } from './model-edges.js';
 
 let activeAutoPreview = null;
 
+/** A shared camera scale makes the catalogue's 40 mm and 242 mm balls
+ * recognisably different in size. Inspectors still fit their selected object. */
+export function previewFramingRadius(component, geometryRadius, mini = false) {
+  if (mini && component?.type === 'ball') return .127;
+  if (mini && component?.type === 'robot-preset') return .185;
+  return Math.max(.002, geometryRadius);
+}
+
 function disposeModel(model) {
   if (!model) return;
   const geometries = new Set(), materials = new Set(), textures = new Set();
@@ -70,9 +78,10 @@ export function createComponentPreview(container, { component, interactive = fal
     if (controls) { controls.enableDamping = false; controls.update(); }
     const halfVertical = THREE.MathUtils.degToRad(camera.fov / 2);
     const halfHorizontal = Math.atan(Math.tan(halfVertical) * Math.max(.2, camera.aspect));
-    distance = radius / Math.sin(Math.min(halfVertical, halfHorizontal)) * 1.15;
+    const framingRadius = previewFramingRadius(selected, radius, mini);
+    distance = framingRadius / Math.sin(Math.min(halfVertical, halfHorizontal)) * (mini && selected?.type === 'ball' ? 1.06 : 1.15);
     camera.near = Math.max(.00001, radius / 50); camera.far = Math.max(2, distance + radius * 30); camera.updateProjectionMatrix();
-    const frontZ = ['sensor-hcsr04', 'sensor-ping3'].includes(selected?.id) ? -1 : 1;
+    const frontZ = (selected?.type === 'robot-preset' || ['sensor-hcsr04', 'sensor-ping3'].includes(selected?.id)) ? -1 : 1;
     const direction = name === 'front' ? [0, .05, frontZ] : name === 'top' ? [0, 1, .0001] : name === 'bottom' ? [0, -1, .0001] : name === 'side' ? [1, .05, 0] : [1.25, .9, 1.4 * frontZ];
     camera.position.copy(new THREE.Vector3(...direction).normalize().multiplyScalar(distance)); camera.lookAt(0, 0, 0);
     if (controls) { controls.target.set(0, 0, 0); controls.minDistance = radius * 1.25; controls.maxDistance = distance * 4; controls.update(); controls.enableDamping = damping; }
@@ -132,10 +141,18 @@ export function createComponentPreview(container, { component, interactive = fal
     invalidate();
   }; canvas.addEventListener('keydown', onKey);
   const suspend=()=>{if(frame)cancelAnimationFrame(frame);frame=0;};
-  const setActive=value=>{active=!!value;if(!active){setAutoRotate(false);suspend();return;}const rect=container.getBoundingClientRect();visible=rect.width>1&&rect.height>1;resize();lastTime=performance.now();invalidate();};
+  const setActive=value=>{
+    const next=!!value;if(next===active)return;
+    active=next;
+    if(!active){setAutoRotate(false);suspend();return;}
+    // A parent may be visible while this card is clipped by its scroll area.
+    // Only the intersection observer decides visibility; activation cannot
+    // override it or reset an unchanged preview's camera every frame.
+    resize();lastTime=performance.now();invalidate();
+  };
   const onVisibility = () => { if (!document.hidden) { lastTime = performance.now(); invalidate(); }else suspend(); }; document.addEventListener('visibilitychange', onVisibility);
   const resizeObserver = new ResizeObserver(resize); resizeObserver.observe(container);
-  const intersectionObserver = new IntersectionObserver(entries => { visible = entries[0]?.isIntersecting !== false; if (visible) { lastTime = performance.now(); resize();invalidate(); }else suspend(); }, { rootMargin: '80px' }); intersectionObserver.observe(container);
+  const intersectionObserver = new IntersectionObserver(entries => { visible = entries[0]?.isIntersecting !== false; if (visible) { lastTime = performance.now(); resize();invalidate(); }else { setAutoRotate(false); suspend(); } }, { rootMargin: '0px' }); intersectionObserver.observe(container);
   const api = {
     setComponent, setAutoRotate, setView, setActive, isActive:()=>active&&visible&&!document.hidden,
     fit: () => frameCamera(preset), resize,

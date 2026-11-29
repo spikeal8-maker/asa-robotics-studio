@@ -1,0 +1,56 @@
+{
+  "revision": 14,
+  "passed": 7,
+  "failed": 0,
+  "checks": [
+    "two ready cards represent complete compatible real assemblies, while chassis are single parts",
+    "ready preset creation never shares mutable placements or part choices",
+    "cached turntables are byte-identical to checked-in images rendered from the actual model sources",
+    "ball thumbnails share a physical scale: ping-pong is small, basketball nearly fills the frame",
+    "only one visible hovered robot turntable animates; leaving, hiding and disposal cancel all work",
+    "real 3D card activation never overrides clipping or continuously resets and redraws the camera",
+    "constructor exposes two ready robots ahead of separate chassis cards and selects through explicit kit actions"
+  ],
+  "failures": [],
+  "measurements": {
+    "user": {
+      "partCount": 20,
+      "dimensions": [
+        0.1512000005364418,
+        0.11050000017881394,
+        0.20000000298023224
+      ]
+    },
+    "round": {
+      "partCount": 18,
+      "dimensions": [
+        0.1599641889333725,
+        0.08816515964567663,
+        0.1599821001291275
+      ]
+    },
+    "atlasBytes": 89560,
+    "ballFrameCoverage": {
+      "ball-pool-50": 0.17874824181836643,
+      "ball-pool-70": 0.250563700719832,
+      "ball-table-tennis": 0.14293102051925244,
+      "ball-tennis": 0.23977335264036131,
+      "ball-basketball-7": 0.8918104283788753,
+      "ball-football-5": 0.8061748702751632
+    }
+  },
+  "physicalDeviceTest": false,
+  "sourceSha256": {
+    "src/constructor-ui.js": "52f56308a4c0a2a2ba3b567441aa9687ef3c953308dec78e243b34b956ad97af",
+    "src/component-preview.js": "2314845f638b92e0f9f183f8b01fe28a70bd4eb143fde7c5692957311151245b",
+    "src/constructor-v3.css": "53b7c4256dc33a942e0cbbdee75482c21f823d6da00fdf02cc5eef8dcde0ee9e",
+    "src/ui-kit.js": "9989c792a3b118a8085d7757096ca80f0ced98f35c7ea28c24c2afb7d4af0e9d",
+    "src/robot-presets-v14.js": "7c26caad05040b407178fc0ff742b30f6a71bd61bcebd62c8eb4811b137071a7",
+    "src/robot-preset-preview-v14.js": "6ff3db607cc31e5466b08c947c288cf006d4e6086730c1e918c793825eaaabe2",
+    "src/robot-preset-sprites-v14.js": "a093709b14b0b084b4f40bbce3ea8d5d60172dcffe12429e7750d2c74f57199e",
+    "assets/previews/robot-presets-v14.json": "2b387496f5a1d7ce749b2069925c0bf048078ee108279e53d037b4fa432f4f20",
+    "assets/previews/robot-user-v14.webp": "aba0b40fab1c7e235ca2d767c49d797deaf61507cebe6e07ef25abaafe128750",
+    "assets/previews/robot-round-v14.webp": "600a198c2fbc5a1f87f0cc3c45d8433be8d3cdcc5439ad0ae2b7a9fcd3f692bb",
+    "qa/previews-v14.test.mjs": "6aef7fd01e423d71268523c3372cb2042beb50b865107bec5e3d00ab069d49d4"
+  }
+}

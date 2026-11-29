@@ -113,12 +113,12 @@ export function fieldObjectEdgeTargets(moving,objects=[]){
 /** Attraction is limited to a small neighbourhood of a grid intersection,
  * a cell centre or an actual object face. The closest target wins, so a nearby
  * grid point cannot leave a gap between two touching pieces. */
-export function softSnapFieldPoint(point,{gridStep=.3,distance=.015,enabled=true,altKey=false,edgeTargets=[]}={}) {
+export function softSnapFieldPoint(point,{gridStep=.3,distance=.015,enabled=true,altKey=false,edgeTargets=[],gridOffsets=null}={}) {
   const x=finite(point.x),z=finite(point.z),step=clamp(finite(gridStep,.3),.05,1),reach=clamp(finite(distance,.015),.002,.025);
   if(!enabled||altKey)return {x,z,snapped:false,target:null};
   let nearest=null,best=reach+1e-10;
-  for(const [offset,target] of [[0,'cell-centre'],[step/2,'grid-intersection']]){
-    const sx=Math.round((x-offset)/step)*step+offset,sz=Math.round((z-offset)/step)*step+offset,d=Math.hypot(x-sx,z-sz);
+  for(const [offsetX,offsetZ,target] of gridOffsets||[[0,0,'cell-centre'],[step/2,step/2,'grid-intersection']]){
+    const sx=Math.round((x-offsetX)/step)*step+offsetX,sz=Math.round((z-offsetZ)/step)*step+offsetZ,d=Math.hypot(x-sx,z-sz);
     if(d<=best){nearest={x:sx,z:sz,snapped:true,target};best=d;}
   }
   for(const target of edgeTargets){
@@ -132,6 +132,14 @@ export function softSnapFieldPoint(point,{gridStep=.3,distance=.015,enabled=true
     if(d<=best+1e-10){nearest={x:sx,z:sz,snapped:true,target:'object-edge'};best=d;}
   }
   return nearest||{x,z,snapped:false,target:null};
+}
+
+/** A wall is centred on a grid segment, not on a crossing or cell centre.
+ * Only axis-aligned walls use this; diagonal walls retain free soft snapping. */
+export function fieldWallGridOffsets(object={},gridStep=.3){
+  if(object.type!=='wall')return null;
+  const step=clamp(finite(gridStep,.3),.05,1),q=fieldQuaternion(object),axis=rotateFieldVector([1,0,0],q),alignedX=Math.abs(axis[2])<.001&&Math.abs(axis[1])<.001,alignedZ=Math.abs(axis[0])<.001&&Math.abs(axis[1])<.001;
+  if(alignedX)return [[0,step/2,'grid-wall']];if(alignedZ)return [[step/2,0,'grid-wall']];return null;
 }
 
 export function fieldLineBounds(line={}) {

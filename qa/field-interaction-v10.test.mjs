@@ -8,7 +8,7 @@ import {buildFieldObject} from '../src/scene.js';
 import {featureEdgeTopology} from '../src/model-edges.js';
 import {makeFieldObject} from '../src/field-catalog-v9.js';
 import {fieldDetailModelFactory} from '../src/field-ui-v9.js';
-import {getFieldObjectExtents,rotateFieldObjectQuarter} from '../src/field-properties-v10.js';
+import {getFieldObjectExtents,rotateFieldObjectQuarter,fieldObjectShape} from '../src/field-properties-v10.js';
 const near=(a,b,e=1e-7)=>assert.ok(Math.abs(a-b)<e,`${a} != ${b}`);
 const checks=[];
 function test(name,fn){
@@ -67,12 +67,12 @@ test('all visible field solids receive crease edges; curved surfaces are not a t
  const sphere=new THREE.SphereGeometry(.03,32,20),topology=featureEdgeTopology(sphere,26);assert.ok(topology.feature.length<200);assert.ok(topology.smooth.length>0);
 });
 test('cup render has the same real recess and overall size as the shared descriptor',()=>{
- const def={type:'cup',id:'cup',width:.11,depth:.08,height:.082,color:'#d9d9ce',material:'ceramic',locked:false};
+ const def=makeFieldObject('cup-inverted','cup'),profile=fieldObjectShape(def).cup;
  const model=buildFieldObject(def);model.updateMatrixWorld(true);
  const bounds=new THREE.Box3();model.traverse(n=>{if(n.isMesh&&n.name!=='contact-shadow'){n.geometry.computeBoundingBox();bounds.union(n.geometry.boundingBox.clone().applyMatrix4(n.matrixWorld));}});
- const size=bounds.getSize(new THREE.Vector3());near(size.x,.11,2e-6);near(size.y,.082,2e-6);near(size.z,.08,2e-6);
+ const size=bounds.getSize(new THREE.Vector3());near(size.x,def.width,.0003);near(size.y,def.height,2e-6);near(size.z,def.depth,2e-6);
  const cast=x=>new THREE.Raycaster(new THREE.Vector3(x,.2,0),new THREE.Vector3(0,-1,0)).intersectObject(model,true)[0]?.point.y;
- near(cast(-.015),.078,2e-6);near(cast(-.015+.025),.082,2e-6);
+ near(cast(profile.centerX),profile.bodyHeight,2e-6);near(cast(profile.centerX+(profile.footInnerRadius+profile.footOuterRadius)/2),def.height,2e-6);
 });
 test('arch has a continuous passage, with no invisible wall in its opening',()=>{
  const model=buildFieldObject({type:'arch',id:'arch',width:.3,depth:.12,height:.2,material:'wood',locked:true});model.updateMatrixWorld(true);

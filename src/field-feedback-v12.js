@@ -30,11 +30,12 @@ function decorative(root) {
 export function createFieldZoneDecal(def={}) {
   const width=finite(def.width,.3),depth=finite(def.depth,.3),color=def.color||(def.zoneType==='finish'?'#4b9d77':def.zoneType==='start'?'#5a7adc':'#dfad55');
   const group=new THREE.Group();group.name='field-zone-decal';
-  const patch=new THREE.Mesh(new THREE.PlaneGeometry(width,depth),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.075,depthTest:true,depthWrite:false,side:THREE.DoubleSide,toneMapped:false}));
+  const geometry=new THREE.CircleGeometry(.5,64);geometry.scale(width,depth,1);
+  const patch=new THREE.Mesh(geometry,new THREE.MeshBasicMaterial({color,transparent:true,opacity:.075,depthTest:true,depthWrite:false,side:THREE.DoubleSide,toneMapped:false}));
   patch.name='zone-ground-fill';patch.rotation.x=-Math.PI/2;patch.position.y=DECAL_HEIGHT;patch.renderOrder=1;patch.userData.cpuLayer=-16;patch.userData.noFeatureEdges=true;group.add(patch);
   const y=DECAL_HEIGHT+.0002,w=width/2,d=depth/2;
-  const perimeter=[[-w,y,-d],[w,y,-d],[w,y,-d],[w,y,d],[w,y,d],[-w,y,d],[-w,y,d],[-w,y,-d]];
-  const outline=flatLines([...perimeter,...cornerPoints(width,depth,y,Math.min(width,depth)*.11)],color,.65);outline.name='zone-ground-outline';outline.userData.cpuLayer=-15;group.add(outline);
+  const perimeter=[];for(let i=0;i<64;i++){const a=i*Math.PI/32,b=(i+1)*Math.PI/32;perimeter.push([Math.cos(a)*w,y,Math.sin(a)*d],[Math.cos(b)*w,y,Math.sin(b)*d]);}
+  const outline=flatLines(perimeter,color,.78);outline.name='zone-ground-outline';outline.userData.cpuLayer=-15;group.add(outline);
   group.userData.zoneSurface=patch;group.userData.zoneOutline=outline;
   if(def.direction!==null&&def.direction!==undefined&&def.direction!==''){
     const extent=Math.min(width,depth)*.22;

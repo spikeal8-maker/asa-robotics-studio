@@ -110,13 +110,13 @@ export function createReferenceCourseV13(id,makeObject,{seed=1}={}){
   field.courseSource='https://www.laplandiya.org/uploads/pages/6634/files/1633528353-polozhenie-robototehnicheskij-turnir.pdf';
   field.courseNote='S-линия по присланному размерному чертежу: поле 3,8 × 2,4 м, линия 50 мм, дуги R300/R450 и отступ 325 мм. Касательная векторная реконструкция; не исходный CAD. Четыре зоны и финиш после круга.';
  }else if(id==='short-track'){
-  const points=createShortTrackPoints(),length=pathLength(points);field.start=poseAtDistance(points,.18);
+  const points=createShortTrackPoints(),length=pathLength(points);field.start=poseAtDistance(points,.22);
   lines=[{id:'short-track-loop',points,width:.025,color:INK,closed:true,role:'route'},
    {id:'short-track-start-bar',points:[xy(-.0144,-.8064),xy(-.0144,-.1728)],width:.025,color:INK,role:'start-bar'}];
   zone('start','short-start',field.start,{width:.16,depth:.16});
-  for(let i=1;i<=4;i++)zone('checkpoint','short-cp'+i,poseAtDistance(points,length*i/5),{direction:null,sequence:i});
-  zone('finish','short-finish',poseAtDistance(points,length-.25),{width:.16,depth:.16});
-  field.courseNote='Редактируемая реконструкция присланного поля «Шорт-трек»: замкнутая петля, центральное пересечение и поперечная черта. Масштаб 3,6 × 1,8 м и линия 25 мм выбраны здесь; не паспорт производителя. Пересечения требуют настройки программы.';
+  for(let i=1;i<=8;i++)zone('checkpoint','short-cp'+i,poseAtDistance(points,length*i/9),{direction:null,sequence:i});
+  zone('finish','short-finish',poseAtDistance(points,.0456),{width:.12,depth:.12});
+  field.courseNote='Редактируемая реконструкция присланного поля «Шорт-трек»: замкнутая петля, центральное пересечение, восемь круглых контрольных зон и поперечная черта. Финиш принимается только после полного маршрута. Масштаб 3,6 × 1,8 м и линия 25 мм выбраны здесь; не паспорт производителя. Пересечения требуют настройки программы.';
   program={pattern:'line',speed:18,avoid:false};
  }else if(id==='modular-course'){
   field.start={x:-.6,z:1.2,yaw:0};const points=createModularCoursePoints();lines=[{id:'modular-route',points,width:.025,color:INK,role:'route'}];

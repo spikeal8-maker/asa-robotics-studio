@@ -72,9 +72,9 @@ test('a movable ramp is pushed from its high end without a stale terrain sampler
 });
 test('inverted cup has a real recessed foot and supports a ball through its compound collider',()=>{
  const cup=makeFieldObject('cup-inverted','cup',{x:.6,z:0,locked:true}),ball=makeFieldObject('ball-pool-50','ball',{x:.585,z:0});
- assert.ok(cupCollisionParts(cup).length>60);near(fieldSupportSurfaceAt(cup,.585,0).top,.078);near(fieldSupportSurfaceAt(cup,.61,0).top,.082);
- const s=project([cup,ball]);placeFieldObject(s,ball,.585,0);near(ball.y,.078);invalidateSimulation(s);run(s,3);
- near(ball.y,.078,.0015);assert.ok(Math.hypot(ball.x-.585,ball.z)<.008);measurements.cupBall={x:ball.x,y:ball.y,z:ball.z};
+ assert.ok(cupCollisionParts(cup).length>60);near(fieldSupportSurfaceAt(cup,.585,0).top,.052);near(fieldSupportSurfaceAt(cup,.61,0).top,.055);
+ const s=project([cup,ball]);placeFieldObject(s,ball,.585,0);near(ball.y,.052);invalidateSimulation(s);run(s,3);
+ near(ball.y,.052,.0015);assert.ok(Math.hypot(ball.x-.585,ball.z)<.008);measurements.cupBall={x:ball.x,y:ball.y,z:ball.z};
 });
 test('new default teaching field includes visible line/start/checkpoint and fixed assembled relief',()=>{
  const preset=createFieldPresetV9('lab');assert.ok(preset.lines.length);assert.ok(preset.objects.some(o=>o.zoneType==='start'));assert.ok(preset.objects.some(o=>o.zoneType==='checkpoint'));assert.ok(preset.objects.filter(o=>['ramp','platform'].includes(o.type)).every(o=>o.locked===true));

@@ -683,11 +683,12 @@ function driveStep(ctx, state, dt, commands) {
   const s = state.sim, r = robotDims(state), ready = getReadiness(state), powered = commands.powered !== false && state.robot.powerSwitchOn !== false;
   let speed = clamp(n(commands.speed, 0.6), -1, 1), turn = clamp(n(commands.turn), -1, 1), automaticTurn = false;
   const requestedSpeed = Math.abs(speed);
-  const manual = commands.manual, pattern = commands.pattern || (commands.avoid !== false ? 'avoid' : 'straight');
+  const manual = commands.manual, programDrive=commands.programDrive&&typeof commands.programDrive==='object'?commands.programDrive:null,pattern = commands.pattern || (commands.avoid !== false ? 'avoid' : 'straight');
   const sensorPresent = state.robot?.parts ? !!state.robot.parts.sensor : state.robot?.sensor !== false;
   if (s._pattern !== pattern) { s._pattern = pattern; s._turnRemaining = 0; s._segment = 0;ctx.imageLineControl=null; }
   s.lineDetected = false;
   if (manual) { speed = clamp(n(manual.forward), -1, 1) * Math.max(Math.abs(speed), 0.4); turn = clamp(n(manual.turn), -1, 1); s.status = 'Ручное управление'; }
+  else if(programDrive){speed=0;turn=0;s.status=programDrive.status||'Выполнение программы';}
   else if (pattern === 'line') { const follow = followLine(ctx, state, commands, speed,dt); speed = follow.speed; turn = follow.turn; s.status = follow.status; }
   else {
     const threshold = clamp(n(commands.threshold, 0.2), 0.02, 2);
@@ -698,9 +699,9 @@ function driveStep(ctx, state, dt, commands) {
   }
   if (!ready.ready) { speed = 0; turn = 0; s.status = ready.message; }
   else if (!powered) { speed = 0; turn = 0; s.status = 'Питание отключено'; }
-  let left = commands.motorLeft === false ? 0 : clamp(speed + turn * 0.48, -1, 1);
-  let right = commands.motorRight === false ? 0 : clamp(speed - turn * 0.48, -1, 1);
-  if (!ready.ready || !powered || (!manual && requestedSpeed < 1e-8)) left = right = 0;
+  let left = commands.motorLeft === false ? 0 : programDrive&&!manual?clamp(n(programDrive.left),-1,1):clamp(speed + turn * 0.48, -1, 1);
+  let right = commands.motorRight === false ? 0 : programDrive&&!manual?clamp(n(programDrive.right),-1,1):clamp(speed - turn * 0.48, -1, 1);
+  if (!ready.ready || !powered || (!manual && !programDrive && requestedSpeed < 1e-8)) left = right = 0;
   const factorL = Math.min(1.4, r.radiusL * TAU * r.rpmL / 60 * 0.55), factorR = Math.min(1.4, r.radiusR * TAU * r.rpmR / 60 * 0.55);
   let vl = left * factorL, vr = right * factorR;
   let angular = (vl - vr) / r.track;
@@ -818,10 +819,24 @@ export function stepSimulation(state, dt, commands = {}) {
   // The host supplies elapsed time. Clamp only long background-tab gaps; all
   // ordinary frames are accumulated and integrated at the same fixed step.
   ctx.accumulator += clamp(n(dt), 0, 0.25);
+  // Keep block timing, sensor reads and actuator outputs on the physics clock.
+  // A render frame can contain several steps or none; it must not advance a
+  // whole wait/turn sequence before those steps have physically taken place.
+  if(typeof commands.programStep==='function')commands={...commands};
   let steps = 0;
   while (ctx.accumulator + 1e-10 >= FIXED_DT && steps++ < 30) {
     const previous={x:n(sim.x),z:n(sim.z)};
     sim.distance = senseDistance(ctx, state, commands);
+    if(typeof commands.programStep==='function'){
+      sampleLineSensors(ctx,state,commands);
+      const drive=commands.programStep(FIXED_DT);
+      commands.programDrive=drive&&typeof drive==='object'?drive:null;
+      if(!sim.running){
+        sim.left=0;sim.right=0;sim.speed=0;
+        ctx.robotBody.velocity.set(0,0,0);ctx.robotBody.angularVelocity.set(0,0,0);
+        positionPusherBodies(ctx,state,0);ctx.accumulator=0;break;
+      }
+    }
     driveStep(ctx, state, FIXED_DT, commands);
     stepServo(ctx,state,FIXED_DT,commands);
     positionPusherBodies(ctx,state,FIXED_DT);

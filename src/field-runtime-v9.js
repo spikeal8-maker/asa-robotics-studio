@@ -89,16 +89,19 @@ export function pointerInsideCanvas(clientX,clientY,rect){
   return Number.isFinite(clientX)&&Number.isFinite(clientY)&&rect?.width>0&&rect?.height>0&&clientX>=rect.left&&clientX<rect.left+rect.width&&clientY>=rect.top&&clientY<rect.top+rect.height;
 }
 
-function segmentZoneEntry(from,to,zone){
+export function fieldZoneSegmentEntry(from,to,zone){
   const a=fieldLocalPoint(from.x,from.z,zone),b=fieldLocalPoint(to.x,to.z,zone),d=fieldObjectDimensions(zone);
-  let enter=0,leave=1;
-  for(const [p,v,half] of [[a.x,b.x-a.x,d.width/2],[a.z,b.z-a.z,d.depth/2]]){
-    if(Math.abs(v)<1e-12){if(Math.abs(p)>half)return null;continue;}
-    let t0=(-half-p)/v,t1=(half-p)/v;if(t0>t1)[t0,t1]=[t1,t0];enter=Math.max(enter,t0);leave=Math.min(leave,t1);if(enter>leave)return null;
-  }
-  return enter>=0&&enter<=1?enter:null;
+  const x=a.x/(d.width/2),z=a.z/(d.depth/2),vx=(b.x-a.x)/(d.width/2),vz=(b.z-a.z)/(d.depth/2);
+  const c=x*x+z*z-1;if(c<=1e-10)return 0;
+  const aa=vx*vx+vz*vz;if(aa<1e-20)return null;
+  const bb=2*(x*vx+z*vz),discriminant=bb*bb-4*aa*c;if(discriminant<0)return null;
+  const entry=(-bb-Math.sqrt(discriminant))/(2*aa);
+  return entry>=-1e-10&&entry<=1+1e-10?clamp(entry,0,1):null;
 }
-function inZone(point,zone){const p=fieldLocalPoint(point.x,point.z,zone),d=fieldObjectDimensions(zone);return Math.abs(p.x)<=d.width/2&&Math.abs(p.z)<=d.depth/2;}
+/** Semantic route zones are circles (legacy unequal axes remain ellipses),
+ * never the square ink tiles used by line sensors. */
+export function fieldZoneContainsPoint(point,zone){const p=fieldLocalPoint(point.x,point.z,zone),d=fieldObjectDimensions(zone);return (p.x/(d.width/2))**2+(p.z/(d.depth/2))**2<=1+1e-10;}
+const inZone=fieldZoneContainsPoint;
 export function resetCourse(state){
   const zones=(state.objects||[]).filter(isFieldZone),position={x:n(state.sim?.x),z:n(state.sim?.z)};
   const start=zones.find(z=>z.zoneType==='start'&&inZone(position,z));
@@ -112,7 +115,7 @@ export function updateCourse(state,from,to,dt=0){
   const explicitFinish=zones.some(zone=>zone.zoneType==='finish');
   const inside=new Set(course.inside||[]),dx=to.x-from.x,dz=to.z-from.z,moved=Math.hypot(dx,dz)>1e-8,time=n(sim.time)+Math.max(0,dt);
   if(!moved){if(course.started&&!course.finished)course.elapsed=Math.max(0,time-course.startTime);return course;}
-  const yaw=Math.atan2(-dx,-dz),crossed=zones.map(zone=>({zone,t:inside.has(zone.id)?null:segmentZoneEntry(from,to,zone)})).filter(x=>x.t!==null).sort((a,b)=>a.t-b.t);
+  const yaw=Math.atan2(-dx,-dz),crossed=zones.map(zone=>({zone,t:inside.has(zone.id)?null:fieldZoneSegmentEntry(from,to,zone)})).filter(x=>x.t!==null).sort((a,b)=>a.t-b.t);
   const append=e=>{course.events.push(e);if(course.events.length>100)course.events.splice(0,course.events.length-100);};
   for(const {zone,t} of crossed){
     const type=zone.zoneType||'checkpoint',eventTime=time-dt+dt*t;

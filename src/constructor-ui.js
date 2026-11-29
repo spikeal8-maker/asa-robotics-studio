@@ -6,6 +6,8 @@ import { importedCadModels } from './asset-data.js';
 import { createComponentPreview } from './component-preview.js';
 import { getComponentFabricationFiles, fabricationPurpose } from './fabrication-selection-v6.js';
 import { getRobotPlacementOptions, getRobotStability, getRobotPusherPose } from './robot-model.js';
+import { ROBOT_PRESETS_V14, robotPresetComponent, chassisPresetId } from './robot-presets-v14.js';
+import { createRobotPresetPreview } from './robot-preset-preview-v14.js';
 
 const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 const control = (action, symbol, label, className = '') => `<button type="button" class="button ${className}" data-cu-action="${action}">${symbol ? icon(symbol,16) : ''}<span>${escape(label)}</span></button>`;
@@ -30,7 +32,16 @@ export function createConstructorUI(callbacks) {
   let panel={open:false,id:null,slot:null,collapsed:false,expanded:false,more:false,placement:false,spinning:false};
   const state=()=>callbacks.getState();
   const component=id=>getCustomComponent(state().robot,id)||getComponent(id);
-  function disposeCards(){cardObserver?.disconnect();cardObserver=null;for(const card of cards)card.api?.dispose();cards=[];activeHover=null;}
+  function disposeCards(keepRobots=false){
+    cardObserver?.disconnect();cardObserver=null;
+    const retained=[];
+    for(const card of cards){
+      card.detachHover?.();card.detachHover=null;
+      if(keepRobots&&card.robotPreset){card.api?.setActive(false);retained.push(card);}
+      else card.api?.dispose();
+    }
+    cards=[];activeHover=null;return retained;
+  }
   function disposeDetail(){detailView?.dispose();detailView=null;}
   function disposeViews(){disposeCards();disposeDetail();sidebar=null;host=null;}
   function visibleParts(){return [...Object.values(PART_CATALOG).filter(part=>!part.hidden&&!part.retired&&!part.legacyOnly&&part.visible!==false),...(state().robot.builderMode==='custom'?(state().robot.customParts||[]).map(p=>getCustomComponent(state().robot,p.id)):[])];}
@@ -44,10 +55,17 @@ export function createConstructorUI(callbacks) {
     const name=nameOf(part),installed=!!part.customPart||Object.values(state().robot.parts).includes(part.id),selected=panel.open&&panel.id===part.id,fit=part.customPart?{allowed:true}:getInstallationCompatibility(state().robot,part);
     return `<button type="button" draggable="${!part.customPart&&!matchMedia('(pointer:coarse)').matches}" class="cu-component-card${selected?' selected':''}" data-cu-component="${part.id}" title="${escape(name)}" aria-label="Рассмотреть: ${escape(name)}" aria-pressed="${selected}"><div class="cu-card-visual" data-cu-preview="${part.id}" aria-hidden="true"></div>${installed?`<span class="cu-card-installed" title="Установлено">${icon('check',11)}</span>`:''}${!fit.allowed?`<span class="cu-card-incompatible" title="${escape(fit.reason)}" aria-label="Не подходит к сборке">${icon('close',12)}</span>`:''}<span class="cu-card-name">${escape(name)}</span><span class="cu-card-dimensions">${escape(dimensions(part))}</span></button>`;
   }
+  function readyRobotsHTML(){
+    const robot=state().robot;
+    return `<div class="cu-ready-robots" role="group" aria-label="Готовые роботы">${ROBOT_PRESETS_V14.map(preset=>{
+      const selected=robot.builderMode!=='custom'&&robot.parts.chassis===preset.chassis;
+      return `<button type="button" class="cu-ready-robot${selected?' selected':''}" data-cu-action="kit-${preset.id}" aria-label="Загрузить готового робота: ${escape(preset.label)}" aria-pressed="${selected}" title="${escape(preset.label+' · '+preset.description)}"><span class="cu-ready-preview" data-cu-robot-preview="${preset.id}" aria-hidden="true"></span><span class="cu-ready-label"><strong>${escape(preset.label)}</strong><small>${escape(preset.description)}</small></span>${selected?`<span class="cu-ready-selected">${icon('check',12)}</span>`:''}</button>`;
+    }).join('')}</div>`;
+  }
   function sidebarHTML(){
     const robot=state().robot,count=Object.values(robot.parts).filter(Boolean).length+(robot.builderMode==='custom'?(robot.customParts||[]).length:0);
-    let html=`<div class="cu-sidebar${searchOpen?' searching':''}" data-cu-sidebar-mode="${mode}" data-builder-mode="${robot.builderMode||'standard'}"><header class="cu-sidebar-heading${searchOpen?' searching':''}">${searchOpen?`<label class="cu-header-search">${icon('search',17)}<input type="search" data-cu-search aria-label="Найти деталь" placeholder="Найти деталь" value="${escape(query)}"></label>${iconControl('search-close','close','Закрыть поиск')}`:`<h2>Компоненты</h2><div>${iconControl('search-open','search','Найти деталь')}${iconControl('kits','plus','Новая сборка')}</div>`}</header><div class="cu-tabs" role="tablist" aria-label="Компоненты"><button type="button" role="tab" aria-selected="${mode==='catalog'}" data-cu-mode="catalog" class="${mode==='catalog'?'active':''}">${icon('grid',17)}<span class="cu-tab-label">Каталог</span></button><button type="button" role="tab" aria-selected="${mode==='assembly'}" data-cu-mode="assembly" class="${mode==='assembly'?'active':''}">${icon('layers',17)}<span class="cu-tab-label">Сборка</span> <span class="cu-tab-count">${count}</span></button></div>`;
-    if(showMoreKits)html+=`<div class="cu-kit-menu">${control('kit-user','plate','Авторская · TT / 65 мм','soft')}${control('kit-round','wheel','Круглая · N20 / 42 мм','soft')}${control('kit-custom','cube','Своя сборка','soft')}</div>`;
+    let html=`<div class="cu-sidebar${searchOpen?' searching':''}" data-cu-sidebar-mode="${mode}" data-builder-mode="${robot.builderMode||'standard'}"><header class="cu-sidebar-heading${searchOpen?' searching':''}">${searchOpen?`<label class="cu-header-search">${icon('search',17)}<input type="search" data-cu-search aria-label="Найти деталь" placeholder="Найти деталь" value="${escape(query)}"></label>${iconControl('search-close','close','Закрыть поиск')}`:`<h2>Компоненты</h2><div>${iconControl('search-open','search','Найти деталь')}${iconControl('kits','plus','Новая сборка')}</div>`}</header>${readyRobotsHTML()}<div class="cu-tabs" role="tablist" aria-label="Компоненты"><button type="button" role="tab" aria-selected="${mode==='catalog'}" data-cu-mode="catalog" class="${mode==='catalog'?'active':''}">${icon('grid',17)}<span class="cu-tab-label">Каталог</span></button><button type="button" role="tab" aria-selected="${mode==='assembly'}" data-cu-mode="assembly" class="${mode==='assembly'?'active':''}">${icon('layers',17)}<span class="cu-tab-label">Сборка</span> <span class="cu-tab-count">${count}</span></button></div>`;
+    if(showMoreKits)html+=`<div class="cu-kit-menu">${control('kit-custom','cube','Своя сборка','soft')}${control('empty','plus','Очистить сборку','soft')}</div>`;
     if(robot.builderMode==='custom')html+=`<div class="cu-custom-tools"><select data-cu-import-units aria-label="Единицы модели"><option value="mm">мм</option><option value="cm">см</option><option value="m">м</option></select>${control('custom-import','upload','STL / OBJ','soft')}${iconControl('custom-box','plate','Добавить пластину')}${iconControl('custom-cylinder','wheel','Добавить цилиндр')}</div>`;
     if(mode==='catalog'){
       const used=new Set(visibleParts().map(p=>p.category)),categories=Object.entries({...CATEGORIES,custom:'Мои модели'}).filter(([id])=>used.has(id));
@@ -67,16 +85,36 @@ export function createConstructorUI(callbacks) {
     const props=getRobotStability(state().robot),c=props.center||{x:0,y:0,z:0};
     return `<dl class="cu-facts"><div><dt>Масса</dt><dd>≈ ${Math.round((props.totalMass||0)*1000)} г</dd></div><div><dt>Центр по X / Z</dt><dd>${mm(c.x)} / ${mm(c.z)} мм</dd></div><div><dt>Высота центра</dt><dd>${mm(c.y)} мм</dd></div><div><dt>Запас до края опор</dt><dd>${props.contacts.length===3?mm(props.minimumMargin)+' мм':'—'}</dd></div></dl><p class="cu-note">Оценка по массам компонентов и трём опорам. Разгон, удары и сцепление здесь не учтены.</p>${control('center-mass','target','Показать на модели','soft')}`;
   }
-  function mountCards(){
-    disposeCards();if(!sidebar)return;
-    cards=[...sidebar.querySelectorAll('[data-cu-preview]')].map(element=>({element,part:component(element.dataset.cuPreview),api:null}));
-    const initialize=item=>{if(!item||item.api||!item.element.isConnected)return;try{item.api=createComponentPreview(item.element,{component:item.part,mini:true});}catch(e){item.element.innerHTML='<span class="cu-preview-error">Ошибка 3D</span>';console.error(e);}};
-    cardObserver=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting)initialize(cards.find(c=>c.element===e.target));},{root:sidebar,rootMargin:'60px'});
+  function mountCards(retained=[]){
+    if(!sidebar){for(const item of retained)item.api?.dispose();return;}
+    const retainedByElement=new Map(retained.map(item=>[item.element,item]));
+    cards=[...sidebar.querySelectorAll('[data-cu-preview],[data-cu-robot-preview]')].map(element=>{
+      const prior=retainedByElement.get(element);
+      if(prior){retainedByElement.delete(element);return prior;}
+      const robotPreset=element.dataset.cuRobotPreview||null;
+      return {element,part:robotPreset?robotPresetComponent(robotPreset):component(element.dataset.cuPreview),robotPreset,api:null};
+    });
+    for(const item of retainedByElement.values())item.api?.dispose();
+    const initialize=item=>{
+      if(!item||!item.element.isConnected)return;
+      if(item.api){item.api.setActive(true);return;}
+      try{item.api=item.robotPreset?createRobotPresetPreview(item.element,{component:item.part}):createComponentPreview(item.element,{component:item.part,mini:true});}
+      catch(e){item.element.innerHTML='<span class="cu-preview-error">Ошибка 3D</span>';console.error(e);}
+    };
+    cardObserver=new IntersectionObserver(entries=>{
+      for(const e of entries){
+        const item=cards.find(c=>c.element===e.target);
+        if(e.isIntersecting)initialize(item);
+        else{item?.api?.setActive(false);if(activeHover===item)activeHover=null;}
+      }
+    },{root:sidebar,rootMargin:'0px'});
     for(const item of cards){
-      cardObserver.observe(item.element);const card=item.element.closest('[data-cu-component],[data-cu-slot]');if(!card)continue;
+      cardObserver.observe(item.element);
+      const card=item.element.closest('[data-cu-component],[data-cu-slot],.cu-ready-robot');if(!card)continue;
       const begin=()=>{initialize(item);if(!matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches)return;if(activeHover&&activeHover!==item)activeHover.api?.setAutoRotate(false);activeHover=item;item.api?.setAutoRotate(true);};
       const end=()=>{item.api?.setAutoRotate(false);if(activeHover===item)activeHover=null;};
       card.addEventListener('pointerenter',begin);card.addEventListener('pointerleave',end);card.addEventListener('focusin',begin);card.addEventListener('focusout',end);
+      item.detachHover=()=>{card.removeEventListener('pointerenter',begin);card.removeEventListener('pointerleave',end);card.removeEventListener('focusin',begin);card.removeEventListener('focusout',end);};
     }
   }
   function renderSidebar(){
@@ -84,7 +122,9 @@ export function createConstructorUI(callbacks) {
     if(!visibleParts().some(part=>part.category===category))category='chassis';
     const key=mode==='assembly'?'assembly':query?'search:'+query:'catalog:'+category,oldList=sidebar.querySelector('.cu-card-grid,.cu-assembly-list');
     const scroll=sidebar.scrollTop,listScroll=key===lastSidebarKey?(oldList?.scrollLeft||0):0,dockScroll=key===lastSidebarKey?(sidebar.querySelector('.cu-sidebar')?.scrollTop||0):0;
-    disposeCards();sidebar.innerHTML=sidebarHTML();mountCards();sidebar.scrollTop=scroll;
+    const retained=disposeCards(true);sidebar.innerHTML=sidebarHTML();
+    for(const item of retained)sidebar.querySelector('[data-cu-robot-preview="'+item.robotPreset+'"]')?.replaceWith(item.element);
+    mountCards(retained);sidebar.scrollTop=scroll;
     const list=sidebar.querySelector('.cu-card-grid,.cu-assembly-list');if(list)list.scrollLeft=listScroll;
     const dock=sidebar.querySelector('.cu-sidebar');if(dock)dock.scrollTop=dockScroll;
     lastSidebarKey=key;
@@ -153,7 +193,10 @@ export function createConstructorUI(callbacks) {
     if(targets.length>1){const paired=targets.every(s=>/^(motor|wheel)(Left|Right)$/.test(s));html+=`<select data-cu-target aria-label="Куда установить деталь">${paired?`<option value="pair"${target==='pair'?' selected':''}>Парой</option>`:''}${targets.map(s=>`<option value="${s}"${s===target?' selected':''}>${escape(SLOT_LABELS[s])}</option>`).join('')}</select>`;}
     const fit=getInstallationCompatibility(state().robot,part,target);
     if(!fit.allowed)html+=`<p class="cu-fit-message">${icon('close',14)}${escape(fit.reason)}</p>`;
-    html+=`<div class="cu-install-actions"><button type="button" class="button primary" data-cu-action="install" ${fit.allowed?'':'disabled'}>${icon(installed?'check':'plus',16)}<span>${part.category==='chassis'?'Загрузить сборку':!fit.allowed?'Не подходит':installed?'Установлено · заменить':'Установить'}</span></button>${installed?iconControl('remove','trash','Снять выбранную деталь'):''}</div></footer>`;
+    const readyPreset=state().robot.builderMode!=='custom'&&part.category==='chassis'?chassisPresetId(part):null;
+    const installAction=readyPreset&&!installed?'kit-'+readyPreset:'install';
+    const installLabel=readyPreset?(installed?'Установлено':'Выбрать готового робота'):!fit.allowed?'Не подходит':installed?'Установлено · заменить':'Установить';
+    html+=`<div class="cu-install-actions"><button type="button" class="button primary" data-cu-action="${installAction}" ${fit.allowed&&!(readyPreset&&installed)?'':'disabled'}>${icon(installed?'check':readyPreset?'robot':'plus',16)}<span>${installLabel}</span></button>${installed?iconControl('remove','trash','Снять выбранную деталь'):''}</div></footer>`;
     return html;
   }
   function updateServoControls(){const value=Number(state().robot.servoAngle)||0;const out=host?.querySelector('[data-cu-servo-output]'),input=host?.querySelector('[data-cu-servo-angle]');if(out)out.textContent=Math.round(value)+'°';if(input&&document.activeElement!==input)input.value=value;}
@@ -225,7 +268,7 @@ export function createConstructorUI(callbacks) {
     else if(d.cuServoPreset!==undefined){callbacks.onBeginServoEdit?.();callbacks.onServoAngle?.(Number(d.cuServoPreset));updateServoControls();}
   });
   document.addEventListener('input',e=>{
-    if(e.target.matches('[data-cu-search]')){query=e.target.value;const grid=sidebar?.querySelector('.cu-card-grid');if(grid){disposeCards();const list=listedParts();grid.innerHTML=list.map(cardHTML).join('');sidebar.querySelector('.cu-empty')?.remove();if(!list.length)grid.insertAdjacentHTML('afterend','<p class="cu-empty">Детали не найдены</p>');mountCards();}}
+    if(e.target.matches('[data-cu-search]')){query=e.target.value;const grid=sidebar?.querySelector('.cu-card-grid');if(grid){const retained=disposeCards(true);const list=listedParts();grid.innerHTML=list.map(cardHTML).join('');sidebar.querySelector('.cu-empty')?.remove();if(!list.length)grid.insertAdjacentHTML('afterend','<p class="cu-empty">Детали не найдены</p>');mountCards(retained);}}
     if(e.target.matches('[data-cu-servo-angle]')){callbacks.onServoAngle?.(Number(e.target.value));updateServoControls();}
     if(e.target.matches('[data-cu-explode]')){callbacks.onExplode?.(Number(e.target.value)/100);const out=sidebar?.querySelector('[data-cu-explode-value]');if(out)out.textContent=e.target.value+'%';}
   });

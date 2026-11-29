@@ -8,7 +8,7 @@ export const FIELD_OBJECT_DEFAULTS = Object.freeze({
  wall:{width:.8,depth:.11,height:.24,color:'#d0cfc9',label:'Стена',locked:true},
  block:{width:.12,depth:.06,height:.12,color:'#d9b98a',label:'Брусок',mass:.45,locked:false},
  brick:{width:.25,depth:.12,height:.065,color:'#b56f54',label:'Кирпич',mass:3.51,locked:false},
- cup:{width:.11,depth:.08,height:.082,color:'#d9d9ce',label:'Кружка вверх дном',mass:.35,locked:false},
+ cup:{width:.102,depth:.072,height:.055,color:'#d9d9ce',label:'Кофейная чашка вверх дном',mass:.18,locked:false},
  book:{width:.17,depth:.24,height:.045,color:'#526793',label:'Книга',mass:.65,locked:false},
  ball:{radius:.025,color:'#f07b68',label:'Мяч',mass:.006,locked:false},
  can:{radius:.033,height:.115,color:'#b8c4ce',label:'Банка',mass:.015,locked:false},

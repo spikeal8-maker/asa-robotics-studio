@@ -9,8 +9,8 @@
     "clipboard insertion translates a whole stroke without distorting it at a field boundary",
     "text and strokes retain independent editable properties through save, JSON validation and reopen",
     "text editing clamps readable sizes and rejects invalid colour or unknown property without history pollution",
-    "Run turns on simulation power while retaining intentionally disconnected motors and sensors",
-    "Run does not repair a disconnected line sensor or start a robot missing its battery",
+    "Run restores the fixed standard circuit including previously disconnected motors and sensors",
+    "Run repairs the fixed line connection but rejects a robot missing its battery",
     "the actual sidebar size handler preserves adjacent ramp bottoms and lets a moved object return to the floor",
     "hidden observation views suspend and recreate correctly while main-view cameras survive tab and preset changes",
     "collapsed previews, phone layout and hidden browser documents suspend only the relevant rendering work",
@@ -35,15 +35,15 @@
   },
   "scope": "Actual main.js handlers and view-lifecycle orchestration in a VM with DOM/renderer boundary doubles; production normalizers, geometry and physics execute. No browser rendering or hardware certification.",
   "sourceSha256": {
-    "src/main.js": "607088fbada9ef66f7a83dd77a86dcc89991e010e5782c31e2116b2fd2865a4d",
-    "src/field-ui-v9.js": "fbc8fdf775144c1ac576bde6546cd25aeef60a4602d6282f9b88051e3a353869",
+    "src/main.js": "7846bb016ead6002f606c1629ec532de2a7fc3d65fb66ac1846d834bb43fe0dc",
+    "src/field-ui-v9.js": "fe32bb2c0c1b8641a83fe21f68b29bf134edcaf8a424c862bd0eb7f0e36c796d",
     "src/field-v11.css": "ed6a54d67b0c7e0dc30d0af371b6941405bc66bcab07a6bf4182c0b8ec087d79",
     "src/field-annotations-v11.js": "528eb2b8771d353e387e453f9a0e2299c6f2022094ef8bbd226094d941a13454",
-    "src/field-catalog-v9.js": "cd893f44acabaf97d5584d47b29141e70103ead25dedf1ae7cd1be65a7ea9fd4",
-    "src/field-properties-v10.js": "39bed512cba6b4e0df4e986635e89ce069ac6cf48c7ac91915eea1be17c68567",
-    "src/field-runtime-v9.js": "907519452681bfedc01a9f36aac7d73ca9e20908d4285ff4855d8d883a1d8677",
-    "src/physics.js": "a55eefda72c4cf82031f4d636328b0a72a90a3c0d530d41e1fee52aca1864c48",
-    "src/pusher-experiment-v6.js": "a13b3e017dc3558de2e8d95f751d309b20f76515e3c6de63ea2fb53ef0037a1c",
-    "qa/editor-v11.test.mjs": "03e522ce85ee32de0e2cebcdaf5237c8035a04a49277ec0547f95fc0f375bdc0"
+    "src/field-catalog-v9.js": "b1140586868948d163f71de85b9769ba374960a4685f5da924b7079ca818005b",
+    "src/field-properties-v10.js": "5874556298d59019a758704d17360d9fff250f8a895696d999ea1a80c67da896",
+    "src/field-runtime-v9.js": "d492ebac8af219f5d57d75768d6fcc09898d521cef2d1f181822e7dc8364a3c7",
+    "src/physics.js": "8a6c15bfe919e43a0116f13be29f546e00e7b985f27f32f497b87706a5294191",
+    "src/pusher-experiment-v6.js": "162689a7fcb366eb9c93b1bf545b0320af88d256f089873404381ed70f3647b5",
+    "qa/editor-v11.test.mjs": "8a525d4d1835c42c2580bd8c4e9068af69730d52ae5f01563c5d6a11d5973ba4"
   }
 }

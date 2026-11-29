@@ -47,7 +47,7 @@ test('long-idle servo bodies wake contacts and push a ball in pause on both auth
 });
 test('upper servo sweeps the ball out of the physical cup recess after a long pause',()=>{
  const robot=normalizeRobot({parts:defaultRobotParts(),placements:{},servoLevel:'upper',servoAngle:0}),experiment=createPusherExperiment(robot,{support:'cup'}),state={robot,sim:{},field:experiment.field,objects:structuredClone(experiment.objects),lines:[],circuit:{}};resetSimulation(state);run(state,4);
- const [cup,ball]=state.objects,before=structuredClone(ball);near(ball.y,.078,.001);near(cup.height,.082);assert.equal(experiment.targetAngle,110);
+ const [cup,ball]=state.objects,before=structuredClone(ball);near(ball.y,.052,.001);near(cup.height,.055);assert.equal(experiment.targetAngle,110);
  robot.servoAngle=experiment.targetAngle;run(state,3);const distance=Math.hypot(ball.x-before.x,ball.z-before.z);assert.ok(distance>.06);near(ball.y,0,.003);near(state.sim.x,0);near(state.sim.z,0);near(cup.x,experiment.objects[0].x);near(cup.z,experiment.objects[0].z);
  measurements.cupPusher={displacement:distance,ballBottom:ball.y,targetAngle:experiment.targetAngle};
  const lower=normalizeRobot({parts:defaultRobotParts(),placements:{},servoLevel:'lower'});assert.throws(()=>createPusherExperiment(lower,{support:'cup'}),/верхний/);

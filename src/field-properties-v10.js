@@ -50,16 +50,26 @@ export function clampFieldDimensions(o,patch={},options={}){
  return next;
 }
 
-/** Cup origin is the middle of its nominal 110×80 mm footprint, Y=0 at the
- * downward-facing mouth. Geometry and Cannon use these same dimensions. */
+/** A low demitasse coffee cup, upside down. Its handle is an open curved
+ * ribbon joined to the shell at both ends, not a circular ring floating nearby.
+ * Geometry, support queries and Cannon share this profile. */
 export function fieldObjectShape(o={}){
  const d=fieldObjectDimensions(o);
  if(o.type!=='cup')return {kind:o.type,dimensions:d};
- const sx=d.width/.11,sy=d.height/.082,sz=d.depth/.08;
- const cup={centerX:-.015,outerRadius:.04,topRadius:.03,innerRadius:.036,innerTopRadius:.026,
-  bodyHeight:.078,roofThickness:.006,footOuterRadius:.027,footInnerRadius:.023,footHeight:.004,
-  handleCenter:[.028,.041,0],handleRadius:.021,handleTube:.006,segments:32,scale:[sx,sy,sz]};
+ const sx=d.width/.102,sy=d.height/.055,sz=d.depth/.072;
+ const cup={centerX:-.015,outerRadius:.036,topRadius:.026,innerRadius:.032,innerTopRadius:.022,
+  bodyHeight:.052,roofThickness:.005,footOuterRadius:.025,footInnerRadius:.021,footHeight:.003,
+  handleTube:.004,handlePoints:[[.010,.043,0],[.027,.045,0],[.041,.041,0],[.047,.032,0],[.043,.021,0],[.032,.013,0],[.018,.012,0]],segments:24,scale:[sx,sy,sz]};
  return {kind:'cup',dimensions:d,cup};
+}
+/** Piecewise Catmull-Rom samples are shared with the visible Three curve. */
+export function cupHandlePoints(c,count=24){
+ const p=c.handlePoints,out=[];
+ for(let i=0;i<=count;i++){
+  const at=i/count*(p.length-1),segment=Math.min(p.length-2,Math.floor(at)),t=at-segment,a=p[Math.max(0,segment-1)],b=p[segment],d=p[Math.min(p.length-1,segment+2)],e=p[segment+1];
+  out.push(b.map((v,axis)=>.5*((2*v)+(-a[axis]+e[axis])*t+(2*a[axis]-5*v+4*e[axis]-d[axis])*t*t+(-a[axis]+3*v-3*e[axis]+d[axis])*t*t*t)));
+ }
+ return out;
 }
 export function cupCollisionParts(o={}){
  const {cup:c}=fieldObjectShape({...o,type:'cup'}),[sx,sy,sz]=c.scale,parts=[];
@@ -73,7 +83,7 @@ export function cupCollisionParts(o={}){
  ring(c.outerRadius,c.innerRadius,c.topRadius,c.innerTopRadius,0,c.bodyHeight-c.roofThickness);
  parts.push({kind:'cylinder',radius:c.topRadius,height:c.roofThickness,segments:c.segments,position:[c.centerX*sx,(c.bodyHeight-c.roofThickness/2)*sy,0],scale:[sx,sy,sz]});
  ring(c.footOuterRadius,c.footInnerRadius,c.footOuterRadius,c.footInnerRadius,c.bodyHeight,c.bodyHeight+c.footHeight);
- for(let i=0;i<24;i++){const a=i/24*Math.PI*2;parts.push({kind:'sphere',radius:c.handleTube,position:[(c.handleCenter[0]+Math.cos(a)*c.handleRadius)*sx,(c.handleCenter[1]+Math.sin(a)*c.handleRadius)*sy,0],scale:[sx,sy,sz]});}
+ for(const p of cupHandlePoints(c,20))parts.push({kind:'sphere',radius:c.handleTube,position:[p[0]*sx,p[1]*sy,p[2]*sz],scale:[sx,sy,sz]});
  return parts;
 }
 function rayBox(origin,direction,half,center=[0,0,0]){
@@ -122,7 +132,8 @@ function outerVolume(o){const d=fieldObjectDimensions(o),v=d.width*d.depth*d.hei
  if(o.type==='cup'){
   const {cup:c}=fieldObjectShape(o),frustum=(a,b,h)=>Math.PI*h*(a*a+a*b+b*b)/3;
   const wall=frustum(c.outerRadius,c.topRadius,c.bodyHeight-c.roofThickness)-frustum(c.innerRadius,c.innerTopRadius,c.bodyHeight-c.roofThickness);
-  return (wall+Math.PI*c.topRadius**2*c.roofThickness+Math.PI*(c.footOuterRadius**2-c.footInnerRadius**2)*c.footHeight+2*Math.PI*Math.PI*c.handleRadius*c.handleTube**2)*c.scale.reduce((a,b)=>a*b,1);
+  const handle=cupHandlePoints(c),handleLength=handle.slice(1).reduce((sum,p,i)=>sum+Math.hypot(...p.map((v,j)=>v-handle[i][j])),0);
+  return (wall+Math.PI*c.topRadius**2*c.roofThickness+Math.PI*(c.footOuterRadius**2-c.footInnerRadius**2)*c.footHeight+handleLength*Math.PI*c.handleTube**2)*c.scale.reduce((a,b)=>a*b,1);
  }
  return v;
 }
@@ -185,7 +196,7 @@ export function fieldObjectDescription(o={}){
   'Дальномер учитывает высоту и положение предмета. Низкий предмет может оказаться ниже сектора обзора.',
   'Трение, отскок и сопротивление качению — учебные параметры поверхности; реальные значения зависят от покрытия и деформации.'];
  if(o.type==='ball')notes.push('Сопротивление качению действует при контакте с опорой. Войлочный мяч теряет скорость быстрее гладкого пластикового; большая масса сама по себе не означает худшее качение.');
- if(o.type==='cup')notes.push('Кружка стоит вверх дном. Кольцевая ножка образует неглубокое гнездо для мяча; диаметр гнезда 46 мм, глубина 4 мм.');
+ if(o.type==='cup')notes.push('Низкая кофейная чашка стоит вверх дном. Кольцевая ножка образует гнездо для мяча диаметром 42 мм, глубиной 3 мм; габаритная высота чашки 55 мм.');
  if(o.type==='arch')notes.push('Внутренняя высота проезда — 78% общей высоты; между стойками остаётся ширина за вычетом двух опор.');
  if(o.material==='plastic'&&solidPrimitives.has(o.type))notes.push('Оценка печати использует оболочку 2 мм и выбранное заполнение; массу реального изделия нужно проверить в слайсере.');
  if(o.note)notes.push(o.note);

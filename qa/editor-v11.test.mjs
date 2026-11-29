@@ -1,3 +1,5 @@
+import {normalizeProgramV14,stepProgramV14,resetProgramV14} from '../src/program-runtime-v14.js';
+import {applyCourseWidth} from '../src/field-controls-v14.js';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -40,7 +42,7 @@ function harness(saved={},mobile=false){
  const $=selector=>elements.get(selector)||null;
  const createApi=(container,options,kind)=>{const record={container,options,kind,events:[],disposed:false};const api={setTool:value=>record.events.push(['tool',value]),setCamera:(projection,fit)=>record.events.push(['camera',projection,fit]),setActive:value=>record.events.push(['active',value]),resize:()=>record.events.push(['resize']),setState:value=>record.events.push(['state',value.tab]),dispose:()=>{record.disposed=true;record.events.push(['dispose']);},fit:()=>record.events.push(['fit'])};record.api=api;apiRecords.push(record);return api;};
  const boundaryNames=['renderToolbar','renderInspector','updateMetrics','updateHistory','updateSaveStatus','updateSelectionChip','addViewportChrome','addCircuitChrome','bindResizers','setRobotTool','select','handlePartMove','mergePatch','addObject'];
- const context=vm.createContext({
+ const context=vm.createContext({normalizeProgramV14,stepProgramV14,resetProgramV14,applyCourseWidth,
   ...Object.fromEntries(boundaryNames.map(name=>[name,()=>calls.push(name)])),structuredClone,Blob,document,$,$$:()=>[],icon:()=>'',
   console:{info:(...args)=>messages.push(args.join(' ')),error:(...args)=>messages.push(args.join(' '))},
   SLOT_LABELS,defaultRobotParts,kitParts,getComponent,normalizeCatalogRobot,getAssemblyIssues,getRobotMechanics,getRobotMassProperties,getRobotPusherPose,getStandardCompatibilityIssues,validateCustomParts,getCustomComponent,customGeometryWarnings,SERVO_RANGE,readAssemblySettings,migrateStarterLayoutV8,
@@ -88,14 +90,14 @@ await check('text editing clamps readable sizes and rejects invalid colour or un
  const h=harness();h.state.lines=[];h.call('addTextMark');const id=h.state.selected.id;h.call('editLineMark',id,'fontSize',200);near(h.state.lines[0].fontSize,.3);h.call('editLineMark',id,'fontSize',0);near(h.state.lines[0].fontSize,.02);h.call('editLineMark',id,'text','');assert.equal(h.state.lines[0].text,'Подпись');h.call('editLineMark',id,'text','Я'.repeat(100));assert.equal(h.state.lines[0].text.length,80);
  const count=h.history.length,before=copy(h.state.lines[0]);h.call('editLineMark',id,'lineColor','red');h.call('editLineMark',id,'not-a-property',1);assert.equal(h.history.length,count);assert.deepEqual(copy(h.state.lines[0]),before);
 });
-await check('Run turns on simulation power while retaining intentionally disconnected motors and sensors',()=>{
+await check('Run restores the fixed standard circuit including previously disconnected motors and sensors',()=>{
  const h=harness();h.setObjects([]);Object.assign(h.state.circuit,{powered:false,motorLeft:false,motorRight:true,sensorConnected:false,lineSensorConnected:false});Object.assign(h.state.robot,{powerSwitchOn:false,accessoryPowerOn:false});h.state.program.pattern='straight';resetSimulation(h.state);h.call('play');
- assert.equal(h.state.sim.running,true);assert.equal(h.state.circuit.powered,true);assert.equal(h.state.robot.powerSwitchOn,true);assert.equal(h.state.robot.accessoryPowerOn,true);const commands=h.call('commands');assert.equal(commands.powered,true);assert.equal(commands.motorLeft,false);assert.equal(commands.motorRight,true);assert.equal(commands.sensorConnected,false);assert.equal(commands.lineSensorConnected,false);
- for(let i=0;i<30;i++)stepSimulation(h.state,1/120,commands);near(h.state.sim.left,0);assert.ok(h.state.sim.right>0);assert.equal(h.state.circuit.motorLeft,false);h.call('play');assert.equal(h.state.sim.running,false);assert.equal(h.state.circuit.powered,true);
+ assert.equal(h.state.sim.running,true);assert.equal(h.state.circuit.powered,true);assert.equal(h.state.robot.powerSwitchOn,true);assert.equal(h.state.robot.accessoryPowerOn,true);const commands=h.call('commands');assert.equal(commands.powered,true);assert.equal(commands.motorLeft,true);assert.equal(commands.motorRight,true);assert.equal(commands.sensorConnected,true);assert.equal(commands.lineSensorConnected,true);
+ for(let i=0;i<30;i++)stepSimulation(h.state,1/120,commands);assert.ok(h.state.sim.left>0);assert.ok(h.state.sim.right>0);assert.equal(h.state.circuit.motorLeft,true);h.call('play');assert.equal(h.state.sim.running,false);assert.equal(h.state.circuit.powered,true);
 });
-await check('Run does not repair a disconnected line sensor or start a robot missing its battery',()=>{
- const h=harness();h.state.program.pattern='line';h.state.circuit.lineSensorConnected=false;h.state.circuit.powered=false;h.call('play');assert.equal(h.state.sim.running,false);assert.equal(h.state.circuit.lineSensorConnected,false);assert.equal(h.state.circuit.powered,false);assert.ok(h.messages.at(-1).includes('датчик линии'));
- h.state.program.pattern='straight';h.state.robot.parts.battery=null;h.call('play');assert.equal(h.state.sim.running,false);assert.equal(h.state.circuit.powered,false);assert.ok(h.messages.at(-1).includes('Сборка'));
+await check('Run repairs the fixed line connection but rejects a robot missing its battery',()=>{
+ const h=harness();h.state.program.pattern='line';h.state.circuit.lineSensorConnected=false;h.state.circuit.powered=false;h.call('play');assert.equal(h.state.sim.running,true);assert.equal(h.state.circuit.lineSensorConnected,true);assert.equal(h.state.circuit.powered,true);
+ h.call('stop');h.state.program.pattern='straight';h.state.robot.parts.battery=null;h.state.circuit.powered=false;h.call('play');assert.equal(h.state.sim.running,false);assert.equal(h.state.circuit.powered,false);assert.ok(h.messages.at(-1).includes('Сборка'));
 });
 await check('the actual sidebar size handler preserves adjacent ramp bottoms and lets a moved object return to the floor',()=>{
  const h=harness();h.setObjects([makeFieldObject('platform-30','platform',{locked:true}),makeFieldObject('ramp-30','ramp',{locked:true,z:.3})]);h.call('editFieldObject','ramp',{height:.1});let ramp=h.state.objects[1];near(ramp.y,0);near(ramp.z,.3);near(ramp.height,.1);assert.equal(h.calls.find(c=>Array.isArray(c)&&c[0]==='place')[1].preserveBottom,true);
@@ -114,7 +116,7 @@ await check('collapsed previews, phone layout and hidden browser documents suspe
  h.media.matches=true;h.call('renderWorkspace');assert.equal(h.views.length,1);assert.equal(h.views[0].mini,false);h.call('ensureObserverViews');assert.equal(h.views.length,1);h.media.matches=false;h.call('ensureObserverViews');h.call('syncViewVisibility');assert.equal(h.views.length,3);assert.ok(h.views.every(v=>v.active));
 });
 await check('the pusher preset installs the upper servo layout and a real cup while retaining an undoable previous robot',()=>{
- const h=harness();h.state.robot.servoLevel='lower';h.state.robot.placements={servo:{x:.01,z:.02,y:0,deck:'base',rotation:0}};h.call('loadFieldPreset','pusher');assert.equal(h.state.robot.servoLevel,'upper');assert.equal(h.state.robot.placements.servo,undefined);assert.equal(h.state.program.speed,0);assert.equal(h.state.sim.running,false);assert.equal(h.state.sim.servoAngle,0);const cup=h.state.objects.find(o=>o.type==='cup'),ball=h.state.objects.find(o=>o.type==='ball');assert.ok(cup&&ball);near(cup.height,.082);near(ball.y,.078,.001);assert.equal(cup.locked,true);assert.equal(h.history.length,1);h.call('setServoAngle',110);near(h.state.robot.servoAngle,110);h.call('undo');assert.equal(h.state.robot.servoLevel,'lower');assert.ok(h.state.robot.placements.servo);
+ const h=harness();h.state.robot.servoLevel='lower';h.state.robot.placements={servo:{x:.01,z:.02,y:0,deck:'base',rotation:0}};h.call('loadFieldPreset','pusher');assert.equal(h.state.robot.servoLevel,'upper');assert.equal(h.state.robot.placements.servo,undefined);assert.equal(h.state.program.speed,0);assert.equal(h.state.sim.running,false);assert.equal(h.state.sim.servoAngle,0);const cup=h.state.objects.find(o=>o.type==='cup'),ball=h.state.objects.find(o=>o.type==='ball');assert.ok(cup&&ball);near(cup.height,.055);near(ball.y,.052,.001);assert.equal(cup.locked,true);assert.equal(h.history.length,1);h.call('setServoAngle',110);near(h.state.robot.servoAngle,110);h.call('undo');assert.equal(h.state.robot.servoLevel,'lower');assert.ok(h.state.robot.placements.servo);
 });
 await check('Paste and Duplicate respect the same field object and marking limits before changing history',()=>{
  const h=harness();h.setObjects(Array.from({length:100},(_,i)=>makeFieldObject('block-wood','block-'+i,{x:-.7,z:-.7})));h.state.selected={kind:'object',id:'block-0'};h.call('copySelected');h.call('pasteSelection');h.call('duplicateSelected');assert.equal(h.state.objects.length,100);assert.equal(h.history.length,0);

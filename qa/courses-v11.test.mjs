@@ -11,7 +11,7 @@ function intersects(a,b,gap=0){const x=fieldObjectDimensions(a),y=fieldObjectDim
 
 test('preset catalogue has compact names, coherent goals and no unavailable mini-sumo',()=>{
  assert.equal(FIELD_PRESETS.some(x=>x.id==='sumo'),false);assert.ok(FIELD_PRESETS.some(x=>x.id==='maze'));assert.ok(FIELD_PRESETS.every(x=>!x.label.includes('Учебный')&&x.description.length>30));
- assert.equal(new Set(FIELD_PRESETS.map(x=>x.id)).size,FIELD_PRESETS.length);assert.deepEqual(FIELD_PRESETS.filter(x=>x.randomized).map(x=>x.id),['lab','maze']);
+ assert.equal(new Set(FIELD_PRESETS.map(x=>x.id)).size,FIELD_PRESETS.length);assert.deepEqual(FIELD_PRESETS.filter(x=>x.randomized).map(x=>x.id),['lab','maze','maze-2','maze-3','maze-4','maze-5']);
 });
 test('every selectable preset resolves and provides an inline preview without network or scripts',()=>{
  for(const preset of FIELD_PRESETS){assert.ok(createFieldPresetV9(preset.id));const svg=fieldPresetPreviewSVG(preset.id);assert.ok(svg.startsWith('<svg'));assert.ok(svg.includes('<title>'));assert.equal(/<script|<image|onload=|foreignObject/i.test(svg),false);assert.ok(svg.length<70000);}
@@ -40,7 +40,7 @@ test('garage uses one long arch and one rear wall, without stacked extra roofs',
  const p=createFieldPresetV9('garage'),solids=p.objects.filter(o=>o.type!=='zone');assert.deepEqual(solids.map(o=>o.type),['arch','wall']);near(solids[0].depth,.3);near(solids[0].z-solids[0].depth/2,solids[1].z+solids[1].depth/2);assert.equal(solids.some(o=>o.y>0),false);
 });
 test('random maze has an exact connected passage graph and a valid entrance-to-exit route',()=>{
- for(let seed=1;seed<=20;seed++){const p=createFieldPresetV9('maze',{seed}),m=p.field.maze;assert.equal(m.passages.length,m.cols*m.rows-1);assert.equal(m.path[0],m.entry);assert.equal(m.path.at(-1),m.exit);assert.equal(new Set(m.path).size,m.path.length);for(let i=1;i<m.path.length;i++)assert.ok(m.passages.some(([a,b])=>a===m.path[i-1]&&b===m.path[i]||b===m.path[i-1]&&a===m.path[i]));const walls=p.objects.filter(o=>o.type==='wall');assert.ok(walls.length>35&&walls.length<60);assert.ok(walls.every(o=>o.width<=.3&&o.depth<=.3&&o.height<=.3&&!o.editLocked));}
+ for(let seed=1;seed<=20;seed++){const p=createFieldPresetV9('maze',{seed}),m=p.field.maze;assert.equal(m.passages.length,m.cols*m.rows-1);assert.equal(m.path[0],m.entry);assert.equal(m.path.at(-1),m.exit);assert.equal(new Set(m.path).size,m.path.length);for(let i=1;i<m.path.length;i++)assert.ok(m.passages.some(([a,b])=>a===m.path[i-1]&&b===m.path[i]||b===m.path[i-1]&&a===m.path[i]));const walls=p.objects.filter(o=>o.type==='wall');assert.ok(walls.length===62);assert.ok(walls.every(o=>o.width<=.3&&o.depth<=.3&&o.height<=.3&&!o.editLocked));}
  assert.deepEqual(createFieldPresetV9('maze',{seed:42}),createFieldPresetV9('maze',{seed:42}));assert.notDeepEqual(createFieldPresetV9('maze',{seed:42}).field.maze.passages,createFieldPresetV9('maze',{seed:43}).field.maze.passages);
 });
 test('sports balls keep regulation nominal dimensions and mass after save normalization',()=>{

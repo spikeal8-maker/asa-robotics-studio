@@ -7,7 +7,7 @@ import { createRulerOverlay, measureAssemblyBounds } from './ruler-v7.js';
 import { createBalanceOverlay } from './balance-v7.js';
 import { stepSimulation, stepEditorPhysics, resetSimulation, invalidateSimulation, terrainHeight, propSupportHeight, tilePaths, beginObjectDrag, endObjectDrag, placeFieldObject, getCourseSummary } from './physics.js';
 import { isMovableFieldObject, fieldBounds, fieldHasBorders, pointerPlanePoint, pointerInsideCanvas } from './field-runtime-v9.js';
-import { fieldMouseAction, selectionPivot, pointerAxisCoordinate, resizedDimension, rotationDragAngle, canBeginFieldEdit, advanceFieldGesture, softSnapFieldPoint, fieldObjectEdgeTargets, fieldLineBounds, translatedFieldLine, rotatedFieldLine } from './field-interaction-v10.js';
+import { fieldMouseAction, selectionPivot, pointerAxisCoordinate, resizedDimension, rotationDragAngle, canBeginFieldEdit, advanceFieldGesture, softSnapFieldPoint, fieldWallGridOffsets, fieldObjectEdgeTargets, fieldLineBounds, translatedFieldLine, rotatedFieldLine } from './field-interaction-v10.js';
 import { canResizeFieldObject, editableFieldDimensions, clampFieldDimensions, applyFieldPropertyPatch, getFieldObjectExtents, fieldObjectShape } from './field-properties-v10.js';
 
 import {fieldSurfaceMaterialV11,resolveFieldAppearance,createContinuousArchGeometry,createFieldBallModel} from './field-appearance-v11.js';
@@ -206,7 +206,8 @@ export function buildFieldObject(def) {
     body.add(lathe([[c.outerRadius,0],[c.topRadius,c.bodyHeight-c.roofThickness],[c.innerTopRadius,c.bodyHeight-c.roofThickness],[c.innerRadius,0],[c.outerRadius,0]]));
     body.add(cylinder(c.topRadius,c.roofThickness,mat,c.centerX,c.bodyHeight-c.roofThickness/2,0,c.segments));
     body.add(lathe([[c.footOuterRadius,c.bodyHeight],[c.footOuterRadius,c.bodyHeight+c.footHeight],[c.footInnerRadius,c.bodyHeight+c.footHeight],[c.footInnerRadius,c.bodyHeight],[c.footOuterRadius,c.bodyHeight]]));
-    const handle=new THREE.Mesh(new THREE.TorusGeometry(c.handleRadius,c.handleTube,10,32),mat);handle.position.fromArray(c.handleCenter);handle.castShadow=true;body.add(handle);body.scale.fromArray(c.scale);group.add(body);
+    const handleCurve=new THREE.CatmullRomCurve3(c.handlePoints.map(p=>new THREE.Vector3(...p)),false,'catmullrom',.5);
+    const handle=new THREE.Mesh(new THREE.TubeGeometry(handleCurve,32,c.handleTube,10,false),mat);handle.name='coffee-cup-handle';handle.castShadow=true;body.add(handle);body.scale.fromArray(c.scale);group.add(body);
   } else if (def.type === 'ball') {
     const r=number(def.radius,OBJECTS.ball.radius);
     group.add(createFieldBallModel(def,r,mat),contactShadow(r*3.3,r*3.3,.25));
@@ -682,7 +683,7 @@ export function createView(container, options = {}) {
   function snapped(point,object=null,event={}){
     const {width,depth}=fieldDimensions(state),ext=object?getFieldObjectExtents(object):null,marginX=ext?ext.x:.12,marginZ=ext?ext.z:.12;
     const edgeTargets=object?fieldObjectEdgeTargets(object,state.objects||[]):[];
-    const p=softSnapFieldPoint(point,{gridStep:number(state.field?.gridStep,FIELD_TILE_SIZE),distance:number(state.field?.snapDistance,.015),enabled:state.field?.snapEnabled!==false,altKey:!!event.altKey,edgeTargets});
+    const p=softSnapFieldPoint(point,{gridStep:number(state.field?.gridStep,FIELD_TILE_SIZE),distance:number(state.field?.snapDistance,.015),enabled:state.field?.snapEnabled!==false,altKey:!!event.altKey,edgeTargets,gridOffsets:fieldWallGridOffsets(object||{},number(state.field?.gridStep,FIELD_TILE_SIZE))});
     return{x:clamp(p.x,-width/2+marginX,width/2-marginX),z:clamp(p.z,-depth/2+marginZ,depth/2-marginZ)};
   }
 

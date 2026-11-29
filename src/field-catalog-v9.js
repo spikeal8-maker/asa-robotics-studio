@@ -1,12 +1,12 @@
 import {FIELD_MATERIAL_PROFILES,estimateFieldMass} from './field-properties-v10.js';
 import {resolveFieldAppearance} from './field-palette-v12.js';
 import {createReferenceCourseV13,createSReferencePoints} from './reference-courses-v13.js';
+import {createMazeLayoutV14} from './maze-layout-v14.js';
 /** All dimensions are metres and masses kilograms. Estimated values are marked. */
 const ball=(id,label,diameter,mass,color,material,extra={})=>({id,type:'ball',category:'balls',label,radius:diameter/2,mass,color,material,locked:false,...extra});
 const can=(id,label,height,diameter,volume,filled)=>({id,type:'can',category:'props',label,height,radius:diameter/2,volume,filled,mass:(volume===330?.013:.017)+(filled?volume/1000:0),color:volume===330?(filled?'#e5b56c':'#8ec6d0'):(filled?'#dd9d84':'#9dbacf'),material:'aluminium',locked:false,massEstimated:true,sourceUrl:'https://www.webpackaging.com/en/portals/ballcorporation/assets/'+(volume===330?'11059496/330ml-standard/':'11059503/500ml-standard/'),note:'Габариты по каталогу Ball. Масса оболочки приближённая; заполнение рассчитано как вода. Можно задать измеренную массу.'});
 const tile=(kind,label,inverted=false)=>({id:'tile-'+kind+(inverted?'-inverse':''),type:'track-'+kind,category:'tracks',label:label+(inverted?' · белая':' · чёрная'),width:.3,depth:.3,height:.001,locked:true,inverted,color:inverted?'#27323d':'#fafaf6',lineColor:inverted?'#ffffff':'#252d3d',material:'paper',mass:.025});
 export const FIELD_OBJECT_CATALOG=[
- {id:'wall-board',type:'wall',category:'structures',label:'Стенка · доска',width:.30,depth:.018,height:.12,mass:.40,color:'#d5dbe4',material:'wood',locked:true,massEstimated:true,note:'Закреплённая доска или фанера. Размеры и массу можно изменить.'},
  ball('ball-pool-50','Мяч для бассейна · 50 мм',.05,.006,'#f48d7c','plastic',{massEstimated:true,note:'Размерный учебный образец полого мяча; массу уточните взвешиванием.'}),
  ball('ball-pool-70','Мяч для бассейна · 70 мм',.07,.009,'#69aeda','plastic',{massEstimated:true,note:'Размерный учебный образец полого мяча; массу уточните взвешиванием.'}),
  ball('ball-table-tennis','Настольный теннис · 40 мм',.04,.0027,'#f7f5e9','plastic',{sourceUrl:'https://www.megaspin.net/rules/pdf/2026/ittf-rules-2.pdf',note:'Диаметр 40 мм, масса 2,7 г по правилам ITTF. Материал — пластик.'}),
@@ -18,13 +18,14 @@ export const FIELD_OBJECT_CATALOG=[
  can('can-330-full','Банка 330 мл · полная',.1152,.0663,330,true),
  can('can-500-empty','Банка 500 мл · пустая',.168,.0662,500,false),
  can('can-500-full','Банка 500 мл · полная',.168,.0662,500,true),
+ {id:'wall-board',type:'wall',category:'structures',label:'Стенка · доска',width:.30,depth:.018,height:.12,mass:.40,color:'#d5dbe4',material:'wood',locked:true,massEstimated:true,note:'Закреплённая доска или фанера. Размеры и массу можно изменить.'},
  {id:'ramp-30',type:'ramp',category:'structures',label:'Заезд / съезд · 30 см',width:.3,depth:.3,height:.03,mass:.4,color:'#b3c5e2',material:'wood',locked:false},
  {id:'platform-30',type:'platform',category:'structures',label:'Подиум · 30 × 30 см',width:.3,depth:.3,height:.03,mass:.5,color:'#b3c5e2',material:'wood',locked:false},
  {id:'pedestal-10',type:'platform',category:'structures',label:'Подставка · 10 × 10 см',width:.1,depth:.1,height:.06,mass:.18,color:'#c7b8a2',material:'wood',locked:false},
  {id:'hill-30',type:'hill',category:'structures',label:'Подъём и спуск · 30 см',width:.3,depth:.3,height:.02,mass:.4,color:'#b3c5e2',material:'wood',locked:false},
  {id:'arch-garage',type:'arch',category:'structures',label:'Арка · въезд в гараж',width:.3,depth:.12,height:.20,mass:.5,color:'#bdcad5',material:'wood',locked:false,note:'Цельный П-образный проём с закруглениями. Увеличьте глубину до 30 см, чтобы получить тоннель; стенка сзади превратит его в гараж.'},
  {id:'brick-solid',type:'brick',category:'props',label:'Керамический кирпич',width:.25,depth:.12,height:.065,mass:3.51,color:'#b56f54',material:'clay',locked:false,massEstimated:true,note:'Учебный размерный образец полнотелого кирпича 250 × 120 × 65 мм. Масса оценена по плотности 1800 кг/м³; не паспорт конкретного производителя.'},
- {id:'cup-inverted',type:'cup',category:'props',label:'Кружка · вверх дном',width:.11,depth:.08,height:.082,mass:.35,color:'#d9d9ce',material:'ceramic',locked:false,massEstimated:true,note:'Собственная размерная модель кофейной кружки с ручкой. На перевёрнутом дне — кольцевая ножка, внутренний диаметр 46 мм и глубина 4 мм для установки мяча. Это образец, а не CAD конкретной покупной кружки.'},
+ {id:'cup-inverted',type:'cup',category:'props',label:'Кофейная чашка · вверх дном',width:.102,depth:.072,height:.055,mass:.18,color:'#d9d9ce',material:'ceramic',locked:false,massEstimated:true,note:'Низкая кофейная чашка высотой 55 мм с округлой открытой ручкой. На перевёрнутом дне — кольцевая ножка: внутренний диаметр 42 мм, глубина 3 мм для мяча. Собственная размерная модель, не CAD конкретного производителя.'},
  {id:'book-a4',type:'book',category:'books',label:'Альбом · A4',width:.21,depth:.297,height:.012,mass:.32,color:'#af806e',material:'paper',locked:false,massEstimated:true,bookTitle:'АЛЬБОМ',note:'Условный альбом формата A4. Можно положить, поставить на ребро или использовать как подвижную перегородку.'},
  {id:'book-pocket',type:'book',category:'books',label:'Карманная книга',width:.105,depth:.165,height:.026,mass:.22,color:'#768c77',material:'paper',locked:false,massEstimated:true,bookTitle:'КНИГА',note:'Условная небольшая книга. Номинальные размеры и масса — учебный образец.'},
  {id:'book-ozhegov',type:'book',category:'books',label:'Словарь Ожегова',width:.130,depth:.205,height:.060,mass:.85,color:'#4e6384',material:'paper',locked:false,bookTitle:'СЛОВАРЬ ОЖЕГОВА',sourceUrl:'https://ast.ru/book/tolkovyy-slovar-russkogo-yazyka-044407/',note:'Размеры конкретного издания АСТ: 130 × 205 × 60 мм, 0,85 кг. Обложка условная, без воспроизведения оформления издания.'},
@@ -47,9 +48,9 @@ export const FIELD_PRESETS=Object.freeze([
  {id:'line-network',label:'Линия с перекрёстками',size:'3,6 × 1,8 м',description:'По референсу Hello Robot: волна, петля и развилки. Выбранный масштаб; выбор ветвей программируется.'},
  {id:'line',label:'Кольцевая линия',size:'2,4 × 2,4 м',description:'Круг для настройки следования по линии. Две контрольные зоны и финиш.'},
  {id:'kegelring',label:'Кегельринг',size:'Ø 1 м · площадка 3 × 3 м',description:'Вытолкните восемь банок за нарисованный круг. Робот может пересекать его; до внешних бортиков ещё метр.'},
- {id:'pusher',label:'Мяч на кружке',size:'1,2 × 1,2 м',description:'Проверьте толкатель на неподвижной кружке. Управление сервоприводом — у предпросмотра робота.'},
+ {id:'pusher',label:'Мяч на чашке',size:'1,2 × 1,2 м',description:'Проверьте толкатель на низкой кофейной чашке. Управление сервоприводом — у предпросмотра робота.'},
  {id:'garage',label:'Гараж',size:'1,8 × 1,8 м',description:'Цельный тоннель и задняя стенка. Въезд отмечен линией, парковочное место — зоной.'},
- {id:'maze',label:'Лабиринт',size:'2,4 × 2,4 м',randomized:true,description:'Случайный проходимый лабиринт: вход снизу слева, выход сверху справа. Все стенки можно переставить.'},
+ ...[1,2,3,4,5].map(number=>({id:number===1?'maze':'maze-'+number,label:'Лабиринт · '+number,size:'2,4 × 2,4 м',randomized:true,description:'Вариант '+number+': 7 × 7 клеток по 30 см, извилистый путь и тупики. Стены на линиях сетки; можно переставлять и создавать новые варианты.'})),
  {id:'empty',label:'Пустое поле',size:'5 × 5 м',description:'Чистая площадка для своей трассы.'}
 ]);
 const byId=new Map(FIELD_OBJECT_CATALOG.map(o=>[o.id,o]));
@@ -121,23 +122,19 @@ export function createFieldPresetV9(name,{seed=1}={}){
  }else if(name==='garage'){
   field.start={x:0,z:.65,yaw:0};add('arch-garage','garage-arch',0,-.05,{depth:.30,height:.24,locked:true});add('wall-board','garage-back',0,-.209,{height:.24,locked:true});
   lines=[{id:'garage-guide',points:[[0,.7],[0,-.04]],width:.025,color:'#252d3d'}];zone('start','garage-start',0,.65);zone('finish','garage-finish',0,-.04,{width:.20,depth:.20,direction:0});program={pattern:'straight',speed:20,avoid:true};
- }else if(name==='maze'){
-  field={...field,width:2.4,depth:2.4,start:{x:-.75,z:1.02,yaw:0}};const cols=6,rows=6,cell=.3,cells=Array.from({length:cols*rows},()=>[true,true,true,true]),visited=new Set([30]),stack=[30],passages=[];
-  while(stack.length){const at=stack.at(-1),x=at%cols,z=Math.floor(at/cols),neighbours=[[x,z-1,0,2],[x+1,z,1,3],[x,z+1,2,0],[x-1,z,3,1]].filter(([nx,nz])=>nx>=0&&nx<cols&&nz>=0&&nz<rows&&!visited.has(nz*cols+nx));
-   if(!neighbours.length){stack.pop();continue;}const [nx,nz,d,opposite]=neighbours[Math.floor(random()*neighbours.length)],next=nz*cols+nx;cells[at][d]=false;cells[next][opposite]=false;visited.add(next);stack.push(next);passages.push([at,next]);
-  }
-  cells[30][2]=false;cells[5][0]=false;let wallIndex=0;
-  const wall=(x,z,rotation=0)=>add('wall-board','maze-wall-'+wallIndex++,x,z,{width:cell,depth:.018,height:.12,rotation,locked:true});
-  for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){const c=cells[row*cols+col],x=-.75+col*cell,z=-.75+row*cell;if(c[0])wall(x,z-cell/2);if(c[3])wall(x-cell/2,z,Math.PI/2);if(row===rows-1&&c[2])wall(x,z+cell/2);if(col===cols-1&&c[1])wall(x+cell/2,z,Math.PI/2);}
-  const queue=[[30]],seen=new Set([30]);let path=[];while(queue.length){const p=queue.shift(),at=p.at(-1);if(at===5){path=p;break;}for(const edge of passages){const next=edge[0]===at?edge[1]:edge[1]===at?edge[0]:null;if(next===null||seen.has(next))continue;seen.add(next);queue.push([...p,next]);}}
-  zone('start','maze-start',-.75,1.02,{width:.20,depth:.20,direction:0});zone('finish','maze-finish',.75,-1.02,{width:.20,depth:.20,direction:0});
-  for(let i=1;i<=3;i++){const cellId=path[Math.floor((path.length-1)*i/4)];zone('checkpoint','maze-cp'+i,-.75+(cellId%cols)*cell,-.75+Math.floor(cellId/cols)*cell,{sequence:i,width:.18,depth:.18});}
-  field.maze={cols,rows,cell,passages,path,entry:30,exit:5};program={pattern:'avoid',speed:20,avoid:true};
+ }else if(/^maze(?:-[1-5])?$/.test(name)){
+  const variant=Number(name.split('-')[1])||1,maze=createMazeLayoutV14(variant,seed),{cols,rows,cell,centres,walls,...graph}=maze;
+  field={...field,width:2.4,depth:2.4,gridStep:cell,tileSize:cell,snapEnabled:true,start:{x:-.9,z:1.02,yaw:0}};
+  for(const [i,wall] of walls.entries())add('wall-board','maze-wall-'+i,wall.x,wall.z,{width:cell,depth:.018,height:.12,rotation:wall.rotation,locked:true});
+  zone('start','maze-start',-.9,1.02,{width:.18,depth:.18,direction:0});zone('finish','maze-finish',.9,-1.02,{width:.18,depth:.18,direction:0});
+  for(let i=1;i<=4;i++){const cellId=graph.path[Math.floor((graph.path.length-1)*i/5)],[x,z]=centres[cellId];zone('checkpoint','maze-cp'+i,x,z,{sequence:i,width:.18,depth:.18});}
+  field.maze={cols,rows,cell,passages:graph.passages,path:graph.path,entry:graph.entry,exit:graph.exit};field.courseNote='Лабиринт '+variant+': '+graph.path.length+' клеток на маршруте, '+graph.turns+' поворотов, '+graph.deadEnds+' тупиков. Ширина прохода 28,2 см. Переставьте стенку или создайте новую расстановку.';
+  program={pattern:'avoid',speed:20,avoid:true};
  }else if(name==='empty'){
   field={...field,width:5,depth:5,start:{x:0,z:.7,yaw:0}};program={pattern:'straight',speed:30,avoid:false};
  }else if(name==='pusher'){
   // Generic thumbnail only. The live experiment is fitted to the selected robot's servo by createPusherExperiment.
-  field={...field,width:1.2,depth:1.2,start:{x:0,z:.2,yaw:0}};add('cup-inverted','pusher-cup',0,-.15,{locked:true});add('ball-pool-50','pusher-ball',-.015,-.15,{y:.078});program={pattern:'straight',speed:0,avoid:false};
+  field={...field,width:1.2,depth:1.2,start:{x:0,z:.2,yaw:0}};add('cup-inverted','pusher-cup',0,-.15,{locked:true});add('ball-pool-50','pusher-ball',-.015,-.15,{y:.052});program={pattern:'straight',speed:0,avoid:false};
  }else return null;
  return {field,objects,lines,program};
 }
@@ -149,7 +146,7 @@ export function fieldPresetPreviewSVG(name,{seed=1}={}){
  const {field,objects,lines}=preset,scale=Math.min(88/field.width,56/field.depth),x=v=>48+v*scale,z=v=>32+v*scale,rect=(cx,cz,w,d,fill,stroke='#7c8a9d',rotation=0)=>'<rect x="'+(x(cx)-w*scale/2).toFixed(2)+'" y="'+(z(cz)-d*scale/2).toFixed(2)+'" width="'+Math.max(.6,w*scale).toFixed(2)+'" height="'+Math.max(.6,d*scale).toFixed(2)+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width=".5" transform="rotate('+(-rotation*180/Math.PI).toFixed(2)+' '+x(cx).toFixed(2)+' '+z(cz).toFixed(2)+')"/>';
  let body=rect(0,0,field.width,field.depth,'#f8f8f4','#cfd7e3');
  for(const l of lines){if(l.points?.length)body+='<polyline points="'+l.points.filter((_,i)=>i%3===0||i===l.points.length-1).map(p=>x(p[0]).toFixed(2)+','+z(p[1]).toFixed(2)).join(' ')+'" fill="none" stroke="'+svgEscape(l.color)+'" stroke-width="'+Math.max(.6,l.width*scale).toFixed(2)+'" stroke-linejoin="round" stroke-linecap="round"/>';}
- for(const o of objects){if(o.type==='zone'){body+=rect(o.x,o.z,o.width,o.depth,o.zoneType==='start'?'#83cbb4':o.zoneType==='finish'?'#e9c57b':'#a3b5ee','none');continue;}if(o.radius){body+='<circle cx="'+x(o.x).toFixed(2)+'" cy="'+z(o.z).toFixed(2)+'" r="'+Math.max(1,o.radius*scale).toFixed(2)+'" fill="'+svgEscape(resolveFieldAppearance(o).color)+'" stroke="#607086" stroke-width=".45"/>';continue;}body+=rect(o.x,o.z,o.width,o.depth,resolveFieldAppearance(o).color,'#718095',o.rotation||0);if(o.type==='ramp')body+='<path d="M'+x(o.x-.1).toFixed(2)+' '+z(o.z+.1).toFixed(2)+'L'+x(o.x+.1).toFixed(2)+' '+z(o.z-.1).toFixed(2)+'" stroke="#72856b" stroke-width=".6"/>';}
+ for(const o of objects){if(o.type==='zone'){body+='<ellipse cx="'+x(o.x).toFixed(2)+'" cy="'+z(o.z).toFixed(2)+'" rx="'+(o.width*scale/2).toFixed(2)+'" ry="'+(o.depth*scale/2).toFixed(2)+'" fill="'+(o.zoneType==='start'?'#83cbb4':o.zoneType==='finish'?'#e9c57b':'#a3b5ee')+'"/>';continue;}if(o.radius){body+='<circle cx="'+x(o.x).toFixed(2)+'" cy="'+z(o.z).toFixed(2)+'" r="'+Math.max(1,o.radius*scale).toFixed(2)+'" fill="'+svgEscape(resolveFieldAppearance(o).color)+'" stroke="#607086" stroke-width=".45"/>';continue;}body+=rect(o.x,o.z,o.width,o.depth,resolveFieldAppearance(o).color,'#718095',o.rotation||0);if(o.type==='ramp')body+='<path d="M'+x(o.x-.1).toFixed(2)+' '+z(o.z+.1).toFixed(2)+'L'+x(o.x+.1).toFixed(2)+' '+z(o.z-.1).toFixed(2)+'" stroke="#72856b" stroke-width=".6"/>';}
  const {x:rx,z:rz,yaw}=field.start;body+='<g transform="translate('+x(rx).toFixed(2)+' '+z(rz).toFixed(2)+') rotate('+(-yaw*180/Math.PI).toFixed(2)+')"><rect x="-2.2" y="-2.5" width="4.4" height="5" rx="1" fill="#596cda"/><path d="M-1.3-.5L0-2 1.3-.5" fill="none" stroke="#fff" stroke-width=".65"/></g>';
  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" role="img" aria-label="'+svgEscape(meta?.label||'Поле')+'"><title>'+svgEscape(meta?.label||'Поле')+'</title>'+body+'</svg>';
 }
