@@ -1,0 +1,27 @@
+{
+  "review": "Supplemental palette stacking-context repair; read-only review",
+  "reviewedAt": "2026-11-29T22:02:08.058630+00:00",
+  "baseReview": "snapshot-manifest.json",
+  "verdict": "PASS for scoped delta; no HIGH/MEDIUM findings",
+  "files": {
+    "src/program-scratch-v15.css": "f623f6b30e453844c9fe0dc2d5935e57efebd8a45d872b834cca129c8d68d306",
+    "qa/program-ui-v17.test.mjs": "c3301a3e284dce8bdbb871a497da3da33e60c1b5be13646ad1e9791f3af55db9",
+    "qa/scratch-dom-harness-v17.mjs": "7a02e011c4daa8268e58ee416d87404da545ce0972726f1fb5fa11395c0707cb",
+    "docs/delivery/surfaces.json": "703de323e33dd81c21bbfe155e36639bb5f37ec17979d0f393eb3fbbcca6db03"
+  },
+  "changedProductSourceFilesSinceBase": [
+    "src/program-scratch-v15.css"
+  ],
+  "allPreviouslyReviewedProductionJavaScriptUnchanged": true,
+  "implementation": "The Scratch host creates its own stacking context, so native flyout z-index 20 cannot cover sibling controls at 5 or splitter at 6. Geometry, SVG scale, handlers and program execution are unchanged.",
+  "testReview": "New regression uses real WorkspaceSvg/flyout/canvas scale, tests palette reset/shrink/grow and persistence at 320 and 390 px, preserves main workspace zoom. SVG geometry is mocked explicitly.",
+  "browserHitTesting": "NOT_RUN_BY_REVIEWER; canonical report explicitly records browserPaletteHitTest=false. Root performs the browser hit-test separately.",
+  "checksRunByReviewer": [
+    "Exact CSS delta read",
+    "Read native regression and DOM harness",
+    "Registry path and test command check",
+    "SHA comparison against reviewed product source snapshot"
+  ],
+  "broadProbesRun": false,
+  "checkoutModified": false
+}

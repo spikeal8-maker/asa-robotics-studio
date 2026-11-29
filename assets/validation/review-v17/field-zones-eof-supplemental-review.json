@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "review": "Supplemental authored field-zones EOF repair; read-only byte comparison",
+  "reviewedAt": "2026-11-29T22:14:38.215026+00:00",
+  "status": "PASS_EOF_ONLY_DELTA",
+  "path": "src/field-zones-v17.js",
+  "beforeSha256": "6d56b1bc5938f347fe8a592227044d89b45a42b35259dfb48fee39874ab86939",
+  "afterSha256": "334b0800f0e816eb2f2475d299a7d6ee777b689050ec598b7dc3f16dd252b94e",
+  "beforeBytes": 3379,
+  "afterBytes": 3378,
+  "exactTransformation": "after = before.slice(0, -1); the removed byte is a second final LF after the closing brace",
+  "onlyFinalByteRemoved": true,
+  "semanticCodeChanged": false,
+  "otherReviewedProductSourceFilesUnchanged": true,
+  "checkoutModified": false,
+  "testsRerunByReviewer": false,
+  "validationPending": "Root is refreshing the four affected source-bound suites, aggregate, build and evidence; exact committed blobs are checked afterward."
+}

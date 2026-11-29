@@ -54,4 +54,44 @@ test('Arduino rejects high-level wheel bypass and simple mode rejects raw pin re
 
 test('legacy user C++ remains byte-exact through import, block edits, templates and mode changes',()=>{const old='// Личный код\r\nvoid setup() {}\r\nvoid loop() {}\r\n/*'+('а'.repeat(51000))+'*/\r\n';let p=normalizeProgramV14({cppCustom:old,workspace:templateProgramV14('straight','simple',{speed:30})});assert.equal(p.cppCustom,old);const w=structuredClone(p.workspace);setProgramBlockNumberV14(w,w.loop[0].id,'LEFT',35,-100,100);p=normalizeProgramV14({...p,workspace:w});p=normalizeProgramV14({...p,...switchProgramControlV14(p,'arduino')});p=normalizeProgramV14({...p,...switchProgramControlV14(p,'simple')});p=normalizeProgramV14({...p,workspace:templateProgramV14('line','simple'),mode:'python'});assert.equal(legacyProgramCodeV14(p),old);assert.deepEqual(Buffer.from(legacyProgramCodeV14(p)),Buffer.from(old));assert.ok(!generateProgramCodeV14(p,{},'cpp').includes('Личный код'));assert.throws(()=>normalizeProgramV14({cppCustom:'x'.repeat(1000001)}),/1 000 000/);});
 
-test('C++ generated templates compile with Arduino stubs; Python parses for both modes',()=>{const dir=fs.mkdtempSync(path.join(os.tmpdir(),'asa-program-v14-'));const stub='#include <algorithm>\n#include <cstdlib>\nusing byte=unsigned char;using std::abs;const byte A0=14,A1=15,A2=16,A3=17,A4=18,A5=19,HIGH=1,LOW=0,INPUT=0,OUTPUT=1,INPUT_PULLUP=2;void pinMode(byte,byte){}void digitalWrite(byte,bool){}void analogWrite(byte,int){}void delay(unsigned long){}void delayMicroseconds(unsigned int){}int digitalRead(byte){return 0;}int analogRead(byte){return 0;}unsigned long pulseIn(byte,byte,unsigned long){return 0;}unsigned long millis(){return 0;}template<class A,class B,class C>A constrain(A a,B b,C c){return a<b?b:a>c?c:a;}struct S{void begin(int){}template<class T>void println(T){}}Serial;\n';try{for(const control of ['simple','arduino'])for(const pattern of ['straight','avoid','line','square','empty']){const p=normalizeProgramV14({control,workspace:templateProgramV14(pattern,control)});const cpp=generateProgramCodeV14(p,{},'cpp'),py=generateProgramCodeV14(p,{},'python');const cppPath=path.join(dir,control+'-'+pattern+'.cpp'),pyPath=path.join(dir,control+'-'+pattern+'.py');fs.writeFileSync(cppPath,stub+cpp);fs.writeFileSync(pyPath,py);execFileSync('g++',['-std=c++11','-fsyntax-only',cppPath],{stdio:'pipe'});execFileSync('python',['-m','py_compile',pyPath],{stdio:'pipe'});assert.match(py,/виртуальный API/);assert.match(cpp,/void setup/);}}finally{fs.rmSync(dir,{recursive:true,force:true});}});
+test('C++ generated templates compile with Arduino stubs; Python parses for both modes',()=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'asa-program-v14-'));
+ const stub=`#include <algorithm>
+#include <cstdlib>
+using byte=unsigned char;using std::abs;
+const byte A0=14,A1=15,A2=16,A3=17,A4=18,A5=19,HIGH=1,LOW=0,INPUT=0,OUTPUT=1,INPUT_PULLUP=2;
+void pinMode(byte,byte){}void digitalWrite(byte,bool){}void analogWrite(byte,int){}
+void delay(unsigned long){}void delayMicroseconds(unsigned int){}
+int digitalRead(byte){return 0;}int analogRead(byte){return 0;}
+unsigned long pulseIn(byte,byte,unsigned long){return 0;}unsigned long millis(){return 0;}
+template<class A,class B,class C>A constrain(A a,B b,C c){return a<b?b:a>c?c:a;}
+struct S{void begin(int){}template<class T>void println(T){}}Serial;
+`;
+ // v17 emits the complete pusher API even before its first use. Resolve the
+ // actual generated #include instead of stripping it from the code under test.
+ const servoHeader=`#pragma once
+class Servo {
+  bool attached_ = false;
+  int angle_ = 90;
+public:
+  bool attached() const { return attached_; }
+  void attach(int) { attached_ = true; }
+  void write(int degrees) { angle_ = degrees; }
+  int read() const { return angle_; }
+};
+`;
+ try{
+  fs.writeFileSync(path.join(dir,'Servo.h'),servoHeader);
+  for(const control of ['simple','arduino'])for(const pattern of ['straight','avoid','line','square','empty']){
+   const p=normalizeProgramV14({control,workspace:templateProgramV14(pattern,control)});
+   const cpp=generateProgramCodeV14(p,{},'cpp'),py=generateProgramCodeV14(p,{},'python');
+   const cppPath=path.join(dir,control+'-'+pattern+'.cpp'),pyPath=path.join(dir,control+'-'+pattern+'.py');
+   fs.writeFileSync(cppPath,stub+cpp);
+   fs.writeFileSync(pyPath,py);
+   execFileSync('g++',['-std=c++11','-fsyntax-only','-I',dir,cppPath],{stdio:'pipe'});
+   execFileSync('python',['-m','py_compile',pyPath],{stdio:'pipe'});
+   assert.match(py,/виртуальный API/);
+   assert.match(cpp,/void setup/);
+  }
+ }finally{fs.rmSync(dir,{recursive:true,force:true});}
+});

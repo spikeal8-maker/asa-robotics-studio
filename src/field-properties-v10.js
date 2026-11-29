@@ -9,6 +9,7 @@ export const FIELD_EDIT_STEP=.01;
 /** Representative teaching densities, not a material certificate or a measured
  * print weight. PLA prints assume a 2 mm shell and the selected core infill. */
 export const FIELD_MATERIAL_PROFILES=Object.freeze({
+ foam:{label:'Поролон',density:35,color:'#abd8cf',roughness:.96,metalness:0,texture:'foam',friction:.72,restitution:.12,rollingResistance:.02},
  wood:{label:'Дерево',density:600,color:'#c9a474',roughness:.82,metalness:0,texture:'wood',friction:.48,restitution:.12,rollingResistance:.006},
  plastic:{label:'Пластик / PLA',density:1240,color:'#8eabc9',roughness:.58,metalness:0,texture:'plastic',friction:.3,restitution:.5,rollingResistance:.0025},
  rubber:{label:'Резина',density:1100,color:'#63717d',roughness:.91,metalness:0,texture:'rubber',friction:.85,restitution:.72,rollingResistance:.012},
@@ -145,7 +146,7 @@ function printableCoreVolume(o){const d=fieldObjectDimensions(o),shell=clamp(num
 export function estimateFieldMass(o={}){
  const profile=FIELD_MATERIAL_PROFILES[o.material]||FIELD_MATERIAL_PROFILES.wood;
  if(flatTypes(o))return {mass:o.type==='zone'?0:Math.max(.001,number(o.mass,.025)),volume:0,density:profile.density,estimated:true,method:o.type==='zone'?'Виртуальная зона без массы':'Разметка поля'};
- if(o.massMode==='manual')return {mass:clamp(number(o.mass,.1),.001,50),volume:outerVolume(o),density:profile.density,estimated:false,method:'Масса задана вручную'};
+ if(o.massMode==='manual')return {mass:clamp(number(o.mass,.1),o.material==='foam'?.0001:.001,50),volume:outerVolume(o),density:profile.density,estimated:false,method:'Масса задана вручную'};
  let volume=outerVolume(o),method='Объём модели × справочная плотность',fill=0;
  if(o.type==='can'){
   volume=(number(o.referenceShellMass,o.volume===330?.013:.017))/2700;
@@ -159,7 +160,7 @@ export function estimateFieldMass(o={}){
   const core=Math.min(volume,printableCoreVolume(o)),infill=clamp(number(o.infillPercent,20),0,100)/100;
   materialVolume=volume-core+core*infill;method='PLA: оболочка 2 мм + заполнение '+Math.round(infill*100)+'%';
  }
- return {mass:clamp(materialVolume*profile.density+fill,.001,50),volume:materialVolume,solidVolume:volume,density:profile.density,estimated:true,method};
+ return {mass:clamp(materialVolume*profile.density+fill,o.material==='foam'?.0001:.001,50),volume:materialVolume,solidVolume:volume,density:profile.density,estimated:true,method};
 }
 export function applyFieldPropertyPatch(o,patch={},options={}){
  if(o.editLocked&&options.replaceVariant===true&&patch.variantId&&patch.variantId!==o.variantId)return {...o};

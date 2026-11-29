@@ -93,11 +93,13 @@ test('the standard upper pusher knocks a resting ball off the low coffee cup wit
  measurements.cupPush={displacementM:displacement,ballBottomM:ball.y,servoAngle:state.sim.servoAngle};
 });
 
-function programState(){const robot=normalizeRobot({parts:defaultRobotParts(),placements:{}}),state={robot,sim:{},field:{width:3,depth:3,start:{x:0,z:0,yaw:0}},objects:[],lines:[],circuit:{}};resetSimulation(state);state.sim.running=true;return state;}
+function programState(driveMode='realistic'){const robot=normalizeRobot({parts:defaultRobotParts(),placements:{},driveModel:{mode:driveMode}}),state={robot,sim:{},field:{width:3,depth:3,start:{x:0,z:0,yaw:0}},objects:[],lines:[],circuit:{}};resetSimulation(state);state.sim.running=true;return state;}
 test('explicit program wheel outputs override templates and work with speed zero',()=>{
- const state=programState();run(state,.3,{...idle,pattern:'line',programDrive:{left:.5,right:.5,status:'Команды Arduino'}});assert.ok(state.sim.z<-.03);near(state.sim.x,0);near(state.sim.left,.5);near(state.sim.right,.5);
+ // This arbitration test intentionally asserts exact symmetry and immediate
+ // zero-command stopping. Motor response has its own realistic v17 tests.
+ const state=programState('ideal');run(state,.3,{...idle,pattern:'line',programDrive:{left:.5,right:.5,status:'Команды Arduino'}});assert.ok(state.sim.z<-.03);near(state.sim.x,0);near(state.sim.left,.5);near(state.sim.right,.5);
  const at={x:state.sim.x,z:state.sim.z};run(state,.2,{...idle,speed:.9,programDrive:{left:0,right:0}});near(state.sim.x,at.x);near(state.sim.z,at.z);
- const spin=programState();run(spin,.25,{...idle,programDrive:{left:.5,right:-.5}});assert.ok(Math.abs(spin.sim.yaw)>.15);near(spin.sim.x,0);near(spin.sim.z,0);
+ const spin=programState('ideal');run(spin,.25,{...idle,programDrive:{left:.5,right:-.5}});assert.ok(Math.abs(spin.sim.yaw)>.15);near(spin.sim.x,0);near(spin.sim.z,0);
 });
 test('program wheel commands retain power and connection constraints and manual override',()=>{
  for(const patch of [{powered:false},{motorLeft:false,motorRight:false}]){const state=programState();run(state,.2,{...idle,...patch,programDrive:{left:1,right:1}});near(state.sim.x,0);near(state.sim.z,0);near(state.sim.left,0);near(state.sim.right,0);}

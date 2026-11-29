@@ -35,7 +35,10 @@ function routePoseDistance(point,marks){let minimum=Infinity;for(const mark of m
 test('catalogue replaces S and exposes all four reference courses without duplicate or raster presets',()=>{
  for(const id of ids){assert.equal(FIELD_PRESETS.filter(p=>p.id===id).length,1);const p=createFieldPresetV9(id);assert.ok(p);assert.equal(p.field.image,undefined);assert.equal(p.field.preset,id);assert.ok(p.field.courseNote.length>70);}
  assert.equal(REFERENCE_COURSE_SPECS['s-line'].scale,'dimensioned-reference');for(const id of ids.slice(1))assert.equal(REFERENCE_COURSE_SPECS[id].scale,'chosen');
- assert.equal(FIELD_PRESETS.length,16);assert.equal(createFieldPresetV9('missing-reference'),null);
+ // V17 adds two stationary-arm exercises without replacing the 16 routes.
+ assert.equal(FIELD_PRESETS.length,18);assert.equal(new Set(FIELD_PRESETS.map(p=>p.id)).size,18);
+ assert.deepEqual(FIELD_PRESETS.filter(p=>p.id.startsWith('arm-')).map(p=>p.id).sort(),['arm-articulated','arm-parallel']);
+ assert.equal(createFieldPresetV9('missing-reference'),null);
 });
 
 test('all marks are bounded finite editable geometry inside the portable field point budgets',()=>{

@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "runId": "2026-11-29T22-01-09-584Z-repository-18",
+  "gate": "repository",
+  "status": "PASS",
+  "startedAt": "2026-11-29T22:01:09.584Z",
+  "completedAt": "2026-11-29T22:06:55.084Z",
+  "elapsedMs": 345500,
+  "taskId": "studio-v17-recovery",
+  "commit": "01b7d91abadb1d9de0b676b762b0fff315d66448",
+  "branch": "main",
+  "workingTreeDirty": true,
+  "sourceDigest": "eaf896b20e7314a689db0df9098d6e02468b1b89d6fec59248ee893299e40f72",
+  "finalSourceDigest": "eaf896b20e7314a689db0df9098d6e02468b1b89d6fec59248ee893299e40f72",
+  "sourceChangedDuringRun": false,
+  "stateSha256": "f8250f87aa203f01205fd54a7757406a259a4b3466c5dffc044c9333ea2a164b",
+  "cache": {
+    "used": false,
+    "nxSkipNxCache": "true",
+    "note": "Every listed command executed in this run; dependency download cache is not test-result evidence."
+  },
+  "steps": [
+    {
+      "id": "policy-state-provenance",
+      "gate": "governance",
+      "command": [
+        "node",
+        "scripts/validate-governance.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "elapsedMs": 180,
+      "stdoutBytes": 260,
+      "stderrBytes": 0
+    },
+    {
+      "id": "governance-regressions",
+      "gate": "governance",
+      "command": [
+        "node",
+        "--test",
+        "qa/governance-v17.test.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "elapsedMs": 1446,
+      "stdoutBytes": 2382,
+      "stderrBytes": 0
+    },
+    {
+      "id": "whitespace-javascript-syntax",
+      "gate": "code",
+      "command": [
+        "node",
+        "scripts/check-code.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "elapsedMs": 19932,
+      "stdoutBytes": 175,
+      "stderrBytes": 0
+    },
+    {
+      "id": "standalone-provenance-regressions",
+      "gate": "code",
+      "command": [
+        "node",
+        "--test",
+        "qa/standalone-v17.test.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "elapsedMs": 236,
+      "stdoutBytes": 468,
+      "stderrBytes": 0
+    },
+    {
+      "id": "standalone-build",
+      "gate": "code",
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "elapsedMs": 6243,
+      "stdoutBytes": 189,
+      "stderrBytes": 150
+    },
+    {
+      "id": "standalone-integrity",
+      "gate": "code",
+      "command": [
+        "node",
+        "scripts/check-standalone.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "elapsedMs": 650,
+      "stdoutBytes": 388,
+      "stderrBytes": 0
+    },
+    {
+      "id": "all-executable-tests",
+      "gate": "simulation",
+      "command": [
+        "npm",
+        "test"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "elapsedMs": 315619,
+      "stdoutBytes": 92228,
+      "stderrBytes": 260
+    },
+    {
+      "id": "current-source-evidence",
+      "gate": "repository",
+      "command": [
+        "node",
+        "scripts/check-evidence.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "elapsedMs": 435,
+      "stdoutBytes": 1210,
+      "stderrBytes": 0
+    }
+  ],
+  "error": null,
+  "notRunByThisGate": [
+    "browser WebGL journey",
+    "physical robot",
+    "physical phone",
+    "electrical hardware calibration"
+  ],
+  "notApplicable": [
+    "ASA Lab PostgreSQL/RLS gates",
+    "ASA Lab Docker update/backup/restore",
+    "Nx cache accounting"
+  ],
+  "gitHubRun": null,
+  "logs": {
+    "events": "events.jsonl",
+    "output": "output.log",
+    "source": "source-manifest.json"
+  }
+}

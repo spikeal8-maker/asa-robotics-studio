@@ -1,0 +1,229 @@
+{
+  "revision": 17,
+  "passed": 3,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "the default lab field completes from its actual analog blocks and realistic motors",
+      "passed": true
+    },
+    {
+      "name": "the default short-track field completes from its actual analog blocks and realistic motors",
+      "passed": true
+    },
+    {
+      "name": "the compact N20 assembly follows a circle using its own analog probes and drive characteristics",
+      "passed": true
+    }
+  ],
+  "measurements": {
+    "lab": {
+      "kit": "default",
+      "requestedSpeed": 24,
+      "mode": "realistic",
+      "elapsed": 71.25000000000277,
+      "travel": 3.7917963225322455,
+      "largestStep": 0.0004503968369063912,
+      "turnSteps": 365,
+      "reverseSteps": 0,
+      "course": {
+        "passed": [
+          "lab-cp1",
+          "lab-cp2",
+          "lab-cp3"
+        ],
+        "events": [
+          {
+            "id": "lab-start",
+            "label": "Старт",
+            "type": "start",
+            "time": 0,
+            "directionAccepted": true
+          },
+          {
+            "id": "lab-cp1",
+            "label": "Контрольная зона",
+            "type": "checkpoint",
+            "time": 5.466229866130775,
+            "directionAccepted": true
+          },
+          {
+            "id": "lab-cp2",
+            "label": "Контрольная зона",
+            "type": "checkpoint",
+            "time": 34.72114279838062,
+            "directionAccepted": true
+          },
+          {
+            "id": "lab-cp3",
+            "label": "Контрольная зона",
+            "type": "checkpoint",
+            "time": 60.44236880866472,
+            "directionAccepted": true
+          },
+          {
+            "id": "lab-finish",
+            "label": "Финиш",
+            "type": "finish",
+            "time": 71.24678139932809,
+            "directionAccepted": true
+          }
+        ],
+        "started": true,
+        "startTime": 0,
+        "finished": true,
+        "elapsed": 71.24678139932809,
+        "inside": [
+          "lab-finish"
+        ],
+        "next": null,
+        "finishTime": 71.24678139932809,
+        "completion": "finish-zone"
+      },
+      "finalPose": [
+        0.14580748036086558,
+        0,
+        0.670173642774507,
+        -3.0814129676037187
+      ],
+      "runtimeError": null,
+      "wallSeconds": 26.879163329,
+      "legacyVectorGuideUsed": false
+    },
+    "short-track": {
+      "kit": "default",
+      "requestedSpeed": 30,
+      "mode": "realistic",
+      "elapsed": 169.56666666667678,
+      "travel": 13.87069059474932,
+      "largestStep": 0.0006980271538963968,
+      "turnSteps": 1144,
+      "reverseSteps": 0,
+      "course": {
+        "passed": [
+          "short-cp1",
+          "short-cp2",
+          "short-cp3",
+          "short-cp4",
+          "short-cp5",
+          "short-cp6",
+          "short-cp7",
+          "short-cp8"
+        ],
+        "events": [
+          {
+            "id": "short-start",
+            "label": "Старт",
+            "type": "start",
+            "time": 0,
+            "directionAccepted": true
+          },
+          {
+            "id": "short-cp1",
+            "label": "Контрольная зона",
+            "type": "checkpoint",
+            "time": 15.238347771071336,
+            "directionAccepted": true
+          },
+          {
+            "id": "short-cp2",
+            "label": "Контрольная зона",
+            "type": "checkpoint",
+            "time": 34.53071669498693,
+            "directionAccepted": true
+          },
+          {
+            "id": "short-cp3",
+            "label": "Контрольная зона",
+            "type": "checkpoint",
+            "time": 53.64574932566553,
+            "directionAccepted": true
+          },
+          {
+            "id": "short-cp4",
+            "label": "Контрольная зона",
+            "type": "checkpoint",
+            "time": 73.13652382274536,
+            "directionAccepted": true
+          },
+          {
+            "id": "short-cp5",
+            "label": "Контрольная зона",
+            "type": "checkpoint",
+            "time": 91.86196910801291,
+            "directionAccepted": true
+          },
+          {
+            "id": "short-cp6",
+            "label": "Контрольная зона",
+            "type": "checkpoint",
+            "time": 111.23336590469152,
+            "directionAccepted": true
+          },
+          {
+            "id": "short-cp7",
+            "label": "Контрольная зона",
+            "type": "checkpoint",
+            "time": 130.44891310417265,
+            "directionAccepted": true
+          },
+          {
+            "id": "short-cp8",
+            "label": "Контрольная зона",
+            "type": "checkpoint",
+            "time": 149.6749803644988,
+            "directionAccepted": true
+          },
+          {
+            "id": "short-finish",
+            "label": "Финиш",
+            "type": "finish",
+            "time": 169.56501030933114,
+            "directionAccepted": true
+          }
+        ],
+        "started": true,
+        "startTime": 0,
+        "finished": true,
+        "elapsed": 169.56501030933114,
+        "inside": [
+          "short-finish"
+        ],
+        "next": null,
+        "finishTime": 169.56501030933114,
+        "completion": "finish-zone"
+      },
+      "finalPose": [
+        -0.014261259924240037,
+        0,
+        -0.6851443633487418,
+        -1.5659969568334426
+      ],
+      "runtimeError": null,
+      "wallSeconds": 22.610384793,
+      "legacyVectorGuideUsed": false
+    },
+    "compactCircle": {
+      "elapsed": 90.00000000001769,
+      "travel": 2.923944122125132,
+      "minRadius": 0.39557484143415733,
+      "maxRadius": 0.3999999902851906,
+      "corrections": 1112,
+      "mode": "realistic",
+      "motor": "motor-n20",
+      "runtimeError": null,
+      "legacyVectorGuideUsed": false
+    }
+  },
+  "scope": "Visible V17 block program, numerical optical probes, deterministic realistic drive; no route geometry supplied to the controller. These are simulator checks, not hardware calibration or a guarantee of arbitrary junction navigation.",
+  "physicalDeviceTest": false,
+  "sourceSha256": {
+    "src/physics.js": "98c0211512b1e7e68a7b8d7d80365fa265f8573c540345c0485bbaa5f0ef9382",
+    "src/drive-model-v17.js": "c3a6a15131125563a950ded9468b57d4ea283f9d0c055aecd07634b47f25d2c0",
+    "src/program-runtime-v14.js": "523a78a8f75173fabd3c0151964277666197dc7225bbdb659d599a7d1cea22cd",
+    "src/field-catalog-v9.js": "74ac3c3278055ee7a12b2978b68483dd80a0dfef0147c5adf0e7e490e3d9039c",
+    "src/field-zones-v17.js": "334b0800f0e816eb2f2475d299a7d6ee777b689050ec598b7dc3f16dd252b94e",
+    "src/field-runtime-v9.js": "aa08309310bd8897f695458d1971e96464c6bd7bf01de3d2180e1976a356ae85",
+    "qa/line-follow-v17.test.mjs": "3064e37c368708689c4156b98a36cf0379953115abb0d04b6377beca67f4460d"
+  }
+}

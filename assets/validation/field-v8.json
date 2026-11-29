@@ -36,8 +36,8 @@
       "grounded": true
     },
     "binaryLine": {
-      "endZ": -0.6012893784798188,
-      "maximumCentreError": 0.007141869454024417,
+      "endZ": -0.601120217428554,
+      "maximumCentreError": 0.008622664979325194,
       "leftCorrections": 35,
       "rightCorrections": 17
     },
@@ -51,6 +51,7 @@
     }
   },
   "physicalDeviceTest": false,
+  "driveModel": "ideal",
   "roundRouteIncluded": true,
-  "method": "Re-executed Node tests against the restored current source. No physical robot or phone performance test."
+  "method": "Terrain, clearance and contact qualification uses the original symmetric ideal drive. Current realistic motor response and analog block following are tested separately in v17. No physical robot or phone performance test."
 }

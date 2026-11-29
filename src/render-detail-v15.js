@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { mergeGeometries, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+import { mergeGeometries, mergeVertices, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const animatedNames=new Set(['spin','servo-hinge','switch-rocker','mount-orientation']);
 
@@ -9,25 +9,39 @@ function triangleCount(root) {
   return {triangles,meshes};
 }
 
-/** Weld subpixel CAD tessellation only within a small positional cell. Crease normals are
- * reconstructed afterwards. Material boundaries and the source
- * manufacturing model are retained. The constructor never calls this pass. */
-function clusteredGeometry(source, tolerance) {
+/** A local quadric fit preserves the planes meeting at a CAD vertex. The old
+ * average-in-a-4-mm-cell pass moved thin faces off their plane and welded
+ * neighbouring parts together, generating artificial triangular creases.
+ * Reduction runs per source solid before batching; narrow features cap the
+ * tolerance. Manufacturing meshes and constructor geometry remain untouched. */
+export function reduceRobotSurfaceV17(source, tolerance) {
   const position=source.attributes.position,normal=source.attributes.normal;
   if(!normal||position.count<180)return source;
+  source.computeBoundingBox();const size=source.boundingBox.getSize(new THREE.Vector3());
+  const thickness=Math.min(...size.toArray().filter(v=>v>1e-7));
+  tolerance=Math.min(tolerance,thickness*1.0);
+  if(!(tolerance>1e-6))return source;
   const map=new Map(),ids=new Uint32Array(position.count),clusters=[];
-  source.computeBoundingBox();const bounds=source.boundingBox;
   for(let i=0;i<position.count;i++){
     const x=position.getX(i),y=position.getY(i),z=position.getZ(i),nx=normal.getX(i),ny=normal.getY(i),nz=normal.getZ(i);
-    // Extreme planes are pinned so the reduced view has the same outer size.
-    const cell=(v,min,max)=>Math.abs(v-min)<1e-7?'min':Math.abs(v-max)<1e-7?'max':Math.round(v/tolerance);
-    const key=[cell(x,bounds.min.x,bounds.max.x),cell(y,bounds.min.y,bounds.max.y),cell(z,bounds.min.z,bounds.max.z)].join(',');
+    const cell=(value,min,max)=>Math.abs(value-min)<1e-7?'min':Math.abs(value-max)<1e-7?'max':Math.round(value/tolerance);
+    const bounds=source.boundingBox,key=[cell(x,bounds.min.x,bounds.max.x),cell(y,bounds.min.y,bounds.max.y),cell(z,bounds.min.z,bounds.max.z)].join(',');
     let id=map.get(key);
-    if(id===undefined){id=clusters.length;map.set(key,id);clusters.push([0,0,0,0,0,0,0]);}
-    ids[i]=id;const c=clusters[id];c[0]+=x;c[1]+=y;c[2]+=z;c[3]+=nx;c[4]+=ny;c[5]+=nz;c[6]++;
+    if(id===undefined){id=clusters.length;map.set(key,id);clusters.push({sum:[0,0,0],count:0,q:[0,0,0,0,0,0],rhs:[0,0,0],min:[x,y,z],max:[x,y,z]});}
+    ids[i]=id;const c=clusters[id],d=nx*x+ny*y+nz*z;c.count++;
+    for(let k=0;k<3;k++){const v=[x,y,z][k];c.sum[k]+=v;c.min[k]=Math.min(c.min[k],v);c.max[k]=Math.max(c.max[k],v);}
+    c.q[0]+=nx*nx;c.q[1]+=nx*ny;c.q[2]+=nx*nz;c.q[3]+=ny*ny;c.q[4]+=ny*nz;c.q[5]+=nz*nz;
+    c.rhs[0]+=nx*d;c.rhs[1]+=ny*d;c.rhs[2]+=nz*d;
   }
-  const positions=[],normals=[];
-  for(const [x,y,z,nx,ny,nz,count] of clusters){positions.push(x/count,y/count,z/count);const n=Math.hypot(nx,ny,nz)||1;normals.push(nx/n,ny/n,nz/n);}
+  const positions=[];
+  for(const c of clusters){
+    const center=c.sum.map(v=>v/c.count),lambda=c.count*1e-7;
+    const [aa,ab,ac,bb,bc,cc]=c.q,a=aa+lambda,b=ab,d=ac,e=bb+lambda,f=bc,g=cc+lambda;
+    const x=c.rhs[0]+lambda*center[0],y=c.rhs[1]+lambda*center[1],z=c.rhs[2]+lambda*center[2];
+    const A=e*g-f*f,B=d*f-b*g,C=b*f-d*e,D=a*g-d*d,E=b*d-a*f,F=a*e-b*b,det=a*A+b*B+d*C;
+    const solved=Math.abs(det)>1e-20?[(A*x+B*y+C*z)/det,(B*x+D*y+E*z)/det,(C*x+E*y+F*z)/det]:center;
+    for(let k=0;k<3;k++)positions.push(Math.max(c.min[k],Math.min(c.max[k],solved[k])));
+  }
   const indices=[],sourceIndices=source.index?.array,total=sourceIndices?.length??position.count,unique=new Set();
   for(let i=0;i+2<total;i+=3){
     const a=ids[sourceIndices?sourceIndices[i]:i],b=ids[sourceIndices?sourceIndices[i+1]:i+1],c=ids[sourceIndices?sourceIndices[i+2]:i+2];
@@ -36,7 +50,9 @@ function clusteredGeometry(source, tolerance) {
     if(unique.has(key))continue;unique.add(key);indices.push(a,b,c);
   }
   if(indices.length>=total*.95)return source;
-  const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.setAttribute('normal',new THREE.Float32BufferAttribute(normals,3));geometry.setIndex(indices);source.dispose();const shaded=toCreasedNormals(geometry,Math.PI/4);geometry.dispose();return shaded;
+  const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.setIndex(indices);
+  const unindexed=toCreasedNormals(geometry,Math.PI/4),shaded=mergeVertices(unindexed,1e-7);unindexed.dispose();geometry.dispose();source.dispose();
+  shaded.userData.surfaceReductionV17={tolerance,sourceTriangles:total/3,triangles:indices.length/3};return shaded;
 }
 
 function materialKey(material,node) {
@@ -48,7 +64,7 @@ function materialKey(material,node) {
  * their parent transforms survive batching, including each wheel and pusher. */
 export function optimizeRobotViewV15(robot,{mini=false}={}) {
   const root=robot.group;if(root.userData.renderDetailV15)return robot;
-  const before=triangleCount(root),tolerance=mini?.004:.002,anchors=new Set([root,...robot.parts.values()]);
+  const before=triangleCount(root),tolerance=mini?.002:.0012,anchors=new Set([root,...robot.parts.values()]);
   root.traverse(node=>{if(animatedNames.has(node.name)||!node.visible)anchors.add(node);});
   // These assemblies contain follower groups captured by createRobotModel's
   // update closure. Keep every group rather than guessing which one moves.
@@ -63,7 +79,7 @@ export function optimizeRobotViewV15(robot,{mini=false}={}) {
     const transform=anchor.matrixWorld.clone().invert().multiply(node.matrixWorld);
     let geometry=node.geometry.clone().applyMatrix4(transform);
     const textured=!!(node.material.map||node.material.alphaMap);
-    if(!textured){for(const name of Object.keys(geometry.attributes))if(name!=='position'&&name!=='normal')geometry.deleteAttribute(name);}
+    if(!textured){for(const name of Object.keys(geometry.attributes))if(name!=='position'&&name!=='normal')geometry.deleteAttribute(name);geometry=reduceRobotSurfaceV17(geometry,tolerance);}
     if(!geometry.index){const index=Array.from({length:geometry.attributes.position.count},(_,i)=>i);geometry.setIndex(index);}
     const key=materialKey(node.material,node)+'|'+Object.keys(geometry.attributes).sort().join(',');
     let byMaterial=batches.get(anchor);if(!byMaterial){byMaterial=new Map();batches.set(anchor,byMaterial);}
@@ -74,7 +90,7 @@ export function optimizeRobotViewV15(robot,{mini=false}={}) {
     let geometry=batch.geometries.length===1?batch.geometries[0]:mergeGeometries(batch.geometries,false);
     if(!geometry)throw Error('Robot view geometry could not be batched');
     if(batch.geometries.length>1)batch.geometries.forEach(part=>part.dispose());
-    const source=batch.source;if(!source.material.map&&!source.material.alphaMap)geometry=clusteredGeometry(geometry,tolerance);const mesh=new THREE.Mesh(geometry,source.material);mesh.name='view-detail';mesh.userData={...source.userData};mesh.castShadow=source.castShadow;mesh.receiveShadow=source.receiveShadow;mesh.renderOrder=source.renderOrder;mesh.visible=source.visible;anchor.add(mesh);
+    const source=batch.source;const mesh=new THREE.Mesh(geometry,source.material);mesh.name='view-detail';mesh.userData={...source.userData};mesh.castShadow=source.castShadow;mesh.receiveShadow=source.receiveShadow;mesh.renderOrder=source.renderOrder;mesh.visible=source.visible;anchor.add(mesh);
   }
   const usedGeometries=new Set(),usedMaterials=new Set();root.traverse(node=>{if(node.geometry)usedGeometries.add(node.geometry);for(const material of [].concat(node.material||[]))usedMaterials.add(material);});
   originalGeometries.forEach(geometry=>{if(!usedGeometries.has(geometry))geometry.dispose();});

@@ -110,21 +110,22 @@ check('separate banks preserve native positions, variables and prior C++ over re
   assert.deepEqual(p.workspace,normalizeProgramV14({control:'simple',workspace:source}).workspace);assert.equal(p.cppCustom,'// прежний код\r\n');assert.equal(p.workspace.scratch.blocks.blocks.find(b=>b.id==='keep-this-id').x,92);
  }finally{w.dispose();}
 });
-check('editor renders two explicit mode buttons and one click restores each real program bank',()=>{
+check('editor compact language/control selector restores each real program bank in one change',()=>{
  const document=dom.window.document,container=document.createElement('div');document.body.append(container);
  const old=templateProgramV16('straight','arduino',{speed:62}),s=state(old,'arduino');s.program.mode='python';s.program.pattern='straight';s.sim.running=false;let changes=0;
  const editor=createProgramV14(container,{state:s,onChange:patch=>{changes++;s.program=normalizeProgramV14({...s.program,...patch.program});}});
  try{
-  const buttons=[...container.querySelectorAll('[data-control-value]')];
-  assert.deepEqual(buttons.map(b=>b.textContent),['Простое управление','Arduino']);assert.equal(container.querySelector('select[data-control]'),null);
-  buttons[0].dispatchEvent(new dom.window.MouseEvent('click',{bubbles:true}));
-  assert.equal(s.program.control,'simple');assert.equal(buttons[0].getAttribute('aria-pressed'),'true');
+  const select=container.querySelector('select[data-representation]');assert.ok(select);assert.equal(select.getAttribute('aria-label'),'Язык и управление');assert.equal(select.options.length,6);
+  assert.deepEqual([...select.querySelectorAll('optgroup')].map(group=>group.label),['Простое управление','Arduino']);assert.equal(container.querySelector('[data-control-value]'),null);
+  const choose=value=>{select.value=value;select.dispatchEvent(new dom.window.Event('change',{bubbles:true}));};
+  choose('simple:python');assert.equal(s.program.control,'simple');assert.equal(select.value,'simple:python');
   assert.ok(s.program.workspace.loop[0].type==='robot_motor');assert.ok(!container.querySelector('.ps-code').value.includes('pinMode'));
   const stored=structuredClone(s.program.workspace);
-  buttons[1].dispatchEvent(new dom.window.MouseEvent('click',{bubbles:true}));assert.equal(s.program.control,'arduino');assert.deepEqual(s.program.workspace,normalizeProgramV14({control:'arduino',workspace:old}).workspace);
-  buttons[0].dispatchEvent(new dom.window.MouseEvent('click',{bubbles:true}));assert.deepEqual(s.program.workspace,stored);assert.equal(changes,3);
+  choose('arduino:python');assert.equal(s.program.control,'arduino');assert.deepEqual(s.program.workspace,normalizeProgramV14({control:'arduino',workspace:old}).workspace);
+  choose('simple:python');assert.deepEqual(s.program.workspace,stored);assert.equal(changes,3);
  }finally{editor.dispose();container.remove();}
 });
+
 check('unchanged telemetry updates do not rebuild palette, code, counts or mode DOM',()=>{
  const document=dom.window.document,container=document.createElement('div');document.body.append(container);
  const s=state(templateProgramV16('line','simple'));s.program.mode='cpp';s.sim.running=false;
@@ -173,7 +174,7 @@ check('tool blocks survive native serialization and generate compilable teaching
  }finally{w.dispose();}
 });
 after(()=>{
- const files=['src/program-editor-v14.js','src/program-runtime-v14.js','src/program-simple-v16.js','src/program-simple-code-v16.js','src/program-scratch-adapter-v15.js','src/scratch-workspace-v15.js','src/program-scratch-v15.css','qa/program-simple-v16.test.mjs'];
+ const files=['src/program-editor-v14.js','src/program-runtime-v14.js','src/program-source-runtime-v17.js','src/program-simple-v16.js','src/program-simple-code-v16.js','src/program-scratch-adapter-v15.js','src/scratch-workspace-v15.js','src/program-scratch-v15.css','qa/program-simple-v16.test.mjs'];
  const sourceSha256=Object.fromEntries(files.map(file=>[file,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,file))).digest('hex')]));
  fs.writeFileSync(path.join(root,'assets/validation/program-simple-v16.json'),JSON.stringify({revision:16,suite:'program-simple',passed:checks.length,failed:failures.length,checks,failures,metrics,sourceSha256,nativeConnections:true,editorDOMTest:true,browserDragTest:false,cppCompiledAndHelpersExecuted:true,pythonSyntaxOnly:true,hardwareTest:false},null,2)+'\n');
  dom.window.close();fs.rmSync(dir,{recursive:true,force:true});

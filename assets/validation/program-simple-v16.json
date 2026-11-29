@@ -13,7 +13,7 @@
     "new simple templates use individual motors and retain existing scenario commands",
     "native simple lifecycle migration retains IDs, coordinates, connections and old documents",
     "separate banks preserve native positions, variables and prior C++ over repeated mode switches",
-    "editor renders two explicit mode buttons and one click restores each real program bank",
+    "editor compact language/control selector restores each real program bank in one change",
     "unchanged telemetry updates do not rebuild palette, code, counts or mode DOM",
     "generated simple C++ has complete helpers and drives actual stubbed Arduino outputs",
     "simple Python uses only high-level motors/sensors API and every new template parses",
@@ -22,18 +22,19 @@
   ],
   "failures": [],
   "metrics": {
-    "telemetry1000Milliseconds": 2.08,
+    "telemetry1000Milliseconds": 6.15,
     "telemetryDOMMutations": 0
   },
   "sourceSha256": {
-    "src/program-editor-v14.js": "8ca9cce77e77c5624ba38706b79e7269dff0bd530badb2ce59c8ad77a0ab1574",
-    "src/program-runtime-v14.js": "ef61ac2bee598f90040793303cb7e64ad62a1c79e24f98449b158f8328372907",
-    "src/program-simple-v16.js": "6a34075e8cb6839901c21a8b8897a5631ad3b3788618866c8cc3b3415cb23cb2",
-    "src/program-simple-code-v16.js": "b8e6ec4b818aee24bb9af8f1d4e98ded8ee27f40be8cb4d7334814c57c8abb98",
-    "src/program-scratch-adapter-v15.js": "653f690bd08f1b2b0f18af84c07052459ab77a1273b9315daf98a182c836d33b",
-    "src/scratch-workspace-v15.js": "b14dce105e8d23997ab0ef416147f35c454365487c4245b607337df9ac35afdb",
-    "src/program-scratch-v15.css": "d445e3a5e917384257c062f527689d8da39019905e42c1be3474d0b1a3a85409",
-    "qa/program-simple-v16.test.mjs": "fcb747403a39f8d513504fc62ca49f99d6645dbde7761174d638adb58aca15e2"
+    "src/program-editor-v14.js": "2b7ed14af5d14ba66de33bbb7476d23ab9f245032e2e7d8e503129ea39456b14",
+    "src/program-runtime-v14.js": "523a78a8f75173fabd3c0151964277666197dc7225bbdb659d599a7d1cea22cd",
+    "src/program-source-runtime-v17.js": "134addd0305e4043f0071f3de17f2c9f96f97b1873bf0f547307fd7e3694c546",
+    "src/program-simple-v16.js": "b2a5ca63d70e3fb29987e4ebcfc79904f3fd0aeb3d123ed26568971ac66b4c1b",
+    "src/program-simple-code-v16.js": "e8ec4df7571e24954a28dff69b074fad7a38bfe638a23d7a8fa266c87c51d535",
+    "src/program-scratch-adapter-v15.js": "347356ab19da8490b3aebc5c021ce5fb4b781f37b86c37221d5714c1a98f9885",
+    "src/scratch-workspace-v15.js": "61c11d30b5e6fd01063ed9f95f996f38aee7e1989ebfc672365a4c99606369a1",
+    "src/program-scratch-v15.css": "f623f6b30e453844c9fe0dc2d5935e57efebd8a45d872b834cca129c8d68d306",
+    "qa/program-simple-v16.test.mjs": "a1f2c3534788dd8d3dc9040b3eb929901c2346b35f1e80419efc6b400d27d9dd"
   },
   "nativeConnections": true,
   "editorDOMTest": true,

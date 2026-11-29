@@ -4,7 +4,7 @@ const slot=name=>({type:'input_value',name,check:'Number'});
 const motorOptions=[['левый','LEFT'],['правый','RIGHT']];
 const statement=(type,message0,args0=[],tooltip='')=>({type,message0,args0,previousStatement:null,nextStatement:null,inputsInline:true,style:'motion',tooltip});
 export const ROBOT_LIFECYCLE_TYPES_V16=Object.freeze(['asa_setup','asa_loop','robot_start','robot_forever']);
-export const SIMPLE_MOTOR_TYPES_V16=Object.freeze(['robot_motor','robot_motor_stop','robot_wheels','robot_stop','robot_servo','robot_distance','robot_line','robot_boolean']);
+export const SIMPLE_MOTOR_TYPES_V16=Object.freeze(['robot_motor','robot_motor_stop','robot_wheels','robot_stop','robot_servo','robot_distance','robot_line','robot_reflectance','robot_boolean']);
 export const SIMPLE_COMMON_TYPES_V16=Object.freeze(['asa_setup','asa_loop','robot_start','robot_forever','asa_wait','asa_repeat','asa_forever','asa_if','asa_if_else','asa_while','asa_for','asa_number','asa_text','asa_math_add','asa_math_minus','asa_math_multiply','asa_math_divide','asa_math_modulo','asa_compare_lt','asa_compare_eq','asa_compare_gt','asa_logic_and','asa_logic_or','asa_logic_not','asa_random','asa_map','asa_constrain','asa_abs','asa_level','asa_var_get','asa_var_set','asa_var_change','asa_comment','asa_millis','asa_serial_print','asa_robot_joint_set','asa_robot_gripper','asa_robot_tool','asa_robot_tool_active']);
 export const SIMPLE_ALLOWED_TYPES_V16=Object.freeze([...SIMPLE_MOTOR_TYPES_V16,...SIMPLE_COMMON_TYPES_V16]);
 export const SIMPLE_NATIVE_DEFINITIONS_V16=Object.freeze([

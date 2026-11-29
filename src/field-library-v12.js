@@ -1,3 +1,4 @@
+import {checkpointLabelOffsetV17} from './field-zones-v17.js';
 import {FIELD_OBJECT_CATALOG,FIELD_MATERIALS,getFieldVariant,normalizeFieldObject} from './field-catalog-v9.js';
 import {resolveFieldAppearance} from './field-palette-v12.js';
 import {normalizeFieldImage} from './field-image-v13.js';
@@ -7,7 +8,7 @@ export const FIELD_DOCUMENT_FORMAT='ASA-Robotics-Field';
 export const FIELD_DOCUMENT_VERSION=1;
 export const FIELD_LIBRARY_STORAGE_KEY='asa-field-library-v1';
 export const FIELD_DOCUMENT_LIMITS=Object.freeze({bytes:2*1024*1024,objects:100,marks:120,pointsPerMark:1500,totalPoints:20000,entries:30});
-export const FIELD_VIEW_DEFAULTS=Object.freeze({grid:true,rays:false,lineSensors:false,trail:true,sound:false,finishEffects:true});
+export const FIELD_VIEW_DEFAULTS=Object.freeze({grid:true,checkpoints:true,checkpointNumbers:true,rays:false,lineSensors:false,trail:true,sound:false,finishEffects:true});
 export class FieldDocumentError extends Error{
  constructor(message,code='invalid-field'){super(message);this.name='FieldDocumentError';this.code=code;}
 }
@@ -55,7 +56,7 @@ function normalizeField(raw,{strict=false}={}){
  const diameter=number(raw.diameter,.5,12,'Диаметр поля',width);
  if(shape==='circle'&&(Math.abs(width-diameter)>1e-8||Math.abs(depth-diameter)>1e-8))fail('Для круглого поля ширина и длина должны совпадать с диаметром.');
  const start=raw.start===undefined?{x:0,z:0,yaw:0}:record(raw.start,'Старт');if(strict)keys(start,new Set(['x','z','yaw','y','pitch','roll']),'Старт');
- const out={width,depth,shape,diameter,border:bool(raw.border,'Бортики',true),color:color(raw.color,'Поверхность','#f1f0e9'),surface:choice(raw.surface,['white','light','dark'],'Поверхность','white'),tileSize:number(raw.tileSize,.1,1,'Размер плитки',.3),gridStep:choice(raw.gridStep,[.1,.3,.5,1],'Шаг сетки',.3),snapStep:choice(raw.snapStep,[.005,.01,.05,.1,.3],'Шаг привязки',.01),snapDistance:number(raw.snapDistance,.001,.1,'Радиус прилипания',.015),snapEnabled:bool(raw.snapEnabled,'Мягкая привязка',true),lineWidth:number(raw.lineWidth,.001,.08,'Толщина линии',.02),lineColor:color(raw.lineColor,'Цвет линии','#252d3d'),start:{x:number(start.x,-width/2,width/2,'Старт X',0),z:number(start.z,-depth/2,depth/2,'Старт Z',0),yaw:number(start.yaw,-Math.PI*8,Math.PI*8,'Направление старта',0)},checkpointOrder:bool(raw.checkpointOrder,'Порядок зон',true),stopAtFinish:bool(raw.stopAtFinish,'Остановка на финише',true),robotEditLocked:bool(raw.robotEditLocked,'Замок робота',false),preset:text(raw.preset,'Заготовка',80,'custom')};
+ const out={width,depth,shape,diameter,border:bool(raw.border,'Бортики',true),color:color(raw.color,'Поверхность','#f1f0e9'),surface:choice(raw.surface,['white','light','dark'],'Поверхность','white'),tileSize:number(raw.tileSize,.1,1,'Размер плитки',.3),gridStep:choice(raw.gridStep,[.1,.3,.5,1],'Шаг сетки',.3),snapStep:choice(raw.snapStep,[.005,.01,.05,.1,.3],'Шаг привязки',.01),snapDistance:number(raw.snapDistance,.001,.1,'Радиус прилипания',.015),snapEnabled:bool(raw.snapEnabled,'Мягкая привязка',true),lineWidth:number(raw.lineWidth,.001,.08,'Толщина линии',.02),lineColor:color(raw.lineColor,'Цвет линии','#252d3d'),start:{x:number(start.x,-width/2,width/2,'Старт X',0),z:number(start.z,-depth/2,depth/2,'Старт Y',0),yaw:number(start.yaw,-Math.PI*8,Math.PI*8,'Направление старта',0)},checkpointOrder:bool(raw.checkpointOrder,'Порядок зон',true),stopAtFinish:bool(raw.stopAtFinish,'Остановка на финише',true),robotEditLocked:bool(raw.robotEditLocked,'Замок робота',false),preset:text(raw.preset,'Заготовка',80,'custom')};
  for(const [key,min,max,label] of [['y',0,5,'Высота старта'],['pitch',-Math.PI,Math.PI,'Наклон старта'],['roll',-Math.PI,Math.PI,'Крен старта']])if(start[key]!==undefined)out.start[key]=number(start[key],min,max,label);
  if(raw.image!==undefined&&raw.image!==null){try{out.image=normalizeFieldImage(raw.image);}catch(error){fail(error.message||'Повреждено изображение поля.','image');}}
  for(const k of ['seed','presetSeed'])if(raw[k]!==undefined)out[k]=number(raw[k],0,0xffffffff,k);
@@ -81,13 +82,14 @@ function objectRecord(raw,id,field,strict){
  for(const k of ['width','depth','height','radius'])if(raw[k]!==undefined)number(raw[k],k==='height'?.001:.005,5,'Размер предмета '+k);
  for(const k of ['x','z'])number(raw[k],-12,12,'Положение предмета '+k,0);
  number(raw.y,-5,12,'Высота размещения',0);number(raw.rotation,-Math.PI*8,Math.PI*8,'Поворот',0);
- for(const k of ['mass','referenceMass','referenceShellMass'])if(raw[k]!==undefined)number(raw[k],spec.type==='zone'||spec.type.startsWith('track-')?0:.001,50,'Масса');
+ for(const k of ['mass','referenceMass','referenceShellMass'])if(raw[k]!==undefined)number(raw[k],spec.type==='zone'||spec.type.startsWith('track-')?0:.0001,50,'Масса');
  number(raw.infillPercent,0,100,'Заполнение',20);choice(raw.massMode,['auto','manual'],'Расчёт массы','auto');
- for(const k of ['locked','editLocked','inverted','filled'])if(raw[k]!==undefined)bool(raw[k],k);
+ for(const k of ['locked','editLocked','inverted','filled','inkEnabled'])if(raw[k]!==undefined)bool(raw[k],k);
  for(const k of ['material','referenceMaterial'])if(raw[k]!==undefined)choice(raw[k],Object.keys(FIELD_MATERIALS),'Материал');
  for(const k of ['color','lineColor'])if(raw[k]!==undefined)color(raw[k],'Цвет');
  if(raw.lineWidth!==undefined)number(raw.lineWidth,.001,.08,'Ширина разметки');
  if(raw.label!==undefined)text(raw.label,'Название предмета');
+ if(raw.suctionSurface!==undefined)choice(raw.suctionSurface,['sealed-top','porous'],'Поверхность для присоски');
  if(raw.zoneType!==undefined)choice(raw.zoneType,['start','checkpoint','finish'],'Вид зоны');
  if(raw.direction!==null&&raw.direction!==undefined)number(raw.direction,-Math.PI*8,Math.PI*8,'Направление зоны');
  if(raw.directionTolerance!==undefined)number(raw.directionTolerance,5,180,'Допуск направления');
@@ -169,8 +171,16 @@ export function fieldDocumentPreviewSVG(source,{label}={}){
  }
  if(d.view.grid){const step=f.gridStep||.3;for(let gx=(Math.ceil(-f.width/2/step-.5)+.5)*step;gx<f.width/2-1e-7;gx+=step){if(f.shape==='circle'){const half=Math.sqrt(Math.max(0,(f.diameter/2)**2-gx**2));body+='<path d="M'+x(gx)+' '+z(-half)+'V'+z(half)+'" stroke="#8f9ca9" stroke-opacity=".17" stroke-width=".35"/>';}else body+='<path d="M'+x(gx)+' '+z(-f.depth/2)+'V'+z(f.depth/2)+'" stroke="#8f9ca9" stroke-opacity=".17" stroke-width=".35"/>';}
   for(let gz=(Math.ceil(-f.depth/2/step-.5)+.5)*step;gz<f.depth/2-1e-7;gz+=step){const half=f.shape==='circle'?Math.sqrt(Math.max(0,(f.diameter/2)**2-gz**2)):f.width/2;body+='<path d="M'+x(-half)+' '+z(gz)+'H'+x(half)+'" stroke="#8f9ca9" stroke-opacity=".17" stroke-width=".35"/>';}}
- for(const o of d.objects.filter(o=>o.type==='zone')){body+='<ellipse cx="'+x(o.x)+'" cy="'+z(o.z)+'" rx="'+fixed(o.width*scale/2)+'" ry="'+fixed(o.depth*scale/2)+'" fill="'+esc(o.color)+'" fill-opacity=".23" stroke="'+esc(o.color)+'" stroke-width=".6" transform="rotate('+fixed(-(o.rotation||0)*180/Math.PI)+' '+x(o.x)+' '+z(o.z)+')"/>';const glyph=o.zoneType==='start'?'СТАРТ':o.zoneType==='finish'?'ФИНИШ':o.sequence;body+='<text x="'+x(o.x)+'" y="'+fixed(z(o.z)+2)+'" text-anchor="middle" fill="'+esc(o.color)+'" font-family="Arial,sans-serif" font-size="'+(String(glyph).length>2?'3':'5')+'" font-weight="700">'+esc(glyph)+'</text>';}
+ const zoneLabels=[];
+ if(d.view.checkpoints!==false)for(const o of d.objects.filter(o=>o.type==='zone')){
+  const terminal=o.zoneType==='start'||o.zoneType==='finish';
+  body+=terminal?rect(o.x,o.z,o.width,o.depth,'none',o.color,o.rotation||0,'rx="'+fixed(Math.min(o.width,o.depth)*.22*scale)+'"'):('<ellipse cx="'+x(o.x)+'" cy="'+z(o.z)+'" rx="'+fixed(o.width*scale/2)+'" ry="'+fixed(o.depth*scale/2)+'" fill="none" stroke="'+esc(o.color)+'" stroke-width=".6"/>');
+  if(d.view.checkpointNumbers===false)continue;
+  const offset=checkpointLabelOffsetV17(o,d.lines),angle=o.rotation||0,lx=o.x+Math.cos(angle)*offset.x+Math.sin(angle)*offset.z,lz=o.z-Math.sin(angle)*offset.x+Math.cos(angle)*offset.z,glyph=o.zoneType==='start'?'СТАРТ':o.zoneType==='finish'?'ФИНИШ':o.sequence;
+  zoneLabels.push('<text x="'+x(lx)+'" y="'+z(lz)+'" dominant-baseline="middle" text-anchor="middle" fill="'+esc(o.color)+'" font-family="Arial,sans-serif" font-size="'+(terminal?'2.8':'3.2')+'" font-weight="600">'+esc(glyph)+'</text>');
+ }
  for(const mark of d.lines){if(mark.text!==undefined){body+='<text x="'+x(mark.x)+'" y="'+z(mark.z)+'" text-anchor="middle" dominant-baseline="middle" font-family="Arial,sans-serif" font-size="'+fixed(Math.max(1.5,mark.fontSize*scale))+'" fill="'+esc(mark.color)+'" transform="rotate('+fixed(-mark.rotation*180/Math.PI)+' '+x(mark.x)+' '+z(mark.z)+')">'+esc(mark.text)+'</text>';continue;}body+='<polyline points="'+mark.points.map(p=>x(p[0])+','+z(p[1])).join(' ')+'" fill="none" stroke="'+esc(mark.color)+'" stroke-width="'+fixed(Math.max(.45,mark.width*scale))+'" stroke-linecap="round" stroke-linejoin="round"/>';}
+ body+=zoneLabels.join('');
  for(const o of d.objects.filter(o=>o.type!=='zone').sort((a,b)=>a.y-b.y)){
   const paint=resolveFieldAppearance(o).color;let w=o.width||o.radius*2,depth=o.depth||o.radius*2;
   if(o.quaternion&&o.type!=='ball'){

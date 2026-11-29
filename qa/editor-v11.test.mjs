@@ -1,3 +1,4 @@
+import {MAIN_DEPENDENCIES_V17} from './main-dependencies-v17.mjs';
 import {normalizeManipulator,createManipulatorConfig,MANIPULATOR_PRESETS,MANIPULATOR_LIMITS} from '../src/manipulator-v15.js';
 import {normalizeProgramV14,stepProgramV14,resetProgramV14,templateProgramV14,templateArmProgramV15} from '../src/program-runtime-v14.js';
 import {applyCourseWidth} from '../src/field-controls-v14.js';
@@ -43,7 +44,7 @@ function harness(saved={},mobile=false){
  const $=selector=>elements.get(selector)||null;
  const createApi=(container,options,kind)=>{const record={container,options,kind,events:[],disposed:false};const api={setTool:value=>record.events.push(['tool',value]),setCamera:(projection,fit)=>record.events.push(['camera',projection,fit]),setActive:value=>record.events.push(['active',value]),resize:()=>record.events.push(['resize']),setState:value=>record.events.push(['state',value.tab]),dispose:()=>{record.disposed=true;record.events.push(['dispose']);},fit:()=>record.events.push(['fit'])};record.api=api;apiRecords.push(record);return api;};
  const boundaryNames=['renderToolbar','renderInspector','updateMetrics','updateHistory','updateSaveStatus','updateSelectionChip','addViewportChrome','addCircuitChrome','bindResizers','setRobotTool','select','handlePartMove','mergePatch','addObject'];
- const context=vm.createContext({normalizeManipulator,createManipulatorConfig,MANIPULATOR_PRESETS,MANIPULATOR_LIMITS,placeRobotOnSurface,normalizeProgramV14,stepProgramV14,resetProgramV14,templateProgramV14,templateArmProgramV15,applyCourseWidth,
+ const context=vm.createContext({...MAIN_DEPENDENCIES_V17,normalizeManipulator,createManipulatorConfig,MANIPULATOR_PRESETS,MANIPULATOR_LIMITS,placeRobotOnSurface,normalizeProgramV14,stepProgramV14,resetProgramV14,templateProgramV14,templateArmProgramV15,applyCourseWidth,
   ...Object.fromEntries(boundaryNames.map(name=>[name,()=>calls.push(name)])),structuredClone,Blob,document,$,$$:()=>[],icon:()=>'',
   console:{info:(...args)=>messages.push(args.join(' ')),error:(...args)=>messages.push(args.join(' '))},
   SLOT_LABELS,defaultRobotParts,kitParts,getComponent,normalizeCatalogRobot,getAssemblyIssues,getRobotMechanics,getRobotMassProperties,getRobotPusherPose,getStandardCompatibilityIssues,validateCustomParts,getCustomComponent,customGeometryWarnings,SERVO_RANGE,readAssemblySettings,migrateStarterLayoutV8,

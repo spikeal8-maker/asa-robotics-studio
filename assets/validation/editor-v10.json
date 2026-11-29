@@ -1,7 +1,7 @@
 {
   "revision": 10,
   "suite": "editor",
-  "passed": 19,
+  "passed": 20,
   "failed": 0,
   "scope": "Actual main.js declarations, storage restore and editor handlers in a VM. DOM/render, storage and download boundaries are stubbed. Production geometry, normalizers and physics placement execute. This is a digital regression check, not a manufactured-robot or browser rendering certification.",
   "checks": [
@@ -9,6 +9,7 @@
     "saved projects last viewed in Robot reopen on Field without losing editor properties",
     "v9 storage fallback and direct JSON validation also reopen a saved Robot tab on Field",
     "the running play action becomes Stop and preserves current pose and elapsed time",
+    "v17 Run executes edited source and rejects unsupported text without falling back to the saved graph",
     "Pause and Continue retain the same pose, course state and simulation time",
     "locking or unlocking editing while running preserves physics and does not pause or invalidate it",
     "a locked object rejects transform and delete before an undo snapshot or simulation change",
@@ -35,19 +36,19 @@
     }
   },
   "sourceSha256": {
-    "src/manipulator-v15.js": "3baef66f98c1c431c0bb6428e6d41fd72b37229151f98cf80fc6d5bca1964910",
-    "src/program-runtime-v14.js": "ef61ac2bee598f90040793303cb7e64ad62a1c79e24f98449b158f8328372907",
-    "src/main.js": "036c75d04083ea76058332fcc85430b23f14dbaea64c5bf0846552e75af9cad9",
-    "src/field-properties-v10.js": "5874556298d59019a758704d17360d9fff250f8a895696d999ea1a80c67da896",
-    "src/field-catalog-v9.js": "b1140586868948d163f71de85b9769ba374960a4685f5da924b7079ca818005b",
-    "src/field-runtime-v9.js": "d492ebac8af219f5d57d75768d6fcc09898d521cef2d1f181822e7dc8364a3c7",
+    "src/manipulator-v15.js": "ce44e080264be421b72ab9cad27af97eb51f2c49796350a006d8054660d16872",
+    "src/program-runtime-v14.js": "523a78a8f75173fabd3c0151964277666197dc7225bbdb659d599a7d1cea22cd",
+    "src/main.js": "a5a32d766c5e83420f5f03b2d8173165d994baf74a56563a948865d4aae533e0",
+    "src/field-properties-v10.js": "eed8c2fd01a6e503425736fe9917716ad8b31d09d3a40e4db85883e86510b605",
+    "src/field-catalog-v9.js": "74ac3c3278055ee7a12b2978b68483dd80a0dfef0147c5adf0e7e490e3d9039c",
+    "src/field-runtime-v9.js": "aa08309310bd8897f695458d1971e96464c6bd7bf01de3d2180e1976a356ae85",
     "src/field-geometry-v8.js": "3d170e23c4eb4ad90e2af3dd851a8bdecb7f7641203b8024505c64d3d7ca239f",
-    "src/physics.js": "c9b9fdb28d2400adcefe77f4da4e94b9763c1ecf9dbcd6ab3b55e839ebd09a11",
-    "src/catalog.js": "a14d9f4b5243f53d131c23564e94cc76e50ff4d586b164ffd25b8df8d69a1944",
+    "src/physics.js": "98c0211512b1e7e68a7b8d7d80365fa265f8573c540345c0485bbaa5f0ef9382",
+    "src/catalog.js": "9979ebe69ec118462c72c8c475bf808ff89a05dfe500920839c5ffeca50e92ba",
     "src/robot-model.js": "d1335721544449fcc6d9e8b931c4b3f09adbc830b0ec17ff351f34926aefb637",
     "src/layout-settings-v6.js": "c8b4b37a1431ec69b2e9276fab5e1bf45580a6e8a392801fc78284201ced2cd4",
     "src/compatibility-v8.js": "03c90a183c1d4927c9de5770a0b72c2ac8b38fdb1bb460c1448cab00dae0e8e3",
     "src/custom-parts-v8.js": "4021becd350b2368d8d94dd3b9a7e956751cdb6bb724394ace023d96bfc31be5",
-    "qa/editor-v10.test.mjs": "4dc4a93469faba7bb86ed5cd2f68c36b20cedccfda6d9323a002d70f069e44eb"
+    "qa/editor-v10.test.mjs": "944af3102488fd322d3ec4915485b3dc2048821d033565bcda0676d1041d01c5"
   }
 }

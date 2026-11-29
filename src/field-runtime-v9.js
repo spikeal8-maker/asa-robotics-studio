@@ -1,3 +1,4 @@
+import {zoneShapeV17,zoneDistanceV17,zoneScaleV17} from './field-zones-v17.js';
 import { fieldObjectDimensions, fieldLocalPoint, terrainSurfaceAt } from './field-geometry-v8.js';
 import {fieldSupportSurfaceAt,getFieldObjectExtents,fieldQuaternion,rotateFieldVector} from './field-properties-v10.js';
 
@@ -90,6 +91,7 @@ export function pointerInsideCanvas(clientX,clientY,rect){
 }
 
 export function fieldZoneSegmentEntry(from,to,zone){
+  if(zone.zoneType==='start'||zone.zoneType==='finish')return roundedZoneEntryV17(from,to,zone);
   const a=fieldLocalPoint(from.x,from.z,zone),b=fieldLocalPoint(to.x,to.z,zone),d=fieldObjectDimensions(zone);
   const x=a.x/(d.width/2),z=a.z/(d.depth/2),vx=(b.x-a.x)/(d.width/2),vz=(b.z-a.z)/(d.depth/2);
   const c=x*x+z*z-1;if(c<=1e-10)return 0;
@@ -98,9 +100,9 @@ export function fieldZoneSegmentEntry(from,to,zone){
   const entry=(-bb-Math.sqrt(discriminant))/(2*aa);
   return entry>=-1e-10&&entry<=1+1e-10?clamp(entry,0,1):null;
 }
-/** Semantic route zones are circles (legacy unequal axes remain ellipses),
- * never the square ink tiles used by line sensors. */
-export function fieldZoneContainsPoint(point,zone){const p=fieldLocalPoint(point.x,point.z,zone),d=fieldObjectDimensions(zone);return (p.x/(d.width/2))**2+(p.z/(d.depth/2))**2<=1+1e-10;}
+/** Checkpoints are circles (legacy unequal axes remain ellipses);
+ * start and finish use the same rounded rectangle for visuals and triggers. */
+export function fieldZoneContainsPoint(point,zone){if(zone.zoneType==='start'||zone.zoneType==='finish')return zoneDistanceV17(zone,point.x,point.z)<=1e-10;const p=fieldLocalPoint(point.x,point.z,zone),d=fieldObjectDimensions(zone);return (p.x/(d.width/2))**2+(p.z/(d.depth/2))**2<=1+1e-10;}
 const inZone=fieldZoneContainsPoint;
 export function resetCourse(state){
   const zones=(state.objects||[]).filter(isFieldZone),position={x:n(state.sim?.x),z:n(state.sim?.z)};
@@ -155,4 +157,13 @@ export function colorReflectance(color,fallback=1){
   const hex=color.replace('#','');if(!/^(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(hex))return fallback;
   const rgb=(hex.length===3?hex.split('').map(c=>c+c):[hex.slice(0,2),hex.slice(2,4),hex.slice(4,6)]).map(c=>parseInt(c,16)/255);
   return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];
+}
+
+function roundedZoneEntryV17(from,to,zone){
+  if(fieldZoneContainsPoint(from,zone))return 0;
+  const a=fieldLocalPoint(from.x,from.z,zone),b=fieldLocalPoint(to.x,to.z,zone),dx=b.x-a.x,dz=b.z-a.z,base=zoneShapeV17(zone),scale=zoneScaleV17(zone),width=base.width*scale,depth=base.depth*scale,r=base.radius*scale,hits=[];
+  const rect=(hx,hz)=>{let lo=0,hi=1;for(const [p,v,h] of [[a.x,dx,hx],[a.z,dz,hz]]){if(Math.abs(v)<1e-12){if(Math.abs(p)>h)return;}else{const p0=(-h-p)/v,p1=(h-p)/v;lo=Math.max(lo,Math.min(p0,p1));hi=Math.min(hi,Math.max(p0,p1));if(lo>hi)return;}}hits.push(lo);};
+  rect(width/2-r,depth/2);rect(width/2,depth/2-r);
+  for(const sx of [-1,1])for(const sz of [-1,1]){const x=a.x-sx*(width/2-r),z=a.z-sz*(depth/2-r),aa=dx*dx+dz*dz,bb=2*(x*dx+z*dz),cc=x*x+z*z-r*r,disc=bb*bb-4*aa*cc;if(aa<1e-20||disc<0)continue;const t=(-bb-Math.sqrt(disc))/(2*aa);if(t>=0&&t<=1)hits.push(t);}
+  return hits.length?Math.min(...hits):null;
 }

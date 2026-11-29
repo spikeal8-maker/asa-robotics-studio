@@ -57,3 +57,14 @@ __pycache__/
 
 # v16 field rendering, manipulator contact tools and simple programming QA
 !/qa/*v16*
+
+# Reproducible historical and current checks
+!/qa/*v15*
+!/qa/*v17*
+
+# Exact render baseline snapshots used in source ZIP and GitHub-clone QA
+!/qa/fixtures/
+/qa/fixtures/*
+!/qa/fixtures/render-v16/
+!/qa/fixtures/render-v16/*.js
+!/qa/fixtures/render-v16/manifest.json

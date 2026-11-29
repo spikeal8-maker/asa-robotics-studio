@@ -1,0 +1,79 @@
+{
+  "fixtureOnly": true,
+  "productTestEvidence": false,
+  "reviewedPackageSha256": "2b375a4c40d3f919dc1b178ba4b2568a85ffd127a7a022ff51fa67399de3c572",
+  "originalStaleHtmlSha256": "a6382017b404a0c427daad323bba843ad9ce0912ab0eca60fe4da555193b1f52",
+  "fixtureHtmlSha256": "0987b9d73f57d23651ee4259923a1e0608ae5c41093c2972cfdbda56bd61416c",
+  "fixtureModification": "Only foam-20/foam-50 marker comments appended to stale payload, with valid payload self-checksum. No current runtime implementation added.",
+  "requiredGovernanceFailed": true,
+  "htmlHasTextRuntimeLicense": false,
+  "sourceCommit": "9a0dd5ec86d8e4504ccf534972a4af57a2cc43b8",
+  "guardAccepted": true,
+  "packageResult": {
+    "revision": 17,
+    "commit": "9a0dd5ec86d8e4504ccf534972a4af57a2cc43b8",
+    "checks": 8,
+    "suites": [
+      {
+        "name": "field-ui",
+        "passed": 1,
+        "failed": 0
+      },
+      {
+        "name": "program-ui",
+        "passed": 1,
+        "failed": 0
+      },
+      {
+        "name": "physics",
+        "passed": 1,
+        "failed": 0
+      },
+      {
+        "name": "line-follow",
+        "passed": 1,
+        "failed": 0
+      },
+      {
+        "name": "render-quality",
+        "passed": 1,
+        "failed": 0
+      },
+      {
+        "name": "editor-recovery",
+        "passed": 1,
+        "failed": 0
+      },
+      {
+        "name": "text-runtime",
+        "passed": 1,
+        "failed": 0
+      },
+      {
+        "name": "diagnostics",
+        "passed": 1,
+        "failed": 0
+      }
+    ],
+    "browserCases": 6,
+    "physicalDeviceTest": false,
+    "gpu": {
+      "api": "OpenGL ES 3.2 synthetic negative fixture",
+      "renderer": "Synthetic release-gate test fixture; not rendering evidence",
+      "browserWebGL": false
+    },
+    "method": "Exact committed main.html and git archive of the same clean commit; no rebuild",
+    "files": [
+      {
+        "name": "ASA-Robotics-Studio-v17.html",
+        "bytes": 9178223,
+        "sha256": "0987b9d73f57d23651ee4259923a1e0608ae5c41093c2972cfdbda56bd61416c"
+      },
+      {
+        "name": "ASA-Robotics-Studio-v17-source.zip",
+        "bytes": 26964656,
+        "sha256": "bd18c93d3740f1ce8173004ca85ee7fef7c5e44021156be7fa2e5088ef345695"
+      }
+    ]
+  }
+}

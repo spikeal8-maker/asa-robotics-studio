@@ -16,7 +16,7 @@ const tempLocalDirection = new THREE.Vector3();
 export function featureEdgeTopology(geometry, threshold = 28) {
   const existing = topologies.get(geometry);
   if (existing && existing.threshold === threshold) return existing;
-  const position = geometry.getAttribute('position');
+  const position = geometry.getAttribute('position'), normal = geometry.getAttribute('normal');
   if (!position) return null;
   const indices = geometry.index?.array;
   const vertexIds = new Uint32Array(position.count), vertices = [], vertexMap = new Map();
@@ -45,8 +45,13 @@ export function featureEdgeTopology(geometry, threshold = 28) {
     for (let k = 0; k < 3; k++) {
       const va = ids[k], vb = ids[(k + 1) % 3], key = va < vb ? `${va},${vb}` : `${vb},${va}`;
       let edge = edges.get(key);
-      if (!edge) { edge = { a: va, b: vb, faces: [] }; edges.set(key, edge); }
+      if (!edge) { edge = { a: va, b: vb, faces: [], normals: [] }; edges.set(key, edge); }
       edge.faces.push(face);
+      if(normal){
+        const ia=indices?indices[i+k]:i+k,ib=indices?indices[i+(k+1)%3]:i+(k+1)%3;
+        const first=va===edge.a?ia:ib,second=va===edge.a?ib:ia;
+        edge.normals.push([normal.getX(first),normal.getY(first),normal.getZ(first),normal.getX(second),normal.getY(second),normal.getZ(second)]);
+      }
     }
   }
   const feature = [], smooth = [], cosine = Math.cos(threshold * Math.PI / 180);
@@ -54,7 +59,13 @@ export function featureEdgeTopology(geometry, threshold = 28) {
     const a = edge.a * 3, b = edge.b * 3;
     const hard = edge.faces.length !== 2 || (() => {
       const f = edge.faces[0] * 6, g = edge.faces[1] * 6;
-      return faces[f] * faces[g] + faces[f + 1] * faces[g + 1] + faces[f + 2] * faces[g + 2] < cosine;
+      const geometricCrease=faces[f] * faces[g] + faces[f + 1] * faces[g + 1] + faces[f + 2] * faces[g + 2] < cosine;
+      if(!geometricCrease||edge.normals.length!==2)return geometricCrease;
+      // A low-segment smooth tube has 36-degree face facets but continuous
+      // authored normals. These are tessellation, not ceramic/metal seams.
+      // A box corner or cylinder end rim has separate normals and stays sharp.
+      const [n,m]=edge.normals,continuous=[0,3].every(k=>n[k]*m[k]+n[k+1]*m[k+1]+n[k+2]*m[k+2]>.9995);
+      return !continuous;
     })();
     if (hard) feature.push(...vertices.slice(a, a + 3), ...vertices.slice(b, b + 3));
     else {

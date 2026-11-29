@@ -1,0 +1,77 @@
+{
+  "review": "Original R3/R4 reproduction on frozen product modules; no release approval",
+  "passed": 4,
+  "failed": 0,
+  "results": [
+    {
+      "name": "print-single-quoted",
+      "source": "def setup():\n  print('hello')\n",
+      "pass": true,
+      "before": {
+        "compiled": false,
+        "error": "Ошибка программы Arduino: Недопустимый символ «'» в выражении.",
+        "serial": []
+      },
+      "after": {
+        "compiled": true,
+        "error": null,
+        "serial": [
+          "hello"
+        ]
+      }
+    },
+    {
+      "name": "print-double-quoted",
+      "source": "def setup():\n  print(\"hello\")\n",
+      "pass": true,
+      "before": {
+        "compiled": true,
+        "error": null,
+        "serial": [
+          "hello"
+        ]
+      },
+      "after": {
+        "compiled": true,
+        "error": null,
+        "serial": [
+          "hello"
+        ]
+      }
+    },
+    {
+      "name": "shared-variable-escape",
+      "source": "def setup():\n  _vars['\\u0430'] = 17\n  print(_vars[\"а\"])\n",
+      "pass": true,
+      "before": {
+        "compiled": true,
+        "error": null,
+        "serial": [
+          "0"
+        ]
+      },
+      "after": {
+        "compiled": true,
+        "error": null,
+        "serial": [
+          "17"
+        ]
+      }
+    },
+    {
+      "name": "python-error-line",
+      "source": "def setup():\n  if False:\n    x = 4\n  print(x)\n",
+      "pass": true,
+      "before": {
+        "compiled": true,
+        "error": "Строка 7: Переменная «x» прочитана до присваивания.",
+        "serial": []
+      },
+      "after": {
+        "compiled": true,
+        "error": "Строка 4: Переменная «x» прочитана до присваивания.",
+        "serial": []
+      }
+    }
+  ]
+}

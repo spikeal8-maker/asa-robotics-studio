@@ -8,6 +8,10 @@ import {TOOLBOX_INPUT_DEFAULTS,TOOLBOX_FIELD_DEFAULTS} from '../assets/asa-lab-v
 import {SCRATCH_MEDIA as SCRATCH_MEDIA_V15} from './scratch-media-v15.js';
 import {programToScratchStateV15,scratchStateToProgramV15} from './program-scratch-adapter-v15.js';
 import {SIMPLE_NATIVE_DEFINITIONS_V16,ROBOT_LIFECYCLE_TYPES_V16} from './program-simple-v16.js';
+import {installStudentClipboardPolicyV17} from './program-student-policy-v17.js';
+import {programLayoutV17} from './program-ui-state-v17.js';
+import {SCRATCH_CONNECT_SOUND_V17} from './program-connect-sound-v17.js';
+import {commitScratchFieldEditorsV17} from './project-shortcuts-v17.js';
 const num=value=>({type:'asa_number',fields:{VALUE:String(value)}});
 const pin=value=>({type:'asa_pin',fields:{VALUE:String(value)}});
 const customDefaults={robot_motor:{SPEED:num(45)},robot_wheels:{LEFT:num(45),RIGHT:num(45)},robot_servo:{ANGLE:num(90)},robot_pin_mode:{PIN:pin(5)},asa_robot_joint_set:{ANGLE:num(35)},asa_robot_gripper:{GRIPPER:num(100)}};
@@ -16,7 +20,7 @@ export const SCRATCH_CATEGORY_TYPES_V15={
   motion:['robot_motor','robot_motor_stop','robot_servo'],
   output:['robot_pin_mode','asa_builtin_led','asa_digital_write','asa_analog_write','asa_servo_write','asa_tone','asa_play_note','asa_no_tone','asa_serial_print','asa_rgb_write','asa_lcd_setup','asa_lcd_print','asa_lcd_cursor','asa_lcd_clear','asa_lcd_i2c_setup','asa_7seg_setup','asa_7seg_print','asa_7seg_clear','asa_neopixel_setup','asa_neopixel_set'],
   input:['asa_digital_read','asa_analog_read','asa_ultrasonic','asa_pulse_in','asa_millis','asa_temperature','asa_servo_read','asa_serial_available','asa_serial_read','asa_ir_read'],
-  sensors:['robot_distance','robot_line','asa_millis','asa_serial_print'],
+  sensors:['robot_distance','robot_reflectance','asa_millis','asa_serial_print'],
   control:['asa_wait','asa_repeat','asa_forever','asa_if','asa_if_else','asa_while','asa_for'],
   data:['asa_number','asa_text','asa_math_add','asa_math_minus','asa_math_multiply','asa_math_divide','asa_math_modulo','asa_compare_lt','asa_compare_eq','asa_compare_gt','asa_logic_and','asa_logic_or','asa_logic_not','asa_random','asa_map','asa_constrain','asa_abs','asa_level'],
   variables:['asa_var_get','asa_var_set','asa_var_change'],
@@ -32,10 +36,11 @@ export function registerRobotScratchBlocksV15(){
     ...SIMPLE_NATIVE_DEFINITIONS_V16.map(d=>({...d,...(d.output==='Boolean'?{outputShape:ScratchBlocks.OUTPUT_SHAPE_HEXAGONAL}:{})})),
     statement('robot_wheels','колёса: левое %1 % · правое %2 %',[slot('LEFT'),slot('RIGHT')],'motion','Скорость каждого колеса от −100 до 100%. Минус — назад.'),
     statement('robot_stop','остановить колёса'),
-    statement('robot_servo','толкатель: угол %1 °',[slot('ANGLE')],'motion','Угол толкателя от 0 до 180°.'),
+    statement('robot_servo','сервопривод толкателя: %1 °',[slot('ANGLE')],'motion','Задать угол сервопривода толкателя от 0 до 180°. Это поворот рычага, а не направление движения робота.'),
     statement('robot_pin_mode','режим вывода %1 %2',[slot('PIN'),{type:'field_dropdown',name:'MODE',options:[['выход','OUTPUT'],['вход','INPUT'],['вход с подтяжкой','INPUT_PULLUP']]}],'motion','Перед digitalWrite / analogWrite настройте выход. Режимы сохраняются до остановки.'),
     {type:'robot_distance',message0:'расстояние, см',output:'Number',style:'sensing',tooltip:'Расстояние текущего дальномера с учётом его высоты и направления.'},
     {type:'robot_line',message0:'линия %1',args0:[{type:'field_dropdown',name:'INDEX',options:[['слева','0'],['справа','1'],['третий','2']]}],output:'Boolean',style:'sensing',tooltip:'Истина, если выбранный датчик находится над тёмной линией.'},
+    {type:'robot_reflectance',message0:'отражённый свет %1',args0:[{type:'field_dropdown',name:'INDEX',options:[['слева','0'],['справа','1'],['третий','2']]}],output:'Number',style:'sensing',tooltip:'Модель оптики: от 0 (тёмная поверхность) до 1023 (светлая). Для аналогового сигнала на реальном роботе нужен выход AO; трёхконтактный KY-033 даёт только DO.'},
     statement('asa_robot_joint_set','сустав %1: угол %2 °',[{type:'field_dropdown',name:'JOINT',options:[['1 · основание','1'],['2 · плечо','2'],['3 · локоть','3'],['4 · кисть','4']]},slot('ANGLE')],'motion','Целевая позиция сустава стационарного манипулятора. Движение плавное; предел зависит от сустава.'),
     statement('asa_robot_gripper','раскрыть захват на %1 %',[slot('GRIPPER')],'motion','0% — закрыт; 100% — открыт. После команды можно добавить ожидание.')
   ]);
@@ -53,9 +58,26 @@ function toolbox(category,workspace,control){
 }
 export function createScratchWorkspaceV15(host,options={}){
   registerRobotScratchBlocksV15();
-  let loading=false,disposed=false,changeFrame=0,resizeFrame=0,fitFrame=0,category=options.category||'events',control=options.control==='arduino'?'arduino':'simple',lastHighlight=null,paletteVisible=true;
+  let loading=false,disposed=false,changeFrame=0,resizeFrame=0,fitFrame=0,category=options.category||'events',control=options.control==='arduino'?'arduino':'simple',lastHighlight=null,paletteVisible=host.clientWidth>=440,layout=options.layout||{},paletteWidth=260,paletteScale=.675,audio=null,lastGesture=-Infinity,lastSound=-Infinity;
   const workspace=ScratchBlocks.inject(host,{media:'data:,',toolbox:{kind:'flyoutToolbox',contents:[]},scratchTheme:ScratchBlocks.ScratchBlocksTheme.CLASSIC,theme:ARDUINO_SCRATCH_THEME,trashcan:true,sounds:false,plugins:ARDUINO_WORKSPACE_PLUGINS,scrollbars:true,zoom:{controls:true,wheel:true,startScale:host.clientWidth<=600?.68:.78,maxScale:1.5,minScale:.35,scaleSpeed:1.1},move:{scrollbars:true,drag:true,wheel:true}});
   configureArduinoConnections(workspace);configureArduinoPaletteScroll(workspace);
+  const releaseClipboardPolicy=installStudentClipboardPolicyV17(ScratchBlocks,workspace);
+  const flyout=workspace.getFlyout();
+  if(flyout){
+    // The same per-workspace hooks used by ASA Lab ArduinoCodePanel. Native
+    // drag/connection metrics remain authoritative; the workspace is not scaled
+    // with CSS and the palette is not a bitmap copy of Scratch blocks.
+    Object.defineProperty(flyout,'getWidth',{configurable:true,value:()=>paletteWidth});
+    Object.defineProperty(flyout,'getFlyoutScale',{configurable:true,value:()=>paletteScale});
+  }
+  function updatePaletteSize(){
+    const dimensions=programLayoutV17({...layout,categoryWidth:38},host.clientWidth+44);
+    paletteWidth=dimensions.paletteWidth;paletteScale=dimensions.paletteScale;
+    if(flyout&&Math.abs(flyout.getWorkspace().scale-paletteScale)>.001){flyout.getWorkspace().setScale(paletteScale);flyout.reflow();}
+    options.onPaletteState?.({visible:paletteVisible,width:paletteWidth,scale:paletteScale});
+  }
+  function gesture(){lastGesture=performance.now();if(!layout.sound)return;if(!audio&&globalThis.Audio){audio=new Audio(SCRATCH_CONNECT_SOUND_V17);audio.preload='auto';audio.volume=.23;audio.load();}}
+  function connectionSound(event){if(!layout.sound||loading||disposed||document.hidden||!event.newParentId||event.newParentId===event.oldParentId||performance.now()-lastGesture>2000||performance.now()-lastSound<90)return;if(!event.reason?.some(reason=>reason==='connect'||reason==='drag'))return;if(audio){audio.currentTime=0;audio.play()?.catch?.(()=>{});lastSound=performance.now();}}
   // All four original media assets are embedded. No CDN is consulted offline.
   function applyMedia(root=host){const images=[...(root.matches?.('image')?[root]:[]),...root.querySelectorAll('image')];for(const img of images){const href=img.getAttribute('href')||img.getAttributeNS('http://www.w3.org/1999/xlink','href')||'';for(const [name,url]of Object.entries(SCRATCH_MEDIA_V15))if(href.endsWith(name)){img.setAttribute('href',url);img.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href',url);break;}}}
   applyMedia();const mediaObserver=new MutationObserver(records=>{for(const record of records)for(const child of record.addedNodes)if(child.nodeType===1)applyMedia(child);});mediaObserver.observe(host,{childList:true,subtree:true});
@@ -64,10 +86,10 @@ export function createScratchWorkspaceV15(host,options={}){
   workspace.registerButtonCallback('ROBOT_CREATE_VARIABLE',()=>ScratchBlocks.ScratchVariables.createVariable(workspace));
   function setCategory(next){category=next;workspace.updateToolbox(toolbox(category,workspace,control));workspace.getFlyout()?.setVisible(paletteVisible);configureArduinoConnections(workspace);configureArduinoPaletteScroll(workspace);applyMedia();}
   function flush(){changeFrame=0;if(disposed||loading)return;try{options.onChange?.(scratchStateToProgramV15(ScratchBlocks.serialization.workspaces.save(workspace)));}catch(error){options.onError?.(error);}}
-  function onChange(event){if(loading||disposed||event.isUiEvent)return;if(event.type===ScratchBlocks.Events.VAR_CREATE||event.type===ScratchBlocks.Events.VAR_DELETE||event.type===ScratchBlocks.Events.VAR_RENAME){if(category==='variables')setCategory(category);}cancelAnimationFrame(changeFrame);changeFrame=requestAnimationFrame(flush);}
+  function onChange(event){if(loading||disposed||event.isUiEvent)return;if(event.type===ScratchBlocks.Events.BLOCK_MOVE)connectionSound(event);if(event.type===ScratchBlocks.Events.VAR_CREATE||event.type===ScratchBlocks.Events.VAR_DELETE||event.type===ScratchBlocks.Events.VAR_RENAME){if(category==='variables')setCategory(category);}cancelAnimationFrame(changeFrame);changeFrame=requestAnimationFrame(flush);}
   workspace.addChangeListener(onChange);
   function load(program){loading=true;ScratchBlocks.Events.disable();try{ScratchBlocks.serialization.workspaces.load(programToScratchStateV15(program,control),workspace);workspace.setTheme(ARDUINO_SCRATCH_THEME);setCategory(category);if(!program.scratch)arrangeInitialHats();}finally{ScratchBlocks.Events.enable();loading=false;}resize();cancelAnimationFrame(fitFrame);fitFrame=requestAnimationFrame(()=>{fitFrame=0;if(!disposed)fit();});}
-  function resize(){cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;if(disposed||!host.isConnected||host.clientWidth<2||host.clientHeight<2)return;ScratchBlocks.svgResize(workspace);configureArduinoPaletteScroll(workspace);});}
+  function resize(){cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;if(disposed||!host.isConnected||host.clientWidth<2||host.clientHeight<2)return;updatePaletteSize();ScratchBlocks.svgResize(workspace);configureArduinoPaletteScroll(workspace);});}
   function arrangeInitialHats(){
     const flyout=workspace.getFlyout(),available=host.clientWidth-(paletteVisible&&flyout?.isVisible()?flyout.getWidth():0);
     if(available>=570)return;
@@ -90,18 +112,20 @@ export function createScratchWorkspaceV15(host,options={}){
     const top=blockHeight*workspace.scale>height-62?24-bounds.top*workspace.scale:height/2-(bounds.top+bounds.bottom)*workspace.scale/2;
     workspace.scroll(left,top);
   }
-  function togglePalette(){paletteVisible=!paletteVisible;workspace.getFlyout()?.setVisible(paletteVisible);resize();if(!paletteVisible)fit();return paletteVisible;}
+  function togglePalette(){paletteVisible=!paletteVisible;workspace.getFlyout()?.setVisible(paletteVisible);resize();return paletteVisible;}
   function openCategory(next){const changed=category!==next;paletteVisible=true;if(changed)setCategory(next);else workspace.getFlyout()?.setVisible(true);resize();}
   function resetZoom(event){if(event.target instanceof Element&&event.target.closest('.blocklyZoomReset')){event.preventDefault();event.stopPropagation();fit();}}
   host.addEventListener('pointerdown',resetZoom,true);
+  host.addEventListener('pointerdown',gesture,true);host.addEventListener('keydown',gesture,true);
   const observer=new ResizeObserver(resize);observer.observe(host);setCategory(category);if(options.program)load(options.program);resize();
   return {
     workspace,load,setCategory:openCategory,setControl(next){const mode=next==='arduino'?'arduino':'simple';if(control!==mode){control=mode;setCategory(category);}},resize,togglePalette,
-    save:()=>scratchStateToProgramV15(ScratchBlocks.serialization.workspaces.save(workspace)),
+    setLayout(next){layout=next;updatePaletteSize();resize();},
+    save(){commitScratchFieldEditorsV17(ScratchBlocks,workspace);cancelAnimationFrame(changeFrame);changeFrame=0;return scratchStateToProgramV15(ScratchBlocks.serialization.workspaces.save(workspace));},
     zoom(direction){workspace.zoomCenter(direction);resize();},
     fit,
     highlight(id){if(lastHighlight===id)return;workspace.highlightBlock(id&&workspace.getBlockById(id)?id:null);lastHighlight=id;},
     undo(redo=false){workspace.undo(redo);},
-    dispose(){disposed=true;cancelAnimationFrame(changeFrame);cancelAnimationFrame(resizeFrame);cancelAnimationFrame(fitFrame);host.removeEventListener('pointerdown',resetZoom,true);observer.disconnect();mediaObserver.disconnect();workspace.removeChangeListener(onChange);workspace.dispose();}
+    dispose(){disposed=true;cancelAnimationFrame(changeFrame);cancelAnimationFrame(resizeFrame);cancelAnimationFrame(fitFrame);host.removeEventListener('pointerdown',resetZoom,true);host.removeEventListener('pointerdown',gesture,true);host.removeEventListener('keydown',gesture,true);audio?.pause();audio=null;releaseClipboardPolicy();observer.disconnect();mediaObserver.disconnect();workspace.removeChangeListener(onChange);workspace.dispose();}
   };
 }

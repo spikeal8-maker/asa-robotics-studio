@@ -87,6 +87,23 @@ function contactAtTip(ctx,tool){
  const normal=result.hitNormalWorld;if(Math.abs(normal.dot(tool.axis))<.75)return null;
  return {body:result.body,point:result.hitPointWorld.clone(),normal:normal.clone()};
 }
+/** A cup needs an air-tight patch and its whole lip on the same face. A centre
+ * ray alone would pick up a porous sponge or bridge the edge of a tiny cube. */
+function suctionSeal(ctx,tool,contact){
+ const {body,normal,point}=contact,object=body.fieldObject||{};
+ if(normal.dot(tool.axis)>-.94)return {ok:false,message:'Приложите присоску перпендикулярно поверхности'};
+ const porous=['foam','felt','paper','wood'].includes(object.material);
+ const localNormal=body.quaternion.conjugate().vmult(normal);
+ if(porous&&(object.suctionSurface!=='sealed-top'||localNormal.y<.94))return {ok:false,message:'Пористая поверхность: нужна гладкая герметичная накладка сверху'};
+ const x=tool.rotation.vmult(new CANNON.Vec3(1,0,0)),z=tool.rotation.vmult(new CANNON.Vec3(0,0,1));
+ const radius=tool.suctionRadius*.94,tolerance=tool.contactTolerance,result=new CANNON.RaycastResult();
+ for(let i=0;i<8;i++){
+  const angle=i*Math.PI/4,lip=point.vadd(x.scale(Math.cos(angle)*radius)).vadd(z.scale(Math.sin(angle)*radius));
+  result.reset();ctx.world.raycastClosest(lip.vsub(tool.axis.scale(tolerance)),lip.vadd(tool.axis.scale(tolerance)),{collisionFilterMask:1|2,skipBackfaces:false},result);
+  if(!result.hasHit||result.body!==body||result.hitNormalWorld.dot(normal)<.98||Math.abs(result.hitPointWorld.vsub(point).dot(normal))>.0007)return {ok:false,message:'Край присоски должен целиком прилегать к одной плоской поверхности'};
+ }
+ return {ok:true};
+}
 function release(ctx,state,tool,code='released',message='Предмет отпущен'){
  const held=ctx.manipulatorAttachment;if(held){ctx.world.removeConstraint(held.constraint);held.body.collisionFilterMask=held.mask;held.body.wakeUp();ctx.manipulatorAttachment=null;ctx.manipulatorHeldBody=null;}
  status(state,tool,code,message);
@@ -105,6 +122,10 @@ export function updateManipulatorAttachment(ctx,state){
  if(!state.robot.manipulator)return;
  const tool=worldTool(state),held=ctx.manipulatorAttachment;
  if(held){
+  // Cannon does not wake a sleeping dynamic body merely because a linked
+  // kinematic tool starts moving. Keep the constrained payload awake, otherwise
+  // a pause between lift and rotation silently leaves it behind in space.
+  held.body.wakeUp();
   const open=tool.kind==='gripper'?state.robot.manipulator.targetGripper>held.gripPosition+.04:!tool.active;
   if(tool.kind!==held.kind||open){release(ctx,state,tool);return;}
   const anchor=ctx.manipulatorBodies.get('arm-tool')?.body,expected=anchor?.quaternion.vmult(held.relativePosition).vadd(anchor.position);
@@ -119,6 +140,7 @@ export function updateManipulatorAttachment(ctx,state){
  const body=candidate.body;
  if(body.type!==CANNON.Body.DYNAMIC||!body.fieldObject){status(state,tool,'blocked','Закреплённый предмет нельзя поднять',null,body);return;}
  if(body.mass>tool.maxMass){status(state,tool,'too-heavy',`Слишком тяжело: предел ${Math.round(tool.maxMass*1000)} г`,null,body);return;}
+ if(tool.kind==='suction'){const seal=suctionSeal(ctx,tool,candidate);if(!seal.ok){status(state,tool,'unsealed',seal.message,null,body);return;}}
  attach(ctx,state,tool,body,candidate.gripPosition);
 }
 export function finishManipulatorTools(ctx,state){

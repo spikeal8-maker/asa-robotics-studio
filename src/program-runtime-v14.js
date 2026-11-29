@@ -6,13 +6,15 @@ import {ASA_ALL_BLOCK_DEFINITIONS} from './program-definitions-v15.js';
 import {scratchStateToProgramV15} from './program-scratch-adapter-v15.js';
 import {SIMPLE_ALLOWED_TYPES_V16,SIMPLE_MOTOR_TYPES_V16,ROBOT_LIFECYCLE_TYPES_V16} from './program-simple-v16.js';
 import {simpleCppSupportV16} from './program-simple-code-v16.js';
+import {normalizeProgramUiV17} from './program-ui-state-v17.js';
+import {foamTaskLayoutV17} from './manipulator-task-v17.js';
 
 export const ROBOT_PIN_MAP = Object.freeze({leftPwm:5,rightPwm:6,leftIn1:4,leftIn2:7,rightIn1:8,rightIn2:12,trig:9,echo:10,servo:3,line:['A0','A1','A2']});
 export const PROGRAM_LIMITS = Object.freeze({nodes:256,depth:8,instructionsPerStep:128,waitSeconds:600,repeat:1000});
 export const SIMPLE_BLOCK_TYPES = Object.freeze(['robot_motor','robot_motor_stop','robot_wheels','robot_stop','robot_servo','asa_wait','asa_if_else','asa_repeat','asa_serial_print']);
 export const ARDUINO_BLOCK_TYPES = Object.freeze(['robot_pin_mode','asa_digital_write','asa_analog_write','asa_servo_write','asa_wait','asa_if_else','asa_repeat','asa_serial_print']);
 const statementTypes=new Set([...SIMPLE_BLOCK_TYPES,...ARDUINO_BLOCK_TYPES,...Object.values(ASA_ALL_BLOCK_DEFINITIONS).filter(d=>!('output' in d)&&!['asa_setup','asa_loop'].includes(d.type)).map(d=>d.type),'asa_robot_joint_set','asa_robot_gripper','asa_robot_tool','asa_robot_tool_active']);
-const expressionTypes=new Set(['asa_number','asa_level','asa_text','asa_pin','asa_pwm_pin','asa_analog_pin','asa_digital_read','asa_analog_read','asa_ultrasonic','asa_millis','asa_compare_lt','asa_compare_gt','asa_compare_eq','asa_logic_and','asa_logic_or','asa_logic_not','robot_distance','robot_line','robot_boolean']);
+const expressionTypes=new Set(['asa_number','asa_level','asa_text','asa_pin','asa_pwm_pin','asa_analog_pin','asa_digital_read','asa_analog_read','asa_ultrasonic','asa_millis','asa_compare_lt','asa_compare_gt','asa_compare_eq','asa_logic_and','asa_logic_or','asa_logic_not','robot_distance','robot_line','robot_reflectance','robot_boolean']);
 const simpleAllowed=new Set(SIMPLE_ALLOWED_TYPES_V16);
 function validateModeType(type,control){
   if(control==='simple'&&!simpleAllowed.has(type))throw Error('Команды выводов и модулей доступны в режиме Arduino: '+type);
@@ -84,7 +86,7 @@ export function normalizeProgramV14(raw={}) {
   const control=raw.control==='arduino'?'arduino':'simple';
   if(typeof raw.cppCustom==='string'&&raw.cppCustom.length>1000000)throw Error('Прежний C++ превышает 1 000 000 символов; исходный файл не изменён');
   const workspaces={};for(const mode of ['simple','arduino'])if(raw.workspaces?.[mode])workspaces[mode]=validateWorkspace(raw.workspaces[mode],mode);
-  return {mode:['cpp','python'].includes(raw.mode)?raw.mode:'blocks',control,speed:number(raw.speed,0,100,35),threshold:number(raw.threshold,5,150,20),turn:number(raw.turn,15,180,90),avoid:raw.avoid!==false,pattern:['avoid','straight','square','line'].includes(raw.pattern)?raw.pattern:'avoid',cppCustom:typeof raw.cppCustom==='string'?raw.cppCustom:null,workspace:raw.workspace==null?null:validateWorkspace(raw.workspace,control),workspaces};
+  return {...normalizeProgramUiV17(raw),mode:['cpp','python'].includes(raw.mode)?raw.mode:'blocks',control,speed:number(raw.speed,0,100,35),threshold:number(raw.threshold,5,150,20),turn:number(raw.turn,15,180,90),avoid:raw.avoid!==false,pattern:['avoid','straight','square','line'].includes(raw.pattern)?raw.pattern:'avoid',cppCustom:typeof raw.cppCustom==='string'?raw.cppCustom:null,workspace:raw.workspace==null?null:validateWorkspace(raw.workspace,control),workspaces};
 }
 
 export function templateProgramV14(pattern='avoid',control='simple',settings={}) {
@@ -119,6 +121,32 @@ export function templateProgramV16(pattern='avoid',control='simple',settings={})
   return {...legacy,setup:convert(legacy.setup),loop:convert(legacy.loop)};
 }
 
+/** Two optical probes, without knowledge of the route geometry. White between
+ * the probes continues forward; the darker probe chooses the inside wheel.
+ * Deep black invokes a reverse pivot, an edge reading brakes that wheel.
+ * The explicit blocks remain inspectable and editable by the student. */
+export function templateProgramV17(pattern='avoid',control='simple',settings={}){
+ if(pattern!=='line'||control==='arduino')return templateProgramV16(pattern,control,settings);
+ const speed=number(settings.speed,8,60,30),read=index=>({type:'robot_reflectance',fields:{INDEX:index}});
+ const motor=(side,direction,amount)=>node('robot_motor',{SPEED:val(Math.round(amount*100)/100)},{MOTOR:side,DIRECTION:direction});
+ const drive=(left,right)=>[motor('LEFT',left<0?'BACKWARD':'FORWARD',Math.abs(left)),motor('RIGHT',right<0?'BACKWARD':'FORWARD',Math.abs(right))];
+ const edge=(index,left)=>node('asa_if_else',{CONDITION:compare('asa_compare_lt',read(index),val(200))},{},drive(left?-Math.max(12,speed*.35):speed,left?speed:-Math.max(12,speed*.35)),drive(left?0:speed,left?speed:0));
+ const dark=index=>compare('asa_compare_lt',read(index),val(500));
+ return {version:1,setup:[],loop:[node('asa_if_else',{CONDITION:dark(0)},{},[node('asa_if_else',{CONDITION:dark(1)},{},drive(speed*.7,speed*.7),[edge(0,true)])],[node('asa_if_else',{CONDITION:dark(1)},{},[edge(1,false)],drive(speed*.7,speed*.7))]),wait(.015)]};
+}
+
+/** One finite, inspectable pick/place exercise for the dedicated foam field.
+ * Joint commands are open loop, with settling waits for the default 60°/s arm.
+ * Tool attachment still requires real contact; the program cannot teleport a cube. */
+export function templateFoamTaskV17(kind='parallel'){
+ const joint=(index,angle)=>node('asa_robot_joint_set',{ANGLE:val(Math.round(angle*100000)/100000)},{JOINT:String(index)});
+ const move=(angles,seconds=2)=>[...angles.map((angle,index)=>joint(index+1,angle)),wait(seconds)];
+ const active=value=>node('asa_robot_tool_active',{},{ACTIVE:value?'ON':'OFF'});
+ const setup=[node('asa_robot_tool',{},{TOOL:'suction'}),active(false)];
+ for(const item of foamTaskLayoutV17(kind))setup.push(...move(item.approach),...move(item.pickup,1.5),active(true),wait(.35),...move(item.approach,1.5),...move(item.aboveTarget),...move(item.release,1.5),active(false),wait(.4),...move(item.aboveTarget,1.5));
+ return {version:1,setup,loop:[]};
+}
+
 export function templateArmProgramV15(robotOrKind='articulated') {
   const kind=typeof robotOrKind==='string'?robotOrKind:robotOrKind?.manipulator?.kind||robotOrKind?.kind;
   const rest=kind==='parallel'?[0,35,20,0]:[0,35,70,0];
@@ -130,13 +158,31 @@ export function templateArmProgramV15(robotOrKind='articulated') {
 export function programBlockCountV14(workspace){let total=0;function visit(list){for(const n of list||[]){total++;visit(n.body);visit(n.elseBody);}}visit(workspace?.setup);visit(workspace?.loop);return total;}
 export function resetProgramV14(state){contexts.delete(state);if(state?.sim)delete state.sim.programRuntime;}
 function initialContext(p){return {program:p,workspace:p.workspace,control:p.control,stack:[{list:p.workspace.setup,index:0,repeats:1}],phase:'setup',pins:{},pinModes:{},left:0,right:0,servoAngle:null,clock:0,wait:0,activeId:null,error:null,serial:[],done:false,variables:{},randomSeed:0x61c88647,armTargets:null,armGripper:null,armTool:null,armToolActive:null};}
-function readPin(ctx,state,p,analog=false){
-  const name=String(p);if(!digitalPins.has(name))throw Error('Неизвестный вывод '+name);
-  const pullup=ctx.pinModes[name]==='INPUT_PULLUP';
-  const m=/^A([0-2])$/.exec(name);if(m){const i=Number(m[1]),present=state.robot?.parts?.lineSensor&&state.circuit?.lineSensorConnected!==false&&i<(state.robot?.lineSensorCount||2);if(!present)return pullup?(analog?1023:1):0;return analog?Math.round((1-number(state.sim?.lineReflectance?.[i],0,1,1))*1023):(state.sim?.lineSignals?.[i]?1:0);}
-  const raw=Object.prototype.hasOwnProperty.call(ctx.pins,name)?ctx.pins[name]:(pullup?255:0);
-  return analog?number(raw,0,1023):(raw?1:0);
+/** Fixed Uno wiring shared by block and source executors. Reading a comparator
+ * DO with the ADC measures a digital voltage: it cannot reveal hidden optics.
+ * The retired QTR-3A is the only explicitly modeled legacy AO module. */
+export function readProgramPinV17(state,p,{analog=false,pinModes={},pins={}}={}){
+  let name=String(p);
+  if(/^\d+$/.test(name)){
+    const n=Number(name);
+    if(n>=14&&n<=19)name='A'+(n-14);
+    else if(analog&&n>=0&&n<=5)name='A'+n;
+  }
+  if(!digitalPins.has(name))throw Error('Неизвестный вывод '+name);
+  const pullup=pinModes[name]==='INPUT_PULLUP';
+  const m=/^A([0-2])$/.exec(name);
+  if(m){
+    const i=Number(m[1]),sensor=state.robot?.parts?.lineSensor,present=sensor&&state.circuit?.lineSensorConnected!==false&&i<(state.robot?.lineSensorCount||2);
+    if(!present)return pullup?(analog?1023:1):0;
+    if(sensor!=='lineSensor-tcrt5000'&&sensor!=='lineSensor-qtr')throw Error('Электрическая модель датчика линии не поддерживается: '+sensor);
+    const high=!!state.sim?.lineSignals?.[i];
+    if(!analog)return high?1:0;
+    return sensor==='lineSensor-tcrt5000'?(high?1023:0):Math.round((1-number(state.sim?.lineReflectance?.[i],0,1,1))*1023);
+  }
+  const raw=Object.prototype.hasOwnProperty.call(pins,name)?pins[name]:(pullup?255:0);
+  return analog?Math.round(number(raw,0,255)*1023/255):(raw?1:0);
 }
+function readPin(ctx,state,p,analog=false){return readProgramPinV17(state,p,{analog,pinModes:ctx.pinModes,pins:ctx.pins});}
 function evaluate(expr,ctx,state){
   if(!expr)return 0;const f=expr.fields||{},i=expr.inputs||{},get=name=>evaluate(i[name],ctx,state);
   switch(expr.type){
@@ -152,6 +198,7 @@ function evaluate(expr,ctx,state){
       if(state.circuit?.sensorConnected===false||!state.robot?.parts?.sensor)return 999;
       return Number.isFinite(state.sim?.distance)?Math.max(0,state.sim.distance*100):999;
     }
+    case 'robot_reflectance':{const index=Math.round(number(f.INDEX,0,2)),present=!!state.robot?.parts?.lineSensor&&state.circuit?.lineSensorConnected!==false&&index<(state.robot?.lineSensorCount||2);return present?number(state.sim?.lineAnalog?.[index]??(state.sim?.lineReflectance?.[index]==null?1023:state.sim.lineReflectance[index]*1023),0,1023,1023):1023;}
     case 'robot_line':{const index=Math.round(number(f.INDEX,0,2));return !!state.robot?.parts?.lineSensor&&state.circuit?.lineSensorConnected!==false&&index<(state.robot?.lineSensorCount||2)&&!!state.sim?.lineSignals?.[index];}
     case 'asa_millis':return Math.round(ctx.clock*1000);
     case 'asa_math_add':return number(get('A'))+number(get('B'));
@@ -247,6 +294,7 @@ function codeExpression(expr,python=false,simple=false){if(!expr)return '0';cons
     case 'asa_analog_read':return `analogRead(${get('PIN')})`;
     case 'asa_ultrasonic':return 'distanceCm()';
     case 'robot_distance':return python?'sensors.distance_cm()':'sensors.distanceCm()';
+    case 'robot_reflectance':{const side=['left','right','third'][Math.round(number(f.INDEX,0,2))];return python?'sensors.reflection('+JSON.stringify(side)+')':'sensors.reflection(LineSensor::'+side[0].toUpperCase()+side.slice(1)+')';}
     case 'robot_line':{const side=['left','right','third'][Math.round(number(f.INDEX,0,2))];return python?'sensors.line('+JSON.stringify(side)+')':'sensors.line(LineSensor::'+side[0].toUpperCase()+side.slice(1)+')';}
     case 'asa_millis':return 'millis()';
     case 'asa_math_divide':return `(${python?'':'1.0 * '}${get('A')} / ${get('B')})`;
@@ -309,10 +357,10 @@ export function generateProgramCodeV14(program,robot={},language='cpp') {
   const usesArm=arm||['asa_robot_joint_set','asa_robot_gripper','asa_robot_tool','asa_robot_tool_active'].some(type=>types.has(type));
   const pythonExtra=[...(types.has('asa_pulse_in')?['pulseIn']:[]),...(types.has('asa_servo_read')?['servoRead']:[]),...(types.has('asa_serial_available')?['serialAvailable']:[]),...(types.has('asa_serial_read')?['serialRead']:[]),...(usesArm?['robot']:[])];
   if(python){
-    const imports=simple?['motors','sensors','wait','millis',...(types.has('robot_servo')?['pusher']:[]),...(usesArm?['robot']:[])].join(', '):'pinMode, digitalWrite, analogWrite, digitalRead, analogRead, servoWrite, distanceCm, delay, delayMicroseconds, millis, INPUT, OUTPUT, INPUT_PULLUP, HIGH, LOW, A0, A1, A2, A3, A4, A5'+(pythonExtra.length?', '+pythonExtra.join(', '):'');
-    return '# ASA Robotics Studio — Python, виртуальный API симулятора.\n# На поле выполняются блоки. Для Arduino Uno R3 используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import ('+imports+')\n'+([...types].some(t=>['asa_tone','asa_play_note','asa_no_tone'].includes(t))?'from asa_robot import tone, noTone\n':'')+'_vars = defaultdict(float)\n\ndef setup():\n'+(generatedBody(workspace.setup,true,1,simple)||'  pass\n')+'\ndef loop():\n'+(generatedBody(workspace.loop,true,1,simple)||'  pass\n')+'\nsetup()\nwhile True:\n  loop()\n';
+    const imports=simple?['motors','sensors','wait','millis',...(!usesArm?['pusher']:[]),...(usesArm?['robot']:[])].join(', '):'pinMode, digitalWrite, analogWrite, digitalRead, analogRead, servoWrite, distanceCm, delay, delayMicroseconds, millis, INPUT, OUTPUT, INPUT_PULLUP, HIGH, LOW, A0, A1, A2, A3, A4, A5'+(pythonExtra.length?', '+pythonExtra.join(', '):'');
+    return '# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import ('+imports+')\n'+([...types].some(t=>['asa_tone','asa_play_note','asa_no_tone'].includes(t))?'from asa_robot import tone, noTone\n':'')+'_vars = defaultdict(float)\n\ndef setup():\n'+(generatedBody(workspace.setup,true,1,simple)||'  pass\n')+'\ndef loop():\n'+(generatedBody(workspace.loop,true,1,simple)||'  pass\n')+'\nsetup()\nwhile True:\n  loop()\n';
   }
-  const usesServo=[...types].some(type=>type.includes('servo'));
+  const usesServo=(simple&&!usesArm)||[...types].some(type=>type.includes('servo'));
   let header=`// ASA Robotics Studio · Arduino Uno R3${usesArm?' / учебный манипулятор':' / L298N'}\n`;
   if(!simple||usesArm)header+=usesArm?'// 4 Servo: D3, D5, D6, D9; захват D10. Это пример калибровки, не прошивка Dobot.\n// Проверьте нулевые положения, механические пределы и отдельное питание сервоприводов.\n':`// ENA D5, ENB D6, IN1 D4, IN2 D7, IN3 D8, IN4 D12.\n// Дальномер ${single?'PING: SIG D9':'HC-SR04: TRIG D9, ECHO D10'}; линия A0/A1; сервопривод D3.\n// Время движения и пороги необходимо калибровать на реальном роботе.\n`;
   if(types.has('asa_math_modulo'))header+='#include <math.h>\n';
@@ -325,7 +373,7 @@ export function generateProgramCodeV14(program,robot={},language='cpp') {
     return header+'// Простое управление: направление и скорость каждого мотора.\n'+api.declarations+'\n// Алгоритм из блоков.\nvoid setup() {\n  Serial.begin(9600);\n  motors.begin(); sensors.begin();\n'+generatedBody(workspace.setup,false,1,true)+'}\nvoid loop() {\n'+generatedBody(workspace.loop,false,1,true)+'}\n\n'+api.implementation;
   }
   if(simple&&usesArm)header+='void wait(float seconds) { delay((unsigned long)(constrain(seconds, 0.0f, 600.0f) * 1000.0f)); }\n';
-  if(types.has('asa_robot_tool')||types.has('asa_robot_tool_active')){
+  if(usesArm){
     const initial=['suction','pen'].includes(robot.manipulator?.tool)?robot.manipulator.tool:'gripper';
     header+='enum class ArmTool { Gripper, Suction, Pen };\nArmTool activeTool = ArmTool::'+initial[0].toUpperCase()+initial.slice(1)+';\n';
     header+='// Учебная оснастка: драйвер насоса D11, сервоподъём пера D10 (углы 30/80).\n// Установите выбранный инструмент вручную и откалибруйте углы перед загрузкой.\n';

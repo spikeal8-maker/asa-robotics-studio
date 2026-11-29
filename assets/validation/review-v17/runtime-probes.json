@@ -1,0 +1,3870 @@
+{
+  "passed": 29,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Python range last value",
+      "pass": true,
+      "source": "def setup():\n  for i in range(3):\n    pass\n  print(i)\n",
+      "expected": [
+        "2"
+      ],
+      "observed": {
+        "compiled": true,
+        "error": null,
+        "serial": [
+          "2"
+        ],
+        "drive": {
+          "left": 0,
+          "right": 0,
+          "servoAngle": null,
+          "armTargets": null,
+          "armGripper": null,
+          "armTool": null,
+          "armToolActive": null,
+          "status": "Программа завершена",
+          "error": null,
+          "done": true
+        },
+        "trace": [
+          {
+            "at": 0.008333333333333333,
+            "clock": 0.008333333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": null,
+            "done": true
+          }
+        ],
+        "runtime": {
+          "activeId": null,
+          "status": "Программа завершена",
+          "error": null,
+          "clock": 0.008333333333333333,
+          "serial": [
+            "2"
+          ],
+          "pins": {},
+          "variables": {},
+          "waiting": 0.0006666666666666661,
+          "done": true,
+          "sourceAuthority": "text",
+          "language": "python",
+          "sourceFingerprint": "35d41640-78d1b7f8-54",
+          "engine": "ASA Lab bounded Arduino runtime / Studio adapters",
+          "trace": []
+        }
+      }
+    },
+    {
+      "name": "Python range target mutation does not change iteration",
+      "pass": true,
+      "source": "def setup():\n  n = 0\n  for i in range(3):\n    n += 1\n    i = 100\n  print(n)\n  print(i)\n",
+      "expected": [
+        "3",
+        "100"
+      ],
+      "observed": {
+        "compiled": true,
+        "error": null,
+        "serial": [
+          "3",
+          "100"
+        ],
+        "drive": {
+          "left": 0,
+          "right": 0,
+          "servoAngle": null,
+          "armTargets": null,
+          "armGripper": null,
+          "armTool": null,
+          "armToolActive": null,
+          "status": "Программа завершена",
+          "error": null,
+          "done": true
+        },
+        "trace": [
+          {
+            "at": 0.008333333333333333,
+            "clock": 0.008333333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": null,
+            "done": true
+          }
+        ],
+        "runtime": {
+          "activeId": null,
+          "status": "Программа завершена",
+          "error": null,
+          "clock": 0.008333333333333333,
+          "serial": [
+            "3",
+            "100"
+          ],
+          "pins": {},
+          "variables": {},
+          "waiting": 0.0006666666666666661,
+          "done": true,
+          "sourceAuthority": "text",
+          "language": "python",
+          "sourceFingerprint": "c1c342a2-4dcb1a70-87",
+          "engine": "ASA Lab bounded Arduino runtime / Studio adapters",
+          "trace": []
+        }
+      }
+    },
+    {
+      "name": "Python empty range leaves target unbound",
+      "pass": true,
+      "source": "def setup():\n  for i in range(0):\n    pass\n  print(i)\n",
+      "expected": "predicate",
+      "observed": {
+        "compiled": true,
+        "error": "Строка 4: Переменная «i» прочитана до присваивания.",
+        "serial": [],
+        "drive": {
+          "left": 0,
+          "right": 0,
+          "servoAngle": null,
+          "armTargets": null,
+          "armGripper": null,
+          "armTool": null,
+          "armToolActive": null,
+          "status": "Программа: Строка 4: Переменная «i» прочитана до присваивания.",
+          "error": "Строка 4: Переменная «i» прочитана до присваивания.",
+          "done": false
+        },
+        "trace": [
+          {
+            "at": 0.008333333333333333,
+            "clock": 0.008333333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": "Строка 4: Переменная «i» прочитана до присваивания.",
+            "done": false
+          }
+        ],
+        "runtime": {
+          "activeId": null,
+          "status": "Программа: Строка 4: Переменная «i» прочитана до присваивания.",
+          "error": "Строка 4: Переменная «i» прочитана до присваивания.",
+          "clock": 0.008333333333333333,
+          "serial": [],
+          "pins": {},
+          "variables": {},
+          "waiting": 0,
+          "done": false,
+          "sourceAuthority": "text",
+          "language": "python",
+          "sourceFingerprint": "ddab092f-8f776ab5-54",
+          "engine": "ASA Lab bounded Arduino runtime / Studio adapters",
+          "trace": []
+        }
+      }
+    },
+    {
+      "name": "Python empty range retains old target",
+      "pass": true,
+      "source": "def setup():\n  i = 17\n  for i in range(0):\n    pass\n  print(i)\n",
+      "expected": [
+        "17"
+      ],
+      "observed": {
+        "compiled": true,
+        "error": null,
+        "serial": [
+          "17"
+        ],
+        "drive": {
+          "left": 0,
+          "right": 0,
+          "servoAngle": null,
+          "armTargets": null,
+          "armGripper": null,
+          "armTool": null,
+          "armToolActive": null,
+          "status": "Программа завершена",
+          "error": null,
+          "done": true
+        },
+        "trace": [
+          {
+            "at": 0.008333333333333333,
+            "clock": 0.008333333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": null,
+            "done": true
+          }
+        ],
+        "runtime": {
+          "activeId": null,
+          "status": "Программа завершена",
+          "error": null,
+          "clock": 0.008333333333333333,
+          "serial": [
+            "17"
+          ],
+          "pins": {},
+          "variables": {},
+          "waiting": 0.0006666666666666661,
+          "done": true,
+          "sourceAuthority": "text",
+          "language": "python",
+          "sourceFingerprint": "2b4db39-981dab5f-63",
+          "engine": "ASA Lab bounded Arduino runtime / Studio adapters",
+          "trace": []
+        }
+      }
+    },
+    {
+      "name": "Python descending range with continue",
+      "pass": true,
+      "source": "def setup():\n  for i in range(3, -1, -1):\n    if i == 1:\n      continue\n    print(i)\n  print(i)\n",
+      "expected": [
+        "3",
+        "2",
+        "0",
+        "0"
+      ],
+      "observed": {
+        "compiled": true,
+        "error": null,
+        "serial": [
+          "3",
+          "2",
+          "0",
+          "0"
+        ],
+        "drive": {
+          "left": 0,
+          "right": 0,
+          "servoAngle": null,
+          "armTargets": null,
+          "armGripper": null,
+          "armTool": null,
+          "armToolActive": null,
+          "status": "Программа завершена",
+          "error": null,
+          "done": true
+        },
+        "trace": [
+          {
+            "at": 0.008333333333333333,
+            "clock": 0.008333333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": null,
+            "done": true
+          }
+        ],
+        "runtime": {
+          "activeId": null,
+          "status": "Программа завершена",
+          "error": null,
+          "clock": 0.008333333333333333,
+          "serial": [
+            "3",
+            "2",
+            "0",
+            "0"
+          ],
+          "pins": {},
+          "variables": {},
+          "waiting": 0.0006666666666666661,
+          "done": true,
+          "sourceAuthority": "text",
+          "language": "python",
+          "sourceFingerprint": "58f964ac-aeeee5b6-96",
+          "engine": "ASA Lab bounded Arduino runtime / Studio adapters",
+          "trace": []
+        }
+      }
+    },
+    {
+      "name": "Python range break retains target",
+      "pass": true,
+      "source": "def setup():\n  for i in range(5):\n    if i == 2:\n      break\n  print(i)\n",
+      "expected": [
+        "2"
+      ],
+      "observed": {
+        "compiled": true,
+        "error": null,
+        "serial": [
+          "2"
+        ],
+        "drive": {
+          "left": 0,
+          "right": 0,
+          "servoAngle": null,
+          "armTargets": null,
+          "armGripper": null,
+          "armTool": null,
+          "armToolActive": null,
+          "status": "Программа завершена",
+          "error": null,
+          "done": true
+        },
+        "trace": [
+          {
+            "at": 0.008333333333333333,
+            "clock": 0.008333333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": null,
+            "done": true
+          }
+        ],
+        "runtime": {
+          "activeId": null,
+          "status": "Программа завершена",
+          "error": null,
+          "clock": 0.008333333333333333,
+          "serial": [
+            "2"
+          ],
+          "pins": {},
+          "variables": {},
+          "waiting": 0.0006666666666666661,
+          "done": true,
+          "sourceAuthority": "text",
+          "language": "python",
+          "sourceFingerprint": "73c7373c-ebf367c8-72",
+          "engine": "ASA Lab bounded Arduino runtime / Studio adapters",
+          "trace": []
+        }
+      }
+    },
+    {
+      "name": "Python boolean operands and lazy evaluation",
+      "pass": true,
+      "source": "def setup():\n  print(3 or 7)\n  print(3 and 7)\n  print(0 and (1 / 0))\n  print(5 or (1 / 0))\n",
+      "expected": [
+        "3",
+        "7",
+        "0",
+        "5"
+      ],
+      "observed": {
+        "compiled": true,
+        "error": null,
+        "serial": [
+          "3",
+          "7",
+          "0",
+          "5"
+        ],
+        "drive": {
+          "left": 0,
+          "right": 0,
+          "servoAngle": null,
+          "armTargets": null,
+          "armGripper": null,
+          "armTool": null,
+          "armToolActive": null,
+          "status": "Программа завершена",
+          "error": null,
+          "done": true
+        },
+        "trace": [
+          {
+            "at": 0.008333333333333333,
+            "clock": 0.008333333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": null,
+            "done": true
+          }
+        ],
+        "runtime": {
+          "activeId": null,
+          "status": "Программа завершена",
+          "error": null,
+          "clock": 0.008333333333333333,
+          "serial": [
+            "3",
+            "7",
+            "0",
+            "5"
+          ],
+          "pins": {},
+          "variables": {},
+          "waiting": 0.0006666666666666661,
+          "done": true,
+          "sourceAuthority": "text",
+          "language": "python",
+          "sourceFingerprint": "62b00edb-308c8857-91",
+          "engine": "ASA Lab bounded Arduino runtime / Studio adapters",
+          "trace": []
+        }
+      }
+    },
+    {
+      "name": "Python constant multiplication is not AVR int16",
+      "pass": true,
+      "source": "def setup():\n  print(500 * 500)\n  print(7 / 2)\n  print(-7 // 3)\n  print(-7 % 3)\n",
+      "expected": [
+        "250000",
+        "3.5",
+        "-3",
+        "2"
+      ],
+      "observed": {
+        "compiled": true,
+        "error": null,
+        "serial": [
+          "250000",
+          "3.5",
+          "-3",
+          "2"
+        ],
+        "drive": {
+          "left": 0,
+          "right": 0,
+          "servoAngle": null,
+          "armTargets": null,
+          "armGripper": null,
+          "armTool": null,
+          "armToolActive": null,
+          "status": "Программа завершена",
+          "error": null,
+          "done": true
+        },
+        "trace": [
+          {
+            "at": 0.008333333333333333,
+            "clock": 0.008333333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": null,
+            "done": true
+          }
+        ],
+        "runtime": {
+          "activeId": null,
+          "status": "Программа завершена",
+          "error": null,
+          "clock": 0.008333333333333333,
+          "serial": [
+            "250000",
+            "3.5",
+            "-3",
+            "2"
+          ],
+          "pins": {},
+          "variables": {},
+          "waiting": 0.0006666666666666661,
+          "done": true,
+          "sourceAuthority": "text",
+          "language": "python",
+          "sourceFingerprint": "a816d78d-2ae954e3-80",
+          "engine": "ASA Lab bounded Arduino runtime / Studio adapters",
+          "trace": []
+        }
+      }
+    },
+    {
+      "name": "Python function local read before assignment",
+      "pass": true,
+      "source": "def setup():\n  print(x)\n  x = 4\n",
+      "expected": "predicate",
+      "observed": {
+        "compiled": true,
+        "error": "Строка 2: Переменная «x» прочитана до присваивания.",
+        "serial": [],
+        "drive": {
+          "left": 0,
+          "right": 0,
+          "servoAngle": null,
+          "armTargets": null,
+          "armGripper": null,
+          "armTool": null,
+          "armToolActive": null,
+          "status": "Программа: Строка 2: Переменная «x» прочитана до присваивания.",
+          "error": "Строка 2: Переменная «x» прочитана до присваивания.",
+          "done": false
+        },
+        "trace": [
+          {
+            "at": 0.008333333333333333,
+            "clock": 0.008333333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": "Строка 2: Переменная «x» прочитана до присваивания.",
+            "done": false
+          }
+        ],
+        "runtime": {
+          "activeId": null,
+          "status": "Программа: Строка 2: Переменная «x» прочитана до присваивания.",
+          "error": "Строка 2: Переменная «x» прочитана до присваивания.",
+          "clock": 0.008333333333333333,
+          "serial": [],
+          "pins": {},
+          "variables": {},
+          "waiting": 0,
+          "done": false,
+          "sourceAuthority": "text",
+          "language": "python",
+          "sourceFingerprint": "6a77d6c9-5ac65fcd-32",
+          "engine": "ASA Lab bounded Arduino runtime / Studio adapters",
+          "trace": []
+        }
+      }
+    },
+    {
+      "name": "Python conditionally unassigned local",
+      "pass": true,
+      "source": "def setup():\n  if False:\n    x = 4\n  print(x)\n",
+      "expected": "predicate",
+      "observed": {
+        "compiled": true,
+        "error": "Строка 4: Переменная «x» прочитана до присваивания.",
+        "serial": [],
+        "drive": {
+          "left": 0,
+          "right": 0,
+          "servoAngle": null,
+          "armTargets": null,
+          "armGripper": null,
+          "armTool": null,
+          "armToolActive": null,
+          "status": "Программа: Строка 4: Переменная «x» прочитана до присваивания.",
+          "error": "Строка 4: Переменная «x» прочитана до присваивания.",
+          "done": false
+        },
+        "trace": [
+          {
+            "at": 0.008333333333333333,
+            "clock": 0.008333333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": "Строка 4: Переменная «x» прочитана до присваивания.",
+            "done": false
+          }
+        ],
+        "runtime": {
+          "activeId": null,
+          "status": "Программа: Строка 4: Переменная «x» прочитана до присваивания.",
+          "error": "Строка 4: Переменная «x» прочитана до присваивания.",
+          "clock": 0.008333333333333333,
+          "serial": [],
+          "pins": {},
+          "variables": {},
+          "waiting": 0,
+          "done": false,
+          "sourceAuthority": "text",
+          "language": "python",
+          "sourceFingerprint": "3d94a0bf-7c3c16df-46",
+          "engine": "ASA Lab bounded Arduino runtime / Studio adapters",
+          "trace": []
+        }
+      }
+    },
+    {
+      "name": "Python local from setup cannot leak to loop",
+      "pass": true,
+      "source": "def setup():\n  x = 4\ndef loop():\n  print(x)\n",
+      "expected": "predicate",
+      "observed": {
+        "compiled": false,
+        "error": "Ошибка программы Arduino: Переменная «x» не объявлена в этой области.",
+        "serial": [],
+        "drive": {
+          "left": 0,
+          "right": 0,
+          "servoAngle": null,
+          "armTargets": null,
+          "armGripper": null,
+          "armTool": null,
+          "armToolActive": null,
+          "status": "Программа: Ошибка программы Arduino: Переменная «x» не объявлена в этой области.",
+          "error": "Ошибка программы Arduino: Переменная «x» не объявлена в этой области.",
+          "done": false
+        },
+        "trace": [
+          {
+            "at": 0.008333333333333333,
+            "clock": 0,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": "Ошибка программы Arduino: Переменная «x» не объявлена в этой области.",
+            "done": false
+          }
+        ],
+        "runtime": {
+          "activeId": null,
+          "status": "Программа: Ошибка программы Arduino: Переменная «x» не объявлена в этой области.",
+          "error": "Ошибка программы Arduino: Переменная «x» не объявлена в этой области.",
+          "clock": 0,
+          "serial": [],
+          "pins": {},
+          "variables": {},
+          "waiting": 0,
+          "done": false,
+          "sourceAuthority": "text",
+          "language": "python",
+          "sourceFingerprint": "9879cff7-d144c80f-44",
+          "engine": "ASA Lab bounded Arduino runtime / Studio adapters",
+          "trace": []
+        }
+      }
+    },
+    {
+      "name": "Python numeric helper parameter isolation",
+      "pass": true,
+      "source": "def helper(x):\n  x += 10\n  print(x)\ndef setup():\n  x = 2\n  helper(x)\n  print(x)\n",
+      "expected": [
+        "12",
+        "2"
+      ],
+      "observed": {
+        "compiled": true,
+        "error": null,
+        "serial": [
+          "12",
+          "2"
+        ],
+        "drive": {
+          "left": 0,
+          "right": 0,
+          "servoAngle": null,
+          "armTargets": null,
+          "armGripper": null,
+          "armTool": null,
+          "armToolActive": null,
+          "status": "Программа завершена",
+          "error": null,
+          "done": true
+        },
+        "trace": [
+          {
+            "at": 0.008333333333333333,
+            "clock": 0.008333333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": null,
+            "done": true
+          }
+        ],
+        "runtime": {
+          "activeId": null,
+          "status": "Программа завершена",
+          "error": null,
+          "clock": 0.008333333333333333,
+          "serial": [
+            "12",
+            "2"
+          ],
+          "pins": {},
+          "variables": {},
+          "waiting": 0.0006666666666666661,
+          "done": true,
+          "sourceAuthority": "text",
+          "language": "python",
+          "sourceFingerprint": "ff3806ab-42aa9d5f-80",
+          "engine": "ASA Lab bounded Arduino runtime / Studio adapters",
+          "trace": []
+        }
+      }
+    },
+    {
+      "name": "Python reserved True assignment",
+      "pass": true,
+      "source": "def setup():\n  True = 2\n  motors.wheels(90, 90)\n",
+      "expected": "predicate",
+      "observed": {
+        "compiled": false,
+        "error": "Строка 2: Имя занято API Studio: true",
+        "serial": [],
+        "drive": {
+          "left": 0,
+          "right": 0,
+          "servoAngle": null,
+          "armTargets": null,
+          "armGripper": null,
+          "armTool": null,
+          "armToolActive": null,
+          "status": "Программа: Строка 2: Имя занято API Studio: true",
+          "error": "Строка 2: Имя занято API Studio: true",
+          "done": false
+        },
+        "trace": [
+          {
+            "at": 0.008333333333333333,
+            "clock": 0,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": "Строка 2: Имя занято API Studio: true",
+            "done": false
+          }
+        ],
+        "runtime": {
+          "activeId": null,
+          "status": "Программа: Строка 2: Имя занято API Studio: true",
+          "error": "Строка 2: Имя занято API Studio: true",
+          "clock": 0,
+          "serial": [],
+          "pins": {},
+          "variables": {},
+          "waiting": 0,
+          "done": false,
+          "sourceAuthority": "text",
+          "language": "python",
+          "sourceFingerprint": "b372fa10-6b1a2f04-48",
+          "engine": "ASA Lab bounded Arduino runtime / Studio adapters",
+          "trace": []
+        }
+      }
+    },
+    {
+      "name": "Python keyword parameter rejected",
+      "pass": true,
+      "source": "def f(True):\n  pass\ndef setup():\n  f(1)\n",
+      "expected": "predicate",
+      "observed": {
+        "compiled": false,
+        "error": "Имя функции или параметра занято API Studio",
+        "serial": [],
+        "drive": {
+          "left": 0,
+          "right": 0,
+          "servoAngle": null,
+          "armTargets": null,
+          "armGripper": null,
+          "armTool": null,
+          "armToolActive": null,
+          "status": "Программа: Имя функции или параметра занято API Studio",
+          "error": "Имя функции или параметра занято API Studio",
+          "done": false
+        },
+        "trace": [
+          {
+            "at": 0.008333333333333333,
+            "clock": 0,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": "Имя функции или параметра занято API Studio",
+            "done": false
+          }
+        ],
+        "runtime": {
+          "activeId": null,
+          "status": "Программа: Имя функции или параметра занято API Studio",
+          "error": "Имя функции или параметра занято API Studio",
+          "clock": 0,
+          "serial": [],
+          "pins": {},
+          "variables": {},
+          "waiting": 0,
+          "done": false,
+          "sourceAuthority": "text",
+          "language": "python",
+          "sourceFingerprint": "c4cbe56f-9b661e9-40",
+          "engine": "ASA Lab bounded Arduino runtime / Studio adapters",
+          "trace": []
+        }
+      }
+    },
+    {
+      "name": "Python duplicate parameters rejected",
+      "pass": true,
+      "source": "def f(x, x):\n  print(x)\ndef setup():\n  f(1, 2)\n",
+      "expected": "predicate",
+      "observed": {
+        "compiled": false,
+        "error": "Функция f(): нужны именованные скалярные параметры без ссылок, указателей и значений по умолчанию.",
+        "serial": [],
+        "drive": {
+          "left": 0,
+          "right": 0,
+          "servoAngle": null,
+          "armTargets": null,
+          "armGripper": null,
+          "armTool": null,
+          "armToolActive": null,
+          "status": "Программа: Функция f(): нужны именованные скалярные параметры без ссылок, указателей и значений по умолчанию.",
+          "error": "Функция f(): нужны именованные скалярные параметры без ссылок, указателей и значений по умолчанию.",
+          "done": false
+        },
+        "trace": [
+          {
+            "at": 0.008333333333333333,
+            "clock": 0,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": "Функция f(): нужны именованные скалярные параметры без ссылок, указателей и значений по умолчанию.",
+            "done": false
+          }
+        ],
+        "runtime": {
+          "activeId": null,
+          "status": "Программа: Функция f(): нужны именованные скалярные параметры без ссылок, указателей и значений по умолчанию.",
+          "error": "Функция f(): нужны именованные скалярные параметры без ссылок, указателей и значений по умолчанию.",
+          "clock": 0,
+          "serial": [],
+          "pins": {},
+          "variables": {},
+          "waiting": 0,
+          "done": false,
+          "sourceAuthority": "text",
+          "language": "python",
+          "sourceFingerprint": "7dbc9dd2-bf9519ca-47",
+          "engine": "ASA Lab bounded Arduino runtime / Studio adapters",
+          "trace": []
+        }
+      }
+    },
+    {
+      "name": "Python randint noninteger bounds rejected",
+      "pass": true,
+      "source": "import random\ndef setup():\n  print(random.randint(1.5, 3.5))\n",
+      "expected": "predicate",
+      "observed": {
+        "compiled": true,
+        "error": "Строка 3: random.randint требует целые границы от -1000000 до 1000000 и low <= high",
+        "serial": [],
+        "drive": {
+          "left": 0,
+          "right": 0,
+          "servoAngle": null,
+          "armTargets": null,
+          "armGripper": null,
+          "armTool": null,
+          "armToolActive": null,
+          "status": "Программа: Строка 3: random.randint требует целые границы от -1000000 до 1000000 и low <= high",
+          "error": "Строка 3: random.randint требует целые границы от -1000000 до 1000000 и low <= high",
+          "done": false
+        },
+        "trace": [
+          {
+            "at": 0.008333333333333333,
+            "clock": 0.008333333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": "Строка 3: random.randint требует целые границы от -1000000 до 1000000 и low <= high",
+            "done": false
+          }
+        ],
+        "runtime": {
+          "activeId": null,
+          "status": "Программа: Строка 3: random.randint требует целые границы от -1000000 до 1000000 и low <= high",
+          "error": "Строка 3: random.randint требует целые границы от -1000000 до 1000000 и low <= high",
+          "clock": 0.008333333333333333,
+          "serial": [],
+          "pins": {},
+          "variables": {},
+          "waiting": 0,
+          "done": false,
+          "sourceAuthority": "text",
+          "language": "python",
+          "sourceFingerprint": "c7aa750a-550f6bc2-61",
+          "engine": "ASA Lab bounded Arduino runtime / Studio adapters",
+          "trace": []
+        }
+      }
+    },
+    {
+      "name": "Python text in numeric variable rejected",
+      "pass": true,
+      "source": "def setup():\n  x = \"hello\"\n  motors.wheels(90,90)\n",
+      "expected": "predicate",
+      "observed": {
+        "compiled": false,
+        "error": "Ошибка программы Arduino: Недопустимый символ «\"» в выражении.",
+        "serial": [],
+        "drive": {
+          "left": 0,
+          "right": 0,
+          "servoAngle": null,
+          "armTargets": null,
+          "armGripper": null,
+          "armTool": null,
+          "armToolActive": null,
+          "status": "Программа: Ошибка программы Arduino: Недопустимый символ «\"» в выражении.",
+          "error": "Ошибка программы Arduino: Недопустимый символ «\"» в выражении.",
+          "done": false
+        },
+        "trace": [
+          {
+            "at": 0.008333333333333333,
+            "clock": 0,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": "Ошибка программы Arduino: Недопустимый символ «\"» в выражении.",
+            "done": false
+          }
+        ],
+        "runtime": {
+          "activeId": null,
+          "status": "Программа: Ошибка программы Arduino: Недопустимый символ «\"» в выражении.",
+          "error": "Ошибка программы Arduino: Недопустимый символ «\"» в выражении.",
+          "clock": 0,
+          "serial": [],
+          "pins": {},
+          "variables": {},
+          "waiting": 0,
+          "done": false,
+          "sourceAuthority": "text",
+          "language": "python",
+          "sourceFingerprint": "8f46cebe-d1c23dba-50",
+          "engine": "ASA Lab bounded Arduino runtime / Studio adapters",
+          "trace": []
+        }
+      }
+    },
+    {
+      "name": "Python unsupported exponent before movement",
+      "pass": true,
+      "source": "def setup():\n  motors.wheels(90,90)\n  print(2 ** 3)\n",
+      "expected": "predicate",
+      "observed": {
+        "compiled": false,
+        "error": "Строка 3: Не закрыт вызов print",
+        "serial": [],
+        "drive": {
+          "left": 0,
+          "right": 0,
+          "servoAngle": null,
+          "armTargets": null,
+          "armGripper": null,
+          "armTool": null,
+          "armToolActive": null,
+          "status": "Программа: Строка 3: Не закрыт вызов print",
+          "error": "Строка 3: Не закрыт вызов print",
+          "done": false
+        },
+        "trace": [
+          {
+            "at": 0.008333333333333333,
+            "clock": 0,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": "Строка 3: Не закрыт вызов print",
+            "done": false
+          }
+        ],
+        "runtime": {
+          "activeId": null,
+          "status": "Программа: Строка 3: Не закрыт вызов print",
+          "error": "Строка 3: Не закрыт вызов print",
+          "clock": 0,
+          "serial": [],
+          "pins": {},
+          "variables": {},
+          "waiting": 0,
+          "done": false,
+          "sourceAuthority": "text",
+          "language": "python",
+          "sourceFingerprint": "84794b5a-16667082-52",
+          "engine": "ASA Lab bounded Arduino runtime / Studio adapters",
+          "trace": []
+        }
+      }
+    },
+    {
+      "name": "Python unknown import member",
+      "pass": true,
+      "source": "from asa_robot import nonexistent\ndef setup():\n  motors.wheels(90,90)\n  wait(.1)\n",
+      "expected": "predicate",
+      "observed": {
+        "compiled": false,
+        "error": "Строка 1: Не поддерживается импорт asa_robot: nonexistent",
+        "serial": [],
+        "drive": {
+          "left": 0,
+          "right": 0,
+          "servoAngle": null,
+          "armTargets": null,
+          "armGripper": null,
+          "armTool": null,
+          "armToolActive": null,
+          "status": "Программа: Строка 1: Не поддерживается импорт asa_robot: nonexistent",
+          "error": "Строка 1: Не поддерживается импорт asa_robot: nonexistent",
+          "done": false
+        },
+        "trace": [
+          {
+            "at": 0.008333333333333333,
+            "clock": 0,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": "Строка 1: Не поддерживается импорт asa_robot: nonexistent",
+            "done": false
+          }
+        ],
+        "runtime": {
+          "activeId": null,
+          "status": "Программа: Строка 1: Не поддерживается импорт asa_robot: nonexistent",
+          "error": "Строка 1: Не поддерживается импорт asa_robot: nonexistent",
+          "clock": 0,
+          "serial": [],
+          "pins": {},
+          "variables": {},
+          "waiting": 0,
+          "done": false,
+          "sourceAuthority": "text",
+          "language": "python",
+          "sourceFingerprint": "c3809520-7ec12112-81",
+          "engine": "ASA Lab bounded Arduino runtime / Studio adapters",
+          "trace": []
+        }
+      }
+    },
+    {
+      "name": "C++ unsupported top-level class",
+      "pass": true,
+      "source": "class Ignored {}; void setup(){motors.wheels(90,90);} void loop(){wait(1);}",
+      "expected": "predicate",
+      "observed": {
+        "compiled": false,
+        "error": "Не поддерживается верхнеуровневая конструкция C++. Допустимы числовые переменные и функции void setup()/loop()/помощники.",
+        "serial": [],
+        "drive": {
+          "left": 0,
+          "right": 0,
+          "servoAngle": null,
+          "armTargets": null,
+          "armGripper": null,
+          "armTool": null,
+          "armToolActive": null,
+          "status": "Программа: Не поддерживается верхнеуровневая конструкция C++. Допустимы числовые переменные и функции void setup()/loop()/помощники.",
+          "error": "Не поддерживается верхнеуровневая конструкция C++. Допустимы числовые переменные и функции void setup()/loop()/помощники.",
+          "done": false
+        },
+        "trace": [
+          {
+            "at": 0.008333333333333333,
+            "clock": 0,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": "Не поддерживается верхнеуровневая конструкция C++. Допустимы числовые переменные и функции void setup()/loop()/помощники.",
+            "done": false
+          }
+        ],
+        "runtime": {
+          "activeId": null,
+          "status": "Программа: Не поддерживается верхнеуровневая конструкция C++. Допустимы числовые переменные и функции void setup()/loop()/помощники.",
+          "error": "Не поддерживается верхнеуровневая конструкция C++. Допустимы числовые переменные и функции void setup()/loop()/помощники.",
+          "clock": 0,
+          "serial": [],
+          "pins": {},
+          "variables": {},
+          "waiting": 0,
+          "done": false,
+          "sourceAuthority": "text",
+          "language": "cpp",
+          "sourceFingerprint": "e3183b21-b60aff89-75",
+          "engine": "ASA Lab bounded Arduino runtime / Studio adapters",
+          "trace": []
+        }
+      }
+    },
+    {
+      "name": "C++ unsupported unused garbage",
+      "pass": true,
+      "source": "unknown; void setup(){motors.wheels(90,90);} void loop(){wait(1);}",
+      "expected": "predicate",
+      "observed": {
+        "compiled": false,
+        "error": "Не поддерживается верхнеуровневая конструкция C++. Допустимы числовые переменные и функции void setup()/loop()/помощники.",
+        "serial": [],
+        "drive": {
+          "left": 0,
+          "right": 0,
+          "servoAngle": null,
+          "armTargets": null,
+          "armGripper": null,
+          "armTool": null,
+          "armToolActive": null,
+          "status": "Программа: Не поддерживается верхнеуровневая конструкция C++. Допустимы числовые переменные и функции void setup()/loop()/помощники.",
+          "error": "Не поддерживается верхнеуровневая конструкция C++. Допустимы числовые переменные и функции void setup()/loop()/помощники.",
+          "done": false
+        },
+        "trace": [
+          {
+            "at": 0.008333333333333333,
+            "clock": 0,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": "Не поддерживается верхнеуровневая конструкция C++. Допустимы числовые переменные и функции void setup()/loop()/помощники.",
+            "done": false
+          }
+        ],
+        "runtime": {
+          "activeId": null,
+          "status": "Программа: Не поддерживается верхнеуровневая конструкция C++. Допустимы числовые переменные и функции void setup()/loop()/помощники.",
+          "error": "Не поддерживается верхнеуровневая конструкция C++. Допустимы числовые переменные и функции void setup()/loop()/помощники.",
+          "clock": 0,
+          "serial": [],
+          "pins": {},
+          "variables": {},
+          "waiting": 0,
+          "done": false,
+          "sourceAuthority": "text",
+          "language": "cpp",
+          "sourceFingerprint": "a65e951b-52f3ae5-66",
+          "engine": "ASA Lab bounded Arduino runtime / Studio adapters",
+          "trace": []
+        }
+      }
+    },
+    {
+      "name": "C++ dead unsupported command before movement",
+      "pass": true,
+      "source": "void setup(){motors.wheels(90,90);if(false){fetch(1);}} void loop(){wait(1);}",
+      "expected": "predicate",
+      "observed": {
+        "compiled": false,
+        "error": "Ошибка программы Arduino: Команда «fetch» не поддерживается в этом выражении.",
+        "serial": [],
+        "drive": {
+          "left": 0,
+          "right": 0,
+          "servoAngle": null,
+          "armTargets": null,
+          "armGripper": null,
+          "armTool": null,
+          "armToolActive": null,
+          "status": "Программа: Ошибка программы Arduino: Команда «fetch» не поддерживается в этом выражении.",
+          "error": "Ошибка программы Arduino: Команда «fetch» не поддерживается в этом выражении.",
+          "done": false
+        },
+        "trace": [
+          {
+            "at": 0.008333333333333333,
+            "clock": 0,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": "Ошибка программы Arduino: Команда «fetch» не поддерживается в этом выражении.",
+            "done": false
+          }
+        ],
+        "runtime": {
+          "activeId": null,
+          "status": "Программа: Ошибка программы Arduino: Команда «fetch» не поддерживается в этом выражении.",
+          "error": "Ошибка программы Arduino: Команда «fetch» не поддерживается в этом выражении.",
+          "clock": 0,
+          "serial": [],
+          "pins": {},
+          "variables": {},
+          "waiting": 0,
+          "done": false,
+          "sourceAuthority": "text",
+          "language": "cpp",
+          "sourceFingerprint": "ec8db040-2ef9e86e-77",
+          "engine": "ASA Lab bounded Arduino runtime / Studio adapters",
+          "trace": []
+        }
+      }
+    },
+    {
+      "name": "C++ direct eval rejected",
+      "pass": true,
+      "source": "void setup(){eval(1);motors.wheels(90,90);} void loop(){wait(1);}",
+      "expected": "predicate",
+      "observed": {
+        "compiled": false,
+        "error": "Ошибка программы Arduino: Команда «eval» не поддерживается в этом выражении.",
+        "serial": [],
+        "drive": {
+          "left": 0,
+          "right": 0,
+          "servoAngle": null,
+          "armTargets": null,
+          "armGripper": null,
+          "armTool": null,
+          "armToolActive": null,
+          "status": "Программа: Ошибка программы Arduino: Команда «eval» не поддерживается в этом выражении.",
+          "error": "Ошибка программы Arduino: Команда «eval» не поддерживается в этом выражении.",
+          "done": false
+        },
+        "trace": [
+          {
+            "at": 0.008333333333333333,
+            "clock": 0,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": "Ошибка программы Arduino: Команда «eval» не поддерживается в этом выражении.",
+            "done": false
+          }
+        ],
+        "runtime": {
+          "activeId": null,
+          "status": "Программа: Ошибка программы Arduino: Команда «eval» не поддерживается в этом выражении.",
+          "error": "Ошибка программы Arduino: Команда «eval» не поддерживается в этом выражении.",
+          "clock": 0,
+          "serial": [],
+          "pins": {},
+          "variables": {},
+          "waiting": 0,
+          "done": false,
+          "sourceAuthority": "text",
+          "language": "cpp",
+          "sourceFingerprint": "e8fad29b-6074bd5-65",
+          "engine": "ASA Lab bounded Arduino runtime / Studio adapters",
+          "trace": []
+        }
+      }
+    },
+    {
+      "name": "C++ typed cast executes once",
+      "pass": true,
+      "source": "void setup(){Serial.begin(9600);double x=3.7;Serial.println((int)x);Serial.println((float)5/2);}void loop(){delay(1000);}",
+      "expected": [
+        "3",
+        "2.5"
+      ],
+      "observed": {
+        "compiled": true,
+        "error": null,
+        "serial": [
+          "3",
+          "2.5"
+        ],
+        "drive": {
+          "left": 0,
+          "right": 0,
+          "servoAngle": null,
+          "armTargets": null,
+          "armGripper": null,
+          "armTool": null,
+          "armToolActive": null,
+          "status": "Ожидание",
+          "error": null,
+          "done": false
+        },
+        "trace": [
+          {
+            "at": 0.008333333333333333,
+            "clock": 0.008333333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.016666666666666666,
+            "clock": 0.016666666666666666,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.025,
+            "clock": 0.025,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.03333333333333333,
+            "clock": 0.03333333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.041666666666666664,
+            "clock": 0.041666666666666664,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.049999999999999996,
+            "clock": 0.049999999999999996,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.05833333333333333,
+            "clock": 0.05833333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.06666666666666667,
+            "clock": 0.06666666666666667,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.075,
+            "clock": 0.075,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.08333333333333333,
+            "clock": 0.08333333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.09166666666666666,
+            "clock": 0.09166666666666666,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.09999999999999999,
+            "clock": 0.09999999999999999,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.10833333333333332,
+            "clock": 0.10833333333333332,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.11666666666666665,
+            "clock": 0.11666666666666665,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.12499999999999999,
+            "clock": 0.12499999999999999,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.13333333333333333,
+            "clock": 0.13333333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.14166666666666666,
+            "clock": 0.14166666666666666,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.15,
+            "clock": 0.15,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.15833333333333333,
+            "clock": 0.15833333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.16666666666666666,
+            "clock": 0.16666666666666666,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.175,
+            "clock": 0.175,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.18333333333333332,
+            "clock": 0.18333333333333332,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.19166666666666665,
+            "clock": 0.19166666666666665,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.19999999999999998,
+            "clock": 0.19999999999999998,
+            "left": 0,
+            "right": 0,
+            "tool": null,
+            "targets": null,
+            "error": null,
+            "done": false
+          }
+        ],
+        "runtime": {
+          "activeId": null,
+          "status": "Ожидание",
+          "error": null,
+          "clock": 0.19999999999999998,
+          "serial": [
+            "3",
+            "2.5"
+          ],
+          "pins": {},
+          "variables": {},
+          "waiting": 0.8,
+          "done": false,
+          "sourceAuthority": "text",
+          "language": "cpp",
+          "sourceFingerprint": "c311780a-3e18c526-121",
+          "engine": "ASA Lab bounded Arduino runtime / Studio adapters",
+          "trace": []
+        }
+      }
+    },
+    {
+      "name": "cpp host tool feedback does not restart setup",
+      "pass": true,
+      "source": "void setup(){armTool(ArmTool::Suction);wait(.05);armTool(ArmTool::Pen);wait(.05);armJoint(1,20);}void loop(){wait(1);}",
+      "expected": "predicate",
+      "observed": {
+        "compiled": true,
+        "error": null,
+        "serial": [],
+        "drive": {
+          "left": 0,
+          "right": 0,
+          "servoAngle": null,
+          "armTargets": [
+            20,
+            35,
+            20,
+            0
+          ],
+          "armGripper": null,
+          "armTool": "pen",
+          "armToolActive": false,
+          "status": "Ожидание",
+          "error": null,
+          "done": false
+        },
+        "trace": [
+          {
+            "at": 0.008333333333333333,
+            "clock": 0.008333333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.016666666666666666,
+            "clock": 0.016666666666666666,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.025,
+            "clock": 0.025,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.03333333333333333,
+            "clock": 0.03333333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.041666666666666664,
+            "clock": 0.041666666666666664,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.049999999999999996,
+            "clock": 0.049999999999999996,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.05833333333333333,
+            "clock": 0.05833333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": "pen",
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.06666666666666667,
+            "clock": 0.06666666666666667,
+            "left": 0,
+            "right": 0,
+            "tool": "pen",
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.075,
+            "clock": 0.075,
+            "left": 0,
+            "right": 0,
+            "tool": "pen",
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.08333333333333333,
+            "clock": 0.08333333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": "pen",
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.09166666666666666,
+            "clock": 0.09166666666666666,
+            "left": 0,
+            "right": 0,
+            "tool": "pen",
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.09999999999999999,
+            "clock": 0.09999999999999999,
+            "left": 0,
+            "right": 0,
+            "tool": "pen",
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.10833333333333332,
+            "clock": 0.10833333333333332,
+            "left": 0,
+            "right": 0,
+            "tool": "pen",
+            "targets": [
+              20,
+              35,
+              20,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.11666666666666665,
+            "clock": 0.11666666666666665,
+            "left": 0,
+            "right": 0,
+            "tool": "pen",
+            "targets": [
+              20,
+              35,
+              20,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.12499999999999999,
+            "clock": 0.12499999999999999,
+            "left": 0,
+            "right": 0,
+            "tool": "pen",
+            "targets": [
+              20,
+              35,
+              20,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.13333333333333333,
+            "clock": 0.13333333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": "pen",
+            "targets": [
+              20,
+              35,
+              20,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.14166666666666666,
+            "clock": 0.14166666666666666,
+            "left": 0,
+            "right": 0,
+            "tool": "pen",
+            "targets": [
+              20,
+              35,
+              20,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.15,
+            "clock": 0.15,
+            "left": 0,
+            "right": 0,
+            "tool": "pen",
+            "targets": [
+              20,
+              35,
+              20,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.15833333333333333,
+            "clock": 0.15833333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": "pen",
+            "targets": [
+              20,
+              35,
+              20,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.16666666666666666,
+            "clock": 0.16666666666666666,
+            "left": 0,
+            "right": 0,
+            "tool": "pen",
+            "targets": [
+              20,
+              35,
+              20,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.175,
+            "clock": 0.175,
+            "left": 0,
+            "right": 0,
+            "tool": "pen",
+            "targets": [
+              20,
+              35,
+              20,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.18333333333333332,
+            "clock": 0.18333333333333332,
+            "left": 0,
+            "right": 0,
+            "tool": "pen",
+            "targets": [
+              20,
+              35,
+              20,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.19166666666666665,
+            "clock": 0.19166666666666665,
+            "left": 0,
+            "right": 0,
+            "tool": "pen",
+            "targets": [
+              20,
+              35,
+              20,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.19999999999999998,
+            "clock": 0.19999999999999998,
+            "left": 0,
+            "right": 0,
+            "tool": "pen",
+            "targets": [
+              20,
+              35,
+              20,
+              0
+            ],
+            "error": null,
+            "done": false
+          }
+        ],
+        "runtime": {
+          "activeId": null,
+          "status": "Ожидание",
+          "error": null,
+          "clock": 0.19999999999999998,
+          "serial": [],
+          "pins": {},
+          "variables": {},
+          "waiting": 0.9000000014901162,
+          "done": false,
+          "sourceAuthority": "text",
+          "language": "cpp",
+          "sourceFingerprint": "e85693c3-d1fd8b05-118",
+          "engine": "ASA Lab bounded Arduino runtime / Studio adapters",
+          "trace": [
+            {
+              "at": 0,
+              "command": "_asaTool",
+              "args": [
+                1
+              ]
+            },
+            {
+              "at": 0.05000000074505806,
+              "command": "_asaTool",
+              "args": [
+                2
+              ]
+            },
+            {
+              "at": 0.10000000149011612,
+              "command": "_asaJoint",
+              "args": [
+                1,
+                20
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "python host tool feedback does not restart setup",
+      "pass": true,
+      "source": "def setup():\n  robot.tool(\"suction\")\n  wait(.05)\n  robot.tool(\"pen\")\n  wait(.05)\n  robot.joint(1,20)\ndef loop():\n  wait(1)\n",
+      "expected": "predicate",
+      "observed": {
+        "compiled": true,
+        "error": null,
+        "serial": [],
+        "drive": {
+          "left": 0,
+          "right": 0,
+          "servoAngle": null,
+          "armTargets": [
+            20,
+            35,
+            20,
+            0
+          ],
+          "armGripper": null,
+          "armTool": "pen",
+          "armToolActive": false,
+          "status": "Ожидание",
+          "error": null,
+          "done": false
+        },
+        "trace": [
+          {
+            "at": 0.008333333333333333,
+            "clock": 0.008333333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.016666666666666666,
+            "clock": 0.016666666666666666,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.025,
+            "clock": 0.025,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.03333333333333333,
+            "clock": 0.03333333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.041666666666666664,
+            "clock": 0.041666666666666664,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.049999999999999996,
+            "clock": 0.049999999999999996,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.05833333333333333,
+            "clock": 0.05833333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": "pen",
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.06666666666666667,
+            "clock": 0.06666666666666667,
+            "left": 0,
+            "right": 0,
+            "tool": "pen",
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.075,
+            "clock": 0.075,
+            "left": 0,
+            "right": 0,
+            "tool": "pen",
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.08333333333333333,
+            "clock": 0.08333333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": "pen",
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.09166666666666666,
+            "clock": 0.09166666666666666,
+            "left": 0,
+            "right": 0,
+            "tool": "pen",
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.09999999999999999,
+            "clock": 0.09999999999999999,
+            "left": 0,
+            "right": 0,
+            "tool": "pen",
+            "targets": null,
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.10833333333333332,
+            "clock": 0.10833333333333332,
+            "left": 0,
+            "right": 0,
+            "tool": "pen",
+            "targets": [
+              20,
+              35,
+              20,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.11666666666666665,
+            "clock": 0.11666666666666665,
+            "left": 0,
+            "right": 0,
+            "tool": "pen",
+            "targets": [
+              20,
+              35,
+              20,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.12499999999999999,
+            "clock": 0.12499999999999999,
+            "left": 0,
+            "right": 0,
+            "tool": "pen",
+            "targets": [
+              20,
+              35,
+              20,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.13333333333333333,
+            "clock": 0.13333333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": "pen",
+            "targets": [
+              20,
+              35,
+              20,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.14166666666666666,
+            "clock": 0.14166666666666666,
+            "left": 0,
+            "right": 0,
+            "tool": "pen",
+            "targets": [
+              20,
+              35,
+              20,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.15,
+            "clock": 0.15,
+            "left": 0,
+            "right": 0,
+            "tool": "pen",
+            "targets": [
+              20,
+              35,
+              20,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.15833333333333333,
+            "clock": 0.15833333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": "pen",
+            "targets": [
+              20,
+              35,
+              20,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.16666666666666666,
+            "clock": 0.16666666666666666,
+            "left": 0,
+            "right": 0,
+            "tool": "pen",
+            "targets": [
+              20,
+              35,
+              20,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.175,
+            "clock": 0.175,
+            "left": 0,
+            "right": 0,
+            "tool": "pen",
+            "targets": [
+              20,
+              35,
+              20,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.18333333333333332,
+            "clock": 0.18333333333333332,
+            "left": 0,
+            "right": 0,
+            "tool": "pen",
+            "targets": [
+              20,
+              35,
+              20,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.19166666666666665,
+            "clock": 0.19166666666666665,
+            "left": 0,
+            "right": 0,
+            "tool": "pen",
+            "targets": [
+              20,
+              35,
+              20,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.19999999999999998,
+            "clock": 0.19999999999999998,
+            "left": 0,
+            "right": 0,
+            "tool": "pen",
+            "targets": [
+              20,
+              35,
+              20,
+              0
+            ],
+            "error": null,
+            "done": false
+          }
+        ],
+        "runtime": {
+          "activeId": null,
+          "status": "Ожидание",
+          "error": null,
+          "clock": 0.19999999999999998,
+          "serial": [],
+          "pins": {},
+          "variables": {},
+          "waiting": 0.9000000014901162,
+          "done": false,
+          "sourceAuthority": "text",
+          "language": "python",
+          "sourceFingerprint": "889e4f05-ce6cafe3-123",
+          "engine": "ASA Lab bounded Arduino runtime / Studio adapters",
+          "trace": [
+            {
+              "at": 0,
+              "command": "_asaTool",
+              "args": [
+                1
+              ]
+            },
+            {
+              "at": 0.05000000074505806,
+              "command": "_asaTool",
+              "args": [
+                2
+              ]
+            },
+            {
+              "at": 0.10000000149011612,
+              "command": "_asaJoint",
+              "args": [
+                1,
+                20
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "generated C++ draft with host tool feedback simple",
+      "pass": true,
+      "observed": {
+        "compiled": true,
+        "error": null,
+        "serial": [],
+        "drive": {
+          "left": 0,
+          "right": 0,
+          "servoAngle": null,
+          "armTargets": [
+            -30,
+            50.71607971191406,
+            7.613920211791992,
+            0
+          ],
+          "armGripper": null,
+          "armTool": "suction",
+          "armToolActive": false,
+          "status": "Ожидание",
+          "error": null,
+          "done": false
+        },
+        "trace": [
+          {
+            "at": 0.008333333333333333,
+            "clock": 0.008333333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.016666666666666666,
+            "clock": 0.016666666666666666,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.025,
+            "clock": 0.025,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.03333333333333333,
+            "clock": 0.03333333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.041666666666666664,
+            "clock": 0.041666666666666664,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.049999999999999996,
+            "clock": 0.049999999999999996,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.05833333333333333,
+            "clock": 0.05833333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.06666666666666667,
+            "clock": 0.06666666666666667,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.075,
+            "clock": 0.075,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.08333333333333333,
+            "clock": 0.08333333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.09166666666666666,
+            "clock": 0.09166666666666666,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.09999999999999999,
+            "clock": 0.09999999999999999,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.10833333333333332,
+            "clock": 0.10833333333333332,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.11666666666666665,
+            "clock": 0.11666666666666665,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.12499999999999999,
+            "clock": 0.12499999999999999,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.13333333333333333,
+            "clock": 0.13333333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.14166666666666666,
+            "clock": 0.14166666666666666,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.15,
+            "clock": 0.15,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.15833333333333333,
+            "clock": 0.15833333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.16666666666666666,
+            "clock": 0.16666666666666666,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.175,
+            "clock": 0.175,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.18333333333333332,
+            "clock": 0.18333333333333332,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.19166666666666665,
+            "clock": 0.19166666666666665,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.19999999999999998,
+            "clock": 0.19999999999999998,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.20833333333333331,
+            "clock": 0.20833333333333331,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.21666666666666665,
+            "clock": 0.21666666666666665,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.22499999999999998,
+            "clock": 0.22499999999999998,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.2333333333333333,
+            "clock": 0.2333333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.24166666666666664,
+            "clock": 0.24166666666666664,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.24999999999999997,
+            "clock": 0.24999999999999997,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.2583333333333333,
+            "clock": 0.2583333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.26666666666666666,
+            "clock": 0.26666666666666666,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.275,
+            "clock": 0.275,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.2833333333333334,
+            "clock": 0.2833333333333334,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.29166666666666674,
+            "clock": 0.29166666666666674,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.3000000000000001,
+            "clock": 0.3000000000000001,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          }
+        ],
+        "runtime": {
+          "activeId": null,
+          "status": "Ожидание",
+          "error": null,
+          "clock": 0.3000000000000001,
+          "serial": [],
+          "pins": {},
+          "variables": {},
+          "waiting": 1.7,
+          "done": false,
+          "sourceAuthority": "text",
+          "language": "cpp",
+          "sourceFingerprint": "93b6f64d-88ac2d85-3074",
+          "engine": "ASA Lab bounded Arduino runtime / Studio adapters",
+          "trace": [
+            {
+              "at": 0,
+              "command": "_asaTool",
+              "args": [
+                0
+              ]
+            },
+            {
+              "at": 0,
+              "command": "_asaTool",
+              "args": [
+                1
+              ]
+            },
+            {
+              "at": 0,
+              "command": "_asaToolActive",
+              "args": [
+                0
+              ]
+            },
+            {
+              "at": 0,
+              "command": "_asaJoint",
+              "args": [
+                1,
+                -30
+              ]
+            },
+            {
+              "at": 0,
+              "command": "_asaJoint",
+              "args": [
+                2,
+                50.71607971191406
+              ]
+            },
+            {
+              "at": 0,
+              "command": "_asaJoint",
+              "args": [
+                3,
+                7.613920211791992
+              ]
+            },
+            {
+              "at": 0,
+              "command": "_asaJoint",
+              "args": [
+                4,
+                0
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "generated C++ draft with host tool feedback arduino",
+      "pass": true,
+      "observed": {
+        "compiled": true,
+        "error": null,
+        "serial": [],
+        "drive": {
+          "left": 0,
+          "right": 0,
+          "servoAngle": null,
+          "armTargets": [
+            -30,
+            50.71607971191406,
+            7.613920211791992,
+            0
+          ],
+          "armGripper": null,
+          "armTool": "suction",
+          "armToolActive": false,
+          "status": "Ожидание",
+          "error": null,
+          "done": false
+        },
+        "trace": [
+          {
+            "at": 0.008333333333333333,
+            "clock": 0.008333333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.016666666666666666,
+            "clock": 0.016666666666666666,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.025,
+            "clock": 0.025,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.03333333333333333,
+            "clock": 0.03333333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.041666666666666664,
+            "clock": 0.041666666666666664,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.049999999999999996,
+            "clock": 0.049999999999999996,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.05833333333333333,
+            "clock": 0.05833333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.06666666666666667,
+            "clock": 0.06666666666666667,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.075,
+            "clock": 0.075,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.08333333333333333,
+            "clock": 0.08333333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.09166666666666666,
+            "clock": 0.09166666666666666,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.09999999999999999,
+            "clock": 0.09999999999999999,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.10833333333333332,
+            "clock": 0.10833333333333332,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.11666666666666665,
+            "clock": 0.11666666666666665,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.12499999999999999,
+            "clock": 0.12499999999999999,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.13333333333333333,
+            "clock": 0.13333333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.14166666666666666,
+            "clock": 0.14166666666666666,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.15,
+            "clock": 0.15,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.15833333333333333,
+            "clock": 0.15833333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.16666666666666666,
+            "clock": 0.16666666666666666,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.175,
+            "clock": 0.175,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.18333333333333332,
+            "clock": 0.18333333333333332,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.19166666666666665,
+            "clock": 0.19166666666666665,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.19999999999999998,
+            "clock": 0.19999999999999998,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.20833333333333331,
+            "clock": 0.20833333333333331,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.21666666666666665,
+            "clock": 0.21666666666666665,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.22499999999999998,
+            "clock": 0.22499999999999998,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.2333333333333333,
+            "clock": 0.2333333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.24166666666666664,
+            "clock": 0.24166666666666664,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.24999999999999997,
+            "clock": 0.24999999999999997,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.2583333333333333,
+            "clock": 0.2583333333333333,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.26666666666666666,
+            "clock": 0.26666666666666666,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.275,
+            "clock": 0.275,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.2833333333333334,
+            "clock": 0.2833333333333334,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.29166666666666674,
+            "clock": 0.29166666666666674,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          },
+          {
+            "at": 0.3000000000000001,
+            "clock": 0.3000000000000001,
+            "left": 0,
+            "right": 0,
+            "tool": "suction",
+            "targets": [
+              -30,
+              50.71607971191406,
+              7.613920211791992,
+              0
+            ],
+            "error": null,
+            "done": false
+          }
+        ],
+        "runtime": {
+          "activeId": null,
+          "status": "Ожидание",
+          "error": null,
+          "clock": 0.3000000000000001,
+          "serial": [],
+          "pins": {},
+          "variables": {},
+          "waiting": 1.7,
+          "done": false,
+          "sourceAuthority": "text",
+          "language": "cpp",
+          "sourceFingerprint": "a95bb826-4ccbfe3e-3137",
+          "engine": "ASA Lab bounded Arduino runtime / Studio adapters",
+          "trace": [
+            {
+              "at": 0,
+              "command": "_asaTool",
+              "args": [
+                0
+              ]
+            },
+            {
+              "at": 0,
+              "command": "_asaTool",
+              "args": [
+                1
+              ]
+            },
+            {
+              "at": 0,
+              "command": "_asaToolActive",
+              "args": [
+                0
+              ]
+            },
+            {
+              "at": 0,
+              "command": "_asaJoint",
+              "args": [
+                1,
+                -30
+              ]
+            },
+            {
+              "at": 0,
+              "command": "_asaJoint",
+              "args": [
+                2,
+                50.71607971191406
+              ]
+            },
+            {
+              "at": 0,
+              "command": "_asaJoint",
+              "args": [
+                3,
+                7.613920211791992
+              ]
+            },
+            {
+              "at": 0,
+              "command": "_asaJoint",
+              "args": [
+                4,
+                0
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "pause resume reset source-clock",
+      "pass": true,
+      "observed": {
+        "before": 0.09999999999999999,
+        "retained": true,
+        "paused": {
+          "left": 0,
+          "right": 0,
+          "servoAngle": null,
+          "armTargets": null,
+          "armGripper": null,
+          "armTool": null,
+          "armToolActive": null,
+          "status": "Ожидание",
+          "error": null,
+          "done": false
+        },
+        "resumed": {
+          "compiled": true,
+          "error": null,
+          "serial": [],
+          "drive": {
+            "left": -0.4,
+            "right": 0.5,
+            "servoAngle": null,
+            "armTargets": null,
+            "armGripper": null,
+            "armTool": null,
+            "armToolActive": null,
+            "status": "Ожидание",
+            "error": null,
+            "done": false
+          },
+          "trace": [
+            {
+              "at": 0.10833333333333332,
+              "clock": 0.10833333333333332,
+              "left": 0.2,
+              "right": 0.3,
+              "tool": null,
+              "targets": null,
+              "error": null,
+              "done": false
+            },
+            {
+              "at": 0.11666666666666665,
+              "clock": 0.11666666666666665,
+              "left": 0.2,
+              "right": 0.3,
+              "tool": null,
+              "targets": null,
+              "error": null,
+              "done": false
+            },
+            {
+              "at": 0.12499999999999999,
+              "clock": 0.12499999999999999,
+              "left": 0.2,
+              "right": 0.3,
+              "tool": null,
+              "targets": null,
+              "error": null,
+              "done": false
+            },
+            {
+              "at": 0.13333333333333333,
+              "clock": 0.13333333333333333,
+              "left": 0.2,
+              "right": 0.3,
+              "tool": null,
+              "targets": null,
+              "error": null,
+              "done": false
+            },
+            {
+              "at": 0.14166666666666666,
+              "clock": 0.14166666666666666,
+              "left": 0.2,
+              "right": 0.3,
+              "tool": null,
+              "targets": null,
+              "error": null,
+              "done": false
+            },
+            {
+              "at": 0.15,
+              "clock": 0.15,
+              "left": 0.2,
+              "right": 0.3,
+              "tool": null,
+              "targets": null,
+              "error": null,
+              "done": false
+            },
+            {
+              "at": 0.15833333333333333,
+              "clock": 0.15833333333333333,
+              "left": 0.2,
+              "right": 0.3,
+              "tool": null,
+              "targets": null,
+              "error": null,
+              "done": false
+            },
+            {
+              "at": 0.16666666666666666,
+              "clock": 0.16666666666666666,
+              "left": 0.2,
+              "right": 0.3,
+              "tool": null,
+              "targets": null,
+              "error": null,
+              "done": false
+            },
+            {
+              "at": 0.175,
+              "clock": 0.175,
+              "left": 0.2,
+              "right": 0.3,
+              "tool": null,
+              "targets": null,
+              "error": null,
+              "done": false
+            },
+            {
+              "at": 0.18333333333333332,
+              "clock": 0.18333333333333332,
+              "left": 0.2,
+              "right": 0.3,
+              "tool": null,
+              "targets": null,
+              "error": null,
+              "done": false
+            },
+            {
+              "at": 0.19166666666666665,
+              "clock": 0.19166666666666665,
+              "left": 0.2,
+              "right": 0.3,
+              "tool": null,
+              "targets": null,
+              "error": null,
+              "done": false
+            },
+            {
+              "at": 0.19999999999999998,
+              "clock": 0.19999999999999998,
+              "left": 0.2,
+              "right": 0.3,
+              "tool": null,
+              "targets": null,
+              "error": null,
+              "done": false
+            },
+            {
+              "at": 0.20833333333333331,
+              "clock": 0.20833333333333331,
+              "left": -0.4,
+              "right": 0.5,
+              "tool": null,
+              "targets": null,
+              "error": null,
+              "done": false
+            },
+            {
+              "at": 0.21666666666666665,
+              "clock": 0.21666666666666665,
+              "left": -0.4,
+              "right": 0.5,
+              "tool": null,
+              "targets": null,
+              "error": null,
+              "done": false
+            },
+            {
+              "at": 0.22499999999999998,
+              "clock": 0.22499999999999998,
+              "left": -0.4,
+              "right": 0.5,
+              "tool": null,
+              "targets": null,
+              "error": null,
+              "done": false
+            },
+            {
+              "at": 0.2333333333333333,
+              "clock": 0.2333333333333333,
+              "left": -0.4,
+              "right": 0.5,
+              "tool": null,
+              "targets": null,
+              "error": null,
+              "done": false
+            },
+            {
+              "at": 0.24166666666666664,
+              "clock": 0.24166666666666664,
+              "left": -0.4,
+              "right": 0.5,
+              "tool": null,
+              "targets": null,
+              "error": null,
+              "done": false
+            },
+            {
+              "at": 0.24999999999999997,
+              "clock": 0.24999999999999997,
+              "left": -0.4,
+              "right": 0.5,
+              "tool": null,
+              "targets": null,
+              "error": null,
+              "done": false
+            }
+          ],
+          "runtime": {
+            "activeId": null,
+            "status": "Ожидание",
+            "error": null,
+            "clock": 0.24999999999999997,
+            "serial": [],
+            "pins": {},
+            "variables": {},
+            "waiting": 0.9500000029802322,
+            "done": false,
+            "sourceAuthority": "text",
+            "language": "cpp",
+            "sourceFingerprint": "eb8e1b32-630b194c-87",
+            "engine": "ASA Lab bounded Arduino runtime / Studio adapters",
+            "trace": [
+              {
+                "at": 0,
+                "command": "_asaWheels",
+                "args": [
+                  20,
+                  30
+                ]
+              },
+              {
+                "at": 0.20000000298023224,
+                "command": "_asaWheels",
+                "args": [
+                  -40,
+                  50
+                ]
+              }
+            ]
+          }
+        },
+        "reset": {
+          "compiled": true,
+          "error": null,
+          "serial": [],
+          "drive": {
+            "left": 0.2,
+            "right": 0.3,
+            "servoAngle": null,
+            "armTargets": null,
+            "armGripper": null,
+            "armTool": null,
+            "armToolActive": null,
+            "status": "Ожидание",
+            "error": null,
+            "done": false
+          },
+          "trace": [
+            {
+              "at": 0.008333333333333333,
+              "clock": 0.008333333333333333,
+              "left": 0.2,
+              "right": 0.3,
+              "tool": null,
+              "targets": null,
+              "error": null,
+              "done": false
+            }
+          ],
+          "runtime": {
+            "activeId": null,
+            "status": "Ожидание",
+            "error": null,
+            "clock": 0.008333333333333333,
+            "serial": [],
+            "pins": {},
+            "variables": {},
+            "waiting": 0.1916666696468989,
+            "done": false,
+            "sourceAuthority": "text",
+            "language": "cpp",
+            "sourceFingerprint": "eb8e1b32-630b194c-87",
+            "engine": "ASA Lab bounded Arduino runtime / Studio adapters",
+            "trace": [
+              {
+                "at": 0,
+                "command": "_asaWheels",
+                "args": [
+                  20,
+                  30
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

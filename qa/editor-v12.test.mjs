@@ -1,6 +1,8 @@
+import {MAIN_DEPENDENCIES_V17} from './main-dependencies-v17.mjs';
 import {normalizeManipulator,createManipulatorConfig,MANIPULATOR_PRESETS,MANIPULATOR_LIMITS} from '../src/manipulator-v15.js';
 import {normalizeProgramV14,stepProgramV14,resetProgramV14,templateProgramV14,templateArmProgramV15} from '../src/program-runtime-v14.js';
 import {applyCourseWidth} from '../src/field-controls-v14.js';
+import {programToScratchStateV15} from '../src/program-scratch-adapter-v15.js';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -24,11 +26,11 @@ const source=readFileSync(new URL('../src/main.js',import.meta.url),'utf8');
 function actualFunction(name){const start=source.indexOf('function '+name+'(');assert.ok(start>=0,'Production handler '+name);let end=source.indexOf('\n',start);while(end>=0){const text=source.slice(start,end);try{new vm.Script('('+text+')');return text;}catch(e){if(!(e instanceof SyntaxError))throw e;}end=source.indexOf('\n',end+1);}throw Error('Cannot extract '+name);}
 const declarations=source.slice(source.indexOf('const clone='),source.indexOf('function button('));
 const restoreSaved=source.split('\n').find(line=>line.startsWith('try{const raw=localStorage.getItem(STORE)'));
-const names=['normalizeRobot','adaptRearSupport','compactRobot','projectData','historyData','checkpoint','pause','stop','editStart','editEnd','restoreSnapshot','undo','redo','markDirty','saveProject','validateProject','applyFieldDocument','protectedFieldResize','changeFieldSetting','loadFieldPreset'];
+const names=['normalizeRobot','adaptRearSupport','compactRobot','projectData','historyData','checkpoint','pause','stop','editStart','editEnd','restoreSnapshot','undo','redo','markDirty','saveProject','validateProject','applyFieldDocument','protectedFieldResize','changeFieldSetting','loadFieldPreset','mergePatch'];
 function mainHarness(saved={}){
  const calls=[],messages=[],storage=new Map(Object.entries(saved));
- const context=vm.createContext({normalizeManipulator,createManipulatorConfig,MANIPULATOR_PRESETS,MANIPULATOR_LIMITS,placeRobotOnSurface,normalizeProgramV14,stepProgramV14,resetProgramV14,templateProgramV14,templateArmProgramV15,applyCourseWidth,...Object.fromEntries(['refreshViews','renderToolbar','renderInspector','renderWorkspace','updateMetrics','updateHistory','updateSaveStatus'].map(k=>[k,()=>calls.push(k)])),structuredClone,Blob,
-  console:{info:(...args)=>messages.push(args.join(' '))},SLOT_LABELS,defaultRobotParts,kitParts,getComponent,normalizeCatalogRobot,getAssemblyIssues,getRobotMechanics,getRobotMassProperties,getRobotPusherPose,getStandardCompatibilityIssues,validateCustomParts,getCustomComponent,customGeometryWarnings,readAssemblySettings,migrateStarterLayoutV8,makeFieldObject,normalizeFieldObject,createFieldPresetV9,applyFieldPropertyPatch,getFieldObjectExtents,normalizeFieldMark,createPusherExperiment,
+ const context=vm.createContext({...MAIN_DEPENDENCIES_V17,normalizeManipulator,createManipulatorConfig,MANIPULATOR_PRESETS,MANIPULATOR_LIMITS,placeRobotOnSurface,normalizeProgramV14:raw=>{calls.push('normalizeProgram');return normalizeProgramV14(raw);},stepProgramV14,resetProgramV14:state=>{calls.push('resetProgram');return resetProgramV14(state);},templateProgramV14,templateArmProgramV15,applyCourseWidth,...Object.fromEntries(['refreshViews','renderToolbar','renderInspector','renderWorkspace','updateMetrics','updateHistory','updateSaveStatus'].map(k=>[k,()=>calls.push(k)])),structuredClone,Blob,
+  console:{info:(...args)=>messages.push(args.join(' '))},SLOT_LABELS,defaultRobotParts,kitParts,getComponent,normalizeCatalogRobot:robot=>{calls.push('normalizeCatalogRobot');return normalizeCatalogRobot(robot);},getAssemblyIssues,getRobotMechanics,getRobotMassProperties,getRobotPusherPose,getStandardCompatibilityIssues,validateCustomParts,getCustomComponent,customGeometryWarnings,readAssemblySettings,migrateStarterLayoutV8,makeFieldObject,normalizeFieldObject,createFieldPresetV9,applyFieldPropertyPatch,getFieldObjectExtents,normalizeFieldMark,createPusherExperiment,
   invalidateSimulation:state=>{calls.push('invalidate');return invalidateSimulation(state);},toast:message=>messages.push(message),localStorage:{getItem:key=>storage.get(key)??null,setItem:(key,value)=>storage.set(key,value)},
   window:{matchMedia:()=>({matches:false}),Robotics3D:{resetSimulation:(...args)=>{calls.push('resetSimulation');return resetSimulation(...args);}}},mockFieldUI:{close:()=>calls.push('close'),refreshPanel:()=>calls.push('panel')},mockMainView:{fit:()=>calls.push('fit'),setCamera:(...args)=>calls.push(['camera',...args])},mockAudio:{setEnabled:(...args)=>calls.push(['audio',args[0]]),unlock:()=>calls.push('unlock')}
  });
@@ -40,7 +42,7 @@ const checks=[],failures=[],measurements={};
 async function check(name,fn){try{await fn();checks.push(name);}catch(e){failures.push({name,message:e.message,stack:e.stack});}}
 
 await check('actual startup uses the purposeful starter program and quiet view defaults',()=>{
- const h=mainHarness();assert.equal(h.state.tab,'field');assert.equal(h.state.program.pattern,'line');assert.equal(h.state.program.speed,24);assert.equal(h.state.program.avoid,false);assert.equal(h.state.field.stopAtFinish,true);assert.deepEqual(copy(h.state.view),{grid:true,rays:false,lineSensors:false,trail:true,sound:false,finishEffects:true});assert.equal(h.state.objects.filter(o=>o.zoneType==='checkpoint').length,3);
+ const h=mainHarness();assert.equal(h.state.tab,'field');assert.equal(h.state.program.pattern,'line');assert.equal(h.state.program.speed,24);assert.equal(h.state.program.avoid,false);assert.equal(h.state.field.stopAtFinish,true);assert.deepEqual(copy(h.state.view),{grid:true,checkpoints:true,checkpointNumbers:true,rays:false,lineSensors:false,trail:true,sound:false,finishEffects:true});assert.equal(h.state.objects.filter(o=>o.zoneType==='checkpoint').length,3);
 });
 await check('field-only application keeps robot, program and circuit, replaces only the arena and is undoable',()=>{
  const h=mainHarness();Object.assign(h.state.program,{mode:'cpp',cppCustom:'const int preserved = 7;',speed:17,pattern:'square'});Object.assign(h.state.circuit,{powered:false,motorLeft:false,lineSensorConnected:false});h.state.robot.servoLevel='upper';h.state.view.centerMass=true;h.state.view.trail=false;h.state.sim.time=24;h.state.sim.running=true;h.state.selected={kind:'object',id:'lab-prop-1'};
@@ -49,13 +51,36 @@ await check('field-only application keeps robot, program and circuit, replaces o
  h.call('undo');assert.deepEqual(copy(h.state.field),before.field);assert.deepEqual(copy(h.state.view),before.view);assert.deepEqual(copy(h.state.program),before.program);assert.deepEqual(copy(h.state.circuit),before.circuit);
 });
 await check('actual current project save/reopen retains every view toggle, stop-at-finish and local field association',()=>{
- const h=mainHarness();Object.assign(h.state.view,{grid:false,rays:true,lineSensors:true,trail:false,sound:true,finishEffects:false,centerMass:true});Object.assign(h.state.field,{stopAtFinish:false,libraryId:'field-lesson-2',libraryName:'Урок 2'});h.call('saveProject');assert.ok(h.storage.has('asa-robotics-studio-v16'));
- const data=JSON.parse(h.storage.get('asa-robotics-studio-v16'));assert.equal(data.version,16);const reopened=mainHarness(Object.fromEntries(h.storage));assert.deepEqual(copy(reopened.state.view),copy(h.state.view));assert.equal(reopened.state.field.stopAtFinish,false);assert.equal(reopened.state.field.libraryId,'field-lesson-2');assert.equal(reopened.state.field.libraryName,'Урок 2');assert.equal(reopened.state.tab,'field');
+ // Current local project format is v17; legacy-version fixtures below keep
+ // their original keys, so migration and local preservation are still tested.
+ const h=mainHarness();Object.assign(h.state.view,{grid:false,rays:true,lineSensors:true,trail:false,sound:true,finishEffects:false,centerMass:true});Object.assign(h.state.field,{stopAtFinish:false,libraryId:'field-lesson-2',libraryName:'Урок 2'});h.call('saveProject');assert.ok(h.storage.has('asa-robotics-studio-v17'));
+ const data=JSON.parse(h.storage.get('asa-robotics-studio-v17'));assert.equal(data.version,17);const reopened=mainHarness(Object.fromEntries(h.storage));assert.deepEqual(copy(reopened.state.view),copy(h.state.view));assert.equal(reopened.state.field.stopAtFinish,false);assert.equal(reopened.state.field.libraryId,'field-lesson-2');assert.equal(reopened.state.field.libraryName,'Урок 2');assert.equal(reopened.state.tab,'field');
 });
 await check('legacy JSON1–11 migration disables old distance overlays and supplies new view defaults',()=>{
  const h=mainHarness(),base=copy(h.call('projectData'));
  for(let version=1;version<=11;version++){const d={...copy(base),version,view:{grid:false,rays:true}};delete d.field.stopAtFinish;const migrated=h.call('validateProject',d);assert.equal(migrated.view.rays,false,'version '+version);assert.equal(migrated.view.grid,false);assert.equal(migrated.view.lineSensors,false);assert.equal(migrated.view.trail,true);assert.equal(migrated.view.sound,false);assert.equal(migrated.view.finishEffects,true);assert.equal(migrated.field.stopAtFinish,true);}
- const old={...copy(base),version:11,view:{rays:true}};const fallback=mainHarness({'asa-robotics-studio-v11':JSON.stringify(old)});assert.equal(fallback.state.view.rays,false);fallback.call('saveProject');assert.ok(fallback.storage.has('asa-robotics-studio-v16'));assert.ok(fallback.storage.has('asa-robotics-studio-v11'));
+ const old={...copy(base),version:11,view:{rays:true}};const fallback=mainHarness({'asa-robotics-studio-v11':JSON.stringify(old)});assert.equal(fallback.state.view.rays,false);fallback.call('saveProject');assert.ok(fallback.storage.has('asa-robotics-studio-v17'));assert.ok(fallback.storage.has('asa-robotics-studio-v11'));
+});
+await check('v17 text drafts and splitter edits avoid scene rebuilds, normalization and global undo while block edits retain the real transaction',()=>{
+ const h=mainHarness();h.state.program.workspace=MAIN_DEPENDENCIES_V17.templateProgramV17('line','simple',{speed:24});const workspace=h.state.program.workspace;h.state.sim.running=true;h.state.sim.time=13;h.calls.length=0;
+ h.context.fixtureFieldManager={refreshStatus:()=>h.calls.push('fieldFingerprint'),initialize:()=>h.calls.push('fieldInitialize')};h.run('fieldManager=fixtureFieldManager;');
+ for(let i=0;i<40;i++){
+  h.call('mergePatch',{program:{codeDrafts:{'mobile:simple:cpp':{text:'// Черновик '+i+'\n',generatedFrom:'test-source'}}}});
+  h.call('mergePatch',{program:{editorLayout:{...h.state.program.editorLayout,paletteWidth:260+i,categoryWidth:50}}});
+ }
+ assert.equal(h.history.length,0);assert.equal(h.state.sim.running,true);near(h.state.sim.time,13);assert.equal(h.state.program.workspace,workspace);
+ for(const name of ['normalizeProgram','normalizeCatalogRobot','resetProgram','invalidate','refreshViews','renderInspector','renderToolbar','renderWorkspace','updateHistory','fieldFingerprint'])assert.equal(h.calls.includes(name),false,name+' must not run for presentation edits');
+ h.call('mergePatch',{program:{mode:'python'}});assert.equal(h.state.sim.running,false);assert.equal(h.state.sim.paused,false);assert.equal(h.history.length,0);assert.equal(h.calls.includes('refreshViews'),false);assert.equal(h.calls.includes('resetProgram'),true);
+ h.calls.length=0;h.call('mergePatch',{program:{workspace:MAIN_DEPENDENCIES_V17.templateProgramV17('straight','simple',{speed:20})}});
+ assert.equal(h.history.length,1);for(const name of ['normalizeProgram','normalizeCatalogRobot','resetProgram','refreshViews','renderInspector','renderToolbar','updateHistory'])assert.ok(h.calls.includes(name),'actual block edit: '+name);
+ assert.notDeepEqual(copy(h.state.program.workspace),copy(workspace));h.call('undo');assert.deepEqual(copy(h.state.program.workspace),copy(workspace));
+});
+await check('v17 local project save preserves editable text, native block work and robot-family program banks',()=>{
+ const h=mainHarness(),drafts={'mobile:simple:cpp':{text:'// Текст C++\r\nvoid setup() {}\r\n',generatedFrom:'cpp-source'},'mobile:simple:python':{text:'speed = 27\nprint(speed)\n',generatedFrom:'python-source'}};
+ const workspace=MAIN_DEPENDENCIES_V17.templateProgramV17('line','simple',{speed:24});workspace.scratch=programToScratchStateV15(workspace);
+ h.state.program=normalizeProgramV14({...h.state.program,mode:'python',workspace,codeDrafts:drafts,editorLayout:{paletteWidth:330,categoryWidth:48,paletteScale:1.2,referenceWidth:230,sound:true}});assert.ok(h.state.program.workspace.scratch.blocks.blocks.length>0);
+ h.state.robotProgramBank={'arm-parallel':normalizeProgramV14({control:'simple',workspace:templateArmProgramV15('parallel'),codeDrafts:{'arm-parallel:simple:cpp':{text:'armJoint(1, 45);\n',generatedFrom:'arm-source'}}})};
+ const before=copy(h.state.program),bank=copy(h.state.robotProgramBank);h.call('saveProject');const reopened=mainHarness(Object.fromEntries(h.storage));assert.deepEqual(copy(reopened.state.program),before);assert.deepEqual(copy(reopened.state.robotProgramBank),bank);assert.deepEqual(copy(reopened.state.program.codeDrafts),drafts);
 });
 await check('field snapshots use authored baseline during run, pause and stop while explicit edits update that baseline',()=>{
  const h=mainHarness();h.setObjects([makeFieldObject('can-330-empty','can',{x:.3,z:.2})]);const initial=createFieldDocument(copy(h.state),{name:'Опыт',objects:copy(h.baseline)}),fingerprint=fieldDocumentFingerprint(initial);
@@ -64,7 +89,7 @@ await check('field snapshots use authored baseline during run, pause and stop wh
  h.state.objects[0].x=.4;h.state.objects[0].z=.1;delete h.state.objects[0].vx;h.call('editEnd');const edited=createFieldDocument(copy(h.state),{objects:copy(h.baseline)});near(edited.objects[0].x,.4);assert.notEqual(fieldDocumentFingerprint(edited),fingerprint);
 });
 await check('project save during a running experiment uses baseline and never mutates the live object',()=>{
- const h=mainHarness();h.setObjects([makeFieldObject('ball-pool-50','ball',{x:.2,z:.1})]);h.state.sim.running=true;h.state.objects[0].x=.8;h.state.objects[0].vx=2;h.call('saveProject');const d=JSON.parse(h.storage.get('asa-robotics-studio-v16'));near(d.objects[0].x,.2);assert.equal('vx'in d.objects[0],false);near(h.state.objects[0].x,.8);
+ const h=mainHarness();h.setObjects([makeFieldObject('ball-pool-50','ball',{x:.2,z:.1})]);h.state.sim.running=true;h.state.objects[0].x=.8;h.state.objects[0].vx=2;h.call('saveProject');const d=JSON.parse(h.storage.get('asa-robotics-studio-v17'));near(d.objects[0].x,.2);assert.equal('vx'in d.objects[0],false);near(h.state.objects[0].x,.8);
 });
 await check('actual field settings update all view flags without pausing or resetting the experiment',()=>{
  const h=mainHarness();h.state.sim.running=true;h.state.sim.time=10;const flags={grid:false,rays:true,lineSensors:true,trail:false,sound:true,finishEffects:false};for(const [key,value]of Object.entries(flags))h.call('changeFieldSetting',key,value);h.call('changeFieldSetting','stopAtFinish',false);

@@ -1,7 +1,7 @@
 {
   "revision": 12,
   "suite": "editor",
-  "passed": 15,
+  "passed": 17,
   "failed": 0,
   "scope": "Actual extracted main.js functions plus the actual imported field manager with a minimal DOM event boundary. Production field storage, parsing, fingerprinting, normalizers and physics reset execute. Separate browser/render/physical driving checks remain necessary.",
   "checks": [
@@ -9,6 +9,8 @@
     "field-only application keeps robot, program and circuit, replaces only the arena and is undoable",
     "actual current project save/reopen retains every view toggle, stop-at-finish and local field association",
     "legacy JSON1–11 migration disables old distance overlays and supplies new view defaults",
+    "v17 text drafts and splitter edits avoid scene rebuilds, normalization and global undo while block edits retain the real transaction",
+    "v17 local project save preserves editable text, native block work and robot-family program banks",
     "field snapshots use authored baseline during run, pause and stop while explicit edits update that baseline",
     "project save during a running experiment uses baseline and never mutates the live object",
     "actual field settings update all view flags without pausing or resetting the experiment",
@@ -24,14 +26,14 @@
   "failures": [],
   "measurements": {},
   "sourceSha256": {
-    "src/manipulator-v15.js": "3baef66f98c1c431c0bb6428e6d41fd72b37229151f98cf80fc6d5bca1964910",
-    "src/program-runtime-v14.js": "ef61ac2bee598f90040793303cb7e64ad62a1c79e24f98449b158f8328372907",
-    "src/main.js": "036c75d04083ea76058332fcc85430b23f14dbaea64c5bf0846552e75af9cad9",
+    "src/manipulator-v15.js": "ce44e080264be421b72ab9cad27af97eb51f2c49796350a006d8054660d16872",
+    "src/program-runtime-v14.js": "523a78a8f75173fabd3c0151964277666197dc7225bbdb659d599a7d1cea22cd",
+    "src/main.js": "a5a32d766c5e83420f5f03b2d8173165d994baf74a56563a948865d4aae533e0",
     "src/field-manager-ui-v12.js": "742a017a95e62f4b322aa7c79cb244bcb7764156be1c594caa25f46d9cdc46b7",
-    "src/field-library-v12.js": "b26cedc9aec3e4ae7fc44a0590b544af9389bedc83eb49636b28255999855ae7",
-    "src/field-catalog-v9.js": "b1140586868948d163f71de85b9769ba374960a4685f5da924b7079ca818005b",
+    "src/field-library-v12.js": "9e632eededf7ce6131805209b328a5e256a7e884a7642d10339229bcf97b2633",
+    "src/field-catalog-v9.js": "74ac3c3278055ee7a12b2978b68483dd80a0dfef0147c5adf0e7e490e3d9039c",
     "src/field-annotations-v11.js": "528eb2b8771d353e387e453f9a0e2299c6f2022094ef8bbd226094d941a13454",
     "src/field-palette-v12.js": "1bb889d23d39c1d96144ca8dd2d396583322d079894b56be3ab26cc0e9f2471b",
-    "qa/editor-v12.test.mjs": "3e7a832a19e3e313a055cb4365a1810994b7423d8fa388c0ade4a9caa107f091"
+    "qa/editor-v12.test.mjs": "2aaff2620380d28bb7c13b36a186a76e2c28bf3eb8149b26e46b4a735d556c28"
   }
 }

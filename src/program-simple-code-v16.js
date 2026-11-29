@@ -18,6 +18,7 @@ public:
   void begin();
   float distanceCm();
   bool line(LineSensor sensor);
+  int reflection(LineSensor sensor);
 };
 AsaMotors motors;
 AsaSensors sensors;
@@ -68,6 +69,14 @@ float AsaSensors::distanceCm() {
 bool AsaSensors::line(LineSensor sensor) {
   const byte pins[] = {A0, A1, A2};
   return digitalRead(pins[(int)sensor]) == HIGH;
+}
+// Для reflection нужен аналоговый выход AO отражательного датчика.
+// Трёхконтактный KY-033 с DO даёт только пороговый сигнал для line().
+// Полярность: освещённая поверхность даёт меньшее напряжение фототранзистора;
+// инвертируем АЦП: 0 — чёрная, 1023 — белая. Калибруйте на своей поверхности.
+int AsaSensors::reflection(LineSensor sensor) {
+  const byte pins[] = {A0, A1, A2};
+  return 1023 - constrain(analogRead(pins[(int)sensor]), 0, 1023);
 }
 void wait(float seconds) { delay((unsigned long)(constrain(seconds, 0.0f, 600.0f) * 1000.0f)); }
 ${servo?'void AsaPusher::angle(int degrees) { servoWrite(3, constrain(degrees, 0, 180)); }\n':''}`;

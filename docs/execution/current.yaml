@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "repository": "spikeal8-maker/asa-robotics-studio",
+  "development_policy": {
+    "mode": "direct_main"
+  },
+  "task": {
+    "id": "studio-v17-recovery",
+    "status": "ready_for_review",
+    "goal": "Завершить найденную v17, внести все согласованные исправления владельца и перенести применимые правила, тесты и журналы ASA Lab для будущего включения Studio в основной проект.",
+    "owner_authorization": {
+      "source": "Current owner conversation, 2026-11-30 Europe/Moscow",
+      "summary": "Владелец прямо поручил полноценно продолжить предыдущую работу, внести все его правки и взять из ASA Lab правила разработки, тесты и логи. Продолжение выполняется в существующем Studio; перенос в ASA Lab и изменение его серверов не входят в этот этап."
+    },
+    "checkpoint": "Implementation and source reviews complete. Full repository gate PASS on eaf896b…; subsequent one-byte EOF-only cleanup independently verified and all four bound suites rerun, 60/60 PASS. Final source digest 150bd1be1d3e579ca9d1e33b66842ef240972cfa34f049d180b2dc538a41995e. HTML/payload unchanged from actual Chrome checks: eight layouts, native palette hits, edited Python/C++ and Python arm 2/2. Exact committed-blob review and external delivery pending."
+  },
+  "program": {
+    "controller": "Root agent coordinates existing owner-authorized recovery program",
+    "slices": [
+      {
+        "id": "governance",
+        "status": "completed",
+        "goal": "Adapt actual ASA Lab rules, recovery, gates, development logs, provenance and GitHub CI.",
+        "evidence": "Final repository gate PASS; governance 16/16 and controller independent reading. assets/validation/governance-v17.json; assets/validation/gate-v17/."
+      },
+      {
+        "id": "editor-recovery",
+        "status": "completed",
+        "goal": "Correct save shortcuts/native field flush, family text transport and DO/ADC semantics.",
+        "evidence": "Final repository gate PASS, editor-recovery 16/16; Ctrl+S, actual reload and six-mode browser journeys confirmed."
+      },
+      {
+        "id": "text-runtime",
+        "status": "completed",
+        "goal": "Execute edited C++ and educational Python through the ASA Lab bounded interpreter, with simulation-time parity and explicit unsupported errors.",
+        "evidence": "assets/validation/text-runtime-v17.json: 26/26; eight real source-driven foam tasks 2/2. Read-only getter preserves exact prepared source through editor recreation. Independent language review 29/29 plus four repaired repros."
+      },
+      {
+        "id": "runtime-diagnostics",
+        "status": "completed",
+        "goal": "Add bounded local lifecycle/error diagnostics export without student source or project contents.",
+        "evidence": "Final repository gate PASS, diagnostics 10/10. Bounded local allowlisted export, no source/project payload. Actual iframe browser download retrieval not confirmed; see qa/responsive-layout-v17.json."
+      },
+      {
+        "id": "compact-program-controls",
+        "status": "completed",
+        "goal": "Replace expanded language/control switches with one compact accessible selector, preserving all workspaces and text drafts.",
+        "evidence": "Final repository gate PASS, program-ui 18/18 and editor-recovery 16/16. Browser exercised all six combinations and exact edited source execution."
+      },
+      {
+        "id": "palette-hit-target",
+        "status": "completed",
+        "goal": "Keep native Scratch flyout layers below palette controls and resizers; verify actual browser hit target and scale change.",
+        "evidence": "Native Scratch regression PASS and independent supplemental review PASS. Actual Chrome elementFromPoint returned BUTTON; ordinary clicks changed 100→90→80 at 390/320; category width 48 verified."
+      },
+      {
+        "id": "release-verification",
+        "status": "in_progress",
+        "goal": "Run full canonical gates, final browser verification and independent review; synchronize exact candidate to GitHub and the existing Site.",
+        "evidence": "Final gate PASS (115 v17 checks; full legacy suites; EGL), eight final browser layout cases PASS and full Python arm task 2/2. Source review PASS. Pending exact-commit comparison, source/GitHub synchronization, current-SHA CI and publication."
+      }
+    ]
+  },
+  "repositories": {
+    "source": {
+      "kind": "Sites",
+      "baselineCommit": "01b7d91abadb1d9de0b676b762b0fff315d66448",
+      "projectId": "appgprj_6b0aed90b114819194190656ff1f8d00"
+    },
+    "githubMirror": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "baselineCommit": "823187759558dbfebe39c35aad6160d59060cc93",
+      "policy": "Independent history; synchronize exact source blobs and main.html. dist is generated only in the Sites source checkout. Never rebase these histories onto each other."
+    },
+    "upstreamRules": {
+      "repository": "spikeal8-maker/asa-lab",
+      "commit": "c63d19de69e63bcc9cb51e64ea35f3cabe600679"
+    }
+  },
+  "blocking": [],
+  "gates": {
+    "required": [
+      "gate:repository"
+    ],
+    "last_known": {}
+  },
+  "delivery": {
+    "code": "implemented, locally verified and independently reviewed; candidate frozen",
+    "githubCI": "NOT_RUN",
+    "siteDeployment": "NOT_RUN_FOR_CURRENT_CANDIDATE",
+    "asaLabDeployment": "NOT_REQUESTED",
+    "databaseActions": "NOT_REQUESTED",
+    "ownerAcceptance": "NOT_REQUESTED",
+    "localGate": {
+      "status": "PASS",
+      "runId": "2026-11-29T22-01-09-584Z-repository-18",
+      "sourceDigest": "eaf896b20e7314a689db0df9098d6e02468b1b89d6fec59248ee893299e40f72",
+      "evidence": "assets/validation/gate-v17/result.json"
+    },
+    "browser": {
+      "status": "PASS",
+      "cases": 8,
+      "armTask": "2/2",
+      "evidence": "qa/responsive-layout-v17.json",
+      "physicalPhone": "NOT_RUN"
+    },
+    "sourceDigest": "150bd1be1d3e579ca9d1e33b66842ef240972cfa34f049d180b2dc538a41995e",
+    "postGateRepair": {
+      "status": "PASS",
+      "passed": 60,
+      "evidence": "assets/validation/gate-v17/eof-repair/result.json",
+      "effect": "Removed one trailing LF only; shipped HTML and payload unchanged"
+    }
+  }
+}

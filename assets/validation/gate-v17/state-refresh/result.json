@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "runId": "2026-11-29T22-12-06-279Z-governance-17",
+  "gate": "governance",
+  "status": "PASS",
+  "startedAt": "2026-11-29T22:12:06.279Z",
+  "completedAt": "2026-11-29T22:12:08.529Z",
+  "elapsedMs": 2250,
+  "taskId": "studio-v17-recovery",
+  "commit": "01b7d91abadb1d9de0b676b762b0fff315d66448",
+  "branch": "main",
+  "workingTreeDirty": true,
+  "sourceDigest": "eaf896b20e7314a689db0df9098d6e02468b1b89d6fec59248ee893299e40f72",
+  "finalSourceDigest": "eaf896b20e7314a689db0df9098d6e02468b1b89d6fec59248ee893299e40f72",
+  "sourceChangedDuringRun": false,
+  "stateSha256": "77deeba75d3039ce7a54a9c634ca436ad4b75025048792d46e11f9e65a1b14eb",
+  "cache": {
+    "used": false,
+    "nxSkipNxCache": "true",
+    "note": "Every listed command executed in this run; dependency download cache is not test-result evidence."
+  },
+  "steps": [
+    {
+      "id": "policy-state-provenance",
+      "gate": "governance",
+      "command": [
+        "node",
+        "scripts/validate-governance.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "elapsedMs": 116,
+      "stdoutBytes": 260,
+      "stderrBytes": 0
+    },
+    {
+      "id": "governance-regressions",
+      "gate": "governance",
+      "command": [
+        "node",
+        "--test",
+        "qa/governance-v17.test.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "elapsedMs": 1621,
+      "stdoutBytes": 2384,
+      "stderrBytes": 0
+    }
+  ],
+  "error": null,
+  "notRunByThisGate": [
+    "browser WebGL journey",
+    "physical robot",
+    "physical phone",
+    "electrical hardware calibration"
+  ],
+  "notApplicable": [
+    "ASA Lab PostgreSQL/RLS gates",
+    "ASA Lab Docker update/backup/restore",
+    "Nx cache accounting"
+  ],
+  "gitHubRun": null,
+  "logs": {
+    "events": "events.jsonl",
+    "output": "output.log",
+    "source": "source-manifest.json"
+  }
+}

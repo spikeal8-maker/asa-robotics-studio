@@ -1,3 +1,4 @@
+import {MAIN_DEPENDENCIES_V17} from './main-dependencies-v17.mjs';
 import test,{after} from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -63,7 +64,7 @@ check('actual main control bridge preserves the last fractional gripper command 
  measurements.controlBridge=[];
  for(const sample of cases){
   const state={robot:robotFor(),sim:{running:true,time:0},program:normalizeProgramV14({control:'simple',workspace:{setup:[...sample.blocks,n('asa_wait',{TIME:v(10)},{UNIT:'SECONDS'})],loop:[]}})};
-  const context={state,stepProgramV14,MANIPULATOR_LIMITS,setManipulatorTool,setManipulatorToolActive,clamp:(x,a,b)=>Math.max(a,Math.min(b,Number(x)||0)),stop(){state.sim.running=false;},toast(){}};
+  const context={...MAIN_DEPENDENCIES_V17,state,stepProgramV14,MANIPULATOR_LIMITS,setManipulatorTool,setManipulatorToolActive,clamp:(x,a,b)=>Math.max(a,Math.min(b,Number(x)||0)),stop(){state.sim.running=false;},toast(){}};
   vm.createContext(context);vm.runInContext(source.slice(start,end),context);
   // The VM retains its actuator state while waiting. Reapply the real bridge
   // for several physics ticks so a stale ON/OFF cannot silently overwrite it.

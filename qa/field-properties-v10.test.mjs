@@ -12,7 +12,9 @@ const checks=[],measurements={};
 const near=(a,b,t=1e-7)=>assert.ok(Math.abs(a-b)<t,`${a} vs ${b}`);
 const test=(name,fn)=>{fn();checks.push(name);};
 const command={speed:.35,pattern:'straight',powered:true,motorLeft:true,motorRight:true,avoid:false};
-function project(objects=[],realRobot=false){const s={robot:realRobot?normalizeRobot({parts:defaultRobotParts(),placements:{}}):{wheelRadius:.034,trackWidth:.16,bodyWidth:.14,bodyDepth:.18,motorRPM:180,sensor:true,driveReady:true,lineSensorCount:1,placements:{sensor:{x:0,y:.12,z:0,rotation:0},lineSensor:{x:0,y:.008,z:0,rotation:0}}},sim:{},objects,field:{width:3,depth:3,border:false,start:{x:0,z:.4,yaw:0}},circuit:{},lines:[]};resetSimulation(s,{preserveObjectPose:true});return s;}
+// Collider/material/edit-lock comparisons preserve the same ideal commanded
+// trajectory. V17 separately checks finite torque, inertia and motor mismatch.
+function project(objects=[],realRobot=false){const s={robot:realRobot?normalizeRobot({parts:defaultRobotParts(),placements:{}}):{wheelRadius:.034,trackWidth:.16,bodyWidth:.14,bodyDepth:.18,motorRPM:180,sensor:true,driveReady:true,lineSensorCount:1,placements:{sensor:{x:0,y:.12,z:0,rotation:0},lineSensor:{x:0,y:.008,z:0,rotation:0}}},sim:{},objects,field:{width:3,depth:3,border:false,start:{x:0,z:.4,yaw:0}},circuit:{},lines:[]};s.robot.driveModel={mode:'ideal'};resetSimulation(s,{preserveObjectPose:true});return s;}
 function run(s,seconds,running=false){s.sim.running=running;for(let i=0;i<seconds*120;i++)stepSimulation(s,1/120,command);return s;}
 
 test('physical variants keep fixed dimensions while primitive edits clamp and snap at 300 mm',()=>{
@@ -82,5 +84,5 @@ test('new default teaching field includes visible line/start/checkpoint and fixe
 });
 
 const sources=['src/field-catalog-v9.js','src/field-properties-v10.js','src/field-runtime-v9.js','src/field-geometry-v8.js','src/physics.js','qa/field-properties-v10.test.mjs'];
-const report={revision:10,passed:checks.length,checks,measurements,physicalDeviceTest:false,sourceSha256:Object.fromEntries(sources.map(path=>[path,createHash('sha256').update(readFileSync(new URL('../'+path,import.meta.url))).digest('hex')]))};
+const report={revision:10,passed:checks.length,checks,measurements,physicalDeviceTest:false,driveModel:'ideal',sourceSha256:Object.fromEntries(sources.map(path=>[path,createHash('sha256').update(readFileSync(new URL('../'+path,import.meta.url))).digest('hex')]))};
 writeFileSync(new URL('../assets/validation/field-properties-v10.json',import.meta.url),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));

@@ -74,7 +74,7 @@ export function getManipulatorToolPose(robot){
   return {kind:p.arm.tool,active:p.arm.toolActive,tcp:p.tcp,axis:p.axis,rotation:p.toolRotation,
     gripCenter:point(0,-.052,0),opening:.006+.060*p.arm.gripper,targetOpening:.006+.060*p.arm.targetGripper,
     closing:p.arm.targetGripper<p.arm.gripper-1e-4||p.arm.targetGripper<=.05,
-    gripDepth:.018,gripHeight:.028,suctionRadius:.012,maxMass:definition.maxMass,
+    gripDepth:.018,gripHeight:.028,suctionRadius:.008,maxMass:definition.maxMass,
     strokeWidth:.002,color:'#4264d5',contactTolerance:.003};
 }
 function part(id,center,size,quaternion=identity,style='case',extra={}){
@@ -111,7 +111,7 @@ export function getManipulatorCollisionBoxes(robot){
   }else if(arm.tool==='suction'){
     result.push(part('arm-tool',point(0,-.021,0),[.030,.040,.032],q,'suction-body'));
     result.push(part('arm-suction-neck',point(0,-.047,0),[.009,.023,.009],q,'suction-neck'));
-    result.push(part('arm-suction-cup',point(0,-.0585,0),[.024,.015,.024],q,'suction-cup'));
+    result.push(part('arm-suction-cup',point(0,-.0585,0),[.016,.015,.016],q,'suction-cup'));
   }else{
     result.push(part('arm-tool',point(0,-.021,0),[.028,.040,.032],q,'pen-holder'));
     result.push(part('arm-pen-shaft',point(0,-.0445,0),[.009,.063,.009],q,'pen-shaft'));
@@ -122,7 +122,13 @@ export function getManipulatorCollisionBoxes(robot){
 export function stepManipulator(state,dt){
   const raw=state.robot?.manipulator;if(!raw)return;
   const arm=normalizeManipulator(raw),time=clamp(dt,0,.25),amount=arm.speed*time;
-  arm.angles=arm.angles.map((a,i)=>a+clamp(arm.targets[i]-a,-amount,amount));
+  // Coordinate a multi-axis move in joint space. Independent max-speed clamps
+  // finish the wrist early and tip a level tool while the other joints move.
+  // A shared fraction preserves relative-angle compensation and never exceeds
+  // the requested per-axis maximum speed. Single-axis moves behave as before.
+  const deltas=arm.angles.map((a,i)=>arm.targets[i]-a),largest=Math.max(...deltas.map(Math.abs));
+  const fraction=largest>0?Math.min(1,amount/largest):0;
+  arm.angles=arm.angles.map((a,i)=>a+deltas[i]*fraction);
   arm.gripper+=clamp(arm.targetGripper-arm.gripper,-time*1.5,time*1.5);
   const boxes=getManipulatorCollisionBoxes({...state.robot,manipulator:arm});
   const clear=boxes.filter(b=>b.id!=='arm-base').every(b=>{
@@ -146,14 +152,15 @@ function roundedPlateGeometry(width,height,depth){
 /** Real mesh geometry shares frames and envelopes with collision geometry.
  * Fasteners and housings remain bounded; only the flexible cable is cosmetic. */
 export function createManipulatorModel(config,onField=false){
-  const group=new THREE.Group(),parts=new Map(),nodes=new Map(),geometries=new Map(),edgeGeometries=new Map();
+  const group=new THREE.Group(),parts=new Map(),nodes=new Map(),geometries=new Map();
   const mat=(color,metalness=.10,roughness=.53)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
   const mats={shell:mat('#e8edf2'),white:mat('#f5f6f5'),blue:mat('#6d89cc'),blueDark:mat('#536da9'),metal:mat('#afbdc9',.48,.35),lightMetal:mat('#d1d9df',.44,.36),graphite:mat('#74818e',.16),rubber:mat('#7b8790',.02,.87),wire:mat('#677c92'),ink:mat('#4264d5'),brass:mat('#c3b181',.48),led:mat('#9bb1ca')};
-  const edgeMaterial=new THREE.LineBasicMaterial({color:'#526274',transparent:true,opacity:.50});
   function cached(key,make){if(!geometries.has(key))geometries.set(key,make());return geometries.get(key);}
   function mesh(parent,geometry,material,position=[0,0,0],edge=false,name=''){
     const node=new THREE.Mesh(geometry,material);node.position.fromArray(position);node.name=name;node.castShadow=true;node.receiveShadow=true;node.userData.selection={kind:'robot'};parent.add(node);
-    if(edge){if(!edgeGeometries.has(geometry))edgeGeometries.set(geometry,new THREE.EdgesGeometry(geometry,34));const line=new THREE.LineSegments(edgeGeometries.get(geometry),edgeMaterial);line.userData.noPick=true;line.raycast=()=>{};node.add(line);}
+    // The shared normal-aware feature-edge pass owns outlines. A second
+    // EdgesGeometry layer here doubled lines and exposed round tessellation.
+    node.userData.noFeatureEdges=!edge;
     return node;
   }
   function box(parent,w,h,d,material,position=[0,0,0],edge=true,r=.002){return mesh(parent,cached(`b:${w}:${h}:${d}:${r}`,()=>new RoundedBoxGeometry(w,h,d,1,Math.min(r,w/4,h/4,d/4))),material,position,edge);}
@@ -165,29 +172,29 @@ export function createManipulatorModel(config,onField=false){
     cylinder(parent,radius,.003,mats.lightMetal,[x,0,0],'x',true);
     cylinder(parent,radius*.64,.0032,mats.graphite,[x,0,0],'x');
     cylinder(parent,radius*.48,.0034,mats.blue,[x,0,0],'x',true);
-    for(let i=0;i<4;i++){const angle=Math.PI/4+i*Math.PI/2;screw(parent,[x,Math.cos(angle)*diameter,Math.sin(angle)*diameter]);}
+    for(let i=0;i<4;i++){const angle=Math.PI/4+i*Math.PI/2;screw(parent,[x+Math.sign(x)*.0011,Math.cos(angle)*diameter,Math.sin(angle)*diameter]);}
   }
   const ledNodes=[];
   function buildPart(spec){
     const frame=new THREE.Group();frame.name=spec.id;frame.userData.collisionId=spec.id;frame.userData.contactEnvelope=[...spec.size];frame.userData.selection={kind:'robot'};
     const [w,h,d]=spec.size;group.add(frame);nodes.set(spec.id,frame);parts.set(spec.id,frame);
     if(spec.style==='base'){
-      mesh(frame,cached('base-plate',()=>roundedPlateGeometry(w,h,d)),mats.shell,[0,0,0],true);
+      mesh(frame,cached('base-plate',()=>roundedPlateGeometry(w,h-.0004,d)),mats.shell,[0,0,0],true);
       box(frame,w*.72,.002,d*.73,mats.white,[0,h/2-.001,0],true,.001);
-      for(const x of [-w*.38,w*.38])for(const z of [-d*.36,d*.36]){const washer=mesh(frame,cached('base-washer',()=>new THREE.RingGeometry(.0036,.0051,12)),mats.metal,[x,h/2-.00005,z]);washer.rotation.x=-Math.PI/2;}
+      for(const x of [-w*.38,w*.38])for(const z of [-d*.36,d*.36]){const washer=mesh(frame,cached('base-washer',()=>new THREE.RingGeometry(.0036,.0051,12)),mats.metal,[x,h/2,z]);washer.rotation.x=-Math.PI/2;}
       box(frame,.027,.009,.001,mats.graphite,[.031,-.002,d/2-.0006],false,.0004);box(frame,.011,.009,.001,mats.blue,[-.029,-.002,d/2-.0006],false,.0004);
       for(let i=0;i<5;i++)box(frame,.001,.007,.011,mats.graphite,[-w/2+.0006,.001,(i-2)*.014],false,.0004);
       parts.set('chassis',frame);
     }else if(spec.style==='turret'){
-      cylinder(frame,w/2,h,mats.shell,[0,0,0],'y',true,32);cylinder(frame,w*.46,.005,mats.graphite,[0,-h/2+.0025,0],'y',true,32);cylinder(frame,w*.40,.004,mats.white,[0,h/2-.002,0],'y',true,24);
+      cylinder(frame,w/2,h-.0004,mats.shell,[0,0,0],'y',true,32);cylinder(frame,w*.46,.005,mats.graphite,[0,-h/2+.0025,0],'y',true,32);cylinder(frame,w*.40,.004,mats.white,[0,h/2-.002,0],'y',true,24);
       for(const side of [-1,1])box(frame,.011,.027,.043,mats.white,[side*.031,.001,0]);
     }else if(spec.style==='joint'){
-      box(frame,w*.57,h*.80,d,mats.graphite,[w*.10,0,0],true,.004);box(frame,w*.19,h*.84,d*.82,mats.shell,[-w*.28,0,0],true,.003);
+      box(frame,w*.57,h*.80,d-.0004,mats.graphite,[w*.10,0,0],true,.004);box(frame,w*.19,h*.84,d*.82,mats.shell,[-w*.28,0,0],true,.003);
       cylinder(frame,h*.15,w,mats.metal,[0,0,0],'x',false,16);flange(frame,h*.5,-w/2+.0017,h*.30);flange(frame,h*.5,w/2-.0017,h*.30);
-      box(frame,w*.30,h*.18,.0012,mats.blue,[w*.12,h*.18,d/2-.0007],false,.0004);for(const y of [-h*.24,h*.24])screw(frame,[w*.23,y,-d/2+.001],'z');
+      box(frame,w*.30,h*.18,.0012,mats.blue,[w*.12,h*.18,d/2-.0006],false,.0004);for(const y of [-h*.24,h*.24])screw(frame,[w*.23,y,-d/2+.0006],'z');
     }else if(spec.style==='link'){
-      box(frame,w,h,d,mats.shell,[0,0,0],true,.004);box(frame,w*.70,h*.72,.001,mats.white,[0,0,-d/2+.0005],true,.0004);box(frame,w*.70,h*.72,.001,mats.blue,[0,0,d/2-.0005],true,.0004);
-      for(const y of [-h*.33,h*.33])for(const x of [-w*.26,w*.26])screw(frame,[x,y,-d/2+.0007],'z',.00145);
+      box(frame,w-.0004,h,d-.0008,mats.shell,[0,0,0],true,.004);box(frame,w*.70,h*.72,.001,mats.white,[0,0,-d/2+.0007],true,.0004);box(frame,w*.70,h*.72,.001,mats.blue,[0,0,d/2-.0007],true,.0004);
+      for(const y of [-h*.33,h*.33])for(const x of [-w*.26,w*.26])screw(frame,[x,y,-d/2+.0006],'z',.00145);
       box(frame,.001,h*.59,d*.40,mats.graphite,[w/2-.0005,0,0],false,.0003);
     }else if(spec.style==='tie-rod'){
       const length=h-.012;box(frame,.006,length,.009,mats.lightMetal,[0,0,0],true,.002);
@@ -199,26 +206,26 @@ export function createManipulatorModel(config,onField=false){
       box(frame,w,h*.70,d,mats.shell,[0,h*.15,0],true,.003);cylinder(frame,w/2,.007,mats.graphite,[0,-h/2+.0035,0],'y',true,24);cylinder(frame,w*.38,.010,mats.blue,[0,-h/2+.005,0],'y',true,24);
       for(const side of [-1,1])flange(frame,.011,side*(w/2-.0018),.0065);for(const x of [-.012,.012])screw(frame,[x,h/2-.0007,.012],'y');
     }else if(spec.style==='gripper-body'){
-      box(frame,w,.010,.021,mats.lightMetal,[0,-h/2+.005,0],true,.002);box(frame,.035,h,.034,mats.shell,[0,0,0],true,.004);box(frame,.026,h*.67,d,mats.blue,[0,h*.08,0],true,.003);cylinder(frame,.016,.004,mats.metal,[0,h/2-.002,0],'y',true,20);
+      box(frame,w,.010,.021,mats.lightMetal,[0,-h/2+.005,0],true,.002);box(frame,.035,h-.0004,.034,mats.shell,[0,0,0],true,.004);box(frame,.026,h*.67,d,mats.blue,[0,h*.08,0],true,.003);cylinder(frame,.016,.004,mats.metal,[0,h/2-.002,0],'y',true,20);
       for(const x of [-w*.39,w*.39])screw(frame,[x,-h/2+.004,.010],'z',.0014);for(let i=0;i<9;i++)box(frame,.001,.003,.003,mats.graphite,[(i-4)*.007,-h/2+.007,.011],false,.0003);
       ledNodes.push(box(frame,.006,.003,.001,mats.led,[0,.006,d/2-.0005],false,.0003));
     }else if(spec.style==='finger'){
-      box(frame,w,h,d,mats.lightMetal,[0,0,0],true,.002);box(frame,.0013,h*.76,d*.86,mats.rubber,[-spec.side*(w/2-.00065),-.002,0],true,.0006);
+      box(frame,w-.0008,h,d,mats.lightMetal,[0,0,0],true,.002);box(frame,.0013,h*.76,d*.86,mats.rubber,[-spec.side*(w/2-.0008),-.002,0],true,.0006);
       for(const y of [-.008,-.004,0,.004,.008])box(frame,.0015,.0006,d*.8,mats.graphite,[-spec.side*(w/2-.00075),y,0],false,.0002);screw(frame,[spec.side*(w/2-.00065),.008,0],'x',.0016);
     }else if(spec.style==='suction-body'){
-      box(frame,w,h,d,mats.white,[0,0,0],true,.004);cylinder(frame,.010,.012,mats.blue,[0,-h/2+.006,0],'y',true,16);cylinder(frame,.006,.007,mats.brass,[w/2-.0035,.004,0],'x',true,12);
+      box(frame,w,h-.0004,d,mats.white,[0,0,0],true,.004);cylinder(frame,.010,.012,mats.blue,[0,-h/2+.006,0],'y',true,16);cylinder(frame,.006,.007,mats.brass,[w/2-.0035,.004,0],'x',true,12);
       ledNodes.push(box(frame,.006,.004,.001,mats.led,[0,.003,d/2-.0005],false,.0003));for(const x of [-.009,.009])screw(frame,[x,h/2-.0007,.007],'y');
     }else if(spec.style==='suction-neck'){
-      cylinder(frame,w/2,h,mats.brass,[0,0,0],'y',true,16);cylinder(frame,w/2,h*.18,mats.lightMetal,[0,h*.28,0],'y',true,12);
+      cylinder(frame,w/2-.0002,h,mats.brass,[0,0,0],'y',true,16);cylinder(frame,w/2,h*.18,mats.lightMetal,[0,h*.28,0],'y',true,12);
     }else if(spec.style==='suction-cup'){
-      const profile=[[.010,-.0075],[.012,-.0065],[.010,-.004],[.007,-.002],[.010,.0005],[.006,.003],[.005,.0075],[.0035,.0075],[.004,.003],[.006,-.002],[.009,-.0045],[.010,-.0055],[.010,-.0075]].map(([x,y])=>new THREE.Vector2(x,y));
+      const profile=[[.010,-.0075],[.012,-.0065],[.010,-.004],[.007,-.002],[.010,.0005],[.006,.003],[.005,.0075],[.0035,.0075],[.004,.003],[.006,-.002],[.009,-.0045],[.010,-.0055],[.010,-.0075]].map(([x,y])=>new THREE.Vector2(x*2/3,y));
       mesh(frame,cached('bellows-cup',()=>new THREE.LatheGeometry(profile,20)),mats.blue,[0,0,0],true);
     }else if(spec.style==='pen-holder'){
       box(frame,w,h,d*.43,mats.shell,[0,0,d*.285],true,.003);
       for(const y of [-h*.32,h*.32]){const ring=mesh(frame,cached('pen-clamp',()=>new THREE.TorusGeometry(.0066,.0023,6,16)),mats.lightMetal,[0,y,0],true);ring.rotation.x=Math.PI/2;box(frame,.011,.006,.009,mats.blue,[.0085,y,.002],true,.001);screw(frame,[w/2-.0007,y,.002],'x',.0018);}
       ledNodes.push(box(frame,.005,.003,.001,mats.led,[0,.005,d/2-.0005],false,.0003));
     }else if(spec.style==='pen-shaft'){
-      cylinder(frame,w/2,h,mats.ink,[0,0,0],'y',true,12);cylinder(frame,w/2,.009,mats.white,[0,h/2-.0045,0],'y',false,12);cylinder(frame,w/2,.006,mats.lightMetal,[0,-h/2+.003,0],'y',true,12);
+      cylinder(frame,w/2-.00015,h,mats.ink,[0,0,0],'y',true,12);cylinder(frame,w/2,.009,mats.white,[0,h/2-.0045,0],'y',false,12);cylinder(frame,w/2,.006,mats.lightMetal,[0,-h/2+.003,0],'y',true,12);
     }else if(spec.style==='pen-tip')mesh(frame,cached('pen-nib',()=>new THREE.CylinderGeometry(.001,.0001,.008,12)),mats.graphite,[0,0,0],false);
     return frame;
   }

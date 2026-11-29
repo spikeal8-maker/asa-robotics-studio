@@ -4,7 +4,7 @@ import { getRobotPlacementOptions } from '../src/robot-model.js';
 import { stepSimulation, resetSimulation, getReadiness, terrainHeight } from '../src/physics.js';
 const command = { speed: 0.75, pattern: 'straight', powered: true, motorLeft: true, motorRight: true, sensorConnected: true };
 function project(extra = {}) {
-  const s = { robot: { wheelRadius: 0.034, trackWidth: 0.194, bodyWidth: 0.16, bodyDepth: 0.22, motorRPM: 180, sensor: true, driveReady: true }, sim: {}, objects: [], field: { width: 3, depth: 3, start: { x: 0, z: 1.05, yaw: 0 } }, circuit: {}, lines: [], ...extra };
+  const s = { robot: { driveModel: { mode: 'ideal' }, wheelRadius: 0.034, trackWidth: 0.194, bodyWidth: 0.16, bodyDepth: 0.22, motorRPM: 180, sensor: true, driveReady: true }, sim: {}, objects: [], field: { width: 3, depth: 3, start: { x: 0, z: 1.05, yaw: 0 } }, circuit: {}, lines: [], ...extra };
   resetSimulation(s); s.sim.running = true; return s;
 }
 function run(s, seconds, cmd = command, dt = 1 / 60, observe = () => {}) {

@@ -1,3 +1,4 @@
+import {MAIN_DEPENDENCIES_V17} from './main-dependencies-v17.mjs';
 import test,{after} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
@@ -79,7 +80,7 @@ function applicationFixture(kind='articulated'){
  const robot=robotPresetConfig('user');if(kind)robot.manipulator=createManipulatorConfig(kind);
  const state={robot,program:normalizeProgramV14({control:'simple',workspace:kind?templateArmProgramV15(robot):templateProgramV14('straight','simple',{speed:17})}),robotProgramBank:{},sim:{running:false,paused:false,time:0,x:0,y:0,z:0,yaw:0},field:{width:2,depth:2,start:{x:0,z:0,yaw:0}},objects:[],lines:[],circuit:{powered:true},view:{},layout:{programSecondaryAuto:true,previews:{program:['field','robot']}},tab:'program'};
  const noop=()=>{};let renders=0,resets=0;
- const context={state,MANIPULATOR_PRESETS,normalizeManipulator,createManipulatorConfig,normalizeProgramV14,templateArmProgramV15,templateProgramV14,templateProgramV16,normalizeCatalogRobot,getAssemblyIssues,kitParts,readAssemblySettings,getRobotMechanics,getRobotMassProperties,getStandardCompatibilityIssues,customGeometryWarnings,invalidateSimulation,resetProgramV14:s=>{resets++;resetProgramV14(s);},clone:structuredClone,clamp:(n,a,b)=>Math.max(a,Math.min(b,Number(n)||0)),checkpoint:noop,renderToolbar:noop,updateMetrics:noop,constructorUI:null,refreshViews:noop,renderInspector:noop,renderWorkspace:()=>{renders++;},markDirty:noop,toast:noop,mainView:null,selectedSlot:null,robotPane:null,pressed:new Set(),manual:{},fieldAudio:null,baselineObjects:[],window:{Robotics3D:{resetSimulation}}};
+ const context={...MAIN_DEPENDENCIES_V17,state,views:[],MANIPULATOR_PRESETS,normalizeManipulator,createManipulatorConfig,normalizeProgramV14,templateArmProgramV15,templateProgramV14,templateProgramV16,normalizeCatalogRobot,getAssemblyIssues,kitParts,readAssemblySettings,getRobotMechanics,getRobotMassProperties,getStandardCompatibilityIssues,customGeometryWarnings,invalidateSimulation,resetProgramV14:s=>{resets++;resetProgramV14(s);},clone:structuredClone,clamp:(n,a,b)=>Math.max(a,Math.min(b,Number(n)||0)),checkpoint:noop,renderToolbar:noop,updateMetrics:noop,constructorUI:null,refreshViews:noop,renderInspector:noop,renderWorkspace:()=>{renders++;},markDirty:noop,toast:noop,mainView:null,selectedSlot:null,robotPane:null,pressed:new Set(),manual:{},fieldAudio:null,baselineObjects:[],window:{Robotics3D:{resetSimulation}}};
  vm.createContext(context);vm.runInContext(['normalizeRobot','adaptRearSupport','pause','stop','loadKit','play','reset'].map(extract).join('\n'),context);
  return {...context,get renders(){return renders;},get resets(){return resets;}};
 }

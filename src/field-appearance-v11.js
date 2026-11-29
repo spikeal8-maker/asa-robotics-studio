@@ -28,6 +28,9 @@ export function createFieldMaterialTexture(type,color,{pattern=null,size=128,spa
     }else if(type==='felt'){
       shade=1+(n-.5)*.11+(n2-.5)*.035;
       if(Math.abs(Math.sin((x+y*.7)*2.9))>.96)shade+=.035;
+    }else if(type==='foam'){
+      const gx=px/.0018,gy=py/.0018,ix=Math.floor(gx),iy=Math.floor(gy),cx=gx-ix-.5,cy=gy-iy-.5;
+      const pore=Math.hypot(cx,cy)<.10+noise(ix,iy,73)*.13;shade=1+(n2-.5)*.055+(n-.5)*.03-(pore?.07:0);
     }else if(type==='aluminium')shade=1+(noise(0,y,2)-.5)*.032+(n-.5)*.012;
     else if(type==='paper')shade=1+(n-.5)*.028+(n2-.5)*.018;
     else if(type==='clay')shade=1+(n-.5)*.075+(n2-.5)*.045;
@@ -59,7 +62,7 @@ export function fieldSurfaceMaterialV11(def={}) {
   const span=[Math.max(.01,Number(def.width)||Number(def.radius)*TAU||.15),Math.max(.01,Number(def.height)||Number(def.depth)||.15)];
   const surfaceColor=basketball&&type==='rubber'?'#d97831':color;
   const map=createFieldMaterialTexture(type,surfaceColor,{pattern:paintedCan?'can-painted':basketball?'basketball':def.surfacePattern,size:basketball?512:128,span:basketball?[TAU*(Number(def.radius)||.121),Math.PI*(Number(def.radius)||.121)]:span});
-  const m=new THREE.MeshStandardMaterial({color:'#ffffff',map,roughness:paintedCan?.43:profile.roughness,metalness:paintedCan?.18:type==='aluminium'?.38:profile.metalness,bumpMap:map,bumpScale:{wood:.00012,plastic:.00006,rubber:.00016,felt:.00028,aluminium:.000025,paper:.00005,clay:.00013,ceramic:.00002}[type]||.0001});
+  const m=new THREE.MeshStandardMaterial({color:'#ffffff',map,roughness:paintedCan?.43:profile.roughness,metalness:paintedCan?.18:type==='aluminium'?.38:profile.metalness,bumpMap:map,bumpScale:{wood:.00012,plastic:.00006,rubber:.00016,felt:.00028,foam:.00016,aluminium:.000025,paper:.00005,clay:.00013,ceramic:.00002}[type]||.0001});
   if(basketball){m.roughness=.84;m.bumpScale=.00032;m.userData.pebblePitch=.0024;}
   m.name=`material-${type}`;m.userData.fieldMaterial=type;m.userData.surfaceColor=surfaceColor;m.userData.surfaceSpan=span;return m;
 }
@@ -72,9 +75,6 @@ export function createContinuousArchGeometry(width,height,depth) {
   const geometry=new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:false,curveSegments:6,steps:1});geometry.translate(0,0,-d/2);
   const pos=geometry.attributes.position,uv=[];for(let i=0;i<pos.count;i++)uv.push(pos.getX(i)/w+.5,(pos.getY(i)+pos.getZ(i))/Math.max(h,d));geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));geometry.computeBoundingBox();return geometry;
 }
-
-function seam(curve,radius,tube,color){const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,96,tube,5,true),new THREE.MeshStandardMaterial({color,roughness:.88}));mesh.userData.noFeatureEdges=true;mesh.name='ball-seam';return mesh;}
-function sphereSurface(points,r){return new THREE.CatmullRomCurve3(points.map(p=>p.clone().normalize().multiplyScalar(r)),true,'centripetal');}
 
 function footballGeometry(r) {
   const ico=new THREE.IcosahedronGeometry(1,0),position=ico.attributes.position,vertices=[],index=new Map(),faces=[];
@@ -118,7 +118,7 @@ function basketballCurves(r){
   return [...equators,bowed];
 }
 
-function basketballChannel(path,r,width,index){
+function basketballChannel(path,r,width,index,{colors=['#292723','#8d4e2c'],roughness=.92}={}){
   const positions=[],normals=[],indices=[],segments=128,profile=[-.5,-.40,.40,.5];
   const point=new THREE.Vector3(),normal=new THREE.Vector3(),side=new THREE.Vector3(),tangent=new THREE.Vector3();
   for(let i=0;i<=segments;i++){
@@ -132,9 +132,15 @@ function basketballChannel(path,r,width,index){
   for(let j=0;j<3;j++){const start=indices.length;for(let i=0;i<segments;i++){const a=i*4+j,b=a+4;indices.push(a,b,a+1,b,b+1,a+1);}geometry.addGroup(start,indices.length-start,j===1?0:1);}
   geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.setAttribute('normal',new THREE.Float32BufferAttribute(normals,3));geometry.setIndex(indices);
   geometry.parameters={path,width,segments,profile:'surface-channel'};
-  const material=['#292723','#8d4e2c'].map(color=>new THREE.MeshStandardMaterial({color,roughness:.92,side:THREE.DoubleSide}));
+  const material=colors.map(color=>new THREE.MeshStandardMaterial({color,roughness,side:THREE.DoubleSide}));
   const mesh=new THREE.Mesh(geometry,material);mesh.name='ball-seam';mesh.userData.noFeatureEdges=true;mesh.userData.channelKind=index<2?'equator':'four-tangent-bows';mesh.renderOrder=1;return mesh;
 }
+
+/** Two identical dumbbell-shaped felt panels meet along one closed seam.
+ * Four tangent bows wrap the sphere; a shallow equatorial sine did not have
+ * the recognisable panel shape. The join is a flat 2.4 mm surface band, not
+ * a raised rope (ITF Ball Manufacture: two blanks / vulcanised seam). */
+export function tennisSeamCurveV17(radius) {return basketballCurves(radius)[2];}
 
 export function createFieldBallModel(def,r,mat) {
   const group=new THREE.Group(),pattern=def.surfacePattern||(/basketball/.test(def.variantId||'')?'basketball':/football/.test(def.variantId||'')?'football':/tennis/.test(def.variantId||'')&&!/table|ping/.test(def.variantId||'')?'tennis':null);
@@ -145,8 +151,9 @@ export function createFieldBallModel(def,r,mat) {
   }else{
     const mesh=new THREE.Mesh(new THREE.SphereGeometry(r,48,28),mat);mesh.castShadow=mesh.receiveShadow=true;mesh.name=pattern?`${pattern}-surface`:'ball-surface';group.add(mesh);
     if(pattern==='tennis'){
-      const points=Array.from({length:96},(_,i)=>{const t=i/96*TAU,lat=.48*Math.sin(2*t);return new THREE.Vector3(Math.cos(t)*Math.cos(lat),Math.sin(lat),Math.sin(t)*Math.cos(lat));});
-      group.add(seam(sphereSurface(points,r*1.001),r,r*.023,'#f1f1d2'));
+      const width=r*.072,seam=basketballChannel(tennisSeamCurveV17(r),r,width,2,{colors:['#f0f0cf','#d8df9f'],roughness:.98});
+      seam.userData.channelKind='two-felt-panels';group.add(seam);mesh.userData.noFeatureEdges=true;
+      group.userData.seamPattern='two-dumbbell-felt-panels';group.userData.channelWidth=width;
     }else if(pattern==='basketball'){
       const width=r*.046;mesh.userData.noFeatureEdges=true;
       basketballCurves(r).forEach((path,index)=>group.add(basketballChannel(path,r,width,index)));

@@ -1,0 +1,254 @@
+{
+  "revision": 17,
+  "suite": "text-runtime",
+  "passed": 26,
+  "failed": 0,
+  "checks": [
+    "ASA Lab sources match upstream Git blobs and the reproducible JavaScript port",
+    "all generated mobile examples execute C++ and Python with the same timed drive transitions as blocks",
+    "both manipulator families run the complete foam command sequence in both languages and controls",
+    "edited source is authoritative even when the hidden blocks command another direction",
+    "workspace-null execution uses the exact v17 source displayed by the editor",
+    "dead unsupported source rejects before any actuator action and never falls back to blocks",
+    "source compiler rejects arbitrary imports, host access, unsupported libraries and excessive nesting",
+    "edited generated C++ hardware helpers fail closed while whitespace and comments remain editable",
+    "runaway loops are bounded by the ASA interpreter and stop actuators",
+    "pause, resume, reset, source edits and simulation rewinds preserve the intended execution state",
+    "DO ADC readings and virtual reflection remain separate in edited source",
+    "edited Python executes variables, precedence, strings, descending range and numeric helpers",
+    "Python numeric helper functions and generated shared variables execute across simulation waits",
+    "invalid arithmetic and range arguments stop the text program with a visible error",
+    "text servo read-after-write and arm tool commands share the actual host actuator contract",
+    "two simultaneous text sessions remain isolated and deterministic",
+    "an explicitly empty Arduino loop remains idle and keeps the last motor command",
+    "C++ casts use ASA AVR conversions and Python min/max evaluate one expression once",
+    "Python range retains the last assigned value and body assignment cannot alter its iterator",
+    "Python logical operators keep numeric operands and short circuit without AVR int16 literal overflow",
+    "Python rejects keyword bindings and fractional or inverted random bounds",
+    "an unchanged generated manipulator draft restarts after its own tool switch",
+    "prepared source getter is read-only, survives tool feedback and rejects stale editor identities",
+    "Python quoted Unicode strings share dictionary keys and runtime diagnostics name the original source line",
+    "unconnected sound and raw circuit ultrasonic commands reject before movement",
+    "source-driven physics picks and places both cubes for both arms, languages and controls after real tool feedback"
+  ],
+  "failures": [],
+  "metrics": {
+    "upstreamModules": 13,
+    "mobileParityCases": 16,
+    "mobileTransitionsCompared": 50,
+    "manipulatorParityCases": 8,
+    "manipulatorTransitionsCompared": 128,
+    "sourcePhysicsFoamTasks": [
+      {
+        "kind": "parallel",
+        "control": "simple",
+        "mode": "cpp",
+        "finishTime": 19.791666666666185,
+        "completed": 2,
+        "placements": [
+          {
+            "id": "arm-cube-0",
+            "error": 0.00012559132149746337,
+            "peak": 0.06507258422255251
+          },
+          {
+            "id": "arm-cube-1",
+            "error": 0.000007360978114341933,
+            "peak": 0.0650614044410461
+          }
+        ]
+      },
+      {
+        "kind": "parallel",
+        "control": "simple",
+        "mode": "python",
+        "finishTime": 19.791666666666185,
+        "completed": 2,
+        "placements": [
+          {
+            "id": "arm-cube-0",
+            "error": 0.00012559132149746337,
+            "peak": 0.06507258422255251
+          },
+          {
+            "id": "arm-cube-1",
+            "error": 0.000007360978114341933,
+            "peak": 0.0650614044410461
+          }
+        ]
+      },
+      {
+        "kind": "parallel",
+        "control": "arduino",
+        "mode": "cpp",
+        "finishTime": 19.799999999999518,
+        "completed": 2,
+        "placements": [
+          {
+            "id": "arm-cube-0",
+            "error": 0.00012559132149746337,
+            "peak": 0.065072584222541
+          },
+          {
+            "id": "arm-cube-1",
+            "error": 0.000007360978114341933,
+            "peak": 0.06506140444104383
+          }
+        ]
+      },
+      {
+        "kind": "parallel",
+        "control": "arduino",
+        "mode": "python",
+        "finishTime": 19.799999999999518,
+        "completed": 2,
+        "placements": [
+          {
+            "id": "arm-cube-0",
+            "error": 0.00012559132149746337,
+            "peak": 0.065072584222541
+          },
+          {
+            "id": "arm-cube-1",
+            "error": 0.000007360978114341933,
+            "peak": 0.06506140444104383
+          }
+        ]
+      },
+      {
+        "kind": "articulated",
+        "control": "simple",
+        "mode": "cpp",
+        "finishTime": 19.791666666666185,
+        "completed": 2,
+        "placements": [
+          {
+            "id": "arm-cube-0",
+            "error": 0.0001256511389791636,
+            "peak": 0.06506330199837
+          },
+          {
+            "id": "arm-cube-1",
+            "error": 0.0000073609700375193125,
+            "peak": 0.06505627657970617
+          }
+        ]
+      },
+      {
+        "kind": "articulated",
+        "control": "simple",
+        "mode": "python",
+        "finishTime": 19.791666666666185,
+        "completed": 2,
+        "placements": [
+          {
+            "id": "arm-cube-0",
+            "error": 0.0001256511389791636,
+            "peak": 0.06506330199837
+          },
+          {
+            "id": "arm-cube-1",
+            "error": 0.0000073609700375193125,
+            "peak": 0.06505627657970617
+          }
+        ]
+      },
+      {
+        "kind": "articulated",
+        "control": "arduino",
+        "mode": "cpp",
+        "finishTime": 19.799999999999518,
+        "completed": 2,
+        "placements": [
+          {
+            "id": "arm-cube-0",
+            "error": 0.0001256511389791636,
+            "peak": 0.06506330194588737
+          },
+          {
+            "id": "arm-cube-1",
+            "error": 0.000007360970037530092,
+            "peak": 0.06505627657970434
+          }
+        ]
+      },
+      {
+        "kind": "articulated",
+        "control": "arduino",
+        "mode": "python",
+        "finishTime": 19.799999999999518,
+        "completed": 2,
+        "placements": [
+          {
+            "id": "arm-cube-0",
+            "error": 0.0001256511389791636,
+            "peak": 0.06506330194588737
+          },
+          {
+            "id": "arm-cube-1",
+            "error": 0.000007360970037530092,
+            "peak": 0.06505627657970434
+          }
+        ]
+      }
+    ]
+  },
+  "sourceSha256": {
+    "assets/asa-lab-v17/text-runtime/provenance.json": "ac21802f49b88f0d793ed6a1d1d235ac550f36abf20772af3f651588a460100c",
+    "assets/asa-lab-v17/text-runtime/source/arduino-adc-observation.ts": "c7481b5a9e86295e6d745f3addf56184fe123a1ecec6917af87f7cb9141e801c",
+    "assets/asa-lab-v17/text-runtime/source/arduino-program-runtime.ts": "9b65e95294b0840042675f36acbe333d1230e521ba032fe856f6c94ba3c153ca",
+    "assets/asa-lab-v17/text-runtime/source/arduino-pulse-runtime.ts": "70b08fe57a0b680e0d807eb3bfbe532465a88819e7c707e81e3ae711884138bd",
+    "assets/asa-lab-v17/text-runtime/source/arduino-random.ts": "603c8e1ffcf9b9464e9308830bd213a6b94999f9816cc9939dbe159f008cc160",
+    "assets/asa-lab-v17/text-runtime/source/arduino-runtime-history.ts": "6e007309045cb6618296885baa2484f14d2e2c66ea56f2a13f3f8af10ea44a35",
+    "assets/asa-lab-v17/text-runtime/source/arduino-serial-runtime.ts": "51667aed3794ba5466d8e9a6cf2e821502b7e983ae9eab25f2a7f05b9709dcdf",
+    "assets/asa-lab-v17/text-runtime/source/arduino-servo-runtime.ts": "72b474371d5ddd40957ad99fdb0a2beb7a24c4d580b0f488f1d53870dba27db0",
+    "assets/asa-lab-v17/text-runtime/source/arduino-stable-loop.ts": "95756c370067d347c52a9798b0e9def1511dfb972b6f9e8c26a13d35701c36d0",
+    "assets/asa-lab-v17/text-runtime/source/arduino-switch-syntax.ts": "d11bf27e95337116e0e1e84760a2e2b826e294c24356b37a73e8696a864fd590",
+    "assets/asa-lab-v17/text-runtime/source/arduino-user-functions.ts": "67cc890dfdb7cb25f4f0c89b2475fddc0c5906801f025fdda6b2358d9ae82fbd",
+    "assets/asa-lab-v17/text-runtime/source/arduino-values.ts": "a6524621d99a99802e990ff28f26bce151d4e824e063a843af06fa0e6357dcff",
+    "assets/asa-lab-v17/text-runtime/source/arduino-waveform-runtime.ts": "8ec020f9b1dbd8eb24d94e397ccdd50953be96e7ba43b7883592ad09ada40ae0",
+    "assets/asa-lab-v17/text-runtime/source/models/device-model.ts": "4047a80a18cd0faae675825ce63eaa5902c7bef44fe75ff7c20a7e76b83e3884",
+    "assets/asa-lab-v17/text-runtime/upstream-files.json": "2e1cfbb3d891abaffc951993b568fe394fa4dc1c5305850bcdb58a34f344a76c",
+    "qa/build-text-runtime-v17.mjs": "6d2f7aa024271588ff6258a041b987c14ae7aa77181cb1d18a3d70042629f86b",
+    "qa/text-runtime-v17.test.mjs": "5ce83d0f5bf4fff35fde9225890905ef712c08ad5d308aa0e411e37fc6254c47",
+    "src/asa-runtime-v17/arduino-adc-observation.js": "60b5c4a51c6bf7b3c183fdddff798fafac06761fb0789e49882a25c9b77aca82",
+    "src/asa-runtime-v17/arduino-program-runtime.js": "051ebb2d0f96cb2df88390e1bfcda3fc10cfc527577c125e464a9079fac06b1e",
+    "src/asa-runtime-v17/arduino-pulse-runtime.js": "86455820c172a5f368004cc19c57e0a49df7f55070984300d1bf905ca3cac2f9",
+    "src/asa-runtime-v17/arduino-random.js": "9dae7b14a92b2fe4bc339fd99c4f240586997a44b75c2d400b2e5ac90b4d32d4",
+    "src/asa-runtime-v17/arduino-runtime-history.js": "1d701cc3eb996052bb5246d0242400ddb5247737a79ef419b9392b90d240c173",
+    "src/asa-runtime-v17/arduino-serial-runtime.js": "5eebdef1a2b725d6f154e315b585ce737d36ee776bcf08455589b8245be8a845",
+    "src/asa-runtime-v17/arduino-servo-runtime.js": "661ae6a66d95b67f78cce7b9047d998a40c3956b534312eb696d72d05e513abf",
+    "src/asa-runtime-v17/arduino-stable-loop.js": "286ec2bf0aaf6f80961d69d6317b90784cfec7a3c54a1fa7a40edf5433af834e",
+    "src/asa-runtime-v17/arduino-switch-syntax.js": "de461d5c40b2c469ae22e9320c919a22bd376c8a7f781356dab756d4cf5b739d",
+    "src/asa-runtime-v17/arduino-user-functions.js": "7fa12ff41cc6d53db0e71c8bdd22fba0b8e77de7c2d8599d003eadd74abde090",
+    "src/asa-runtime-v17/arduino-values.js": "98568c93b95b74e86ec06309cd2b99335389ba66f9bccb2bc2e57d59ae1337f4",
+    "src/asa-runtime-v17/arduino-waveform-runtime.js": "671f960633e0acd155330dbf88e3e27a13cc2d816fd7e94a4570d474dac7efc8",
+    "src/asa-runtime-v17/models/device-model.js": "2536207dbb9af9bef80d91e4009f2ca1383d3e80e4f77eed11c57579f018834c",
+    "src/catalog.js": "9979ebe69ec118462c72c8c475bf808ff89a05dfe500920839c5ffeca50e92ba",
+    "src/drive-model-v17.js": "c3a6a15131125563a950ded9468b57d4ea283f9d0c055aecd07634b47f25d2c0",
+    "src/field-catalog-v9.js": "74ac3c3278055ee7a12b2978b68483dd80a0dfef0147c5adf0e7e490e3d9039c",
+    "src/field-zones-v17.js": "334b0800f0e816eb2f2475d299a7d6ee777b689050ec598b7dc3f16dd252b94e",
+    "src/manipulator-physics-v16.js": "4eecd068cc4820efdbfb6aec7a2477cf8d74011d7dce522c01420d06097f98d0",
+    "src/manipulator-task-runtime-v17.js": "5837a1b76886973b566bb2d74c296fe9192d6beea7995ad9b2025728f27add30",
+    "src/manipulator-task-v17.js": "adf63bffcdf72eca3f2b19958295f7c9371490815bc30712497659fe9beca606",
+    "src/manipulator-v15.js": "ce44e080264be421b72ab9cad27af97eb51f2c49796350a006d8054660d16872",
+    "src/physics.js": "98c0211512b1e7e68a7b8d7d80365fa265f8573c540345c0485bbaa5f0ef9382",
+    "src/program-definitions-v14.js": "8830d028c3159a5d3ea29f9bb7796ec603a341dd9da7fe4b530348ea029a8210",
+    "src/program-definitions-v15.js": "9575d72106a0043c27ad24e76a54f16fddff24e4e7a5571f11b859f28b617960",
+    "src/program-runtime-v14.js": "523a78a8f75173fabd3c0151964277666197dc7225bbdb659d599a7d1cea22cd",
+    "src/program-scratch-adapter-v15.js": "347356ab19da8490b3aebc5c021ce5fb4b781f37b86c37221d5714c1a98f9885",
+    "src/program-simple-code-v16.js": "e8ec4df7571e24954a28dff69b074fad7a38bfe638a23d7a8fa266c87c51d535",
+    "src/program-simple-v16.js": "b2a5ca63d70e3fb29987e4ebcfc79904f3fd0aeb3d123ed26568971ac66b4c1b",
+    "src/program-source-bridge-v17.js": "c4c5eea26d352eddda970d87e07a197b3c7c7ef96529e7d704982055bfcd0a80",
+    "src/program-source-compiler-v17.js": "aaf98150bc59e1a5b6be30a4c7263df89d6b4e0a1d9f14404f244caa6f0b9245",
+    "src/program-source-runtime-v17.js": "134addd0305e4043f0071f3de17f2c9f96f97b1873bf0f547307fd7e3694c546",
+    "src/program-ui-state-v17.js": "8e5d0a1a3062f750651d50b1054ca7c19ea85cbc85f19a916bc593b94b278ea8",
+    "src/robot-model.js": "d1335721544449fcc6d9e8b931c4b3f09adbc830b0ec17ff351f34926aefb637"
+  },
+  "sourceAuthority": "edited text; no block fallback",
+  "cppRuntime": "ASA Lab bounded interpreter, legacy-ms-v1",
+  "pythonRuntime": "checked educational numeric/API subset lowered to the same interpreter",
+  "fullCppCompiler": false,
+  "fullPythonInterpreter": false,
+  "physicalArduino": false
+}

@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "scope": "One-byte EOF-only authored source cleanup after full repository gate",
+  "completedAt": "2026-11-29T22:15:52.907370+00:00",
+  "previousFullGate": "2026-11-29T22-01-09-584Z-repository-18",
+  "previousSourceDigest": "eaf896b20e7314a689db0df9098d6e02468b1b89d6fec59248ee893299e40f72",
+  "sourceDigest": "150bd1be1d3e579ca9d1e33b66842ef240972cfa34f049d180b2dc538a41995e",
+  "file": "src/field-zones-v17.js",
+  "oldSha256": "6d56b1bc5938f347fe8a592227044d89b45a42b35259dfb48fee39874ab86939",
+  "newSha256": "334b0800f0e816eb2f2475d299a7d6ee777b689050ec598b7dc3f16dd252b94e",
+  "exactDelta": "Removed exactly one trailing LF byte; all other source inputs unchanged",
+  "command": [
+    "node",
+    "--test",
+    "--test-concurrency=1",
+    "qa/field-ui-v17.test.mjs",
+    "qa/physics-v17.test.mjs",
+    "qa/line-follow-v17.test.mjs",
+    "qa/text-runtime-v17.test.mjs"
+  ],
+  "exitCode": 0,
+  "tests": 60,
+  "passed": 60,
+  "failed": 0,
+  "durationMs": 86755.568284,
+  "builtHtmlUnchanged": true,
+  "htmlSha256": "ae517cd41977f5977cf0efff4345034ca55e88faa5c23ce65f0275c2742f5a94",
+  "payloadSha256": "30c8f6488de028aa5f9a8585e2798535f0633343e6d597a551c762a0a9a0adb8",
+  "upstreamWhitespace": "Four exact upstream snapshots preserve original EOF bytes; authored staged diff passed git diff --cached --check with only that vendored snapshot directory excluded."
+}

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "commands": {
+    "agent:context": "node scripts/agent-context.mjs",
+    "agent:recover": "node scripts/agent-recover.mjs",
+    "agent:preflight": "node scripts/agent-preflight.mjs",
+    "control-plane:check": "node scripts/validate-governance.mjs",
+    "gate:governance": "node scripts/run-gate.mjs governance",
+    "gate:code": "node scripts/run-gate.mjs code",
+    "gate:simulation": "node scripts/run-gate.mjs simulation",
+    "gate:repository": "node scripts/run-gate.mjs repository",
+    "gate:evidence": "node scripts/check-evidence.mjs",
+    "test:governance": "node --test qa/governance-v17.test.mjs"
+  },
+  "gates": {
+    "governance": [
+      {"id": "policy-state-provenance", "command": ["node", "scripts/validate-governance.mjs"]},
+      {"id": "governance-regressions", "command": ["node", "--test", "qa/governance-v17.test.mjs"]}
+    ],
+    "code": [
+      {"id": "whitespace-javascript-syntax", "command": ["node", "scripts/check-code.mjs"]},
+      {"id": "standalone-provenance-regressions", "command": ["node", "--test", "qa/standalone-v17.test.mjs"]},
+      {"id": "standalone-build", "command": ["npm", "run", "build"]},
+      {"id": "standalone-integrity", "command": ["node", "scripts/check-standalone.mjs"]}
+    ],
+    "simulation": [
+      {"id": "all-executable-tests", "command": ["npm", "test"]}
+    ],
+    "repository": [
+      {"gate": "governance"},
+      {"gate": "code"},
+      {"gate": "simulation"},
+      {"id": "current-source-evidence", "command": ["node", "scripts/check-evidence.mjs"]}
+    ]
+  },
+  "requiredEvidence": [
+    "assets/validation/standalone-v17.json",
+    "assets/validation/governance-v17.json",
+    "assets/validation/field-v17.json",
+    "assets/validation/render-benchmark-v17.json",
+    "assets/validation/gpu-depth-v16.json"
+  ],
+  "separateAcceptance": [
+    {"kind": "browserJourney", "requiredForRelease": true, "evidence": "qa/responsive-layout-v17.json", "note": "Run and review against the final built HTML; viewport checks are not a physical touch-device test."},
+    {"kind": "independentReview", "requiredForRelease": true, "note": "Read-only review of the final candidate and material risks by another reviewer."},
+    {"kind": "ownerAcceptance", "requiredForRelease": false, "note": "Only the owner can declare acceptance; a green gate does not grant it."}
+  ],
+  "notApplicable": ["ASA Lab PostgreSQL/RLS gates", "ASA Lab Docker update/backup/restore", "Nx cache accounting"],
+  "notRunByThisGate": ["browser WebGL journey", "physical robot", "physical phone", "electrical hardware calibration"]
+}

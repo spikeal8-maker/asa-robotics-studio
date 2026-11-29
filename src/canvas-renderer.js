@@ -23,9 +23,9 @@ export class CanvasSceneRenderer {
     this.info = { render: { triangles: 0, calls: 0 } };
     this.width = 1; this.height = 1; this.pixelRatio = 1;
     this.renderWidth = 1; this.renderHeight = 1; this.scale = 1;
-    this.cache = new WeakMap(); this.textureCache = new WeakMap(); this.paletteCache = new Map();
-    this.transparent = []; this.lines = []; this.overlay = [];
-    this.projected = new Float64Array(256); this.vertexLight = new Float32Array(256);
+    this.cache = new WeakMap(); this.lightingCache = new WeakMap(); this.textureCache = new WeakMap(); this.paletteCache = new Map();
+    this.transparent = []; this.lines = []; this.linePool = []; this.lineJobs = []; this.overlay = [];
+    this.projected = new Float64Array(256);
     this.vp = new THREE.Matrix4(); this.mvp = new THREE.Matrix4();
     this.normalMatrix = new THREE.Matrix3();
     this.instanceMatrix = new THREE.Matrix4(); this.modelMatrix = new THREE.Matrix4();
@@ -66,15 +66,21 @@ export class CanvasSceneRenderer {
     if (!pos) return null;
     const cached = this.cache.get(geometry);
     const normal = geometry.attributes.normal, uv = geometry.attributes.uv;
-    if (cached && cached.version === pos.version && cached.normalVersion === normal?.version) return cached;
-    const count = pos.count, positions = new Float32Array(count * 3);
-    const normals = normal ? new Float32Array(count * 3) : null;
-    for (let i = 0; i < count; i++) {
-      positions[i * 3] = pos.getX(i); positions[i * 3 + 1] = pos.getY(i); positions[i * 3 + 2] = pos.getZ(i);
-      if (normal) { normals[i * 3] = normal.getX(i); normals[i * 3 + 1] = normal.getY(i); normals[i * 3 + 2] = normal.getZ(i); }
-    }
+    if (cached && cached.positionAttribute === pos && cached.normalAttribute === normal && cached.version === pos.version && cached.normalVersion === normal?.version && cached.index === geometry.index && cached.indexVersion === geometry.index?.version) return cached;
+    const count = pos.count;
+    const vectorArray = attribute => {
+      if (!attribute) return null;
+      // Dynamic silhouettes retain a large GPU capacity but only a small
+      // drawRange is active. A contiguous attribute already is the CPU buffer;
+      // copying its whole capacity on every camera move wastes both time/GC.
+      if (!attribute.isInterleavedBufferAttribute && attribute.itemSize === 3 && !attribute.normalized) return attribute.array;
+      const values = new Float32Array(count * 3);
+      for (let i = 0; i < count; i++) { values[i * 3] = attribute.getX(i); values[i * 3 + 1] = attribute.getY(i); values[i * 3 + 2] = attribute.getZ(i); }
+      return values;
+    };
+    const positions = vectorArray(pos), normals = vectorArray(normal);
     const indices = geometry.index ? geometry.index.array : null;
-    const data = { positions, indices, normals, count, num: indices ? indices.length : count, uv, colors: geometry.attributes.color, version: pos.version, normalVersion: normal?.version };
+    const data = { positions, indices, normals, count, num: indices ? indices.length : count, uv, colors: geometry.attributes.color, positionAttribute: pos, normalAttribute: normal, version: pos.version, normalVersion: normal?.version, index: geometry.index, indexVersion: geometry.index?.version };
     this.cache.set(geometry, data); return data;
   }
 
@@ -127,12 +133,23 @@ export class CanvasSceneRenderer {
     return Math.max(.35, Math.min(1.10, metallic ? .46 + key * .51 + fill * .13 : .48 + key * .48 + fill * .11 + y * .03));
   }
 
-  projectVertices(data) {
+  lightingFor(object,data,metallic) {
+    // Lighting is expressed in world space, so orbiting a camera must not
+    // repeat the same normal transform for every shared vertex/triangle.
+    // Keep only the current transform for each live mesh (WeakMap lifetime).
+    let entry=this.lightingCache.get(object),changed=!entry||entry.data!==data;
+    const matrix=this.normalMatrix.elements;
+    if(!changed)for(let i=0;i<9;i++)if(entry.matrix[i]!==matrix[i]){changed=true;break;}
+    if(changed){entry={data,matrix:new Float64Array(matrix),values:new Map()};this.lightingCache.set(object,entry);}
+    if(!entry.values.has(metallic))entry.values.set(metallic,new Float32Array(data.count*2).fill(NaN));
+    return entry.values.get(metallic);
+  }
+
+  projectVertices(data, start = 0, end = data.count) {
     const len = data.count * 6;
     if (this.projected.length < len) this.projected = new Float64Array(len * 2);
-    if (this.vertexLight.length < data.count) this.vertexLight = new Float32Array(data.count * 2);
     const out = this.projected, p = data.positions, m = this.mvp.elements, hw = this.renderWidth / 2, hh = this.renderHeight / 2;
-    for (let i = 0; i < data.count; i++) {
+    for (let i = start; i < end; i++) {
       const x = p[i * 3], y = p[i * 3 + 1], z = p[i * 3 + 2], k = i * 6;
       const cw = m[3] * x + m[7] * y + m[11] * z + m[15], cz = m[2] * x + m[6] * y + m[10] * z + m[14];
       const iw = Math.abs(cw) > 1e-20 ? 1 / cw : 1e20;
@@ -147,7 +164,7 @@ export class CanvasSceneRenderer {
     // Very thin ground rims have a subpixel physical width in a distant CPU
     // view. Use their authored centreline for AA without adding a second pass
     // over the mesh pixels or changing their WebGL geometry / picking shape.
-    if(object.userData.cpuLineGeometry){this.collectLine(object,object.userData.cpuLineGeometry,modelMatrix);return;}
+    if(object.userData.cpuLineGeometry){this.lineJobs.push({object,geometry:object.userData.cpuLineGeometry,matrix:modelMatrix===this.modelMatrix?modelMatrix.clone():modelMatrix});return;}
     const data = this.geometryData(object.geometry); if (!data) return;
     this.mvp.multiplyMatrices(this.vp, modelMatrix); this.normalMatrix.getNormalMatrix(modelMatrix);
     const p = this.projectVertices(data), idx = data.indices, mirrored = modelMatrix.determinant() < 0;
@@ -164,6 +181,7 @@ export class CanvasSceneRenderer {
       const r = this.color.r * 255, g = this.color.g * 255, b = this.color.b * 255;
       const basic = mat.isMeshBasicMaterial, metallic = (mat.metalness || 0) > .35;
       const texture = this.textureData(mat.map);
+      const vertexLighting=data.normals&&!mat.flatShading&&!basic?this.lightingFor(object,data,metallic):null;
       const state = { r, g, b, palette: this.palette(r, g, b), opacity: mat.opacity ?? 1, depthTest: mat.depthTest !== false, depthWrite: mat.depthWrite !== false, bias: mat.userData?.cpuDepthBias ?? (mat.polygonOffset ? -.000005 : 0), texture, order: object.renderOrder || 0 };
       const transparency = mat.transparent || state.opacity < .999;
       const start = Math.max(from, group.start), end = Math.min(to, group.start + group.count);
@@ -198,9 +216,12 @@ export class CanvasSceneRenderer {
         if (!basic) {
           if (data.normals && !mat.flatShading) {
             const ns = data.normals;
-            la = this.light(ns[ia * 3], ns[ia * 3 + 1], ns[ia * 3 + 2], !front, metallic);
-            lb = this.light(ns[ib * 3], ns[ib * 3 + 1], ns[ib * 3 + 2], !front, metallic);
-            lc = this.light(ns[ic * 3], ns[ic * 3 + 1], ns[ic * 3 + 2], !front, metallic);
+            const side=front?0:1,ka=ia*2+side,kb=ib*2+side,kc=ic*2+side;
+            la=vertexLighting[ka];lb=vertexLighting[kb];lc=vertexLighting[kc];
+            if(Number.isNaN(la)){la=this.light(ns[ia*3],ns[ia*3+1],ns[ia*3+2],!front,metallic);vertexLighting[ka]=la;this.info.render.lightingSamples++;}
+            if(Number.isNaN(lb)){lb=this.light(ns[ib*3],ns[ib*3+1],ns[ib*3+2],!front,metallic);vertexLighting[kb]=lb;this.info.render.lightingSamples++;}
+            if(Number.isNaN(lc)){lc=this.light(ns[ic*3],ns[ic*3+1],ns[ic*3+2],!front,metallic);vertexLighting[kc]=lc;this.info.render.lightingSamples++;}
+            la=vertexLighting[ka];lb=vertexLighting[kb];lc=vertexLighting[kc];
           } else {
             const v = data.positions, ai = ia * 3, bi = ib * 3, ci = ic * 3;
             const ux = v[bi] - v[ai], uy = v[bi + 1] - v[ai + 1], uz = v[bi + 2] - v[ai + 2];
@@ -315,8 +336,13 @@ export class CanvasSceneRenderer {
   collectLine(object, geometry=object.geometry, modelMatrix=object.matrixWorld) {
     const data = this.geometryData(geometry), mat = Array.isArray(object.material) ? object.material[0] : object.material;
     if (!data || !mat || !mat.visible || mat.opacity <= 0) return;
+    const range = geometry.drawRange;
+    const start = range?.start || 0, end = Math.min(data.num, Number.isFinite(range?.count) ? start + range.count : data.num);
+    if (end - start < 2) return;
     this.mvp.multiplyMatrices(this.vp, modelMatrix);
-    const p = this.projectVertices(data), idx = data.indices, stride = object.isLineSegments ? 2 : 1;
+    const idx = data.indices, stride = object.isLineSegments ? 2 : 1;
+    const partial = !idx && !object.userData.cpuLinePlanar;
+    const p = this.projectVertices(data, partial ? start : 0, partial ? end : data.count);
     let depthPlane=null;
     if(object.userData.cpuLinePlanar&&data.count>=3){
       const b=Math.floor((data.count-1)/3)*6,c=Math.floor((data.count-1)*2/3)*6,dx1=p[b]-p[0],dy1=p[b+1]-p[1],dx2=p[c]-p[0],dy2=p[c+1]-p[1],det=dx1*dy2-dx2*dy1;
@@ -324,14 +350,34 @@ export class CanvasSceneRenderer {
     }
     (mat.color || this.bg.set('#d7dce5')).getRGB(this.color, THREE.SRGBColorSpace);
     let r = this.color.r * 255, g = this.color.g * 255, b = this.color.b * 255;
-    const range = geometry.drawRange;
-    const start = range?.start || 0, end = Math.min(data.num, Number.isFinite(range?.count) ? start + range.count : data.num);
+    const opacity=mat.opacity??1,depthTest=mat.depthTest!==false,beforeTransparent=object.userData.cpuBeforeTransparent===true;
+    const width=(object.userData.cpuLineWidth||(depthTest ? .7 : 1.7))*this.scale,bias=object.userData.cpuDepthBias??.000003,tolerance=object.userData.cpuDepthTolerance??(object.userData.featureEdges ? .0000004 : .000005);
     for (let i = start; i + 1 < end; i += stride) {
       const ia = idx ? idx[i] : i, ib = idx ? idx[i + 1] : i + 1, a = ia * 6, bb = ib * 6;
       if (p[a + 3] <= 0 || p[bb + 3] <= 0 || p[a + 2] < -1 || p[bb + 2] < -1) continue;
       if (mat.vertexColors && data.colors) { this.color.setRGB(data.colors.getX(ia), data.colors.getY(ia), data.colors.getZ(ia)); this.color.getRGB(this.color, THREE.SRGBColorSpace); r = this.color.r * 255; g = this.color.g * 255; b = this.color.b * 255; }
-      this.lines.push({ x0: p[a], y0: p[a + 1], z0: p[a + 2], x1: p[bb], y1: p[bb + 1], z1: p[bb + 2], r, g, b, opacity: mat.opacity ?? 1, depthTest: mat.depthTest !== false, beforeTransparent:object.userData.cpuBeforeTransparent===true, depthPlane, width: (object.userData.cpuLineWidth || (mat.depthTest === false ? 1.7 : .7)) * this.scale, bias: object.userData.cpuDepthBias ?? .000003, tolerance: object.userData.cpuDepthTolerance ?? (object.userData.featureEdges ? .0000004 : .000005) });
+      this.info.render.lineCandidates++;
+      if(depthTest&&!depthPlane&&this.lineOccluded(p[a],p[a+1],p[a+2],p[bb],p[bb+1],p[bb+2],width,bias,tolerance)){this.info.render.lineCulled++;continue;}
+      const slot=this.lines.length,line=this.linePool[slot]||(this.linePool[slot]={});
+      line.x0=p[a];line.y0=p[a+1];line.z0=p[a+2];line.x1=p[bb];line.y1=p[bb+1];line.z1=p[bb+2];
+      line.r=r;line.g=g;line.b=b;line.opacity=opacity;line.depthTest=depthTest;line.beforeTransparent=beforeTransparent;line.depthPlane=depthPlane;line.width=width;line.bias=bias;line.tolerance=tolerance;
+      this.lines.push(line);
     }
+  }
+
+  lineOccluded(x0,y0,z0,x1,y1,z1,width,bias,tolerance) {
+    // Test a conservative screen-space rectangle only for short CAD edges.
+    // At this point all opaque triangles have filled depth. Reject the edge
+    // only if EVERY potentially covered pixel is in front of its nearest z.
+    // No detail or holes are removed; long strokes use the exact raster path.
+    const radius=Math.max(.55,width/2),w=this.renderWidth,h=this.renderHeight;
+    const left=Math.max(0,Math.floor(Math.min(x0,x1)-radius)),right=Math.min(w-1,Math.ceil(Math.max(x0,x1)+radius));
+    const top=Math.max(0,Math.floor(Math.min(y0,y1)-radius)),bottom=Math.min(h-1,Math.ceil(Math.max(y0,y1)+radius));
+    if(right<left||bottom<top)return true;
+    if((right-left+1)*(bottom-top+1)>64)return false;
+    const nearest=Math.min(z0,z1)-bias-tolerance;
+    for(let y=top;y<=bottom;y++)for(let x=left;x<=right;x++)if(nearest<=this.depth[y*w+x])return false;
+    return true;
   }
 
   rasterLine(line) {
@@ -367,8 +413,8 @@ export class CanvasSceneRenderer {
     this.lastRender = performance.now();
     (scene.background?.isColor ? scene.background : this.bg.set('#eef1f6')).getRGB(this.color, THREE.SRGBColorSpace);
     this.pixels32.fill(this.pack(this.color.r * 255, this.color.g * 255, this.color.b * 255)); this.depth.fill(Infinity);
-    this.transparent.length = 0; this.lines.length = 0; this.overlay.length = 0;
-    this.info.render.triangles = 0; this.info.render.calls = 0;
+    this.transparent.length = 0; this.lines.length = 0; this.lineJobs.length = 0; this.overlay.length = 0;
+    this.info.render.triangles = 0; this.info.render.calls = 0; this.info.render.lightingSamples = 0; this.info.render.lineCandidates = 0; this.info.render.lineCulled = 0;
     scene.updateMatrixWorld(); if (camera.parent === null) camera.updateMatrixWorld();
     this.vp.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); this.frustum.setFromProjectionMatrix(this.vp);
     scene.traverseVisible(object => {
@@ -378,8 +424,9 @@ export class CanvasSceneRenderer {
         if (object.isInstancedMesh) {
           for (let i = 0; i < object.count; i++) { object.getMatrixAt(i, this.instanceMatrix); this.modelMatrix.multiplyMatrices(object.matrixWorld, this.instanceMatrix); this.collectMesh(object, this.modelMatrix); }
         } else this.collectMesh(object, object.matrixWorld);
-      } else if (object.isLine) this.collectLine(object);
+      } else if (object.isLine) this.lineJobs.push({object,geometry:object.geometry,matrix:object.matrixWorld});
     });
+    for(const job of this.lineJobs)this.collectLine(job.object,job.geometry,job.matrix);
     // Field grid ink belongs underneath transparent track ribbons. Mechanical
     // feature edges keep their existing final pass above their own surfaces.
     for (const line of this.lines) if (line.depthTest&&line.beforeTransparent) this.rasterLine(line);
@@ -391,6 +438,6 @@ export class CanvasSceneRenderer {
     this.context.putImageData(this.imageData, 0, 0);
   }
 
-  dispose() { this.transparent.length = 0; this.lines.length = 0; this.overlay.length = 0; this.cache = new WeakMap(); this.textureCache = new WeakMap(); this.paletteCache.clear(); }
+  dispose() { this.transparent.length = 0; this.lines.length = 0; this.linePool.length = 0; this.lineJobs.length = 0; this.overlay.length = 0; this.cache = new WeakMap(); this.lightingCache = new WeakMap(); this.textureCache = new WeakMap(); this.paletteCache.clear(); }
   forceContextLoss() {}
 }

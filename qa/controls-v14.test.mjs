@@ -1,3 +1,4 @@
+import {MAIN_DEPENDENCIES_V17} from './main-dependencies-v17.mjs';
 import test,{after} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
@@ -19,14 +20,14 @@ check('whole-route width changes preserve geometry, start bars, pin marks and or
 });
 check('actual whole-route width handler pauses, records undo and survives field export',()=>{
  const preset=createFieldPresetV9('s-line'),state={...preset,view:{},sim:{running:true}},history=[],calls=[];
- const context={state,applyCourseWidth,clamp:(n,min,max)=>Math.max(min,Math.min(max,Number(n)||0)),protectedFieldResize:()=>false,checkpoint:()=>history.push(clone(state.lines)),pause:()=>state.sim.running=false,invalidateSimulation:()=>calls.push('invalidate'),refreshViews:()=>{},renderInspector:()=>{},markDirty:()=>calls.push('dirty'),mainView:null};
+ const context={...MAIN_DEPENDENCIES_V17,state,applyCourseWidth,clamp:(n,min,max)=>Math.max(min,Math.min(max,Number(n)||0)),protectedFieldResize:()=>false,checkpoint:()=>history.push(clone(state.lines)),pause:()=>state.sim.running=false,invalidateSimulation:()=>calls.push('invalidate'),refreshViews:()=>{},renderInspector:()=>{},markDirty:()=>calls.push('dirty'),mainView:null};
  vm.runInNewContext(actualFunction('changeFieldSetting')+';changeFieldSetting("courseLineWidth",25);',context);
  assert.equal(state.sim.running,false);assert.equal(history.length,1);assert.equal(history[0][0].width,.05);assert.equal(state.lines[0].width,.025);assert.equal(state.field.lineWidth,.025);assert.deepEqual(calls,['invalidate','dirty']);const reopened=parseFieldDocument(JSON.stringify(createFieldDocument(state)));assert.equal(reopened.lines[0].width,.025);
 });
 check('actual command integration does not overwrite manual servo position after pause or stop',()=>{
  const workspace=templateProgramV14('straight','simple'),servo=createProgramBlockV14('robot_servo');servo.inputs.ANGLE={type:'asa_number',fields:{VALUE:110}};workspace.loop.unshift(servo);
  const state={program:normalizeProgramV14({workspace,control:'simple'}),robot:{parts:{servo:'servo-sg90'},servoAngle:0},circuit:{powered:true},sim:{running:true,time:0}};
- const context={state,stepProgramV14,manual:{forward:0,turn:0},clamp:(n,min,max)=>Math.max(min,Math.min(max,Number(n)||0)),stop:()=>state.sim.running=false,toast(){}};
+ const context={...MAIN_DEPENDENCIES_V17,state,stepProgramV14,manual:{forward:0,turn:0},clamp:(n,min,max)=>Math.max(min,Math.min(max,Number(n)||0)),stop:()=>state.sim.running=false,toast(){}};
  vm.runInNewContext(actualFunction('programDriveStep')+';programDriveStep(.02);',context);assert.equal(state.robot.servoAngle,110);
  state.sim.running=false;state.robot.servoAngle=70;context.programDriveStep(.02);assert.equal(state.robot.servoAngle,70);state.robot.servoAngle=0;context.programDriveStep(.1);assert.equal(state.robot.servoAngle,0);
 });

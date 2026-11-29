@@ -22,7 +22,7 @@ export function programToScratchStateV15(program,control=null) {
   function block(node,shadow=false){
     const result={type:node.type,id:node.id||uid()};
     if(node.fields&&Object.keys(node.fields).length)result.fields=clone(node.fields);
-    if(node.type==='robot_line'&&result.fields)result.fields.INDEX=String(result.fields.INDEX??0);
+    if(['robot_line','robot_reflectance'].includes(node.type)&&result.fields)result.fields.INDEX=String(result.fields.INDEX??0);
     if(node.type==='asa_robot_joint_set'&&result.fields)result.fields.JOINT=String(result.fields.JOINT??1);
     if(variableTypes.has(node.type)&&typeof result.fields?.NAME==='string'){
       const name=result.fields.NAME,id='variable-'+name;

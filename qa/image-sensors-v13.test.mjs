@@ -14,6 +14,9 @@ const near=(actual,expected,tolerance=1e-6)=>assert.ok(Math.abs(actual-expected)
 function test(name,fn){return nodeTest(name,async()=>{try{await fn();checks.push({name,passed:true});}catch(error){checks.push({name,passed:false,error:error.message});throw error;}});}
 function simpleRobot(count=1){return {wheelRadius:.034,trackWidth:.16,bodyWidth:.14,bodyDepth:.18,motorRPM:180,sensor:true,driveReady:true,lineSensorCount:count,placements:{sensor:{x:0,y:.12,z:0,rotation:0},lineSensor:{x:0,y:.008,z:0,rotation:0}}};}
 function stateWith(image,{robot=simpleRobot(),field={},objects=[],lines=[]}={}){
+ // These legacy optical-controller oracles intentionally use the ideal drive.
+ // Realistic mismatch, inertia and analog block feedback are tested in v17.
+ robot.driveModel={mode:'ideal'};
  const state={robot,objects,lines,field:{width:3,depth:3,color:'#ffffff',border:false,start:{x:0,z:0,yaw:0},image,...field},sim:{},circuit:{},view:{trail:false,lineSensors:true}};
  resetSimulation(state);stepSimulation(state,0,idle);return state;
 }

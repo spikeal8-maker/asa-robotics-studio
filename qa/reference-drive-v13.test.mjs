@@ -10,6 +10,8 @@ const checks=[],measurements={};
 function test(name,fn){return nodeTest(name,()=>{try{fn();checks.push({name,passed:true});}catch(error){checks.push({name,passed:false,error:error.message});throw error;}});}
 function drive(id,kit){
  const preset=createFieldPresetV9(id),state={...preset,robot:normalizeRobot({parts:kitParts(kit),placements:{}}),sim:{},circuit:{},view:{lineSensors:true,trail:false,sound:false}};
+ // Geometry/course qualification retains its exact original ideal-drive oracle.
+ state.robot.driveModel={mode:'ideal'};
  resetSimulation(state);assert.equal(state.sim.course.finished,false);assert.deepEqual(state.sim.course.passed,[]);state.sim.running=true;
  const commands={...preset.program,speed:preset.program.speed/100,powered:true,motorLeft:true,motorRight:true,sensorConnected:true,lineSensorConnected:true};
  const expected=state.objects.filter(object=>object.type==='zone'&&object.zoneType==='checkpoint').sort((a,b)=>a.sequence-b.sequence).map(object=>object.id);

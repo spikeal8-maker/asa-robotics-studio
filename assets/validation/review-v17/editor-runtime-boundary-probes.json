@@ -1,0 +1,119 @@
+{
+  "review": "Independent final-boundary probes on copied frozen sources; not full-browser or exact-commit acceptance",
+  "passed": 9,
+  "failed": 0,
+  "results": [
+    {
+      "name": "parallel / cpp / simple / source authority across editor recreation and paused edit",
+      "pass": true,
+      "observed": {
+        "preparedReadsDoNotMutateState": true,
+        "runningAndPausedEditorText": "matches executing source",
+        "editRestartsClock": 0.01,
+        "selectorRetainsOtherDraft": true,
+        "diagnosticsContainStudentMarker": false
+      }
+    },
+    {
+      "name": "parallel / cpp / arduino / source authority across editor recreation and paused edit",
+      "pass": true,
+      "observed": {
+        "preparedReadsDoNotMutateState": true,
+        "runningAndPausedEditorText": "matches executing source",
+        "editRestartsClock": 0.01,
+        "selectorRetainsOtherDraft": true,
+        "diagnosticsContainStudentMarker": false
+      }
+    },
+    {
+      "name": "parallel / python / simple / source authority across editor recreation and paused edit",
+      "pass": true,
+      "observed": {
+        "preparedReadsDoNotMutateState": true,
+        "runningAndPausedEditorText": "matches executing source",
+        "editRestartsClock": 0.01,
+        "selectorRetainsOtherDraft": true,
+        "diagnosticsContainStudentMarker": false
+      }
+    },
+    {
+      "name": "parallel / python / arduino / source authority across editor recreation and paused edit",
+      "pass": true,
+      "observed": {
+        "preparedReadsDoNotMutateState": true,
+        "runningAndPausedEditorText": "matches executing source",
+        "editRestartsClock": 0.01,
+        "selectorRetainsOtherDraft": true,
+        "diagnosticsContainStudentMarker": false
+      }
+    },
+    {
+      "name": "articulated / cpp / simple / source authority across editor recreation and paused edit",
+      "pass": true,
+      "observed": {
+        "preparedReadsDoNotMutateState": true,
+        "runningAndPausedEditorText": "matches executing source",
+        "editRestartsClock": 0.01,
+        "selectorRetainsOtherDraft": true,
+        "diagnosticsContainStudentMarker": false
+      }
+    },
+    {
+      "name": "articulated / cpp / arduino / source authority across editor recreation and paused edit",
+      "pass": true,
+      "observed": {
+        "preparedReadsDoNotMutateState": true,
+        "runningAndPausedEditorText": "matches executing source",
+        "editRestartsClock": 0.01,
+        "selectorRetainsOtherDraft": true,
+        "diagnosticsContainStudentMarker": false
+      }
+    },
+    {
+      "name": "articulated / python / simple / source authority across editor recreation and paused edit",
+      "pass": true,
+      "observed": {
+        "preparedReadsDoNotMutateState": true,
+        "runningAndPausedEditorText": "matches executing source",
+        "editRestartsClock": 0.01,
+        "selectorRetainsOtherDraft": true,
+        "diagnosticsContainStudentMarker": false
+      }
+    },
+    {
+      "name": "articulated / python / arduino / source authority across editor recreation and paused edit",
+      "pass": true,
+      "observed": {
+        "preparedReadsDoNotMutateState": true,
+        "runningAndPausedEditorText": "matches executing source",
+        "editRestartsClock": 0.01,
+        "selectorRetainsOtherDraft": true,
+        "diagnosticsContainStudentMarker": false
+      }
+    },
+    {
+      "name": "production compile diagnostics remain private and stop before movement",
+      "pass": true,
+      "observed": {
+        "event": {
+          "sequence": 1,
+          "elapsedMs": 17,
+          "simulationTime": 0,
+          "event": "program.compile_error",
+          "mode": "python",
+          "control": "simple",
+          "family": "parallel",
+          "category": "compile",
+          "code": "unsupported_operation",
+          "name": "UnknownError"
+        },
+        "simRunning": false,
+        "motors": [
+          0,
+          0
+        ],
+        "privateNameRetained": false
+      }
+    }
+  ]
+}

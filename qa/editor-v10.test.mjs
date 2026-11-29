@@ -1,5 +1,6 @@
+import {MAIN_DEPENDENCIES_V17} from './main-dependencies-v17.mjs';
 import {normalizeManipulator,createManipulatorConfig,MANIPULATOR_PRESETS,MANIPULATOR_LIMITS} from '../src/manipulator-v15.js';
-import {normalizeProgramV14,stepProgramV14,resetProgramV14,templateProgramV14,templateArmProgramV15} from '../src/program-runtime-v14.js';
+import {normalizeProgramV14,stepProgramV14,resetProgramV14,templateProgramV14,templateArmProgramV15,generateProgramCodeV14} from '../src/program-runtime-v14.js';
 import {applyCourseWidth} from '../src/field-controls-v14.js';
 import assert from 'node:assert/strict';
 import {readFileSync, writeFileSync, mkdirSync} from 'node:fs';
@@ -44,14 +45,14 @@ const names = [
   'checkpoint', 'pause', 'stop', 'togglePause', 'editStart', 'editEnd', 'markDirty',
   'saveProject', 'validateProject', 'editFieldObject', 'quarterTurnFieldObject',
   'protectedFieldResize', 'changeFieldSetting', 'editRobotFieldPose',
-  'deleteSelected', 'duplicateSelected', 'play', 'reset',
+  'deleteSelected', 'duplicateSelected', 'play', 'reset', 'programDriveStep',
 ];
 const handlers = names.map(actualFunction).join('\n');
 
 function harness(saved = {}) {
   const calls = [], downloads = [], messages = [], storage = new Map(Object.entries(saved));
   const boundaries = Object.fromEntries(['refreshViews', 'renderToolbar', 'renderInspector', 'renderWorkspace', 'updateMetrics', 'updateHistory', 'updateSaveStatus'].map(name => [name, () => calls.push(name)]));
-  const context = vm.createContext({normalizeManipulator,createManipulatorConfig,MANIPULATOR_PRESETS,MANIPULATOR_LIMITS,placeRobotOnSurface,normalizeProgramV14,stepProgramV14,resetProgramV14,templateProgramV14,templateArmProgramV15,applyCourseWidth,
+  const context = vm.createContext({...MAIN_DEPENDENCIES_V17,normalizeManipulator,createManipulatorConfig,MANIPULATOR_PRESETS,MANIPULATOR_LIMITS,placeRobotOnSurface,normalizeProgramV14,stepProgramV14,resetProgramV14,templateProgramV14,templateArmProgramV15,applyCourseWidth,
     ...boundaries, structuredClone, Blob,
     console: {info: (...args) => messages.push(args.join(' '))},
     SLOT_LABELS, defaultRobotParts, kitParts, getComponent, normalizeCatalogRobot,
@@ -144,6 +145,28 @@ await check('the running play action becomes Stop and preserves current pose and
   assert.equal(h.state.sim.left, 0); assert.equal(h.state.sim.right, 0);
   assert.equal(h.run('pressed.size'), 0); assert.deepEqual(copy(h.run('manual')), {forward: 0, turn: 0});
   assert.equal(h.calls.includes('resetSimulation'), false);
+});
+
+await check('v17 Run executes edited source and rejects unsupported text without falling back to the saved graph', () => {
+  const h = harness(); h.state.program.workspace = MAIN_DEPENDENCIES_V17.templateProgramV17('line', 'simple', {speed: 24});
+  const graph = copy(h.state.program.workspace), circuit = copy(h.state.circuit), before = pose(h.state.sim);
+  for (const mode of ['python', 'cpp']) {
+    h.state.program.mode = mode; h.calls.length = 0; h.messages.length = 0;
+    const key = 'mobile:simple:' + mode;
+    h.state.program.codeDrafts = {[key]: {text: mode === 'python' ? 'import os\nos.system("unsupported")\n' : 'void setup(){} void loop(){ system("unsupported"); }', generatedFrom: ''}};
+    h.call('play');
+    assert.equal(h.state.sim.running, false); assert.deepEqual(pose(h.state.sim), before);
+    assert.deepEqual(copy(h.state.program.workspace), graph); assert.deepEqual(copy(h.state.circuit), circuit);
+    assert.ok(h.messages.length); assert.ok(h.state.sim.programRuntime.error);
+    const text = generateProgramCodeV14({...h.state.program, workspace: MAIN_DEPENDENCIES_V17.templateProgramV17('straight', 'simple', {speed: 43})}, h.state.robot, mode);
+    h.state.program.codeDrafts = {[key]: {text, generatedFrom: 'edited'}};
+    h.call('play'); assert.equal(h.state.sim.running, true);
+    const output = h.call('programDriveStep', .01); assert.equal(output.error, null); assert.equal(output.left, .43); assert.equal(output.right, .43);
+    assert.equal(h.state.sim.programRuntime.sourceAuthority, 'text'); assert.equal(h.state.sim.programRuntime.language, mode);
+    assert.deepEqual(copy(h.state.program.workspace), graph); h.call('stop');
+  }
+  h.state.program.mode = 'blocks'; h.call('play'); assert.equal(h.state.sim.running, true);
+  h.call('programDriveStep', .01); assert.notEqual(h.state.sim.programRuntime.sourceAuthority, 'text');
 });
 
 await check('Pause and Continue retain the same pose, course state and simulation time', () => {
@@ -291,10 +314,18 @@ await check('the actual JSON download action exports the current project with po
   const h = harness();
   const original = {...rotateFieldObjectQuarter(makeFieldObject('block-wood', 'export-prop', {x: .5, color: '#45a3ce', material: 'plastic', infillPercent: 37, massMode: 'manual', mass: .246}), 'z'), editLocked: true, locked: false};
   h.setObjects([original]); h.state.field.robotEditLocked = true;
+  h.state.program.workspace = MAIN_DEPENDENCIES_V17.templateProgramV17('line', 'simple', {speed: 24});
+  const authoredProgram = copy(h.state.program);
   h.run('(' + exportAction + ')()');
-  assert.equal(h.downloads.length, 1); assert.equal(h.downloads[0].name, 'ASA-Robot-Project-v15.json');
+  // v17 separates portable student project files from full local autosave:
+  // object/robot data still roundtrips, but block answers do not leave via JSON.
+  assert.equal(h.downloads.length, 1); assert.equal(h.downloads[0].name, 'ASA-Robot-Project-v17.json');
   const data = JSON.parse(await h.downloads[0].blob.text());
-  assert.equal(data.version, 16); assert.equal(data.format, 'ASA-Robotics-Studio');
+  assert.equal(data.version, 17); assert.equal(data.format, 'ASA-Robotics-Studio');
+  assert.equal(data.studentBlockProgramsExcluded, true);
+  assert.equal(data.program.workspace, null); assert.deepEqual(data.program.workspaces, {});
+  assert.equal(Object.hasOwn(data, 'robotProgramBank'), false);
+  assert.deepEqual(copy(h.state.program), authoredProgram, 'download must not delete the locally authored blocks');
   assert.equal(data.field.robotEditLocked, true);
   for (const key of ['variantId', 'x', 'y', 'z', 'quaternion', 'physicsPosition', 'editLocked', 'locked', 'color', 'material', 'massMode', 'mass', 'infillPercent']) assert.deepEqual(data.objects[0][key], copy(original[key]), key);
   const reopened = h.call('validateProject', data).objects[0];

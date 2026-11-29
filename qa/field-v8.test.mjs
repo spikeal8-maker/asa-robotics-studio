@@ -8,7 +8,9 @@ const checks=[],measurements={};
 const command={speed:.6,pattern:'straight',powered:true,motorLeft:true,motorRight:true};
 function test(name,fn){fn();checks.push(name);}
 function project(objects=[],options={}){
- const robot=normalizeRobot({parts:defaultRobotParts(),placements:{},lineSensorCount:2,lineSensorLayout:'front',...options.robot});
+ // Terrain/clearance qualification retains its original symmetric drive path.
+ // Realistic motor drift and closed-loop correction are qualified in v17.
+ const robot=normalizeRobot({parts:defaultRobotParts(),placements:{},lineSensorCount:2,lineSensorLayout:'front',driveModel:{mode:'ideal'},...options.robot});
  const state={robot,sim:{},objects:structuredClone(objects),lines:options.lines||[],field:{width:3,depth:3,start:{x:0,z:.7,yaw:0},...options.field},circuit:{}};
  resetSimulation(state);state.sim.running=true;return state;
 }
@@ -89,5 +91,5 @@ const roundParts=kitParts('round');
 if(roundParts.chassis==='chassis-round-160')test('actual round robot crosses the same modular route with its own contact geometry',()=>{
  const r=drive(modularRampCourse(),{robot:{parts:roundParts}});measurements.roundCourse=r.metrics;assert.ok(r.state.sim.z<-.65,r.state.sim.status);assert.ok(r.metrics.peak>.029&&r.metrics.peak<.031);assert.ok(r.metrics.minimumClearance>=-.00026);assert.ok(r.metrics.largestVerticalStep<.006);assert.equal(r.state.sim.y,0);assert.equal(r.state.sim.grounded,true);
 });
-const report={passed:checks.length,checks,measurements,physicalDeviceTest:false,roundRouteIncluded:roundParts.chassis==='chassis-round-160',method:'Re-executed Node tests against the restored current source. No physical robot or phone performance test.'};
+const report={passed:checks.length,checks,measurements,physicalDeviceTest:false,driveModel:'ideal',roundRouteIncluded:roundParts.chassis==='chassis-round-160',method:'Terrain, clearance and contact qualification uses the original symmetric ideal drive. Current realistic motor response and analog block following are tested separately in v17. No physical robot or phone performance test.'};
 writeFileSync(new URL('../assets/validation/field-v8.json',import.meta.url),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));

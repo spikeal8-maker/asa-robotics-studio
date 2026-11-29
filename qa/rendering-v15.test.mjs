@@ -71,14 +71,28 @@ check('software renderer rejects non-finite and zero dimensions without destroyi
 check('checkpoint digits are actual visible transparent glyphs and remain behind a robot',()=>{
   const r=renderer(),scene=solidScene(),camera=new THREE.OrthographicCamera(-.18,.18,.165,-.165,.01,5);camera.position.set(0,1,0);camera.up.set(0,0,-1);camera.lookAt(0,0,0);
   const one=createFieldZoneDecal({sequence:12,width:.3,depth:.3,zoneType:'checkpoint'}),two=createFieldZoneDecal({sequence:13,width:.3,depth:.3,zoneType:'checkpoint'});
-  const label=one.getObjectByName('zone-sequence-number');assert.equal(label.userData.checkpointText,'12');near(label.geometry.parameters.width,.186);scene.add(one);r.render(scene,camera);const before=r.pixels.slice();
-  let dark=0;for(let i=0;i<before.length;i+=4)if(before[i]===223&&before[i+1]===173&&before[i+2]===85)dark++;assert.ok(dark>50,'the number is legible in raster pixels');
-  const line=buildFieldAnnotation({id:'ink-under-label',points:[[-.3,0],[.3,0]],width:.02,color:'#29343d'},{objects:[]});scene.add(line);r.render(scene,camera);
-  for(let i=0;i<before.length;i+=4)if(before[i]===223&&before[i+1]===173&&before[i+2]===85)assert.deepEqual([...r.pixels.slice(i,i+3)],[223,173,85],'real track ink never cuts across the sequence glyph');
-  const withLine=r.pixels.slice();scene.remove(one);scene.add(two);r.render(scene,camera);assert.notDeepEqual(r.pixels,withLine,'different sequence numbers produce different pixels');
-  const body=new THREE.Mesh(new THREE.BoxGeometry(.12,.025,.12),new THREE.MeshBasicMaterial({color:'#e36b52'}));body.position.y=.0125;scene.add(body);scene.remove(two);r.render(scene,camera);const robot=r.pixels.slice();scene.add(two);r.render(scene,camera);
+  const label=one.getObjectByName('zone-sequence-number');assert.equal(label.userData.checkpointText,'12');one.updateMatrixWorld(true);
+  // v17 uses a unit plane plus a local scale and moves the number clear of the
+  // route. Measure its real world rectangle, not the PlaneGeometry primitive.
+  const bounds=new THREE.Box3().setFromObject(label),size=bounds.getSize(new THREE.Vector3());near(size.x,.0705);near(size.z,.0705);assert.ok(size.x<.3/4,'the label remains below one quarter of the checkpoint diameter');
+  const glyphRGB=label.material.color.getRGB(new THREE.Color(),THREE.SRGBColorSpace).toArray().map(value=>Math.round(value*255));
+  const isGlyph=(pixels,i)=>glyphRGB.every((value,c)=>pixels[i+c]===value);
+  assert.equal(label.material.color.getHex(),one.userData.zoneOutline.material.color.getHex(),'number and rim use the same current colour');
+  scene.add(one);label.visible=false;r.render(scene,camera);const underLabel=r.pixels.slice();label.visible=true;r.render(scene,camera);const before=r.pixels.slice();
+  const glyphPixels=[];for(let i=0;i<before.length;i+=4)if(isGlyph(before,i))glyphPixels.push(i);assert.ok(glyphPixels.length>50,'the smaller number is still legible in actual raster pixels');
+  const a=bounds.min.clone().project(camera),b=bounds.max.clone().project(camera),screenX=v=>(v+1)*r.renderWidth/2,screenY=v=>(1-v)*r.renderHeight/2;
+  const left=Math.ceil(Math.min(screenX(a.x),screenX(b.x)))+1,right=Math.floor(Math.max(screenX(a.x),screenX(b.x)))-1,top=Math.ceil(Math.min(screenY(a.y),screenY(b.y)))+1,bottom=Math.floor(Math.max(screenY(a.y),screenY(b.y)))-1;
+  let transparent=0,samples=0;for(let y=top;y<=bottom;y++)for(let x=left;x<=right;x++){const i=(y*r.renderWidth+x)*4;samples++;if([0,1,2,3].every(c=>before[i+c]===underLabel[i+c]))transparent++;}
+  assert.ok(samples>1000&&transparent>samples*.45,'transparent glyph margins reveal the unchanged field instead of a solid label background');
+  // Put real route ink THROUGH the relocated number so this remains an
+  // overlap/depth test rather than two conveniently disjoint objects.
+  const line=buildFieldAnnotation({id:'ink-under-label',points:[[-.3,label.position.z],[.3,label.position.z]],width:.02,color:'#29343d'},{objects:[]});scene.add(line);r.render(scene,camera);
+  for(const i of glyphPixels)assert.deepEqual([...r.pixels.slice(i,i+3)],glyphRGB,'real track ink never cuts across the sequence glyph');
+  const withLine=r.pixels.slice();scene.remove(one);r.render(scene,camera);let overlap=0;for(const i of glyphPixels)if(r.pixels[i]<80&&r.pixels[i+1]<80&&r.pixels[i+2]<90)overlap++;assert.ok(overlap>30,'the route really covers the tested glyph pixels when the label is absent');
+  scene.add(two);r.render(scene,camera);assert.notDeepEqual(r.pixels,withLine,'different sequence numbers produce different pixels');
+  const body=new THREE.Mesh(new THREE.BoxGeometry(.12,.025,.12),new THREE.MeshBasicMaterial({color:'#e36b52'}));body.position.set(label.position.x,.0125,label.position.z);scene.add(body);scene.remove(two);r.render(scene,camera);const robot=r.pixels.slice();scene.add(two);r.render(scene,camera);
   let covered=0;for(let i=0;i<robot.length;i+=4)if(robot[i]===227&&robot[i+1]===107&&robot[i+2]===82){covered++;assert.deepEqual([...r.pixels.slice(i,i+3)],[227,107,82]);}assert.ok(covered>1000);
-  measurements.checkpointGlyphPixels=dark;r.dispose();
+  measurements.checkpointGlyphPixels=glyphPixels.length;measurements.checkpointGlyphWorldSize=[size.x,size.z];measurements.checkpointTransparentPixels=transparent;measurements.checkpointInkOverlapPixels=overlap;r.dispose();
 });
 
 check('ground tape follows a ground ramp but never jumps onto a ramp raised over an arch',()=>{
@@ -98,7 +112,10 @@ check('field CAD reduction keeps bounds and actuators, with substantially fewer 
     const config=robotPresetConfig(id),model=createRobotModel(config,true),before=new THREE.Box3().setFromObject(model.group),original=model.parts.get('chassis').children[0];
     optimizeRobotViewV15(model,{mini});const after=new THREE.Box3().setFromObject(model.group),stats=model.group.userData.renderDetailV15;
     assert.ok(before.min.distanceTo(after.min)<.0001);assert.ok(before.max.distanceTo(after.max)<.0001);assert.ok(stats.triangles<stats.sourceTriangles*.3);assert.ok(stats.meshes<stats.sourceMeshes*.3);
-    assert.ok(stats.triangles<(mini?28000:45000));model.update({robot:config,sim:{wheelAngleL:.8,wheelAngleR:-.4,servoAngle:20}},false);
+    // v17 protects the real wheel windows and planar CAD surfaces. The old
+    //28k/45k cap came from a centroid pass that welded nearby parts together.
+    // The companion v17 pixel/occlusion/timing gates verify this higher budget.
+    assert.ok(stats.triangles<(mini?55000:75000));model.update({robot:config,sim:{wheelAngleL:.8,wheelAngleR:-.4,servoAngle:20}},false);
     near(model.parts.get('wheelLeft').getObjectByName('spin').rotation.x,-.8);near(model.parts.get('wheelRight').getObjectByName('spin').rotation.x,.4);
     const servo=model.parts.get('servo')?.getObjectByName('servo-hinge');if(servo)near(servo.rotation.y,-70*Math.PI/180);
     assert.ok(original.parent,'part hierarchy remains available for construction state');measurements.robotDetail[id+(mini?'-mini':'-field')]=stats;

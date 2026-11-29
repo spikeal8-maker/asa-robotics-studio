@@ -1,3 +1,4 @@
+import {MAIN_DEPENDENCIES_V17} from './main-dependencies-v17.mjs';
 import {normalizeManipulator} from '../src/manipulator-v15.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -20,7 +21,7 @@ for (const initialMode of ['custom', 'standard']) {
     customBaseId: custom.id, customRevision: 7, placements: { [custom.id]: { x: .01 } }, explode: 1,
   };
   const calls = [], snapshots = [];
-  const context = {
+  const context = {...MAIN_DEPENDENCIES_V17,
     state: { robot, selected: { kind: 'part', id: custom.id } }, SLOT_LABELS,
     normalizeManipulator, normalizeCatalogRobot, getRobotMechanics, getRobotMassProperties,
     getAssemblyIssues, getStandardCompatibilityIssues, customGeometryWarnings,

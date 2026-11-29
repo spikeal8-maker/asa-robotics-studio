@@ -1,0 +1,41 @@
+{
+  "fixtureOnly": true,
+  "productTestEvidence": false,
+  "reviewedPackageSha256": "e7e6017de1aceff202bb8cd31fb3b72ac311d54f2953403cb0a7948395b35fd7",
+  "cases": [
+    {
+      "name": "failed-governance",
+      "commit": "41f5816574c14790c36fc7ecccfc82a140206f42",
+      "accepted": false,
+      "error": "Required release evidence failed: assets/validation/governance-v17.json"
+    },
+    {
+      "name": "fresh-binding-control",
+      "commit": "9985c086601e24129615884ed8cee563c06c3769",
+      "accepted": true,
+      "checks": 8
+    },
+    {
+      "name": "added-source-after-build",
+      "commit": "fd47a92b1cade4dd4183c80ac345d3c388fa136b",
+      "accepted": false,
+      "error": "Standalone build does not cover the complete current source manifest"
+    },
+    {
+      "name": "changed-source-after-build",
+      "commit": "1d8d922c5e64d177df6a6bff2758319ceeadbc3a",
+      "accepted": false,
+      "error": "Stale validation: src/main.js"
+    },
+    {
+      "name": "substituted-html-after-build",
+      "commit": "53537a08996877e8ef5fa93c3bc25ecd332f6cfe",
+      "accepted": false,
+      "error": "HTML differs from the source-bound standalone build"
+    }
+  ],
+  "canonicalVerifierOnAddedSource": {
+    "accepted": false,
+    "error": "Standalone build inputs differ from the complete current source manifest"
+  }
+}

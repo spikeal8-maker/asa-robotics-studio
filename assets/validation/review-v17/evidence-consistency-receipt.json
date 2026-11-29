@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 1,
+  "review": "Final local repository-gate evidence consistency audit; no test rerun",
+  "reviewedAt": "2026-11-29T22:12:19.782Z",
+  "status": "PASS_RECORDED_SOURCE_PENDING_EOF_REPAIR",
+  "checkoutModified": false,
+  "broadTestsRerun": false,
+  "source": {
+    "digest": "eaf896b20e7314a689db0df9098d6e02468b1b89d6fec59248ee893299e40f72",
+    "fileCount": 580,
+    "exactRunManifestMatches": true,
+    "unchangedDuringGate": true,
+    "unchangedDuringAudit": true
+  },
+  "run": {
+    "path": ".openai/.local/gates/2026-11-29T22-01-09-584Z-repository-18",
+    "status": "PASS",
+    "startedAt": "2026-11-29T22:01:09.584Z",
+    "completedAt": "2026-11-29T22:06:55.084Z",
+    "elapsedMs": 345500,
+    "commitAtRun": "01b7d91abadb1d9de0b676b762b0fff315d66448",
+    "workingTreeDirtyAtRun": true,
+    "stateSha256AtRun": "f8250f87aa203f01205fd54a7757406a259a4b3466c5dffc044c9333ea2a164b",
+    "githubRun": null,
+    "cache": {
+      "used": false,
+      "nxSkipNxCache": "true",
+      "note": "Every listed command executed in this run; dependency download cache is not test-result evidence."
+    },
+    "steps": [
+      {
+        "id": "policy-state-provenance",
+        "status": "PASS",
+        "exitCode": 0,
+        "command": [
+          "node",
+          "scripts/validate-governance.mjs"
+        ]
+      },
+      {
+        "id": "governance-regressions",
+        "status": "PASS",
+        "exitCode": 0,
+        "command": [
+          "node",
+          "--test",
+          "qa/governance-v17.test.mjs"
+        ]
+      },
+      {
+        "id": "whitespace-javascript-syntax",
+        "status": "PASS",
+        "exitCode": 0,
+        "command": [
+          "node",
+          "scripts/check-code.mjs"
+        ]
+      },
+      {
+        "id": "standalone-provenance-regressions",
+        "status": "PASS",
+        "exitCode": 0,
+        "command": [
+          "node",
+          "--test",
+          "qa/standalone-v17.test.mjs"
+        ]
+      },
+      {
+        "id": "standalone-build",
+        "status": "PASS",
+        "exitCode": 0,
+        "command": [
+          "npm",
+          "run",
+          "build"
+        ]
+      },
+      {
+        "id": "standalone-integrity",
+        "status": "PASS",
+        "exitCode": 0,
+        "command": [
+          "node",
+          "scripts/check-standalone.mjs"
+        ]
+      },
+      {
+        "id": "all-executable-tests",
+        "status": "PASS",
+        "exitCode": 0,
+        "command": [
+          "npm",
+          "test"
+        ]
+      },
+      {
+        "id": "current-source-evidence",
+        "status": "PASS",
+        "exitCode": 0,
+        "command": [
+          "node",
+          "scripts/check-evidence.mjs"
+        ]
+      }
+    ],
+    "files": {
+      "result.json": {
+        "sha256": "f54509fdc1e645fd127887782640cd7f62817077aea297572b3563a9b0cbfecb",
+        "bytes": 3863
+      },
+      "source-manifest.json": {
+        "sha256": "3d5439d42c0ec5f43f20fd7fcbaf30746fdffd31fe4a80b98d83b29fa0fa5a37",
+        "bytes": 64295
+      },
+      "events.jsonl": {
+        "sha256": "5307a1a80a984bcff1939630ccbc69493f8453b4f21460303caa0ebcc87eb8c0",
+        "bytes": 3649
+      },
+      "output.log": {
+        "sha256": "695f583bf8e989797624db5ebef3450a6f559e80171f965ba149b3a4b276e931",
+        "bytes": 98359
+      }
+    }
+  },
+  "requiredEvidence": [
+    {
+      "path": "assets/validation/standalone-v17.json",
+      "checks": true,
+      "sourceCount": 580,
+      "sha256": "9fd1e8948cd3ee34a131edae190f40118c888b2a8703eb19eb1f10651ee90e50",
+      "status": "PASS",
+      "mismatches": [],
+      "hashPresentInRepositoryRunLog": true
+    },
+    {
+      "path": "assets/validation/governance-v17.json",
+      "checks": 16,
+      "sourceCount": 23,
+      "sha256": "6ecc9487ea2fffc57fa36ee561c2f8b2a5ebc1be6afd97aea38db04b6c3e7b4d",
+      "status": "PASS",
+      "mismatches": [],
+      "hashPresentInRepositoryRunLog": false,
+      "validationRun": ".openai/.local/gates/2026-11-29T22-12-06-279Z-governance-17"
+    },
+    {
+      "path": "assets/validation/field-v17.json",
+      "checks": 115,
+      "sourceCount": 100,
+      "sha256": "8515f0764e1d7493372597ca6e7554d0470b91caca78b6beb8a13fa6cc3de2f3",
+      "status": "PASS",
+      "mismatches": [],
+      "hashPresentInRepositoryRunLog": true
+    },
+    {
+      "path": "assets/validation/render-benchmark-v17.json",
+      "checks": null,
+      "sourceCount": 4,
+      "sha256": "d8290ea0ebbba20b1b74db528d89118b11ffeef991e8dcde3b49a0509998c030",
+      "status": "PASS",
+      "mismatches": [],
+      "hashPresentInRepositoryRunLog": true
+    },
+    {
+      "path": "assets/validation/gpu-depth-v16.json",
+      "checks": true,
+      "sourceCount": 6,
+      "sha256": "4475f48a3c41a02ec3e4dad030ea14b768be78e6c18d2ca250f9c797d1e81717",
+      "status": "PASS",
+      "mismatches": [],
+      "hashPresentInRepositoryRunLog": true
+    }
+  ],
+  "fieldAggregate": {
+    "path": "assets/validation/field-v17.json",
+    "sha256": "8515f0764e1d7493372597ca6e7554d0470b91caca78b6beb8a13fa6cc3de2f3",
+    "passed": 115,
+    "failed": 0,
+    "suites": [
+      {
+        "name": "field-ui",
+        "passed": 15,
+        "failed": 0,
+        "path": "assets/validation/field-ui-v17.json",
+        "checks": 15,
+        "sourceCount": 11,
+        "sha256": "a0e5c3831a218c22c75ddfeee4878bfbbea58dffaa3083b4570ef9c55786d265",
+        "status": "PASS",
+        "mismatches": [],
+        "hashPresentInRepositoryRunLog": false
+      },
+      {
+        "name": "program-ui",
+        "passed": 18,
+        "failed": 0,
+        "path": "assets/validation/program-ui-v17.json",
+        "checks": 18,
+        "sourceCount": 15,
+        "sha256": "a7da2fc38013a2feae4720a9a7cadc3339fba8bf4593051f3dd15548154ed104",
+        "status": "PASS",
+        "mismatches": [],
+        "hashPresentInRepositoryRunLog": false
+      },
+      {
+        "name": "physics",
+        "passed": 16,
+        "failed": 0,
+        "path": "assets/validation/physics-v17.json",
+        "checks": 16,
+        "sourceCount": 9,
+        "sha256": "4f2dc4e343efa25875bb0529cdf969e8189f2f2c97ba5503bce4ff78a8e98c6c",
+        "status": "PASS",
+        "mismatches": [],
+        "hashPresentInRepositoryRunLog": false
+      },
+      {
+        "name": "line-follow",
+        "passed": 3,
+        "failed": 0,
+        "path": "assets/validation/line-follow-v17.json",
+        "checks": 3,
+        "sourceCount": 7,
+        "sha256": "6d469de97a86f6a7f7f658eb9059dfacb52d2248ea5cde3075f16e433ece1678",
+        "status": "PASS",
+        "mismatches": [],
+        "hashPresentInRepositoryRunLog": false
+      },
+      {
+        "name": "render-quality",
+        "passed": 11,
+        "failed": 0,
+        "path": "assets/validation/render-quality-v17.json",
+        "checks": 11,
+        "sourceCount": 8,
+        "sha256": "d6d86b408d47665bfbf559e8ee1a73fe6366234df60ff0832a6131e11fd040fa",
+        "status": "PASS",
+        "mismatches": [],
+        "hashPresentInRepositoryRunLog": false
+      },
+      {
+        "name": "editor-recovery",
+        "passed": 16,
+        "failed": 0,
+        "path": "assets/validation/editor-recovery-v17.json",
+        "checks": 16,
+        "sourceCount": 11,
+        "sha256": "d7ce0a9049185ad5a21cb99a3617a9fe435ddf06d64739c3fe9450e1efd3c7ea",
+        "status": "PASS",
+        "mismatches": [],
+        "hashPresentInRepositoryRunLog": false
+      },
+      {
+        "name": "text-runtime",
+        "passed": 26,
+        "failed": 0,
+        "path": "assets/validation/text-runtime-v17.json",
+        "checks": 26,
+        "sourceCount": 50,
+        "sha256": "424c57e6d455868951e18218a64452bb15d996debd24111a7f79ba34d3db199d",
+        "status": "PASS",
+        "mismatches": [],
+        "hashPresentInRepositoryRunLog": false
+      },
+      {
+        "name": "diagnostics",
+        "passed": 10,
+        "failed": 0,
+        "path": "assets/validation/diagnostics-v17.json",
+        "checks": 10,
+        "sourceCount": 3,
+        "sha256": "af0cad66017e18da86dc3f6f009949f77cffcdef54951586e24352bd750219bc",
+        "status": "PASS",
+        "mismatches": [],
+        "hashPresentInRepositoryRunLog": false
+      }
+    ]
+  },
+  "artifact": {
+    "copies": [
+      "main.html",
+      "dist/index.html",
+      "dist/ASA-Robotics-Studio.html",
+      "dist/ASA-Robotics-Studio-v17.html"
+    ],
+    "htmlBytes": 9229715,
+    "htmlSha256": "ae517cd41977f5977cf0efff4345034ca55e88faa5c23ce65f0275c2742f5a94",
+    "payloadBytes": 28377269,
+    "payloadSha256": "30c8f6488de028aa5f9a8585e2798535f0633343e6d597a551c762a0a9a0adb8",
+    "completeBuildInputManifestMatches": true,
+    "temporaryHarnessesAbsent": true,
+    "externalScriptDependencies": false,
+    "fullUpstreamAGPLIncluded": true,
+    "fullUpstreamBSDNoticeIncluded": true
+  },
+  "eventLog": {
+    "validJsonLines": 18,
+    "firstEvent": "run-start",
+    "lastEvent": "run-end"
+  },
+  "pending": {
+    "browserReportConsolidation": "Controlled by root; not audited in this receipt",
+    "exactCommittedBlobComparison": "WAITING_FOR_FINAL_COMMIT",
+    "githubActions": "NOT_PROVEN_BY_THIS_LOCAL_GATE",
+    "deployment": "NOT_VERIFIED_IN_THIS_AUDIT",
+    "executionStateFinalization": "Focused governance refresh was verified after root finalized the state; final committed bytes remain to be compared"
+  },
+  "reviewCompletedAt": "2026-11-29T22:13:35.373Z",
+  "verifiedStateRefresh": {
+    "runPath": ".openai/.local/gates/2026-11-29T22-12-06-279Z-governance-17",
+    "copiedReceiptPath": "assets/validation/gate-v17/state-refresh",
+    "status": "PASS",
+    "sourceDigest": "eaf896b20e7314a689db0df9098d6e02468b1b89d6fec59248ee893299e40f72",
+    "completedAt": "2026-11-29T22:12:08.529Z",
+    "passed": 16,
+    "failed": 0,
+    "parsedStateSha256": "77deeba75d3039ce7a54a9c634ca436ad4b75025048792d46e11f9e65a1b14eb",
+    "stateHashEncoding": "sha256(JSON.stringify(parsed execution state))",
+    "rawStateSha256": "bc25ddfe814643b7170457ddf9c822d7ed3296aac18624f916b2d79b8289d45f",
+    "reportSha256": "6ecc9487ea2fffc57fa36ee561c2f8b2a5ebc1be6afd97aea38db04b6c3e7b4d",
+    "copiesMatchExactRun": true,
+    "copiedFileSha256": {
+      "result.json": "671ae43f71d09790b9681b5eda11c414a7ff1ba94b0255f405ae929eaf43b1b1",
+      "events.jsonl": "fcffa797d38ffd6cd0ad8d3587f1c7bea9a5d464028c15006d3a6f4026afd965",
+      "source-manifest.json": "3d5439d42c0ec5f43f20fd7fcbaf30746fdffd31fe4a80b98d83b29fa0fa5a37"
+    },
+    "allCurrentRequiredEvidenceFresh": true
+  },
+  "subsequentChange": {
+    "observedAt": "2026-11-29T22:14:38.215026+00:00",
+    "path": "src/field-zones-v17.js",
+    "supplementalReceipt": "field-zones-eof-supplemental-review.json",
+    "supplementalSha256": "012184ea69930f6da33ad14ff6ab7a22c1e0a4e3c2851135942aa15ab2816115",
+    "reviewedSourceDigestAppliesTo": "Full regression before the one-byte authored-source EOF repair",
+    "currentCandidateStatus": "Awaiting the root-controlled bounded source-bound evidence refresh"
+  }
+}

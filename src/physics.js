@@ -11,6 +11,9 @@ import {createTrackSurfaceSamplerV15} from './track-surface-v15.js';
 import {getManipulatorCollisionBoxes} from './manipulator-v15.js';
 import {sweepEditedRobot,editorContactStats} from './robot-editor-contact-v16.js';
 import {stepManipulatorPhysics,updateManipulatorAttachment,finishManipulatorTools,clearManipulatorTools} from './manipulator-physics-v16.js';
+import {stepDriveModelV17,resetDriveModelV17} from './drive-model-v17.js';
+import {checkpointInkAt} from './field-zones-v17.js';
+import {resetManipulatorTaskV17,updateManipulatorTaskV17,invalidateManipulatorTaskCubeV17} from './manipulator-task-runtime-v17.js';
 
 /**
  * Browser-local robotics runtime.
@@ -62,7 +65,7 @@ export function terrainHeight(state,x,z,referenceY=Infinity) {
 }
 /** Put a newly created or dragged prop on a support instead of inside it. */
 export function propSupportHeight(state,x,z,excludeId=null) {return supportHeightForObject(state.objects,x,z,excludeId);}
-export function beginObjectDrag(state,id){let held=heldProps.get(state);if(!held){held=new Set();heldProps.set(state,held);}held.add(id);}
+export function beginObjectDrag(state,id){let held=heldProps.get(state);if(!held){held=new Set();heldProps.set(state,held);}held.add(id);invalidateManipulatorTaskCubeV17(state,id);}
 export function endObjectDrag(state,id){heldProps.get(state)?.delete(id);const p=contexts.get(state)?.props.get(id);if(p){p.body.type=CANNON.Body.DYNAMIC;p.body.collisionResponse=true;p.body.velocity.set(0,0,0);p.body.angularVelocity.set(0,0,0);p.body.wakeUp();}}
 export function placeFieldObject(state,object,x,z,options){
   const p=seatedObjectPosition(state,object,x,z,options);Object.assign(object,p,{vx:0,vy:0,vz:0});if(Array.isArray(object.quaternion))object.physicsPosition=[x,p.y+dimensions(object).height/2,z];else delete object.physicsPosition;return p;
@@ -242,7 +245,7 @@ function createContext(state) {
     if(trackTypes.has(o.type)||o.type==='zone')continue;
     const supported=['ball','can','wall','block','book','brick','cup','ramp','hill','platform','arch'].includes(o.type);if(!supported)continue;
     const d=dimensions(o),half=d.height/2,movable=isMovableFieldObject(o);
-    const body=new CANNON.Body({mass:movable?clamp(n(o.mass,.1),.001,50):0,material:fieldBodyMaterial(ctx,o,o.type==='ball'?ctx.ballMaterial:movable?ctx.canMaterial:ctx.staticMaterial),collisionFilterGroup:movable?2:1,collisionFilterMask:movable?1|2|4:2|4,linearDamping:.08,angularDamping:o.type==='ball'?.08:.2,sleepSpeedLimit:.018,sleepTimeLimit:.8});
+    const body=new CANNON.Body({mass:movable?clamp(n(o.mass,.1),.0001,50):0,material:fieldBodyMaterial(ctx,o,o.type==='ball'?ctx.ballMaterial:movable?ctx.canMaterial:ctx.staticMaterial),collisionFilterGroup:movable?2:1,collisionFilterMask:movable?1|2|4:2|4,linearDamping:.08,angularDamping:o.type==='ball'?.08:.2,sleepSpeedLimit:.018,sleepTimeLimit:.8});
     if(o.type==='ball')body.addShape(new CANNON.Sphere(d.radius));
     else if(o.type==='can')body.addShape(new CANNON.Cylinder(d.radius,d.radius,d.height,24));
     else if(isTerrainType(o.type)){const part=terrainSolid(o,half);body.addShape(part.shape,part.offset);}
@@ -732,19 +735,19 @@ function lineSegments(ctx, state) {
     const paths = tilePaths(o.type, dimensions(o).width,dimensions(o).depth);
     for (const path of paths) append(path.map(([x, z]) => worldXZ(x, z, o)), n(o.lineWidth, 0.02)*dimensions(o).scale,n(o.y),o.inverted?1:colorReflectance(o.lineColor,0));
   }
-  ctx.lineKey = key; ctx.lineSegments = all; return all;
+  ctx.lineKey = key; ctx.lineSegments = all;
+  // A reflectance spot is millimetres wide; scanning every segment of a long
+  // S-track for all nine sub-samples wastes most CPU time. Cache a bounded
+  // field-space index once per authored geometry revision.
+  const cell=.12,buckets=new Map();let entries=0;
+  for(const seg of all){const margin=seg.width/2+.005,x0=Math.floor((Math.min(seg.ax,seg.bx)-margin)/cell),x1=Math.floor((Math.max(seg.ax,seg.bx)+margin)/cell),z0=Math.floor((Math.min(seg.az,seg.bz)-margin)/cell),z1=Math.floor((Math.max(seg.az,seg.bz)+margin)/cell);if((x1-x0+1)*(z1-z0+1)+entries>50000){ctx.lineBuckets=null;return all;}for(let x=x0;x<=x1;x++)for(let z=z0;z<=z1;z++){const key=x+','+z;if(!buckets.has(key))buckets.set(key,[]);buckets.get(key).push(seg);entries++;}}
+  ctx.lineBuckets=buckets;return all;
 }
-/** A downward optical probe sees the nearest real surface. A raster belongs to
- * the flat ground body: books, ramps and other props must occlude it. The
- * robot and its pusher are excluded by collision group, while paint/zones do
- * not add a body. This intentionally remains a point IR probe, not a camera. */
-function lineProbeReading(ctx,state,point,limit,segments){
-  ctx.lineRayResult||=new CANNON.RaycastResult();
-  const result=ctx.lineRayResult;result.reset();
-  const to=new CANNON.Vec3(point.x,point.y-limit-.000001,point.z);
-  ctx.world.raycastClosest(point,to,{collisionFilterMask:1|2,skipBackfaces:false,checkCollisionResponse:false},result);
-  if(!result.hasHit||result.distance>limit+.000001)return {reflectance:null,surface:point.y-limit,readable:false,surfaceId:null};
-  const surface=result.hitPointWorld.y,ground=result.body===ctx.groundBody,object=result.body?.fieldObject;
+/** The centre ray finds the nearest solid; a small nine-sample optical footprint
+ * integrates paint reflectance on that surface. Rendering-only labels never
+ * enter the signal. These are normalized teaching reflectances, not measured
+ * infrared spectral responses of a pigment or a particular sensor specimen. */
+function opticalSurfaceReflectance(ctx,state,point,surface,ground,object,segments){
   const base=colorReflectance(state.field?.color,1);
   let reflectance=ground?sampleFieldImageReflectance(state.field,point.x,point.z,base):colorReflectance(object?.color||FIELD_MATERIAL_PROFILES[object?.material]?.color,base);
   for(const o of state.objects||[]){
@@ -758,28 +761,53 @@ function lineProbeReading(ctx,state,point,limit,segments){
     const distance=Math.hypot(point.x,point.z),band=clamp(n(state.field?.boundaryWidth,.02),.005,.1);
     if(Math.abs(distance-f.diameter/2)<=band/2)reflectance=colorReflectance(state.field?.boundaryColor,1);
   }
+  // Semantic route zones are invisible to optics unless the author explicitly
+  // enabled their painted outline. The dark guide remains on top of the ink.
+  const checkpoint=ground?checkpointInkAt(state.field,state.objects||[],point.x,point.z):null;
+  if(checkpoint!==null)reflectance=Math.min(reflectance,checkpoint);
   const paintedSurface=segments.length?ctx.trackSurface(point.x,point.z):0;
   for(const seg of segments){
     const lineSurface=seg.surfaceY===null?paintedSurface:seg.surfaceY;
     if(Math.abs(lineSurface-surface)>.001)continue;
     const t=clamp((point.x-seg.ax)*seg.dx+(point.z-seg.az)*seg.dz,0,seg.length);
-    if(Math.hypot(seg.ax+seg.dx*t-point.x,seg.az+seg.dz*t-point.z)<=seg.width/2+.0015)reflectance=seg.reflectance;
+    if(Math.hypot(seg.ax+seg.dx*t-point.x,seg.az+seg.dz*t-point.z)<=seg.width/2)reflectance=seg.reflectance;
   }
-  return {reflectance,surface,readable:true,surfaceId:ground?'field-floor':object?.id||'field-border'};
+  return clamp(reflectance,0,1);
+}
+const opticalFootprint=[[0,0,.4],[1,0,.1],[-1,0,.1],[0,1,.1],[0,-1,.1],[.707,.707,.05],[-.707,.707,.05],[.707,-.707,.05],[-.707,-.707,.05]];
+function lineProbeReading(ctx,state,point,limit,segments){
+  ctx.lineRayResult||=new CANNON.RaycastResult();
+  const result=ctx.lineRayResult;result.reset();
+  const to=new CANNON.Vec3(point.x,point.y-limit-.000001,point.z);
+  ctx.world.raycastClosest(point,to,{collisionFilterMask:1|2,skipBackfaces:false,checkCollisionResponse:false},result);
+  if(!result.hasHit||result.distance>limit+.000001)return {reflectance:null,surface:point.y-limit,readable:false,surfaceId:null};
+  const surface=result.hitPointWorld.y,ground=result.body===ctx.groundBody,object=result.body?.fieldObject;
+  const radius=clamp(.001+result.distance*.18,.001,.004),normal=result.hitNormalWorld;
+  // The index includes a 5 mm padding, wider than every allowed optical spot.
+  const nearby=ctx.lineBuckets?.get(Math.floor(point.x/.12)+','+Math.floor(point.z/.12))||(ctx.lineBuckets?[]:segments);
+  let reflectance=0;
+  for(const [ox,oz,weight]of opticalFootprint){
+    const x=point.x+ox*radius,z=point.z+oz*radius;
+    const height=surface-(normal.x*ox*radius+normal.z*oz*radius)/Math.max(.15,Math.abs(normal.y));
+    reflectance+=weight*opticalSurfaceReflectance(ctx,state,{x,z},height,ground,object,nearby);
+  }
+  return {reflectance:clamp(reflectance,0,1),surface,readable:true,surfaceId:ground?'field-floor':object?.id||'field-border',spotDiameter:radius*2};
 }
 function sampleLineSensors(ctx, state, commands) {
   const count = clamp(Math.round(n(state.robot?.lineSensorCount, 3)), 1, 3);
   state.sim.lineSensorRays=[];
-  if ((state.robot?.parts && !state.robot.parts.lineSensor) || commands.lineSensorConnected === false) { state.sim.lineSignals = [];state.sim.lineReflectance=[]; return; }
-  const points=lineProbePoints(state,count), segments = lineSegments(ctx, state);
+  if ((state.robot?.parts && !state.robot.parts.lineSensor) || commands.lineSensorConnected === false) { state.sim.lineSignals = [];state.sim.lineReflectance=[];state.sim.lineAnalog=[]; return; }
+  const points=lineProbePoints(state,count), segments = lineSegments(ctx, state),oldSignals=state.sim.lineSignals||[];
   state.sim.lineReflectance = points.map(local => {
     const point = robotPoint(state, [local.x,local.y,local.z]);
     const limit=state.robot?.parts?.lineSensor==="lineSensor-tcrt5000"?.015:.04;
-    const {reflectance,surface,readable,surfaceId}=lineProbeReading(ctx,state,point,limit,segments);
-    if(state.view?.lineSensors===true)state.sim.lineSensorRays.push({origin:[point.x,point.y,point.z],end:[point.x,clamp(surface,point.y-limit,point.y),point.z],signal:readable&&reflectance<.5,readable,surfaceId});
+    const {reflectance,surface,readable,surfaceId,spotDiameter}=lineProbeReading(ctx,state,point,limit,segments);
+    if(state.view?.lineSensors===true)state.sim.lineSensorRays.push({origin:[point.x,point.y,point.z],end:[point.x,clamp(surface,point.y-limit,point.y),point.z],signal:readable&&reflectance<.5,readable,surfaceId,spotDiameter,reflectance});
     return readable?reflectance:null;
   });
-  state.sim.lineSignals=state.sim.lineReflectance.map(value=>value!==null&&value<.5);
+  state.sim.lineAnalog=state.sim.lineReflectance.map(value=>value===null?null:Math.round(value*1023));
+  const threshold=clamp(n(state.robot.lineThreshold,512),0,1023)/1023,hysteresis=clamp(n(state.robot.lineHysteresis,0),0,64)/1023;
+  state.sim.lineSignals=state.sim.lineReflectance.map((value,i)=>value!==null&&value<(oldSignals[i]?threshold+hysteresis:threshold-hysteresis));
 }
 function lineProbePoints(state,count=3) {
   if(state.robot?.parts?.chassis)return (robotProfiles.get(state)||refreshRobotProfile(state)).linePoints;
@@ -874,8 +902,10 @@ function driveStep(ctx, state, dt, commands) {
   let left = commands.motorLeft === false ? 0 : programDrive&&!manual?clamp(n(programDrive.left),-1,1):clamp(speed + turn * 0.48, -1, 1);
   let right = commands.motorRight === false ? 0 : programDrive&&!manual?clamp(n(programDrive.right),-1,1):clamp(speed - turn * 0.48, -1, 1);
   if (!ready.ready || !powered || (!manual && !programDrive && requestedSpeed < 1e-8)) left = right = 0;
-  const factorL = Math.min(1.4, r.radiusL * TAU * r.rpmL / 60 * 0.55), factorR = Math.min(1.4, r.radiusR * TAU * r.rpmR / 60 * 0.55);
-  let vl = left * factorL, vr = right * factorR;
+  let externalLoad=0;
+  for(const contact of ctx.world.contacts){if(!contact.enabled)continue;const other=contact.bi===ctx.robotBody?contact.bj:contact.bj===ctx.robotBody?contact.bi:null;if(other?.type===CANNON.Body.DYNAMIC)externalLoad+=other.mass*9.81*.12;}
+  const response=stepDriveModelV17(state.robot,s,r,left,right,dt,{powered,externalLoad});
+  let vl=response.left,vr=response.right;
   let angular = (vl - vr) / r.track;
   if(ctx.robotDynamic){
     ctx.dynamicDrive=[vl,vr,r];
@@ -966,7 +996,7 @@ export function resetSimulation(state,{preserveObjectPose=false}={}) {
   const support = state.robot.manipulator?{height:terrainHeight(state,x,z,state.sim.y+.012),pitch:0,roll:0}:supportAt(state, x, z, yaw, r);
   Object.assign(state.sim, { x, z, yaw, y: support.height, pitch: support.pitch, roll: support.roll, time: 0, running: false, left: 0, right: 0, speed: 0, altitude: support.height, slope: support.pitch * 180 / Math.PI, grounded: true,fallen:false, wheelAngleL: 0, wheelAngleR: 0, servoAngle:clamp(n(state.robot.servoAngle),SERVO_RANGE.min,SERVO_RANGE.max), _turnRemaining: 0, _segment: 0, _verticalSpeed: 0, status: 'Готов к запуску' });
   state.sim.servoBlocked=false;state.sim.servoBlockedBy=null;state.sim.servoRequestedAngle=state.sim.servoAngle;
-  clearManipulatorTools(state);
+  clearManipulatorTools(state);resetDriveModelV17(state.sim);
   resetFieldExperience(state);
   for (const o of state.objects || []) {
     if (!isMovableFieldObject(o)) continue;
@@ -979,6 +1009,7 @@ export function resetSimulation(state,{preserveObjectPose=false}={}) {
   const ctx = createContext(state); syncExternalProps(ctx, state);
   state.sim.distance = senseDistance(ctx, state, { sensorConnected: state.circuit?.sensorConnected !== false });
   resetCourse(state);
+  resetManipulatorTaskV17(state);
   return state;
 }
 
@@ -994,9 +1025,12 @@ export function stepSimulation(state, dt, commands = {}) {
   if(!ctx.robotDynamic)positionRobotBody(ctx, sim);
   sim.distance = senseDistance(ctx, state, commands);
   sampleLineSensors(ctx, state, commands);
-  if (!sim.running || n(dt) <= 0) {
+  // Inspector/preview refreshes may request a zero-time sensor sample. They
+  // must not brake motors or erase actuator inertia while a program is running.
+  if(n(dt)<=0)return sim;
+  if (!sim.running) {
     ctx.dynamicDrive=null;
-    sim.left=0;sim.right=0;sim.speed=0;
+    sim.left=0;sim.right=0;sim.speed=0;resetDriveModelV17(sim);
     if(!ctx.robotDynamic){ctx.robotBody.velocity.set(0,0,0);ctx.robotBody.angularVelocity.set(0,0,0);}
     ctx.editorAccumulator=n(ctx.editorAccumulator)+clamp(n(dt),0,.25);
     let editorSteps=0;while(ctx.editorAccumulator+1e-10>=FIXED_DT&&editorSteps++<30){
@@ -1045,6 +1079,7 @@ export function stepSimulation(state, dt, commands = {}) {
     emitSlidingContacts(ctx,state);
     positionPusherBodies(ctx,state,0);
     finishManipulatorTools(ctx,state);
+    updateManipulatorTaskV17(state,FIXED_DT,{bodyFor:id=>ctx.props.get(id)?.body,editedIds:heldProps.get(state)});
     if(!ctx.robotDynamic){positionRobotBody(ctx, sim);ctx.robotBody.velocity.set(0, 0, 0); ctx.robotBody.angularVelocity.set(0, 0, 0);}
     const alreadyFinished=sim.course?.finished===true;
     updateCourse(state,previous,{x:sim.x,z:sim.z},FIXED_DT);

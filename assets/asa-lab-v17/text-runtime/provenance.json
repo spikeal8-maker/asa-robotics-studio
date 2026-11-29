@@ -1,0 +1,101 @@
+{
+  "repository": "https://github.com/spikeal8-maker/asa-lab",
+  "commit": "c63d19de69e63bcc9cb51e64ea35f3cabe600679",
+  "license": {
+    "name": "AGPL-3.0",
+    "path": "LICENSE",
+    "blob": "0ad25db4bd1d86c452db3f9602ccdbe172438f52"
+  },
+  "files": {
+    "arduino-program-runtime.ts": {
+      "path": "contexts/electronics/domain/arduino-program-runtime.ts",
+      "blob": "69a0e17897cbc4e7d8fb62162890b87203d929b2"
+    },
+    "arduino-stable-loop.ts": {
+      "path": "contexts/electronics/domain/arduino-stable-loop.ts",
+      "blob": "c434ad07c538f11ff8b82f161f3f244c34f0f618"
+    },
+    "arduino-random.ts": {
+      "path": "contexts/electronics/domain/arduino-random.ts",
+      "blob": "7e007a85b5ecdf60617469c632c7cc538eebad11"
+    },
+    "arduino-switch-syntax.ts": {
+      "path": "contexts/electronics/domain/arduino-switch-syntax.ts",
+      "blob": "4587c910b35d03e4c825a781e5239ddff5f947c8"
+    },
+    "arduino-user-functions.ts": {
+      "path": "contexts/electronics/domain/arduino-user-functions.ts",
+      "blob": "17e8c5c8af269c5deebafb6f67a0a6bfc6604216"
+    },
+    "arduino-adc-observation.ts": {
+      "path": "contexts/electronics/domain/arduino-adc-observation.ts",
+      "blob": "88ca62f36b63c5faf622d7cb366885e0399ae88e"
+    },
+    "arduino-runtime-history.ts": {
+      "path": "contexts/electronics/domain/arduino-runtime-history.ts",
+      "blob": "1339219fd24c949d654d27fe2c4830abc7e29f34"
+    },
+    "arduino-pulse-runtime.ts": {
+      "path": "contexts/electronics/domain/arduino-pulse-runtime.ts",
+      "blob": "9a7af5e3965bae474642a1bd1448a732b4618254"
+    },
+    "arduino-servo-runtime.ts": {
+      "path": "contexts/electronics/domain/arduino-servo-runtime.ts",
+      "blob": "13ea379e64995b388313225321b0510f19950e11"
+    },
+    "arduino-serial-runtime.ts": {
+      "path": "contexts/electronics/domain/arduino-serial-runtime.ts",
+      "blob": "46804b0a81640398297eec03bd896d386c137a54"
+    },
+    "arduino-waveform-runtime.ts": {
+      "path": "contexts/electronics/domain/arduino-waveform-runtime.ts",
+      "blob": "b067135eb5bf01e24e290688eeca247242d136fd"
+    },
+    "arduino-values.ts": {
+      "path": "contexts/electronics/domain/arduino-values.ts",
+      "blob": "b7cd5d8dc450f08484561e7142dd8f885174f586"
+    },
+    "models/device-model.ts": {
+      "path": "contexts/electronics/domain/models/device-model.ts",
+      "blob": "40e78f94a87943f44544cb6a4aa32dc3b40b2127"
+    }
+  },
+  "adaptedOn": "2026-11-30",
+  "adaptations": [
+    "TypeScript annotations erased with pinned esbuild; arduino-program-runtime adds explicit Studio host hooks and bounded C-style numeric casts through the existing ASA convertValue.",
+    "Python and/or use two explicit lazy host macros preserving the selected numeric operand and evaluating it once.",
+    "Explicit bounded Studio value/command allowlists; no eval or browser API. GPIO numeric semantics remain ASA Lab.",
+    "Studio commands are recorded as timed actions and consumed only by the 120 Hz simulation adapter.",
+    "Python subset and exact generated-support recognition are Studio-specific; this is not CPython, AVR machine code or a circuit solver."
+  ],
+  "sourceSha256": {
+    "arduino-program-runtime.ts": "9b65e95294b0840042675f36acbe333d1230e521ba032fe856f6c94ba3c153ca",
+    "arduino-stable-loop.ts": "95756c370067d347c52a9798b0e9def1511dfb972b6f9e8c26a13d35701c36d0",
+    "arduino-random.ts": "603c8e1ffcf9b9464e9308830bd213a6b94999f9816cc9939dbe159f008cc160",
+    "arduino-switch-syntax.ts": "d11bf27e95337116e0e1e84760a2e2b826e294c24356b37a73e8696a864fd590",
+    "arduino-user-functions.ts": "67cc890dfdb7cb25f4f0c89b2475fddc0c5906801f025fdda6b2358d9ae82fbd",
+    "arduino-adc-observation.ts": "c7481b5a9e86295e6d745f3addf56184fe123a1ecec6917af87f7cb9141e801c",
+    "arduino-runtime-history.ts": "6e007309045cb6618296885baa2484f14d2e2c66ea56f2a13f3f8af10ea44a35",
+    "arduino-pulse-runtime.ts": "70b08fe57a0b680e0d807eb3bfbe532465a88819e7c707e81e3ae711884138bd",
+    "arduino-servo-runtime.ts": "72b474371d5ddd40957ad99fdb0a2beb7a24c4d580b0f488f1d53870dba27db0",
+    "arduino-serial-runtime.ts": "51667aed3794ba5466d8e9a6cf2e821502b7e983ae9eab25f2a7f05b9709dcdf",
+    "arduino-waveform-runtime.ts": "8ec020f9b1dbd8eb24d94e397ccdd50953be96e7ba43b7883592ad09ada40ae0",
+    "arduino-values.ts": "a6524621d99a99802e990ff28f26bce151d4e824e063a843af06fa0e6357dcff",
+    "models/device-model.ts": "4047a80a18cd0faae675825ce63eaa5902c7bef44fe75ff7c20a7e76b83e3884"
+  },
+  "outputSha256": {
+    "src/asa-runtime-v17/arduino-program-runtime.js": "051ebb2d0f96cb2df88390e1bfcda3fc10cfc527577c125e464a9079fac06b1e",
+    "src/asa-runtime-v17/arduino-stable-loop.js": "286ec2bf0aaf6f80961d69d6317b90784cfec7a3c54a1fa7a40edf5433af834e",
+    "src/asa-runtime-v17/arduino-random.js": "9dae7b14a92b2fe4bc339fd99c4f240586997a44b75c2d400b2e5ac90b4d32d4",
+    "src/asa-runtime-v17/arduino-switch-syntax.js": "de461d5c40b2c469ae22e9320c919a22bd376c8a7f781356dab756d4cf5b739d",
+    "src/asa-runtime-v17/arduino-user-functions.js": "7fa12ff41cc6d53db0e71c8bdd22fba0b8e77de7c2d8599d003eadd74abde090",
+    "src/asa-runtime-v17/arduino-adc-observation.js": "60b5c4a51c6bf7b3c183fdddff798fafac06761fb0789e49882a25c9b77aca82",
+    "src/asa-runtime-v17/arduino-runtime-history.js": "1d701cc3eb996052bb5246d0242400ddb5247737a79ef419b9392b90d240c173",
+    "src/asa-runtime-v17/arduino-pulse-runtime.js": "86455820c172a5f368004cc19c57e0a49df7f55070984300d1bf905ca3cac2f9",
+    "src/asa-runtime-v17/arduino-servo-runtime.js": "661ae6a66d95b67f78cce7b9047d998a40c3956b534312eb696d72d05e513abf",
+    "src/asa-runtime-v17/arduino-serial-runtime.js": "5eebdef1a2b725d6f154e315b585ce737d36ee776bcf08455589b8245be8a845",
+    "src/asa-runtime-v17/arduino-waveform-runtime.js": "671f960633e0acd155330dbf88e3e27a13cc2d816fd7e94a4570d474dac7efc8",
+    "src/asa-runtime-v17/arduino-values.js": "98568c93b95b74e86ec06309cd2b99335389ba66f9bccb2bc2e57d59ae1337f4",
+    "src/asa-runtime-v17/models/device-model.js": "2536207dbb9af9bef80d91e4009f2ca1383d3e80e4f77eed11c57579f018834c"
+  }
+}

@@ -16,7 +16,9 @@ import { fieldMouseAction, selectionPivot, pointerAxisCoordinate, resizedDimensi
 import { canResizeFieldObject, editableFieldDimensions, clampFieldDimensions, applyFieldPropertyPatch, getFieldObjectExtents, fieldObjectShape } from './field-properties-v10.js';
 
 import {fieldSurfaceMaterialV11,resolveFieldAppearance,createContinuousArchGeometry,createFieldBallModel} from './field-appearance-v11.js';
-import {createFieldZoneDecal,createFieldStartMarker,createFieldFeedback} from './field-feedback-v12.js';
+import {advanceFieldFocusV17,selectionFootprintV17} from './field-camera-v17.js';
+import {ZONE_COLORS_V17} from './field-zones-v17.js';
+import {createFieldZoneDecal,createFieldStartMarker,createFieldFeedback,updateFieldZonePresentationV17} from './field-feedback-v12.js';
 import {fieldImageKey,fieldImageStatus,fieldImagePixels,ensureFieldImage} from './field-image-v13.js';
 import {createFieldImageSurface} from './field-image-surface-v13.js';
 
@@ -199,6 +201,7 @@ export function buildFieldObject(def) {
     const edgeGeo=new THREE.EdgesGeometry(new THREE.BoxGeometry(size,.002,number(def.depth,size)));const edge=new THREE.LineSegments(edgeGeo,new THREE.LineBasicMaterial({color:'#cfd6df'}));edge.position.y=.0015;edge.userData.cpuLayer=-13;group.add(edge);
   } else if (def.type === 'wall' || def.type === 'block' || def.type === 'brick') {
     const base = OBJECTS[def.type] || {width:.25,height:.065,depth:.12}; group.add(box(number(def.width, base.width), number(def.height, base.height), number(def.depth, base.depth), mat, 0, number(def.height, base.height) / 2, 0));
+    if(def.material==='foam'&&def.suctionSurface==='sealed-top'){const top=new THREE.Mesh(new THREE.PlaneGeometry(def.width*.94,def.depth*.94),material('#d7eeeb',{roughness:.32,metalness:0}));top.rotation.x=-Math.PI/2;top.position.y=def.height+.00015;top.name='sealed-suction-face';top.userData.noFeatureEdges=true;top.userData.noPick=true;group.add(top);}
   } else if(def.type==='book'){
     const d=fieldObjectDimensions({...def,scale:1}),cover=Math.min(.003,d.height*.12),pages=material('#eee9db',{roughness:.96});
     group.add(box(d.width-.004,d.height-cover*2,d.depth-.004,pages,.001,d.height/2,0));
@@ -332,8 +335,8 @@ function poseObject(group, def, state) {
     const shadow=group.getObjectByName('contact-shadow');if(shadow)shadow.position.y=(propSupportHeight(state,number(def.x),number(def.z),def.id)-group.position.y+.004)/scale;
   }
   if(def.type==='zone'&&group.userData.zoneSurface){
-    const passed=state.sim?.course?.events?.some(event=>event.id===def.id&&['checkpoint','finish','start'].includes(event.type));
-    const color=passed?'#469876':def.color||(def.zoneType==='finish'?'#4b9d77':def.zoneType==='start'?'#5a7adc':'#dfad55');
+    const passed=state.sim?.manipulatorTask?.completedZoneIds?.includes(def.id)||state.sim?.course?.events?.some(event=>event.id===def.id&&['checkpoint','finish','start'].includes(event.type));
+    const color=def.color||ZONE_COLORS_V17[def.zoneType]||ZONE_COLORS_V17.checkpoint;
     group.userData.zoneSurface.material.color.set(color);group.userData.zoneSurface.material.opacity=passed?.055:.025;group.userData.zoneOutline.material.color.set(color);group.userData.zoneLabel?.material.color.set(color);
   }
 }
@@ -412,7 +415,7 @@ export function createView(container, options = {}) {
   }
   const selectionHelper = new THREE.Box3Helper(new THREE.Box3(), '#4361ee'); selectionHelper.material.transparent = true; selectionHelper.material.opacity = 0.9; selectionHelper.material.depthTest = false; selectionHelper.visible = false; selectionHelper.renderOrder = 30; scene.add(selectionHelper);
   const selectionHalo=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(Array.from({length:64},(_,i)=>new THREE.Vector3(Math.cos(i/64*TAU),0,Math.sin(i/64*TAU)))),new THREE.LineBasicMaterial({color:'#4f68df',transparent:true,opacity:.9,depthWrite:false,toneMapped:false}));
-  selectionHalo.visible=false;selectionHalo.renderOrder=20;selectionHalo.raycast=()=>{};scene.add(selectionHalo);
+  selectionHalo.userData.cpuLineWidth=1.7;selectionHalo.userData.cpuDepthBias=0;selectionHalo.userData.cpuDepthTolerance=.0000002;selectionHalo.visible=false;selectionHalo.renderOrder=20;selectionHalo.raycast=()=>{};scene.add(selectionHalo);
   const fieldGizmo=new THREE.Group();fieldGizmo.visible=false;fieldGizmo.name='field-transform-gizmo';scene.add(fieldGizmo);
   const gizmoHandles=[];
   if(kind==='field'&&!mini){
@@ -428,24 +431,52 @@ export function createView(container, options = {}) {
       fieldGizmo.add(mesh);gizmoHandles.push(mesh);
     }
   }
-  let focusAttached=false;
+  let focusAttached=false,focusTransition=false,focusTime=0,focusGoal=null;
+  const localFootprints=new WeakMap();
   function solidBounds(root){
     const bounds=new THREE.Box3();root?.updateWorldMatrix(true,true);
     root?.traverse(node=>{if(!node.isMesh||node.name==='contact-shadow'||node.userData.noPick||node.material?.isShadowMaterial)return;let visible=true;for(let p=node;p;p=p.parent)if(!p.visible){visible=false;break;}if(!visible)return;if(!node.geometry.boundingBox)node.geometry.computeBoundingBox();if(node.geometry.boundingBox)bounds.union(node.geometry.boundingBox.clone().applyMatrix4(node.matrixWorld));});
     return bounds;
   }
   function selectedRoot(){return state.selected?.kind==='object'?objectGroups.get(state.selected.id):state.selected?.kind==='robot'?robot?.group:state.selected?.kind==='line'?lineGroups.get(state.selected.id):null;}
-  function currentPivot(){const root=selectedRoot(),bounds=root?solidBounds(root):null;return selectionPivot(state,state.selected,bounds&&!bounds.isEmpty()?bounds:null);}
+  function currentPivot(){const root=selectedRoot();return selectionPivot(state,state.selected,state.selected?.kind==='line'&&root?solidBounds(root):null);}
+  function localBounds(root){
+    const key=root===robot?.group?JSON.stringify([state.robot.placements,state.robot.explode,state.robot.customRevision]):'';const cached=localFootprints.get(root);if(cached?.key===key)return cached.bounds;
+    root.updateWorldMatrix(true,true);const inverse=root.matrixWorld.clone().invert(),bounds=new THREE.Box3();root.traverse(node=>{if(!node.isMesh||node.userData.noPick||node.name==='contact-shadow')return;if(!node.geometry.boundingBox)node.geometry.computeBoundingBox();if(node.geometry.boundingBox)bounds.union(node.geometry.boundingBox.clone().applyMatrix4(inverse.clone().multiply(node.matrixWorld)));});localFootprints.set(root,{key,bounds});return bounds;
+  }
   function retargetFieldCamera(){
     if(kind!=='field')return;
-    const pivot=currentPivot(),damping=controls.enableDamping;controls.enableDamping=false;controls.update();
-    controls.target.set(pivot.x,pivot.y,pivot.z);controls.update();controls.enableDamping=damping;
-    lastPivot=new THREE.Vector3(pivot.x,pivot.y,pivot.z);focusAttached=!!state.selected;dirty=true;
+    // Begin an aim transition without changing the eye or target on pointerdown.
+    const goal=currentPivot();focusGoal=new THREE.Vector3(goal.x,goal.y,goal.z);
+    focusKey=state.selected?state.selected.kind+':'+state.selected.id:'';focusTransition=true;focusAttached=false;focusTime=performance.now();dirty=true;resumeFrame();
+  }
+  function advanceFocus(now){
+    if(kind!=='field'||!focusTransition||panGesture)return;
+    const key=state.selected?state.selected.kind+':'+state.selected.id:'';
+    if(key!==focusKey){focusTransition=false;focusAttached=false;focusGoal=null;return;}
+    const goal=currentPivot();
+    // Follow the target's own movement while easing only the remaining aim
+    // offset. Chasing a moving point with damping alone never settles: its
+    // steady error is speed * time constant, so normal following never starts.
+    if(focusGoal){
+      const delta=new THREE.Vector3(goal.x,goal.y,goal.z).sub(focusGoal);
+      camera.position.add(delta);controls.target.add(delta);
+      focusGoal.set(goal.x,goal.y,goal.z);
+    }
+    const next=advanceFieldFocusV17(controls.target,goal,(now-focusTime)/1000);focusTime=now;
+    controls.target.set(next.x,next.y,next.z);dirty=true;
+    if(next.settled){focusTransition=false;focusGoal=null;focusAttached=!!state.selected;lastPivot=new THREE.Vector3(goal.x,goal.y,goal.z);}
   }
   function highlightRoot(root,selected){
-    if(!root)return;
-    root.traverse(node=>{if(node.userData.featureEdges&&node.material){node.material.color.set(selected?'#3f5ed1':'#17212e');node.material.opacity=selected?.95:.68;}
-      if(node.isMesh&&node.material?.emissive){if(!node.material.userData.originalEmissive)node.material.userData.originalEmissive=node.material.emissive.clone();node.material.emissive.copy(node.material.userData.originalEmissive);if(selected)node.material.emissive.add(new THREE.Color('#090f24'));}
+    if(!root)return;const touched=new Set();
+    root.traverse(node=>{
+      if(node.userData.featureEdges&&node.material){node.material.color.set(selected?'#3f5ed1':'#17212e');node.material.opacity=selected?.9:.68;}
+      if(!node.isMesh||node.userData.noPick||node.name==='contact-shadow')return;
+      for(const material of Array.isArray(node.material)?node.material:[node.material]){
+        if(!material?.color||touched.has(material))continue;touched.add(material);
+        material.userData.unselectedColorV17||=material.color.clone();material.color.copy(material.userData.unselectedColorV17);
+        if(selected)material.color.lerp(new THREE.Color('#b5c7ff'),.14);
+      }
     });
   }
   function updateFieldSelection(){
@@ -453,13 +484,15 @@ export function createView(container, options = {}) {
     const root=selectedRoot(),key=state.selected?state.selected.kind+':'+state.selected.id:'';
     if(highlightedRoot!==root){highlightRoot(highlightedRoot,false);highlightRoot(root,true);highlightedRoot=root;}
     const pivot=currentPivot(),pv=new THREE.Vector3(pivot.x,pivot.y,pivot.z);
-    if(key!==focusKey){focusKey=key;lastPivot=pv;focusAttached=false;}
+    if(key!==focusKey){focusKey=key;lastPivot=pv;focusAttached=false;focusTransition=false;focusGoal=null;}
     else if(lastPivot){if(focusAttached&&!pointer&&!panGesture){const delta=pv.clone().sub(lastPivot);camera.position.add(delta);controls.target.add(delta);}lastPivot.copy(pv);}
     selectionHelper.visible=false;selectionHalo.visible=!!root;
-    const bounds=root?solidBounds(root):null;
-    if(bounds&&!bounds.isEmpty()){
-      const size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
-      selectionHalo.position.set(center.x,Math.max(.003,bounds.min.y+.002),center.z);selectionHalo.scale.set(Math.max(.012,size.x*.58),1,Math.max(.012,size.z*.58));
+    if(root){
+      const def=state.selected?.kind==='object'?state.objects.find(o=>o.id===state.selected.id)||{}:{},bounds=localBounds(root),footprint=selectionFootprintV17(def,bounds);
+      const center=root.localToWorld(new THREE.Vector3(footprint.x,0,footprint.z));
+      const yaw=state.selected?.kind==='robot'?number(state.sim.yaw):number(def.rotation);
+      selectionHalo.position.set(center.x,Math.max(.0004,number(root.position.y)+.0004),center.z);
+      selectionHalo.rotation.y=yaw;selectionHalo.scale.set(footprint.rx,1,footprint.rz);
     }
     const object=state.selected?.kind==='object'?state.objects.find(o=>o.id===state.selected.id):null;
     fieldGizmo.visible=!!object&&!object.editLocked&&!mini&&['select','move','rotate'].includes(tool)&&!state.sim.running;
@@ -516,7 +549,7 @@ export function createView(container, options = {}) {
       const nextSizeKey=JSON.stringify(fieldDimensions(state));if(fieldSizeKey&&fieldSizeKey!==nextSizeKey)requestAnimationFrame(()=>{if(!disposed)setCamera(preset==='top'?'top':'perspective',true);});fieldSizeKey=nextSizeKey;
       const nextLinesKey=JSON.stringify([state.lines||[],(state.objects||[]).filter(o=>isTerrainType(o.type)).map(o=>[o.type,o.x,o.z,o.y,o.rotation,o.width,o.depth,o.height,o.scale,o.physicsPosition,o.quaternion])]);
       if(nextLinesKey!==linesKey){for(const line of lineGroups.values()){scene.remove(line);disposeObject(line);}lineGroups=new Map();for(const def of state.lines||[]){const mesh=buildFieldAnnotation(def,state);lineGroups.set(def.id,mesh);scene.add(mesh);}linesKey=nextLinesKey;}
-      const modelKey=o=>JSON.stringify([o.type,o.width,o.height,o.depth,o.radius,o.color,o.material,o.lineWidth,o.lineColor,o.locked,o.inverted,o.variantId,o.zoneType,o.sequence,o.direction,o.bookTitle,o.surfacePattern]);
+      const modelKey=o=>JSON.stringify([o.type,o.width,o.height,o.depth,o.radius,o.color,o.material,o.lineWidth,o.lineColor,o.locked,o.inverted,o.variantId,o.zoneType,o.sequence,o.direction,o.bookTitle,o.surfacePattern,o.suctionSurface,o.inkEnabled]);
       const nextKey=JSON.stringify((state.objects||[]).map(o=>[o.id,modelKey(o)]));
       if (nextKey !== objectsKey) {
         const ids=new Set((state.objects||[]).map(o=>o.id));
@@ -547,7 +580,7 @@ export function createView(container, options = {}) {
     if (kind === 'field') {
       robot.group.position.set(number(state.sim.x, -1.45), number(state.sim.y), number(state.sim.z, 1.3));
       robot.group.rotation.set(number(state.sim.pitch), number(state.sim.yaw), number(state.sim.roll), 'YXZ');
-      for (const def of state.objects || []) { const g = objectGroups.get(def.id); if (g) poseObject(g,def,state); }
+      for (const def of state.objects || []) { const g = objectGroups.get(def.id); if (g) {poseObject(g,def,state);if(def.type==='zone')updateFieldZonePresentationV17(g,def,state,linesKey);} }
       if (preset === 'follow' && !pointer) {
         const target = new THREE.Vector3(number(state.sim.x), 0.06, number(state.sim.z));
         const delta = target.clone().sub(controls.target); camera.position.add(delta); controls.target.copy(target);
@@ -589,7 +622,7 @@ export function createView(container, options = {}) {
 
   function setCamera(name = 'perspective', fitAll = false) {
     if(needsStateUpdate){updateStructures();updatePoses();needsStateUpdate=false;}
-    dirty=true;preset=name;
+    dirty=true;preset=name;focusTransition=false;focusAttached=false;
     // Consume any pending orbit damping before placing the new camera. Otherwise
     // a preset can inherit the last drag's azimuth and drift into a diagonal view.
     const damping = controls.enableDamping; controls.enableDamping = false; controls.update();
@@ -790,7 +823,7 @@ export function createView(container, options = {}) {
   function pointerDown(event){
     if(disposed||!active)return;
     if(kind==='field'&&event.pointerType!=='touch'&&event.button!==0){
-      const action=fieldMouseAction(event.button,tool);if(action==='orbit'){panGesture=false;retargetFieldCamera();}else if(action==='pan'){panGesture=true;focusAttached=false;}
+      const action=fieldMouseAction(event.button,tool);if(action==='orbit'){panGesture=false;retargetFieldCamera();}else if(action==='pan'){panGesture=true;focusAttached=false;focusTransition=false;}
       controls.enabled=true;controls.enableRotate=true;controls.enablePan=true;return;
     }
     if(event.button!==0)return;
@@ -953,7 +986,7 @@ export function createView(container, options = {}) {
     const sim=state.sim||{};
     const {customParts,...visualRobot}=state.robot;
     return JSON.stringify([visualRobot,state.selected,state.view,
-      kind==='field'?[{...state.field,image:fieldImageKey(state.field?.image)},fieldImageStatus(state.field?.image).status,state.lines,(state.objects||[]).map(o=>[o.id,o.type,o.width,o.height,o.depth,o.radius,o.color,o.lineWidth,o.lineColor,o.scale,o.x,o.y,o.z,o.rotation,o.physicsPosition,o.quaternion,o.rollX,o.rollZ,o.locked,o.editLocked,o.material,o.inverted,o.variantId,o.zoneType,o.sequence,o.direction,o.bookTitle,o.surfacePattern]),sim.x,sim.y,sim.z,sim.yaw,sim.pitch,sim.roll,sim.distance,sim.sensorConnected,state.view?.rays?sim.sensorRay:null,sim.course?.passed,sim.course?.finished,state.view?.trail!==false?sim.trace?.version:null,state.view?.lineSensors?sim.lineSensorRays:null,sim.experienceEvents?.at(-1)?.id,sim.penStrokeVersion]:null,
+      kind==='field'?[{...state.field,image:fieldImageKey(state.field?.image)},fieldImageStatus(state.field?.image).status,state.lines,(state.objects||[]).map(o=>[o.id,o.type,o.width,o.height,o.depth,o.radius,o.color,o.lineWidth,o.lineColor,o.scale,o.x,o.y,o.z,o.rotation,o.physicsPosition,o.quaternion,o.rollX,o.rollZ,o.locked,o.editLocked,o.material,o.inverted,o.variantId,o.zoneType,o.sequence,o.direction,o.bookTitle,o.surfacePattern,o.suctionSurface,o.inkEnabled]),sim.x,sim.y,sim.z,sim.yaw,sim.pitch,sim.roll,sim.distance,sim.sensorConnected,state.view?.rays?sim.sensorRay:null,sim.course?.passed,sim.course?.finished,sim.manipulatorTask?.completedZoneIds,state.view?.trail!==false?sim.trace?.version:null,state.view?.lineSensors?sim.lineSensorRays:null,sim.experienceEvents?.at(-1)?.id,sim.penStrokeVersion]:null,
       sim.wheelAngleL,sim.wheelAngleR,sim.servoAngle,sim.running]);
   }
   let lastRender=0;
@@ -961,9 +994,9 @@ export function createView(container, options = {}) {
     frame=0;if(disposed||!active||!visible||contextLost||document.hidden)return;
     if(container.clientWidth<2||container.clientHeight<2){needsResize=true;return;}
     frame=requestAnimationFrame(render);const resized=needsResize?applyViewport():false;
-    controls.update();
+    advanceFocus(now);controls.update();
     if(state.sim.running||feedback?.isAnimating())dirty=true;
-    if(!dirty)return;
+    if(!dirty&&!focusTransition)return;
     const interval=viewFrameIntervalV16({software:!!renderer.isSoftwareRenderer,mini,interacting:!!pointer||now<interactionUntil});
     if(!resized&&now-lastRender<interval)return;
     if(needsStateUpdate){updateStructures();needsStateUpdate=false;}
@@ -974,7 +1007,7 @@ export function createView(container, options = {}) {
     setState(next){if(next)state=next;if(!active||!visible||document.hidden){needsStateUpdate=true;dirty=true;return;}const key=visualKey();if(key!==lastVisualKey){lastVisualKey=key;needsStateUpdate=true;dirty=true;}},
     setActive,
     isActive:()=>active&&visible&&!document.hidden,
-    getRenderStats:()=>({renderer:renderer.isSoftwareRenderer?'canvas3d':'webgl2',frames:renderCount,poseUpdates:poseUpdateCount,triangles:renderer.info?.render?.triangles||0,calls:renderer.info?.render?.calls||0}),
+    getRenderStats:()=>({renderer:renderer.isSoftwareRenderer?'canvas3d':'webgl2',frames:renderCount,cameraPosition:camera.position.toArray(),cameraTarget:controls.target.toArray(),selectionRadius:selectionHalo.visible?[selectionHalo.scale.x,selectionHalo.scale.z]:null,poseUpdates:poseUpdateCount,triangles:renderer.info?.render?.triangles||0,calls:renderer.info?.render?.calls||0}),
     setCamera,
     getFieldPoint:fieldPoint,
     setCatalogPreview,

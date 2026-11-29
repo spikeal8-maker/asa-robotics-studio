@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import {fieldInkDepthV16} from './field-decals-v16.js';
+import {zoneShapeV17,ZONE_COLORS_V17,checkpointLabelOffsetV17} from './field-zones-v17.js';
 
 const finite=(v,f=0)=>Number.isFinite(Number(v))?Number(v):f;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -50,34 +51,45 @@ function checkpointNumberTexture(text) {
 
 /** Checkpoints are ink on the ground, not a second raised floor. The fill does
  * not write depth, so it cannot cut through wheels or an overlying robot. */
+function roundedZoneShape(width,depth,radius){
+  const shape=new THREE.Shape(),x=-width/2,z=-depth/2,r=Math.min(radius,width/2,depth/2);
+  shape.moveTo(x+r,z);shape.lineTo(x+width-r,z);shape.quadraticCurveTo(x+width,z,x+width,z+r);
+  shape.lineTo(x+width,z+depth-r);shape.quadraticCurveTo(x+width,z+depth,x+width-r,z+depth);
+  shape.lineTo(x+r,z+depth);shape.quadraticCurveTo(x,z+depth,x,z+depth-r);
+  shape.lineTo(x,z+r);shape.quadraticCurveTo(x,z,x+r,z);return shape;
+}
 export function createFieldZoneDecal(def={}) {
-  const width=finite(def.width,.3),depth=finite(def.depth,.3),color=def.color||(def.zoneType==='finish'?'#4b9d77':def.zoneType==='start'?'#5a7adc':'#dfad55');
+  const {width,depth,terminal,radius,rim}=zoneShapeV17(def),color=def.color||ZONE_COLORS_V17[def.zoneType]||ZONE_COLORS_V17.checkpoint;
   const group=new THREE.Group();group.name='field-zone-decal';
-  const geometry=new THREE.CircleGeometry(.5,64);geometry.scale(width,depth,1);
-  const patch=new THREE.Mesh(geometry,fieldInkDepthV16(new THREE.MeshBasicMaterial({color,opacity:.025,side:THREE.DoubleSide,toneMapped:false}),1));
+  const shape=terminal?roundedZoneShape(width,depth,radius):null;
+  const geometry=terminal?new THREE.ShapeGeometry(shape,12):new THREE.CircleGeometry(.5,64).scale(width,depth,1);
+  const patch=new THREE.Mesh(geometry,fieldInkDepthV16(new THREE.MeshBasicMaterial({color,opacity:.018,side:THREE.DoubleSide,toneMapped:false}),1));
   patch.name='zone-ground-fill';patch.rotation.x=-Math.PI/2;patch.position.y=DECAL_HEIGHT;patch.renderOrder=1;patch.userData.cpuLayer=-16;patch.userData.noFeatureEdges=true;group.add(patch);
-  const y=DECAL_HEIGHT+.0002;
-  const rimWidth=Math.min(.01,.0018/Math.min(width,depth)),rimGeometry=new THREE.RingGeometry(.5-rimWidth,.5,96);rimGeometry.scale(width,depth,1);
-  const outline=new THREE.Mesh(rimGeometry,fieldInkDepthV16(new THREE.MeshBasicMaterial({color,opacity:.85,side:THREE.DoubleSide,toneMapped:false}),4));outline.rotation.x=-Math.PI/2;outline.position.y=DECAL_HEIGHT;outline.renderOrder=4;outline.name='zone-ground-outline';outline.userData.cpuLayer=-15;group.add(outline);
-  // One reusable CPU centreline avoids broken subpixel rings at a distance.
-  // WebGL keeps the physical 1.8 mm mesh, and both paths retain strict depth.
-  const cpuLineGeometry=new THREE.BufferGeometry().setFromPoints(Array.from({length:97},(_,i)=>{const a=i/96*Math.PI*2,r=.5-rimWidth/2;return new THREE.Vector3(Math.cos(a)*width*r,Math.sin(a)*depth*r,0);}));
-  outline.userData.cpuLineGeometry=cpuLineGeometry;outline.userData.cpuLinePlanar=true;outline.userData.cpuLineWidth=1.1;outline.userData.cpuDepthBias=0;outline.userData.cpuDepthTolerance=.0000002;
-  rimGeometry.addEventListener('dispose',()=>cpuLineGeometry.dispose());
+  let rimGeometry;
+  if(terminal){const ring=roundedZoneShape(width,depth,radius),inner=roundedZoneShape(width-rim*2,depth-rim*2,Math.max(.001,radius-rim));ring.holes.push(new THREE.Path(inner.getPoints(12).reverse()));rimGeometry=new THREE.ShapeGeometry(ring,12);}
+  else {rimGeometry=new THREE.RingGeometry(.5-rim/Math.min(width,depth),.5,96);rimGeometry.scale(width,depth,1);}
+  const outline=new THREE.Mesh(rimGeometry,fieldInkDepthV16(new THREE.MeshBasicMaterial({color,opacity:.95,side:THREE.DoubleSide,toneMapped:false}),4));outline.rotation.x=-Math.PI/2;outline.position.y=DECAL_HEIGHT;outline.renderOrder=4;outline.name='zone-ground-outline';outline.userData.cpuLayer=-15;group.add(outline);
+  if(!terminal){
+    const r=.5-rim/Math.min(width,depth)/2,cpuLineGeometry=new THREE.BufferGeometry().setFromPoints(Array.from({length:97},(_,i)=>{const a=i/96*Math.PI*2;return new THREE.Vector3(Math.cos(a)*width*r,Math.sin(a)*depth*r,0);}));
+    outline.userData.cpuLineGeometry=cpuLineGeometry;outline.userData.cpuLinePlanar=true;outline.userData.cpuLineWidth=1.1;outline.userData.cpuDepthBias=0;outline.userData.cpuDepthTolerance=.0000002;rimGeometry.addEventListener('dispose',()=>cpuLineGeometry.dispose());
+  }
   group.userData.zoneSurface=patch;group.userData.zoneOutline=outline;
-  const text=def.zoneType==='start'?'СТАРТ':def.zoneType==='finish'?'ФИНИШ':String(clamp(Math.round(finite(def.sequence,1)),1,999));
-  const word=text.length>3,labelSize=Math.min(width,depth)*(word?.88:.62);
-  const label=new THREE.Mesh(new THREE.PlaneGeometry(labelSize,labelSize),fieldInkDepthV16(new THREE.MeshBasicMaterial({map:checkpointNumberTexture(text),color,side:THREE.DoubleSide,toneMapped:false}),4));
-  // A large glyph must remain printed on the floor: lifting it by a fraction
-  // of a millimetre cuts across a tyre/body contact edge in an oblique view.
-  // A bounded raster offset keeps it readable without lifting the geometry.
-  label.name='zone-sequence-number';label.userData.checkpointText=text;label.userData.cpuLayer=-11;label.userData.noFeatureEdges=true;label.rotation.x=-Math.PI/2;label.position.set(0,DECAL_HEIGHT,-depth*(word?.19:.14));label.renderOrder=5;group.add(label);group.userData.zoneLabel=label;
+  const text=def.zoneType==='start'?'СТАРТ':def.zoneType==='finish'?'ФИНИШ':String(clamp(Math.round(finite(def.sequence,1)),1,999)),offset=checkpointLabelOffsetV17(def);
+  const label=new THREE.Mesh(new THREE.PlaneGeometry(1,1),fieldInkDepthV16(new THREE.MeshBasicMaterial({map:checkpointNumberTexture(text),color,side:THREE.DoubleSide,toneMapped:false}),4));
+  label.name='zone-sequence-number';label.userData.checkpointText=text;label.userData.cpuLayer=-11;label.userData.noFeatureEdges=true;label.rotation.x=-Math.PI/2;label.position.set(offset.x,DECAL_HEIGHT,offset.z);label.scale.setScalar(offset.size);label.renderOrder=5;group.add(label);group.userData.zoneLabel=label;
   if(def.direction!==null&&def.direction!==undefined&&def.direction!==''){
-    const extent=Math.min(width,depth)*.12;
+    const extent=Math.min(width,depth)*.10,y=DECAL_HEIGHT;
     const arrow=flatLines([[0,y,.6*extent],[0,y,-extent],[-extent*.4,y,-extent*.5],[0,y,-extent],[0,y,-extent],[extent*.4,y,-extent*.5]],color,.6);
     const angle=finite(def.direction)-finite(def.rotation);arrow.rotation.y=angle;arrow.position.set(Math.sin(angle)*depth*.29,0,Math.cos(angle)*depth*.29);arrow.name='zone-direction';group.add(arrow);
   }
   return group;
+}
+export function updateFieldZonePresentationV17(group,def,state,lineVersion=''){
+  group.visible=state.view?.checkpoints!==false;
+  const label=group.userData.zoneLabel;if(!label)return;
+  label.visible=state.view?.checkpointNumbers!==false;
+  const key=[lineVersion,def.x,def.z,def.rotation,def.width,def.depth,def.scale,def.zoneType].join('|');
+  if(group.userData.labelLayoutKey!==key){const offset=checkpointLabelOffsetV17(def,state.lines);label.position.x=offset.x;label.position.z=offset.z;label.scale.setScalar(offset.size);group.userData.labelLayoutKey=key;}
 }
 
 /** The fallback start indicator exists only without a user/course start zone.
@@ -97,9 +109,10 @@ export function createFieldFeedback() {
   const group=new THREE.Group();group.name='field-feedback';
   const trailGroup=new THREE.Group();trailGroup.name='robot-trail';group.add(trailGroup);
   const trailGeometry=new THREE.BufferGeometry();trailGeometry.setAttribute('position',new THREE.BufferAttribute(new Float32Array(TRACE_LIMIT*3),3).setUsage(THREE.DynamicDrawUsage));trailGeometry.setDrawRange(0,0);
-  const trail=new THREE.Line(trailGeometry,new THREE.LineBasicMaterial({color:'#7a8faa',transparent:true,opacity:.55,depthWrite:false,toneMapped:false}));
-  trail.name='robot-motion-trace';trail.userData.cpuDepthBias=0;trail.userData.cpuDepthTolerance=.0000002;trail.userData.cpuLineWidth=1.15;trail.renderOrder=3;trail.frustumCulled=false;trailGroup.add(trail);
-  const stopDots=new THREE.InstancedMesh(new THREE.CircleGeometry(.0042,12),new THREE.MeshBasicMaterial({color:'#667f9f',transparent:true,opacity:.78,depthWrite:false,side:THREE.DoubleSide,toneMapped:false}),STOP_LIMIT);
+  const trail=new THREE.Line(trailGeometry,new THREE.LineBasicMaterial({color:'#278ccc',transparent:true,opacity:.92,depthWrite:false,toneMapped:false}));
+  trail.name='robot-motion-trace';trail.userData.cpuDepthBias=0;trail.userData.cpuDepthTolerance=.0000002;trail.userData.cpuLineWidth=1.8;trail.renderOrder=3;trail.frustumCulled=false;
+  const trailHalo=new THREE.Line(trailGeometry,new THREE.LineBasicMaterial({color:'#ffffff',transparent:true,opacity:.86,depthWrite:false,toneMapped:false}));trailHalo.name='robot-motion-trace-contrast';trailHalo.userData.cpuDepthBias=0;trailHalo.userData.cpuDepthTolerance=.0000002;trailHalo.userData.cpuLineWidth=3.5;trailHalo.renderOrder=2;trailHalo.frustumCulled=false;trailGroup.add(trailHalo,trail);
+  const stopDots=new THREE.InstancedMesh(new THREE.CircleGeometry(.0042,12),new THREE.MeshBasicMaterial({color:'#278ccc',transparent:true,opacity:.78,depthWrite:false,side:THREE.DoubleSide,toneMapped:false}),STOP_LIMIT);
   stopDots.name='robot-stop-dots';stopDots.count=0;stopDots.frustumCulled=false;stopDots.renderOrder=3;trailGroup.add(stopDots);
   const dummy=new THREE.Object3D();dummy.rotation.x=-Math.PI/2;
   const sensors=new THREE.Group();sensors.name='line-sensor-footprints';group.add(sensors);
@@ -126,7 +139,7 @@ export function createFieldFeedback() {
     lastTrace=trace;lastTraceVersion=trace?.version;
     const points=(trace?.points||[]).slice(-TRACE_LIMIT),positions=trailGeometry.attributes.position;let count=0;
     for(const point of points){if(!validPoint(point))continue;positions.setXYZ(count++,point[0],point[1],point[2]);}
-    positions.needsUpdate=true;trailGeometry.setDrawRange(0,count);trail.visible=count>1;
+    positions.needsUpdate=true;trailGeometry.setDrawRange(0,count);trail.visible=trailHalo.visible=count>1;
     let stops=0;
     for(const point of (trace?.stops||[]).slice(-STOP_LIMIT)){
       if(!validPoint(point))continue;dummy.position.set(point[0],point[1]+.0003,point[2]);dummy.updateMatrix();stopDots.setMatrixAt(stops++,dummy.matrix);

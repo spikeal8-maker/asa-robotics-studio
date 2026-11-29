@@ -1,13 +1,24 @@
 {
   "name": "asa-robotics-studio",
-  "version": "16.0.0",
+  "version": "17.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node --test --test-concurrency=1 qa/field-world-v14.test.mjs qa/previews-v14.test.mjs qa/program-v14.test.mjs qa/controls-v14.test.mjs qa/courses-v13.test.mjs qa/field-image-v13.test.mjs qa/editor-images-v13.test.mjs qa/image-sensors-v13.test.mjs qa/reference-drive-v13.test.mjs qa/fields-v12.test.mjs qa/physics-v12.test.mjs qa/render-v12.test.mjs qa/editor-v12.test.mjs qa/audio-v12.test.mjs qa/scene-v11.test.mjs qa/courses-v11.test.mjs qa/field-physics-v11.test.mjs qa/editor-v11.test.mjs qa/field-interaction-v10.test.mjs qa/field-properties-v10.test.mjs qa/editor-v10.test.mjs qa/project-v9.test.mjs qa/field-v9.test.mjs qa/pusher-v9.test.mjs qa/field-v8.test.mjs qa/physics-v2.test.mjs qa/round-v9.test.mjs qa/mechanics-v8.test.mjs qa/custom-parts-v8.test.mjs qa/empty-assembly-v8.test.mjs && node --test --test-concurrency=1 qa/physics-v15.test.mjs qa/rendering-v15.test.mjs qa/program-scratch-v15.test.mjs qa/manipulator-v15.test.mjs qa/electronics-v15.test.mjs && node qa/collect-field-v10.mjs && node qa/collect-field-v11.mjs && node qa/collect-field-v12.mjs && node qa/collect-field-v13.mjs && node qa/collect-field-v14.mjs && node qa/collect-field-v15.mjs && node --test --test-concurrency=1 qa/physics-v16.test.mjs qa/rendering-v16.test.mjs qa/program-simple-v16.test.mjs qa/manipulator-v16.test.mjs qa/basketball-v16.test.mjs && python qa/gpu-depth-v16.py && python qa/package-v16.test.py && node qa/collect-field-v16.mjs",
+    "agent:context": "node scripts/agent-context.mjs",
+    "agent:recover": "node scripts/agent-recover.mjs",
+    "agent:preflight": "node scripts/agent-preflight.mjs",
+    "control-plane:check": "node scripts/validate-governance.mjs",
+    "gate:governance": "node scripts/run-gate.mjs governance",
+    "gate:code": "node scripts/run-gate.mjs code",
+    "gate:simulation": "node scripts/run-gate.mjs simulation",
+    "gate:repository": "node scripts/run-gate.mjs repository",
+    "gate:evidence": "node scripts/check-evidence.mjs",
+    "test:governance": "node --test qa/governance-v17.test.mjs",
+    "test": "node --test --test-concurrency=1 qa/field-world-v14.test.mjs qa/previews-v14.test.mjs qa/program-v14.test.mjs qa/controls-v14.test.mjs qa/courses-v13.test.mjs qa/field-image-v13.test.mjs qa/editor-images-v13.test.mjs qa/image-sensors-v13.test.mjs qa/reference-drive-v13.test.mjs qa/fields-v12.test.mjs qa/physics-v12.test.mjs qa/render-v12.test.mjs qa/editor-v12.test.mjs qa/audio-v12.test.mjs qa/scene-v11.test.mjs qa/courses-v11.test.mjs qa/field-physics-v11.test.mjs qa/editor-v11.test.mjs qa/field-interaction-v10.test.mjs qa/field-properties-v10.test.mjs qa/editor-v10.test.mjs qa/project-v9.test.mjs qa/field-v9.test.mjs qa/pusher-v9.test.mjs qa/field-v8.test.mjs qa/physics-v2.test.mjs qa/round-v9.test.mjs qa/mechanics-v8.test.mjs qa/custom-parts-v8.test.mjs qa/empty-assembly-v8.test.mjs && node --test --test-concurrency=1 qa/physics-v15.test.mjs qa/rendering-v15.test.mjs qa/program-scratch-v15.test.mjs qa/manipulator-v15.test.mjs qa/electronics-v15.test.mjs && node qa/collect-field-v10.mjs && node qa/collect-field-v11.mjs && node qa/collect-field-v12.mjs && node qa/collect-field-v13.mjs && node qa/collect-field-v14.mjs && node qa/collect-field-v15.mjs && node --test --test-concurrency=1 qa/physics-v16.test.mjs qa/rendering-v16.test.mjs qa/program-simple-v16.test.mjs qa/manipulator-v16.test.mjs qa/basketball-v16.test.mjs && python qa/gpu-depth-v16.py && python qa/package-v16.test.py && node qa/collect-field-v16.mjs && node --test --test-concurrency=1 qa/field-ui-v17.test.mjs qa/program-ui-v17.test.mjs qa/physics-v17.test.mjs qa/line-follow-v17.test.mjs qa/render-quality-v17.test.mjs qa/editor-recovery-v17.test.mjs qa/text-runtime-v17.test.mjs qa/diagnostics-v17.test.mjs && node qa/render-benchmark-v17.mjs && node qa/collect-field-v17.mjs",
     "test:v15": "node --test --test-concurrency=1 qa/physics-v15.test.mjs qa/rendering-v15.test.mjs qa/program-scratch-v15.test.mjs qa/manipulator-v15.test.mjs qa/electronics-v15.test.mjs && node qa/collect-field-v15.mjs",
-    "test:v16": "node --test --test-concurrency=1 qa/physics-v16.test.mjs qa/rendering-v16.test.mjs qa/program-simple-v16.test.mjs qa/manipulator-v16.test.mjs qa/basketball-v16.test.mjs && python qa/gpu-depth-v16.py && python qa/package-v16.test.py && node qa/collect-field-v16.mjs"
+    "test:v16": "node --test --test-concurrency=1 qa/physics-v16.test.mjs qa/rendering-v16.test.mjs qa/program-simple-v16.test.mjs qa/manipulator-v16.test.mjs qa/basketball-v16.test.mjs && python qa/gpu-depth-v16.py && python qa/package-v16.test.py && node qa/collect-field-v16.mjs",
+    "test:v17": "node --test --test-concurrency=1 qa/field-ui-v17.test.mjs qa/program-ui-v17.test.mjs qa/physics-v17.test.mjs qa/line-follow-v17.test.mjs qa/render-quality-v17.test.mjs qa/editor-recovery-v17.test.mjs qa/text-runtime-v17.test.mjs qa/diagnostics-v17.test.mjs && node qa/render-benchmark-v17.mjs && node qa/collect-field-v17.mjs"
   },
   "dependencies": {
     "three": "0.185.1",
@@ -16,6 +27,7 @@
     "fflate": "0.8.2"
   },
   "devDependencies": {
-    "esbuild": "0.25.12"
+    "esbuild": "0.25.12",
+    "jsdom": "26.1.0"
   }
 }

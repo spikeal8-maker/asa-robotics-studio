@@ -1,0 +1,233 @@
+{
+  "revision": 17,
+  "passed": 16,
+  "failed": 0,
+  "checks": [
+    "drive parameters are finite, bounded, and choose the realistic model by default",
+    "equal PWM has repeatable measured drift while the ideal comparison stays straight",
+    "the fixed drive clock gives equal results at 30 Hz and 120 Hz rendering",
+    "zero-time inspector reads do not brake or reset motor inertia mid-program",
+    "motors ramp up, cross zero on reversal and cannot start below the dead zone",
+    "lower motor supply, uphill load and payload reduce the same command response",
+    "each reflectance sensor reports a numeric brightness for white, grey and coloured surfaces",
+    "a finite optical spot returns partial edge brightness, not a Boolean point hit",
+    "unreadable or disconnected sensors do not masquerade as black paint",
+    "the visible simple line program executes actual analog tests, braking and reverse pivots",
+    "colored start ink changes reflection, while hidden overlays and text do not change optics",
+    "the 16 mm suction cup seals, raises and releases both foam cube sizes with their real small masses",
+    "unsealed foam and a cup overhanging an edge cannot be vacuum picked",
+    "coordinated articulated axes preserve a level wrist and respect every speed limit",
+    "manipulator targets reject unearned, editor-only, airborne and overhanging placements",
+    "both complete block tasks pick, pause, carry and place both cubes at their targets without teleportation"
+  ],
+  "failures": [],
+  "measurements": {
+    "driveDrift": {
+      "seconds": 3,
+      "duty": 0.5,
+      "realistic": {
+        "x": 0.06819784964170095,
+        "z": -0.8395759317943358,
+        "yaw": -0.1616471310089224
+      },
+      "ideal": {
+        "x": 0,
+        "z": -0.5615596868291772,
+        "yaw": 0
+      },
+      "repeatable": true
+    },
+    "response": {
+      "initial": 0.03374125677335256,
+      "settled": 0.3630464147089376,
+      "reversalFirst": 0.24518670441534704,
+      "stopped": 0
+    },
+    "load": {
+      "normal": 0.4356110506488924,
+      "lowSupply": 0.24895585669187087,
+      "uphill": 0.34312477821794163,
+      "loaded": 0.2117359220338735
+    },
+    "reflectance": {
+      "white": 1023,
+      "grey": 514,
+      "black": 0,
+      "red": 217,
+      "green": 732,
+      "blue": 74
+    },
+    "edgeSpot": [
+      0,
+      102,
+      205,
+      205,
+      818,
+      921,
+      1023
+    ],
+    "lineProgram": [
+      {
+        "readings": [
+          1023,
+          1023
+        ],
+        "left": 0.21,
+        "right": 0.21
+      },
+      {
+        "readings": [
+          0,
+          1023
+        ],
+        "left": -0.12,
+        "right": 0.3
+      },
+      {
+        "readings": [
+          350,
+          1023
+        ],
+        "left": 0,
+        "right": 0.3
+      },
+      {
+        "readings": [
+          1023,
+          0
+        ],
+        "left": 0.3,
+        "right": -0.12
+      },
+      {
+        "readings": [
+          0,
+          0
+        ],
+        "left": 0.21,
+        "right": 0.21
+      }
+    ],
+    "foam": [
+      {
+        "size": 0.02,
+        "mass": 0.00028000000000000003,
+        "raised": 0.036434030055507806,
+        "released": -0.0000017953043855833267
+      },
+      {
+        "size": 0.05,
+        "mass": 0.004375000000000001,
+        "raised": 0.026889458577155176,
+        "released": -0.000001990427030022779
+      }
+    ],
+    "foamTasks": [
+      {
+        "kind": "parallel",
+        "duration": 21.49999999999942,
+        "picked": [
+          "arm-cube-0",
+          "arm-cube-1"
+        ],
+        "results": [
+          {
+            "id": "arm-cube-0",
+            "targetError": 0.0001255913195120898,
+            "peakBottom": 0.06507258188954229,
+            "final": {
+              "x": -0.21656922748596788,
+              "y": -0.0000017952917532922802,
+              "z": -0.12503275756436805
+            },
+            "mass": 0.00028000000000000003
+          },
+          {
+            "id": "arm-cube-1",
+            "targetError": 0.000007360978280063685,
+            "peakBottom": 0.06506139873180491,
+            "final": {
+              "x": 0.19708727773905368,
+              "y": -0.000001990426872391926,
+              "z": -0.11379678682543395
+            },
+            "mass": 0.004375000000000001
+          }
+        ],
+        "task": {
+          "completed": [
+            "arm-cube-0",
+            "arm-cube-1"
+          ],
+          "completedZoneIds": [
+            "arm-place-0",
+            "arm-place-1"
+          ],
+          "total": 2,
+          "started": true,
+          "finished": true,
+          "finishTime": 19.799999999999518
+        }
+      },
+      {
+        "kind": "articulated",
+        "duration": 21.49999999999942,
+        "picked": [
+          "arm-cube-0",
+          "arm-cube-1"
+        ],
+        "results": [
+          {
+            "id": "arm-cube-0",
+            "targetError": 0.0001256511389237968,
+            "peakBottom": 0.06506329455519845,
+            "final": {
+              "x": -0.18008488498332778,
+              "y": -0.000001795291753294015,
+              "z": -0.10396849997800887
+            },
+            "mass": 0.00028000000000000003
+          },
+          {
+            "id": "arm-cube-1",
+            "targetError": 0.000007360969948068468,
+            "peakBottom": 0.06505628341284464,
+            "final": {
+              "x": 0.21299483839172523,
+              "y": -0.000001990426872391926,
+              "z": -0.12298102124052383
+            },
+            "mass": 0.004375000000000001
+          }
+        ],
+        "task": {
+          "completed": [
+            "arm-cube-0",
+            "arm-cube-1"
+          ],
+          "completedZoneIds": [
+            "arm-place-0",
+            "arm-place-1"
+          ],
+          "total": 2,
+          "started": true,
+          "finished": true,
+          "finishTime": 19.799999999999518
+        }
+      }
+    ]
+  },
+  "sourceSha256": {
+    "src/physics.js": "98c0211512b1e7e68a7b8d7d80365fa265f8573c540345c0485bbaa5f0ef9382",
+    "src/drive-model-v17.js": "c3a6a15131125563a950ded9468b57d4ea283f9d0c055aecd07634b47f25d2c0",
+    "src/manipulator-task-v17.js": "adf63bffcdf72eca3f2b19958295f7c9371490815bc30712497659fe9beca606",
+    "src/manipulator-task-runtime-v17.js": "5837a1b76886973b566bb2d74c296fe9192d6beea7995ad9b2025728f27add30",
+    "src/manipulator-v15.js": "ce44e080264be421b72ab9cad27af97eb51f2c49796350a006d8054660d16872",
+    "src/manipulator-physics-v16.js": "4eecd068cc4820efdbfb6aec7a2477cf8d74011d7dce522c01420d06097f98d0",
+    "src/program-runtime-v14.js": "523a78a8f75173fabd3c0151964277666197dc7225bbdb659d599a7d1cea22cd",
+    "src/field-zones-v17.js": "334b0800f0e816eb2f2475d299a7d6ee777b689050ec598b7dc3f16dd252b94e",
+    "qa/physics-v17.test.mjs": "158858ef3b0f5d11947c8f382195fe06d31d5bffcec65029e0a2465e8a48af1e"
+  },
+  "physicalDeviceTest": false,
+  "model": "Deterministic educational motor response and normalized optical footprint; finite contact-limited grasp. No claim of measured motor calibration or spectral infrared reflectance."
+}

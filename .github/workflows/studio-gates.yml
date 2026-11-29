@@ -1,0 +1,58 @@
+name: ASA Robotics Studio Gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: studio-gates-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  repository:
+    name: Governance, source, simulation and evidence
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      CI: "true"
+      NX_SKIP_NX_CACHE: "true"
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      LIBGL_ALWAYS_SOFTWARE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact JavaScript dependencies
+        run: npm ci
+      - name: Install CPU and software EGL verification dependencies
+        run: |
+          python -m pip install --disable-pip-version-check -r requirements-qa.txt
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y g++ libegl1 libgles2 libgl1-mesa-dri
+      - name: Run the same canonical gate as local development
+        run: npm run gate:repository
+      - name: Preserve exact-run evidence even after a failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: studio-evidence-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .openai/.local/gates/
+            assets/validation/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30

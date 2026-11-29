@@ -1,0 +1,81 @@
+{
+  "revision": 17,
+  "passed": 15,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "a new camera target causes no instant jump and converges at the same rate at 30 and 120 Hz",
+      "passed": true
+    },
+    {
+      "name": "the real view and OrbitControls preserve the eye on selection and right press, then smoothly aim before orbiting",
+      "passed": true
+    },
+    {
+      "name": "the real view follows a continuously moving robot during focus convergence and after attachment without a selection jump",
+      "passed": true
+    },
+    {
+      "name": "legacy zones without a colour keep one shared visual and optical colour through real scene updates",
+      "passed": true
+    },
+    {
+      "name": "selection size fits a small sphere and is invariant under object yaw",
+      "passed": true
+    },
+    {
+      "name": "legacy scaled objects keep a world-sized selection ring and a local-space center",
+      "passed": true
+    },
+    {
+      "name": "checkpoint number stays inside the circle and clears a central black strip",
+      "passed": true
+    },
+    {
+      "name": "Russian terminal labels are centered, with a rounded rectangle and an open thick rim",
+      "passed": true
+    },
+    {
+      "name": "rounded terminal trigger agrees with corners and swept crossings, including rotated zones",
+      "passed": true
+    },
+    {
+      "name": "scaled terminal geometry, optical rim and swept trigger use the same world dimensions",
+      "passed": true
+    },
+    {
+      "name": "hiding checkpoint numbers and zones preserves ordered route completion",
+      "passed": true
+    },
+    {
+      "name": "optical terminal ink is independent of the overlay visibility and excludes text and circle helpers",
+      "passed": true
+    },
+    {
+      "name": "new field controls and very light foam survive a field-file round trip without dimensional drift",
+      "passed": true
+    },
+    {
+      "name": "blue trajectory and contrast pass share one bounded reusable buffer",
+      "passed": true
+    },
+    {
+      "name": "the actual CPU trace keeps a blue center above the black route rather than being painted over by its white halo",
+      "passed": true
+    }
+  ],
+  "physicalDeviceTest": false,
+  "sourceSha256": {
+    "src/field-camera-v17.js": "712677c0586fc02fd163af6c23be74f76e10e3d102cc06c143e74d417a25d71c",
+    "src/field-zones-v17.js": "334b0800f0e816eb2f2475d299a7d6ee777b689050ec598b7dc3f16dd252b94e",
+    "src/field-feedback-v12.js": "ccfced9c65c98187061dcfd83543a86e8946278970ac2da48c03d2cbb44a2b52",
+    "src/field-runtime-v9.js": "aa08309310bd8897f695458d1971e96464c6bd7bf01de3d2180e1976a356ae85",
+    "src/field-ui-v9.js": "4a643650b41411f7dedbea9d0847e82f863f5f8066add13d102f6969b6bb285e",
+    "src/field-catalog-v9.js": "74ac3c3278055ee7a12b2978b68483dd80a0dfef0147c5adf0e7e490e3d9039c",
+    "src/field-library-v12.js": "9e632eededf7ce6131805209b328a5e256a7e884a7642d10339229bcf97b2633",
+    "src/scene.js": "975102c9c034acba0024b9c695fa0e47c738f97fb9907312809e9b86f1a9b8d5",
+    "src/canvas-renderer.js": "9bf876994a99517414cd2fad313b35175cde3a9d0ea667262fc208a5b3fe1f0e",
+    "src/field-image-controls-v13.js": "5112dd5797502c09886af8b70a07f2ed40b7bb902c7f452851f5ef00b5a30cae",
+    "qa/field-ui-v17.test.mjs": "b3149bc42b8d64875d593cd255343e0511b37a3e6e22d6b4a5952d978d19243a"
+  }
+}
