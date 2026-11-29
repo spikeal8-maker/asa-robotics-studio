@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import {fieldObjectDimensions} from './field-geometry-v8.js';
+import {fieldQuaternion,rotateFieldVector} from './field-properties-v10.js';
 
 const finite=(v,f=0)=>Number.isFinite(Number(v))?Number(v):f;
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
@@ -72,8 +74,45 @@ export function advanceFieldGesture(gesture,event) {
   return next;
 }
 
-/** Attraction is limited to a small neighbourhood of a grid intersection or
- * a cell centre. Between those targets the pointer keeps its exact position. */
+function footprintHull(object){
+  const d=fieldObjectDimensions(object),q=fieldQuaternion(object),points=[];
+  if(['ball','can'].includes(object.type))return Array.from({length:32},(_,i)=>[Math.cos(i*Math.PI/16)*d.radius,Math.sin(i*Math.PI/16)*d.radius]);
+  for(const x of [-d.width/2,d.width/2])for(const y of [-d.height/2,d.height/2])for(const z of [-d.depth/2,d.depth/2]){
+    const p=rotateFieldVector([x,y,z],q);points.push([p[0],p[2]]);
+  }
+  points.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]),lower=[],upper=[];
+  for(const point of points){while(lower.length>1&&cross(lower.at(-2),lower.at(-1),point)<=1e-12)lower.pop();lower.push(point);}
+  for(const point of points.slice().reverse()){while(upper.length>1&&cross(upper.at(-2),upper.at(-1),point)<=1e-12)upper.pop();upper.push(point);}
+  return lower.slice(0,-1).concat(upper.slice(0,-1));
+}
+
+/** Snap the touching faces, not world bounding boxes. In particular a thin,
+ * rotated wall must meet another wall without the large artificial gap caused
+ * by its rotated AABB. The support face also gives a valid tangential interval
+ * for short wall caps and corner-to-edge contacts. */
+export function fieldObjectEdgeTargets(moving,objects=[]){
+  if(!moving||moving.type==='zone'||moving.type?.startsWith('track-'))return [];
+  const footprint=footprintHull(moving),targets=[];
+  for(const object of objects){
+    if(object.id===moving.id||object.type==='zone'||object.type?.startsWith('track-')||['ball','can','cup'].includes(object.type))continue;
+    const hull=footprintHull(object),ox=finite(object.x),oz=finite(object.z);
+    for(let i=0;i<hull.length;i++){
+      const a=hull[i],b=hull[(i+1)%hull.length],dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz);if(length<1e-8)continue;
+      const normal={x:dz/length,z:-dx/length},tangent={x:dx/length,z:dz/length};
+      const projections=footprint.map(p=>({normal:p[0]*normal.x+p[1]*normal.z,tangent:p[0]*tangent.x+p[1]*tangent.z}));
+      const support=Math.min(...projections.map(p=>p.normal)),face=projections.filter(p=>p.normal<=support+1e-7);
+      const edgeA=(a[0]+ox)*tangent.x+(a[1]+oz)*tangent.z,edgeB=(b[0]+ox)*tangent.x+(b[1]+oz)*tangent.z;
+      targets.push({normal,tangent,value:(a[0]+ox)*normal.x+(a[1]+oz)*normal.z-support,
+        min:Math.min(edgeA,edgeB)-Math.max(...face.map(p=>p.tangent)),max:Math.max(edgeA,edgeB)-Math.min(...face.map(p=>p.tangent)),objectId:object.id});
+    }
+  }
+  return targets;
+}
+
+/** Attraction is limited to a small neighbourhood of a grid intersection,
+ * a cell centre or an actual object face. The closest target wins, so a nearby
+ * grid point cannot leave a gap between two touching pieces. */
 export function softSnapFieldPoint(point,{gridStep=.3,distance=.015,enabled=true,altKey=false,edgeTargets=[]}={}) {
   const x=finite(point.x),z=finite(point.z),step=clamp(finite(gridStep,.3),.05,1),reach=clamp(finite(distance,.015),.002,.025);
   if(!enabled||altKey)return {x,z,snapped:false,target:null};
@@ -82,14 +121,17 @@ export function softSnapFieldPoint(point,{gridStep=.3,distance=.015,enabled=true
     const sx=Math.round((x-offset)/step)*step+offset,sz=Math.round((z-offset)/step)*step+offset,d=Math.hypot(x-sx,z-sz);
     if(d<=best){nearest={x:sx,z:sz,snapped:true,target};best=d;}
   }
-  if(nearest)return nearest;
-  let out={x,z,snapped:false,target:null};
-  for(const axis of ['x','z']){
-    let closest=reach+1e-10,value=null;
-    for(const target of edgeTargets){if(target.axis!==axis)continue;const cross=axis==='x'?z:x;if(cross<target.min||cross>target.max)continue;const d=Math.abs((axis==='x'?x:z)-target.value);if(d<closest){closest=d;value=target.value;}}
-    if(value!==null){out[axis]=value;out.snapped=true;out.target='object-edge';}
+  for(const target of edgeTargets){
+    const normal=target.normal||(target.axis==='x'?{x:1,z:0}:target.axis==='z'?{x:0,z:1}:null);
+    if(!normal)continue;
+    const tangent=target.tangent||{x:-normal.z,z:normal.x},cross=x*tangent.x+z*tangent.z;
+    // Old axis targets describe the cross coordinate with a positive sign.
+    const min=target.normal?target.min:target.axis==='z'?-target.max:target.min,max=target.normal?target.max:target.axis==='z'?-target.min:target.max;
+    const along=clamp(cross,finite(min,-Infinity),finite(max,Infinity)),normalDelta=finite(target.value)-x*normal.x-z*normal.z,tangentDelta=along-cross;
+    const sx=x+normal.x*normalDelta+tangent.x*tangentDelta,sz=z+normal.z*normalDelta+tangent.z*tangentDelta,d=Math.hypot(sx-x,sz-z);
+    if(d<=best+1e-10){nearest={x:sx,z:sz,snapped:true,target:'object-edge'};best=d;}
   }
-  return out;
+  return nearest||{x,z,snapped:false,target:null};
 }
 
 export function fieldLineBounds(line={}) {

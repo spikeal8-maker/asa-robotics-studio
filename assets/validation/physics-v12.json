@@ -1,0 +1,105 @@
+{
+  "revision": 12,
+  "passed": 15,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "a fixed thin wall stalls the actual servo on both levels without moving the robot",
+      "passed": true
+    },
+    {
+      "name": "swept collision respects a rotated five-millimetre wall and frame rate",
+      "passed": true
+    },
+    {
+      "name": "an unlocked wall receives the real arm impulse and tips after a long idle",
+      "passed": true
+    },
+    {
+      "name": "an unobstructed powered servo reaches its target and the unpowered servo stays still",
+      "passed": true
+    },
+    {
+      "name": "the pusher is constrained by the actual field border, not only named props",
+      "passed": true
+    },
+    {
+      "name": "a trace follows actual running motion and records one stop during a pause",
+      "passed": true
+    },
+    {
+      "name": "disabled trace stops sampling and re-enabling never bridges the unrecorded interval",
+      "passed": true
+    },
+    {
+      "name": "route points, stopped markers and event notifications stay bounded and reset together",
+      "passed": true
+    },
+    {
+      "name": "contact sound events have per-pair and global throttles rather than frame-rate spam",
+      "passed": true
+    },
+    {
+      "name": "checkpoint-only courses finish on the last accepted entry, never on initial placement",
+      "passed": true
+    },
+    {
+      "name": "an explicit finish waits for checkpoint order and produces one completion",
+      "passed": true
+    },
+    {
+      "name": "simulation stops on finish by default and can explicitly keep driving afterwards",
+      "passed": true
+    },
+    {
+      "name": "line sensor light descriptors reflect actual probes and disappear when disabled or disconnected",
+      "passed": true
+    },
+    {
+      "name": "thin walls join flush at 0, 45 and 90 degrees using their actual oriented faces",
+      "passed": true
+    },
+    {
+      "name": "an object face closer than the grid wins, while free placement and Alt remain exact",
+      "passed": true
+    }
+  ],
+  "measurements": {
+    "fixedWall": {
+      "lower": {
+        "stoppedAngle": 40.02587890625,
+        "frontFaceGap": -0.000004898474929959651,
+        "blockedDurationSeconds": 8
+      },
+      "upper": {
+        "stoppedAngle": 40.02587890625,
+        "frontFaceGap": -0.000004898474929959651,
+        "blockedDurationSeconds": 8
+      }
+    },
+    "rotatedWallAngles": [
+      52.1158447265625,
+      52.1158447265625,
+      52.1158447265625,
+      52.1158447265625
+    ],
+    "movableWall": {
+      "travel": 0.08691319410963533,
+      "quaternion": [
+        -0.7070582887513442,
+        0.00828163711925694,
+        0.008281611046383057,
+        0.7070582760375005
+      ]
+    }
+  },
+  "physicalDeviceTest": false,
+  "scope": "Collision-constrained kinematic servo against fixed bodies; Cannon contacts for movable props; bounded route/events; checkpoint completion; oriented soft snapping. No motor torque, chassis recoil, suspension or acoustic calibration.",
+  "sourceSha256": {
+    "src/physics.js": "16af71c7ba2cf2bcdf37ed9d92475a8319933581acf4d31cbbeed3622c09614e",
+    "src/field-runtime-v9.js": "907519452681bfedc01a9f36aac7d73ca9e20908d4285ff4855d8d883a1d8677",
+    "src/field-interaction-v10.js": "298d32489e7d7001179ef40635086c4cc9b3880a1b4e3d0126340ece9e21a089",
+    "src/field-experience-v12.js": "7d727de36991ea748b80b3ff74b08c27b1da09152fbb074c9b727e8877f10360",
+    "qa/physics-v12.test.mjs": "0f75d73c89d10d048ce722eb70522f204d842903474fb3678f9fcbfa2ef32747"
+  }
+}

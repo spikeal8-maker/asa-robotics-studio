@@ -1,0 +1,31 @@
+{
+  "revision": 12,
+  "passed": 13,
+  "failed": 0,
+  "checks": [
+    "every builtin field roundtrips as an independent field document with its actual geometry",
+    "field-only snapshots strip robot, circuit, code, account, layout and simulation without mutating source",
+    "older normalized items without variant IDs and zero-mass virtual marks remain saveable",
+    "authored tilted book, text, tile inversion, material, heights and both lock meanings survive export",
+    "fingerprints ignore names/runtime and respect baseline objects while detecting every authored edit",
+    "imports reject incompatible formats, missing required fields and unknown objects rather than loading a fragment",
+    "finite dimensions, poses and line bounds are strict with no NaN fallback or silent clipping",
+    "missing IDs receive stable values; duplicated IDs, oversized arrays and point budgets are rejected",
+    "library create/update/duplicate/delete persists independent deep copies in browser storage",
+    "quota, blocked storage, corrupt data, missing items and library limits are explicit non-destructive errors",
+    "actual thumbnail reflects placement, rotation, text and all geometry; strings cannot create SVG markup",
+    "actual thumbnails share the renderer material palette, including older dark cans and stale wood colours",
+    "default course has one start, three ordered checkpoints, finish, clear route and reproducible variations"
+  ],
+  "measurements": {
+    "defaultPreviewBytes": 8588,
+    "defaultRouteLengthM": 4.113676321705203,
+    "minimumRouteToSolidClearanceM": 0.2652268920768984
+  },
+  "sourceSha256": {
+    "src/field-library-v12.js": "89be5185e04b86a7daa15e5c5d05afe22dc3fc9659630db80730f7e7a82092ab",
+    "src/field-catalog-v9.js": "14b5277f98ff38a8dbee49e458356250aa5bb4408ff502b94cb12ff8f1cb5158",
+    "src/field-palette-v12.js": "1bb889d23d39c1d96144ca8dd2d396583322d079894b56be3ab26cc0e9f2471b",
+    "qa/fields-v12.test.mjs": "4579827eed1951b8cd94842ba058be454fb3d2b7fa7ea066f6b548f9bd2ba1b7"
+  }
+}

@@ -1,42 +1,57 @@
 import * as THREE from 'three';
-import {FIELD_MATERIAL_PROFILES} from './field-properties-v10.js';
+import {resolveFieldAppearance} from './field-palette-v12.js';
+export {resolveFieldAppearance} from './field-palette-v12.js';
 
 const TAU=Math.PI*2;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const noise=(x,y,seed=0)=>{const n=Math.sin(x*127.1+y*311.7+seed*74.7)*43758.5453123;return n-Math.floor(n);};
-
+const smoothNoise=(x,y,seed=0)=>{
+  const a=Math.floor(x),b=Math.floor(y),u=x-a,v=y-b,s=u*u*(3-2*u),t=v*v*(3-2*v);
+  return THREE.MathUtils.lerp(THREE.MathUtils.lerp(noise(a,b,seed),noise(a+1,b,seed),s),THREE.MathUtils.lerp(noise(a,b+1,seed),noise(a+1,b+1,seed),s),t);
+};
 /** Small procedural textures are generated from physical surface cues. No
  * network image request or large embedded bitmap is needed by the HTML file. */
-export function createFieldMaterialTexture(type,color,{pattern=null,size=128}={}) {
+export function createFieldMaterialTexture(type,color,{pattern=null,size=128,span=[.15,.15]}={}) {
   const base=new THREE.Color(color),rgb=base.getRGB(new THREE.Color(),THREE.SRGBColorSpace),data=new Uint8Array(size*size*4);
   for(let y=0;y<size;y++)for(let x=0;x<size;x++){
-    const u=x/size,v=y/size,n=noise(x,y,7),n2=noise(Math.floor(x/3),Math.floor(y/3),19);let shade=1;
+    const u=x/size,v=y/size,n=noise(x,y,7),n2=smoothNoise(x/5,y/5,19),px=u*Math.max(.01,span[0]),py=v*Math.max(.01,span[1]);let shade=1;
     if(type==='wood'){
-      const grain=Math.sin(u*TAU*22+Math.sin(v*TAU*1.7)*1.2+Math.sin(v*TAU*.45)*2.8);
-      const fine=Math.sin(u*TAU*67+Math.sin(v*TAU*2.2)*2);shade=1+grain*.055+fine*.025+(n-.5)*.045;
-    }else if(type==='plastic')shade=.98+(Math.sin(v*TAU*40)*.032)+(n-.5)*.018;
+      // Irregular fibres, not equally spaced high-contrast zebra stripes. The
+      // grain has a millimetre scale and remains restrained when a board grows.
+      const bend=(smoothNoise(px*13,py*9,11)-.5)*1.4;
+      const grain=smoothNoise(px*760+bend,py*7,3),broad=smoothNoise(px*90,py*12,4);
+      shade=1+(grain-.5)*.075+(broad-.5)*.065+(n-.5)*.016;
+    }else if(type==='plastic')shade=1+(Math.sin(py/.00028*TAU)*.005)+(n-.5)*.015;
     else if(type==='rubber'){
-      const row=Math.floor(v*34),cx=(u*34+(row%2)*.5)%1-.5,cy=(v*34)%1-.5,grain=Math.max(0,1-Math.hypot(cx,cy)*2.1);
-      shade=.89+grain*.18+(n-.5)*.035;
+      const row=Math.floor(py/.0016),cx=(px/.0016+(row%2)*.5)%1-.5,cy=(py/.0016)%1-.5,grain=Math.max(0,1-Math.hypot(cx,cy)*2.1);
+      shade=.985+grain*.045+(n-.5)*.025;
     }else if(type==='felt'){
-      shade=.89+(n-.5)*.19+(n2-.5)*.10;
-      if(Math.abs(Math.sin((x+y*.7)*2.9))>.94)shade+=.09;
-    }else if(type==='aluminium')shade=.92+noise(0,y,2)*.11+Math.sin(v*TAU*57)*.015+(n-.5)*.025;
-    else if(type==='paper')shade=.96+(n-.5)*.055+(n2-.5)*.035;
-    else if(type==='clay')shade=.92+(n-.5)*.16+(n2-.5)*.09;
-    else if(type==='ceramic')shade=.98+(n-.5)*.022;
-    if(pattern==='basketball')shade*=.91+Math.max(0,1-Math.hypot((u*58)%1-.5,(v*58)%1-.5)*2)*.16;
-    if(pattern==='tennis')shade*=.93+(n-.5)*.11;
+      shade=1+(n-.5)*.11+(n2-.5)*.035;
+      if(Math.abs(Math.sin((x+y*.7)*2.9))>.96)shade+=.035;
+    }else if(type==='aluminium')shade=1+(noise(0,y,2)-.5)*.032+(n-.5)*.012;
+    else if(type==='paper')shade=1+(n-.5)*.028+(n2-.5)*.018;
+    else if(type==='clay')shade=1+(n-.5)*.075+(n2-.5)*.045;
+    else if(type==='ceramic')shade=1+(n-.5)*.018;
+    if(pattern==='basketball')shade*=.97+Math.max(0,1-Math.hypot((u*58)%1-.5,(v*58)%1-.5)*2)*.065;
+    if(pattern==='tennis')shade*=1+(n-.5)*.045;
+    // A quiet, unbranded label band identifies the drawn aluminium shell. It
+    // is part of the surface texture and adds no transparent geometry or text.
+    if(pattern==='can-painted'){
+      const shoulder=Math.abs(v-.5)>.34;
+      if(shoulder)shade*=1.045;
+      else shade*=1+(smoothNoise(u*8,v*2,21)-.5)*.018;
+    }
     const i=(y*size+x)*4;data[i]=clamp(Math.round(rgb.r*255*shade),0,255);data[i+1]=clamp(Math.round(rgb.g*255*shade),0,255);data[i+2]=clamp(Math.round(rgb.b*255*shade),0,255);data[i+3]=255;
   }
   const texture=new THREE.DataTexture(data,size,size,THREE.RGBAFormat);texture.colorSpace=THREE.SRGBColorSpace;texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.magFilter=THREE.LinearFilter;texture.minFilter=THREE.LinearMipmapLinearFilter;texture.generateMipmaps=true;texture.needsUpdate=true;texture.anisotropy=4;texture.name=`field-${type}${pattern?'-'+pattern:''}`;return texture;
 }
 
 export function fieldSurfaceMaterialV11(def={}) {
-  const type=def.material||({can:'aluminium',book:'paper'}[def.type])||'plastic',profile=FIELD_MATERIAL_PROFILES[type]||FIELD_MATERIAL_PROFILES.plastic;
-  const color=def.color||profile.color,map=createFieldMaterialTexture(type,color,{pattern:def.surfacePattern});
-  const m=new THREE.MeshStandardMaterial({color:'#ffffff',map,roughness:profile.roughness,metalness:profile.metalness,bumpMap:map,bumpScale:{wood:.0003,plastic:.00012,rubber:.0004,felt:.00065,aluminium:.00005,paper:.00008,clay:.00025,ceramic:.00004}[type]||.0001});
-  m.name=`material-${type}`;m.userData.fieldMaterial=type;return m;
+  const {type,color,profile,paintedCan}=resolveFieldAppearance(def);
+  const span=[Math.max(.01,Number(def.width)||Number(def.radius)*TAU||.15),Math.max(.01,Number(def.height)||Number(def.depth)||.15)];
+  const map=createFieldMaterialTexture(type,color,{pattern:paintedCan?'can-painted':def.surfacePattern,span});
+  const m=new THREE.MeshStandardMaterial({color:'#ffffff',map,roughness:paintedCan?.43:profile.roughness,metalness:paintedCan?.18:type==='aluminium'?.38:profile.metalness,bumpMap:map,bumpScale:{wood:.00012,plastic:.00006,rubber:.00016,felt:.00028,aluminium:.000025,paper:.00005,clay:.00013,ceramic:.00002}[type]||.0001});
+  m.name=`material-${type}`;m.userData.fieldMaterial=type;m.userData.surfaceColor=color;m.userData.surfaceSpan=span;return m;
 }
 
 /** A single U-shaped extrusion leaves an actual opening and no seams where

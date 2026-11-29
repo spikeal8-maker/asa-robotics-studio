@@ -1,0 +1,224 @@
+{
+  "revision": 12,
+  "method": "Cloud Chrome with the real application inside an iframe at the listed CSS viewport. Measurements are observed DOM rectangles and visible audit output; UI actions use browser controls. No hidden app state was changed.",
+  "coordinateUnits": "CSS pixels",
+  "cases": [
+    {
+      "kind": "field-gallery",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "pageWidth": 320,
+      "bodyWidth": 320,
+      "detail": {
+        "x": 10,
+        "y": 10,
+        "width": 300,
+        "height": 548
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "previewCount": 9
+    },
+    {
+      "kind": "field-gallery",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "pageWidth": 390,
+      "bodyWidth": 390,
+      "detail": {
+        "x": 10,
+        "y": 10,
+        "width": 370,
+        "height": 824
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "previewCount": 9
+    },
+    {
+      "kind": "field-gallery",
+      "viewport": {
+        "width": 740,
+        "height": 360
+      },
+      "pageWidth": 740,
+      "bodyWidth": 740,
+      "detail": {
+        "x": 8,
+        "y": 8,
+        "width": 724,
+        "height": 344
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "previewCount": 9
+    },
+    {
+      "kind": "object-panel",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "pageWidth": 320,
+      "bodyWidth": 320,
+      "detail": {
+        "x": 6,
+        "y": 90,
+        "width": 308,
+        "height": 246
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "panelMode": "compact",
+      "scene": {
+        "x": 0,
+        "y": 84,
+        "width": 320,
+        "height": 324
+      },
+      "catalog": {
+        "x": 0,
+        "y": 408,
+        "width": 320,
+        "height": 160
+      },
+      "sizeColumnWidths": [
+        59.984375,
+        60,
+        60,
+        98
+      ],
+      "sizeCellTop": 217,
+      "sizeCellHeight": 43,
+      "sizeCellsShareOneRow": true,
+      "freeObjectColorInputs": 0,
+      "observerDisplay": "none",
+      "presetThumbnailVisible": true
+    },
+    {
+      "kind": "object-panel",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "pageWidth": 390,
+      "bodyWidth": 390,
+      "detail": {
+        "x": 48,
+        "y": 90,
+        "width": 336,
+        "height": 246
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "panelMode": "compact",
+      "sizeColumnWidths": [
+        67.25,
+        67.25,
+        67.25,
+        104.234375
+      ],
+      "sizeCellTop": 217,
+      "sizeCellHeight": 43,
+      "sizeCellsShareOneRow": true,
+      "freeObjectColorInputs": 0,
+      "observerDisplay": "none"
+    },
+    {
+      "kind": "object-panel",
+      "viewport": {
+        "width": 740,
+        "height": 360
+      },
+      "pageWidth": 740,
+      "bodyWidth": 740,
+      "detail": {
+        "x": 314,
+        "y": 82,
+        "width": 420,
+        "height": 140
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "panelMode": "expanded",
+      "scene": {
+        "x": 0,
+        "y": 76,
+        "width": 740,
+        "height": 152
+      },
+      "catalog": {
+        "x": 0,
+        "y": 228,
+        "width": 740,
+        "height": 132
+      },
+      "sizeColumnWidths": [
+        86.140625,
+        86.15625,
+        86.15625,
+        133.53125
+      ],
+      "sizeCellTop": 120,
+      "sizeCellHeight": 43,
+      "sizeCellsShareOneRow": true,
+      "observerDisplay": "none"
+    }
+  ],
+  "manualFlows": [
+    {
+      "name": "Unsaved field Save and open",
+      "observed": "Saved the edited previous field as Проверка v12 — опыт с мячом, then opened Полигон. My fields showed the saved entry."
+    },
+    {
+      "name": "Duplicate saved field",
+      "observed": "My fields increased from one to two entries; the copy received a distinct copied name."
+    },
+    {
+      "name": "Unsaved field cancel",
+      "observed": "Added a checkpoint, attempted a different preset, cancelled. Полигон and the new checkpoint remained."
+    },
+    {
+      "name": "Material and mass",
+      "observed": "Wooden block 518.4 g changed to aluminium 2.33 kg; no independent physical-object colour input."
+    },
+    {
+      "name": "Compact flat zone properties",
+      "observed": "No 3D preview. Width/depth 30 cm and quarter-turn share one compact row; role, order and six colour presets present."
+    },
+    {
+      "name": "Display defaults",
+      "observed": "Range cone and line footprints off; trail on; sound off; finish effects and stop-at-finish on."
+    },
+    {
+      "name": "Settings scroll preservation at 320 by 568",
+      "observed": "Checking then unchecking line sensor footprints retained scrollTop 617 px. Visible scroller height 91 px, content height 985 px."
+    }
+  ],
+  "physicalDeviceTest": false,
+  "nativeTouchGestureTest": false,
+  "physicalAudioPlaybackTest": false,
+  "sourceSha256": {
+    "src/main.js": "b63f03b244f306c2be7cf5c20533ef503455a32b1eef8bc15b84d24cf1738c8a",
+    "src/field-ui-v9.js": "b5e9aba9542d7f39b4a640d961251a18134ad59860e11c786d5435e0a22c6cf8",
+    "src/field-manager-ui-v12.js": "ddd4e54ce0477f6f5fa02885306583cd3576d1e829b457c18e20d1514e1bcff8",
+    "src/field-library-v12.js": "89be5185e04b86a7daa15e5c5d05afe22dc3fc9659630db80730f7e7a82092ab",
+    "src/constructor-ui.js": "f805efebcd818fb17c2614755c0fd297e3989f5f44300c9b44df3dd8175470d1",
+    "src/styles.css": "233e05ec0cc7b08ddb272d125a4f607dffaab4584583a36c97fad5f5e7222bb2",
+    "src/editors.css": "c7aebd3d52d0321d32226c664cd3dcfa085eba6fad397ebdc953926b495a136b",
+    "src/studio-v2.css": "4a774bc5d9cd34e8a044cf2eca6fb2c22fc2024c740ce408908f4ac7fca4c047",
+    "src/constructor-v3.css": "031d88de256d8881fd444de2df8cc1de6579f9a68de4ebd03bcedccae4b8bc75",
+    "src/ruler-v7.css": "420c2fb1e52f0606f57e304ce041eb535372d46cd3133852e17a0f9b4deb5b1c",
+    "src/field-v9.css": "4b493242dd3481fe3f97d532539f0e67bbcf9a45be4ee077b0696081b011ee34",
+    "src/field-v10.css": "25bd12b105c81b8cb046ed08ea3bd8b3fc42861591e6194344edf9407f8fc8bf",
+    "src/field-v11.css": "ed6a54d67b0c7e0dc30d0af371b6941405bc66bcab07a6bf4182c0b8ec087d79",
+    "src/field-v12.css": "4da2fa25ac444e1ccfc4863388aea1b789503327855066e9c9365868049bad1c",
+    "src/ui-kit.js": "3878522665e0357bdaf2131c55c2d45d66f7dba0d5f09897ae6a6e0e2b3b31fc",
+    "qa/make-responsive-harness-v12.mjs": "e07308e0077be29bb1fa7df8e239acc9f68f2cd54c7e4682d12ece56fe64ed04"
+  },
+  "sourceRevisionNote": "Measured v12 browser implementation. Final build removes temporary dist/__qa-* harness pages. Desktop gallery/save/material flows were additionally observed at 1363 by 936; no unmeasured desktop rectangles are asserted."
+}

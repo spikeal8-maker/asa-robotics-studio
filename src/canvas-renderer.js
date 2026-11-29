@@ -299,7 +299,7 @@ export class CanvasSceneRenderer {
       const ia = idx ? idx[i] : i, ib = idx ? idx[i + 1] : i + 1, a = ia * 6, bb = ib * 6;
       if (p[a + 3] <= 0 || p[bb + 3] <= 0 || p[a + 2] < -1 || p[bb + 2] < -1) continue;
       if (mat.vertexColors && data.colors) { this.color.setRGB(data.colors.getX(ia), data.colors.getY(ia), data.colors.getZ(ia)); this.color.getRGB(this.color, THREE.SRGBColorSpace); r = this.color.r * 255; g = this.color.g * 255; b = this.color.b * 255; }
-      this.lines.push({ x0: p[a], y0: p[a + 1], z0: p[a + 2], x1: p[bb], y1: p[bb + 1], z1: p[bb + 2], r, g, b, opacity: mat.opacity ?? 1, depthTest: mat.depthTest !== false, width: (object.userData.cpuLineWidth || (mat.depthTest === false ? 1.7 : .7)) * this.scale, bias: object.userData.cpuDepthBias ?? .000003, tolerance: object.userData.featureEdges ? .0000004 : .000005 });
+      this.lines.push({ x0: p[a], y0: p[a + 1], z0: p[a + 2], x1: p[bb], y1: p[bb + 1], z1: p[bb + 2], r, g, b, opacity: mat.opacity ?? 1, depthTest: mat.depthTest !== false, width: (object.userData.cpuLineWidth || (mat.depthTest === false ? 1.7 : .7)) * this.scale, bias: object.userData.cpuDepthBias ?? .000003, tolerance: object.userData.cpuDepthTolerance ?? (object.userData.featureEdges ? .0000004 : .000005) });
     }
   }
 

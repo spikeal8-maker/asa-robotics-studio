@@ -5,6 +5,7 @@ import { SERVO_RANGE } from './layout-settings-v6.js';
 import { getRobotPlacementOptions, getRobotMechanics, getRobotPusherPose, getRobotLineSensorPoints, getRobotRangeSensorPose, getRobotSupportPolygon, getRobotGroundProbes } from './robot-model.js';
 import {fieldQuaternion,cupCollisionParts,getFieldObjectExtents,FIELD_MATERIAL_PROFILES} from './field-properties-v10.js';
 import { isMovableFieldObject, fieldHasBorders, fieldBounds, insideField, supportHeightForObject, seatedObjectPosition, resetCourse, updateCourse, getCourseSummary, colorReflectance } from './field-runtime-v9.js';
+import {resetFieldExperience,stepFieldExperience,emitFieldExperienceEvent} from './field-experience-v12.js';
 
 /**
  * Browser-local robotics runtime.
@@ -222,6 +223,14 @@ function createContext(state) {
   world.addBody(ctx.robotBody);
   positionRobotBody(ctx, state.sim);
   createPusherBodies(ctx, state);
+  ctx.fixedPusherBodies=world.bodies.filter(body=>body.type===CANNON.Body.STATIC);
+  for(const {body} of ctx.props.values())body.addEventListener('collide',event=>{
+    const contact=event.contact,speed=Math.abs(contact.getImpactVelocityAlongNormal());
+    if(speed<.07)return;
+    const point=contact.bi.position.vadd(contact.ri),other=event.body,object=body.fieldObject;
+    emitFieldExperienceEvent(state,'impact',{strength:clamp(speed/1.2,.06,1),position:[point.x,point.y,point.z],objectId:object?.id,material:object?.material,
+      key:`impact:${Math.min(body.id,other.id)}:${Math.max(body.id,other.id)}`,interval:.24});
+  });
   contexts.set(state, ctx); return ctx;
 }
 
@@ -235,7 +244,7 @@ function positionRobotBody(ctx, sim) {
 function createPusherBodies(ctx, state) {
   ctx.pushers=[];
   if(!state.robot.parts?.servo)return;
-  const pose=getRobotPusherPose(state.robot,n(state.sim.servoAngle,state.robot.servoAngle));
+  const pose=pusherPoseAt(ctx,state,n(state.sim.servoAngle,state.robot.servoAngle));
   if(!pose?.active)return;
   for(const key of ['arm','bar']) {
     const shape=pose[key];if(!shape?.halfExtents)continue;
@@ -248,9 +257,16 @@ function createPusherBodies(ctx, state) {
   }
   positionPusherBodies(ctx,state,0);
 }
+function pusherPoseAt(ctx,state,angle){
+  ctx.pusherPoses||=new Map();
+  if(ctx.pusherPoses.has(angle))return ctx.pusherPoses.get(angle);
+  const pose=getRobotPusherPose(state.robot,angle);ctx.pusherPoses.set(angle,pose);
+  if(ctx.pusherPoses.size>64)ctx.pusherPoses.delete(ctx.pusherPoses.keys().next().value);
+  return pose;
+}
 function positionPusherBodies(ctx,state,dt) {
   if(!ctx.pushers?.length)return;
-  const pose=getRobotPusherPose(state.robot,n(state.sim.servoAngle,state.robot.servoAngle));
+  const pose=pusherPoseAt(ctx,state,n(state.sim.servoAngle,state.robot.servoAngle));
   if(!pose?.active)return;
   const robotQ=new CANNON.Quaternion();robotQ.setFromEuler(n(state.sim.pitch),n(state.sim.yaw),n(state.sim.roll),'YXZ');
   for(const item of ctx.pushers) {
@@ -272,12 +288,90 @@ function positionPusherBodies(ctx,state,dt) {
     item.initialized=true;body.aabbNeedsUpdate=true;body.wakeUp();
   }
 }
-function stepServo(state,dt,commands) {
+/** Cannon moves dynamic props out of the way of a kinematic arm, but does not
+ * stop that arm against static geometry. Sweep the *same* oriented collision
+ * boxes before accepting a new angle. A small binary search lands on the
+ * surface instead of tunnelling through thin walls or teleporting the robot. */
+function pusherFixedContacts(ctx,state,angle){
+  if(!ctx.pushers?.length)return [];
+  const pose=pusherPoseAt(ctx,state,angle);if(!pose?.active)return [];
+  const robotQ=new CANNON.Quaternion();robotQ.setFromEuler(n(state.sim.pitch),n(state.sim.yaw),n(state.sim.roll),'YXZ');
+  const contacts=[];
+  for(const item of ctx.pushers){
+    const part=pose[item.key];if(!part)continue;
+    const box=item.body.shapes[0],hull=box.convexPolyhedronRepresentation,position=robotPoint(state,[part.center.x,part.center.y,part.center.z]),localQ=new CANNON.Quaternion();
+    localQ.setFromAxisAngle(new CANNON.Vec3(0,1,0),part.yaw);
+    const quaternion=robotQ.mult(localQ),min=new CANNON.Vec3(),max=new CANNON.Vec3();box.calculateWorldAABB(position,quaternion,min,max);
+    for(const body of ctx.fixedPusherBodies||[]){
+      if(!body.collisionResponse)continue;
+      if(body.aabbNeedsUpdate)body.updateAABB();
+      const aabb=body.aabb;
+      if(max.x<aabb.lowerBound.x||min.x>aabb.upperBound.x||max.y<aabb.lowerBound.y||min.y>aabb.upperBound.y||max.z<aabb.lowerBound.z||min.z>aabb.upperBound.z)continue;
+      let deepest=0;
+      for(let i=0;i<body.shapes.length;i++){
+        const shape=body.shapes[i],otherPosition=body.quaternion.vmult(body.shapeOffsets[i]);otherPosition.vadd(body.position,otherPosition);
+        const otherQ=body.quaternion.mult(body.shapeOrientations[i]);
+        if(position.distanceTo(otherPosition)>box.boundingSphereRadius+shape.boundingSphereRadius)continue;
+        let depth=0;
+        if(shape instanceof CANNON.Sphere){
+          const local=quaternion.conjugate().vmult(otherPosition.vsub(position)),half=box.halfExtents;
+          const distance=Math.hypot(local.x-clamp(local.x,-half.x,half.x),local.y-clamp(local.y,-half.y,half.y),local.z-clamp(local.z,-half.z,half.z));depth=shape.radius-distance;
+        }else{
+          const otherHull=shape instanceof CANNON.Box?shape.convexPolyhedronRepresentation:shape instanceof CANNON.ConvexPolyhedron?shape:null;
+          if(!otherHull)continue;
+          const axis=new CANNON.Vec3();
+          if(hull.findSeparatingAxis(otherHull,position,quaternion,otherPosition,otherQ,axis))depth=hull.testSepAxis(axis,otherHull,position,quaternion,otherPosition,otherQ)||0;
+        }
+        deepest=Math.max(deepest,depth);
+      }
+      if(deepest>1e-7)contacts.push({body,depth:deepest,position});
+    }
+  }
+  return contacts;
+}
+function pusherBlockingContact(ctx,state,angle,baseline=[]){
+  const contacts=pusherFixedContacts(ctx,state,angle);if(!contacts.length)return null;
+  const previous=typeof baseline==='function'?baseline():baseline;
+  return contacts.find(contact=>{
+    const old=previous.filter(item=>item.body===contact.body).reduce((depth,item)=>Math.max(depth,item.depth),0);
+    // If an author dragged a wall into the arm, permit retraction out of the
+    // overlap. Never deepen it or jump the whole robot to an invented pose.
+    return contact.depth>(old>1e-4?old-1e-6:5e-6);
+  });
+}
+function stepServo(ctx,state,dt,commands) {
   const sim=state.sim,target=clamp(n(state.robot.servoAngle),SERVO_RANGE.min,SERVO_RANGE.max);
   sim.servoAngle=clamp(n(sim.servoAngle,target),SERVO_RANGE.min,SERVO_RANGE.max);
+  const wasBlocked=sim.servoBlocked,previousBlock=sim.servoBlockedBy;
+  sim.servoRequestedAngle=target;sim.servoBlocked=false;sim.servoBlockedBy=null;
   if(!state.robot.parts?.servo||commands.powered===false||state.robot.powerSwitchOn===false||state.robot.accessoryPowerOn===false)return;
-  const difference=target-sim.servoAngle;
-  sim.servoAngle+=clamp(difference,-120*dt,120*dt);
+  const difference=clamp(target-sim.servoAngle,-120*dt,120*dt);
+  if(Math.abs(difference)<1e-8)return;
+  const count=Math.max(1,Math.ceil(Math.abs(difference)/.5)),increment=difference/count;
+  for(let i=0;i<count;i++){
+    const current=sim.servoAngle,next=current+increment;let previous=null;
+    const baseline=()=>previous||=pusherFixedContacts(ctx,state,current),contact=pusherBlockingContact(ctx,state,next,baseline);
+    if(!contact){sim.servoAngle=next;continue;}
+    let low=0,high=1;
+    for(let j=0;j<12;j++){const mid=(low+high)/2;if(pusherBlockingContact(ctx,state,current+increment*mid,baseline))high=mid;else low=mid;}
+    sim.servoAngle=current+increment*low;sim.servoBlocked=true;
+    sim.servoBlockedBy=contact.body.fieldObject?.id||(contact.body.ignoreRangeSensor?'floor':'field-border');
+    if(!wasBlocked||previousBlock!==sim.servoBlockedBy)emitFieldExperienceEvent(state,'impact',{strength:.28,position:[contact.position.x,contact.position.y,contact.position.z],objectId:sim.servoBlockedBy,material:contact.body.fieldObject?.material,key:`servo:${sim.servoBlockedBy}`,interval:.3});
+    break;
+  }
+}
+
+function emitSlidingContacts(ctx,state){
+  if(state.view?.sound===false)return;
+  const emitted=new Set();
+  for(const contact of ctx.world.contacts){
+    const body=[contact.bi,contact.bj].find(item=>item.mass>0&&item.fieldObject&&item.fieldObject.type!=='ball');
+    if(!body||emitted.has(body.id))continue;
+    const relative=contact.bi.velocity.vsub(contact.bj.velocity),normalSpeed=relative.dot(contact.ni),tangent=Math.sqrt(Math.max(0,relative.lengthSquared()-normalSpeed*normalSpeed));
+    if(tangent<.055)continue;
+    const object=body.fieldObject;emitted.add(body.id);
+    emitFieldExperienceEvent(state,'slide',{strength:clamp(tangent/.55,.05,1),position:[body.position.x,body.position.y,body.position.z],objectId:object.id,material:object.material,key:`slide:${object.id}`,interval:.28});
+  }
 }
 
 function syncExternalProps(ctx, state) {
@@ -471,7 +565,8 @@ function lineSegments(ctx, state) {
 }
 function sampleLineSensors(ctx, state, commands) {
   const count = clamp(Math.round(n(state.robot?.lineSensorCount, 3)), 1, 3);
-  if ((state.robot?.parts && !state.robot.parts.lineSensor) || commands.lineSensorConnected === false) { state.sim.lineSignals = []; return; }
+  state.sim.lineSensorRays=[];
+  if ((state.robot?.parts && !state.robot.parts.lineSensor) || commands.lineSensorConnected === false) { state.sim.lineSignals = [];state.sim.lineReflectance=[]; return; }
   const points=lineProbePoints(state,count), segments = lineSegments(ctx, state);
   state.sim.lineReflectance = points.map(local => {
     const point = robotPoint(state, [local.x,local.y,local.z]);
@@ -481,16 +576,17 @@ function sampleLineSensors(ctx, state, commands) {
       if(!trackTypes.has(o.type))continue;
       const p=localXZ(point.x,point.z,o),d=dimensions(o),height=point.y-n(o.y);
       if(height<0||height>limit||Math.abs(p.x)>d.width/2||Math.abs(p.z)>d.depth/2)continue;
-      reflectance=o.inverted?0:colorReflectance(o.color,1);readable=true;
+      reflectance=o.inverted?0:colorReflectance(o.color,1);readable=true;surface=n(o.y);
     }
     const f=fieldSize(state);
     if(f.circle&&state.field?.lineBoundary!==false){const distance=Math.hypot(point.x,point.z),band=clamp(n(state.field?.boundaryWidth,.02),.005,.1);if(Math.abs(distance-f.diameter/2)<=band/2)reflectance=colorReflectance(state.field?.boundaryColor,1);}
     for(const seg of segments){
-      const surface=seg.surfaceY===null?ctx.terrainSample(point.x,point.z):seg.surfaceY;
-      const height=point.y-surface;if(height<0||height>limit)continue;
+      const lineSurface=seg.surfaceY===null?ctx.terrainSample(point.x,point.z):seg.surfaceY;
+      const height=point.y-lineSurface;if(height<0||height>limit)continue;
       const t = clamp((point.x - seg.ax) * seg.dx + (point.z - seg.az) * seg.dz, 0, seg.length);
-      if(Math.hypot(seg.ax+seg.dx*t-point.x,seg.az+seg.dz*t-point.z)<=seg.width/2+.0015){reflectance=seg.reflectance;readable=true;}
+      if(Math.hypot(seg.ax+seg.dx*t-point.x,seg.az+seg.dz*t-point.z)<=seg.width/2+.0015){reflectance=seg.reflectance;readable=true;surface=lineSurface;}
     }
+    if(state.view?.lineSensors===true)state.sim.lineSensorRays.push({origin:[point.x,point.y,point.z],end:[point.x,clamp(surface,point.y-limit,point.y),point.z],signal:readable&&reflectance<.5,readable});
     return readable?reflectance:null;
   });
   state.sim.lineSignals=state.sim.lineReflectance.map(value=>value!==null&&value<.5);
@@ -562,7 +658,8 @@ function driveStep(ctx, state, dt, commands) {
   }
   s.left = left; s.right = right;
   if (powered && commands.motorLeft === false && commands.motorRight === false) s.status = 'Моторы отключены';
-  const oldX = n(s.x), oldZ = n(s.z), oldY = Math.max(0, n(s.y)), yaw = wrap(n(s.yaw) - angular * dt);
+  const oldX = n(s.x), oldZ = n(s.z), oldY = Math.max(0, n(s.y));
+  let yaw = wrap(n(s.yaw) - angular * dt);
   const v = (vl + vr) / 2;
   let x = oldX - Math.sin(yaw) * v * dt, z = oldZ - Math.cos(yaw) * v * dt;
   let support = supportAt(state, x, z, yaw, r);
@@ -575,6 +672,12 @@ function driveStep(ctx, state, dt, commands) {
   if(!blocked&&r.contacts?.length===3&&ctx.hasTerrain){
     const candidate=getTerrainClearance(state,{x,z,y:Math.max(oldY,support.height),yaw,pitch:support.pitch,roll:support.roll});
     if(candidate.clearance<-.00025){blocked=true;lowContact=candidate;}
+  }
+  if(!blocked&&ctx.pushers?.length&&(Math.abs(v)>1e-8||Math.abs(angular)>1e-8)){
+    const candidate={...state,sim:{...s,x,z,y:s.grounded?Math.max(oldY,support.height):oldY,yaw,pitch:support.pitch,roll:support.roll}};
+    if(pusherBlockingContact(ctx,candidate,n(s.servoAngle),()=>pusherFixedContacts(ctx,state,n(s.servoAngle)))){
+      blocked=true;yaw=n(s.yaw);angular=0;
+    }
   }
   if (blocked) { x = oldX; z = oldZ; support = supportAt(state, x, z, yaw, r); if (Math.abs(v) > 0.001) s.status = lowContact?`${lowContact.slot==='lineSensor'?'Датчик линии':lowContact.slot==='driver'?'Радиатор драйвера':'Нижняя деталь'} упирается в рельеф`:'Препятствие'; }
   s.x = x; s.z = z; s.yaw = yaw;
@@ -624,6 +727,8 @@ export function resetSimulation(state,{preserveObjectPose=false}={}) {
   const x = clamp(n(start.x), -f.width / 2 + margin, f.width / 2 - margin), z = clamp(n(start.z), -f.depth / 2 + margin, f.depth / 2 - margin), yaw = n(start.yaw);
   const support = supportAt(state, x, z, yaw, r);
   Object.assign(state.sim, { x, z, yaw, y: support.height, pitch: support.pitch, roll: support.roll, time: 0, running: false, left: 0, right: 0, speed: 0, altitude: support.height, slope: support.pitch * 180 / Math.PI, grounded: true, wheelAngleL: 0, wheelAngleR: 0, servoAngle:clamp(n(state.robot.servoAngle),SERVO_RANGE.min,SERVO_RANGE.max), _turnRemaining: 0, _segment: 0, _verticalSpeed: 0, status: 'Готов к запуску' });
+  state.sim.servoBlocked=false;state.sim.servoBlockedBy=null;state.sim.servoRequestedAngle=state.sim.servoAngle;
+  resetFieldExperience(state);
   for (const o of state.objects || []) {
     if (!isMovableFieldObject(o)) continue;
     o.vx = 0; o.vy = 0; o.vz = 0;
@@ -653,8 +758,9 @@ export function stepSimulation(state, dt, commands = {}) {
     ctx.robotBody.velocity.set(0,0,0);ctx.robotBody.angularVelocity.set(0,0,0);
     ctx.editorAccumulator=n(ctx.editorAccumulator)+clamp(n(dt),0,.25);
     let editorSteps=0;while(ctx.editorAccumulator+1e-10>=FIXED_DT&&editorSteps++<30){
-      stepServo(state,FIXED_DT,commands);positionPusherBodies(ctx,state,FIXED_DT);
-      ctx.world.step(FIXED_DT);applyRollingResistance(ctx,FIXED_DT);positionRobotBody(ctx,sim);positionPusherBodies(ctx,state,0);ctx.editorAccumulator-=FIXED_DT;
+      stepFieldExperience(state,FIXED_DT,{running:false});
+      stepServo(ctx,state,FIXED_DT,commands);positionPusherBodies(ctx,state,FIXED_DT);
+      ctx.world.step(FIXED_DT);applyRollingResistance(ctx,FIXED_DT);emitSlidingContacts(ctx,state);positionRobotBody(ctx,sim);positionPusherBodies(ctx,state,0);ctx.editorAccumulator-=FIXED_DT;
     }
     writeProps(ctx,state);sim.distance=senseDistance(ctx,state,commands);sampleLineSensors(ctx,state,commands);return sim;
   }
@@ -666,17 +772,27 @@ export function stepSimulation(state, dt, commands = {}) {
     const previous={x:n(sim.x),z:n(sim.z)};
     sim.distance = senseDistance(ctx, state, commands);
     driveStep(ctx, state, FIXED_DT, commands);
-    stepServo(state,FIXED_DT,commands);
+    stepServo(ctx,state,FIXED_DT,commands);
     positionPusherBodies(ctx,state,FIXED_DT);
     ctx.world.step(FIXED_DT);
     applyRollingResistance(ctx,FIXED_DT);
+    emitSlidingContacts(ctx,state);
     positionPusherBodies(ctx,state,0);
     positionRobotBody(ctx, sim);
     ctx.robotBody.velocity.set(0, 0, 0); ctx.robotBody.angularVelocity.set(0, 0, 0);
+    const alreadyFinished=sim.course?.finished===true;
     updateCourse(state,previous,{x:sim.x,z:sim.z},FIXED_DT);
     sim.outOfArena=!insideField(state.field,sim.x,sim.z);
     sim.time = n(sim.time) + FIXED_DT;
+    stepFieldExperience(state,FIXED_DT,{running:true});
     ctx.accumulator -= FIXED_DT;
+    if(!alreadyFinished&&sim.course?.finished){
+      const finish=sim.course.events.findLast(event=>event.type==='finish');
+      emitFieldExperienceEvent(state,'finish',{strength:1,objectId:finish?.id,key:'course-finish',interval:0});
+      if(state.field?.stopAtFinish!==false){
+        sim.running=false;sim.paused=false;sim.left=0;sim.right=0;sim.speed=0;sim.status='Финиш';ctx.accumulator=0;break;
+      }
+    }
   }
   writeProps(ctx, state);
   sim.distance = senseDistance(ctx, state, commands);

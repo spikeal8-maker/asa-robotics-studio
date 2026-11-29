@@ -108,7 +108,9 @@ test('circular arena is one metre, borderless, and lets a robot push a can outsi
 test('checkpoint zones have no collider and swept entry catches a whole zone between frames',()=>{
  const zone={type:'zone',id:'cp',label:'A',zoneType:'checkpoint',x:0,z:0,width:.3,depth:.3,sequence:1};const s=project([zone]);s.sim.x=0;s.sim.z=.5;resetCourse(s);
  updateCourse(s,{x:0,z:.5},{x:0,z:-.5},1);assert.deepEqual(s.sim.course.passed,['cp']);assert.equal(s.sim.course.events[0].type,'checkpoint');
- s.sim.z=.5;resetCourse(s);run(s,4,{running:true});assert.ok(s.sim.z<-.1);assert.deepEqual(s.sim.course.passed,['cp']);
+ // This case tests that a zone has no physical wall. A checkpoint-only course
+ // now ends at this zone, so explicitly keep driving after logical completion.
+ s.field.stopAtFinish=false;s.sim.z=.5;resetCourse(s);run(s,4,{running:true});assert.ok(s.sim.z<-.1);assert.deepEqual(s.sim.course.passed,['cp']);assert.equal(s.sim.course.finished,true);assert.equal(s.sim.running,true);
 });
 test('checkpoint direction and required order reject invalid entries without recording a pass',()=>{
  const s=project([{type:'zone',id:'a',zoneType:'checkpoint',x:0,z:0,width:.3,depth:.3,sequence:1,direction:0,directionTolerance:30},{type:'zone',id:'b',zoneType:'checkpoint',x:.5,z:0,width:.3,depth:.3,sequence:2}]);s.sim.z=.5;resetCourse(s);

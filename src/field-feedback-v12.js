@@ -1,0 +1,145 @@
+import * as THREE from 'three';
+
+const finite=(v,f=0)=>Number.isFinite(Number(v))?Number(v):f;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const validPoint=p=>Array.isArray(p)&&p.length>=3&&p.slice(0,3).every(Number.isFinite);
+// Printed ink stays within 20 micrometres of the floor. Millimetre-high planes
+// visibly cut through the wheel contact patches in a low camera view.
+const DECAL_HEIGHT=.00002;
+const TRACE_LIMIT=1600,STOP_LIMIT=96;
+
+function flatLines(points,color,opacity=.8) {
+  const geometry=new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(points.flat(),3));
+  const line=new THREE.LineSegments(geometry,new THREE.LineBasicMaterial({color,transparent:true,opacity,depthTest:true,depthWrite:false,toneMapped:false}));
+  line.userData.noFeatureEdges=true;line.userData.cpuDepthBias=0;line.userData.cpuDepthTolerance=.0000002;line.userData.cpuLineWidth=1.1;line.renderOrder=2;return line;
+}
+function cornerPoints(width,depth,y,length=.025) {
+  const points=[];
+  for(const x of [-1,1])for(const z of [-1,1]){
+    const px=x*width/2,pz=z*depth/2;
+    points.push([px-x*length,y,pz],[px,y,pz],[px,y,pz],[px,y,pz-z*length]);
+  }
+  return points;
+}
+function decorative(root) {
+  root.traverse(node=>{node.userData.noPick=true;node.userData.noFeatureEdges=true;node.raycast=()=>{};});return root;
+}
+
+/** Checkpoints are ink on the ground, not a second raised floor. The fill does
+ * not write depth, so it cannot cut through wheels or an overlying robot. */
+export function createFieldZoneDecal(def={}) {
+  const width=finite(def.width,.3),depth=finite(def.depth,.3),color=def.color||(def.zoneType==='finish'?'#4b9d77':def.zoneType==='start'?'#5a7adc':'#dfad55');
+  const group=new THREE.Group();group.name='field-zone-decal';
+  const patch=new THREE.Mesh(new THREE.PlaneGeometry(width,depth),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.075,depthTest:true,depthWrite:false,side:THREE.DoubleSide,toneMapped:false}));
+  patch.name='zone-ground-fill';patch.rotation.x=-Math.PI/2;patch.position.y=DECAL_HEIGHT;patch.renderOrder=1;patch.userData.cpuLayer=-16;patch.userData.noFeatureEdges=true;group.add(patch);
+  const y=DECAL_HEIGHT+.0002,w=width/2,d=depth/2;
+  const perimeter=[[-w,y,-d],[w,y,-d],[w,y,-d],[w,y,d],[w,y,d],[-w,y,d],[-w,y,d],[-w,y,-d]];
+  const outline=flatLines([...perimeter,...cornerPoints(width,depth,y,Math.min(width,depth)*.11)],color,.65);outline.name='zone-ground-outline';outline.userData.cpuLayer=-15;group.add(outline);
+  group.userData.zoneSurface=patch;group.userData.zoneOutline=outline;
+  if(def.direction!==null&&def.direction!==undefined&&def.direction!==''){
+    const extent=Math.min(width,depth)*.22;
+    const arrow=flatLines([[0,y,.6*extent],[0,y,-extent],[-extent*.4,y,-extent*.5],[0,y,-extent],[0,y,-extent],[extent*.4,y,-extent*.5]],color,.6);
+    arrow.rotation.y=finite(def.direction)-finite(def.rotation);arrow.name='zone-direction';group.add(arrow);
+  }
+  return group;
+}
+
+/** The fallback start indicator exists only without a user/course start zone.
+ * Its open corners keep the grid readable and make no solid square under CAD. */
+export function createFieldStartMarker(state,start=state.field?.start||{}) {
+  if((state.objects||[]).some(object=>object.type==='zone'&&object.zoneType==='start'))return null;
+  const group=new THREE.Group();group.name='field-start-marker';
+  group.position.set(finite(start.x),0,finite(start.z));group.rotation.y=finite(start.yaw);
+  group.add(flatLines(cornerPoints(.3,.3,DECAL_HEIGHT+.0002,.027),'#7191d5',.7));
+  group.add(flatLines([[-.025,DECAL_HEIGHT+.0003,.018],[0,DECAL_HEIGHT+.0003,-.025],[0,DECAL_HEIGHT+.0003,-.025],[.025,DECAL_HEIGHT+.0003,.018]],'#7191d5',.65));
+  return decorative(group);
+}
+
+/** Bounded reusable buffers: render updates never rebuild a robot, create an
+ * offscreen renderer, or stringify the complete movement history. */
+export function createFieldFeedback() {
+  const group=new THREE.Group();group.name='field-feedback';
+  const trailGroup=new THREE.Group();trailGroup.name='robot-trail';group.add(trailGroup);
+  const trailGeometry=new THREE.BufferGeometry();trailGeometry.setAttribute('position',new THREE.BufferAttribute(new Float32Array(TRACE_LIMIT*3),3).setUsage(THREE.DynamicDrawUsage));trailGeometry.setDrawRange(0,0);
+  const trail=new THREE.Line(trailGeometry,new THREE.LineBasicMaterial({color:'#7a8faa',transparent:true,opacity:.55,depthWrite:false,toneMapped:false}));
+  trail.name='robot-motion-trace';trail.userData.cpuDepthBias=0;trail.userData.cpuDepthTolerance=.0000002;trail.userData.cpuLineWidth=1.15;trail.renderOrder=3;trail.frustumCulled=false;trailGroup.add(trail);
+  const stopDots=new THREE.InstancedMesh(new THREE.CircleGeometry(.0042,12),new THREE.MeshBasicMaterial({color:'#667f9f',transparent:true,opacity:.78,depthWrite:false,side:THREE.DoubleSide,toneMapped:false}),STOP_LIMIT);
+  stopDots.name='robot-stop-dots';stopDots.count=0;stopDots.frustumCulled=false;stopDots.renderOrder=3;trailGroup.add(stopDots);
+  const dummy=new THREE.Object3D();dummy.rotation.x=-Math.PI/2;
+  const sensors=new THREE.Group();sensors.name='line-sensor-footprints';group.add(sensors);
+  const sensorNodes=Array.from({length:3},(_,index)=>{
+    const node=new THREE.Group();node.name='line-sensor-'+index;
+    const ray=flatLines([[0,0,0],[0,0,0]],'#719be9',.45);ray.name='line-sensor-ray';ray.geometry.attributes.position.setUsage(THREE.DynamicDrawUsage);ray.frustumCulled=false;
+    const spot=new THREE.Mesh(new THREE.CircleGeometry(.0048,16),new THREE.MeshBasicMaterial({color:'#719be9',transparent:true,opacity:.6,depthWrite:false,side:THREE.DoubleSide,toneMapped:false}));spot.rotation.x=-Math.PI/2;spot.name='line-sensor-sample';spot.renderOrder=4;
+    const halo=new THREE.Mesh(new THREE.RingGeometry(.006,.008,20),spot.material.clone());halo.rotation.x=-Math.PI/2;halo.material.opacity=.48;halo.name='line-sensor-halo';halo.renderOrder=4;
+    node.add(ray,spot,halo);sensors.add(node);return {node,ray,spot,halo};
+  });
+  const finish=new THREE.Group();finish.name='course-finish-effect';finish.visible=false;group.add(finish);
+  const ripples=Array.from({length:2},(_,index)=>{
+    const ring=new THREE.Mesh(new THREE.RingGeometry(.964,1,64),new THREE.MeshBasicMaterial({color:'#43a888',transparent:true,opacity:.6,depthWrite:false,side:THREE.DoubleSide,toneMapped:false}));ring.rotation.x=-Math.PI/2;ring.name='finish-ripple-'+index;ring.renderOrder=5;finish.add(ring);return ring;
+  });
+  const check=flatLines([[-.023,.002,0],[-.007,.002,.017],[-.007,.002,.017],[.028,.002,-.022]],'#329875',.8);check.name='finish-check';check.userData.cpuLineWidth=2;finish.add(check);
+  decorative(group);
+  let lastTrace=null,lastTraceVersion=-1,lastFinishId=null,finishStarted=-Infinity,finishRadius=.15,disposed=false;
+
+  function updateTrace(state) {
+    trailGroup.visible=state.view?.trail!==false;
+    if(!trailGroup.visible)return;
+    const trace=state.sim?.trace||null;
+    if(trace===lastTrace&&trace?.version===lastTraceVersion)return;
+    lastTrace=trace;lastTraceVersion=trace?.version;
+    const points=(trace?.points||[]).slice(-TRACE_LIMIT),positions=trailGeometry.attributes.position;let count=0;
+    for(const point of points){if(!validPoint(point))continue;positions.setXYZ(count++,point[0],point[1],point[2]);}
+    positions.needsUpdate=true;trailGeometry.setDrawRange(0,count);trail.visible=count>1;
+    let stops=0;
+    for(const point of (trace?.stops||[]).slice(-STOP_LIMIT)){
+      if(!validPoint(point))continue;dummy.position.set(point[0],point[1]+.0003,point[2]);dummy.updateMatrix();stopDots.setMatrixAt(stops++,dummy.matrix);
+    }
+    stopDots.count=stops;stopDots.visible=stops>0;stopDots.instanceMatrix.needsUpdate=true;
+  }
+
+  function updateSensors(state) {
+    sensors.visible=state.view?.lineSensors===true;
+    if(!sensors.visible)return;
+    const rays=state.sim?.lineSensorRays||[];
+    for(let index=0;index<sensorNodes.length;index++){
+      const {node,ray,spot,halo}=sensorNodes[index],sample=rays[index];node.visible=!!sample&&validPoint(sample.origin)&&validPoint(sample.end);if(!node.visible)continue;
+      const color=sample.readable===false?'#d9a15a':sample.signal?'#35a88c':'#719be9';
+      const points=ray.geometry.attributes.position;points.setXYZ(0,...sample.origin);points.setXYZ(1,...sample.end);points.needsUpdate=true;ray.material.color.set(color);
+      spot.position.set(sample.end[0],sample.end[1]+.0007,sample.end[2]);halo.position.copy(spot.position);spot.material.color.set(color);halo.material.color.set(color);spot.material.opacity=sample.readable===false?.26:.65;
+    }
+  }
+
+  function updateFinish(state,now) {
+    const events=state.sim?.experienceEvents||[];let event=null;
+    for(let index=events.length-1;index>=0;index--)if(events[index].type==='finish'){event=events[index];break;}
+    if(!event){lastFinishId=null;finishStarted=-Infinity;finish.visible=false;return;}
+    if(event.id!==lastFinishId){
+      lastFinishId=event.id;
+      finishStarted=-Infinity;
+      const age=finite(state.sim?.time)-finite(event.time),position=event.position;
+      if(state.view?.finishEffects!==false&&age<1.75&&validPoint(position)){
+        finishStarted=now;finish.position.set(position[0],position[1]+.001,position[2]);
+        const zone=(state.objects||[]).find(object=>object.id===event.objectId);
+        finishRadius=clamp(Math.min(finite(zone?.width,.3),finite(zone?.depth,.3))*.44,.06,.22);
+      }
+    }
+    if(state.view?.finishEffects===false)finishStarted=-Infinity;
+    const elapsed=(now-finishStarted)/1500;
+    finish.visible=state.view?.finishEffects!==false&&elapsed>=0&&elapsed<1;
+    if(!finish.visible)return;
+    for(let index=0;index<ripples.length;index++){
+      const progress=(elapsed-index*.18)/.82,ring=ripples[index];ring.visible=progress>=0&&progress<1;
+      const radius=finishRadius*(.58+progress*.8);ring.scale.set(radius,radius,1);ring.material.opacity=.58*Math.max(0,1-progress);ring.position.y=.001+index*.00015;
+    }
+    check.material.opacity=.85*Math.min(1,elapsed*8)*Math.min(1,(1-elapsed)*4);
+  }
+
+  return {
+    group,
+    update(state,now=performance.now()){if(disposed)return;updateTrace(state);updateSensors(state);updateFinish(state,now);},
+    // Keep one final frame after expiry to erase the last translucent ring.
+    isAnimating:()=>!disposed&&finish.visible,
+    dispose(){if(disposed)return;disposed=true;const geometries=new Set(),materials=new Set();group.traverse(node=>{if(node.geometry)geometries.add(node.geometry);if(node.material)materials.add(node.material);});geometries.forEach(geometry=>geometry.dispose());materials.forEach(material=>material.dispose());group.clear();}
+  };
+}

@@ -1,0 +1,56 @@
+{
+  "revision": 12,
+  "passed": 10,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "saved legacy colours cannot override the chosen physical material",
+      "passed": true
+    },
+    {
+      "name": "all four old dark cans become readable painted aluminium with light metal lids",
+      "passed": true
+    },
+    {
+      "name": "surface grain is low contrast, repeatable and scaled in metres",
+      "passed": true
+    },
+    {
+      "name": "there is one start marker and the fallback has no raised square",
+      "passed": true
+    },
+    {
+      "name": "CPU depth buffer keeps a ground zone below a low body while its exposed fill remains visible",
+      "passed": true
+    },
+    {
+      "name": "trace follows recorded 3D terrain positions, reuses buffers, stops collecting visual work when hidden, and resets",
+      "passed": true
+    },
+    {
+      "name": "trace and stop markers render on the field without painting through the robot",
+      "passed": true
+    },
+    {
+      "name": "line sensor footprints use actual sampled endpoints and distinguish dark line, light floor and unreadable height",
+      "passed": true
+    },
+    {
+      "name": "finish feedback stays at the completed zone, fades while paused, does not replay, and resets cleanly",
+      "passed": true
+    },
+    {
+      "name": "trace geometry stays bounded even if an imported or old runtime trace exceeds its contract",
+      "passed": true
+    }
+  ],
+  "physicalDeviceTest": false,
+  "sourceSha256": {
+    "src/scene.js": "0e21dcbc100c11c78621f1f99318b7dbf76375deb1333f182cf6cc74a23d84c9",
+    "src/field-feedback-v12.js": "07edab6ee0535e2f8f2ad04ed63ebae5e5f9d8c8fd1ac005dad690c4014f9913",
+    "src/field-appearance-v11.js": "d5337b66f9a4bc553c61b7e61d84fc7b980da0689a134a52694c45ebb0d7c78a",
+    "src/field-palette-v12.js": "1bb889d23d39c1d96144ca8dd2d396583322d079894b56be3ab26cc0e9f2471b",
+    "src/canvas-renderer.js": "1db12a9203078c0b333e824da47d05a665ea3fa8f79e34f29a08c88cacf95fd1",
+    "qa/render-v12.test.mjs": "926c8b65f5ea6e378ed96dae0df79e0d3789e95ef98e3f55784d32b9ddca11c5"
+  }
+}

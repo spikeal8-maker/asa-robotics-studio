@@ -1,0 +1,53 @@
+{
+  "revision": 12,
+  "passed": 10,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "sound off allocates no AudioContext, oscillator, buffer or gain despite a running robot and events",
+      "passed": true
+    },
+    {
+      "name": "gesture enabling creates one graph and actual wheel duty controls motor frequency and loudness",
+      "passed": true
+    },
+    {
+      "name": "new impact, sliding and finish events create distinct sounds once; bounded queues and repeated frames do not replay them",
+      "passed": true
+    },
+    {
+      "name": "switching sound off mutes master and cancels already scheduled finish notes and contacts",
+      "passed": true
+    },
+    {
+      "name": "hidden pages and explicit suspend silence every voice and consume background events without a burst on return",
+      "passed": true
+    },
+    {
+      "name": "reset rewinds time and event ids, stops old voices, and permits fresh events even at the same zero time",
+      "passed": true
+    },
+    {
+      "name": "dispose disconnects all active nodes, closes once, is idempotent and never recreates audio",
+      "passed": true
+    },
+    {
+      "name": "partial audio graph failures close and disconnect the incomplete context; a later user attempt can recover",
+      "passed": true
+    },
+    {
+      "name": "blocked autoplay consumes silent events, and a later unlock plays only subsequent contacts",
+      "passed": true
+    },
+    {
+      "name": "unsupported WebAudio reports once, invalid telemetry stays finite, and contact bursts have bounded active voices",
+      "passed": true
+    }
+  ],
+  "physicalDeviceTest": false,
+  "audibleListeningTest": false,
+  "sourceSha256": {
+    "src/field-audio-v12.js": "051c7e40805af5140c3525e690defd2c811fd7b19949e865a9e49d24e9c779b3",
+    "qa/audio-v12.test.mjs": "d7c33104d0d0cda96a7d6f62d490134fcedde58ecc4074d3581bbf258f15d7f1"
+  }
+}

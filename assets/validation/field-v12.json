@@ -1,0 +1,248 @@
+{
+  "revision": 12,
+  "passed": 63,
+  "failed": 0,
+  "suites": [
+    {
+      "name": "fields",
+      "passed": 13,
+      "failed": 0,
+      "report": "assets/validation/fields-v12.json",
+      "checks": [
+        "every builtin field roundtrips as an independent field document with its actual geometry",
+        "field-only snapshots strip robot, circuit, code, account, layout and simulation without mutating source",
+        "older normalized items without variant IDs and zero-mass virtual marks remain saveable",
+        "authored tilted book, text, tile inversion, material, heights and both lock meanings survive export",
+        "fingerprints ignore names/runtime and respect baseline objects while detecting every authored edit",
+        "imports reject incompatible formats, missing required fields and unknown objects rather than loading a fragment",
+        "finite dimensions, poses and line bounds are strict with no NaN fallback or silent clipping",
+        "missing IDs receive stable values; duplicated IDs, oversized arrays and point budgets are rejected",
+        "library create/update/duplicate/delete persists independent deep copies in browser storage",
+        "quota, blocked storage, corrupt data, missing items and library limits are explicit non-destructive errors",
+        "actual thumbnail reflects placement, rotation, text and all geometry; strings cannot create SVG markup",
+        "actual thumbnails share the renderer material palette, including older dark cans and stale wood colours",
+        "default course has one start, three ordered checkpoints, finish, clear route and reproducible variations"
+      ]
+    },
+    {
+      "name": "physics",
+      "passed": 15,
+      "failed": 0,
+      "report": "assets/validation/physics-v12.json",
+      "checks": [
+        {
+          "name": "a fixed thin wall stalls the actual servo on both levels without moving the robot",
+          "passed": true
+        },
+        {
+          "name": "swept collision respects a rotated five-millimetre wall and frame rate",
+          "passed": true
+        },
+        {
+          "name": "an unlocked wall receives the real arm impulse and tips after a long idle",
+          "passed": true
+        },
+        {
+          "name": "an unobstructed powered servo reaches its target and the unpowered servo stays still",
+          "passed": true
+        },
+        {
+          "name": "the pusher is constrained by the actual field border, not only named props",
+          "passed": true
+        },
+        {
+          "name": "a trace follows actual running motion and records one stop during a pause",
+          "passed": true
+        },
+        {
+          "name": "disabled trace stops sampling and re-enabling never bridges the unrecorded interval",
+          "passed": true
+        },
+        {
+          "name": "route points, stopped markers and event notifications stay bounded and reset together",
+          "passed": true
+        },
+        {
+          "name": "contact sound events have per-pair and global throttles rather than frame-rate spam",
+          "passed": true
+        },
+        {
+          "name": "checkpoint-only courses finish on the last accepted entry, never on initial placement",
+          "passed": true
+        },
+        {
+          "name": "an explicit finish waits for checkpoint order and produces one completion",
+          "passed": true
+        },
+        {
+          "name": "simulation stops on finish by default and can explicitly keep driving afterwards",
+          "passed": true
+        },
+        {
+          "name": "line sensor light descriptors reflect actual probes and disappear when disabled or disconnected",
+          "passed": true
+        },
+        {
+          "name": "thin walls join flush at 0, 45 and 90 degrees using their actual oriented faces",
+          "passed": true
+        },
+        {
+          "name": "an object face closer than the grid wins, while free placement and Alt remain exact",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "render",
+      "passed": 10,
+      "failed": 0,
+      "report": "assets/validation/render-v12.json",
+      "checks": [
+        {
+          "name": "saved legacy colours cannot override the chosen physical material",
+          "passed": true
+        },
+        {
+          "name": "all four old dark cans become readable painted aluminium with light metal lids",
+          "passed": true
+        },
+        {
+          "name": "surface grain is low contrast, repeatable and scaled in metres",
+          "passed": true
+        },
+        {
+          "name": "there is one start marker and the fallback has no raised square",
+          "passed": true
+        },
+        {
+          "name": "CPU depth buffer keeps a ground zone below a low body while its exposed fill remains visible",
+          "passed": true
+        },
+        {
+          "name": "trace follows recorded 3D terrain positions, reuses buffers, stops collecting visual work when hidden, and resets",
+          "passed": true
+        },
+        {
+          "name": "trace and stop markers render on the field without painting through the robot",
+          "passed": true
+        },
+        {
+          "name": "line sensor footprints use actual sampled endpoints and distinguish dark line, light floor and unreadable height",
+          "passed": true
+        },
+        {
+          "name": "finish feedback stays at the completed zone, fades while paused, does not replay, and resets cleanly",
+          "passed": true
+        },
+        {
+          "name": "trace geometry stays bounded even if an imported or old runtime trace exceeds its contract",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "editor",
+      "passed": 15,
+      "failed": 0,
+      "report": "assets/validation/editor-v12.json",
+      "checks": [
+        "actual startup uses the purposeful starter program and quiet view defaults",
+        "field-only application keeps robot, program and circuit, replaces only the arena and is undoable",
+        "actual JSON12 save/reopen retains every view toggle, stop-at-finish and local field association",
+        "legacy JSON1–11 migration disables old distance overlays and supplies new view defaults",
+        "field snapshots use authored baseline during run, pause and stop while explicit edits update that baseline",
+        "project save during a running experiment uses baseline and never mutates the live object",
+        "actual field settings update all view flags without pausing or resetting the experiment",
+        "actual manager cancel, Escape and discard guard prevent accidental replacement without saving",
+        "actual manager Save-and-open persists the edited field before switching and supports clean reload",
+        "actual manager quota failure keeps dialog and working field, with a readable error and safe cancellation",
+        "manager snapshots remain clean under simulated movement and field-only export keeps authored geometry",
+        "own-field association stays clean through actual project JSON validation and browser reload",
+        "reloadCurrent restores the saved own field after the dirty guard, never its builtin ancestor",
+        "annotation migration preserves thin ring markers and typed metadata without accepting malformed flags",
+        "manager displays actual saved thumbnails and human-readable storage failures"
+      ]
+    },
+    {
+      "name": "audio",
+      "passed": 10,
+      "failed": 0,
+      "report": "assets/validation/audio-v12.json",
+      "checks": [
+        {
+          "name": "sound off allocates no AudioContext, oscillator, buffer or gain despite a running robot and events",
+          "passed": true
+        },
+        {
+          "name": "gesture enabling creates one graph and actual wheel duty controls motor frequency and loudness",
+          "passed": true
+        },
+        {
+          "name": "new impact, sliding and finish events create distinct sounds once; bounded queues and repeated frames do not replay them",
+          "passed": true
+        },
+        {
+          "name": "switching sound off mutes master and cancels already scheduled finish notes and contacts",
+          "passed": true
+        },
+        {
+          "name": "hidden pages and explicit suspend silence every voice and consume background events without a burst on return",
+          "passed": true
+        },
+        {
+          "name": "reset rewinds time and event ids, stops old voices, and permits fresh events even at the same zero time",
+          "passed": true
+        },
+        {
+          "name": "dispose disconnects all active nodes, closes once, is idempotent and never recreates audio",
+          "passed": true
+        },
+        {
+          "name": "partial audio graph failures close and disconnect the incomplete context; a later user attempt can recover",
+          "passed": true
+        },
+        {
+          "name": "blocked autoplay consumes silent events, and a later unlock plays only subsequent contacts",
+          "passed": true
+        },
+        {
+          "name": "unsupported WebAudio reports once, invalid telemetry stays finite, and contact bursts have bounded active voices",
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "sourceSha256": {
+    "src/field-library-v12.js": "89be5185e04b86a7daa15e5c5d05afe22dc3fc9659630db80730f7e7a82092ab",
+    "src/field-catalog-v9.js": "14b5277f98ff38a8dbee49e458356250aa5bb4408ff502b94cb12ff8f1cb5158",
+    "src/field-palette-v12.js": "1bb889d23d39c1d96144ca8dd2d396583322d079894b56be3ab26cc0e9f2471b",
+    "qa/fields-v12.test.mjs": "4579827eed1951b8cd94842ba058be454fb3d2b7fa7ea066f6b548f9bd2ba1b7",
+    "assets/validation/fields-v12.json": "27c2a1158b921299be92ba34f3ec97f7d7f5f6066b1858f6ee6ee69c060077fb",
+    "src/physics.js": "16af71c7ba2cf2bcdf37ed9d92475a8319933581acf4d31cbbeed3622c09614e",
+    "src/field-runtime-v9.js": "907519452681bfedc01a9f36aac7d73ca9e20908d4285ff4855d8d883a1d8677",
+    "src/field-interaction-v10.js": "298d32489e7d7001179ef40635086c4cc9b3880a1b4e3d0126340ece9e21a089",
+    "src/field-experience-v12.js": "7d727de36991ea748b80b3ff74b08c27b1da09152fbb074c9b727e8877f10360",
+    "qa/physics-v12.test.mjs": "0f75d73c89d10d048ce722eb70522f204d842903474fb3678f9fcbfa2ef32747",
+    "assets/validation/physics-v12.json": "d43194632f635d37326db59f49879038b656305862de1f78bcf8eab9e95e8a45",
+    "src/scene.js": "0e21dcbc100c11c78621f1f99318b7dbf76375deb1333f182cf6cc74a23d84c9",
+    "src/field-feedback-v12.js": "07edab6ee0535e2f8f2ad04ed63ebae5e5f9d8c8fd1ac005dad690c4014f9913",
+    "src/field-appearance-v11.js": "d5337b66f9a4bc553c61b7e61d84fc7b980da0689a134a52694c45ebb0d7c78a",
+    "src/canvas-renderer.js": "1db12a9203078c0b333e824da47d05a665ea3fa8f79e34f29a08c88cacf95fd1",
+    "qa/render-v12.test.mjs": "926c8b65f5ea6e378ed96dae0df79e0d3789e95ef98e3f55784d32b9ddca11c5",
+    "assets/validation/render-v12.json": "5974ed93fbada5d198eb97cc63cccda0d0e1c1c8301c637c31929a870af91844",
+    "src/main.js": "b63f03b244f306c2be7cf5c20533ef503455a32b1eef8bc15b84d24cf1738c8a",
+    "src/field-manager-ui-v12.js": "ddd4e54ce0477f6f5fa02885306583cd3576d1e829b457c18e20d1514e1bcff8",
+    "src/field-annotations-v11.js": "528eb2b8771d353e387e453f9a0e2299c6f2022094ef8bbd226094d941a13454",
+    "qa/editor-v12.test.mjs": "3fc07fb256d3d4c47a84ddedef289e7f891c2bba68da9b96159c0f0b3cbbedf9",
+    "assets/validation/editor-v12.json": "611c88537737d8ab399b466652bcf1169a82bca9b72335cefd0fe2946699b4ce",
+    "src/field-audio-v12.js": "051c7e40805af5140c3525e690defd2c811fd7b19949e865a9e49d24e9c779b3",
+    "qa/audio-v12.test.mjs": "d7c33104d0d0cda96a7d6f62d490134fcedde58ecc4074d3581bbf258f15d7f1",
+    "assets/validation/audio-v12.json": "74b03e4c38f8b5a471c7899d02674ca6b75c7273ec3b5197e7df0afc76875f92",
+    "src/field-ui-v9.js": "b5e9aba9542d7f39b4a640d961251a18134ad59860e11c786d5435e0a22c6cf8",
+    "src/field-v12.css": "4da2fa25ac444e1ccfc4863388aea1b789503327855066e9c9365868049bad1c",
+    "qa/collect-field-v12.mjs": "b565ccc39693bc4a6ef148bad26fb1bdc407f04c79b4529010c79a5ae1abc4e7"
+  },
+  "scope": "Executed v12 field persistence, library lifecycle, actual editor handlers, servo contacts, trail and feedback rendering, and audio lifecycle checks. Historical suites remain separate and are not counted again here. Browser layout measurements are documented separately. No real robot or native touchscreen test.",
+  "physicalDeviceTest": false,
+  "nativeTouchGestureTest": false
+}

@@ -109,6 +109,7 @@ export function resetCourse(state){
 export function updateCourse(state,from,to,dt=0){
   const zones=(state.objects||[]).filter(isFieldZone),sim=state.sim,course=sim.course||resetCourse(state);
   const checkpointZones=zones.filter(z=>(z.zoneType||'checkpoint')==='checkpoint').sort((a,b)=>n(a.sequence)-n(b.sequence));
+  const explicitFinish=zones.some(zone=>zone.zoneType==='finish');
   const inside=new Set(course.inside||[]),dx=to.x-from.x,dz=to.z-from.z,moved=Math.hypot(dx,dz)>1e-8,time=n(sim.time)+Math.max(0,dt);
   if(!moved){if(course.started&&!course.finished)course.elapsed=Math.max(0,time-course.startTime);return course;}
   const yaw=Math.atan2(-dx,-dz),crossed=zones.map(zone=>({zone,t:inside.has(zone.id)?null:segmentZoneEntry(from,to,zone)})).filter(x=>x.t!==null).sort((a,b)=>a.t-b.t);
@@ -124,8 +125,15 @@ export function updateCourse(state,from,to,dt=0){
       if(!course.started){course.started=true;course.startTime=eventTime;append({id:zone.id,label:zone.label||'Старт',type,time:eventTime,directionAccepted:true});}
     }else if(course.started&&!course.finished&&type==='checkpoint'&&!course.passed.includes(zone.id)){
       course.passed.push(zone.id);append({id:zone.id,label:zone.label||`Чекпойнт ${course.passed.length}`,type,time:eventTime,directionAccepted:true});
+      // With a dedicated finish zone it alone ends the run. A course made of
+      // checkpoints only completes on entering its last accepted checkpoint,
+      // never merely because the robot was initially placed in a zone.
+      if(!explicitFinish&&checkpointZones.length&&checkpointZones.every(z=>course.passed.includes(z.id))){
+        course.finished=true;course.finishTime=eventTime;course.elapsed=Math.max(0,eventTime-course.startTime);course.completion='last-checkpoint';
+        append({id:zone.id,label:zone.label||'Последний чекпойнт',type:'finish',time:eventTime,directionAccepted:true});
+      }
     }else if(course.started&&!course.finished&&type==='finish'){
-      if(checkpointZones.every(z=>course.passed.includes(z.id))){course.finished=true;course.finishTime=eventTime;course.elapsed=eventTime-course.startTime;append({id:zone.id,label:zone.label||'Финиш',type,time:eventTime,directionAccepted:true});}
+      if(checkpointZones.every(z=>course.passed.includes(z.id))){course.finished=true;course.finishTime=eventTime;course.elapsed=eventTime-course.startTime;course.completion='finish-zone';append({id:zone.id,label:zone.label||'Финиш',type,time:eventTime,directionAccepted:true});}
       else append({id:zone.id,label:zone.label||'Финиш',type:'rejected',reason:'checkpoints',time:eventTime,directionAccepted:true});
     }
   }

@@ -7,10 +7,11 @@ import { createRulerOverlay, measureAssemblyBounds } from './ruler-v7.js';
 import { createBalanceOverlay } from './balance-v7.js';
 import { stepSimulation, stepEditorPhysics, resetSimulation, invalidateSimulation, terrainHeight, propSupportHeight, tilePaths, beginObjectDrag, endObjectDrag, placeFieldObject, getCourseSummary } from './physics.js';
 import { isMovableFieldObject, fieldBounds, fieldHasBorders, pointerPlanePoint, pointerInsideCanvas } from './field-runtime-v9.js';
-import { fieldMouseAction, selectionPivot, pointerAxisCoordinate, resizedDimension, rotationDragAngle, canBeginFieldEdit, advanceFieldGesture, softSnapFieldPoint, fieldLineBounds, translatedFieldLine, rotatedFieldLine } from './field-interaction-v10.js';
+import { fieldMouseAction, selectionPivot, pointerAxisCoordinate, resizedDimension, rotationDragAngle, canBeginFieldEdit, advanceFieldGesture, softSnapFieldPoint, fieldObjectEdgeTargets, fieldLineBounds, translatedFieldLine, rotatedFieldLine } from './field-interaction-v10.js';
 import { canResizeFieldObject, editableFieldDimensions, clampFieldDimensions, applyFieldPropertyPatch, getFieldObjectExtents, fieldObjectShape } from './field-properties-v10.js';
 
-import {fieldSurfaceMaterialV11,createContinuousArchGeometry,createFieldBallModel} from './field-appearance-v11.js';
+import {fieldSurfaceMaterialV11,resolveFieldAppearance,createContinuousArchGeometry,createFieldBallModel} from './field-appearance-v11.js';
+import {createFieldZoneDecal,createFieldStartMarker,createFieldFeedback} from './field-feedback-v12.js';
 
 import { FIELD_OBJECT_DEFAULTS, FIELD_TILE_SIZE, isTerrainType, fieldObjectDimensions, getTerrainPolyhedron, createTerrainSampler, subdivideFieldLine } from './field-geometry-v8.js';
 
@@ -181,8 +182,9 @@ function makeTerrain(def) {
 const fieldSurfaceMaterial=fieldSurfaceMaterialV11;
 
 export function buildFieldObject(def) {
+  if(def.type==='zone')return tag(createFieldZoneDecal(def),{kind:'object',id:def.id});
   const group = new THREE.Group();
-  const color = def.type.startsWith('track-')&&def.inverted?'#27323d':def.color || OBJECTS[def.type]?.color || '#c4cbd2';
+  const color = def.type.startsWith('track-')&&def.inverted?'#27323d':resolveFieldAppearance(def).color;
   const mat = fieldSurfaceMaterial({...def,color});
   if (def.type.startsWith('track-')) {
     const size=number(def.width,.3); const tile=box(size,.002,number(def.depth,size),mat,0,.001,0); tile.userData.cpuLayer=-14; group.add(tile);
@@ -208,7 +210,7 @@ export function buildFieldObject(def) {
     group.add(createFieldBallModel(def,r,mat),contactShadow(r*3.3,r*3.3,.25));
   } else if (def.type === 'can') {
     const h = number(def.height, OBJECTS.can.height), r = number(def.radius, OBJECTS.can.radius);
-    const aluminum=material('#c7cdd2',{metalness:.72,roughness:.28});
+    const aluminum=material('#d8e0e5',{metalness:.38,roughness:.34});
     const foot=Math.min(.007,h*.08),shoulder=Math.min(.012,h*.12),rimTube=Math.min(.0012,r*.04),neck=r*.84;
     // A beverage can has a smooth drawn body and narrowed shoulders. Its rolled
     // edges stay inside the declared diameter and height, including the tab.
@@ -219,7 +221,7 @@ export function buildFieldObject(def) {
     }
     const lid=cylinder(neck-rimTube,.0007,aluminum,0,h-.0022,0,48);lid.name='can-lid';group.add(lid);
     // Stamped opening outline and a small oval pull ring above the recessed lid.
-    const opening=new THREE.Mesh(new THREE.TorusGeometry(r*.17,.00035,5,28),material('#86949e',{metalness:.65,roughness:.34}));opening.scale.set(.82,1.3,1);opening.rotation.x=-Math.PI/2;opening.position.set(0,h-.0018,-r*.30);group.add(opening);
+    const opening=new THREE.Mesh(new THREE.TorusGeometry(r*.17,.00035,5,28),material('#9caeb9',{metalness:.35,roughness:.4}));opening.scale.set(.82,1.3,1);opening.rotation.x=-Math.PI/2;opening.position.set(0,h-.0018,-r*.30);group.add(opening);
     const tab=new THREE.Mesh(new THREE.TorusGeometry(r*.125,.00055,6,24),aluminum);tab.scale.set(.83,1.52,1);tab.rotation.x=-Math.PI/2;tab.position.set(0,h-.0011,r*.13);tab.name='can-pull-tab';group.add(tab);
     group.add(box(r*.13,.0005,r*.12,aluminum,0,h-.00125,-r*.045));
     group.add(cylinder(r*.041,.0007,aluminum,0,h-.00115,-r*.055,14));
@@ -228,13 +230,6 @@ export function buildFieldObject(def) {
   } else if (def.type === 'arch') {
     const d=fieldObjectDimensions({...def,scale:1}),mesh=new THREE.Mesh(createContinuousArchGeometry(d.width,d.height,d.depth),mat);
     mesh.name='continuous-arch';mesh.castShadow=mesh.receiveShadow=true;group.add(mesh);
-  } else if(def.type==='zone'){
-    const d=fieldObjectDimensions({...def,scale:1}),zoneColor=def.color||(def.zoneType==='finish'?'#4b9d77':def.zoneType==='start'?'#5a7adc':'#dfad55');
-    const patch=new THREE.Mesh(new THREE.PlaneGeometry(d.width,d.depth),new THREE.MeshBasicMaterial({color:zoneColor,transparent:true,opacity:.14,depthWrite:false,side:THREE.DoubleSide}));patch.rotation.x=-Math.PI/2;patch.position.y=.002;group.add(patch);group.userData.zoneSurface=patch;
-    const edges=new THREE.EdgesGeometry(new THREE.BoxGeometry(d.width,.001,d.depth));const outline=new THREE.LineSegments(edges,new THREE.LineBasicMaterial({color:zoneColor,transparent:true,opacity:.9}));outline.position.y=.003;group.add(outline);group.userData.zoneOutline=outline;
-    if(def.direction!==null&&def.direction!==undefined&&def.direction!==''){
-      const arrow=new THREE.Group();arrow.rotation.y=number(def.direction)-number(def.rotation);arrow.add(lineRibbon({points:[[0,.07],[0,-.07]],width:.008,color:zoneColor},.004),lineRibbon({points:[[-.035,-.025],[0,-.07],[.035,-.025]],width:.008,color:zoneColor},.004));group.add(arrow);
-    }
   }
   if(!['zone'].includes(def.type)&&!def.type.startsWith('track-')){
     const half=fieldObjectDimensions({...def,scale:1}).height/2;
@@ -327,7 +322,7 @@ function poseObject(group, def, state) {
   if(def.type==='zone'&&group.userData.zoneSurface){
     const passed=state.sim?.course?.events?.some(event=>event.id===def.id&&['checkpoint','finish','start'].includes(event.type));
     const color=passed?'#469876':def.color||(def.zoneType==='finish'?'#4b9d77':def.zoneType==='start'?'#5a7adc':'#dfad55');
-    group.userData.zoneSurface.material.color.set(color);group.userData.zoneSurface.material.opacity=passed?.25:.14;group.userData.zoneOutline.material.color.set(color);
+    group.userData.zoneSurface.material.color.set(color);group.userData.zoneSurface.material.opacity=passed?.12:.075;group.userData.zoneOutline.material.color.set(color);
   }
 }
 
@@ -370,6 +365,7 @@ export function createView(container, options = {}) {
   sun.shadow.camera.near = 0.5; sun.shadow.camera.far = 15; sun.shadow.bias = -0.0003; sun.shadow.normalBias = kind === 'robot' ? 0.001 : 0.006; sun.shadow.radius = 4; scene.add(sun);
   const fill = new THREE.DirectionalLight('#d4e0f3', .75); fill.position.set(-3, 2, -3); scene.add(fill);
   let grid,sensorRay,studioFloor;
+  const feedback=kind==='field'?createFieldFeedback():null;if(feedback)scene.add(feedback.group);
   function rebuildField(){
     if(fieldGroup){scene.remove(fieldGroup);disposeObject(fieldGroup);}
     fieldGroup=new THREE.Group();scene.add(fieldGroup);
@@ -385,9 +381,7 @@ export function createView(container, options = {}) {
       if(fieldHasBorders(state.field)){const lip=material('#69727d',{roughness:.7});for(const side of[-1,1]){fieldGroup.add(box(width+.08,.055,.035,lip,0,.02,side*(depth/2+.02)));fieldGroup.add(box(.035,.055,depth+.08,lip,side*(width/2+.02),.02,0));}}
     }
     grid=new THREE.Group();if(!circle){grid.add(rectangleGrid(width,depth,FIELD_TILE_SIZE));if(Math.abs(step-FIELD_TILE_SIZE)>.0001)grid.add(rectangleGrid(width,depth,step,'#d7dce3',.3));}fieldGroup.add(grid);
-    const start=fieldStart(state),marker=new THREE.Group();marker.position.set(start.x,.004,start.z);marker.rotation.y=start.yaw;
-    const patch=new THREE.Mesh(new THREE.PlaneGeometry(.3,.3),material('#cfddfc',{roughness:.9,transparent:true,opacity:.85,side:THREE.DoubleSide}));patch.rotation.x=-Math.PI/2;patch.userData.cpuLayer=-14;marker.add(patch);
-    const path=[[-.04,.035],[0,-.035],[.04,.035]];marker.add(lineRibbon({points:path,width:.01,color:'#6085dc'},.002));fieldGroup.add(marker);
+    const marker=createFieldStartMarker(state,fieldStart(state));if(marker)fieldGroup.add(marker);
     const sensorGeo=new THREE.BufferGeometry();sensorGeo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(36),3));
     if(sensorRay){scene.remove(sensorRay);disposeObject(sensorRay);}
     sensorRay=new THREE.Mesh(sensorGeo,new THREE.MeshBasicMaterial({color:'#6489ee',transparent:true,opacity:.2,side:THREE.DoubleSide,depthWrite:false}));sensorRay.userData.cpuLayer=-8;scene.add(sensorRay);
@@ -481,7 +475,7 @@ export function createView(container, options = {}) {
       robot = createRobot(state.robot, kind === 'field'); addModelEdges(robot.group,{opacity:kind==='robot'?.74:.58});scene.add(robot.group); robotKey = cfgKey;
     }
     if (kind === 'field') {
-      const nextFieldKey=JSON.stringify([state.field?.width,state.field?.depth,state.field?.shape,state.field?.diameter,state.field?.gridStep,state.field?.tileSize,state.field?.border,state.field?.borders,state.field?.start,state.field?.color,state.field?.boundaryWidth,state.field?.boundaryColor,state.field?.lineBoundary]);
+      const nextFieldKey=JSON.stringify([state.field?.width,state.field?.depth,state.field?.shape,state.field?.diameter,state.field?.gridStep,state.field?.tileSize,state.field?.border,state.field?.borders,state.field?.start,state.field?.color,state.field?.boundaryWidth,state.field?.boundaryColor,state.field?.lineBoundary,(state.objects||[]).some(object=>object.type==='zone'&&object.zoneType==='start')]);
       if(nextFieldKey!==fieldKey){rebuildField();fieldKey=nextFieldKey;}
       const nextSizeKey=JSON.stringify(fieldDimensions(state));if(fieldSizeKey&&fieldSizeKey!==nextSizeKey)requestAnimationFrame(()=>{if(!disposed)setCamera(preset==='top'?'top':'perspective',true);});fieldSizeKey=nextSizeKey;
       const nextLinesKey=JSON.stringify([state.lines||[],(state.objects||[]).filter(o=>isTerrainType(o.type)).map(o=>[o.type,o.x,o.z,o.y,o.rotation,o.width,o.depth,o.height,o.scale])]);
@@ -498,7 +492,7 @@ export function createView(container, options = {}) {
     grid.visible=state.view?.grid!==false&&state.field?.gridVisible!==false;
   }
 
-  function updatePoses() {
+  function updatePoses(now=performance.now()) {
     if (!robot) return;
     robot.update(state, kind === 'robot');
     if (kind === 'robot') {
@@ -520,7 +514,8 @@ export function createView(container, options = {}) {
         const delta = target.clone().sub(controls.target); camera.position.add(delta); controls.target.copy(target);
       }
       if (sensorRay) {
-        sensorRay.visible = state.robot.sensor !== false && state.sim.sensorConnected !== false && state.view?.rays !== false;
+        sensorRay.visible = state.robot.sensor !== false && state.sim.sensorConnected !== false && state.view?.rays === true;
+        if(sensorRay.visible){
         const sim=state.sim,yaw=number(sim.yaw),nose=number(state.robot.bodyDepth,.22)*.45+.012,measuredRay=sim.sensorRay;
         const origin=measuredRay?.origin||[number(sim.x)-Math.sin(yaw)*nose,Math.max(0,number(sim.y))+number(state.robot.wheelRadius,.034)+(state.robot.topPlate?.052:.018),number(sim.z)-Math.cos(yaw)*nose];
         const pitch=number(sim.pitch),direction=measuredRay?.direction||[-Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch)];
@@ -531,7 +526,9 @@ export function createView(container, options = {}) {
         arr.set(corners.flatMap((point,i)=>[...origin,...point,...corners[(i+1)%4]]));
         sensorRay.geometry.attributes.position.needsUpdate = true; sensorRay.geometry.computeBoundingSphere();
         sensorRay.material.color.set(number(sim.distance) < 0.22 ? '#f0a461' : '#6489ee');
+        }
       }
+      feedback.update(state,now);
     }
     updateFieldSelection();
   }
@@ -663,12 +660,7 @@ export function createView(container, options = {}) {
   }
   function snapped(point,object=null,event={}){
     const {width,depth}=fieldDimensions(state),ext=object?getFieldObjectExtents(object):null,marginX=ext?ext.x:.12,marginZ=ext?ext.z:.12;
-    const edgeTargets=[];
-    if(object&&!object.type?.startsWith('track-'))for(const other of state.objects||[]){
-      if(other.id===object.id||other.type==='zone'||other.type?.startsWith('track-')||other.type==='ball')continue;
-      const e=getFieldObjectExtents(other),ox=number(other.x),oz=number(other.z),overlapX=Math.max(.003,Math.min(marginX,e.x)*.35),overlapZ=Math.max(.003,Math.min(marginZ,e.z)*.35);
-      for(const sign of [-1,1]){edgeTargets.push({axis:'x',value:ox+sign*(e.x+marginX),min:oz-e.z-marginZ+overlapZ,max:oz+e.z+marginZ-overlapZ});edgeTargets.push({axis:'z',value:oz+sign*(e.z+marginZ),min:ox-e.x-marginX+overlapX,max:ox+e.x+marginX-overlapX});}
-    }
+    const edgeTargets=object?fieldObjectEdgeTargets(object,state.objects||[]):[];
     const p=softSnapFieldPoint(point,{gridStep:number(state.field?.gridStep,FIELD_TILE_SIZE),distance:number(state.field?.snapDistance,.015),enabled:state.field?.snapEnabled!==false,altKey:!!event.altKey,edgeTargets});
     return{x:clamp(p.x,-width/2+marginX,width/2-marginX),z:clamp(p.z,-depth/2+marginZ,depth/2-marginZ)};
   }
@@ -906,7 +898,7 @@ export function createView(container, options = {}) {
     const sim=state.sim||{};
     const {customParts,...visualRobot}=state.robot;
     return JSON.stringify([visualRobot,state.selected,state.view,
-      kind==='field'?[state.field,state.lines,(state.objects||[]).map(o=>[o.id,o.type,o.width,o.height,o.depth,o.radius,o.color,o.lineWidth,o.lineColor,o.scale,o.x,o.y,o.z,o.rotation,o.physicsPosition,o.quaternion,o.rollX,o.rollZ,o.locked,o.editLocked,o.material,o.inverted,o.variantId,o.zoneType,o.direction,o.bookTitle,o.surfacePattern]),sim.x,sim.y,sim.z,sim.yaw,sim.pitch,sim.roll,sim.distance,sim.sensorConnected,sim.sensorRay,sim.course?.passed,sim.course?.finished]:null,
+      kind==='field'?[state.field,state.lines,(state.objects||[]).map(o=>[o.id,o.type,o.width,o.height,o.depth,o.radius,o.color,o.lineWidth,o.lineColor,o.scale,o.x,o.y,o.z,o.rotation,o.physicsPosition,o.quaternion,o.rollX,o.rollZ,o.locked,o.editLocked,o.material,o.inverted,o.variantId,o.zoneType,o.direction,o.bookTitle,o.surfacePattern]),sim.x,sim.y,sim.z,sim.yaw,sim.pitch,sim.roll,sim.distance,sim.sensorConnected,state.view?.rays?sim.sensorRay:null,sim.course?.passed,sim.course?.finished,state.view?.trail!==false?sim.trace?.version:null,state.view?.lineSensors?sim.lineSensorRays:null,sim.experienceEvents?.at(-1)?.id]:null,
       sim.wheelAngleL,sim.wheelAngleR,sim.servoAngle,sim.running]);
   }
   let lastRender=0;
@@ -915,12 +907,12 @@ export function createView(container, options = {}) {
     if(container.clientWidth<2||container.clientHeight<2){needsResize=true;return;}
     frame=requestAnimationFrame(render);if(needsResize)resize();
     controls.update();
-    if(state.sim.running)dirty=true;
+    if(state.sim.running||feedback?.isAnimating())dirty=true;
     if(!dirty)return;
     const interval=renderer.isSoftwareRenderer?(mini?120:66):(mini?75:0);
     if(now-lastRender<interval)return;
     if(needsStateUpdate){updateStructures();needsStateUpdate=false;}
-    updatePoses();controls.update();updateModelEdges(robot.group,camera);if(kind==='field'){for(const object of objectGroups.values())updateModelEdges(object,camera);if(catalogGhost)updateModelEdges(catalogGhost,camera);}renderer.render(scene,camera);ruler?.update();balance?.update();lastRender=now;dirty=false;
+    updatePoses(now);controls.update();updateModelEdges(robot.group,camera);if(kind==='field'){for(const object of objectGroups.values())updateModelEdges(object,camera);if(catalogGhost)updateModelEdges(catalogGhost,camera);}renderer.render(scene,camera);ruler?.update();balance?.update();lastRender=now;dirty=false;
   }
   updateStructures();updatePoses();needsStateUpdate=false;resize();setCamera('perspective');lastVisualKey=visualKey();frame=requestAnimationFrame(render);
   return {
