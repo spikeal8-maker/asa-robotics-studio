@@ -25,6 +25,29 @@ function decorative(root) {
   root.traverse(node=>{node.userData.noPick=true;node.userData.noFeatureEdges=true;node.raycast=()=>{};});return root;
 }
 
+function checkpointNumberTexture(text) {
+  const size=128;
+  if(typeof document!=='undefined'){
+    const canvas=document.createElement('canvas');canvas.width=canvas.height=size;const context=canvas.getContext('2d');
+    if(typeof context?.fillText==='function'){
+      context.clearRect(0,0,size,size);context.textAlign='center';context.textBaseline='middle';context.font=`700 ${text.length>2?64:88}px Arial, sans-serif`;
+      context.lineJoin='round';context.lineWidth=9;context.strokeStyle='rgba(255,255,255,.94)';context.strokeText(text,64,68,118);
+      context.fillStyle='#31445b';context.fillText(text,64,68,118);
+      const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;texture.generateMipmaps=false;texture.minFilter=THREE.LinearFilter;return texture;
+    }
+  }
+  // The deterministic CPU renderer also works in offline/headless exports.
+  // This fallback is an actual glyph alpha mask, not a solid label rectangle.
+  const glyphs={0:['01110','11011','11011','11011','11011','11011','01110'],1:['00110','01110','00110','00110','00110','00110','01111'],2:['01110','11011','00011','00110','01100','11000','11111'],3:['11110','00011','00011','01110','00011','00011','11110'],4:['00011','00111','01111','11011','11111','00011','00011'],5:['11111','11000','11000','11110','00011','00011','11110'],6:['01110','11000','11000','11110','11011','11011','01110'],7:['11111','00011','00110','00110','01100','01100','01100'],8:['01110','11011','11011','01110','11011','11011','01110'],9:['01110','11011','11011','01111','00011','00011','01110'],S:['01111','11000','11000','01110','00011','00011','11110'],F:['11111','11000','11000','11110','11000','11000','11000']};
+  const pixels=new Uint8Array(size*size*4),mask=new Uint8Array(size*size),scale=text.length>2?5:text.length>1?8:12,x0=Math.round((size-(text.length*6-1)*scale)/2),y0=Math.round((size-7*scale)/2);
+  [...text].forEach((char,index)=>(glyphs[char]||glyphs[1]).forEach((row,y)=>[...row].forEach((v,x)=>{if(v!=='1')return;for(let j=0;j<scale;j++)for(let i=0;i<scale;i++){const px=x0+(index*6+x)*scale+i,py=y0+y*scale+j;if(px>=0&&px<size&&py>=0&&py<size)mask[py*size+px]=1;}})));
+  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+    let ink=mask[y*size+x],halo=false;for(let j=-3;!ink&&!halo&&j<=3;j++)for(let i=-3;i<=3;i++)if(x+i>=0&&x+i<size&&y+j>=0&&y+j<size&&mask[(y+j)*size+x+i]){halo=true;break;}
+    if(ink||halo)pixels.set(ink?[49,68,91,255]:[255,255,255,240],(y*size+x)*4);
+  }
+  const texture=new THREE.DataTexture(pixels,size,size,THREE.RGBAFormat);texture.flipY=true;texture.colorSpace=THREE.SRGBColorSpace;texture.needsUpdate=true;return texture;
+}
+
 /** Checkpoints are ink on the ground, not a second raised floor. The fill does
  * not write depth, so it cannot cut through wheels or an overlying robot. */
 export function createFieldZoneDecal(def={}) {
@@ -37,10 +60,17 @@ export function createFieldZoneDecal(def={}) {
   const perimeter=[];for(let i=0;i<64;i++){const a=i*Math.PI/32,b=(i+1)*Math.PI/32;perimeter.push([Math.cos(a)*w,y,Math.sin(a)*d],[Math.cos(b)*w,y,Math.sin(b)*d]);}
   const outline=flatLines(perimeter,color,.78);outline.name='zone-ground-outline';outline.userData.cpuLayer=-15;group.add(outline);
   group.userData.zoneSurface=patch;group.userData.zoneOutline=outline;
+  const text=def.zoneType==='start'?'S':def.zoneType==='finish'?'F':String(clamp(Math.round(finite(def.sequence,1)),1,999));
+  const labelSize=Math.min(width,depth)*.62;
+  const label=new THREE.Mesh(new THREE.PlaneGeometry(labelSize,labelSize),new THREE.MeshBasicMaterial({map:checkpointNumberTexture(text),color:'#ffffff',transparent:true,depthWrite:false,depthTest:true,side:THREE.DoubleSide,toneMapped:false}));
+  // A large glyph must remain printed on the floor: lifting it by a fraction
+  // of a millimetre cuts across a tyre/body contact edge in an oblique view.
+  // Transparent annotation order keeps it above the track without a depth bias.
+  label.name='zone-sequence-number';label.userData.checkpointText=text;label.userData.cpuLayer=-11;label.userData.noFeatureEdges=true;label.rotation.x=-Math.PI/2;label.position.y=DECAL_HEIGHT;label.renderOrder=4;group.add(label);
   if(def.direction!==null&&def.direction!==undefined&&def.direction!==''){
-    const extent=Math.min(width,depth)*.22;
+    const extent=Math.min(width,depth)*.12;
     const arrow=flatLines([[0,y,.6*extent],[0,y,-extent],[-extent*.4,y,-extent*.5],[0,y,-extent],[0,y,-extent],[extent*.4,y,-extent*.5]],color,.6);
-    arrow.rotation.y=finite(def.direction)-finite(def.rotation);arrow.name='zone-direction';group.add(arrow);
+    const angle=finite(def.direction)-finite(def.rotation);arrow.rotation.y=angle;arrow.position.set(Math.sin(angle)*depth*.29,0,Math.cos(angle)*depth*.29);arrow.name='zone-direction';group.add(arrow);
   }
   return group;
 }

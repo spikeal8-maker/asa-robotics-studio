@@ -44,7 +44,10 @@ export class CanvasSceneRenderer {
   setPixelRatio(ratio) { this.pixelRatio = Math.min(1.5, Math.max(.65, ratio)); }
 
   setSize(width, height, updateStyle = false) {
-    this.width = Math.max(1, width); this.height = Math.max(1, height);
+    // Ignore transient invalid layout measurements; retain the last completed
+    // image instead of allocating an empty/invalid backing store.
+    if(!Number.isFinite(width)||!Number.isFinite(height)||width<1||height<1)return;
+    this.width = width; this.height = height;
     this.scale = Math.min(this.pixelRatio, Math.sqrt(this.maxPixels / (this.width * this.height)));
     const w = Math.max(1, Math.round(this.width * this.scale)), h = Math.max(1, Math.round(this.height * this.scale));
     if (!this.imageData || this.domElement.width !== w || this.domElement.height !== h) {

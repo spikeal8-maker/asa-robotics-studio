@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {writeFileSync} from 'node:fs';
 import {defaultRobotParts,normalizeRobot,kitParts} from '../src/catalog.js';
 import {getRobotGroundClearance} from '../src/robot-model.js';
-import {resetSimulation,stepSimulation,terrainHeight,getTerrainClearance,propSupportHeight} from '../src/physics.js';
+import {resetSimulation,stepSimulation,terrainHeight,getTerrainClearance,propSupportHeight,placeRobotOnSurface} from '../src/physics.js';
 import {FIELD_TILE_SIZE,FIELD_OBJECT_DEFAULTS,fieldObjectDimensions,getTerrainPolyhedron,terrainSurfaceAt,createTerrainSampler,modularRampCourse,terrainSlopeDegrees,subdivideFieldLine} from '../src/field-geometry-v8.js';
 const checks=[],measurements={};
 const command={speed:.6,pattern:'straight',powered:true,motorLeft:true,motorRight:true};
@@ -60,9 +60,10 @@ test('painted paths tessellate to 1cm and sample the actual upper terrain',()=>{
  const points=subdivideFieldLine([[0,.3],[0,-.3]]),sample=createTerrainSampler([{type:'hill',x:0,z:0}]);assert.ok(points.length>=61);assert.ok(Math.max(...points.map(p=>sample(...p)))>.019);
  for(let i=1;i<points.length;i++)assert.ok(Math.hypot(points[i][0]-points[i-1][0],points[i][1]-points[i-1][1])<=.01000001);
 });
-test('a line on an upper bridge is invisible from below; a floor tile remains readable',()=>{
- const s=project([{type:'platform',id:'roof',x:0,z:0,width:.6,depth:.6,height:.03,y:.2,locked:true}],{field:{start:{x:0,z:0,yaw:0}},robot:{lineSensorCount:1},lines:[{points:[[0,.3],[0,-.3]],width:.03}]});stepSimulation(s,0,command);assert.deepEqual(s.sim.lineSignals,[false]);
- s.objects.push({type:'track-straight',id:'floor-line',x:0,z:0,width:.3,depth:.3,lineWidth:.03});stepSimulation(s,0,command);assert.deepEqual(s.sim.lineSignals,[true]);
+test('ground paint stays under a raised bridge; only an explicitly raised tile is read on its roof',()=>{
+ const s=project([{type:'platform',id:'roof',x:0,z:0,width:.6,depth:.6,height:.03,y:.2,locked:true}],{field:{start:{x:0,z:0,yaw:0}},robot:{lineSensorCount:1},lines:[{points:[[0,.3],[0,-.3]],width:.03}]});stepSimulation(s,0,command);assert.deepEqual(s.sim.lineSignals,[true]);
+ placeRobotOnSurface(s,0,0,0);stepSimulation(s,0,command);assert.ok(Math.abs(s.sim.y-.23)<1e-9);assert.deepEqual(s.sim.lineSignals,[false]);
+ s.objects.push({type:'track-straight',id:'roof-line',x:0,z:0,y:.23,width:.3,depth:.3,lineWidth:.03});stepSimulation(s,0,command);assert.deepEqual(s.sim.lineSignals,[true]);
 });
 test('ball and can spawn on solid pedestals and remain stable rather than flying out',()=>{
  const s=project([{type:'block',id:'block1',x:.5,z:0,width:.3,depth:.3,height:.12},{type:'block',id:'block2',x:-.5,z:0,width:.3,depth:.3,height:.08},{type:'ball',id:'ball',x:.5,z:0,radius:.04},{type:'can',id:'can',x:-.5,z:0,radius:.033,height:.115}]);

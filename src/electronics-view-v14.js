@@ -1,5 +1,6 @@
 import {electronicsArtV14} from './electronics-art-v14.js';
 import {ROBOT_PIN_MAP} from './program-runtime-v14.js';
+import {routeCircuitWiresV15} from './circuit-routing-v15.js';
 
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,Number(v)||0));
@@ -7,9 +8,10 @@ let serial=0;
 const UNO={width:78.74,height:58.816875,pins:{'5':[58.6581,5.08],'6':[56.1181,5.08],'4':[61.1981,5.08],'7':[53.5781,5.08],'8':[49.6094,5.08],'12':[39.4494,5.08],'9':[47.0694,5.08],'10':[44.5294,5.08],'3':[63.7381,5.08],A0:[58.6581,53.2606],A1:[61.1981,53.2606],A2:[63.7381,53.2606],VCC:[46.0375,53.2606],GND:[48.5775,53.2606],VIN:[53.6575,53.2606]}};
 const DRIVER={width:43,height:43,pins:{VIN:[5.23,8.38],GND:[5.23,13.46],VCC:[5.23,18.54],OUT1:[10.85,4.07],OUT2:[15.93,4.07],OUT3:[11.7,38.78],OUT4:[16.78,38.78],IN1:[4.84,24.58],IN2:[4.84,27.12],IN3:[4.84,29.66],IN4:[4.84,32.2],ENA:[4.84,22.04],ENB:[4.84,34.74]}};
 const slots={board:'controller',driver:'driver',battery:'battery','motor-left':'motorLeft','motor-right':'motorRight',sensor:'sensor','line-sensor':'lineSensor',servo:'servo'};
-const installed=(state,id)=>state.robot?.parts?!!state.robot.parts[slots[id]]:true;
+const installed=(state,id)=>state.robot?.manipulator?['board','arm-power','joint-1','joint-2','joint-3','joint-4','gripper'].includes(id):state.robot?.parts?!!state.robot.parts[slots[id]]:true;
 
 export function circuitLayoutV14(state={}) {
+  if(state.robot?.manipulator)return manipulatorCircuitLayoutV15(state);
   const b=state.robot?.specs?.battery||{},single=/ping/i.test(state.robot?.parts?.sensor||'');
   let battery=b.batteryType==='9v'?'battery-9v':b.batteryType==='aa'?'battery-holder-aa-'+([2,3,4,6,8].includes(b.count)?b.count:2):'battery-2x18650';
   const batteryCount=b.batteryType==='aa'&&[2,3,4,6,8].includes(b.count)?b.count:2,batteryViewWidth=battery==='battery-9v'?295:485+(batteryCount-2)*202,batteryViewHeight=battery==='battery-9v'?659:843,batteryAspect=battery==='battery-2x18650'?42/77:batteryViewWidth/batteryViewHeight,batteryWidth=Math.min(235,165*batteryAspect),batteryHeight=batteryWidth/batteryAspect;
@@ -19,7 +21,7 @@ export function circuitLayoutV14(state={}) {
   const count=Math.round(clamp(state.robot?.lineSensorCount||2,1,3));
   for(let i=0;i<count;i++)components.push({id:'line-sensor',instance:i,asset:'line-sensor-ky033',label:'Линия · A'+i,x:60+i*64,y:310,w:36,h:90});
   function point(id,pin){const c=components.find(c=>c.id===id),meta=id==='board'?UNO:DRIVER;const p=meta.pins[pin];return [c.x+c.w*p[0]/meta.width,c.y+c.h*p[1]/meta.height];}
-  const wires=[];const wire=(id,from,to,via,color='#6472b4',owners=[])=>wires.push({id,from,to,via,color,owners});
+  const wires=[];const wire=(id,from,to,via,color='#6472b4',owners=[])=>wires.push({id,from,to,via,color,owners,net:/gnd|ground/.test(id)?'GND':/battery-vin|arduino-vin/.test(id)?'VIN':/power|5v/.test(id)?'5V':id});
   const upperPins=['5','6','4','7','8','12'];const destinations=['ENA','ENB','IN1','IN2','IN3','IN4'];
   upperPins.forEach((p,i)=>{const a=point('board',p),b=point('driver',destinations[i]),lane=205-i*11,side=650+i*5;wire('D'+p,a,b,[[a[0],lane],[side,lane],[side,b[1]]],['#5577c4','#429e8b','#af8c44','#9571b8','#778693','#ba7758'][i],['board','driver']);});
   const sensor=components.find(c=>c.id==='sensor');
@@ -44,18 +46,63 @@ export function circuitLayoutV14(state={}) {
   wire('servo-signal',point('board','3'),servoPoint(9.1452),[[point('board','3')[0],126],[631,126],[631,522],[servoPoint(9.1452)[0],522]],'#c39843',['board','servo']);
   wire('servo-power',vcc,servoPoint(7.2531),[[vcc[0],466],[servoPoint(7.2531)[0],466]],'#d56769',['board','servo']);
   wire('servo-ground',gnd,servoPoint(5.361),[[gnd[0],680],[servoPoint(5.361)[0],680]],'#71818c',['board','servo']);
-  return {components,wires,point,pinMap:ROBOT_PIN_MAP};
+  return {components,wires:routeCircuitWiresV15(components,wires),point,pinMap:ROBOT_PIN_MAP,mode:'robot'};
+}
+
+export const MANIPULATOR_PIN_MAP_V15=Object.freeze({joints:Object.freeze([3,5,6,9]),gripper:10});
+
+function manipulatorCircuitLayoutV15(state){
+  const board={id:'board',asset:'arduino-uno',label:'Arduino Uno',x:130,y:375,w:300,h:300*UNO.height/UNO.width};
+  const supply={id:'arm-power',kind:'regulated-power',label:'Источник питания приводов',x:140,y:120,w:170,h:95};
+  const jointLabels=['J1 · основание','J2 · плечо',state.robot.manipulator.kind==='parallel'?'J3 · параллелограмм':'J3 · локоть','J4 · кисть','Захват'];
+  const components=[board,supply,...Array.from({length:5},(_,i)=>({id:i===4?'gripper':'joint-'+(i+1),asset:'servo-motor',label:jointLabels[i],x:465+i*110,y:350,w:48,h:48*39.1668/15.2,joint:i===4?'gripper':i}))];
+  const point=(id,pin)=>{
+    const component=components.find(c=>c.id===id);
+    if(id==='board'){const p=UNO.pins[pin];return[component.x+component.w*p[0]/UNO.width,component.y+component.h*p[1]/UNO.height];}
+    if(id==='arm-power')return[component.x+(pin==='VCC'?60:110),component.y+component.h-10];
+    const x={SIGNAL:9.1452,VCC:7.2531,GND:5.361}[pin];return[component.x+component.w*x/15.2,component.y+component.h*3.2797/39.1668];
+  };
+  const wires=[],wire=(id,fromRef,toRef,color,net,label,shortLabel)=>wires.push({id,from:point(...fromRef),to:point(...toRef),via:[],color,net,label,shortLabel,fromRef,toRef,owners:[fromRef[0],toRef[0]]});
+  components.slice(2).forEach((component,i)=>{
+    const pin=i===4?MANIPULATOR_PIN_MAP_V15.gripper:MANIPULATOR_PIN_MAP_V15.joints[i],name=i===4?'Захват':'J'+(i+1);
+    wire(component.id+'-signal',['board',String(pin)],[component.id,'SIGNAL'],['#c09843','#5577c4','#429e8b','#8769c1','#3195a4'][i],'D'+pin,'Arduino D'+pin+' → '+name+' · сигнал','D'+pin+' → '+name);
+    wire(component.id+'-power',['arm-power','VCC'],[component.id,'VCC'],'#d56769','5V','Внешние 5 В → '+name+' · питание');
+    wire(component.id+'-ground',['arm-power','GND'],[component.id,'GND'],'#71818c','GND','Общая земля → '+name+' · GND');
+  });
+  wire('arduino-external-5v',['arm-power','VCC'],['board','VCC'],'#d56769','5V','Внешние 5 В → Arduino 5V');
+  wire('arduino-common-ground',['arm-power','GND'],['board','GND'],'#71818c','GND','Общая земля источника и Arduino');
+  return{components,wires:routeCircuitWiresV15(components,wires),point,pinMap:MANIPULATOR_PIN_MAP_V15,mode:'manipulator'};
+}
+
+function componentArt(component){
+  const c=component;
+  if(c.kind!=='regulated-power')return `<image x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" href="${electronicsArtV14(c.asset)}"/>`;
+  return `<g aria-label="Стабилизированный внешний источник 5 В"><rect x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" rx="12" fill="#eff3f7" stroke="#9caec1" stroke-width="1.5"/><text x="${c.x+c.w/2}" y="${c.y+36}" text-anchor="middle" fill="#334961" font-family="Arial, sans-serif" font-size="22" font-weight="600">5 В DC</text><text x="${c.x+60}" y="${c.y+65}" text-anchor="middle" fill="#b35259" font-size="13">+</text><text x="${c.x+110}" y="${c.y+65}" text-anchor="middle" fill="#5c6f80" font-size="13">−</text><circle cx="${c.x+60}" cy="${c.y+c.h-10}" r="4" fill="#d56769"/><circle cx="${c.x+110}" cy="${c.y+c.h-10}" r="4" fill="#71818c"/></g>`;
+}
+
+function wireLabel(wire){
+  const mapped={D5:'D5 → ENA · скорость левого мотора',D6:'D6 → ENB · скорость правого мотора',D4:'D4 → IN1',D7:'D7 → IN2',D8:'D8 → IN3',D12:'D12 → IN4',D9:'D9 → TRIG / SIG · дальномер',D10:'D10 → ECHO · дальномер','servo-signal':'D3 → сигнал сервопривода'};
+  return mapped[wire.id]||wire.net||wire.id;
 }
 
 export function createCircuitV14(container,options={}){
   let state=options.state,signature='',scale=1,offset={x:0,y:0},pan=null;const uid=++serial,mini=!!options.mini;
   container.classList.add('circuit-view','circuit-v14');if(mini)container.classList.add('circuit-view--mini');
-  function draw(){const {components,wires}=circuitLayoutV14(state);
-    const visible=c=>installed(state,c.id);
-    container.innerHTML=`<svg class="circuit-svg" viewBox="0 40 1040 675" role="img" aria-label="Стандартная схема: Arduino Uno, L298N, моторы, дальномер и датчики линии"><defs><pattern id="cgrid${uid}" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#d2dbe7"/></pattern></defs><rect x="0" y="0" width="1040" height="750" fill="url(#cgrid${uid})"/><g class="circuit-scene">${components.map(c=>`<g class="circuit-part ${visible(c)?'':'is-missing'}" data-part="${c.id}" role="button" tabindex="0" aria-label="${esc(c.label)}"><rect class="circuit-selection" x="${c.x-7}" y="${c.y-7}" width="${c.w+14}" height="${c.h+14}" rx="7"/>${visible(c)?`<image x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" href="${electronicsArtV14(c.asset)}"/>`:`<rect x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" rx="6" fill="#eff3f7" stroke="#aab7c7" stroke-dasharray="5 4"/><text x="${c.x+c.w/2}" y="${c.y+c.h/2}" text-anchor="middle" class="circuit-meta">Не установлен</text>`}<text x="${c.x+c.w/2}" y="${c.y+c.h+22}" text-anchor="middle" class="circuit-meta">${esc(c.id==='line-sensor'?'A'+c.instance:c.label)}</text>${c.id==='motor-left'||c.id==='motor-right'?`<text x="${c.x+c.w/2}" y="${c.y-12}" text-anchor="middle" data-motor-readout="${c.id}" class="circuit-motor-readout">0%</text>`:''}</g>`).join('')}${wires.filter(w=>w.owners.every(id=>installed(state,id))).map(w=>{const points=[w.from,...w.via,w.to],d=points.map((p,i)=>(i?'L':'M')+p.map(v=>v.toFixed(2)).join(' ')).join(' ');return `<g class="circuit-wire-group" data-wire="${w.id}"><path d="${d}" fill="none" stroke="#fff" stroke-width="4.8" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${w.color}" stroke-width="1.9" stroke-linejoin="round" opacity=".9"/><circle cx="${w.from[0]}" cy="${w.from[1]}" r="2.3" fill="${w.color}"/><circle cx="${w.to[0]}" cy="${w.to[1]}" r="2.3" fill="${w.color}"/></g>`;}).join('')}</g></svg><div class="circuit-power-label"><span></span><b>Стандартная схема</b></div>${mini?'':`<div class="circuit-v14-caption"><span data-circuit-mode></span><button type="button" data-circuit-fit aria-label="Показать схему целиком" title="Показать схему целиком">Вписать</button></div><details class="circuit-info"><summary>Подключения</summary><p>Схема фиксирована. Детали соответствуют сборке робота.</p><p>ENA D5 · ENB D6 · IN1 D4 · IN2 D7 · IN3 D8 · IN4 D12. Дальномер D9 / D10. Линия A0 / A1 / A2. Сервопривод D3. Общая земля объединяет все модули.</p><p>Это логическая модель сигналов: токи и просадка напряжения не рассчитываются. Питание сервопривода в реальной сборке требует источника 5 В с подходящим током.</p><p>SVG компонентов — ASA Lab. 18650 адаптирован из держателя 2×AA; датчик линии создан для этой сборки.</p></details>`}`;transform();
+  function draw(){const layout=circuitLayoutV14(state),{components,wires}=layout;
+    const visible=c=>installed(state,c.id),activeWires=wires.filter(w=>w.owners.every(id=>installed(state,id))),arm=layout.mode==='manipulator';
+    const pathOf=w=>[w.from,...w.via,w.to].map((p,i)=>(i?'L':'M')+p.map(v=>v.toFixed(2)).join(' ')).join(' ');
+    const wirePaths=activeWires.map(w=>`<g class="circuit-wire-group" data-wire="${w.id}"><title>${esc(w.label||wireLabel(w))}</title><path d="${pathOf(w)}" fill="none" stroke="#fff" stroke-width="5.4" stroke-linejoin="round"/><path d="${pathOf(w)}" fill="none" stroke="${w.color}" stroke-width="1.9" stroke-linejoin="round" opacity=".94"/></g>`).join('');
+    const terminalMarks=activeWires.map(w=>`<g data-terminal-wire="${w.id}"><title>${esc(w.label||wireLabel(w))}</title><circle cx="${w.from[0]}" cy="${w.from[1]}" r="2.3" fill="${w.color}"/><circle cx="${w.to[0]}" cy="${w.to[1]}" r="2.3" fill="${w.color}"/></g>`).join('');
+    const signalLabels=activeWires.filter(w=>/^D\d+$/.test(w.id)||(/^joint-\d+-signal$/.test(w.id))||w.id==='gripper-signal').map(w=>{
+      const pts=[w.from,...w.via,w.to],segments=pts.slice(1).map((b,i)=>({a:pts[i],b,length:Math.abs(b[0]-pts[i][0])})).filter(s=>s.length>54&&s.a[1]===s.b[1]).sort((a,b)=>b.length-a.length),s=segments[0];
+      return s?`<text x="${(s.a[0]+s.b[0])/2}" y="${s.a[1]-4}" text-anchor="middle" fill="${w.color}" font-size="10" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke" pointer-events="none">${esc(w.shortLabel||w.id)}</text>`:'';
+    }).join('');
+    const parts=components.map(c=>`<g class="circuit-part ${visible(c)?'':'is-missing'}" data-part="${c.id}" role="button" tabindex="0" aria-label="${esc(c.label)}"><rect class="circuit-selection" x="${c.x-7}" y="${c.y-7}" width="${c.w+14}" height="${c.h+14}" rx="7"/>${visible(c)?componentArt(c):`<rect x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" rx="6" fill="#eff3f7" stroke="#aab7c7" stroke-dasharray="5 4"/><text x="${c.x+c.w/2}" y="${c.y+c.h/2}" text-anchor="middle" class="circuit-meta">Не установлен</text>`}<text x="${c.x+c.w/2}" y="${c.y+c.h+22}" text-anchor="middle" class="circuit-meta" stroke="#fff" stroke-width="4" paint-order="stroke">${esc(c.id==='line-sensor'?'A'+c.instance:c.label)}</text>${c.id==='motor-left'||c.id==='motor-right'?`<text x="${c.x+c.w/2}" y="${c.y-12}" text-anchor="middle" data-motor-readout="${c.id}" class="circuit-motor-readout">0%</text>`:c.joint!==undefined?`<text x="${c.x+c.w/2}" y="${c.y+c.h+39}" text-anchor="middle" data-joint-readout="${c.joint}" class="circuit-motor-readout">0°</text>`:''}</g>`).join('');
+    const connectionInfo=arm?'J1 D3 · J2 D5 · J3 D6 · J4 D9 · захват D10. Все приводы получают 5 В от отдельного источника. GND Arduino соединён с общей землёй источника и приводов.':'ENA D5 · ENB D6 · IN1 D4 · IN2 D7 · IN3 D8 · IN4 D12. Дальномер D9 / D10. Линия A0 / A1 / A2. Сервопривод D3. Общая земля объединяет все модули.';
+    container.innerHTML=`<svg class="circuit-svg" viewBox="0 32 1040 710" role="img" aria-label="${arm?'Схема манипулятора: Arduino Uno, пять сервоприводов и отдельное питание 5 В':'Стандартная схема: Arduino Uno, L298N, моторы, дальномер и датчики линии'}"><defs><pattern id="cgrid${uid}" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#d2dbe7"/></pattern></defs><rect x="0" y="0" width="1040" height="750" fill="url(#cgrid${uid})"/><g class="circuit-scene"><g class="circuit-wires">${wirePaths}</g><g class="circuit-components">${parts}</g><g class="circuit-terminals">${terminalMarks}</g><g class="circuit-net-labels">${signalLabels}</g></g></svg><div class="circuit-power-label"><span></span><b>${arm?'Схема манипулятора':'Стандартная схема'}</b></div>${mini?'':`<div class="circuit-v14-caption"><span data-circuit-mode></span><button type="button" data-circuit-fit aria-label="Показать схему целиком" title="Показать схему целиком">Вписать</button></div><details class="circuit-info"><summary>Подключения</summary><p>Схема фиксирована. Детали соответствуют сборке робота.</p><p>${connectionInfo}</p><p>Пересечение с белым разрывом — это независимые провода. Цветные точки отмечают контакты компонентов.</p><p>Это логическая модель сигналов: токи и просадка напряжения не рассчитываются.${arm?'':' Питание сервопривода в реальной сборке требует источника 5 В с подходящим током.'}</p><p>SVG компонентов — ASA Lab.${arm?'':' 18650 адаптирован из держателя 2×AA; датчик линии создан для этой сборки.'}</p></details>`}`;transform();
   }
   function transform(){container.querySelector('.circuit-scene')?.setAttribute('transform',`translate(${offset.x+520} ${offset.y+355}) scale(${scale}) translate(-520 -355)`);}
-  function setState(next){state=next;const key=JSON.stringify([state.robot?.parts,state.robot?.lineSensorCount,state.robot?.specs?.battery]);if(key!==signature){signature=key;draw();}const active=state.circuit?.powered!==false&&state.robot?.powerSwitchOn!==false;container.classList.toggle('circuit-is-powered',active);const label=container.querySelector('.circuit-power-label b');if(label)label.textContent=active?(state.sim?.running?'Схема работает':'Стандартная схема'):'Питание отключено';const mode=container.querySelector('[data-circuit-mode]');if(mode)mode.textContent=state.program?.control==='arduino'?'Arduino · управление выводами':'Упрощённый режим · схема фиксирована';container.querySelectorAll('[data-motor-readout]').forEach(el=>{const speed=state.sim?.[el.dataset.motorReadout==='motor-left'?'left':'right']||0;el.textContent=Math.round(speed*100)+'%';});}
+  function setState(next){state=next;const key=JSON.stringify([state.robot?.parts,state.robot?.lineSensorCount,state.robot?.specs?.battery,state.robot?.manipulator?.kind]);if(key!==signature){signature=key;draw();}const active=state.circuit?.powered!==false&&state.robot?.powerSwitchOn!==false;container.classList.toggle('circuit-is-powered',active);const label=container.querySelector('.circuit-power-label b');if(label)label.textContent=active?(state.sim?.running?'Схема работает':state.robot?.manipulator?'Схема манипулятора':'Стандартная схема'):'Питание отключено';const mode=container.querySelector('[data-circuit-mode]');if(mode)mode.textContent=state.program?.control==='arduino'?'Arduino · управление выводами':'Упрощённый режим · схема фиксирована';container.querySelectorAll('[data-motor-readout]').forEach(el=>{const speed=state.sim?.[el.dataset.motorReadout==='motor-left'?'left':'right']||0;el.textContent=Math.round(speed*100)+'%';});container.querySelectorAll('[data-joint-readout]').forEach(el=>{const key=el.dataset.jointReadout;el.textContent=key==='gripper'?Math.round((state.robot?.manipulator?.gripper||0)*100)+'%':Math.round(state.robot?.manipulator?.angles?.[+key]||0)+'°';});}
   function click(e){if(pan?.moved)return;if(e.target.closest('[data-circuit-fit]')){fit();return;}const part=e.target.closest('[data-part]');if(part)options.onSelect?.({kind:'part',id:part.dataset.part});}
   function keydown(e){if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-part]')){e.preventDefault();options.onSelect?.({kind:'part',id:e.target.closest('[data-part]').dataset.part});}}
   function down(e){if(e.button!==0||!e.target.closest('.circuit-svg'))return;pan={x:e.clientX,y:e.clientY,ox:offset.x,oy:offset.y,moved:false};container.setPointerCapture?.(e.pointerId);}

@@ -99,8 +99,14 @@ export function createFieldBallModel(def,r,mat) {
       const points=Array.from({length:96},(_,i)=>{const t=i/96*TAU,lat=.48*Math.sin(2*t);return new THREE.Vector3(Math.cos(t)*Math.cos(lat),Math.sin(lat),Math.sin(t)*Math.cos(lat));});
       group.add(seam(sphereSurface(points,r*1.001),r,r*.023,'#f1f1d2'));
     }else if(pattern==='basketball'){
-      for(const normal of [new THREE.Vector3(1,0,0),new THREE.Vector3(0,1,0),new THREE.Vector3(0,0,1)]){const axis=Math.abs(normal.y)>.9?new THREE.Vector3(1,0,0):new THREE.Vector3(0,1,0),u=axis.cross(normal).normalize(),v=normal.clone().cross(u);const points=Array.from({length:64},(_,i)=>u.clone().multiplyScalar(Math.cos(i/64*TAU)).addScaledVector(v,Math.sin(i/64*TAU)));group.add(seam(sphereSurface(points,r*1.001),r,r*.009,'#36414a'));}
-      const points=Array.from({length:96},(_,i)=>{const t=i/96*TAU;return new THREE.Vector3(Math.cos(t),Math.sin(t),Math.sin(t*2)*.64).normalize();});group.add(seam(sphereSurface(points,r*1.001),r,r*.009,'#36414a'));
+      // Two great circles and one bowed channel form the familiar panels;
+      // the former third straight circle added a distracting extra division.
+      // The dark channel is about 4.4 mm wide on the 242 mm ball, and remains
+      // legible in the physically scaled thumbnail as well as on the field.
+      const groove=.018*r;
+      for(const normal of [new THREE.Vector3(1,0,0),new THREE.Vector3(0,1,0)]){const axis=Math.abs(normal.y)>.9?new THREE.Vector3(1,0,0):new THREE.Vector3(0,1,0),u=axis.cross(normal).normalize(),v=normal.clone().cross(u);const points=Array.from({length:64},(_,i)=>u.clone().multiplyScalar(Math.cos(i/64*TAU)).addScaledVector(v,Math.sin(i/64*TAU)));group.add(seam(sphereSurface(points,r*.997),r,groove,'#283039'));}
+      const points=Array.from({length:96},(_,i)=>{const t=i/96*TAU;return new THREE.Vector3(Math.cos(t),Math.sin(t),Math.sin(t*2)*.64).normalize();});group.add(seam(sphereSurface(points,r*.997),r,groove,'#283039'));
+      group.userData.channelWidth=groove*2;
     }
   }
   group.position.y=r;return group;

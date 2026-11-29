@@ -35,8 +35,8 @@ function disposeModel(model) {
  */
 export function createComponentPreview(container, { component, interactive = false, autoRotate = false, mini = false, modelFactory = buildComponentModel } = {}) {
   if (!container) throw new Error('A preview container is required');
-  let disposed = false, active = true, visible = true, dirty = true, frame = 0, rotating = false, lastTime = 0, lastRender = 0;
-  let model = null, selected = null, radius = .05, distance = .25, preset = 'iso';
+  let disposed = false, active = true, visible = true, contextLost = false, needsResize = true, dirty = true, frame = 0, rotating = false, lastTime = 0, lastRender = 0;
+  let model = null, selected = null, radius = .05, distance = .25, preset = 'iso', previousSize = null;
   const scene = new THREE.Scene(); scene.background = new THREE.Color(mini ? '#f6f8fc' : '#f0f3f9');
   const pivot = new THREE.Group(); scene.add(pivot);
   const camera = new THREE.PerspectiveCamera(32, 1, .0001, 20);
@@ -70,16 +70,17 @@ export function createComponentPreview(container, { component, interactive = fal
     controls.mouseButtons = { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.ROTATE };
   }
 
-  function schedule() { if (!disposed && !frame && active && visible && !document.hidden) frame = requestAnimationFrame(render); }
+  function schedule() { if (!disposed && !frame && active && visible && !contextLost && !document.hidden) frame = requestAnimationFrame(render); }
   function invalidate() { dirty = true; schedule(); }
+  function fitDistance() {
+    const halfVertical=THREE.MathUtils.degToRad(camera.fov/2),halfHorizontal=Math.atan(Math.tan(halfVertical)*Math.max(.2,camera.aspect));
+    return previewFramingRadius(selected,radius,mini)/Math.sin(Math.min(halfVertical,halfHorizontal))*(mini&&selected?.type==='ball'?1.06:1.15);
+  }
   function frameCamera(name = preset) {
     preset = name;
     const damping = controls?.enableDamping;
     if (controls) { controls.enableDamping = false; controls.update(); }
-    const halfVertical = THREE.MathUtils.degToRad(camera.fov / 2);
-    const halfHorizontal = Math.atan(Math.tan(halfVertical) * Math.max(.2, camera.aspect));
-    const framingRadius = previewFramingRadius(selected, radius, mini);
-    distance = framingRadius / Math.sin(Math.min(halfVertical, halfHorizontal)) * (mini && selected?.type === 'ball' ? 1.06 : 1.15);
+    distance = fitDistance();
     camera.near = Math.max(.00001, radius / 50); camera.far = Math.max(2, distance + radius * 30); camera.updateProjectionMatrix();
     const frontZ = (selected?.type === 'robot-preset' || ['sensor-hcsr04', 'sensor-ping3'].includes(selected?.id)) ? -1 : 1;
     const direction = name === 'front' ? [0, .05, frontZ] : name === 'top' ? [0, 1, .0001] : name === 'bottom' ? [0, -1, .0001] : name === 'side' ? [1, .05, 0] : [1.25, .9, 1.4 * frontZ];
@@ -88,11 +89,22 @@ export function createComponentPreview(container, { component, interactive = fal
     invalidate();
   }
   function resize() {
-    if (disposed) return;
-    if(!active||container.clientWidth<2||container.clientHeight<2)return;
+    if(disposed)return;
+    // The backing store changes only immediately before its replacement frame.
+    // This also restarts a preview whose last frame saw a collapsed container.
+    needsResize=true;invalidate();
+  }
+  function applyViewport() {
     const w=container.clientWidth,h=container.clientHeight;
-    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
-    frameCamera(preset);
+    if(w<2||h<2)return false;
+    needsResize=false;
+    if(previousSize?.width===w&&previousSize?.height===h)return false;
+    if(!renderer.isSoftwareRenderer)renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5,Math.sqrt(900000/(w*h))));
+    renderer.setSize(w,h,false);camera.aspect=w/h;
+    const oldDistance=distance;distance=fitDistance();camera.position.multiplyScalar(distance/oldDistance);
+    camera.far=Math.max(2,distance+radius*30);camera.updateProjectionMatrix();
+    if(controls){controls.maxDistance=distance*4;controls.update();}
+    previousSize={width:w,height:h};dirty=true;return true;
   }
   function setComponent(value) {
     selected = typeof value === 'string' ? getComponent(value) : value;
@@ -118,12 +130,13 @@ export function createComponentPreview(container, { component, interactive = fal
   function setView(name) { pivot.rotation.set(0, 0, 0); frameCamera(['front', 'top', 'bottom', 'side'].includes(name) ? name : 'iso'); }
   function render(now) {
     frame = 0;
-    if (disposed || !active || !visible || document.hidden || container.clientWidth < 2 || container.clientHeight < 2) return;
+    if (disposed || !active || !visible || contextLost || document.hidden || container.clientWidth < 2 || container.clientHeight < 2) return;
+    const resized=needsResize?applyViewport():false;
     const dt = lastTime ? Math.min((now - lastTime) / 1000, .1) : 0; lastTime = now;
     if (rotating) { pivot.rotation.y += dt * .8; dirty = true; }
     const changing = controls?.update(); if (changing) dirty = true;
     const interval = renderer.isSoftwareRenderer ? (mini ? 55 : 40) : 16;
-    if (dirty && now - lastRender >= interval) { if (model) updateModelEdges(model, camera); renderer.render(scene, camera); lastRender = now; dirty = false; }
+    if (dirty && (resized || now - lastRender >= interval)) { if (model) updateModelEdges(model, camera); renderer.render(scene, camera); lastRender = now; dirty = false; }
     if (rotating || changing || dirty) schedule();
   }
   const onControlsChange = () => invalidate();
@@ -151,6 +164,9 @@ export function createComponentPreview(container, { component, interactive = fal
     resize();lastTime=performance.now();invalidate();
   };
   const onVisibility = () => { if (!document.hidden) { lastTime = performance.now(); invalidate(); }else suspend(); }; document.addEventListener('visibilitychange', onVisibility);
+  const onContextLost=event=>{event.preventDefault();contextLost=true;suspend();};
+  const onContextRestored=()=>{contextLost=false;needsResize=true;invalidate();};
+  canvas.addEventListener('webglcontextlost',onContextLost);canvas.addEventListener('webglcontextrestored',onContextRestored);
   const resizeObserver = new ResizeObserver(resize); resizeObserver.observe(container);
   const intersectionObserver = new IntersectionObserver(entries => { visible = entries[0]?.isIntersecting !== false; if (visible) { lastTime = performance.now(); resize();invalidate(); }else { setAutoRotate(false); suspend(); } }, { rootMargin: '0px' }); intersectionObserver.observe(container);
   const api = {
@@ -165,6 +181,7 @@ export function createComponentPreview(container, { component, interactive = fal
       if (activeAutoPreview === api) activeAutoPreview = null;
       resizeObserver.disconnect(); intersectionObserver.disconnect(); document.removeEventListener('visibilitychange', onVisibility);
       controls?.removeEventListener('change', onControlsChange); controls?.removeEventListener('start', onControlsStart); controls?.removeEventListener('end', onControlsEnd); controls?.dispose();
+      canvas.removeEventListener('webglcontextlost',onContextLost);canvas.removeEventListener('webglcontextrestored',onContextRestored);
       canvas.removeEventListener('contextmenu', noContext); canvas.removeEventListener('keydown', onKey);
       disposeModel(model); renderer.dispose(); renderer.forceContextLoss?.(); canvas.remove();
     }

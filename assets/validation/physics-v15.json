@@ -1,0 +1,175 @@
+{
+  "revision": 15,
+  "passed": 14,
+  "failed": 0,
+  "checks": [
+    "robot collider keeps real wheel axes, rear support and separate upper components",
+    "servo case collider follows its real upper or lower mounting deck independently from the arm",
+    "both standards remain on a 30 cm podium during pause, release and reset",
+    "placed ramp starts preserve support and can drive down to the field",
+    "raised support placement is explicit; the lower passage remains available",
+    "portable field export and import preserve an elevated start and its inclination",
+    "removing a support in pause produces gradual gravity and a solid landing",
+    "real robots drive off an unguarded 30 cm ledge, fall and can overturn",
+    "dragging either robot sideways pushes differently sized balls and a can without launching the can",
+    "a rolling ball can return and collide with a stationary robot side",
+    "a quick released drag finishes at the pointer target through contacts before a program starts",
+    "a can dropped on the upper assembly hits real components instead of passing through the robot",
+    "stationary articulated and parallel arms move joints in pause and run without driving the base",
+    "ground ink does not rise onto a ramp placed on an arch roof"
+  ],
+  "failures": [],
+  "measurements": {
+    "podium": {
+      "author": {
+        "height": 0.3,
+        "clearance": 0.009949999989941727
+      },
+      "round": {
+        "height": 0.3,
+        "clearance": 0.012149999989941707
+      }
+    },
+    "rampStarts": {
+      "author": {
+        "initialHeight": 0.015,
+        "endZ": 1.0487462491055581,
+        "minimumClearance": 0.004364333936072569
+      },
+      "round": {
+        "initialHeight": 0.015,
+        "endZ": 0.6386636880569683,
+        "minimumClearance": 0.006092162182276942
+      }
+    },
+    "passiveDrop": {
+      "maximumVerticalStep": 0.019275028082837056,
+      "minimumColliderClearance": -0.0019052575961218676,
+      "finalClearance": -6.938893903907228e-18,
+      "height": 0
+    },
+    "ledge": {
+      "author": {
+        "endZ": -0.30713364996040443,
+        "endY": 0.10412387652390627,
+        "maximumTilt": 3.1415926510526697,
+        "minimumColliderClearance": -0.0009765050324229002,
+        "fallen": true
+      },
+      "round": {
+        "endZ": -0.28963431818179586,
+        "endY": 0.08560485491158276,
+        "maximumTilt": 3.1415917573265824,
+        "minimumColliderClearance": -0.0023716935436091276,
+        "fallen": true
+      }
+    },
+    "sidePush": [
+      {
+        "kind": "author",
+        "type": "ball",
+        "radius": 0.02,
+        "displacement": 0.5412211631592109,
+        "peakBottom": 0
+      },
+      {
+        "kind": "author",
+        "type": "ball",
+        "radius": 0.0335,
+        "displacement": 0.4990259539728237,
+        "peakBottom": 0
+      },
+      {
+        "kind": "author",
+        "type": "ball",
+        "radius": 0.11,
+        "displacement": 0.4629693451423128,
+        "peakBottom": 0.00030012507304930103
+      },
+      {
+        "kind": "author",
+        "type": "can",
+        "radius": 0.033,
+        "displacement": 0.3800621002573068,
+        "peakBottom": 0.008790058685079087
+      },
+      {
+        "kind": "round",
+        "type": "ball",
+        "radius": 0.02,
+        "displacement": 0.21566352592241467,
+        "peakBottom": 0
+      },
+      {
+        "kind": "round",
+        "type": "ball",
+        "radius": 0.0335,
+        "displacement": 0.40188082596420505,
+        "peakBottom": 0.00016561346105121305
+      },
+      {
+        "kind": "round",
+        "type": "ball",
+        "radius": 0.11,
+        "displacement": 0.5165943089606767,
+        "peakBottom": 0.00038708611082913236
+      },
+      {
+        "kind": "round",
+        "type": "can",
+        "radius": 0.033,
+        "displacement": 0.2294602562498026,
+        "peakBottom": 0.001322241933868408
+      }
+    ],
+    "returnBall": {
+      "closestX": 0.1089275012286091,
+      "endX": 0.16004514303539896
+    },
+    "fallingCan": {
+      "minimumBottom": 0.09885091924685185,
+      "finalBottom": 0.09995240545536135,
+      "rebound": true
+    },
+    "manipulators": {
+      "articulated": {
+        "angles": [
+          40,
+          35,
+          70,
+          0
+        ],
+        "base": {
+          "x": 0.2,
+          "y": 0,
+          "z": 0.1,
+          "yaw": 0.3
+        }
+      },
+      "parallel": {
+        "angles": [
+          40,
+          35,
+          20,
+          0
+        ],
+        "base": {
+          "x": 0.2,
+          "y": 0,
+          "z": 0.1,
+          "yaw": 0.3
+        }
+      }
+    }
+  },
+  "sourceSha256": {
+    "src/physics.js": "b68e1aecfbb1bff97ffc96007176c6bf9038002224cf1456b5646d81a76910eb",
+    "src/robot-contact-v15.js": "afc7109b44fce2a0e96caf12f4067fa609c47a8efe421a70a9a42add1bbdda0d",
+    "src/track-surface-v15.js": "38899a345d230057a1c3fac2f8737d0e820113ca154be7c09908248b50bfef89",
+    "src/manipulator-v15.js": "ff720fd2a0bc504f6dbd5be1b17456cb104ffd786d98af2f8d20a04eff71c357",
+    "src/field-library-v12.js": "3e97bafa4be5d2354997878642b6963fc511c7fe42ebde1a8193e26c916278af",
+    "qa/physics-v15.test.mjs": "8d8f8a62a7ddbe8497a0dbe8deced9564b1b3bf23f9bc4639237d9e5c1fd6cd1"
+  },
+  "physicalDeviceTest": false,
+  "model": "Measured primitive compound contacts, fixed 120 Hz drive/support integration, rigid-body falling; no motor torque or electrical certification"
+}

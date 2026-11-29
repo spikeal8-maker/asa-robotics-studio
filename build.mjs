@@ -1,15 +1,38 @@
 import {build} from 'esbuild';
 import {readFile, writeFile, mkdir, copyFile, readdir, unlink} from 'node:fs/promises';
+import {gzipSync} from 'node:zlib';
+import {createHash} from 'node:crypto';
 const bundled=await build({entryPoints:['src/main.js'],bundle:true,minify:true,format:'iife',target:['chrome100','firefox100','safari16'],write:false,legalComments:'inline',logLevel:'warning'});
-const script=bundled.outputFiles[0].text.replace(/<\/script/gi,'<\\/script');
-const css=await readFile('src/styles.css','utf8')+'\n'+await readFile('src/editors.css','utf8')+'\n'+await readFile('src/studio-v2.css','utf8')+'\n'+await readFile('src/constructor-v3.css','utf8')+'\n'+await readFile('src/ruler-v7.css','utf8')+'\n'+await readFile('src/field-v9.css','utf8')+'\n'+await readFile('src/field-v10.css','utf8')+'\n'+await readFile('src/field-v11.css','utf8')+'\n'+await readFile('src/field-v12.css','utf8')+'\n'+await readFile('src/field-v13.css','utf8')+'\n'+await readFile('src/field-v14.css','utf8');
+const script=bundled.outputFiles[0].text;
+const packed=gzipSync(Buffer.from(script),{level:9});
+const bootstrap=await build({stdin:{contents:`import {gunzipSync,strFromU8} from 'fflate';
+(async()=>{
+ window.__ASA_CLEAN_HTML='<!doctype html>\\n'+document.documentElement.outerHTML;
+ const host=document.getElementById('app');
+ host.innerHTML='<div role="status" style="height:100dvh;display:grid;place-content:center;text-align:center;font:15px Segoe UI,Arial;color:#485e86;background:#f5f7fc"><strong style="font-size:24px;color:#4263ed">ASA LAB</strong><p>Открываю лабораторию…</p></div>';
+ try{
+  const data=Uint8Array.from(atob(document.getElementById('asa-payload-v15').textContent.trim()),c=>c.charCodeAt(0));
+  let code;
+  if(typeof DecompressionStream==='function'){
+   try{code=await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'))).text();}
+   catch{code=strFromU8(gunzipSync(data));}
+  }else code=strFromU8(gunzipSync(data));
+  const entry=document.createElement('script');entry.textContent=code;document.body.appendChild(entry);entry.remove();
+ }catch(error){console.error(error);host.textContent='Не удалось открыть лабораторию: '+error.message;}
+})();`,resolveDir:process.cwd(),sourcefile:'bootstrap-v15.js'},bundle:true,minify:true,format:'iife',target:['chrome100','firefox100','safari16'],write:false,legalComments:'inline',logLevel:'warning'});
+const cssFiles=['styles.css','editors.css','studio-v2.css','constructor-v3.css','ruler-v7.css','field-v9.css','field-v10.css','field-v11.css','field-v12.css','field-v13.css','field-v14.css','studio-v15.css','program-scratch-v15.css'];
+const css=(await Promise.all(cssFiles.map(file=>readFile('src/'+file,'utf8')))).join('\n');
 const template=await readFile('src/index.html','utf8');
-const license=await readFile('node_modules/three/LICENSE','utf8')+'\n\nCannon-es license\n'+await readFile('node_modules/cannon-es/LICENSE','utf8');
-const html=template.replace('/*APP_STYLES*/',()=>css).replace('/*APP_SCRIPT*/',()=>script).replace('</head>',()=>`<!-- Three.js license\n${license}\n-->\n</head>`);
+const licensePaths=['three/LICENSE','cannon-es/LICENSE','scratch-blocks/LICENSE','fflate/LICENSE'];
+const licenses=[];for(const name of licensePaths)licenses.push(name+'\n'+await readFile('node_modules/'+name,'utf8'));
+licenses.push('Blockly 12.5.1\n'+await readFile('assets/licenses/Blockly-Apache-2.txt','utf8'));
+const boot=bootstrap.outputFiles[0].text.replace(/<\/script/gi,'<\\/script');
+const html=template.replace('/*APP_STYLES*/',()=>css).replace('<script>/*APP_SCRIPT*/</script>',()=>'<script id="asa-payload-v15" type="application/gzip-base64" data-sha256="'+createHash('sha256').update(script).digest('hex')+'">'+packed.toString('base64')+'</script><script>'+boot+'</script>').replace('</head>',()=>'<!-- Third-party licenses\n'+licenses.join('\n\n')+'\n-->\n</head>');
+if(Buffer.byteLength(html)>25*1024*1024)throw Error('Standalone HTML exceeds 25 MiB');
 await mkdir('dist',{recursive:true});
-for(const file of await readdir('dist'))if(/^__qa-.*\.html$/.test(file)||(/^ASA-Robotics-Studio-v\d+\.html$/.test(file)&&file!=='ASA-Robotics-Studio-v14.html'))await unlink('dist/'+file);
+for(const file of await readdir('dist'))if(/^__qa-.*\.html$/.test(file)||(/^ASA-Robotics-Studio-v\d+\.html$/.test(file)&&file!=='ASA-Robotics-Studio-v15.html'))await unlink('dist/'+file);
 await writeFile('dist/index.html',html);
 await copyFile('dist/index.html','dist/ASA-Robotics-Studio.html');
-await copyFile('dist/index.html','dist/ASA-Robotics-Studio-v14.html');
+await copyFile('dist/index.html','dist/ASA-Robotics-Studio-v15.html');
 await copyFile('dist/index.html','main.html');
-console.log(JSON.stringify({built:true,bytes:Buffer.byteLength(html),standalone:true}));
+console.log(JSON.stringify({built:true,bytes:Buffer.byteLength(html),scriptBytes:Buffer.byteLength(script),packedBytes:packed.length,standalone:true,compression:'gzip',fallback:'fflate'}));

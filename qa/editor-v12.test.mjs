@@ -1,4 +1,5 @@
-import {normalizeProgramV14,stepProgramV14,resetProgramV14} from '../src/program-runtime-v14.js';
+import {normalizeManipulator,createManipulatorConfig,MANIPULATOR_PRESETS,MANIPULATOR_LIMITS} from '../src/manipulator-v15.js';
+import {normalizeProgramV14,stepProgramV14,resetProgramV14,templateProgramV14,templateArmProgramV15} from '../src/program-runtime-v14.js';
 import {applyCourseWidth} from '../src/field-controls-v14.js';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
@@ -12,7 +13,7 @@ import {readAssemblySettings,migrateStarterLayoutV8} from '../src/layout-setting
 import {FIELD_PRESETS,makeFieldObject,normalizeFieldObject,createFieldPresetV9} from '../src/field-catalog-v9.js';
 import {applyFieldPropertyPatch,getFieldObjectExtents} from '../src/field-properties-v10.js';
 import {normalizeFieldMark} from '../src/field-annotations-v11.js';
-import {resetSimulation,invalidateSimulation} from '../src/physics.js';
+import {resetSimulation,invalidateSimulation,placeRobotOnSurface} from '../src/physics.js';
 import {createPusherExperiment} from '../src/pusher-experiment-v6.js';
 import {createFieldDocument,parseFieldDocument,fieldDocumentFingerprint,createFieldLibrary,FIELD_LIBRARY_STORAGE_KEY} from '../src/field-library-v12.js';
 import {createFieldWorkspaceManager} from '../src/field-manager-ui-v12.js';
@@ -26,7 +27,7 @@ const restoreSaved=source.split('\n').find(line=>line.startsWith('try{const raw=
 const names=['normalizeRobot','adaptRearSupport','compactRobot','projectData','historyData','checkpoint','pause','stop','editStart','editEnd','restoreSnapshot','undo','redo','markDirty','saveProject','validateProject','applyFieldDocument','protectedFieldResize','changeFieldSetting','loadFieldPreset'];
 function mainHarness(saved={}){
  const calls=[],messages=[],storage=new Map(Object.entries(saved));
- const context=vm.createContext({normalizeProgramV14,stepProgramV14,resetProgramV14,applyCourseWidth,...Object.fromEntries(['refreshViews','renderToolbar','renderInspector','renderWorkspace','updateMetrics','updateHistory','updateSaveStatus'].map(k=>[k,()=>calls.push(k)])),structuredClone,Blob,
+ const context=vm.createContext({normalizeManipulator,createManipulatorConfig,MANIPULATOR_PRESETS,MANIPULATOR_LIMITS,placeRobotOnSurface,normalizeProgramV14,stepProgramV14,resetProgramV14,templateProgramV14,templateArmProgramV15,applyCourseWidth,...Object.fromEntries(['refreshViews','renderToolbar','renderInspector','renderWorkspace','updateMetrics','updateHistory','updateSaveStatus'].map(k=>[k,()=>calls.push(k)])),structuredClone,Blob,
   console:{info:(...args)=>messages.push(args.join(' '))},SLOT_LABELS,defaultRobotParts,kitParts,getComponent,normalizeCatalogRobot,getAssemblyIssues,getRobotMechanics,getRobotMassProperties,getRobotPusherPose,getStandardCompatibilityIssues,validateCustomParts,getCustomComponent,customGeometryWarnings,readAssemblySettings,migrateStarterLayoutV8,makeFieldObject,normalizeFieldObject,createFieldPresetV9,applyFieldPropertyPatch,getFieldObjectExtents,normalizeFieldMark,createPusherExperiment,
   invalidateSimulation:state=>{calls.push('invalidate');return invalidateSimulation(state);},toast:message=>messages.push(message),localStorage:{getItem:key=>storage.get(key)??null,setItem:(key,value)=>storage.set(key,value)},
   window:{matchMedia:()=>({matches:false}),Robotics3D:{resetSimulation:(...args)=>{calls.push('resetSimulation');return resetSimulation(...args);}}},mockFieldUI:{close:()=>calls.push('close'),refreshPanel:()=>calls.push('panel')},mockMainView:{fit:()=>calls.push('fit'),setCamera:(...args)=>calls.push(['camera',...args])},mockAudio:{setEnabled:(...args)=>calls.push(['audio',args[0]]),unlock:()=>calls.push('unlock')}
@@ -48,13 +49,13 @@ await check('field-only application keeps robot, program and circuit, replaces o
  h.call('undo');assert.deepEqual(copy(h.state.field),before.field);assert.deepEqual(copy(h.state.view),before.view);assert.deepEqual(copy(h.state.program),before.program);assert.deepEqual(copy(h.state.circuit),before.circuit);
 });
 await check('actual current project save/reopen retains every view toggle, stop-at-finish and local field association',()=>{
- const h=mainHarness();Object.assign(h.state.view,{grid:false,rays:true,lineSensors:true,trail:false,sound:true,finishEffects:false,centerMass:true});Object.assign(h.state.field,{stopAtFinish:false,libraryId:'field-lesson-2',libraryName:'Урок 2'});h.call('saveProject');assert.ok(h.storage.has('asa-robotics-studio-v14'));
- const data=JSON.parse(h.storage.get('asa-robotics-studio-v14'));assert.equal(data.version,14);const reopened=mainHarness(Object.fromEntries(h.storage));assert.deepEqual(copy(reopened.state.view),copy(h.state.view));assert.equal(reopened.state.field.stopAtFinish,false);assert.equal(reopened.state.field.libraryId,'field-lesson-2');assert.equal(reopened.state.field.libraryName,'Урок 2');assert.equal(reopened.state.tab,'field');
+ const h=mainHarness();Object.assign(h.state.view,{grid:false,rays:true,lineSensors:true,trail:false,sound:true,finishEffects:false,centerMass:true});Object.assign(h.state.field,{stopAtFinish:false,libraryId:'field-lesson-2',libraryName:'Урок 2'});h.call('saveProject');assert.ok(h.storage.has('asa-robotics-studio-v15'));
+ const data=JSON.parse(h.storage.get('asa-robotics-studio-v15'));assert.equal(data.version,15);const reopened=mainHarness(Object.fromEntries(h.storage));assert.deepEqual(copy(reopened.state.view),copy(h.state.view));assert.equal(reopened.state.field.stopAtFinish,false);assert.equal(reopened.state.field.libraryId,'field-lesson-2');assert.equal(reopened.state.field.libraryName,'Урок 2');assert.equal(reopened.state.tab,'field');
 });
 await check('legacy JSON1–11 migration disables old distance overlays and supplies new view defaults',()=>{
  const h=mainHarness(),base=copy(h.call('projectData'));
  for(let version=1;version<=11;version++){const d={...copy(base),version,view:{grid:false,rays:true}};delete d.field.stopAtFinish;const migrated=h.call('validateProject',d);assert.equal(migrated.view.rays,false,'version '+version);assert.equal(migrated.view.grid,false);assert.equal(migrated.view.lineSensors,false);assert.equal(migrated.view.trail,true);assert.equal(migrated.view.sound,false);assert.equal(migrated.view.finishEffects,true);assert.equal(migrated.field.stopAtFinish,true);}
- const old={...copy(base),version:11,view:{rays:true}};const fallback=mainHarness({'asa-robotics-studio-v11':JSON.stringify(old)});assert.equal(fallback.state.view.rays,false);fallback.call('saveProject');assert.ok(fallback.storage.has('asa-robotics-studio-v14'));assert.ok(fallback.storage.has('asa-robotics-studio-v11'));
+ const old={...copy(base),version:11,view:{rays:true}};const fallback=mainHarness({'asa-robotics-studio-v11':JSON.stringify(old)});assert.equal(fallback.state.view.rays,false);fallback.call('saveProject');assert.ok(fallback.storage.has('asa-robotics-studio-v15'));assert.ok(fallback.storage.has('asa-robotics-studio-v11'));
 });
 await check('field snapshots use authored baseline during run, pause and stop while explicit edits update that baseline',()=>{
  const h=mainHarness();h.setObjects([makeFieldObject('can-330-empty','can',{x:.3,z:.2})]);const initial=createFieldDocument(copy(h.state),{name:'Опыт',objects:copy(h.baseline)}),fingerprint=fieldDocumentFingerprint(initial);
@@ -63,7 +64,7 @@ await check('field snapshots use authored baseline during run, pause and stop wh
  h.state.objects[0].x=.4;h.state.objects[0].z=.1;delete h.state.objects[0].vx;h.call('editEnd');const edited=createFieldDocument(copy(h.state),{objects:copy(h.baseline)});near(edited.objects[0].x,.4);assert.notEqual(fieldDocumentFingerprint(edited),fingerprint);
 });
 await check('project save during a running experiment uses baseline and never mutates the live object',()=>{
- const h=mainHarness();h.setObjects([makeFieldObject('ball-pool-50','ball',{x:.2,z:.1})]);h.state.sim.running=true;h.state.objects[0].x=.8;h.state.objects[0].vx=2;h.call('saveProject');const d=JSON.parse(h.storage.get('asa-robotics-studio-v14'));near(d.objects[0].x,.2);assert.equal('vx'in d.objects[0],false);near(h.state.objects[0].x,.8);
+ const h=mainHarness();h.setObjects([makeFieldObject('ball-pool-50','ball',{x:.2,z:.1})]);h.state.sim.running=true;h.state.objects[0].x=.8;h.state.objects[0].vx=2;h.call('saveProject');const d=JSON.parse(h.storage.get('asa-robotics-studio-v15'));near(d.objects[0].x,.2);assert.equal('vx'in d.objects[0],false);near(h.state.objects[0].x,.8);
 });
 await check('actual field settings update all view flags without pausing or resetting the experiment',()=>{
  const h=mainHarness();h.state.sim.running=true;h.state.sim.time=10;const flags={grid:false,rays:true,lineSensors:true,trail:false,sound:true,finishEffects:false};for(const [key,value]of Object.entries(flags))h.call('changeFieldSetting',key,value);h.call('changeFieldSetting','stopAtFinish',false);
@@ -144,6 +145,6 @@ await check('manager displays actual saved thumbnails and human-readable storage
  const h=managerHarness();try{h.entries.set(FIELD_LIBRARY_STORAGE_KEY,'{broken');h.manager.openGallery('saved');assert.ok(h.overlay.innerHTML.includes('Не удалось прочитать сохранённые поля'));assert.equal(h.overlay.innerHTML.includes('[object Object]'),false);h.manager.close();h.entries.delete(FIELD_LIBRARY_STORAGE_KEY);h.manager.openGallery('presets');assert.equal((h.overlay.innerHTML.match(/viewBox="0 0 160 100"/g)||[]).length,FIELD_PRESETS.length);assert.ok(h.overlay.innerHTML.includes('Старт → арка'));
  }finally{h.dispose();}
 });
-const tracked=['src/main.js','src/field-manager-ui-v12.js','src/field-library-v12.js','src/field-catalog-v9.js','src/field-annotations-v11.js','src/field-palette-v12.js','qa/editor-v12.test.mjs'];
+const tracked=['src/manipulator-v15.js','src/program-runtime-v14.js','src/main.js','src/field-manager-ui-v12.js','src/field-library-v12.js','src/field-catalog-v9.js','src/field-annotations-v11.js','src/field-palette-v12.js','qa/editor-v12.test.mjs'];
 const report={revision:12,suite:'editor',passed:checks.length,failed:failures.length,scope:'Actual extracted main.js functions plus the actual imported field manager with a minimal DOM event boundary. Production field storage, parsing, fingerprinting, normalizers and physics reset execute. Separate browser/render/physical driving checks remain necessary.',checks,failures,measurements,sourceSha256:Object.fromEntries(tracked.map(path=>[path,createHash('sha256').update(readFileSync(path)).digest('hex')]))};
 mkdirSync('assets/validation',{recursive:true});writeFileSync('assets/validation/editor-v12.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));if(failures.length)process.exitCode=1;

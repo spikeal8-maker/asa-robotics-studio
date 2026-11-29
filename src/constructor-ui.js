@@ -1,3 +1,4 @@
+import {manipulatorCardsHTML,manipulatorControlsHTML} from './manipulator-ui-v15.js';
 import { icon } from './ui-kit.js';
 import { getInstallationCompatibility } from './compatibility-v8.js';
 import { getCustomComponent, customPartPose, exportCustomSTL } from './custom-parts-v8.js';
@@ -57,13 +58,14 @@ export function createConstructorUI(callbacks) {
   }
   function readyRobotsHTML(){
     const robot=state().robot;
-    return `<div class="cu-ready-robots" role="group" aria-label="Готовые роботы">${ROBOT_PRESETS_V14.map(preset=>{
-      const selected=robot.builderMode!=='custom'&&robot.parts.chassis===preset.chassis;
+    return `<div class="robot-ready-choices"><div class="cu-ready-robots" role="group" aria-label="Готовые роботы">${ROBOT_PRESETS_V14.map(preset=>{
+      const selected=!robot.manipulator&&robot.builderMode!=='custom'&&robot.parts.chassis===preset.chassis;
       return `<button type="button" class="cu-ready-robot${selected?' selected':''}" data-cu-action="kit-${preset.id}" aria-label="Загрузить готового робота: ${escape(preset.label)}" aria-pressed="${selected}" title="${escape(preset.label+' · '+preset.description)}"><span class="cu-ready-preview" data-cu-robot-preview="${preset.id}" aria-hidden="true"></span><span class="cu-ready-label"><strong>${escape(preset.label)}</strong><small>${escape(preset.description)}</small></span>${selected?`<span class="cu-ready-selected">${icon('check',12)}</span>`:''}</button>`;
-    }).join('')}</div>`;
+    }).join('')}</div>`+manipulatorCardsHTML(robot)+'</div>';
   }
   function sidebarHTML(){
     const robot=state().robot,count=Object.values(robot.parts).filter(Boolean).length+(robot.builderMode==='custom'?(robot.customParts||[]).length:0);
+    if(robot.manipulator)return `<div class="cu-sidebar cu-arm-sidebar"><header class="cu-sidebar-heading"><h2>Робот</h2></header>${readyRobotsHTML()}${manipulatorControlsHTML(robot)}</div>`;
     let html=`<div class="cu-sidebar${searchOpen?' searching':''}" data-cu-sidebar-mode="${mode}" data-builder-mode="${robot.builderMode||'standard'}"><header class="cu-sidebar-heading${searchOpen?' searching':''}">${searchOpen?`<label class="cu-header-search">${icon('search',17)}<input type="search" data-cu-search aria-label="Найти деталь" placeholder="Найти деталь" value="${escape(query)}"></label>${iconControl('search-close','close','Закрыть поиск')}`:`<h2>Компоненты</h2><div>${iconControl('search-open','search','Найти деталь')}${iconControl('kits','plus','Новая сборка')}</div>`}</header>${readyRobotsHTML()}<div class="cu-tabs" role="tablist" aria-label="Компоненты"><button type="button" role="tab" aria-selected="${mode==='catalog'}" data-cu-mode="catalog" class="${mode==='catalog'?'active':''}">${icon('grid',17)}<span class="cu-tab-label">Каталог</span></button><button type="button" role="tab" aria-selected="${mode==='assembly'}" data-cu-mode="assembly" class="${mode==='assembly'?'active':''}">${icon('layers',17)}<span class="cu-tab-label">Сборка</span> <span class="cu-tab-count">${count}</span></button></div>`;
     if(showMoreKits)html+=`<div class="cu-kit-menu">${control('kit-custom','cube','Своя сборка','soft')}${control('empty','plus','Очистить сборку','soft')}</div>`;
     if(robot.builderMode==='custom')html+=`<div class="cu-custom-tools"><select data-cu-import-units aria-label="Единицы модели"><option value="mm">мм</option><option value="cm">см</option><option value="m">м</option></select>${control('custom-import','upload','STL / OBJ','soft')}${iconControl('custom-box','plate','Добавить пластину')}${iconControl('custom-cylinder','wheel','Добавить цилиндр')}</div>`;
@@ -208,7 +210,7 @@ export function createConstructorUI(callbacks) {
   }
   function chooseComponent(id,slot=null){const part=component(id);if(!part)return;panel={...panel,open:true,id,slot,collapsed:false,expanded:false,more:false,placement:false,spinning:false};category=part.category;callbacks.onHighlight?.(slot||(part.customPart?part.id:null)||Object.entries(state().robot.parts).find(([,v])=>v===id)?.[0]||null);renderSidebar();renderPanel();}
   function showCatalogForSlot(slot){const part=component(state().robot.parts[slot]||slot)||visibleParts().find(p=>p.slots.includes(slot));if(!part)return;mode='catalog';category=part.category;query='';panel={...panel,open:true,id:part.id,slot,collapsed:false,expanded:false,more:false,placement:false};renderSidebar();renderPanel();sidebar?.scrollTo({top:0});}
-  function selectSlot(slot){if(!slot){panel.open=false;renderPanel();return;}const id=getCustomComponent(state().robot,slot)?slot:state().robot.parts[slot];if(id){panel={...panel,open:true,id,slot,collapsed:false,expanded:false,more:false,placement:false,spinning:false};category=component(id).category;}else showCatalogForSlot(slot);}
+  function selectSlot(slot){if(state().robot.manipulator){panel.open=false;renderPanel();return;}if(!slot){panel.open=false;renderPanel();return;}const id=getCustomComponent(state().robot,slot)?slot:state().robot.parts[slot];if(id){panel={...panel,open:true,id,slot,collapsed:false,expanded:false,more:false,placement:false,spinning:false};category=component(id).category;}else showCatalogForSlot(slot);}
   function saveBlob(data,type,filename){const url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);}
   async function saveFabrication(index){
     const f=filesFor(panel.id,state().robot)[index];if(!f)return;

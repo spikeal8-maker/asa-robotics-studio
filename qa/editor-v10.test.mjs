@@ -1,4 +1,5 @@
-import {normalizeProgramV14,stepProgramV14,resetProgramV14} from '../src/program-runtime-v14.js';
+import {normalizeManipulator,createManipulatorConfig,MANIPULATOR_PRESETS,MANIPULATOR_LIMITS} from '../src/manipulator-v15.js';
+import {normalizeProgramV14,stepProgramV14,resetProgramV14,templateProgramV14,templateArmProgramV15} from '../src/program-runtime-v14.js';
 import {applyCourseWidth} from '../src/field-controls-v14.js';
 import assert from 'node:assert/strict';
 import {readFileSync, writeFileSync, mkdirSync} from 'node:fs';
@@ -12,7 +13,7 @@ import {readAssemblySettings, migrateStarterLayoutV8} from '../src/layout-settin
 import {makeFieldObject, normalizeFieldObject, createFieldPresetV9} from '../src/field-catalog-v9.js';
 import {applyFieldPropertyPatch, rotateFieldObjectQuarter, getFieldObjectExtents} from '../src/field-properties-v10.js';
 import {normalizeFieldMark,translatedFieldMark} from '../src/field-annotations-v11.js';
-import {placeFieldObject, resetSimulation, invalidateSimulation} from '../src/physics.js';
+import {placeFieldObject, resetSimulation, invalidateSimulation, placeRobotOnSurface} from '../src/physics.js';
 
 // Execute the application's declarations and actual handlers. Only DOM/render,
 // storage and download boundaries are replaced; geometry, catalogue validation,
@@ -50,7 +51,7 @@ const handlers = names.map(actualFunction).join('\n');
 function harness(saved = {}) {
   const calls = [], downloads = [], messages = [], storage = new Map(Object.entries(saved));
   const boundaries = Object.fromEntries(['refreshViews', 'renderToolbar', 'renderInspector', 'renderWorkspace', 'updateMetrics', 'updateHistory', 'updateSaveStatus'].map(name => [name, () => calls.push(name)]));
-  const context = vm.createContext({normalizeProgramV14,stepProgramV14,resetProgramV14,applyCourseWidth,
+  const context = vm.createContext({normalizeManipulator,createManipulatorConfig,MANIPULATOR_PRESETS,MANIPULATOR_LIMITS,placeRobotOnSurface,normalizeProgramV14,stepProgramV14,resetProgramV14,templateProgramV14,templateArmProgramV15,applyCourseWidth,
     ...boundaries, structuredClone, Blob,
     console: {info: (...args) => messages.push(args.join(' '))},
     SLOT_LABELS, defaultRobotParts, kitParts, getComponent, normalizeCatalogRobot,
@@ -291,9 +292,9 @@ await check('the actual JSON download action exports the current project with po
   const original = {...rotateFieldObjectQuarter(makeFieldObject('block-wood', 'export-prop', {x: .5, color: '#45a3ce', material: 'plastic', infillPercent: 37, massMode: 'manual', mass: .246}), 'z'), editLocked: true, locked: false};
   h.setObjects([original]); h.state.field.robotEditLocked = true;
   h.run('(' + exportAction + ')()');
-  assert.equal(h.downloads.length, 1); assert.equal(h.downloads[0].name, 'ASA-Robot-Project-v14.json');
+  assert.equal(h.downloads.length, 1); assert.equal(h.downloads[0].name, 'ASA-Robot-Project-v15.json');
   const data = JSON.parse(await h.downloads[0].blob.text());
-  assert.equal(data.version, 14); assert.equal(data.format, 'ASA-Robotics-Studio');
+  assert.equal(data.version, 15); assert.equal(data.format, 'ASA-Robotics-Studio');
   assert.equal(data.field.robotEditLocked, true);
   for (const key of ['variantId', 'x', 'y', 'z', 'quaternion', 'physicsPosition', 'editLocked', 'locked', 'color', 'material', 'massMode', 'mass', 'infillPercent']) assert.deepEqual(data.objects[0][key], copy(original[key]), key);
   const reopened = h.call('validateProject', data).objects[0];
@@ -309,7 +310,7 @@ await check('saving during a run exports authored object poses rather than trans
 });
 
 const tracked = [
-  'src/main.js', 'src/field-properties-v10.js', 'src/field-catalog-v9.js',
+  'src/manipulator-v15.js', 'src/program-runtime-v14.js', 'src/main.js', 'src/field-properties-v10.js', 'src/field-catalog-v9.js',
   'src/field-runtime-v9.js', 'src/field-geometry-v8.js', 'src/physics.js',
   'src/catalog.js', 'src/robot-model.js', 'src/layout-settings-v6.js',
   'src/compatibility-v8.js', 'src/custom-parts-v8.js', 'qa/editor-v10.test.mjs',

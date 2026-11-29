@@ -1,4 +1,5 @@
-import {normalizeProgramV14,stepProgramV14,resetProgramV14} from '../src/program-runtime-v14.js';
+import {normalizeManipulator,createManipulatorConfig,MANIPULATOR_PRESETS,MANIPULATOR_LIMITS} from '../src/manipulator-v15.js';
+import {normalizeProgramV14,stepProgramV14,resetProgramV14,templateProgramV14,templateArmProgramV15} from '../src/program-runtime-v14.js';
 import {applyCourseWidth} from '../src/field-controls-v14.js';
 import assert from 'node:assert/strict';
 import {normalizeFieldImage} from '../src/field-image-v13.js';
@@ -14,7 +15,7 @@ import {readAssemblySettings,migrateStarterLayoutV8} from '../src/layout-setting
 import {FIELD_PRESETS,makeFieldObject,normalizeFieldObject,createFieldPresetV9} from '../src/field-catalog-v9.js';
 import {applyFieldPropertyPatch,getFieldObjectExtents} from '../src/field-properties-v10.js';
 import {normalizeFieldMark} from '../src/field-annotations-v11.js';
-import {resetSimulation,invalidateSimulation} from '../src/physics.js';
+import {resetSimulation,invalidateSimulation,placeRobotOnSurface} from '../src/physics.js';
 import {createPusherExperiment} from '../src/pusher-experiment-v6.js';
 import {createFieldDocument,parseFieldDocument,fieldDocumentFingerprint,fieldDocumentPreviewSVG,createFieldLibrary,FIELD_LIBRARY_STORAGE_KEY} from '../src/field-library-v12.js';
 import {createFieldWorkspaceManager} from '../src/field-manager-ui-v12.js';
@@ -28,7 +29,7 @@ const restoreSaved=source.split('\n').find(line=>line.startsWith('try{const raw=
 const names=['normalizeRobot','adaptRearSupport','compactRobot','projectData','historyData','checkpoint','pause','stop','editStart','editEnd','restoreSnapshot','undo','redo','markDirty','saveProject','validateProject','applyFieldDocument','protectedFieldResize','changeFieldSetting','loadFieldPreset','warmFieldImage','commitFieldImage','changeFieldImage','fieldImageAction','importFieldImageFile','play'];
 function mainHarness(saved={},imageApi={}){
  const calls=[],messages=[],storage=new Map(Object.entries(saved));
- const context=vm.createContext({normalizeProgramV14,stepProgramV14,resetProgramV14,applyCourseWidth,...Object.fromEntries(['refreshViews','renderToolbar','renderInspector','renderWorkspace','updateMetrics','updateHistory','updateSaveStatus'].map(k=>[k,()=>calls.push(k)])),structuredClone,Blob,
+ const context=vm.createContext({normalizeManipulator,createManipulatorConfig,MANIPULATOR_PRESETS,MANIPULATOR_LIMITS,placeRobotOnSurface,normalizeProgramV14,stepProgramV14,resetProgramV14,templateProgramV14,templateArmProgramV15,applyCourseWidth,...Object.fromEntries(['refreshViews','renderToolbar','renderInspector','renderWorkspace','updateMetrics','updateHistory','updateSaveStatus'].map(k=>[k,()=>calls.push(k)])),structuredClone,Blob,
   normalizeFieldImage,patchFieldImage,createFieldDocument:(value,options)=>createFieldDocument(structuredClone(value),structuredClone(options)),ensureFieldImage:imageApi.ensure||(()=>Promise.resolve({})),fieldImageStatus:imageApi.status||(()=>({status:'ready'})),prepareFieldImageFile:imageApi.prepare||(()=>Promise.reject(Error('No image fixture supplied'))),$ : ()=>({click:()=>calls.push('image-file-picker')}),
   console:{info:(...args)=>messages.push(args.join(' '))},SLOT_LABELS,defaultRobotParts,kitParts,getComponent,normalizeCatalogRobot,getAssemblyIssues,getRobotMechanics,getRobotMassProperties,getRobotPusherPose,getStandardCompatibilityIssues,validateCustomParts,getCustomComponent,customGeometryWarnings,readAssemblySettings,migrateStarterLayoutV8,makeFieldObject,normalizeFieldObject,createFieldPresetV9,applyFieldPropertyPatch,getFieldObjectExtents,normalizeFieldMark,createPusherExperiment,
   invalidateSimulation:state=>{calls.push('invalidate');return invalidateSimulation(state);},toast:message=>messages.push(message),localStorage:{getItem:key=>storage.get(key)??null,setItem:(key,value)=>storage.set(key,value)},
@@ -56,14 +57,14 @@ await check('image validation is enforced at the field-file boundary and cannot 
  assert.throws(()=>parseFieldDocument({...document,field:{...document.field,image:{...fixture(),pixelWidth:7}}}));
  assert.throws(()=>parseFieldDocument({...document,field:{...document.field,image:{...fixture(),script:'alert(1)'}}}));
 });
-await check('own field image survives storage and actual JSON13 reload with an unchanged authored fingerprint',()=>{
+await check('own field image survives storage and actual JSON15 reload with an unchanged authored fingerprint',()=>{
  const h=mainHarness(),image=fixture();h.call('commitFieldImage',image);const doc=createFieldDocument(copy(h.state),{name:'Рисунок урока',objects:copy(h.baseline)}),entries=new Map(),library=createFieldLibrary({getItem:k=>entries.get(k)||null,setItem:(k,v)=>entries.set(k,v)});
- const saved=library.save(doc);assert.equal(saved.ok,true);h.state.field.libraryId=saved.entry.id;h.state.field.libraryName=saved.entry.name;h.call('saveProject');assert.ok(h.storage.has('asa-robotics-studio-v14'));
- const raw=JSON.parse(h.storage.get('asa-robotics-studio-v14'));assert.equal(raw.version,14);const reopened=mainHarness(Object.fromEntries(h.storage));assert.deepEqual(copy(reopened.state.field.image),copy(image));assert.equal(fieldDocumentFingerprint(createFieldDocument(copy(reopened.state),{objects:copy(reopened.baseline)})),fieldDocumentFingerprint(doc));
+ const saved=library.save(doc);assert.equal(saved.ok,true);h.state.field.libraryId=saved.entry.id;h.state.field.libraryName=saved.entry.name;h.call('saveProject');assert.ok(h.storage.has('asa-robotics-studio-v15'));
+ const raw=JSON.parse(h.storage.get('asa-robotics-studio-v15'));assert.equal(raw.version,15);const reopened=mainHarness(Object.fromEntries(h.storage));assert.deepEqual(copy(reopened.state.field.image),copy(image));assert.equal(fieldDocumentFingerprint(createFieldDocument(copy(reopened.state),{objects:copy(reopened.baseline)})),fieldDocumentFingerprint(doc));
  assert.equal(library.get(saved.entry.id).entry.document.field.image.dataUrl,image.dataUrl);
 });
-await check('project12 migration preserves explicit sensor-overlay preferences while current saves use version13',()=>{
- const h=mainHarness(),old=copy(h.call('projectData'));old.version=12;old.view.rays=true;const loaded=mainHarness({'asa-robotics-studio-v12':JSON.stringify(old)});assert.equal(loaded.state.view.rays,true);loaded.call('saveProject');assert.ok(loaded.storage.has('asa-robotics-studio-v12'));assert.ok(loaded.storage.has('asa-robotics-studio-v14'));
+await check('project12 migration preserves explicit sensor-overlay preferences while current saves use version15',()=>{
+ const h=mainHarness(),old=copy(h.call('projectData'));old.version=12;old.view.rays=true;const loaded=mainHarness({'asa-robotics-studio-v12':JSON.stringify(old)});assert.equal(loaded.state.view.rays,true);loaded.call('saveProject');assert.ok(loaded.storage.has('asa-robotics-studio-v12'));assert.ok(loaded.storage.has('asa-robotics-studio-v15'));
 });
 await check('gallery thumbnail embeds the same bitmap under vectors and clips rotated offsets to the actual field',()=>{
  const p=createFieldPresetV9('lab');p.field.image={...fixture(),x:.3,rotation:Math.PI/2,opacity:.65};const svg=fieldDocumentPreviewSVG(createFieldDocument(p));
@@ -100,6 +101,6 @@ await check('start waits for readable pixels and an explicit Stop cancels the pe
 await check('prepared pixel data resumes the requested start once, without requiring a second click',async()=>{
  let resolve,status='loading';const h=mainHarness({}, {ensure:()=>new Promise(r=>resolve=r),status:()=>({status})});h.state.field.image=fixture();h.call('play');status='ready';resolve({});await flush();assert.equal(h.state.sim.running,true);assert.equal(h.state.sim.imagePlayPending,null);assert.equal(h.state.circuit.powered,true);
 });
-const tracked=['src/main.js','src/index.html','src/field-ui-v9.js','src/field-v13.css','src/field-image-controls-v13.js','src/field-image-v13.js','src/field-library-v12.js','src/field-manager-ui-v12.js','src/field-catalog-v9.js','qa/editor-images-v13.test.mjs'];
+const tracked=['src/manipulator-v15.js','src/program-runtime-v14.js','src/main.js','src/index.html','src/field-ui-v9.js','src/field-v13.css','src/field-image-controls-v13.js','src/field-image-v13.js','src/field-library-v12.js','src/field-manager-ui-v12.js','src/field-catalog-v9.js','qa/editor-images-v13.test.mjs'];
 const report={revision:13,suite:'editor-images',passed:checks.length,failed:failures.length,checks,failures,scope:'Production field files, library, image controls and actual extracted main handlers. Browser decoding/DOM are boundary doubles here; image pixels and physics have separate tests.',sourceSha256:Object.fromEntries(tracked.map(f=>[f,createHash('sha256').update(readFileSync(f)).digest('hex')]))};
 mkdirSync('assets/validation',{recursive:true});writeFileSync('assets/validation/editor-images-v13.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));if(failures.length)process.exitCode=1;

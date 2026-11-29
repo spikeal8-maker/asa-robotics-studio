@@ -53,7 +53,7 @@ test('arch is one continuous solid with a clear opening and exact overall dimens
 });
 test('tennis ball has felt texture and one curved seam, basketball has actual groove geometry',()=>{
  const tennis=buildFieldObject({id:'tennis',type:'ball',variantId:'ball-tennis',radius:.0335,material:'felt',color:'#c3d443'}),basket=buildFieldObject({id:'basket',type:'ball',surfacePattern:'basketball',radius:.121,material:'rubber',color:'#ca743d'});
- let ts=0,bs=0;tennis.traverse(n=>{if(n.name==='ball-seam')ts++;});basket.traverse(n=>{if(n.name==='ball-seam')bs++;});assert.equal(ts,1);assert.equal(bs,4);assert.equal(tennis.getObjectByName('tennis-surface').material.map.name,'field-felt');
+ let ts=0,bs=0;tennis.traverse(n=>{if(n.name==='ball-seam')ts++;});basket.traverse(n=>{if(n.name==='ball-seam')bs++;});assert.equal(ts,1);assert.equal(bs,3,'two great circles plus the bowed channel, without an extra equator');near(basket.getObjectByName('ball-seam').geometry.parameters.radius,.121*.018);assert.equal(tennis.getObjectByName('tennis-surface').material.map.name,'field-felt');
 });
 test('football has the 12 pentagons and 20 hexagons of a sewn 32-panel ball',()=>{
  const model=buildFieldObject({id:'football',type:'ball',surfacePattern:'football',radius:.11,material:'rubber'}),mesh=model.getObjectByName('football-32-panels');assert.ok(mesh);assert.equal(mesh.geometry.groups.filter(g=>g.materialIndex===1).length,12);assert.equal(mesh.geometry.groups.filter(g=>g.materialIndex===0).length,20);

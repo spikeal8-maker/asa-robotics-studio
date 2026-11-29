@@ -1,0 +1,66 @@
+{
+  "revision": 15,
+  "suite": "rendering",
+  "passed": 8,
+  "failed": 0,
+  "checks": [
+    "field resize preserves the completed image until a new frame, and recovers from a zero-sized pane",
+    "interactive component preview resumes after collapse without exposing a cleared backing store",
+    "releasing a fast robot drag saves its target without resetting the in-flight contact solver",
+    "software renderer rejects non-finite and zero dimensions without destroying its previous frame",
+    "checkpoint digits are actual visible transparent glyphs and remain behind a robot",
+    "ground tape follows a ground ramp but never jumps onto a ramp raised over an arch",
+    "field CAD reduction keeps bounds and actuators, with substantially fewer triangles and draw objects",
+    "basketball channels are wider dark geometry that stays visible in a small real render"
+  ],
+  "failures": [],
+  "measurements": {
+    "checkpointGlyphPixels": 2188,
+    "robotDetail": {
+      "user-field": {
+        "mode": "field",
+        "tolerance": 0.002,
+        "triangles": 38493,
+        "meshes": 132,
+        "sourceTriangles": 238145,
+        "sourceMeshes": 665
+      },
+      "user-mini": {
+        "mode": "observer",
+        "tolerance": 0.004,
+        "triangles": 22111,
+        "meshes": 132,
+        "sourceTriangles": 238145,
+        "sourceMeshes": 665
+      },
+      "round-field": {
+        "mode": "field",
+        "tolerance": 0.002,
+        "triangles": 27122,
+        "meshes": 107,
+        "sourceTriangles": 252198,
+        "sourceMeshes": 612
+      },
+      "round-mini": {
+        "mode": "observer",
+        "tolerance": 0.004,
+        "triangles": 14275,
+        "meshes": 107,
+        "sourceTriangles": 252198,
+        "sourceMeshes": 612
+      }
+    },
+    "basketballGroovePixels": 684
+  },
+  "physicalDeviceTest": false,
+  "sourceSha256": {
+    "src/scene.js": "5fa0503699565754e3686689eb2b269c84cf7c0cc5822de85767fe9428831f46",
+    "src/canvas-renderer.js": "88441530b997a880cb0bb32cb10700478ec5aeb75619d30e2707b980a1e84e37",
+    "src/component-preview.js": "deb8d593d1b453c01e15f0d0b6044aff39dbd7a25acfb41724779a7728674c82",
+    "src/render-detail-v15.js": "b7e0b77d348a21bd96537c4a7f3691342e5a31ac0e9787e7586984bbc90a8f65",
+    "src/track-surface-v15.js": "38899a345d230057a1c3fac2f8737d0e820113ca154be7c09908248b50bfef89",
+    "src/field-feedback-v12.js": "207ec5b4c0bfb491624f9d7c7ae221f187889195e044b50a14952d92740a9134",
+    "src/field-appearance-v11.js": "7b9f73dba2c73dfa58e77f5de18d125818c8f31ad8312072e4dfd0d7804e9ac2",
+    "qa/rendering-v15.test.mjs": "1f883d1890d23e8e6c55cfa1f02a0d6f8d1cde10484cc575889ef9683174882f"
+  }
+}

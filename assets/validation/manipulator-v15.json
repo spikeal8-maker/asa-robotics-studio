@@ -1,0 +1,72 @@
+{
+  "revision": 15,
+  "passed": 14,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "articulated: links keep their actual lengths across a joint sweep",
+      "passed": true
+    },
+    {
+      "name": "articulated: all four joints and gripper move at bounded rates",
+      "passed": true
+    },
+    {
+      "name": "articulated: rendered link solids match the collision boxes after movement",
+      "passed": true
+    },
+    {
+      "name": "articulated: serialization keeps current and target poses separately",
+      "passed": true
+    },
+    {
+      "name": "parallel: links keep their actual lengths across a joint sweep",
+      "passed": true
+    },
+    {
+      "name": "parallel: all four joints and gripper move at bounded rates",
+      "passed": true
+    },
+    {
+      "name": "parallel: rendered link solids match the collision boxes after movement",
+      "passed": true
+    },
+    {
+      "name": "parallel: serialization keeps current and target poses separately",
+      "passed": true
+    },
+    {
+      "name": "parallel wrist stays vertical while shoulder/elbow move; J4 rotates only yaw",
+      "passed": true
+    },
+    {
+      "name": "moving below the mounting plane stops at last valid pose",
+      "passed": true
+    },
+    {
+      "name": "joint limits and malformed imported configuration are bounded",
+      "passed": true
+    },
+    {
+      "name": "switching and reloading an arm clears old resume/start poses before play and reset",
+      "passed": true
+    },
+    {
+      "name": "program banks preserve mobile and both arms independently and update only an automatic secondary preview",
+      "passed": true
+    },
+    {
+      "name": "pause holds all joints and gripper, play resumes targets, and stop freezes running or manual motion",
+      "passed": true
+    }
+  ],
+  "failures": [],
+  "sourceSha256": {
+    "src/manipulator-v15.js": "ff720fd2a0bc504f6dbd5be1b17456cb104ffd786d98af2f8d20a04eff71c357",
+    "src/manipulator-ui-v15.js": "b42a43c85144d2dcbb47f0c10165e7e10585bd9cfb7b36885a11ca1c4bcee8d1",
+    "src/main.js": "30d1964e87ed2d8290bca51284357a8b6f1efe034c8325e867c0cb151a0d943f",
+    "qa/manipulator-v15.test.mjs": "877165539888aa02e36d9046771724dd6aa34d4895c142fe83cb8b364154b53d"
+  },
+  "scope": "Four-axis forward kinematics, rendering/collision agreement, gripper opening, joint bounds, speed, mounting-plane constraints, actual main.js pause/stop/play/reset lifecycle, family program banks and automatic observer choice. Physical hardware and full grasp stability not tested.",
+  "physicalDeviceTest": false
+}

@@ -1,4 +1,5 @@
-import {normalizeProgramV14,stepProgramV14,resetProgramV14} from '../src/program-runtime-v14.js';
+import {normalizeManipulator,createManipulatorConfig,MANIPULATOR_PRESETS,MANIPULATOR_LIMITS} from '../src/manipulator-v15.js';
+import {normalizeProgramV14,stepProgramV14,resetProgramV14,templateProgramV14,templateArmProgramV15} from '../src/program-runtime-v14.js';
 import {applyCourseWidth} from '../src/field-controls-v14.js';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
@@ -12,7 +13,7 @@ import {SERVO_RANGE,readAssemblySettings,migrateStarterLayoutV8} from '../src/la
 import {makeFieldObject,normalizeFieldObject,createFieldPresetV9} from '../src/field-catalog-v9.js';
 import {applyFieldPropertyPatch,rotateFieldObjectQuarter,getFieldObjectExtents} from '../src/field-properties-v10.js';
 import {normalizeFieldMark,translatedFieldMark} from '../src/field-annotations-v11.js';
-import {placeFieldObject,resetSimulation,invalidateSimulation,stepSimulation} from '../src/physics.js';
+import {placeFieldObject,resetSimulation,invalidateSimulation,stepSimulation,placeRobotOnSurface} from '../src/physics.js';
 import {createPusherExperiment} from '../src/pusher-experiment-v6.js';
 
 // Production declarations/handlers execute unchanged. Only DOM/render creation,
@@ -25,7 +26,7 @@ function actualFunction(name){
 }
 const declarations=source.slice(source.indexOf('const clone='),source.indexOf('function button('));
 const restoreSaved=source.split('\n').find(line=>line.startsWith('try{const raw=localStorage.getItem(STORE)'));
-const names=['normalizeRobot','adaptRearSupport','compactRobot','projectData','historyData','checkpoint','pause','stop','editStart','editEnd','restoreSnapshot','undo','redo','markDirty','saveProject','validateProject','editFieldObject','quarterTurnFieldObject','copySelected','pasteSelection','duplicateSelected','deleteSelected','addTextMark','editLineMark','play','commands','loadFieldPreset','setServoAngle','setTab','disposeViews','makeView','previewCard','servoControlHTML','renderWorkspace','refreshViews','ensureObserverViews','syncViewVisibility','togglePanels','button'];
+const names=['normalizeRobot','adaptRearSupport','compactRobot','projectData','historyData','checkpoint','pause','stop','editStart','editEnd','restoreSnapshot','undo','redo','markDirty','saveProject','validateProject','editFieldObject','quarterTurnFieldObject','copySelected','pasteSelection','duplicateSelected','deleteSelected','addTextMark','editLineMark','play','programDriveStep','commands','loadFieldPreset','setServoAngle','setTab','disposeViews','makeView','previewCard','servoControlHTML','renderWorkspace','refreshViews','ensureObserverViews','syncViewVisibility','togglePanels','button'];
 const handlers=names.map(actualFunction).join('\n');
 
 function fakeElement(id){
@@ -42,7 +43,7 @@ function harness(saved={},mobile=false){
  const $=selector=>elements.get(selector)||null;
  const createApi=(container,options,kind)=>{const record={container,options,kind,events:[],disposed:false};const api={setTool:value=>record.events.push(['tool',value]),setCamera:(projection,fit)=>record.events.push(['camera',projection,fit]),setActive:value=>record.events.push(['active',value]),resize:()=>record.events.push(['resize']),setState:value=>record.events.push(['state',value.tab]),dispose:()=>{record.disposed=true;record.events.push(['dispose']);},fit:()=>record.events.push(['fit'])};record.api=api;apiRecords.push(record);return api;};
  const boundaryNames=['renderToolbar','renderInspector','updateMetrics','updateHistory','updateSaveStatus','updateSelectionChip','addViewportChrome','addCircuitChrome','bindResizers','setRobotTool','select','handlePartMove','mergePatch','addObject'];
- const context=vm.createContext({normalizeProgramV14,stepProgramV14,resetProgramV14,applyCourseWidth,
+ const context=vm.createContext({normalizeManipulator,createManipulatorConfig,MANIPULATOR_PRESETS,MANIPULATOR_LIMITS,placeRobotOnSurface,normalizeProgramV14,stepProgramV14,resetProgramV14,templateProgramV14,templateArmProgramV15,applyCourseWidth,
   ...Object.fromEntries(boundaryNames.map(name=>[name,()=>calls.push(name)])),structuredClone,Blob,document,$,$$:()=>[],icon:()=>'',
   console:{info:(...args)=>messages.push(args.join(' ')),error:(...args)=>messages.push(args.join(' '))},
   SLOT_LABELS,defaultRobotParts,kitParts,getComponent,normalizeCatalogRobot,getAssemblyIssues,getRobotMechanics,getRobotMassProperties,getRobotPusherPose,getStandardCompatibilityIssues,validateCustomParts,getCustomComponent,customGeometryWarnings,SERVO_RANGE,readAssemblySettings,migrateStarterLayoutV8,
@@ -123,6 +124,6 @@ await check('Paste and Duplicate respect the same field object and marking limit
  h.state.lines=Array.from({length:120},(_,i)=>({id:'text-'+i,text:'Метка',x:0,z:0,fontSize:.08,color:'#252d3d',rotation:0}));h.state.selected={kind:'line',id:'text-0'};h.call('copySelected');h.call('pasteSelection');h.call('duplicateSelected');h.call('addTextMark');assert.equal(h.state.lines.length,120);assert.equal(h.history.length,0);
 });
 
-const tracked=['src/main.js','src/field-ui-v9.js','src/field-v11.css','src/field-annotations-v11.js','src/field-catalog-v9.js','src/field-properties-v10.js','src/field-runtime-v9.js','src/physics.js','src/pusher-experiment-v6.js','qa/editor-v11.test.mjs'];
+const tracked=['src/manipulator-v15.js','src/program-runtime-v14.js','src/main.js','src/field-ui-v9.js','src/field-v11.css','src/field-annotations-v11.js','src/field-catalog-v9.js','src/field-properties-v10.js','src/field-runtime-v9.js','src/physics.js','src/pusher-experiment-v6.js','qa/editor-v11.test.mjs'];
 const report={revision:11,suite:'editor',passed:checks.length,failed:failures.length,checks,failures,measurements,scope:'Actual main.js handlers and view-lifecycle orchestration in a VM with DOM/renderer boundary doubles; production normalizers, geometry and physics execute. No browser rendering or hardware certification.',sourceSha256:Object.fromEntries(tracked.map(path=>[path,createHash('sha256').update(readFileSync(new URL('../'+path,import.meta.url))).digest('hex')]))};
 writeFileSync(new URL('../assets/validation/editor-v11.json',import.meta.url),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({suite:report.suite,passed:report.passed,failed:report.failed,checks,failures,measurements},null,2));if(failures.length)process.exitCode=1;

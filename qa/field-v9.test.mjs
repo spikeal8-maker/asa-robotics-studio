@@ -74,8 +74,12 @@ test('locking a fallen rectangular prop keeps its physical and visual orientatio
 });
 test('material presets change rigid-body bounce instead of only changing the label',()=>{
  const peaks={};for(const material of ['paper','rubber']){
-  const s=project([{type:'ball',id:'ball',x:.6,z:0,y:.3,radius:.025,mass:.02,material}]);let collided=false,peak=0;
-  for(let i=0;i<240;i++){stepSimulation(s,1/120,command);const o=s.objects[0];if(o.y<.002)collided=true;if(collided)peak=Math.max(peak,o.y);}
+  const s=project([{type:'ball',id:'ball',x:.6,z:0,y:.3,radius:.025,mass:.02,material}]);let collided=false,peak=0,previousVy=0;
+  // Adaptive collision substeps can complete the first impact and rebound
+  // between control frames. Detect that actual velocity reversal, rather than
+  // requiring the public frame to capture a particular penetration depth.
+  for(let i=0;i<240;i++){stepSimulation(s,1/120,command);const o=s.objects[0];if(previousVy<0&&o.vy>=0&&o.y<.02)collided=true;if(collided)peak=Math.max(peak,o.y);previousVy=o.vy;}
+  assert.ok(collided,`${material}: a floor impact must occur`);
   peaks[material]=peak;
  }
  assert.ok(peaks.rubber>peaks.paper+.05);measurements.materialBounce=peaks;

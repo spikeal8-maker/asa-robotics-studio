@@ -1,0 +1,195 @@
+{
+  "revision": 15,
+  "passed": 52,
+  "failed": 0,
+  "suites": [
+    {
+      "name": "physics",
+      "passed": 14,
+      "failed": 0,
+      "report": "assets/validation/physics-v15.json",
+      "checks": [
+        "robot collider keeps real wheel axes, rear support and separate upper components",
+        "servo case collider follows its real upper or lower mounting deck independently from the arm",
+        "both standards remain on a 30 cm podium during pause, release and reset",
+        "placed ramp starts preserve support and can drive down to the field",
+        "raised support placement is explicit; the lower passage remains available",
+        "portable field export and import preserve an elevated start and its inclination",
+        "removing a support in pause produces gradual gravity and a solid landing",
+        "real robots drive off an unguarded 30 cm ledge, fall and can overturn",
+        "dragging either robot sideways pushes differently sized balls and a can without launching the can",
+        "a rolling ball can return and collide with a stationary robot side",
+        "a quick released drag finishes at the pointer target through contacts before a program starts",
+        "a can dropped on the upper assembly hits real components instead of passing through the robot",
+        "stationary articulated and parallel arms move joints in pause and run without driving the base",
+        "ground ink does not rise onto a ramp placed on an arch roof"
+      ]
+    },
+    {
+      "name": "rendering",
+      "passed": 8,
+      "failed": 0,
+      "report": "assets/validation/rendering-v15.json",
+      "checks": [
+        "field resize preserves the completed image until a new frame, and recovers from a zero-sized pane",
+        "interactive component preview resumes after collapse without exposing a cleared backing store",
+        "releasing a fast robot drag saves its target without resetting the in-flight contact solver",
+        "software renderer rejects non-finite and zero dimensions without destroying its previous frame",
+        "checkpoint digits are actual visible transparent glyphs and remain behind a robot",
+        "ground tape follows a ground ramp but never jumps onto a ramp raised over an arch",
+        "field CAD reduction keeps bounds and actuators, with substantially fewer triangles and draw objects",
+        "basketball channels are wider dark geometry that stays visible in a small real render"
+      ]
+    },
+    {
+      "name": "program-scratch",
+      "passed": 12,
+      "failed": 0,
+      "report": "assets/validation/program-scratch-v15.json",
+      "checks": [
+        "the renderer engine is exact pinned Scratch Blocks 2.1.19 used by ASA Lab",
+        "all 63 unmodified ASA block IDs instantiate in the native workspace",
+        "native statements connect, reconnect and detach with Scratch connections",
+        "ASA native Number/Boolean adapter accepts Arduino 0/1 without accepting text in numeric slots",
+        "v14 wheel and Arduino templates roundtrip through native serialization and execute identically",
+        "native punctuation IDs, detached blocks, positions and independent modes survive saves",
+        "native variable names and shadows become live executable expressions",
+        "while and for use live variables and remain bounded per simulation step",
+        "unavailable peripheral modules stop with an explicit message, not simulated success",
+        "arm commands expose bounded targets, preserve authored joints and pause cleanly",
+        "operators, variables, loops and arms produce valid C++ and Python code",
+        "native source provenance hashes match every unchanged acquired file"
+      ]
+    },
+    {
+      "name": "manipulator",
+      "passed": 14,
+      "failed": 0,
+      "report": "assets/validation/manipulator-v15.json",
+      "checks": [
+        {
+          "name": "articulated: links keep their actual lengths across a joint sweep",
+          "passed": true
+        },
+        {
+          "name": "articulated: all four joints and gripper move at bounded rates",
+          "passed": true
+        },
+        {
+          "name": "articulated: rendered link solids match the collision boxes after movement",
+          "passed": true
+        },
+        {
+          "name": "articulated: serialization keeps current and target poses separately",
+          "passed": true
+        },
+        {
+          "name": "parallel: links keep their actual lengths across a joint sweep",
+          "passed": true
+        },
+        {
+          "name": "parallel: all four joints and gripper move at bounded rates",
+          "passed": true
+        },
+        {
+          "name": "parallel: rendered link solids match the collision boxes after movement",
+          "passed": true
+        },
+        {
+          "name": "parallel: serialization keeps current and target poses separately",
+          "passed": true
+        },
+        {
+          "name": "parallel wrist stays vertical while shoulder/elbow move; J4 rotates only yaw",
+          "passed": true
+        },
+        {
+          "name": "moving below the mounting plane stops at last valid pose",
+          "passed": true
+        },
+        {
+          "name": "joint limits and malformed imported configuration are bounded",
+          "passed": true
+        },
+        {
+          "name": "switching and reloading an arm clears old resume/start poses before play and reset",
+          "passed": true
+        },
+        {
+          "name": "program banks preserve mobile and both arms independently and update only an automatic secondary preview",
+          "passed": true
+        },
+        {
+          "name": "pause holds all joints and gripper, play resumes targets, and stop freezes running or manual motion",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "electronics",
+      "passed": 4,
+      "failed": 0,
+      "report": "assets/validation/electronics-v15.json",
+      "checks": [
+        "robot routes avoid every SVG body and keep the six L298N control pin mappings exact",
+        "routing supports three line sensors, PING and all supported battery holder proportions",
+        "both stationary arms expose four joint servo signals and a separate gripper, with no wheel circuitry",
+        "SVG wires sit below component art, with explicit terminal marks above and no false crossover dots"
+      ]
+    }
+  ],
+  "sourceSha256": {
+    "src/physics.js": "b68e1aecfbb1bff97ffc96007176c6bf9038002224cf1456b5646d81a76910eb",
+    "src/robot-contact-v15.js": "afc7109b44fce2a0e96caf12f4067fa609c47a8efe421a70a9a42add1bbdda0d",
+    "src/track-surface-v15.js": "38899a345d230057a1c3fac2f8737d0e820113ca154be7c09908248b50bfef89",
+    "src/manipulator-v15.js": "ff720fd2a0bc504f6dbd5be1b17456cb104ffd786d98af2f8d20a04eff71c357",
+    "src/field-library-v12.js": "3e97bafa4be5d2354997878642b6963fc511c7fe42ebde1a8193e26c916278af",
+    "qa/physics-v15.test.mjs": "8d8f8a62a7ddbe8497a0dbe8deced9564b1b3bf23f9bc4639237d9e5c1fd6cd1",
+    "assets/validation/physics-v15.json": "c121d5fc14271317bc79805320e08c5c63b2951f501992fc06cf860c87aa100e",
+    "src/scene.js": "5fa0503699565754e3686689eb2b269c84cf7c0cc5822de85767fe9428831f46",
+    "src/canvas-renderer.js": "88441530b997a880cb0bb32cb10700478ec5aeb75619d30e2707b980a1e84e37",
+    "src/component-preview.js": "deb8d593d1b453c01e15f0d0b6044aff39dbd7a25acfb41724779a7728674c82",
+    "src/render-detail-v15.js": "b7e0b77d348a21bd96537c4a7f3691342e5a31ac0e9787e7586984bbc90a8f65",
+    "src/field-feedback-v12.js": "207ec5b4c0bfb491624f9d7c7ae221f187889195e044b50a14952d92740a9134",
+    "src/field-appearance-v11.js": "7b9f73dba2c73dfa58e77f5de18d125818c8f31ad8312072e4dfd0d7804e9ac2",
+    "qa/rendering-v15.test.mjs": "1f883d1890d23e8e6c55cfa1f02a0d6f8d1cde10484cc575889ef9683174882f",
+    "assets/validation/rendering-v15.json": "bb56d3a6005ebd84681e5b4cb377bc0d6ea3c8fea610e92ce8e4356174343986",
+    "package.json": "637b90fc30471f0f236c3f022f2db59e75cd7fc022177e5b81184a32bacd4452",
+    "package-lock.json": "0c2bfb2530e9a021891a3727d36121964eb2d72d808551e4624a9d18c5c22ff1",
+    "src/program-runtime-v14.js": "14fa2b2c9b53764d24b6062e6ef0525978c36a6261fa849c094483d426c83ad5",
+    "src/program-editor-v14.js": "51f67994f125ad4c9a056275e6cdbc7f9fc29a4d7bc6c4cc973748105ca8c9b6",
+    "src/program-scratch-adapter-v15.js": "b20dc5a62c5bca6cf32218e911b348a6e3d762ed06bb45d53679ba957acaf078",
+    "src/scratch-workspace-v15.js": "163eb6be44196b40ad6e9465c81302ffe8f093c1c203d539e2fc99606e3b9ffa",
+    "src/program-scratch-v15.css": "cc30ccf4c33411bb084acec078d70055c4219c2778c9e7231c7ba3c7fc5f5cf8",
+    "src/program-definitions-v15.js": "9575d72106a0043c27ad24e76a54f16fddff24e4e7a5571f11b859f28b617960",
+    "src/asa-scratch-definitions-v15.js": "c23b96c8acbe7992d70e47c9786ec30292c4983741b928164832d71b74915fa4",
+    "src/scratch-media-v15.js": "48968fd2c4f37e78b471d1a0dfcfe5240d289d641c721d739ea0d57802272f8a",
+    "qa/program-scratch-v15.test.mjs": "e55a353880311c09b63768e487b67b4a9ed58cb11bcea3788bfd7fe225c2e602",
+    "qa/build-scratch-assets-v15.mjs": "ed654cad3cf063ef24b7481f3359edaed10be199d747b4bb5f00f09f04641661",
+    "assets/asa-lab-v15/provenance.json": "810f229cdc936eb2b06c717249287077e96d06085cc21db0a5a5822b4dacdb8b",
+    "assets/asa-lab-v15/source/arduino-block-appearance.ts": "e3fa5761541067d80f4fbf27bee259ceee0f049dc34710048e1bf36f27b4727f",
+    "assets/asa-lab-v15/source/arduino-block-definitions.ts": "6ac8c99f29335c657c456ad677d7fa7b5b0c3e96772a017aea2b93475103ba0c",
+    "assets/asa-lab-v15/source/arduino-block-schema.ts": "4c56b3625f774ba32676e110b24efe9ee37365e5dde97ff65a8bca65e07edcb5",
+    "assets/asa-lab-v15/source/arduino-block-support.ts": "cd3a62be4a55ebd8d7a64a13d0a11e3d55380803aa3387a05a2771d36a1f8a0c",
+    "assets/asa-lab-v15/source/arduino-block-ui.ts": "e57d7eb2c566e5cc3b9638188d02c7d7e061dc3cbb0cce57e8dc0a9186f9b450",
+    "assets/asa-lab-v15/source/arduino-blocks.ts": "36bfbf8740269a7f0884b0508af04bee14689475f11bcfa470e304d3069e1be8",
+    "assets/validation/program-scratch-v15.json": "3fd67c5d41915bcd32f1657a630a049f64a09d7e2252c44fb18ff8854ee3f27b",
+    "src/manipulator-ui-v15.js": "b42a43c85144d2dcbb47f0c10165e7e10585bd9cfb7b36885a11ca1c4bcee8d1",
+    "src/main.js": "30d1964e87ed2d8290bca51284357a8b6f1efe034c8325e867c0cb151a0d943f",
+    "qa/manipulator-v15.test.mjs": "877165539888aa02e36d9046771724dd6aa34d4895c142fe83cb8b364154b53d",
+    "assets/validation/manipulator-v15.json": "d69b0e653e0cbb53cb5d7e4d531c4a5de8a92cff0553d6716dfb1310c892c0a8",
+    "src/electronics-view-v14.js": "fc9cdc1df8f05f190b38d6387039a293c6df05f05720f7c378295db126280434",
+    "src/circuit-routing-v15.js": "c699d020cd4c053c33920fe80254942b82bfbe720e18cf16e21b848d1d936c9c",
+    "qa/electronics-v15.test.mjs": "f3a44a2a36cfd4e344c9bdbc4e30a0102b83a51252cd47a8483bc0f8a2ebe35c",
+    "assets/validation/electronics-v15.json": "8f4d7e8f367e352b012eb15c4e86df8f42e29175c1f6184686eb29fac4aa6cbf",
+    "src/index.html": "99baad7189daf0266bf8a00d956e559abccb5b121bc45d6d591d31222a3ee41c",
+    "src/studio-v15.css": "6d444646b228024c245f6a04c2572bdccb2454a6213cc422d4ad78392e705620",
+    "src/constructor-ui.js": "d49829949b3967f5a7ba885dbc2bbdd3f8e380d4e3f946f4460bc41c835d4d38",
+    "build.mjs": "426666272616365aea7d10a03c8bdaa023d8ce30bf80fb6e43159454455f688d",
+    "qa/collect-field-v15.mjs": "9057f1e12c29c6316ecb4aa15b45f1c50eb4aafae69fde4c325006ddd72a31c3",
+    "qa/package-v15.py": "379b97e63f9ae8b310a3e8cab9f70f4e0caca7c2ae59f6d74e1dcc26e563a6f6"
+  },
+  "scope": "Executed support placement and rigid-body falls, side contacts and fast robot drag, actual scene gesture and resize lifecycle, terrain ink and checkpoint glyphs, robot LOD, native ASA Scratch connections and bounded runtime, four-axis kinematics and collider correspondence, and fixed SVG circuit routing. Historical regressions and browser measurements are separate; no physical robot or native touch experiment.",
+  "physicalDeviceTest": false,
+  "nativeTouchGestureTest": false
+}

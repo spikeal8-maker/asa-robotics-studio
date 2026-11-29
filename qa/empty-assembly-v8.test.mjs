@@ -1,3 +1,4 @@
+import {normalizeManipulator} from '../src/manipulator-v15.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
@@ -21,7 +22,7 @@ for (const initialMode of ['custom', 'standard']) {
   const calls = [], snapshots = [];
   const context = {
     state: { robot, selected: { kind: 'part', id: custom.id } }, SLOT_LABELS,
-    normalizeCatalogRobot, getRobotMechanics, getRobotMassProperties,
+    normalizeManipulator, normalizeCatalogRobot, getRobotMechanics, getRobotMassProperties,
     getAssemblyIssues, getStandardCompatibilityIssues, customGeometryWarnings,
     constructorUI: { close: () => calls.push('close') },
     checkpoint: () => snapshots.push(structuredClone(robot)), pause: () => calls.push('pause'),
