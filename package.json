@@ -1,11 +1,11 @@
 {
   "name": "asa-robotics-studio",
-  "version": "9.0.0",
+  "version": "10.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node --test --test-concurrency=1 qa/project-v9.test.mjs qa/field-v9.test.mjs qa/pusher-v9.test.mjs qa/field-v8.test.mjs qa/physics-v2.test.mjs qa/round-v9.test.mjs qa/mechanics-v8.test.mjs qa/custom-parts-v8.test.mjs qa/empty-assembly-v8.test.mjs"
+    "test": "node --test --test-concurrency=1 qa/field-interaction-v10.test.mjs qa/field-properties-v10.test.mjs qa/editor-v10.test.mjs qa/project-v9.test.mjs qa/field-v9.test.mjs qa/pusher-v9.test.mjs qa/field-v8.test.mjs qa/physics-v2.test.mjs qa/round-v9.test.mjs qa/mechanics-v8.test.mjs qa/custom-parts-v8.test.mjs qa/empty-assembly-v8.test.mjs && node qa/collect-field-v10.mjs"
   },
   "dependencies": {
     "three": "0.185.1",

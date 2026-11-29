@@ -1,11 +1,12 @@
 import { fieldObjectDimensions, fieldLocalPoint, terrainSurfaceAt } from './field-geometry-v8.js';
+import {fieldSupportSurfaceAt,getFieldObjectExtents} from './field-properties-v10.js';
 
 const n=(value,fallback=0)=>Number.isFinite(Number(value))?Number(value):fallback;
 const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
 const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const forcedDynamic=new Set(['ball','can']);
-const defaultDynamic=new Set(['block','book']);
-const solidTypes=new Set(['ball','can','block','book','wall','ramp','platform','hill','arch']);
+const defaultDynamic=new Set(['block','book','brick','cup','ramp','platform','hill','arch','brick','cup']);
+const solidTypes=new Set(['ball','can','block','book','wall','ramp','platform','hill','arch','brick','cup']);
 
 /** Physical locking does not prevent an author from dragging a prop in the editor. */
 export function isMovableFieldObject(object={}) {
@@ -27,28 +28,18 @@ export function insideField(field,x,z,margin=0) {
 /** Fresh support query deliberately excludes the selected object. This avoids
  * repeatedly adding a ramp's own height while dragging it. y is always bottom. */
 export function supportHeightForObject(objects,x,z,excludeId=null,referenceY=Infinity) {
-  let height=0;
-  for(const object of objects||[]){
-    if(object.id===excludeId||isFieldZone(object)||object.type?.startsWith('track-'))continue;
-    const surface=terrainSurfaceAt(object,x,z);
-    if(surface&&surface.bottom<=referenceY+1e-8){height=Math.max(height,surface.top);continue;}
-    if(!['wall','block','book'].includes(object.type))continue;
-    // A tilted dynamic box is not represented by its original upright top.
-    // Its actual body contact is resolved by the rigid-body world after release.
-    if(Array.isArray(object.quaternion)&&Math.abs(n(object.quaternion[0]))+Math.abs(n(object.quaternion[2]))>.02)continue;
-    const p=fieldLocalPoint(x,z,object),d=fieldObjectDimensions(object),bottom=n(object.y);
-    if(Math.abs(p.x)<=d.width/2&&Math.abs(p.z)<=d.depth/2&&bottom<=referenceY+1e-8)height=Math.max(height,bottom+d.height);
-  }
-  return height;
+ let height=0;for(const object of objects||[]){if(object.id===excludeId||isFieldZone(object)||object.type?.startsWith('track-'))continue;
+  const surface=terrainSurfaceAt(object,x,z)||fieldSupportSurfaceAt(object,x,z);
+  if(surface&&surface.bottom<=referenceY+1e-8)height=Math.max(height,surface.top);
+ }return height;
 }
 export function seatedObjectPosition(state,object,x,z,{preserveElevation=false}={}) {
-  const objects=state.objects||[],d=fieldObjectDimensions(object),rotation=n(object.rotation),c=Math.cos(rotation),s=Math.sin(rotation);
-  let y=supportHeightForObject(objects,x,z,object.id);
-  if(!['ball','can'].includes(object.type))for(const [lx,lz] of [[-d.width/2,-d.depth/2],[d.width/2,-d.depth/2],[-d.width/2,d.depth/2],[d.width/2,d.depth/2]]){
-    y=Math.max(y,supportHeightForObject(objects,x+c*lx+s*lz,z-s*lx+c*lz,object.id));
-  }
-  if(preserveElevation)y=Math.max(y,n(object.y));
-  return {x,y,z};
+ const objects=state.objects||[],d=fieldObjectDimensions(object),extent=getFieldObjectExtents(object);
+ let bottom=supportHeightForObject(objects,x,z,object.id);
+ if(!['ball','can','cup'].includes(object.type))for(const [dx,dz] of [[-extent.x,-extent.z],[extent.x,-extent.z],[-extent.x,extent.z],[extent.x,extent.z]])bottom=Math.max(bottom,supportHeightForObject(objects,x+dx,z+dz,object.id));
+ if(preserveElevation)bottom=Math.max(bottom,n(object.y)+d.height/2-extent.y);
+ const centerY=bottom+extent.y,p={x,y:centerY-d.height/2,z};
+ if(Array.isArray(object.quaternion))p.physicsPosition=[x,centerY,z];return p;
 }
 
 /** Intersect a world-space pointer ray with one fixed drag plane. A selected

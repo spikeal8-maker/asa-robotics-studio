@@ -1,0 +1,140 @@
+{
+  "revision": 10,
+  "method": "Direct browser DOM measurements and screenshots of the app in explicitly sized iframes; not physical-phone testing.",
+  "coordinateUnits": "CSS pixels; panel x/y relative to viewport",
+  "viewports": [
+    {
+      "width": 390,
+      "height": 844,
+      "pageWidth": 390,
+      "scene": {
+        "width": 390,
+        "height": 568
+      },
+      "catalog": {
+        "width": 390,
+        "height": 192
+      },
+      "expandedPanel": null
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "pageWidth": 320,
+      "scene": {
+        "width": 320,
+        "height": 324
+      },
+      "catalog": {
+        "width": 320,
+        "height": 160
+      },
+      "expandedPanel": {
+        "width": 308,
+        "height": 312,
+        "x": 6,
+        "y": 90
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "pageWidth": 844,
+      "scene": {
+        "width": 844,
+        "height": 182
+      },
+      "catalog": {
+        "width": 844,
+        "height": 132
+      },
+      "expandedPanel": {
+        "width": 420,
+        "height": 170,
+        "x": 418,
+        "y": 82
+      }
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "pageWidth": 768,
+      "scene": {
+        "width": 768,
+        "height": 744
+      },
+      "catalog": {
+        "width": 768,
+        "height": 192
+      },
+      "expandedPanel": {
+        "width": 370,
+        "height": 732,
+        "x": 392,
+        "y": 94
+      }
+    }
+  ],
+  "observedAtEveryViewport": {
+    "observerHidden": true,
+    "catalogAxis": "horizontal",
+    "horizontalPageOverflow": false
+  },
+  "observedBrowserActions": [
+    "Saved v9 Robot tab reopens on Field.",
+    "Real drag of a block catalogue card installs the 3D object; selected compact panel has properties without a redundant model preview.",
+    "Height-handle drag with snapping disabled changes 12 cm to 29.43 cm; subsequent drag with magnet enabled stops at the 30 cm cap.",
+    "X/Y/Z rotation rings are visible; wheel zoom focuses the selected block.",
+    "A book quarter-turned around X has an upright detail preview after the following rendered frame.",
+    "For the tested block, changing PLA infill from 20% to 100% changes estimated mass from 323.85 g to 1071.36 g.",
+    "Editor lock disables transforms while physical mobility stays enabled.",
+    "Run/Stop and separate Pause/Continue controls work."
+  ],
+  "notExecuted": [
+    "Native right-mouse-button drag",
+    "Native middle-mouse-button drag",
+    "Native touch gestures on physical iPhone/Android",
+    "Hardware performance benchmarking"
+  ],
+  "shortLandscapeFinalCssRecheck": {
+    "status": "passed",
+    "viewport": {
+      "width": 844,
+      "height": 390
+    },
+    "expandedPanel": {
+      "width": 420,
+      "height": 170,
+      "x": 418,
+      "y": 82
+    },
+    "previewCanvas": {
+      "width": 0,
+      "height": 0,
+      "hidden": true
+    },
+    "immediatelyVisible": [
+      "dimensions",
+      "X/Y/Z quarter-turn controls",
+      "physical mobility status",
+      "mass",
+      "place on field button"
+    ],
+    "horizontalPageOverflow": false
+  },
+  "sourceSha256": {
+    "src/main.js": "9034079e0aad1bc3ccc4c1bede9eb39ac631705fe44adda133a14a87d5b4365d",
+    "src/field-ui-v9.js": "00af4ca3bec4e8239ba1519a72f9fb32e68dfb5a141c6efc02c38c70ec6e0acd",
+    "src/field-v10.css": "25bd12b105c81b8cb046ed08ea3bd8b3fc42861591e6194344edf9407f8fc8bf",
+    "src/field-v9.css": "4b493242dd3481fe3f97d532539f0e67bbcf9a45be4ee077b0696081b011ee34",
+    "src/styles.css": "233e05ec0cc7b08ddb272d125a4f607dffaab4584583a36c97fad5f5e7222bb2",
+    "src/editors.css": "c7aebd3d52d0321d32226c664cd3dcfa085eba6fad397ebdc953926b495a136b",
+    "src/studio-v2.css": "4a774bc5d9cd34e8a044cf2eca6fb2c22fc2024c740ce408908f4ac7fca4c047",
+    "src/constructor-v3.css": "031d88de256d8881fd444de2df8cc1de6579f9a68de4ebd03bcedccae4b8bc75",
+    "src/ruler-v7.css": "420c2fb1e52f0606f57e304ce041eb535372d46cd3133852e17a0f9b4deb5b1c",
+    "src/scene.js": "4bf4ebb2658ba721457111f54034e6283a5a61454008ca7beeb0a696358fe80f",
+    "src/field-interaction-v10.js": "2cda10ae463a9b524f0abb4e0b0e5bd817285ce7617f7011ed03ac5ac6d689e0",
+    "src/component-preview.js": "d992790351d515b90a20dbb56ae8c025b7c7a89af22f7951aa5d1bb02ad39aba",
+    "src/index.html": "efcebc3e894f37e84da33a3ac6bb9c4fd68c2ce091004d81093f57235c596b0b"
+  }
+}

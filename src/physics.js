@@ -3,6 +3,7 @@ import { fieldObjectDimensions, isTerrainType, createTerrainSampler, terrainSurf
 import * as RobotModel from './robot-model.js';
 import { SERVO_RANGE } from './layout-settings-v6.js';
 import { getRobotPlacementOptions, getRobotMechanics, getRobotPusherPose, getRobotLineSensorPoints, getRobotRangeSensorPose, getRobotSupportPolygon, getRobotGroundProbes } from './robot-model.js';
+import {fieldQuaternion,cupCollisionParts,getFieldObjectExtents} from './field-properties-v10.js';
 import { isMovableFieldObject, fieldHasBorders, fieldBounds, insideField, supportHeightForObject, seatedObjectPosition, resetCourse, updateCourse, getCourseSummary, colorReflectance } from './field-runtime-v9.js';
 
 /**
@@ -26,7 +27,7 @@ const trackTypes = new Set(['track-straight', 'track-curve', 'track-cross', 'tra
 // Teaching presets, not measured coefficients for a particular manufactured part.
 export const FIELD_MATERIAL_PHYSICS=Object.freeze({
   plastic:{friction:.3,restitution:.5},felt:{friction:.65,restitution:.67},aluminium:{friction:.28,restitution:.12},
-  wood:{friction:.48,restitution:.12},paper:{friction:.55,restitution:.04},rubber:{friction:.85,restitution:.72}
+  wood:{friction:.48,restitution:.12},paper:{friction:.55,restitution:.04},rubber:{friction:.85,restitution:.72},clay:{friction:.6,restitution:.04},ceramic:{friction:.4,restitution:.08}
 });
 
 export function getReadiness(state) {
@@ -58,7 +59,7 @@ export function propSupportHeight(state,x,z,excludeId=null) {return supportHeigh
 export function beginObjectDrag(state,id){let held=heldProps.get(state);if(!held){held=new Set();heldProps.set(state,held);}held.add(id);}
 export function endObjectDrag(state,id){heldProps.get(state)?.delete(id);const p=contexts.get(state)?.props.get(id);if(p){p.body.type=CANNON.Body.DYNAMIC;p.body.collisionResponse=true;p.body.velocity.set(0,0,0);p.body.angularVelocity.set(0,0,0);p.body.wakeUp();}}
 export function placeFieldObject(state,object,x,z,options){
-  const p=seatedObjectPosition(state,object,x,z,options);Object.assign(object,p,{vx:0,vy:0,vz:0});delete object.physicsPosition;delete object.quaternion;return p;
+  const p=seatedObjectPosition(state,object,x,z,options);Object.assign(object,p,{vx:0,vy:0,vz:0});if(Array.isArray(object.quaternion))object.physicsPosition=[x,p.y+dimensions(object).height/2,z];else delete object.physicsPosition;return p;
 }
 
 function robotDims(state) {
@@ -136,7 +137,7 @@ export function getTerrainClearance(state, pose=state.sim) {
 
 function signature(state) {
   const r = robotDims(state), f = fieldSize(state);
-  return JSON.stringify([f.width, f.depth, f.circle,fieldHasBorders(state.field),r.width, r.depth, r.track, r.radiusL, r.radiusR, state.robot.parts?.servo, state.robot.parts?.chassis, state.robot.placements?.servo, state.robot.servoLevel, state.robot.parts?.topPlate, state.robot.parts?.standoffs, (state.objects || []).filter(o => !trackTypes.has(o.type)&&o.type!=='zone').map(o => [o.id, o.type, o.width, o.depth, o.height, o.radius, o.scale, o.mass,o.locked,o.material, ...(isMovableFieldObject(o) ? [] : [o.x, o.z, o.y, o.rotation])])]);
+  return JSON.stringify([f.width, f.depth, f.circle,fieldHasBorders(state.field),r.width, r.depth, r.track, r.radiusL, r.radiusR, state.robot.parts?.servo, state.robot.parts?.chassis, state.robot.placements?.servo, state.robot.servoLevel, state.robot.parts?.topPlate, state.robot.parts?.standoffs, (state.objects || []).filter(o => !trackTypes.has(o.type)&&o.type!=='zone').map(o => [o.id, o.type, o.width, o.depth, o.height, o.radius, o.scale, o.mass,o.locked,o.material, ...(isMovableFieldObject(o) ? [] : [o.x, o.z, o.y, o.rotation,o.quaternion])])]);
 }
 
 function addBox(ctx, size, position, yaw = 0, material = ctx.staticMaterial,object=null) {
@@ -146,9 +147,16 @@ function addBox(ctx, size, position, yaw = 0, material = ctx.staticMaterial,obje
   if(['wall','block','book'].includes(object?.type)&&Array.isArray(object.quaternion)&&object.quaternion.length===4&&object.quaternion.every(Number.isFinite)){body.quaternion.set(...object.quaternion);body.quaternion.normalize();}
   body.fieldObject=object; ctx.world.addBody(body); return body;
 }
-function terrainSolid(object,offsetY=0) {
+function centeredConvexPart(vertices,faces,halfHeight=0) {
+  // Cannon expects each convex shape's own origin inside its hull. The body
+  // still uses the shared nominal centre so saved poses and rendered meshes agree.
+  const centre=vertices.reduce((sum,v)=>sum.map((value,i)=>value+v[i]/vertices.length),[0,0,0]);
+  const shape=new CANNON.ConvexPolyhedron({vertices:vertices.map(v=>new CANNON.Vec3(v[0]-centre[0],v[1]-centre[1],v[2]-centre[2])),faces});
+  return {shape,offset:new CANNON.Vec3(centre[0],centre[1]-halfHeight,centre[2])};
+}
+function terrainSolid(object,halfHeight=0) {
   const data=getTerrainPolyhedron(object);
-  return new CANNON.ConvexPolyhedron({vertices:data.vertices.map(v=>new CANNON.Vec3(v[0],v[1]-offsetY,v[2])),faces:data.faces});
+  return centeredConvexPart(data.vertices,data.faces,halfHeight);
 }
 function configureFieldMaterials(ctx){
   ctx.fieldMaterials=new Map(Object.keys(FIELD_MATERIAL_PHYSICS).map(key=>[key,new CANNON.Material(key)]));
@@ -186,39 +194,33 @@ function createContext(state) {
   }
   if(fieldHasBorders(state.field)&&f.circle){const count=64,radius=f.diameter/2+.015;for(let i=0;i<count;i++){const a=i/count*TAU;addBox(ctx,[radius*TAU/count+.006,.2,.03],[Math.sin(a)*radius,.08,Math.cos(a)*radius],a);}}
   for (const o of state.objects || []) {
-    const d = dimensions(o), y = n(o.y), yaw = n(o.rotation);
-    if (isMovableFieldObject(o)) {
-      const half = o.type === 'ball' ? d.radius : d.height / 2;
-      const body = new CANNON.Body({ mass: clamp(n(o.mass, o.type === 'ball' ? .006 : o.type==='can'?.015:.45), .001, 20), material: fieldBodyMaterial(ctx,o,o.type === 'ball' ? ctx.ballMaterial : ctx.canMaterial), collisionFilterGroup: 2, collisionFilterMask: 1 | 2 | 4, linearDamping: 0.08, angularDamping: o.type === 'ball' ? 0.08 : 0.2, sleepSpeedLimit: 0.018, sleepTimeLimit: 0.8 });
-      if(o.type==='ball')body.addShape(new CANNON.Sphere(d.radius));
-      else if(o.type==='can')body.addShape(new CANNON.Cylinder(d.radius,d.radius,d.height,24));
-      else if(isTerrainType(o.type))body.addShape(terrainSolid(o,half));
-      else if(o.type==='arch'){
-        const t=Math.min(.035*n(o.scale,1),d.width*.2);
-        for(const side of [-1,1])body.addShape(new CANNON.Box(new CANNON.Vec3(t/2,d.height*.39,d.depth/2)),new CANNON.Vec3(side*(d.width-t)/2,d.height*.39-half,0));
-        body.addShape(new CANNON.Box(new CANNON.Vec3(d.width/2,d.height*.11,d.depth/2)),new CANNON.Vec3(0,d.height*.89-half,0));
-      }else body.addShape(new CANNON.Box(new CANNON.Vec3(d.width/2,d.height/2,d.depth/2)));
-      body.fieldObject=o;
-      if(Array.isArray(o.physicsPosition)&&o.physicsPosition.length===3&&o.physicsPosition.every(Number.isFinite))body.position.set(n(o.x),y+half,n(o.z));
-      else body.position.set(n(o.x), Math.max(y, propSupportHeight(state, n(o.x), n(o.z),o.id)) + half, n(o.z));
-      body.quaternion.setFromAxisAngle(new CANNON.Vec3(0, 1, 0), yaw);
-      if (Array.isArray(o.quaternion) && o.quaternion.length === 4) body.quaternion.set(...o.quaternion.map(v => n(v)));
-      body.velocity.set(n(o.vx), n(o.vy), n(o.vz));
-      world.addBody(body); ctx.props.set(o.id, { body, half, last: null });
-    } else if (o.type === 'wall' || o.type === 'block'||o.type==='book') {
-      addBox(ctx, [d.width, d.height, d.depth], [n(o.x), y + d.height / 2, n(o.z)], yaw,fieldBodyMaterial(ctx,o,ctx.staticMaterial),o);
-    } else if (isTerrainType(o.type)) {
-      const body = new CANNON.Body({ mass: 0, material: fieldBodyMaterial(ctx,o,ctx.staticMaterial), collisionFilterGroup: 1, collisionFilterMask: 2 });
-      body.addShape(terrainSolid(o)); body.position.set(n(o.x), y, n(o.z)); body.quaternion.setFromAxisAngle(new CANNON.Vec3(0, 1, 0), yaw);body.fieldObject=o; world.addBody(body);
-    } else if (o.type === 'arch') {
-      const t = Math.min(.035 * n(o.scale, 1), d.width * .2), postHeight = d.height * .78;
-      for (const side of [-1, 1]) { const [x, z] = worldXZ(side * (d.width - t) / 2, 0, o); addBox(ctx, [t, postHeight, d.depth], [x, y + postHeight / 2, z], yaw,fieldBodyMaterial(ctx,o,ctx.staticMaterial),o); }
-      addBox(ctx, [d.width, d.height * 0.22, d.depth], [n(o.x), y + d.height * 0.89, n(o.z)], yaw,fieldBodyMaterial(ctx,o,ctx.staticMaterial),o);
-    }
+    if(trackTypes.has(o.type)||o.type==='zone')continue;
+    const supported=['ball','can','wall','block','book','brick','cup','ramp','hill','platform','arch'].includes(o.type);if(!supported)continue;
+    const d=dimensions(o),half=d.height/2,movable=isMovableFieldObject(o);
+    const body=new CANNON.Body({mass:movable?clamp(n(o.mass,.1),.001,50):0,material:fieldBodyMaterial(ctx,o,o.type==='ball'?ctx.ballMaterial:movable?ctx.canMaterial:ctx.staticMaterial),collisionFilterGroup:movable?2:1,collisionFilterMask:movable?1|2|4:2,linearDamping:.08,angularDamping:o.type==='ball'?.08:.2,sleepSpeedLimit:.018,sleepTimeLimit:.8});
+    if(o.type==='ball')body.addShape(new CANNON.Sphere(d.radius));
+    else if(o.type==='can')body.addShape(new CANNON.Cylinder(d.radius,d.radius,d.height,24));
+    else if(isTerrainType(o.type)){const part=terrainSolid(o,half);body.addShape(part.shape,part.offset);}
+    else if(o.type==='arch'){
+      const t=Math.min(.035*d.scale,d.width*.2);
+      for(const side of [-1,1])body.addShape(new CANNON.Box(new CANNON.Vec3(t/2,d.height*.39,d.depth/2)),new CANNON.Vec3(side*(d.width-t)/2,d.height*.39-half,0));
+      body.addShape(new CANNON.Box(new CANNON.Vec3(d.width/2,d.height*.11,d.depth/2)),new CANNON.Vec3(0,d.height*.89-half,0));
+    }else if(o.type==='cup'){
+      for(const p of cupCollisionParts(o)){
+        if(p.kind==='convex'){const part=centeredConvexPart(p.vertices,p.faces,half);body.addShape(part.shape,part.offset);}
+        else if(p.kind==='cylinder')body.addShape(new CANNON.Cylinder(p.radius*Math.max(p.scale[0],p.scale[2]),p.radius*Math.max(p.scale[0],p.scale[2]),p.height*p.scale[1],p.segments),new CANNON.Vec3(p.position[0],p.position[1]-half,p.position[2]));
+        else if(p.kind==='sphere')body.addShape(new CANNON.Sphere(p.radius*Math.max(...p.scale)),new CANNON.Vec3(p.position[0],p.position[1]-half,p.position[2]));
+      }
+    }else body.addShape(new CANNON.Box(new CANNON.Vec3(d.width/2,d.height/2,d.depth/2)));
+    body.fieldObject=o;
+    const posed=Array.isArray(o.physicsPosition)||Array.isArray(o.quaternion),placed=movable&&!posed&&['ball','can'].includes(o.type)?seatedObjectPosition(state,o,n(o.x),n(o.z),{preserveElevation:true}):o;
+    body.position.set(n(o.x),n(placed.y)+half,n(o.z));body.quaternion.set(...fieldQuaternion(o));body.quaternion.normalize();
+    body.velocity.set(n(o.vx),n(o.vy),n(o.vz));world.addBody(body);
+    if(movable)ctx.props.set(o.id,{body,half,last:null});
   }
   const r = robotDims(state), robotHeight = Math.max(0.075, Math.max(r.radiusL, r.radiusR) * 1.7);
   ctx.robotHalfHeight = robotHeight / 2;
-  ctx.robotBody = new CANNON.Body({ type: CANNON.Body.KINEMATIC, mass: 0, material: ctx.robotMaterial, collisionFilterGroup: 4, collisionFilterMask: 2 });
+  ctx.robotBody = new CANNON.Body({ type: CANNON.Body.KINEMATIC, mass: 0, allowSleep:false, sleepSpeedLimit:.001, material: ctx.robotMaterial, collisionFilterGroup: 4, collisionFilterMask: 2 });
   ctx.robotBody.addShape(new CANNON.Box(new CANNON.Vec3(Math.max(r.width, r.track + 0.022) / 2, robotHeight / 2, r.depth / 2)));
   world.addBody(ctx.robotBody);
   positionRobotBody(ctx, state.sim);
@@ -284,10 +286,10 @@ function syncExternalProps(ctx, state) {
     const p = ctx.props.get(o.id); if (!p) continue;
     const held=heldProps.get(state)?.has(o.id)===true;
     p.body.type=held?CANNON.Body.KINEMATIC:CANNON.Body.DYNAMIC;p.body.collisionResponse=!held;
-    const now = [n(o.x), n(o.y), n(o.z), n(o.rotation)];
+    const now = [n(o.x), n(o.y), n(o.z), n(o.rotation),...fieldQuaternion(o)];
     if (held||(p.last && now.some((v, i) => Math.abs(v - p.last[i]) > 1e-7))) {
-      p.body.position.set(now[0], Math.max(now[1],propSupportHeight(state,now[0],now[2],o.id)) + p.half, now[2]);
-      p.body.quaternion.setFromAxisAngle(new CANNON.Vec3(0, 1, 0), now[3]);
+      p.body.position.set(now[0], now[1] + p.half, now[2]);
+      p.body.quaternion.set(...fieldQuaternion(o));p.body.quaternion.normalize();
       p.body.velocity.set(n(o.vx), n(o.vy), n(o.vz)); p.body.angularVelocity.set(0, 0, 0); p.body.aabbNeedsUpdate = true; p.body.wakeUp();
     }
     p.last = now;
@@ -302,7 +304,7 @@ function writeProps(ctx, state) {
     o.physicsPosition = [b.position.x, b.position.y, b.position.z];
     o.quaternion = [b.quaternion.x, b.quaternion.y, b.quaternion.z, b.quaternion.w];
     o.outOfArena=!insideField(state.field,b.position.x,b.position.z,-(o.type==='ball'?dimensions(o).radius:0));
-    p.last = [o.x, o.y, o.z, n(o.rotation)];
+    p.last = [o.x, o.y, o.z, n(o.rotation),...fieldQuaternion(o)];
   }
   if((state.objects||[]).some(o=>isTerrainType(o.type)&&isMovableFieldObject(o)))ctx.terrainSample=createTerrainSampler(state.objects);
 }
@@ -325,7 +327,7 @@ function robotBlocked(state, x, z, y, yaw, r) {
   for (const o of state.objects || []) {
     if(isMovableFieldObject(o))continue;
     const d = dimensions(o); let rects = [];
-    if(o.type==='wall'||o.type==='block'||o.type==='book'){
+    if(['wall','block','book','brick','cup'].includes(o.type)){
       let base=n(o.y),height=d.height,rect={...o,width:d.width,depth:d.depth};
       if(Array.isArray(o.quaternion)&&o.quaternion.length===4){
         const q=new CANNON.Quaternion(...o.quaternion),extent={x:0,y:0,z:0};q.normalize();
@@ -601,7 +603,7 @@ export function resetSimulation(state,{preserveObjectPose=false}={}) {
     if (!isMovableFieldObject(o)) continue;
     o.vx = 0; o.vy = 0; o.vz = 0;
     if(preserveObjectPose&&Array.isArray(o.physicsPosition)&&o.physicsPosition.length===3&&o.physicsPosition.every(Number.isFinite)&&Array.isArray(o.quaternion)&&o.quaternion.length===4&&o.quaternion.every(Number.isFinite))continue;
-    o.y = Math.max(n(o.y), propSupportHeight(state,n(o.x),n(o.z),o.id));
+    o.y = ['ball','can'].includes(o.type)?Math.max(n(o.y),propSupportHeight(state,n(o.x),n(o.z),o.id)):Math.max(0,n(o.y));
     delete o.physicsPosition; delete o.quaternion;
   }
   contexts.delete(state);

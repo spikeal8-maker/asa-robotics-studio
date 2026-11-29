@@ -1,0 +1,69 @@
+{
+  "revision": 10,
+  "passed": 13,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "field mouse buttons keep selection, pan and orbit independent",
+      "passed": true
+    },
+    {
+      "name": "camera pivot is actual selected bounds, robot, or exact field centre",
+      "passed": true
+    },
+    {
+      "name": "axis projection uses a stable closest point and rejects parallel rays",
+      "passed": true
+    },
+    {
+      "name": "sizing has a physical 30 cm cap and one-centimetre snap without negative sizes",
+      "passed": true
+    },
+    {
+      "name": "rotation is signed around the requested world axis and supports quarter-turn snap",
+      "passed": true
+    },
+    {
+      "name": "editor lock blocks transforms independently of physical mobility",
+      "passed": true
+    },
+    {
+      "name": "clicks do not create edits; threshold and cancellation close one transaction",
+      "passed": true
+    },
+    {
+      "name": "adding a second finger ends an edit without starting another one",
+      "passed": true
+    },
+    {
+      "name": "all visible field solids receive crease edges; curved surfaces are not a triangle wireframe",
+      "passed": true
+    },
+    {
+      "name": "cup render has the same real recess and overall size as the shared descriptor",
+      "passed": true
+    },
+    {
+      "name": "arch is a three-piece passage, with no invisible wall in its opening",
+      "passed": true
+    },
+    {
+      "name": "detail preview follows book quarter turns around its centre, independently of field placement",
+      "passed": true
+    },
+    {
+      "name": "detail preview applies legacy yaw and scale while catalog geometry stays canonical",
+      "passed": true
+    }
+  ],
+  "physicalDeviceTest": false,
+  "sourceSha256": {
+    "src/scene.js": "4bf4ebb2658ba721457111f54034e6283a5a61454008ca7beeb0a696358fe80f",
+    "src/field-interaction-v10.js": "2cda10ae463a9b524f0abb4e0b0e5bd817285ce7617f7011ed03ac5ac6d689e0",
+    "src/model-edges.js": "3d6fc13f63b40593ecd4a73209e08d3fb29ba71b0983d162c5c9bec8c5d07b72",
+    "src/field-properties-v10.js": "d842de5b46359e5de23f30fe368edf0fcee7c485559bd4640dfc9acbc5c999e9",
+    "src/field-catalog-v9.js": "b78656e3bbc3e605de162a67c2f897187ec8b00e5e2c8ae7f797c4552fb1e275",
+    "src/field-ui-v9.js": "00af4ca3bec4e8239ba1519a72f9fb32e68dfb5a141c6efc02c38c70ec6e0acd",
+    "qa/field-interaction-v10.test.mjs": "cadd75f5b2c48ae7fcf43ba0012009d47b5d5bd2a54118ab6d7368f4dc8dafb5"
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "revision": 10,
+  "passed": 45,
+  "failed": 0,
+  "suites": [
+    {
+      "name": "interaction",
+      "passed": 13,
+      "failed": 0,
+      "report": "assets/validation/field-interaction-v10.json",
+      "checks": [
+        {
+          "name": "field mouse buttons keep selection, pan and orbit independent",
+          "passed": true
+        },
+        {
+          "name": "camera pivot is actual selected bounds, robot, or exact field centre",
+          "passed": true
+        },
+        {
+          "name": "axis projection uses a stable closest point and rejects parallel rays",
+          "passed": true
+        },
+        {
+          "name": "sizing has a physical 30 cm cap and one-centimetre snap without negative sizes",
+          "passed": true
+        },
+        {
+          "name": "rotation is signed around the requested world axis and supports quarter-turn snap",
+          "passed": true
+        },
+        {
+          "name": "editor lock blocks transforms independently of physical mobility",
+          "passed": true
+        },
+        {
+          "name": "clicks do not create edits; threshold and cancellation close one transaction",
+          "passed": true
+        },
+        {
+          "name": "adding a second finger ends an edit without starting another one",
+          "passed": true
+        },
+        {
+          "name": "all visible field solids receive crease edges; curved surfaces are not a triangle wireframe",
+          "passed": true
+        },
+        {
+          "name": "cup render has the same real recess and overall size as the shared descriptor",
+          "passed": true
+        },
+        {
+          "name": "arch is a three-piece passage, with no invisible wall in its opening",
+          "passed": true
+        },
+        {
+          "name": "detail preview follows book quarter turns around its centre, independently of field placement",
+          "passed": true
+        },
+        {
+          "name": "detail preview applies legacy yaw and scale while catalog geometry stays canonical",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "properties",
+      "passed": 13,
+      "failed": 0,
+      "report": "assets/validation/field-properties-v10.json",
+      "checks": [
+        "physical variants keep fixed dimensions while primitive edits clamp and snap at 300 mm",
+        "material edits change actual estimated mass and colour; printed PLA respects shell and infill",
+        "applying a complete transform twice keeps custom colour and manual mass",
+        "an explicit catalogue variant replacement adopts physical dimensions without bypassing edit lock",
+        "editor locking prevents transforms and variant replacement independently from physical mobility",
+        "a book rotated onto its edge seats by rotated geometry and survives JSON and reset",
+        "rotating and moving fixed terrain keeps the same physical roof and live support sampler",
+        "a taller default block is detected by the actual author range sensor",
+        "actual author drive pushes movable blocks and books while a fixed wall stays put",
+        "editor lock does not change a moving prop physical trajectory",
+        "a movable ramp is pushed from its high end without a stale terrain sampler holding the robot",
+        "inverted cup has a real recessed foot and supports a ball through its compound collider",
+        "new default teaching field includes visible line/start/checkpoint and fixed assembled relief"
+      ]
+    },
+    {
+      "name": "editor",
+      "passed": 19,
+      "failed": 0,
+      "report": "assets/validation/editor-v10.json",
+      "checks": [
+        "fresh startup opens the field with the actual default ready robot and populated course",
+        "saved v10 projects last viewed in Robot reopen on Field without losing editor properties",
+        "v9 storage fallback and direct JSON validation also reopen a saved Robot tab on Field",
+        "the running play action becomes Stop and preserves current pose and elapsed time",
+        "Pause and Continue retain the same pose, course state and simulation time",
+        "locking or unlocking editing while running preserves physics and does not pause or invalidate it",
+        "a locked object rejects transform and delete before an undo snapshot or simulation change",
+        "physical mobility changes independently of the editor lock",
+        "quarter-turn handler preserves custom colour and manual mass through normalization and real placement",
+        "replacing the 330 ml can with the 500 ml variant adopts its real dimensions and mass",
+        "variant replacement cannot bypass the editor lock even when a full catalogue object contains editLocked=false",
+        "shrinking the field rejects moving a protected object and succeeds after explicitly unlocking it",
+        "shrinking the field also protects the locked robot start independently of prop locks",
+        "changing to a round field checks the protected object footprint rather than only its centre",
+        "robot pose editing starts from the live simulation pose, not the old start marker",
+        "robot lock blocks both direct pose edits and sidebar start coordinates without disturbing a run",
+        "duplicating a rotated locked object keeps its orientation and physics while unlocking only the new copy",
+        "the actual JSON download action exports v10 with pose, editor lock, physical lock, colour and mass settings intact",
+        "saving during a run exports authored object poses rather than transient simulated movement"
+      ]
+    }
+  ],
+  "sourceSha256": {
+    "src/scene.js": "4bf4ebb2658ba721457111f54034e6283a5a61454008ca7beeb0a696358fe80f",
+    "src/field-interaction-v10.js": "2cda10ae463a9b524f0abb4e0b0e5bd817285ce7617f7011ed03ac5ac6d689e0",
+    "src/model-edges.js": "3d6fc13f63b40593ecd4a73209e08d3fb29ba71b0983d162c5c9bec8c5d07b72",
+    "src/field-properties-v10.js": "d842de5b46359e5de23f30fe368edf0fcee7c485559bd4640dfc9acbc5c999e9",
+    "src/field-catalog-v9.js": "b78656e3bbc3e605de162a67c2f897187ec8b00e5e2c8ae7f797c4552fb1e275",
+    "src/field-ui-v9.js": "00af4ca3bec4e8239ba1519a72f9fb32e68dfb5a141c6efc02c38c70ec6e0acd",
+    "qa/field-interaction-v10.test.mjs": "cadd75f5b2c48ae7fcf43ba0012009d47b5d5bd2a54118ab6d7368f4dc8dafb5",
+    "assets/validation/field-interaction-v10.json": "061ddbfde1faf8c755c12438f4ce9863c4563a7e6ab357d50af6a4fe321059ea",
+    "src/field-runtime-v9.js": "b432702d88b51eceb71603a59767dafae4d939a1b749252a046aac7ea580dc2a",
+    "src/field-geometry-v8.js": "af6735badda9075b5de9e9923e0009ec546dc7aec0675880d8c8b776801d50e6",
+    "src/physics.js": "f8da6fe94dd2c442a211706fef700fbac94d316d3bbf65fe598ac44a54faef01",
+    "qa/field-properties-v10.test.mjs": "6953a44b2db2ede1d99de00f63418a9eda6183bbe712fe8f3acee372aac25e67",
+    "assets/validation/field-properties-v10.json": "c0a707c77a0298f65ee0efb6c4da4a9b94b8752c0e41f90e5c2341f9558d4d1f",
+    "src/main.js": "9034079e0aad1bc3ccc4c1bede9eb39ac631705fe44adda133a14a87d5b4365d",
+    "src/catalog.js": "a14d9f4b5243f53d131c23564e94cc76e50ff4d586b164ffd25b8df8d69a1944",
+    "src/robot-model.js": "d1335721544449fcc6d9e8b931c4b3f09adbc830b0ec17ff351f34926aefb637",
+    "src/layout-settings-v6.js": "c8b4b37a1431ec69b2e9276fab5e1bf45580a6e8a392801fc78284201ced2cd4",
+    "src/compatibility-v8.js": "03c90a183c1d4927c9de5770a0b72c2ac8b38fdb1bb460c1448cab00dae0e8e3",
+    "src/custom-parts-v8.js": "4021becd350b2368d8d94dd3b9a7e956751cdb6bb724394ace023d96bfc31be5",
+    "qa/editor-v10.test.mjs": "bf4d378ab7fb9c9184624f8a7146714d993d7fd6a0378c40cb207d6b8794e72e",
+    "assets/validation/editor-v10.json": "829f635dd98b1a46e18aace72fe92fb5c9f4494169392007f3feca9e446b66fe",
+    "src/field-v10.css": "25bd12b105c81b8cb046ed08ea3bd8b3fc42861591e6194344edf9407f8fc8bf",
+    "src/field-v9.css": "4b493242dd3481fe3f97d532539f0e67bbcf9a45be4ee077b0696081b011ee34",
+    "src/ui-kit.js": "7e2a922c7cc6fec4f7e3ada87edc5809c72e63f0cd467befa9af5c0888acdf45",
+    "qa/collect-field-v10.mjs": "bb451fb2c2590f6f2a26dea991f9a2fc827bd00e97567d13325385f1c12c9933"
+  },
+  "scope": "Executed tests of actual editor handlers, interaction geometry, field materials and rigid-body contacts. Browser layout checks are recorded separately. No physical robot or native touchscreen experiment.",
+  "physicalDeviceTest": false,
+  "nativeTouchGestureTest": false
+}

@@ -15,7 +15,7 @@ const results = [];
 function test(name, body) { body(); results.push(name); }
 
 test('robot climbs incline and falls from high edge under gravity', () => {
-  const s = project({ objects: [{ id: 'ramp', type: 'ramp', x: 0, z: 0, width: 0.6, depth: 1.2, height: 0.25 }] });
+  const s = project({ objects: [{ id: 'ramp', type: 'ramp', x: 0, z: 0, width: 0.6, depth: 1.2, height: 0.25, locked: true }] });
   let peak = 0, slope = 0, falling = false, gradualFall = false, previousY = 0;
   run(s, 8, { ...command, speed: 0.9 }, 1 / 60, ({ sim }) => {
     peak = Math.max(peak, sim.y); slope = Math.max(slope, sim.pitch);
@@ -39,7 +39,7 @@ test('ball drops, rebounds and settles', () => {
 });
 
 test('ball rolls downhill on physical ramp', () => {
-  const s = project({ objects: [{ id: 'ramp', type: 'ramp', x: 0, z: 0, width: 0.8, depth: 1.2, height: 0.25 }, { id: 'ball', type: 'ball', x: 0.2, z: -0.1, radius: 0.06 }] });
+  const s = project({ objects: [{ id: 'ramp', type: 'ramp', x: 0, z: 0, width: 0.8, depth: 1.2, height: 0.25, locked: true }, { id: 'ball', type: 'ball', x: 0.2, z: -0.1, radius: 0.06 }] });
   run(s, 2.0, { ...command, powered: false });
   assert.ok(s.objects[1].z > 0.3, `ball should travel downhill, z=${s.objects[1].z}`);
   assert.ok(s.objects[1].physicsPosition.every(Number.isFinite));
@@ -48,12 +48,12 @@ test('ball rolls downhill on physical ramp', () => {
 test('wall blocks robot while arch opening remains traversable', () => {
   const wall = project({ objects: [{ id: 'wall', type: 'wall', x: 0, z: 0, width: 1, depth: 0.1, height: 0.3 }] });
   run(wall, 6); assert.ok(wall.sim.z > 0.15, `wall collision ${wall.sim.z}`);
-  const arch = project({ objects: [{ id: 'arch', type: 'arch', x: 0, z: 0, width: 0.8, depth: 0.15, height: 0.6 }] });
+  const arch = project({ objects: [{ id: 'arch', type: 'arch', x: 0, z: 0, width: 0.8, depth: 0.15, height: 0.6, locked: true }] });
   run(arch, 6); assert.ok(arch.sim.z < -0.4, `arch opening ${arch.sim.z}`);
 });
 
 test('vertical ramp back is an obstacle, not a teleport', () => {
-  const s = project({ field: { width: 3, depth: 3, start: { x: 0, z: -1, yaw: Math.PI } }, objects: [{ id: 'ramp', type: 'ramp', x: 0, z: 0, width: 0.6, depth: 1.2, height: 0.25 }] });
+  const s = project({ field: { width: 3, depth: 3, start: { x: 0, z: -1, yaw: Math.PI } }, objects: [{ id: 'ramp', type: 'ramp', x: 0, z: 0, width: 0.6, depth: 1.2, height: 0.25, locked: true }] });
   run(s, 5);
   assert.ok(s.sim.z < -0.6 && s.sim.y < 0.01, `${s.sim.z},${s.sim.y}`);
 });

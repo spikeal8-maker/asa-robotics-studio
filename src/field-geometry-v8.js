@@ -6,7 +6,9 @@ const n=(v,d=0)=>Number.isFinite(Number(v))?Number(v):d;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export const FIELD_OBJECT_DEFAULTS = Object.freeze({
  wall:{width:.8,depth:.11,height:.24,color:'#d0cfc9',label:'Стена',locked:true},
- block:{width:.3,depth:.3,height:.1,color:'#d9b98a',label:'Брусок',mass:.45,locked:false},
+ block:{width:.12,depth:.06,height:.12,color:'#d9b98a',label:'Брусок',mass:.45,locked:false},
+ brick:{width:.25,depth:.12,height:.065,color:'#b56f54',label:'Кирпич',mass:3.51,locked:false},
+ cup:{width:.11,depth:.08,height:.082,color:'#d9d9ce',label:'Кружка вверх дном',mass:.35,locked:false},
  book:{width:.17,depth:.24,height:.045,color:'#526793',label:'Книга',mass:.65,locked:false},
  ball:{radius:.025,color:'#f07b68',label:'Мяч',mass:.006,locked:false},
  can:{radius:.033,height:.115,color:'#b8c4ce',label:'Банка',mass:.015,locked:false},
@@ -27,23 +29,34 @@ export function fieldObjectDimensions(o={}) {
 }
 export function fieldLocalPoint(x,z,o) {const c=Math.cos(n(o.rotation)),s=Math.sin(n(o.rotation)),dx=x-n(o.x),dz=z-n(o.z);return{x:c*dx-s*dz,z:s*dx+c*dz};}
 function section(type,z,d){return type==='platform'?d.height:type==='hill'?d.height*Math.max(0,1-Math.abs(z)/(d.depth/2)):d.height*clamp(.5-z/d.depth,0,1);}
+const terrainMeshCache=new WeakMap();
+function rotateByQuaternion(v,q){const [x,y,z]=v,[qx,qy,qz,qw]=q,tx=2*(qy*z-qz*y),ty=2*(qz*x-qx*z),tz=2*(qx*y-qy*x);return [x+qw*tx+qy*tz-qz*ty,y+qw*ty+qz*tx-qx*tz,z+qw*tz+qx*ty-qy*tx];}
+function terrainPose(o){
+ const d=fieldObjectDimensions(o),raw=o.quaternion,valid=Array.isArray(raw)&&raw.length===4&&raw.every(Number.isFinite)&&Math.hypot(...raw)>1e-9;
+ if(!valid)return null;const length=Math.hypot(...raw),q=raw.map(v=>v/length);
+ const key=[d.width,d.depth,d.height,n(o.x),n(o.z),n(o.y),...q].join(',');let mesh=terrainMeshCache.get(o);if(mesh?.key===key)return mesh;
+ const poly=getTerrainPolyhedron(o),cy=n(o.y)+d.height/2,vertices=poly.vertices.map(v=>{const p=rotateByQuaternion([v[0],v[1]-d.height/2,v[2]],q);return[p[0]+n(o.x),p[1]+cy,p[2]+n(o.z)];});
+ mesh={key,vertices,faces:poly.faces,bottom:Math.min(...vertices.map(p=>p[1])),minX:Math.min(...vertices.map(p=>p[0])),maxX:Math.max(...vertices.map(p=>p[0])),minZ:Math.min(...vertices.map(p=>p[2])),maxZ:Math.max(...vertices.map(p=>p[2]))};terrainMeshCache.set(o,mesh);return mesh;
+}
 export function terrainSurfaceAt(o,x,z){
- if(!isTerrainType(o.type))return null;
+ if(!isTerrainType(o.type))return null;const mesh=terrainPose(o);
+ if(mesh){
+  if(x<mesh.minX-1e-8||x>mesh.maxX+1e-8||z<mesh.minZ-1e-8||z>mesh.maxZ+1e-8)return null;
+  let top=-Infinity;for(const face of mesh.faces)for(let i=1;i<face.length-1;i++){
+   const [a,b,c]=[mesh.vertices[face[0]],mesh.vertices[face[i]],mesh.vertices[face[i+1]]],det=(b[2]-c[2])*(a[0]-c[0])+(c[0]-b[0])*(a[2]-c[2]);if(Math.abs(det)<1e-12)continue;
+   const u=((b[2]-c[2])*(x-c[0])+(c[0]-b[0])*(z-c[2]))/det,v=((c[2]-a[2])*(x-c[0])+(a[0]-c[0])*(z-c[2]))/det,w=1-u-v;
+   if(u>=-1e-8&&v>=-1e-8&&w>=-1e-8)top=Math.max(top,u*a[1]+v*b[1]+w*c[1]);
+  }
+  return Number.isFinite(top)?{bottom:mesh.bottom,top}:null;
+ }
  const p=fieldLocalPoint(x,z,o),d=fieldObjectDimensions(o);
  if(Math.abs(p.x)>d.width/2+1e-8||Math.abs(p.z)>d.depth/2+1e-8)return null;
  const bottom=n(o.y);return{bottom,top:bottom+section(o.type,p.z,d)};
 }
 /** referenceY prevents a robot under a raised bridge from jumping onto its roof. */
 export function createTerrainSampler(objects=[]){
- const entries=objects.filter(o=>isTerrainType(o.type)).map(o=>({type:o.type,x:n(o.x),z:n(o.z),bottom:n(o.y),c:Math.cos(n(o.rotation)),s:Math.sin(n(o.rotation)),d:fieldObjectDimensions(o)}));
- return (x,z,referenceY=Infinity)=>{
-  let top=0;
-  for(const o of entries){const dx=x-o.x,dz=z-o.z,px=o.c*dx-o.s*dz,pz=o.s*dx+o.c*dz;
-   if(Math.abs(px)>o.d.width/2+1e-8||Math.abs(pz)>o.d.depth/2+1e-8||o.bottom>referenceY+1e-8)continue;
-   top=Math.max(top,o.bottom+section(o.type,pz,o.d));
-  }
-  return top;
- };
+ const entries=objects.filter(o=>isTerrainType(o.type));
+ return (x,z,referenceY=Infinity)=>{let top=0;for(const o of entries){const surface=terrainSurfaceAt(o,x,z);if(surface&&surface.bottom<=referenceY+1e-8)top=Math.max(top,surface.top);}return top;};
 }
 export function getTerrainPolyhedron(o){
  const {width:w,depth:d,height:h}=fieldObjectDimensions(o);

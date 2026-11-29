@@ -50,18 +50,18 @@ test('double-slope hill stays continuous and returns the robot to the floor',()=
  const r=drive([{...FIELD_OBJECT_DEFAULTS.hill,type:'hill',id:'hill',x:0,z:0}]);measurements.authorHill=r.metrics;assert.ok(r.state.sim.z<-.65);assert.ok(r.metrics.peak>.009&&r.metrics.peak<.021);assert.ok(r.metrics.minimumClearance>=-.00026);assert.ok(r.metrics.largestVerticalStep<.006);assert.equal(r.state.sim.y,0);
 });
 test('vertical podium side is a collision rather than an elevator',()=>{
- const r=drive([{type:'platform',id:'podium',x:0,z:0,width:.3,depth:.3,height:.12}]);assert.ok(r.state.sim.z>.15);assert.ok(r.metrics.peak<.001);assert.match(r.state.sim.status,/Препятствие|упирается/);
+ const r=drive([{type:'platform',id:'podium',x:0,z:0,width:.3,depth:.3,height:.12,locked:true}]);assert.ok(r.state.sim.z>.15);assert.ok(r.metrics.peak<.001);assert.match(r.state.sim.status,/Препятствие|упирается/);
 });
 test('raised bridge admits passage below but low ceiling collides with the full assembly',()=>{
- const high=drive([{type:'platform',id:'bridge',x:0,z:0,width:.3,depth:.3,height:.03,y:.2}]);assert.ok(high.state.sim.z<-.65);assert.ok(high.metrics.peak<.001);
- const low=drive([{type:'platform',id:'bridge',x:0,z:0,width:.3,depth:.3,height:.03,y:.06}]);assert.ok(low.state.sim.z>.15);assert.ok(low.metrics.peak<.001);
+ const high=drive([{type:'platform',id:'bridge',x:0,z:0,width:.3,depth:.3,height:.03,y:.2,locked:true}]);assert.ok(high.state.sim.z<-.65);assert.ok(high.metrics.peak<.001);
+ const low=drive([{type:'platform',id:'bridge',x:0,z:0,width:.3,depth:.3,height:.03,y:.06,locked:true}]);assert.ok(low.state.sim.z>.15);assert.ok(low.metrics.peak<.001);
 });
 test('painted paths tessellate to 1cm and sample the actual upper terrain',()=>{
  const points=subdivideFieldLine([[0,.3],[0,-.3]]),sample=createTerrainSampler([{type:'hill',x:0,z:0}]);assert.ok(points.length>=61);assert.ok(Math.max(...points.map(p=>sample(...p)))>.019);
  for(let i=1;i<points.length;i++)assert.ok(Math.hypot(points[i][0]-points[i-1][0],points[i][1]-points[i-1][1])<=.01000001);
 });
 test('a line on an upper bridge is invisible from below; a floor tile remains readable',()=>{
- const s=project([{type:'platform',id:'roof',x:0,z:0,width:.6,depth:.6,height:.03,y:.2}],{field:{start:{x:0,z:0,yaw:0}},robot:{lineSensorCount:1},lines:[{points:[[0,.3],[0,-.3]],width:.03}]});stepSimulation(s,0,command);assert.deepEqual(s.sim.lineSignals,[false]);
+ const s=project([{type:'platform',id:'roof',x:0,z:0,width:.6,depth:.6,height:.03,y:.2,locked:true}],{field:{start:{x:0,z:0,yaw:0}},robot:{lineSensorCount:1},lines:[{points:[[0,.3],[0,-.3]],width:.03}]});stepSimulation(s,0,command);assert.deepEqual(s.sim.lineSignals,[false]);
  s.objects.push({type:'track-straight',id:'floor-line',x:0,z:0,width:.3,depth:.3,lineWidth:.03});stepSimulation(s,0,command);assert.deepEqual(s.sim.lineSignals,[true]);
 });
 test('ball and can spawn on solid pedestals and remain stable rather than flying out',()=>{
@@ -69,7 +69,7 @@ test('ball and can spawn on solid pedestals and remain stable rather than flying
  assert.equal(propSupportHeight(s,.5,0),.12);let maxY=0;run(s,3,{...command,powered:false},()=>{for(const o of s.objects.slice(2)){maxY=Math.max(maxY,o.y);assert.ok(Math.abs(o.vy)<1);}});assert.ok(maxY<.13);assert.ok(Math.abs(s.objects[2].y-.12)<.003);assert.ok(Math.abs(s.objects[3].y-.08)<.003);
 });
 test('ball rolls down either face of a physical double-slope module',()=>{
- for(const sign of[-1,1]){const s=project([{type:'hill',id:'hill',x:0,z:0,width:.3,depth:.3,height:.04},{type:'ball',id:'ball',x:.06,z:sign*.05,radius:.025}]);run(s,1.5,{...command,powered:false});assert.ok(sign*s.objects[1].z>.15);}
+ for(const sign of[-1,1]){const s=project([{type:'hill',id:'hill',x:0,z:0,width:.3,depth:.3,height:.04,locked:true},{type:'ball',id:'ball',x:.06,z:sign*.05,radius:.025}]);run(s,1.5,{...command,powered:false});assert.ok(sign*s.objects[1].z>.15);}
 });
 test('fixed integration agrees at 30, 60 and 144 rendered frames per second',()=>{
  const states=[30,60,144].map(fps=>run(project([]),2,command,()=>{},fps));for(const s of states)assert.ok(Math.abs(s.sim.z-states[0].sim.z)<1e-9);

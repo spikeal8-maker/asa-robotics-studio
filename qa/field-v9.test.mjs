@@ -50,7 +50,7 @@ test('held props follow placement while editor gravity is active and settle afte
 });
 test('balls and cans remain dynamic; block and book locking changes actual physical behaviour',()=>{
  assert.equal(isMovableFieldObject({type:'ball',locked:true}),true);assert.equal(isMovableFieldObject({type:'can',locked:true}),true);
- assert.equal(isMovableFieldObject({type:'block'}),true);assert.equal(isMovableFieldObject({type:'book',locked:true}),false);assert.equal(isMovableFieldObject({type:'ramp'}),false);assert.equal(isMovableFieldObject({type:'ramp',locked:false}),true);
+ assert.equal(isMovableFieldObject({type:'block'}),true);assert.equal(isMovableFieldObject({type:'book',locked:true}),false);assert.equal(isMovableFieldObject({type:'ramp'}),true);assert.equal(isMovableFieldObject({type:'ramp',locked:false}),true);
  const movable=project([{type:'block',id:'block',x:0,z:-.25,width:.08,depth:.08,height:.06,mass:.08}]);run(movable,3,{running:true});assert.ok(movable.objects[0].z<-.35);
  const locked=project([{type:'block',id:'block',x:0,z:-.25,width:.08,depth:.08,height:.06,mass:.08,locked:true}]);run(locked,3,{running:true});near(locked.objects[0].z,-.25);assert.ok(locked.sim.z>-.18);
 });

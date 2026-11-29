@@ -64,6 +64,11 @@ function thumbnail(type){
 
 
 Object.assign(icons,{
+ stop:'<rect x="6" y="6" width="12" height="12" rx="1" fill="currentColor" stroke-width="1"/>',
+ lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>',
+ unlock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 7.5-2M12 14v3"/>',
+ pin:'<path d="m9 3 8 2-3 6 3 4-6-1-4 5-1-6-3-3 6-2V3Z"/><path d="m11 14-5 7"/>',
+
  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>',
  plate:'<path d="m3 8 9-5 9 5v8l-9 5-9-5V8Zm0 0 9 5 9-5M12 13v8"/><path d="m8 7 4-2 4 2-4 2-4-2Z"/>',
  motor:'<rect x="4" y="6" width="13" height="12" rx="3"/><path d="M17 10h5v4h-5M2 9h2M2 15h2"/><circle cx="11" cy="12" r="3"/>',

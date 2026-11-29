@@ -1,0 +1,54 @@
+{
+  "revision": 10,
+  "passed": 13,
+  "checks": [
+    "physical variants keep fixed dimensions while primitive edits clamp and snap at 300 mm",
+    "material edits change actual estimated mass and colour; printed PLA respects shell and infill",
+    "applying a complete transform twice keeps custom colour and manual mass",
+    "an explicit catalogue variant replacement adopts physical dimensions without bypassing edit lock",
+    "editor locking prevents transforms and variant replacement independently from physical mobility",
+    "a book rotated onto its edge seats by rotated geometry and survives JSON and reset",
+    "rotating and moving fixed terrain keeps the same physical roof and live support sampler",
+    "a taller default block is detected by the actual author range sensor",
+    "actual author drive pushes movable blocks and books while a fixed wall stays put",
+    "editor lock does not change a moving prop physical trajectory",
+    "a movable ramp is pushed from its high end without a stale terrain sampler holding the robot",
+    "inverted cup has a real recessed foot and supports a ball through its compound collider",
+    "new default teaching field includes visible line/start/checkpoint and fixed assembled relief"
+  ],
+  "measurements": {
+    "printedMass": {
+      "infill10": 0.23041382400000027,
+      "infill100": 1.0713599999999999
+    },
+    "authorBlockRange": 0.3785,
+    "push": {
+      "block-wood": {
+        "propZ": -0.25397748206750703,
+        "robotZ": -0.12412237437390036
+      },
+      "book-ozhegov": {
+        "propZ": -0.3266122082347908,
+        "robotZ": -0.12412237437390036
+      },
+      "ramp": {
+        "propZ": -0.43623605988648695,
+        "robotZ": -0.18618356156085375
+      }
+    },
+    "cupBall": {
+      "x": 0.585,
+      "y": 0.07799798161223806,
+      "z": 0
+    }
+  },
+  "physicalDeviceTest": false,
+  "sourceSha256": {
+    "src/field-catalog-v9.js": "b78656e3bbc3e605de162a67c2f897187ec8b00e5e2c8ae7f797c4552fb1e275",
+    "src/field-properties-v10.js": "d842de5b46359e5de23f30fe368edf0fcee7c485559bd4640dfc9acbc5c999e9",
+    "src/field-runtime-v9.js": "b432702d88b51eceb71603a59767dafae4d939a1b749252a046aac7ea580dc2a",
+    "src/field-geometry-v8.js": "af6735badda9075b5de9e9923e0009ec546dc7aec0675880d8c8b776801d50e6",
+    "src/physics.js": "f8da6fe94dd2c442a211706fef700fbac94d316d3bbf65fe598ac44a54faef01",
+    "qa/field-properties-v10.test.mjs": "6953a44b2db2ede1d99de00f63418a9eda6183bbe712fe8f3acee372aac25e67"
+  }
+}
