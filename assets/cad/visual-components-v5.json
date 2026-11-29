@@ -1,0 +1,103 @@
+{
+  "version": 5,
+  "geometryPolicy": "New wheels and KCD11 are authored dimensioned display reconstructions, not manufacturer CAD. Source CAD surfaces of Arduino, sensors, motors and the 18650 holder are preserved.",
+  "displayMaterials": {
+    "algorithm": "Preserve source colours; lift low-luminance components into matte graphite in sRGB, retain sourceColor on each runtime material. UNO teal, L298N red and TT yellow have display-specific adjustments. CPU shading now multiplies light in linear colour space before converting to sRGB.",
+    "sourceFiles": [
+      "src/component-assets-v4.js",
+      "src/canvas-renderer.js"
+    ]
+  },
+  "wheel-tt65": {
+    "geometryLevel": "dimensioned-reference",
+    "dimensionsMM": [
+      26,
+      65,
+      65
+    ],
+    "type": "Generic five-spoke yellow TT65 wheel with separate rubber tyre and real tread blocks",
+    "sources": [
+      "https://www.dfrobot.com/product-352.html",
+      "https://shop.4tronix.co.uk/products/65mm-yellow-wheel-for-robot-vehicle"
+    ],
+    "verified": "DFRobot FIT0003 diameter65mm and width26mm; 4tronix product photography confirms broad curved five-spoke moulding. Spoke curves and tread are a visual reconstruction; not a manufacturing CAD.",
+    "socketMM": {
+      "diameter": 5.5,
+      "acrossFlats": 3.8,
+      "sourceShaftDiameter": 5.4,
+      "sourceShaftAcrossFlats": 3.7
+    },
+    "socketSource": "Adafruit 3777 attributed STEP shaft mesh: outer end cross-section, Y9.35..13.05mm and Z16.6..22.0mm. Socket adds0.1mm display clearance.",
+    "sourceFiles": [
+      "src/standard-wheels-v5.js"
+    ]
+  },
+  "wheel-tt60": {
+    "geometryLevel": "dimensioned-reference",
+    "sources": [
+      "https://www.adafruit.com/product/3757"
+    ],
+    "verified": "Manufacturer lists59.8mm tyre diameter and55.9mm rim. Five narrow slotted spokes and four inner holes reconstructed from manufacturer photographs. Existing13mm catalogue envelope retained; no claim that the web page specifies this width.",
+    "sourceFiles": [
+      "src/standard-wheels-v5.js"
+    ]
+  },
+  "power-switch": {
+    "geometryLevel": "dimensioned-reference",
+    "type": "KCD11 miniature rocker,2terminals,SPST",
+    "source": "https://www.kjele.com/product/rocker-switch-kcd-series-kcd11.html",
+    "manufacturerDrawing": "https://wm.cdn.cn86.cn/kjele/2025/05/246df8ed37hequzk.jpg",
+    "bezelMM": [
+      10.5,
+      15
+    ],
+    "insertionBodyMM": [
+      9,
+      13.2
+    ],
+    "terminalTipToBezelTopMM": 16.6,
+    "mountingPlaneYMM": 15.1,
+    "totalHeightMM": 19.09946,
+    "verificationLimit": "19.1mm top envelope includes reconstructed rocker inclination. The user plate has a9.5×14.5mm opening and the body fits that envelope; clip retention and manufacturing tolerance require the physical switch specimen.",
+    "sourceFiles": [
+      "src/component-assets-v4.js"
+    ]
+  },
+  "isamu-mg996r": {
+    "sourceType": "Existing attributed community STEP",
+    "sourceFile": "assets/cad/Servo-MG996R.step",
+    "transform": "180degrees about X. Source output shaft [10.5,-44.4,0]mm becomes[10.5,44.4,0]mm. Source bottom plane is graphite; only shaft surfaces are metal.",
+    "shaftAxis": "Y",
+    "mountingHolesMM": [
+      [
+        -24.3,
+        28.4,
+        -5.2
+      ],
+      [
+        -24.3,
+        28.4,
+        5.2
+      ],
+      [
+        24.3,
+        28.4,
+        -5.2
+      ],
+      [
+        24.3,
+        28.4,
+        5.2
+      ]
+    ],
+    "mountingHoleDiameterMM": 4.3,
+    "manufacturerReference": "https://towerpro.com.tw/product/mg996r/",
+    "dimensionCaveat": "The preserved community CAD is53.8×44.4×20mm including mounting ears; the TowerPro page lists body dimensions40.7×19.7×42.9mm. The application does not silently rescale the source assembly."
+  },
+  "addedDisplayMarkings": {
+    "18650": "Two nonbranded white18650 format labels, curved over the original STEP cell surfaces. RGBA DataTexture also rendered by the software renderer.",
+    "UNO R3": "Small added white identification on a bare PCB area: x−19.5..−0.5mm,z−19..−15mm,y4.34mm. A152-ray probe found no overlapping components. Not a full source/factory silkscreen.",
+    "KCD11": "Added I/O marks on the switch rocker."
+  },
+  "validation": "qa/visual-components-v5.test.mjs; qa/renderer-v3.test.mjs; offscreen software-rendered visual inspection"
+}

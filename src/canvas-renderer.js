@@ -1,0 +1,351 @@
+import * as THREE from 'three';
+
+// Deterministic software rendering of the actual Three.js triangles. The depth
+// buffer is essential for CAD: sorting whole triangles can draw a hidden rear
+// face over a hole, or split a motor housing into apparently disconnected bits.
+// This renderer is also used for small catalogue previews, which do not need a
+// separate WebGL context for every card.
+export class CanvasSceneRenderer {
+  constructor({ mini = false, maxPixels } = {}) {
+    this.domElement = document.createElement('canvas');
+    this.context = this.domElement.getContext('2d', { alpha: false });
+    if (!this.context) throw new Error('Canvas 2D is unavailable');
+    this.isSoftwareRenderer = true;
+    this.mini = mini;
+    this.maxPixels = maxPixels || (mini ? 100000 : 900000);
+    this.shadowMap = { enabled: false, type: null };
+    this.outputColorSpace = THREE.SRGBColorSpace;
+    this.toneMappingExposure = 1;
+    this.info = { render: { triangles: 0, calls: 0 } };
+    this.width = 1; this.height = 1; this.pixelRatio = 1;
+    this.renderWidth = 1; this.renderHeight = 1; this.scale = 1;
+    this.cache = new WeakMap(); this.textureCache = new WeakMap(); this.paletteCache = new Map();
+    this.transparent = []; this.lines = []; this.overlay = [];
+    this.projected = new Float64Array(256); this.vertexLight = new Float32Array(256);
+    this.vp = new THREE.Matrix4(); this.mvp = new THREE.Matrix4();
+    this.normalMatrix = new THREE.Matrix3();
+    this.instanceMatrix = new THREE.Matrix4(); this.modelMatrix = new THREE.Matrix4();
+    this.color = new THREE.Color(); this.bg = new THREE.Color();
+    this.frustum = new THREE.Frustum();
+    this.lastRender = 0;
+    this.littleEndian = new Uint8Array(new Uint32Array([0x01020304]).buffer)[0] === 4;
+    this.setSize(1, 1);
+  }
+
+  pack(r, g, b) {
+    r = Math.round(Math.max(0, Math.min(255, r))); g = Math.round(Math.max(0, Math.min(255, g))); b = Math.round(Math.max(0, Math.min(255, b)));
+    return this.littleEndian ? ((255 << 24) | (b << 16) | (g << 8) | r) >>> 0 : ((r << 24) | (g << 16) | (b << 8) | 255) >>> 0;
+  }
+
+  setPixelRatio(ratio) { this.pixelRatio = Math.min(1.5, Math.max(.65, ratio)); }
+
+  setSize(width, height, updateStyle = false) {
+    this.width = Math.max(1, width); this.height = Math.max(1, height);
+    this.scale = Math.min(this.pixelRatio, Math.sqrt(this.maxPixels / (this.width * this.height)));
+    const w = Math.max(1, Math.round(this.width * this.scale)), h = Math.max(1, Math.round(this.height * this.scale));
+    if (!this.imageData || this.domElement.width !== w || this.domElement.height !== h) {
+      this.domElement.width = w; this.domElement.height = h;
+      this.imageData = this.context.createImageData(w, h);
+      this.pixels = this.imageData.data;
+      this.pixels32 = new Uint32Array(this.pixels.buffer, this.pixels.byteOffset, w * h);
+      this.depth = new Float32Array(w * h);
+    }
+    this.renderWidth = w; this.renderHeight = h;
+    if (updateStyle) { this.domElement.style.width = `${width}px`; this.domElement.style.height = `${height}px`; }
+  }
+
+  geometryData(geometry) {
+    const pos = geometry.attributes.position;
+    if (!pos) return null;
+    const cached = this.cache.get(geometry);
+    const normal = geometry.attributes.normal, uv = geometry.attributes.uv;
+    if (cached && cached.version === pos.version && cached.normalVersion === normal?.version) return cached;
+    const count = pos.count, positions = new Float32Array(count * 3);
+    const normals = normal ? new Float32Array(count * 3) : null;
+    for (let i = 0; i < count; i++) {
+      positions[i * 3] = pos.getX(i); positions[i * 3 + 1] = pos.getY(i); positions[i * 3 + 2] = pos.getZ(i);
+      if (normal) { normals[i * 3] = normal.getX(i); normals[i * 3 + 1] = normal.getY(i); normals[i * 3 + 2] = normal.getZ(i); }
+    }
+    const indices = geometry.index ? geometry.index.array : null;
+    const data = { positions, indices, normals, count, num: indices ? indices.length : count, uv, colors: geometry.attributes.color, version: pos.version, normalVersion: normal?.version };
+    this.cache.set(geometry, data); return data;
+  }
+
+  textureData(texture) {
+    if (!texture?.image) return null;
+    const image = texture.image;
+    const cached = this.textureCache.get(texture);
+    if (cached && cached.version === texture.version) return cached;
+    const width = image.width || image.videoWidth, height = image.height || image.videoHeight;
+    if (!width || !height) return null;
+    try {
+      let pixels;
+      if (image.data && image.data.length === width * height * 4) pixels = image.data;
+      else {
+        const c = document.createElement('canvas'); c.width = width; c.height = height;
+        const ctx = c.getContext('2d', { willReadFrequently: true }); ctx.drawImage(image, 0, 0);
+        pixels = ctx.getImageData(0, 0, width, height).data;
+      }
+      const data = { pixels, width, height, flipY: texture.flipY !== false, version: texture.version };
+      this.textureCache.set(texture, data); return data;
+    } catch { return null; }
+  }
+
+  palette(r, g, b) {
+    const key = `${r | 0},${g | 0},${b | 0}`;
+    let p = this.paletteCache.get(key);
+    if (!p) {
+      p = new Uint32Array(256);
+      // Light belongs in linear colour space. Multiplying sRGB bytes made a
+      // graphite housing look almost black on its shaded faces and concealed
+      // the genuine CAD detail. This lookup costs no per-pixel conversions.
+      const toLinear = byte => { const c = byte / 255; return c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; };
+      const toDisplay = c => (c <= .0031308 ? c * 12.92 : 1.055 * c ** (1 / 2.4) - .055) * 255;
+      const lr = toLinear(r), lg = toLinear(g), lb = toLinear(b);
+      for (let i = 0; i < 256; i++) p[i] = this.pack(toDisplay(lr * i / 200), toDisplay(lg * i / 200), toDisplay(lb * i / 200));
+      this.paletteCache.set(key, p);
+    }
+    return p;
+  }
+
+  light(nx, ny, nz, back = false, metallic = false) {
+    const m = this.normalMatrix.elements;
+    let x = m[0] * nx + m[3] * ny + m[6] * nz;
+    let y = m[1] * nx + m[4] * ny + m[7] * nz;
+    let z = m[2] * nx + m[5] * ny + m[8] * nz;
+    const len = Math.hypot(x, y, z) || 1, flip = back ? -1 / len : 1 / len;
+    x *= flip; y *= flip; z *= flip;
+    const key = Math.max(0, x * .447 + y * .745 + z * .496);
+    const fill = Math.max(0, x * -.577 + y * .577 + z * -.577);
+    return Math.max(.35, Math.min(1.10, metallic ? .46 + key * .51 + fill * .13 : .48 + key * .48 + fill * .11 + y * .03));
+  }
+
+  projectVertices(data) {
+    const len = data.count * 6;
+    if (this.projected.length < len) this.projected = new Float64Array(len * 2);
+    if (this.vertexLight.length < data.count) this.vertexLight = new Float32Array(data.count * 2);
+    const out = this.projected, p = data.positions, m = this.mvp.elements, hw = this.renderWidth / 2, hh = this.renderHeight / 2;
+    for (let i = 0; i < data.count; i++) {
+      const x = p[i * 3], y = p[i * 3 + 1], z = p[i * 3 + 2], k = i * 6;
+      const cw = m[3] * x + m[7] * y + m[11] * z + m[15], cz = m[2] * x + m[6] * y + m[10] * z + m[14];
+      const iw = Math.abs(cw) > 1e-20 ? 1 / cw : 1e20;
+      out[k] = (m[0] * x + m[4] * y + m[8] * z + m[12]) * iw * hw + hw;
+      out[k + 1] = -(m[1] * x + m[5] * y + m[9] * z + m[13]) * iw * hh + hh;
+      out[k + 2] = cz * iw; out[k + 3] = cw; out[k + 4] = cz; out[k + 5] = iw;
+    }
+    return out;
+  }
+
+  collectMesh(object, modelMatrix) {
+    const data = this.geometryData(object.geometry); if (!data) return;
+    this.mvp.multiplyMatrices(this.vp, modelMatrix); this.normalMatrix.getNormalMatrix(modelMatrix);
+    const p = this.projectVertices(data), idx = data.indices, mirrored = modelMatrix.determinant() < 0;
+    const mats = Array.isArray(object.material) ? object.material : [object.material];
+    const groups = Array.isArray(object.material) && object.geometry.groups.length ? object.geometry.groups : [{ start: 0, count: data.num, materialIndex: 0 }];
+    const range = object.geometry.drawRange;
+    const from = range?.start || 0, to = Math.min(data.num, Number.isFinite(range?.count) ? from + range.count : data.num);
+    for (const group of groups) {
+      const mat = mats[group.materialIndex] || mats[0];
+      // ShadowMaterial only receives a shadow map. A software renderer without
+      // shadow maps must leave that surface transparent, not paint its colour.
+      if (!mat || !mat.visible || mat.opacity <= 0 || mat.isShadowMaterial) continue;
+      (mat.color || this.bg.set('#ffffff')).getRGB(this.color, THREE.SRGBColorSpace);
+      const r = this.color.r * 255, g = this.color.g * 255, b = this.color.b * 255;
+      const basic = mat.isMeshBasicMaterial, metallic = (mat.metalness || 0) > .35;
+      const texture = this.textureData(mat.map);
+      const state = { r, g, b, palette: this.palette(r, g, b), opacity: mat.opacity ?? 1, depthTest: mat.depthTest !== false, depthWrite: mat.depthWrite !== false, bias: mat.polygonOffset ? -.000005 : 0, texture, order: object.renderOrder || 0 };
+      const transparency = mat.transparent || state.opacity < .999;
+      const start = Math.max(from, group.start), end = Math.min(to, group.start + group.count);
+      for (let n = start; n + 2 < end; n += 3) {
+        const ia = idx ? idx[n] : n, ib = idx ? idx[n + 1] : n + 1, ic = idx ? idx[n + 2] : n + 2;
+        const a = ia * 6, b0 = ib * 6, c = ic * 6;
+        const nearA = p[a + 4] + p[a + 3], nearB = p[b0 + 4] + p[b0 + 3], nearC = p[c + 4] + p[c + 3];
+        if (nearA < 0 && nearB < 0 && nearC < 0) continue;
+        if (p[a + 4] > p[a + 3] && p[b0 + 4] > p[b0 + 3] && p[c + 4] > p[c + 3]) continue;
+        const ax = p[a], ay = p[a + 1], bx = p[b0], by = p[b0 + 1], cx = p[c], cy = p[c + 1];
+        const area = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
+        let facingArea = area;
+        if (nearA < 0 || nearB < 0 || nearC < 0) {
+          // Screen-space winding reverses when a vertex is behind the camera.
+          // Determine it in homogeneous coordinates before clipping, otherwise
+          // a large ground plane is incorrectly lit as its downward-facing side.
+          const m = this.mvp.elements, v = data.positions;
+          const clip = [ia, ib, ic].map(index => {
+            const x = v[index * 3], y = v[index * 3 + 1], z = v[index * 3 + 2];
+            return [m[0] * x + m[4] * y + m[8] * z + m[12], m[1] * x + m[5] * y + m[9] * z + m[13], m[3] * x + m[7] * y + m[11] * z + m[15]];
+          });
+          const [a0, b1, c2] = clip;
+          facingArea = -(a0[0] * (b1[1] * c2[2] - b1[2] * c2[1]) - a0[1] * (b1[0] * c2[2] - b1[2] * c2[0]) + a0[2] * (b1[0] * c2[1] - b1[1] * c2[0]));
+        }
+        const front = mirrored ? facingArea > 0 : facingArea < 0;
+        if (mat.side === THREE.FrontSide && !front || mat.side === THREE.BackSide && front) continue;
+        if (nearA >= 0 && nearB >= 0 && nearC >= 0) {
+          if (Math.abs(area) < .00001) continue;
+          if (Math.max(ax, bx, cx) < 0 || Math.min(ax, bx, cx) >= this.renderWidth || Math.max(ay, by, cy) < 0 || Math.min(ay, by, cy) >= this.renderHeight) continue;
+        }
+        let la = 1, lb = 1, lc = 1;
+        if (!basic) {
+          if (data.normals && !mat.flatShading) {
+            const ns = data.normals;
+            la = this.light(ns[ia * 3], ns[ia * 3 + 1], ns[ia * 3 + 2], !front, metallic);
+            lb = this.light(ns[ib * 3], ns[ib * 3 + 1], ns[ib * 3 + 2], !front, metallic);
+            lc = this.light(ns[ic * 3], ns[ic * 3 + 1], ns[ic * 3 + 2], !front, metallic);
+          } else {
+            const v = data.positions, ai = ia * 3, bi = ib * 3, ci = ic * 3;
+            const ux = v[bi] - v[ai], uy = v[bi + 1] - v[ai + 1], uz = v[bi + 2] - v[ai + 2];
+            const vx = v[ci] - v[ai], vy = v[ci + 1] - v[ai + 1], vz = v[ci + 2] - v[ai + 2];
+            la = lb = lc = this.light(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx, !front, metallic);
+          }
+        }
+        const uv = data.uv;
+        const f = { x0: ax, y0: ay, z0: p[a + 2], q0: p[a + 5], l0: la, u0: texture ? uv?.getX(ia) || 0 : 0, v0: texture ? uv?.getY(ia) || 0 : 0,
+          x1: bx, y1: by, z1: p[b0 + 2], q1: p[b0 + 5], l1: lb, u1: texture ? uv?.getX(ib) || 0 : 0, v1: texture ? uv?.getY(ib) || 0 : 0,
+          x2: cx, y2: cy, z2: p[c + 2], q2: p[c + 5], l2: lc, u2: texture ? uv?.getX(ic) || 0 : 0, v2: texture ? uv?.getY(ic) || 0 : 0,
+          depth: (p[a + 3] + p[b0 + 3] + p[c + 3]) / 3, state };
+        if (nearA < 0 || nearB < 0 || nearC < 0) this.clipNear(f, [ia, ib, ic], data, transparency);
+        else this.submitTriangle(f, transparency);
+      }
+    }
+  }
+
+  clipNear(f, indices, data, transparent) {
+    const m = this.mvp.elements, verts = indices.map((index, i) => {
+      const p = data.positions, x = p[index * 3], y = p[index * 3 + 1], z = p[index * 3 + 2];
+      return [m[0] * x + m[4] * y + m[8] * z + m[12], m[1] * x + m[5] * y + m[9] * z + m[13], m[2] * x + m[6] * y + m[10] * z + m[14], m[3] * x + m[7] * y + m[11] * z + m[15], f['u' + i], f['v' + i], f['l' + i]];
+    });
+    const out = [];
+    for (let i = 0; i < 3; i++) {
+      const a = verts[i], b = verts[(i + 1) % 3], da = a[2] + a[3], db = b[2] + b[3];
+      if (da >= 0) out.push(a);
+      if ((da >= 0) !== (db >= 0)) { const t = da / (da - db); out.push(a.map((v, j) => v + (b[j] - v) * t)); }
+    }
+    for (let i = 1; i + 1 < out.length; i++) {
+      const tri = { state: f.state, depth: f.depth }, points = [out[0], out[i], out[i + 1]];
+      points.forEach((p, k) => { const q = 1 / p[3]; tri['x' + k] = (p[0] * q + 1) * this.renderWidth / 2; tri['y' + k] = (1 - p[1] * q) * this.renderHeight / 2; tri['z' + k] = p[2] * q; tri['q' + k] = q; tri['u' + k] = p[4]; tri['v' + k] = p[5]; tri['l' + k] = p[6]; });
+      this.submitTriangle(tri, transparent);
+    }
+  }
+
+  submitTriangle(f, transparent) {
+    this.info.render.triangles++;
+    if (!f.state.depthTest) this.overlay.push(f);
+    else if (transparent) this.transparent.push(f);
+    else this.rasterTriangle(f);
+  }
+
+  rasterTriangle(f) {
+    const s = f.state, w = this.renderWidth, h = this.renderHeight;
+    const minX = Math.max(0, Math.floor(Math.min(f.x0, f.x1, f.x2))), maxX = Math.min(w - 1, Math.ceil(Math.max(f.x0, f.x1, f.x2)));
+    const minY = Math.max(0, Math.floor(Math.min(f.y0, f.y1, f.y2))), maxY = Math.min(h - 1, Math.ceil(Math.max(f.y0, f.y1, f.y2)));
+    const area = (f.y1 - f.y2) * (f.x0 - f.x2) + (f.x2 - f.x1) * (f.y0 - f.y2);
+    if (!Number.isFinite(area) || Math.abs(area) < .000001 || minX > maxX || minY > maxY) return;
+    const inv = 1 / area, dx0 = (f.y1 - f.y2) * inv, dy0 = (f.x2 - f.x1) * inv;
+    const dx1 = (f.y2 - f.y0) * inv, dy1 = (f.x0 - f.x2) * inv;
+    let row0 = ((f.y1 - f.y2) * (minX + .5 - f.x2) + (f.x2 - f.x1) * (minY + .5 - f.y2)) * inv;
+    let row1 = ((f.y2 - f.y0) * (minX + .5 - f.x2) + (f.x0 - f.x2) * (minY + .5 - f.y2)) * inv;
+    const z0 = f.z0 - f.z2, z1 = f.z1 - f.z2, l0 = f.l0 - f.l2, l1 = f.l1 - f.l2;
+    const depth = this.depth, pixels32 = this.pixels32, pixels = this.pixels;
+    const flat = Math.abs(l0) + Math.abs(l1) < .015, flatColor = s.palette[Math.max(0, Math.min(255, f.l2 * 200)) | 0];
+    const tex = s.texture, opaque = s.opacity > .999 && !tex;
+    const u0 = f.u0 * f.q0, u1 = f.u1 * f.q1, u2 = f.u2 * f.q2, v0 = f.v0 * f.q0, v1 = f.v1 * f.q1, v2 = f.v2 * f.q2;
+    for (let y = minY; y <= maxY; y++) {
+      let a = row0, b = row1, pi = y * w + minX;
+      for (let x = minX; x <= maxX; x++, pi++, a += dx0, b += dx1) {
+        if (a < -1e-8 || b < -1e-8 || a + b > 1.00000001) continue;
+        const z = f.z2 + a * z0 + b * z1 + s.bias;
+        if (z < -1.000001 || z > 1.000001 || s.depthTest && z > depth[pi] + .0000002) continue;
+        const light = flat ? f.l2 : f.l2 + a * l0 + b * l1;
+        if (opaque) {
+          pixels32[pi] = flat ? flatColor : s.palette[Math.max(0, Math.min(255, light * 200)) | 0];
+          if (s.depthWrite) depth[pi] = z;
+          continue;
+        }
+        let r = s.r * light, g = s.g * light, bb = s.b * light, alpha = s.opacity;
+        if (tex) {
+          const c = 1 - a - b, q = a * f.q0 + b * f.q1 + c * f.q2;
+          const uu = Math.max(0, Math.min(.999999, (a * u0 + b * u1 + c * u2) / q));
+          let vv = (a * v0 + b * v1 + c * v2) / q; if (tex.flipY) vv = 1 - vv;
+          vv = Math.max(0, Math.min(.999999, vv));
+          const tp = ((vv * tex.height | 0) * tex.width + (uu * tex.width | 0)) * 4, td = tex.pixels;
+          r *= td[tp] / 255; g *= td[tp + 1] / 255; bb *= td[tp + 2] / 255; alpha *= td[tp + 3] / 255;
+        }
+        if (alpha <= .001) continue;
+        if (alpha >= .999) pixels32[pi] = this.pack(r, g, bb);
+        else { const pp = pi * 4, invAlpha = 1 - alpha; pixels[pp] = r * alpha + pixels[pp] * invAlpha; pixels[pp + 1] = g * alpha + pixels[pp + 1] * invAlpha; pixels[pp + 2] = bb * alpha + pixels[pp + 2] * invAlpha; }
+        if (s.depthWrite) depth[pi] = z;
+      }
+      row0 += dy0; row1 += dy1;
+    }
+    this.info.render.calls++;
+  }
+
+  collectLine(object) {
+    const data = this.geometryData(object.geometry), mat = Array.isArray(object.material) ? object.material[0] : object.material;
+    if (!data || !mat || !mat.visible || mat.opacity <= 0) return;
+    this.mvp.multiplyMatrices(this.vp, object.matrixWorld);
+    const p = this.projectVertices(data), idx = data.indices, stride = object.isLineSegments ? 2 : 1;
+    (mat.color || this.bg.set('#d7dce5')).getRGB(this.color, THREE.SRGBColorSpace);
+    let r = this.color.r * 255, g = this.color.g * 255, b = this.color.b * 255;
+    const range = object.geometry.drawRange;
+    const start = range?.start || 0, end = Math.min(data.num, Number.isFinite(range?.count) ? start + range.count : data.num);
+    for (let i = start; i + 1 < end; i += stride) {
+      const ia = idx ? idx[i] : i, ib = idx ? idx[i + 1] : i + 1, a = ia * 6, bb = ib * 6;
+      if (p[a + 3] <= 0 || p[bb + 3] <= 0 || p[a + 2] < -1 || p[bb + 2] < -1) continue;
+      if (mat.vertexColors && data.colors) { this.color.setRGB(data.colors.getX(ia), data.colors.getY(ia), data.colors.getZ(ia)); this.color.getRGB(this.color, THREE.SRGBColorSpace); r = this.color.r * 255; g = this.color.g * 255; b = this.color.b * 255; }
+      this.lines.push({ x0: p[a], y0: p[a + 1], z0: p[a + 2], x1: p[bb], y1: p[bb + 1], z1: p[bb + 2], r, g, b, opacity: mat.opacity ?? 1, depthTest: mat.depthTest !== false, width: (object.userData.cpuLineWidth || (mat.depthTest === false ? 1.7 : .7)) * this.scale, bias: object.userData.cpuDepthBias ?? .000003, tolerance: object.userData.featureEdges ? .0000004 : .000005 });
+    }
+  }
+
+  rasterLine(line) {
+    const w = this.renderWidth, h = this.renderHeight, dx = line.x1 - line.x0, dy = line.y1 - line.y0;
+    // Clip screen-space lines before stepping, so a close camera never produces
+    // millions of DDA samples for a single off-screen grid segment.
+    let t0 = 0, t1 = 1;
+    for (const [p, q] of [[-dx, line.x0], [dx, w - 1 - line.x0], [-dy, line.y0], [dy, h - 1 - line.y0]]) {
+      if (p === 0) { if (q < 0) return; continue; }
+      const t = q / p; if (p < 0) t0 = Math.max(t0, t); else t1 = Math.min(t1, t);
+    }
+    if (t0 > t1) return;
+    const sx = line.x0 + dx * t0, sy = line.y0 + dy * t0, ex = line.x0 + dx * t1, ey = line.y0 + dy * t1;
+    const samples = Math.max(1, Math.ceil(Math.max(Math.abs(ex - sx), Math.abs(ey - sy)))), radius = Math.max(.55, line.width / 2);
+    for (let i = 0; i <= samples; i++) {
+      const f = i / samples, x = sx + (ex - sx) * f, y = sy + (ey - sy) * f, t = t0 + (t1 - t0) * f;
+      const z = line.z0 + (line.z1 - line.z0) * t - line.bias;
+      for (let py = Math.floor(y - radius); py <= Math.ceil(y + radius); py++) for (let px = Math.floor(x - radius); px <= Math.ceil(x + radius); px++) {
+        if (px < 0 || px >= w || py < 0 || py >= h) continue;
+        const pi = py * w + px; if (line.depthTest && z > this.depth[pi] + line.tolerance) continue;
+        const cover = Math.max(0, Math.min(1, radius + .5 - Math.hypot(px + .5 - x, py + .5 - y))), alpha = cover * line.opacity;
+        if (!alpha) continue; const pp = pi * 4, inv = 1 - alpha;
+        this.pixels[pp] = line.r * alpha + this.pixels[pp] * inv; this.pixels[pp + 1] = line.g * alpha + this.pixels[pp + 1] * inv; this.pixels[pp + 2] = line.b * alpha + this.pixels[pp + 2] * inv;
+      }
+    }
+  }
+
+  render(scene, camera) {
+    this.lastRender = performance.now();
+    (scene.background?.isColor ? scene.background : this.bg.set('#eef1f6')).getRGB(this.color, THREE.SRGBColorSpace);
+    this.pixels32.fill(this.pack(this.color.r * 255, this.color.g * 255, this.color.b * 255)); this.depth.fill(Infinity);
+    this.transparent.length = 0; this.lines.length = 0; this.overlay.length = 0;
+    this.info.render.triangles = 0; this.info.render.calls = 0;
+    scene.updateMatrixWorld(); if (camera.parent === null) camera.updateMatrixWorld();
+    this.vp.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); this.frustum.setFromProjectionMatrix(this.vp);
+    scene.traverseVisible(object => {
+      if (object.userData.cpuSkip) return;
+      if (object.isMesh) {
+        if (!object.isInstancedMesh && !this.frustum.intersectsObject(object)) return;
+        if (object.isInstancedMesh) {
+          for (let i = 0; i < object.count; i++) { object.getMatrixAt(i, this.instanceMatrix); this.modelMatrix.multiplyMatrices(object.matrixWorld, this.instanceMatrix); this.collectMesh(object, this.modelMatrix); }
+        } else this.collectMesh(object, object.matrixWorld);
+      } else if (object.isLine) this.collectLine(object);
+    });
+    this.transparent.sort((a, b) => a.state.order - b.state.order || b.depth - a.depth);
+    for (const triangle of this.transparent) this.rasterTriangle(triangle);
+    for (const line of this.lines) if (line.depthTest) this.rasterLine(line);
+    for (const triangle of this.overlay) this.rasterTriangle(triangle);
+    for (const line of this.lines) if (!line.depthTest) this.rasterLine(line);
+    this.context.putImageData(this.imageData, 0, 0);
+  }
+
+  dispose() { this.transparent.length = 0; this.lines.length = 0; this.overlay.length = 0; this.cache = new WeakMap(); this.textureCache = new WeakMap(); this.paletteCache.clear(); }
+  forceContextLoss() {}
+}

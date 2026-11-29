@@ -1,0 +1,61 @@
+/** Shared field dimensions and solid profiles. Metres, +Y up, -Z forward. */
+export const FIELD_TILE_SIZE = .3;
+export const TERRAIN_TYPES = Object.freeze(['ramp','platform','hill']);
+export const isTerrainType = type => TERRAIN_TYPES.includes(type);
+const n=(v,d=0)=>Number.isFinite(Number(v))?Number(v):d;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+export const FIELD_OBJECT_DEFAULTS = Object.freeze({
+ wall:{width:.8,depth:.11,height:.24,color:'#d0cfc9',label:'Стена'},
+ block:{width:.3,depth:.3,height:.1,color:'#d9b98a',label:'Брусок'},
+ ball:{radius:.04,color:'#f07b68',label:'Мяч'},
+ can:{radius:.033,height:.115,color:'#b8c4ce',label:'Банка'},
+ ramp:{width:.3,depth:.3,height:.03,color:'#b4c5e4',label:'Заезд / съезд'},
+ platform:{width:.3,depth:.3,height:.03,color:'#bdcde4',label:'Подиум'},
+ hill:{width:.3,depth:.3,height:.02,color:'#acbfdc',label:'Подъём и спуск'},
+ arch:{width:.3,depth:.08,height:.18,color:'#d7d4cb',label:'Арка'},
+ 'track-straight':{width:.3,depth:.3,height:.002,color:'#fafafa',label:'Прямая · 30 × 30'},
+ 'track-curve':{width:.3,depth:.3,height:.002,color:'#fafafa',label:'Поворот · 30 × 30'},
+ 'track-cross':{width:.3,depth:.3,height:.002,color:'#fafafa',label:'Перекрёсток · 30 × 30'},
+ 'track-tjunction':{width:.3,depth:.3,height:.002,color:'#fafafa',label:'Т-развилка · 30 × 30'},
+});
+export function fieldObjectDimensions(o={}) {
+ const scale=clamp(n(o.scale,1),.1,5),d=FIELD_OBJECT_DEFAULTS[o.type]||{width:.3,depth:.3,height:.01};
+ return {width:clamp(n(o.width,d.width??(d.radius*2||.3))*scale,.005,10),depth:clamp(n(o.depth,d.depth??(d.radius*2||.3))*scale,.005,10),height:clamp(n(o.height,d.height??(d.radius*2||.01))*scale,.002,10),radius:clamp(n(o.radius,d.radius??.04)*scale,.005,2),scale};
+}
+export function fieldLocalPoint(x,z,o) {const c=Math.cos(n(o.rotation)),s=Math.sin(n(o.rotation)),dx=x-n(o.x),dz=z-n(o.z);return{x:c*dx-s*dz,z:s*dx+c*dz};}
+function section(type,z,d){return type==='platform'?d.height:type==='hill'?d.height*Math.max(0,1-Math.abs(z)/(d.depth/2)):d.height*clamp(.5-z/d.depth,0,1);}
+export function terrainSurfaceAt(o,x,z){
+ if(!isTerrainType(o.type))return null;
+ const p=fieldLocalPoint(x,z,o),d=fieldObjectDimensions(o);
+ if(Math.abs(p.x)>d.width/2+1e-8||Math.abs(p.z)>d.depth/2+1e-8)return null;
+ const bottom=n(o.y);return{bottom,top:bottom+section(o.type,p.z,d)};
+}
+/** referenceY prevents a robot under a raised bridge from jumping onto its roof. */
+export function createTerrainSampler(objects=[]){
+ const entries=objects.filter(o=>isTerrainType(o.type)).map(o=>({type:o.type,x:n(o.x),z:n(o.z),bottom:n(o.y),c:Math.cos(n(o.rotation)),s:Math.sin(n(o.rotation)),d:fieldObjectDimensions(o)}));
+ return (x,z,referenceY=Infinity)=>{
+  let top=0;
+  for(const o of entries){const dx=x-o.x,dz=z-o.z,px=o.c*dx-o.s*dz,pz=o.s*dx+o.c*dz;
+   if(Math.abs(px)>o.d.width/2+1e-8||Math.abs(pz)>o.d.depth/2+1e-8||o.bottom>referenceY+1e-8)continue;
+   top=Math.max(top,o.bottom+section(o.type,pz,o.d));
+  }
+  return top;
+ };
+}
+export function getTerrainPolyhedron(o){
+ const {width:w,depth:d,height:h}=fieldObjectDimensions(o);
+ if(o.type==='platform')return{vertices:[[-w/2,0,d/2],[w/2,0,d/2],[w/2,0,-d/2],[-w/2,0,-d/2],[-w/2,h,d/2],[w/2,h,d/2],[w/2,h,-d/2],[-w/2,h,-d/2]],faces:[[0,3,2,1],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7],[4,5,6,7]]};
+ if(o.type!=='ramp'&&o.type!=='hill')throw Error('Неизвестный тип рельефа: '+o.type);
+ const ridge=o.type==='hill'?0:-d/2;
+ return{vertices:[[-w/2,0,d/2],[w/2,0,d/2],[w/2,0,-d/2],[-w/2,0,-d/2],[-w/2,h,ridge],[w/2,h,ridge]],faces:[[0,3,2,1],[0,1,5,4],[3,4,5,2],[0,4,3],[1,2,5]]};
+}
+export function modularRampCourse({x=0,z=0,width=.3,depth=.3,height=.03,y=0}={}){
+ return [{...FIELD_OBJECT_DEFAULTS.ramp,id:'module-climb',type:'ramp',x,z:z+depth,width,depth,height,y,rotation:0},{...FIELD_OBJECT_DEFAULTS.platform,id:'module-platform',type:'platform',x,z,width,depth,height,y,rotation:0},{...FIELD_OBJECT_DEFAULTS.ramp,id:'module-descent',type:'ramp',x,z:z-depth,width,depth,height,y,rotation:Math.PI}];
+}
+export function terrainSlopeDegrees(o){const d=fieldObjectDimensions(o);return o.type==='platform'?0:Math.atan2(d.height,o.type==='hill'?d.depth/2:d.depth)*180/Math.PI;}
+export function subdivideFieldLine(input=[],maxStep=.01){
+ const points=input.filter(p=>Array.isArray(p)&&p.length>=2&&Number.isFinite(+p[0])&&Number.isFinite(+p[1])).map(p=>[+p[0],+p[1]]),out=[];
+ if(!points.length)return out;out.push(points[0]);
+ for(let i=1;i<points.length;i++){const a=points[i-1],b=points[i],count=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/maxStep));for(let j=1;j<=count;j++){const t=j/count;out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]);}}
+ return out;
+}

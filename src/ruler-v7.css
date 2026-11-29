@@ -1,0 +1,18 @@
+.robot-ruler{position:absolute;inset:0;z-index:8;pointer-events:none;overflow:hidden}
+.robot-ruler[hidden]{display:none}
+.ruler-drawing{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ruler-controls{position:absolute;top:10px;left:10px;display:flex;align-items:center;flex-wrap:wrap;gap:4px;max-width:calc(100% - 20px);padding:5px 7px;background:#fffffff5;border:1px solid #e0e5ef;border-radius:9px;box-shadow:0 3px 12px #2834480c;pointer-events:auto;color:#202c41}
+.ruler-controls select{height:28px;padding:0 24px 0 6px;border:0;background-color:transparent;font:inherit;font-size:12px;max-width:185px;color:#202c41}
+.ruler-controls button{display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:5px;background:transparent;color:#526078;cursor:pointer}
+.ruler-controls button:hover{background:#eef0ff;color:#4053d3}
+.ruler-controls button[hidden]{display:none}
+.ruler-controls output{flex-basis:100%;padding:0 5px 3px;font-size:11px;font-variant-numeric:tabular-nums;line-height:1.4;max-width:290px}
+@media(max-width:900px){.ruler-controls{top:6px;left:6px;padding:3px 5px;max-width:calc(100% - 12px);border-radius:7px}.ruler-controls select{font-size:12px;height:28px;max-width:165px}.ruler-controls output{font-size:11px;max-width:270px}.ruler-controls button{width:28px;height:28px}}
+@media(max-width:900px) and (pointer:coarse){.ruler-controls select{font-size:16px;max-width:205px}}
+.robot-balance{position:absolute;inset:0;z-index:7;pointer-events:none;overflow:hidden}
+.robot-balance[hidden]{display:none}
+.robot-balance>svg{position:absolute;width:100%;height:100%}
+.balance-readout{position:absolute;left:10px;bottom:10px;display:grid;gap:3px;max-width:calc(100% - 20px);padding:8px 10px;border:1px solid #dce5e3;border-radius:8px;background:#fffffff2;font-size:11px;line-height:1.4;color:#33483f}
+.balance-readout strong{font-size:12px;font-weight:600}
+.balance-readout small{font-size:10px;color:#60756d;max-width:270px}
+@media(max-width:900px){.balance-readout{left:6px;bottom:6px;max-width:calc(100% - 12px);padding:5px 7px;gap:1px}.balance-readout small{max-width:240px}}

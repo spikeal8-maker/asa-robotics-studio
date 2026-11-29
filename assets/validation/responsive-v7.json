@@ -1,0 +1,90 @@
+{
+  "date": "2026-11-29",
+  "method": "Managed preview, actual CSS viewports in a same-origin iframe through the browser UI; not physical phone touch emulation",
+  "viewports": [
+    {
+      "width": 320,
+      "height": 568,
+      "documentScrollWidth": 320,
+      "bodyScrollWidth": 320,
+      "observerDisplay": "none",
+      "headerHeight": 44,
+      "sceneHeight": 324,
+      "catalogHeight": 160
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "documentScrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "observerDisplay": "none",
+      "headerHeight": 44,
+      "sceneHeight": 568,
+      "catalogHeight": 192
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "documentScrollWidth": 844,
+      "bodyScrollWidth": 844,
+      "observerDisplay": "none",
+      "headerHeight": 40,
+      "sceneHeight": 182,
+      "catalogHeight": 132
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "documentScrollWidth": 768,
+      "bodyScrollWidth": 768,
+      "observerDisplay": "none",
+      "headerHeight": 48,
+      "sceneHeight": 744,
+      "catalogHeight": 192
+    }
+  ],
+  "interactions": [
+    "Category select → Motors → SG90 detail",
+    "Expand detail → close → reopen: compact class cu-detail-panel",
+    "Ruler mode switch: reach → dimensions",
+    "Horizontal catalog; hidden observer; no page-width overflow",
+    "Two surface picks measured 109.5 mm with X/Y/Z deltas",
+    "SG90 forward control moved the physical arm; ruler reached 37.3 mm",
+    "Static balance overlay showed support polygon, projected center and approximate mass",
+    "Final desktop constructor and mobile constructor captured as JPEG screenshots"
+  ],
+  "touchReview": [
+    "Touch pointermove/up/cancel propagate to OrbitControls",
+    "Second touch releases active editing gesture",
+    "pointercancel does not create line, selection, or start position",
+    "16px coarse-pointer ruler select"
+  ],
+  "limitations": [
+    "No physical Android or iOS device test; responsive layouts checked in an actual browser iframe",
+    "Static center-of-mass estimate uses catalog masses; no physical tipping test"
+  ],
+  "finalBrowserMeasurements": {
+    "manualTwoPointsMillimeters": 109.5,
+    "parkedAssemblyDimensionsMillimeters": [
+      151.2,
+      200,
+      110.5
+    ],
+    "forwardReachMillimeters": 37.3,
+    "lowerPusherContactHeightMillimeters": 58.0,
+    "landscapeDetailBounds": {
+      "x": 539,
+      "y": 81,
+      "width": 300,
+      "height": 304
+    },
+    "desktopViewport": [
+      1363,
+      936
+    ],
+    "mobileScreenshotViewport": [
+      390,
+      844
+    ]
+  }
+}

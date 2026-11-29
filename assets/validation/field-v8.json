@@ -1,0 +1,56 @@
+{
+  "passed": 16,
+  "checks": [
+    "three real terrain types default to one 30 cm module with conservative heights",
+    "each shared polyhedron is closed, outward facing, and matches analytic sections",
+    "compiled sampler and exact sections agree under scaling, rotation and elevation",
+    "climb, podium and descent have continuous joins and no scaled oversized defaults",
+    "author standard with two front sensors crosses the modular path without penetration or launch",
+    "reverse traversal and a 90 degree rotated course remain traversable",
+    "double-slope hill stays continuous and returns the robot to the floor",
+    "vertical podium side is a collision rather than an elevator",
+    "raised bridge admits passage below but low ceiling collides with the full assembly",
+    "painted paths tessellate to 1cm and sample the actual upper terrain",
+    "a line on an upper bridge is invisible from below; a floor tile remains readable",
+    "ball and can spawn on solid pedestals and remain stable rather than flying out",
+    "ball rolls down either face of a physical double-slope module",
+    "fixed integration agrees at 30, 60 and 144 rendered frames per second",
+    "two forward binary sensors follow a curved line using only if/else motor controls",
+    "actual round robot crosses the same modular route with its own contact geometry"
+  ],
+  "measurements": {
+    "authorCourse": {
+      "endZ": -1.398361363118326,
+      "endY": 0,
+      "minimumClearance": 0.004364493143116857,
+      "peak": 0.03,
+      "largestVerticalStep": 0.000374373124552789,
+      "grounded": true
+    },
+    "authorHill": {
+      "endZ": -1.398361363118326,
+      "endY": 0,
+      "minimumClearance": 0.002560099684279259,
+      "peak": 0.018013709057545364,
+      "largestVerticalStep": 0.000499164166070383,
+      "grounded": true
+    },
+    "binaryLine": {
+      "endZ": -0.6012893784798188,
+      "maximumCentreError": 0.007141869454024417,
+      "leftCorrections": 35,
+      "rightCorrections": 17
+    },
+    "roundCourse": {
+      "endZ": -0.8239865962564245,
+      "endY": 0,
+      "minimumClearance": 0.005397756330244667,
+      "peak": 0.03,
+      "largestVerticalStep": 0.00016933184402849466,
+      "grounded": true
+    }
+  },
+  "physicalDeviceTest": false,
+  "roundRouteIncluded": true,
+  "method": "Re-executed Node tests against the restored current source. No physical robot or phone performance test."
+}

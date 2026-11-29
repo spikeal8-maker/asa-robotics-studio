@@ -1,0 +1,695 @@
+{
+  "passed": 12,
+  "booleanPairs": 468,
+  "intersections": 0,
+  "unclosedOrSkippedBodies": 0,
+  "supportedMotor": "Adafruit 3777 yellow TT source model; other motors require their own mounting check",
+  "method": "Binary STL converted back to the same stock-wheel datum without recentering; exact Manifold Boolean intersection against every actual world-space motor, bracket, chassis and fastener body. Minimum gaps calculated separately.",
+  "cases": [
+    {
+      "wheelId": "wheel-tt65",
+      "chassisId": "chassis-user-platform",
+      "topPlateId": "topPlate-user-copy",
+      "side": "Left",
+      "motorId": "motor-tt",
+      "file": "TT65-whole-wheel.stl",
+      "installation": {
+        "units": "mm",
+        "shaftTipWorld": [
+          -49.60000000000001,
+          32.5,
+          -14.10570562
+        ],
+        "printedSocketEntranceWorld": [
+          -42.11999996602535,
+          32.5,
+          -14.105705619999998
+        ],
+        "stockSocketEntranceWorld": [
+          -45.12,
+          32.5,
+          -14.105705619999998
+        ],
+        "printedShaftEngagement": 7.480000033974657,
+        "stockShaftEngagement": 4.480000000000005,
+        "casingToPrintedSocketGap": 1.5199999660253511,
+        "axialShiftOfTyreFromDisplayedAssembly": 0
+      },
+      "stlSha256": "57bc1221fe9003b6f49c6bc4e0b57597c64e24c2f779e82c207a962c22e23d82",
+      "obstacles": {
+        "brackets": {
+          "closedBodiesTested": 2,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 0.999999,
+          "gapSearchLimitMM": 10
+        },
+        "motor": {
+          "closedBodiesTested": 8,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 0.099621,
+          "gapSearchLimitMM": 10
+        },
+        "plate": {
+          "closedBodiesTested": 1,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 4.600001,
+          "gapSearchLimitMM": 10
+        },
+        "fasteners": {
+          "closedBodiesTested": 28,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 0.28,
+          "gapSearchLimitMM": 10
+        }
+      }
+    },
+    {
+      "wheelId": "wheel-tt65",
+      "chassisId": "chassis-user-platform",
+      "topPlateId": "topPlate-user-copy",
+      "side": "Right",
+      "motorId": "motor-tt",
+      "file": "TT65-whole-wheel.stl",
+      "installation": {
+        "units": "mm",
+        "shaftTipWorld": [
+          49.60000000000001,
+          32.5,
+          -14.10570562
+        ],
+        "printedSocketEntranceWorld": [
+          42.11999996602535,
+          32.5,
+          -14.10570562
+        ],
+        "stockSocketEntranceWorld": [
+          45.12,
+          32.5,
+          -14.10570562
+        ],
+        "printedShaftEngagement": 7.480000033974657,
+        "stockShaftEngagement": 4.480000000000005,
+        "casingToPrintedSocketGap": 1.5199999660253511,
+        "axialShiftOfTyreFromDisplayedAssembly": 0
+      },
+      "stlSha256": "57bc1221fe9003b6f49c6bc4e0b57597c64e24c2f779e82c207a962c22e23d82",
+      "obstacles": {
+        "brackets": {
+          "closedBodiesTested": 2,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 0.999999,
+          "gapSearchLimitMM": 10
+        },
+        "motor": {
+          "closedBodiesTested": 8,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 0.099621,
+          "gapSearchLimitMM": 10
+        },
+        "plate": {
+          "closedBodiesTested": 1,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 4.600001,
+          "gapSearchLimitMM": 10
+        },
+        "fasteners": {
+          "closedBodiesTested": 28,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 0.28,
+          "gapSearchLimitMM": 10
+        }
+      }
+    },
+    {
+      "wheelId": "wheel-tt65",
+      "chassisId": "chassis-user-platform-wide",
+      "topPlateId": "topPlate-user-wide-copy",
+      "side": "Left",
+      "motorId": "motor-tt",
+      "file": "TT65-whole-wheel.stl",
+      "installation": {
+        "units": "mm",
+        "shaftTipWorld": [
+          -54.599999999999994,
+          32.5,
+          -14.10570562
+        ],
+        "printedSocketEntranceWorld": [
+          -47.119999966025354,
+          32.5,
+          -14.105705619999998
+        ],
+        "stockSocketEntranceWorld": [
+          -50.120000000000005,
+          32.5,
+          -14.105705619999998
+        ],
+        "printedShaftEngagement": 7.480000033974643,
+        "stockShaftEngagement": 4.479999999999991,
+        "casingToPrintedSocketGap": 1.5199999660253511,
+        "axialShiftOfTyreFromDisplayedAssembly": 0
+      },
+      "stlSha256": "57bc1221fe9003b6f49c6bc4e0b57597c64e24c2f779e82c207a962c22e23d82",
+      "obstacles": {
+        "brackets": {
+          "closedBodiesTested": 2,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 1.0,
+          "gapSearchLimitMM": 10
+        },
+        "motor": {
+          "closedBodiesTested": 8,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 0.099621,
+          "gapSearchLimitMM": 10
+        },
+        "plate": {
+          "closedBodiesTested": 1,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 4.599998,
+          "gapSearchLimitMM": 10
+        },
+        "fasteners": {
+          "closedBodiesTested": 28,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 0.280002,
+          "gapSearchLimitMM": 10
+        }
+      }
+    },
+    {
+      "wheelId": "wheel-tt65",
+      "chassisId": "chassis-user-platform-wide",
+      "topPlateId": "topPlate-user-wide-copy",
+      "side": "Right",
+      "motorId": "motor-tt",
+      "file": "TT65-whole-wheel.stl",
+      "installation": {
+        "units": "mm",
+        "shaftTipWorld": [
+          54.599999999999994,
+          32.5,
+          -14.10570562
+        ],
+        "printedSocketEntranceWorld": [
+          47.119999966025354,
+          32.5,
+          -14.10570562
+        ],
+        "stockSocketEntranceWorld": [
+          50.120000000000005,
+          32.5,
+          -14.10570562
+        ],
+        "printedShaftEngagement": 7.480000033974643,
+        "stockShaftEngagement": 4.479999999999991,
+        "casingToPrintedSocketGap": 1.5199999660253511,
+        "axialShiftOfTyreFromDisplayedAssembly": 0
+      },
+      "stlSha256": "57bc1221fe9003b6f49c6bc4e0b57597c64e24c2f779e82c207a962c22e23d82",
+      "obstacles": {
+        "brackets": {
+          "closedBodiesTested": 2,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 1.0,
+          "gapSearchLimitMM": 10
+        },
+        "motor": {
+          "closedBodiesTested": 8,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 0.099621,
+          "gapSearchLimitMM": 10
+        },
+        "plate": {
+          "closedBodiesTested": 1,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 4.599998,
+          "gapSearchLimitMM": 10
+        },
+        "fasteners": {
+          "closedBodiesTested": 28,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 0.280002,
+          "gapSearchLimitMM": 10
+        }
+      }
+    },
+    {
+      "wheelId": "wheel-tt65",
+      "chassisId": "chassis-user-oval",
+      "topPlateId": "topPlate-oval-copy",
+      "side": "Left",
+      "motorId": "motor-tt",
+      "file": "TT65-whole-wheel.stl",
+      "installation": {
+        "units": "mm",
+        "shaftTipWorld": [
+          -58.6,
+          32.5,
+          -25.7101
+        ],
+        "printedSocketEntranceWorld": [
+          -51.119999966025354,
+          32.5,
+          -25.710099999999997
+        ],
+        "stockSocketEntranceWorld": [
+          -54.12000000000001,
+          32.5,
+          -25.7101
+        ],
+        "printedShaftEngagement": 7.480000033974643,
+        "stockShaftEngagement": 4.479999999999991,
+        "casingToPrintedSocketGap": 1.5199999660253511,
+        "axialShiftOfTyreFromDisplayedAssembly": 0
+      },
+      "stlSha256": "57bc1221fe9003b6f49c6bc4e0b57597c64e24c2f779e82c207a962c22e23d82",
+      "obstacles": {
+        "brackets": {
+          "closedBodiesTested": 2,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 1.0,
+          "gapSearchLimitMM": 10
+        },
+        "motor": {
+          "closedBodiesTested": 8,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 0.09962,
+          "gapSearchLimitMM": 10
+        },
+        "plate": {
+          "closedBodiesTested": 1,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 4.600001,
+          "gapSearchLimitMM": 10
+        },
+        "fasteners": {
+          "closedBodiesTested": 28,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 0.280001,
+          "gapSearchLimitMM": 10
+        }
+      }
+    },
+    {
+      "wheelId": "wheel-tt65",
+      "chassisId": "chassis-user-oval",
+      "topPlateId": "topPlate-oval-copy",
+      "side": "Right",
+      "motorId": "motor-tt",
+      "file": "TT65-whole-wheel.stl",
+      "installation": {
+        "units": "mm",
+        "shaftTipWorld": [
+          58.6,
+          32.5,
+          -25.7101
+        ],
+        "printedSocketEntranceWorld": [
+          51.119999966025354,
+          32.5,
+          -25.7101
+        ],
+        "stockSocketEntranceWorld": [
+          54.12000000000001,
+          32.5,
+          -25.7101
+        ],
+        "printedShaftEngagement": 7.480000033974643,
+        "stockShaftEngagement": 4.479999999999991,
+        "casingToPrintedSocketGap": 1.5199999660253511,
+        "axialShiftOfTyreFromDisplayedAssembly": 0
+      },
+      "stlSha256": "57bc1221fe9003b6f49c6bc4e0b57597c64e24c2f779e82c207a962c22e23d82",
+      "obstacles": {
+        "brackets": {
+          "closedBodiesTested": 2,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 1.0,
+          "gapSearchLimitMM": 10
+        },
+        "motor": {
+          "closedBodiesTested": 8,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 0.09962,
+          "gapSearchLimitMM": 10
+        },
+        "plate": {
+          "closedBodiesTested": 1,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 4.600001,
+          "gapSearchLimitMM": 10
+        },
+        "fasteners": {
+          "closedBodiesTested": 28,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 0.280001,
+          "gapSearchLimitMM": 10
+        }
+      }
+    },
+    {
+      "wheelId": "wheel-tt60",
+      "chassisId": "chassis-user-platform",
+      "topPlateId": "topPlate-user-copy",
+      "side": "Left",
+      "motorId": "motor-tt",
+      "file": "TT60-whole-wheel.stl",
+      "installation": {
+        "units": "mm",
+        "shaftTipWorld": [
+          -49.60000000000001,
+          29.9,
+          -14.10570562
+        ],
+        "printedSocketEntranceWorld": [
+          -42.129999943450095,
+          29.9,
+          -14.105705619999998
+        ],
+        "stockSocketEntranceWorld": [
+          -45.12999996043742,
+          29.9,
+          -14.10570562
+        ],
+        "printedShaftEngagement": 7.4700000565499085,
+        "stockShaftEngagement": 4.470000039562591,
+        "casingToPrintedSocketGap": 1.5299999434501,
+        "axialShiftOfTyreFromDisplayedAssembly": 0
+      },
+      "stlSha256": "2b047ac32b54e8b8d2018496ad95e556eb17d15f714acf422f02c9e21cb7fe14",
+      "obstacles": {
+        "brackets": {
+          "closedBodiesTested": 2,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 2.069999,
+          "gapSearchLimitMM": 10
+        },
+        "motor": {
+          "closedBodiesTested": 8,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 0.09962,
+          "gapSearchLimitMM": 10
+        },
+        "plate": {
+          "closedBodiesTested": 1,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 5.670001,
+          "gapSearchLimitMM": 10
+        },
+        "fasteners": {
+          "closedBodiesTested": 28,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 1.028024,
+          "gapSearchLimitMM": 10
+        }
+      }
+    },
+    {
+      "wheelId": "wheel-tt60",
+      "chassisId": "chassis-user-platform",
+      "topPlateId": "topPlate-user-copy",
+      "side": "Right",
+      "motorId": "motor-tt",
+      "file": "TT60-whole-wheel.stl",
+      "installation": {
+        "units": "mm",
+        "shaftTipWorld": [
+          49.60000000000001,
+          29.9,
+          -14.10570562
+        ],
+        "printedSocketEntranceWorld": [
+          42.129999943450095,
+          29.9,
+          -14.10570562
+        ],
+        "stockSocketEntranceWorld": [
+          45.12999996043742,
+          29.9,
+          -14.10570562
+        ],
+        "printedShaftEngagement": 7.4700000565499085,
+        "stockShaftEngagement": 4.470000039562591,
+        "casingToPrintedSocketGap": 1.5299999434501,
+        "axialShiftOfTyreFromDisplayedAssembly": 0
+      },
+      "stlSha256": "2b047ac32b54e8b8d2018496ad95e556eb17d15f714acf422f02c9e21cb7fe14",
+      "obstacles": {
+        "brackets": {
+          "closedBodiesTested": 2,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 2.069999,
+          "gapSearchLimitMM": 10
+        },
+        "motor": {
+          "closedBodiesTested": 8,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 0.09962,
+          "gapSearchLimitMM": 10
+        },
+        "plate": {
+          "closedBodiesTested": 1,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 5.670001,
+          "gapSearchLimitMM": 10
+        },
+        "fasteners": {
+          "closedBodiesTested": 28,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 1.028024,
+          "gapSearchLimitMM": 10
+        }
+      }
+    },
+    {
+      "wheelId": "wheel-tt60",
+      "chassisId": "chassis-user-platform-wide",
+      "topPlateId": "topPlate-user-wide-copy",
+      "side": "Left",
+      "motorId": "motor-tt",
+      "file": "TT60-whole-wheel.stl",
+      "installation": {
+        "units": "mm",
+        "shaftTipWorld": [
+          -54.599999999999994,
+          29.9,
+          -14.10570562
+        ],
+        "printedSocketEntranceWorld": [
+          -47.12999994345009,
+          29.9,
+          -14.105705619999998
+        ],
+        "stockSocketEntranceWorld": [
+          -50.12999996043741,
+          29.9,
+          -14.10570562
+        ],
+        "printedShaftEngagement": 7.4700000565499085,
+        "stockShaftEngagement": 4.470000039562584,
+        "casingToPrintedSocketGap": 1.5299999434500862,
+        "axialShiftOfTyreFromDisplayedAssembly": 0
+      },
+      "stlSha256": "2b047ac32b54e8b8d2018496ad95e556eb17d15f714acf422f02c9e21cb7fe14",
+      "obstacles": {
+        "brackets": {
+          "closedBodiesTested": 2,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 2.070001,
+          "gapSearchLimitMM": 10
+        },
+        "motor": {
+          "closedBodiesTested": 8,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 0.09962,
+          "gapSearchLimitMM": 10
+        },
+        "plate": {
+          "closedBodiesTested": 1,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 5.669998,
+          "gapSearchLimitMM": 10
+        },
+        "fasteners": {
+          "closedBodiesTested": 28,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 1.028024,
+          "gapSearchLimitMM": 10
+        }
+      }
+    },
+    {
+      "wheelId": "wheel-tt60",
+      "chassisId": "chassis-user-platform-wide",
+      "topPlateId": "topPlate-user-wide-copy",
+      "side": "Right",
+      "motorId": "motor-tt",
+      "file": "TT60-whole-wheel.stl",
+      "installation": {
+        "units": "mm",
+        "shaftTipWorld": [
+          54.599999999999994,
+          29.9,
+          -14.10570562
+        ],
+        "printedSocketEntranceWorld": [
+          47.12999994345009,
+          29.9,
+          -14.10570562
+        ],
+        "stockSocketEntranceWorld": [
+          50.12999996043741,
+          29.9,
+          -14.10570562
+        ],
+        "printedShaftEngagement": 7.4700000565499085,
+        "stockShaftEngagement": 4.470000039562584,
+        "casingToPrintedSocketGap": 1.5299999434500862,
+        "axialShiftOfTyreFromDisplayedAssembly": 0
+      },
+      "stlSha256": "2b047ac32b54e8b8d2018496ad95e556eb17d15f714acf422f02c9e21cb7fe14",
+      "obstacles": {
+        "brackets": {
+          "closedBodiesTested": 2,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 2.070001,
+          "gapSearchLimitMM": 10
+        },
+        "motor": {
+          "closedBodiesTested": 8,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 0.09962,
+          "gapSearchLimitMM": 10
+        },
+        "plate": {
+          "closedBodiesTested": 1,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 5.669998,
+          "gapSearchLimitMM": 10
+        },
+        "fasteners": {
+          "closedBodiesTested": 28,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 1.028024,
+          "gapSearchLimitMM": 10
+        }
+      }
+    },
+    {
+      "wheelId": "wheel-tt60",
+      "chassisId": "chassis-user-oval",
+      "topPlateId": "topPlate-oval-copy",
+      "side": "Left",
+      "motorId": "motor-tt",
+      "file": "TT60-whole-wheel.stl",
+      "installation": {
+        "units": "mm",
+        "shaftTipWorld": [
+          -58.6,
+          29.9,
+          -25.7101
+        ],
+        "printedSocketEntranceWorld": [
+          -51.129999943450095,
+          29.9,
+          -25.7101
+        ],
+        "stockSocketEntranceWorld": [
+          -54.12999996043742,
+          29.9,
+          -25.7101
+        ],
+        "printedShaftEngagement": 7.4700000565499085,
+        "stockShaftEngagement": 4.470000039562584,
+        "casingToPrintedSocketGap": 1.5299999434500862,
+        "axialShiftOfTyreFromDisplayedAssembly": 0
+      },
+      "stlSha256": "2b047ac32b54e8b8d2018496ad95e556eb17d15f714acf422f02c9e21cb7fe14",
+      "obstacles": {
+        "brackets": {
+          "closedBodiesTested": 2,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 2.07,
+          "gapSearchLimitMM": 10
+        },
+        "motor": {
+          "closedBodiesTested": 8,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 0.09962,
+          "gapSearchLimitMM": 10
+        },
+        "plate": {
+          "closedBodiesTested": 1,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 5.670001,
+          "gapSearchLimitMM": 10
+        },
+        "fasteners": {
+          "closedBodiesTested": 28,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 1.028024,
+          "gapSearchLimitMM": 10
+        }
+      }
+    },
+    {
+      "wheelId": "wheel-tt60",
+      "chassisId": "chassis-user-oval",
+      "topPlateId": "topPlate-oval-copy",
+      "side": "Right",
+      "motorId": "motor-tt",
+      "file": "TT60-whole-wheel.stl",
+      "installation": {
+        "units": "mm",
+        "shaftTipWorld": [
+          58.6,
+          29.9,
+          -25.7101
+        ],
+        "printedSocketEntranceWorld": [
+          51.129999943450095,
+          29.9,
+          -25.7101
+        ],
+        "stockSocketEntranceWorld": [
+          54.12999996043742,
+          29.9,
+          -25.7101
+        ],
+        "printedShaftEngagement": 7.4700000565499085,
+        "stockShaftEngagement": 4.470000039562584,
+        "casingToPrintedSocketGap": 1.5299999434500862,
+        "axialShiftOfTyreFromDisplayedAssembly": 0
+      },
+      "stlSha256": "2b047ac32b54e8b8d2018496ad95e556eb17d15f714acf422f02c9e21cb7fe14",
+      "obstacles": {
+        "brackets": {
+          "closedBodiesTested": 2,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 2.07,
+          "gapSearchLimitMM": 10
+        },
+        "motor": {
+          "closedBodiesTested": 8,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 0.09962,
+          "gapSearchLimitMM": 10
+        },
+        "plate": {
+          "closedBodiesTested": 1,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 5.670001,
+          "gapSearchLimitMM": 10
+        },
+        "fasteners": {
+          "closedBodiesTested": 28,
+          "maximumIntersectionMM3": 0.0,
+          "minimumGapMM": 1.028024,
+          "gapSearchLimitMM": 10
+        }
+      }
+    }
+  ],
+  "physicallyPrintedAndTested": false
+}

@@ -1,0 +1,135 @@
+{
+  "version": 6,
+  "scope": "Display reconstructions and fabrication references. Purchased electronics are not represented as printable electronics.",
+  "materialChange": "Near-black source materials become matte graphite with sRGB luminance 0.47 + 0.15 × source luminance below threshold 0.46. Source colours remain in material metadata; wheel tyres retain v5 colours.",
+  "sources": [
+    {
+      "id": "sensor-hcsr04",
+      "role": "authored dimensional reconstruction replacing the simplified display tessellation",
+      "references": [
+        "https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf",
+        "https://github.com/FreeCAD/FreeCAD-library/blob/71fae7e9bd207078f3dc27efadd7a02da7e2efee/Sensors/Ultrasonic%20Sensors/HC-SR04.step"
+      ],
+      "retainedSource": "assets/cad/HC-SR04.step",
+      "retainedSourceLicense": "CC-BY-3.0",
+      "retainedSourceAttribution": "Charles Fox / FreeCAD-library contributors",
+      "measuredHoleGridMM": [
+        41,
+        17
+      ],
+      "measuredHoleDiameterMM": 2,
+      "changes": "Rebuilt blue PCB with the measured two diagonal through-holes; rolled aluminium transducer rims and recessed mesh grille; four real pin meshes; display silkscreen and indicative back-side components. Fine electronic component outlines are illustrative, not a new supplier manufacturing CAD."
+    },
+    {
+      "id": "sensor-ping3",
+      "role": "authored dimensional reconstruction from Parallax mechanical drawing",
+      "references": [
+        "https://www.parallax.com/product/ping-ultrasonic-distance-sensor/",
+        "https://elmicro.com/files/parallax/28015-ping-sensor-product-guide-v20.pdf"
+      ],
+      "sourceNote": "Second URL mirrors the manufacturer-authored Parallax guide, not third-party design geometry.",
+      "pcbMM": [
+        45.72,
+        21.34,
+        1.6
+      ],
+      "holeGridMM": [
+        40.64,
+        16.256
+      ],
+      "holeDiameterMM": 3.1,
+      "pinCount": 3,
+      "changes": "Green PCB, two diagonal holes, two aluminium capsules with open recessed mesh, three pin meshes; back-side packages and silkscreen simplified for readable 3D inspection."
+    },
+    {
+      "id": "breadboard-mini170",
+      "role": "authored dimensional display reconstruction",
+      "references": [
+        "https://www.sparkfun.com/breadboard-mini-modular-white.html",
+        "https://media.digikey.com/pdf/Data%20Sheets/Sparkfun%20PDFs/PRT-12043_Web.pdf"
+      ],
+      "dimensionsMM": [
+        47,
+        35,
+        10
+      ],
+      "contacts": 170,
+      "pitchMM": 2.54,
+      "assumptions": "Overall dimensions and contact count from the source. Contact recesses and mounting-hole longitudinal positions are a display reconstruction; the v6 assembly uses a tray to avoid promising an exact screw fit across generic mini breadboards."
+    },
+    {
+      "id": "caster-swivel-21",
+      "role": "authored dimensional reconstruction",
+      "references": [
+        "https://handsontec.com/index.php/product/1-inch-swivel-caster-wheels-for-robotics-car/",
+        "https://www.handsontec.com/dataspecs/robotics/caster%20wheels.pdf"
+      ],
+      "dimensionsMM": {
+        "wheelDiameter": 21,
+        "wheelWidth": 14.2,
+        "height": 33,
+        "plate": [
+          38,
+          32
+        ],
+        "holeGrid": [
+          30,
+          23
+        ]
+      },
+      "assumptions": "Data-sheet dimensions retained; rounded nylon wheel and formed fork are illustrative surfaces. The source title says 1 inch but its numerical wheel drawing/specification is 21 mm; this model uses 21 mm explicitly."
+    },
+    {
+      "id": "power-switch-kcd1",
+      "role": "authored dimensional reconstruction",
+      "references": [
+        "https://www.ecbazis.hu/pdf/switchkcd1-101.pdf"
+      ],
+      "sourceNote": "Daier manufacturer-authored drawing hosted by its distributor.",
+      "flangeMM": [
+        21,
+        15
+      ],
+      "cutoutMM": [
+        19.2,
+        13.2
+      ],
+      "assumptions": "The model is the small two-terminal KCD1-101 type. Different KCD1 suffixes have different lugs, latch and bezel details; check the exact purchased variant before cutting."
+    },
+    {
+      "id": "wheel-tt60",
+      "role": "authored dimensional reconstruction and separately identified print variant",
+      "references": [
+        "https://www.adafruit.com/product/3757"
+      ],
+      "confirmedDimensionsMM": {
+        "tyreDiameter": 59.8,
+        "rimDiameter": 55.9
+      },
+      "assumptions": "Wheel design has its own five long slotted spokes and four hub holes. Axial nominal envelope 13 mm and exact sculpted offsets are model assumptions, not supplied manufacturer CAD; actual rendered axial extent is 11.94 mm. The printable hub extends the model socket entrance by a further 3 mm."
+    },
+    {
+      "id": "wheel-tt65",
+      "role": "v5 display geometry retained; authored Boolean-united fabrication variant",
+      "references": [
+        "https://www.dfrobot.com/product-352.html",
+        "https://shop.4tronix.co.uk/products/65mm-yellow-wheel-for-robot-vehicle",
+        "https://github.com/adafruit/Adafruit_CAD_Parts/tree/main/3777%20TT%20Motor"
+      ],
+      "confirmedDimensionsMM": {
+        "tyreDiameter": 65,
+        "width": 26
+      },
+      "printVariant": "A 3 mm longer central boss and 5.6 × 4.0 mm double-D socket, compared with measured reference TT shaft 5.4 × 3.7 mm. A separate three-size fit coupon is supplied; no physical fit test is claimed."
+    },
+    {
+      "id": "battery-holder-9v-open",
+      "role": "authored generic holder and visible PP3 cell display reconstruction",
+      "references": [
+        "https://github.com/adafruit/Adafruit_CAD_Parts/tree/main/1321%209V%20Battery"
+      ],
+      "assumptions": "Generic open frame sized around a nominal PP3 cell, not a claimed model of a particular purchased holder. The battery and contacts are visible. Printed mounting tray is separately authored and supplied by the assembly fabrication module."
+    }
+  ],
+  "licenseNote": "No third-party supplier STEP/STL files were newly redistributed in v6. Existing source files retain their attribution in component-sources-v4.json. The new visual and wheel fabrication geometry is authored in this project; primary product pages and mechanical drawings are dimensional references."
+}

@@ -1,0 +1,552 @@
+import * as CANNON from 'cannon-es';
+import { fieldObjectDimensions, isTerrainType, createTerrainSampler, terrainSurfaceAt, getTerrainPolyhedron } from './field-geometry-v8.js';
+import * as RobotModel from './robot-model.js';
+import { SERVO_RANGE } from './layout-settings-v6.js';
+import { getRobotPlacementOptions, getRobotMechanics, getRobotPusherPose, getRobotLineSensorPoints, getRobotRangeSensorPose, getRobotSupportPolygon, getRobotGroundProbes } from './robot-model.js';
+
+/**
+ * Browser-local robotics runtime.
+ * The robot uses differential-drive kinematics with surface support, slopes and
+ * gravity when it leaves a ledge. Cannon-es computes rigid-body gravity,
+ * rolling, tipping and contacts for the ball and can. This is deliberately not
+ * an electrical solver, suspension model, or torque-accurate motor simulation.
+ * Distances are metres, angles radians, time seconds, gravity m/s².
+ */
+const contexts = new WeakMap();
+const FIXED_DT = 1 / 120;
+const TAU = Math.PI * 2;
+const n = (v, fallback = 0) => Number.isFinite(Number(v)) ? Number(v) : fallback;
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
+const requiredSlots = ['chassis', 'controller', 'driver', 'motorLeft', 'motorRight', 'wheelLeft', 'wheelRight', 'battery'];
+const slotLabels = { chassis: 'шасси', controller: 'контроллер', driver: 'драйвер', motorLeft: 'левый мотор', motorRight: 'правый мотор', wheelLeft: 'левое колесо', wheelRight: 'правое колесо', battery: 'питание' };
+const dynamicTypes = new Set(['ball', 'can']);
+const trackTypes = new Set(['track-straight', 'track-curve', 'track-cross', 'track-tjunction', 'track-t']);
+
+export function getReadiness(state) {
+  const parts = state.robot?.parts;
+  const missing = parts ? requiredSlots.filter(k => !parts[k]) : [];
+  return { ready: state.robot?.driveReady !== false && missing.length === 0, missing, message: missing.length ? 'Установите: ' + missing.map(k => slotLabels[k]).join(', ') : state.robot?.driveReady === false ? 'Сборка не готова к движению' : 'Робот готов' };
+}
+
+function fieldSize(state) {
+  return { width: clamp(n(state.field?.width, 5), 0.6, 20), depth: clamp(n(state.field?.depth, 5), 0.6, 20) };
+}
+function localXZ(x, z, o) {
+  const dx = x - n(o.x), dz = z - n(o.z), c = Math.cos(n(o.rotation)), s = Math.sin(n(o.rotation));
+  return { x: c * dx - s * dz, z: s * dx + c * dz };
+}
+function worldXZ(x, z, o) {
+  const c = Math.cos(n(o.rotation)), s = Math.sin(n(o.rotation));
+  return [n(o.x) + c * x + s * z, n(o.z) - s * x + c * z];
+}
+const dimensions = fieldObjectDimensions;
+
+/** Surface top accessible from the selected floor, with raised-deck support. */
+export function terrainHeight(state,x,z,referenceY=Infinity) {
+  const sample=contexts.get(state)?.terrainSample || createTerrainSampler(state.objects || []);
+  return sample(x,z,referenceY);
+}
+/** Put a newly created or dragged prop on a support instead of inside it. */
+export function propSupportHeight(state,x,z) {
+  let top=terrainHeight(state,x,z);
+  for(const o of state.objects || []) {
+    if(o.type!=='wall' && o.type!=='block')continue;
+    const p=localXZ(x,z,o),d=dimensions(o);
+    if(Math.abs(p.x)<=d.width/2 && Math.abs(p.z)<=d.depth/2)top=Math.max(top,n(o.y)+d.height);
+  }
+  return top;
+}
+
+function robotDims(state) {
+  const r = state.robot || {}, mechanics = r.parts?.chassis ? getRobotMechanics(r) : null;
+  return {
+    radiusL: clamp(n(r.wheelRadiusLeft, n(r.wheelRadius, 0.034)), 0.012, 0.12),
+    radiusR: clamp(n(r.wheelRadiusRight, n(r.wheelRadius, 0.034)), 0.012, 0.12),
+    track: clamp(n(mechanics?.track, n(r.trackWidth, 0.194)), 0.05, 0.7),
+    width: clamp(n(r.bodyWidth, 0.16), 0.06, 0.6),
+    depth: clamp(n(r.bodyDepth, 0.22), 0.07, 0.8),
+    rpmL: clamp(n(r.motorRPMLeft, n(r.motorRPM, 180)), 20, 800),
+    rpmR: clamp(n(r.motorRPMRight, n(r.motorRPM, 180)), 20, 800),
+    contacts: mechanics?.mechanicalProfile?.verifiedProfile ? getRobotSupportPolygon(r).points : null,
+    envelope: r.parts?.chassis ? RobotModel.getRobotCollisionEnvelope?.(r) : null,
+  };
+}
+
+function supportAt(state, x, z, yaw, d) {
+  const sample=contexts.get(state)?.terrainSample||createTerrainSampler(state.objects||[]),reference=n(state.sim?.y)+.012;
+  if(d.contacts?.length===3){
+    // Fit the support plane through the two driven wheels and the rear caster.
+    // Iterate projected contact locations as the body tilts; the nose is not
+    // allowed to lift the robot before a real rolling contact reaches the ramp.
+    let pitch=0,roll=0,height=0;
+    const q=new CANNON.Quaternion();
+    for(let iteration=0;iteration<3;iteration++){
+      q.setFromEuler(pitch,0,roll,'YXZ');
+      const points=d.contacts.map(p=>{
+        const v=q.vmult(new CANNON.Vec3(p.x,p.y,p.z)),[wx,wz]=worldXZ(v.x,v.z,{x,z,rotation:yaw});
+        return {x:v.x,z:v.z,h:sample(wx,wz,reference),y:v.y};
+      });
+      const [a,b,c]=points,dx1=b.x-a.x,dz1=b.z-a.z,dx2=c.x-a.x,dz2=c.z-a.z,det=dx1*dz2-dx2*dz1;
+      if(Math.abs(det)<1e-10)break;
+      const sx=((b.h-a.h)*dz2-(c.h-a.h)*dz1)/det;
+      const sz=(dx1*(c.h-a.h)-dx2*(b.h-a.h))/det;
+      pitch=clamp(Math.atan(-sz),-1.05,1.05);roll=clamp(Math.atan(sx*Math.cos(pitch)),-.8,.8);
+    }
+    q.setFromEuler(pitch,0,roll,'YXZ');
+    for(const p of d.contacts){
+      const v=q.vmult(new CANNON.Vec3(p.x,p.y,p.z)),[wx,wz]=worldXZ(v.x,v.z,{x,z,rotation:yaw});
+      height=Math.max(height,sample(wx,wz,reference)-v.y);
+    }
+    return {height,pitch,roll,measuredContacts:true};
+  }
+  const fx = -Math.sin(yaw), fz = -Math.cos(yaw), rx = Math.cos(yaw), rz = -Math.sin(yaw);
+  const foreOffset = d.depth * 0.31, aftOffset = d.depth * 0.35, side = Math.min(d.track * 0.5, d.width * 0.64);
+  const samplePoint = (forward, sideways) => sample(x + fx * forward + rx * sideways, z + fz * forward + rz * sideways,reference);
+  const front = Math.max(samplePoint(foreOffset, -side * 0.6), samplePoint(foreOffset, side * 0.6));
+  const back = samplePoint(-aftOffset, 0);
+  const left = samplePoint(0, -side), right = samplePoint(0, side);
+  // A support plane covers the driven axle and rear caster. The front probe
+  // smooths the transition onto a slope; it is not an extra physical wheel.
+  const pitch = clamp(Math.atan2(front - back, foreOffset + aftOffset), -1.05, 1.05);
+  const roll = clamp(Math.atan2(right - left, side * 2), -0.8, 0.8);
+  const axleHeight = (left + right) * 0.5;
+  const centerProbe = sample(x,z,reference);
+  return { height: Math.max(axleHeight, centerProbe), pitch, roll, front, back };
+}
+
+/** Minimum clearance of actual low component vertices to the field terrain.
+ * This guards against a sensor or heatsink passing through a ramp; it is not
+ * a suspension, traction, or dynamic tipping calculation. */
+export function getTerrainClearance(state, pose=state.sim) {
+  if(!state.robot?.parts?.chassis)return {clearance:Infinity,slot:null};
+  const probes=getRobotGroundProbes(state.robot),q=new CANNON.Quaternion(),sample=contexts.get(state)?.terrainSample||createTerrainSampler(state.objects||[]);
+  q.setFromEuler(n(pose.pitch),n(pose.yaw),n(pose.roll),'YXZ');
+  let clearance=Infinity,slot=null,point=null;
+  for(const p of probes){
+    const v=q.vmult(new CANNON.Vec3(p.x,p.y,p.z));v.x+=n(pose.x);v.y+=n(pose.y);v.z+=n(pose.z);
+    const gap=v.y-sample(v.x,v.z,n(pose.y)+.012);
+    if(gap<clearance){clearance=gap;slot=p.slot;point={x:v.x,y:v.y,z:v.z};}
+  }
+  return {clearance,slot,point};
+}
+
+function signature(state) {
+  const r = robotDims(state), f = fieldSize(state);
+  return JSON.stringify([f.width, f.depth, r.width, r.depth, r.track, r.radiusL, r.radiusR, state.robot.parts?.servo, state.robot.parts?.chassis, state.robot.placements?.servo, state.robot.servoLevel, state.robot.parts?.topPlate, state.robot.parts?.standoffs, (state.objects || []).filter(o => !trackTypes.has(o.type)).map(o => [o.id, o.type, o.width, o.depth, o.height, o.radius, o.scale, o.mass, ...(dynamicTypes.has(o.type) ? [] : [o.x, o.z, o.y, o.rotation])])]);
+}
+
+function addBox(ctx, size, position, yaw = 0, material = ctx.staticMaterial) {
+  const body = new CANNON.Body({ mass: 0, material, collisionFilterGroup: 1, collisionFilterMask: 2 });
+  body.addShape(new CANNON.Box(new CANNON.Vec3(size[0] / 2, size[1] / 2, size[2] / 2)));
+  body.position.set(...position); body.quaternion.setFromAxisAngle(new CANNON.Vec3(0, 1, 0), yaw); ctx.world.addBody(body); return body;
+}
+function terrainSolid(object) {
+  const data=getTerrainPolyhedron(object);
+  return new CANNON.ConvexPolyhedron({vertices:data.vertices.map(v=>new CANNON.Vec3(...v)),faces:data.faces});
+}
+
+function createContext(state) {
+  const world = new CANNON.World({ gravity: new CANNON.Vec3(0, -9.81, 0), allowSleep: true });
+  world.solver.iterations = 12;
+  world.solver.tolerance = 1e-7;
+  world.broadphase = new CANNON.SAPBroadphase(world);
+  world.defaultContactMaterial.friction = 0.45;
+  world.defaultContactMaterial.restitution = 0.15;
+  const ctx = { world, key: signature(state), props: new Map(), accumulator: 0, staticMaterial: new CANNON.Material('field'), ballMaterial: new CANNON.Material('ball'), canMaterial: new CANNON.Material('can'), robotMaterial: new CANNON.Material('robot'), lineKey: '', lineSegments: [], rayResult: new CANNON.RaycastResult(),terrainSample:createTerrainSampler(state.objects||[]),hasTerrain:(state.objects||[]).some(o=>isTerrainType(o.type)) };
+  world.addContactMaterial(new CANNON.ContactMaterial(ctx.staticMaterial, ctx.ballMaterial, { friction: 0.35, restitution: 0.55, contactEquationStiffness: 1e7, contactEquationRelaxation: 4 }));
+  world.addContactMaterial(new CANNON.ContactMaterial(ctx.staticMaterial, ctx.canMaterial, { friction: 0.4, restitution: 0.12 }));
+  world.addContactMaterial(new CANNON.ContactMaterial(ctx.robotMaterial, ctx.ballMaterial, { friction: 0.25, restitution: 0.25 }));
+  world.addContactMaterial(new CANNON.ContactMaterial(ctx.robotMaterial, ctx.canMaterial, { friction: 0.4, restitution: 0.1 }));
+  const f = fieldSize(state);
+  addBox(ctx, [f.width, 0.1, f.depth], [0, -0.05, 0]);
+  for (const sign of [-1, 1]) {
+    addBox(ctx, [0.04, 0.2, f.depth + 0.08], [sign * (f.width / 2 + 0.02), 0.08, 0]);
+    addBox(ctx, [f.width + 0.08, 0.2, 0.04], [0, 0.08, sign * (f.depth / 2 + 0.02)]);
+  }
+  for (const o of state.objects || []) {
+    const d = dimensions(o), y = n(o.y), yaw = n(o.rotation);
+    if (dynamicTypes.has(o.type)) {
+      const half = o.type === 'ball' ? d.radius : d.height / 2;
+      const body = new CANNON.Body({ mass: clamp(n(o.mass, o.type === 'ball' ? 0.12 : 0.08), 0.01, 20), material: o.type === 'ball' ? ctx.ballMaterial : ctx.canMaterial, collisionFilterGroup: 2, collisionFilterMask: 1 | 2 | 4, linearDamping: 0.08, angularDamping: o.type === 'ball' ? 0.05 : 0.16, sleepSpeedLimit: 0.025, sleepTimeLimit: 0.8 });
+      body.addShape(o.type === 'ball' ? new CANNON.Sphere(d.radius) : new CANNON.Cylinder(d.radius, d.radius, d.height, 20));
+      body.position.set(n(o.x), Math.max(y, propSupportHeight(state, n(o.x), n(o.z))) + half, n(o.z));
+      body.quaternion.setFromAxisAngle(new CANNON.Vec3(0, 1, 0), yaw);
+      if (Array.isArray(o.quaternion) && o.quaternion.length === 4) body.quaternion.set(...o.quaternion.map(v => n(v)));
+      body.velocity.set(n(o.vx), n(o.vy), n(o.vz));
+      world.addBody(body); ctx.props.set(o.id, { body, half, last: null });
+    } else if (o.type === 'wall' || o.type === 'block') {
+      addBox(ctx, [d.width, d.height, d.depth], [n(o.x), y + d.height / 2, n(o.z)], yaw);
+    } else if (isTerrainType(o.type)) {
+      const body = new CANNON.Body({ mass: 0, material: ctx.staticMaterial, collisionFilterGroup: 1, collisionFilterMask: 2 });
+      body.addShape(terrainSolid(o)); body.position.set(n(o.x), y, n(o.z)); body.quaternion.setFromAxisAngle(new CANNON.Vec3(0, 1, 0), yaw); world.addBody(body);
+    } else if (o.type === 'arch') {
+      const t = Math.min(.035 * n(o.scale, 1), d.width * .2), postHeight = d.height * .78;
+      for (const side of [-1, 1]) { const [x, z] = worldXZ(side * (d.width - t) / 2, 0, o); addBox(ctx, [t, postHeight, d.depth], [x, y + postHeight / 2, z], yaw); }
+      addBox(ctx, [d.width, d.height * 0.22, d.depth], [n(o.x), y + d.height * 0.89, n(o.z)], yaw);
+    }
+  }
+  const r = robotDims(state), robotHeight = Math.max(0.075, Math.max(r.radiusL, r.radiusR) * 1.7);
+  ctx.robotHalfHeight = robotHeight / 2;
+  ctx.robotBody = new CANNON.Body({ type: CANNON.Body.KINEMATIC, mass: 0, material: ctx.robotMaterial, collisionFilterGroup: 4, collisionFilterMask: 2 });
+  ctx.robotBody.addShape(new CANNON.Box(new CANNON.Vec3(Math.max(r.width, r.track + 0.022) / 2, robotHeight / 2, r.depth / 2)));
+  world.addBody(ctx.robotBody);
+  positionRobotBody(ctx, state.sim);
+  createPusherBodies(ctx, state);
+  contexts.set(state, ctx); return ctx;
+}
+
+function positionRobotBody(ctx, sim) {
+  ctx.robotBody.position.set(n(sim.x), n(sim.y) + ctx.robotHalfHeight + 0.006, n(sim.z));
+  ctx.robotBody.quaternion.setFromEuler(n(sim.pitch), n(sim.yaw), n(sim.roll), 'YXZ');
+  ctx.robotBody.aabbNeedsUpdate = true;
+}
+// The single pushing arm is a kinematic collision body, driven by exactly the
+// same robot-local pose as their visible geometry. No artwork-only animation.
+function createPusherBodies(ctx, state) {
+  ctx.pushers=[];
+  if(!state.robot.parts?.servo)return;
+  const pose=getRobotPusherPose(state.robot,n(state.sim.servoAngle,state.robot.servoAngle));
+  if(!pose?.active)return;
+  for(const key of ['arm','bar']) {
+    const shape=pose[key];if(!shape?.halfExtents)continue;
+    const half=shape.halfExtents;
+    const body=new CANNON.Body({type:CANNON.Body.KINEMATIC,mass:0,material:ctx.robotMaterial,collisionFilterGroup:4,collisionFilterMask:2});
+    body.addShape(new CANNON.Box(new CANNON.Vec3(half.x,half.y,half.z)));
+    ctx.world.addBody(body);ctx.pushers.push({key,body,initialized:false});
+  }
+  positionPusherBodies(ctx,state,0);
+}
+function positionPusherBodies(ctx,state,dt) {
+  if(!ctx.pushers?.length)return;
+  const pose=getRobotPusherPose(state.robot,n(state.sim.servoAngle,state.robot.servoAngle));
+  if(!pose?.active)return;
+  const robotQ=new CANNON.Quaternion();robotQ.setFromEuler(n(state.sim.pitch),n(state.sim.yaw),n(state.sim.roll),'YXZ');
+  for(const item of ctx.pushers) {
+    const shape=pose[item.key],localQ=new CANNON.Quaternion();if(!shape)continue;
+    const target=robotPoint(state,[shape.center.x,shape.center.y,shape.center.z]);
+    localQ.setFromAxisAngle(new CANNON.Vec3(0,1,0),n(shape.yaw));
+    const targetQ=robotQ.mult(localQ),body=item.body;
+    if(dt>0&&item.initialized) {
+      body.velocity.set((target.x-body.position.x)/dt,(target.y-body.position.y)/dt,(target.z-body.position.z)/dt);
+      const delta=targetQ.mult(body.quaternion.conjugate());
+      if(delta.w<0){delta.x=-delta.x;delta.y=-delta.y;delta.z=-delta.z;delta.w=-delta.w;}
+      delta.w=clamp(delta.w,-1,1);
+      const [axis,angle]=delta.toAxisAngle();
+      const speed=Number.isFinite(angle)?angle/dt:0;
+      if(speed>1e-9&&[axis.x,axis.y,axis.z].every(Number.isFinite))body.angularVelocity.set(axis.x*speed,axis.y*speed,axis.z*speed);else body.angularVelocity.set(0,0,0);
+    }else{
+      body.position.copy(target);body.quaternion.copy(targetQ);body.velocity.set(0,0,0);body.angularVelocity.set(0,0,0);
+    }
+    item.initialized=true;body.aabbNeedsUpdate=true;
+  }
+}
+function stepServo(state,dt,commands) {
+  const sim=state.sim,target=clamp(n(state.robot.servoAngle),SERVO_RANGE.min,SERVO_RANGE.max);
+  sim.servoAngle=clamp(n(sim.servoAngle,target),SERVO_RANGE.min,SERVO_RANGE.max);
+  if(!state.robot.parts?.servo||commands.powered===false||state.robot.powerSwitchOn===false||state.robot.accessoryPowerOn===false)return;
+  const difference=target-sim.servoAngle;
+  sim.servoAngle+=clamp(difference,-120*dt,120*dt);
+}
+
+function syncExternalProps(ctx, state) {
+  for (const o of state.objects || []) {
+    const p = ctx.props.get(o.id); if (!p) continue;
+    const now = [n(o.x), n(o.y), n(o.z), n(o.rotation)];
+    if (p.last && now.some((v, i) => Math.abs(v - p.last[i]) > 1e-7)) {
+      p.body.position.set(now[0], Math.max(now[1],propSupportHeight(state,now[0],now[2])) + p.half, now[2]);
+      p.body.quaternion.setFromAxisAngle(new CANNON.Vec3(0, 1, 0), now[3]);
+      p.body.velocity.set(n(o.vx), n(o.vy), n(o.vz)); p.body.angularVelocity.set(0, 0, 0); p.body.aabbNeedsUpdate = true; p.body.wakeUp();
+    }
+    p.last = now;
+  }
+}
+function writeProps(ctx, state) {
+  for (const o of state.objects || []) {
+    const p = ctx.props.get(o.id); if (!p) continue;
+    const b = p.body;
+    o.x = b.position.x; o.z = b.position.z; o.y = b.position.y - p.half;
+    o.vx = b.velocity.x; o.vy = b.velocity.y; o.vz = b.velocity.z;
+    o.physicsPosition = [b.position.x, b.position.y, b.position.z];
+    o.quaternion = [b.quaternion.x, b.quaternion.y, b.quaternion.z, b.quaternion.w];
+    p.last = [o.x, o.y, o.z, n(o.rotation)];
+  }
+}
+
+function circleRect(x, z, radius, rect) {
+  const p = localXZ(x, z, rect), dx = p.x - clamp(p.x, -rect.width / 2, rect.width / 2), dz = p.z - clamp(p.z, -rect.depth / 2, rect.depth / 2);
+  return Math.hypot(dx, dz) < radius - 1e-6;
+}
+function robotBlocked(state, x, z, y, yaw, r) {
+  const margin = Math.max(r.width / 2, r.track / 2 + 0.012), f = fieldSize(state),bottom=y+n(r.envelope?.min.y),top=y+n(r.envelope?.max.y,Math.max(r.radiusL,r.radiusR)*2+.06);
+  const halfX = Math.abs(Math.cos(yaw)) * margin + Math.abs(Math.sin(yaw)) * r.depth / 2;
+  const halfZ = Math.abs(Math.sin(yaw)) * margin + Math.abs(Math.cos(yaw)) * r.depth / 2;
+  if (Math.abs(x) > f.width / 2 - halfX || Math.abs(z) > f.depth / 2 - halfZ) return true;
+  // Two discs approximate the chassis footprint and permit passing through an arch.
+  const radius = margin, extension = Math.max(0, r.depth / 2 - radius * 0.72);
+  const points = [-extension, 0, extension].map(t => [x - Math.sin(yaw) * t, z - Math.cos(yaw) * t]);
+  for (const o of state.objects || []) {
+    const d = dimensions(o); let rects = [];
+    if ((o.type === 'wall' || o.type === 'block') && bottom < n(o.y) + d.height - .005 && top > n(o.y)) rects = [{ ...o, width: d.width, depth: d.depth }];
+    if (o.type === 'arch' && bottom < n(o.y) + d.height && top > n(o.y)) {
+      const t = Math.min(.035 * n(o.scale, 1), d.width * .2);
+      rects = [-1, 1].map(sign => { const [xx, zz] = worldXZ(sign * (d.width - t) / 2, 0, o); return { x: xx, z: zz, width: t, depth: d.depth, rotation: n(o.rotation) }; });
+      if (top > n(o.y) + d.height * .78) rects.push({ ...o, width: d.width, depth: d.depth });
+    }
+    if(isTerrainType(o.type) && n(o.y)>y+.012 && top>n(o.y))rects.push({...o,width:d.width,depth:d.depth});
+    if (rects.some(rect => points.some(([xx, zz]) => circleRect(xx, zz, radius, rect)))) return true;
+  }
+  return false;
+}
+
+function sensorMount(state, slot) {
+  const r = robotDims(state), robot = state.robot || {};
+  const options = robot.parts?.[slot] ? getRobotPlacementOptions(robot, slot) : null;
+  const fallback = slot === 'lineSensor'
+    ? { x: 0, y: .008, z: -r.depth * .43, rotation: 0, deck: 'underside' }
+    : { x: 0, y: Math.max(r.radiusL, r.radiusR) + .04, z: -r.depth * .52 - .01, rotation: 0, deck: 'base' };
+  const p = { ...(options?.default || fallback), ...robot.placements?.[slot] };
+  const deck = options?.decks?.find(d => d.id === p.deck);
+  return { ...p, y: n(deck?.y) + n(p.y, options?.default?.y ?? fallback.y) };
+}
+function robotPoint(state, local) {
+  const s = state.sim, q = new CANNON.Quaternion();
+  q.setFromEuler(n(s.pitch), n(s.yaw), n(s.roll), 'YXZ');
+  const point = q.vmult(new CANNON.Vec3(...local));
+  point.x += n(s.x); point.y += n(s.y); point.z += n(s.z);
+  return point;
+}
+function senseDistance(ctx, state, commands) {
+  const s = state.sim, r = robotDims(state), sensorPresent = state.robot?.parts ? !!state.robot.parts.sensor : state.robot?.sensor !== false;
+  if (!sensorPresent || commands.sensorConnected === false || state.robot?.sensor === false) { s.sensorRay = null; return Infinity; }
+  const mounted=state.robot?.parts?.chassis?getRobotRangeSensorPose(state.robot):null;
+  const p = mounted?null:sensorMount(state, 'sensor'), spec = state.robot?.specs?.sensor;
+  const rot = n(mounted?.yaw??p?.rotation), face = n(spec?.depth) / 2;
+  const origin=mounted?.origin||{x:n(p.x)-Math.sin(rot)*face,y:n(p.y)+(p.deck==='underside'?-1:1)*n(spec?.height)/2,z:n(p.z)-Math.cos(rot)*face};
+  const from = robotPoint(state, [origin.x,origin.y,origin.z]);
+  const q = new CANNON.Quaternion(); q.setFromEuler(n(s.pitch), n(s.yaw), n(s.roll), 'YXZ');
+  const direction = q.vmult(new CANNON.Vec3(-Math.sin(rot), 0, -Math.cos(rot)));
+  const to = from.vadd(direction.scale(4));
+  ctx.rayResult.reset();
+  ctx.world.raycastClosest(from, to, { collisionFilterMask: 1 | 2, skipBackfaces: true, checkCollisionResponse: false }, ctx.rayResult);
+  const distance = ctx.rayResult.hasHit ? clamp(ctx.rayResult.distance, 0.005, 4) : 4;
+  s.sensorRay = { origin: from.toArray(), direction: direction.toArray(), length: distance };
+  return distance;
+}
+
+/** Local X/Z centre lines used by both tile rendering and the line sensor. */
+export function tilePaths(type, size = 0.3) {
+  const half = clamp(n(size, 0.3), 0.05, 2) / 2;
+  const paths = [];
+  if (['track-straight', 'track-cross', 'track-tjunction', 'track-t'].includes(type)) paths.push([[0, -half], [0, half]]);
+  if (type === 'track-cross') paths.push([[-half, 0], [half, 0]]);
+  if (type === 'track-tjunction' || type === 'track-t') paths.push([[0, 0], [half, 0]]);
+  if (type === 'track-curve') paths.push(Array.from({ length: 17 }, (_, i) => { const a = i / 16 * Math.PI / 2; return [-half + Math.cos(a) * half, -half + Math.sin(a) * half]; }));
+  return paths;
+}
+
+function lineSegments(ctx, state) {
+  const trackObjects = (state.objects || []).filter(o => trackTypes.has(o.type));
+  const key = JSON.stringify([state.lines || [], trackObjects.map(o => [o.type, o.x, o.z, o.y, o.rotation, o.width, o.depth, o.scale])]);
+  if (key === ctx.lineKey) return ctx.lineSegments;
+  const all = [];
+  function append(points, width = 0.02, surfaceY=null) {
+    for (let i = 1; i < points.length; i++) {
+      const a = points[i - 1], b = points[i], dx = n(b[0]) - n(a[0]), dz = n(b[1]) - n(a[1]), length = Math.hypot(dx, dz);
+      if (length > 0.0001) all.push({ ax: n(a[0]), az: n(a[1]), bx: n(b[0]), bz: n(b[1]), dx: dx / length, dz: dz / length, length, width, surfaceY });
+    }
+  }
+  for (const line of state.lines || []) append(line.points || [], n(line.width, 0.02));
+  for (const o of trackObjects) {
+    const paths = tilePaths(o.type, dimensions(o).width);
+    for (const path of paths) append(path.map(([x, z]) => worldXZ(x, z, o)), n(o.lineWidth, 0.02)*dimensions(o).scale,n(o.y));
+  }
+  ctx.lineKey = key; ctx.lineSegments = all; return all;
+}
+function sampleLineSensors(ctx, state, commands) {
+  const count = clamp(Math.round(n(state.robot?.lineSensorCount, 3)), 1, 3);
+  if ((state.robot?.parts && !state.robot.parts.lineSensor) || commands.lineSensorConnected === false) { state.sim.lineSignals = []; return; }
+  const points=lineProbePoints(state,count), segments = lineSegments(ctx, state);
+  state.sim.lineSignals = points.map(local => {
+    const point = robotPoint(state, [local.x,local.y,local.z]);
+    const limit=state.robot?.parts?.lineSensor==="lineSensor-tcrt5000"?.015:.04;
+    return segments.some(seg => {
+      const surface=seg.surfaceY===null?ctx.terrainSample(point.x,point.z):seg.surfaceY;
+      const height=point.y-surface;if(height<0||height>limit)return false;
+      const t = clamp((point.x - seg.ax) * seg.dx + (point.z - seg.az) * seg.dz, 0, seg.length);
+      return Math.hypot(seg.ax + seg.dx * t - point.x, seg.az + seg.dz * t - point.z) <= seg.width / 2 + .0015;
+    });
+  });
+}
+function lineProbePoints(state,count=3) {
+  if(state.robot?.parts?.chassis)return getRobotLineSensorPoints(state.robot);
+  const p=sensorMount(state,'lineSensor'),c=Math.cos(n(p.rotation)),s=Math.sin(n(p.rotation));
+  return Array.from({length:count},(_,i)=>{const offset=(i-(count-1)/2)*.012;return {x:n(p.x)+offset*c,y:n(p.y),z:n(p.z)-offset*s};});
+}
+function followLine(ctx, state, commands, baseSpeed) {
+  const s = state.sim, parts = state.robot?.parts;
+  if ((parts && !parts.lineSensor) || commands.lineSensorConnected === false) return { speed: 0, turn: 0, status: 'Установите и подключите датчик линии' };
+  const fx = -Math.sin(n(s.yaw)), fz = -Math.cos(n(s.yaw)),points=lineProbePoints(state,clamp(Math.round(n(state.robot?.lineSensorCount,3)),1,3));
+  if(!points.length)return {speed:0,turn:0,status:'Установите датчик линии'};
+  if(state.robot?.parts?.lineSensor==='lineSensor-tcrt5000'&&!points.some(p=>{
+    const v=robotPoint(state,[p.x,p.y,p.z]),height=v.y-terrainHeight(state,v.x,v.z,n(state.sim.y)+.012);return height>=0&&height<=.015;
+  }))return {speed:0,turn:0,status:'Датчик линии вне рабочего расстояния'};
+  const centre=points.reduce((a,p)=>({x:a.x+p.x/points.length,y:a.y+p.y/points.length,z:a.z+p.z/points.length}),{x:0,y:0,z:0});
+  const probe = robotPoint(state,[centre.x,centre.y,centre.z]), x = probe.x, z = probe.z;
+  let closest = null;
+  for (const seg of lineSegments(ctx, state)) {
+    const surface=seg.surfaceY===null?ctx.terrainSample(x,z):seg.surfaceY;
+    const gap=probe.y-surface,limit=state.robot?.parts?.lineSensor==='lineSensor-tcrt5000'?.015:.04;
+    if(gap<0||gap>limit)continue;
+    const t = clamp((x - seg.ax) * seg.dx + (z - seg.az) * seg.dz, 0, seg.length);
+    const px = seg.ax + seg.dx * t, pz = seg.az + seg.dz * t, distance = Math.hypot(px - x, pz - z);
+    const alignment = Math.abs(seg.dx * fx + seg.dz * fz);
+    const score = distance + (1 - alignment) * 0.025;
+    if (!closest || score < closest.score) closest = { seg, px, pz, distance, score };
+  }
+  s.lineDetected = !!closest && closest.distance < Math.max(0.075, closest.seg.width * 2.5);
+  if (!s.lineDetected) { s.lineError = 0; return { speed: 0, turn: 0, status: 'Линия потеряна — поставьте робота на трассу' }; }
+  const { seg, px, pz } = closest;
+  const direction = seg.dx * fx + seg.dz * fz >= 0 ? 1 : -1;
+  const targetX = px + seg.dx * direction * 0.10, targetZ = pz + seg.dz * direction * 0.10;
+  const desired = Math.atan2(-(targetX - n(s.x)), -(targetZ - n(s.z))), error = wrap(desired - n(s.yaw));
+  s.lineError = error;
+  const turn = clamp(-error * 1.6, -0.85, 0.85);
+  return { speed: Math.abs(baseSpeed) * (1 - Math.min(0.65, Math.abs(error) * 0.5)), turn, status: 'Следование по линии' };
+}
+
+function driveStep(ctx, state, dt, commands) {
+  const s = state.sim, r = robotDims(state), ready = getReadiness(state), powered = commands.powered !== false && state.robot.powerSwitchOn !== false;
+  let speed = clamp(n(commands.speed, 0.6), -1, 1), turn = clamp(n(commands.turn), -1, 1), automaticTurn = false;
+  const requestedSpeed = Math.abs(speed);
+  const manual = commands.manual, pattern = commands.pattern || (commands.avoid !== false ? 'avoid' : 'straight');
+  const sensorPresent = state.robot?.parts ? !!state.robot.parts.sensor : state.robot?.sensor !== false;
+  if (s._pattern !== pattern) { s._pattern = pattern; s._turnRemaining = 0; s._segment = 0; }
+  s.lineDetected = false;
+  if (manual) { speed = clamp(n(manual.forward), -1, 1) * Math.max(Math.abs(speed), 0.4); turn = clamp(n(manual.turn), -1, 1); s.status = 'Ручное управление'; }
+  else if (pattern === 'line') { const follow = followLine(ctx, state, commands, speed); speed = follow.speed; turn = follow.turn; s.status = follow.status; }
+  else {
+    const threshold = clamp(n(commands.threshold, 0.2), 0.02, 2);
+    const shouldTurn = (pattern === 'avoid' && sensorPresent && commands.sensorConnected !== false && s.distance < threshold) || (pattern === 'square' && n(s._segment) >= 0.7);
+    if (shouldTurn && n(s._turnRemaining) <= 0) { s._turnRemaining = (pattern === 'square' ? 90 : clamp(n(commands.turnAngle, 90), 10, 180)) * Math.PI / 180; s._segment = 0; }
+    if (n(s._turnRemaining) > 0) { speed = 0; turn = 0.75; automaticTurn = true; s.status = 'Поворот'; }
+    else s.status = 'Движение';
+  }
+  if (!ready.ready) { speed = 0; turn = 0; s.status = ready.message; }
+  else if (!powered) { speed = 0; turn = 0; s.status = 'Питание отключено'; }
+  let left = commands.motorLeft === false ? 0 : clamp(speed + turn * 0.48, -1, 1);
+  let right = commands.motorRight === false ? 0 : clamp(speed - turn * 0.48, -1, 1);
+  if (!ready.ready || !powered || (!manual && requestedSpeed < 1e-8)) left = right = 0;
+  const factorL = Math.min(1.4, r.radiusL * TAU * r.rpmL / 60 * 0.55), factorR = Math.min(1.4, r.radiusR * TAU * r.rpmR / 60 * 0.55);
+  let vl = left * factorL, vr = right * factorR;
+  let angular = (vl - vr) / r.track;
+  if (automaticTurn && Math.abs(angular) * dt > n(s._turnRemaining)) {
+    const factor = n(s._turnRemaining) / Math.max(Math.abs(angular) * dt, 1e-9); vl *= factor; vr *= factor; left *= factor; right *= factor; angular *= factor;
+  }
+  s.left = left; s.right = right;
+  if (powered && commands.motorLeft === false && commands.motorRight === false) s.status = 'Моторы отключены';
+  const oldX = n(s.x), oldZ = n(s.z), oldY = Math.max(0, n(s.y)), yaw = wrap(n(s.yaw) - angular * dt);
+  const v = (vl + vr) / 2;
+  let x = oldX - Math.sin(yaw) * v * dt, z = oldZ - Math.cos(yaw) * v * dt;
+  let support = supportAt(state, x, z, yaw, r);
+  const oldCenterHeight = ctx.terrainSample(oldX,oldZ,oldY+.012), newCenterHeight = ctx.terrainSample(x,z,oldY+.012);
+  // Entering the vertical back or side of a ramp is a collision; the low edge
+  // and its continuous incline remain traversable.
+  const stepLimit = Math.max(0.012, Math.min(r.radiusL, r.radiusR) * 0.5);
+  let blocked = robotBlocked(state, x, z, oldY, yaw, r) || (newCenterHeight > oldCenterHeight + stepLimit && newCenterHeight > oldY + stepLimit);
+  let lowContact=null;
+  if(!blocked&&r.contacts?.length===3&&ctx.hasTerrain){
+    const candidate=getTerrainClearance(state,{x,z,y:Math.max(oldY,support.height),yaw,pitch:support.pitch,roll:support.roll});
+    if(candidate.clearance<-.00025){blocked=true;lowContact=candidate;}
+  }
+  if (blocked) { x = oldX; z = oldZ; support = supportAt(state, x, z, yaw, r); if (Math.abs(v) > 0.001) s.status = lowContact?`${lowContact.slot==='lineSensor'?'Датчик линии':lowContact.slot==='driver'?'Радиатор драйвера':'Нижняя деталь'} упирается в рельеф`:'Препятствие'; }
+  s.x = x; s.z = z; s.yaw = yaw;
+  const traveled = Math.hypot(x - oldX, z - oldZ); s._segment = n(s._segment) + traveled;
+  if (automaticTurn) s._turnRemaining = Math.max(0, n(s._turnRemaining) - Math.abs(angular) * dt);
+  s.speed = dt > 0 ? traveled / dt * Math.sign(v) : 0;
+  const target = support.height;
+  if (oldY <= target + 0.012 && n(s._verticalSpeed) <= 0) {
+    s.y = target; s._verticalSpeed = 0; s.grounded = true;
+    const blend = 1 - Math.exp(-dt * 25);
+    s.pitch = support.measuredContacts?support.pitch:n(s.pitch) + (support.pitch - n(s.pitch)) * blend;
+    s.roll = support.measuredContacts?support.roll:n(s.roll) + (support.roll - n(s.roll)) * blend;
+  } else {
+    s._verticalSpeed = n(s._verticalSpeed) - 9.81 * dt;
+    s.y = oldY + s._verticalSpeed * dt;
+    s.grounded = false;
+    if (s.y <= target) { s.y = target; s._verticalSpeed = 0; s.grounded = true; s.pitch = support.pitch; s.roll = support.roll; }
+  }
+  if(r.contacts?.length===3&&!s.grounded){
+    const contact=getTerrainClearance(state);
+    if(contact.clearance<0){
+      // The kinematic robot settles onto the current support plane at contact.
+      // Do not let a retained airborne pitch drive the nose through the floor.
+      s.pitch=support.pitch;s.roll=support.roll;
+      const settled=getTerrainClearance(state);
+      if(settled.clearance<0)s.y-=settled.clearance;
+      s._verticalSpeed=0;s.grounded=true;
+    }
+  }
+  s.altitude = s.y; s.slope = s.pitch * 180 / Math.PI;
+  s.wheelAngleL = n(s.wheelAngleL) + vl / r.radiusL * dt;
+  s.wheelAngleR = n(s.wheelAngleR) + vr / r.radiusR * dt;
+  positionRobotBody(ctx, { ...s, x: oldX, z: oldZ, y: oldY });
+  ctx.robotBody.velocity.set((x - oldX) / dt, (s.y - oldY) / dt, (z - oldZ) / dt);
+  ctx.robotBody.angularVelocity.set(0, -angular, 0);
+}
+
+export function invalidateSimulation(state) { contexts.delete(state); }
+
+export function resetSimulation(state) {
+  contexts.delete(state);
+  // A restart chooses the ground-level route, independent of the last run's altitude.
+  state.sim.y=0;state.sim.pitch=0;state.sim.roll=0;
+  const start = state.field?.start || { x: -1.45, z: 1.3, yaw: 0 }, f = fieldSize(state), r = robotDims(state);
+  const margin = Math.max(r.track / 2 + 0.015, r.depth / 2);
+  const x = clamp(n(start.x), -f.width / 2 + margin, f.width / 2 - margin), z = clamp(n(start.z), -f.depth / 2 + margin, f.depth / 2 - margin), yaw = n(start.yaw);
+  const support = supportAt(state, x, z, yaw, r);
+  Object.assign(state.sim, { x, z, yaw, y: support.height, pitch: support.pitch, roll: support.roll, time: 0, running: false, left: 0, right: 0, speed: 0, altitude: support.height, slope: support.pitch * 180 / Math.PI, grounded: true, wheelAngleL: 0, wheelAngleR: 0, servoAngle:clamp(n(state.robot.servoAngle),SERVO_RANGE.min,SERVO_RANGE.max), _turnRemaining: 0, _segment: 0, _verticalSpeed: 0, status: 'Готов к запуску' });
+  for (const o of state.objects || []) {
+    if (!dynamicTypes.has(o.type)) continue;
+    o.vx = 0; o.vy = 0; o.vz = 0;
+    o.y = Math.max(n(o.y), propSupportHeight(state,n(o.x),n(o.z)));
+    delete o.physicsPosition; delete o.quaternion;
+  }
+  contexts.delete(state);
+  const ctx = createContext(state); syncExternalProps(ctx, state);
+  state.sim.distance = senseDistance(ctx, state, { sensorConnected: state.circuit?.sensorConnected !== false });
+  return state;
+}
+
+export function stepSimulation(state, dt, commands = {}) {
+  if (!state?.sim || !state.robot) return state?.sim;
+  let ctx = contexts.get(state);
+  if (!ctx || ctx.key !== signature(state)) ctx = createContext(state);
+  syncExternalProps(ctx, state);
+  const sim = state.sim;
+  sim.sensorConnected = commands.sensorConnected !== false;
+  positionRobotBody(ctx, sim);
+  sim.distance = senseDistance(ctx, state, commands);
+  sampleLineSensors(ctx, state, commands);
+  if (!sim.running || n(dt) <= 0) { stepServo(state,clamp(n(dt),0,.25),commands);positionPusherBodies(ctx,state,0);sim.left = 0; sim.right = 0; sim.speed = 0; writeProps(ctx, state); return sim; }
+  // The host supplies elapsed time. Clamp only long background-tab gaps; all
+  // ordinary frames are accumulated and integrated at the same fixed step.
+  ctx.accumulator += clamp(n(dt), 0, 0.25);
+  let steps = 0;
+  while (ctx.accumulator + 1e-10 >= FIXED_DT && steps++ < 30) {
+    sim.distance = senseDistance(ctx, state, commands);
+    driveStep(ctx, state, FIXED_DT, commands);
+    stepServo(state,FIXED_DT,commands);
+    positionPusherBodies(ctx,state,FIXED_DT);
+    ctx.world.step(FIXED_DT);
+    positionPusherBodies(ctx,state,0);
+    positionRobotBody(ctx, sim);
+    ctx.robotBody.velocity.set(0, 0, 0); ctx.robotBody.angularVelocity.set(0, 0, 0);
+    sim.time = n(sim.time) + FIXED_DT;
+    ctx.accumulator -= FIXED_DT;
+  }
+  writeProps(ctx, state);
+  sim.distance = senseDistance(ctx, state, commands);
+  sampleLineSensors(ctx, state, commands);
+  return sim;
+}

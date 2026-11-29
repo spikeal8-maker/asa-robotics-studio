@@ -1,0 +1,281 @@
+{
+  "date": "2026-11-29",
+  "scope": "Final v7 source before publication; geometry frozen. Automated checks, not a physical robot or phone test.",
+  "passed": true,
+  "counted_checks": 119,
+  "separate_boolean_suites": 1,
+  "suites": [
+    {
+      "suite": "physics-v2",
+      "file": "qa/physics-v2.test.mjs",
+      "exit_code": 0,
+      "report": {
+        "passed": 14,
+        "checks": [
+          "robot climbs incline and falls from high edge under gravity",
+          "ball drops, rebounds and settles",
+          "ball rolls downhill on physical ramp",
+          "wall blocks robot while arch opening remains traversable",
+          "vertical ramp back is an obstacle, not a teleport",
+          "field bounds follow edited dimensions",
+          "missing wheel disables drive",
+          "fixed steps produce the same path at different frame rates",
+          "kinematic robot pushes a dynamic sphere",
+          "line scenario follows drawn track and needs a line sensor",
+          "line follower takes the shared quarter-turn tile",
+          "zero program speed also prevents automatic turning",
+          "distance ray follows the installed module position and rotation",
+          "one to three line modules sample their own positions and optical offset"
+        ]
+      }
+    },
+    {
+      "suite": "renderer-v3",
+      "file": "qa/renderer-v3.test.mjs",
+      "exit_code": 0,
+      "report": {
+        "passed": 10,
+        "checks": [
+          "intersecting surfaces use pixel depth",
+          "mirrored front-face winding",
+          "through-hole remains open",
+          "transparent signal depth and blending",
+          "near-plane ground keeps upward lighting",
+          "shadow catcher stays transparent",
+          "feature edges exclude triangulation",
+          "round surface silhouette excludes tessellation",
+          "hidden edges and dynamic drawRange",
+          "offset CAD fit bounds and pivot outline update"
+        ]
+      }
+    },
+    {
+      "suite": "editors-code-v2",
+      "file": "qa/editors-code-v2.test.mjs",
+      "exit_code": 0,
+      "report": {
+        "passed": 30,
+        "check": "generated C++ syntax with Arduino API stubs; not an on-device execution test"
+      }
+    },
+    {
+      "suite": "scene-placement-v4",
+      "file": "qa/scene-placement-v4.test.mjs",
+      "exit_code": 0,
+      "report": {
+        "passed": 7,
+        "checks": [
+          "CAD part pointer drag phases",
+          "one checkpoint contract",
+          "placement updates geometry and obeys bounds",
+          "select mode does not move parts",
+          "touch move/end reach OrbitControls and complete the edit",
+          "pointercancel does not select a component",
+          "underside camera"
+        ]
+      }
+    },
+    {
+      "suite": "layout-settings-v7",
+      "file": "qa/layout-settings-v7.test.mjs",
+      "exit_code": 0,
+      "report": {
+        "passed": 7,
+        "checks": [
+          "v7 defaults use inset line sensors and keep the parked servo at zero",
+          "v5 servo migration preserves its physical direction",
+          "v7 settings survive serialisation including two independent switches",
+          "untouched v6 starter adopts short standoffs without mutating saved data",
+          "manual placements and alternative standoff selections are preserved",
+          "removing switches cannot leave hidden power disconnection",
+          "old range breadboard variant migrates to the single direct bracket"
+        ]
+      }
+    },
+    {
+      "suite": "ruler-v7",
+      "file": "qa/ruler-v7.test.mjs",
+      "exit_code": 0,
+      "report": {
+        "passed": 8,
+        "checks": [
+          "surface-point ruler measures three-dimensional distance in metres",
+          "reversing endpoints preserves length and changes signed deltas",
+          "invalid or absent hits are not displayed as an invented distance",
+          "forward reach includes the rounded printable tip beyond the platform",
+          "parked sideways arm has no forward overhang",
+          "a rearward manually rotated arm measures its true foremost end",
+          "missing servo and plate do not create a false reach reading",
+          "assembly size excludes a decorative shadow and hidden parts"
+        ]
+      }
+    },
+    {
+      "suite": "mechanics-v7",
+      "file": "qa/mechanics-v7.test.mjs",
+      "exit_code": 0,
+      "report": {
+        "passed": 11,
+        "checks": [
+          "Both identical complete plates use actual shared mounting holes and standard 30 mm standoffs.",
+          "All imported L298N solids point downward, retain 12.4 mm clearance, and four flush screws enter real plate holes.",
+          "Prepared 18650 and 3/4/6/8-AA holders rest directly on the lower plate, hit their actual mounting holes and keep the estimated COM within all three contact edges.",
+          "The main breadboard uses its own adhesive underside directly on the plate; no tray or invented screws.",
+          "Both Uno USB orientations use four real mounting holes; the board has separate short screws into threaded spacers.",
+          "One, two and three inset line sensors align with the final rear-of-shaft row on both plate widths; optics remain 4.95 mm high and each threaded spacer has two separate short screws.",
+          "Both range sensors fit a single direct L-holder; its inverted use clears the lower deck and the SG90 ears touch the chosen plate underside.",
+          "The single printed pusher matches its collider on either level and reaches 37.35 mm beyond the actual front plate edge.",
+          "Ground probes use actual vertices; the final line layout has 34.31-degree approach and SG90 limits the whole assembly to about24.04 degrees. Static mass/contact APIs stay finite with incomplete assemblies.",
+          "Exploded views keep both servo-level assemblies above the ground.",
+          "Actual mesh Boolean validation covers two widths, battery variants, both range sensors, both servo levels and the180-degree pusher sweep; no penetrating or unclosed candidate bodies were skipped."
+        ],
+        "summary": {
+          "clearance": {
+            "minimumY": 0.004949999989941712,
+            "frontApproachDegrees": 24.041763139834906,
+            "bySlot": {
+              "chassis": {
+                "minimumY": 0.043000000000000003,
+                "frontApproachDegrees": 26.593248205520894
+              },
+              "driver": {
+                "minimumY": 0.012399999135732656,
+                "frontApproachDegrees": 90
+              },
+              "lineSensor": {
+                "minimumY": 0.004949999989941712,
+                "frontApproachDegrees": 34.31475321635526
+              },
+              "servo": {
+                "minimumY": 0.024599999999999997,
+                "frontApproachDegrees": 24.041763139834906
+              },
+              "motorLeft": {
+                "minimumY": 0.0213,
+                "frontApproachDegrees": 61.92751092764501
+              },
+              "motorRight": {
+                "minimumY": 0.02130000079870224,
+                "frontApproachDegrees": 61.92751082247427
+              },
+              "motorMounts": {
+                "minimumY": 0.02,
+                "frontApproachDegrees": 90
+              },
+              "sensor": {
+                "minimumY": 0.07400000011175871,
+                "frontApproachDegrees": 49.25930373271495
+              }
+            },
+            "units": {
+              "length": "m",
+              "angle": "degrees"
+            },
+            "method": "actual low mesh vertices relative to drive-wheel ground-contact line"
+          },
+          "stability": {
+            "mass": 0.5914360286145651,
+            "center": {
+              "x": 0.00027433228979991206,
+              "y": 0.051964059585042244,
+              "z": 0.012439249386217722
+            },
+            "margin": 0.026544955006217723,
+            "criticalSlope": {
+              "front": 27.059443428454312,
+              "rear": 55.14569694616355,
+              "left": 41.83586570179256,
+              "right": 41.49827759785665
+            }
+          }
+        }
+      }
+    },
+    {
+      "suite": "actuators-v7",
+      "file": "qa/actuators-v7.test.mjs",
+      "exit_code": 0,
+      "report": {
+        "passed": 9,
+        "checks": [
+          "paused servo travels from 0 to 180 gradually without advancing the field",
+          "the main switch stops drive and servo, accessory switch only holds servo",
+          "servo trajectory stays stable at 30, 60 and 144 fps",
+          "lower arm knocks a stable ball off its pedestal with stationary drive",
+          "upper arm knocks a stable ball off its pedestal with stationary drive",
+          "chassis-user-platform: line reading follows narrow and wide optical positions",
+          "chassis-user-platform-wide: line reading follows narrow and wide optical positions",
+          "range ray follows actual capsule faces above and below the upper plate",
+          "v7 inset pair reads two independent tracks at the real optical centres"
+        ]
+      }
+    },
+    {
+      "suite": "terrain-v7",
+      "file": "qa/terrain-v7.test.mjs",
+      "exit_code": 0,
+      "report": {
+        "passed": 4,
+        "checks": [
+          "actual default assembly climbs the 14.57 degree ramp without penetrating terrain",
+          "a steeper 35 degree ramp stops a low component before mesh penetration",
+          "the old front sensor row remains an explicit option with its reduced approach clearance",
+          "an elevated KY033 does not see a line or run the line follower from 30 mm"
+        ]
+      }
+    },
+    {
+      "suite": "visual-components-v6",
+      "file": "qa/visual-components-v6.test.mjs",
+      "exit_code": 0,
+      "report": {
+        "passed": 13,
+        "checks": [
+          "v6 graphite is brighter, idempotent and preserves the accepted TT65 tyre palette",
+          "sensor-hcsr04: measured mesh dimensions and actual mounting holes",
+          "sensor-ping3: measured mesh dimensions and actual mounting holes",
+          "lineSensor-tcrt5000: measured mesh dimensions and actual mounting holes",
+          "breadboard-mini170: measured mesh dimensions and actual mounting holes",
+          "battery-holder-9v-open: measured mesh dimensions and actual mounting holes",
+          "caster-swivel-21: measured mesh dimensions and actual mounting holes",
+          "power-switch-kcd1: measured mesh dimensions and actual mounting holes",
+          "HC-SR04 and PING retain their different measured diagonal hole grids, solid PCB and forward acoustic datums",
+          "all 170 real breadboard wells are recessed and separated by solid plastic",
+          "small caster has independent 21 × 14.2 mm rounded wheel, 33 mm mounting height and swivel group",
+          "open PP3 holder contains a visible cell; KCD1 insertion body fits its declared cutout",
+          "12 real CPU renders show readable detail, distinct sensor boards, visible 3D labels and no crushed-black component surfaces"
+        ],
+        "renderedComponents": 12
+      }
+    },
+    {
+      "suite": "wheels-fabrication-v6",
+      "file": "qa/wheels-fabrication-v6.test.mjs",
+      "exit_code": 0,
+      "report": {
+        "passed": 6,
+        "checks": [
+          "wheel-tt65: all four gzip downloads match independently parsed closed, correctly oriented, single-body STLs",
+          "wheel-tt60: all four gzip downloads match independently parsed closed, correctly oriented, single-body STLs",
+          "TT65: real double-D bore, open windows, intended diameter, united overlap and measured TPU tyre fit",
+          "TT60: real double-D bore, open windows, intended diameter, united overlap and measured TPU tyre fit",
+          "thin TT60 has its own five slotted spokes and four hub holes, not a scaled TT65",
+          "fit coupon contains three distinct real sockets: 5.5×3.8, 5.6×4.0 and 5.7×4.2 mm"
+        ],
+        "closedFiles": 7
+      }
+    },
+    {
+      "suite": "battery-mounts-v7",
+      "file": "qa/battery-mounts-v7.test.mjs",
+      "exit_code": 0,
+      "report": {
+        "passed": true,
+        "mountingPoints": 10,
+        "boreRays": 240,
+        "preparedSeatRays": 96,
+        "sourceOtherSolidsPreserved": 10
+      }
+    }
+  ]
+}

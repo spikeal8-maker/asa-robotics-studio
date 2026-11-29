@@ -1,0 +1,284 @@
+{
+  "freecad-uno-r3-full": {
+    "name": "Arduino Uno R3 complete community CAD",
+    "file": "Arduino-UNO-FreeCAD.FCStd",
+    "sourceUrl": "https://github.com/FreeCAD/FreeCAD-library/blob/71fae7e9bd207078f3dc27efadd7a02da7e2efee/Computing/SingleBoardComputers/Arduino/Arduino%20UNO/Arduino%20UNO.FCStd",
+    "license": "CC-BY-3.0",
+    "author": "Charles Fox / FreeCAD-library contributors",
+    "sourceCommit": "71fae7e9bd207078f3dc27efadd7a02da7e2efee",
+    "sourceBlob": "9cac523d53f0093e1f3c749c8be0cc8590d79cce",
+    "sourceFormat": "FCStd / BRep",
+    "geometryPurpose": "Полная сторонняя CAD-сборка Arduino Uno: плата, разъёмы, микросхемы и пассивные компоненты. Восстановлена видимость металла, изменены цвета. Повреждённый корпус LMV358 восстановлен по исходному габариту; остальные поверхности импортированы.",
+    "changes": "Tessellation; restored hidden metal group; component materials recoloured. Invalid LMV358 IC BRep replaced by a dimensioned package and eight leads. No other geometry replaced. FCStd stores a default All rights reserved property; repository explicitly distributes all contributed parts under CC-BY-3.0.",
+    "id": "freecad-uno-r3-full",
+    "dimensions": [
+      0.05334,
+      0.01561516,
+      0.07493
+    ],
+    "sourceSHA256": "aca28665fbaed05a1e2a2a898821982b77fd43353303d7b40e0816641e8d46e2",
+    "meshVersion": 4,
+    "sourceRole": "community-cad",
+    "geometryLevel": "community-cad",
+    "physicalRole": "purchased-component",
+    "manufacturable": false,
+    "triangles": 90573,
+    "sourceSolids": null,
+    "sourceOffset": [
+      0.026670000000000003,
+      -0.0026500000000000148,
+      -0.031115000000000052
+    ],
+    "linearDeflectionMM": 0.18,
+    "angularDeflectionRad": 0.7,
+    "adaptation": "Source surfaces retessellated, not decimated. PCB .15 mm/.65 rad; UNO connector microfillets .35 mm/1.2 rad; other components .18 mm/.70 rad. Original BRep source retained. Appearance colours assigned by component/face; no source texture was supplied.",
+    "downloadUrl": "https://raw.githubusercontent.com/FreeCAD/FreeCAD-library/71fae7e9bd207078f3dc27efadd7a02da7e2efee/Computing/SingleBoardComputers/Arduino/Arduino%20UNO/Arduino%20UNO.FCStd",
+    "sourceObjects": 24,
+    "materialGroups": 29,
+    "mountingHoles": [
+      {
+        "center": [
+          0.02413,
+          0.00265,
+          0.017145
+        ],
+        "diameter": 0.003175,
+        "axis": "Y",
+        "through": true
+      },
+      {
+        "center": [
+          -0.02413,
+          0.00265,
+          0.017145
+        ],
+        "diameter": 0.003175,
+        "axis": "Y",
+        "through": true
+      },
+      {
+        "center": [
+          -0.00889,
+          0.00265,
+          -0.034925
+        ],
+        "diameter": 0.003175,
+        "axis": "Y",
+        "through": true
+      },
+      {
+        "center": [
+          0.01905,
+          0.00265,
+          -0.034925
+        ],
+        "diameter": 0.003175,
+        "axis": "Y",
+        "through": true
+      }
+    ],
+    "boardThickness": 0.00165,
+    "mountingHoleSource": "Source PCB cylindrical faces; verified by mesh-ray clearance after full-assembly origin normalization."
+  },
+  "freecad-hcsr04": {
+    "name": "HC-SR04 ultrasonic sensor",
+    "file": "HC-SR04.step",
+    "sourceUrl": "https://github.com/FreeCAD/FreeCAD-library/blob/71fae7e9bd207078f3dc27efadd7a02da7e2efee/Sensors/Ultrasonic%20Sensors/HC-SR04.step",
+    "license": "CC-BY-3.0",
+    "author": "Charles Fox / FreeCAD-library contributors",
+    "sourceCommit": "71fae7e9bd207078f3dc27efadd7a02da7e2efee",
+    "sourceBlob": "1742522fd5b82d40b8dfd7b971a72c4e15ec1ebd",
+    "sourceFormat": "STEP",
+    "geometryPurpose": "Исходная сторонняя CAD-модель HC-SR04 с четырьмя контактами. Используется для компоновки покупного датчика.",
+    "id": "freecad-hcsr04",
+    "dimensions": [
+      0.045,
+      0.026,
+      0.0165
+    ],
+    "sourceSHA256": "707e770fe1b10bee6b6e58e62a47ae2f4dee7e28580ab0d0e20f815473aa0ef5",
+    "meshVersion": 4,
+    "sourceRole": "community-cad",
+    "geometryLevel": "community-cad",
+    "physicalRole": "purchased-component",
+    "manufacturable": false,
+    "triangles": 5254,
+    "sourceSolids": 1,
+    "sourceOffset": [
+      0.0,
+      -0.0155,
+      -0.004750000000000001
+    ],
+    "linearDeflectionMM": 0.18,
+    "angularDeflectionRad": 0.7,
+    "adaptation": "Source surfaces retessellated, not decimated. PCB .15 mm/.65 rad; UNO connector microfillets .35 mm/1.2 rad; other components .18 mm/.70 rad. Original BRep source retained. Appearance colours assigned by component/face; no source texture was supplied.",
+    "downloadUrl": "https://raw.githubusercontent.com/FreeCAD/FreeCAD-library/71fae7e9bd207078f3dc27efadd7a02da7e2efee/Sensors/Ultrasonic%20Sensors/HC-SR04.step",
+    "sourceObjects": 1,
+    "materialGroups": 6
+  },
+  "freecad-sg90": {
+    "name": "SG90 micro servo",
+    "file": "Servo-SG90.step",
+    "sourceUrl": "https://github.com/FreeCAD/FreeCAD-library/blob/6f071a4bab37fff7784092548e6dbff21499b751/Electrical%20Parts/Servos/SG-90/Servo-sg90.step",
+    "license": "CC-BY-3.0",
+    "author": "Wladimir Garces / FreeCAD-library contributors",
+    "sourceCommit": "6f071a4bab37fff7784092548e6dbff21499b751",
+    "sourceBlob": "c757547152271b39fdf81b8eee87dcb330bd66f6",
+    "sourceFormat": "STEP",
+    "geometryPurpose": "Исходная CAD-модель SG90 с монтажными ушками, отверстиями и выходным валом. Это позиционный сервопривод, не ведущий мотор.",
+    "id": "freecad-sg90",
+    "dimensions": [
+      0.0118,
+      0.0299,
+      0.0324
+    ],
+    "sourceSHA256": "9ad7b12887580bf68135e7bf544f0fc231ab9af988508184c097b1d1c3e7d734",
+    "meshVersion": 4,
+    "sourceRole": "community-cad",
+    "geometryLevel": "community-cad",
+    "physicalRole": "purchased-component",
+    "manufacturable": false,
+    "triangles": 1626,
+    "sourceSolids": 1,
+    "sourceOffset": [
+      0.0,
+      0.0,
+      -0.0115
+    ],
+    "linearDeflectionMM": 0.18,
+    "angularDeflectionRad": 0.7,
+    "adaptation": "Source surfaces retessellated, not decimated. PCB .15 mm/.65 rad; UNO connector microfillets .35 mm/1.2 rad; other components .18 mm/.70 rad. Original BRep source retained. Appearance colours assigned by component/face; no source texture was supplied.",
+    "downloadUrl": "https://raw.githubusercontent.com/FreeCAD/FreeCAD-library/6f071a4bab37fff7784092548e6dbff21499b751/Electrical%20Parts/Servos/SG-90/Servo-sg90.step",
+    "sourceObjects": 1,
+    "materialGroups": 2,
+    "shaftAxis": "Y",
+    "shaftCenter": [
+      0,
+      0.0299,
+      -0.0051
+    ]
+  },
+  "isamu-mg996r": {
+    "name": "MG996R standard servo",
+    "file": "Servo-MG996R.step",
+    "sourceUrl": "https://github.com/blackfyre/spooder/blob/f36d5181395e073d4f31aaf93d71e20031f1e15b/hardware/mg996r/MG996R.step",
+    "originalSourceUrl": "https://github.com/isamu-isozaki/biped-robot/blob/ce8cfc86538bf86daad60d6329b602a4842d5772/exports/servo%20motors/servo-motor-mg996r%20servo.step",
+    "license": "MIT",
+    "author": "Isamu Isozaki (2022)",
+    "sourceCommit": "f36d5181395e073d4f31aaf93d71e20031f1e15b",
+    "sourceFormat": "STEP",
+    "geometryPurpose": "Исходная CAD-модель MG996R с монтажными ушками и выходным валом. Поворот 180° вокруг X ставит выходной вал вверх; металл назначен валу, а не дну корпуса. Размеры конкретных копий сервопривода могут отличаться.",
+    "id": "isamu-mg996r",
+    "dimensions": [
+      0.0538,
+      0.0444,
+      0.02
+    ],
+    "sourceSHA256": "a1e28da557199729974c41ec4dcdfe8db7808788bb89b2dd7499d84346a189f6",
+    "meshVersion": 4,
+    "sourceRole": "community-cad",
+    "geometryLevel": "community-cad",
+    "physicalRole": "purchased-component",
+    "manufacturable": false,
+    "triangles": 594,
+    "sourceSolids": 1,
+    "sourceOffset": [
+      0.0,
+      -3.330669073875e-17,
+      0.0
+    ],
+    "linearDeflectionMM": 0.18,
+    "angularDeflectionRad": 0.7,
+    "adaptation": "Source surfaces retessellated, not decimated. PCB .15 mm/.65 rad; UNO connector microfillets .35 mm/1.2 rad; other components .18 mm/.70 rad. Original BRep source retained. Appearance colours assigned by component/face; no source texture was supplied.",
+    "downloadUrl": "https://raw.githubusercontent.com/blackfyre/spooder/f36d5181395e073d4f31aaf93d71e20031f1e15b/hardware/mg996r/MG996R.step",
+    "sourceObjects": 1,
+    "materialGroups": 2,
+    "shaftAxis": "Y",
+    "shaftCenter": [
+      0.0105,
+      0.0444,
+      0
+    ],
+    "mountingHoles": [
+      {
+        "center": [
+          -0.024300000000000002,
+          0.0284,
+          -0.0052
+        ],
+        "diameter": 0.0043,
+        "axis": "Y",
+        "through": true
+      },
+      {
+        "center": [
+          -0.024300000000000002,
+          0.0284,
+          0.0052
+        ],
+        "diameter": 0.0043,
+        "axis": "Y",
+        "through": true
+      },
+      {
+        "center": [
+          0.024300000000000002,
+          0.0284,
+          -0.0052
+        ],
+        "diameter": 0.0043,
+        "axis": "Y",
+        "through": true
+      },
+      {
+        "center": [
+          0.024300000000000002,
+          0.0284,
+          0.0052
+        ],
+        "diameter": 0.0043,
+        "axis": "Y",
+        "through": true
+      }
+    ],
+    "mountingPlaneY": 0.0284,
+    "orientationSource": "STEP cylindrical shaft at source [10.5,-44.4,0] mm; rotated 180 degrees about X so output axis is +Y."
+  },
+  "makerspet-2x18650": {
+    "name": "Open 2x18650 holder",
+    "file": "Holder-2x18650.step",
+    "sourceUrl": "https://github.com/makerspet/store/blob/b0310d69beb8687a8eecd0ba3dda3a25e93e1d64/BAT-HLD-2X18650/2x18650_Battery_Holder.step",
+    "productUrl": "https://makerspet.com/product/battery-holder-2x18650/",
+    "license": "Apache-2.0",
+    "author": "Ilia O. / Makers Pet",
+    "sourceCommit": "b0310d69beb8687a8eecd0ba3dda3a25e93e1d64",
+    "sourceBlob": "88b91b5d0ca8ec0309d80f71165ccd03a3626d73",
+    "sourceFormat": "STEP",
+    "geometryPurpose": "STEP открытого держателя 2×18650, контактов, пружин и двух ячеек из каталога Makers Pet. Сам поставщик помечает CAD как not exact: это компоновочная, не заводская модель.",
+    "id": "makerspet-2x18650",
+    "dimensions": [
+      0.041,
+      0.01954596,
+      0.076
+    ],
+    "sourceSHA256": "b11bb1a20022c1aa2c35659978096c333901bb3b7df2ff9e2be2fb301d8b844b",
+    "meshVersion": 4,
+    "sourceRole": "community-cad",
+    "geometryLevel": "community-cad",
+    "physicalRole": "purchased-component",
+    "manufacturable": false,
+    "triangles": 22850,
+    "sourceSolids": 11,
+    "sourceOffset": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "linearDeflectionMM": 0.18,
+    "angularDeflectionRad": 0.7,
+    "adaptation": "Source surfaces retessellated, not decimated. PCB .15 mm/.65 rad; UNO connector microfillets .35 mm/1.2 rad; other components .18 mm/.70 rad. Original BRep source retained. Appearance colours assigned by component/face; no source texture was supplied.",
+    "downloadUrl": "https://raw.githubusercontent.com/makerspet/store/b0310d69beb8687a8eecd0ba3dda3a25e93e1d64/BAT-HLD-2X18650/2x18650_Battery_Holder.step",
+    "sourceObjects": 11,
+    "materialGroups": 11
+  }
+}

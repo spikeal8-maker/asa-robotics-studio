@@ -1,0 +1,6231 @@
+{
+  "formatVersion": 7,
+  "assemblyContract": "src/assembly-layout-v6.js",
+  "models": [
+    {
+      "name": "Основание 138 мм · прямое крепление v7",
+      "dimensions": [
+        0.13811076,
+        0.004,
+        0.2
+      ],
+      "sourceKind": "user-provided",
+      "sourceFile": "platform-parts.obj",
+      "sourceGroups": [
+        "korpus1",
+        "korpus2"
+      ],
+      "sourceScaleMeters": 0.01,
+      "sourceMatrix": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ]
+      ],
+      "sourceOffset": [
+        -0.06962781000000001,
+        0.0,
+        -0.03349486000000001
+      ],
+      "geometryLevel": "user-original-profile-minimal-mounting-v7",
+      "fabrication": true,
+      "triangles": 12088,
+      "assemblyTransform": {
+        "rotationZDegrees": 180,
+        "translationYMm": 4.0,
+        "formula": "x_new=-x_old; y_new=4mm-y_old; z_new=z_old"
+      },
+      "manufacturingNote": "Два одинаковых цельных яруса. SG90 крепится ушками прямо снизу, держатель батарей и макетка — непосредственно к пластине. Зенковки L298N Ø6,2 глубиной 1,5 мм сверху; моторные карманы 1 мм снизу. Пазы батарей используют исходные отверстия и требуют широких шайб M2. Большой выключатель — в исходной правой выемке.",
+      "revision": 7,
+      "sourceWidthIncreaseMm": 0,
+      "volumeMm3": 59297.4952212043,
+      "massEstimateKg": 0.07352889407429333,
+      "mountingHolesV7": [
+        {
+          "center": [
+            -0.0185,
+            0.0,
+            0.0195
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "L298N"
+        },
+        {
+          "center": [
+            0.0185,
+            0.0,
+            0.0195
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "L298N"
+        },
+        {
+          "center": [
+            -0.0185,
+            0.0,
+            0.0565
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "L298N"
+        },
+        {
+          "center": [
+            0.0185,
+            0.0,
+            0.0565
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "L298N"
+        },
+        {
+          "center": [
+            -0.017145,
+            0.0,
+            0.04313
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "UNO"
+        },
+        {
+          "center": [
+            -0.017145,
+            0.0,
+            -0.005129999999999998
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "UNO"
+        },
+        {
+          "center": [
+            0.034925,
+            0.0,
+            0.010109999999999997
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "UNO"
+        },
+        {
+          "center": [
+            0.034925,
+            0.0,
+            0.03805
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "UNO"
+        },
+        {
+          "center": [
+            0.017145,
+            0.0,
+            -0.004129999999999997
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "UNO"
+        },
+        {
+          "center": [
+            0.017145,
+            0.0,
+            0.04413
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "UNO"
+        },
+        {
+          "center": [
+            -0.034925,
+            0.0,
+            0.028889999999999996
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "UNO"
+        },
+        {
+          "center": [
+            -0.034925,
+            0.0,
+            0.0009499999999999973
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "UNO"
+        },
+        {
+          "center": [
+            -0.0585,
+            0.0,
+            -0.052
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "FRAME_STANDOFF"
+        },
+        {
+          "center": [
+            0.0585,
+            0.0,
+            -0.052
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "FRAME_STANDOFF"
+        },
+        {
+          "center": [
+            -0.0165,
+            0.0,
+            -0.0075
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "LINE_INSET"
+        },
+        {
+          "center": [
+            0.0165,
+            0.0,
+            -0.0075
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "LINE_INSET"
+        },
+        {
+          "center": [
+            0.0,
+            0.0,
+            -0.0075
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "LINE_INSET"
+        }
+      ],
+      "id": "chassis-user-platform",
+      "downloadFiles": [
+        {
+          "filename": "user-platform-200x138x4-v7.stl",
+          "mime": "model/stl",
+          "label": "STL · целая деталь",
+          "description": "Одно замкнутое тело, миллиметры, масштаб 100%.",
+          "sha256": "f32385285c756387c006b762ca0fbc5418caba53532bcd132cf341efaeb26918"
+        },
+        {
+          "filename": "user-platform-200x138x4-v7.dxf",
+          "mime": "application/dxf",
+          "label": "DXF · акрил 1:1",
+          "description": "Контуры 1:1, мм. Чёрный CUT_THROUGH — сквозная резка. Красный POCKET_1MM — выборка глубиной 1 мм с нижней стороны, не сквозная резка. Толщина 4 мм. Синий COUNTERSINK_TOP_1P5MM — четыре зенковки Ø6,2×1,5 мм сверху, отдельная обработка после резки.",
+          "sha256": "81083d5afac0276dfe8c5ae25653645caefb1d762d74f74b23c8df98d9ff2d76"
+        },
+        {
+          "filename": "user-platform-200x138x4-v7.svg",
+          "mime": "image/svg+xml",
+          "label": "SVG · акрил 1:1",
+          "description": "Контуры 1:1, мм. Чёрный CUT_THROUGH — сквозная резка. Красный POCKET_1MM — выборка глубиной 1 мм с нижней стороны, не сквозная резка. Толщина 4 мм. Синий COUNTERSINK_TOP_1P5MM — четыре зенковки Ø6,2×1,5 мм сверху, отдельная обработка после резки.",
+          "sha256": "c425c7a9a2cfbd955303715e8b5d3acdd79e052442494b09094465c76089123d"
+        }
+      ],
+      "validation": {
+        "watertight": true,
+        "windingConsistent": true,
+        "connectedBodies": 1,
+        "volumeMm3": 59297.4952212043,
+        "triangles": 12088,
+        "vertices": 5900,
+        "allEdgesHaveTwoFaces": true,
+        "sourceWidthMm": 138.11076,
+        "widthMm": 138.11076,
+        "sideTranslationMm": 0,
+        "sourceThroughLoops": [],
+        "roundHoles": [
+          {
+            "role": "L298N",
+            "id": "L298N_1",
+            "centerMm": [
+              -18.5,
+              19.5
+            ],
+            "diameterMm": 3.3
+          },
+          {
+            "role": "L298N",
+            "id": "L298N_2",
+            "centerMm": [
+              18.5,
+              19.5
+            ],
+            "diameterMm": 3.3
+          },
+          {
+            "role": "L298N",
+            "id": "L298N_3",
+            "centerMm": [
+              -18.5,
+              56.5
+            ],
+            "diameterMm": 3.3
+          },
+          {
+            "role": "L298N",
+            "id": "L298N_4",
+            "centerMm": [
+              18.5,
+              56.5
+            ],
+            "diameterMm": 3.3
+          },
+          {
+            "role": "UNO",
+            "id": "UNO_1",
+            "centerMm": [
+              -17.145,
+              43.13
+            ],
+            "diameterMm": 3.3
+          },
+          {
+            "role": "UNO",
+            "id": "UNO_2",
+            "centerMm": [
+              -17.145,
+              -5.129999999999998
+            ],
+            "diameterMm": 3.3
+          },
+          {
+            "role": "UNO",
+            "id": "UNO_3",
+            "centerMm": [
+              34.925,
+              10.109999999999998
+            ],
+            "diameterMm": 3.3
+          },
+          {
+            "role": "UNO",
+            "id": "UNO_4",
+            "centerMm": [
+              34.925,
+              38.05
+            ],
+            "diameterMm": 3.3
+          },
+          {
+            "role": "UNO",
+            "id": "UNO_5",
+            "centerMm": [
+              17.145,
+              -4.129999999999997
+            ],
+            "diameterMm": 3.3
+          },
+          {
+            "role": "UNO",
+            "id": "UNO_6",
+            "centerMm": [
+              17.145,
+              44.13
+            ],
+            "diameterMm": 3.3
+          },
+          {
+            "role": "UNO",
+            "id": "UNO_7",
+            "centerMm": [
+              -34.925,
+              28.889999999999997
+            ],
+            "diameterMm": 3.3
+          },
+          {
+            "role": "UNO",
+            "id": "UNO_8",
+            "centerMm": [
+              -34.925,
+              0.9499999999999973
+            ],
+            "diameterMm": 3.3
+          },
+          {
+            "id": "FRAME_STANDOFF_1",
+            "role": "FRAME_STANDOFF",
+            "centerMm": [
+              -58.5,
+              -52.0
+            ],
+            "diameterMm": 3.3
+          },
+          {
+            "id": "FRAME_STANDOFF_2",
+            "role": "FRAME_STANDOFF",
+            "centerMm": [
+              58.5,
+              -52.0
+            ],
+            "diameterMm": 3.3
+          },
+          {
+            "id": "LINE_INSET_-16.5",
+            "role": "LINE_INSET",
+            "centerMm": [
+              -16.5,
+              -7.5
+            ],
+            "diameterMm": 3.3
+          },
+          {
+            "id": "LINE_INSET_16.5",
+            "role": "LINE_INSET",
+            "centerMm": [
+              16.5,
+              -7.5
+            ],
+            "diameterMm": 3.3
+          },
+          {
+            "id": "LINE_INSET_0.0",
+            "role": "LINE_INSET",
+            "centerMm": [
+              0.0,
+              -7.5
+            ],
+            "diameterMm": 3.3
+          }
+        ],
+        "batterySlots": [
+          {
+            "role": "AA",
+            "z0": 5.0,
+            "z1": 6.0,
+            "mountZ": 5.0
+          },
+          {
+            "role": "AA",
+            "z0": 38.0,
+            "z1": 39.0,
+            "mountZ": 39.0
+          },
+          {
+            "role": "18650",
+            "z0": 26.0,
+            "z1": 28.075,
+            "mountZ": 28.075
+          },
+          {
+            "role": "18650",
+            "z0": 45.0,
+            "z1": 47.925,
+            "mountZ": 47.925
+          }
+        ],
+        "batterySlotWidthMm": 4,
+        "servoBodyWindow": {
+          "centerMm": [
+            0,
+            -58
+          ],
+          "sizeMm": [
+            13,
+            23.2
+          ]
+        },
+        "servoMountSlots": [
+          {
+            "mountCentreMm": [
+              0,
+              -71.6
+            ],
+            "connectedToSourceSlotCentreMm": [
+              0,
+              -74.75
+            ],
+            "widthMm": 2.2
+          },
+          {
+            "mountCentreMm": [
+              0,
+              -44.4
+            ],
+            "connectedToSourceSlotCentreMm": [
+              0,
+              -41.25
+            ],
+            "widthMm": 2.2
+          }
+        ],
+        "largeSwitchNotch": {
+          "boundsMm": [
+            26.8,
+            53.5,
+            40.0,
+            73.03777
+          ],
+          "expandedInwardMm": 1.2,
+          "existingOuterNotchPreserved": true
+        },
+        "countersinks": [
+          {
+            "centerMm": [
+              -18.5,
+              19.5
+            ],
+            "throughDiameterMm": 3.3,
+            "mouthDiameterMm": 6.2,
+            "depthMm": 1.5,
+            "side": "top"
+          },
+          {
+            "centerMm": [
+              18.5,
+              19.5
+            ],
+            "throughDiameterMm": 3.3,
+            "mouthDiameterMm": 6.2,
+            "depthMm": 1.5,
+            "side": "top"
+          },
+          {
+            "centerMm": [
+              -18.5,
+              56.5
+            ],
+            "throughDiameterMm": 3.3,
+            "mouthDiameterMm": 6.2,
+            "depthMm": 1.5,
+            "side": "top"
+          },
+          {
+            "centerMm": [
+              18.5,
+              56.5
+            ],
+            "throughDiameterMm": 3.3,
+            "mouthDiameterMm": 6.2,
+            "depthMm": 1.5,
+            "side": "top"
+          }
+        ],
+        "sourcePockets": {
+          "count": 4,
+          "depthMm": 1,
+          "side": "underside"
+        },
+        "noCentralKCD1Window": true,
+        "stlRoundTrip": {
+          "watertight": true,
+          "windingConsistent": true,
+          "connectedBodies": 1,
+          "volumeMm3": 59297.495402268374,
+          "triangles": 12088,
+          "vertices": 5900,
+          "allEdgesHaveTwoFaces": true
+        }
+      }
+    },
+    {
+      "name": "Основание 148 мм · прямое крепление v7",
+      "dimensions": [
+        0.14811076,
+        0.004,
+        0.2
+      ],
+      "sourceKind": "user-provided",
+      "sourceFile": "platform-parts.obj",
+      "sourceGroups": [
+        "korpus1",
+        "korpus2"
+      ],
+      "sourceScaleMeters": 0.01,
+      "sourceMatrix": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ]
+      ],
+      "sourceOffset": [
+        -0.06962781000000001,
+        0.0,
+        -0.03349486000000001
+      ],
+      "geometryLevel": "user-original-profile-minimal-mounting-v7",
+      "fabrication": true,
+      "triangles": 12214,
+      "assemblyTransform": {
+        "rotationZDegrees": 180,
+        "translationYMm": 4.0,
+        "formula": "x_new=-x_old; y_new=4mm-y_old; z_new=z_old"
+      },
+      "manufacturingNote": "Два одинаковых цельных яруса. SG90 крепится ушками прямо снизу, держатель батарей и макетка — непосредственно к пластине. Зенковки L298N Ø6,2 глубиной 1,5 мм сверху; моторные карманы 1 мм снизу. Пазы батарей используют исходные отверстия и требуют широких шайб M2. Большой выключатель — в исходной правой выемке.",
+      "revision": 7,
+      "sourceWidthIncreaseMm": 10,
+      "volumeMm3": 67280.09266047213,
+      "massEstimateKg": 0.08342731489898544,
+      "mountingHolesV7": [
+        {
+          "center": [
+            -0.0185,
+            0.0,
+            0.0195
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "L298N"
+        },
+        {
+          "center": [
+            0.0185,
+            0.0,
+            0.0195
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "L298N"
+        },
+        {
+          "center": [
+            -0.0185,
+            0.0,
+            0.0565
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "L298N"
+        },
+        {
+          "center": [
+            0.0185,
+            0.0,
+            0.0565
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "L298N"
+        },
+        {
+          "center": [
+            -0.017145,
+            0.0,
+            0.04313
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "UNO"
+        },
+        {
+          "center": [
+            -0.017145,
+            0.0,
+            -0.005129999999999998
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "UNO"
+        },
+        {
+          "center": [
+            0.034925,
+            0.0,
+            0.010109999999999997
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "UNO"
+        },
+        {
+          "center": [
+            0.034925,
+            0.0,
+            0.03805
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "UNO"
+        },
+        {
+          "center": [
+            0.017145,
+            0.0,
+            -0.004129999999999997
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "UNO"
+        },
+        {
+          "center": [
+            0.017145,
+            0.0,
+            0.04413
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "UNO"
+        },
+        {
+          "center": [
+            -0.034925,
+            0.0,
+            0.028889999999999996
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "UNO"
+        },
+        {
+          "center": [
+            -0.034925,
+            0.0,
+            0.0009499999999999973
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "UNO"
+        },
+        {
+          "center": [
+            -0.0635,
+            0.0,
+            -0.052
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "FRAME_STANDOFF"
+        },
+        {
+          "center": [
+            0.0635,
+            0.0,
+            -0.052
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "FRAME_STANDOFF"
+        },
+        {
+          "center": [
+            -0.0215,
+            0.0,
+            -0.0075
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "LINE_INSET"
+        },
+        {
+          "center": [
+            0.0215,
+            0.0,
+            -0.0075
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "LINE_INSET"
+        },
+        {
+          "center": [
+            0.0,
+            0.0,
+            -0.0075
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "LINE_INSET"
+        }
+      ],
+      "id": "chassis-user-platform-wide",
+      "downloadFiles": [
+        {
+          "filename": "user-platform-200x148x4-v7.stl",
+          "mime": "model/stl",
+          "label": "STL · целая деталь",
+          "description": "Одно замкнутое тело, миллиметры, масштаб 100%.",
+          "sha256": "1a3810bb732104b9367ed3af954f75c7f778788d516ef51ce25485ad5f58ec04"
+        },
+        {
+          "filename": "user-platform-200x148x4-v7.dxf",
+          "mime": "application/dxf",
+          "label": "DXF · акрил 1:1",
+          "description": "Контуры 1:1, мм. Чёрный CUT_THROUGH — сквозная резка. Красный POCKET_1MM — выборка глубиной 1 мм с нижней стороны, не сквозная резка. Толщина 4 мм. Синий COUNTERSINK_TOP_1P5MM — четыре зенковки Ø6,2×1,5 мм сверху, отдельная обработка после резки.",
+          "sha256": "b726295666f2017caa646a907dd8901d0ea57e909d9e8ccf3caa637a1d388256"
+        },
+        {
+          "filename": "user-platform-200x148x4-v7.svg",
+          "mime": "image/svg+xml",
+          "label": "SVG · акрил 1:1",
+          "description": "Контуры 1:1, мм. Чёрный CUT_THROUGH — сквозная резка. Красный POCKET_1MM — выборка глубиной 1 мм с нижней стороны, не сквозная резка. Толщина 4 мм. Синий COUNTERSINK_TOP_1P5MM — четыре зенковки Ø6,2×1,5 мм сверху, отдельная обработка после резки.",
+          "sha256": "c8fa84498e874fd2e9571fdda71bea542c355fef73e3e4b459dff618e7611bf9"
+        }
+      ],
+      "validation": {
+        "watertight": true,
+        "windingConsistent": true,
+        "connectedBodies": 1,
+        "volumeMm3": 67280.09266047213,
+        "triangles": 12214,
+        "vertices": 5961,
+        "allEdgesHaveTwoFaces": true,
+        "sourceWidthMm": 138.11076,
+        "widthMm": 148.11076,
+        "sideTranslationMm": 5,
+        "sourceThroughLoops": [
+          {
+            "sourceLoop": 0,
+            "sourceCentreMm": [
+              -1.0426052825187736e-17,
+              90.00000083333299
+            ],
+            "targetCentreMm": [
+              -1.0426052825187736e-17,
+              90.00000083333299
+            ],
+            "translationXMm": 0,
+            "areaMm2": 12.423303594499993
+          },
+          {
+            "sourceLoop": 1,
+            "sourceCentreMm": [
+              1.5266720208310612e-17,
+              80.00000083333299
+            ],
+            "targetCentreMm": [
+              1.5266720208310612e-17,
+              80.00000083333299
+            ],
+            "translationXMm": 0,
+            "areaMm2": 12.423303594499995
+          },
+          {
+            "sourceLoop": 2,
+            "sourceCentreMm": [
+              1.5266720208310612e-17,
+              45.000000833333004
+            ],
+            "targetCentreMm": [
+              1.5266720208310612e-17,
+              45.000000833333004
+            ],
+            "translationXMm": 0,
+            "areaMm2": 12.423303594499995
+          },
+          {
+            "sourceLoop": 3,
+            "sourceCentreMm": [
+              1.5266720208310612e-17,
+              38.000000833333
+            ],
+            "targetCentreMm": [
+              1.5266720208310612e-17,
+              38.000000833333
+            ],
+            "translationXMm": 0,
+            "areaMm2": 12.423303594499995
+          },
+          {
+            "sourceLoop": 4,
+            "sourceCentreMm": [
+              -5.324734121435159e-17,
+              26.00000083333298
+            ],
+            "targetCentreMm": [
+              -5.324734121435159e-17,
+              26.00000083333298
+            ],
+            "translationXMm": 0,
+            "areaMm2": 12.423303594500005
+          },
+          {
+            "sourceLoop": 5,
+            "sourceCentreMm": [
+              -0.0,
+              20.25
+            ],
+            "targetCentreMm": [
+              0.0,
+              20.25
+            ],
+            "translationXMm": 0,
+            "areaMm2": 42.0
+          },
+          {
+            "sourceLoop": 6,
+            "sourceCentreMm": [
+              -1.4149643119897634e-16,
+              6.000000833332987
+            ],
+            "targetCentreMm": [
+              -1.4149643119897634e-16,
+              6.000000833332987
+            ],
+            "translationXMm": 0,
+            "areaMm2": 12.423303594500002
+          },
+          {
+            "sourceLoop": 7,
+            "sourceCentreMm": [
+              2.3830972596199724e-17,
+              -34.999997798082966
+            ],
+            "targetCentreMm": [
+              2.3830972596199724e-17,
+              -34.999997798082966
+            ],
+            "translationXMm": 0,
+            "areaMm2": 9.511593925900005
+          },
+          {
+            "sourceLoop": 8,
+            "sourceCentreMm": [
+              -0.0,
+              -41.25
+            ],
+            "targetCentreMm": [
+              0.0,
+              -41.25
+            ],
+            "translationXMm": 0,
+            "areaMm2": 42.0
+          },
+          {
+            "sourceLoop": 9,
+            "sourceCentreMm": [
+              -0.0,
+              -58.0
+            ],
+            "targetCentreMm": [
+              0.0,
+              -58.0
+            ],
+            "translationXMm": 0,
+            "areaMm2": 260.0
+          },
+          {
+            "sourceLoop": 10,
+            "sourceCentreMm": [
+              -0.0,
+              -74.75
+            ],
+            "targetCentreMm": [
+              0.0,
+              -74.75
+            ],
+            "translationXMm": 0,
+            "areaMm2": 42.0
+          },
+          {
+            "sourceLoop": 11,
+            "sourceCentreMm": [
+              -2.9180782770856787e-18,
+              -79.99999779808297
+            ],
+            "targetCentreMm": [
+              -2.9180782770856787e-18,
+              -79.99999779808297
+            ],
+            "translationXMm": 0,
+            "areaMm2": 9.511593925900016
+          },
+          {
+            "sourceLoop": 12,
+            "sourceCentreMm": [
+              1.5266720208310612e-17,
+              -88.499999166667
+            ],
+            "targetCentreMm": [
+              1.5266720208310612e-17,
+              -88.499999166667
+            ],
+            "translationXMm": 0,
+            "areaMm2": 12.423303594499995
+          },
+          {
+            "sourceLoop": 13,
+            "sourceCentreMm": [
+              -0.0,
+              -94.25
+            ],
+            "targetCentreMm": [
+              0.0,
+              -94.25
+            ],
+            "translationXMm": 0,
+            "areaMm2": 42.0
+          },
+          {
+            "sourceLoop": 14,
+            "sourceCentreMm": [
+              -18.999999988461507,
+              87.00000084190975
+            ],
+            "targetCentreMm": [
+              -23.999999988461507,
+              87.00000084190975
+            ],
+            "translationXMm": -5.0,
+            "areaMm2": 12.423303504434998
+          },
+          {
+            "sourceLoop": 15,
+            "sourceCentreMm": [
+              -16.500000000000007,
+              80.000000833333
+            ],
+            "targetCentreMm": [
+              -21.500000000000007,
+              80.000000833333
+            ],
+            "translationXMm": -5.0,
+            "areaMm2": 12.423303594499998
+          },
+          {
+            "sourceLoop": 16,
+            "sourceCentreMm": [
+              -15.000000000000002,
+              71.000000833333
+            ],
+            "targetCentreMm": [
+              -15.000000000000002,
+              71.000000833333
+            ],
+            "translationXMm": 0,
+            "areaMm2": 12.423303594499998
+          },
+          {
+            "sourceLoop": 17,
+            "sourceCentreMm": [
+              -22.88604000000001,
+              51.000000833333
+            ],
+            "targetCentreMm": [
+              -22.88604000000001,
+              51.000000833333
+            ],
+            "translationXMm": 0,
+            "areaMm2": 12.423303594499991
+          },
+          {
+            "sourceLoop": 18,
+            "sourceCentreMm": [
+              -18.499393937172908,
+              6.504233821482192
+            ],
+            "targetCentreMm": [
+              -23.499393937172908,
+              6.504233821482192
+            ],
+            "translationXMm": -5.0,
+            "areaMm2": 52.435796870678494
+          },
+          {
+            "sourceLoop": 19,
+            "sourceCentreMm": [
+              -21.999999999999996,
+              -37.536000833332984
+            ],
+            "targetCentreMm": [
+              -21.999999999999996,
+              -37.536000833332984
+            ],
+            "translationXMm": 0,
+            "areaMm2": 12.42330359450001
+          },
+          {
+            "sourceLoop": 20,
+            "sourceCentreMm": [
+              -15.0,
+              -63.99999916666701
+            ],
+            "targetCentreMm": [
+              -15.0,
+              -63.99999916666701
+            ],
+            "translationXMm": 0,
+            "areaMm2": 12.423303594499997
+          },
+          {
+            "sourceLoop": 21,
+            "sourceCentreMm": [
+              -16.5,
+              -84.99999916666702
+            ],
+            "targetCentreMm": [
+              -21.5,
+              -84.99999916666702
+            ],
+            "translationXMm": -5.0,
+            "areaMm2": 12.423303594499998
+          },
+          {
+            "sourceLoop": 22,
+            "sourceCentreMm": [
+              -15.000000000000002,
+              -93.99999916666704
+            ],
+            "targetCentreMm": [
+              -15.000000000000002,
+              -93.99999916666704
+            ],
+            "translationXMm": 0,
+            "areaMm2": 12.423303594499998
+          },
+          {
+            "sourceLoop": 23,
+            "sourceCentreMm": [
+              -30.5,
+              -83.99999916666702
+            ],
+            "targetCentreMm": [
+              -35.5,
+              -83.99999916666702
+            ],
+            "translationXMm": -5.0,
+            "areaMm2": 12.423303594499993
+          },
+          {
+            "sourceLoop": 24,
+            "sourceCentreMm": [
+              -26.33779083333348,
+              -91.99999916666651
+            ],
+            "targetCentreMm": [
+              -31.33779083333348,
+              -91.99999916666651
+            ],
+            "translationXMm": -5.0,
+            "areaMm2": 12.423310914999986
+          },
+          {
+            "sourceLoop": 25,
+            "sourceCentreMm": [
+              -44.5,
+              -73.99999916666701
+            ],
+            "targetCentreMm": [
+              -49.5,
+              -73.99999916666701
+            ],
+            "translationXMm": -5.0,
+            "areaMm2": 12.423303594499986
+          },
+          {
+            "sourceLoop": 26,
+            "sourceCentreMm": [
+              -40.80863999999999,
+              -84.50514083333296
+            ],
+            "targetCentreMm": [
+              -45.80863999999999,
+              -84.50514083333296
+            ],
+            "translationXMm": -5.0,
+            "areaMm2": 12.423303594499991
+          },
+          {
+            "sourceLoop": 27,
+            "sourceCentreMm": [
+              -58.49999999999999,
+              -63.99999916666702
+            ],
+            "targetCentreMm": [
+              -63.49999999999999,
+              -63.99999916666702
+            ],
+            "translationXMm": -5.0,
+            "areaMm2": 12.423303594499984
+          },
+          {
+            "sourceLoop": 28,
+            "sourceCentreMm": [
+              -54.86596,
+              -74.58636
+            ],
+            "targetCentreMm": [
+              -59.86596,
+              -74.58636
+            ],
+            "translationXMm": -5.0,
+            "areaMm2": 12.423296273999997
+          },
+          {
+            "sourceLoop": 29,
+            "sourceCentreMm": [
+              -34.0,
+              92.00000083333295
+            ],
+            "targetCentreMm": [
+              -39.0,
+              92.00000083333295
+            ],
+            "translationXMm": -5.0,
+            "areaMm2": 12.423303594499982
+          },
+          {
+            "sourceLoop": 30,
+            "sourceCentreMm": [
+              -34.0,
+              86.00000083333293
+            ],
+            "targetCentreMm": [
+              -39.0,
+              86.00000083333293
+            ],
+            "translationXMm": -5.0,
+            "areaMm2": 12.423303594499986
+          },
+          {
+            "sourceLoop": 31,
+            "sourceCentreMm": [
+              -34.0,
+              80.00000083333296
+            ],
+            "targetCentreMm": [
+              -39.0,
+              80.00000083333296
+            ],
+            "translationXMm": -5.0,
+            "areaMm2": 12.423303594499986
+          },
+          {
+            "sourceLoop": 32,
+            "sourceCentreMm": [
+              -33.25,
+              63.25
+            ],
+            "targetCentreMm": [
+              -33.25,
+              63.25
+            ],
+            "translationXMm": 0,
+            "areaMm2": 137.75
+          },
+          {
+            "sourceLoop": 33,
+            "sourceCentreMm": [
+              -31.393095000000002,
+              46.00000000000001
+            ],
+            "targetCentreMm": [
+              -36.393095,
+              46.00000000000001
+            ],
+            "translationXMm": -5.0,
+            "areaMm2": 72.13809999999998
+          },
+          {
+            "sourceLoop": 34,
+            "sourceCentreMm": [
+              -31.5,
+              -35.0
+            ],
+            "targetCentreMm": [
+              -36.5,
+              -35.0
+            ],
+            "translationXMm": -5.0,
+            "areaMm2": 70.0
+          },
+          {
+            "sourceLoop": 35,
+            "sourceCentreMm": [
+              -15.000000000000004,
+              94.000000833333
+            ],
+            "targetCentreMm": [
+              -15.000000000000004,
+              94.000000833333
+            ],
+            "translationXMm": 0,
+            "areaMm2": 12.423303594499998
+          },
+          {
+            "sourceLoop": 36,
+            "sourceCentreMm": [
+              -9.000000000000002,
+              39.000002201917034
+            ],
+            "targetCentreMm": [
+              -9.000000000000002,
+              39.000002201917034
+            ],
+            "translationXMm": 0,
+            "areaMm2": 9.511593925900002
+          },
+          {
+            "sourceLoop": 37,
+            "sourceCentreMm": [
+              15.000000000000004,
+              94.00000083333302
+            ],
+            "targetCentreMm": [
+              15.000000000000004,
+              94.00000083333302
+            ],
+            "translationXMm": 0,
+            "areaMm2": 12.423303594499997
+          },
+          {
+            "sourceLoop": 38,
+            "sourceCentreMm": [
+              19.000000000000004,
+              87.00000083333299
+            ],
+            "targetCentreMm": [
+              24.000000000000004,
+              87.00000083333299
+            ],
+            "translationXMm": 5.0,
+            "areaMm2": 12.423303594499998
+          },
+          {
+            "sourceLoop": 39,
+            "sourceCentreMm": [
+              16.499999999999996,
+              80.00000083333298
+            ],
+            "targetCentreMm": [
+              21.499999999999996,
+              80.00000083333298
+            ],
+            "translationXMm": 5.0,
+            "areaMm2": 12.423303594499997
+          },
+          {
+            "sourceLoop": 40,
+            "sourceCentreMm": [
+              15.000000000000002,
+              71.000000833333
+            ],
+            "targetCentreMm": [
+              15.000000000000002,
+              71.000000833333
+            ],
+            "translationXMm": 0,
+            "areaMm2": 12.423303594499997
+          },
+          {
+            "sourceLoop": 41,
+            "sourceCentreMm": [
+              22.886039166666514,
+              51.00000083333348
+            ],
+            "targetCentreMm": [
+              22.886039166666514,
+              51.00000083333348
+            ],
+            "translationXMm": 0,
+            "areaMm2": 12.42331091499999
+          },
+          {
+            "sourceLoop": 42,
+            "sourceCentreMm": [
+              18.49939383150211,
+              6.5042339461196415
+            ],
+            "targetCentreMm": [
+              23.49939383150211,
+              6.5042339461196415
+            ],
+            "translationXMm": 5.0,
+            "areaMm2": 52.435797600889
+          },
+          {
+            "sourceLoop": 43,
+            "sourceCentreMm": [
+              22.000000000000007,
+              -37.536000833333006
+            ],
+            "targetCentreMm": [
+              22.000000000000007,
+              -37.536000833333006
+            ],
+            "translationXMm": 0,
+            "areaMm2": 12.42330359450001
+          },
+          {
+            "sourceLoop": 44,
+            "sourceCentreMm": [
+              15.000000000000002,
+              -63.99999916666704
+            ],
+            "targetCentreMm": [
+              15.000000000000002,
+              -63.99999916666704
+            ],
+            "translationXMm": 0,
+            "areaMm2": 12.423303594499997
+          },
+          {
+            "sourceLoop": 45,
+            "sourceCentreMm": [
+              16.499999999999996,
+              -84.99999916666698
+            ],
+            "targetCentreMm": [
+              21.499999999999996,
+              -84.99999916666698
+            ],
+            "translationXMm": 5.0,
+            "areaMm2": 12.423303594499997
+          },
+          {
+            "sourceLoop": 46,
+            "sourceCentreMm": [
+              26.337790000000002,
+              -91.99999916666702
+            ],
+            "targetCentreMm": [
+              31.337790000000002,
+              -91.99999916666702
+            ],
+            "translationXMm": 5.0,
+            "areaMm2": 12.42330359449999
+          },
+          {
+            "sourceLoop": 47,
+            "sourceCentreMm": [
+              8.999999999999996,
+              39.000002201917034
+            ],
+            "targetCentreMm": [
+              8.999999999999996,
+              39.000002201917034
+            ],
+            "translationXMm": 0,
+            "areaMm2": 9.511593925900005
+          },
+          {
+            "sourceLoop": 48,
+            "sourceCentreMm": [
+              15.0,
+              -93.99999916666704
+            ],
+            "targetCentreMm": [
+              15.0,
+              -93.99999916666704
+            ],
+            "translationXMm": 0,
+            "areaMm2": 12.423303594499997
+          },
+          {
+            "sourceLoop": 49,
+            "sourceCentreMm": [
+              31.5,
+              -35.0
+            ],
+            "targetCentreMm": [
+              36.5,
+              -35.0
+            ],
+            "translationXMm": 5.0,
+            "areaMm2": 70.0
+          },
+          {
+            "sourceLoop": 50,
+            "sourceCentreMm": [
+              34.0,
+              92.00000083333302
+            ],
+            "targetCentreMm": [
+              39.0,
+              92.00000083333302
+            ],
+            "translationXMm": 5.0,
+            "areaMm2": 12.423303594499984
+          },
+          {
+            "sourceLoop": 51,
+            "sourceCentreMm": [
+              34.0,
+              86.00000083333302
+            ],
+            "targetCentreMm": [
+              39.0,
+              86.00000083333302
+            ],
+            "translationXMm": 5.0,
+            "areaMm2": 12.423303594499984
+          },
+          {
+            "sourceLoop": 52,
+            "sourceCentreMm": [
+              33.999999999999986,
+              80.00000083333296
+            ],
+            "targetCentreMm": [
+              38.999999999999986,
+              80.00000083333296
+            ],
+            "translationXMm": 5.0,
+            "areaMm2": 12.423303594499984
+          },
+          {
+            "sourceLoop": 53,
+            "sourceCentreMm": [
+              31.393095000000002,
+              46.00000000000001
+            ],
+            "targetCentreMm": [
+              36.393095,
+              46.00000000000001
+            ],
+            "translationXMm": 5.0,
+            "areaMm2": 72.13809999999998
+          },
+          {
+            "sourceLoop": 54,
+            "sourceCentreMm": [
+              30.5,
+              -83.99999916666702
+            ],
+            "targetCentreMm": [
+              35.5,
+              -83.99999916666702
+            ],
+            "translationXMm": 5.0,
+            "areaMm2": 12.423303594499993
+          },
+          {
+            "sourceLoop": 55,
+            "sourceCentreMm": [
+              44.50000000000001,
+              -73.99999916666702
+            ],
+            "targetCentreMm": [
+              49.50000000000001,
+              -73.99999916666702
+            ],
+            "translationXMm": 5.0,
+            "areaMm2": 12.423303594499986
+          },
+          {
+            "sourceLoop": 56,
+            "sourceCentreMm": [
+              40.80863999999998,
+              -84.50514083333299
+            ],
+            "targetCentreMm": [
+              45.80863999999998,
+              -84.50514083333299
+            ],
+            "translationXMm": 5.0,
+            "areaMm2": 12.423303594499991
+          },
+          {
+            "sourceLoop": 57,
+            "sourceCentreMm": [
+              54.86596,
+              -74.58636
+            ],
+            "targetCentreMm": [
+              59.86596,
+              -74.58636
+            ],
+            "translationXMm": 5.0,
+            "areaMm2": 12.423296273999997
+          },
+          {
+            "sourceLoop": 58,
+            "sourceCentreMm": [
+              58.50000000000001,
+              -63.99999916666704
+            ],
+            "targetCentreMm": [
+              63.50000000000001,
+              -63.99999916666704
+            ],
+            "translationXMm": 5.0,
+            "areaMm2": 12.423303594499988
+          }
+        ],
+        "roundHoles": [
+          {
+            "role": "L298N",
+            "id": "L298N_1",
+            "centerMm": [
+              -18.5,
+              19.5
+            ],
+            "diameterMm": 3.3
+          },
+          {
+            "role": "L298N",
+            "id": "L298N_2",
+            "centerMm": [
+              18.5,
+              19.5
+            ],
+            "diameterMm": 3.3
+          },
+          {
+            "role": "L298N",
+            "id": "L298N_3",
+            "centerMm": [
+              -18.5,
+              56.5
+            ],
+            "diameterMm": 3.3
+          },
+          {
+            "role": "L298N",
+            "id": "L298N_4",
+            "centerMm": [
+              18.5,
+              56.5
+            ],
+            "diameterMm": 3.3
+          },
+          {
+            "role": "UNO",
+            "id": "UNO_1",
+            "centerMm": [
+              -17.145,
+              43.13
+            ],
+            "diameterMm": 3.3
+          },
+          {
+            "role": "UNO",
+            "id": "UNO_2",
+            "centerMm": [
+              -17.145,
+              -5.129999999999998
+            ],
+            "diameterMm": 3.3
+          },
+          {
+            "role": "UNO",
+            "id": "UNO_3",
+            "centerMm": [
+              34.925,
+              10.109999999999998
+            ],
+            "diameterMm": 3.3
+          },
+          {
+            "role": "UNO",
+            "id": "UNO_4",
+            "centerMm": [
+              34.925,
+              38.05
+            ],
+            "diameterMm": 3.3
+          },
+          {
+            "role": "UNO",
+            "id": "UNO_5",
+            "centerMm": [
+              17.145,
+              -4.129999999999997
+            ],
+            "diameterMm": 3.3
+          },
+          {
+            "role": "UNO",
+            "id": "UNO_6",
+            "centerMm": [
+              17.145,
+              44.13
+            ],
+            "diameterMm": 3.3
+          },
+          {
+            "role": "UNO",
+            "id": "UNO_7",
+            "centerMm": [
+              -34.925,
+              28.889999999999997
+            ],
+            "diameterMm": 3.3
+          },
+          {
+            "role": "UNO",
+            "id": "UNO_8",
+            "centerMm": [
+              -34.925,
+              0.9499999999999973
+            ],
+            "diameterMm": 3.3
+          },
+          {
+            "id": "FRAME_STANDOFF_1",
+            "role": "FRAME_STANDOFF",
+            "centerMm": [
+              -63.5,
+              -52.0
+            ],
+            "diameterMm": 3.3
+          },
+          {
+            "id": "FRAME_STANDOFF_2",
+            "role": "FRAME_STANDOFF",
+            "centerMm": [
+              63.5,
+              -52.0
+            ],
+            "diameterMm": 3.3
+          },
+          {
+            "id": "LINE_INSET_-21.5",
+            "role": "LINE_INSET",
+            "centerMm": [
+              -21.5,
+              -7.5
+            ],
+            "diameterMm": 3.3
+          },
+          {
+            "id": "LINE_INSET_21.5",
+            "role": "LINE_INSET",
+            "centerMm": [
+              21.5,
+              -7.5
+            ],
+            "diameterMm": 3.3
+          },
+          {
+            "id": "LINE_INSET_0.0",
+            "role": "LINE_INSET",
+            "centerMm": [
+              0.0,
+              -7.5
+            ],
+            "diameterMm": 3.3
+          }
+        ],
+        "batterySlots": [
+          {
+            "role": "AA",
+            "z0": 5.0,
+            "z1": 6.0,
+            "mountZ": 5.0
+          },
+          {
+            "role": "AA",
+            "z0": 38.0,
+            "z1": 39.0,
+            "mountZ": 39.0
+          },
+          {
+            "role": "18650",
+            "z0": 26.0,
+            "z1": 28.075,
+            "mountZ": 28.075
+          },
+          {
+            "role": "18650",
+            "z0": 45.0,
+            "z1": 47.925,
+            "mountZ": 47.925
+          }
+        ],
+        "batterySlotWidthMm": 4,
+        "servoBodyWindow": {
+          "centerMm": [
+            0,
+            -58
+          ],
+          "sizeMm": [
+            13,
+            23.2
+          ]
+        },
+        "servoMountSlots": [
+          {
+            "mountCentreMm": [
+              0,
+              -71.6
+            ],
+            "connectedToSourceSlotCentreMm": [
+              0,
+              -74.75
+            ],
+            "widthMm": 2.2
+          },
+          {
+            "mountCentreMm": [
+              0,
+              -44.4
+            ],
+            "connectedToSourceSlotCentreMm": [
+              0,
+              -41.25
+            ],
+            "widthMm": 2.2
+          }
+        ],
+        "largeSwitchNotch": {
+          "boundsMm": [
+            31.8,
+            53.5,
+            45.0,
+            73.03777
+          ],
+          "expandedInwardMm": 1.2,
+          "existingOuterNotchPreserved": true
+        },
+        "countersinks": [
+          {
+            "centerMm": [
+              -18.5,
+              19.5
+            ],
+            "throughDiameterMm": 3.3,
+            "mouthDiameterMm": 6.2,
+            "depthMm": 1.5,
+            "side": "top"
+          },
+          {
+            "centerMm": [
+              18.5,
+              19.5
+            ],
+            "throughDiameterMm": 3.3,
+            "mouthDiameterMm": 6.2,
+            "depthMm": 1.5,
+            "side": "top"
+          },
+          {
+            "centerMm": [
+              -18.5,
+              56.5
+            ],
+            "throughDiameterMm": 3.3,
+            "mouthDiameterMm": 6.2,
+            "depthMm": 1.5,
+            "side": "top"
+          },
+          {
+            "centerMm": [
+              18.5,
+              56.5
+            ],
+            "throughDiameterMm": 3.3,
+            "mouthDiameterMm": 6.2,
+            "depthMm": 1.5,
+            "side": "top"
+          }
+        ],
+        "sourcePockets": {
+          "count": 4,
+          "depthMm": 1,
+          "side": "underside"
+        },
+        "noCentralKCD1Window": true,
+        "stlRoundTrip": {
+          "watertight": true,
+          "windingConsistent": true,
+          "connectedBodies": 1,
+          "volumeMm3": 67280.09289808568,
+          "triangles": 12214,
+          "vertices": 5961,
+          "allEdgesHaveTwoFaces": true
+        }
+      }
+    },
+    {
+      "sourceKind": "authored-adapter",
+      "geometryLevel": "authored-fabrication",
+      "fabrication": true,
+      "revision": 7,
+      "mountingHoles": [
+        {
+          "center": [
+            -0.015,
+            0.0,
+            0.015
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "platform"
+        },
+        {
+          "center": [
+            0.015,
+            0.0,
+            0.015
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "platform"
+        },
+        {
+          "center": [
+            -0.0205,
+            0.0085,
+            -0.0018
+          ],
+          "diameter": 0.0023,
+          "through": true,
+          "axis": "Z",
+          "role": "sensor"
+        },
+        {
+          "center": [
+            0.0205,
+            0.0255,
+            -0.0018
+          ],
+          "diameter": 0.0023,
+          "through": true,
+          "axis": "Z",
+          "role": "sensor"
+        }
+      ],
+      "manufacturingNote": "Одна цельная L-деталь. Глаза датчика проходят окна Ø16,7 мм спереди, плата крепится сзади двумя винтами. Основание непосредственно на пластине: без отдельных втулок. Тот же кронштейн переворачивается под верхний ярус при верхнем SG90. Центральный U-канал оставляет место выводам и корпусу SG90.",
+      "volumeMm3": 5559.396104368488,
+      "massEstimateKg": 0.006893651169416925,
+      "mountingReference": "raw-sensor-front-frame",
+      "sensorId": "sensor-hcsr04",
+      "sensorRawPosition": [
+        0,
+        0.007,
+        0
+      ],
+      "platformPattern": [
+        [
+          -0.015,
+          0.015
+        ],
+        [
+          0.015,
+          0.015
+        ]
+      ],
+      "eyeOpenings": [
+        {
+          "center": [
+            -0.013,
+            0.017,
+            -0.0018
+          ],
+          "diameter": 0.0167,
+          "axis": "Z"
+        },
+        {
+          "center": [
+            0.013,
+            0.017,
+            -0.0018
+          ],
+          "diameter": 0.0167,
+          "axis": "Z"
+        }
+      ],
+      "bodyHeight": 0.0295,
+      "footThickness": 0.003,
+      "boardFrontGap": 0.0003,
+      "threadedStandoffsRequired": false,
+      "reversibleMount": true,
+      "printQuantity": 1,
+      "name": "Кронштейн с окнами · HC-SR04",
+      "dimensions": [
+        0.052,
+        0.0295,
+        0.0253
+      ],
+      "triangles": 1076,
+      "id": "range-eye-holder-hcsr04-v7",
+      "downloadFiles": [
+        {
+          "filename": "range-eye-holder-hcsr04-v7.stl",
+          "mime": "model/stl",
+          "label": "STL · целая деталь",
+          "description": "Одно замкнутое тело, миллиметры, масштаб 100%.",
+          "sha256": "b0d37e78697796aed9cc8577644c304232fa8664bffa1962676a31237845a872"
+        },
+        {
+          "filename": "range-eye-holder-hcsr04-v7.step",
+          "mime": "model/step",
+          "label": "STEP · редактируемая деталь",
+          "description": "Твердотельная модель в миллиметрах.",
+          "sha256": "2241cfa05d98070f6c25163d222b3057b92864421f10a62b0f8677f05d5031c2"
+        }
+      ],
+      "validation": {
+        "watertight": true,
+        "windingConsistent": true,
+        "connectedBodies": 1,
+        "volumeMm3": 5559.396104368488,
+        "triangles": 1076,
+        "vertices": 528,
+        "allEdgesHaveTwoFaces": true,
+        "stlRoundTrip": {
+          "watertight": true,
+          "windingConsistent": true,
+          "connectedBodies": 1,
+          "volumeMm3": 5559.396030723977,
+          "triangles": 1076,
+          "vertices": 528,
+          "allEdgesHaveTwoFaces": true
+        }
+      }
+    },
+    {
+      "sourceKind": "authored-adapter",
+      "geometryLevel": "authored-fabrication",
+      "fabrication": true,
+      "revision": 7,
+      "mountingHoles": [
+        {
+          "center": [
+            -0.015,
+            0.0,
+            0.015
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "platform"
+        },
+        {
+          "center": [
+            0.015,
+            0.0,
+            0.015
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "platform"
+        },
+        {
+          "center": [
+            -0.02032,
+            0.00954,
+            -0.0018
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Z",
+          "role": "sensor"
+        },
+        {
+          "center": [
+            0.02032,
+            0.025796,
+            -0.0018
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Z",
+          "role": "sensor"
+        }
+      ],
+      "manufacturingNote": "Одна цельная L-деталь. Глаза датчика проходят окна Ø16,7 мм спереди, плата крепится сзади двумя винтами. Основание непосредственно на пластине: без отдельных втулок. Тот же кронштейн переворачивается под верхний ярус при верхнем SG90. Центральный U-канал оставляет место выводам и корпусу SG90.",
+      "volumeMm3": 5533.105041471179,
+      "massEstimateKg": 0.006861050251424262,
+      "mountingReference": "raw-sensor-front-frame",
+      "sensorId": "sensor-ping3",
+      "sensorRawPosition": [
+        0,
+        0.007,
+        0
+      ],
+      "platformPattern": [
+        [
+          -0.015,
+          0.015
+        ],
+        [
+          0.015,
+          0.015
+        ]
+      ],
+      "eyeOpenings": [
+        {
+          "center": [
+            -0.0127,
+            0.0176,
+            -0.0018
+          ],
+          "diameter": 0.0167,
+          "axis": "Z"
+        },
+        {
+          "center": [
+            0.0127,
+            0.0176,
+            -0.0018
+          ],
+          "diameter": 0.0167,
+          "axis": "Z"
+        }
+      ],
+      "bodyHeight": 0.0295,
+      "footThickness": 0.003,
+      "boardFrontGap": 0.0003,
+      "threadedStandoffsRequired": false,
+      "reversibleMount": true,
+      "printQuantity": 1,
+      "name": "Кронштейн с окнами · PING",
+      "dimensions": [
+        0.052,
+        0.0295,
+        0.0253
+      ],
+      "triangles": 1076,
+      "id": "range-eye-holder-ping-v7",
+      "downloadFiles": [
+        {
+          "filename": "range-eye-holder-ping-v7.stl",
+          "mime": "model/stl",
+          "label": "STL · целая деталь",
+          "description": "Одно замкнутое тело, миллиметры, масштаб 100%.",
+          "sha256": "ef34f0a6c6fa0411a29cbcb3d0bdad4eccc3a8f79fea330c95fd3f1d5b7a026e"
+        },
+        {
+          "filename": "range-eye-holder-ping-v7.step",
+          "mime": "model/step",
+          "label": "STEP · редактируемая деталь",
+          "description": "Твердотельная модель в миллиметрах.",
+          "sha256": "a1de45f14aed03073f4b57b7e0666ed07ed73763d0d305038d7aeb0ef193da80"
+        }
+      ],
+      "validation": {
+        "watertight": true,
+        "windingConsistent": true,
+        "connectedBodies": 1,
+        "volumeMm3": 5533.105041471179,
+        "triangles": 1076,
+        "vertices": 528,
+        "allEdgesHaveTwoFaces": true,
+        "stlRoundTrip": {
+          "watertight": true,
+          "windingConsistent": true,
+          "connectedBodies": 1,
+          "volumeMm3": 5533.10494522034,
+          "triangles": 1076,
+          "vertices": 528,
+          "allEdgesHaveTwoFaces": true
+        }
+      }
+    },
+    {
+      "sourceKind": "authored-adapter",
+      "geometryLevel": "authored-fabrication",
+      "fabrication": true,
+      "revision": 7,
+      "mountingHoles": [
+        {
+          "center": [
+            0.0,
+            0.002,
+            0.0
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "M3"
+        }
+      ],
+      "manufacturingNote": "Четыре одинаковые изолирующие опоры между обратной стороной L298N и днищем. Можно заменить нейлоновыми проставками 4 мм. Винты M3×12 потай сверху и гайки под платой.",
+      "volumeMm3": 93.22125910244797,
+      "massEstimateKg": 0.00011559436128703549,
+      "nominalHeight": 0.004,
+      "boreType": "M3-through-no-thread",
+      "printQuantity": 4,
+      "name": "Изолирующая проставка L298N · 4 мм",
+      "dimensions": [
+        0.007,
+        0.004,
+        0.006062178
+      ],
+      "triangles": 192,
+      "id": "board-spacer-4-v7",
+      "downloadFiles": [
+        {
+          "filename": "board-spacer-4-v7.stl",
+          "mime": "model/stl",
+          "label": "STL · целая деталь",
+          "description": "Одно замкнутое тело, миллиметры, масштаб 100%.",
+          "sha256": "9b8df0a92a2f0a98335262621465259989963412eb2a260ce0ad15859f9c5ab3"
+        },
+        {
+          "filename": "board-spacer-4-v7.step",
+          "mime": "model/step",
+          "label": "STEP · редактируемая деталь",
+          "description": "Твердотельная модель в миллиметрах.",
+          "sha256": "178b5aa572e5d3e6ca9e9c74429e2664d48ff94c68571031997b47f6afe92edc"
+        }
+      ],
+      "validation": {
+        "watertight": true,
+        "windingConsistent": true,
+        "connectedBodies": 1,
+        "volumeMm3": 93.22125910244797,
+        "triangles": 192,
+        "vertices": 96,
+        "allEdgesHaveTwoFaces": true,
+        "stlRoundTrip": {
+          "watertight": true,
+          "windingConsistent": true,
+          "connectedBodies": 1,
+          "volumeMm3": 93.22126227224449,
+          "triangles": 192,
+          "vertices": 96,
+          "allEdgesHaveTwoFaces": true
+        }
+      }
+    },
+    {
+      "name": "Цельная овальная платформа 2WD",
+      "dimensions": [
+        0.152,
+        0.003,
+        0.212
+      ],
+      "sourceKind": "user-provided",
+      "sourceFile": "oval-platform.obj",
+      "sourceGroups": [
+        "Body1",
+        "Body2"
+      ],
+      "sourceScaleMeters": 0.1,
+      "sourceMatrix": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ]
+      ],
+      "sourceOffset": [
+        1.0200000000008813e-05,
+        0,
+        -0.0027056999999999984
+      ],
+      "geometryLevel": "user-original-boolean-union",
+      "fabrication": true,
+      "triangles": 5924,
+      "manufacturingNote": "Цельная пластина. STL и контуры акрила 3 мм сохраняют сквозные отверстия; масштаб 1:1, мм.",
+      "id": "chassis-user-oval",
+      "downloadFiles": [
+        {
+          "filename": "oval-platform-212x152x3.stl",
+          "mime": "model/stl",
+          "label": "STL · целая деталь",
+          "description": "Одно замкнутое тело, миллиметры, масштаб 100%.",
+          "sha256": "1ff5022cab1b105e842e21f586957661d8e715a2fe1928c5766ef6b0c7a26822"
+        },
+        {
+          "filename": "oval-platform-212x152x3.dxf",
+          "mime": "application/dxf",
+          "label": "DXF · акрил 1:1",
+          "description": "Контуры в миллиметрах, масштаб 1:1. Проверьте инструкцию выбранной детали.",
+          "sha256": "24f11878975e13737c58d5bb556afc45f95fffe84c4a36ea54f45c769f94b43e"
+        },
+        {
+          "filename": "oval-platform-212x152x3.svg",
+          "mime": "image/svg+xml",
+          "label": "SVG · акрил 1:1",
+          "description": "Контуры в миллиметрах, масштаб 1:1. Проверьте инструкцию выбранной детали.",
+          "sha256": "aad1ddd20134ab84cdd288de5380e9c1ff227dbc10f3c95d7ccbe13efc4246db"
+        }
+      ],
+      "validation": {
+        "watertight": true,
+        "windingConsistent": true,
+        "connectedBodies": 1,
+        "volumeMm3": 56593.73557781999,
+        "triangles": 5924,
+        "vertices": 2820,
+        "allEdgesHaveTwoFaces": true,
+        "stlRoundTrip": {
+          "watertight": true,
+          "windingConsistent": true,
+          "connectedBodies": 1,
+          "volumeMm3": 56593.73574216175,
+          "triangles": 5924,
+          "vertices": 2820,
+          "allEdgesHaveTwoFaces": true
+        }
+      }
+    },
+    {
+      "name": "Кронштейн TT",
+      "dimensions": [
+        0.003,
+        0.031,
+        0.017
+      ],
+      "sourceKind": "user-provided",
+      "sourceFile": "platform-parts.obj",
+      "sourceGroups": [
+        "Body7"
+      ],
+      "sourceScaleMeters": 0.01,
+      "sourceMatrix": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "sourceOffset": [
+        0.0015,
+        -0.07554208,
+        -0.01751385
+      ],
+      "geometryLevel": "user-original-mesh",
+      "fabrication": true,
+      "triangles": 304,
+      "id": "mount-user-tt",
+      "downloadFiles": [
+        {
+          "filename": "user-tt-bracket.stl",
+          "mime": "model/stl",
+          "label": "STL · целая деталь",
+          "description": "Одно замкнутое тело, миллиметры, масштаб 100%.",
+          "sha256": "e465a6fa956c174747ad0114686ed725cc7fc9aa781ea2803f9405bb5dcc0980"
+        }
+      ],
+      "validation": {
+        "watertight": true,
+        "windingConsistent": true,
+        "connectedBodies": 1,
+        "volumeMm3": 968.2145894499,
+        "triangles": 304,
+        "vertices": 150,
+        "allEdgesHaveTwoFaces": true,
+        "stlRoundTrip": {
+          "watertight": true,
+          "windingConsistent": true,
+          "connectedBodies": 1,
+          "volumeMm3": 968.214591824291,
+          "triangles": 304,
+          "vertices": 150,
+          "allEdgesHaveTwoFaces": true
+        }
+      }
+    },
+    {
+      "name": "Печатная стойка опоры 10 мм",
+      "dimensions": [
+        0.00796744,
+        0.01,
+        0.0069
+      ],
+      "sourceKind": "user-provided",
+      "sourceFile": "platform-parts.obj",
+      "sourceGroups": [
+        "stoika1"
+      ],
+      "sourceScaleMeters": 0.01,
+      "sourceMatrix": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ]
+      ],
+      "sourceOffset": [
+        -0.014000000000000002,
+        0,
+        0.037000000000000005
+      ],
+      "geometryLevel": "user-original-mesh",
+      "fabrication": true,
+      "triangles": 128,
+      "id": "caster-riser-user",
+      "downloadFiles": [
+        {
+          "filename": "user-caster-spacer-10.stl",
+          "mime": "model/stl",
+          "label": "STL · целая деталь",
+          "description": "Одно замкнутое тело, миллиметры, масштаб 100%.",
+          "sha256": "e0cefd9067471ff6c2bd58a348108d56d87bedd9bc89af93ffc930e62491f57b"
+        }
+      ],
+      "validation": {
+        "watertight": true,
+        "windingConsistent": true,
+        "connectedBodies": 1,
+        "volumeMm3": 294.015143186,
+        "triangles": 128,
+        "vertices": 64,
+        "allEdgesHaveTwoFaces": true,
+        "stlRoundTrip": {
+          "watertight": true,
+          "windingConsistent": true,
+          "connectedBodies": 1,
+          "volumeMm3": 294.0151550796838,
+          "triangles": 128,
+          "vertices": 64,
+          "allEdgesHaveTwoFaces": true
+        }
+      }
+    },
+    {
+      "sourceKind": "authored-adapter",
+      "geometryLevel": "authored-fabrication",
+      "fabrication": true,
+      "name": "Монтажная пластина с сеткой отверстий",
+      "dimensions": [
+        0.11,
+        0.003,
+        0.13
+      ],
+      "triangles": 15992,
+      "mountingHoles": [
+        {
+          "center": [
+            -0.04,
+            0,
+            0.05
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.04,
+            0,
+            0.04
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.04,
+            0,
+            0.03
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.04,
+            0,
+            0.02
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.04,
+            0,
+            0.01
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.04,
+            0,
+            0
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.04,
+            0,
+            -0.01
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.04,
+            0,
+            -0.02
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.04,
+            0,
+            -0.03
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.04,
+            0,
+            -0.04
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.04,
+            0,
+            -0.05
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.03,
+            0,
+            0.05
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.03,
+            0,
+            0.04
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.03,
+            0,
+            0.03
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.03,
+            0,
+            0.02
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.03,
+            0,
+            0.01
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.03,
+            0,
+            0
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.03,
+            0,
+            -0.01
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.03,
+            0,
+            -0.02
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.03,
+            0,
+            -0.03
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.03,
+            0,
+            -0.04
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.03,
+            0,
+            -0.05
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.02,
+            0,
+            0.04
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.02,
+            0,
+            0.03
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.02,
+            0,
+            0.02
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.02,
+            0,
+            0.01
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.02,
+            0,
+            -0.01
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.02,
+            0,
+            -0.02
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.02,
+            0,
+            -0.03
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.01,
+            0,
+            0.05
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.01,
+            0,
+            0.04
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.01,
+            0,
+            0.03
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.01,
+            0,
+            0.02
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.01,
+            0,
+            0.01
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.01,
+            0,
+            0
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.01,
+            0,
+            -0.01
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.01,
+            0,
+            -0.02
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.01,
+            0,
+            -0.03
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.01,
+            0,
+            -0.04
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.01,
+            0,
+            -0.05
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0,
+            0,
+            0.05
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0,
+            0,
+            0.04
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0,
+            0,
+            0.03
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0,
+            0,
+            0.02
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0,
+            0,
+            0.01
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0,
+            0,
+            -0.01
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0,
+            0,
+            -0.02
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0,
+            0,
+            -0.03
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0,
+            0,
+            -0.04
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0,
+            0,
+            -0.05
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.01,
+            0,
+            0.05
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.01,
+            0,
+            0.04
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.01,
+            0,
+            0.03
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.01,
+            0,
+            0.02
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.01,
+            0,
+            0.01
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.01,
+            0,
+            0
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.01,
+            0,
+            -0.01
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.01,
+            0,
+            -0.02
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.01,
+            0,
+            -0.03
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.01,
+            0,
+            -0.04
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.01,
+            0,
+            -0.05
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.02,
+            0,
+            0.04
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.02,
+            0,
+            0.03
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.02,
+            0,
+            0.02
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.02,
+            0,
+            0.01
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.02,
+            0,
+            0
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.02,
+            0,
+            -0.01
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.02,
+            0,
+            -0.02
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.02,
+            0,
+            -0.03
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.02,
+            0,
+            -0.05
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.03,
+            0,
+            0.05
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.03,
+            0,
+            0.04
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.03,
+            0,
+            0.03
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.03,
+            0,
+            0.02
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.03,
+            0,
+            0.01
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.03,
+            0,
+            0
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.03,
+            0,
+            -0.02
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.03,
+            0,
+            -0.04
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.03,
+            0,
+            -0.05
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.04,
+            0,
+            0.05
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.04,
+            0,
+            0.04
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.04,
+            0,
+            0.03
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.04,
+            0,
+            0.02
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.04,
+            0,
+            0.01
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.04,
+            0,
+            0
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.04,
+            0,
+            -0.01
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.04,
+            0,
+            -0.02
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.04,
+            0,
+            -0.03
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.04,
+            0,
+            -0.04
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.04,
+            0,
+            -0.05
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.022,
+            0,
+            -0.037536
+          ],
+          "diameter": 0.0035
+        },
+        {
+          "center": [
+            0.022,
+            0,
+            -0.037536
+          ],
+          "diameter": 0.0035
+        },
+        {
+          "center": [
+            -0.022886040000000003,
+            0,
+            0.051000000000000004
+          ],
+          "diameter": 0.0035
+        },
+        {
+          "center": [
+            0.022886040000000003,
+            0,
+            0.051000000000000004
+          ],
+          "diameter": 0.0035
+        },
+        {
+          "center": [
+            -0.0408737,
+            0,
+            -0.0560095
+          ],
+          "diameter": 0.0035
+        },
+        {
+          "center": [
+            0.0408737,
+            0,
+            -0.0560095
+          ],
+          "diameter": 0.0035
+        },
+        {
+          "center": [
+            -0.045,
+            0,
+            0.045
+          ],
+          "diameter": 0.0035
+        },
+        {
+          "center": [
+            0.045,
+            0,
+            0.045
+          ],
+          "diameter": 0.0035
+        },
+        {
+          "center": [
+            -0.02032,
+            0,
+            -0.000870000000000001
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.02032,
+            0,
+            -0.04912999999999999
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.03175,
+            0,
+            -0.03389
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.03175,
+            0,
+            -0.0059499999999999996
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.0185,
+            0,
+            0.0145
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.0185,
+            0,
+            0.051500000000000004
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.0185,
+            0,
+            0.0145
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.0185,
+            0,
+            0.051500000000000004
+          ],
+          "diameter": 0.0032
+        }
+      ],
+      "manufacturingNote": "Монтажный переходник 110×130×3 мм с сеткой 10 мм и отверстиями под стойки обеих исходных платформ, Arduino Uno и L298N.",
+      "id": "topPlate-user",
+      "downloadFiles": [
+        {
+          "filename": "mounting-deck-110x130x3.stl",
+          "mime": "model/stl",
+          "label": "STL · целая деталь",
+          "description": "Одно замкнутое тело, миллиметры, масштаб 100%.",
+          "sha256": "f3009afc91f48aa2a691ec699af9a84a8d65c239f4a86caa38b389056fdfd1dd"
+        },
+        {
+          "filename": "mounting-deck-110x130x3.dxf",
+          "mime": "application/dxf",
+          "label": "DXF · акрил 1:1",
+          "description": "Контуры в миллиметрах, масштаб 1:1. Проверьте инструкцию выбранной детали.",
+          "sha256": "946c0afb3384f221afc17ff6694ccdf04fb419bb164d42bf8a6249de1c91c290"
+        },
+        {
+          "filename": "mounting-deck-110x130x3.svg",
+          "mime": "image/svg+xml",
+          "label": "SVG · акрил 1:1",
+          "description": "Контуры в миллиметрах, масштаб 1:1. Проверьте инструкцию выбранной детали.",
+          "sha256": "1d48f0aca8510d38742afa45c6ded75015203bff05575aa6a32e50e79eaa613b"
+        },
+        {
+          "filename": "mounting-deck-110x130x3.step",
+          "mime": "model/step",
+          "label": "STEP · редактируемая деталь",
+          "description": "Твердотельная модель в миллиметрах.",
+          "sha256": "3e9ccf92578de4033b4a55a3a61fcf36d242a89cbcc47745d1390d22b1e8343e"
+        }
+      ],
+      "validation": {
+        "watertight": true,
+        "windingConsistent": true,
+        "connectedBodies": 1,
+        "volumeMm3": 40228.181602300196,
+        "triangles": 15992,
+        "vertices": 7784,
+        "allEdgesHaveTwoFaces": true,
+        "stlRoundTrip": {
+          "watertight": true,
+          "windingConsistent": true,
+          "connectedBodies": 1,
+          "volumeMm3": 40228.18223834031,
+          "triangles": 15992,
+          "vertices": 7784,
+          "allEdgesHaveTwoFaces": true
+        }
+      }
+    },
+    {
+      "sourceKind": "authored-adapter",
+      "geometryLevel": "authored-fabrication",
+      "fabrication": true,
+      "name": "Переходник шаровой опоры",
+      "dimensions": [
+        0.045,
+        0.002,
+        0.04
+      ],
+      "triangles": 1044,
+      "mountingHoles": [
+        {
+          "center": [
+            -0.015,
+            0,
+            0.0115
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.015,
+            0,
+            -0.0115
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.015,
+            0,
+            0.0115
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            0.015,
+            0,
+            -0.0115
+          ],
+          "diameter": 0.0032
+        },
+        {
+          "center": [
+            -0.00735,
+            0,
+            0
+          ],
+          "diameter": 0.0023
+        },
+        {
+          "center": [
+            0.00735,
+            0,
+            0
+          ],
+          "diameter": 0.0023
+        }
+      ],
+      "manufacturingNote": "45×40×2 мм: четыре M3 на сетке 30×23 мм и два M2 с шагом 14,7 мм. Для шаровой опоры; установку и прочность проверить на своём экземпляре.",
+      "id": "caster-adapter-v5",
+      "downloadFiles": [
+        {
+          "filename": "caster-adapter-45x40x2.stl",
+          "mime": "model/stl",
+          "label": "STL · целая деталь",
+          "description": "Одно замкнутое тело, миллиметры, масштаб 100%.",
+          "sha256": "940e84bffcbefae1d2b06e684aa8d1c1839a971082c5f46b1607f9a500539e80"
+        },
+        {
+          "filename": "caster-adapter-45x40x2.dxf",
+          "mime": "application/dxf",
+          "label": "DXF · акрил 1:1",
+          "description": "Контуры в миллиметрах, масштаб 1:1. Проверьте инструкцию выбранной детали.",
+          "sha256": "c08f299b77c156404d69a49c3067341037ac1b1c2c67bdf8f6e0bbd548030ec5"
+        },
+        {
+          "filename": "caster-adapter-45x40x2.svg",
+          "mime": "image/svg+xml",
+          "label": "SVG · акрил 1:1",
+          "description": "Контуры в миллиметрах, масштаб 1:1. Проверьте инструкцию выбранной детали.",
+          "sha256": "bde8a6bc9d3d561c1915e03fee67a176bdbcd6db63c7803fe38f86d798700633"
+        },
+        {
+          "filename": "caster-adapter-45x40x2.step",
+          "mime": "model/step",
+          "label": "STEP · редактируемая деталь",
+          "description": "Твердотельная модель в миллиметрах.",
+          "sha256": "bc7b33fca9935805019635e05e4d2550b19bcd28f8deda34d6b477c6dd9f06ba"
+        }
+      ],
+      "validation": {
+        "watertight": true,
+        "windingConsistent": true,
+        "connectedBodies": 1,
+        "volumeMm3": 3503.7135696352725,
+        "triangles": 1044,
+        "vertices": 512,
+        "allEdgesHaveTwoFaces": true,
+        "stlRoundTrip": {
+          "watertight": true,
+          "windingConsistent": true,
+          "connectedBodies": 1,
+          "volumeMm3": 3503.713597378149,
+          "triangles": 1044,
+          "vertices": 512,
+          "allEdgesHaveTwoFaces": true
+        }
+      }
+    },
+    {
+      "sourceKind": "authored-adapter",
+      "geometryLevel": "authored-fabrication",
+      "fabrication": true,
+      "name": "Монтажная пластина SG90",
+      "dimensions": [
+        0.06,
+        0.002,
+        0.05
+      ],
+      "triangles": 1064,
+      "assemblyCenter": [
+        0,
+        0,
+        -0.0676566
+      ],
+      "mountingHoles": [
+        {
+          "center": [
+            -0.0257654,
+            0,
+            -0.019012200000000007
+          ],
+          "diameter": 0.0032,
+          "role": "chassis"
+        },
+        {
+          "center": [
+            0.0257655,
+            0,
+            -0.019012200000000007
+          ],
+          "diameter": 0.0032,
+          "role": "chassis"
+        },
+        {
+          "center": [
+            -0.0250486,
+            0,
+            0.0190122
+          ],
+          "diameter": 0.0032,
+          "role": "chassis"
+        },
+        {
+          "center": [
+            0.0250487,
+            0,
+            0.0190122
+          ],
+          "diameter": 0.0032,
+          "role": "chassis"
+        },
+        {
+          "center": [
+            0,
+            0,
+            -0.01664515
+          ],
+          "diameter": 0.0022,
+          "role": "servo"
+        },
+        {
+          "center": [
+            0,
+            0,
+            0.010554850000000001
+          ],
+          "diameter": 0.0022,
+          "role": "servo"
+        }
+      ],
+      "servoCutout": {
+        "center": [
+          0,
+          0,
+          -0.00329515
+        ],
+        "size": [
+          0.013,
+          0.023
+        ],
+        "target": "full-servo-body"
+      },
+      "servoBodyCenter": [
+        0,
+        0,
+        -0.00329515
+      ],
+      "lowerPlatformOpeningCenter": [
+        0,
+        0,
+        -0.00694515
+      ],
+      "standOffHeight": 0.005,
+      "manufacturingNote": "Переходник SG90 устанавливается снизу выбранной пластины на четырёх проставках 5 мм. Вал смотрит вверх через штатное окно. Полный корпус проходит отверстие 13×23 мм переходника; исходное окно платформы пропускает редукторную часть.",
+      "id": "servo-adapter-oval-v5",
+      "downloadFiles": [
+        {
+          "filename": "servo-adapter-oval-60x50x2.stl",
+          "mime": "model/stl",
+          "label": "STL · целая деталь",
+          "description": "Одно замкнутое тело, миллиметры, масштаб 100%.",
+          "sha256": "c0f825d3bc61e4598e4af45582ca8fd19440621d136e7d5c8ee4c5bcfd2503a9"
+        },
+        {
+          "filename": "servo-adapter-oval-60x50x2.dxf",
+          "mime": "application/dxf",
+          "label": "DXF · акрил 1:1",
+          "description": "Контуры в миллиметрах, масштаб 1:1. Проверьте инструкцию выбранной детали.",
+          "sha256": "1cf6c612953335a2cabaf69a5b74ba88eda14feb9701c289e1ea559af335985a"
+        },
+        {
+          "filename": "servo-adapter-oval-60x50x2.svg",
+          "mime": "image/svg+xml",
+          "label": "SVG · акрил 1:1",
+          "description": "Контуры в миллиметрах, масштаб 1:1. Проверьте инструкцию выбранной детали.",
+          "sha256": "b028e5db252219d472f4e2d1b707d607c6b941584274f93857a878939df9de29"
+        },
+        {
+          "filename": "servo-adapter-oval-60x50x2.step",
+          "mime": "model/step",
+          "label": "STEP · редактируемая деталь",
+          "description": "Твердотельная модель в миллиметрах.",
+          "sha256": "bf7d1e5178567e94aa9aa2937c2feeb0f31ed626983785b9fced7e58221d42dc"
+        }
+      ],
+      "validation": {
+        "watertight": true,
+        "windingConsistent": true,
+        "connectedBodies": 1,
+        "volumeMm3": 5307.1201192590315,
+        "triangles": 1064,
+        "vertices": 520,
+        "allEdgesHaveTwoFaces": true,
+        "stlRoundTrip": {
+          "watertight": true,
+          "windingConsistent": true,
+          "connectedBodies": 1,
+          "volumeMm3": 5307.120133706929,
+          "triangles": 1064,
+          "vertices": 520,
+          "allEdgesHaveTwoFaces": true
+        }
+      }
+    },
+    {
+      "sourceKind": "authored-adapter",
+      "geometryLevel": "authored-fabrication",
+      "fabrication": true,
+      "mountingHoles": [
+        {
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "diameter": 0.0022,
+          "axis": "Y",
+          "through": true,
+          "role": "horn"
+        },
+        {
+          "center": [
+            0,
+            0,
+            -0.008
+          ],
+          "diameter": 0.0022,
+          "axis": "Y",
+          "through": true,
+          "role": "horn"
+        },
+        {
+          "center": [
+            0,
+            0,
+            -0.016
+          ],
+          "diameter": 0.0022,
+          "axis": "Y",
+          "through": true,
+          "role": "horn"
+        },
+        {
+          "center": [
+            0,
+            0,
+            -0.028
+          ],
+          "diameter": 0.0022,
+          "axis": "Y",
+          "through": true,
+          "role": "accessory"
+        },
+        {
+          "center": [
+            0,
+            0,
+            -0.042
+          ],
+          "diameter": 0.0022,
+          "axis": "Y",
+          "through": true,
+          "role": "accessory"
+        },
+        {
+          "center": [
+            0,
+            0,
+            -0.056
+          ],
+          "diameter": 0.0022,
+          "axis": "Y",
+          "through": true,
+          "role": "accessory"
+        },
+        {
+          "center": [
+            0,
+            0,
+            -0.066
+          ],
+          "diameter": 0.0022,
+          "axis": "Y",
+          "through": true,
+          "role": "accessory"
+        }
+      ],
+      "manufacturingNote": "Планка 78×8×3 мм, рабочее расстояние между центрами крайних закруглений 70 мм. Центральное отверстие под крепление на покупной качалке SG90; дополнительные Ø2,2 мм на расстояниях 8 и 16 мм нужно сопоставить с конкретной качалкой. Шлицевая часть и качалка покупные; отверстия варианта качалки можно досверлить. Без переднего бампера.",
+      "mountingReference": "servo-pivot",
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "armCentreLength": 0.07,
+      "boughtServoHorn": true,
+      "name": "Толкатель · одиночная планка 70 мм",
+      "dimensions": [
+        0.008,
+        0.003,
+        0.078
+      ],
+      "triangles": 1184,
+      "id": "pusher-arm-v6",
+      "downloadFiles": [
+        {
+          "filename": "pusher-arm-70-v6.stl",
+          "mime": "model/stl",
+          "label": "STL · целая деталь",
+          "description": "Одно замкнутое тело, миллиметры, масштаб 100%.",
+          "sha256": "f4c50cf0d31137903f1b2394fcba0fca9b0999cc20508f0c163866f57ec5f703"
+        },
+        {
+          "filename": "pusher-arm-70-v6.step",
+          "mime": "model/step",
+          "label": "STEP · редактируемая деталь",
+          "description": "Твердотельная модель в миллиметрах.",
+          "sha256": "1a7eee4980458ac38a006946fa853ef70c3f104adda5043642c9d0cd65cf3f4a"
+        }
+      ],
+      "validation": {
+        "watertight": true,
+        "windingConsistent": true,
+        "connectedBodies": 1,
+        "volumeMm3": 1750.608807860226,
+        "triangles": 1184,
+        "vertices": 580,
+        "allEdgesHaveTwoFaces": true,
+        "stlRoundTrip": {
+          "watertight": true,
+          "windingConsistent": true,
+          "connectedBodies": 1,
+          "volumeMm3": 1750.608837250954,
+          "triangles": 1184,
+          "vertices": 580,
+          "allEdgesHaveTwoFaces": true
+        }
+      }
+    },
+    {
+      "id": "topPlate-user-copy",
+      "name": "Верхний ярус 138 мм · копия основания v7",
+      "derivedFrom": "chassis-user-platform",
+      "sameGeometryAndFiles": true
+    },
+    {
+      "id": "topPlate-user-wide-copy",
+      "name": "Верхний ярус 148 мм · копия основания v7",
+      "derivedFrom": "chassis-user-platform-wide",
+      "sameGeometryAndFiles": true
+    },
+    {
+      "id": "topPlate-oval-copy",
+      "name": "Верхняя копия овальной платформы",
+      "derivedFrom": "chassis-user-oval",
+      "sameGeometryAndFiles": true
+    }
+  ],
+  "profiles": {
+    "chassis-user-platform": {
+      "width": 0.13811076,
+      "depth": 0.2,
+      "thickness": 0.004,
+      "track": 0.108,
+      "wheelZ": -0.014105706,
+      "mounts": [
+        [
+          -0.0585,
+          -0.052
+        ],
+        [
+          0.0585,
+          -0.052
+        ],
+        [
+          -0.034,
+          0.086
+        ],
+        [
+          0.034,
+          0.086
+        ]
+      ],
+      "casterZ": 0.0825,
+      "meshAssemblyTransformApplied": true,
+      "motorPockets": [
+        {
+          "center": [
+            -0.03,
+            0.001,
+            0.0075
+          ],
+          "boundsXZ": [
+            [
+              -0.04,
+              -0.024
+            ],
+            [
+              -0.02,
+              0.039
+            ]
+          ],
+          "depth": 0.001
+        },
+        {
+          "center": [
+            0.03,
+            0.001,
+            0.0075
+          ],
+          "boundsXZ": [
+            [
+              0.02,
+              -0.024
+            ],
+            [
+              0.04,
+              0.039
+            ]
+          ],
+          "depth": 0.001
+        }
+      ],
+      "motorBracketSlots": [
+        {
+          "center": [
+            -0.0185,
+            0.004,
+            0.00649429438
+          ],
+          "size": [
+            0.004,
+            0.01398502375
+          ]
+        },
+        {
+          "center": [
+            0.0185,
+            0.004,
+            0.00649429438
+          ],
+          "size": [
+            0.004,
+            0.01398502375
+          ]
+        }
+      ],
+      "servoCutout": {
+        "center": [
+          0,
+          0.004,
+          -0.058
+        ],
+        "size": [
+          0.013,
+          0.0232
+        ],
+        "through": true
+      },
+      "powerSwitchCutout": {
+        "center": [
+          -0.03325,
+          0.004,
+          0.06325
+        ],
+        "size": [
+          0.0095,
+          0.0145
+        ],
+        "through": true
+      },
+      "casterMounts": [
+        [
+          -0.015,
+          0.071
+        ],
+        [
+          -0.015,
+          0.094
+        ],
+        [
+          0.015,
+          0.071
+        ],
+        [
+          0.015,
+          0.094
+        ]
+      ],
+      "sourceScaleNote": "OBJ экспортирован в сантиметрах; STL в миллиметрах. Сцена в метрах. Основание повёрнуто вокруг Z на 180°: карманы снизу, перед −Z.",
+      "sourceMountsV5": [
+        [
+          -0.022,
+          -0.037536
+        ],
+        [
+          0.022,
+          -0.037536
+        ],
+        [
+          -0.02288604,
+          0.051
+        ],
+        [
+          0.02288604,
+          0.051
+        ]
+      ],
+      "revision": 7,
+      "newMountingHoles": [
+        {
+          "center": [
+            -0.0185,
+            0.0,
+            0.0195
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "L298N"
+        },
+        {
+          "center": [
+            0.0185,
+            0.0,
+            0.0195
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "L298N"
+        },
+        {
+          "center": [
+            -0.0185,
+            0.0,
+            0.0565
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "L298N"
+        },
+        {
+          "center": [
+            0.0185,
+            0.0,
+            0.0565
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "L298N"
+        },
+        {
+          "center": [
+            -0.017145,
+            0.0,
+            0.04313
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "UNO"
+        },
+        {
+          "center": [
+            -0.017145,
+            0.0,
+            -0.005129999999999998
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "UNO"
+        },
+        {
+          "center": [
+            0.034925,
+            0.0,
+            0.010109999999999997
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "UNO"
+        },
+        {
+          "center": [
+            0.034925,
+            0.0,
+            0.03805
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "UNO"
+        },
+        {
+          "center": [
+            0.017145,
+            0.0,
+            -0.004129999999999997
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "UNO"
+        },
+        {
+          "center": [
+            0.017145,
+            0.0,
+            0.04413
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "UNO"
+        },
+        {
+          "center": [
+            -0.034925,
+            0.0,
+            0.028889999999999996
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "UNO"
+        },
+        {
+          "center": [
+            -0.034925,
+            0.0,
+            0.0009499999999999973
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "UNO"
+        },
+        {
+          "center": [
+            -0.0585,
+            0.0,
+            -0.052
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "FRAME_STANDOFF"
+        },
+        {
+          "center": [
+            0.0585,
+            0.0,
+            -0.052
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "FRAME_STANDOFF"
+        },
+        {
+          "center": [
+            -0.0165,
+            0.0,
+            -0.0075
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "LINE_INSET"
+        },
+        {
+          "center": [
+            0.0165,
+            0.0,
+            -0.0075
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "LINE_INSET"
+        },
+        {
+          "center": [
+            0.0,
+            0.0,
+            -0.0075
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "LINE_INSET"
+        }
+      ],
+      "auxSwitchCutout": {
+        "center": [
+          0.0334,
+          0.004,
+          0.06325
+        ],
+        "size": [
+          0.0132,
+          0.01953777
+        ],
+        "through": true,
+        "openSide": "right"
+      },
+      "twoIdenticalDecks": true,
+      "servoDirectMount": {
+        "origin": [
+          0,
+          0,
+          -0.05825
+        ],
+        "earPlaneY": 0.0184,
+        "earHoles": [
+          [
+            0,
+            -0.0716
+          ],
+          [
+            0,
+            -0.0444
+          ]
+        ],
+        "fastener": "M2 pan head diameter 3.8 mm with nuts; no washer; narrow connected slots"
+      },
+      "countersinks": [
+        {
+          "centerMm": [
+            -18.5,
+            19.5
+          ],
+          "throughDiameterMm": 3.3,
+          "mouthDiameterMm": 6.2,
+          "depthMm": 1.5,
+          "side": "top"
+        },
+        {
+          "centerMm": [
+            18.5,
+            19.5
+          ],
+          "throughDiameterMm": 3.3,
+          "mouthDiameterMm": 6.2,
+          "depthMm": 1.5,
+          "side": "top"
+        },
+        {
+          "centerMm": [
+            -18.5,
+            56.5
+          ],
+          "throughDiameterMm": 3.3,
+          "mouthDiameterMm": 6.2,
+          "depthMm": 1.5,
+          "side": "top"
+        },
+        {
+          "centerMm": [
+            18.5,
+            56.5
+          ],
+          "throughDiameterMm": 3.3,
+          "mouthDiameterMm": 6.2,
+          "depthMm": 1.5,
+          "side": "top"
+        }
+      ]
+    },
+    "chassis-user-oval": {
+      "width": 0.152,
+      "depth": 0.212,
+      "thickness": 0.003,
+      "track": 0.144,
+      "wheelZ": -0.0257101,
+      "mounts": [
+        [
+          -0.0408737,
+          -0.0560095
+        ],
+        [
+          0.0408737,
+          -0.0560095
+        ],
+        [
+          -0.045,
+          0.045
+        ],
+        [
+          0.045,
+          0.045
+        ]
+      ],
+      "casterZ": 0.0885,
+      "meshAssemblyTransformApplied": false,
+      "motorBracketSlots": [
+        {
+          "center": [
+            -0.0275,
+            0.003,
+            -0.0051101
+          ],
+          "size": [
+            0.003,
+            0.0125
+          ]
+        },
+        {
+          "center": [
+            0.0275,
+            0.003,
+            -0.0051101
+          ],
+          "size": [
+            0.003,
+            0.0125
+          ]
+        }
+      ],
+      "powerSwitchCutout": {
+        "center": [
+          0,
+          0.003,
+          0.0024532
+        ],
+        "size": [
+          0.009,
+          0.0135
+        ],
+        "through": true
+      },
+      "casterMounts": [
+        [
+          -0.015,
+          0.077
+        ],
+        [
+          -0.015,
+          0.1
+        ],
+        [
+          0.015,
+          0.077
+        ],
+        [
+          0.015,
+          0.1
+        ]
+      ],
+      "sourceScaleNote": "Исходный STL имеет 21.2×15.2×0.3 числовых единиц. Принят типоразмер 212×152×3 мм (STL ×10; OBJ ×100 мм); физическим измерением масштаб не подтверждён."
+    },
+    "chassis-user-platform-wide": {
+      "width": 0.14811076,
+      "depth": 0.2,
+      "thickness": 0.004,
+      "track": 0.118,
+      "wheelZ": -0.014105706,
+      "mounts": [
+        [
+          -0.0635,
+          -0.052
+        ],
+        [
+          0.0635,
+          -0.052
+        ],
+        [
+          -0.039,
+          0.086
+        ],
+        [
+          0.039,
+          0.086
+        ]
+      ],
+      "casterZ": 0.0825,
+      "meshAssemblyTransformApplied": true,
+      "motorPockets": [
+        {
+          "center": [
+            -0.034999999999999996,
+            0.001,
+            0.0075
+          ],
+          "boundsXZ": [
+            [
+              -0.045,
+              -0.024
+            ],
+            [
+              -0.025,
+              0.039
+            ]
+          ],
+          "depth": 0.001
+        },
+        {
+          "center": [
+            0.034999999999999996,
+            0.001,
+            0.0075
+          ],
+          "boundsXZ": [
+            [
+              0.025,
+              -0.024
+            ],
+            [
+              0.045,
+              0.039
+            ]
+          ],
+          "depth": 0.001
+        }
+      ],
+      "motorBracketSlots": [
+        {
+          "center": [
+            -0.0235,
+            0.004,
+            0.00649429438
+          ],
+          "size": [
+            0.004,
+            0.01398502375
+          ]
+        },
+        {
+          "center": [
+            0.0235,
+            0.004,
+            0.00649429438
+          ],
+          "size": [
+            0.004,
+            0.01398502375
+          ]
+        }
+      ],
+      "servoCutout": {
+        "center": [
+          0,
+          0.004,
+          -0.058
+        ],
+        "size": [
+          0.013,
+          0.0232
+        ],
+        "through": true
+      },
+      "powerSwitchCutout": {
+        "center": [
+          -0.03325,
+          0.004,
+          0.06325
+        ],
+        "size": [
+          0.0095,
+          0.0145
+        ],
+        "through": true
+      },
+      "casterMounts": [
+        [
+          -0.015,
+          0.071
+        ],
+        [
+          -0.015,
+          0.094
+        ],
+        [
+          0.015,
+          0.071
+        ],
+        [
+          0.015,
+          0.094
+        ]
+      ],
+      "sourceScaleNote": "OBJ экспортирован в сантиметрах; STL в миллиметрах. Сцена в метрах. Основание повёрнуто вокруг Z на 180°: карманы снизу, перед −Z.",
+      "sourceMountsV5": [
+        [
+          -0.022,
+          -0.037536
+        ],
+        [
+          0.022,
+          -0.037536
+        ],
+        [
+          -0.02288604,
+          0.051
+        ],
+        [
+          0.02288604,
+          0.051
+        ]
+      ],
+      "revision": 7,
+      "newMountingHoles": [
+        {
+          "center": [
+            -0.0185,
+            0.0,
+            0.0195
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "L298N"
+        },
+        {
+          "center": [
+            0.0185,
+            0.0,
+            0.0195
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "L298N"
+        },
+        {
+          "center": [
+            -0.0185,
+            0.0,
+            0.0565
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "L298N"
+        },
+        {
+          "center": [
+            0.0185,
+            0.0,
+            0.0565
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "L298N"
+        },
+        {
+          "center": [
+            -0.017145,
+            0.0,
+            0.04313
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "UNO"
+        },
+        {
+          "center": [
+            -0.017145,
+            0.0,
+            -0.005129999999999998
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "UNO"
+        },
+        {
+          "center": [
+            0.034925,
+            0.0,
+            0.010109999999999997
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "UNO"
+        },
+        {
+          "center": [
+            0.034925,
+            0.0,
+            0.03805
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "UNO"
+        },
+        {
+          "center": [
+            0.017145,
+            0.0,
+            -0.004129999999999997
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "UNO"
+        },
+        {
+          "center": [
+            0.017145,
+            0.0,
+            0.04413
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "UNO"
+        },
+        {
+          "center": [
+            -0.034925,
+            0.0,
+            0.028889999999999996
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "UNO"
+        },
+        {
+          "center": [
+            -0.034925,
+            0.0,
+            0.0009499999999999973
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "UNO"
+        },
+        {
+          "center": [
+            -0.0635,
+            0.0,
+            -0.052
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "FRAME_STANDOFF"
+        },
+        {
+          "center": [
+            0.0635,
+            0.0,
+            -0.052
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "FRAME_STANDOFF"
+        },
+        {
+          "center": [
+            -0.0215,
+            0.0,
+            -0.0075
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "LINE_INSET"
+        },
+        {
+          "center": [
+            0.0215,
+            0.0,
+            -0.0075
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "LINE_INSET"
+        },
+        {
+          "center": [
+            0.0,
+            0.0,
+            -0.0075
+          ],
+          "diameter": 0.0033,
+          "through": true,
+          "axis": "Y",
+          "role": "LINE_INSET"
+        }
+      ],
+      "auxSwitchCutout": {
+        "center": [
+          0.0384,
+          0.004,
+          0.06325
+        ],
+        "size": [
+          0.0132,
+          0.01953777
+        ],
+        "through": true,
+        "openSide": "right"
+      },
+      "twoIdenticalDecks": true,
+      "widthIncrease": 0.01,
+      "sideShift": 0.005,
+      "derivedFrom": "chassis-user-platform",
+      "servoDirectMount": {
+        "origin": [
+          0,
+          0,
+          -0.05825
+        ],
+        "earPlaneY": 0.0184,
+        "earHoles": [
+          [
+            0,
+            -0.0716
+          ],
+          [
+            0,
+            -0.0444
+          ]
+        ],
+        "fastener": "M2 pan head diameter 3.8 mm with nuts; no washer; narrow connected slots"
+      },
+      "countersinks": [
+        {
+          "centerMm": [
+            -18.5,
+            19.5
+          ],
+          "throughDiameterMm": 3.3,
+          "mouthDiameterMm": 6.2,
+          "depthMm": 1.5,
+          "side": "top"
+        },
+        {
+          "centerMm": [
+            18.5,
+            19.5
+          ],
+          "throughDiameterMm": 3.3,
+          "mouthDiameterMm": 6.2,
+          "depthMm": 1.5,
+          "side": "top"
+        },
+        {
+          "centerMm": [
+            -18.5,
+            56.5
+          ],
+          "throughDiameterMm": 3.3,
+          "mouthDiameterMm": 6.2,
+          "depthMm": 1.5,
+          "side": "top"
+        },
+        {
+          "centerMm": [
+            18.5,
+            56.5
+          ],
+          "throughDiameterMm": 3.3,
+          "mouthDiameterMm": 6.2,
+          "depthMm": 1.5,
+          "side": "top"
+        }
+      ]
+    }
+  },
+  "laser": {
+    "chassis-user-platform": {
+      "units": "mm",
+      "scale": "1:1",
+      "thicknessMm": 4.0,
+      "throughContours": 74,
+      "throughHoles": 73,
+      "pocketContours": 4,
+      "pocketDepthMm": 1,
+      "pocketSide": "underside",
+      "operationLayers": [
+        "CUT_THROUGH",
+        "POCKET_1MM",
+        "COUNTERSINK_TOP_1P5MM"
+      ],
+      "projectionPrecisionMm": 1e-06,
+      "contourMethod": "orthographic material envelope of all source triangles; no curve simplification",
+      "note": "Контуры 1:1, мм. Чёрный CUT_THROUGH — сквозная резка. Красный POCKET_1MM — выборка глубиной 1 мм с нижней стороны, не сквозная резка. Толщина 4 мм. Синий COUNTERSINK_TOP_1P5MM — четыре зенковки Ø6,2×1,5 мм сверху, отдельная обработка после резки.",
+      "countersinks": [
+        {
+          "centerMm": [
+            -18.5,
+            19.5
+          ],
+          "throughDiameterMm": 3.3,
+          "mouthDiameterMm": 6.2,
+          "depthMm": 1.5,
+          "side": "top"
+        },
+        {
+          "centerMm": [
+            18.5,
+            19.5
+          ],
+          "throughDiameterMm": 3.3,
+          "mouthDiameterMm": 6.2,
+          "depthMm": 1.5,
+          "side": "top"
+        },
+        {
+          "centerMm": [
+            -18.5,
+            56.5
+          ],
+          "throughDiameterMm": 3.3,
+          "mouthDiameterMm": 6.2,
+          "depthMm": 1.5,
+          "side": "top"
+        },
+        {
+          "centerMm": [
+            18.5,
+            56.5
+          ],
+          "throughDiameterMm": 3.3,
+          "mouthDiameterMm": 6.2,
+          "depthMm": 1.5,
+          "side": "top"
+        }
+      ]
+    },
+    "chassis-user-platform-wide": {
+      "units": "mm",
+      "scale": "1:1",
+      "thicknessMm": 4.0,
+      "throughContours": 75,
+      "throughHoles": 74,
+      "pocketContours": 4,
+      "pocketDepthMm": 1,
+      "pocketSide": "underside",
+      "operationLayers": [
+        "CUT_THROUGH",
+        "POCKET_1MM",
+        "COUNTERSINK_TOP_1P5MM"
+      ],
+      "projectionPrecisionMm": 1e-06,
+      "contourMethod": "orthographic material envelope of all source triangles; no curve simplification",
+      "note": "Контуры 1:1, мм. Чёрный CUT_THROUGH — сквозная резка. Красный POCKET_1MM — выборка глубиной 1 мм с нижней стороны, не сквозная резка. Толщина 4 мм. Синий COUNTERSINK_TOP_1P5MM — четыре зенковки Ø6,2×1,5 мм сверху, отдельная обработка после резки.",
+      "countersinks": [
+        {
+          "centerMm": [
+            -18.5,
+            19.5
+          ],
+          "throughDiameterMm": 3.3,
+          "mouthDiameterMm": 6.2,
+          "depthMm": 1.5,
+          "side": "top"
+        },
+        {
+          "centerMm": [
+            18.5,
+            19.5
+          ],
+          "throughDiameterMm": 3.3,
+          "mouthDiameterMm": 6.2,
+          "depthMm": 1.5,
+          "side": "top"
+        },
+        {
+          "centerMm": [
+            -18.5,
+            56.5
+          ],
+          "throughDiameterMm": 3.3,
+          "mouthDiameterMm": 6.2,
+          "depthMm": 1.5,
+          "side": "top"
+        },
+        {
+          "centerMm": [
+            18.5,
+            56.5
+          ],
+          "throughDiameterMm": 3.3,
+          "mouthDiameterMm": 6.2,
+          "depthMm": 1.5,
+          "side": "top"
+        }
+      ]
+    }
+  },
+  "plateOperations": {
+    "chassis-user-platform": {
+      "watertight": true,
+      "windingConsistent": true,
+      "connectedBodies": 1,
+      "volumeMm3": 59297.4952212043,
+      "triangles": 12088,
+      "vertices": 5900,
+      "allEdgesHaveTwoFaces": true,
+      "sourceWidthMm": 138.11076,
+      "widthMm": 138.11076,
+      "sideTranslationMm": 0,
+      "sourceThroughLoops": [],
+      "roundHoles": [
+        {
+          "role": "L298N",
+          "id": "L298N_1",
+          "centerMm": [
+            -18.5,
+            19.5
+          ],
+          "diameterMm": 3.3
+        },
+        {
+          "role": "L298N",
+          "id": "L298N_2",
+          "centerMm": [
+            18.5,
+            19.5
+          ],
+          "diameterMm": 3.3
+        },
+        {
+          "role": "L298N",
+          "id": "L298N_3",
+          "centerMm": [
+            -18.5,
+            56.5
+          ],
+          "diameterMm": 3.3
+        },
+        {
+          "role": "L298N",
+          "id": "L298N_4",
+          "centerMm": [
+            18.5,
+            56.5
+          ],
+          "diameterMm": 3.3
+        },
+        {
+          "role": "UNO",
+          "id": "UNO_1",
+          "centerMm": [
+            -17.145,
+            43.13
+          ],
+          "diameterMm": 3.3
+        },
+        {
+          "role": "UNO",
+          "id": "UNO_2",
+          "centerMm": [
+            -17.145,
+            -5.129999999999998
+          ],
+          "diameterMm": 3.3
+        },
+        {
+          "role": "UNO",
+          "id": "UNO_3",
+          "centerMm": [
+            34.925,
+            10.109999999999998
+          ],
+          "diameterMm": 3.3
+        },
+        {
+          "role": "UNO",
+          "id": "UNO_4",
+          "centerMm": [
+            34.925,
+            38.05
+          ],
+          "diameterMm": 3.3
+        },
+        {
+          "role": "UNO",
+          "id": "UNO_5",
+          "centerMm": [
+            17.145,
+            -4.129999999999997
+          ],
+          "diameterMm": 3.3
+        },
+        {
+          "role": "UNO",
+          "id": "UNO_6",
+          "centerMm": [
+            17.145,
+            44.13
+          ],
+          "diameterMm": 3.3
+        },
+        {
+          "role": "UNO",
+          "id": "UNO_7",
+          "centerMm": [
+            -34.925,
+            28.889999999999997
+          ],
+          "diameterMm": 3.3
+        },
+        {
+          "role": "UNO",
+          "id": "UNO_8",
+          "centerMm": [
+            -34.925,
+            0.9499999999999973
+          ],
+          "diameterMm": 3.3
+        },
+        {
+          "id": "FRAME_STANDOFF_1",
+          "role": "FRAME_STANDOFF",
+          "centerMm": [
+            -58.5,
+            -52.0
+          ],
+          "diameterMm": 3.3
+        },
+        {
+          "id": "FRAME_STANDOFF_2",
+          "role": "FRAME_STANDOFF",
+          "centerMm": [
+            58.5,
+            -52.0
+          ],
+          "diameterMm": 3.3
+        },
+        {
+          "id": "LINE_INSET_-16.5",
+          "role": "LINE_INSET",
+          "centerMm": [
+            -16.5,
+            -7.5
+          ],
+          "diameterMm": 3.3
+        },
+        {
+          "id": "LINE_INSET_16.5",
+          "role": "LINE_INSET",
+          "centerMm": [
+            16.5,
+            -7.5
+          ],
+          "diameterMm": 3.3
+        },
+        {
+          "id": "LINE_INSET_0.0",
+          "role": "LINE_INSET",
+          "centerMm": [
+            0.0,
+            -7.5
+          ],
+          "diameterMm": 3.3
+        }
+      ],
+      "batterySlots": [
+        {
+          "role": "AA",
+          "z0": 5.0,
+          "z1": 6.0,
+          "mountZ": 5.0
+        },
+        {
+          "role": "AA",
+          "z0": 38.0,
+          "z1": 39.0,
+          "mountZ": 39.0
+        },
+        {
+          "role": "18650",
+          "z0": 26.0,
+          "z1": 28.075,
+          "mountZ": 28.075
+        },
+        {
+          "role": "18650",
+          "z0": 45.0,
+          "z1": 47.925,
+          "mountZ": 47.925
+        }
+      ],
+      "batterySlotWidthMm": 4,
+      "servoBodyWindow": {
+        "centerMm": [
+          0,
+          -58
+        ],
+        "sizeMm": [
+          13,
+          23.2
+        ]
+      },
+      "servoMountSlots": [
+        {
+          "mountCentreMm": [
+            0,
+            -71.6
+          ],
+          "connectedToSourceSlotCentreMm": [
+            0,
+            -74.75
+          ],
+          "widthMm": 2.2
+        },
+        {
+          "mountCentreMm": [
+            0,
+            -44.4
+          ],
+          "connectedToSourceSlotCentreMm": [
+            0,
+            -41.25
+          ],
+          "widthMm": 2.2
+        }
+      ],
+      "largeSwitchNotch": {
+        "boundsMm": [
+          26.8,
+          53.5,
+          40.0,
+          73.03777
+        ],
+        "expandedInwardMm": 1.2,
+        "existingOuterNotchPreserved": true
+      },
+      "countersinks": [
+        {
+          "centerMm": [
+            -18.5,
+            19.5
+          ],
+          "throughDiameterMm": 3.3,
+          "mouthDiameterMm": 6.2,
+          "depthMm": 1.5,
+          "side": "top"
+        },
+        {
+          "centerMm": [
+            18.5,
+            19.5
+          ],
+          "throughDiameterMm": 3.3,
+          "mouthDiameterMm": 6.2,
+          "depthMm": 1.5,
+          "side": "top"
+        },
+        {
+          "centerMm": [
+            -18.5,
+            56.5
+          ],
+          "throughDiameterMm": 3.3,
+          "mouthDiameterMm": 6.2,
+          "depthMm": 1.5,
+          "side": "top"
+        },
+        {
+          "centerMm": [
+            18.5,
+            56.5
+          ],
+          "throughDiameterMm": 3.3,
+          "mouthDiameterMm": 6.2,
+          "depthMm": 1.5,
+          "side": "top"
+        }
+      ],
+      "sourcePockets": {
+        "count": 4,
+        "depthMm": 1,
+        "side": "underside"
+      },
+      "noCentralKCD1Window": true,
+      "stlRoundTrip": {
+        "watertight": true,
+        "windingConsistent": true,
+        "connectedBodies": 1,
+        "volumeMm3": 59297.495402268374,
+        "triangles": 12088,
+        "vertices": 5900,
+        "allEdgesHaveTwoFaces": true
+      }
+    },
+    "chassis-user-platform-wide": {
+      "watertight": true,
+      "windingConsistent": true,
+      "connectedBodies": 1,
+      "volumeMm3": 67280.09266047213,
+      "triangles": 12214,
+      "vertices": 5961,
+      "allEdgesHaveTwoFaces": true,
+      "sourceWidthMm": 138.11076,
+      "widthMm": 148.11076,
+      "sideTranslationMm": 5,
+      "sourceThroughLoops": [
+        {
+          "sourceLoop": 0,
+          "sourceCentreMm": [
+            -1.0426052825187736e-17,
+            90.00000083333299
+          ],
+          "targetCentreMm": [
+            -1.0426052825187736e-17,
+            90.00000083333299
+          ],
+          "translationXMm": 0,
+          "areaMm2": 12.423303594499993
+        },
+        {
+          "sourceLoop": 1,
+          "sourceCentreMm": [
+            1.5266720208310612e-17,
+            80.00000083333299
+          ],
+          "targetCentreMm": [
+            1.5266720208310612e-17,
+            80.00000083333299
+          ],
+          "translationXMm": 0,
+          "areaMm2": 12.423303594499995
+        },
+        {
+          "sourceLoop": 2,
+          "sourceCentreMm": [
+            1.5266720208310612e-17,
+            45.000000833333004
+          ],
+          "targetCentreMm": [
+            1.5266720208310612e-17,
+            45.000000833333004
+          ],
+          "translationXMm": 0,
+          "areaMm2": 12.423303594499995
+        },
+        {
+          "sourceLoop": 3,
+          "sourceCentreMm": [
+            1.5266720208310612e-17,
+            38.000000833333
+          ],
+          "targetCentreMm": [
+            1.5266720208310612e-17,
+            38.000000833333
+          ],
+          "translationXMm": 0,
+          "areaMm2": 12.423303594499995
+        },
+        {
+          "sourceLoop": 4,
+          "sourceCentreMm": [
+            -5.324734121435159e-17,
+            26.00000083333298
+          ],
+          "targetCentreMm": [
+            -5.324734121435159e-17,
+            26.00000083333298
+          ],
+          "translationXMm": 0,
+          "areaMm2": 12.423303594500005
+        },
+        {
+          "sourceLoop": 5,
+          "sourceCentreMm": [
+            -0.0,
+            20.25
+          ],
+          "targetCentreMm": [
+            0.0,
+            20.25
+          ],
+          "translationXMm": 0,
+          "areaMm2": 42.0
+        },
+        {
+          "sourceLoop": 6,
+          "sourceCentreMm": [
+            -1.4149643119897634e-16,
+            6.000000833332987
+          ],
+          "targetCentreMm": [
+            -1.4149643119897634e-16,
+            6.000000833332987
+          ],
+          "translationXMm": 0,
+          "areaMm2": 12.423303594500002
+        },
+        {
+          "sourceLoop": 7,
+          "sourceCentreMm": [
+            2.3830972596199724e-17,
+            -34.999997798082966
+          ],
+          "targetCentreMm": [
+            2.3830972596199724e-17,
+            -34.999997798082966
+          ],
+          "translationXMm": 0,
+          "areaMm2": 9.511593925900005
+        },
+        {
+          "sourceLoop": 8,
+          "sourceCentreMm": [
+            -0.0,
+            -41.25
+          ],
+          "targetCentreMm": [
+            0.0,
+            -41.25
+          ],
+          "translationXMm": 0,
+          "areaMm2": 42.0
+        },
+        {
+          "sourceLoop": 9,
+          "sourceCentreMm": [
+            -0.0,
+            -58.0
+          ],
+          "targetCentreMm": [
+            0.0,
+            -58.0
+          ],
+          "translationXMm": 0,
+          "areaMm2": 260.0
+        },
+        {
+          "sourceLoop": 10,
+          "sourceCentreMm": [
+            -0.0,
+            -74.75
+          ],
+          "targetCentreMm": [
+            0.0,
+            -74.75
+          ],
+          "translationXMm": 0,
+          "areaMm2": 42.0
+        },
+        {
+          "sourceLoop": 11,
+          "sourceCentreMm": [
+            -2.9180782770856787e-18,
+            -79.99999779808297
+          ],
+          "targetCentreMm": [
+            -2.9180782770856787e-18,
+            -79.99999779808297
+          ],
+          "translationXMm": 0,
+          "areaMm2": 9.511593925900016
+        },
+        {
+          "sourceLoop": 12,
+          "sourceCentreMm": [
+            1.5266720208310612e-17,
+            -88.499999166667
+          ],
+          "targetCentreMm": [
+            1.5266720208310612e-17,
+            -88.499999166667
+          ],
+          "translationXMm": 0,
+          "areaMm2": 12.423303594499995
+        },
+        {
+          "sourceLoop": 13,
+          "sourceCentreMm": [
+            -0.0,
+            -94.25
+          ],
+          "targetCentreMm": [
+            0.0,
+            -94.25
+          ],
+          "translationXMm": 0,
+          "areaMm2": 42.0
+        },
+        {
+          "sourceLoop": 14,
+          "sourceCentreMm": [
+            -18.999999988461507,
+            87.00000084190975
+          ],
+          "targetCentreMm": [
+            -23.999999988461507,
+            87.00000084190975
+          ],
+          "translationXMm": -5.0,
+          "areaMm2": 12.423303504434998
+        },
+        {
+          "sourceLoop": 15,
+          "sourceCentreMm": [
+            -16.500000000000007,
+            80.000000833333
+          ],
+          "targetCentreMm": [
+            -21.500000000000007,
+            80.000000833333
+          ],
+          "translationXMm": -5.0,
+          "areaMm2": 12.423303594499998
+        },
+        {
+          "sourceLoop": 16,
+          "sourceCentreMm": [
+            -15.000000000000002,
+            71.000000833333
+          ],
+          "targetCentreMm": [
+            -15.000000000000002,
+            71.000000833333
+          ],
+          "translationXMm": 0,
+          "areaMm2": 12.423303594499998
+        },
+        {
+          "sourceLoop": 17,
+          "sourceCentreMm": [
+            -22.88604000000001,
+            51.000000833333
+          ],
+          "targetCentreMm": [
+            -22.88604000000001,
+            51.000000833333
+          ],
+          "translationXMm": 0,
+          "areaMm2": 12.423303594499991
+        },
+        {
+          "sourceLoop": 18,
+          "sourceCentreMm": [
+            -18.499393937172908,
+            6.504233821482192
+          ],
+          "targetCentreMm": [
+            -23.499393937172908,
+            6.504233821482192
+          ],
+          "translationXMm": -5.0,
+          "areaMm2": 52.435796870678494
+        },
+        {
+          "sourceLoop": 19,
+          "sourceCentreMm": [
+            -21.999999999999996,
+            -37.536000833332984
+          ],
+          "targetCentreMm": [
+            -21.999999999999996,
+            -37.536000833332984
+          ],
+          "translationXMm": 0,
+          "areaMm2": 12.42330359450001
+        },
+        {
+          "sourceLoop": 20,
+          "sourceCentreMm": [
+            -15.0,
+            -63.99999916666701
+          ],
+          "targetCentreMm": [
+            -15.0,
+            -63.99999916666701
+          ],
+          "translationXMm": 0,
+          "areaMm2": 12.423303594499997
+        },
+        {
+          "sourceLoop": 21,
+          "sourceCentreMm": [
+            -16.5,
+            -84.99999916666702
+          ],
+          "targetCentreMm": [
+            -21.5,
+            -84.99999916666702
+          ],
+          "translationXMm": -5.0,
+          "areaMm2": 12.423303594499998
+        },
+        {
+          "sourceLoop": 22,
+          "sourceCentreMm": [
+            -15.000000000000002,
+            -93.99999916666704
+          ],
+          "targetCentreMm": [
+            -15.000000000000002,
+            -93.99999916666704
+          ],
+          "translationXMm": 0,
+          "areaMm2": 12.423303594499998
+        },
+        {
+          "sourceLoop": 23,
+          "sourceCentreMm": [
+            -30.5,
+            -83.99999916666702
+          ],
+          "targetCentreMm": [
+            -35.5,
+            -83.99999916666702
+          ],
+          "translationXMm": -5.0,
+          "areaMm2": 12.423303594499993
+        },
+        {
+          "sourceLoop": 24,
+          "sourceCentreMm": [
+            -26.33779083333348,
+            -91.99999916666651
+          ],
+          "targetCentreMm": [
+            -31.33779083333348,
+            -91.99999916666651
+          ],
+          "translationXMm": -5.0,
+          "areaMm2": 12.423310914999986
+        },
+        {
+          "sourceLoop": 25,
+          "sourceCentreMm": [
+            -44.5,
+            -73.99999916666701
+          ],
+          "targetCentreMm": [
+            -49.5,
+            -73.99999916666701
+          ],
+          "translationXMm": -5.0,
+          "areaMm2": 12.423303594499986
+        },
+        {
+          "sourceLoop": 26,
+          "sourceCentreMm": [
+            -40.80863999999999,
+            -84.50514083333296
+          ],
+          "targetCentreMm": [
+            -45.80863999999999,
+            -84.50514083333296
+          ],
+          "translationXMm": -5.0,
+          "areaMm2": 12.423303594499991
+        },
+        {
+          "sourceLoop": 27,
+          "sourceCentreMm": [
+            -58.49999999999999,
+            -63.99999916666702
+          ],
+          "targetCentreMm": [
+            -63.49999999999999,
+            -63.99999916666702
+          ],
+          "translationXMm": -5.0,
+          "areaMm2": 12.423303594499984
+        },
+        {
+          "sourceLoop": 28,
+          "sourceCentreMm": [
+            -54.86596,
+            -74.58636
+          ],
+          "targetCentreMm": [
+            -59.86596,
+            -74.58636
+          ],
+          "translationXMm": -5.0,
+          "areaMm2": 12.423296273999997
+        },
+        {
+          "sourceLoop": 29,
+          "sourceCentreMm": [
+            -34.0,
+            92.00000083333295
+          ],
+          "targetCentreMm": [
+            -39.0,
+            92.00000083333295
+          ],
+          "translationXMm": -5.0,
+          "areaMm2": 12.423303594499982
+        },
+        {
+          "sourceLoop": 30,
+          "sourceCentreMm": [
+            -34.0,
+            86.00000083333293
+          ],
+          "targetCentreMm": [
+            -39.0,
+            86.00000083333293
+          ],
+          "translationXMm": -5.0,
+          "areaMm2": 12.423303594499986
+        },
+        {
+          "sourceLoop": 31,
+          "sourceCentreMm": [
+            -34.0,
+            80.00000083333296
+          ],
+          "targetCentreMm": [
+            -39.0,
+            80.00000083333296
+          ],
+          "translationXMm": -5.0,
+          "areaMm2": 12.423303594499986
+        },
+        {
+          "sourceLoop": 32,
+          "sourceCentreMm": [
+            -33.25,
+            63.25
+          ],
+          "targetCentreMm": [
+            -33.25,
+            63.25
+          ],
+          "translationXMm": 0,
+          "areaMm2": 137.75
+        },
+        {
+          "sourceLoop": 33,
+          "sourceCentreMm": [
+            -31.393095000000002,
+            46.00000000000001
+          ],
+          "targetCentreMm": [
+            -36.393095,
+            46.00000000000001
+          ],
+          "translationXMm": -5.0,
+          "areaMm2": 72.13809999999998
+        },
+        {
+          "sourceLoop": 34,
+          "sourceCentreMm": [
+            -31.5,
+            -35.0
+          ],
+          "targetCentreMm": [
+            -36.5,
+            -35.0
+          ],
+          "translationXMm": -5.0,
+          "areaMm2": 70.0
+        },
+        {
+          "sourceLoop": 35,
+          "sourceCentreMm": [
+            -15.000000000000004,
+            94.000000833333
+          ],
+          "targetCentreMm": [
+            -15.000000000000004,
+            94.000000833333
+          ],
+          "translationXMm": 0,
+          "areaMm2": 12.423303594499998
+        },
+        {
+          "sourceLoop": 36,
+          "sourceCentreMm": [
+            -9.000000000000002,
+            39.000002201917034
+          ],
+          "targetCentreMm": [
+            -9.000000000000002,
+            39.000002201917034
+          ],
+          "translationXMm": 0,
+          "areaMm2": 9.511593925900002
+        },
+        {
+          "sourceLoop": 37,
+          "sourceCentreMm": [
+            15.000000000000004,
+            94.00000083333302
+          ],
+          "targetCentreMm": [
+            15.000000000000004,
+            94.00000083333302
+          ],
+          "translationXMm": 0,
+          "areaMm2": 12.423303594499997
+        },
+        {
+          "sourceLoop": 38,
+          "sourceCentreMm": [
+            19.000000000000004,
+            87.00000083333299
+          ],
+          "targetCentreMm": [
+            24.000000000000004,
+            87.00000083333299
+          ],
+          "translationXMm": 5.0,
+          "areaMm2": 12.423303594499998
+        },
+        {
+          "sourceLoop": 39,
+          "sourceCentreMm": [
+            16.499999999999996,
+            80.00000083333298
+          ],
+          "targetCentreMm": [
+            21.499999999999996,
+            80.00000083333298
+          ],
+          "translationXMm": 5.0,
+          "areaMm2": 12.423303594499997
+        },
+        {
+          "sourceLoop": 40,
+          "sourceCentreMm": [
+            15.000000000000002,
+            71.000000833333
+          ],
+          "targetCentreMm": [
+            15.000000000000002,
+            71.000000833333
+          ],
+          "translationXMm": 0,
+          "areaMm2": 12.423303594499997
+        },
+        {
+          "sourceLoop": 41,
+          "sourceCentreMm": [
+            22.886039166666514,
+            51.00000083333348
+          ],
+          "targetCentreMm": [
+            22.886039166666514,
+            51.00000083333348
+          ],
+          "translationXMm": 0,
+          "areaMm2": 12.42331091499999
+        },
+        {
+          "sourceLoop": 42,
+          "sourceCentreMm": [
+            18.49939383150211,
+            6.5042339461196415
+          ],
+          "targetCentreMm": [
+            23.49939383150211,
+            6.5042339461196415
+          ],
+          "translationXMm": 5.0,
+          "areaMm2": 52.435797600889
+        },
+        {
+          "sourceLoop": 43,
+          "sourceCentreMm": [
+            22.000000000000007,
+            -37.536000833333006
+          ],
+          "targetCentreMm": [
+            22.000000000000007,
+            -37.536000833333006
+          ],
+          "translationXMm": 0,
+          "areaMm2": 12.42330359450001
+        },
+        {
+          "sourceLoop": 44,
+          "sourceCentreMm": [
+            15.000000000000002,
+            -63.99999916666704
+          ],
+          "targetCentreMm": [
+            15.000000000000002,
+            -63.99999916666704
+          ],
+          "translationXMm": 0,
+          "areaMm2": 12.423303594499997
+        },
+        {
+          "sourceLoop": 45,
+          "sourceCentreMm": [
+            16.499999999999996,
+            -84.99999916666698
+          ],
+          "targetCentreMm": [
+            21.499999999999996,
+            -84.99999916666698
+          ],
+          "translationXMm": 5.0,
+          "areaMm2": 12.423303594499997
+        },
+        {
+          "sourceLoop": 46,
+          "sourceCentreMm": [
+            26.337790000000002,
+            -91.99999916666702
+          ],
+          "targetCentreMm": [
+            31.337790000000002,
+            -91.99999916666702
+          ],
+          "translationXMm": 5.0,
+          "areaMm2": 12.42330359449999
+        },
+        {
+          "sourceLoop": 47,
+          "sourceCentreMm": [
+            8.999999999999996,
+            39.000002201917034
+          ],
+          "targetCentreMm": [
+            8.999999999999996,
+            39.000002201917034
+          ],
+          "translationXMm": 0,
+          "areaMm2": 9.511593925900005
+        },
+        {
+          "sourceLoop": 48,
+          "sourceCentreMm": [
+            15.0,
+            -93.99999916666704
+          ],
+          "targetCentreMm": [
+            15.0,
+            -93.99999916666704
+          ],
+          "translationXMm": 0,
+          "areaMm2": 12.423303594499997
+        },
+        {
+          "sourceLoop": 49,
+          "sourceCentreMm": [
+            31.5,
+            -35.0
+          ],
+          "targetCentreMm": [
+            36.5,
+            -35.0
+          ],
+          "translationXMm": 5.0,
+          "areaMm2": 70.0
+        },
+        {
+          "sourceLoop": 50,
+          "sourceCentreMm": [
+            34.0,
+            92.00000083333302
+          ],
+          "targetCentreMm": [
+            39.0,
+            92.00000083333302
+          ],
+          "translationXMm": 5.0,
+          "areaMm2": 12.423303594499984
+        },
+        {
+          "sourceLoop": 51,
+          "sourceCentreMm": [
+            34.0,
+            86.00000083333302
+          ],
+          "targetCentreMm": [
+            39.0,
+            86.00000083333302
+          ],
+          "translationXMm": 5.0,
+          "areaMm2": 12.423303594499984
+        },
+        {
+          "sourceLoop": 52,
+          "sourceCentreMm": [
+            33.999999999999986,
+            80.00000083333296
+          ],
+          "targetCentreMm": [
+            38.999999999999986,
+            80.00000083333296
+          ],
+          "translationXMm": 5.0,
+          "areaMm2": 12.423303594499984
+        },
+        {
+          "sourceLoop": 53,
+          "sourceCentreMm": [
+            31.393095000000002,
+            46.00000000000001
+          ],
+          "targetCentreMm": [
+            36.393095,
+            46.00000000000001
+          ],
+          "translationXMm": 5.0,
+          "areaMm2": 72.13809999999998
+        },
+        {
+          "sourceLoop": 54,
+          "sourceCentreMm": [
+            30.5,
+            -83.99999916666702
+          ],
+          "targetCentreMm": [
+            35.5,
+            -83.99999916666702
+          ],
+          "translationXMm": 5.0,
+          "areaMm2": 12.423303594499993
+        },
+        {
+          "sourceLoop": 55,
+          "sourceCentreMm": [
+            44.50000000000001,
+            -73.99999916666702
+          ],
+          "targetCentreMm": [
+            49.50000000000001,
+            -73.99999916666702
+          ],
+          "translationXMm": 5.0,
+          "areaMm2": 12.423303594499986
+        },
+        {
+          "sourceLoop": 56,
+          "sourceCentreMm": [
+            40.80863999999998,
+            -84.50514083333299
+          ],
+          "targetCentreMm": [
+            45.80863999999998,
+            -84.50514083333299
+          ],
+          "translationXMm": 5.0,
+          "areaMm2": 12.423303594499991
+        },
+        {
+          "sourceLoop": 57,
+          "sourceCentreMm": [
+            54.86596,
+            -74.58636
+          ],
+          "targetCentreMm": [
+            59.86596,
+            -74.58636
+          ],
+          "translationXMm": 5.0,
+          "areaMm2": 12.423296273999997
+        },
+        {
+          "sourceLoop": 58,
+          "sourceCentreMm": [
+            58.50000000000001,
+            -63.99999916666704
+          ],
+          "targetCentreMm": [
+            63.50000000000001,
+            -63.99999916666704
+          ],
+          "translationXMm": 5.0,
+          "areaMm2": 12.423303594499988
+        }
+      ],
+      "roundHoles": [
+        {
+          "role": "L298N",
+          "id": "L298N_1",
+          "centerMm": [
+            -18.5,
+            19.5
+          ],
+          "diameterMm": 3.3
+        },
+        {
+          "role": "L298N",
+          "id": "L298N_2",
+          "centerMm": [
+            18.5,
+            19.5
+          ],
+          "diameterMm": 3.3
+        },
+        {
+          "role": "L298N",
+          "id": "L298N_3",
+          "centerMm": [
+            -18.5,
+            56.5
+          ],
+          "diameterMm": 3.3
+        },
+        {
+          "role": "L298N",
+          "id": "L298N_4",
+          "centerMm": [
+            18.5,
+            56.5
+          ],
+          "diameterMm": 3.3
+        },
+        {
+          "role": "UNO",
+          "id": "UNO_1",
+          "centerMm": [
+            -17.145,
+            43.13
+          ],
+          "diameterMm": 3.3
+        },
+        {
+          "role": "UNO",
+          "id": "UNO_2",
+          "centerMm": [
+            -17.145,
+            -5.129999999999998
+          ],
+          "diameterMm": 3.3
+        },
+        {
+          "role": "UNO",
+          "id": "UNO_3",
+          "centerMm": [
+            34.925,
+            10.109999999999998
+          ],
+          "diameterMm": 3.3
+        },
+        {
+          "role": "UNO",
+          "id": "UNO_4",
+          "centerMm": [
+            34.925,
+            38.05
+          ],
+          "diameterMm": 3.3
+        },
+        {
+          "role": "UNO",
+          "id": "UNO_5",
+          "centerMm": [
+            17.145,
+            -4.129999999999997
+          ],
+          "diameterMm": 3.3
+        },
+        {
+          "role": "UNO",
+          "id": "UNO_6",
+          "centerMm": [
+            17.145,
+            44.13
+          ],
+          "diameterMm": 3.3
+        },
+        {
+          "role": "UNO",
+          "id": "UNO_7",
+          "centerMm": [
+            -34.925,
+            28.889999999999997
+          ],
+          "diameterMm": 3.3
+        },
+        {
+          "role": "UNO",
+          "id": "UNO_8",
+          "centerMm": [
+            -34.925,
+            0.9499999999999973
+          ],
+          "diameterMm": 3.3
+        },
+        {
+          "id": "FRAME_STANDOFF_1",
+          "role": "FRAME_STANDOFF",
+          "centerMm": [
+            -63.5,
+            -52.0
+          ],
+          "diameterMm": 3.3
+        },
+        {
+          "id": "FRAME_STANDOFF_2",
+          "role": "FRAME_STANDOFF",
+          "centerMm": [
+            63.5,
+            -52.0
+          ],
+          "diameterMm": 3.3
+        },
+        {
+          "id": "LINE_INSET_-21.5",
+          "role": "LINE_INSET",
+          "centerMm": [
+            -21.5,
+            -7.5
+          ],
+          "diameterMm": 3.3
+        },
+        {
+          "id": "LINE_INSET_21.5",
+          "role": "LINE_INSET",
+          "centerMm": [
+            21.5,
+            -7.5
+          ],
+          "diameterMm": 3.3
+        },
+        {
+          "id": "LINE_INSET_0.0",
+          "role": "LINE_INSET",
+          "centerMm": [
+            0.0,
+            -7.5
+          ],
+          "diameterMm": 3.3
+        }
+      ],
+      "batterySlots": [
+        {
+          "role": "AA",
+          "z0": 5.0,
+          "z1": 6.0,
+          "mountZ": 5.0
+        },
+        {
+          "role": "AA",
+          "z0": 38.0,
+          "z1": 39.0,
+          "mountZ": 39.0
+        },
+        {
+          "role": "18650",
+          "z0": 26.0,
+          "z1": 28.075,
+          "mountZ": 28.075
+        },
+        {
+          "role": "18650",
+          "z0": 45.0,
+          "z1": 47.925,
+          "mountZ": 47.925
+        }
+      ],
+      "batterySlotWidthMm": 4,
+      "servoBodyWindow": {
+        "centerMm": [
+          0,
+          -58
+        ],
+        "sizeMm": [
+          13,
+          23.2
+        ]
+      },
+      "servoMountSlots": [
+        {
+          "mountCentreMm": [
+            0,
+            -71.6
+          ],
+          "connectedToSourceSlotCentreMm": [
+            0,
+            -74.75
+          ],
+          "widthMm": 2.2
+        },
+        {
+          "mountCentreMm": [
+            0,
+            -44.4
+          ],
+          "connectedToSourceSlotCentreMm": [
+            0,
+            -41.25
+          ],
+          "widthMm": 2.2
+        }
+      ],
+      "largeSwitchNotch": {
+        "boundsMm": [
+          31.8,
+          53.5,
+          45.0,
+          73.03777
+        ],
+        "expandedInwardMm": 1.2,
+        "existingOuterNotchPreserved": true
+      },
+      "countersinks": [
+        {
+          "centerMm": [
+            -18.5,
+            19.5
+          ],
+          "throughDiameterMm": 3.3,
+          "mouthDiameterMm": 6.2,
+          "depthMm": 1.5,
+          "side": "top"
+        },
+        {
+          "centerMm": [
+            18.5,
+            19.5
+          ],
+          "throughDiameterMm": 3.3,
+          "mouthDiameterMm": 6.2,
+          "depthMm": 1.5,
+          "side": "top"
+        },
+        {
+          "centerMm": [
+            -18.5,
+            56.5
+          ],
+          "throughDiameterMm": 3.3,
+          "mouthDiameterMm": 6.2,
+          "depthMm": 1.5,
+          "side": "top"
+        },
+        {
+          "centerMm": [
+            18.5,
+            56.5
+          ],
+          "throughDiameterMm": 3.3,
+          "mouthDiameterMm": 6.2,
+          "depthMm": 1.5,
+          "side": "top"
+        }
+      ],
+      "sourcePockets": {
+        "count": 4,
+        "depthMm": 1,
+        "side": "underside"
+      },
+      "noCentralKCD1Window": true,
+      "stlRoundTrip": {
+        "watertight": true,
+        "windingConsistent": true,
+        "connectedBodies": 1,
+        "volumeMm3": 67280.09289808568,
+        "triangles": 12214,
+        "vertices": 5961,
+        "allEdgesHaveTwoFaces": true
+      }
+    }
+  },
+  "mountFileMap": {
+    "controller-uno": [],
+    "driver-l298n": [
+      "board-spacer-4-v7"
+    ],
+    "battery-2x18650": [],
+    "battery-3aa": [],
+    "battery-4aa": [],
+    "battery-6aa": [],
+    "battery-8aa": [],
+    "breadboard-mini170": [],
+    "sensor-hcsr04": [
+      "range-eye-holder-hcsr04-v7"
+    ],
+    "sensor-ping3": [
+      "range-eye-holder-ping-v7"
+    ],
+    "lineSensor-tcrt5000": [],
+    "servo-sg90": [
+      "pusher-arm-v6"
+    ],
+    "caster-swivel-21": [
+      "caster-riser-user"
+    ]
+  },
+  "originalsPreserved": true,
+  "originalSha256": {
+    "platform-parts.stl": "fcb877249f9f6a690a572297cfb728a12b0097154768e441572e270a3dc85e64",
+    "platform-parts.f3d": "2d5d3e509bcedf4f308085b9baf593cd10e795f93dad1a59163753839092fece",
+    "oval-platform.mtl": "c0a7b451b489a0ebbc9bd75f0dc39027c622014fb22f72960c7ddf3f3ff7b4d7",
+    "oval-platform.obj": "d133d090ce95777a20825e62e80331c236e189a8e3768798a297df7ac6b9891c",
+    "oval-platform.f3d": "de35a8fd5260aab96ed7432da719c9a4ff928b20218931542e43852ee0c4ff95",
+    "platform-parts.obj": "c74141c2c3c750701eb9b038f9cc3caded27480c67b972df40a7e21ef1f2c6d8",
+    "oval-platform.stl": "031eba376c0576ab603753ef852f078db33d4125c7d23ad5bf2ec78b81871ea6"
+  },
+  "originalBaselineRevision": "0fe156d5e8f9674282483597f5239248f7fa4c2d",
+  "sameUpperAndLowerFile": true,
+  "purchasedMountingParts": {
+    "Arduino": "4×M3 female/female 6 mm, short screws both sides",
+    "line": "M3 female/female 30 mm for TT65; 25 mm for TT60, short screws both sides",
+    "battery": "2×M2 countersunk screws before cells, OD6 washers and nuts below plate",
+    "breadboard": "self-adhesive base directly on plate"
+  }
+}

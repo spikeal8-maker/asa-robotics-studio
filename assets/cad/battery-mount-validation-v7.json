@@ -1,0 +1,110 @@
+{
+  "revision": 7,
+  "sourceSha256": "b11bb1a20022c1aa2c35659978096c333901bb3b7df2ff9e2be2fb301d8b844b",
+  "sourceUnchanged": true,
+  "sourceSolids": 11,
+  "modifiedSolids": 1,
+  "purchasedComponentPreparation": {
+    "revision": 7,
+    "source": "https://github.com/makerspet/store/blob/b0310d69beb8687a8eecd0ba3dda3a25e93e1d64/BAT-HLD-2X18650/2x18650_Battery_Holder.step",
+    "sourceFile": "assets/cad/Holder-2x18650.step",
+    "sourceSHA256": "b11bb1a20022c1aa2c35659978096c333901bb3b7df2ff9e2be2fb301d8b844b",
+    "sourceAuthor": "Ilia O. / Makers Pet",
+    "sourceLicense": "Apache-2.0",
+    "screwReference": "https://www.accu.co.uk/pozi-countersunk-screws/156009-SPK-M2-5-A2-BL",
+    "role": "purchased-housing-machining-reference",
+    "completePrintablePart": false,
+    "operations": [
+      {
+        "kind": "countersink",
+        "center": [
+          -0.009925000000000002,
+          0,
+          0
+        ],
+        "angleDegrees": 90,
+        "nominalFloorY": 0.0019,
+        "mouthDiameterAtFloor": 0.0053,
+        "headTopY": 0.00115,
+        "boreDiameter": 0.0031
+      },
+      {
+        "kind": "countersink",
+        "center": [
+          0.009925000000000002,
+          0,
+          0
+        ],
+        "angleDegrees": 90,
+        "nominalFloorY": 0.0019,
+        "mouthDiameterAtFloor": 0.0053,
+        "headTopY": 0.00115,
+        "boreDiameter": 0.0031
+      }
+    ],
+    "instruction": "До установки элементов выполнить две зенковки 90° в штатных отверстиях: головка M2 Ø3,8 должна находиться не выше 1,15 мм от нижней поверхности держателя. Это производная подготовленная модель, исходный STEP сохранён.",
+    "volumeMm3": 11640.071917414303,
+    "originalVolumeMm3": 11648.853080906338
+  },
+  "fasteners": [
+    {
+      "sourceCenterMm": [
+        0,
+        -9.925,
+        0
+      ],
+      "displayCenterMm": [
+        -9.925,
+        0,
+        0
+      ],
+      "originalBoreDiameterMm": 3.1,
+      "headDiameterMm": 3.8,
+      "coneAngleDegrees": 90,
+      "headConeHeightMm": 0.9,
+      "headTopYmm": 1.15,
+      "originalHousingOverlapMm3": 0.1699113693247145,
+      "preparedHousingOverlapMm3": 0.0,
+      "sourceCellsOverlapMm3": 0.0
+    },
+    {
+      "sourceCenterMm": [
+        0,
+        9.925,
+        0
+      ],
+      "displayCenterMm": [
+        9.925,
+        0,
+        0
+      ],
+      "originalBoreDiameterMm": 3.1,
+      "headDiameterMm": 3.8,
+      "coneAngleDegrees": 90,
+      "headConeHeightMm": 0.9,
+      "headTopYmm": 1.15,
+      "originalHousingOverlapMm3": 0.169911369324728,
+      "preparedHousingOverlapMm3": 0.0,
+      "sourceCellsOverlapMm3": 0.0
+    }
+  ],
+  "preparedFile": {
+    "filename": "Holder-2x18650-prepared-v7.step",
+    "mime": "model/step",
+    "label": "STEP · подготовленный держатель",
+    "description": "Покупной корпус после двух зенковок 90°. Файл для сверки и доработки держателя; не файл печати и не полный электрический узел.",
+    "manufacturingRole": "purchased-part-preparation",
+    "printable": false,
+    "sha256": "168cfa7bb6eed66da7d24e6b06f531c748eb42ce058e81f88f22e82a05ec293b"
+  },
+  "sourceBrepCellBottomYmm": 1.3499998999999712,
+  "minimumNominalHeadCellGapMm": 0.19999989999997125,
+  "preparedBodyMesh": {
+    "watertight": true,
+    "oneClosedBody": true,
+    "allEdgesHaveTwoFaces": true,
+    "triangles": 13628,
+    "volumeMm3": 11639.330844122562
+  },
+  "physicalFabricationPerformed": false
+}

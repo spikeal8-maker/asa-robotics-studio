@@ -1,0 +1,228 @@
+{
+  "units": "mm",
+  "status": "fabrication prototype, not physically validated",
+  "base_holes_xz_mm": [
+    [
+      -48,
+      -52,
+      1.6
+    ],
+    [
+      -48,
+      52,
+      1.6
+    ],
+    [
+      48,
+      -52,
+      1.6
+    ],
+    [
+      48,
+      52,
+      1.6
+    ],
+    [
+      -39.2,
+      -69,
+      1.6
+    ],
+    [
+      -39.2,
+      -51,
+      1.6
+    ],
+    [
+      39.2,
+      -69,
+      1.6
+    ],
+    [
+      39.2,
+      -51,
+      1.6
+    ],
+    [
+      -8,
+      68,
+      1.6
+    ],
+    [
+      8,
+      68,
+      1.6
+    ]
+  ],
+  "base_slots_xz_size_mm": [
+    [
+      -24,
+      20,
+      3.2,
+      40
+    ],
+    [
+      24,
+      20,
+      3.2,
+      40
+    ],
+    [
+      -40,
+      8,
+      16,
+      3.2
+    ],
+    [
+      40,
+      8,
+      16,
+      3.2
+    ]
+  ],
+  "top_holes_xz_mm": [
+    [
+      -48,
+      -52,
+      1.6
+    ],
+    [
+      -48,
+      52,
+      1.6
+    ],
+    [
+      48,
+      -52,
+      1.6
+    ],
+    [
+      48,
+      52,
+      1.6
+    ],
+    [
+      -18,
+      14,
+      1.6
+    ],
+    [
+      -18,
+      50,
+      1.6
+    ],
+    [
+      18,
+      14,
+      1.6
+    ],
+    [
+      18,
+      50,
+      1.6
+    ]
+  ],
+  "top_slots_xz_size_mm": [
+    [
+      -19.695,
+      -0.87,
+      4.45,
+      3.2
+    ],
+    [
+      -18.425,
+      -49.13,
+      4.45,
+      3.2
+    ],
+    [
+      32.375,
+      -33.89,
+      4.45,
+      3.2
+    ],
+    [
+      32.375,
+      -5.95,
+      4.45,
+      3.2
+    ]
+  ],
+  "parts": [
+    {
+      "id": "chassis-asa-plate",
+      "name": "ASA · нижняя пластина 130 × 180 × 3 мм",
+      "dimensions_mm": [
+        130.0,
+        180.0,
+        3.0
+      ],
+      "volume_mm3": 68745.082,
+      "valid": true,
+      "solid_count": 1,
+      "quantity": 1,
+      "preview_triangles": 3588,
+      "files": [
+        "ASA-base-130x180x3.stl",
+        "ASA-base-130x180x3.dxf",
+        "ASA-base-130x180x3.svg",
+        "ASA-base-130x180x3.step"
+      ]
+    },
+    {
+      "id": "topPlate-asa",
+      "name": "ASA · верхняя пластина 110 × 120 × 3 мм",
+      "dimensions_mm": [
+        110.0,
+        120.0,
+        3.0
+      ],
+      "volume_mm3": 39097.657,
+      "valid": true,
+      "solid_count": 1,
+      "quantity": 1,
+      "preview_triangles": 3116,
+      "files": [
+        "ASA-top-110x120x3.stl",
+        "ASA-top-110x120x3.dxf",
+        "ASA-top-110x120x3.svg",
+        "ASA-top-110x120x3.step"
+      ]
+    },
+    {
+      "id": "mount-tt-saddle",
+      "name": "ASA · ложемент TT под стяжки",
+      "dimensions_mm": [
+        43.5,
+        28.0,
+        27.7
+      ],
+      "volume_mm3": 4342.44,
+      "valid": true,
+      "solid_count": 1,
+      "quantity": 2,
+      "preview_triangles": 1012,
+      "files": [
+        "ASA-TT-saddle.stl",
+        "ASA-TT-saddle.step"
+      ]
+    },
+    {
+      "id": "standoffs-asa-42",
+      "name": "ASA · дистанционная втулка M3 × 42 мм",
+      "dimensions_mm": [
+        8.0,
+        8.0,
+        42.0
+      ],
+      "volume_mm3": 1773.366,
+      "valid": true,
+      "solid_count": 1,
+      "quantity": 4,
+      "preview_triangles": 464,
+      "files": [
+        "ASA-spacer-M3-42.stl",
+        "ASA-spacer-M3-42.step"
+      ]
+    }
+  ]
+}

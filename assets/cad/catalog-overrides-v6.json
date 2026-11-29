@@ -1,0 +1,99 @@
+{
+  "updates": {
+    "sensor-hcsr04": {
+      "label": "Дальномер HC-SR04 · 4 контакта",
+      "cadId": null,
+      "width": 0.045,
+      "height": 0.026,
+      "depth": 0.0165,
+      "sourceRole": "authored",
+      "geometryLevel": "dimensioned-reference",
+      "manufacturer": "HC-SR04 · типоразмер",
+      "source": "https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf",
+      "description": "Размерная модель покупного HC-SR04: синяя плата, металлические капсюли с сеткой, четыре вывода. Два диагональных отверстия Ø2 мм с расстояниями 41 × 17 мм измерены в сохранённом STEP FreeCAD. Шелкография и мелкие корпуса восстановлены для читаемого просмотра; это не новый CAD производителя.",
+      "spec": "45 × 20 мм PCB · 4 контакта · 2 отверстия M2"
+    },
+    "sensor-ping3": {
+      "width": 0.04572,
+      "height": 0.02734,
+      "depth": 0.0153,
+      "sourceRole": "authored",
+      "geometryLevel": "dimensioned-reference",
+      "description": "Размерная модель Parallax PING по чертежу производителя: зелёная PCB 45,72 × 21,34 мм, капсюли с металлической сеткой и три вывода. Два отверстия Ø3,1 мм расположены диагонально, 40,64 × 16,256 мм. Высота с контактами — 27,34 мм.",
+      "spec": "3 контакта · GND / 5V / SIG"
+    },
+    "battery-holder-9v-open": {
+      "width": 0.0305,
+      "depth": 0.055,
+      "height": 0.01942,
+      "mass": 0.054,
+      "description": "Открытый держатель PP3 с видимой батареей «Крона» 9 В. Сборочная модель включает корпус батареи, контакты и два отверстия держателя; посадки конкретного покупного отсека нужно сверить.",
+      "spec": "9 В · PP3 · открытый держатель с батареей"
+    },
+    "wheel-tt60": {
+      "description": "Размерная реконструкция узкого колеса Adafruit 3757: пять тонких спиц с прорезями, четыре отверстия возле ступицы, отдельная гладкая силиконовая шина. Диаметр шины 59,8 мм, диска 55,9 мм по источнику; осевой размер 13 мм принят для компоновки. В разделе изготовления — отдельный печатный аналог с увеличенной втулкой и посадочным образцом."
+    }
+  },
+  "new": [
+    {
+      "id": "breadboard-mini170",
+      "label": "Макетная плата · 170 контактов",
+      "category": "electronics",
+      "slots": [
+        "breadboard"
+      ],
+      "art": "board",
+      "width": 0.035,
+      "depth": 0.047,
+      "height": 0.01,
+      "mass": 0.013,
+      "sourceRole": "authored",
+      "geometryLevel": "dimensioned-reference",
+      "source": "https://www.sparkfun.com/breadboard-mini-modular-white.html",
+      "manufacturer": "Mini 170 · типоразмер SparkFun",
+      "description": "Покупная беспаечная макетная плата 47 × 35 × 10 мм: 170 гнёзд, две группы по пять контактов, шаг 2,54 мм. В сборке находится в печатном лотке. Это место для будущих учебных компонентов; электрические контакты макетки пока не моделируются.",
+      "spec": "170 точек · шаг 2,54 мм"
+    },
+    {
+      "id": "power-switch-kcd1",
+      "label": "Выключатель · KCD1, большой",
+      "category": "battery",
+      "slots": [
+        "auxSwitch"
+      ],
+      "art": "battery",
+      "shape": "rocker-switch",
+      "width": 0.015,
+      "depth": 0.021,
+      "height": 0.02438,
+      "mass": 0.005,
+      "sourceRole": "authored",
+      "geometryLevel": "dimensioned-reference",
+      "source": "https://www.ecbazis.hu/pdf/switchkcd1-101.pdf",
+      "manufacturer": "KCD1-101 · типоразмер",
+      "description": "Большой двухконтактный выключатель. Фланец 21 × 15 мм; корпус 18,5 × 13 мм. Посадочный вырез 19,2 × 13,2 мм согласован с показанной моделью, фиксаторы конкретного экземпляра нужно сверить. Управляет питанием сервопривода.",
+      "spec": "Фланец 21 × 15 мм · 2 контакта"
+    },
+    {
+      "id": "caster-swivel-21",
+      "label": "Колесо опорное · 21 мм",
+      "category": "support",
+      "slots": [
+        "caster"
+      ],
+      "art": "caster",
+      "shape": "swivel",
+      "diameter": 0.021,
+      "width": 0.038,
+      "depth": 0.032,
+      "height": 0.033,
+      "mass": 0.032,
+      "sourceRole": "authored",
+      "geometryLevel": "dimensioned-reference",
+      "source": "https://handsontec.com/index.php/product/1-inch-swivel-caster-wheels-for-robotics-car/",
+      "manufacturer": "ASS1051 · типоразмер",
+      "description": "Компактная поворотная опора с округлым нейлоновым колесом Ø21 × 14,2 мм. Высота 33 мм, стальная пластина 38 × 32 мм, четыре отверстия на сетке 30 × 23 мм. Размерная реконструкция по документации HandsOn Technology, без масштабирования прежней опоры.",
+      "spec": "Ø21 мм · высота 33 мм · сетка 30 × 23 мм"
+    }
+  ]
+}

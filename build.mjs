@@ -1,0 +1,13 @@
+import {build} from 'esbuild';
+import {readFile, writeFile, mkdir, copyFile} from 'node:fs/promises';
+const bundled=await build({entryPoints:['src/main.js'],bundle:true,minify:true,format:'iife',target:['chrome100','firefox100','safari16'],write:false,legalComments:'inline',logLevel:'warning'});
+const script=bundled.outputFiles[0].text.replace(/<\/script/gi,'<\\/script');
+const css=await readFile('src/styles.css','utf8')+'\n'+await readFile('src/editors.css','utf8')+'\n'+await readFile('src/studio-v2.css','utf8')+'\n'+await readFile('src/constructor-v3.css','utf8')+'\n'+await readFile('src/ruler-v7.css','utf8');
+const template=await readFile('src/index.html','utf8');
+const license=await readFile('node_modules/three/LICENSE','utf8')+'\n\nCannon-es license\n'+await readFile('node_modules/cannon-es/LICENSE','utf8');
+const html=template.replace('/*APP_STYLES*/',()=>css).replace('/*APP_SCRIPT*/',()=>script).replace('</head>',()=>`<!-- Three.js license\n${license}\n-->\n</head>`);
+await mkdir('dist',{recursive:true});
+await writeFile('dist/index.html',html);
+await copyFile('dist/index.html','dist/ASA-Robotics-Studio.html');
+await copyFile('dist/index.html','dist/ASA-Robotics-Studio-v8.html');
+console.log(JSON.stringify({built:true,bytes:Buffer.byteLength(html),standalone:true}));
