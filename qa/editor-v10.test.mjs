@@ -9,6 +9,7 @@ import {validateCustomParts, getCustomComponent, customGeometryWarnings} from '.
 import {readAssemblySettings, migrateStarterLayoutV8} from '../src/layout-settings-v6.js';
 import {makeFieldObject, normalizeFieldObject, createFieldPresetV9} from '../src/field-catalog-v9.js';
 import {applyFieldPropertyPatch, rotateFieldObjectQuarter, getFieldObjectExtents} from '../src/field-properties-v10.js';
+import {normalizeFieldMark,translatedFieldMark} from '../src/field-annotations-v11.js';
 import {placeFieldObject, resetSimulation, invalidateSimulation} from '../src/physics.js';
 
 // Execute the application's declarations and actual handlers. Only DOM/render,
@@ -55,7 +56,7 @@ function harness(saved = {}) {
     getStandardCompatibilityIssues, validateCustomParts, getCustomComponent,
     customGeometryWarnings, readAssemblySettings, migrateStarterLayoutV8,
     makeFieldObject, normalizeFieldObject, createFieldPresetV9,
-    applyFieldPropertyPatch, rotateFieldObjectQuarter, getFieldObjectExtents,
+    applyFieldPropertyPatch, rotateFieldObjectQuarter, getFieldObjectExtents, normalizeFieldMark,translatedFieldMark,
     invalidateSimulation: state => { calls.push('invalidate'); return invalidateSimulation(state); },
     toast: message => messages.push(message),
     downloadBlob: (blob, name) => downloads.push({blob, name}),
@@ -102,7 +103,7 @@ await check('fresh startup opens the field with the actual default ready robot a
   assert.equal(h.state.sim.running, false);
 });
 
-await check('saved v10 projects last viewed in Robot reopen on Field without losing editor properties', () => {
+await check('saved projects last viewed in Robot reopen on Field without losing editor properties', () => {
   const original = harness();
   original.setObjects([makeFieldObject('block-wood', 'saved-block', {editLocked: true, locked: false, massMode: 'manual', mass: .123, color: '#7b32c1'})]);
   original.state.tab = 'robot';
@@ -223,6 +224,7 @@ await check('variant replacement cannot bypass the editor lock even when a full 
 
 await check('shrinking the field rejects moving a protected object and succeeds after explicitly unlocking it', () => {
   const h = harness(), original = makeFieldObject('block-wood', 'edge', {editLocked: true, x: 2, z: 0});
+  Object.assign(h.state.field,{width:5,depth:5});
   h.setObjects([original]); h.call('play'); h.calls.length = 0;
   h.call('changeFieldSetting', 'size', 1);
   assert.equal(h.state.field.width, 5); assert.equal(h.state.field.depth, 5);
@@ -235,7 +237,7 @@ await check('shrinking the field rejects moving a protected object and succeeds 
 
 await check('shrinking the field also protects the locked robot start independently of prop locks', () => {
   const h = harness(); h.setObjects([]);
-  Object.assign(h.state.field, {robotEditLocked: true, start: {x: 2, z: 0, yaw: .2}});
+  Object.assign(h.state.field, {width:5,depth:5,robotEditLocked: true, start: {x: 2, z: 0, yaw: .2}});
   h.call('changeFieldSetting', 'width', 1);
   assert.equal(h.state.field.width, 5); near(h.state.field.start.x, 2); assert.equal(h.history.length, 0);
   assert.equal(h.calls.includes('resetSimulation'), false);
@@ -243,6 +245,7 @@ await check('shrinking the field also protects the locked robot start independen
 
 await check('changing to a round field checks the protected object footprint rather than only its centre', () => {
   const h = harness();
+  Object.assign(h.state.field,{width:5,depth:5});
   h.setObjects([makeFieldObject('block-wood', 'corner', {editLocked: true, x: .18, z: .20})]);
   h.state.field.diameter = .6;
   assert.ok(Math.hypot(.18, .20) < .3);
@@ -281,14 +284,14 @@ await check('duplicating a rotated locked object keeps its orientation and physi
   assert.equal(h.state.selected.id, added.id);
 });
 
-await check('the actual JSON download action exports v10 with pose, editor lock, physical lock, colour and mass settings intact', async () => {
+await check('the actual JSON download action exports the current project with pose and editor/physical properties intact', async () => {
   const h = harness();
   const original = {...rotateFieldObjectQuarter(makeFieldObject('block-wood', 'export-prop', {x: .5, color: '#45a3ce', material: 'plastic', infillPercent: 37, massMode: 'manual', mass: .246}), 'z'), editLocked: true, locked: false};
   h.setObjects([original]); h.state.field.robotEditLocked = true;
   h.run('(' + exportAction + ')()');
-  assert.equal(h.downloads.length, 1); assert.equal(h.downloads[0].name, 'ASA-Robot-Project-v10.json');
+  assert.equal(h.downloads.length, 1); assert.equal(h.downloads[0].name, 'ASA-Robot-Project-v11.json');
   const data = JSON.parse(await h.downloads[0].blob.text());
-  assert.equal(data.version, 10); assert.equal(data.format, 'ASA-Robotics-Studio');
+  assert.equal(data.version, 11); assert.equal(data.format, 'ASA-Robotics-Studio');
   assert.equal(data.field.robotEditLocked, true);
   for (const key of ['variantId', 'x', 'y', 'z', 'quaternion', 'physicsPosition', 'editLocked', 'locked', 'color', 'material', 'massMode', 'mass', 'infillPercent']) assert.deepEqual(data.objects[0][key], copy(original[key]), key);
   const reopened = h.call('validateProject', data).objects[0];

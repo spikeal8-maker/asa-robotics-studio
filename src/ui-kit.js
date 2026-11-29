@@ -64,6 +64,10 @@ function thumbnail(type){
 
 
 Object.assign(icons,{
+ text:'<path d="M4 5h16M12 5v15M8 20h8M4 5v3M20 5v3"/>',
+ duplicate:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V3H3v13h5M11 14.5h7M14.5 11v7"/>',
+ clipboard:'<rect x="5" y="5" width="15" height="17" rx="2"/><rect x="9" y="2" width="7" height="6" rx="2"/><path d="M9 13h7M9 17h5"/>',
+ shuffle:'<path d="M3 5h3c5 0 6 14 11 14h4m-4-4 4 4-4 3M3 19h3c2 0 3-2 4-4m4-6c1-2 2-4 4-4h3m-4-3 4 3-4 4"/>',
  stop:'<rect x="6" y="6" width="12" height="12" rx="1" fill="currentColor" stroke-width="1"/>',
  lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>',
  unlock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 7.5-2M12 14v3"/>',

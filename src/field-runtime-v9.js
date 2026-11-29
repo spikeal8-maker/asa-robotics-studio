@@ -1,5 +1,5 @@
 import { fieldObjectDimensions, fieldLocalPoint, terrainSurfaceAt } from './field-geometry-v8.js';
-import {fieldSupportSurfaceAt,getFieldObjectExtents} from './field-properties-v10.js';
+import {fieldSupportSurfaceAt,getFieldObjectExtents,fieldQuaternion,rotateFieldVector} from './field-properties-v10.js';
 
 const n=(value,fallback=0)=>Number.isFinite(Number(value))?Number(value):fallback;
 const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
@@ -33,11 +33,46 @@ export function supportHeightForObject(objects,x,z,excludeId=null,referenceY=Inf
   if(surface&&surface.bottom<=referenceY+1e-8)height=Math.max(height,surface.top);
  }return height;
 }
-export function seatedObjectPosition(state,object,x,z,{preserveElevation=false}={}) {
- const objects=state.objects||[],d=fieldObjectDimensions(object),extent=getFieldObjectExtents(object);
- let bottom=supportHeightForObject(objects,x,z,object.id);
- if(!['ball','can','cup'].includes(object.type))for(const [dx,dz] of [[-extent.x,-extent.z],[extent.x,-extent.z],[-extent.x,extent.z],[extent.x,extent.z]])bottom=Math.max(bottom,supportHeightForObject(objects,x+dx,z+dz,object.id));
- if(preserveElevation)bottom=Math.max(bottom,n(object.y)+d.height/2-extent.y);
+function polygonArea(points){return Math.abs(points.reduce((sum,p,i)=>{const next=points[(i+1)%points.length];return sum+p[0]*next[1]-next[0]*p[1];},0))/2;}
+function convexHull(points){
+ const sorted=points.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]),cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+ const lower=[],upper=[];for(const p of sorted){while(lower.length>1&&cross(lower.at(-2),lower.at(-1),p)<=1e-12)lower.pop();lower.push(p);}for(const p of sorted.slice().reverse()){while(upper.length>1&&cross(upper.at(-2),upper.at(-1),p)<=1e-12)upper.pop();upper.push(p);}return lower.slice(0,-1).concat(upper.slice(0,-1));
+}
+/** Project the actual orientation instead of testing the corners of its world
+ * bounding box. A corner touching a neighbouring module is not a support. */
+function projectedFootprint(o,x=n(o.x),z=n(o.z)){
+ const d=fieldObjectDimensions(o),q=fieldQuaternion(o),points=[];
+ if(o.type==='ball')return Array.from({length:20},(_,i)=>[x+Math.cos(i*Math.PI/10)*d.radius,z+Math.sin(i*Math.PI/10)*d.radius]);
+ for(const px of [-d.width/2,d.width/2])for(const py of [-d.height/2,d.height/2])for(const pz of [-d.depth/2,d.depth/2]){const p=rotateFieldVector([px,py,pz],q);points.push([x+p[0],z+p[2]]);}return convexHull(points);
+}
+function intersectPolygons(subject,clip){
+ let out=subject;for(let i=0;i<clip.length&&out.length;i++){
+  const a=clip[i],b=clip[(i+1)%clip.length],side=p=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]);const input=out;out=[];
+  for(let j=0;j<input.length;j++){const p=input[j],previous=input[(j+input.length-1)%input.length],s=side(p),t=side(previous);if((s>=-1e-12)!==(t>=-1e-12)){const u=t/(t-s);out.push([previous[0]+(p[0]-previous[0])*u,previous[1]+(p[1]-previous[1])*u]);}if(s>=-1e-12)out.push(p);}
+ }return out;
+}
+function placementSupport(objects,object,x,z){
+ // A round prop is seated on the surface directly below its centre. Sampling
+ // a cup's raised foot rim would make a centred ball float above the recess.
+ if(['ball','can','cup'].includes(object.type))return supportHeightForObject(objects,x,z,object.id);
+ const footprint=projectedFootprint(object,x,z),area=polygonArea(footprint);let bottom=0;
+ for(const support of objects){
+  if(support.id===object.id||isFieldZone(support)||support.type?.startsWith('track-')||support.type==='ball')continue;
+  const supportFootprint=projectedFootprint(support),overlap=intersectPolygons(footprint,supportFootprint);if(overlap.length<3)continue;
+  const overlapArea=polygonArea(overlap),supportArea=polygonArea(supportFootprint);
+  // Require real overlap, not a seam, floating point noise, or a tiny caught
+  // corner. Once dropped, Cannon decides whether an overhang tips or falls.
+  if(overlapArea<Math.min(area,supportArea)*.2||overlapArea<1e-6)continue;
+  const spanX=Math.max(...overlap.map(p=>p[0]))-Math.min(...overlap.map(p=>p[0])),spanZ=Math.max(...overlap.map(p=>p[1]))-Math.min(...overlap.map(p=>p[1]));if(Math.min(spanX,spanZ)<.003)continue;
+  const center=overlap.reduce((sum,p)=>[sum[0]+p[0]/overlap.length,sum[1]+p[1]/overlap.length],[0,0]);
+  const probes=[center,...overlap.map(p=>[p[0]*.995+center[0]*.005,p[1]*.995+center[1]*.005])];
+  for(const [px,pz]of probes){const surface=terrainSurfaceAt(support,px,pz)||fieldSupportSurfaceAt(support,px,pz);if(surface)bottom=Math.max(bottom,surface.top);}
+ }return bottom;
+}
+export function seatedObjectPosition(state,object,x,z,{preserveElevation=false,preserveBottom=false}={}) {
+ const objects=state.objects||[],d=fieldObjectDimensions(object),extent=getFieldObjectExtents(object),existingBottom=Math.max(0,n(object.y)+d.height/2-extent.y);
+ let bottom=preserveBottom?existingBottom:placementSupport(objects,object,x,z);
+ if(preserveElevation)bottom=Math.max(bottom,existingBottom);
  const centerY=bottom+extent.y,p={x,y:centerY-d.height/2,z};
  if(Array.isArray(object.quaternion))p.physicsPosition=[x,centerY,z];return p;
 }

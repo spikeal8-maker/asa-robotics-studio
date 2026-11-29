@@ -21,6 +21,8 @@ export const FIELD_OBJECT_DEFAULTS = Object.freeze({
  'track-curve':{width:.3,depth:.3,height:.002,color:'#fafafa',label:'Поворот · 30 × 30'},
  'track-cross':{width:.3,depth:.3,height:.002,color:'#fafafa',label:'Перекрёсток · 30 × 30'},
  'track-tjunction':{width:.3,depth:.3,height:.002,color:'#fafafa',label:'Т-развилка · 30 × 30'},
+ 'track-diagonal':{width:.3,depth:.3,height:.002,color:'#fafafa',label:'Диагональ · 30 × 30'},
+ 'track-edge-corner':{width:.3,depth:.3,height:.002,color:'#fafafa',label:'От края к углу · 30 × 30'},
 });
 export function fieldObjectDimensions(o={}) {
  const scale=clamp(n(o.scale,1),.1,5),d=FIELD_OBJECT_DEFAULTS[o.type]||{width:.3,depth:.3,height:.01};

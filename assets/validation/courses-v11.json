@@ -1,0 +1,24 @@
+{
+  "revision": 11,
+  "passed": 10,
+  "failed": 0,
+  "checks": [
+    "preset catalogue has compact names, coherent goals and no unavailable mini-sumo",
+    "every selectable preset resolves and provides an inline preview without network or scripts",
+    "seeded polygon is reproducible, actually varies, and objects do not intersect at spawn",
+    "ramp course has a continuous 3cm deck, correct descent direction, start and finish",
+    "S outline is a continuous simple closed circuit fitting its 1.8×2.4m board",
+    "kegelring has eight marked cans and a whole metre of free ground outside the ring",
+    "garage uses one long arch and one rear wall, without stacked extra roofs",
+    "random maze has an exact connected passage graph and a valid entrance-to-exit route",
+    "sports balls keep regulation nominal dimensions and mass after save normalization",
+    "track catalogue includes normal and inverse diagonal/edge-corner pieces and six fixed ink colours"
+  ],
+  "measurements": {
+    "closedSLengthM": 8.54192750025933
+  },
+  "sourceSha256": {
+    "src/field-catalog-v9.js": "2d9bb37ded62e6ffb6ab2d5b4d1b616f9b21535d20f96dc343659ab59e81de66",
+    "qa/courses-v11.test.mjs": "8107e80151f96712b542293f3302e0321e564afb37963a71170c21329ac3c631"
+  }
+}

@@ -9,14 +9,14 @@ export const FIELD_EDIT_STEP=.01;
 /** Representative teaching densities, not a material certificate or a measured
  * print weight. PLA prints assume a 2 mm shell and the selected core infill. */
 export const FIELD_MATERIAL_PROFILES=Object.freeze({
- wood:{label:'Дерево',density:600,color:'#c9a474',roughness:.82,metalness:0},
- plastic:{label:'Пластик / PLA',density:1240,color:'#8eabc9',roughness:.58,metalness:0},
- rubber:{label:'Резина',density:1100,color:'#63717d',roughness:.91,metalness:0},
- felt:{label:'Войлок',density:220,color:'#91a56c',roughness:1,metalness:0},
- aluminium:{label:'Алюминий',density:2700,color:'#b8c7d3',roughness:.34,metalness:.72},
- paper:{label:'Бумага и картон',density:700,color:'#d6c3a0',roughness:.96,metalness:0},
- clay:{label:'Керамический кирпич',density:1800,color:'#b56f54',roughness:.93,metalness:0},
- ceramic:{label:'Керамика',density:2300,color:'#d9d9ce',roughness:.28,metalness:.03}
+ wood:{label:'Дерево',density:600,color:'#c9a474',roughness:.82,metalness:0,texture:'wood',friction:.48,restitution:.12,rollingResistance:.006},
+ plastic:{label:'Пластик / PLA',density:1240,color:'#8eabc9',roughness:.58,metalness:0,texture:'plastic',friction:.3,restitution:.5,rollingResistance:.0025},
+ rubber:{label:'Резина',density:1100,color:'#63717d',roughness:.91,metalness:0,texture:'rubber',friction:.85,restitution:.72,rollingResistance:.012},
+ felt:{label:'Войлок',density:220,color:'#91a56c',roughness:1,metalness:0,texture:'felt',friction:.65,restitution:.67,rollingResistance:.018},
+ aluminium:{label:'Алюминий',density:2700,color:'#b8c7d3',roughness:.34,metalness:.72,texture:'aluminium',friction:.28,restitution:.12,rollingResistance:.002},
+ paper:{label:'Бумага и картон',density:700,color:'#d6c3a0',roughness:.96,metalness:0,texture:'paper',friction:.55,restitution:.04,rollingResistance:.008},
+ clay:{label:'Керамический кирпич',density:1800,color:'#b56f54',roughness:.93,metalness:0,texture:'clay',friction:.6,restitution:.04,rollingResistance:.01},
+ ceramic:{label:'Керамика',density:2300,color:'#d9d9ce',roughness:.28,metalness:.03,texture:'ceramic',friction:.4,restitution:.08,rollingResistance:.003}
 });
 
 export function fieldQuaternion(o={}){
@@ -183,7 +183,8 @@ export function fieldObjectDescription(o={}){
  const behavior=o.type==='zone'?'Регистрирует проезд, направление и порядок. Не мешает роботу и не изменяет датчики линии.':o.type?.startsWith('track-')?'Меняет отражение под датчиками линии. Физического препятствия нет.':movable?'Робот может толкать предмет; движок рассчитывает падение, вращение и контакты.':'Предмет закреплён в физическом опыте и служит препятствием или опорой.';
  const notes=[o.editLocked?'Замок редактирования закрыт: положение и размеры защищены от случайного изменения.':'Замок редактирования защищает положение; он не меняет физическую подвижность.',
   'Дальномер учитывает высоту и положение предмета. Низкий предмет может оказаться ниже сектора обзора.',
-  'Трение и отскок — учебные параметры материала; реальные значения зависят от поверхности.'];
+  'Трение, отскок и сопротивление качению — учебные параметры поверхности; реальные значения зависят от покрытия и деформации.'];
+ if(o.type==='ball')notes.push('Сопротивление качению действует при контакте с опорой. Войлочный мяч теряет скорость быстрее гладкого пластикового; большая масса сама по себе не означает худшее качение.');
  if(o.type==='cup')notes.push('Кружка стоит вверх дном. Кольцевая ножка образует неглубокое гнездо для мяча; диаметр гнезда 46 мм, глубина 4 мм.');
  if(o.type==='arch')notes.push('Внутренняя высота проезда — 78% общей высоты; между стойками остаётся ширина за вычетом двух опор.');
  if(o.material==='plastic'&&solidPrimitives.has(o.type))notes.push('Оценка печати использует оболочку 2 мм и выбранное заполнение; массу реального изделия нужно проверить в слайсере.');

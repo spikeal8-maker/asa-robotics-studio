@@ -3,7 +3,7 @@ import { fieldObjectDimensions, isTerrainType, createTerrainSampler, terrainSurf
 import * as RobotModel from './robot-model.js';
 import { SERVO_RANGE } from './layout-settings-v6.js';
 import { getRobotPlacementOptions, getRobotMechanics, getRobotPusherPose, getRobotLineSensorPoints, getRobotRangeSensorPose, getRobotSupportPolygon, getRobotGroundProbes } from './robot-model.js';
-import {fieldQuaternion,cupCollisionParts,getFieldObjectExtents} from './field-properties-v10.js';
+import {fieldQuaternion,cupCollisionParts,getFieldObjectExtents,FIELD_MATERIAL_PROFILES} from './field-properties-v10.js';
 import { isMovableFieldObject, fieldHasBorders, fieldBounds, insideField, supportHeightForObject, seatedObjectPosition, resetCourse, updateCourse, getCourseSummary, colorReflectance } from './field-runtime-v9.js';
 
 /**
@@ -23,12 +23,9 @@ const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
 const requiredSlots = ['chassis', 'controller', 'driver', 'motorLeft', 'motorRight', 'wheelLeft', 'wheelRight', 'battery'];
 const slotLabels = { chassis: 'шасси', controller: 'контроллер', driver: 'драйвер', motorLeft: 'левый мотор', motorRight: 'правый мотор', wheelLeft: 'левое колесо', wheelRight: 'правое колесо', battery: 'питание' };
-const trackTypes = new Set(['track-straight', 'track-curve', 'track-cross', 'track-tjunction', 'track-t']);
+const trackTypes = new Set(['track-straight', 'track-curve', 'track-cross', 'track-tjunction', 'track-t', 'track-diagonal', 'track-edge-corner']);
 // Teaching presets, not measured coefficients for a particular manufactured part.
-export const FIELD_MATERIAL_PHYSICS=Object.freeze({
-  plastic:{friction:.3,restitution:.5},felt:{friction:.65,restitution:.67},aluminium:{friction:.28,restitution:.12},
-  wood:{friction:.48,restitution:.12},paper:{friction:.55,restitution:.04},rubber:{friction:.85,restitution:.72},clay:{friction:.6,restitution:.04},ceramic:{friction:.4,restitution:.08}
-});
+export const FIELD_MATERIAL_PHYSICS=Object.freeze(Object.fromEntries(Object.entries(FIELD_MATERIAL_PROFILES).map(([key,p])=>[key,{friction:p.friction,restitution:p.restitution,rollingResistance:p.rollingResistance}])));
 
 export function getReadiness(state) {
   const parts = state.robot?.parts;
@@ -243,7 +240,9 @@ function createPusherBodies(ctx, state) {
   for(const key of ['arm','bar']) {
     const shape=pose[key];if(!shape?.halfExtents)continue;
     const half=shape.halfExtents;
-    const body=new CANNON.Body({type:CANNON.Body.KINEMATIC,mass:0,material:ctx.robotMaterial,collisionFilterGroup:4,collisionFilterMask:2});
+    // A servo may wait motionless for minutes before the next command. A
+    // sleeping kinematic body would remain visually animated but miss contacts.
+    const body=new CANNON.Body({type:CANNON.Body.KINEMATIC,mass:0,allowSleep:false,sleepSpeedLimit:.001,material:ctx.robotMaterial,collisionFilterGroup:4,collisionFilterMask:2});
     body.addShape(new CANNON.Box(new CANNON.Vec3(half.x,half.y,half.z)));
     ctx.world.addBody(body);ctx.pushers.push({key,body,initialized:false});
   }
@@ -270,7 +269,7 @@ function positionPusherBodies(ctx,state,dt) {
     }else{
       body.position.copy(target);body.quaternion.copy(targetQ);body.velocity.set(0,0,0);body.angularVelocity.set(0,0,0);
     }
-    item.initialized=true;body.aabbNeedsUpdate=true;
+    item.initialized=true;body.aabbNeedsUpdate=true;body.wakeUp();
   }
 }
 function stepServo(state,dt,commands) {
@@ -307,6 +306,29 @@ function writeProps(ctx, state) {
     p.last = [o.x, o.y, o.z, n(o.rotation),...fieldQuaternion(o)];
   }
   if((state.objects||[]).some(o=>isTerrainType(o.type)&&isMovableFieldObject(o)))ctx.terrainSample=createTerrainSampler(state.objects);
+}
+
+/** Approximate rolling losses caused by surface deformation, separate from
+ * Coulomb sliding friction. This acts only on a supported ball, not in flight.
+ * Deceleration is coefficient × gravity, so mass alone cannot slow a ball. */
+function applyRollingResistance(ctx,dt){
+ const supported=new Map();
+ for(const contact of ctx.world.contacts){
+  if(!contact.enabled||Math.abs(contact.ni.y)<.45)continue;
+  for(const body of [contact.bi,contact.bj])if(body.fieldObject?.type==='ball'&&body.type===CANNON.Body.DYNAMIC)supported.set(body,contact.ni);
+ }
+ for(const [body,normal]of supported){
+  const object=body.fieldObject,profile=FIELD_MATERIAL_PHYSICS[object.material]||FIELD_MATERIAL_PHYSICS.plastic;
+  const coefficient=object.surfaceType==='synthetic-leather'&&object.material==='rubber'?.01:profile.rollingResistance;
+  const normalSpeed=body.velocity.dot(normal),tangent=body.velocity.vsub(normal.scale(normalSpeed)),speed=tangent.length();
+  if(speed<1e-7)continue;
+  const factor=Math.max(0,1-coefficient*9.81*dt/speed);
+  body.velocity.vsub(tangent.scale(1-factor),body.velocity);
+  // Preserve the no-slip relationship of the rolling axes. Free spin about
+  // the contact normal is left to the ordinary angular damping/contact model.
+  const spin=normal.scale(body.angularVelocity.dot(normal)),rolling=body.angularVelocity.vsub(spin);
+  body.angularVelocity.vsub(rolling.scale(1-factor),body.angularVelocity);
+ }
 }
 
 function circleRect(x, z, radius, rect) {
@@ -416,13 +438,16 @@ function senseDistance(ctx,state,commands) {
 }
 
 /** Local X/Z centre lines used by both tile rendering and the line sensor. */
-export function tilePaths(type, size = 0.3) {
+export function tilePaths(type, size = 0.3, depth = size) {
   const half = clamp(n(size, 0.3), 0.05, 2) / 2;
+  const halfDepth=clamp(n(depth,size),.05,2)/2;
   const paths = [];
   if (['track-straight', 'track-cross', 'track-tjunction', 'track-t'].includes(type)) paths.push([[0, -half], [0, half]]);
   if (type === 'track-cross') paths.push([[-half, 0], [half, 0]]);
   if (type === 'track-tjunction' || type === 'track-t') paths.push([[0, 0], [half, 0]]);
   if (type === 'track-curve') paths.push(Array.from({ length: 17 }, (_, i) => { const a = i / 16 * Math.PI / 2; return [-half + Math.cos(a) * half, -half + Math.sin(a) * half]; }));
+  if(type==='track-diagonal')paths.push([[-half,-halfDepth],[half,halfDepth]]);
+  if(type==='track-edge-corner')paths.push(Array.from({length:25},(_,i)=>{const t=i/24,u=1-t;return [3*u*t*t*half*.5+t*t*t*half,u*u*u*halfDepth+3*u*u*t*(-halfDepth*.1)+3*u*t*t*(-halfDepth)-t*t*t*halfDepth];}));
   return paths;
 }
 
@@ -439,7 +464,7 @@ function lineSegments(ctx, state) {
   }
   for (const line of state.lines || []) append(line.points || [], n(line.width, 0.02),null,colorReflectance(line.color,0));
   for (const o of trackObjects) {
-    const paths = tilePaths(o.type, dimensions(o).width);
+    const paths = tilePaths(o.type, dimensions(o).width,dimensions(o).depth);
     for (const path of paths) append(path.map(([x, z]) => worldXZ(x, z, o)), n(o.lineWidth, 0.02)*dimensions(o).scale,n(o.y),o.inverted?1:colorReflectance(o.lineColor,0));
   }
   ctx.lineKey = key; ctx.lineSegments = all; return all;
@@ -626,10 +651,10 @@ export function stepSimulation(state, dt, commands = {}) {
   if (!sim.running || n(dt) <= 0) {
     sim.left=0;sim.right=0;sim.speed=0;
     ctx.robotBody.velocity.set(0,0,0);ctx.robotBody.angularVelocity.set(0,0,0);
-    ctx.editorAccumulator=n(ctx.editorAccumulator)+clamp(n(dt),0,.1);
-    let editorSteps=0;while(ctx.editorAccumulator+1e-10>=FIXED_DT&&editorSteps++<12){
+    ctx.editorAccumulator=n(ctx.editorAccumulator)+clamp(n(dt),0,.25);
+    let editorSteps=0;while(ctx.editorAccumulator+1e-10>=FIXED_DT&&editorSteps++<30){
       stepServo(state,FIXED_DT,commands);positionPusherBodies(ctx,state,FIXED_DT);
-      ctx.world.step(FIXED_DT);positionRobotBody(ctx,sim);positionPusherBodies(ctx,state,0);ctx.editorAccumulator-=FIXED_DT;
+      ctx.world.step(FIXED_DT);applyRollingResistance(ctx,FIXED_DT);positionRobotBody(ctx,sim);positionPusherBodies(ctx,state,0);ctx.editorAccumulator-=FIXED_DT;
     }
     writeProps(ctx,state);sim.distance=senseDistance(ctx,state,commands);sampleLineSensors(ctx,state,commands);return sim;
   }
@@ -644,6 +669,7 @@ export function stepSimulation(state, dt, commands = {}) {
     stepServo(state,FIXED_DT,commands);
     positionPusherBodies(ctx,state,FIXED_DT);
     ctx.world.step(FIXED_DT);
+    applyRollingResistance(ctx,FIXED_DT);
     positionPusherBodies(ctx,state,0);
     positionRobotBody(ctx, sim);
     ctx.robotBody.velocity.set(0, 0, 0); ctx.robotBody.angularVelocity.set(0, 0, 0);

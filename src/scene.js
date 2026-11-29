@@ -7,8 +7,10 @@ import { createRulerOverlay, measureAssemblyBounds } from './ruler-v7.js';
 import { createBalanceOverlay } from './balance-v7.js';
 import { stepSimulation, stepEditorPhysics, resetSimulation, invalidateSimulation, terrainHeight, propSupportHeight, tilePaths, beginObjectDrag, endObjectDrag, placeFieldObject, getCourseSummary } from './physics.js';
 import { isMovableFieldObject, fieldBounds, fieldHasBorders, pointerPlanePoint, pointerInsideCanvas } from './field-runtime-v9.js';
-import { fieldMouseAction, selectionPivot, pointerAxisCoordinate, resizedDimension, rotationDragAngle, canBeginFieldEdit, advanceFieldGesture } from './field-interaction-v10.js';
-import { FIELD_MATERIAL_PROFILES, canResizeFieldObject, editableFieldDimensions, clampFieldDimensions, applyFieldPropertyPatch, getFieldObjectExtents, fieldObjectShape } from './field-properties-v10.js';
+import { fieldMouseAction, selectionPivot, pointerAxisCoordinate, resizedDimension, rotationDragAngle, canBeginFieldEdit, advanceFieldGesture, softSnapFieldPoint, fieldLineBounds, translatedFieldLine, rotatedFieldLine } from './field-interaction-v10.js';
+import { canResizeFieldObject, editableFieldDimensions, clampFieldDimensions, applyFieldPropertyPatch, getFieldObjectExtents, fieldObjectShape } from './field-properties-v10.js';
+
+import {fieldSurfaceMaterialV11,createContinuousArchGeometry,createFieldBallModel} from './field-appearance-v11.js';
 
 import { FIELD_OBJECT_DEFAULTS, FIELD_TILE_SIZE, isTerrainType, fieldObjectDimensions, getTerrainPolyhedron, createTerrainSampler, subdivideFieldLine } from './field-geometry-v8.js';
 
@@ -176,18 +178,7 @@ function makeTerrain(def) {
   const mesh=new THREE.Mesh(geometry,fieldSurfaceMaterial(def));mesh.castShadow=mesh.receiveShadow=true;return mesh;
 }
 
-function fieldSurfaceMaterial(def) {
-  const color=def.color||OBJECTS[def.type]?.color||'#c4cbd2',type=def.material||({can:'aluminium',book:'paper'}[def.type])||'plastic';
-  const profile=FIELD_MATERIAL_PROFILES[type]||FIELD_MATERIAL_PROFILES.plastic,settings={roughness:profile.roughness,metalness:profile.metalness};
-  const mat=material(color,settings);
-  if(type==='wood'&&typeof document!=='undefined'){
-    mat.color.set('#ffffff');mat.map=textureCanvas(256,256,(ctx,w,h)=>{
-      ctx.fillStyle=color;ctx.fillRect(0,0,w,h);ctx.lineWidth=.7;
-      for(let i=0;i<45;i++){ctx.strokeStyle=i%3?'#53391b12':'#ffffff19';ctx.beginPath();for(let y=0;y<=h;y+=8){const x=i*6+Math.sin(y*.026+i*.8)*2+Math.sin(y*.007+i)*3;if(y===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.stroke();}
-    });
-  }
-  return mat;
-}
+const fieldSurfaceMaterial=fieldSurfaceMaterialV11;
 
 export function buildFieldObject(def) {
   const group = new THREE.Group();
@@ -195,7 +186,7 @@ export function buildFieldObject(def) {
   const mat = fieldSurfaceMaterial({...def,color});
   if (def.type.startsWith('track-')) {
     const size=number(def.width,.3); const tile=box(size,.002,number(def.depth,size),mat,0,.001,0); tile.userData.cpuLayer=-14; group.add(tile);
-    for(const points of tilePaths(def.type,size))group.add(lineRibbon({points,width:number(def.lineWidth,.02),color:def.inverted?'#ffffff':def.lineColor||'#25303a'},.004));
+    for(const points of tilePaths(def.type,size,number(def.depth,size)))group.add(lineRibbon({points,width:number(def.lineWidth,.02),color:def.inverted?'#ffffff':def.lineColor||'#25303a'},.004));
     const edgeGeo=new THREE.EdgesGeometry(new THREE.BoxGeometry(size,.002,number(def.depth,size)));const edge=new THREE.LineSegments(edgeGeo,new THREE.LineBasicMaterial({color:'#cfd6df'}));edge.position.y=.0015;edge.userData.cpuLayer=-13;group.add(edge);
   } else if (def.type === 'wall' || def.type === 'block' || def.type === 'brick') {
     const base = OBJECTS[def.type] || {width:.25,height:.065,depth:.12}; group.add(box(number(def.width, base.width), number(def.height, base.height), number(def.depth, base.depth), mat, 0, number(def.height, base.height) / 2, 0));
@@ -213,12 +204,8 @@ export function buildFieldObject(def) {
     body.add(lathe([[c.footOuterRadius,c.bodyHeight],[c.footOuterRadius,c.bodyHeight+c.footHeight],[c.footInnerRadius,c.bodyHeight+c.footHeight],[c.footInnerRadius,c.bodyHeight],[c.footOuterRadius,c.bodyHeight]]));
     const handle=new THREE.Mesh(new THREE.TorusGeometry(c.handleRadius,c.handleTube,10,32),mat);handle.position.fromArray(c.handleCenter);handle.castShadow=true;body.add(handle);body.scale.fromArray(c.scale);group.add(body);
   } else if (def.type === 'ball') {
-    const r = number(def.radius, OBJECTS.ball.radius);
-    const mesh = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 20), mat); mesh.position.y = r; mesh.castShadow = true; mesh.receiveShadow = true; group.add(mesh);
-    const tennis=/tennis/.test(def.variantId||'')&&!/table|ping/.test(def.variantId||'');
-    const stripe = new THREE.Mesh(new THREE.TorusGeometry(r * 1.002, tennis?.0008:.00035, 5, 48), material(tennis?'#f5f2d5':color, { roughness: 0.8 })); stripe.position.y = r; stripe.rotation.y = Math.PI / 5; group.add(stripe);
-    if(tennis){const second=stripe.clone();second.geometry=stripe.geometry.clone();second.material=stripe.material.clone();second.rotation.set(Math.PI/2,.4,0);group.add(second);}
-    group.add(contactShadow(r * 3.3, r * 3.3, 0.25));
+    const r=number(def.radius,OBJECTS.ball.radius);
+    group.add(createFieldBallModel(def,r,mat),contactShadow(r*3.3,r*3.3,.25));
   } else if (def.type === 'can') {
     const h = number(def.height, OBJECTS.can.height), r = number(def.radius, OBJECTS.can.radius);
     const aluminum=material('#c7cdd2',{metalness:.72,roughness:.28});
@@ -239,9 +226,8 @@ export function buildFieldObject(def) {
   } else if (isTerrainType(def.type)) {
     group.add(makeTerrain(def));
   } else if (def.type === 'arch') {
-    const d=fieldObjectDimensions({...def,scale:1}),w=d.width,h=d.height,t=Math.min(.035,w*.2);
-    for(const sign of [-1,1])group.add(box(t,h*.78,d.depth,mat,sign*(w-t)/2,h*.39,0));
-    group.add(box(w,h*.22,d.depth,mat,0,h*.89,0));
+    const d=fieldObjectDimensions({...def,scale:1}),mesh=new THREE.Mesh(createContinuousArchGeometry(d.width,d.height,d.depth),mat);
+    mesh.name='continuous-arch';mesh.castShadow=mesh.receiveShadow=true;group.add(mesh);
   } else if(def.type==='zone'){
     const d=fieldObjectDimensions({...def,scale:1}),zoneColor=def.color||(def.zoneType==='finish'?'#4b9d77':def.zoneType==='start'?'#5a7adc':'#dfad55');
     const patch=new THREE.Mesh(new THREE.PlaneGeometry(d.width,d.depth),new THREE.MeshBasicMaterial({color:zoneColor,transparent:true,opacity:.14,depthWrite:false,side:THREE.DoubleSide}));patch.rotation.x=-Math.PI/2;patch.position.y=.002;group.add(patch);group.userData.zoneSurface=patch;
@@ -287,6 +273,17 @@ function lineRibbon(def, y = .006, terrainState=null) {
 }
 
 
+export function buildFieldAnnotation(def,state=null) {
+  if(typeof def.text!=='string')return lineRibbon(def,.003,state);
+  const bounds=fieldLineBounds(def),text=def.text.slice(0,80),texture=textureCanvas(Math.max(128,Math.ceil(text.length*62+20)),160,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);ctx.fillStyle=def.color||'#29343d';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='600 112px Arial, sans-serif';ctx.fillText(text,w/2,h/2,w-12);
+  });
+  const mesh=new THREE.Mesh(new THREE.PlaneGeometry(bounds.width,bounds.height),new THREE.MeshBasicMaterial({color:texture?'#ffffff':def.color||'#29343d',map:texture,transparent:true,depthWrite:false,side:THREE.DoubleSide,toneMapped:false}));
+  mesh.rotation.x=-Math.PI/2;mesh.userData.cpuLayer=-12;mesh.renderOrder=3;mesh.userData.selection={kind:'line',id:def.id};mesh.name='field-text';
+  const group=new THREE.Group();group.add(mesh);group.position.set(number(def.x),(state?terrainHeight(state,number(def.x),number(def.z)):0)+.004,number(def.z));group.rotation.y=number(def.rotation);return group;
+}
+
+
 function fieldDimensions(state){return fieldBounds(state.field);}
 function fieldStart(state){const {width,depth}=fieldDimensions(state),s=state.field?.start||{x:-1.45,z:1.3,yaw:0};return{x:clamp(number(s.x),-width/2+.15,width/2-.15),z:clamp(number(s.z),-depth/2+.15,depth/2-.15),yaw:number(s.yaw)};}
 function rectangleGrid(width,depth,step,color='#cbd0d7',opacity=.66){
@@ -309,7 +306,7 @@ function disposeObject(root) {
   root.traverse(obj => {
     if (obj.geometry) geometries.add(obj.geometry);
     for (const mat of Array.isArray(obj.material) ? obj.material : obj.material ? [obj.material] : []) {
-      materials.add(mat); for (const key of ['map', 'alphaMap', 'normalMap', 'roughnessMap']) if (mat[key]) textures.add(mat[key]);
+      materials.add(mat); for (const key of ['map', 'alphaMap', 'normalMap', 'roughnessMap', 'bumpMap']) if (mat[key]) textures.add(mat[key]);
     }
   });
   geometries.forEach(g => g.dispose()); materials.forEach(m => m.dispose()); textures.forEach(t => t.dispose());
@@ -336,7 +333,7 @@ function poseObject(group, def, state) {
 
 export function createView(container, options = {}) {
   let state = options.state, kind = options.kind || 'field', mini = !!options.mini;
-  let disposed=false,tool='select',preset='perspective',pointer=null,frame=0,dirty=true,needsStateUpdate=true,lastVisualKey='';
+  let disposed=false,active=true,visible=true,needsResize=false,tool='select',preset='perspective',pointer=null,frame=0,dirty=true,needsStateUpdate=true,lastVisualKey='';
   let robotKey='',objectsKey='',fieldKey='',fieldSizeKey='',linesKey='',robot,objectGroups=new Map(),objectModelKeys=new Map(),lineGroups=new Map(),fieldGroup=null,draftMesh=null,catalogGhost=null,catalogGhostKey='';
   let focusKey='',lastPivot=null,panGesture=false,highlightedRoot=null;
   if (!state) throw new Error('Robotics3D requires a shared state');
@@ -488,8 +485,8 @@ export function createView(container, options = {}) {
       if(nextFieldKey!==fieldKey){rebuildField();fieldKey=nextFieldKey;}
       const nextSizeKey=JSON.stringify(fieldDimensions(state));if(fieldSizeKey&&fieldSizeKey!==nextSizeKey)requestAnimationFrame(()=>{if(!disposed)setCamera(preset==='top'?'top':'perspective',true);});fieldSizeKey=nextSizeKey;
       const nextLinesKey=JSON.stringify([state.lines||[],(state.objects||[]).filter(o=>isTerrainType(o.type)).map(o=>[o.type,o.x,o.z,o.y,o.rotation,o.width,o.depth,o.height,o.scale])]);
-      if(nextLinesKey!==linesKey){for(const line of lineGroups.values()){scene.remove(line);disposeObject(line);}lineGroups=new Map();for(const def of state.lines||[]){const mesh=lineRibbon(def,.003,state);lineGroups.set(def.id,mesh);scene.add(mesh);}linesKey=nextLinesKey;}
-      const modelKey=o=>JSON.stringify([o.type,o.width,o.height,o.depth,o.radius,o.color,o.material,o.lineWidth,o.lineColor,o.locked,o.inverted,o.variantId,o.zoneType,o.direction,o.bookTitle]);
+      if(nextLinesKey!==linesKey){for(const line of lineGroups.values()){scene.remove(line);disposeObject(line);}lineGroups=new Map();for(const def of state.lines||[]){const mesh=buildFieldAnnotation(def,state);lineGroups.set(def.id,mesh);scene.add(mesh);}linesKey=nextLinesKey;}
+      const modelKey=o=>JSON.stringify([o.type,o.width,o.height,o.depth,o.radius,o.color,o.material,o.lineWidth,o.lineColor,o.locked,o.inverted,o.variantId,o.zoneType,o.direction,o.bookTitle,o.surfacePattern]);
       const nextKey=JSON.stringify((state.objects||[]).map(o=>[o.id,modelKey(o)]));
       if (nextKey !== objectsKey) {
         const ids=new Set((state.objects||[]).map(o=>o.id));
@@ -589,7 +586,8 @@ export function createView(container, options = {}) {
   let previousSize=null;
   function resize() {
     if (disposed) return;
-    const rect = container.getBoundingClientRect(); const width = Math.max(1, rect.width), height = Math.max(1, rect.height);
+    const rect=container.getBoundingClientRect();if(!active||rect.width<2||rect.height<2){needsResize=true;return;}
+    needsResize=false;const width=rect.width,height=rect.height;
     renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix();dirty=true;
     if(kind==='robot'&&robot&&previousSize&&!pointer&&(Math.abs(width-previousSize.width)>2||Math.abs(height-previousSize.height)>2)){
       // Reframe on orientation or panel changes while preserving the orbit angle.
@@ -664,16 +662,17 @@ export function createView(container, options = {}) {
     return null;
   }
   function snapped(point,object=null,event={}){
-    const {width,depth}=fieldDimensions(state),isTile=object?.type?.startsWith('track-')||isTerrainType(object?.type);
-    let x=point.x,z=point.z;
-    if(state.field?.snapEnabled!==false&&!event.altKey){
-      const step=isTile?FIELD_TILE_SIZE:clamp(number(state.field?.snapStep,.01),.001,.3);
-      const ox=0,oz=0;
-      x=Math.round((x-ox)/step)*step+ox;z=Math.round((z-oz)/step)*step+oz;
+    const {width,depth}=fieldDimensions(state),ext=object?getFieldObjectExtents(object):null,marginX=ext?ext.x:.12,marginZ=ext?ext.z:.12;
+    const edgeTargets=[];
+    if(object&&!object.type?.startsWith('track-'))for(const other of state.objects||[]){
+      if(other.id===object.id||other.type==='zone'||other.type?.startsWith('track-')||other.type==='ball')continue;
+      const e=getFieldObjectExtents(other),ox=number(other.x),oz=number(other.z),overlapX=Math.max(.003,Math.min(marginX,e.x)*.35),overlapZ=Math.max(.003,Math.min(marginZ,e.z)*.35);
+      for(const sign of [-1,1]){edgeTargets.push({axis:'x',value:ox+sign*(e.x+marginX),min:oz-e.z-marginZ+overlapZ,max:oz+e.z+marginZ-overlapZ});edgeTargets.push({axis:'z',value:oz+sign*(e.z+marginZ),min:ox-e.x-marginX+overlapX,max:ox+e.x+marginX-overlapX});}
     }
-    const ext=object?getFieldObjectExtents(object):null,marginX=ext?ext.x:.12,marginZ=ext?ext.z:.12;
-    return{x:clamp(x,-width/2+marginX,width/2-marginX),z:clamp(z,-depth/2+marginZ,depth/2-marginZ)};
+    const p=softSnapFieldPoint(point,{gridStep:number(state.field?.gridStep,FIELD_TILE_SIZE),distance:number(state.field?.snapDistance,.015),enabled:state.field?.snapEnabled!==false,altKey:!!event.altKey,edgeTargets});
+    return{x:clamp(p.x,-width/2+marginX,width/2-marginX),z:clamp(p.z,-depth/2+marginZ,depth/2-marginZ)};
   }
+
   function beginEdit(){if(pointer&&!pointer.edited){pointer.edited=true;options.onEditStart?.({kind:pointer.mode||pointer.selection?.kind,id:pointer.selection?.id});}}
   function setDraft(points,color=state.field?.lineColor||'#29343d',width=number(state.field?.lineWidth,.02)){
     dirty=true;
@@ -738,14 +737,15 @@ export function createView(container, options = {}) {
       const angle=rotationDragAngle(data.startPoint,hit,data.center,data.axisVector,{snap:!event.altKey,step:event.shiftKey?Math.PI/2:Math.PI/12});
       const q=new THREE.Quaternion().setFromAxisAngle(data.axisVector,angle).multiply(pointer.startQuaternion);next=applyFieldPropertyPatch(initial,initial.type==='zone'||initial.type.startsWith('track-')?{rotation:number(initial.rotation)+angle}:{quaternion:q.toArray()});
     }
-    Object.assign(pointer.object,next);placeFieldObject(state,pointer.object,next.x,next.z);objectsKey='';needsStateUpdate=true;updateStructures();needsStateUpdate=false;updatePoses();dirty=true;canvas.style.cursor='grabbing';if(event.pointerType!=='touch')event.stopPropagation();
+    Object.assign(pointer.object,next);placeFieldObject(state,pointer.object,next.x,next.z,{preserveBottom:true});objectsKey='';needsStateUpdate=true;updateStructures();needsStateUpdate=false;updatePoses();dirty=true;canvas.style.cursor='grabbing';if(event.pointerType!=='touch')event.stopPropagation();
   }
+  function commitLine(pointerState){if(pointerState.line){const line=pointerState.line;options.onLineMove?.(line.id,typeof line.text==='string'?{x:line.x,z:line.z,rotation:number(line.rotation)}:{points:line.points});}}
   function commitObject(pointerState){
     const obj=pointerState.object;if(!obj)return;
     const patch={};for(const key of ['x','y','z','rotation','width','height','depth','radius','quaternion','physicsPosition'])if(obj[key]!==undefined)patch[key]=obj[key];options.onMove?.(obj.id,patch);
   }
   function pointerDown(event){
-    if(disposed)return;
+    if(disposed||!active)return;
     if(kind==='field'&&event.pointerType!=='touch'&&event.button!==0){
       const action=fieldMouseAction(event.button,tool);if(action==='orbit'){panGesture=false;retargetFieldCamera();}else if(action==='pan'){panGesture=true;focusAttached=false;}
       controls.enabled=true;controls.enableRotate=true;controls.enablePan=true;return;
@@ -755,7 +755,7 @@ export function createView(container, options = {}) {
       activeTouches.add(event.pointerId);
       if(activeTouches.size>1){
         if(pointer?.dragStarted)endObjectDrag(state,pointer.object.id);
-        if(pointer?.edited){if(pointer.part)partMove('end',event,pointer.lastPosition);else{commitObject(pointer);options.onEditEnd?.({kind:pointer.mode||pointer.selection?.kind,id:pointer.selection?.id});}}
+        if(pointer?.edited){if(pointer.part)partMove('end',event,pointer.lastPosition);else{commitObject(pointer);commitLine(pointer);options.onEditEnd?.({kind:pointer.mode||pointer.selection?.kind,id:pointer.selection?.id});}}
         removeDraft();pointer=null;controls.enabled=true;controls.enableRotate=true;controls.enablePan=true;retargetFieldCamera();return;
       }
     }
@@ -779,14 +779,15 @@ export function createView(container, options = {}) {
         if(pointer.blocked)capture(event);
       }return;
     }
-    const selection=hit.selection,isObject=kind==='field'&&selection.kind==='object',isRobot=kind==='field'&&selection.kind==='robot';
+    const selection=hit.selection,isObject=kind==='field'&&selection.kind==='object',isRobot=kind==='field'&&selection.kind==='robot',isLine=kind==='field'&&selection.kind==='line';
     if(kind==='robot'&&!mini&&tool==='move-part'&&selection.kind==='part'&&number(state.robot.explode)<.01){
       const node=robot.parts.get(selection.id),placement=node?.userData.placement;
       if(placement?.movable){const plane=new THREE.Plane(new THREE.Vector3(0,1,0),-node.position.y),ground=partPlaneAt(event,plane);if(!ground)return;
         pointer={id:event.pointerId,startX:event.clientX,startY:event.clientY,selection,moved:false,blocked:true,part:true,placement:{...placement},plane,ground,x:number(placement.x,node.position.x),z:number(placement.z,node.position.z)};capture(event);return;}
     }
-    pointer={id:event.pointerId,startX:event.clientX,startY:event.clientY,selection,moved:false,blocked:isObject||isRobot,robot:isRobot};
+    pointer={id:event.pointerId,startX:event.clientX,startY:event.clientY,selection,moved:false,blocked:isObject||isRobot||isLine,robot:isRobot};
     if(isObject){const obj=state.objects.find(o=>o.id===selection.id);if(obj){pointer.object=obj;pointer.initialObject=structuredClone(obj);pointer.x=number(obj.x);pointer.z=number(obj.z);pointer.rotation=number(obj.rotation);pointer.startQuaternion=objectQuaternion(obj);pointer.locked=!!obj.editLocked;pointer.blocked=!obj.editLocked;pointer.plane=new THREE.Plane(new THREE.Vector3(0,1,0),-hit.point.y);pointer.ground=partPlaneAt(event,pointer.plane)?.clone();}}
+    else if(isLine){const line=state.lines?.find(l=>l.id===selection.id);if(line){const bounds=fieldLineBounds(line);pointer.line=line;pointer.initialLine=structuredClone(line);pointer.x=bounds.x;pointer.z=bounds.z;pointer.locked=!!line.editLocked;pointer.blocked=!pointer.locked;pointer.plane=new THREE.Plane(new THREE.Vector3(0,1,0),-hit.point.y);pointer.ground=partPlaneAt(event,pointer.plane)?.clone();}}
     else if(isRobot){pointer.locked=!!state.field?.robotEditLocked;pointer.blocked=!pointer.locked;pointer.x=number(state.sim.x);pointer.z=number(state.sim.z);pointer.rotation=number(state.sim.yaw);pointer.plane=new THREE.Plane(new THREE.Vector3(0,1,0),-hit.point.y);pointer.ground=partPlaneAt(event,pointer.plane)?.clone();}
     if(pointer.blocked)capture(event);else if(kind==='field'&&event.pointerType==='touch'){options.onSelect?.(selection);pointer.selected=true;retargetFieldCamera();}
   }
@@ -815,11 +816,16 @@ export function createView(container, options = {}) {
     if(!pointer.blocked||!pointer.moved||!pointer.ground)return;
     if(pointer.locked||!canBeginFieldEdit({object:pointer.object,tool,button:0,touchCount:activeTouches.size}))return;
     if(!pointer.selected){options.onSelect?.(pointer.selection);pointer.selected=true;}
-    beginEdit();if(pointer.object&&!pointer.dragStarted){beginObjectDrag(state,pointer.object.id);pointer.dragStarted=true;}
+    beginEdit();if(pointer.line){
+      const p=partPlaneAt(event,pointer.plane);if(!p)return;
+      if(tool==='rotate'){let angle=dx*.012;if(!event.altKey)angle=Math.round(angle/(Math.PI/12))*(Math.PI/12);Object.assign(pointer.line,rotatedFieldLine(pointer.initialLine,angle));}
+      else{const target=softSnapFieldPoint({x:pointer.x+p.x-pointer.ground.x,z:pointer.z+p.z-pointer.ground.z},{gridStep:number(state.field?.gridStep,.3),distance:number(state.field?.snapDistance,.015),enabled:state.field?.snapEnabled!==false,altKey:event.altKey}),b=fieldLineBounds(pointer.initialLine),f=fieldDimensions(state);Object.assign(pointer.line,translatedFieldLine(pointer.initialLine,clamp(target.x-pointer.x,-f.width/2-b.minX,f.width/2-b.maxX),clamp(target.z-pointer.z,-f.depth/2-b.minZ,f.depth/2-b.maxZ)));}
+      linesKey='';needsStateUpdate=true;updateStructures();needsStateUpdate=false;updatePoses();dirty=true;canvas.style.cursor='grabbing';if(event.pointerType!=='touch')event.stopPropagation();return;
+    }if(pointer.object&&!pointer.dragStarted){beginObjectDrag(state,pointer.object.id);pointer.dragStarted=true;}
     if(tool==='rotate'){
       let angle=dx*.012;if(!event.altKey)angle=Math.round(angle/(event.shiftKey?Math.PI/2:Math.PI/12))*(event.shiftKey?Math.PI/2:Math.PI/12);
       if(pointer.robot)state.sim.yaw=pointer.rotation+angle;
-      else{const q=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),angle).multiply(pointer.startQuaternion);Object.assign(pointer.object,applyFieldPropertyPatch(pointer.initialObject,pointer.object.type==='zone'||pointer.object.type.startsWith('track-')?{rotation:pointer.rotation+angle}:{quaternion:q.toArray()}));placeFieldObject(state,pointer.object,pointer.object.x,pointer.object.z);}
+      else{const q=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),angle).multiply(pointer.startQuaternion);Object.assign(pointer.object,applyFieldPropertyPatch(pointer.initialObject,pointer.object.type==='zone'||pointer.object.type.startsWith('track-')?{rotation:pointer.rotation+angle}:{quaternion:q.toArray()}));placeFieldObject(state,pointer.object,pointer.object.x,pointer.object.z,{preserveBottom:true});}
     }else{
       const p=pointer.plane?partPlaneAt(event,pointer.plane):groundAt(event);if(!p)return;
       const position=snapped({x:pointer.x+p.x-pointer.ground.x,z:pointer.z+p.z-pointer.ground.z},pointer.object,event);
@@ -839,7 +845,7 @@ export function createView(container, options = {}) {
       // Keep edits already made, but never turn an interrupted gesture into a
       // click, a new line, or a new start position.
       if(saved.part&&saved.edited)partMove('end',event,saved.lastPosition);
-      else if(saved.edited&&saved.object)commitObject(saved);
+      else if(saved.edited){commitObject(saved);commitLine(saved);}
       removeDraft();
     }else if(saved.measure){
       if(!saved.moved&&event.type!=='pointercancel')ruler?.addPoint(saved.point,saved.surface);
@@ -859,6 +865,7 @@ export function createView(container, options = {}) {
       removeDraft();
     }else if(saved.moved&&saved.blocked){
       if(saved.robot)options.onStartChange?.({x:state.sim.x,z:state.sim.z,yaw:state.sim.yaw});
+      else if(saved.line){commitLine(saved);if(!saved.selected)options.onSelect?.(saved.selection);}
       else if(saved.object){commitObject(saved);if(!saved.selected)options.onSelect?.(saved.selection);}
     }else if(!saved.moved&&!saved.selected)options.onSelect?.(saved.selection);
     const finishedGesture=advanceFieldGesture({...saved.gesture,editing:!!saved.edited},{type:event.type==='pointercancel'?'cancel':'up'});if(finishedGesture.end&&!saved.part)options.onEditEnd?.({kind:saved.mode||saved.selection?.kind,id:saved.selection?.id});
@@ -883,7 +890,15 @@ export function createView(container, options = {}) {
   canvas.addEventListener('pointerdown',pointerDown,true);canvas.addEventListener('pointermove',pointerMove,true);canvas.addEventListener('pointerup',pointerUp,true);canvas.addEventListener('pointercancel',pointerUp,true);
   canvas.addEventListener('dblclick',doubleClick);canvas.addEventListener('contextmenu',noContext);container.addEventListener('dragover',dragOver);container.addEventListener('drop',drop);
   const resizeObserver = new ResizeObserver(resize); resizeObserver.observe(container);
-  let visible=true;const observer=new IntersectionObserver(entries=>{visible=entries[0]?.isIntersecting!==false;if(visible)dirty=true;},{threshold:0});observer.observe(container);
+  function suspendFrame(){if(frame){cancelAnimationFrame(frame);frame=0;}}
+  function resumeFrame(){if(disposed||!active||!visible||document.hidden)return;if(needsResize)resize();if(!frame)frame=requestAnimationFrame(render);}
+  function setActive(value){
+    if(disposed)return;const next=!!value;if(active===next){if(next)resumeFrame();return;}active=next;
+    if(!active){cancelPointer();suspendFrame();return;}
+    const rect=container.getBoundingClientRect();visible=rect.width>1&&rect.height>1;needsStateUpdate=true;dirty=true;needsResize=true;lastVisualKey='';resize();resumeFrame();
+  }
+  const observer=new IntersectionObserver(entries=>{visible=entries[0]?.isIntersecting!==false;if(visible){dirty=true;needsResize=true;resumeFrame();}else suspendFrame();},{threshold:0});observer.observe(container);
+  const documentVisibility=()=>{if(document.hidden)suspendFrame();else{dirty=true;needsStateUpdate=true;resumeFrame();}};document.addEventListener('visibilitychange',documentVisibility);
   // Rasterize only visible changes. The shared host still updates telemetry and
   // physics at its own cadence; a stationary CAD preview consumes no drawing time.
   const cameraChanged=()=>{dirty=true;};controls.addEventListener('change',cameraChanged);
@@ -891,13 +906,14 @@ export function createView(container, options = {}) {
     const sim=state.sim||{};
     const {customParts,...visualRobot}=state.robot;
     return JSON.stringify([visualRobot,state.selected,state.view,
-      kind==='field'?[state.field,state.lines,(state.objects||[]).map(o=>[o.id,o.type,o.width,o.height,o.depth,o.radius,o.color,o.lineWidth,o.lineColor,o.scale,o.x,o.y,o.z,o.rotation,o.physicsPosition,o.quaternion,o.rollX,o.rollZ,o.locked,o.editLocked,o.material,o.inverted,o.variantId,o.zoneType,o.direction,o.bookTitle]),sim.x,sim.y,sim.z,sim.yaw,sim.pitch,sim.roll,sim.distance,sim.sensorConnected,sim.sensorRay,sim.course?.passed,sim.course?.finished]:null,
+      kind==='field'?[state.field,state.lines,(state.objects||[]).map(o=>[o.id,o.type,o.width,o.height,o.depth,o.radius,o.color,o.lineWidth,o.lineColor,o.scale,o.x,o.y,o.z,o.rotation,o.physicsPosition,o.quaternion,o.rollX,o.rollZ,o.locked,o.editLocked,o.material,o.inverted,o.variantId,o.zoneType,o.direction,o.bookTitle,o.surfacePattern]),sim.x,sim.y,sim.z,sim.yaw,sim.pitch,sim.roll,sim.distance,sim.sensorConnected,sim.sensorRay,sim.course?.passed,sim.course?.finished]:null,
       sim.wheelAngleL,sim.wheelAngleR,sim.servoAngle,sim.running]);
   }
   let lastRender=0;
   function render(now){
-    if(disposed)return;frame=requestAnimationFrame(render);
-    if(!visible||container.clientWidth<2||container.clientHeight<2||document.hidden)return;
+    frame=0;if(disposed||!active||!visible||document.hidden)return;
+    if(container.clientWidth<2||container.clientHeight<2){needsResize=true;return;}
+    frame=requestAnimationFrame(render);if(needsResize)resize();
     controls.update();
     if(state.sim.running)dirty=true;
     if(!dirty)return;
@@ -908,7 +924,9 @@ export function createView(container, options = {}) {
   }
   updateStructures();updatePoses();needsStateUpdate=false;resize();setCamera('perspective');lastVisualKey=visualKey();frame=requestAnimationFrame(render);
   return {
-    setState(next){if(next)state=next;const key=visualKey();if(key!==lastVisualKey){lastVisualKey=key;needsStateUpdate=true;dirty=true;}},
+    setState(next){if(next)state=next;if(!active||!visible||document.hidden){needsStateUpdate=true;dirty=true;return;}const key=visualKey();if(key!==lastVisualKey){lastVisualKey=key;needsStateUpdate=true;dirty=true;}},
+    setActive,
+    isActive:()=>active&&visible&&!document.hidden,
     setCamera,
     getFieldPoint:fieldPoint,
     setCatalogPreview,
@@ -918,7 +936,7 @@ export function createView(container, options = {}) {
     fit() { setCamera('perspective', true); },
     resize,
     dispose() {
-      if (disposed) return; disposed = true; cancelAnimationFrame(frame); resizeObserver.disconnect();observer.disconnect();controls.removeEventListener('change',cameraChanged);controls.dispose(); disposeObject(scene);
+      if (disposed) return; disposed = true; cancelAnimationFrame(frame); resizeObserver.disconnect();observer.disconnect();document.removeEventListener('visibilitychange',documentVisibility);controls.removeEventListener('change',cameraChanged);controls.dispose(); disposeObject(scene);
       window.removeEventListener('blur',cancelPointer);canvas.removeEventListener('keydown',cancelOnEscape,true);
       canvas.removeEventListener('wheel',wheelFocus,true);canvas.removeEventListener('lostpointercapture',lostCapture,true);
       canvas.removeEventListener('pointerdown', pointerDown, true); canvas.removeEventListener('pointermove', pointerMove, true); canvas.removeEventListener('pointerup', pointerUp, true); canvas.removeEventListener('pointercancel', pointerUp, true); canvas.removeEventListener('dblclick',doubleClick);canvas.removeEventListener('contextmenu',noContext);container.removeEventListener('dragover',dragOver);container.removeEventListener('drop',drop);

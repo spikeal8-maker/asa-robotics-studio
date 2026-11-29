@@ -71,3 +71,48 @@ export function advanceFieldGesture(gesture,event) {
   }
   return next;
 }
+
+/** Attraction is limited to a small neighbourhood of a grid intersection or
+ * a cell centre. Between those targets the pointer keeps its exact position. */
+export function softSnapFieldPoint(point,{gridStep=.3,distance=.015,enabled=true,altKey=false,edgeTargets=[]}={}) {
+  const x=finite(point.x),z=finite(point.z),step=clamp(finite(gridStep,.3),.05,1),reach=clamp(finite(distance,.015),.002,.025);
+  if(!enabled||altKey)return {x,z,snapped:false,target:null};
+  let nearest=null,best=reach+1e-10;
+  for(const [offset,target] of [[0,'cell-centre'],[step/2,'grid-intersection']]){
+    const sx=Math.round((x-offset)/step)*step+offset,sz=Math.round((z-offset)/step)*step+offset,d=Math.hypot(x-sx,z-sz);
+    if(d<=best){nearest={x:sx,z:sz,snapped:true,target};best=d;}
+  }
+  if(nearest)return nearest;
+  let out={x,z,snapped:false,target:null};
+  for(const axis of ['x','z']){
+    let closest=reach+1e-10,value=null;
+    for(const target of edgeTargets){if(target.axis!==axis)continue;const cross=axis==='x'?z:x;if(cross<target.min||cross>target.max)continue;const d=Math.abs((axis==='x'?x:z)-target.value);if(d<closest){closest=d;value=target.value;}}
+    if(value!==null){out[axis]=value;out.snapped=true;out.target='object-edge';}
+  }
+  return out;
+}
+
+export function fieldLineBounds(line={}) {
+  if(typeof line.text==='string'){
+    const size=clamp(finite(line.fontSize,.08),.02,.3),width=Math.max(size*.6,Array.from(line.text.slice(0,80)).length*size*.59),height=size*1.35,angle=finite(line.rotation);
+    const halfX=Math.abs(Math.cos(angle))*width/2+Math.abs(Math.sin(angle))*height/2,halfZ=Math.abs(Math.sin(angle))*width/2+Math.abs(Math.cos(angle))*height/2;
+    return {x:finite(line.x),z:finite(line.z),width,height,minX:finite(line.x)-halfX,maxX:finite(line.x)+halfX,minZ:finite(line.z)-halfZ,maxZ:finite(line.z)+halfZ};
+  }
+  const pts=(line.points||[]).filter(p=>Array.isArray(p)&&p.length>=2&&p.slice(0,2).every(Number.isFinite));
+  if(!pts.length)return {x:0,z:0,width:0,height:0,minX:0,maxX:0,minZ:0,maxZ:0};
+  const xs=pts.map(p=>p[0]),zs=pts.map(p=>p[1]),minX=Math.min(...xs),maxX=Math.max(...xs),minZ=Math.min(...zs),maxZ=Math.max(...zs);
+  return {x:(minX+maxX)/2,z:(minZ+maxZ)/2,width:maxX-minX,height:maxZ-minZ,minX,maxX,minZ,maxZ};
+}
+
+/** Whole strokes and labels are floor markings; moving them never creates a
+ * rigid body or changes their individual control points. */
+export function translatedFieldLine(line,dx,dz) {
+  if(typeof line.text==='string')return {x:finite(line.x)+finite(dx),z:finite(line.z)+finite(dz)};
+  return {points:(line.points||[]).map(p=>[p[0]+finite(dx),p[1]+finite(dz)])};
+}
+
+export function rotatedFieldLine(line,angle) {
+  if(typeof line.text==='string')return {rotation:finite(line.rotation)+angle};
+  const center=fieldLineBounds(line),c=Math.cos(angle),s=Math.sin(angle);
+  return {points:(line.points||[]).map(p=>{const x=p[0]-center.x,z=p[1]-center.z;return [center.x+c*x+s*z,center.z-s*x+c*z];})};
+}

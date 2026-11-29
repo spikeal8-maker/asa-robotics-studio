@@ -125,11 +125,11 @@ test('route clock keeps running when the powered robot waits or stops at an obst
  const s=project([{type:'zone',id:'start',zoneType:'start',x:0,z:0,width:.3,depth:.3},{type:'zone',id:'cp',zoneType:'checkpoint',x:0,z:-.5,width:.3,depth:.3}]);
  assert.equal(s.sim.course.started,true);assert.equal(s.sim.course.events[0].type,'start');s.sim.time=2;updateCourse(s,{x:0,z:0},{x:0,z:0},.1);near(s.sim.course.elapsed,2.1);assert.deepEqual(s.sim.course.passed,[]);assert.equal(getCourseSummary(s).total,1);
 });
-test('actual default author robot completes the S-line preset, both checkpoints and finish',()=>{
+test('actual default author robot completes the closed S circuit, all four checkpoints and finish',()=>{
  const preset=createFieldPresetV9('s-line'),s={...preset,robot:normalizeRobot({parts:defaultRobotParts(),placements:{}}),sim:{},circuit:{}};resetSimulation(s);s.sim.running=true;
  const commands={...command,speed:preset.program.speed/100,pattern:preset.program.pattern,avoid:false,sensorConnected:true,lineSensorConnected:true};
- for(let i=0;i<3600&&!s.sim.course.finished;i++)stepSimulation(s,1/60,commands);
- assert.deepEqual(s.sim.course.passed,['s-cp1','s-cp2']);assert.equal(s.sim.course.finished,true);assert.ok(s.sim.course.elapsed<30);assert.equal(s.robot.parts.chassis,'chassis-user-platform-wide');
+ for(let i=0;i<7200&&!s.sim.course.finished;i++)stepSimulation(s,1/60,commands);
+ assert.deepEqual(s.sim.course.passed,['s-cp1','s-cp2','s-cp3','s-cp4']);assert.equal(s.sim.course.finished,true);assert.ok(s.sim.course.elapsed<120);assert.equal(s.robot.parts.chassis,'chassis-user-platform-wide');
  measurements.authorSLine={elapsed:s.sim.course.elapsed,events:s.sim.course.events.map(({id,type,time})=>({id,type,time}))};
 });
 test('beverage can shoulders, lid, rims and pull tab fit their declared 330 ml or 500 ml size',()=>{

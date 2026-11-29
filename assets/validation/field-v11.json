@@ -1,0 +1,143 @@
+{
+  "revision": 11,
+  "passed": 42,
+  "failed": 0,
+  "suites": [
+    {
+      "name": "scene",
+      "passed": 10,
+      "failed": 0,
+      "report": "assets/validation/scene-v11.json",
+      "checks": [
+        {
+          "name": "placement is free outside the 15 mm attraction neighbourhood",
+          "passed": true
+        },
+        {
+          "name": "nearby grid intersections and cell centres attract; Alt and toggle release them",
+          "passed": true
+        },
+        {
+          "name": "edge attraction applies only where object footprints genuinely face each other",
+          "passed": true
+        },
+        {
+          "name": "whole stroke translation preserves every segment and the original source",
+          "passed": true
+        },
+        {
+          "name": "text labels have selectable dimensions and move without a physical collider",
+          "passed": true
+        },
+        {
+          "name": "each material has a real deterministic texture and a distinct surface pattern",
+          "passed": true
+        },
+        {
+          "name": "arch is one continuous solid with a clear opening and exact overall dimensions",
+          "passed": true
+        },
+        {
+          "name": "tennis ball has felt texture and one curved seam, basketball has actual groove geometry",
+          "passed": true
+        },
+        {
+          "name": "football has the 12 pentagons and 20 hexagons of a sewn 32-panel ball",
+          "passed": true
+        },
+        {
+          "name": "software texture shading preserves visible dark-material detail in linear light",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "courses",
+      "passed": 10,
+      "failed": 0,
+      "report": "assets/validation/courses-v11.json",
+      "checks": [
+        "preset catalogue has compact names, coherent goals and no unavailable mini-sumo",
+        "every selectable preset resolves and provides an inline preview without network or scripts",
+        "seeded polygon is reproducible, actually varies, and objects do not intersect at spawn",
+        "ramp course has a continuous 3cm deck, correct descent direction, start and finish",
+        "S outline is a continuous simple closed circuit fitting its 1.8×2.4m board",
+        "kegelring has eight marked cans and a whole metre of free ground outside the ring",
+        "garage uses one long arch and one rear wall, without stacked extra roofs",
+        "random maze has an exact connected passage graph and a valid entrance-to-exit route",
+        "sports balls keep regulation nominal dimensions and mass after save normalization",
+        "track catalogue includes normal and inverse diagonal/edge-corner pieces and six fixed ink colours"
+      ]
+    },
+    {
+      "name": "physics",
+      "passed": 10,
+      "failed": 0,
+      "report": "assets/validation/field-physics-v11.json",
+      "checks": [
+        "adjacent 30 cm modules and tiny overlaps remain on the floor during placement",
+        "height or rotation edits preserve the existing bottom; dragging away from a support lowers it",
+        "released unsupported props fall and an off-centre real overlap tips instead of hovering",
+        "long-idle servo bodies wake contacts and push a ball in pause on both author-robot levels",
+        "upper servo sweeps the ball out of the physical cup recess after a long pause",
+        "paused cup contacts and servo timing remain identical at 120, 30, 15, 10 and 4 rendered frames per second",
+        "surface rolling losses distinguish felt from smooth plastic while mass alone does not",
+        "rolling resistance is not applied to airborne balls",
+        "diagonal and edge-to-corner tiles use the same geometry in reflectance sampling",
+        "the kegelring painted circle does not constrain robot motion before the outer border"
+      ]
+    },
+    {
+      "name": "editor",
+      "passed": 12,
+      "failed": 0,
+      "report": "assets/validation/editor-v11.json",
+      "checks": [
+        "Copy snapshots without changing the field; Paste creates independent unlocked copies and undo entries",
+        "Duplicate uses the current selection immediately and does not replace the copied snapshot",
+        "clipboard insertion translates a whole stroke without distorting it at a field boundary",
+        "text and strokes retain independent editable properties through save, JSON validation and reopen",
+        "text editing clamps readable sizes and rejects invalid colour or unknown property without history pollution",
+        "Run turns on simulation power while retaining intentionally disconnected motors and sensors",
+        "Run does not repair a disconnected line sensor or start a robot missing its battery",
+        "the actual sidebar size handler preserves adjacent ramp bottoms and lets a moved object return to the floor",
+        "hidden observation views suspend and recreate correctly while main-view cameras survive tab and preset changes",
+        "collapsed previews, phone layout and hidden browser documents suspend only the relevant rendering work",
+        "the pusher preset installs the upper servo layout and a real cup while retaining an undoable previous robot",
+        "Paste and Duplicate respect the same field object and marking limits before changing history"
+      ]
+    }
+  ],
+  "sourceSha256": {
+    "src/scene.js": "55f36d593559a394d9518a9e8025f201f922e8bcdcdc506da630d48533281554",
+    "src/field-interaction-v10.js": "4bbc3d6edbf725f526ac3c7a31e217ae2871db9b7b5d5780397c147863386975",
+    "src/field-appearance-v11.js": "d26c0d9b8f504298fec710e1c0146ce03b7e98b0feabbad72cfe9544d5b50f0a",
+    "src/component-preview.js": "839dca8562e967e82188a991968608980ffda1f6e70ee8ea2e56b8bb5cbfca80",
+    "src/canvas-renderer.js": "956ad024594c639559e2301ed9fe61eabea87e16955b6ef5be24d4935923b726",
+    "qa/scene-v11.test.mjs": "91dd01e379566cdae5f5e56a7a5f6a49d92758a7b2579ac8793ca560b74d071b",
+    "assets/validation/scene-v11.json": "9d1cd8e1356ab09a76df3b0a6c786199474006f193c063b1174969a249e959e0",
+    "src/field-catalog-v9.js": "2d9bb37ded62e6ffb6ab2d5b4d1b616f9b21535d20f96dc343659ab59e81de66",
+    "qa/courses-v11.test.mjs": "8107e80151f96712b542293f3302e0321e564afb37963a71170c21329ac3c631",
+    "assets/validation/courses-v11.json": "785a47cc6c2f8b2c2c3a8548673bd1596e89ab208ab1b7b21dfc0572f4f264cd",
+    "src/field-runtime-v9.js": "aa64ae03ff53257e18f5e43d54253f2f4b7398b6ef61376fdc56ec4253c1d7f1",
+    "src/field-geometry-v8.js": "97254f6168cc951ed3508ef7ffd08f388a342f1abd622694ffdb8d59a39c04af",
+    "src/field-properties-v10.js": "39bed512cba6b4e0df4e986635e89ce069ac6cf48c7ac91915eea1be17c68567",
+    "src/physics.js": "b7e4ca1a1823f5455ef838bb1d5a32acb3af4c472424d110a7cc171bc686a30d",
+    "src/pusher-experiment-v6.js": "a13b3e017dc3558de2e8d95f751d309b20f76515e3c6de63ea2fb53ef0037a1c",
+    "qa/field-physics-v11.test.mjs": "7df28459311d3697246a949434fc49a2d500bf53f2b09d2ca8ec424732633bfb",
+    "assets/validation/field-physics-v11.json": "79e95847485507a594ed5bf650ec699ed4da8b33b8d38bd08173c03530385092",
+    "src/main.js": "5b8c03c7ed9c79f00f89ff77185f93ae0bafb369e9076e8e1fbda216638d688a",
+    "src/field-ui-v9.js": "092b24bded7cfdc4d855b082c01cbe7f032b746769dbf5c061b23050555ecb22",
+    "src/field-v11.css": "ed6a54d67b0c7e0dc30d0af371b6941405bc66bcab07a6bf4182c0b8ec087d79",
+    "src/field-annotations-v11.js": "98c7b2e7394a779224bed8b7c36d9954b79ac8f1781015751007919061467c96",
+    "qa/editor-v11.test.mjs": "03e522ce85ee32de0e2cebcdaf5237c8035a04a49277ec0547f95fc0f375bdc0",
+    "assets/validation/editor-v11.json": "a1772465851c8abda03deea4b8852a51c3c015bcfff0848d1e9df8d750f1ee22",
+    "src/field-v10.css": "25bd12b105c81b8cb046ed08ea3bd8b3fc42861591e6194344edf9407f8fc8bf",
+    "src/field-v9.css": "4b493242dd3481fe3f97d532539f0e67bbcf9a45be4ee077b0696081b011ee34",
+    "src/ui-kit.js": "3878522665e0357bdaf2131c55c2d45d66f7dba0d5f09897ae6a6e0e2b3b31fc",
+    "qa/collect-field-v11.mjs": "b93b70e95fce13638d423594688b3fe83766f01627d798397e4c8baabf955d18"
+  },
+  "scope": "Executed v11 scene, placement/contact, course-generation and editor-handler checks. Historical suites remain separate and are not counted again here. Browser layout measurements are documented separately. No real robot or native touchscreen test.",
+  "physicalDeviceTest": false,
+  "nativeTouchGestureTest": false
+}

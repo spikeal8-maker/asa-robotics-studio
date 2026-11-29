@@ -14,7 +14,7 @@ function disposeModel(model) {
     if (object.geometry) geometries.add(object.geometry);
     for (const material of Array.isArray(object.material) ? object.material : object.material ? [object.material] : []) {
       materials.add(material);
-      for (const key of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'alphaMap']) if (material[key]) textures.add(material[key]);
+      for (const key of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'alphaMap', 'bumpMap']) if (material[key]) textures.add(material[key]);
     }
   });
   geometries.forEach(g => g.dispose()); materials.forEach(m => m.dispose()); textures.forEach(t => t.dispose());
@@ -27,7 +27,7 @@ function disposeModel(model) {
  */
 export function createComponentPreview(container, { component, interactive = false, autoRotate = false, mini = false, modelFactory = buildComponentModel } = {}) {
   if (!container) throw new Error('A preview container is required');
-  let disposed = false, visible = true, dirty = true, frame = 0, rotating = false, lastTime = 0, lastRender = 0;
+  let disposed = false, active = true, visible = true, dirty = true, frame = 0, rotating = false, lastTime = 0, lastRender = 0;
   let model = null, selected = null, radius = .05, distance = .25, preset = 'iso';
   const scene = new THREE.Scene(); scene.background = new THREE.Color(mini ? '#f6f8fc' : '#f0f3f9');
   const pivot = new THREE.Group(); scene.add(pivot);
@@ -62,7 +62,7 @@ export function createComponentPreview(container, { component, interactive = fal
     controls.mouseButtons = { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.ROTATE };
   }
 
-  function schedule() { if (!disposed && !frame && visible) frame = requestAnimationFrame(render); }
+  function schedule() { if (!disposed && !frame && active && visible && !document.hidden) frame = requestAnimationFrame(render); }
   function invalidate() { dirty = true; schedule(); }
   function frameCamera(name = preset) {
     preset = name;
@@ -80,7 +80,8 @@ export function createComponentPreview(container, { component, interactive = fal
   }
   function resize() {
     if (disposed) return;
-    const w = Math.max(1, container.clientWidth), h = Math.max(1, container.clientHeight);
+    if(!active||container.clientWidth<2||container.clientHeight<2)return;
+    const w=container.clientWidth,h=container.clientHeight;
     renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
     frameCamera(preset);
   }
@@ -108,7 +109,7 @@ export function createComponentPreview(container, { component, interactive = fal
   function setView(name) { pivot.rotation.set(0, 0, 0); frameCamera(['front', 'top', 'bottom', 'side'].includes(name) ? name : 'iso'); }
   function render(now) {
     frame = 0;
-    if (disposed || !visible || document.hidden || container.clientWidth < 2 || container.clientHeight < 2) return;
+    if (disposed || !active || !visible || document.hidden || container.clientWidth < 2 || container.clientHeight < 2) return;
     const dt = lastTime ? Math.min((now - lastTime) / 1000, .1) : 0; lastTime = now;
     if (rotating) { pivot.rotation.y += dt * .8; dirty = true; }
     const changing = controls?.update(); if (changing) dirty = true;
@@ -130,11 +131,13 @@ export function createComponentPreview(container, { component, interactive = fal
     else pivot.rotation.x += e.key === 'ArrowUp' ? -.18 : .18;
     invalidate();
   }; canvas.addEventListener('keydown', onKey);
-  const onVisibility = () => { if (!document.hidden) { lastTime = performance.now(); invalidate(); } }; document.addEventListener('visibilitychange', onVisibility);
+  const suspend=()=>{if(frame)cancelAnimationFrame(frame);frame=0;};
+  const setActive=value=>{active=!!value;if(!active){setAutoRotate(false);suspend();return;}const rect=container.getBoundingClientRect();visible=rect.width>1&&rect.height>1;resize();lastTime=performance.now();invalidate();};
+  const onVisibility = () => { if (!document.hidden) { lastTime = performance.now(); invalidate(); }else suspend(); }; document.addEventListener('visibilitychange', onVisibility);
   const resizeObserver = new ResizeObserver(resize); resizeObserver.observe(container);
-  const intersectionObserver = new IntersectionObserver(entries => { visible = entries[0]?.isIntersecting !== false; if (visible) { lastTime = performance.now(); invalidate(); } }, { rootMargin: '80px' }); intersectionObserver.observe(container);
+  const intersectionObserver = new IntersectionObserver(entries => { visible = entries[0]?.isIntersecting !== false; if (visible) { lastTime = performance.now(); resize();invalidate(); }else suspend(); }, { rootMargin: '80px' }); intersectionObserver.observe(container);
   const api = {
-    setComponent, setAutoRotate, setView,
+    setComponent, setAutoRotate, setView, setActive, isActive:()=>active&&visible&&!document.hidden,
     fit: () => frameCamera(preset), resize,
     zoom(amount) {
       const nextDistance = Math.max(radius * 1.25, Math.min(distance * 4, camera.position.length() * (amount > 0 ? .82 : 1.22)));

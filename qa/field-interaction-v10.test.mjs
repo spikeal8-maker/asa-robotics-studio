@@ -74,7 +74,7 @@ test('cup render has the same real recess and overall size as the shared descrip
  const cast=x=>new THREE.Raycaster(new THREE.Vector3(x,.2,0),new THREE.Vector3(0,-1,0)).intersectObject(model,true)[0]?.point.y;
  near(cast(-.015),.078,2e-6);near(cast(-.015+.025),.082,2e-6);
 });
-test('arch is a three-piece passage, with no invisible wall in its opening',()=>{
+test('arch has a continuous passage, with no invisible wall in its opening',()=>{
  const model=buildFieldObject({type:'arch',id:'arch',width:.3,depth:.12,height:.2,material:'wood',locked:true});model.updateMatrixWorld(true);
  const cast=y=>new THREE.Raycaster(new THREE.Vector3(0,y,1),new THREE.Vector3(0,0,-1)).intersectObject(model,true);
  assert.equal(cast(.12).length,0);assert.ok(cast(.18).length>0);

@@ -1,5 +1,9 @@
 import * as THREE from 'three';
 
+const SRGB_TO_LINEAR=Float32Array.from({length:256},(_,i)=>{const c=i/255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4;});
+const LINEAR_TO_SRGB=Uint8ClampedArray.from({length:8193},(_,i)=>{const c=i/4096;return (c<=.0031308?c*12.92:1.055*c**(1/2.4)-.055)*255;});
+export function litTextureChannel(channel,light){const byte=Math.max(0,Math.min(255,Math.round(channel))),index=Math.max(0,Math.min(8192,Math.round(SRGB_TO_LINEAR[byte]*light*4096)));return LINEAR_TO_SRGB[index];}
+
 // Deterministic software rendering of the actual Three.js triangles. The depth
 // buffer is essential for CAD: sorting whole triangles can draw a hidden rear
 // face over a hole, or split a motor housing into apparently disconnected bits.
@@ -267,7 +271,10 @@ export class CanvasSceneRenderer {
           let vv = (a * v0 + b * v1 + c * v2) / q; if (tex.flipY) vv = 1 - vv;
           vv = Math.max(0, Math.min(.999999, vv));
           const tp = ((vv * tex.height | 0) * tex.width + (uu * tex.width | 0)) * 4, td = tex.pixels;
-          r *= td[tp] / 255; g *= td[tp + 1] / 255; bb *= td[tp + 2] / 255; alpha *= td[tp + 3] / 255;
+          // Match the linear-light palette used for untextured CAD. Multiplying
+          // display bytes made the same material much darker as soon as it
+          // acquired a texture, hiding felt, rubber and printed surface detail.
+          r=litTextureChannel(s.r*td[tp]/255,light);g=litTextureChannel(s.g*td[tp+1]/255,light);bb=litTextureChannel(s.b*td[tp+2]/255,light);alpha*=td[tp+3]/255;
         }
         if (alpha <= .001) continue;
         if (alpha >= .999) pixels32[pi] = this.pack(r, g, bb);

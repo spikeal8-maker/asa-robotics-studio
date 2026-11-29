@@ -46,9 +46,9 @@ test('round battery choices are the two rear mounts; wrong holders and unfinishe
  assert.deepEqual(getStandardCompatibilityIssues({builderMode:'standard',parts:defaultRobotParts()}),[]);
 });
 
-test('preset courses use small real props, borderless rings and ordered invisible checkpoints',()=>{
- const lab=createFieldPresetV9('lab');assert.equal(lab.field.width,5);assert.equal(lab.objects.find(o=>o.type==='ball').radius,.035);assert.equal(lab.objects.find(o=>o.type==='can').height,.1152);
- const ring=createFieldPresetV9('kegelring');assert.equal(ring.field.diameter,1);assert.equal(ring.field.border,false);assert.equal(ring.objects.filter(o=>o.type==='can').length,8);
- const sumo=createFieldPresetV9('sumo');assert.equal(sumo.field.diameter,.77);assert.equal(sumo.field.boundaryWidth,.025);assert.equal(sumo.field.border,false);
- const s=createFieldPresetV9('s-line');assert.deepEqual(s.objects.filter(o=>o.zoneType==='checkpoint').map(o=>o.sequence),[1,2]);assert.equal(s.program.pattern,'line');
+test('preset courses keep real props, an open marked ring and ordered invisible checkpoints',()=>{
+ const lab=createFieldPresetV9('lab');assert.equal(lab.field.width,2.4);assert.equal(lab.objects.find(o=>o.type==='ball').radius,.035);assert.equal(lab.objects.find(o=>o.type==='can').height,.1152);
+ const ring=createFieldPresetV9('kegelring');assert.equal(ring.field.diameter,1);assert.equal(ring.field.border,true);assert.equal(ring.field.width,3);assert.equal(ring.field.shape,'rectangle');assert.equal(ring.objects.filter(o=>o.type==='can').length,8);
+ assert.equal(createFieldPresetV9('sumo'),null);
+ const s=createFieldPresetV9('s-line');assert.deepEqual(s.objects.filter(o=>o.zoneType==='checkpoint').map(o=>o.sequence),[1,2,3,4]);assert.equal(s.program.pattern,'line');assert.deepEqual(s.lines[0].points[0],s.lines[0].points.at(-1));
 });
