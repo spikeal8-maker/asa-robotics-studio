@@ -1,0 +1,107 @@
+{
+  "revision": 9,
+  "method": "Actual browser DOM and screenshots, application inside a resized same-origin iframe. No physical touchscreen/device emulation claimed.",
+  "screens": [
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "pageWidth": 320,
+      "scene": [
+        320,
+        324
+      ],
+      "catalog": [
+        320,
+        160
+      ],
+      "expandedPanel": [
+        308,
+        312
+      ],
+      "panelOffset": [
+        6,
+        90
+      ]
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "pageWidth": 390,
+      "scene": [
+        390,
+        568
+      ],
+      "catalog": [
+        390,
+        192
+      ]
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "pageWidth": 844,
+      "scene": [
+        844,
+        182
+      ],
+      "catalog": [
+        844,
+        132
+      ],
+      "expandedPanel": [
+        832,
+        170
+      ],
+      "panelOffset": [
+        6,
+        82
+      ]
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "pageWidth": 768,
+      "scene": [
+        768,
+        744
+      ],
+      "catalog": [
+        768,
+        192
+      ],
+      "expandedPanel": [
+        756,
+        732
+      ],
+      "panelOffset": [
+        6,
+        94
+      ]
+    }
+  ],
+  "checks": [
+    "document width equals viewport width",
+    "related views hidden at these widths",
+    "catalog is below scene with horizontal card scrolling",
+    "objects, track, and field settings tabs are reachable",
+    "expanded object panel stays inside scene",
+    "inverted track preview and property panel render",
+    "S-line preset loads and robot starts"
+  ],
+  "nativeTouchGestureTest": false,
+  "physicalDeviceTest": false,
+  "sourceSha256": {
+    "src/field-ui-v9.js": "07a6a9af0e91d08bd3941d70a215a009e814a3acb584bb74127bf5add6b9ac12",
+    "src/field-v9.css": "4b493242dd3481fe3f97d532539f0e67bbcf9a45be4ee077b0696081b011ee34",
+    "src/main.js": "6406569053a3ccb197fcf5ce2e4a644d32792c5686ec31348dabd7854b14ede6",
+    "src/constructor-v3.css": "031d88de256d8881fd444de2df8cc1de6579f9a68de4ebd03bcedccae4b8bc75"
+  }
+}

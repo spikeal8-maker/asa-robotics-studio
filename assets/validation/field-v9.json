@@ -1,0 +1,76 @@
+{
+  "revision": 9,
+  "passed": 24,
+  "checks": [
+    "repeated ramp placement excludes the moving surface and never accumulates height",
+    "bottom-origin prop placement lands on an external pedestal without counting itself",
+    "pointer projection uses a fixed drag plane for mouse and touch, rejecting a horizon ray",
+    "a catalog pointer released over side or bottom panels is outside the canvas",
+    "physics settles a released ball during pause without moving the robot or advancing run time",
+    "held props follow placement while editor gravity is active and settle after release",
+    "balls and cans remain dynamic; block and book locking changes actual physical behaviour",
+    "stacked book and empty can settle stably rather than repeatedly respawning at a raised height",
+    "fallen can survives JSON normalization, reset with preserved pose, and colour or mass edits",
+    "locking a fallen rectangular prop keeps its physical and visual orientation",
+    "material presets change rigid-body bounce instead of only changing the label",
+    "3D range sensor misses a low ball above its vertical field and detects it when lowered",
+    "sensor accounts for can height, horizontal field of view and module pitch",
+    "a small object between regular beam samples is detected by bounded target rays",
+    "white stripe on a black tile reverses actual dark/bright signals",
+    "paint colour and circular white boundary affect reflectance without adding collision walls",
+    "circular arena is one metre, borderless, and lets a robot push a can outside",
+    "checkpoint zones have no collider and swept entry catches a whole zone between frames",
+    "checkpoint direction and required order reject invalid entries without recording a pass",
+    "finish records elapsed time once after required checkpoints, and reset clears the course",
+    "route clock keeps running when the powered robot waits or stops at an obstacle",
+    "actual default author robot completes the S-line preset, both checkpoints and finish",
+    "beverage can shoulders, lid, rims and pull tab fit their declared 330 ml or 500 ml size",
+    "field preview uses the actual object geometry, actual sizes and independent resources"
+  ],
+  "measurements": {
+    "materialBounce": {
+      "paper": 0,
+      "rubber": 0.17824406481321184
+    },
+    "ballDetection": {
+      "high": 4,
+      "low": 0.22544959572736412
+    },
+    "authorSLine": {
+      "elapsed": 27.00307876902593,
+      "events": [
+        {
+          "id": "s-start",
+          "type": "start",
+          "time": 0
+        },
+        {
+          "id": "s-cp1",
+          "type": "checkpoint",
+          "time": 5.448804843988025
+        },
+        {
+          "id": "s-cp2",
+          "type": "checkpoint",
+          "time": 19.970437377620282
+        },
+        {
+          "id": "s-finish",
+          "type": "finish",
+          "time": 27.00307876902593
+        }
+      ]
+    }
+  },
+  "sourceSha256": {
+    "src/physics.js": "388c71decf0597a6056682cf038b0130c8f232cc57b5897f6d0e562af01203cf",
+    "src/scene.js": "410ebd400cc88a6475283e3c3c9563c0bf07d83da56dff323b6531e66ca85fe2",
+    "src/field-runtime-v9.js": "ac261e0b277cc0db47adeaada38cd75b2778baa67a11f83106711d64995bb9f4",
+    "src/field-geometry-v8.js": "77ba45abaf6400ee0d3fc37894b3a96df6a5795a6815f49ed96da9dfbc6e88b9",
+    "src/field-catalog-v9.js": "f953517a679bada3bcfe4fd7dc701120632b2c095a1686b9e9348767ab1f6fbf",
+    "src/catalog.js": "a14d9f4b5243f53d131c23564e94cc76e50ff4d586b164ffd25b8df8d69a1944",
+    "src/robot-model.js": "d1335721544449fcc6d9e8b931c4b3f09adbc830b0ec17ff351f34926aefb637"
+  },
+  "scope": "Digital tests of field runtime and mathematical pointer projection; no browser gesture or physical echo experiment.",
+  "physicalDeviceTest": false
+}

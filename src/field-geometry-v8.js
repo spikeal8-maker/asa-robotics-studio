@@ -5,14 +5,16 @@ export const isTerrainType = type => TERRAIN_TYPES.includes(type);
 const n=(v,d=0)=>Number.isFinite(Number(v))?Number(v):d;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export const FIELD_OBJECT_DEFAULTS = Object.freeze({
- wall:{width:.8,depth:.11,height:.24,color:'#d0cfc9',label:'Стена'},
- block:{width:.3,depth:.3,height:.1,color:'#d9b98a',label:'Брусок'},
- ball:{radius:.04,color:'#f07b68',label:'Мяч'},
- can:{radius:.033,height:.115,color:'#b8c4ce',label:'Банка'},
- ramp:{width:.3,depth:.3,height:.03,color:'#b4c5e4',label:'Заезд / съезд'},
- platform:{width:.3,depth:.3,height:.03,color:'#bdcde4',label:'Подиум'},
- hill:{width:.3,depth:.3,height:.02,color:'#acbfdc',label:'Подъём и спуск'},
- arch:{width:.3,depth:.08,height:.18,color:'#d7d4cb',label:'Арка'},
+ wall:{width:.8,depth:.11,height:.24,color:'#d0cfc9',label:'Стена',locked:true},
+ block:{width:.3,depth:.3,height:.1,color:'#d9b98a',label:'Брусок',mass:.45,locked:false},
+ book:{width:.17,depth:.24,height:.045,color:'#526793',label:'Книга',mass:.65,locked:false},
+ ball:{radius:.025,color:'#f07b68',label:'Мяч',mass:.006,locked:false},
+ can:{radius:.033,height:.115,color:'#b8c4ce',label:'Банка',mass:.015,locked:false},
+ ramp:{width:.3,depth:.3,height:.03,color:'#b4c5e4',label:'Заезд / съезд',locked:true},
+ platform:{width:.3,depth:.3,height:.03,color:'#bdcde4',label:'Подиум',locked:true},
+ hill:{width:.3,depth:.3,height:.02,color:'#acbfdc',label:'Подъём и спуск',locked:true},
+ arch:{width:.3,depth:.08,height:.18,color:'#d7d4cb',label:'Арка',locked:true},
+ zone:{width:.3,depth:.3,height:.002,color:'#95b4e9',label:'Чекпойнт',zoneType:'checkpoint',direction:null,sequence:1},
  'track-straight':{width:.3,depth:.3,height:.002,color:'#fafafa',label:'Прямая · 30 × 30'},
  'track-curve':{width:.3,depth:.3,height:.002,color:'#fafafa',label:'Поворот · 30 × 30'},
  'track-cross':{width:.3,depth:.3,height:.002,color:'#fafafa',label:'Перекрёсток · 30 × 30'},
@@ -20,7 +22,8 @@ export const FIELD_OBJECT_DEFAULTS = Object.freeze({
 });
 export function fieldObjectDimensions(o={}) {
  const scale=clamp(n(o.scale,1),.1,5),d=FIELD_OBJECT_DEFAULTS[o.type]||{width:.3,depth:.3,height:.01};
- return {width:clamp(n(o.width,d.width??(d.radius*2||.3))*scale,.005,10),depth:clamp(n(o.depth,d.depth??(d.radius*2||.3))*scale,.005,10),height:clamp(n(o.height,d.height??(d.radius*2||.01))*scale,.002,10),radius:clamp(n(o.radius,d.radius??.04)*scale,.005,2),scale};
+ const round=o.type==='ball'||o.type==='can',radius=n(o.radius,d.radius??.04),diameter=radius*2;
+ return {width:clamp((round?diameter:n(o.width,d.width??.3))*scale,.005,10),depth:clamp((round?diameter:n(o.depth,d.depth??.3))*scale,.005,10),height:clamp((o.type==='ball'?diameter:n(o.height,d.height??.01))*scale,.002,10),radius:clamp(radius*scale,.005,2),scale};
 }
 export function fieldLocalPoint(x,z,o) {const c=Math.cos(n(o.rotation)),s=Math.sin(n(o.rotation)),dx=x-n(o.x),dz=z-n(o.z);return{x:c*dx-s*dz,z:s*dx+c*dz};}
 function section(type,z,d){return type==='platform'?d.height:type==='hill'?d.height*Math.max(0,1-Math.abs(z)/(d.depth/2)):d.height*clamp(.5-z/d.depth,0,1);}

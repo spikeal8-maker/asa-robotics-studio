@@ -3,6 +3,7 @@ import { fieldObjectDimensions, isTerrainType, createTerrainSampler, terrainSurf
 import * as RobotModel from './robot-model.js';
 import { SERVO_RANGE } from './layout-settings-v6.js';
 import { getRobotPlacementOptions, getRobotMechanics, getRobotPusherPose, getRobotLineSensorPoints, getRobotRangeSensorPose, getRobotSupportPolygon, getRobotGroundProbes } from './robot-model.js';
+import { isMovableFieldObject, fieldHasBorders, fieldBounds, insideField, supportHeightForObject, seatedObjectPosition, resetCourse, updateCourse, getCourseSummary, colorReflectance } from './field-runtime-v9.js';
 
 /**
  * Browser-local robotics runtime.
@@ -13,6 +14,7 @@ import { getRobotPlacementOptions, getRobotMechanics, getRobotPusherPose, getRob
  * Distances are metres, angles radians, time seconds, gravity m/s².
  */
 const contexts = new WeakMap();
+const heldProps = new WeakMap();
 const FIXED_DT = 1 / 120;
 const TAU = Math.PI * 2;
 const n = (v, fallback = 0) => Number.isFinite(Number(v)) ? Number(v) : fallback;
@@ -20,8 +22,12 @@ const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
 const requiredSlots = ['chassis', 'controller', 'driver', 'motorLeft', 'motorRight', 'wheelLeft', 'wheelRight', 'battery'];
 const slotLabels = { chassis: 'шасси', controller: 'контроллер', driver: 'драйвер', motorLeft: 'левый мотор', motorRight: 'правый мотор', wheelLeft: 'левое колесо', wheelRight: 'правое колесо', battery: 'питание' };
-const dynamicTypes = new Set(['ball', 'can']);
 const trackTypes = new Set(['track-straight', 'track-curve', 'track-cross', 'track-tjunction', 'track-t']);
+// Teaching presets, not measured coefficients for a particular manufactured part.
+export const FIELD_MATERIAL_PHYSICS=Object.freeze({
+  plastic:{friction:.3,restitution:.5},felt:{friction:.65,restitution:.67},aluminium:{friction:.28,restitution:.12},
+  wood:{friction:.48,restitution:.12},paper:{friction:.55,restitution:.04},rubber:{friction:.85,restitution:.72}
+});
 
 export function getReadiness(state) {
   const parts = state.robot?.parts;
@@ -30,7 +36,7 @@ export function getReadiness(state) {
 }
 
 function fieldSize(state) {
-  return { width: clamp(n(state.field?.width, 5), 0.6, 20), depth: clamp(n(state.field?.depth, 5), 0.6, 20) };
+  return fieldBounds(state.field);
 }
 function localXZ(x, z, o) {
   const dx = x - n(o.x), dz = z - n(o.z), c = Math.cos(n(o.rotation)), s = Math.sin(n(o.rotation));
@@ -48,14 +54,11 @@ export function terrainHeight(state,x,z,referenceY=Infinity) {
   return sample(x,z,referenceY);
 }
 /** Put a newly created or dragged prop on a support instead of inside it. */
-export function propSupportHeight(state,x,z) {
-  let top=terrainHeight(state,x,z);
-  for(const o of state.objects || []) {
-    if(o.type!=='wall' && o.type!=='block')continue;
-    const p=localXZ(x,z,o),d=dimensions(o);
-    if(Math.abs(p.x)<=d.width/2 && Math.abs(p.z)<=d.depth/2)top=Math.max(top,n(o.y)+d.height);
-  }
-  return top;
+export function propSupportHeight(state,x,z,excludeId=null) {return supportHeightForObject(state.objects,x,z,excludeId);}
+export function beginObjectDrag(state,id){let held=heldProps.get(state);if(!held){held=new Set();heldProps.set(state,held);}held.add(id);}
+export function endObjectDrag(state,id){heldProps.get(state)?.delete(id);const p=contexts.get(state)?.props.get(id);if(p){p.body.type=CANNON.Body.DYNAMIC;p.body.collisionResponse=true;p.body.velocity.set(0,0,0);p.body.angularVelocity.set(0,0,0);p.body.wakeUp();}}
+export function placeFieldObject(state,object,x,z,options){
+  const p=seatedObjectPosition(state,object,x,z,options);Object.assign(object,p,{vx:0,vy:0,vz:0});delete object.physicsPosition;delete object.quaternion;return p;
 }
 
 function robotDims(state) {
@@ -133,18 +136,33 @@ export function getTerrainClearance(state, pose=state.sim) {
 
 function signature(state) {
   const r = robotDims(state), f = fieldSize(state);
-  return JSON.stringify([f.width, f.depth, r.width, r.depth, r.track, r.radiusL, r.radiusR, state.robot.parts?.servo, state.robot.parts?.chassis, state.robot.placements?.servo, state.robot.servoLevel, state.robot.parts?.topPlate, state.robot.parts?.standoffs, (state.objects || []).filter(o => !trackTypes.has(o.type)).map(o => [o.id, o.type, o.width, o.depth, o.height, o.radius, o.scale, o.mass, ...(dynamicTypes.has(o.type) ? [] : [o.x, o.z, o.y, o.rotation])])]);
+  return JSON.stringify([f.width, f.depth, f.circle,fieldHasBorders(state.field),r.width, r.depth, r.track, r.radiusL, r.radiusR, state.robot.parts?.servo, state.robot.parts?.chassis, state.robot.placements?.servo, state.robot.servoLevel, state.robot.parts?.topPlate, state.robot.parts?.standoffs, (state.objects || []).filter(o => !trackTypes.has(o.type)&&o.type!=='zone').map(o => [o.id, o.type, o.width, o.depth, o.height, o.radius, o.scale, o.mass,o.locked,o.material, ...(isMovableFieldObject(o) ? [] : [o.x, o.z, o.y, o.rotation])])]);
 }
 
-function addBox(ctx, size, position, yaw = 0, material = ctx.staticMaterial) {
+function addBox(ctx, size, position, yaw = 0, material = ctx.staticMaterial,object=null) {
   const body = new CANNON.Body({ mass: 0, material, collisionFilterGroup: 1, collisionFilterMask: 2 });
   body.addShape(new CANNON.Box(new CANNON.Vec3(size[0] / 2, size[1] / 2, size[2] / 2)));
-  body.position.set(...position); body.quaternion.setFromAxisAngle(new CANNON.Vec3(0, 1, 0), yaw); ctx.world.addBody(body); return body;
+  body.position.set(...position); body.quaternion.setFromAxisAngle(new CANNON.Vec3(0, 1, 0), yaw);
+  if(['wall','block','book'].includes(object?.type)&&Array.isArray(object.quaternion)&&object.quaternion.length===4&&object.quaternion.every(Number.isFinite)){body.quaternion.set(...object.quaternion);body.quaternion.normalize();}
+  body.fieldObject=object; ctx.world.addBody(body); return body;
 }
-function terrainSolid(object) {
+function terrainSolid(object,offsetY=0) {
   const data=getTerrainPolyhedron(object);
-  return new CANNON.ConvexPolyhedron({vertices:data.vertices.map(v=>new CANNON.Vec3(...v)),faces:data.faces});
+  return new CANNON.ConvexPolyhedron({vertices:data.vertices.map(v=>new CANNON.Vec3(v[0],v[1]-offsetY,v[2])),faces:data.faces});
 }
+function configureFieldMaterials(ctx){
+  ctx.fieldMaterials=new Map(Object.keys(FIELD_MATERIAL_PHYSICS).map(key=>[key,new CANNON.Material(key)]));
+  const legacy=[[ctx.staticMaterial,{friction:.45,restitution:.1}],[ctx.robotMaterial,{friction:.4,restitution:.1}],[ctx.ballMaterial,{friction:.35,restitution:.55}],[ctx.canMaterial,{friction:.4,restitution:.12}]];
+  for(const [key,mat] of ctx.fieldMaterials){
+    const a=FIELD_MATERIAL_PHYSICS[key];
+    for(const [other,b] of legacy)ctx.world.addContactMaterial(new CANNON.ContactMaterial(mat,other,{friction:Math.sqrt(a.friction*b.friction),restitution:other===ctx.staticMaterial||other===ctx.robotMaterial?a.restitution:Math.sqrt(a.restitution*b.restitution),contactEquationStiffness:1e7,contactEquationRelaxation:4}));
+  }
+  const entries=[...ctx.fieldMaterials];for(let i=0;i<entries.length;i++)for(let j=i;j<entries.length;j++){
+    const [ka,ma]=entries[i],[kb,mb]=entries[j],a=FIELD_MATERIAL_PHYSICS[ka],b=FIELD_MATERIAL_PHYSICS[kb];
+    ctx.world.addContactMaterial(new CANNON.ContactMaterial(ma,mb,{friction:Math.sqrt(a.friction*b.friction),restitution:Math.sqrt(a.restitution*b.restitution),contactEquationStiffness:1e7,contactEquationRelaxation:4}));
+  }
+}
+function fieldBodyMaterial(ctx,object,fallback){return ctx.fieldMaterials.get(object.material)||fallback;}
 
 function createContext(state) {
   const world = new CANNON.World({ gravity: new CANNON.Vec3(0, -9.81, 0), allowSleep: true });
@@ -158,32 +176,44 @@ function createContext(state) {
   world.addContactMaterial(new CANNON.ContactMaterial(ctx.staticMaterial, ctx.canMaterial, { friction: 0.4, restitution: 0.12 }));
   world.addContactMaterial(new CANNON.ContactMaterial(ctx.robotMaterial, ctx.ballMaterial, { friction: 0.25, restitution: 0.25 }));
   world.addContactMaterial(new CANNON.ContactMaterial(ctx.robotMaterial, ctx.canMaterial, { friction: 0.4, restitution: 0.1 }));
+  configureFieldMaterials(ctx);
   const f = fieldSize(state);
-  addBox(ctx, [f.width, 0.1, f.depth], [0, -0.05, 0]);
-  for (const sign of [-1, 1]) {
+  const floorSize=fieldHasBorders(state.field)?Math.max(f.width,f.depth):Math.max(20,f.width+4,f.depth+4);
+  const ground=addBox(ctx, [floorSize, 0.1, floorSize], [0, -0.05, 0]);ground.ignoreRangeSensor=true;
+  if(fieldHasBorders(state.field)&&!f.circle)for (const sign of [-1, 1]) {
     addBox(ctx, [0.04, 0.2, f.depth + 0.08], [sign * (f.width / 2 + 0.02), 0.08, 0]);
     addBox(ctx, [f.width + 0.08, 0.2, 0.04], [0, 0.08, sign * (f.depth / 2 + 0.02)]);
   }
+  if(fieldHasBorders(state.field)&&f.circle){const count=64,radius=f.diameter/2+.015;for(let i=0;i<count;i++){const a=i/count*TAU;addBox(ctx,[radius*TAU/count+.006,.2,.03],[Math.sin(a)*radius,.08,Math.cos(a)*radius],a);}}
   for (const o of state.objects || []) {
     const d = dimensions(o), y = n(o.y), yaw = n(o.rotation);
-    if (dynamicTypes.has(o.type)) {
+    if (isMovableFieldObject(o)) {
       const half = o.type === 'ball' ? d.radius : d.height / 2;
-      const body = new CANNON.Body({ mass: clamp(n(o.mass, o.type === 'ball' ? 0.12 : 0.08), 0.01, 20), material: o.type === 'ball' ? ctx.ballMaterial : ctx.canMaterial, collisionFilterGroup: 2, collisionFilterMask: 1 | 2 | 4, linearDamping: 0.08, angularDamping: o.type === 'ball' ? 0.05 : 0.16, sleepSpeedLimit: 0.025, sleepTimeLimit: 0.8 });
-      body.addShape(o.type === 'ball' ? new CANNON.Sphere(d.radius) : new CANNON.Cylinder(d.radius, d.radius, d.height, 20));
-      body.position.set(n(o.x), Math.max(y, propSupportHeight(state, n(o.x), n(o.z))) + half, n(o.z));
+      const body = new CANNON.Body({ mass: clamp(n(o.mass, o.type === 'ball' ? .006 : o.type==='can'?.015:.45), .001, 20), material: fieldBodyMaterial(ctx,o,o.type === 'ball' ? ctx.ballMaterial : ctx.canMaterial), collisionFilterGroup: 2, collisionFilterMask: 1 | 2 | 4, linearDamping: 0.08, angularDamping: o.type === 'ball' ? 0.08 : 0.2, sleepSpeedLimit: 0.018, sleepTimeLimit: 0.8 });
+      if(o.type==='ball')body.addShape(new CANNON.Sphere(d.radius));
+      else if(o.type==='can')body.addShape(new CANNON.Cylinder(d.radius,d.radius,d.height,24));
+      else if(isTerrainType(o.type))body.addShape(terrainSolid(o,half));
+      else if(o.type==='arch'){
+        const t=Math.min(.035*n(o.scale,1),d.width*.2);
+        for(const side of [-1,1])body.addShape(new CANNON.Box(new CANNON.Vec3(t/2,d.height*.39,d.depth/2)),new CANNON.Vec3(side*(d.width-t)/2,d.height*.39-half,0));
+        body.addShape(new CANNON.Box(new CANNON.Vec3(d.width/2,d.height*.11,d.depth/2)),new CANNON.Vec3(0,d.height*.89-half,0));
+      }else body.addShape(new CANNON.Box(new CANNON.Vec3(d.width/2,d.height/2,d.depth/2)));
+      body.fieldObject=o;
+      if(Array.isArray(o.physicsPosition)&&o.physicsPosition.length===3&&o.physicsPosition.every(Number.isFinite))body.position.set(n(o.x),y+half,n(o.z));
+      else body.position.set(n(o.x), Math.max(y, propSupportHeight(state, n(o.x), n(o.z),o.id)) + half, n(o.z));
       body.quaternion.setFromAxisAngle(new CANNON.Vec3(0, 1, 0), yaw);
       if (Array.isArray(o.quaternion) && o.quaternion.length === 4) body.quaternion.set(...o.quaternion.map(v => n(v)));
       body.velocity.set(n(o.vx), n(o.vy), n(o.vz));
       world.addBody(body); ctx.props.set(o.id, { body, half, last: null });
-    } else if (o.type === 'wall' || o.type === 'block') {
-      addBox(ctx, [d.width, d.height, d.depth], [n(o.x), y + d.height / 2, n(o.z)], yaw);
+    } else if (o.type === 'wall' || o.type === 'block'||o.type==='book') {
+      addBox(ctx, [d.width, d.height, d.depth], [n(o.x), y + d.height / 2, n(o.z)], yaw,fieldBodyMaterial(ctx,o,ctx.staticMaterial),o);
     } else if (isTerrainType(o.type)) {
-      const body = new CANNON.Body({ mass: 0, material: ctx.staticMaterial, collisionFilterGroup: 1, collisionFilterMask: 2 });
-      body.addShape(terrainSolid(o)); body.position.set(n(o.x), y, n(o.z)); body.quaternion.setFromAxisAngle(new CANNON.Vec3(0, 1, 0), yaw); world.addBody(body);
+      const body = new CANNON.Body({ mass: 0, material: fieldBodyMaterial(ctx,o,ctx.staticMaterial), collisionFilterGroup: 1, collisionFilterMask: 2 });
+      body.addShape(terrainSolid(o)); body.position.set(n(o.x), y, n(o.z)); body.quaternion.setFromAxisAngle(new CANNON.Vec3(0, 1, 0), yaw);body.fieldObject=o; world.addBody(body);
     } else if (o.type === 'arch') {
       const t = Math.min(.035 * n(o.scale, 1), d.width * .2), postHeight = d.height * .78;
-      for (const side of [-1, 1]) { const [x, z] = worldXZ(side * (d.width - t) / 2, 0, o); addBox(ctx, [t, postHeight, d.depth], [x, y + postHeight / 2, z], yaw); }
-      addBox(ctx, [d.width, d.height * 0.22, d.depth], [n(o.x), y + d.height * 0.89, n(o.z)], yaw);
+      for (const side of [-1, 1]) { const [x, z] = worldXZ(side * (d.width - t) / 2, 0, o); addBox(ctx, [t, postHeight, d.depth], [x, y + postHeight / 2, z], yaw,fieldBodyMaterial(ctx,o,ctx.staticMaterial),o); }
+      addBox(ctx, [d.width, d.height * 0.22, d.depth], [n(o.x), y + d.height * 0.89, n(o.z)], yaw,fieldBodyMaterial(ctx,o,ctx.staticMaterial),o);
     }
   }
   const r = robotDims(state), robotHeight = Math.max(0.075, Math.max(r.radiusL, r.radiusR) * 1.7);
@@ -252,9 +282,11 @@ function stepServo(state,dt,commands) {
 function syncExternalProps(ctx, state) {
   for (const o of state.objects || []) {
     const p = ctx.props.get(o.id); if (!p) continue;
+    const held=heldProps.get(state)?.has(o.id)===true;
+    p.body.type=held?CANNON.Body.KINEMATIC:CANNON.Body.DYNAMIC;p.body.collisionResponse=!held;
     const now = [n(o.x), n(o.y), n(o.z), n(o.rotation)];
-    if (p.last && now.some((v, i) => Math.abs(v - p.last[i]) > 1e-7)) {
-      p.body.position.set(now[0], Math.max(now[1],propSupportHeight(state,now[0],now[2])) + p.half, now[2]);
+    if (held||(p.last && now.some((v, i) => Math.abs(v - p.last[i]) > 1e-7))) {
+      p.body.position.set(now[0], Math.max(now[1],propSupportHeight(state,now[0],now[2],o.id)) + p.half, now[2]);
       p.body.quaternion.setFromAxisAngle(new CANNON.Vec3(0, 1, 0), now[3]);
       p.body.velocity.set(n(o.vx), n(o.vy), n(o.vz)); p.body.angularVelocity.set(0, 0, 0); p.body.aabbNeedsUpdate = true; p.body.wakeUp();
     }
@@ -269,8 +301,10 @@ function writeProps(ctx, state) {
     o.vx = b.velocity.x; o.vy = b.velocity.y; o.vz = b.velocity.z;
     o.physicsPosition = [b.position.x, b.position.y, b.position.z];
     o.quaternion = [b.quaternion.x, b.quaternion.y, b.quaternion.z, b.quaternion.w];
+    o.outOfArena=!insideField(state.field,b.position.x,b.position.z,-(o.type==='ball'?dimensions(o).radius:0));
     p.last = [o.x, o.y, o.z, n(o.rotation)];
   }
+  if((state.objects||[]).some(o=>isTerrainType(o.type)&&isMovableFieldObject(o)))ctx.terrainSample=createTerrainSampler(state.objects);
 }
 
 function circleRect(x, z, radius, rect) {
@@ -281,13 +315,25 @@ function robotBlocked(state, x, z, y, yaw, r) {
   const margin = Math.max(r.width / 2, r.track / 2 + 0.012), f = fieldSize(state),bottom=y+n(r.envelope?.min.y),top=y+n(r.envelope?.max.y,Math.max(r.radiusL,r.radiusR)*2+.06);
   const halfX = Math.abs(Math.cos(yaw)) * margin + Math.abs(Math.sin(yaw)) * r.depth / 2;
   const halfZ = Math.abs(Math.sin(yaw)) * margin + Math.abs(Math.cos(yaw)) * r.depth / 2;
-  if (Math.abs(x) > f.width / 2 - halfX || Math.abs(z) > f.depth / 2 - halfZ) return true;
+  if(fieldHasBorders(state.field)){
+    if(f.circle){if(Math.hypot(x,z)>f.diameter/2-Math.max(halfX,halfZ))return true;}
+    else if (Math.abs(x) > f.width / 2 - halfX || Math.abs(z) > f.depth / 2 - halfZ) return true;
+  }
   // Two discs approximate the chassis footprint and permit passing through an arch.
   const radius = margin, extension = Math.max(0, r.depth / 2 - radius * 0.72);
   const points = [-extension, 0, extension].map(t => [x - Math.sin(yaw) * t, z - Math.cos(yaw) * t]);
   for (const o of state.objects || []) {
+    if(isMovableFieldObject(o))continue;
     const d = dimensions(o); let rects = [];
-    if ((o.type === 'wall' || o.type === 'block') && bottom < n(o.y) + d.height - .005 && top > n(o.y)) rects = [{ ...o, width: d.width, depth: d.depth }];
+    if(o.type==='wall'||o.type==='block'||o.type==='book'){
+      let base=n(o.y),height=d.height,rect={...o,width:d.width,depth:d.depth};
+      if(Array.isArray(o.quaternion)&&o.quaternion.length===4){
+        const q=new CANNON.Quaternion(...o.quaternion),extent={x:0,y:0,z:0};q.normalize();
+        for(const x of [-d.width/2,d.width/2])for(const y of [-d.height/2,d.height/2])for(const z of [-d.depth/2,d.depth/2]){const v=q.vmult(new CANNON.Vec3(x,y,z));for(const key of ['x','y','z'])extent[key]=Math.max(extent[key],Math.abs(v[key]));}
+        base+=d.height/2-extent.y;height=extent.y*2;rect={...o,width:extent.x*2,depth:extent.z*2,rotation:0};
+      }
+      if(bottom<base+height-.005&&top>base)rects=[rect];
+    }
     if (o.type === 'arch' && bottom < n(o.y) + d.height && top > n(o.y)) {
       const t = Math.min(.035 * n(o.scale, 1), d.width * .2);
       rects = [-1, 1].map(sign => { const [xx, zz] = worldXZ(sign * (d.width - t) / 2, 0, o); return { x: xx, z: zz, width: t, depth: d.depth, rotation: n(o.rotation) }; });
@@ -316,22 +362,55 @@ function robotPoint(state, local) {
   point.x += n(s.x); point.y += n(s.y); point.z += n(s.z);
   return point;
 }
-function senseDistance(ctx, state, commands) {
-  const s = state.sim, r = robotDims(state), sensorPresent = state.robot?.parts ? !!state.robot.parts.sensor : state.robot?.sensor !== false;
-  if (!sensorPresent || commands.sensorConnected === false || state.robot?.sensor === false) { s.sensorRay = null; return Infinity; }
+function senseDistance(ctx,state,commands) {
+  const sim=state.sim,sensorPresent=state.robot?.parts?!!state.robot.parts.sensor:state.robot?.sensor!==false;
+  if(!sensorPresent||commands.sensorConnected===false||state.robot?.sensor===false){sim.sensorRay=null;return Infinity;}
   const mounted=state.robot?.parts?.chassis?getRobotRangeSensorPose(state.robot):null;
-  const p = mounted?null:sensorMount(state, 'sensor'), spec = state.robot?.specs?.sensor;
-  const rot = n(mounted?.yaw??p?.rotation), face = n(spec?.depth) / 2;
+  const p=mounted?null:sensorMount(state,'sensor'),spec=state.robot?.specs?.sensor,rot=n(mounted?.yaw??p?.rotation),face=n(spec?.depth)/2;
   const origin=mounted?.origin||{x:n(p.x)-Math.sin(rot)*face,y:n(p.y)+(p.deck==='underside'?-1:1)*n(spec?.height)/2,z:n(p.z)-Math.cos(rot)*face};
-  const from = robotPoint(state, [origin.x,origin.y,origin.z]);
-  const q = new CANNON.Quaternion(); q.setFromEuler(n(s.pitch), n(s.yaw), n(s.roll), 'YXZ');
-  const direction = q.vmult(new CANNON.Vec3(-Math.sin(rot), 0, -Math.cos(rot)));
-  const to = from.vadd(direction.scale(4));
-  ctx.rayResult.reset();
-  ctx.world.raycastClosest(from, to, { collisionFilterMask: 1 | 2, skipBackfaces: true, checkCollisionResponse: false }, ctx.rayResult);
-  const distance = ctx.rayResult.hasHit ? clamp(ctx.rayResult.distance, 0.005, 4) : 4;
-  s.sensorRay = { origin: from.toArray(), direction: direction.toArray(), length: distance };
-  return distance;
+  const from=robotPoint(state,[origin.x,origin.y,origin.z]),q=new CANNON.Quaternion();q.setFromEuler(n(sim.pitch),n(sim.yaw),n(sim.roll),'YXZ');
+  const pitch=n(mounted?.pitch,state.robot.sensorPitch?state.robot.sensorPitch*Math.PI/180:0),cp=Math.cos(pitch);
+  const forward=q.vmult(new CANNON.Vec3(-Math.sin(rot)*cp,Math.sin(pitch),-Math.cos(rot)*cp));
+  const right=q.vmult(new CANNON.Vec3(Math.cos(rot),0,-Math.sin(rot))),up=right.cross(forward);up.normalize();
+  const isPing=state.robot.parts?.sensor==='sensor-ping3';
+  const horizontal=clamp(n(state.robot.sensorHorizontalFov,15),1,90),vertical=clamp(n(state.robot.sensorVerticalFov,15),1,90),maxDistance=clamp(n(state.robot.sensorMaxRange,isPing?3:4),.1,8),minimumDistance=isPing?.03:.02;
+  const key=[origin.x,origin.y,origin.z,rot,pitch,horizontal,vertical,maxDistance,minimumDistance].map(v=>Math.round(v*1e5)).join(',');
+  // A bounded update cadence prevents a 3D beam model multiplying physics work
+  // at 120 Hz. Editing (dt=0 / paused) remains immediately inspectable.
+  if(sim.running&&ctx.rangeCache&&ctx.rangeCache.key===key&&ctx.world.time-ctx.rangeCache.time<.06){sim.sensorRay={...ctx.rangeCache.ray,origin:from.toArray(),direction:forward.toArray(),right:right.toArray(),up:up.toArray()};return ctx.rangeCache.distance;}
+  const tanH=Math.tan(horizontal*Math.PI/360),tanV=Math.tan(vertical*Math.PI/360),directions=[],seen=new Set();
+  function addDirection(h,v){
+    const ellipse=Math.hypot(h/tanH,v/tanV);if(ellipse>1){h/=ellipse;v/=ellipse;}
+    const id=Math.round(h*1e5)+','+Math.round(v*1e5);if(seen.has(id))return;seen.add(id);
+    const d=forward.vadd(right.scale(h)).vadd(up.scale(v));d.normalize();directions.push(d);
+  }
+  addDirection(0,0);for(let i=0;i<8;i++){const a=i/8*TAU;addDirection(Math.cos(a)*tanH,Math.sin(a)*tanV);}
+  // Aim extra sample rays at nearby shapes and their vertical extremities.
+  // This catches a small ball between regular beam samples without flattening
+  // the sensor's vertical field of view into a 2D horizontal distance test.
+  const candidates=ctx.world.bodies.filter(body=>body!==ctx.robotBody&&!body.ignoreRangeSensor&&(body.collisionFilterGroup&(1|2))!==0).map(body=>({body,delta:body.position.vsub(from)})).filter(({body,delta})=>delta.dot(forward)>-body.boundingRadius&&delta.length()<maxDistance+body.boundingRadius).sort((a,b)=>a.delta.lengthSquared()-b.delta.lengthSquared()).slice(0,12);
+  for(const {body} of candidates){
+    body.updateAABB();
+    const center=body.aabb.lowerBound.vadd(body.aabb.upperBound).scale(.5);
+    for(const point of [center,new CANNON.Vec3(center.x,body.aabb.lowerBound.y,center.z),new CANNON.Vec3(center.x,body.aabb.upperBound.y,center.z)]){
+      const delta=point.vsub(from),f=delta.dot(forward);if(f<=.002)continue;
+      const h=delta.dot(right)/f,v=delta.dot(up)/f;
+      if(Math.hypot(h/tanH,v/tanV)>1+body.boundingRadius/Math.max(f*Math.min(tanH,tanV),.001))continue;
+      addDirection(h,v);
+    }
+  }
+  let distance=maxDistance,hitObjectId=null,hitDirection=forward;
+  for(const direction of directions){
+    ctx.world.raycastAll(from,from.vadd(direction.scale(maxDistance)),{collisionFilterMask:1|2,skipBackfaces:true,checkCollisionResponse:false},result=>{
+      // Grazing echoes from the continuous floor are deliberately excluded in
+      // this educational model. Vertical obstacles and raised surfaces count.
+      if(result.body?.ignoreRangeSensor||result.distance<.005||result.distance>=distance)return;
+      distance=result.distance;hitObjectId=result.body?.fieldObject?.id||null;hitDirection=direction;
+    });
+  }
+  sim.sensorTooClose=distance<minimumDistance;distance=Math.max(distance,minimumDistance);
+  const ray={origin:from.toArray(),direction:forward.toArray(),right:right.toArray(),up:up.toArray(),hitDirection:hitDirection.toArray(),length:distance,horizontalFov:horizontal,verticalFov:vertical,minimumDistance,maxDistance,hitObjectId,model:'bounded-3d-cone'};
+  sim.sensorRay=ray;ctx.rangeCache={key,time:ctx.world.time,distance,ray};return distance;
 }
 
 /** Local X/Z centre lines used by both tile rendering and the line sensor. */
@@ -347,19 +426,19 @@ export function tilePaths(type, size = 0.3) {
 
 function lineSegments(ctx, state) {
   const trackObjects = (state.objects || []).filter(o => trackTypes.has(o.type));
-  const key = JSON.stringify([state.lines || [], trackObjects.map(o => [o.type, o.x, o.z, o.y, o.rotation, o.width, o.depth, o.scale])]);
+  const key = JSON.stringify([state.lines || [], trackObjects.map(o => [o.type, o.x, o.z, o.y, o.rotation, o.width, o.depth, o.scale,o.inverted,o.lineColor,o.color,o.lineWidth])]);
   if (key === ctx.lineKey) return ctx.lineSegments;
   const all = [];
-  function append(points, width = 0.02, surfaceY=null) {
+  function append(points, width = 0.02, surfaceY=null,reflectance=0) {
     for (let i = 1; i < points.length; i++) {
       const a = points[i - 1], b = points[i], dx = n(b[0]) - n(a[0]), dz = n(b[1]) - n(a[1]), length = Math.hypot(dx, dz);
-      if (length > 0.0001) all.push({ ax: n(a[0]), az: n(a[1]), bx: n(b[0]), bz: n(b[1]), dx: dx / length, dz: dz / length, length, width, surfaceY });
+      if (length > 0.0001) all.push({ ax: n(a[0]), az: n(a[1]), bx: n(b[0]), bz: n(b[1]), dx: dx / length, dz: dz / length, length, width, surfaceY,reflectance });
     }
   }
-  for (const line of state.lines || []) append(line.points || [], n(line.width, 0.02));
+  for (const line of state.lines || []) append(line.points || [], n(line.width, 0.02),null,colorReflectance(line.color,0));
   for (const o of trackObjects) {
     const paths = tilePaths(o.type, dimensions(o).width);
-    for (const path of paths) append(path.map(([x, z]) => worldXZ(x, z, o)), n(o.lineWidth, 0.02)*dimensions(o).scale,n(o.y));
+    for (const path of paths) append(path.map(([x, z]) => worldXZ(x, z, o)), n(o.lineWidth, 0.02)*dimensions(o).scale,n(o.y),o.inverted?1:colorReflectance(o.lineColor,0));
   }
   ctx.lineKey = key; ctx.lineSegments = all; return all;
 }
@@ -367,16 +446,27 @@ function sampleLineSensors(ctx, state, commands) {
   const count = clamp(Math.round(n(state.robot?.lineSensorCount, 3)), 1, 3);
   if ((state.robot?.parts && !state.robot.parts.lineSensor) || commands.lineSensorConnected === false) { state.sim.lineSignals = []; return; }
   const points=lineProbePoints(state,count), segments = lineSegments(ctx, state);
-  state.sim.lineSignals = points.map(local => {
+  state.sim.lineReflectance = points.map(local => {
     const point = robotPoint(state, [local.x,local.y,local.z]);
     const limit=state.robot?.parts?.lineSensor==="lineSensor-tcrt5000"?.015:.04;
-    return segments.some(seg => {
+    let reflectance=colorReflectance(state.field?.color,1),surface=ctx.terrainSample(point.x,point.z,n(state.sim.y)+.012),readable=point.y-surface>=0&&point.y-surface<=limit;
+    for(const o of state.objects||[]){
+      if(!trackTypes.has(o.type))continue;
+      const p=localXZ(point.x,point.z,o),d=dimensions(o),height=point.y-n(o.y);
+      if(height<0||height>limit||Math.abs(p.x)>d.width/2||Math.abs(p.z)>d.depth/2)continue;
+      reflectance=o.inverted?0:colorReflectance(o.color,1);readable=true;
+    }
+    const f=fieldSize(state);
+    if(f.circle&&state.field?.lineBoundary!==false){const distance=Math.hypot(point.x,point.z),band=clamp(n(state.field?.boundaryWidth,.02),.005,.1);if(Math.abs(distance-f.diameter/2)<=band/2)reflectance=colorReflectance(state.field?.boundaryColor,1);}
+    for(const seg of segments){
       const surface=seg.surfaceY===null?ctx.terrainSample(point.x,point.z):seg.surfaceY;
-      const height=point.y-surface;if(height<0||height>limit)return false;
+      const height=point.y-surface;if(height<0||height>limit)continue;
       const t = clamp((point.x - seg.ax) * seg.dx + (point.z - seg.az) * seg.dz, 0, seg.length);
-      return Math.hypot(seg.ax + seg.dx * t - point.x, seg.az + seg.dz * t - point.z) <= seg.width / 2 + .0015;
-    });
+      if(Math.hypot(seg.ax+seg.dx*t-point.x,seg.az+seg.dz*t-point.z)<=seg.width/2+.0015){reflectance=seg.reflectance;readable=true;}
+    }
+    return readable?reflectance:null;
   });
+  state.sim.lineSignals=state.sim.lineReflectance.map(value=>value!==null&&value<.5);
 }
 function lineProbePoints(state,count=3) {
   if(state.robot?.parts?.chassis)return getRobotLineSensorPoints(state.robot);
@@ -497,8 +587,9 @@ function driveStep(ctx, state, dt, commands) {
 
 export function invalidateSimulation(state) { contexts.delete(state); }
 
-export function resetSimulation(state) {
+export function resetSimulation(state,{preserveObjectPose=false}={}) {
   contexts.delete(state);
+  heldProps.delete(state);
   // A restart chooses the ground-level route, independent of the last run's altitude.
   state.sim.y=0;state.sim.pitch=0;state.sim.roll=0;
   const start = state.field?.start || { x: -1.45, z: 1.3, yaw: 0 }, f = fieldSize(state), r = robotDims(state);
@@ -507,14 +598,16 @@ export function resetSimulation(state) {
   const support = supportAt(state, x, z, yaw, r);
   Object.assign(state.sim, { x, z, yaw, y: support.height, pitch: support.pitch, roll: support.roll, time: 0, running: false, left: 0, right: 0, speed: 0, altitude: support.height, slope: support.pitch * 180 / Math.PI, grounded: true, wheelAngleL: 0, wheelAngleR: 0, servoAngle:clamp(n(state.robot.servoAngle),SERVO_RANGE.min,SERVO_RANGE.max), _turnRemaining: 0, _segment: 0, _verticalSpeed: 0, status: 'Готов к запуску' });
   for (const o of state.objects || []) {
-    if (!dynamicTypes.has(o.type)) continue;
+    if (!isMovableFieldObject(o)) continue;
     o.vx = 0; o.vy = 0; o.vz = 0;
-    o.y = Math.max(n(o.y), propSupportHeight(state,n(o.x),n(o.z)));
+    if(preserveObjectPose&&Array.isArray(o.physicsPosition)&&o.physicsPosition.length===3&&o.physicsPosition.every(Number.isFinite)&&Array.isArray(o.quaternion)&&o.quaternion.length===4&&o.quaternion.every(Number.isFinite))continue;
+    o.y = Math.max(n(o.y), propSupportHeight(state,n(o.x),n(o.z),o.id));
     delete o.physicsPosition; delete o.quaternion;
   }
   contexts.delete(state);
   const ctx = createContext(state); syncExternalProps(ctx, state);
   state.sim.distance = senseDistance(ctx, state, { sensorConnected: state.circuit?.sensorConnected !== false });
+  resetCourse(state);
   return state;
 }
 
@@ -528,12 +621,22 @@ export function stepSimulation(state, dt, commands = {}) {
   positionRobotBody(ctx, sim);
   sim.distance = senseDistance(ctx, state, commands);
   sampleLineSensors(ctx, state, commands);
-  if (!sim.running || n(dt) <= 0) { stepServo(state,clamp(n(dt),0,.25),commands);positionPusherBodies(ctx,state,0);sim.left = 0; sim.right = 0; sim.speed = 0; writeProps(ctx, state); return sim; }
+  if (!sim.running || n(dt) <= 0) {
+    sim.left=0;sim.right=0;sim.speed=0;
+    ctx.robotBody.velocity.set(0,0,0);ctx.robotBody.angularVelocity.set(0,0,0);
+    ctx.editorAccumulator=n(ctx.editorAccumulator)+clamp(n(dt),0,.1);
+    let editorSteps=0;while(ctx.editorAccumulator+1e-10>=FIXED_DT&&editorSteps++<12){
+      stepServo(state,FIXED_DT,commands);positionPusherBodies(ctx,state,FIXED_DT);
+      ctx.world.step(FIXED_DT);positionRobotBody(ctx,sim);positionPusherBodies(ctx,state,0);ctx.editorAccumulator-=FIXED_DT;
+    }
+    writeProps(ctx,state);sim.distance=senseDistance(ctx,state,commands);sampleLineSensors(ctx,state,commands);return sim;
+  }
   // The host supplies elapsed time. Clamp only long background-tab gaps; all
   // ordinary frames are accumulated and integrated at the same fixed step.
   ctx.accumulator += clamp(n(dt), 0, 0.25);
   let steps = 0;
   while (ctx.accumulator + 1e-10 >= FIXED_DT && steps++ < 30) {
+    const previous={x:n(sim.x),z:n(sim.z)};
     sim.distance = senseDistance(ctx, state, commands);
     driveStep(ctx, state, FIXED_DT, commands);
     stepServo(state,FIXED_DT,commands);
@@ -542,6 +645,8 @@ export function stepSimulation(state, dt, commands = {}) {
     positionPusherBodies(ctx,state,0);
     positionRobotBody(ctx, sim);
     ctx.robotBody.velocity.set(0, 0, 0); ctx.robotBody.angularVelocity.set(0, 0, 0);
+    updateCourse(state,previous,{x:sim.x,z:sim.z},FIXED_DT);
+    sim.outOfArena=!insideField(state.field,sim.x,sim.z);
     sim.time = n(sim.time) + FIXED_DT;
     ctx.accumulator -= FIXED_DT;
   }
@@ -550,3 +655,6 @@ export function stepSimulation(state, dt, commands = {}) {
   sampleLineSensors(ctx, state, commands);
   return sim;
 }
+
+export function stepEditorPhysics(state,dt,commands={}){if(state?.sim?.running)return state.sim;return stepSimulation(state,dt,commands);}
+export { getCourseSummary };

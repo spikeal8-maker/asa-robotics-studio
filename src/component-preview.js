@@ -25,7 +25,7 @@ function disposeModel(model) {
  * contexts and rasterize only while visible, after a change, or during hover.
  * The large inspector uses the same geometry and supports orbit/zoom/bottom view.
  */
-export function createComponentPreview(container, { component, interactive = false, autoRotate = false, mini = false } = {}) {
+export function createComponentPreview(container, { component, interactive = false, autoRotate = false, mini = false, modelFactory = buildComponentModel } = {}) {
   if (!container) throw new Error('A preview container is required');
   let disposed = false, visible = true, dirty = true, frame = 0, rotating = false, lastTime = 0, lastRender = 0;
   let model = null, selected = null, radius = .05, distance = .25, preset = 'iso';
@@ -87,7 +87,7 @@ export function createComponentPreview(container, { component, interactive = fal
   function setComponent(value) {
     selected = typeof value === 'string' ? getComponent(value) : value;
     if (model) { pivot.remove(model); disposeModel(model); }
-    model = selected ? addModelEdges(buildComponentModel(selected), { opacity: mini ? .76 : .8 }) : null;
+    model = selected ? addModelEdges(modelFactory(selected), { opacity: mini ? .76 : .8 }) : null;
     if (model) {
       const box = new THREE.Box3().setFromObject(model), size = box.getSize(new THREE.Vector3()), center = box.getCenter(new THREE.Vector3());
       if (![size.x, size.y, size.z].every(Number.isFinite) || size.length() <= 0) throw new Error('Component geometry has no finite bounds');

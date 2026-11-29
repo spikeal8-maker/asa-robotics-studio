@@ -11,15 +11,15 @@ const fits = {
     topPlate: ['topPlate-user-wide-copy'], motorMounts: ['mount-user-tt'], caster: ['caster-swivel-21'], casterRiser: ['caster-riser-user'],
     servo: ['servo-sg90'], auxServo: [], powerSwitch: ['power-switch'], auxSwitch: ['power-switch-kcd1'] },
   [round]: { ...common, standoffs: ['standoffs-hex-35'], motorLeft: ['motor-n20'], motorRight: ['motor-n20'], wheelLeft: ['wheel-n20-42'], wheelRight: ['wheel-n20-42'],
-    battery: ['battery-2x18650', 'battery-3aa', 'battery-4aa'], topPlate: ['topPlate-round-160'], motorMounts: ['mount-n20-round'],
+    battery: ['battery-2x18650-longmount', 'battery-holder-9v-open'], topPlate: ['topPlate-round-160'], motorMounts: ['mount-n20-round'],
     caster: ['caster-ball'], casterRiser: ['caster-riser-round'], servo: [], auxServo: [], powerSwitch: ['power-switch'], auxSwitch: [] },
 };
 function reasonFor(slot, part, chassis) {
   if (part.id === 'motor-tt-metal' && chassis === author) return 'Корпус TT 90:1 пересекается с пластиной и креплением. Здесь проверен мотор TT 48:1.';
   if (/^motor/.test(slot) && slot !== 'motorMounts') return chassis === round ? 'Круглое основание рассчитано на моторы N20 с D-валом 3 мм.' : 'На этом основании предусмотрены крепления TT. Для N20 выберите круглую сборку.';
   if (/^wheel/.test(slot)) return chassis === round ? 'Здесь используются колёса 42 мм с D-посадкой 3 мм. Другая высота требует нового крепления задней опоры.' : 'Стандартная высота задней опоры согласована с TT65. Другому диаметру нужна отдельная компоновка опоры.';
-  if (slot === 'servo' || slot === 'auxServo') return chassis === round ? 'На круглой платформе пока нет согласованного выреза и крепления толкателя.' : slot === 'auxServo' ? 'В стандартной сборке предусмотрен один SG90 в основном монтажном окне.' : 'Вырез и отверстия рассчитаны на SG90. Этот корпус в них не помещается.';
-  if (slot === 'battery') return chassis === round ? 'Этот отсек выходит за предусмотренную зону или мешает стойкам. Здесь подходят 2 × 18650, 3 AA и 4 AA.' : 'Для этого держателя нет согласованного крепления на данной пластине.';
+  if (slot === 'servo' || slot === 'auxServo') return chassis === round ? 'Вырез SG90 предусмотрен, но зона движения толкателя ещё не согласована. Для рабочего толкателя выберите авторскую сборку.' : slot === 'auxServo' ? 'В стандартной сборке предусмотрен один SG90 в основном монтажном окне.' : 'Вырез и отверстия рассчитаны на SG90. Этот корпус в них не помещается.';
+  if (slot === 'battery') return chassis === round ? 'На круглой платформе предусмотрены задние крепления для 2 × 18650 с продольными отверстиями и держателя «Кроны». Этот отсек не подходит.' : 'Для этого держателя нет согласованного крепления на данной пластине.';
   if (slot === 'standoffs') return 'Эта компоновка рассчитана на стойки M3 длиной ' + (chassis === round ? '35' : '30') + ' мм.';
   if (slot === 'topPlate' || slot === 'motorMounts' || slot === 'casterRiser') return 'Монтажные отверстия этой детали не совпадают с выбранным основанием.';
   if (slot === 'caster') return 'Высота и отверстия опоры не соответствуют выбранной ходовой части.';

@@ -1,0 +1,41 @@
+{
+  "revision": 9,
+  "passed": 10,
+  "checks": [
+    "lower: fixed wooden support and actual 50 mm ball survive project normalization",
+    "lower: ball initially clears actual installed robot triangles",
+    "lower: paused servo removes the ball while drive and pedestal remain stationary",
+    "lower: running servo removes the ball while drive and pedestal remain stationary",
+    "lower: unpowered servo leaves the real ball and fixed support in place",
+    "upper: fixed wooden support and actual 50 mm ball survive project normalization",
+    "upper: ball initially clears actual installed robot triangles",
+    "upper: paused servo removes the ball while drive and pedestal remain stationary",
+    "upper: running servo removes the ball while drive and pedestal remain stationary",
+    "upper: unpowered servo leaves the real ball and fixed support in place"
+  ],
+  "measurements": {
+    "lower": {
+      "initialMeshClearance": 0.017305110495987826,
+      "pedestalHeight": 0.032999999999999995,
+      "ballDiameter": 0.05,
+      "pausedDisplacement": 0.28767813014069304,
+      "runningDisplacement": 0.28767813014069304
+    },
+    "upper": {
+      "initialMeshClearance": 0.017305110495987833,
+      "pedestalHeight": 0.067,
+      "ballDiameter": 0.05,
+      "pausedDisplacement": 0.28557618410196617,
+      "runningDisplacement": 0.28557618410196617
+    }
+  },
+  "sourceSha256": {
+    "src/pusher-experiment-v6.js": "683be329779ccac42e34bd5575674e33922548f1217824ff8c892df6be57fb69",
+    "src/physics.js": "388c71decf0597a6056682cf038b0130c8f232cc57b5897f6d0e562af01203cf",
+    "src/robot-model.js": "d1335721544449fcc6d9e8b931c4b3f09adbc830b0ec17ff351f34926aefb637",
+    "src/field-catalog-v9.js": "f953517a679bada3bcfe4fd7dc701120632b2c095a1686b9e9348767ab1f6fbf",
+    "qa/pusher-v9.test.mjs": "be5a77cdac934591c63edfb074dfebdfe68d39879d9ab8346576a8fd7de12884"
+  },
+  "scope": "Two-level author chassis, triangle clearance and Cannon simulation in pause/run modes; no physical robot test.",
+  "physicalDeviceTest": false
+}

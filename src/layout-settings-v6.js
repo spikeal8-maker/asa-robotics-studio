@@ -11,18 +11,22 @@ export function normalizeAssemblySettings(robot) {
   robot.servoLevel = robot.servoLevel === 'upper' ? 'upper' : 'lower';
   robot.lineSensorLayout = ['front','inset','narrow','wide'].includes(robot.lineSensorLayout) ? robot.lineSensorLayout : 'front';
   robot.rangeMount = 'bracket';
+  robot.roundRangeMount = robot.roundRangeMount === 'upper' ? 'upper' : 'under';
+  robot.roundLineLayout = ['front','wide','near'].includes(robot.roundLineLayout) ? robot.roundLineLayout : 'front';
   robot.powerSwitchOn = robot.parts?.powerSwitch ? robot.powerSwitchOn !== false : true;
   robot.accessoryPowerOn = robot.parts?.auxSwitch ? robot.accessoryPowerOn !== false : true;
   return robot;
 }
 
-export function readAssemblySettings(robot = {}, version = 8) {
+export function readAssemblySettings(robot = {}, version = 9) {
   const previousAngle = Number(robot.servoAngle);
   return {
     servoAngle: angle(version < 6 ? (Number.isFinite(previousAngle) ? previousAngle : 0) + 90 : robot.servoAngle),
     servoLevel: robot.servoLevel === 'upper' ? 'upper' : 'lower',
     lineSensorLayout: ['front','inset','narrow','wide'].includes(robot.lineSensorLayout) ? robot.lineSensorLayout : (version < 7 ? 'narrow' : version < 8 ? 'inset' : 'front'),
     rangeMount: 'bracket',
+    roundRangeMount: robot.roundRangeMount === 'upper' ? 'upper' : 'under',
+    roundLineLayout: ['front','wide','near'].includes(robot.roundLineLayout) ? robot.roundLineLayout : 'front',
     powerSwitchOn: robot.powerSwitchOn !== false,
     accessoryPowerOn: robot.accessoryPowerOn !== false,
   };

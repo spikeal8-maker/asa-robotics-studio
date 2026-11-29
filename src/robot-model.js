@@ -483,13 +483,13 @@ export function getRobotMassProperties(config) {
     const placement = resolvedPlacement(config, slot), height = number(spec.height, .01);
     let x = 0, y = l.baseY, z = 0;
     if (/^motor(Left|Right)$/.test(slot)) {
-      const motor = l.motors[slot], localX = -motor.side * motor.shaftCenter[0], localZ = motor.shaftCenter[2];
+      const motor = l.motors[slot], localX = (l.roundV8 ? motor.side : -motor.side) * motor.shaftCenter[0], localZ = motor.shaftCenter[2];
       const c = Math.cos(motor.rotation), s = Math.sin(motor.rotation);
       x = motor.x + localX * c + localZ * s; y = motor.y; z = motor.z - localX * s + localZ * c;
     } else if (slot === 'standoffs') {
       x = placement.x; z = placement.z + l.mounts.reduce((a, p) => a + p[1], 0) / l.mounts.length; y = placement.y + l.gap / 2;
     } else if (slot === 'motorMounts') {
-      x = placement.x; y = l.baseY + l.thickness - .027 + .0155 + placement.y; z = l.mechanicalProfile.bracketZ + placement.z;
+      x = placement.x; y = (l.roundV8 ? l.baseY-height/2 : l.baseY + l.thickness - .027 + .0155) + placement.y; z = l.mechanicalProfile.bracketZ + placement.z;
     } else if (slot === 'caster') {
       x = placement.x; y = placement.y + l.caster.height / 2; z = placement.z + (l.caster.effectiveId === 'caster-swivel-21' ? .005 : 0);
     } else if (slot === 'powerSwitch' || slot === 'auxSwitch') {
@@ -710,7 +710,8 @@ export function createRobotModel(config, onField = false) {
     const holder=new THREE.Group(),model=buildComponentModel(spec('battery'));
     holder.add(model);
     const datum=model.userData.batteryMountDatum;
-    if(p.fasteners && model.userData.mountingHoles?.length)for(const h of model.userData.mountingHoles){
+    if(p.fasteners&&l.roundV8){const hardware=buildRoundSupports(config,'batteryFasteners',l);if(hardware)holder.add(hardware);}
+    if(p.fasteners && !l.roundV8 && model.userData.mountingHoles?.length)for(const h of model.userData.mountingHoles){
       const top=number(datum?.headTopY,p.battery==='battery-2x18650'?.00115:.0015);
       const thick=resolvedPlacement(config,'battery')?.deck==='upper'?l.topThickness:l.thickness;
       const bolt=countersunkScrew(.008,colors,.002,.0038,.0009);bolt.name='battery-mount-screw';bolt.position.set(h.center[0],top,h.center[2]);holder.add(bolt);
