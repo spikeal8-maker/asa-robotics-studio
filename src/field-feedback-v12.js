@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {fieldInkDepthV16} from './field-decals-v16.js';
 
 const finite=(v,f=0)=>Number.isFinite(Number(v))?Number(v):f;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -30,20 +31,19 @@ function checkpointNumberTexture(text) {
   if(typeof document!=='undefined'){
     const canvas=document.createElement('canvas');canvas.width=canvas.height=size;const context=canvas.getContext('2d');
     if(typeof context?.fillText==='function'){
-      context.clearRect(0,0,size,size);context.textAlign='center';context.textBaseline='middle';context.font=`700 ${text.length>2?64:88}px Arial, sans-serif`;
-      context.lineJoin='round';context.lineWidth=9;context.strokeStyle='rgba(255,255,255,.94)';context.strokeText(text,64,68,118);
-      context.fillStyle='#31445b';context.fillText(text,64,68,118);
-      const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;texture.generateMipmaps=false;texture.minFilter=THREE.LinearFilter;return texture;
+      context.clearRect(0,0,size,size);context.textAlign='center';context.textBaseline='middle';context.font=`600 ${text.length>2?38:88}px Arial, sans-serif`;
+      context.fillStyle='#ffffff';context.fillText(text,64,68,118);
+      const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;texture.generateMipmaps=true;texture.minFilter=THREE.LinearMipmapLinearFilter;texture.anisotropy=8;return texture;
     }
   }
   // The deterministic CPU renderer also works in offline/headless exports.
   // This fallback is an actual glyph alpha mask, not a solid label rectangle.
   const glyphs={0:['01110','11011','11011','11011','11011','11011','01110'],1:['00110','01110','00110','00110','00110','00110','01111'],2:['01110','11011','00011','00110','01100','11000','11111'],3:['11110','00011','00011','01110','00011','00011','11110'],4:['00011','00111','01111','11011','11111','00011','00011'],5:['11111','11000','11000','11110','00011','00011','11110'],6:['01110','11000','11000','11110','11011','11011','01110'],7:['11111','00011','00110','00110','01100','01100','01100'],8:['01110','11011','11011','01110','11011','11011','01110'],9:['01110','11011','11011','01111','00011','00011','01110'],S:['01111','11000','11000','01110','00011','00011','11110'],F:['11111','11000','11000','11110','11000','11000','11000']};
-  const pixels=new Uint8Array(size*size*4),mask=new Uint8Array(size*size),scale=text.length>2?5:text.length>1?8:12,x0=Math.round((size-(text.length*6-1)*scale)/2),y0=Math.round((size-7*scale)/2);
+  Object.assign(glyphs,{'С':['01111','11000','11000','11000','11000','11000','01111'],'Т':['11111','00100','00100','00100','00100','00100','00100'],'А':['01110','11011','11011','11111','11011','11011','11011'],'Р':['11110','11011','11011','11110','11000','11000','11000'],'Ф':['00100','01110','10101','10101','10101','01110','00100'],'И':['11001','11001','11011','11101','11001','11001','11001'],'Н':['11011','11011','11011','11111','11011','11011','11011'],'Ш':['10101','10101','10101','10101','10101','10101','11111']});
+  const pixels=new Uint8Array(size*size*4),mask=new Uint8Array(size*size),scale=text.length>3?3:text.length>2?5:text.length>1?8:12,x0=Math.round((size-(text.length*6-1)*scale)/2),y0=Math.round((size-7*scale)/2);
   [...text].forEach((char,index)=>(glyphs[char]||glyphs[1]).forEach((row,y)=>[...row].forEach((v,x)=>{if(v!=='1')return;for(let j=0;j<scale;j++)for(let i=0;i<scale;i++){const px=x0+(index*6+x)*scale+i,py=y0+y*scale+j;if(px>=0&&px<size&&py>=0&&py<size)mask[py*size+px]=1;}})));
   for(let y=0;y<size;y++)for(let x=0;x<size;x++){
-    let ink=mask[y*size+x],halo=false;for(let j=-3;!ink&&!halo&&j<=3;j++)for(let i=-3;i<=3;i++)if(x+i>=0&&x+i<size&&y+j>=0&&y+j<size&&mask[(y+j)*size+x+i]){halo=true;break;}
-    if(ink||halo)pixels.set(ink?[49,68,91,255]:[255,255,255,240],(y*size+x)*4);
+    if(mask[y*size+x])pixels.set([255,255,255,255],(y*size+x)*4);
   }
   const texture=new THREE.DataTexture(pixels,size,size,THREE.RGBAFormat);texture.flipY=true;texture.colorSpace=THREE.SRGBColorSpace;texture.needsUpdate=true;return texture;
 }
@@ -54,19 +54,24 @@ export function createFieldZoneDecal(def={}) {
   const width=finite(def.width,.3),depth=finite(def.depth,.3),color=def.color||(def.zoneType==='finish'?'#4b9d77':def.zoneType==='start'?'#5a7adc':'#dfad55');
   const group=new THREE.Group();group.name='field-zone-decal';
   const geometry=new THREE.CircleGeometry(.5,64);geometry.scale(width,depth,1);
-  const patch=new THREE.Mesh(geometry,new THREE.MeshBasicMaterial({color,transparent:true,opacity:.075,depthTest:true,depthWrite:false,side:THREE.DoubleSide,toneMapped:false}));
+  const patch=new THREE.Mesh(geometry,fieldInkDepthV16(new THREE.MeshBasicMaterial({color,opacity:.025,side:THREE.DoubleSide,toneMapped:false}),1));
   patch.name='zone-ground-fill';patch.rotation.x=-Math.PI/2;patch.position.y=DECAL_HEIGHT;patch.renderOrder=1;patch.userData.cpuLayer=-16;patch.userData.noFeatureEdges=true;group.add(patch);
-  const y=DECAL_HEIGHT+.0002,w=width/2,d=depth/2;
-  const perimeter=[];for(let i=0;i<64;i++){const a=i*Math.PI/32,b=(i+1)*Math.PI/32;perimeter.push([Math.cos(a)*w,y,Math.sin(a)*d],[Math.cos(b)*w,y,Math.sin(b)*d]);}
-  const outline=flatLines(perimeter,color,.78);outline.name='zone-ground-outline';outline.userData.cpuLayer=-15;group.add(outline);
+  const y=DECAL_HEIGHT+.0002;
+  const rimWidth=Math.min(.01,.0018/Math.min(width,depth)),rimGeometry=new THREE.RingGeometry(.5-rimWidth,.5,96);rimGeometry.scale(width,depth,1);
+  const outline=new THREE.Mesh(rimGeometry,fieldInkDepthV16(new THREE.MeshBasicMaterial({color,opacity:.85,side:THREE.DoubleSide,toneMapped:false}),4));outline.rotation.x=-Math.PI/2;outline.position.y=DECAL_HEIGHT;outline.renderOrder=4;outline.name='zone-ground-outline';outline.userData.cpuLayer=-15;group.add(outline);
+  // One reusable CPU centreline avoids broken subpixel rings at a distance.
+  // WebGL keeps the physical 1.8 mm mesh, and both paths retain strict depth.
+  const cpuLineGeometry=new THREE.BufferGeometry().setFromPoints(Array.from({length:97},(_,i)=>{const a=i/96*Math.PI*2,r=.5-rimWidth/2;return new THREE.Vector3(Math.cos(a)*width*r,Math.sin(a)*depth*r,0);}));
+  outline.userData.cpuLineGeometry=cpuLineGeometry;outline.userData.cpuLinePlanar=true;outline.userData.cpuLineWidth=1.1;outline.userData.cpuDepthBias=0;outline.userData.cpuDepthTolerance=.0000002;
+  rimGeometry.addEventListener('dispose',()=>cpuLineGeometry.dispose());
   group.userData.zoneSurface=patch;group.userData.zoneOutline=outline;
-  const text=def.zoneType==='start'?'S':def.zoneType==='finish'?'F':String(clamp(Math.round(finite(def.sequence,1)),1,999));
-  const labelSize=Math.min(width,depth)*.62;
-  const label=new THREE.Mesh(new THREE.PlaneGeometry(labelSize,labelSize),new THREE.MeshBasicMaterial({map:checkpointNumberTexture(text),color:'#ffffff',transparent:true,depthWrite:false,depthTest:true,side:THREE.DoubleSide,toneMapped:false}));
+  const text=def.zoneType==='start'?'СТАРТ':def.zoneType==='finish'?'ФИНИШ':String(clamp(Math.round(finite(def.sequence,1)),1,999));
+  const word=text.length>3,labelSize=Math.min(width,depth)*(word?.88:.62);
+  const label=new THREE.Mesh(new THREE.PlaneGeometry(labelSize,labelSize),fieldInkDepthV16(new THREE.MeshBasicMaterial({map:checkpointNumberTexture(text),color,side:THREE.DoubleSide,toneMapped:false}),4));
   // A large glyph must remain printed on the floor: lifting it by a fraction
   // of a millimetre cuts across a tyre/body contact edge in an oblique view.
-  // Transparent annotation order keeps it above the track without a depth bias.
-  label.name='zone-sequence-number';label.userData.checkpointText=text;label.userData.cpuLayer=-11;label.userData.noFeatureEdges=true;label.rotation.x=-Math.PI/2;label.position.y=DECAL_HEIGHT;label.renderOrder=4;group.add(label);
+  // A bounded raster offset keeps it readable without lifting the geometry.
+  label.name='zone-sequence-number';label.userData.checkpointText=text;label.userData.cpuLayer=-11;label.userData.noFeatureEdges=true;label.rotation.x=-Math.PI/2;label.position.set(0,DECAL_HEIGHT,-depth*(word?.19:.14));label.renderOrder=5;group.add(label);group.userData.zoneLabel=label;
   if(def.direction!==null&&def.direction!==undefined&&def.direction!==''){
     const extent=Math.min(width,depth)*.12;
     const arrow=flatLines([[0,y,.6*extent],[0,y,-extent],[-extent*.4,y,-extent*.5],[0,y,-extent],[0,y,-extent],[extent*.4,y,-extent*.5]],color,.6);

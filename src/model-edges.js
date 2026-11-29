@@ -10,6 +10,8 @@ const tempWorldCamera = new THREE.Vector3();
 const tempDirection = new THREE.Vector3();
 const tempInverse = new THREE.Matrix4();
 const tempMatrix = new THREE.Matrix4();
+const tempLocalCamera = new THREE.Vector3();
+const tempLocalDirection = new THREE.Vector3();
 
 export function featureEdgeTopology(geometry, threshold = 28) {
   const existing = topologies.get(geometry);
@@ -119,7 +121,7 @@ export function addModelEdges(root, { opacity = .74, threshold = 28 } = {}) {
         geometry.boundingBox = mesh.geometry.boundingBox.clone();
         const line = addLines(parent, geometry, material);
         lineCount++;
-        records.push({ object: parent, topology, line, signs: new Uint8Array(topology.faces.length / 6), last: '', positions });
+        records.push({ object: parent, topology, line, signs: new Uint8Array(topology.faces.length / 6), lastMatrix: new Float64Array(16).fill(NaN), lastCamera: new Float64Array(7).fill(NaN), positions });
       }
     }
   }
@@ -130,13 +132,17 @@ export function addModelEdges(root, { opacity = .74, threshold = 28 } = {}) {
 export function updateModelEdges(root, camera) {
   const records = roots.get(root); if (!records?.length) return;
   root.updateWorldMatrix(true, true); camera.getWorldPosition(tempWorldCamera); camera.getWorldDirection(tempDirection);
+  const cameraValues=[tempWorldCamera.x,tempWorldCamera.y,tempWorldCamera.z,tempDirection.x,tempDirection.y,tempDirection.z,camera.isOrthographicCamera?1:0];
   for (const record of records) {
     const object = record.object;
-    const key = `${object.matrixWorld.elements.join(',')}|${tempWorldCamera.x},${tempWorldCamera.y},${tempWorldCamera.z}|${tempDirection.x},${tempDirection.y},${tempDirection.z}`;
-    if (record.last === key) continue; record.last = key;
+    let changed=false;const matrix=object.matrixWorld.elements;
+    for(let i=0;i<16;i++)if(record.lastMatrix[i]!==matrix[i]){changed=true;break;}
+    if(!changed)for(let i=0;i<7;i++)if(record.lastCamera[i]!==cameraValues[i]){changed=true;break;}
+    if(!changed)continue;
+    record.lastMatrix.set(matrix);record.lastCamera.set(cameraValues);
     tempInverse.copy(object.matrixWorld).invert();
-    const local = tempWorldCamera.clone().applyMatrix4(tempInverse);
-    const direction = tempDirection.clone().transformDirection(tempInverse).negate();
+    const local = tempLocalCamera.copy(tempWorldCamera).applyMatrix4(tempInverse);
+    const direction = tempLocalDirection.copy(tempDirection).transformDirection(tempInverse).negate();
     const { faces, vertices, smooth } = record.topology;
     for (let i = 0, face = 0; i < faces.length; i += 6, face++) {
       const vx = camera.isOrthographicCamera ? direction.x : local.x - faces[i + 3];

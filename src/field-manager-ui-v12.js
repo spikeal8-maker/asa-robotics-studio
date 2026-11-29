@@ -81,7 +81,7 @@ export function createFieldWorkspaceManager(callbacks){
  }
  function confirmReplacement(){
   refreshStatus();if(!summary.dirty)return Promise.resolve('discard');
-  return new Promise(resolve=>mount('Сохранить изменения поля?','<div class="fm-confirm-body"><p>В поле «'+esc(currentName)+'» есть изменения. Сохраните свою версию перед открытием другого поля.</p><footer>'+action('cancel','close','Отмена')+action('discard','arrow','Не сохранять')+action('save','save','Сохранить и открыть','primary')+'</footer></div>',{onCancel:()=>resolve('cancel'),onClick:e=>{const a=e.target.closest('[data-fm-action]')?.dataset.fmAction;if(['cancel','discard','save'].includes(a)){close(false);resolve(a);}}}));
+  return new Promise(resolve=>mount('Открыть другое поле?','<div class="fm-confirm-body"><p>В поле «'+esc(currentName)+'» есть несохранённые изменения. Можно сохранить их или открыть выбранное поле без сохранения.</p><footer>'+action('cancel','close','Отмена')+action('save','save','Сохранить и открыть')+action('discard','folder','Открыть без сохранения','primary')+'</footer></div>',{onCancel:()=>resolve('cancel'),onClick:e=>{const a=e.target.closest('[data-fm-action]')?.dataset.fmAction;if(['cancel','discard','save'].includes(a)){close(false);resolve(a);}}}));
  }
  async function replaceSafely(apply){
   if(busy)return false;busy=true;

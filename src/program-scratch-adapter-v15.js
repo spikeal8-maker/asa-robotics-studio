@@ -2,14 +2,22 @@
  * variables and detached blocks) beside the small deterministic robot program.
  * The latter is derived from connected hat stacks, never from HTML cards. */
 import {ASA_ALL_BLOCK_DEFINITIONS} from './program-definitions-v15.js';
+import {ROBOT_LIFECYCLE_TYPES_V16} from './program-simple-v16.js';
 const clone=value=>structuredClone(value);
 const literals=new Set(['asa_number','asa_text','asa_level','asa_pin','asa_pwm_pin','asa_analog_pin']);
 const variableTypes=new Set(['asa_var_get','asa_var_set','asa_var_change']);
 let nextId=0;
 const uid=()=>`robot-v15-${++nextId}-${Math.random().toString(36).slice(2,8)}`;
 
-export function programToScratchStateV15(program) {
-  if(program.scratch)return clone(program.scratch);
+export function programToScratchStateV15(program,control=null) {
+  if(program.scratch){
+    const saved=clone(program.scratch);
+    if(control)for(const hat of saved.blocks?.blocks||[]){
+      if(hat.type==='asa_setup'||hat.type==='robot_start')hat.type=control==='simple'?'robot_start':'asa_setup';
+      if(hat.type==='asa_loop'||hat.type==='robot_forever')hat.type=control==='simple'?'robot_forever':'asa_loop';
+    }
+    return saved;
+  }
   const variables=new Map();
   function block(node,shadow=false){
     const result={type:node.type,id:node.id||uid()};
@@ -27,7 +35,7 @@ export function programToScratchStateV15(program) {
     return result;
   }
   function chain(nodes){let result=null;for(let i=nodes.length-1;i>=0;i--){const current=block(nodes[i]);if(result)current.next={block:result};result=current;}return result;}
-  const hats=[{type:'asa_setup',id:uid(),x:30,y:30,inputs:{}},{type:'asa_loop',id:uid(),x:460,y:30,inputs:{}}];
+  const hats=[{type:control==='simple'?'robot_start':'asa_setup',id:uid(),x:30,y:30,inputs:{}},{type:control==='simple'?'robot_forever':'asa_loop',id:uid(),x:460,y:30,inputs:{}}];
   const setup=chain(program.setup||[]),loop=chain(program.loop||[]);if(setup)hats[0].inputs.DO={block:setup};if(loop)hats[1].inputs.DO={block:loop};
   return {blocks:{languageVersion:0,blocks:hats},...(variables.size?{variables:[...variables.values()]}:{})};
 }
@@ -49,8 +57,8 @@ export function scratchStateToProgramV15(scratch) {
     }return nodes;
   }
   const result={version:2,setup:[],loop:[],scratch:clone(scratch)};
-  const hats=(scratch.blocks?.blocks||[]).filter(block=>['asa_setup','asa_loop'].includes(block.type)&&block.enabled!==false&&!block.disabledReasons?.length).sort((a,b)=>(a.y||0)-(b.y||0)||(a.x||0)-(b.x||0));
-  for(const hat of hats)result[hat.type==='asa_setup'?'setup':'loop'].push(...chain(hat.inputs?.DO?.block));
+  const hats=(scratch.blocks?.blocks||[]).filter(block=>ROBOT_LIFECYCLE_TYPES_V16.includes(block.type)&&block.enabled!==false&&!block.disabledReasons?.length).sort((a,b)=>(a.y||0)-(b.y||0)||(a.x||0)-(b.x||0));
+  for(const hat of hats)result[hat.type==='asa_setup'||hat.type==='robot_start'?'setup':'loop'].push(...chain(hat.inputs?.DO?.block));
   return result;
 }
 

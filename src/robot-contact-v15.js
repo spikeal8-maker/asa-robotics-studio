@@ -16,8 +16,8 @@ function measuredBounds(node,{excludeHinge=false}={}){
 export function robotContactKey(config={}){
  return JSON.stringify([config.parts,config.specs,config.placements,config.lineSensorCount,config.lineSensorLayout,config.servoLevel,config.builderMode,config.customRevision,config.customBaseId,(config.customParts||[]).map(p=>[p.id,p.size,p.position,p.rotation])]);
 }
-export function getRobotContactGeometry(config={}){
- const key=robotContactKey(config);if(cache.has(key))return cache.get(key);
+export function getRobotContactGeometry(config={},key=robotContactKey(config)){
+ if(cache.has(key))return cache.get(key);
  if(!config.parts?.chassis)return null;
  const clean={...config,explode:0,servoAngle:0},mechanics=getRobotMechanics(clean);
  // Unresolved/custom legacy identifiers retain the simple chassis collider.

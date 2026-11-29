@@ -16,22 +16,8 @@ const checks=[],failures=[],measurements={};
 const check=(name,fn)=>test(name,()=>{try{fn();checks.push(name);}catch(error){failures.push({name,message:error.message});throw error;}});
 const near=(a,b,e=1e-6)=>assert.ok(Math.abs(a-b)<e,`${a} != ${b}`);
 
-function fakeDom(){
-  const keys=['document','window','ResizeObserver','IntersectionObserver','requestAnimationFrame','cancelAnimationFrame'],before=new Map(keys.map(k=>[k,{own:Object.hasOwn(globalThis,k),value:globalThis[k]}]));
-  const frames=new Map(),resizes=[],intersections=[];let serial=0,now=0,doc;
-  class Node{
-    constructor(){this.style={};this.dataset={};this.attrs={};this.events=new Map();this.children=[];this.clientWidth=280;this.clientHeight=220;this.width=1;this.height=1;this.putCount=0;this.classList={add(){},remove(){},toggle(){}};this.ownerDocument=doc;}
-    setAttribute(k,v){this.attrs[k]=v;}getAttribute(k){return this.attrs[k];}
-    appendChild(node){this.children.push(node);node.parent=this;return node;}remove(){if(this.parent)this.parent.children=this.parent.children.filter(n=>n!==this);}
-    addEventListener(k,fn){if(!this.events.has(k))this.events.set(k,new Set());this.events.get(k).add(fn);}removeEventListener(k,fn){this.events.get(k)?.delete(fn);}
-    getRootNode(){return doc;}getBoundingClientRect(){return{left:0,top:0,width:this.clientWidth,height:this.clientHeight,right:this.clientWidth,bottom:this.clientHeight};}
-    querySelector(){return null;}querySelectorAll(){return [];}setPointerCapture(){}releasePointerCapture(){}hasPointerCapture(){return false;}
-    getContext(type){if(type!=='2d')return null;const node=this;return{createImageData:(w,h)=>({width:w,height:h,data:new Uint8ClampedArray(w*h*4)}),putImageData(image){node.image=image.data.slice();node.putCount++;},createRadialGradient:()=>({addColorStop(){}}),createLinearGradient:()=>({addColorStop(){}}),fillRect(){},clearRect(){},beginPath(){},arc(){},fill(){},stroke(){},moveTo(){},lineTo(){},drawImage(){},getImageData:()=>({data:new Uint8ClampedArray(node.width*node.height*4)})};}
-  }
-  doc=new Node();doc.hidden=false;doc.createElement=()=>new Node();const window=new Node();window.devicePixelRatio=1;
-  Object.assign(globalThis,{document:doc,window,requestAnimationFrame:fn=>{const id=++serial;frames.set(id,fn);return id;},cancelAnimationFrame:id=>frames.delete(id),ResizeObserver:class{constructor(fn){this.fn=fn;resizes.push(this);}observe(){}disconnect(){this.disconnected=true;}},IntersectionObserver:class{constructor(fn){this.fn=fn;intersections.push(this);}observe(){}disconnect(){this.disconnected=true;}}});
-  return{Node,frames,resizes,intersections,doc,step(){now+=160;const work=[...frames.values()];frames.clear();work.forEach(fn=>fn(now));},restore(){for(const[k,v]of before){if(v.own)globalThis[k]=v.value;else delete globalThis[k];}}};
-}
+import {fakeDom} from './dom-harness-v16.mjs';
+
 function renderer(width=240,height=220){const d=fakeDom();try{const r=new CanvasSceneRenderer({maxPixels:width*height});r.setSize(width,height);return r;}finally{d.restore();}}
 function solidScene(){const scene=new THREE.Scene();scene.background=new THREE.Color('#f0f3f7');const floor=new THREE.Mesh(new THREE.PlaneGeometry(3,3),new THREE.MeshBasicMaterial({color:'#f4f3ee'}));floor.rotation.x=-Math.PI/2;scene.add(floor);return scene;}
 function nonBackground(pixels){let count=0;for(let i=0;i<pixels.length;i+=4)if(pixels[i]<170||pixels[i+1]<170||pixels[i+2]<170)count++;return count;}
@@ -62,7 +48,7 @@ check('interactive component preview resumes after collapse without exposing a c
   }finally{d.restore();}
 });
 
-check('releasing a fast robot drag saves its target without resetting the in-flight contact solver',()=>{
+check('a fast robot drag immediately follows its cursor and preserves swept contacts',()=>{
   const d=fakeDom();try{
     const host=new d.Node(),starts=[],ends=[],state={robot:robotPresetConfig('user'),field:{width:1,depth:1,start:{x:0,z:0,yaw:0},snapEnabled:false},objects:[],lines:[],view:{},circuit:{powered:true},sim:{x:0,y:0,z:0,yaw:0,time:0,running:false}};
     const view=createView(host,{state,kind:'field',mini:true,onSelect:selected=>{state.selected=selected;},onStartChange:(pose,options)=>starts.push({pose,options}),onEditEnd:options=>ends.push(options)}),canvas=host.children[0];view.setCamera('top');d.step();
@@ -70,7 +56,7 @@ check('releasing a fast robot drag saves its target without resetting the in-fli
     const send=(type,x,y)=>[...canvas.events.get(type)].at(-1)(event(type,x,y));
     send('pointerdown',152,110);send('pointermove',212,110);send('pointerup',212,110);
     assert.equal(starts.length,1,'the real scene raycaster selected and dragged the robot');assert.equal(starts[0].options.preserveSim,true);assert.equal(ends.at(-1).preservePhysics,true);
-    assert.ok(starts[0].pose.x>state.sim.x+.02,'a fast pointer does not teleport the body to its target');
+    near(state.sim.x,starts[0].pose.x,1e-6);near(state.sim.z,starts[0].pose.z,1e-6);assert.ok(state.sim.x>.05,'the body already reached the target in the pointer handler');
     for(let i=0;i<50;i++)stepEditorPhysics(state,1/60);
     near(state.sim.x,starts[0].pose.x,.004);near(state.sim.z,starts[0].pose.z,.004);view.dispose();
   }finally{d.restore();}
@@ -86,9 +72,9 @@ check('checkpoint digits are actual visible transparent glyphs and remain behind
   const r=renderer(),scene=solidScene(),camera=new THREE.OrthographicCamera(-.18,.18,.165,-.165,.01,5);camera.position.set(0,1,0);camera.up.set(0,0,-1);camera.lookAt(0,0,0);
   const one=createFieldZoneDecal({sequence:12,width:.3,depth:.3,zoneType:'checkpoint'}),two=createFieldZoneDecal({sequence:13,width:.3,depth:.3,zoneType:'checkpoint'});
   const label=one.getObjectByName('zone-sequence-number');assert.equal(label.userData.checkpointText,'12');near(label.geometry.parameters.width,.186);scene.add(one);r.render(scene,camera);const before=r.pixels.slice();
-  let dark=0;for(let i=0;i<before.length;i+=4)if(before[i]===49&&before[i+1]===68&&before[i+2]===91)dark++;assert.ok(dark>50,'the number is legible in raster pixels');
+  let dark=0;for(let i=0;i<before.length;i+=4)if(before[i]===223&&before[i+1]===173&&before[i+2]===85)dark++;assert.ok(dark>50,'the number is legible in raster pixels');
   const line=buildFieldAnnotation({id:'ink-under-label',points:[[-.3,0],[.3,0]],width:.02,color:'#29343d'},{objects:[]});scene.add(line);r.render(scene,camera);
-  for(let i=0;i<before.length;i+=4)if(before[i]===49&&before[i+1]===68&&before[i+2]===91)assert.deepEqual([...r.pixels.slice(i,i+3)],[49,68,91],'real track ink never cuts across the sequence glyph');
+  for(let i=0;i<before.length;i+=4)if(before[i]===223&&before[i+1]===173&&before[i+2]===85)assert.deepEqual([...r.pixels.slice(i,i+3)],[223,173,85],'real track ink never cuts across the sequence glyph');
   const withLine=r.pixels.slice();scene.remove(one);scene.add(two);r.render(scene,camera);assert.notDeepEqual(r.pixels,withLine,'different sequence numbers produce different pixels');
   const body=new THREE.Mesh(new THREE.BoxGeometry(.12,.025,.12),new THREE.MeshBasicMaterial({color:'#e36b52'}));body.position.y=.0125;scene.add(body);scene.remove(two);r.render(scene,camera);const robot=r.pixels.slice();scene.add(two);r.render(scene,camera);
   let covered=0;for(let i=0;i<robot.length;i+=4)if(robot[i]===227&&robot[i+1]===107&&robot[i+2]===82){covered++;assert.deepEqual([...r.pixels.slice(i,i+3)],[227,107,82]);}assert.ok(covered>1000);
@@ -121,12 +107,12 @@ check('field CAD reduction keeps bounds and actuators, with substantially fewer 
 });
 
 check('basketball channels are wider dark geometry that stays visible in a small real render',()=>{
-  const ball=buildFieldObject({id:'basketball',type:'ball',surfacePattern:'basketball',radius:.121,material:'rubber',color:'#ca743d'}),seams=[];ball.traverse(n=>{if(n.name==='ball-seam')seams.push(n);});assert.equal(seams.length,3);near(seams[0].geometry.parameters.radius,.121*.018);
+  const ball=buildFieldObject({id:'basketball',type:'ball',surfacePattern:'basketball',radius:.121,material:'rubber',color:'#ca743d'}),seams=[];ball.traverse(n=>{if(n.name==='ball-seam')seams.push(n);});assert.equal(seams.length,3);near(seams[0].geometry.parameters.width,.121*.046);assert.equal(seams[0].geometry.parameters.profile,'surface-channel');
   const scene=new THREE.Scene();scene.background=new THREE.Color('#f0f3f7');scene.add(ball);const camera=new THREE.PerspectiveCamera(32,1,.01,4);camera.position.set(.35,.35,.45);camera.lookAt(0,.121,0);const r=renderer(160,160);r.render(scene,camera);
   let grooves=0;for(let i=0;i<r.pixels.length;i+=4)if(r.pixels[i]<85&&r.pixels[i+1]<85&&r.pixels[i+2]<95)grooves++;assert.ok(grooves>90,'dark channels remain readable at catalogue resolution');measurements.basketballGroovePixels=grooves;r.dispose();
 });
 
 after(()=>{
-  const paths=['src/scene.js','src/canvas-renderer.js','src/component-preview.js','src/render-detail-v15.js','src/track-surface-v15.js','src/field-feedback-v12.js','src/field-appearance-v11.js','qa/rendering-v15.test.mjs'];
+  const paths=['src/scene.js','src/canvas-renderer.js','src/component-preview.js','src/render-detail-v15.js','src/track-surface-v15.js','src/field-feedback-v12.js','src/field-appearance-v11.js','qa/rendering-v15.test.mjs','qa/dom-harness-v16.mjs'];
   mkdirSync('assets/validation',{recursive:true});writeFileSync('assets/validation/rendering-v15.json',JSON.stringify({revision:15,suite:'rendering',passed:checks.length,failed:failures.length,checks,failures,measurements,physicalDeviceTest:false,sourceSha256:Object.fromEntries(paths.map(p=>[p,createHash('sha256').update(readFileSync(p)).digest('hex')]))},null,2)+'\n');
 });

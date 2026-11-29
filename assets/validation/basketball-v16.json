@@ -1,0 +1,49 @@
+{
+  "revision": 16,
+  "suite": "basketball",
+  "passed": 6,
+  "failed": 0,
+  "checks": [
+    "basketball keeps the specified physical radius and mass with only a 25 micrometre channel overlay",
+    "two great circles and one closed baseball channel divide the sphere into eight panels",
+    "all four bowed segments meet without the old narrow sinusoidal wedge or a tangent kink",
+    "surface channels stay wide and dark in the CPU renderer without unsupported vertex colours",
+    "full-sphere orange grain is baked at bounded resolution and remains deterministic",
+    "actual Canvas rendering shows readable channels from three orientations and a visible orange shell"
+  ],
+  "failures": [],
+  "measurements": {
+    "buildMilliseconds": 122.58,
+    "triangles": 4896,
+    "channelWidthMillimetres": 5.566,
+    "channelDrawGroups": 9,
+    "textureBytes": 1048576,
+    "textureRedRange": [
+      152,
+      231
+    ],
+    "renderDarkPixels": [
+      5714,
+      5386,
+      4170
+    ],
+    "renderOrangePixels": [
+      65992,
+      66310,
+      67668
+    ],
+    "previewSha256": "105027d27d6b7dfb9c4a3e467a62590beb93c9207d5850612b05ad1303cc13fc",
+    "negativeControlDarkPixels": 0
+  },
+  "sourceSha256": {
+    "src/field-appearance-v11.js": "8b2a72f09fac1a8087d491243c5c57d09ed9e532851acfcf9039491a05f97a19",
+    "src/canvas-renderer.js": "c10b4d3c47a724c683e907b7b1d6a76522ad189434169b7149fa9b883fda065b",
+    "qa/basketball-v16.test.mjs": "e54d716f36eacd3896f79d0b4b19c987398371076739ea947e5f15737f86eaca",
+    "qa/dom-harness-v16.mjs": "c44acd188a8e5a1c34cacf6edd150f3a5e2cd3d388a801f90bd3dd33c96260cf",
+    "qa/field-image-fixtures-v13.mjs": "2024e7de7fe208a1fe9a47aa9ce33897c5b2922a0ab0d740d11dc41739709e58"
+  },
+  "renderer": "CanvasSceneRenderer",
+  "preview": "assets/validation/basketball-v16.png",
+  "externalImageAssets": false,
+  "physicalDimensionsChanged": false
+}

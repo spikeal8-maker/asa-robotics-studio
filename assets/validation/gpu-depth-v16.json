@@ -1,0 +1,50 @@
+{
+  "passed": true,
+  "api": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "depthBits": 24,
+  "cases": [
+    {
+      "view": "top",
+      "inkPixels": 7408,
+      "missingBefore": 0,
+      "missingAfter": 0,
+      "bodyPixels": 3136,
+      "bodyPixelsChangedByDecals": 0
+    },
+    {
+      "view": "oblique",
+      "inkPixels": 2370,
+      "missingBefore": 139,
+      "missingAfter": 0,
+      "bodyPixels": 1073,
+      "bodyPixelsChangedByDecals": 0
+    },
+    {
+      "view": "low",
+      "inkPixels": 996,
+      "missingBefore": 120,
+      "missingAfter": 0,
+      "bodyPixels": 611,
+      "bodyPixelsChangedByDecals": 0
+    },
+    {
+      "view": "far",
+      "inkPixels": 625,
+      "missingBefore": 35,
+      "missingAfter": 0,
+      "bodyPixels": 305,
+      "bodyPixelsChangedByDecals": 0
+    }
+  ],
+  "browserWebGL": false,
+  "note": "Native EGL/GLES rasterization of production geometry and depth settings; not a hardware-browser benchmark.",
+  "sourceHashes": {
+    "src/field-decals-v16.js": "83d76918a03e8903810288936269d7d9114af52bbdd9e10305958e9801a8bc7d",
+    "src/scene.js": "3b0037e2992cccf642125a71c1bd993d1bfd3a3bfa8c26fcea5e72c1a66428b8",
+    "src/field-feedback-v12.js": "69aa4253e88d8a46ea3899dd1e93beec2599d4c55799ce023eaa00e01d64230f",
+    "src/field-image-surface-v13.js": "0bbbdf24e4bfc72540642ffa374223db76ba842e1e5072649dd7e5574e6d637c",
+    "qa/export-ground-gpu-v16.mjs": "56efa5118b0c3d89368654724b2a5a109d2bf8b7432cbd6483fb2e0941b14722",
+    "qa/gpu-depth-v16.py": "b7b24dff764c9ea66903cd27d7102cf4876bad7fc71b29a2aa5ea58a10d31106"
+  }
+}

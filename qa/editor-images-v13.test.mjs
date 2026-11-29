@@ -57,14 +57,14 @@ await check('image validation is enforced at the field-file boundary and cannot 
  assert.throws(()=>parseFieldDocument({...document,field:{...document.field,image:{...fixture(),pixelWidth:7}}}));
  assert.throws(()=>parseFieldDocument({...document,field:{...document.field,image:{...fixture(),script:'alert(1)'}}}));
 });
-await check('own field image survives storage and actual JSON15 reload with an unchanged authored fingerprint',()=>{
+await check('own field image survives storage and actual JSON16 reload with an unchanged authored fingerprint',()=>{
  const h=mainHarness(),image=fixture();h.call('commitFieldImage',image);const doc=createFieldDocument(copy(h.state),{name:'Рисунок урока',objects:copy(h.baseline)}),entries=new Map(),library=createFieldLibrary({getItem:k=>entries.get(k)||null,setItem:(k,v)=>entries.set(k,v)});
- const saved=library.save(doc);assert.equal(saved.ok,true);h.state.field.libraryId=saved.entry.id;h.state.field.libraryName=saved.entry.name;h.call('saveProject');assert.ok(h.storage.has('asa-robotics-studio-v15'));
- const raw=JSON.parse(h.storage.get('asa-robotics-studio-v15'));assert.equal(raw.version,15);const reopened=mainHarness(Object.fromEntries(h.storage));assert.deepEqual(copy(reopened.state.field.image),copy(image));assert.equal(fieldDocumentFingerprint(createFieldDocument(copy(reopened.state),{objects:copy(reopened.baseline)})),fieldDocumentFingerprint(doc));
+ const saved=library.save(doc);assert.equal(saved.ok,true);h.state.field.libraryId=saved.entry.id;h.state.field.libraryName=saved.entry.name;h.call('saveProject');assert.ok(h.storage.has('asa-robotics-studio-v16'));
+ const raw=JSON.parse(h.storage.get('asa-robotics-studio-v16'));assert.equal(raw.version,16);const reopened=mainHarness(Object.fromEntries(h.storage));assert.deepEqual(copy(reopened.state.field.image),copy(image));assert.equal(fieldDocumentFingerprint(createFieldDocument(copy(reopened.state),{objects:copy(reopened.baseline)})),fieldDocumentFingerprint(doc));
  assert.equal(library.get(saved.entry.id).entry.document.field.image.dataUrl,image.dataUrl);
 });
-await check('project12 migration preserves explicit sensor-overlay preferences while current saves use version15',()=>{
- const h=mainHarness(),old=copy(h.call('projectData'));old.version=12;old.view.rays=true;const loaded=mainHarness({'asa-robotics-studio-v12':JSON.stringify(old)});assert.equal(loaded.state.view.rays,true);loaded.call('saveProject');assert.ok(loaded.storage.has('asa-robotics-studio-v12'));assert.ok(loaded.storage.has('asa-robotics-studio-v15'));
+await check('project12 migration preserves explicit sensor-overlay preferences while current saves use version16',()=>{
+ const h=mainHarness(),old=copy(h.call('projectData'));old.version=12;old.view.rays=true;const loaded=mainHarness({'asa-robotics-studio-v12':JSON.stringify(old)});assert.equal(loaded.state.view.rays,true);loaded.call('saveProject');assert.ok(loaded.storage.has('asa-robotics-studio-v12'));assert.ok(loaded.storage.has('asa-robotics-studio-v16'));
 });
 await check('gallery thumbnail embeds the same bitmap under vectors and clips rotated offsets to the actual field',()=>{
  const p=createFieldPresetV9('lab');p.field.image={...fixture(),x:.3,rotation:Math.PI/2,opacity:.65};const svg=fieldDocumentPreviewSVG(createFieldDocument(p));

@@ -5,6 +5,8 @@ import { createRobotModel } from './robot-model.js';
 import { createManipulatorModel } from './manipulator-v15.js';
 import { optimizeRobotViewV15 } from './render-detail-v15.js';
 import { createTrackSurfaceSamplerV15 } from './track-surface-v15.js';
+import { fieldInkDepthV16, viewFrameIntervalV16 } from './field-decals-v16.js';
+import {createPenStrokeLayerV16} from './pen-strokes-v16.js';
 import { addModelEdges, updateModelEdges } from './model-edges.js';
 import { createRulerOverlay, measureAssemblyBounds } from './ruler-v7.js';
 import { createBalanceOverlay } from './balance-v7.js';
@@ -269,7 +271,7 @@ function lineRibbon(def, y = .006, terrainState=null) {
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));geo.setIndex(indices);geo.computeVertexNormals();
   // Ink shares the solid floor's depth and is composited before checkpoint
   // labels. It must not become a raised occluder for those floor annotations.
-  const mesh=new THREE.Mesh(geo,material(def.color||'#29343d',{roughness:.95,side:THREE.DoubleSide,transparent:true,depthWrite:false}));
+  const mesh=new THREE.Mesh(geo,fieldInkDepthV16(new THREE.MeshBasicMaterial({color:def.color||'#29343d',side:THREE.DoubleSide,toneMapped:false})));
   mesh.userData.cpuLayer=-12;mesh.renderOrder=2;
   if(def.id)mesh.userData.selection={kind:'line',id:def.id};
   return mesh;
@@ -283,7 +285,7 @@ export function buildFieldAnnotation(def,state=null) {
   const bounds=fieldLineBounds(def),text=def.text.slice(0,80),texture=textureCanvas(Math.max(128,Math.ceil(text.length*62+20)),160,(ctx,w,h)=>{
     ctx.clearRect(0,0,w,h);ctx.fillStyle=def.color||'#29343d';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='600 112px Arial, sans-serif';ctx.fillText(text,w/2,h/2,w-12);
   });
-  const mesh=new THREE.Mesh(new THREE.PlaneGeometry(bounds.width,bounds.height),new THREE.MeshBasicMaterial({color:texture?'#ffffff':def.color||'#29343d',map:texture,transparent:true,depthWrite:false,side:THREE.DoubleSide,toneMapped:false}));
+  const mesh=new THREE.Mesh(new THREE.PlaneGeometry(bounds.width,bounds.height),fieldInkDepthV16(new THREE.MeshBasicMaterial({color:texture?'#ffffff':def.color||'#29343d',map:texture,side:THREE.DoubleSide,toneMapped:false}),3));
   mesh.rotation.x=-Math.PI/2;mesh.userData.cpuLayer=-12;mesh.renderOrder=3;mesh.userData.selection={kind:'line',id:def.id};mesh.name='field-text';
   const group=new THREE.Group();group.add(mesh);group.position.set(number(def.x),(state?createTrackSurfaceSamplerV15(state.objects)(number(def.x),number(def.z)):0)+inkHeight,number(def.z));group.rotation.y=number(def.rotation);return group;
 }
@@ -296,7 +298,7 @@ function rectangleGrid(width,depth,step,color='#cbd0d7',opacity=.66){
   for(let i=Math.ceil((-width/2-step/2)/step);i<=Math.floor((width/2-step/2)/step);i++){const x=(i+.5)*step;points.push(x,.002,-depth/2,x,.002,depth/2);}
   for(let i=Math.ceil((-depth/2-step/2)/step);i<=Math.floor((depth/2-step/2)/step);i++){const z=(i+.5)*step;points.push(-width/2,.002,z,width/2,.002,z);}
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(points,3));
-  const grid=new THREE.LineSegments(geo,new THREE.LineBasicMaterial({color,transparent:true,opacity}));grid.userData.cpuLayer=-15;return grid;
+  const grid=new THREE.LineSegments(geo,new THREE.LineBasicMaterial({color,transparent:true,opacity,depthWrite:false}));grid.userData.cpuLayer=-15;grid.userData.cpuBeforeTransparent=true;grid.renderOrder=0;return grid;
 }
 
 function simplifyPoints(points,tolerance=.004){
@@ -332,7 +334,7 @@ function poseObject(group, def, state) {
   if(def.type==='zone'&&group.userData.zoneSurface){
     const passed=state.sim?.course?.events?.some(event=>event.id===def.id&&['checkpoint','finish','start'].includes(event.type));
     const color=passed?'#469876':def.color||(def.zoneType==='finish'?'#4b9d77':def.zoneType==='start'?'#5a7adc':'#dfad55');
-    group.userData.zoneSurface.material.color.set(color);group.userData.zoneSurface.material.opacity=passed?.12:.075;group.userData.zoneOutline.material.color.set(color);
+    group.userData.zoneSurface.material.color.set(color);group.userData.zoneSurface.material.opacity=passed?.055:.025;group.userData.zoneOutline.material.color.set(color);group.userData.zoneLabel?.material.color.set(color);
   }
 }
 
@@ -341,14 +343,15 @@ export function createView(container, options = {}) {
   let disposed=false,active=true,visible=true,contextLost=false,needsResize=true,tool='select',preset='perspective',pointer=null,frame=0,dirty=true,needsStateUpdate=true,lastVisualKey='';
   let robotKey='',objectsKey='',fieldKey='',fieldSizeKey='',linesKey='',robot,objectGroups=new Map(),objectModelKeys=new Map(),lineGroups=new Map(),fieldGroup=null,draftMesh=null,catalogGhost=null,catalogGhostKey='';
   let fieldImageSurface=null,fieldImageGeometryKey='',pendingFieldImage=null;
-  let focusKey='',lastPivot=null,panGesture=false,highlightedRoot=null;
+  let focusKey='',lastPivot=null,panGesture=false,highlightedRoot=null,interactionUntil=0,lastRobotPoseKey='',renderCount=0,poseUpdateCount=0;
   if (!state) throw new Error('Robotics3D requires a shared state');
   let renderer;
   try {
     const probe = document.createElement('canvas');
-    const context = probe.getContext('webgl2', { antialias: !mini, alpha: false, powerPreference: 'high-performance' });
+    const context = probe.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' });
     if (!context) throw new Error('WebGL2 unavailable');
-    renderer = new THREE.WebGLRenderer({ canvas: probe, context, antialias: !mini, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: false });
+    renderer = new THREE.WebGLRenderer({ canvas: probe, context, antialias: true, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: false });
+    container.dataset.renderer = 'webgl2';
   } catch (_) {
     renderer = new CanvasSceneRenderer({ mini });
     container.dataset.renderer = 'canvas3d';
@@ -377,6 +380,7 @@ export function createView(container, options = {}) {
   const fill = new THREE.DirectionalLight('#d4e0f3', .75); fill.position.set(-3, 2, -3); scene.add(fill);
   let grid,sensorRay,studioFloor;
   const feedback=kind==='field'?createFieldFeedback():null;if(feedback)scene.add(feedback.group);
+  const penHistory=kind==='field'?createPenStrokeLayerV16():null;if(penHistory)scene.add(penHistory.group);
   function rebuildField(){
     if(fieldGroup){scene.remove(fieldGroup);disposeObject(fieldGroup);}
     fieldGroup=new THREE.Group();scene.add(fieldGroup);
@@ -497,10 +501,11 @@ export function createView(container, options = {}) {
   }
 
   function updateStructures() {
-    const cfgKey=JSON.stringify([state.robot.parts,state.robot.wheelRadius,state.robot.wheelStyle,state.robot.sensor,state.robot.topPlate,state.robot.color,state.robot.bodyWidth,state.robot.bodyDepth,state.robot.specs,state.robot.lineSensorCount,state.robot.lineSensorLayout,state.robot.rangeMount,state.robot.servoLevel,state.robot.builderMode,state.robot.customRevision,state.robot.customBaseId,state.robot.manipulator?.kind]);
+    const cfgKey=JSON.stringify([state.robot.parts,state.robot.wheelRadius,state.robot.wheelStyle,state.robot.sensor,state.robot.topPlate,state.robot.color,state.robot.bodyWidth,state.robot.bodyDepth,state.robot.specs,state.robot.lineSensorCount,state.robot.lineSensorLayout,state.robot.rangeMount,state.robot.servoLevel,state.robot.builderMode,state.robot.customRevision,state.robot.customBaseId,state.robot.manipulator?.kind,state.robot.manipulator?.tool]);
     if (cfgKey !== robotKey) {
       if (robot) { scene.remove(robot.group); disposeObject(robot.group); }
       robot = createRobot(state.robot, kind === 'field');
+      lastRobotPoseKey='';
       if ((kind === 'field' || mini) && !state.robot.manipulator) optimizeRobotViewV15(robot, { mini });
       addModelEdges(robot.group,{opacity:kind==='robot'?.74:.58});scene.add(robot.group); robotKey = cfgKey;
     }
@@ -525,7 +530,10 @@ export function createView(container, options = {}) {
 
   function updatePoses(now=performance.now()) {
     if (!robot) return;
-    robot.update(state, kind === 'robot');
+    // Orbiting a stationary robot changes only the camera. Do not recompute
+    // measured mounts, centre of mass and part placements on every orbit frame.
+    const robotPoseKey=JSON.stringify([state.robot.placements,state.robot.explode,state.robot.powerSwitchOn,state.robot.accessoryPowerOn,state.robot.customRevision,state.robot.servoAngle,state.robot.manipulator,state.sim?.wheelAngleL,state.sim?.wheelAngleR,state.sim?.servoAngle,state.selected?.kind,state.selected?.id,state.view?.centerMass]);
+    if(robotPoseKey!==lastRobotPoseKey){robot.update(state, kind === 'robot');poseUpdateCount++;lastRobotPoseKey=robotPoseKey;}
     if (kind === 'robot') {
       const part = state.selected?.kind === 'part' ? robot.parts.get(state.selected.id) : null;
       partMoveGizmo.visible = !mini && tool === 'move-part' && !!part?.userData.placement?.movable && number(state.robot.explode) < .01;
@@ -559,7 +567,7 @@ export function createView(container, options = {}) {
         sensorRay.material.color.set(number(sim.distance) < 0.22 ? '#f0a461' : '#6489ee');
         }
       }
-      feedback.update(state,now);
+      feedback.update(state,now);penHistory.update(state.sim);
     }
     updateFieldSelection();
   }
@@ -940,12 +948,12 @@ export function createView(container, options = {}) {
   const documentVisibility=()=>{if(document.hidden)suspendFrame();else{dirty=true;needsStateUpdate=true;resumeFrame();}};document.addEventListener('visibilitychange',documentVisibility);
   // Rasterize only visible changes. The shared host still updates telemetry and
   // physics at its own cadence; a stationary CAD preview consumes no drawing time.
-  const cameraChanged=()=>{dirty=true;};controls.addEventListener('change',cameraChanged);
+  const cameraChanged=()=>{dirty=true;interactionUntil=performance.now()+180;resumeFrame();};controls.addEventListener('change',cameraChanged);
   function visualKey(){
     const sim=state.sim||{};
     const {customParts,...visualRobot}=state.robot;
     return JSON.stringify([visualRobot,state.selected,state.view,
-      kind==='field'?[{...state.field,image:fieldImageKey(state.field?.image)},fieldImageStatus(state.field?.image).status,state.lines,(state.objects||[]).map(o=>[o.id,o.type,o.width,o.height,o.depth,o.radius,o.color,o.lineWidth,o.lineColor,o.scale,o.x,o.y,o.z,o.rotation,o.physicsPosition,o.quaternion,o.rollX,o.rollZ,o.locked,o.editLocked,o.material,o.inverted,o.variantId,o.zoneType,o.sequence,o.direction,o.bookTitle,o.surfacePattern]),sim.x,sim.y,sim.z,sim.yaw,sim.pitch,sim.roll,sim.distance,sim.sensorConnected,state.view?.rays?sim.sensorRay:null,sim.course?.passed,sim.course?.finished,state.view?.trail!==false?sim.trace?.version:null,state.view?.lineSensors?sim.lineSensorRays:null,sim.experienceEvents?.at(-1)?.id]:null,
+      kind==='field'?[{...state.field,image:fieldImageKey(state.field?.image)},fieldImageStatus(state.field?.image).status,state.lines,(state.objects||[]).map(o=>[o.id,o.type,o.width,o.height,o.depth,o.radius,o.color,o.lineWidth,o.lineColor,o.scale,o.x,o.y,o.z,o.rotation,o.physicsPosition,o.quaternion,o.rollX,o.rollZ,o.locked,o.editLocked,o.material,o.inverted,o.variantId,o.zoneType,o.sequence,o.direction,o.bookTitle,o.surfacePattern]),sim.x,sim.y,sim.z,sim.yaw,sim.pitch,sim.roll,sim.distance,sim.sensorConnected,state.view?.rays?sim.sensorRay:null,sim.course?.passed,sim.course?.finished,state.view?.trail!==false?sim.trace?.version:null,state.view?.lineSensors?sim.lineSensorRays:null,sim.experienceEvents?.at(-1)?.id,sim.penStrokeVersion]:null,
       sim.wheelAngleL,sim.wheelAngleR,sim.servoAngle,sim.running]);
   }
   let lastRender=0;
@@ -956,16 +964,17 @@ export function createView(container, options = {}) {
     controls.update();
     if(state.sim.running||feedback?.isAnimating())dirty=true;
     if(!dirty)return;
-    const interval=renderer.isSoftwareRenderer?(mini?120:66):(mini?75:0);
+    const interval=viewFrameIntervalV16({software:!!renderer.isSoftwareRenderer,mini,interacting:!!pointer||now<interactionUntil});
     if(!resized&&now-lastRender<interval)return;
     if(needsStateUpdate){updateStructures();needsStateUpdate=false;}
-    updatePoses(now);controls.update();updateModelEdges(robot.group,camera);if(kind==='field'){for(const object of objectGroups.values())updateModelEdges(object,camera);if(catalogGhost)updateModelEdges(catalogGhost,camera);}renderer.render(scene,camera);ruler?.update();balance?.update();lastRender=now;dirty=false;
+    updatePoses(now);updateModelEdges(robot.group,camera);if(kind==='field'){for(const object of objectGroups.values())updateModelEdges(object,camera);if(catalogGhost)updateModelEdges(catalogGhost,camera);}renderer.render(scene,camera);renderCount++;ruler?.update();balance?.update();lastRender=now;dirty=false;
   }
   updateStructures();updatePoses();needsStateUpdate=false;resize();setCamera('perspective');lastVisualKey=visualKey();resumeFrame();
   return {
     setState(next){if(next)state=next;if(!active||!visible||document.hidden){needsStateUpdate=true;dirty=true;return;}const key=visualKey();if(key!==lastVisualKey){lastVisualKey=key;needsStateUpdate=true;dirty=true;}},
     setActive,
     isActive:()=>active&&visible&&!document.hidden,
+    getRenderStats:()=>({renderer:renderer.isSoftwareRenderer?'canvas3d':'webgl2',frames:renderCount,poseUpdates:poseUpdateCount,triangles:renderer.info?.render?.triangles||0,calls:renderer.info?.render?.calls||0}),
     setCamera,
     getFieldPoint:fieldPoint,
     setCatalogPreview,
@@ -975,7 +984,7 @@ export function createView(container, options = {}) {
     fit() { setCamera('perspective', true); },
     resize,
     dispose() {
-      if (disposed) return; disposed = true; cancelAnimationFrame(frame); resizeObserver.disconnect();observer.disconnect();document.removeEventListener('visibilitychange',documentVisibility);controls.removeEventListener('change',cameraChanged);controls.dispose(); disposeObject(scene);
+      if (disposed) return; disposed = true; cancelAnimationFrame(frame); resizeObserver.disconnect();observer.disconnect();document.removeEventListener('visibilitychange',documentVisibility);controls.removeEventListener('change',cameraChanged);controls.dispose(); penHistory?.dispose();disposeObject(scene);
       canvas.removeEventListener('webglcontextlost',onContextLost);canvas.removeEventListener('webglcontextrestored',onContextRestored);
       window.removeEventListener('blur',cancelPointer);canvas.removeEventListener('keydown',cancelOnEscape,true);
       canvas.removeEventListener('wheel',wheelFocus,true);canvas.removeEventListener('lostpointercapture',lostCapture,true);

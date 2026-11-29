@@ -1,0 +1,75 @@
+{
+  "revision": 16,
+  "passed": 7,
+  "failed": 0,
+  "checks": [
+    "checkpoint labels use Russian words or sequence numbers in the actual ring colour",
+    "actual CPU far rings stay continuous, the field grid stays below ink, and low bodies remain opaque",
+    "saved field previews use the same Russian start and finish names",
+    "interactive WebGL observer views no longer inherit the 75 ms throttle",
+    "real camera changes redraw the robot without recalculating stationary CAD placements",
+    "pen ink preserves measured contact heights rather than projecting a tool from the air",
+    "pen history reuses completed buffers and clears after simulation reset"
+  ],
+  "failures": [],
+  "measurements": {
+    "distantCpuRings": [
+      {
+        "position": [
+          0,
+          6,
+          0
+        ],
+        "angularSamples": 720,
+        "missingBefore": 720,
+        "missingAfter": 0,
+        "bodyPixels": 110,
+        "bodyPixelsChanged": 0
+      },
+      {
+        "position": [
+          2.8,
+          4,
+          4.8
+        ],
+        "angularSamples": 720,
+        "missingBefore": 664,
+        "missingAfter": 0,
+        "bodyPixels": 74,
+        "bodyPixelsChanged": 0
+      },
+      {
+        "position": [
+          0.2,
+          1.6,
+          5.5
+        ],
+        "angularSamples": 720,
+        "missingBefore": 542,
+        "missingAfter": 0,
+        "bodyPixels": 63,
+        "bodyPixelsChanged": 0
+      }
+    ],
+    "cpuGridUnderInk": {
+      "inkPixels": 3840,
+      "gridChangesBefore": 1008,
+      "gridChangesAfter": 0
+    },
+    "cameraOnlyFrames": 16,
+    "cameraOnlyPoseUpdates": 0,
+    "observerTriangles": 16268
+  },
+  "sourceSha256": {
+    "src/scene.js": "3b0037e2992cccf642125a71c1bd993d1bfd3a3bfa8c26fcea5e72c1a66428b8",
+    "src/field-decals-v16.js": "83d76918a03e8903810288936269d7d9114af52bbdd9e10305958e9801a8bc7d",
+    "src/field-feedback-v12.js": "69aa4253e88d8a46ea3899dd1e93beec2599d4c55799ce023eaa00e01d64230f",
+    "src/field-library-v12.js": "b26cedc9aec3e4ae7fc44a0590b544af9389bedc83eb49636b28255999855ae7",
+    "src/field-manager-ui-v12.js": "742a017a95e62f4b322aa7c79cb244bcb7764156be1c594caa25f46d9cdc46b7",
+    "src/model-edges.js": "00a2ee61c5b61854a37674691e2cedcd7d56ed76c0c1983c81f0063156ca9e2e",
+    "src/canvas-renderer.js": "c10b4d3c47a724c683e907b7b1d6a76522ad189434169b7149fa9b883fda065b",
+    "src/pen-strokes-v16.js": "618f41634cb12def8e79fc280cdb7cdcf29b5026c1786be160543133d87ba9d8",
+    "qa/dom-harness-v16.mjs": "c44acd188a8e5a1c34cacf6edd150f3a5e2cd3d388a801f90bd3dd33c96260cf",
+    "qa/rendering-v16.test.mjs": "75dcdb4c68fdf6e2c66ccfee7a43579638a2601db121f215ca0b4342d7ed4ba1"
+  }
+}

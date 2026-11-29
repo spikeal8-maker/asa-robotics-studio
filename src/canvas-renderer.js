@@ -144,6 +144,10 @@ export class CanvasSceneRenderer {
   }
 
   collectMesh(object, modelMatrix) {
+    // Very thin ground rims have a subpixel physical width in a distant CPU
+    // view. Use their authored centreline for AA without adding a second pass
+    // over the mesh pixels or changing their WebGL geometry / picking shape.
+    if(object.userData.cpuLineGeometry){this.collectLine(object,object.userData.cpuLineGeometry,modelMatrix);return;}
     const data = this.geometryData(object.geometry); if (!data) return;
     this.mvp.multiplyMatrices(this.vp, modelMatrix); this.normalMatrix.getNormalMatrix(modelMatrix);
     const p = this.projectVertices(data), idx = data.indices, mirrored = modelMatrix.determinant() < 0;
@@ -160,7 +164,7 @@ export class CanvasSceneRenderer {
       const r = this.color.r * 255, g = this.color.g * 255, b = this.color.b * 255;
       const basic = mat.isMeshBasicMaterial, metallic = (mat.metalness || 0) > .35;
       const texture = this.textureData(mat.map);
-      const state = { r, g, b, palette: this.palette(r, g, b), opacity: mat.opacity ?? 1, depthTest: mat.depthTest !== false, depthWrite: mat.depthWrite !== false, bias: mat.polygonOffset ? -.000005 : 0, texture, order: object.renderOrder || 0 };
+      const state = { r, g, b, palette: this.palette(r, g, b), opacity: mat.opacity ?? 1, depthTest: mat.depthTest !== false, depthWrite: mat.depthWrite !== false, bias: mat.userData?.cpuDepthBias ?? (mat.polygonOffset ? -.000005 : 0), texture, order: object.renderOrder || 0 };
       const transparency = mat.transparent || state.opacity < .999;
       const start = Math.max(from, group.start), end = Math.min(to, group.start + group.count);
       for (let n = start; n + 2 < end; n += 3) {
@@ -308,20 +312,25 @@ export class CanvasSceneRenderer {
     this.info.render.calls++;
   }
 
-  collectLine(object) {
-    const data = this.geometryData(object.geometry), mat = Array.isArray(object.material) ? object.material[0] : object.material;
+  collectLine(object, geometry=object.geometry, modelMatrix=object.matrixWorld) {
+    const data = this.geometryData(geometry), mat = Array.isArray(object.material) ? object.material[0] : object.material;
     if (!data || !mat || !mat.visible || mat.opacity <= 0) return;
-    this.mvp.multiplyMatrices(this.vp, object.matrixWorld);
+    this.mvp.multiplyMatrices(this.vp, modelMatrix);
     const p = this.projectVertices(data), idx = data.indices, stride = object.isLineSegments ? 2 : 1;
+    let depthPlane=null;
+    if(object.userData.cpuLinePlanar&&data.count>=3){
+      const b=Math.floor((data.count-1)/3)*6,c=Math.floor((data.count-1)*2/3)*6,dx1=p[b]-p[0],dy1=p[b+1]-p[1],dx2=p[c]-p[0],dy2=p[c+1]-p[1],det=dx1*dy2-dx2*dy1;
+      if(Math.abs(det)>1e-8){const dz1=p[b+2]-p[2],dz2=p[c+2]-p[2],dx=(dz1*dy2-dz2*dy1)/det,dy=(dx1*dz2-dx2*dz1)/det;depthPlane={dx,dy,offset:p[2]-dx*p[0]-dy*p[1]};}
+    }
     (mat.color || this.bg.set('#d7dce5')).getRGB(this.color, THREE.SRGBColorSpace);
     let r = this.color.r * 255, g = this.color.g * 255, b = this.color.b * 255;
-    const range = object.geometry.drawRange;
+    const range = geometry.drawRange;
     const start = range?.start || 0, end = Math.min(data.num, Number.isFinite(range?.count) ? start + range.count : data.num);
     for (let i = start; i + 1 < end; i += stride) {
       const ia = idx ? idx[i] : i, ib = idx ? idx[i + 1] : i + 1, a = ia * 6, bb = ib * 6;
       if (p[a + 3] <= 0 || p[bb + 3] <= 0 || p[a + 2] < -1 || p[bb + 2] < -1) continue;
       if (mat.vertexColors && data.colors) { this.color.setRGB(data.colors.getX(ia), data.colors.getY(ia), data.colors.getZ(ia)); this.color.getRGB(this.color, THREE.SRGBColorSpace); r = this.color.r * 255; g = this.color.g * 255; b = this.color.b * 255; }
-      this.lines.push({ x0: p[a], y0: p[a + 1], z0: p[a + 2], x1: p[bb], y1: p[bb + 1], z1: p[bb + 2], r, g, b, opacity: mat.opacity ?? 1, depthTest: mat.depthTest !== false, width: (object.userData.cpuLineWidth || (mat.depthTest === false ? 1.7 : .7)) * this.scale, bias: object.userData.cpuDepthBias ?? .000003, tolerance: object.userData.cpuDepthTolerance ?? (object.userData.featureEdges ? .0000004 : .000005) });
+      this.lines.push({ x0: p[a], y0: p[a + 1], z0: p[a + 2], x1: p[bb], y1: p[bb + 1], z1: p[bb + 2], r, g, b, opacity: mat.opacity ?? 1, depthTest: mat.depthTest !== false, beforeTransparent:object.userData.cpuBeforeTransparent===true, depthPlane, width: (object.userData.cpuLineWidth || (mat.depthTest === false ? 1.7 : .7)) * this.scale, bias: object.userData.cpuDepthBias ?? .000003, tolerance: object.userData.cpuDepthTolerance ?? (object.userData.featureEdges ? .0000004 : .000005) });
     }
   }
 
@@ -342,7 +351,11 @@ export class CanvasSceneRenderer {
       const z = line.z0 + (line.z1 - line.z0) * t - line.bias;
       for (let py = Math.floor(y - radius); py <= Math.ceil(y + radius); py++) for (let px = Math.floor(x - radius); px <= Math.ceil(x + radius); px++) {
         if (px < 0 || px >= w || py < 0 || py >= h) continue;
-        const pi = py * w + px; if (line.depthTest && z > this.depth[pi] + line.tolerance) continue;
+        // A surface-bound AA stroke covers neighbouring pixel centres. Their
+        // actual plane depth differs from the centreline in an oblique view;
+        // reusing the centreline z can paint a ring over a low object's edge.
+        const plane=line.depthPlane,pixelZ=plane?plane.dx*(px+.5)+plane.dy*(py+.5)+plane.offset-line.bias:z;
+        const pi = py * w + px; if (line.depthTest && pixelZ > this.depth[pi] + line.tolerance) continue;
         const cover = Math.max(0, Math.min(1, radius + .5 - Math.hypot(px + .5 - x, py + .5 - y))), alpha = cover * line.opacity;
         if (!alpha) continue; const pp = pi * 4, inv = 1 - alpha;
         this.pixels[pp] = line.r * alpha + this.pixels[pp] * inv; this.pixels[pp + 1] = line.g * alpha + this.pixels[pp + 1] * inv; this.pixels[pp + 2] = line.b * alpha + this.pixels[pp + 2] * inv;
@@ -367,9 +380,12 @@ export class CanvasSceneRenderer {
         } else this.collectMesh(object, object.matrixWorld);
       } else if (object.isLine) this.collectLine(object);
     });
+    // Field grid ink belongs underneath transparent track ribbons. Mechanical
+    // feature edges keep their existing final pass above their own surfaces.
+    for (const line of this.lines) if (line.depthTest&&line.beforeTransparent) this.rasterLine(line);
     this.transparent.sort((a, b) => a.state.order - b.state.order || b.depth - a.depth);
     for (const triangle of this.transparent) this.rasterTriangle(triangle);
-    for (const line of this.lines) if (line.depthTest) this.rasterLine(line);
+    for (const line of this.lines) if (line.depthTest&&!line.beforeTransparent) this.rasterLine(line);
     for (const triangle of this.overlay) this.rasterTriangle(triangle);
     for (const line of this.lines) if (!line.depthTest) this.rasterLine(line);
     this.context.putImageData(this.imageData, 0, 0);

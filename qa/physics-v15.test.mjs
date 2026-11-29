@@ -101,11 +101,11 @@ test('a rolling ball can return and collide with a stationary robot side',()=>{
  const s=project([{id:'ball',type:'ball',x:.3,z:0,radius:.0335,mass:.057,material:'rubber'}]);placeRobotOnSurface(s,0,0,0);s.objects[0].vx=-.8;invalidateSimulation(s);
  let rebound=false,min=Infinity;run(s,1,idle,()=>{const ball=s.objects[0];min=Math.min(min,ball.x);rebound||=ball.vx>.05;});assert.ok(rebound);assert.ok(min>.07,`sphere crossed the body ${min}`);measurements.returnBall={closestX:min,endX:s.objects[0].x};
 });
-test('a quick released drag finishes at the pointer target through contacts before a program starts',()=>{
+test('a quick drag reaches the pointer immediately through contacts without delaying a program',()=>{
  const s=project([{id:'ball',type:'ball',x:.28,z:0,radius:.0335,mass:.057,material:'rubber'}]);placeRobotOnSurface(s,0,0,0);
- beginRobotDrag(s);placeRobotOnSurface(s,.45,0,0,{drag:true});const target=endRobotDrag(s);near(target.x,.45);s.field.start={...target};s.sim.running=true;let firstProgramPose=null;
+ beginRobotDrag(s);placeRobotOnSurface(s,.45,0,0,{drag:true});near(s.sim.x,.45);near(s.sim.time,0);const target=endRobotDrag(s);near(target.x,.45);s.field.start={...target};s.sim.running=true;let firstProgramPose=null;
  run(s,1,{...idle,programStep:()=>{firstProgramPose??={x:s.sim.x,z:s.sim.z};return {left:0,right:0};}});
- near(s.sim.x,.45);near(firstProgramPose.x,.45);assert.ok(s.objects[0].x>.48,`fast sweep missed sphere ${s.objects[0].x}`);assert.ok(s.sim.time<.9,'program clock must wait for placement');
+ near(s.sim.x,.45);near(firstProgramPose.x,.45);assert.ok(s.objects[0].x>.48,`fast sweep missed sphere ${s.objects[0].x}`);near(s.sim.time,1);
 });
 test('a can dropped on the upper assembly hits real components instead of passing through the robot',()=>{
  const s=project([{id:'can',type:'can',x:0,z:.01,y:.4,radius:.033,height:.115,mass:.02,material:'aluminium',editLocked:true}]);placeRobotOnSurface(s,0,0,0);let min=Infinity,rebound=false;

@@ -8,7 +8,9 @@ import {resetFieldExperience,stepFieldExperience,emitFieldExperienceEvent} from 
 import {sampleFieldImageReflectance,fieldImageStatus} from './field-image-v13.js';
 import {getRobotContactGeometry,robotContactKey} from './robot-contact-v15.js';
 import {createTrackSurfaceSamplerV15} from './track-surface-v15.js';
-import {getManipulatorCollisionBoxes,stepManipulator} from './manipulator-v15.js';
+import {getManipulatorCollisionBoxes} from './manipulator-v15.js';
+import {sweepEditedRobot,editorContactStats} from './robot-editor-contact-v16.js';
+import {stepManipulatorPhysics,updateManipulatorAttachment,finishManipulatorTools,clearManipulatorTools} from './manipulator-physics-v16.js';
 
 /**
  * Browser-local robotics runtime.
@@ -19,6 +21,7 @@ import {getManipulatorCollisionBoxes,stepManipulator} from './manipulator-v15.js
  * Distances are metres, angles radians, time seconds, gravity m/s².
  */
 const contexts = new WeakMap();
+const robotProfiles = new WeakMap();
 const heldProps = new WeakMap();
 const heldRobots = new WeakSet();
 const FIXED_DT = 1 / 120;
@@ -65,9 +68,11 @@ export function placeFieldObject(state,object,x,z,options){
   const p=seatedObjectPosition(state,object,x,z,options);Object.assign(object,p,{vx:0,vy:0,vz:0});if(Array.isArray(object.quaternion))object.physicsPosition=[x,p.y+dimensions(object).height/2,z];else delete object.physicsPosition;return p;
 }
 
-function robotDims(state) {
-  const r = state.robot || {}, mechanics = !r.manipulator&&r.parts?.chassis ? getRobotMechanics(r) : null,contactGeometry=!r.manipulator&&r.parts?.chassis?getRobotContactGeometry(r):null;
-  return {
+function refreshRobotProfile(state){
+  const r=state.robot||{},contactKey=robotContactKey(r),key=JSON.stringify([contactKey,r.manipulator?.kind,r.manipulator?.tool,r.wheelRadius,r.wheelRadiusLeft,r.wheelRadiusRight,r.trackWidth,r.bodyWidth,r.bodyDepth,r.motorRPM,r.motorRPMLeft,r.motorRPMRight,r.sensorPitch]);
+  const previous=robotProfiles.get(state);if(previous?.key===key)return previous;
+  const mechanics=!r.manipulator&&r.parts?.chassis?getRobotMechanics(r):null,contactGeometry=!r.manipulator&&r.parts?.chassis?getRobotContactGeometry(r,contactKey):null;
+  const dims={
     radiusL: clamp(n(r.wheelRadiusLeft, n(r.wheelRadius, 0.034)), 0.012, 0.12),
     radiusR: clamp(n(r.wheelRadiusRight, n(r.wheelRadius, 0.034)), 0.012, 0.12),
     track: clamp(n(mechanics?.track, n(r.trackWidth, 0.194)), 0.05, 0.7),
@@ -79,7 +84,9 @@ function robotDims(state) {
     envelope: contactGeometry?.envelope,
     contactGeometry,
   };
+  const profile={key,contactKey,dims,rangePose:r.parts?.chassis?getRobotRangeSensorPose(r):null,linePoints:r.parts?.chassis?getRobotLineSensorPoints(r):null,builds:(previous?.builds||0)+1};robotProfiles.set(state,profile);return profile;
 }
+function robotDims(state){return (robotProfiles.get(state)||refreshRobotProfile(state)).dims;}
 
 function supportAt(state, x, z, yaw, d, reference=n(state.sim?.y)+.012) {
   const sample=contexts.get(state)?.terrainSample||createTerrainSampler(state.objects||[]);
@@ -127,26 +134,31 @@ const robotPose=s=>({x:n(s.x),y:n(s.y),z:n(s.z),yaw:n(s.yaw),pitch:n(s.pitch),ro
 /** Editor placement is one operation: x/z, actual wheel support, body attitude
  * and the saved altitude agree. Releasing a drag must not reset y to zero. */
 export function placeRobotOnSurface(state,x,z,yaw=n(state.sim?.yaw),{drag=false,referenceY=Infinity}={}){
+ refreshRobotProfile(state);
  const r=robotDims(state),support=state.robot?.manipulator?{height:terrainHeight(state,n(x),n(z),referenceY),pitch:0,roll:0}:supportAt(state,n(x),n(z),n(yaw),r,referenceY),s=state.sim;
  const target={x:n(x),z:n(z),yaw:n(yaw),y:support.height,pitch:support.pitch,roll:support.roll},moving=drag||heldRobots.has(state);
  const ctx=contexts.get(state)||(moving?createContext(state):null);
  if(ctx?.robotDynamic)setRobotDynamic(ctx,false);
- if(moving&&ctx){ctx.dragTarget={...target};return target;}
+ if(moving&&ctx){
+  const from=robotPose(s);syncExternalProps(ctx,state);
+  sweepEditedRobot(ctx,state,from,target,pose=>{positionRobotBody(ctx,pose);positionPusherBodies(ctx,{...state,sim:{...s,...pose}},0);});writeProps(ctx,state);ctx.worldEpoch=n(ctx.worldEpoch)+1;
+ }
  Object.assign(s,target,{_verticalSpeed:0,grounded:true,fallen:false,altitude:support.height,slope:support.pitch*180/Math.PI});
  if(ctx){positionRobotBody(ctx,s);ctx.lastRobotPose={...target};ctx.robotBody.velocity.set(0,0,0);ctx.robotBody.angularVelocity.set(0,0,0);}
  return target;
 }
 export function beginRobotDrag(state){
- heldRobots.add(state);const ctx=contexts.get(state)||createContext(state);if(ctx.robotDynamic)setRobotDynamic(ctx,false);ctx.lastRobotPose=robotPose(state.sim);ctx.dragTarget=robotPose(state.sim);
+ refreshRobotProfile(state);heldRobots.add(state);const ctx=contexts.get(state)||createContext(state);if(ctx.robotDynamic)setRobotDynamic(ctx,false);ctx.lastRobotPose=robotPose(state.sim);ctx.lastEditorPointerTime=n(ctx.elapsed);
 }
-export function endRobotDrag(state){heldRobots.delete(state);const ctx=contexts.get(state);return ctx?.dragTarget?{...ctx.dragTarget}:robotPose(state.sim);}
+export function endRobotDrag(state){heldRobots.delete(state);return robotPose(state.sim);}
+export function getPhysicsDiagnostics(state){const ctx=contexts.get(state);return {editor:editorContactStats(ctx),profileBuilds:robotProfiles.get(state)?.builds||0,worldEpoch:n(ctx?.worldEpoch),manipulatorColliders:[...(ctx?.manipulatorBodies?.keys()||[])],activeConstraints:ctx?.world.constraints.length||0};}
 
 /** Minimum clearance of actual low component vertices to the field terrain.
  * This guards against a sensor or heatsink passing through a ramp; it is not
  * a suspension, traction, or dynamic tipping calculation. */
 export function getTerrainClearance(state, pose=state.sim,{fixedOnly=false}={}) {
   if(!state.robot?.parts?.chassis)return {clearance:Infinity,slot:null};
-  const ctx=contexts.get(state),probes=getRobotGroundProbes(state.robot),q=new CANNON.Quaternion();
+  const ctx=contexts.get(state),probes=fixedOnly&&ctx?(ctx.groundProbes||=getRobotGroundProbes(state.robot)):getRobotGroundProbes(state.robot),q=new CANNON.Quaternion();
   const sample=fixedOnly?(ctx?.fixedTerrainSample||createTerrainSampler((state.objects||[]).filter(o=>!isMovableFieldObject(o)))):(ctx?.terrainSample||createTerrainSampler(state.objects||[]));
   q.setFromEuler(n(pose.pitch),n(pose.yaw),n(pose.roll),'YXZ');
   let clearance=Infinity,slot=null,point=null;
@@ -160,7 +172,7 @@ export function getTerrainClearance(state, pose=state.sim,{fixedOnly=false}={}) 
 
 function signature(state) {
   const r = robotDims(state), f = fieldSize(state);
-  return JSON.stringify([f.width, f.depth, f.circle,fieldHasBorders(state.field),r.width, r.depth, r.track, r.radiusL, r.radiusR,robotContactKey(state.robot),state.robot.manipulator?.kind, state.robot.parts?.servo, state.robot.parts?.chassis, state.robot.placements?.servo, state.robot.servoLevel, state.robot.parts?.topPlate, state.robot.parts?.standoffs, (state.objects || []).filter(o => !trackTypes.has(o.type)&&o.type!=='zone').map(o => [o.id, o.type, o.width, o.depth, o.height, o.radius, o.scale, o.mass,o.locked,o.material, ...(isMovableFieldObject(o) ? [] : [o.x, o.z, o.y, o.rotation,o.quaternion])])]);
+  return JSON.stringify([f.width, f.depth, f.circle,fieldHasBorders(state.field),r.width, r.depth, r.track, r.radiusL, r.radiusR,(robotProfiles.get(state)||refreshRobotProfile(state)).contactKey,state.robot.manipulator?.kind,state.robot.manipulator?.tool, state.robot.parts?.servo, state.robot.parts?.chassis, state.robot.placements?.servo, state.robot.servoLevel, state.robot.parts?.topPlate, state.robot.parts?.standoffs, (state.objects || []).filter(o => !trackTypes.has(o.type)&&o.type!=='zone').map(o => [o.id, o.type, o.width, o.depth, o.height, o.radius, o.scale, o.mass,o.locked,o.material, ...(isMovableFieldObject(o) ? [] : [o.x, o.z, o.y, o.rotation,o.quaternion])])]);
 }
 
 function addBox(ctx, size, position, yaw = 0, material = ctx.staticMaterial,object=null) {
@@ -196,6 +208,7 @@ function configureFieldMaterials(ctx){
 function fieldBodyMaterial(ctx,object,fallback){return ctx.fieldMaterials.get(object.material)||fallback;}
 
 function createContext(state) {
+  refreshRobotProfile(state);
   const world = new CANNON.World({ gravity: new CANNON.Vec3(0, -9.81, 0), allowSleep: true });
   world.solver.iterations = 12;
   world.solver.tolerance = 1e-7;
@@ -203,6 +216,7 @@ function createContext(state) {
   world.defaultContactMaterial.friction = 0.45;
   world.defaultContactMaterial.restitution = 0.15;
   const ctx = { world, key: signature(state), props: new Map(), accumulator: 0, staticMaterial: new CANNON.Material('field'), ballMaterial: new CANNON.Material('ball'), canMaterial: new CANNON.Material('can'), robotMaterial: new CANNON.Material('robot'), lineKey: '', lineSegments: [], rayResult: new CANNON.RaycastResult(),terrainSample:createTerrainSampler(state.objects||[]),trackSurface:createTrackSurfaceSamplerV15(state.objects||[]),hasTerrain:(state.objects||[]).some(o=>isTerrainType(o.type)) };
+  ctx.manipulatorTool=state.robot.manipulator?.tool||null;
   ctx.fixedTerrainSample=createTerrainSampler((state.objects||[]).filter(o=>!isMovableFieldObject(o)));
   world.addContactMaterial(new CANNON.ContactMaterial(ctx.staticMaterial, ctx.ballMaterial, { friction: 0.35, restitution: 0.55, contactEquationStiffness: 1e7, contactEquationRelaxation: 4 }));
   world.addContactMaterial(new CANNON.ContactMaterial(ctx.staticMaterial, ctx.canMaterial, { friction: 0.4, restitution: 0.12 }));
@@ -315,7 +329,7 @@ function supportHasDrop(support,r){
  const heights=support.heights||[];return heights.length>1&&Math.max(...heights)-Math.min(...heights)>Math.max(.055,Math.min(r.radiusL,r.radiusR)*1.8);
 }
 function preparePassiveRobot(ctx,state,dt){
- if(state.robot.manipulator||ctx.robotDynamic||heldRobots.has(state)||ctx.dragTarget)return;
+ if(state.robot.manipulator||ctx.robotDynamic||heldRobots.has(state))return;
  const s=state.sim,r=robotDims(state),support=supportAt(state,s.x,s.z,s.yaw,r),oldY=n(s.y);
  if(oldY>support.height+.012||supportHasDrop(support,r)){beginRobotFall(ctx,state);return;}
  Object.assign(s,{y:support.height,pitch:support.pitch,roll:support.roll,grounded:true,fallen:false,_verticalSpeed:0,altitude:support.height,slope:support.pitch*180/Math.PI});positionRobotBody(ctx,s);
@@ -361,27 +375,12 @@ function driveDynamicRobot(ctx,state,leftSpeed,rightSpeed,r){
  * before a small object crosses an entire contact skin in one solve. */
 function stepPhysicsWorld(ctx,state,dt){
  let speed=ctx.robotDynamic?ctx.robotBody.velocity.length()+ctx.robotBody.angularVelocity.length()*ctx.robotBody.boundingRadius:0;
- for(const {body}of ctx.props.values())if(body.type===CANNON.Body.DYNAMIC&&body.sleepState!==CANNON.Body.SLEEPING)speed=Math.max(speed,body.velocity.length()+body.angularVelocity.length()*Math.min(body.boundingRadius,.2));
+ for(const {body}of ctx.props.values())if(body.type===CANNON.Body.DYNAMIC&&body.sleepState!==CANNON.Body.SLEEPING){speed=Math.max(speed,body.velocity.length()+body.angularVelocity.length()*Math.min(body.boundingRadius,.2));ctx.worldEpoch=n(ctx.worldEpoch)+1;}
  const steps=clamp(Math.ceil(speed*dt/.003),1,8),subDt=dt/steps;
  for(let i=0;i<steps;i++){
   if(i>0&&ctx.robotDynamic&&ctx.dynamicDrive)driveDynamicRobot(ctx,state,...ctx.dynamicDrive);
   ctx.world.step(subDt);applyRollingResistance(ctx,subDt);
  }
-}
-function stepDraggedRobot(ctx,state,dt,commands){
- if(!ctx.dragTarget)return false;
- const from=ctx.lastRobotPose||robotPose(state.sim),target=ctx.dragTarget,distance=Math.hypot(target.x-from.x,target.y-from.y,target.z-from.z),angle=wrap(target.yaw-from.yaw);
- const fraction=Math.min(1,2*dt/Math.max(distance,1e-9),8*dt/Math.max(Math.abs(angle),1e-9));
- const end={};for(const k of ['x','y','z','pitch','roll'])end[k]=from[k]+(target[k]-from[k])*fraction;end.yaw=wrap(from.yaw+angle*fraction);
- const count=Math.max(1,Math.ceil(distance*fraction/.0035),Math.ceil(Math.abs(angle*fraction)/.04)),subDt=dt/count;
- for(let i=0;i<count;i++){
-  const a=i/count,b=(i+1)/count,previous={},next={};for(const k of ['x','y','z','yaw','pitch','roll']){previous[k]=from[k]+(end[k]-from[k])*a;next[k]=from[k]+(end[k]-from[k])*b;}
-  Object.assign(state.sim,next);setRobotMotion(ctx,previous,next,subDt,2);
-  positionPusherBodies(ctx,state,subDt);stepPhysicsWorld(ctx,state,subDt);positionRobotBody(ctx,next);positionPusherBodies(ctx,state,0);
- }
- Object.assign(state.sim,end,{altitude:end.y,slope:end.pitch*180/Math.PI,_verticalSpeed:0,grounded:true,fallen:false});ctx.lastRobotPose=robotPose(state.sim);ctx.robotBody.velocity.set(0,0,0);ctx.robotBody.angularVelocity.set(0,0,0);
- if(fraction>=1&&!heldRobots.has(state))ctx.dragTarget=null;
- return true;
 }
 // The single pushing arm is a kinematic collision body, driven by exactly the
 // same robot-local pose as their visible geometry. No artwork-only animation.
@@ -548,6 +547,7 @@ function syncExternalProps(ctx, state) {
     p.body.type=held?CANNON.Body.KINEMATIC:CANNON.Body.DYNAMIC;p.body.collisionResponse=!held;
     const now = [n(o.x), n(o.y), n(o.z), n(o.rotation),...fieldQuaternion(o)];
     if (held||(p.last && now.some((v, i) => Math.abs(v - p.last[i]) > 1e-7))) {
+      ctx.worldEpoch=n(ctx.worldEpoch)+1;
       p.body.position.set(now[0], now[1] + p.half, now[2]);
       p.body.quaternion.set(...fieldQuaternion(o));p.body.quaternion.normalize();
       p.body.velocity.set(n(o.vx), n(o.vy), n(o.vz)); p.body.angularVelocity.set(0, 0, 0); p.body.aabbNeedsUpdate = true; p.body.wakeUp();
@@ -650,7 +650,7 @@ function robotPoint(state, local) {
 function senseDistance(ctx,state,commands) {
   const sim=state.sim,sensorPresent=state.robot?.parts?!!state.robot.parts.sensor:state.robot?.sensor!==false;
   if(!sensorPresent||commands.sensorConnected===false||state.robot?.sensor===false){sim.sensorRay=null;return Infinity;}
-  const mounted=state.robot?.parts?.chassis?getRobotRangeSensorPose(state.robot):null;
+  const mounted=state.robot?.parts?.chassis?(robotProfiles.get(state)||refreshRobotProfile(state)).rangePose:null;
   const p=mounted?null:sensorMount(state,'sensor'),spec=state.robot?.specs?.sensor,rot=n(mounted?.yaw??p?.rotation),face=n(spec?.depth)/2;
   const origin=mounted?.origin||{x:n(p.x)-Math.sin(rot)*face,y:n(p.y)+(p.deck==='underside'?-1:1)*n(spec?.height)/2,z:n(p.z)-Math.cos(rot)*face};
   const from=robotPoint(state,[origin.x,origin.y,origin.z]),q=new CANNON.Quaternion();q.setFromEuler(n(sim.pitch),n(sim.yaw),n(sim.roll),'YXZ');
@@ -660,9 +660,11 @@ function senseDistance(ctx,state,commands) {
   const isPing=state.robot.parts?.sensor==='sensor-ping3';
   const horizontal=clamp(n(state.robot.sensorHorizontalFov,15),1,90),vertical=clamp(n(state.robot.sensorVerticalFov,15),1,90),maxDistance=clamp(n(state.robot.sensorMaxRange,isPing?3:4),.1,8),minimumDistance=isPing?.03:.02;
   const key=[origin.x,origin.y,origin.z,rot,pitch,horizontal,vertical,maxDistance,minimumDistance].map(v=>Math.round(v*1e5)).join(',');
+  const poseKey=[from.x,from.y,from.z,q.x,q.y,q.z,q.w].join(',');
   // A bounded update cadence prevents a 3D beam model multiplying physics work
   // at 120 Hz. Editing (dt=0 / paused) remains immediately inspectable.
   if(sim.running&&ctx.rangeCache&&ctx.rangeCache.key===key&&ctx.world.time-ctx.rangeCache.time<.06){sim.sensorRay={...ctx.rangeCache.ray,origin:from.toArray(),direction:forward.toArray(),right:right.toArray(),up:up.toArray()};return ctx.rangeCache.distance;}
+  if(!sim.running&&ctx.rangeCache?.key===key&&ctx.rangeCache.poseKey===poseKey&&ctx.rangeCache.worldEpoch===n(ctx.worldEpoch)){sim.sensorRay=ctx.rangeCache.ray;return ctx.rangeCache.distance;}
   const tanH=Math.tan(horizontal*Math.PI/360),tanV=Math.tan(vertical*Math.PI/360),directions=[],seen=new Set();
   function addDirection(h,v){
     const ellipse=Math.hypot(h/tanH,v/tanV);if(ellipse>1){h/=ellipse;v/=ellipse;}
@@ -695,7 +697,7 @@ function senseDistance(ctx,state,commands) {
   }
   sim.sensorTooClose=distance<minimumDistance;distance=Math.max(distance,minimumDistance);
   const ray={origin:from.toArray(),direction:forward.toArray(),right:right.toArray(),up:up.toArray(),hitDirection:hitDirection.toArray(),length:distance,horizontalFov:horizontal,verticalFov:vertical,minimumDistance,maxDistance,hitObjectId,model:'bounded-3d-cone'};
-  sim.sensorRay=ray;ctx.rangeCache={key,time:ctx.world.time,distance,ray};return distance;
+  sim.sensorRay=ray;ctx.rangeCache={key,poseKey,worldEpoch:n(ctx.worldEpoch),time:ctx.world.time,distance,ray};return distance;
 }
 
 /** Local X/Z centre lines used by both tile rendering and the line sensor. */
@@ -713,6 +715,8 @@ export function tilePaths(type, size = 0.3, depth = size) {
 }
 
 function lineSegments(ctx, state) {
+  if(ctx.lineSampleFrame!==undefined&&ctx.lineSampleFrame===ctx.sampleFrame)return ctx.lineSegments;
+  ctx.lineSampleFrame=ctx.sampleFrame;
   const trackObjects = (state.objects || []).filter(o => trackTypes.has(o.type));
   const key = JSON.stringify([state.lines || [], trackObjects.map(o => [o.type, o.x, o.z, o.y, o.rotation, o.width, o.depth, o.scale,o.inverted,o.lineColor,o.color,o.lineWidth])]);
   if (key === ctx.lineKey) return ctx.lineSegments;
@@ -778,7 +782,7 @@ function sampleLineSensors(ctx, state, commands) {
   state.sim.lineSignals=state.sim.lineReflectance.map(value=>value!==null&&value<.5);
 }
 function lineProbePoints(state,count=3) {
-  if(state.robot?.parts?.chassis)return getRobotLineSensorPoints(state.robot);
+  if(state.robot?.parts?.chassis)return (robotProfiles.get(state)||refreshRobotProfile(state)).linePoints;
   const p=sensorMount(state,'lineSensor'),c=Math.cos(n(p.rotation)),s=Math.sin(n(p.rotation));
   return Array.from({length:count},(_,i)=>{const offset=(i-(count-1)/2)*.012;return {x:n(p.x)+offset*c,y:n(p.y),z:n(p.z)-offset*s};});
 }
@@ -950,6 +954,7 @@ export function invalidateSimulation(state) { contexts.delete(state); }
 
 export function resetSimulation(state,{preserveObjectPose=false}={}) {
   contexts.delete(state);
+  refreshRobotProfile(state);
   heldProps.delete(state);
   heldRobots.delete(state);
   // A placed elevated start retains its authored level. Legacy starts without
@@ -961,6 +966,7 @@ export function resetSimulation(state,{preserveObjectPose=false}={}) {
   const support = state.robot.manipulator?{height:terrainHeight(state,x,z,state.sim.y+.012),pitch:0,roll:0}:supportAt(state, x, z, yaw, r);
   Object.assign(state.sim, { x, z, yaw, y: support.height, pitch: support.pitch, roll: support.roll, time: 0, running: false, left: 0, right: 0, speed: 0, altitude: support.height, slope: support.pitch * 180 / Math.PI, grounded: true,fallen:false, wheelAngleL: 0, wheelAngleR: 0, servoAngle:clamp(n(state.robot.servoAngle),SERVO_RANGE.min,SERVO_RANGE.max), _turnRemaining: 0, _segment: 0, _verticalSpeed: 0, status: 'Готов к запуску' });
   state.sim.servoBlocked=false;state.sim.servoBlockedBy=null;state.sim.servoRequestedAngle=state.sim.servoAngle;
+  clearManipulatorTools(state);
   resetFieldExperience(state);
   for (const o of state.objects || []) {
     if (!isMovableFieldObject(o)) continue;
@@ -978,12 +984,14 @@ export function resetSimulation(state,{preserveObjectPose=false}={}) {
 
 export function stepSimulation(state, dt, commands = {}) {
   if (!state?.sim || !state.robot) return state?.sim;
+  refreshRobotProfile(state);
   let ctx = contexts.get(state);
   if (!ctx || ctx.key !== signature(state)) ctx = createContext(state);
+  ctx.elapsed=n(ctx.elapsed)+clamp(n(dt),0,.25);ctx.sampleFrame=n(ctx.sampleFrame)+1;
   syncExternalProps(ctx, state);
   const sim = state.sim;
   sim.sensorConnected = commands.sensorConnected !== false;
-  if(!ctx.robotDynamic&&!ctx.dragTarget)positionRobotBody(ctx, sim);
+  if(!ctx.robotDynamic)positionRobotBody(ctx, sim);
   sim.distance = senseDistance(ctx, state, commands);
   sampleLineSensors(ctx, state, commands);
   if (!sim.running || n(dt) <= 0) {
@@ -993,13 +1001,12 @@ export function stepSimulation(state, dt, commands = {}) {
     ctx.editorAccumulator=n(ctx.editorAccumulator)+clamp(n(dt),0,.25);
     let editorSteps=0;while(ctx.editorAccumulator+1e-10>=FIXED_DT&&editorSteps++<30){
       stepFieldExperience(state,FIXED_DT,{running:false});
-      stepManipulator(state,FIXED_DT);
+      stepManipulatorPhysics(ctx,state,FIXED_DT);
       stepServo(ctx,state,FIXED_DT,commands);
-      if(!stepDraggedRobot(ctx,state,FIXED_DT,commands)){
-       preparePassiveRobot(ctx,state,FIXED_DT);positionPusherBodies(ctx,state,FIXED_DT);
-       stepPhysicsWorld(ctx,state,FIXED_DT);finishDynamicRobot(ctx,state,FIXED_DT);
-       if(!ctx.robotDynamic)positionRobotBody(ctx,sim);positionPusherBodies(ctx,state,0);
-      }
+      preparePassiveRobot(ctx,state,FIXED_DT);updateManipulatorAttachment(ctx,state);positionPusherBodies(ctx,state,FIXED_DT);
+      stepPhysicsWorld(ctx,state,FIXED_DT);finishDynamicRobot(ctx,state,FIXED_DT);
+      if(!ctx.robotDynamic)positionRobotBody(ctx,sim);positionPusherBodies(ctx,state,0);
+      finishManipulatorTools(ctx,state);
       emitSlidingContacts(ctx,state);ctx.lastRobotPose=robotPose(sim);ctx.editorAccumulator-=FIXED_DT;
     }
     writeProps(ctx,state);sim.distance=senseDistance(ctx,state,commands);sampleLineSensors(ctx,state,commands);return sim;
@@ -1013,27 +1020,31 @@ export function stepSimulation(state, dt, commands = {}) {
   if(typeof commands.programStep==='function')commands={...commands};
   let steps = 0;
   while (ctx.accumulator + 1e-10 >= FIXED_DT && steps++ < 30) {
-    if(ctx.dragTarget){stepDraggedRobot(ctx,state,FIXED_DT,commands);ctx.accumulator-=FIXED_DT;continue;}
     const previous={x:n(sim.x),z:n(sim.z)};
     sim.distance = senseDistance(ctx, state, commands);
     if(typeof commands.programStep==='function'){
       sampleLineSensors(ctx,state,commands);
       const drive=commands.programStep(FIXED_DT);
       commands.programDrive=drive&&typeof drive==='object'?drive:null;
+      if(ctx.manipulatorTool!==(state.robot.manipulator?.tool||null)){
+        writeProps(ctx,state);const previousContext=ctx;ctx=createContext(state);
+        ctx.accumulator=previousContext.accumulator;ctx.elapsed=previousContext.elapsed;ctx.world.time=previousContext.world.time;ctx.sampleFrame=previousContext.sampleFrame;
+      }
       if(!sim.running){
         sim.left=0;sim.right=0;sim.speed=0;
         ctx.robotBody.velocity.set(0,0,0);ctx.robotBody.angularVelocity.set(0,0,0);
         positionPusherBodies(ctx,state,0);ctx.accumulator=0;break;
       }
     }
-    stepManipulator(state,FIXED_DT);
+    stepManipulatorPhysics(ctx,state,FIXED_DT);
     driveStep(ctx, state, FIXED_DT, commands);
     stepServo(ctx,state,FIXED_DT,commands);
-    positionPusherBodies(ctx,state,FIXED_DT);
+    updateManipulatorAttachment(ctx,state);positionPusherBodies(ctx,state,FIXED_DT);
     stepPhysicsWorld(ctx,state,FIXED_DT);
     finishDynamicRobot(ctx,state,FIXED_DT);
     emitSlidingContacts(ctx,state);
     positionPusherBodies(ctx,state,0);
+    finishManipulatorTools(ctx,state);
     if(!ctx.robotDynamic){positionRobotBody(ctx, sim);ctx.robotBody.velocity.set(0, 0, 0); ctx.robotBody.angularVelocity.set(0, 0, 0);}
     const alreadyFinished=sim.course?.finished===true;
     updateCourse(state,previous,{x:sim.x,z:sim.z},FIXED_DT);

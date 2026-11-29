@@ -14,7 +14,7 @@ const smoothNoise=(x,y,seed=0)=>{
 export function createFieldMaterialTexture(type,color,{pattern=null,size=128,span=[.15,.15]}={}) {
   const base=new THREE.Color(color),rgb=base.getRGB(new THREE.Color(),THREE.SRGBColorSpace),data=new Uint8Array(size*size*4);
   for(let y=0;y<size;y++)for(let x=0;x<size;x++){
-    const u=x/size,v=y/size,n=noise(x,y,7),n2=smoothNoise(x/5,y/5,19),px=u*Math.max(.01,span[0]),py=v*Math.max(.01,span[1]);let shade=1;
+    const u=x/size,v=y/size,n=noise(x,y,7),n2=pattern==='basketball'?0:smoothNoise(x/5,y/5,19),px=u*Math.max(.01,span[0]),py=v*Math.max(.01,span[1]);let shade=1;
     if(type==='wood'){
       // Irregular fibres, not equally spaced high-contrast zebra stripes. The
       // grain has a millimetre scale and remains restrained when a board grows.
@@ -22,7 +22,7 @@ export function createFieldMaterialTexture(type,color,{pattern=null,size=128,spa
       const grain=smoothNoise(px*760+bend,py*7,3),broad=smoothNoise(px*90,py*12,4);
       shade=1+(grain-.5)*.075+(broad-.5)*.065+(n-.5)*.016;
     }else if(type==='plastic')shade=1+(Math.sin(py/.00028*TAU)*.005)+(n-.5)*.015;
-    else if(type==='rubber'){
+    else if(type==='rubber'&&pattern!=='basketball'){
       const row=Math.floor(py/.0016),cx=(px/.0016+(row%2)*.5)%1-.5,cy=(py/.0016)%1-.5,grain=Math.max(0,1-Math.hypot(cx,cy)*2.1);
       shade=.985+grain*.045+(n-.5)*.025;
     }else if(type==='felt'){
@@ -32,7 +32,14 @@ export function createFieldMaterialTexture(type,color,{pattern=null,size=128,spa
     else if(type==='paper')shade=1+(n-.5)*.028+(n2-.5)*.018;
     else if(type==='clay')shade=1+(n-.5)*.075+(n2-.5)*.045;
     else if(type==='ceramic')shade=1+(n-.5)*.018;
-    if(pattern==='basketball')shade*=.97+Math.max(0,1-Math.hypot((u*58)%1-.5,(v*58)%1-.5)*2)*.065;
+    if(pattern==='basketball'){
+      // Staggered 2.4 mm pebbles are baked into the full sphere texture. Uneven edges and a
+      // restrained raking highlight remain legible even without bump mapping.
+      const pitch=.0024,gx=px/pitch,gy=py/pitch,row=Math.floor(gy),column=Math.floor(gx+(row%2)*.5);
+      const cx=(gx+(row%2)*.5)%1-.5+(noise(column,row,41)-.5)*.28,cy=gy%1-.5+(noise(column,row,43)-.5)*.28;
+      const distance=Math.hypot(cx,cy*1.08),pebble=1-THREE.MathUtils.smoothstep(distance,.29+noise(column,row,47)*.04,.47);
+      shade=.74+pebble*(.24-.12*cx-.10*cy)+(noise(column,row,45)-.5)*.055+(n-.5)*.025;
+    }
     if(pattern==='tennis')shade*=1+(n-.5)*.045;
     // A quiet, unbranded label band identifies the drawn aluminium shell. It
     // is part of the surface texture and adds no transparent geometry or text.
@@ -48,10 +55,13 @@ export function createFieldMaterialTexture(type,color,{pattern=null,size=128,spa
 
 export function fieldSurfaceMaterialV11(def={}) {
   const {type,color,profile,paintedCan}=resolveFieldAppearance(def);
+  const basketball=/basketball/.test(def.surfacePattern||def.variantId||'');
   const span=[Math.max(.01,Number(def.width)||Number(def.radius)*TAU||.15),Math.max(.01,Number(def.height)||Number(def.depth)||.15)];
-  const map=createFieldMaterialTexture(type,color,{pattern:paintedCan?'can-painted':def.surfacePattern,span});
+  const surfaceColor=basketball&&type==='rubber'?'#d97831':color;
+  const map=createFieldMaterialTexture(type,surfaceColor,{pattern:paintedCan?'can-painted':basketball?'basketball':def.surfacePattern,size:basketball?512:128,span:basketball?[TAU*(Number(def.radius)||.121),Math.PI*(Number(def.radius)||.121)]:span});
   const m=new THREE.MeshStandardMaterial({color:'#ffffff',map,roughness:paintedCan?.43:profile.roughness,metalness:paintedCan?.18:type==='aluminium'?.38:profile.metalness,bumpMap:map,bumpScale:{wood:.00012,plastic:.00006,rubber:.00016,felt:.00028,aluminium:.000025,paper:.00005,clay:.00013,ceramic:.00002}[type]||.0001});
-  m.name=`material-${type}`;m.userData.fieldMaterial=type;m.userData.surfaceColor=color;m.userData.surfaceSpan=span;return m;
+  if(basketball){m.roughness=.84;m.bumpScale=.00032;m.userData.pebblePitch=.0024;}
+  m.name=`material-${type}`;m.userData.fieldMaterial=type;m.userData.surfaceColor=surfaceColor;m.userData.surfaceSpan=span;return m;
 }
 
 /** A single U-shaped extrusion leaves an actual opening and no seams where
@@ -87,6 +97,45 @@ function footballGeometry(r) {
   const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.setAttribute('normal',new THREE.Float32BufferAttribute(normals,3));geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));for(const g of groups)geometry.addGroup(g.start,g.count,g.materialIndex);return {geometry,panels};
 }
 
+function basketballCurves(r){
+  const curve=point=>{const c=new THREE.Curve();c.getPoint=(t,target=new THREE.Vector3())=>point(t,target).multiplyScalar(r);return c;};
+  const equators=[
+    curve((t,p)=>p.set(0,Math.cos(t*TAU),Math.sin(t*TAU))),
+    curve((t,p)=>p.set(Math.cos(t*TAU),0,Math.sin(t*TAU)))
+  ];
+  // The third channel is the traditional baseball-shaped seam, made from
+  // four tangent circular bows. It crosses each equator twice, giving eight
+  // congruent panels. A shallow sine around the equator made a long odd wedge.
+  const bend=.38,q=Math.sqrt(1+bend*bend),cx=Math.SQRT1_2/(q*q),cz=bend*cx;
+  const radius=Math.sqrt(1-.5/(q*q)),end=Math.acos(-cz*q/radius);
+  const centers=[[cx,0,cz],[0,cx,-cz],[-cx,0,cz],[0,-cx,-cz]];
+  const inward=[[-bend/q,0,1/q],[0,-bend/q,-1/q],[bend/q,0,1/q],[0,bend/q,-1/q]];
+  const across=[[0,1,0],[-1,0,0],[0,-1,0],[1,0,0]];
+  const bowed=curve((t,p)=>{
+    const phase=(t-Math.floor(t))*4,index=Math.floor(phase),angle=(phase-index)*2*end-end,c=radius*Math.cos(angle),s=radius*Math.sin(angle);
+    return p.fromArray(centers[index]).addScaledVector(new THREE.Vector3().fromArray(inward[index]),c).addScaledVector(new THREE.Vector3().fromArray(across[index]),s);
+  });
+  return [...equators,bowed];
+}
+
+function basketballChannel(path,r,width,index){
+  const positions=[],normals=[],indices=[],segments=128,profile=[-.5,-.40,.40,.5];
+  const point=new THREE.Vector3(),normal=new THREE.Vector3(),side=new THREE.Vector3(),tangent=new THREE.Vector3();
+  for(let i=0;i<=segments;i++){
+    path.getPoint(i/segments,point);normal.copy(point).normalize();path.getTangent(i/segments,tangent);side.crossVectors(tangent,normal).normalize();
+    for(let j=0;j<profile.length;j++){
+      const v=point.clone().addScaledVector(side,width*profile[j]).normalize().multiplyScalar(r+.000025);
+      positions.push(...v.toArray());normals.push(...v.clone().normalize().toArray());
+    }
+  }
+  const geometry=new THREE.BufferGeometry();
+  for(let j=0;j<3;j++){const start=indices.length;for(let i=0;i<segments;i++){const a=i*4+j,b=a+4;indices.push(a,b,a+1,b,b+1,a+1);}geometry.addGroup(start,indices.length-start,j===1?0:1);}
+  geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.setAttribute('normal',new THREE.Float32BufferAttribute(normals,3));geometry.setIndex(indices);
+  geometry.parameters={path,width,segments,profile:'surface-channel'};
+  const material=['#292723','#8d4e2c'].map(color=>new THREE.MeshStandardMaterial({color,roughness:.92,side:THREE.DoubleSide}));
+  const mesh=new THREE.Mesh(geometry,material);mesh.name='ball-seam';mesh.userData.noFeatureEdges=true;mesh.userData.channelKind=index<2?'equator':'four-tangent-bows';mesh.renderOrder=1;return mesh;
+}
+
 export function createFieldBallModel(def,r,mat) {
   const group=new THREE.Group(),pattern=def.surfacePattern||(/basketball/.test(def.variantId||'')?'basketball':/football/.test(def.variantId||'')?'football':/tennis/.test(def.variantId||'')&&!/table|ping/.test(def.variantId||'')?'tennis':null);
   if(pattern==='football'){
@@ -99,14 +148,9 @@ export function createFieldBallModel(def,r,mat) {
       const points=Array.from({length:96},(_,i)=>{const t=i/96*TAU,lat=.48*Math.sin(2*t);return new THREE.Vector3(Math.cos(t)*Math.cos(lat),Math.sin(lat),Math.sin(t)*Math.cos(lat));});
       group.add(seam(sphereSurface(points,r*1.001),r,r*.023,'#f1f1d2'));
     }else if(pattern==='basketball'){
-      // Two great circles and one bowed channel form the familiar panels;
-      // the former third straight circle added a distracting extra division.
-      // The dark channel is about 4.4 mm wide on the 242 mm ball, and remains
-      // legible in the physically scaled thumbnail as well as on the field.
-      const groove=.018*r;
-      for(const normal of [new THREE.Vector3(1,0,0),new THREE.Vector3(0,1,0)]){const axis=Math.abs(normal.y)>.9?new THREE.Vector3(1,0,0):new THREE.Vector3(0,1,0),u=axis.cross(normal).normalize(),v=normal.clone().cross(u);const points=Array.from({length:64},(_,i)=>u.clone().multiplyScalar(Math.cos(i/64*TAU)).addScaledVector(v,Math.sin(i/64*TAU)));group.add(seam(sphereSurface(points,r*.997),r,groove,'#283039'));}
-      const points=Array.from({length:96},(_,i)=>{const t=i/96*TAU;return new THREE.Vector3(Math.cos(t),Math.sin(t),Math.sin(t*2)*.64).normalize();});group.add(seam(sphereSurface(points,r*.997),r,groove,'#283039'));
-      group.userData.channelWidth=groove*2;
+      const width=r*.046;mesh.userData.noFeatureEdges=true;
+      basketballCurves(r).forEach((path,index)=>group.add(basketballChannel(path,r,width,index)));
+      group.userData.channelWidth=width;group.userData.panels=8;group.userData.seamPattern='two-equators-and-four-tangent-bows';
     }
   }
   group.position.y=r;return group;

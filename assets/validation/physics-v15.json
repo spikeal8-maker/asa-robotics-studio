@@ -13,7 +13,7 @@
     "real robots drive off an unguarded 30 cm ledge, fall and can overturn",
     "dragging either robot sideways pushes differently sized balls and a can without launching the can",
     "a rolling ball can return and collide with a stationary robot side",
-    "a quick released drag finishes at the pointer target through contacts before a program starts",
+    "a quick drag reaches the pointer immediately through contacts without delaying a program",
     "a can dropped on the upper assembly hits real components instead of passing through the robot",
     "stationary articulated and parallel arms move joints in pause and run without driving the base",
     "ground ink does not rise onto a ramp placed on an arch roof"
@@ -69,57 +69,57 @@
         "kind": "author",
         "type": "ball",
         "radius": 0.02,
-        "displacement": 0.5412211631592109,
+        "displacement": 0.40020508847469827,
         "peakBottom": 0
       },
       {
         "kind": "author",
         "type": "ball",
         "radius": 0.0335,
-        "displacement": 0.4990259539728237,
+        "displacement": 0.40190886182842045,
         "peakBottom": 0
       },
       {
         "kind": "author",
         "type": "ball",
         "radius": 0.11,
-        "displacement": 0.4629693451423128,
-        "peakBottom": 0.00030012507304930103
+        "displacement": 0.43376672965681184,
+        "peakBottom": 0
       },
       {
         "kind": "author",
         "type": "can",
         "radius": 0.033,
-        "displacement": 0.3800621002573068,
-        "peakBottom": 0.008790058685079087
+        "displacement": 0.23201632921224957,
+        "peakBottom": 0.002758058298938569
       },
       {
         "kind": "round",
         "type": "ball",
         "radius": 0.02,
-        "displacement": 0.21566352592241467,
+        "displacement": 0.21566309455762883,
         "peakBottom": 0
       },
       {
         "kind": "round",
         "type": "ball",
         "radius": 0.0335,
-        "displacement": 0.40188082596420505,
-        "peakBottom": 0.00016561346105121305
+        "displacement": 0.32981316353654466,
+        "peakBottom": 0
       },
       {
         "kind": "round",
         "type": "ball",
         "radius": 0.11,
-        "displacement": 0.5165943089606767,
-        "peakBottom": 0.00038708611082913236
+        "displacement": 0.40597501956316506,
+        "peakBottom": 0
       },
       {
         "kind": "round",
         "type": "can",
         "radius": 0.033,
-        "displacement": 0.2294602562498026,
-        "peakBottom": 0.001322241933868408
+        "displacement": 0.3301256678372133,
+        "peakBottom": 0.008609312142719143
       }
     ],
     "returnBall": {
@@ -163,12 +163,12 @@
     }
   },
   "sourceSha256": {
-    "src/physics.js": "b68e1aecfbb1bff97ffc96007176c6bf9038002224cf1456b5646d81a76910eb",
-    "src/robot-contact-v15.js": "afc7109b44fce2a0e96caf12f4067fa609c47a8efe421a70a9a42add1bbdda0d",
+    "src/physics.js": "c9b9fdb28d2400adcefe77f4da4e94b9763c1ecf9dbcd6ab3b55e839ebd09a11",
+    "src/robot-contact-v15.js": "359a45c55f15e2f9fa21b3d06ac6bea6d7c0756b2dfeb106a2caa2443a641a5b",
     "src/track-surface-v15.js": "38899a345d230057a1c3fac2f8737d0e820113ca154be7c09908248b50bfef89",
-    "src/manipulator-v15.js": "ff720fd2a0bc504f6dbd5be1b17456cb104ffd786d98af2f8d20a04eff71c357",
-    "src/field-library-v12.js": "3e97bafa4be5d2354997878642b6963fc511c7fe42ebde1a8193e26c916278af",
-    "qa/physics-v15.test.mjs": "8d8f8a62a7ddbe8497a0dbe8deced9564b1b3bf23f9bc4639237d9e5c1fd6cd1"
+    "src/manipulator-v15.js": "3baef66f98c1c431c0bb6428e6d41fd72b37229151f98cf80fc6d5bca1964910",
+    "src/field-library-v12.js": "b26cedc9aec3e4ae7fc44a0590b544af9389bedc83eb49636b28255999855ae7",
+    "qa/physics-v15.test.mjs": "2895cee757fbb8dd2307b88c1e86f709c7589b6fbe0d9bf2fe513ec86f0e1053"
   },
   "physicalDeviceTest": false,
   "model": "Measured primitive compound contacts, fixed 120 Hz drive/support integration, rigid-body falling; no motor torque or electrical certification"

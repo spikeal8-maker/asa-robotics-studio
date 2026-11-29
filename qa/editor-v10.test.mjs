@@ -294,7 +294,7 @@ await check('the actual JSON download action exports the current project with po
   h.run('(' + exportAction + ')()');
   assert.equal(h.downloads.length, 1); assert.equal(h.downloads[0].name, 'ASA-Robot-Project-v15.json');
   const data = JSON.parse(await h.downloads[0].blob.text());
-  assert.equal(data.version, 15); assert.equal(data.format, 'ASA-Robotics-Studio');
+  assert.equal(data.version, 16); assert.equal(data.format, 'ASA-Robotics-Studio');
   assert.equal(data.field.robotEditLocked, true);
   for (const key of ['variantId', 'x', 'y', 'z', 'quaternion', 'physicsPosition', 'editLocked', 'locked', 'color', 'material', 'massMode', 'mass', 'infillPercent']) assert.deepEqual(data.objects[0][key], copy(original[key]), key);
   const reopened = h.call('validateProject', data).objects[0];

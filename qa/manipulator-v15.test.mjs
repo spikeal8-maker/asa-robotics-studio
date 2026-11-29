@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import vm from 'node:vm';
 import * as THREE from 'three';
 import {createManipulatorConfig,normalizeManipulator,getManipulatorPose,getManipulatorCollisionBoxes,stepManipulator,createManipulatorModel,MANIPULATOR_LIMITS,MANIPULATOR_PRESETS} from '../src/manipulator-v15.js';
-import {normalizeProgramV14,templateArmProgramV15,templateProgramV14,resetProgramV14} from '../src/program-runtime-v14.js';
+import {normalizeProgramV14,templateArmProgramV15,templateProgramV14,templateProgramV16,resetProgramV14} from '../src/program-runtime-v14.js';
 import {robotPresetConfig} from '../src/robot-presets-v14.js';
 import {normalizeRobot as normalizeCatalogRobot,getAssemblyIssues,kitParts} from '../src/catalog.js';
 import {readAssemblySettings} from '../src/layout-settings-v6.js';
@@ -35,11 +35,15 @@ for(const kind of ['articulated','parallel']){
   const robot={manipulator:createManipulatorConfig(kind)},model=createManipulatorModel(robot);
   robot.manipulator.angles=kind==='parallel'?[35,30,15,40]:[35,30,50,15];model.update({robot,sim:{}});model.group.updateMatrixWorld(true);
   for(const box of getManipulatorCollisionBoxes(robot).filter(b=>b.id!=='arm-base')){
-   const mesh=model.group.getObjectByName(box.id);assert.ok(mesh,box.id);box.center.forEach((c,i)=>close(mesh.position.toArray()[i],c));
-   const expected=new THREE.Quaternion().fromArray(box.quaternion);close(Math.abs(mesh.quaternion.dot(expected)),1);
-   ['width','height','depth'].forEach((key,i)=>close(mesh.geometry.parameters[key],box.size[i]));
+   const frame=model.group.getObjectByName(box.id);assert.ok(frame,box.id);box.center.forEach((c,i)=>close(frame.position.toArray()[i],c));
+   const expected=new THREE.Quaternion().fromArray(box.quaternion);close(Math.abs(frame.quaternion.dot(expected)),1);
+   // v16 housings contain bearings, chamfers and fasteners, rather than one
+   // BoxGeometry. Measure their actual mesh vertices in the collision frame.
+   const bounds=new THREE.Box3(),inverse=frame.matrixWorld.clone().invert();
+   frame.traverse(mesh=>{if(!mesh.isMesh||mesh.userData.decorative)return;mesh.geometry.computeBoundingBox();bounds.union(mesh.geometry.boundingBox.clone().applyMatrix4(inverse.clone().multiply(mesh.matrixWorld)));});
+   const min=bounds.min.toArray(),max=bounds.max.toArray();box.size.forEach((size,i)=>{assert.ok(min[i]>=-size/2-1e-6&&max[i]<=size/2+1e-6,box.id+' mesh stays within its contact envelope');assert.ok(max[i]-min[i]>=size*.70,box.id+' contact envelope follows the visible solid');});
   }
-  let triangles=0;model.group.traverse(n=>{if(n.isMesh)triangles+=(n.geometry.index?.count||n.geometry.attributes.position.count)/3;});assert.ok(triangles<5000,'stationary robot must stay inexpensive');
+  let triangles=0;model.group.traverse(n=>{if(n.isMesh)triangles+=(n.geometry.index?.count||n.geometry.attributes.position.count)/3;});assert.ok(triangles<20000,'complete mechanisms remain within the v16 mobile/field geometry budget');
  });
  check(`${kind}: serialization keeps current and target poses separately`,()=>{
   const a=createManipulatorConfig(kind);a.targets[0]=47;a.angles[0]=12;a.gripper=.3;a.targetGripper=.7;
@@ -75,7 +79,7 @@ function applicationFixture(kind='articulated'){
  const robot=robotPresetConfig('user');if(kind)robot.manipulator=createManipulatorConfig(kind);
  const state={robot,program:normalizeProgramV14({control:'simple',workspace:kind?templateArmProgramV15(robot):templateProgramV14('straight','simple',{speed:17})}),robotProgramBank:{},sim:{running:false,paused:false,time:0,x:0,y:0,z:0,yaw:0},field:{width:2,depth:2,start:{x:0,z:0,yaw:0}},objects:[],lines:[],circuit:{powered:true},view:{},layout:{programSecondaryAuto:true,previews:{program:['field','robot']}},tab:'program'};
  const noop=()=>{};let renders=0,resets=0;
- const context={state,MANIPULATOR_PRESETS,normalizeManipulator,createManipulatorConfig,normalizeProgramV14,templateArmProgramV15,templateProgramV14,normalizeCatalogRobot,getAssemblyIssues,kitParts,readAssemblySettings,getRobotMechanics,getRobotMassProperties,getStandardCompatibilityIssues,customGeometryWarnings,invalidateSimulation,resetProgramV14:s=>{resets++;resetProgramV14(s);},clone:structuredClone,clamp:(n,a,b)=>Math.max(a,Math.min(b,Number(n)||0)),checkpoint:noop,renderToolbar:noop,updateMetrics:noop,constructorUI:null,refreshViews:noop,renderInspector:noop,renderWorkspace:()=>{renders++;},markDirty:noop,toast:noop,mainView:null,selectedSlot:null,robotPane:null,pressed:new Set(),manual:{},fieldAudio:null,baselineObjects:[],window:{Robotics3D:{resetSimulation}}};
+ const context={state,MANIPULATOR_PRESETS,normalizeManipulator,createManipulatorConfig,normalizeProgramV14,templateArmProgramV15,templateProgramV14,templateProgramV16,normalizeCatalogRobot,getAssemblyIssues,kitParts,readAssemblySettings,getRobotMechanics,getRobotMassProperties,getStandardCompatibilityIssues,customGeometryWarnings,invalidateSimulation,resetProgramV14:s=>{resets++;resetProgramV14(s);},clone:structuredClone,clamp:(n,a,b)=>Math.max(a,Math.min(b,Number(n)||0)),checkpoint:noop,renderToolbar:noop,updateMetrics:noop,constructorUI:null,refreshViews:noop,renderInspector:noop,renderWorkspace:()=>{renders++;},markDirty:noop,toast:noop,mainView:null,selectedSlot:null,robotPane:null,pressed:new Set(),manual:{},fieldAudio:null,baselineObjects:[],window:{Robotics3D:{resetSimulation}}};
  vm.createContext(context);vm.runInContext(['normalizeRobot','adaptRearSupport','pause','stop','loadKit','play','reset'].map(extract).join('\n'),context);
  return {...context,get renders(){return renders;},get resets(){return resets;}};
 }

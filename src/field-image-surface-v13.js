@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import {normalizeFieldImage,fieldImagePixels,fieldImageUV} from './field-image-v13.js';
+import {fieldInkDepthV16} from './field-decals-v16.js';
 
 // A floor covering is ink, never a support surface. Keep it below checkpoint
 // ink and vector markings, and preserve the depth of the actual solid floor.
@@ -35,8 +36,8 @@ export function createFieldImageSurface(field){
  }
  const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));geometry.computeVertexNormals();
  const texture=new THREE.DataTexture(pixels.data,pixels.width,pixels.height,THREE.RGBAFormat,THREE.UnsignedByteType);
- texture.flipY=false;texture.colorSpace=THREE.SRGBColorSpace;texture.magFilter=THREE.LinearFilter;texture.minFilter=THREE.LinearFilter;texture.generateMipmaps=false;texture.userData.fieldImage=true;texture.needsUpdate=true;
- const material=new THREE.MeshBasicMaterial({map:texture,color:'#ffffff',transparent:true,opacity:image.opacity,depthWrite:false,depthTest:true,side:THREE.DoubleSide,toneMapped:false});
+ texture.flipY=false;texture.colorSpace=THREE.SRGBColorSpace;texture.magFilter=THREE.LinearFilter;texture.minFilter=THREE.LinearMipmapLinearFilter;texture.generateMipmaps=true;texture.anisotropy=8;texture.userData.fieldImage=true;texture.needsUpdate=true;
+ const material=fieldInkDepthV16(new THREE.MeshBasicMaterial({map:texture,color:'#ffffff',opacity:image.opacity,side:THREE.DoubleSide,toneMapped:false}),0);
  const mesh=new THREE.Mesh(geometry,material);mesh.name='field-image-surface';mesh.userData.noFeatureEdges=true;mesh.userData.noPick=true;mesh.userData.cpuLayer=-18;mesh.raycast=()=>{};mesh.castShadow=false;mesh.receiveShadow=false;
  return mesh;
 }

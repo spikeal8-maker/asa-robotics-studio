@@ -1,19 +1,51 @@
-import {MANIPULATOR_PRESETS,MANIPULATOR_LIMITS,normalizeManipulator,manipulatorPreviewSVG,getManipulatorPose} from './manipulator-v15.js';
+import {MANIPULATOR_PRESETS,MANIPULATOR_LIMITS,MANIPULATOR_TOOLS,normalizeManipulator,manipulatorPreviewSVG,getManipulatorPose,getManipulatorToolPose} from './manipulator-v15.js';
+
+const toolIcons={
+ gripper:'<path d="M7 3h10v5H7zM5 9h14M6 10v8h3m9-8v8h-3M9 18v3m6-3v3"/>',
+ suction:'<path d="M9 3h6v7H9zM12 10v4m-3 0  -5 6h16l-5-6zM7 20v1m10-1v1"/>',
+ pen:'<path d="m9 3 6 0 0 14-3 4-3-4zM9 7h6M9 17h6M5 10h3m8 0h3"/>',
+};
+const icon=kind=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${toolIcons[kind]}</svg>`;
+const axisLabels=kind=>['Основание','Плечо',kind==='parallel'?'Вылет':'Локоть',kind==='parallel'?'Поворот кисти':'Наклон кисти'];
+const jointDescriptions=kind=>['Поворот всей руки вокруг вертикальной оси','Подъём основного звена',kind==='parallel'?'Перемещение второго параллелограмма':'Поворот предплечья относительно плеча',kind==='parallel'?'Поворот инструмента вокруг вертикальной оси; наклон сохраняется':'Поворот инструмента относительно предплечья'];
 
 export function manipulatorCardsHTML(robot){
-  return `<div class="arm-ready-cards" role="group" aria-label="Стационарные манипуляторы">${MANIPULATOR_PRESETS.map(p=>`<button type="button" class="arm-ready-card${robot.manipulator?.kind===p.kind?' selected':''}" data-cu-action="kit-${p.id}" aria-pressed="${robot.manipulator?.kind===p.kind}" title="${p.label} · ${p.description}">${manipulatorPreviewSVG(p.kind)}<strong>${p.label}</strong><small>${p.description}</small></button>`).join('')}</div>`;
+ return `<div class="arm-ready-cards" role="group" aria-label="Стационарные манипуляторы">${MANIPULATOR_PRESETS.map(p=>`<button type="button" class="arm-ready-card${robot.manipulator?.kind===p.kind?' selected':''}" data-cu-action="kit-${p.id}" aria-pressed="${robot.manipulator?.kind===p.kind}" title="${p.label} · ${p.description}">${manipulatorPreviewSVG(p.kind)}<strong>${p.label}</strong><small>${p.description}</small></button>`).join('')}</div>`;
 }
 export function manipulatorControlsHTML(robot){
-  const a=normalizeManipulator(robot.manipulator);if(!a)return '';
-  const labels=['Основание','Плечо',a.kind==='parallel'?'Параллелограмм':'Локоть',a.kind==='parallel'?'Поворот инструмента':'Наклон кисти'];
-  return `<section class="arm-inspector" aria-label="Управление манипулятором"><header><h3>Суставы</h3><span>4 оси · неподвижное основание</span></header>${a.targets.map((value,i)=>`<label class="arm-joint-row"><span>J${i+1} · ${labels[i]}</span><output data-arm-angle-output="${i}">${Math.round(a.angles[i])}°</output><input type="range" data-arm-joint="${i}" min="${MANIPULATOR_LIMITS[i][0]}" max="${MANIPULATOR_LIMITS[i][1]}" step="1" value="${value}" aria-label="J${i+1}: ${labels[i]}"></label>`).join('')}<label class="arm-joint-row"><span>Захват</span><output data-arm-gripper-output>${Math.round(a.gripper*100)}%</output><input type="range" data-arm-gripper min="0" max="100" step="1" value="${a.targetGripper*100}" aria-label="Раскрытие захвата"></label><label class="arm-joint-row"><span>Скорость суставов</span><output data-arm-speed-output>${a.speed}°/с</output><input type="range" data-arm-speed min="5" max="120" step="5" value="${a.speed}" aria-label="Скорость суставов"></label><div class="arm-actions"><button type="button" class="button outlined" data-action="arm-home">Исходная поза</button><button type="button" class="button outlined" data-action="arm-hold">Удерживать</button></div><div class="arm-tcp"><span>Инструмент · X / Y / Z, мм</span><output data-arm-tcp></output><small data-arm-status>Двигайте ползунки или запустите программу.</small></div><details class="cu-balance"><summary>Как управлять</summary><p class="cu-note">J1 поворачивает основание. J2 и J3 перемещают звенья. J4 меняет положение инструмента. В плоскопараллельной модели захват сохраняет вертикальное положение при движении плеча и предплечья.</p><p class="cu-note">Это учебные кинематические модели с физическими контактами звеньев. Они не являются точной CAD-копией Dobot. Команды перемещения суставов и захвата находятся в разделе «Программа».</p></details></section>`;
+ const a=normalizeManipulator(robot.manipulator);if(!a)return '';
+ const labels=axisLabels(a.kind),descriptions=jointDescriptions(a.kind);
+ return `<section class="arm-inspector arm-inspector-v16" aria-label="Управление манипулятором">
+  <header class="arm-heading"><div><h3>${a.kind==='parallel'?'Параллелограмм':'Угловой манипулятор'}</h3><span>Неподвижное основание</span></div><span class="arm-axis-count">4 оси</span></header>
+  <div class="arm-tool-picker" role="group" aria-label="Рабочий инструмент">${MANIPULATOR_TOOLS.map(t=>`<button type="button" data-arm-tool="${t.id}" aria-pressed="${a.tool===t.id}" class="${a.tool===t.id?'selected':''}" title="Установить: ${t.label}">${icon(t.id)}<span>${t.label}</span></button>`).join('')}</div>
+  <section class="arm-tool-operation" aria-label="Действие инструмента">
+   <div data-arm-tool-settings="gripper"${a.tool!=='gripper'?' hidden':''}><label class="arm-joint-row arm-grip-row"><span>Раскрытие</span><output data-arm-gripper-output>${Math.round(a.gripper*100)}%</output><input type="range" data-arm-gripper min="0" max="100" step="1" value="${a.targetGripper*100}" aria-label="Раскрытие захвата"></label><div class="arm-grip-scale"><span>Закрыт</span><span>Открыт</span></div></div>
+   <div class="arm-tool-toggle-row" data-arm-tool-settings="suction"${a.tool!=='suction'?' hidden':''}><span>Вакуум<span class="arm-operation-hint">Контакт с поверхностью</span></span><button type="button" data-arm-tool-active="${!a.toolActive}" aria-pressed="${a.toolActive}">${a.toolActive?'Выключить':'Включить'}</button></div>
+   <div class="arm-tool-toggle-row" data-arm-tool-settings="pen"${a.tool!=='pen'?' hidden':''}><span><i class="arm-ink-dot"></i>Рисование<span class="arm-operation-hint">След при касании</span></span><button type="button" data-arm-tool-active="${!a.toolActive}" aria-pressed="${a.toolActive}">${a.toolActive?'Выключить':'Включить'}</button></div>
+   <p class="arm-tool-status" data-arm-tool-status role="status">${a.tool==='gripper'?'Перемещайте губки до контакта с предметом.':a.tool==='suction'?'Подведите присоску к ровной поверхности.':'Подведите кончик ручки к полю.'}</p>
+  </section>
+  <section class="arm-joints" aria-label="Оси манипулятора"><h4>Положение</h4>${a.targets.map((value,i)=>`<label class="arm-joint-row" title="${descriptions[i]}"><span><b class="arm-joint-id">J${i+1}</b>${labels[i]}</span><output data-arm-angle-output="${i}">${Math.round(a.angles[i])}°</output><input type="range" data-arm-joint="${i}" min="${MANIPULATOR_LIMITS[i][0]}" max="${MANIPULATOR_LIMITS[i][1]}" step="1" value="${value}" aria-label="J${i+1}: ${labels[i]}"></label>`).join('')}</section>
+  <label class="arm-joint-row arm-speed-row"><span>Скорость</span><output data-arm-speed-output>${a.speed}°/с</output><input type="range" data-arm-speed min="5" max="120" step="5" value="${a.speed}" aria-label="Скорость суставов"></label>
+  <div class="arm-actions"><button type="button" data-action="arm-home" title="Плавно вернуться в исходную позу"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 9a6 6 0 1 1 1 5M4 4v5h5"/></svg>Исходная поза</button><button type="button" data-action="arm-hold" title="Остановить суставы в текущем положении"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 4v12M13 4v12"/></svg>Удерживать</button></div>
+  <div class="arm-tcp"><span>Инструмент от основания <small>мм</small></span><output data-arm-tcp></output><div class="arm-coordinate-grid">${['X','Y','Z'].map((axis,i)=>`<div><span>${axis}</span><strong data-arm-coordinate="${i}">—</strong></div>`).join('')}</div><small data-arm-status>Ручное управление</small></div>
+  <details class="arm-mechanics-info"><summary>Как устроено</summary><p>${a.kind==='parallel'?'Равные звенья двух параллелограммов удерживают крепление инструмента горизонтально. J1 поворачивает руку, J2 поднимает первое звено, J3 меняет вылет, J4 вращает инструмент вокруг вертикальной оси.':'У каждого шарнира своя ось и корпус привода. J1 поворачивает основание, J2 поднимает плечо, J3 поворачивает предплечье, J4 наклоняет кисть относительно него.'}</p><p>Захват удерживает предмет между губками; присоска требует контакта; ручка оставляет след только у поверхности. Ограничение нагрузки в этой модели: захват 180 г, присоска 120 г.</p><p>Авторская учебная геометрия по принципам сервоманипуляторов и Dobot Magician. Не копия CAD и не размеры для изготовления.</p></details>
+ </section>`;
 }
 export function updateManipulatorControls(root,state){
-  const a=state.robot?.manipulator;if(!a)return;
-  root.querySelectorAll('[data-arm-angle-output]').forEach(e=>e.textContent=Math.round(a.angles[+e.dataset.armAngleOutput])+'°');
-  root.querySelectorAll('[data-arm-joint]').forEach(e=>{if(e!==document.activeElement)e.value=a.targets[+e.dataset.armJoint];});
-  const grip=root.querySelector('[data-arm-gripper-output]');if(grip)grip.textContent=Math.round(a.gripper*100)+'%';
-  const speed=root.querySelector('[data-arm-speed-output]');if(speed)speed.textContent=a.speed+'°/с';
-  const tcp=root.querySelector('[data-arm-tcp]');if(tcp)tcp.textContent=getManipulatorPose(state.robot).tcp.toArray().map(v=>Math.round(v*1000)).join(' / ');
-  const status=root.querySelector('[data-arm-status]');if(status)status.textContent=state.sim.armBlocked?'Достигнута поверхность основания. Измените целевой угол.':state.sim.running?'Программа выполняется':'Ручное управление';
+ const a=normalizeManipulator(state.robot?.manipulator);if(!a)return;
+ root.querySelectorAll('[data-arm-angle-output]').forEach(e=>e.textContent=Math.round(a.angles[+e.dataset.armAngleOutput])+'°');
+ root.querySelectorAll('[data-arm-joint]').forEach(e=>{if(e!==document.activeElement)e.value=a.targets[+e.dataset.armJoint];});
+ const grip=root.querySelector('[data-arm-gripper-output]');if(grip)grip.textContent=Math.round(a.gripper*100)+'%';
+ root.querySelectorAll('[data-arm-gripper]').forEach(e=>{if(e!==document.activeElement)e.value=a.targetGripper*100;});
+ const speed=root.querySelector('[data-arm-speed-output]');if(speed)speed.textContent=a.speed+'°/с';
+ root.querySelectorAll('[data-arm-speed]').forEach(e=>{if(e!==document.activeElement)e.value=a.speed;});
+ root.querySelectorAll('[data-arm-tool]').forEach(e=>{const selected=e.dataset.armTool===a.tool;e.classList.toggle('selected',selected);e.setAttribute('aria-pressed',String(selected));});
+ root.querySelectorAll('[data-arm-tool-settings]').forEach(e=>e.hidden=e.dataset.armToolSettings!==a.tool);
+ root.querySelectorAll('[data-arm-tool-active]').forEach(e=>{e.dataset.armToolActive=String(!a.toolActive);e.setAttribute('aria-pressed',String(a.toolActive));e.textContent=a.toolActive?'Выключить':'Включить';});
+ const p=getManipulatorPose(state.robot),coordinates=p.tcp.toArray().map(n=>Math.round(n*1000));
+ const tcp=root.querySelector('[data-arm-tcp]');if(tcp)tcp.textContent=coordinates.join(' / ');
+ root.querySelectorAll('[data-arm-coordinate]').forEach(e=>e.textContent=coordinates[+e.dataset.armCoordinate]);
+ const status=root.querySelector('[data-arm-status]');if(status)status.textContent=state.sim.armBlocked?'Достигнута поверхность. Измените угол.':state.sim.running?'Выполняется программа':'Ручное управление';
+ const toolStatus=root.querySelector('[data-arm-tool-status]'),physicalStatus=state.sim.armToolStatus||state.sim.manipulatorTool?.message;
+ if(toolStatus)toolStatus.textContent=(typeof physicalStatus==='string'?physicalStatus:physicalStatus?.message)||(a.tool==='gripper'?`Просвет между губками ${Math.round(getManipulatorToolPose(state.robot).opening*1000)} мм`:a.tool==='suction'?(a.toolActive?'Вакуум включён · ожидает контакт':'Вакуум выключен'):(a.toolActive?'Рисование включено · ожидает касание':'Рисование выключено'));
 }

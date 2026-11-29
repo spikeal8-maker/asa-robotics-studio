@@ -1,0 +1,173 @@
+{
+  "revision": 16,
+  "passed": 15,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "serial wrist pitch is relative to the forearm, with coaxial shoulder/elbow/wrist bearings",
+      "passed": true
+    },
+    {
+      "name": "both parallel stages are closed four-bar linkages with fixed equal rods and vertical couplers",
+      "passed": true
+    },
+    {
+      "name": "articulated/gripper: real visible solids follow contact frames, TCP, and the geometry budget",
+      "passed": true
+    },
+    {
+      "name": "articulated/suction: real visible solids follow contact frames, TCP, and the geometry budget",
+      "passed": true
+    },
+    {
+      "name": "articulated/pen: real visible solids follow contact frames, TCP, and the geometry budget",
+      "passed": true
+    },
+    {
+      "name": "parallel/gripper: real visible solids follow contact frames, TCP, and the geometry budget",
+      "passed": true
+    },
+    {
+      "name": "parallel/suction: real visible solids follow contact frames, TCP, and the geometry budget",
+      "passed": true
+    },
+    {
+      "name": "parallel/pen: real visible solids follow contact frames, TCP, and the geometry budget",
+      "passed": true
+    },
+    {
+      "name": "normalization preserves tool state; invalid tools cannot enable an invented device",
+      "passed": true
+    },
+    {
+      "name": "actual main control bridge preserves the last fractional gripper command after tool selection or activation",
+      "passed": true
+    },
+    {
+      "name": "gripper contacts have the same gap as their visible fingers and closing/release intent",
+      "passed": true
+    },
+    {
+      "name": "tool changes remove stale collision/visual parts and repeated animation reuses bounded geometry",
+      "passed": true
+    },
+    {
+      "name": "pen can reach the contact band without its tip crossing the mounting plane",
+      "passed": true
+    },
+    {
+      "name": "controls expose all three functional tools without losing joint / hold bindings",
+      "passed": true
+    },
+    {
+      "name": "real CPU raster distinguishes both mechanisms and all three tools with readable non-black housings",
+      "passed": true
+    }
+  ],
+  "failures": [],
+  "measurements": {
+    "geometry": {
+      "articulated/gripper": {
+        "triangles": 9908,
+        "meshes": 142,
+        "uniqueGeometries": 51,
+        "contactParts": 10
+      },
+      "articulated/suction": {
+        "triangles": 7784,
+        "meshes": 119,
+        "uniqueGeometries": 47,
+        "contactParts": 10
+      },
+      "articulated/pen": {
+        "triangles": 7872,
+        "meshes": 122,
+        "uniqueGeometries": 49,
+        "contactParts": 10
+      },
+      "parallel/gripper": {
+        "triangles": 13524,
+        "meshes": 207,
+        "uniqueGeometries": 58,
+        "contactParts": 20
+      },
+      "parallel/suction": {
+        "triangles": 11400,
+        "meshes": 184,
+        "uniqueGeometries": 54,
+        "contactParts": 20
+      },
+      "parallel/pen": {
+        "triangles": 11488,
+        "meshes": 187,
+        "uniqueGeometries": 56,
+        "contactParts": 20
+      }
+    },
+    "controlBridge": [
+      {
+        "case": "select then fractional grip",
+        "expected": 0.4,
+        "actual": 0.4,
+        "ticks": 12
+      },
+      {
+        "case": "activate then fractional grip",
+        "expected": 0.4,
+        "actual": 0.4,
+        "ticks": 12
+      },
+      {
+        "case": "deactivate then fractional grip",
+        "expected": 0.4,
+        "actual": 0.4,
+        "ticks": 12
+      },
+      {
+        "case": "fractional grip then activate",
+        "expected": 0,
+        "actual": 0,
+        "ticks": 12
+      },
+      {
+        "case": "fractional grip then deactivate",
+        "expected": 1,
+        "actual": 1,
+        "ticks": 12
+      }
+    ],
+    "cachedGeometryAcrossToolChanges": 74,
+    "rasterHashes": [
+      "15b6041147792d9354fcb35dc8178e9628271ba6e9a5e4634af85293c66b75f0",
+      "8dd799dc1073a2864d55b67c5e4172d632aa3ddf7f46701b7432a550459526b4",
+      "1c668b7c8f41e6dd4af6c73f29121510be63de77ac0dbbba2c263de145b7238b",
+      "6e64ed6be2ba7cd584cc6f587ca982d75a5f7f1c5ff19a383347cd792b37162e",
+      "5646df27620711ebe231dea05592f37227d6e340e9c7d1266a0982d47805f776",
+      "847f3a3f2074374873001f861c3cedc10a554d272d2f930277b0c65f268ac71c"
+    ]
+  },
+  "sourceSha256": {
+    "src/manipulator-v15.js": "3baef66f98c1c431c0bb6428e6d41fd72b37229151f98cf80fc6d5bca1964910",
+    "src/manipulator-ui-v15.js": "0c0f6529cdf6894cf740457665e0fe3faff3e9b1ac446e3423c49925450a161e",
+    "src/manipulator-v16.css": "4fb352e16510a0c5a92f9bc451507d02b8c9cf62842f36c8d37a56df9c95e187",
+    "src/main.js": "036c75d04083ea76058332fcc85430b23f14dbaea64c5bf0846552e75af9cad9",
+    "src/program-runtime-v14.js": "ef61ac2bee598f90040793303cb7e64ad62a1c79e24f98449b158f8328372907",
+    "qa/manipulator-v16.test.mjs": "de049fedc21902ad894f07ea629121286211d794dc302d996cb2122f231a3602"
+  },
+  "references": [
+    {
+      "url": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/px100.html",
+      "usedFor": "Serial four-axis servo arrangement; authored geometry, not imported CAD."
+    },
+    {
+      "url": "https://www.dobot-robots.com/products/education/magician.html",
+      "usedFor": "Parallel educational arm reference; authored dimensions and linkages."
+    },
+    {
+      "url": "https://www.dobot-robots.com/service/faq/337.html",
+      "usedFor": "Interchangeable gripper, suction cup and pen holder."
+    }
+  ],
+  "scope": "Forward kinematics, closed parallel linkages, actual mesh/contact alignment, tool state and TCP, bounded resources, mounting-plane contact band, controls, actual CPU raster. Physical grasp integration is separately tested by physics-v16; this is not manufacturing CAD or hardware certification.",
+  "physicalDeviceTest": false
+}

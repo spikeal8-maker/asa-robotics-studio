@@ -3,3 +3,17 @@
 @media(max-width:700px){.ps-toolbar{gap:4px;padding:5px 6px;min-height:39px}.ps-languages button{min-width:43px;padding:0 6px;font-size:11px}.ps-control-wrap{max-width:143px}.ps-control-wrap select{font-size:10px;padding-left:5px}.ps-actions{padding:3px 4px;gap:1px}.ps-count{font-size:10px;padding:0 2px}.ps-template{max-width:150px}.ps-template select{font-size:10px}.ps-categories{width:65px;padding:5px 2px}.ps-categories button{font-size:9px;min-height:45px}.ps-categories button i{width:16px;height:16px}.program-editor-v15 .ps-icon{height:26px;width:26px;padding:5px}.ps-footer{padding:4px 6px;gap:4px}.ps-code{font-size:11px;padding:10px}.ps-scratch .blocklyFlyoutBackground{opacity:.96}}
 .ps-categories .ps-palette-toggle{font-size:18px;min-height:26px;height:26px;padding:0;color:#687893}
 .program-editor-v15 .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.program-editor-v15{container-type:inline-size;container-name:robot-program}
+.ps-controls{display:flex;align-items:center;gap:2px;padding:3px;background:#eef2fb;border:1px solid #dce3f3;border-radius:9px;flex:1;min-width:235px;max-width:320px}
+.ps-controls button{min-height:30px;padding:4px 11px;white-space:nowrap;font-size:12px;font-weight:650;flex:1;color:#334362}
+.program-editor-v15 .ps-controls button.is-active{background:#455ff0;color:#fff;box-shadow:0 1px 4px #3048bf20}
+.program-editor-v15 .ps-controls button.is-active:hover{background:#3d55db}
+.ps-toolbar>.ps-languages{margin-left:auto}
+@container robot-program (max-width:620px){
+  .ps-toolbar{display:grid;grid-template-columns:1fr auto;gap:4px 7px;padding:5px 6px}
+  .ps-controls{grid-column:1/-1;width:100%;min-width:0;max-width:none}
+  .ps-controls button{height:29px;min-height:29px;font-size:11px;padding:3px 8px}
+  .ps-toolbar>.ps-languages{margin-left:0;justify-self:start}
+  .ps-languages button{height:25px;min-width:48px;font-size:11px}
+  .ps-toolbar>.ps-icon{justify-self:end}
+}
