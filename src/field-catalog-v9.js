@@ -1,5 +1,6 @@
 import {FIELD_MATERIAL_PROFILES,estimateFieldMass} from './field-properties-v10.js';
 import {resolveFieldAppearance} from './field-palette-v12.js';
+import {createReferenceCourseV13,createSReferencePoints} from './reference-courses-v13.js';
 /** All dimensions are metres and masses kilograms. Estimated values are marked. */
 const ball=(id,label,diameter,mass,color,material,extra={})=>({id,type:'ball',category:'balls',label,radius:diameter/2,mass,color,material,locked:false,...extra});
 const can=(id,label,height,diameter,volume,filled)=>({id,type:'can',category:'props',label,height,radius:diameter/2,volume,filled,mass:(volume===330?.013:.017)+(filled?volume/1000:0),color:volume===330?(filled?'#e5b56c':'#8ec6d0'):(filled?'#dd9d84':'#9dbacf'),material:'aluminium',locked:false,massEstimated:true,sourceUrl:'https://www.webpackaging.com/en/portals/ballcorporation/assets/'+(volume===330?'11059496/330ml-standard/':'11059503/500ml-standard/'),note:'Габариты по каталогу Ball. Масса оболочки приближённая; заполнение рассчитано как вода. Можно задать измеренную массу.'});
@@ -40,7 +41,10 @@ export const FIELD_LINE_COLORS=Object.freeze([
 export const FIELD_PRESETS=Object.freeze([
  {id:'lab',label:'Полигон',size:'2,4 × 2,4 м',randomized:true,description:'Старт → арка → широкий разворот → три зоны → финиш. Сбоку — горка и предметы для опытов.'},
  {id:'ramp',label:'Заезд и спуск',size:'1,8 × 1,8 м',description:'Старт, плавный заезд, подиум, спуск и финиш. Высота каждого модуля — 3 см.'},
- {id:'s-line',label:'Замкнутая S-линия',size:'1,8 × 2,4 м',description:'Непрерывный контур вокруг S: четыре контрольные зоны и финиш после полного круга.'},
+ {id:'s-line',label:'S-линия',size:'3,8 × 2,4 м',description:'По размерному чертежу: линия 50 мм, дуги R300/R450, четыре зоны и финиш после круга.'},
+ {id:'short-track',label:'Шорт-трек',size:'3,6 × 1,8 м',description:'Замкнутая петля с центральным пересечением. Выбранный масштаб; на развилке нужна своя программа.'},
+ {id:'modular-course',label:'Модули 30 × 30',size:'1,8 × 3 м',description:'Клетка 30 см, горка 1,2 см, проезд под аркой и три контрольные зоны. Выбранный масштаб.'},
+ {id:'line-network',label:'Линия с перекрёстками',size:'3,6 × 1,8 м',description:'По референсу Hello Robot: волна, петля и развилки. Выбранный масштаб; выбор ветвей программируется.'},
  {id:'line',label:'Кольцевая линия',size:'2,4 × 2,4 м',description:'Круг для настройки следования по линии. Две контрольные зоны и финиш.'},
  {id:'kegelring',label:'Кегельринг',size:'Ø 1 м · площадка 3 × 3 м',description:'Вытолкните восемь банок за нарисованный круг. Робот может пересекать его; до внешних бортиков ещё метр.'},
  {id:'pusher',label:'Мяч на кружке',size:'1,2 × 1,2 м',description:'Проверьте толкатель на неподвижной кружке. Управление сервоприводом — у предпросмотра робота.'},
@@ -71,21 +75,10 @@ export function normalizeFieldObject(raw,id,field){
 export function fieldPresetRandom(seed=1){let value=(Number(seed)>>>0)||1;return()=>{value+=0x6D2B79F5;let t=value;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};}
 const pointOnCircle=(radius,angle,cx=0,cz=0)=>[cx+radius*Math.sin(angle),cz+radius*Math.cos(angle)];
 function circlePoints(radius,cx=0,cz=0,count=160){return Array.from({length:count+1},(_,i)=>pointOnCircle(radius,i/count*Math.PI*2,cx,cz));}
-function bezier(a,b,c,d,t){const s=1-t;return [s*s*s*a[0]+3*s*s*t*b[0]+3*s*t*t*c[0]+t*t*t*d[0],s*s*s*a[1]+3*s*s*t*b[1]+3*s*t*t*c[1]+t*t*t*d[1]];}
-/** One closed outline of an S-shaped ribbon, not two disconnected S strokes. */
-export function closedSLinePoints(){
- const segments=[[[.42,-.72],[.1,-1.04],[-.61,-.94],[-.43,-.48]],[[-.43,-.48],[-.29,-.16],[.29,.16],[.43,.48]],[[.43,.48],[.61,.94],[-.1,1.04],[-.42,.72]]];
- const center=[];for(const segment of segments)for(let i=0;i<100;i++)center.push(bezier(...segment,i/100));center.push(segments.at(-1).at(-1));
- const normals=center.map((p,i)=>{const a=center[Math.max(0,i-1)],b=center[Math.min(center.length-1,i+1)],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz);return[-dz/l,dx/l];});
- const radius=.17,side=sign=>center.map((p,i)=>[p[0]+normals[i][0]*radius*sign,p[1]+normals[i][1]*radius*sign]);
- const outline=side(1),end=center.at(-1),endN=normals.at(-1),a=Math.atan2(endN[1],endN[0]);
- for(let i=1;i<=48;i++){const angle=a-Math.PI*i/48;outline.push([end[0]+radius*Math.cos(angle),end[1]+radius*Math.sin(angle)]);}
- outline.push(...side(-1).reverse().slice(1));const begin=center[0],beginN=normals[0],b=Math.atan2(-beginN[1],-beginN[0]);
- for(let i=1;i<=48;i++){const angle=b-Math.PI*i/48;outline.push([begin[0]+radius*Math.cos(angle),begin[1]+radius*Math.sin(angle)]);}
- outline[outline.length-1]=[...outline[0]];return outline;
-}
-function linePose(points,index){const i=(index+points.length-1)%(points.length-1),p=points[i],next=points[(i+2)%(points.length-1)];return{x:p[0],z:p[1],yaw:Math.atan2(-(next[0]-p[0]),-(next[1]-p[1]))};}
+/** Public legacy entry point now returns the dimensioned 3.8 × 2.4 m S course. */
+export function closedSLinePoints(){return createSReferencePoints();}
 export function createFieldPresetV9(name,{seed=1}={}){
+ const reference=createReferenceCourseV13(name,makeFieldObject,{seed});if(reference)return reference;
  const common={width:1.8,depth:1.8,shape:'rectangle',border:true,color:'#f1f0e9',preset:name,seed:(Number(seed)>>>0)||1,presetSeed:(Number(seed)>>>0)||1,start:{x:0,z:.65,yaw:0},checkpointOrder:true,stopAtFinish:true};let field={...common},objects=[],lines=[],program={pattern:'straight',speed:30,avoid:false};
  const random=fieldPresetRandom(seed),add=(variant,id,x,z,extra={})=>{const o=makeFieldObject(variant,id,{x,z,...extra});objects.push(o);return o;};
  const zone=(kind,id,x,z,extra={})=>add('zone-'+kind,id,x,z,{width:.22,depth:.22,...extra});
@@ -117,13 +110,6 @@ export function createFieldPresetV9(name,{seed=1}={}){
   field.start={x:0,z:.68,yaw:0};add('ramp-30','module-climb',0,.3,{locked:true});add('platform-30','module-platform',0,0,{locked:true});add('ramp-30','module-descent',0,-.3,{rotation:Math.PI,locked:true});
   zone('start','ramp-start',0,.68,{direction:0});zone('checkpoint','ramp-top',0,0,{sequence:1,direction:0});zone('finish','ramp-finish',0,-.68,{direction:0});
   lines=[{id:'ramp-guide',points:[[0,.8],[0,-.8]],width:.025,color:'#252d3d'}];program={pattern:'straight',speed:25,avoid:false};
- }else if(name==='s-line'){
-  field.depth=2.4;const pts=closedSLinePoints(),startIndex=190;const path=[...pts.slice(startIndex,-1),...pts.slice(0,startIndex+1)];
-  lines=[{id:'s-line',points:path,width:.025,color:'#252d3d',closed:true}];field.start=linePose(path,0);program={pattern:'line',speed:24,avoid:false};
-  zone('start','s-start',field.start.x,field.start.z,{direction:field.start.yaw,width:.16,depth:.16});
-  for(let i=1;i<=4;i++){const p=linePose(path,Math.floor((path.length-1)*i/5));zone('checkpoint','s-cp'+i,p.x,p.z,{direction:null,sequence:i,width:.19,depth:.19});}
-  const finish=linePose(path,path.length-24);zone('finish','s-finish',finish.x,finish.z,{direction:finish.yaw,width:.16,depth:.16});
-  field.courseSource='https://cdn.robofinist.ru/files/6331/filename/Linefollowing_Beginner_3400x2400mm.pdf';field.courseNote='Собственная замкнутая S-траектория 1,8 × 2,4 м; не точная копия соревновательного полигона.';
  }else if(name==='line'){
   field={...field,width:2.4,depth:2.4,start:{x:.68,z:0,yaw:0}};const pts=circlePoints(.68);lines=[{id:'circle-line',points:pts,width:.025,color:'#252d3d',closed:true}];program={pattern:'line',speed:30,avoid:false};
   zone('start','circle-start',.68,0);zone('checkpoint','circle-cp1',0,-.68,{sequence:1});zone('checkpoint','circle-cp2',-.68,0,{sequence:2});zone('finish','circle-finish',.65,.20);

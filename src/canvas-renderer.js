@@ -90,7 +90,7 @@ export class CanvasSceneRenderer {
         const ctx = c.getContext('2d', { willReadFrequently: true }); ctx.drawImage(image, 0, 0);
         pixels = ctx.getImageData(0, 0, width, height).data;
       }
-      const data = { pixels, width, height, flipY: texture.flipY !== false, version: texture.version };
+      const data = { pixels, width, height, flipY: texture.flipY !== false, bilinear: texture.userData?.fieldImage===true, version: texture.version };
       this.textureCache.set(texture, data); return data;
     } catch { return null; }
   }
@@ -251,11 +251,17 @@ export class CanvasSceneRenderer {
     const depth = this.depth, pixels32 = this.pixels32, pixels = this.pixels;
     const flat = Math.abs(l0) + Math.abs(l1) < .015, flatColor = s.palette[Math.max(0, Math.min(255, f.l2 * 200)) | 0];
     const tex = s.texture, opaque = s.opacity > .999 && !tex;
+    // A translucent image must cover the shared edge of its triangles once.
+    // CAD uses the existing coverage rule; floor image ink uses a half-open
+    // edge convention to avoid a dark diagonal when its opacity is reduced.
+    const topLeft=(x0,y0,x1,y1)=>area>0?y0<y1||(y0===y1&&x0>x1):y1<y0||(y0===y1&&x1>x0);
+    const edge0=tex?.bilinear&&topLeft(f.x1,f.y1,f.x2,f.y2),edge1=tex?.bilinear&&topLeft(f.x2,f.y2,f.x0,f.y0),edge2=tex?.bilinear&&topLeft(f.x0,f.y0,f.x1,f.y1);
     const u0 = f.u0 * f.q0, u1 = f.u1 * f.q1, u2 = f.u2 * f.q2, v0 = f.v0 * f.q0, v1 = f.v1 * f.q1, v2 = f.v2 * f.q2;
     for (let y = minY; y <= maxY; y++) {
       let a = row0, b = row1, pi = y * w + minX;
       for (let x = minX; x <= maxX; x++, pi++, a += dx0, b += dx1) {
         if (a < -1e-8 || b < -1e-8 || a + b > 1.00000001) continue;
+        if(tex?.bilinear&&(Math.abs(a)<1e-8&&!edge0||Math.abs(b)<1e-8&&!edge1||Math.abs(1-a-b)<1e-8&&!edge2))continue;
         const z = f.z2 + a * z0 + b * z1 + s.bias;
         if (z < -1.000001 || z > 1.000001 || s.depthTest && z > depth[pi] + .0000002) continue;
         const light = flat ? f.l2 : f.l2 + a * l0 + b * l1;
@@ -270,11 +276,24 @@ export class CanvasSceneRenderer {
           const uu = Math.max(0, Math.min(.999999, (a * u0 + b * u1 + c * u2) / q));
           let vv = (a * v0 + b * v1 + c * v2) / q; if (tex.flipY) vv = 1 - vv;
           vv = Math.max(0, Math.min(.999999, vv));
-          const tp = ((vv * tex.height | 0) * tex.width + (uu * tex.width | 0)) * 4, td = tex.pixels;
+          const td = tex.pixels;
           // Match the linear-light palette used for untextured CAD. Multiplying
           // display bytes made the same material much darker as soon as it
           // acquired a texture, hiding felt, rubber and printed surface detail.
-          r=litTextureChannel(s.r*td[tp]/255,light);g=litTextureChannel(s.g*td[tp+1]/255,light);bb=litTextureChannel(s.b*td[tp+2]/255,light);alpha*=td[tp+3]/255;
+          if(tex.bilinear){
+            const px=Math.max(0,Math.min(tex.width-1,uu*tex.width-.5)),py=Math.max(0,Math.min(tex.height-1,vv*tex.height-.5)),x0=Math.floor(px),y0=Math.floor(py),x1=Math.min(x0+1,tex.width-1),y1=Math.min(y0+1,tex.height-1),tx=px-x0,ty=py-y0;
+            const p0=(y0*tex.width+x0)*4,p1=(y0*tex.width+x1)*4,p2=(y1*tex.width+x0)*4,p3=(y1*tex.width+x1)*4;
+            const a0=(1-tx)*(1-ty)*td[p0+3],a1=tx*(1-ty)*td[p1+3],a2=(1-tx)*ty*td[p2+3],a3=tx*ty*td[p3+3],sum=a0+a1+a2+a3;
+            if(sum<=.00001)continue;
+            // Premultiplied interpolation prevents invisible black pixels from
+            // drawing a black fringe around a transparent uploaded image.
+            r=litTextureChannel(s.r*(td[p0]*a0+td[p1]*a1+td[p2]*a2+td[p3]*a3)/(sum*255),light);
+            g=litTextureChannel(s.g*(td[p0+1]*a0+td[p1+1]*a1+td[p2+1]*a2+td[p3+1]*a3)/(sum*255),light);
+            bb=litTextureChannel(s.b*(td[p0+2]*a0+td[p1+2]*a1+td[p2+2]*a2+td[p3+2]*a3)/(sum*255),light);alpha*=sum/255;
+          }else{
+            const tp=((vv*tex.height|0)*tex.width+(uu*tex.width|0))*4;
+            r=litTextureChannel(s.r*td[tp]/255,light);g=litTextureChannel(s.g*td[tp+1]/255,light);bb=litTextureChannel(s.b*td[tp+2]/255,light);alpha*=td[tp+3]/255;
+          }
         }
         if (alpha <= .001) continue;
         if (alpha >= .999) pixels32[pi] = this.pack(r, g, bb);

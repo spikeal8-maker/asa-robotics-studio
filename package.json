@@ -1,11 +1,11 @@
 {
   "name": "asa-robotics-studio",
-  "version": "12.0.0",
+  "version": "13.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node --test --test-concurrency=1 qa/fields-v12.test.mjs qa/physics-v12.test.mjs qa/render-v12.test.mjs qa/editor-v12.test.mjs qa/audio-v12.test.mjs qa/scene-v11.test.mjs qa/courses-v11.test.mjs qa/field-physics-v11.test.mjs qa/editor-v11.test.mjs qa/field-interaction-v10.test.mjs qa/field-properties-v10.test.mjs qa/editor-v10.test.mjs qa/project-v9.test.mjs qa/field-v9.test.mjs qa/pusher-v9.test.mjs qa/field-v8.test.mjs qa/physics-v2.test.mjs qa/round-v9.test.mjs qa/mechanics-v8.test.mjs qa/custom-parts-v8.test.mjs qa/empty-assembly-v8.test.mjs && node qa/collect-field-v10.mjs && node qa/collect-field-v11.mjs && node qa/collect-field-v12.mjs"
+    "test": "node --test --test-concurrency=1 qa/courses-v13.test.mjs qa/field-image-v13.test.mjs qa/editor-images-v13.test.mjs qa/image-sensors-v13.test.mjs qa/reference-drive-v13.test.mjs qa/fields-v12.test.mjs qa/physics-v12.test.mjs qa/render-v12.test.mjs qa/editor-v12.test.mjs qa/audio-v12.test.mjs qa/scene-v11.test.mjs qa/courses-v11.test.mjs qa/field-physics-v11.test.mjs qa/editor-v11.test.mjs qa/field-interaction-v10.test.mjs qa/field-properties-v10.test.mjs qa/editor-v10.test.mjs qa/project-v9.test.mjs qa/field-v9.test.mjs qa/pusher-v9.test.mjs qa/field-v8.test.mjs qa/physics-v2.test.mjs qa/round-v9.test.mjs qa/mechanics-v8.test.mjs qa/custom-parts-v8.test.mjs qa/empty-assembly-v8.test.mjs && node qa/collect-field-v10.mjs && node qa/collect-field-v11.mjs && node qa/collect-field-v12.mjs && node qa/collect-field-v13.mjs"
   },
   "dependencies": {
     "three": "0.185.1",

@@ -6,6 +6,7 @@ import { getRobotPlacementOptions, getRobotMechanics, getRobotPusherPose, getRob
 import {fieldQuaternion,cupCollisionParts,getFieldObjectExtents,FIELD_MATERIAL_PROFILES} from './field-properties-v10.js';
 import { isMovableFieldObject, fieldHasBorders, fieldBounds, insideField, supportHeightForObject, seatedObjectPosition, resetCourse, updateCourse, getCourseSummary, colorReflectance } from './field-runtime-v9.js';
 import {resetFieldExperience,stepFieldExperience,emitFieldExperienceEvent} from './field-experience-v12.js';
+import {sampleFieldImageReflectance,fieldImageStatus} from './field-image-v13.js';
 
 /**
  * Browser-local robotics runtime.
@@ -185,7 +186,7 @@ function createContext(state) {
   configureFieldMaterials(ctx);
   const f = fieldSize(state);
   const floorSize=fieldHasBorders(state.field)?Math.max(f.width,f.depth):Math.max(20,f.width+4,f.depth+4);
-  const ground=addBox(ctx, [floorSize, 0.1, floorSize], [0, -0.05, 0]);ground.ignoreRangeSensor=true;
+  const ground=addBox(ctx, [floorSize, 0.1, floorSize], [0, -0.05, 0]);ground.ignoreRangeSensor=true;ctx.groundBody=ground;
   if(fieldHasBorders(state.field)&&!f.circle)for (const sign of [-1, 1]) {
     addBox(ctx, [0.04, 0.2, f.depth + 0.08], [sign * (f.width / 2 + 0.02), 0.08, 0]);
     addBox(ctx, [f.width + 0.08, 0.2, 0.04], [0, 0.08, sign * (f.depth / 2 + 0.02)]);
@@ -563,6 +564,39 @@ function lineSegments(ctx, state) {
   }
   ctx.lineKey = key; ctx.lineSegments = all; return all;
 }
+/** A downward optical probe sees the nearest real surface. A raster belongs to
+ * the flat ground body: books, ramps and other props must occlude it. The
+ * robot and its pusher are excluded by collision group, while paint/zones do
+ * not add a body. This intentionally remains a point IR probe, not a camera. */
+function lineProbeReading(ctx,state,point,limit,segments){
+  ctx.lineRayResult||=new CANNON.RaycastResult();
+  const result=ctx.lineRayResult;result.reset();
+  const to=new CANNON.Vec3(point.x,point.y-limit-.000001,point.z);
+  ctx.world.raycastClosest(point,to,{collisionFilterMask:1|2,skipBackfaces:false,checkCollisionResponse:false},result);
+  if(!result.hasHit||result.distance>limit+.000001)return {reflectance:null,surface:point.y-limit,readable:false,surfaceId:null};
+  const surface=result.hitPointWorld.y,ground=result.body===ctx.groundBody,object=result.body?.fieldObject;
+  const base=colorReflectance(state.field?.color,1);
+  let reflectance=ground?sampleFieldImageReflectance(state.field,point.x,point.z,base):colorReflectance(object?.color||FIELD_MATERIAL_PROFILES[object?.material]?.color,base);
+  for(const o of state.objects||[]){
+    if(!trackTypes.has(o.type)||Math.abs(n(o.y)-surface)>.001)continue;
+    const p=localXZ(point.x,point.z,o),d=dimensions(o);
+    if(Math.abs(p.x)>d.width/2||Math.abs(p.z)>d.depth/2)continue;
+    reflectance=o.inverted?0:colorReflectance(o.color,1);
+  }
+  const f=fieldSize(state);
+  if(ground&&f.circle&&state.field?.lineBoundary!==false){
+    const distance=Math.hypot(point.x,point.z),band=clamp(n(state.field?.boundaryWidth,.02),.005,.1);
+    if(Math.abs(distance-f.diameter/2)<=band/2)reflectance=colorReflectance(state.field?.boundaryColor,1);
+  }
+  const paintedSurface=segments.length?ctx.terrainSample(point.x,point.z):0;
+  for(const seg of segments){
+    const lineSurface=seg.surfaceY===null?paintedSurface:seg.surfaceY;
+    if(Math.abs(lineSurface-surface)>.001)continue;
+    const t=clamp((point.x-seg.ax)*seg.dx+(point.z-seg.az)*seg.dz,0,seg.length);
+    if(Math.hypot(seg.ax+seg.dx*t-point.x,seg.az+seg.dz*t-point.z)<=seg.width/2+.0015)reflectance=seg.reflectance;
+  }
+  return {reflectance,surface,readable:true,surfaceId:ground?'field-floor':object?.id||'field-border'};
+}
 function sampleLineSensors(ctx, state, commands) {
   const count = clamp(Math.round(n(state.robot?.lineSensorCount, 3)), 1, 3);
   state.sim.lineSensorRays=[];
@@ -571,22 +605,8 @@ function sampleLineSensors(ctx, state, commands) {
   state.sim.lineReflectance = points.map(local => {
     const point = robotPoint(state, [local.x,local.y,local.z]);
     const limit=state.robot?.parts?.lineSensor==="lineSensor-tcrt5000"?.015:.04;
-    let reflectance=colorReflectance(state.field?.color,1),surface=ctx.terrainSample(point.x,point.z,n(state.sim.y)+.012),readable=point.y-surface>=0&&point.y-surface<=limit;
-    for(const o of state.objects||[]){
-      if(!trackTypes.has(o.type))continue;
-      const p=localXZ(point.x,point.z,o),d=dimensions(o),height=point.y-n(o.y);
-      if(height<0||height>limit||Math.abs(p.x)>d.width/2||Math.abs(p.z)>d.depth/2)continue;
-      reflectance=o.inverted?0:colorReflectance(o.color,1);readable=true;surface=n(o.y);
-    }
-    const f=fieldSize(state);
-    if(f.circle&&state.field?.lineBoundary!==false){const distance=Math.hypot(point.x,point.z),band=clamp(n(state.field?.boundaryWidth,.02),.005,.1);if(Math.abs(distance-f.diameter/2)<=band/2)reflectance=colorReflectance(state.field?.boundaryColor,1);}
-    for(const seg of segments){
-      const lineSurface=seg.surfaceY===null?ctx.terrainSample(point.x,point.z):seg.surfaceY;
-      const height=point.y-lineSurface;if(height<0||height>limit)continue;
-      const t = clamp((point.x - seg.ax) * seg.dx + (point.z - seg.az) * seg.dz, 0, seg.length);
-      if(Math.hypot(seg.ax+seg.dx*t-point.x,seg.az+seg.dz*t-point.z)<=seg.width/2+.0015){reflectance=seg.reflectance;readable=true;surface=lineSurface;}
-    }
-    if(state.view?.lineSensors===true)state.sim.lineSensorRays.push({origin:[point.x,point.y,point.z],end:[point.x,clamp(surface,point.y-limit,point.y),point.z],signal:readable&&reflectance<.5,readable});
+    const {reflectance,surface,readable,surfaceId}=lineProbeReading(ctx,state,point,limit,segments);
+    if(state.view?.lineSensors===true)state.sim.lineSensorRays.push({origin:[point.x,point.y,point.z],end:[point.x,clamp(surface,point.y-limit,point.y),point.z],signal:readable&&reflectance<.5,readable,surfaceId});
     return readable?reflectance:null;
   });
   state.sim.lineSignals=state.sim.lineReflectance.map(value=>value!==null&&value<.5);
@@ -596,19 +616,50 @@ function lineProbePoints(state,count=3) {
   const p=sensorMount(state,'lineSensor'),c=Math.cos(n(p.rotation)),s=Math.sin(n(p.rotation));
   return Array.from({length:count},(_,i)=>{const offset=(i-(count-1)/2)*.012;return {x:n(p.x)+offset*c,y:n(p.y),z:n(p.z)-offset*s};});
 }
-function followLine(ctx, state, commands, baseSpeed) {
+function followImageLine(ctx,state,commands,baseSpeed,points,dt){
+  const sim=state.sim,image=state.field.image;
+  sim.lineControl='image-probes';sim.lineDetected=false;
+  if(fieldImageStatus(image).status!=='ready')return {speed:0,turn:0,status:'Подложка ещё не готова для датчиков'};
+  if(points.length<2)return {speed:0,turn:0,status:'Для следования по картинке нужны два датчика линии'};
+  const xs=points.map(point=>point.x),minX=Math.min(...xs),maxX=Math.max(...xs),middle=(minX+maxX)/2,spread=(maxX-minX)/2;
+  if(spread<.002)return {speed:0,turn:0,status:'Разместите два датчика поперёк линии'};
+  if(!ctx.imageLineControl||ctx.imageLineControl.image!==image)ctx.imageLineControl={image,seen:false,lostFor:0,turn:0,lastSide:1};
+  const control=ctx.imageLineControl;
+  sampleLineSensors(ctx,state,commands);
+  const readings=sim.lineReflectance;
+  if(!readings.some(value=>value!==null)){control.turn=0;return {speed:0,turn:0,status:'Датчики линии вне рабочего расстояния'};}
+  const weights=readings.map(value=>value!==null&&value<.5?.35+.65*(.5-value)/.5:0),sum=weights.reduce((a,b)=>a+b,0);
+  if(sum>0){
+    const error=clamp(weights.reduce((total,weight,i)=>total+weight*(points[i].x-middle),0)/sum/spread,-1,1);
+    const desired=error*.55;control.turn+=clamp(desired-control.turn,-3.5*dt,3.5*dt);
+    if(Math.abs(error)>.05)control.lastSide=Math.sign(error);
+    control.seen=true;control.lostFor=0;sim.lineDetected=true;sim.lineError=error;
+    return {speed:Math.abs(baseSpeed)*(1-.45*Math.abs(error)),turn:control.turn,status:'Следование по показаниям датчиков'};
+  }
+  sim.lineError=0;control.turn=0;
+  if(!control.seen)return {speed:0,turn:0,status:'Линия не обнаружена — поставьте датчики на линию'};
+  control.lostFor=Math.min(2.1,control.lostFor+dt);
+  // A short local sweep uses only the last observed side. It neither scans the
+  // whole image nor chooses a route at a junction. After two seconds it stops.
+  if(control.lostFor<=2){const direction=control.lostFor<=.5?1:control.lostFor<=1.5?-1:1;return {speed:0,turn:direction*control.lastSide*.3,status:'Линия потеряна — локальный поиск'};}
+  return {speed:0,turn:0,status:'Линия потеряна — переместите робота на линию'};
+}
+function followLine(ctx, state, commands, baseSpeed,dt=FIXED_DT) {
   const s = state.sim, parts = state.robot?.parts;
   if ((parts && !parts.lineSensor) || commands.lineSensorConnected === false) return { speed: 0, turn: 0, status: 'Установите и подключите датчик линии' };
   const fx = -Math.sin(n(s.yaw)), fz = -Math.cos(n(s.yaw)),points=lineProbePoints(state,clamp(Math.round(n(state.robot?.lineSensorCount,3)),1,3));
   if(!points.length)return {speed:0,turn:0,status:'Установите датчик линии'};
+  if(state.field?.image?.sensors===true)return followImageLine(ctx,state,commands,baseSpeed,points,dt);
+  s.lineControl='vector-guide';
   if(state.robot?.parts?.lineSensor==='lineSensor-tcrt5000'&&!points.some(p=>{
     const v=robotPoint(state,[p.x,p.y,p.z]),height=v.y-terrainHeight(state,v.x,v.z,n(state.sim.y)+.012);return height>=0&&height<=.015;
   }))return {speed:0,turn:0,status:'Датчик линии вне рабочего расстояния'};
   const centre=points.reduce((a,p)=>({x:a.x+p.x/points.length,y:a.y+p.y/points.length,z:a.z+p.z/points.length}),{x:0,y:0,z:0});
   const probe = robotPoint(state,[centre.x,centre.y,centre.z]), x = probe.x, z = probe.z;
   let closest = null;
+  const paintedSurface=ctx.terrainSample(x,z);
   for (const seg of lineSegments(ctx, state)) {
-    const surface=seg.surfaceY===null?ctx.terrainSample(x,z):seg.surfaceY;
+    const surface=seg.surfaceY===null?paintedSurface:seg.surfaceY;
     const gap=probe.y-surface,limit=state.robot?.parts?.lineSensor==='lineSensor-tcrt5000'?.015:.04;
     if(gap<0||gap>limit)continue;
     const t = clamp((x - seg.ax) * seg.dx + (z - seg.az) * seg.dz, 0, seg.length);
@@ -634,10 +685,10 @@ function driveStep(ctx, state, dt, commands) {
   const requestedSpeed = Math.abs(speed);
   const manual = commands.manual, pattern = commands.pattern || (commands.avoid !== false ? 'avoid' : 'straight');
   const sensorPresent = state.robot?.parts ? !!state.robot.parts.sensor : state.robot?.sensor !== false;
-  if (s._pattern !== pattern) { s._pattern = pattern; s._turnRemaining = 0; s._segment = 0; }
+  if (s._pattern !== pattern) { s._pattern = pattern; s._turnRemaining = 0; s._segment = 0;ctx.imageLineControl=null; }
   s.lineDetected = false;
   if (manual) { speed = clamp(n(manual.forward), -1, 1) * Math.max(Math.abs(speed), 0.4); turn = clamp(n(manual.turn), -1, 1); s.status = 'Ручное управление'; }
-  else if (pattern === 'line') { const follow = followLine(ctx, state, commands, speed); speed = follow.speed; turn = follow.turn; s.status = follow.status; }
+  else if (pattern === 'line') { const follow = followLine(ctx, state, commands, speed,dt); speed = follow.speed; turn = follow.turn; s.status = follow.status; }
   else {
     const threshold = clamp(n(commands.threshold, 0.2), 0.02, 2);
     const shouldTurn = (pattern === 'avoid' && sensorPresent && commands.sensorConnected !== false && s.distance < threshold) || (pattern === 'square' && n(s._segment) >= 0.7);

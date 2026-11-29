@@ -130,8 +130,10 @@ test('route clock keeps running when the powered robot waits or stops at an obst
 test('actual default author robot completes the closed S circuit, all four checkpoints and finish',()=>{
  const preset=createFieldPresetV9('s-line'),s={...preset,robot:normalizeRobot({parts:defaultRobotParts(),placements:{}}),sim:{},circuit:{}};resetSimulation(s);s.sim.running=true;
  const commands={...command,speed:preset.program.speed/100,pattern:preset.program.pattern,avoid:false,sensorConnected:true,lineSensorConnected:true};
- for(let i=0;i<7200&&!s.sim.course.finished;i++)stepSimulation(s,1/60,commands);
- assert.deepEqual(s.sim.course.passed,['s-cp1','s-cp2','s-cp3','s-cp4']);assert.equal(s.sim.course.finished,true);assert.ok(s.sim.course.elapsed<120);assert.equal(s.robot.parts.chassis,'chassis-user-platform-wide');
+ // V13 replaces the shorter sketch with the dimensioned 12.90 m S circuit.
+ // Keep the actual full-course assertion; allow its measured ~139 s at 24%.
+ for(let i=0;i<10800&&!s.sim.course.finished;i++)stepSimulation(s,1/60,commands);
+ assert.deepEqual(s.sim.course.passed,['s-cp1','s-cp2','s-cp3','s-cp4']);assert.equal(s.sim.course.finished,true);assert.ok(s.sim.course.elapsed<180);assert.equal(s.robot.parts.chassis,'chassis-user-platform-wide');
  measurements.authorSLine={elapsed:s.sim.course.elapsed,events:s.sim.course.events.map(({id,type,time})=>({id,type,time}))};
 });
 test('beverage can shoulders, lid, rims and pull tab fit their declared 330 ml or 500 ml size',()=>{

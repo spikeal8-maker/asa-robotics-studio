@@ -24,11 +24,11 @@ test('seeded polygon is reproducible, actually varies, and objects do not inters
 test('ramp course has a continuous 3cm deck, correct descent direction, start and finish',()=>{
  const p=createFieldPresetV9('ramp'),[up,top,down]=p.objects.filter(o=>['ramp','platform'].includes(o.type));near(up.z-up.depth/2,top.z+top.depth/2);near(top.z-top.depth/2,down.z+down.depth/2);near(down.rotation,Math.PI);assert.equal(up.height,.03);assert.equal(top.height,.03);assert.equal(down.height,.03);assert.ok([up,top,down].every(o=>o.locked));assert.deepEqual(p.objects.filter(o=>o.type==='zone').map(o=>o.zoneType),['start','checkpoint','finish']);
 });
-test('S outline is a continuous simple closed circuit fitting its 1.8×2.4m board',()=>{
+test('S outline is a continuous simple closed circuit fitting its 3.8×2.4m board',()=>{
  const points=closedSLinePoints();assert.deepEqual(points[0],points.at(-1));let length=0;
  const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
- for(let i=1;i<points.length;i++){const a=points[i-1],b=points[i];const d=Math.hypot(b[0]-a[0],b[1]-a[1]);assert.ok(d<.025&&d>0);length+=d;assert.ok(Math.abs(a[0])<.8&&Math.abs(a[1])<1.1);for(let j=i+2;j<points.length-1;j++){const c=points[j-1],d=points[j];assert.equal(cross(a,b,c)*cross(a,b,d)<-1e-12&&cross(c,d,a)*cross(c,d,b)<-1e-12,false,`Crossing ${i}/${j}`);}}
- assert.ok(length>6&&length<10);measurements.closedSLengthM=length;
+ for(let i=1;i<points.length;i++){const a=points[i-1],b=points[i];const d=Math.hypot(b[0]-a[0],b[1]-a[1]);assert.ok(d<.025&&d>0);length+=d;assert.ok(Math.abs(a[0])<1.6&&Math.abs(a[1])<.9);for(let j=i+2;j<points.length-1;j++){const c=points[j-1],d=points[j];assert.equal(cross(a,b,c)*cross(a,b,d)<-1e-12&&cross(c,d,a)*cross(c,d,b)<-1e-12,false,`Crossing ${i}/${j}`);}}
+ assert.ok(length>12&&length<14);measurements.closedSLengthM=length;
  const p=createFieldPresetV9('s-line');assert.deepEqual(p.lines[0].points[0],p.lines[0].points.at(-1));assert.deepEqual(p.objects.filter(o=>o.zoneType==='checkpoint').map(o=>o.sequence),[1,2,3,4]);
 });
 test('kegelring has eight marked cans and a whole metre of free ground outside the ring',()=>{

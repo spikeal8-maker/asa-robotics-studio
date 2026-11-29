@@ -7,7 +7,7 @@
   "checks": [
     "actual startup uses the purposeful starter program and quiet view defaults",
     "field-only application keeps robot, program and circuit, replaces only the arena and is undoable",
-    "actual JSON12 save/reopen retains every view toggle, stop-at-finish and local field association",
+    "actual current project save/reopen retains every view toggle, stop-at-finish and local field association",
     "legacy JSON1–11 migration disables old distance overlays and supplies new view defaults",
     "field snapshots use authored baseline during run, pause and stop while explicit edits update that baseline",
     "project save during a running experiment uses baseline and never mutates the live object",
@@ -24,12 +24,12 @@
   "failures": [],
   "measurements": {},
   "sourceSha256": {
-    "src/main.js": "b63f03b244f306c2be7cf5c20533ef503455a32b1eef8bc15b84d24cf1738c8a",
-    "src/field-manager-ui-v12.js": "ddd4e54ce0477f6f5fa02885306583cd3576d1e829b457c18e20d1514e1bcff8",
-    "src/field-library-v12.js": "89be5185e04b86a7daa15e5c5d05afe22dc3fc9659630db80730f7e7a82092ab",
-    "src/field-catalog-v9.js": "14b5277f98ff38a8dbee49e458356250aa5bb4408ff502b94cb12ff8f1cb5158",
+    "src/main.js": "607088fbada9ef66f7a83dd77a86dcc89991e010e5782c31e2116b2fd2865a4d",
+    "src/field-manager-ui-v12.js": "5425bf72da30f220809bd6ca2be78883b57c6ce6f527a892473679f035bfbf7e",
+    "src/field-library-v12.js": "05e620e6a1668541ff2a90cdc2a193db22301925cff6b12f2c4deb930be29522",
+    "src/field-catalog-v9.js": "cd893f44acabaf97d5584d47b29141e70103ead25dedf1ae7cd1be65a7ea9fd4",
     "src/field-annotations-v11.js": "528eb2b8771d353e387e453f9a0e2299c6f2022094ef8bbd226094d941a13454",
     "src/field-palette-v12.js": "1bb889d23d39c1d96144ca8dd2d396583322d079894b56be3ab26cc0e9f2471b",
-    "qa/editor-v12.test.mjs": "3fc07fb256d3d4c47a84ddedef289e7f891c2bba68da9b96159c0f0b3cbbedf9"
+    "qa/editor-v12.test.mjs": "b7d5fc7bdfd85a95df0b3a7d6a96112e3162ae255f750f45d9696664e5c8b128"
   }
 }

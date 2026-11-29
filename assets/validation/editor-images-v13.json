@@ -1,0 +1,35 @@
+{
+  "revision": 13,
+  "suite": "editor-images",
+  "passed": 13,
+  "failed": 0,
+  "checks": [
+    "portable field roundtrip retains embedded pixels, physical scale, transform and sensing without robot or program",
+    "image validation is enforced at the field-file boundary and cannot carry external or SVG URLs",
+    "own field image survives storage and actual JSON13 reload with an unchanged authored fingerprint",
+    "project12 migration preserves explicit sensor-overlay preferences while current saves use version13",
+    "gallery thumbnail embeds the same bitmap under vectors and clips rotated offsets to the actual field",
+    "calibration preserves pixel aspect for either dimension and rotated contain-fit respects both field edges",
+    "compact image controls expose linked metre dimensions and no bitmap bytes in frequent state keys",
+    "actual image edit is undoable and preserves the robot, objects, lines, program and circuit",
+    "invalid image commit and failed image-file preparation leave the current scene and history intact",
+    "a late bitmap decode cannot overwrite a different field selected during upload",
+    "actual image import commits only after preparation succeeds and is a normal undo step",
+    "start waits for readable pixels and an explicit Stop cancels the pending start",
+    "prepared pixel data resumes the requested start once, without requiring a second click"
+  ],
+  "failures": [],
+  "scope": "Production field files, library, image controls and actual extracted main handlers. Browser decoding/DOM are boundary doubles here; image pixels and physics have separate tests.",
+  "sourceSha256": {
+    "src/main.js": "607088fbada9ef66f7a83dd77a86dcc89991e010e5782c31e2116b2fd2865a4d",
+    "src/index.html": "99baad7189daf0266bf8a00d956e559abccb5b121bc45d6d591d31222a3ee41c",
+    "src/field-ui-v9.js": "fbc8fdf775144c1ac576bde6546cd25aeef60a4602d6282f9b88051e3a353869",
+    "src/field-v13.css": "26088053e5608efabaf473e8770d7242b78bb4eef86b3831a7634605a9abb2dc",
+    "src/field-image-controls-v13.js": "97ff70f09cb6ffe63f2d0cc5264c107f6b643382fbfa252bfa331b36b9ddc9a8",
+    "src/field-image-v13.js": "667cac7d719a0efcac2179b2818d823cef687b11ebabf723b42abd5bbde9a6aa",
+    "src/field-library-v12.js": "05e620e6a1668541ff2a90cdc2a193db22301925cff6b12f2c4deb930be29522",
+    "src/field-manager-ui-v12.js": "5425bf72da30f220809bd6ca2be78883b57c6ce6f527a892473679f035bfbf7e",
+    "src/field-catalog-v9.js": "cd893f44acabaf97d5584d47b29141e70103ead25dedf1ae7cd1be65a7ea9fd4",
+    "qa/editor-images-v13.test.mjs": "4c98efe5e8caea2e6497be1dd03e8cd0bfb744a98331706766f0d9c9066709f9"
+  }
+}

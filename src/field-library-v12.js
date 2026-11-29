@@ -1,5 +1,6 @@
 import {FIELD_OBJECT_CATALOG,FIELD_MATERIALS,getFieldVariant,normalizeFieldObject} from './field-catalog-v9.js';
 import {resolveFieldAppearance} from './field-palette-v12.js';
+import {normalizeFieldImage} from './field-image-v13.js';
 
 /** Field files contain an authored arena, never a robot, program, account or simulation. */
 export const FIELD_DOCUMENT_FORMAT='ASA-Robotics-Field';
@@ -45,7 +46,7 @@ function safeTree(value,{maxNodes=100000}={}){
  visit(value,0);
 }
 function requireSize(value){if(byteLength(JSON.stringify(value))>FIELD_DOCUMENT_LIMITS.bytes)fail('Размер файла поля превышает 2 МиБ.','limit');}
-const FIELD_KEYS=new Set(['width','depth','shape','diameter','border','color','surface','tileSize','gridStep','snapStep','snapDistance','snapEnabled','lineWidth','lineColor','start','checkpointOrder','stopAtFinish','robotEditLocked','preset','seed','presetSeed','ringDiameter','boundaryWidth','boundaryColor','courseSource','courseNote','maze','servoTargetAngle']);
+const FIELD_KEYS=new Set(['image','width','depth','shape','diameter','border','color','surface','tileSize','gridStep','snapStep','snapDistance','snapEnabled','lineWidth','lineColor','start','checkpointOrder','stopAtFinish','robotEditLocked','preset','seed','presetSeed','ringDiameter','boundaryWidth','boundaryColor','courseSource','courseNote','maze','servoTargetAngle']);
 const OBJECT_KEYS=new Set([...FIELD_OBJECT_CATALOG.flatMap(o=>Object.keys(o)),...['variantId','x','y','z','rotation','quaternion','physicsPosition','editLocked','massMode','infillPercent','referenceMass','referenceMaterial','referenceShellMass','lineWidth']]);
 function normalizeField(raw,{strict=false}={}){
  record(raw,'Поле');if(strict){keys(raw,FIELD_KEYS,'Поле');if(!own(raw,'width')||!own(raw,'depth')||!own(raw,'start'))fail('В файле отсутствуют размеры или старт поля.');}
@@ -55,6 +56,7 @@ function normalizeField(raw,{strict=false}={}){
  if(shape==='circle'&&(Math.abs(width-diameter)>1e-8||Math.abs(depth-diameter)>1e-8))fail('Для круглого поля ширина и длина должны совпадать с диаметром.');
  const start=raw.start===undefined?{x:0,z:0,yaw:0}:record(raw.start,'Старт');if(strict)keys(start,new Set(['x','z','yaw']),'Старт');
  const out={width,depth,shape,diameter,border:bool(raw.border,'Бортики',true),color:color(raw.color,'Поверхность','#f1f0e9'),surface:choice(raw.surface,['white','light','dark'],'Поверхность','white'),tileSize:number(raw.tileSize,.1,1,'Размер плитки',.3),gridStep:choice(raw.gridStep,[.1,.3,.5,1],'Шаг сетки',.3),snapStep:choice(raw.snapStep,[.005,.01,.05,.1,.3],'Шаг привязки',.01),snapDistance:number(raw.snapDistance,.001,.1,'Радиус прилипания',.015),snapEnabled:bool(raw.snapEnabled,'Мягкая привязка',true),lineWidth:number(raw.lineWidth,.001,.08,'Толщина линии',.02),lineColor:color(raw.lineColor,'Цвет линии','#252d3d'),start:{x:number(start.x,-width/2,width/2,'Старт X',0),z:number(start.z,-depth/2,depth/2,'Старт Z',0),yaw:number(start.yaw,-Math.PI*8,Math.PI*8,'Направление старта',0)},checkpointOrder:bool(raw.checkpointOrder,'Порядок зон',true),stopAtFinish:bool(raw.stopAtFinish,'Остановка на финише',true),robotEditLocked:bool(raw.robotEditLocked,'Замок робота',false),preset:text(raw.preset,'Заготовка',80,'custom')};
+ if(raw.image!==undefined&&raw.image!==null){try{out.image=normalizeFieldImage(raw.image);}catch(error){fail(error.message||'Повреждено изображение поля.','image');}}
  for(const k of ['seed','presetSeed'])if(raw[k]!==undefined)out[k]=number(raw[k],0,0xffffffff,k);
  if(raw.ringDiameter!==undefined)out.ringDiameter=number(raw.ringDiameter,.1,12,'Диаметр ринга');
  if(raw.boundaryWidth!==undefined)out.boundaryWidth=number(raw.boundaryWidth,.001,.08,'Ширина границы');
@@ -158,6 +160,12 @@ export function fieldDocumentPreviewSVG(source,{label}={}){
  const d=createFieldDocument(source),f=d.field,scale=Math.min(148/f.width,88/f.depth),x=v=>fixed(80+v*scale),z=v=>fixed(50+v*scale),title=label||d.name;
  const rect=(cx,cz,w,depth,fill,stroke='#7b8b9c',rotation=0,extra='')=>'<rect x="'+fixed(x(cx)-w*scale/2)+'" y="'+fixed(z(cz)-depth*scale/2)+'" width="'+fixed(Math.max(.25,w*scale))+'" height="'+fixed(Math.max(.25,depth*scale))+'" fill="'+esc(fill)+'" stroke="'+esc(stroke)+'" stroke-width=".55" transform="rotate('+fixed(-rotation*180/Math.PI)+' '+x(cx)+' '+z(cz)+')" '+extra+'/>';
  let body=f.shape==='circle'?'<circle cx="80" cy="50" r="'+fixed(f.diameter*scale/2)+'" fill="'+esc(f.color)+'" stroke="#bbc8d6" stroke-width=".8"/>':rect(0,0,f.width,f.depth,f.color,'#bbc8d6');
+ if(f.image){
+  const img=f.image,clip=f.shape==='circle'?'<circle cx="80" cy="50" r="'+fixed(f.diameter*scale/2)+'"/>':'<rect x="'+x(-f.width/2)+'" y="'+z(-f.depth/2)+'" width="'+fixed(f.width*scale)+'" height="'+fixed(f.depth*scale)+'"/>';
+  // Each preview owns its SVG viewport; local clipping keeps a displaced skin on the field.
+  const clipId='fi-'+Math.abs(Array.from(clip).reduce((h,c)=>(Math.imul(h,31)+c.charCodeAt(0))|0,0)).toString(36);
+  body+='<defs><clipPath id="'+clipId+'">'+clip+'</clipPath></defs><g clip-path="url(#'+clipId+')"><image x="'+x(img.x-img.width/2)+'" y="'+z(img.z-img.depth/2)+'" width="'+fixed(img.width*scale)+'" height="'+fixed(img.depth*scale)+'" href="'+esc(img.dataUrl)+'" opacity="'+img.opacity+'" preserveAspectRatio="none" transform="rotate('+fixed(-img.rotation*180/Math.PI)+' '+x(img.x)+' '+z(img.z)+')"/></g>';
+ }
  if(d.view.grid){const step=f.gridStep||.3;for(let gx=-f.width/2+step;gx<f.width/2-1e-7;gx+=step){if(f.shape==='circle'){const half=Math.sqrt(Math.max(0,(f.diameter/2)**2-gx**2));body+='<path d="M'+x(gx)+' '+z(-half)+'V'+z(half)+'" stroke="#8f9ca9" stroke-opacity=".17" stroke-width=".35"/>';}else body+='<path d="M'+x(gx)+' '+z(-f.depth/2)+'V'+z(f.depth/2)+'" stroke="#8f9ca9" stroke-opacity=".17" stroke-width=".35"/>';}
   for(let gz=-f.depth/2+step;gz<f.depth/2-1e-7;gz+=step){const half=f.shape==='circle'?Math.sqrt(Math.max(0,(f.diameter/2)**2-gz**2)):f.width/2;body+='<path d="M'+x(-half)+' '+z(gz)+'H'+x(half)+'" stroke="#8f9ca9" stroke-opacity=".17" stroke-width=".35"/>';}}
  for(const o of d.objects.filter(o=>o.type==='zone')){body+=rect(o.x,o.z,o.width,o.depth,o.color,'none',o.rotation,'fill-opacity=".28"');const glyph=o.zoneType==='start'?'S':o.zoneType==='finish'?'F':o.sequence;body+='<text x="'+x(o.x)+'" y="'+fixed(z(o.z)+2)+'" text-anchor="middle" fill="#33465e" font-family="Arial,sans-serif" font-size="5" font-weight="700">'+esc(glyph)+'</text>';}

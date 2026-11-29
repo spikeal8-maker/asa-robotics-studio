@@ -133,3 +133,17 @@ added display annotations, not textures supplied with the CAD. Manufacturer
 photographs are referenced for reconstruction and are not embedded in the app.
 
 Detailed dimensions, source URLs and adaptation notes: `cad/visual-components-v5.json`.
+
+## Field references — v13
+
+The four original PNG files in `assets/reference-fields-v13/` were supplied by
+the user as reference images. The short-track illustration bears ЛабИгр branding;
+the line-network illustration bears Hello Robot / Робототехника branding. Their
+original marks are retained in the reference files. They are not manufacturer CAD
+and are not embedded as the runtime preset geometry.
+
+`src/reference-courses-v13.js` contains authored vector reconstructions and an
+adapted modular course. `reconstructed-courses.svg` and its PNG rendering show
+these actual application coordinates and objects. Dimensions, source documents,
+reconstructed joins and chosen educational scales are distinguished in
+`docs/reference-fields-v13.md`.

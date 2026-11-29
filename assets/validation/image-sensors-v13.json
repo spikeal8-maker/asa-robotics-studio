@@ -1,0 +1,179 @@
+{
+  "revision": 13,
+  "passed": 16,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "actual author and round probes read different PNG pixels without any vector lines",
+      "passed": true
+    },
+    {
+      "name": "PNG sensor sampling follows translated, rotated and resized metre coordinates",
+      "passed": true
+    },
+    {
+      "name": "opacity and transparent PNG pixels mix with the actual floor reflectance",
+      "passed": true
+    },
+    {
+      "name": "disabled, outside-image and outside-circle pixels leave the underlying floor reading",
+      "passed": true
+    },
+    {
+      "name": "an undecoded image safely falls back and the image follower cannot drive before readiness",
+      "passed": true
+    },
+    {
+      "name": "books block both the raster floor and vector paint on that floor",
+      "passed": true
+    },
+    {
+      "name": "raised terrain occludes the raster while vector lines remain painted on that terrain",
+      "passed": true
+    },
+    {
+      "name": "checkpoint and start areas add no optical collider and do not paint a second surface",
+      "passed": true
+    },
+    {
+      "name": "actual 15 mm sensor range still applies to image readings",
+      "passed": true
+    },
+    {
+      "name": "new vector marks and white erasure over a raster change the very same sensor readings",
+      "passed": true
+    },
+    {
+      "name": "two real standard robots follow a PNG stripe using no hidden vector guide",
+      "passed": true
+    },
+    {
+      "name": "the raster controller turns toward the dark probe and never selects a distant route",
+      "passed": true
+    },
+    {
+      "name": "both standard robots follow a curved PNG using only optical feedback",
+      "passed": true
+    },
+    {
+      "name": "loss of the observed raster line allows only a bounded local sweep and then stops",
+      "passed": true
+    },
+    {
+      "name": "one probe or disconnected probes do not silently enter a two-probe raster algorithm",
+      "passed": true
+    },
+    {
+      "name": "physics frames neither decode the PNG again nor serialize its data URL",
+      "passed": true
+    }
+  ],
+  "measurements": {
+    "probeReadings": {
+      "default": [
+        {
+          "origin": [
+            -0.021500000000000002,
+            0.009949999999999999,
+            -0.07
+          ],
+          "end": [
+            -0.021500000000000002,
+            0,
+            -0.07
+          ],
+          "signal": true
+        },
+        {
+          "origin": [
+            0.021500000000000002,
+            0.009949999999999999,
+            -0.07
+          ],
+          "end": [
+            0.021500000000000002,
+            0,
+            -0.07
+          ],
+          "signal": false
+        }
+      ],
+      "round": [
+        {
+          "origin": [
+            -0.012,
+            0.012150000000000003,
+            -0.069
+          ],
+          "end": [
+            -0.012,
+            0,
+            -0.069
+          ],
+          "signal": true
+        },
+        {
+          "origin": [
+            0.012,
+            0.012150000000000003,
+            -0.069
+          ],
+          "end": [
+            0.012,
+            0,
+            -0.069
+          ],
+          "signal": false
+        }
+      ]
+    },
+    "imageDrive": {
+      "default": {
+        "time": 3.9999999999999885,
+        "travel": 0.3593981995706841,
+        "sideError": -1.988415668602184e-18,
+        "signals": [
+          true,
+          true
+        ]
+      },
+      "round": {
+        "time": 3.9999999999999885,
+        "travel": 0.1625585702673661,
+        "sideError": -8.468757605723118e-19,
+        "signals": [
+          true,
+          true
+        ]
+      }
+    },
+    "curvedImageDrive": {
+      "default": {
+        "time": 39.99999999999837,
+        "travel": 3.3998231568980537,
+        "minRadius": 0.5000022424787535,
+        "maxRadius": 0.5076864651571378,
+        "lostFrames": 0
+      },
+      "round": {
+        "time": 39.99999999999837,
+        "travel": 1.5550000477086223,
+        "minRadius": 0.5000004587721639,
+        "maxRadius": 0.5172717482303942,
+        "lostFrames": 0
+      }
+    },
+    "cache": {
+      "physicsStringifyCalls": 150,
+      "repeatedDecodes": 0
+    }
+  },
+  "physicalDeviceTest": false,
+  "scope": "Real decoded PNG pixels sampled by downward point IR probes; surface occlusion; bounded two-probe dark-line demonstration with local loss search. No camera, universal junction navigation, inverted-line auto-detection, calibrated optical response or motor dynamics.",
+  "sourceSha256": {
+    "src/physics.js": "a55eefda72c4cf82031f4d636328b0a72a90a3c0d530d41e1fee52aca1864c48",
+    "src/field-image-v13.js": "667cac7d719a0efcac2179b2818d823cef687b11ebabf723b42abd5bbde9a6aa",
+    "qa/field-image-fixtures-v13.mjs": "2024e7de7fe208a1fe9a47aa9ce33897c5b2922a0ab0d740d11dc41739709e58",
+    "qa/image-sensors-v13.test.mjs": "fe51e362b0eb0e94f57382179031981104a03e24c823381efa361eb08394ce44"
+  }
+}

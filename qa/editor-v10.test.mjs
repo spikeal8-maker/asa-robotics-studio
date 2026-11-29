@@ -289,9 +289,9 @@ await check('the actual JSON download action exports the current project with po
   const original = {...rotateFieldObjectQuarter(makeFieldObject('block-wood', 'export-prop', {x: .5, color: '#45a3ce', material: 'plastic', infillPercent: 37, massMode: 'manual', mass: .246}), 'z'), editLocked: true, locked: false};
   h.setObjects([original]); h.state.field.robotEditLocked = true;
   h.run('(' + exportAction + ')()');
-  assert.equal(h.downloads.length, 1); assert.equal(h.downloads[0].name, 'ASA-Robot-Project-v12.json');
+  assert.equal(h.downloads.length, 1); assert.equal(h.downloads[0].name, 'ASA-Robot-Project-v13.json');
   const data = JSON.parse(await h.downloads[0].blob.text());
-  assert.equal(data.version, 12); assert.equal(data.format, 'ASA-Robotics-Studio');
+  assert.equal(data.version, 13); assert.equal(data.format, 'ASA-Robotics-Studio');
   assert.equal(data.field.robotEditLocked, true);
   for (const key of ['variantId', 'x', 'y', 'z', 'quaternion', 'physicsPosition', 'editLocked', 'locked', 'color', 'material', 'massMode', 'mass', 'infillPercent']) assert.deepEqual(data.objects[0][key], copy(original[key]), key);
   const reopened = h.call('validateProject', data).objects[0];

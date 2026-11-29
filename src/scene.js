@@ -12,6 +12,8 @@ import { canResizeFieldObject, editableFieldDimensions, clampFieldDimensions, ap
 
 import {fieldSurfaceMaterialV11,resolveFieldAppearance,createContinuousArchGeometry,createFieldBallModel} from './field-appearance-v11.js';
 import {createFieldZoneDecal,createFieldStartMarker,createFieldFeedback} from './field-feedback-v12.js';
+import {fieldImageKey,fieldImageStatus,fieldImagePixels,ensureFieldImage} from './field-image-v13.js';
+import {createFieldImageSurface} from './field-image-surface-v13.js';
 
 import { FIELD_OBJECT_DEFAULTS, FIELD_TILE_SIZE, isTerrainType, fieldObjectDimensions, getTerrainPolyhedron, createTerrainSampler, subdivideFieldLine } from './field-geometry-v8.js';
 
@@ -330,6 +332,7 @@ export function createView(container, options = {}) {
   let state = options.state, kind = options.kind || 'field', mini = !!options.mini;
   let disposed=false,active=true,visible=true,needsResize=false,tool='select',preset='perspective',pointer=null,frame=0,dirty=true,needsStateUpdate=true,lastVisualKey='';
   let robotKey='',objectsKey='',fieldKey='',fieldSizeKey='',linesKey='',robot,objectGroups=new Map(),objectModelKeys=new Map(),lineGroups=new Map(),fieldGroup=null,draftMesh=null,catalogGhost=null,catalogGhostKey='';
+  let fieldImageSurface=null,fieldImageGeometryKey='',pendingFieldImage=null;
   let focusKey='',lastPivot=null,panGesture=false,highlightedRoot=null;
   if (!state) throw new Error('Robotics3D requires a shared state');
   let renderer;
@@ -468,6 +471,23 @@ export function createView(container, options = {}) {
     }
   }
 
+  function updateFieldImage(){
+    const image=state.field?.image,pixels=fieldImagePixels(image),status=fieldImageStatus(image).status;
+    // Data URL is immutable and cached by the image module. Geometry keys only
+    // contain its short decoded identity and the physical placement numbers.
+    const key=pixels?JSON.stringify([pixels.key,state.field.width,state.field.depth,state.field.shape,state.field.diameter,image.width,image.depth,image.x,image.z,image.rotation]):'';
+    if(key!==fieldImageGeometryKey){
+      if(fieldImageSurface){scene.remove(fieldImageSurface);disposeObject(fieldImageSurface);fieldImageSurface=null;}
+      fieldImageGeometryKey=key;if(key){fieldImageSurface=createFieldImageSurface(state.field);if(fieldImageSurface)scene.add(fieldImageSurface);}
+    }
+    if(fieldImageSurface){fieldImageSurface.material.opacity=image.opacity;fieldImageSurface.visible=image.opacity>0;}
+    if(image&&(status==='idle'||status==='loading')&&pendingFieldImage!==image.dataUrl){
+      pendingFieldImage=image.dataUrl;const requested=image.dataUrl;
+      const finished=()=>{if(pendingFieldImage===requested)pendingFieldImage=null;if(disposed)return;needsStateUpdate=true;dirty=true;resumeFrame();};
+      ensureFieldImage(image).then(finished,finished);
+    }
+  }
+
   function updateStructures() {
     const cfgKey=JSON.stringify([state.robot.parts,state.robot.wheelRadius,state.robot.wheelStyle,state.robot.sensor,state.robot.topPlate,state.robot.color,state.robot.bodyWidth,state.robot.bodyDepth,state.robot.specs,state.robot.lineSensorCount,state.robot.lineSensorLayout,state.robot.rangeMount,state.robot.servoLevel,state.robot.builderMode,state.robot.customRevision,state.robot.customBaseId]);
     if (cfgKey !== robotKey) {
@@ -477,6 +497,7 @@ export function createView(container, options = {}) {
     if (kind === 'field') {
       const nextFieldKey=JSON.stringify([state.field?.width,state.field?.depth,state.field?.shape,state.field?.diameter,state.field?.gridStep,state.field?.tileSize,state.field?.border,state.field?.borders,state.field?.start,state.field?.color,state.field?.boundaryWidth,state.field?.boundaryColor,state.field?.lineBoundary,(state.objects||[]).some(object=>object.type==='zone'&&object.zoneType==='start')]);
       if(nextFieldKey!==fieldKey){rebuildField();fieldKey=nextFieldKey;}
+      updateFieldImage();
       const nextSizeKey=JSON.stringify(fieldDimensions(state));if(fieldSizeKey&&fieldSizeKey!==nextSizeKey)requestAnimationFrame(()=>{if(!disposed)setCamera(preset==='top'?'top':'perspective',true);});fieldSizeKey=nextSizeKey;
       const nextLinesKey=JSON.stringify([state.lines||[],(state.objects||[]).filter(o=>isTerrainType(o.type)).map(o=>[o.type,o.x,o.z,o.y,o.rotation,o.width,o.depth,o.height,o.scale])]);
       if(nextLinesKey!==linesKey){for(const line of lineGroups.values()){scene.remove(line);disposeObject(line);}lineGroups=new Map();for(const def of state.lines||[]){const mesh=buildFieldAnnotation(def,state);lineGroups.set(def.id,mesh);scene.add(mesh);}linesKey=nextLinesKey;}
@@ -898,7 +919,7 @@ export function createView(container, options = {}) {
     const sim=state.sim||{};
     const {customParts,...visualRobot}=state.robot;
     return JSON.stringify([visualRobot,state.selected,state.view,
-      kind==='field'?[state.field,state.lines,(state.objects||[]).map(o=>[o.id,o.type,o.width,o.height,o.depth,o.radius,o.color,o.lineWidth,o.lineColor,o.scale,o.x,o.y,o.z,o.rotation,o.physicsPosition,o.quaternion,o.rollX,o.rollZ,o.locked,o.editLocked,o.material,o.inverted,o.variantId,o.zoneType,o.direction,o.bookTitle,o.surfacePattern]),sim.x,sim.y,sim.z,sim.yaw,sim.pitch,sim.roll,sim.distance,sim.sensorConnected,state.view?.rays?sim.sensorRay:null,sim.course?.passed,sim.course?.finished,state.view?.trail!==false?sim.trace?.version:null,state.view?.lineSensors?sim.lineSensorRays:null,sim.experienceEvents?.at(-1)?.id]:null,
+      kind==='field'?[{...state.field,image:fieldImageKey(state.field?.image)},fieldImageStatus(state.field?.image).status,state.lines,(state.objects||[]).map(o=>[o.id,o.type,o.width,o.height,o.depth,o.radius,o.color,o.lineWidth,o.lineColor,o.scale,o.x,o.y,o.z,o.rotation,o.physicsPosition,o.quaternion,o.rollX,o.rollZ,o.locked,o.editLocked,o.material,o.inverted,o.variantId,o.zoneType,o.direction,o.bookTitle,o.surfacePattern]),sim.x,sim.y,sim.z,sim.yaw,sim.pitch,sim.roll,sim.distance,sim.sensorConnected,state.view?.rays?sim.sensorRay:null,sim.course?.passed,sim.course?.finished,state.view?.trail!==false?sim.trace?.version:null,state.view?.lineSensors?sim.lineSensorRays:null,sim.experienceEvents?.at(-1)?.id]:null,
       sim.wheelAngleL,sim.wheelAngleR,sim.servoAngle,sim.running]);
   }
   let lastRender=0;
