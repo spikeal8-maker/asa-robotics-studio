@@ -8,6 +8,7 @@ import {createView} from '../src/scene.js';
 import {CanvasSceneRenderer} from '../src/canvas-renderer.js';
 import {fakeDom} from './dom-harness-v16.mjs';
 import {MAIN_DEPENDENCIES_V17} from './main-dependencies-v17.mjs';
+import {programSensorCapabilitiesV20} from '../src/manipulator-inputs-v20.js';
 import {normalizeManipulator,createManipulatorConfig,MANIPULATOR_PRESETS,MANIPULATOR_LIMITS} from '../src/manipulator-v15.js';
 import {normalizeProgramV14,stepProgramV14,resetProgramV14,templateProgramV14,templateArmProgramV15} from '../src/program-runtime-v14.js';
 import {applyCourseWidth} from '../src/field-controls-v14.js';
@@ -44,13 +45,18 @@ function mainHarness(saved={}){
   window:{matchMedia:()=>({matches:false}),Robotics3D:{placeFieldObject,createView:(_container,options)=>{context.fieldViewOptions=options;return {};},resetSimulation:(...args)=>{calls.push('resetSimulation');return resetSimulation(...args);}}},mockFieldUI:{select:()=>calls.push('select'),close:()=>calls.push('close'),refreshPanel:()=>calls.push('panel')},mockMainView:{fit:()=>calls.push('fit'),setCamera:(...args)=>calls.push(['camera',...args])},mockAudio:{setEnabled:(...args)=>calls.push(['audio',args[0]]),unlock:()=>calls.push('unlock')}
  });
  vm.runInContext(names.map(actualFunction).join('\n')+'\n'+declarations+'\n'+restoreSaved+'\nfieldUI=mockFieldUI;mainView=mockMainView;fieldAudio=mockAudio;',context,{filename:'actual-main-v12-handlers.js'});
- const run=text=>vm.runInContext(text,context);return{calls,messages,storage,context,run,get state(){return run('state');},get baseline(){return run('baselineObjects');},get history(){return run('history');},call:(name,...args)=>context[name](...args),setObjects(objects){context.fixtureObjects=structuredClone(objects);run('state.objects=fixtureObjects;baselineObjects=clone(state.objects);');}};
+ const run=text=>vm.runInContext(text,context);return{calls,messages,storage,context,run,get state(){return run('state');},get baseline(){return run('baselineObjects');},get history(){return run('history');},call:(name,...args)=>context[name](...args),setObjects(objects){
+  context.fixtureObjects=structuredClone(objects);
+  // Replacing the fixture supports must also remove their attached ink. Keep
+  // ground marks and ink whose actual object support is still present.
+  run('state.objects=fixtureObjects;state.lines=state.lines.filter(line=>line.surface?.kind!=="object"||state.objects.some(object=>object.id===line.surface.objectId));baselineObjects=clone(state.objects);');
+ }};
 }
 const copy=v=>structuredClone(v),near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,`${a} != ${b}`);
 const checks=[];
 const check=(name,run)=>test(name,async()=>{try{await run();checks.push({name,passed:true});}catch(error){checks.push({name,passed:false,error:error.message});throw error;}});
 after(()=>{
- const paths=['src/main.js','src/field-authoring-v18.js','qa/main-dependencies-v17.mjs','src/field-start-v18.js','src/field-ui-v9.js','src/physics.js','src/manipulator-v15.js','src/field-runtime-v9.js','qa/robot-start-v18.test.mjs'];
+ const paths=['src/main.js','src/field-authoring-v18.js','qa/main-dependencies-v17.mjs','src/field-start-v18.js','src/field-ui-v9.js','src/physics.js','src/manipulator-v15.js','src/manipulator-inputs-v20.js','src/field-runtime-v9.js','qa/robot-start-v18.test.mjs'];
  writeFileSync('assets/validation/robot-start-v18.json',JSON.stringify({revision:18,suite:'robot-start-and-persistence',passed:checks.filter(c=>c.passed).length,failed:checks.filter(c=>!c.passed).length,scope:'Actual production main handlers, production physics and source executor; real field-panel DOM clicks and actual scene transforms with renderer boundary capture. Browser layout and physical robot are not covered.',checks,sourceSha256:Object.fromEntries(paths.map(path=>[path,createHash('sha256').update(readFileSync(path)).digest('hex')]))},null,2)+'\n');
 });
 
@@ -261,10 +267,12 @@ check('v20 installed arm sensors and authored pose survive reload and Reset befo
 check('v20 Space belongs to the keyboard sensor only while an eligible field view is active',()=>{
  const handler=source.split('\n').find(line=>line.startsWith("document.addEventListener('keydown',e=>"));assert.ok(handler);
  for(const tab of ['field','program','robot','electronics'])for(const active of [false,true]){
-  const dom=new JSDOM('<body><div id="modal-root"></div></body>'),document=dom.window.document;let plays=0;
+  const dom=new JSDOM('<body><div id="modal-root"></div></body>'),document=dom.window.document,errors=[];let plays=0;
+  dom.window.addEventListener('error',event=>errors.push(event.error));
   try{
-   vm.runInNewContext(handler,{document,state:{tab,sim:{running:true},robot:{manipulator:{sensors:{keyboard:true}}}},views:[{inputs:{},active}],$:selector=>document.querySelector(selector),play:()=>plays++});
+   vm.runInNewContext(handler,{document,programSensorCapabilitiesV20,state:{tab,sim:{running:true},robot:{manipulator:{sensors:{keyboard:true}}}},views:[{inputs:{},active}],$:selector=>document.querySelector(selector),play:()=>plays++});
    const event=new dom.window.KeyboardEvent('keydown',{key:' ',code:'Space',bubbles:true,cancelable:true});document.body.dispatchEvent(event);
+   assert.deepEqual(errors,[],'actual global handler has every production dependency');
    assert.equal(plays,active&&['field','program'].includes(tab)?0:1,tab+' active='+active);
   }finally{dom.window.close();}
  }

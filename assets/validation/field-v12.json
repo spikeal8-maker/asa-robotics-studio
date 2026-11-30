@@ -21,7 +21,7 @@
         "quota, blocked storage, corrupt data, missing items and library limits are explicit non-destructive errors",
         "actual thumbnail reflects placement, rotation, text and all geometry; strings cannot create SVG markup",
         "actual thumbnails share the renderer material palette, including older dark cans and stale wood colours",
-        "default course has one start, three ordered checkpoints, finish, clear route and reproducible variations"
+        "default course has four ordered checkpoints, supported hill ink, a stop stripe and reproducible variations"
       ]
     },
     {
@@ -75,7 +75,7 @@
           "passed": true
         },
         {
-          "name": "simulation stops on finish by default and can explicitly keep driving afterwards",
+          "name": "finish records the result and keeps driving for both values of the legacy stopAtFinish flag",
           "passed": true
         },
         {
@@ -215,34 +215,37 @@
     }
   ],
   "sourceSha256": {
-    "src/field-library-v12.js": "75bb5aafc782075010593a541edba809d25c6929859f4c605b7d9e0150d636a0",
-    "src/field-catalog-v9.js": "30869add7fd7f8cae2104714dbaf63a3c41e8f76182a2424ac254ae2e4815500",
+    "src/field-library-v12.js": "c977c0f943e830ddf71a213af64b9edc66059b2628ce42721fbe070f10e799c3",
+    "src/field-catalog-v9.js": "971aa476addcaf41405e1c3d257bf0a1dd3f934d7a012add21d76cfaedf1b4e8",
     "src/field-palette-v12.js": "b6eec2d417d928859ca22213c7d1e9aef5e821b2a24554e27a2ac884572750c7",
-    "qa/fields-v12.test.mjs": "599c3b69df6e99c58477a150d2ec1405774b837d8df31e331b3f867e05bf7cd5",
-    "assets/validation/fields-v12.json": "cd3943aa460b85b8e636956fe644014508434f7dd21b0f1596c96b80bd031c9f",
-    "src/physics.js": "43a83248a7466ea337b81aca15afa7afb4ff5674b9f25dd6dfbb99fc73c004ed",
+    "src/course-lab-v21.js": "7fc1c1cc513de003f700b61b59796ac0a414ab2005ec3c7ce0a2a49439fcda9e",
+    "src/manipulator-fields-v21.js": "deaf2f856f4a90ad3b889b45a31d6a9867a080b6a102cafbe85c809ce4b60743",
+    "src/field-surfaces-v19.js": "4211dff8a2bc61ea337c5a4f4459a2b384c4ffd1f046c5f319b38970ce1b2343",
+    "qa/fields-v12.test.mjs": "8b965c5a96cb3f917b959f5c7908aa7b4416aca8b4231a0991680d36ff293fa4",
+    "assets/validation/fields-v12.json": "1b882366cb21457e05f0fdc9f8315cd671174161e4360478ccbcbd2b1da33db9",
+    "src/physics.js": "bb55b94582984c67d4d6691dff52c4249748507f9912f1bea53517296f179263",
     "src/field-runtime-v9.js": "0b4313647f4b365f4bcfa08a497064c7043d6184600185aaa82199087b57eb94",
     "src/field-interaction-v10.js": "534df448ff54f0e875c2660fceefb747f4ba2a71b01ae5d160679f4196740b0f",
     "src/field-experience-v12.js": "7d727de36991ea748b80b3ff74b08c27b1da09152fbb074c9b727e8877f10360",
-    "qa/physics-v12.test.mjs": "0f75d73c89d10d048ce722eb70522f204d842903474fb3678f9fcbfa2ef32747",
-    "assets/validation/physics-v12.json": "c5d2f4abdac4b83d71ceee582fe0c9a5fc49eb9b7d8b85966c6ec454ec37c3b7",
-    "src/scene.js": "dd029ef3729adaed5b8ee9913c356c970b09d6818b415aa1aedf6b733a4d8057",
+    "qa/physics-v12.test.mjs": "131c4bfe9d3d68e79908386851dfeb83ef901b18f3e0590908947f60484e12b5",
+    "assets/validation/physics-v12.json": "e39593dbf18e969b7700bc937957224374cd37510d8c6233373d8319e4072c86",
+    "src/scene.js": "e4c038d7805e68411eb87f874ec6462ef23cf02c07a4b0cb532cb781b2598ae2",
     "src/field-feedback-v12.js": "ccfced9c65c98187061dcfd83543a86e8946278970ac2da48c03d2cbb44a2b52",
     "src/field-appearance-v11.js": "e211d75b67535aa3d060239a6f79c37d4954fbd09c099c7dbded4add1c1946c9",
     "src/canvas-renderer.js": "a0b7877e0a56eb828a8a749e18dd9da95a29ca450e45a5434d039b24a047c1af",
     "qa/render-v12.test.mjs": "926c8b65f5ea6e378ed96dae0df79e0d3789e95ef98e3f55784d32b9ddca11c5",
-    "assets/validation/render-v12.json": "0986a6436fd41cc36b7377c5ab91c4a7c299a8f8fbf4b90f7dc9edad54fff015",
-    "src/manipulator-v15.js": "35c1d9184483cfccce44782131d5bee6bacb3871fdb8ffddb51a78b744959bb1",
-    "src/program-runtime-v14.js": "8d1e7c212d2b64ed99c3d21138c907ca3c58f8f6d291819cda1fecc4c59c876e",
-    "src/main.js": "12366c86897bf68e88aa6c49c6a7366e159c5ce9e779802e911d0014f17aa917",
+    "assets/validation/render-v12.json": "48120efee6a90c06f2be2f79260e3845e02c91e9025e9025469e026ee57d1020",
+    "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
+    "src/program-runtime-v14.js": "cdb52ce25e948af9b122cbcfa695c306d47b50f59a579de9a127351a7b7b0c9a",
+    "src/main.js": "55d53dda22e3ed5ef2c78ee2be4c9a9e84b7cfc0fac703aa01001e780e16beeb",
     "src/field-manager-ui-v12.js": "564b87d2f50a40ec52ccfa460a02c295c118b80a6aa84cdbf27cf185a6a5b173",
     "src/field-annotations-v11.js": "223ae875ade0d6b5be6e2fb806845789e8a33489ea311924e89a7b77ffe3eb33",
-    "qa/editor-v12.test.mjs": "4089a34d1720ec2ee74c3dc0c96757ef1d02f0b6eda9f97e731a120531d544c1",
-    "assets/validation/editor-v12.json": "c6679c4ef6458bd3adf95cd0e30179ad58efbc7ece2c5687660d89fcaeadd0e2",
+    "qa/editor-v12.test.mjs": "b7831ac200e1c88133cc5530cb7ee0b2f7acdfb2a662c65684ff9c4b46a0705e",
+    "assets/validation/editor-v12.json": "dc20602396658b9a1f1492272f195cd2343533ae47153d55a88972cf66521d8d",
     "src/field-audio-v12.js": "051c7e40805af5140c3525e690defd2c811fd7b19949e865a9e49d24e9c779b3",
     "qa/audio-v12.test.mjs": "d7c33104d0d0cda96a7d6f62d490134fcedde58ecc4074d3581bbf258f15d7f1",
     "assets/validation/audio-v12.json": "74b03e4c38f8b5a471c7899d02674ca6b75c7273ec3b5197e7df0afc76875f92",
-    "src/field-ui-v9.js": "f195ad4fa38d07d92489a8bd2251a3214b22352840e3619fff7bcfe0ab733664",
+    "src/field-ui-v9.js": "5ea5f815cb0bf6b4336c164b86c7e808d594e629d96b8e25a8df3f30b6b21bcb",
     "src/field-v12.css": "4da2fa25ac444e1ccfc4863388aea1b789503327855066e9c9365868049bad1c",
     "qa/collect-field-v12.mjs": "b565ccc39693bc4a6ef148bad26fb1bdc407f04c79b4529010c79a5ae1abc4e7"
   },

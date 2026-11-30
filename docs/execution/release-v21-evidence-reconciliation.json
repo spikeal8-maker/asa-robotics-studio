@@ -1,0 +1,38 @@
+{
+  "revision": 21,
+  "canonicalGate": "docs/execution/release-v21-local-gate.json",
+  "status": "PASS",
+  "sourceDigest": "bfefb1fb90ccca09f6c6b286d7b8e9c0198013a36f138eaea4a3c09cf5fbf4f2",
+  "historicalReviewPolicy": "Original independent probe report hashes and timestamps are retained. This record identifies new canonical outputs without relabelling historical runs.",
+  "currentReports": [
+    {
+      "path": "assets/validation/manipulator-v19.json",
+      "sha256": "a33b0a532d0fbce2cec7fadf0ac80097aa1eac895d89d753897b0db29c7cd92a",
+      "failed": 0,
+      "passed": 17,
+      "sourceMismatch": [],
+      "note": "Current canonical execution; task-v19 is byte-identical to the reviewed report, other two are fresh outputs whose assertions and current source binding pass."
+    },
+    {
+      "path": "assets/validation/manipulator-v21.json",
+      "sha256": "963c6f3bc4793d398b15ac3d9cf3d96e73c1ee810c13788252868720ee4e3f8d",
+      "failed": 0,
+      "passed": 11,
+      "sourceMismatch": [],
+      "note": "Current canonical execution; task-v19 is byte-identical to the reviewed report, other two are fresh outputs whose assertions and current source binding pass."
+    },
+    {
+      "path": "assets/validation/render-benchmark-v17.json",
+      "sha256": "2c6a904fc6ae535010dcb4635e76241631dbb922cb44b1b228308fcc3f8dfa72",
+      "failed": null,
+      "passed": null,
+      "sourceMismatch": [],
+      "note": "Current canonical execution; task-v19 is byte-identical to the reviewed report, other two are fresh outputs whose assertions and current source binding pass."
+    }
+  ],
+  "benchmarkImage": {
+    "path": "assets/validation/robot-quality-v17.png",
+    "sha256": "9063c8be58525fc92b04258fdbb550091631d8f2256417f2983903691e85667e",
+    "matchesIndependentImage": true
+  }
+}

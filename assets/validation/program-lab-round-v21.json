@@ -1,0 +1,58 @@
+{
+  "revision": 21,
+  "suite": "program-lab-round-v21",
+  "passed": 1,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "round N20, visible model-specific lab speed 45, actual terrain optics and own program stop",
+      "passed": true
+    }
+  ],
+  "measurements": {
+    "course": {
+      "model": "round N20",
+      "seed": 1,
+      "mode": "blocks",
+      "requestedSpeed": 45,
+      "defaultTtSpeed": 30,
+      "stoppedAt": 94.66666666668807,
+      "finishTime": 94.0161080945058,
+      "stopPose": [
+        0.7857245542500622,
+        0,
+        -0.6932393707690612
+      ],
+      "maxY": 0.03,
+      "travel": 5.824184998094306,
+      "checkpoints": [
+        "lab-cp1",
+        "lab-cp2",
+        "lab-cp3",
+        "lab-cp4"
+      ],
+      "doneAtFirstZero": false,
+      "status": "Ожидание",
+      "doneAfterSettling": true
+    }
+  },
+  "sourceSha256": {
+    "src/robot-presets-v14.js": "7cc645041e653d6482feb172f7d8729ae085c2422c3458abf244bf6335a59b62",
+    "src/robot-model.js": "9a9f02877c15a24eb926ccac291609b2f69aa73c7c4ae73e2980639fbf3b0410",
+    "src/physics.js": "bb55b94582984c67d4d6691dff52c4249748507f9912f1bea53517296f179263",
+    "src/line-sensor-v19.js": "58da2ad35448849b4027db7ce8820f0315828bedb074ccc195516a930332bfc2",
+    "src/program-examples-v21.js": "076e0b1740efe6ca8c22dc3e72f41801b3060ab070e3b6fc687b9dce07899bea",
+    "src/program-runtime-v14.js": "cdb52ce25e948af9b122cbcfa695c306d47b50f59a579de9a127351a7b7b0c9a",
+    "src/manipulator-inputs-v20.js": "f78cbb0e80788fbd6b1e1e833b2bf2d7ab103d089002a9bacfcb1d955089948e",
+    "src/field-catalog-v9.js": "971aa476addcaf41405e1c3d257bf0a1dd3f934d7a012add21d76cfaedf1b4e8",
+    "src/course-lab-v21.js": "7fc1c1cc513de003f700b61b59796ac0a414ab2005ec3c7ce0a2a49439fcda9e",
+    "src/course-results-v21.js": "586332765095383720d95009d0984cffd4753dd09c01c0d021911ebb0a35ce37",
+    "src/field-runtime-v9.js": "0b4313647f4b365f4bcfa08a497064c7043d6184600185aaa82199087b57eb94",
+    "src/field-zones-v17.js": "850b9bf98091cca5ddea5a553ec28872313e9c70170ecdf4437b3bf9f9ce9422",
+    "qa/program-lab-round-v21.test.mjs": "1c55c0ad89ae00aa24a90522703c1eaec965317b0ebac4436e7121c6c0784486"
+  },
+  "staleSources": [],
+  "actualWheelPhysics": true,
+  "physicalDeviceTest": false,
+  "scope": "One default round N20 lab run; no claim about all speeds, shapes or arbitrary authored assembly layouts."
+}

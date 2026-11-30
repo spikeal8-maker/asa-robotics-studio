@@ -10,11 +10,28 @@ function worldTool(state){const local=getManipulatorToolPose(state.robot);if(!lo
 function worldSpecs(state){const root=rootPose(state);return getManipulatorCollisionBoxes(state.robot).map(spec=>({...spec,position:root.q.vmult(new CANNON.Vec3(...spec.center)).vadd(root.p),q:root.q.mult(new CANNON.Quaternion(...spec.quaternion))}));}
 function status(state,tool,code,message,body=null,contact=null){state.sim.manipulatorTool={kind:tool?.kind||state.robot.manipulator?.tool||'gripper',status:code,heldObjectId:body?.fieldObject?.id||null,contactObjectId:contact?.fieldObject?.id||null,message};state.sim.armToolStatus=message;}
 function overlap(min,max,other){return !(max.x<other.lowerBound.x||min.x>other.upperBound.x||max.y<other.lowerBound.y||min.y>other.upperBound.y||max.z<other.lowerBound.z||min.z>other.upperBound.z);}
+function triangleDistanceSquared(point,a,b,c){
+ const ab=b.vsub(a),ac=c.vsub(a),ap=point.vsub(a),d1=ab.dot(ap),d2=ac.dot(ap);
+ if(d1<=0&&d2<=0)return ap.lengthSquared();
+ const bp=point.vsub(b),d3=ab.dot(bp),d4=ac.dot(bp);if(d3>=0&&d4<=d3)return bp.lengthSquared();
+ const vc=d1*d4-d3*d2;if(vc<=0&&d1>=0&&d3<=0)return point.distanceSquared(a.vadd(ab.scale(d1/(d1-d3))));
+ const cp=point.vsub(c),d5=ab.dot(cp),d6=ac.dot(cp);if(d6>=0&&d5<=d6)return cp.lengthSquared();
+ const vb=d5*d2-d1*d6;if(vb<=0&&d2>=0&&d6<=0)return point.distanceSquared(a.vadd(ac.scale(d2/(d2-d6))));
+ const va=d3*d6-d5*d4;if(va<=0&&d4-d3>=0&&d5-d6>=0)return point.distanceSquared(b.vadd(c.vsub(b).scale((d4-d3)/((d4-d3)+(d5-d6)))));
+ const scale=1/(va+vb+vc);return point.distanceSquared(a.vadd(ab.scale(vb*scale)).vadd(ac.scale(vc*scale)));
+}
 function shapeDepth(shape,position,q,other,otherPosition,otherQ){
+ // Dispatch is symmetric: a fixed ball is just as solid as a held ball.
+ if(other instanceof CANNON.Sphere&&!(shape instanceof CANNON.Sphere))return shapeDepth(other,otherPosition,otherQ,shape,position,q);
  const hull=shape instanceof CANNON.Box?shape.convexPolyhedronRepresentation:shape instanceof CANNON.ConvexPolyhedron?shape:null;
  if(shape instanceof CANNON.Sphere){
   if(other instanceof CANNON.Sphere)return shape.radius+other.radius-position.distanceTo(otherPosition);
-  if(other instanceof CANNON.Box){const p=otherQ.conjugate().vmult(position.vsub(otherPosition)),h=other.halfExtents;return shape.radius-Math.hypot(p.x-clamp(p.x,-h.x,h.x),p.y-clamp(p.y,-h.y,h.y),p.z-clamp(p.z,-h.z,h.z));}
+  if(other instanceof CANNON.Box){const p=otherQ.conjugate().vmult(position.vsub(otherPosition)),h=other.halfExtents,outer=Math.hypot(p.x-clamp(p.x,-h.x,h.x),p.y-clamp(p.y,-h.y,h.y),p.z-clamp(p.z,-h.z,h.z));return outer>0?shape.radius-outer:shape.radius+Math.min(h.x-Math.abs(p.x),h.y-Math.abs(p.y),h.z-Math.abs(p.z));}
+  if(other instanceof CANNON.ConvexPolyhedron){
+   const p=otherQ.conjugate().vmult(position.vsub(otherPosition));let nearest=Infinity,inside=true,faceGap=Infinity;
+   for(let i=0;i<other.faces.length;i++){const face=other.faces[i],a=other.vertices[face[0]],distance=other.faceNormals[i].dot(p.vsub(a));inside&&=distance<=1e-10;faceGap=Math.min(faceGap,-distance);for(let j=1;j<face.length-1;j++)nearest=Math.min(nearest,triangleDistanceSquared(p,a,other.vertices[face[j]],other.vertices[face[j+1]]));}
+   return inside?shape.radius+faceGap:shape.radius-Math.sqrt(nearest);
+  }
   return 0;
  }
  if(!hull)return 0;
@@ -22,13 +39,60 @@ function shapeDepth(shape,position,q,other,otherPosition,otherQ){
  if(!otherHull)return 0;
  const axis=new CANNON.Vec3();return hull.findSeparatingAxis(otherHull,position,q,otherPosition,otherQ,axis)?hull.testSepAxis(axis,otherHull,position,q,otherPosition,otherQ)||0:0;
 }
-function fixedContacts(ctx,state){
+// These are mechanical neighbours joined by a shaft, flange or rigid carrier.
+// Their bearing/contact regions overlap intentionally. Other pairs, including
+// the tool against the forearm, must stop at contact instead of passing through.
+function assemblyGroup(id){
+ if(id==='arm-base')return 'base';if(id==='arm-turret')return 'turret';
+ if(id==='arm-shoulder'||id==='arm-shoulder-mount'||id==='arm-axis-shoulder'||id.startsWith('arm-coupler-base-'))return 'shoulder';
+ if(id==='arm-upper'||id.startsWith('arm-parallel-upper-'))return 'upper';
+ if(id==='arm-elbow'||id==='arm-axis-elbow'||id.startsWith('arm-coupler-elbow-'))return 'elbow';
+ if(id==='arm-fore'||id.startsWith('arm-parallel-fore-'))return 'fore';
+ if(id==='arm-wrist'||id==='arm-axis-wrist'||id==='arm-wrist-yoke-motor-mount'||id.startsWith('arm-coupler-wrist-'))return 'wrist';
+ if(id.startsWith('arm-wrist-yoke-'))return 'tilt';
+ if(id.startsWith('arm-wrist-roll'))return 'roll';if(id.startsWith('arm-wrist-output'))return 'output';
+ return 'tool';
+}
+const linkedGroups=new Set(['base:turret','shoulder:turret','shoulder:upper','elbow:upper','elbow:fore','fore:wrist','tilt:wrist','roll:tilt','roll:wrist','output:roll','output:tilt','output:wrist','output:tool']);
+const connectedGroups=new Map();
+for(const pair of linkedGroups){const [a,b]=pair.split(':');if(!connectedGroups.has(a))connectedGroups.set(a,new Set());if(!connectedGroups.has(b))connectedGroups.set(b,new Set());connectedGroups.get(a).add(b);connectedGroups.get(b).add(a);}
+const linked=(a,b)=>a===b||connectedGroups.get(a)?.has(b)===true;
+function contactParts(ctx,state){
  ctx.armContactShapes||=new Map();
- const specs=worldSpecs(state),parts=specs.filter(s=>s.id!=='arm-base').map(s=>{let cached=ctx.armContactShapes.get(s.id);const key=s.size.join(',');if(!cached||cached.key!==key){cached={key,shape:new CANNON.Box(new CANNON.Vec3(...s.size.map(v=>v/2)))};ctx.armContactShapes.set(s.id,cached);}return {id:s.id,shape:cached.shape,p:s.position,q:s.q};});
+ const specs=worldSpecs(state),parts=specs.flatMap(s=>(s.contactBoxes||[{size:s.size,center:[0,0,0]}]).map((section,index)=>{
+  const id=s.id+':'+index;let cached=ctx.armContactShapes.get(id);const key=section.size.join(',');if(!cached||cached.key!==key){
+  const selfSize=[...section.size];
+  // Parallel rod eyes share their intended hinge pins. Test the free span,
+  // leaving only those 6 mm-radius eyes to the adjoining joint housings.
+  if(s.id.startsWith('arm-parallel-')){selfSize[0]=.006;selfSize[1]=Math.max(.001,selfSize[1]-.024);selfSize[2]=.009;}
+  cached={key,shape:new CANNON.Box(new CANNON.Vec3(...section.size.map(v=>v/2))),selfShape:new CANNON.Box(new CANNON.Vec3(...selfSize.map(v=>v/2)))};ctx.armContactShapes.set(id,cached);
+ }return {id,partId:s.id,group:assemblyGroup(s.id),shape:cached.shape,selfShape:cached.selfShape,p:s.q.vmult(new CANNON.Vec3(...section.center)).vadd(s.position),q:section.quaternion?s.q.mult(new CANNON.Quaternion(...section.quaternion)):s.q};}));
  const held=ctx.manipulatorAttachment;
- if(held){const anchor=specs.find(s=>s.id==='arm-tool');if(anchor){const p=anchor.q.vmult(held.relativePosition).vadd(anchor.position),q=anchor.q.mult(held.relativeQuaternion);held.body.shapes.forEach((shape,i)=>parts.push({id:'held:'+i,shape,p:q.vmult(held.body.shapeOffsets[i]).vadd(p),q:q.mult(held.body.shapeOrientations[i])}));}}
+ if(held){const anchor=specs.find(s=>s.id==='arm-tool');if(anchor){const p=anchor.q.vmult(held.relativePosition).vadd(anchor.position),q=anchor.q.mult(held.relativeQuaternion);held.body.shapes.forEach((shape,i)=>parts.push({id:'held:'+i,group:'payload',shape,selfShape:shape,p:q.vmult(held.body.shapeOffsets[i]).vadd(p),q:q.mult(held.body.shapeOrientations[i])}));}}
+ return parts;
+}
+function selfContacts(parts){
  const hits=new Map();
+ for(const part of parts){part.min=new CANNON.Vec3();part.max=new CANNON.Vec3();part.selfShape.calculateWorldAABB(part.p,part.q,part.min,part.max);}
+ for(let i=0;i<parts.length;i++)for(let j=i+1;j<parts.length;j++){
+  let a=parts[i],b=parts[j];
+  if(linked(a.group,b.group))continue;
+  if(a.group==='payload'||b.group==='payload'){
+   if(b.group==='payload')[a,b]=[b,a];
+   // The payload is meant to touch the pads/cup. It is never allowed to pass
+   // into the housing, forearm or base after the whole-arm mask is disabled.
+   if(b.partId?.startsWith('arm-finger-')||b.partId==='arm-suction-cup'||b.partId==='arm-suction-neck')continue;
+  }
+  if(a.min.x>b.max.x||a.max.x<b.min.x||a.min.y>b.max.y||a.max.y<b.min.y||a.min.z>b.max.z||a.max.z<b.min.z)continue;
+  const depth=shapeDepth(a.selfShape,a.p,a.q,b.selfShape,b.p,b.q);
+  if(depth>1e-7)hits.set('self:'+a.id+':'+b.id,{depth,body:null,parts:[a.id,b.id]});
+ }
+ return hits;
+}
+function fixedContacts(ctx,state){
+ const parts=contactParts(ctx,state),hits=selfContacts(parts);
  for(const part of parts){
+  if(part.partId==='arm-base')continue;
   const min=new CANNON.Vec3(),max=new CANNON.Vec3();part.shape.calculateWorldAABB(part.p,part.q,min,max);
   for(const body of ctx.fixedPusherBodies||[]){
    if(!body.collisionResponse)continue;if(body.aabbNeedsUpdate)body.updateAABB();if(!overlap(min,max,body.aabb))continue;
@@ -51,12 +115,15 @@ export function stepManipulatorPhysics(ctx,state,dt){
  const target={angles:[...arm.angles],gripper:arm.gripper};
  if(target.angles.every((a,i)=>a===old.angles[i])&&target.gripper===old.gripper)return;
  const targetHits=fixedContacts(ctx,state);if(!targetHits.size)return;
- arm.angles=old.angles;arm.gripper=old.gripper;const baseline=fixedContacts(ctx,state),blocks=hits=>[...hits.entries()].find(([key,hit])=>hit.depth>Math.max(.000005,(baseline.get(key)?.depth||0)-.000001));
+ // Existing imported contact may stay level or decrease while the user
+ // retracts. A different actuator must not freeze because an unchanged pair
+ // already touches. Only increasing penetration beyond numeric noise blocks.
+ arm.angles=old.angles;arm.gripper=old.gripper;const baseline=fixedContacts(ctx,state),blocks=hits=>[...hits.entries()].find(([key,hit])=>hit.depth>Math.max(.000005,(baseline.get(key)?.depth||0)+1e-9));
  if(!blocks(targetHits)){arm.angles=target.angles;arm.gripper=target.gripper;return;}
  let low=0,high=1,hit=blocks(targetHits)[1];
  for(let i=0;i<9;i++){const t=(low+high)/2;arm.angles=old.angles.map((a,j)=>a+(target.angles[j]-a)*t);arm.gripper=old.gripper+(target.gripper-old.gripper)*t;if(blocks(fixedContacts(ctx,state)))high=t;else low=t;}
  arm.angles=old.angles.map((a,j)=>a+(target.angles[j]-a)*low);arm.gripper=old.gripper+(target.gripper-old.gripper)*low;
- state.sim.armBlocked=true;state.sim.armBlockedBy=hit.body.fieldObject?.id||'field-floor';
+ state.sim.armBlocked=true;state.sim.armBlockedBy=hit.parts?'self:'+hit.parts.join(':'):hit.body.fieldObject?.id||'field-floor';
 }
 
 function boundsInFrame(body,center,rotation){
@@ -69,7 +136,7 @@ function boundsInFrame(body,center,rotation){
  }
  return {min,max};
 }
-function nearbyGrasp(ctx,tool){
+function nearbyGrasp(ctx,state,tool){
  const tolerance=tool.contactTolerance;
  for(const {body}of ctx.props.values()){
   if(body.type!==CANNON.Body.DYNAMIC||body.position.distanceTo(tool.gripCenter)>body.boundingRadius+.06)continue;
@@ -85,6 +152,14 @@ function nearbyGrasp(ctx,tool){
    const chord=Math.sqrt(square);width=2*chord;
    if(Math.abs(center.x-chord+tool.opening/2)>tolerance||Math.abs(center.x+chord-tool.opening/2)>tolerance)continue;
   }else if(Math.abs(b.min.x+tool.opening/2)>tolerance||Math.abs(b.max.x-tool.opening/2)>tolerance)continue;
+  // A pair of jaw contacts is insufficient if the object already intersects
+  // the carrier. This also rejects unsuitable imported/hand-placed captures.
+  const blocked=contactParts(ctx,state).filter(p=>!p.id.startsWith('arm-finger-')).some(part=>body.shapes.some((shape,i)=>{
+   const position=body.quaternion.vmult(body.shapeOffsets[i]).vadd(body.position),rotation=body.quaternion.mult(body.shapeOrientations[i]);
+   if(position.distanceTo(part.p)>shape.boundingSphereRadius+part.shape.boundingSphereRadius)return false;
+   return shapeDepth(shape,position,rotation,part.shape,part.p,part.q)>.0002;
+  }));
+  if(blocked)continue;
   return {body,gripPosition:clamp((width-.006)/.060,0,1)};
  }
  return null;
@@ -144,7 +219,7 @@ export function updateManipulatorAttachment(ctx,state){
  if(tool.kind==='pen')return;
  const enabled=tool.kind==='gripper'?tool.closing:tool.active;
  if(!enabled){status(state,tool,'idle',tool.kind==='gripper'?'Захват открыт':'Присоска выключена');return;}
- const candidate=tool.kind==='gripper'?nearbyGrasp(ctx,tool):contactAtTip(ctx,tool);
+ const candidate=tool.kind==='gripper'?nearbyGrasp(ctx,state,tool):contactAtTip(ctx,tool);
  if(!candidate){status(state,tool,'waiting',tool.kind==='gripper'?'Подведите губки к предмету':'Подведите присоску к поверхности');return;}
  const body=candidate.body;
  if(body.type!==CANNON.Body.DYNAMIC||!body.fieldObject){status(state,tool,'blocked','Закреплённый предмет нельзя поднять',null,body);return;}

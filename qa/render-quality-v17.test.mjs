@@ -40,6 +40,41 @@ check('safe reduction preserves a thin plate plane and separates opposite faces'
  assert.ok(reduced.index,'shared normals/positions remain indexed for repeated CPU views');dispose(mesh);geometry.dispose();
 });
 
+check('observer reduces tiny stock fasteners without closing edited bores or changing field CAD',()=>{
+ const stock=()=>new THREE.CylinderGeometry(.003,.003,.009,24),cases=[];
+ const renderCopy=(geometry,{mini=true,textured=false,custom=false}={})=>{
+  const group=new THREE.Group(),material=new THREE.MeshStandardMaterial({color:'#c9d3dd'});
+  if(textured)material.map=new THREE.Texture();
+  const mesh=new THREE.Mesh(geometry,material);group.add(mesh);group.userData.customPart=custom;
+  const originalPositions=geometry.attributes.position.array.slice(),bounds=new THREE.Box3().setFromObject(group);
+  const robot={group,parts:new Map([['part',group]])};optimizeRobotViewV15(robot,{mini});group.updateMatrixWorld(true);
+  const after=new THREE.Box3().setFromObject(group);assert.ok(bounds.min.distanceTo(after.min)<1e-8&&bounds.max.distanceTo(after.max)<1e-8);
+  assert.deepEqual(geometry.attributes.position.array,originalPositions,'the source geometry remains unchanged');
+  cases.push(group);return group;
+ };
+ try{
+  const miniature=renderCopy(stock());assert.equal(countTriangles(miniature),48);
+  assert.equal(miniature.userData.renderDetailV15.sourceTriangles,96,'accounting retains the full source mesh');
+  let maximumRadialError=0;
+  for(let i=0;i<72;i++){
+   const angle=i*Math.PI*2/72,direction=new THREE.Vector3(Math.cos(angle),0,Math.sin(angle));
+   const hits=new THREE.Raycaster(direction.clone().multiplyScalar(.01),direction.clone().negate()).intersectObject(miniature,true);
+   assert.ok(hits.length>0);const radius=.01-hits[0].distance;maximumRadialError=Math.max(maximumRadialError,.003-radius);
+   assert.ok(radius>=.003*Math.cos(Math.PI/12)-1e-8&&radius<=.003+1e-8,'small-head contour stays within its analytic chord bound');
+  }
+  assert.equal(countTriangles(renderCopy(stock(),{mini:false})),96,'normal field detail stays unchanged');
+  assert.equal(countTriangles(renderCopy(stock(),{textured:true})),96,'printed or mapped surfaces keep their UV tessellation');
+  assert.equal(countTriangles(renderCopy(stock(),{custom:true})),96,'custom geometry is never rebuilt');
+  assert.equal(countTriangles(renderCopy(new THREE.CylinderGeometry(.004,.004,.009,24))),96,'larger cylinders keep their detail');
+  const moved=stock().rotateZ(Math.PI/2).translate(.014,0,0);
+  assert.equal(countTriangles(renderCopy(moved)),96,'baked CAD transforms cannot be lost by reusing stale parameters');
+  const drilled=stock();drilled.setIndex([...drilled.index.array.slice(0,drilled.groups[0].count)]);
+  const bore=renderCopy(drilled);assert.equal(countTriangles(bore),48);
+  assert.equal(new THREE.Raycaster(new THREE.Vector3(0,.02,0),new THREE.Vector3(0,-1,0)).intersectObject(bore,true).length,0,'removed caps remain an actual through-bore');
+  measurements.miniatureFasteners={sourceTriangles:96,observerTriangles:48,maximumRadialErrorMillimetres:maximumRadialError*1000,excludedCases:6};
+ }finally{for(const group of cases)dispose(group);}
+});
+
 check('yellow wheel keeps its five open windows and no triangulation crosses the spoke interiors',()=>{
  const dom=fakeDom(),W=360,renderer=new CanvasSceneRenderer({maxPixels:W*W});renderer.setSize(W,W);const shots=[];
  try{

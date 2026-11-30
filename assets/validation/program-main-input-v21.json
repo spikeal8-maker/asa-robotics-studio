@@ -1,0 +1,59 @@
+{
+  "revision": 21,
+  "suite": "program-main-input-v21",
+  "passed": 6,
+  "failed": 0,
+  "checks": [
+    "actual page handling ignores modified motion and Space without engaging legacy manual drive",
+    "ordinary program controls still reach inputs while native text editing stays untouched",
+    "explicit project shortcuts and unmodified legacy controls retain their assigned actions",
+    "fresh startup uses terrain AO geometry while importing saved explicit layouts preserves them",
+    "explicit lab selection prepares supported TT and N20 sensors and Undo restores the authored layout",
+    "lab selection preserves a custom builder layout and placement"
+  ],
+  "failures": [],
+  "measurements": {
+    "labPrepared": [
+      {
+        "chassis": "chassis-user-platform",
+        "speed": 30,
+        "lineSensor": "lineSensor-tcrt5000-analog",
+        "count": 2,
+        "terrain": true,
+        "explicitPlacementRemoved": true
+      },
+      {
+        "chassis": "chassis-user-platform-wide",
+        "speed": 30,
+        "lineSensor": "lineSensor-tcrt5000-analog",
+        "count": 2,
+        "terrain": true,
+        "explicitPlacementRemoved": true
+      },
+      {
+        "chassis": "chassis-round-160",
+        "speed": 45,
+        "lineSensor": "lineSensor-tcrt5000-analog",
+        "count": 2,
+        "terrain": true,
+        "explicitPlacementRemoved": true
+      }
+    ]
+  },
+  "sourceSha256": {
+    "src/main.js": "55d53dda22e3ed5ef2c78ee2be4c9a9e84b7cfc0fac703aa01001e780e16beeb",
+    "src/manipulator-inputs-v20.js": "f78cbb0e80788fbd6b1e1e833b2bf2d7ab103d089002a9bacfcb1d955089948e",
+    "src/project-shortcuts-v17.js": "52d3ce0be6b2fdabc11274d2a15d25b5e2ddefc1f8aa899f2e6b502c27375639",
+    "src/layout-settings-v6.js": "aa8f399013141de203bbe6abdb1f41a7a9a3033673b24d62cc6db98d65101168",
+    "src/robot-model.js": "9a9f02877c15a24eb926ccac291609b2f69aa73c7c4ae73e2980639fbf3b0410",
+    "src/field-catalog-v9.js": "971aa476addcaf41405e1c3d257bf0a1dd3f934d7a012add21d76cfaedf1b4e8",
+    "src/course-lab-v21.js": "7fc1c1cc513de003f700b61b59796ac0a414ab2005ec3c7ce0a2a49439fcda9e",
+    "qa/main-dependencies-v17.mjs": "93d53a503f14feac6779122a4569185afca0e059e40da8ad55f904a1dfa7d516",
+    "qa/program-main-input-v21.test.mjs": "0cb49542b37ad9dbab71ef4c02b1db8eefac0ef9e0204b86ece370cf997bf668"
+  },
+  "staleSources": [],
+  "actualMainEventHandlers": true,
+  "actualMainPresetMigrationAndUndo": true,
+  "actualDomKeyboardEvents": true,
+  "scope": "Global application keyboard routing, fresh defaults, saved-project layout preservation and explicit guided lab setup with Undo; no browser painting or physical-device claim."
+}

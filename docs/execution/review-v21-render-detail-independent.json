@@ -1,0 +1,1864 @@
+{
+  "status": "PASS",
+  "reviewer": "/root/audit_mechanics",
+  "scope": "Independent review of the final bounded v21 observer LOD delta, with actual old/current optimizer on current TT and N20 assemblies. This is not a repository release gate.",
+  "productionDelta": {
+    "file": "src/render-detail-v15.js",
+    "sha256": "07b13dcf4ead5fe9f749cd5631aa9d32bf4ec97b88f5be7ac1566a02a03a7e7a",
+    "description": "Only untouched stock closed equal-radius CylinderGeometry of diameter at most6mm is reconstructed with12 sides for mini views. Exact position, normal and index identity guard cuts and baked edits; field path, textured and custom geometry are retained."
+  },
+  "diffInspection": {
+    "reviewed": true,
+    "globalTriangleLimitsUnchanged": true,
+    "CADAndPhysicsUnchanged": true,
+    "guardCoverage": [
+      "type and geometry parameters",
+      "closed full circumference",
+      "positive equal radii at most3mm",
+      "single axial segment",
+      "original drawRange and no morph attributes",
+      "exact position/normal/index identity",
+      "textured and custom parts excluded"
+    ]
+  },
+  "actualProbe": {
+    "scope": "Independent bounded render-detail v21 delta review; actual current assemblies, pre-delta optimizer and actual visible ray geometry.",
+    "status": "PASS",
+    "checks": [
+      {
+        "name": "user/field triangle budget",
+        "passed": true,
+        "detail": 73470
+      },
+      {
+        "name": "user/field source reduction",
+        "passed": true,
+        "detail": {
+          "mode": "field",
+          "tolerance": 0.00124,
+          "triangles": 73470,
+          "meshes": 146,
+          "sourceTriangles": 253285,
+          "sourceMeshes": 703
+        }
+      },
+      {
+        "name": "user/field physical bounds",
+        "passed": true,
+        "detail": 0
+      },
+      {
+        "name": "user/field no newly closed mounting holes",
+        "passed": true,
+        "detail": {
+          "before": {
+            "total": 108,
+            "sourceOpen": 108,
+            "preservedOpen": 108,
+            "closedFromSource": []
+          },
+          "after": {
+            "total": 108,
+            "sourceOpen": 108,
+            "preservedOpen": 108,
+            "closedFromSource": []
+          }
+        }
+      },
+      {
+        "name": "user/field actual wheel and servo motion",
+        "passed": true,
+        "detail": {
+          "left": -0.8,
+          "right": 0.4,
+          "servo": -1.2217304763960306,
+          "world": {
+            "left": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0.6967067093471654,
+              -0.7173560908995228,
+              0,
+              0,
+              0.7173560908995228,
+              0.6967067093471654,
+              0,
+              -0.0626,
+              0.0325,
+              -0.01410570562,
+              1
+            ],
+            "right": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0.9210609940028851,
+              0.38941834230865047,
+              0,
+              0,
+              -0.38941834230865047,
+              0.9210609940028851,
+              0,
+              0.0626,
+              0.0325,
+              -0.01410570562,
+              1
+            ],
+            "servo": [
+              0.3420201433256689,
+              0,
+              0.9396926207859083,
+              0,
+              0,
+              1,
+              0,
+              0,
+              -0.9396926207859083,
+              0,
+              0.3420201433256689,
+              0,
+              0,
+              0.05449999999999999,
+              -0.07335,
+              1
+            ]
+          }
+        }
+      },
+      {
+        "name": "user/field actuator world transforms preserved",
+        "passed": true
+      },
+      {
+        "name": "user/mini triangle budget",
+        "passed": true,
+        "detail": 54695
+      },
+      {
+        "name": "user/mini source reduction",
+        "passed": true,
+        "detail": {
+          "mode": "observer",
+          "tolerance": 0.002,
+          "triangles": 54695,
+          "meshes": 146,
+          "sourceTriangles": 253285,
+          "sourceMeshes": 703
+        }
+      },
+      {
+        "name": "user/mini physical bounds",
+        "passed": true,
+        "detail": 0
+      },
+      {
+        "name": "user/mini no newly closed mounting holes",
+        "passed": true,
+        "detail": {
+          "before": {
+            "total": 108,
+            "sourceOpen": 108,
+            "preservedOpen": 100,
+            "closedFromSource": [
+              {
+                "slot": "chassis",
+                "center": [
+                  -0.016,
+                  0.043000000000000003,
+                  -0.028
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 fixed TT optical reader carrier"
+              },
+              {
+                "slot": "chassis",
+                "center": [
+                  0.016,
+                  0.043000000000000003,
+                  -0.028
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 fixed TT optical reader carrier"
+              },
+              {
+                "slot": "chassis",
+                "center": [
+                  -0.016,
+                  0.043000000000000003,
+                  -0.028
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 fixed TT optical reader carrier"
+              },
+              {
+                "slot": "chassis",
+                "center": [
+                  0.016,
+                  0.043000000000000003,
+                  -0.028
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 fixed TT optical reader carrier"
+              },
+              {
+                "slot": "topPlate",
+                "center": [
+                  -0.016,
+                  0.077,
+                  -0.028
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 fixed TT optical reader carrier"
+              },
+              {
+                "slot": "topPlate",
+                "center": [
+                  0.016,
+                  0.077,
+                  -0.028
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 fixed TT optical reader carrier"
+              },
+              {
+                "slot": "topPlate",
+                "center": [
+                  -0.016,
+                  0.077,
+                  -0.028
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 fixed TT optical reader carrier"
+              },
+              {
+                "slot": "topPlate",
+                "center": [
+                  0.016,
+                  0.077,
+                  -0.028
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 fixed TT optical reader carrier"
+              }
+            ]
+          },
+          "after": {
+            "total": 108,
+            "sourceOpen": 108,
+            "preservedOpen": 100,
+            "closedFromSource": [
+              {
+                "slot": "chassis",
+                "center": [
+                  -0.016,
+                  0.043000000000000003,
+                  -0.028
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 fixed TT optical reader carrier"
+              },
+              {
+                "slot": "chassis",
+                "center": [
+                  0.016,
+                  0.043000000000000003,
+                  -0.028
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 fixed TT optical reader carrier"
+              },
+              {
+                "slot": "chassis",
+                "center": [
+                  -0.016,
+                  0.043000000000000003,
+                  -0.028
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 fixed TT optical reader carrier"
+              },
+              {
+                "slot": "chassis",
+                "center": [
+                  0.016,
+                  0.043000000000000003,
+                  -0.028
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 fixed TT optical reader carrier"
+              },
+              {
+                "slot": "topPlate",
+                "center": [
+                  -0.016,
+                  0.077,
+                  -0.028
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 fixed TT optical reader carrier"
+              },
+              {
+                "slot": "topPlate",
+                "center": [
+                  0.016,
+                  0.077,
+                  -0.028
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 fixed TT optical reader carrier"
+              },
+              {
+                "slot": "topPlate",
+                "center": [
+                  -0.016,
+                  0.077,
+                  -0.028
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 fixed TT optical reader carrier"
+              },
+              {
+                "slot": "topPlate",
+                "center": [
+                  0.016,
+                  0.077,
+                  -0.028
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 fixed TT optical reader carrier"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "user/mini actual wheel and servo motion",
+        "passed": true,
+        "detail": {
+          "left": -0.8,
+          "right": 0.4,
+          "servo": -1.2217304763960306,
+          "world": {
+            "left": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0.6967067093471654,
+              -0.7173560908995228,
+              0,
+              0,
+              0.7173560908995228,
+              0.6967067093471654,
+              0,
+              -0.0626,
+              0.0325,
+              -0.01410570562,
+              1
+            ],
+            "right": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0.9210609940028851,
+              0.38941834230865047,
+              0,
+              0,
+              -0.38941834230865047,
+              0.9210609940028851,
+              0,
+              0.0626,
+              0.0325,
+              -0.01410570562,
+              1
+            ],
+            "servo": [
+              0.3420201433256689,
+              0,
+              0.9396926207859083,
+              0,
+              0,
+              1,
+              0,
+              0,
+              -0.9396926207859083,
+              0,
+              0.3420201433256689,
+              0,
+              0,
+              0.05449999999999999,
+              -0.07335,
+              1
+            ]
+          }
+        }
+      },
+      {
+        "name": "user/mini actuator world transforms preserved",
+        "passed": true
+      },
+      {
+        "name": "round/field triangle budget",
+        "passed": true,
+        "detail": 58646
+      },
+      {
+        "name": "round/field source reduction",
+        "passed": true,
+        "detail": {
+          "mode": "field",
+          "tolerance": 0.00124,
+          "triangles": 58646,
+          "meshes": 117,
+          "sourceTriangles": 270038,
+          "sourceMeshes": 644
+        }
+      },
+      {
+        "name": "round/field physical bounds",
+        "passed": true,
+        "detail": 8.285045566269745e-10
+      },
+      {
+        "name": "round/field no newly closed mounting holes",
+        "passed": true,
+        "detail": {
+          "before": {
+            "total": 248,
+            "sourceOpen": 248,
+            "preservedOpen": 248,
+            "closedFromSource": []
+          },
+          "after": {
+            "total": 248,
+            "sourceOpen": 248,
+            "preservedOpen": 248,
+            "closedFromSource": []
+          }
+        }
+      },
+      {
+        "name": "round/field actual wheel and servo motion",
+        "passed": true,
+        "detail": {
+          "left": -0.8,
+          "right": 0.4,
+          "world": {
+            "left": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0.6967067093471654,
+              -0.7173560908995228,
+              0,
+              0,
+              0.7173560908995228,
+              0.6967067093471654,
+              0,
+              -0.056999999999999995,
+              0.021,
+              -0.0085,
+              1
+            ],
+            "right": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0.9210609940028851,
+              0.38941834230865047,
+              0,
+              0,
+              -0.38941834230865047,
+              0.9210609940028851,
+              0,
+              0.056999999999999995,
+              0.021,
+              -0.0085,
+              1
+            ]
+          }
+        }
+      },
+      {
+        "name": "round/field actuator world transforms preserved",
+        "passed": true
+      },
+      {
+        "name": "round/mini triangle budget",
+        "passed": true,
+        "detail": 42033
+      },
+      {
+        "name": "round/mini source reduction",
+        "passed": true,
+        "detail": {
+          "mode": "observer",
+          "tolerance": 0.002,
+          "triangles": 42033,
+          "meshes": 117,
+          "sourceTriangles": 270038,
+          "sourceMeshes": 644
+        }
+      },
+      {
+        "name": "round/mini physical bounds",
+        "passed": true,
+        "detail": 8.285045566269745e-10
+      },
+      {
+        "name": "round/mini no newly closed mounting holes",
+        "passed": true,
+        "detail": {
+          "before": {
+            "total": 248,
+            "sourceOpen": 248,
+            "preservedOpen": 240,
+            "closedFromSource": [
+              {
+                "slot": "chassis",
+                "center": [
+                  -0.038138385,
+                  0.0262,
+                  -0.02
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 N20 clamp"
+              },
+              {
+                "slot": "chassis",
+                "center": [
+                  0.038138385,
+                  0.0262,
+                  -0.02
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 N20 clamp"
+              },
+              {
+                "slot": "chassis",
+                "center": [
+                  -0.038138385,
+                  0.0262,
+                  -0.02
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 N20 clamp"
+              },
+              {
+                "slot": "chassis",
+                "center": [
+                  0.038138385,
+                  0.0262,
+                  -0.02
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 N20 clamp"
+              },
+              {
+                "slot": "topPlate",
+                "center": [
+                  -0.038138385,
+                  0.06520000000000001,
+                  -0.02
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 N20 clamp"
+              },
+              {
+                "slot": "topPlate",
+                "center": [
+                  0.038138385,
+                  0.06520000000000001,
+                  -0.02
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 N20 clamp"
+              },
+              {
+                "slot": "topPlate",
+                "center": [
+                  -0.038138385,
+                  0.06520000000000001,
+                  -0.02
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 N20 clamp"
+              },
+              {
+                "slot": "topPlate",
+                "center": [
+                  0.038138385,
+                  0.06520000000000001,
+                  -0.02
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 N20 clamp"
+              }
+            ]
+          },
+          "after": {
+            "total": 248,
+            "sourceOpen": 248,
+            "preservedOpen": 240,
+            "closedFromSource": [
+              {
+                "slot": "chassis",
+                "center": [
+                  -0.038138385,
+                  0.0262,
+                  -0.02
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 N20 clamp"
+              },
+              {
+                "slot": "chassis",
+                "center": [
+                  0.038138385,
+                  0.0262,
+                  -0.02
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 N20 clamp"
+              },
+              {
+                "slot": "chassis",
+                "center": [
+                  -0.038138385,
+                  0.0262,
+                  -0.02
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 N20 clamp"
+              },
+              {
+                "slot": "chassis",
+                "center": [
+                  0.038138385,
+                  0.0262,
+                  -0.02
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 N20 clamp"
+              },
+              {
+                "slot": "topPlate",
+                "center": [
+                  -0.038138385,
+                  0.06520000000000001,
+                  -0.02
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 N20 clamp"
+              },
+              {
+                "slot": "topPlate",
+                "center": [
+                  0.038138385,
+                  0.06520000000000001,
+                  -0.02
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 N20 clamp"
+              },
+              {
+                "slot": "topPlate",
+                "center": [
+                  -0.038138385,
+                  0.06520000000000001,
+                  -0.02
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 N20 clamp"
+              },
+              {
+                "slot": "topPlate",
+                "center": [
+                  0.038138385,
+                  0.06520000000000001,
+                  -0.02
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 N20 clamp"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "round/mini actual wheel and servo motion",
+        "passed": true,
+        "detail": {
+          "left": -0.8,
+          "right": 0.4,
+          "world": {
+            "left": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0.6967067093471654,
+              -0.7173560908995228,
+              0,
+              0,
+              0.7173560908995228,
+              0.6967067093471654,
+              0,
+              -0.056999999999999995,
+              0.021,
+              -0.0085,
+              1
+            ],
+            "right": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0.9210609940028851,
+              0.38941834230865047,
+              0,
+              0,
+              -0.38941834230865047,
+              0.9210609940028851,
+              0,
+              0.056999999999999995,
+              0.021,
+              -0.0085,
+              1
+            ]
+          }
+        }
+      },
+      {
+        "name": "round/mini actuator world transforms preserved",
+        "passed": true
+      },
+      {
+        "name": "TT actual spoke window 0",
+        "passed": true
+      },
+      {
+        "name": "TT actual spoke window 1",
+        "passed": true
+      },
+      {
+        "name": "TT actual spoke window 2",
+        "passed": true
+      },
+      {
+        "name": "TT actual spoke window 3",
+        "passed": true
+      },
+      {
+        "name": "TT actual spoke window 4",
+        "passed": true
+      },
+      {
+        "name": "CAD, model factories and physics source unchanged",
+        "passed": true,
+        "detail": []
+      },
+      {
+        "name": "sources stable throughout review probe",
+        "passed": true,
+        "detail": []
+      }
+    ],
+    "cases": [
+      {
+        "id": "user",
+        "mini": false,
+        "before": {
+          "variant": "before",
+          "stats": {
+            "mode": "field",
+            "tolerance": 0.00124,
+            "triangles": 73470,
+            "meshes": 146,
+            "sourceTriangles": 253285,
+            "sourceMeshes": 703
+          },
+          "boundsErrorMetres": 0,
+          "holes": {
+            "total": 108,
+            "sourceOpen": 108,
+            "preservedOpen": 108,
+            "closedFromSource": []
+          },
+          "actuators": {
+            "left": -0.8,
+            "right": 0.4,
+            "servo": -1.2217304763960306,
+            "world": {
+              "left": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0.6967067093471654,
+                -0.7173560908995228,
+                0,
+                0,
+                0.7173560908995228,
+                0.6967067093471654,
+                0,
+                -0.0626,
+                0.0325,
+                -0.01410570562,
+                1
+              ],
+              "right": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0.9210609940028851,
+                0.38941834230865047,
+                0,
+                0,
+                -0.38941834230865047,
+                0.9210609940028851,
+                0,
+                0.0626,
+                0.0325,
+                -0.01410570562,
+                1
+              ],
+              "servo": [
+                0.3420201433256689,
+                0,
+                0.9396926207859083,
+                0,
+                0,
+                1,
+                0,
+                0,
+                -0.9396926207859083,
+                0,
+                0.3420201433256689,
+                0,
+                0,
+                0.05449999999999999,
+                -0.07335,
+                1
+              ]
+            }
+          }
+        },
+        "after": {
+          "variant": "after",
+          "stats": {
+            "mode": "field",
+            "tolerance": 0.00124,
+            "triangles": 73470,
+            "meshes": 146,
+            "sourceTriangles": 253285,
+            "sourceMeshes": 703
+          },
+          "boundsErrorMetres": 0,
+          "holes": {
+            "total": 108,
+            "sourceOpen": 108,
+            "preservedOpen": 108,
+            "closedFromSource": []
+          },
+          "actuators": {
+            "left": -0.8,
+            "right": 0.4,
+            "servo": -1.2217304763960306,
+            "world": {
+              "left": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0.6967067093471654,
+                -0.7173560908995228,
+                0,
+                0,
+                0.7173560908995228,
+                0.6967067093471654,
+                0,
+                -0.0626,
+                0.0325,
+                -0.01410570562,
+                1
+              ],
+              "right": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0.9210609940028851,
+                0.38941834230865047,
+                0,
+                0,
+                -0.38941834230865047,
+                0.9210609940028851,
+                0,
+                0.0626,
+                0.0325,
+                -0.01410570562,
+                1
+              ],
+              "servo": [
+                0.3420201433256689,
+                0,
+                0.9396926207859083,
+                0,
+                0,
+                1,
+                0,
+                0,
+                -0.9396926207859083,
+                0,
+                0.3420201433256689,
+                0,
+                0,
+                0.05449999999999999,
+                -0.07335,
+                1
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "user",
+        "mini": true,
+        "before": {
+          "variant": "before",
+          "stats": {
+            "mode": "observer",
+            "tolerance": 0.002,
+            "triangles": 56815,
+            "meshes": 146,
+            "sourceTriangles": 253285,
+            "sourceMeshes": 703
+          },
+          "boundsErrorMetres": 0,
+          "holes": {
+            "total": 108,
+            "sourceOpen": 108,
+            "preservedOpen": 100,
+            "closedFromSource": [
+              {
+                "slot": "chassis",
+                "center": [
+                  -0.016,
+                  0.043000000000000003,
+                  -0.028
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 fixed TT optical reader carrier"
+              },
+              {
+                "slot": "chassis",
+                "center": [
+                  0.016,
+                  0.043000000000000003,
+                  -0.028
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 fixed TT optical reader carrier"
+              },
+              {
+                "slot": "chassis",
+                "center": [
+                  -0.016,
+                  0.043000000000000003,
+                  -0.028
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 fixed TT optical reader carrier"
+              },
+              {
+                "slot": "chassis",
+                "center": [
+                  0.016,
+                  0.043000000000000003,
+                  -0.028
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 fixed TT optical reader carrier"
+              },
+              {
+                "slot": "topPlate",
+                "center": [
+                  -0.016,
+                  0.077,
+                  -0.028
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 fixed TT optical reader carrier"
+              },
+              {
+                "slot": "topPlate",
+                "center": [
+                  0.016,
+                  0.077,
+                  -0.028
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 fixed TT optical reader carrier"
+              },
+              {
+                "slot": "topPlate",
+                "center": [
+                  -0.016,
+                  0.077,
+                  -0.028
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 fixed TT optical reader carrier"
+              },
+              {
+                "slot": "topPlate",
+                "center": [
+                  0.016,
+                  0.077,
+                  -0.028
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 fixed TT optical reader carrier"
+              }
+            ]
+          },
+          "actuators": {
+            "left": -0.8,
+            "right": 0.4,
+            "servo": -1.2217304763960306,
+            "world": {
+              "left": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0.6967067093471654,
+                -0.7173560908995228,
+                0,
+                0,
+                0.7173560908995228,
+                0.6967067093471654,
+                0,
+                -0.0626,
+                0.0325,
+                -0.01410570562,
+                1
+              ],
+              "right": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0.9210609940028851,
+                0.38941834230865047,
+                0,
+                0,
+                -0.38941834230865047,
+                0.9210609940028851,
+                0,
+                0.0626,
+                0.0325,
+                -0.01410570562,
+                1
+              ],
+              "servo": [
+                0.3420201433256689,
+                0,
+                0.9396926207859083,
+                0,
+                0,
+                1,
+                0,
+                0,
+                -0.9396926207859083,
+                0,
+                0.3420201433256689,
+                0,
+                0,
+                0.05449999999999999,
+                -0.07335,
+                1
+              ]
+            }
+          }
+        },
+        "after": {
+          "variant": "after",
+          "stats": {
+            "mode": "observer",
+            "tolerance": 0.002,
+            "triangles": 54695,
+            "meshes": 146,
+            "sourceTriangles": 253285,
+            "sourceMeshes": 703
+          },
+          "boundsErrorMetres": 0,
+          "holes": {
+            "total": 108,
+            "sourceOpen": 108,
+            "preservedOpen": 100,
+            "closedFromSource": [
+              {
+                "slot": "chassis",
+                "center": [
+                  -0.016,
+                  0.043000000000000003,
+                  -0.028
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 fixed TT optical reader carrier"
+              },
+              {
+                "slot": "chassis",
+                "center": [
+                  0.016,
+                  0.043000000000000003,
+                  -0.028
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 fixed TT optical reader carrier"
+              },
+              {
+                "slot": "chassis",
+                "center": [
+                  -0.016,
+                  0.043000000000000003,
+                  -0.028
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 fixed TT optical reader carrier"
+              },
+              {
+                "slot": "chassis",
+                "center": [
+                  0.016,
+                  0.043000000000000003,
+                  -0.028
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 fixed TT optical reader carrier"
+              },
+              {
+                "slot": "topPlate",
+                "center": [
+                  -0.016,
+                  0.077,
+                  -0.028
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 fixed TT optical reader carrier"
+              },
+              {
+                "slot": "topPlate",
+                "center": [
+                  0.016,
+                  0.077,
+                  -0.028
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 fixed TT optical reader carrier"
+              },
+              {
+                "slot": "topPlate",
+                "center": [
+                  -0.016,
+                  0.077,
+                  -0.028
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 fixed TT optical reader carrier"
+              },
+              {
+                "slot": "topPlate",
+                "center": [
+                  0.016,
+                  0.077,
+                  -0.028
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 fixed TT optical reader carrier"
+              }
+            ]
+          },
+          "actuators": {
+            "left": -0.8,
+            "right": 0.4,
+            "servo": -1.2217304763960306,
+            "world": {
+              "left": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0.6967067093471654,
+                -0.7173560908995228,
+                0,
+                0,
+                0.7173560908995228,
+                0.6967067093471654,
+                0,
+                -0.0626,
+                0.0325,
+                -0.01410570562,
+                1
+              ],
+              "right": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0.9210609940028851,
+                0.38941834230865047,
+                0,
+                0,
+                -0.38941834230865047,
+                0.9210609940028851,
+                0,
+                0.0626,
+                0.0325,
+                -0.01410570562,
+                1
+              ],
+              "servo": [
+                0.3420201433256689,
+                0,
+                0.9396926207859083,
+                0,
+                0,
+                1,
+                0,
+                0,
+                -0.9396926207859083,
+                0,
+                0.3420201433256689,
+                0,
+                0,
+                0.05449999999999999,
+                -0.07335,
+                1
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "round",
+        "mini": false,
+        "before": {
+          "variant": "before",
+          "stats": {
+            "mode": "field",
+            "tolerance": 0.00124,
+            "triangles": 58646,
+            "meshes": 117,
+            "sourceTriangles": 270038,
+            "sourceMeshes": 644
+          },
+          "boundsErrorMetres": 8.285045566269745e-10,
+          "holes": {
+            "total": 248,
+            "sourceOpen": 248,
+            "preservedOpen": 248,
+            "closedFromSource": []
+          },
+          "actuators": {
+            "left": -0.8,
+            "right": 0.4,
+            "world": {
+              "left": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0.6967067093471654,
+                -0.7173560908995228,
+                0,
+                0,
+                0.7173560908995228,
+                0.6967067093471654,
+                0,
+                -0.056999999999999995,
+                0.021,
+                -0.0085,
+                1
+              ],
+              "right": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0.9210609940028851,
+                0.38941834230865047,
+                0,
+                0,
+                -0.38941834230865047,
+                0.9210609940028851,
+                0,
+                0.056999999999999995,
+                0.021,
+                -0.0085,
+                1
+              ]
+            }
+          }
+        },
+        "after": {
+          "variant": "after",
+          "stats": {
+            "mode": "field",
+            "tolerance": 0.00124,
+            "triangles": 58646,
+            "meshes": 117,
+            "sourceTriangles": 270038,
+            "sourceMeshes": 644
+          },
+          "boundsErrorMetres": 8.285045566269745e-10,
+          "holes": {
+            "total": 248,
+            "sourceOpen": 248,
+            "preservedOpen": 248,
+            "closedFromSource": []
+          },
+          "actuators": {
+            "left": -0.8,
+            "right": 0.4,
+            "world": {
+              "left": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0.6967067093471654,
+                -0.7173560908995228,
+                0,
+                0,
+                0.7173560908995228,
+                0.6967067093471654,
+                0,
+                -0.056999999999999995,
+                0.021,
+                -0.0085,
+                1
+              ],
+              "right": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0.9210609940028851,
+                0.38941834230865047,
+                0,
+                0,
+                -0.38941834230865047,
+                0.9210609940028851,
+                0,
+                0.056999999999999995,
+                0.021,
+                -0.0085,
+                1
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "round",
+        "mini": true,
+        "before": {
+          "variant": "before",
+          "stats": {
+            "mode": "observer",
+            "tolerance": 0.002,
+            "triangles": 44769,
+            "meshes": 117,
+            "sourceTriangles": 270038,
+            "sourceMeshes": 644
+          },
+          "boundsErrorMetres": 8.285045566269745e-10,
+          "holes": {
+            "total": 248,
+            "sourceOpen": 248,
+            "preservedOpen": 240,
+            "closedFromSource": [
+              {
+                "slot": "chassis",
+                "center": [
+                  -0.038138385,
+                  0.0262,
+                  -0.02
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 N20 clamp"
+              },
+              {
+                "slot": "chassis",
+                "center": [
+                  0.038138385,
+                  0.0262,
+                  -0.02
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 N20 clamp"
+              },
+              {
+                "slot": "chassis",
+                "center": [
+                  -0.038138385,
+                  0.0262,
+                  -0.02
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 N20 clamp"
+              },
+              {
+                "slot": "chassis",
+                "center": [
+                  0.038138385,
+                  0.0262,
+                  -0.02
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 N20 clamp"
+              },
+              {
+                "slot": "topPlate",
+                "center": [
+                  -0.038138385,
+                  0.06520000000000001,
+                  -0.02
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 N20 clamp"
+              },
+              {
+                "slot": "topPlate",
+                "center": [
+                  0.038138385,
+                  0.06520000000000001,
+                  -0.02
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 N20 clamp"
+              },
+              {
+                "slot": "topPlate",
+                "center": [
+                  -0.038138385,
+                  0.06520000000000001,
+                  -0.02
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 N20 clamp"
+              },
+              {
+                "slot": "topPlate",
+                "center": [
+                  0.038138385,
+                  0.06520000000000001,
+                  -0.02
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 N20 clamp"
+              }
+            ]
+          },
+          "actuators": {
+            "left": -0.8,
+            "right": 0.4,
+            "world": {
+              "left": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0.6967067093471654,
+                -0.7173560908995228,
+                0,
+                0,
+                0.7173560908995228,
+                0.6967067093471654,
+                0,
+                -0.056999999999999995,
+                0.021,
+                -0.0085,
+                1
+              ],
+              "right": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0.9210609940028851,
+                0.38941834230865047,
+                0,
+                0,
+                -0.38941834230865047,
+                0.9210609940028851,
+                0,
+                0.056999999999999995,
+                0.021,
+                -0.0085,
+                1
+              ]
+            }
+          }
+        },
+        "after": {
+          "variant": "after",
+          "stats": {
+            "mode": "observer",
+            "tolerance": 0.002,
+            "triangles": 42033,
+            "meshes": 117,
+            "sourceTriangles": 270038,
+            "sourceMeshes": 644
+          },
+          "boundsErrorMetres": 8.285045566269745e-10,
+          "holes": {
+            "total": 248,
+            "sourceOpen": 248,
+            "preservedOpen": 240,
+            "closedFromSource": [
+              {
+                "slot": "chassis",
+                "center": [
+                  -0.038138385,
+                  0.0262,
+                  -0.02
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 N20 clamp"
+              },
+              {
+                "slot": "chassis",
+                "center": [
+                  0.038138385,
+                  0.0262,
+                  -0.02
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 N20 clamp"
+              },
+              {
+                "slot": "chassis",
+                "center": [
+                  -0.038138385,
+                  0.0262,
+                  -0.02
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 N20 clamp"
+              },
+              {
+                "slot": "chassis",
+                "center": [
+                  0.038138385,
+                  0.0262,
+                  -0.02
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 N20 clamp"
+              },
+              {
+                "slot": "topPlate",
+                "center": [
+                  -0.038138385,
+                  0.06520000000000001,
+                  -0.02
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 N20 clamp"
+              },
+              {
+                "slot": "topPlate",
+                "center": [
+                  0.038138385,
+                  0.06520000000000001,
+                  -0.02
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 N20 clamp"
+              },
+              {
+                "slot": "topPlate",
+                "center": [
+                  -0.038138385,
+                  0.06520000000000001,
+                  -0.02
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 N20 clamp"
+              },
+              {
+                "slot": "topPlate",
+                "center": [
+                  0.038138385,
+                  0.06520000000000001,
+                  -0.02
+                ],
+                "diameter": 0.0023,
+                "purpose": "M2 N20 clamp"
+              }
+            ]
+          },
+          "actuators": {
+            "left": -0.8,
+            "right": 0.4,
+            "world": {
+              "left": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0.6967067093471654,
+                -0.7173560908995228,
+                0,
+                0,
+                0.7173560908995228,
+                0.6967067093471654,
+                0,
+                -0.056999999999999995,
+                0.021,
+                -0.0085,
+                1
+              ],
+              "right": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0.9210609940028851,
+                0.38941834230865047,
+                0,
+                0,
+                -0.38941834230865047,
+                0.9210609940028851,
+                0,
+                0.056999999999999995,
+                0.021,
+                -0.0085,
+                1
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "sourceSha256": {
+      "src/render-detail-v15.js": "07b13dcf4ead5fe9f749cd5631aa9d32bf4ec97b88f5be7ac1566a02a03a7e7a",
+      "src/robot-model.js": "9a9f02877c15a24eb926ccac291609b2f69aa73c7c4ae73e2980639fbf3b0410",
+      "src/physics.js": "bb55b94582984c67d4d6691dff52c4249748507f9912f1bea53517296f179263",
+      "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
+      "src/manipulator-physics-v16.js": "0576cd03268c3520fea016045a5c69ab3afa1d8c81cb7c11b9563eb95e1de191",
+      "src/wheel-parts-v21.js": "e170311797198d25f6f1fa7fa624243708c2ccc100af3b5a85d044116b24e357",
+      "src/assembly-layout-v6.js": "6aeab429fe3307d788115d5280b84ed9a14d6ca499fe58f0423abc590995ed01",
+      "src/encoder-v19.js": "e4b7eb469a56fa4982d6b6cf410c74f690c029dfa63660331247b7e4a453731f",
+      "src/round-platform-v8.js": "2e89080c02061d2eae7100b98d492370197478bfe65d74604c6667ee77f2ef90",
+      "assets/wheel-v21/generated.js": "6770d297d4e524894b32e8fab5fe45c070840c105830bc6aa489d8a1728a9bf0",
+      "assets/round-v9/generated.js": "53031ee4efe2c4ad70fc4addcc17102d5fa5c7d0fb932dbb3cb7fbe22ef4383e",
+      "src/user-chassis.js": "f4f9f5ecb1bf5b191f541b35067c0dbb105d279277c085efb9da69898bfce12e"
+    },
+    "baselineRenderDetail": "42eeb09e2fb52bdfc8b47dd7de128c24c40c2eba46493834b7eb3d88b4d67304",
+    "staleSources": [],
+    "protectedChanged": [],
+    "limits": {
+      "miniTriangles": 55000,
+      "fieldTriangles": 75000,
+      "boundsErrorMetres": 0.0001
+    },
+    "browserPainting": false,
+    "physicalDeviceTest": false
+  },
+  "benchmark": {
+    "report": "assets/validation/render-benchmark-v17.json",
+    "reportSha256": "2ef616cc72fb3a39a53edc40b1f9d3e329211f01e0415876376709be6d5f65c9",
+    "image": "assets/validation/robot-quality-v17.png",
+    "imageSha256": "9063c8be58525fc92b04258fdbb550091631d8f2256417f2983903691e85667e",
+    "gates": {
+      "medianRatioMaximum": 1.2,
+      "p95RatioMaximum": 1.5,
+      "medianRatio": 1.113627147265786,
+      "p95Ratio": 0.6339975408860431,
+      "passed": true
+    },
+    "measurements": [
+      {
+        "variant": "v16",
+        "frames": 60,
+        "medianMs": 21.230749500000456,
+        "p95Ms": 40.62926800000059,
+        "meanMs": 28.008310950000016,
+        "minMs": 19.822904000000563,
+        "maxMs": 50.41515999999956,
+        "lineSegments": 16937,
+        "lineCandidates": null,
+        "lineCulled": null,
+        "detail": {
+          "mode": "observer",
+          "tolerance": 0.004,
+          "triangles": 23819,
+          "meshes": 146,
+          "sourceTriangles": 253285,
+          "sourceMeshes": 703
+        }
+      },
+      {
+        "variant": "v17",
+        "frames": 60,
+        "medianMs": 23.64313900000002,
+        "p95Ms": 25.758856000000378,
+        "meanMs": 23.942355266666663,
+        "minMs": 22.554118000000017,
+        "maxMs": 26.767625999999836,
+        "lineSegments": 14117,
+        "lineCandidates": 37056,
+        "lineCulled": 22939,
+        "detail": {
+          "mode": "observer",
+          "tolerance": 0.002,
+          "triangles": 54695,
+          "meshes": 146,
+          "sourceTriangles": 253285,
+          "sourceMeshes": 703
+        }
+      }
+    ],
+    "scope": "Actual CAD, silhouette update and complete CPU raster; model loading and DOM layout excluded",
+    "visualInspection": "Viewed the actual source CAD / immutable v16 pipeline / current pipeline comparison. Current wheel windows, platform outline, mounting components and shading remain readable; no new clipping observed."
+  },
+  "inheritedLimitation": {
+    "description": "The pre-existing2mm mini surface reduction already occludes center rays through4 distinct2.3mm M2 mounting holes per robot, across the lower and upper plates. This patch adds no closures. Full constructor CAD and normal field detail keep the tested holes open. Do not claim exact preservation of every hole in mini views.",
+    "cases": [
+      {
+        "robot": "user",
+        "beforeClosedProbeCount": 8,
+        "afterClosedProbeCount": 8,
+        "uniquePhysicalCenters": [
+          {
+            "slot": "chassis",
+            "center": [
+              -0.016,
+              0.043000000000000003,
+              -0.028
+            ],
+            "diameter": 0.0023,
+            "purpose": "M2 fixed TT optical reader carrier"
+          },
+          {
+            "slot": "chassis",
+            "center": [
+              0.016,
+              0.043000000000000003,
+              -0.028
+            ],
+            "diameter": 0.0023,
+            "purpose": "M2 fixed TT optical reader carrier"
+          },
+          {
+            "slot": "topPlate",
+            "center": [
+              -0.016,
+              0.077,
+              -0.028
+            ],
+            "diameter": 0.0023,
+            "purpose": "M2 fixed TT optical reader carrier"
+          },
+          {
+            "slot": "topPlate",
+            "center": [
+              0.016,
+              0.077,
+              -0.028
+            ],
+            "diameter": 0.0023,
+            "purpose": "M2 fixed TT optical reader carrier"
+          }
+        ]
+      },
+      {
+        "robot": "round",
+        "beforeClosedProbeCount": 8,
+        "afterClosedProbeCount": 8,
+        "uniquePhysicalCenters": [
+          {
+            "slot": "chassis",
+            "center": [
+              -0.038138385,
+              0.0262,
+              -0.02
+            ],
+            "diameter": 0.0023,
+            "purpose": "M2 N20 clamp"
+          },
+          {
+            "slot": "chassis",
+            "center": [
+              0.038138385,
+              0.0262,
+              -0.02
+            ],
+            "diameter": 0.0023,
+            "purpose": "M2 N20 clamp"
+          },
+          {
+            "slot": "topPlate",
+            "center": [
+              -0.038138385,
+              0.06520000000000001,
+              -0.02
+            ],
+            "diameter": 0.0023,
+            "purpose": "M2 N20 clamp"
+          },
+          {
+            "slot": "topPlate",
+            "center": [
+              0.038138385,
+              0.06520000000000001,
+              -0.02
+            ],
+            "diameter": 0.0023,
+            "purpose": "M2 N20 clamp"
+          }
+        ]
+      }
+    ]
+  },
+  "staleSources": [],
+  "benchmarkStaleSources": [],
+  "physicalDeviceTest": false,
+  "browserHardwareFPS": false
+}

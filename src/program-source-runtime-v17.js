@@ -19,7 +19,7 @@ export function prepareSourceProgramV17(state){
  const p=state?.program;
  if(!textMode(p))return {ok:true,language:'blocks',source:null};
  const language=p.mode,key=programCodeKeyV17(p,state.robot,language),draft=p.codeDrafts?.[key]?.text;
- const signature=JSON.stringify([key,p.pattern,p.speed,p.threshold,p.turn,p.avoid,p.textStartMode,state.robot?.manipulator?.sensors,state.robot?.parts?.sensor,state.robot?.parts?.lineSensor,state.robot?.lineSensorCount]);
+ const signature=JSON.stringify([key,p.pattern,p.speed,p.threshold,p.turn,p.avoid,p.textStartMode,state.robot?.inputs,state.robot?.manipulator?.sensors,state.robot?.parts?.sensor,state.robot?.parts?.lineSensor,state.robot?.lineSensorCount]);
  let prior=prepared.get(state);
  if(prior&&prior.signature===signature&&prior.workspace===p.workspace&&prior.draft===draft)return prior.compilation;
  let source;
@@ -37,7 +37,7 @@ export function getPreparedSourceProgramV17(state){
  const p=state?.program,record=prepared.get(state);
  if(!textMode(p)||!record?.compilation?.ok)return null;
  const language=p.mode,key=programCodeKeyV17(p,state.robot,language);
- const signature=JSON.stringify([key,p.pattern,p.speed,p.threshold,p.turn,p.avoid,p.textStartMode,state.robot?.manipulator?.sensors,state.robot?.parts?.sensor,state.robot?.parts?.lineSensor,state.robot?.lineSensorCount]);
+ const signature=JSON.stringify([key,p.pattern,p.speed,p.threshold,p.turn,p.avoid,p.textStartMode,state.robot?.inputs,state.robot?.manipulator?.sensors,state.robot?.parts?.sensor,state.robot?.parts?.lineSensor,state.robot?.lineSensorCount]);
  if(record.signature!==signature||record.workspace!==p.workspace||record.draft!==p.codeDrafts?.[key]?.text)return null;
  return Object.freeze({language:record.compilation.language,source:record.compilation.source});
 }

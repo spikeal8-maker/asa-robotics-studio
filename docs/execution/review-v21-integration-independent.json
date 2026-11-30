@@ -1,0 +1,373 @@
+{
+  "revision": 21,
+  "review": "Independent review of root-owned v21 integration",
+  "reviewer": "/root/audit_inputs",
+  "completedAt": "2026-11-30T21:02:05.041874+00:00",
+  "baselineCommit": "88d60e0258b2fdd2b54d0731c0bd538e2684ec90",
+  "verdict": "PASS",
+  "openFindings": [],
+  "independence": {
+    "scope": [
+      "src/main.js",
+      "src/course-results-v21.js",
+      "src/course-lab-v21.js",
+      "src/drawing-view-v21.js",
+      "src/manipulator-fields-v21.js",
+      "src/physics.js",
+      "src/constructor-ui.js"
+    ],
+    "excludedSelfAuthored": [
+      "src/manipulator-inputs-v20.js",
+      "src/studio-input-controls-v21.js",
+      "src/studio-input-controls-v21.css",
+      "src/program-*.js",
+      "src/scratch-workspace-v15.js",
+      "qa/program-*.test.mjs"
+    ],
+    "productionChangesByReviewer": [],
+    "authorizedTestChange": "Appended the passive-fall regression to qa/course-v21.test.mjs and added qa/program-main-input-v21.test.mjs for the actual root global keyboard handlers, initial defaults, project normalization, explicit guided lab loading and Undo. Production fixes were made by /root.",
+    "note": "This report is not independent approval of the reviewer-owned programming/input/example implementation. Root owns its code and live-browser review."
+  },
+  "sourceSha256": {
+    "src/main.js": "55d53dda22e3ed5ef2c78ee2be4c9a9e84b7cfc0fac703aa01001e780e16beeb",
+    "src/course-results-v21.js": "586332765095383720d95009d0984cffd4753dd09c01c0d021911ebb0a35ce37",
+    "src/course-lab-v21.js": "7fc1c1cc513de003f700b61b59796ac0a414ab2005ec3c7ce0a2a49439fcda9e",
+    "src/drawing-view-v21.js": "82e5c8460c07bbb4eb9c715c211e22507b1d0b63619cf2424327c785809137b9",
+    "src/manipulator-fields-v21.js": "deaf2f856f4a90ad3b889b45a31d6a9867a080b6a102cafbe85c809ce4b60743",
+    "src/physics.js": "bb55b94582984c67d4d6691dff52c4249748507f9912f1bea53517296f179263",
+    "src/constructor-ui.js": "86753833e509bbe84f92035b9ef8754d6ef01b68fcce151460b3cc372e2dae19"
+  },
+  "supportingSha256": {
+    "src/field-runtime-v9.js": "0b4313647f4b365f4bcfa08a497064c7043d6184600185aaa82199087b57eb94",
+    "src/field-library-v12.js": "c977c0f943e830ddf71a213af64b9edc66059b2628ce42721fbe070f10e799c3",
+    "src/field-catalog-v9.js": "971aa476addcaf41405e1c3d257bf0a1dd3f934d7a012add21d76cfaedf1b4e8",
+    "qa/main-dependencies-v17.mjs": "93d53a503f14feac6779122a4569185afca0e059e40da8ad55f904a1dfa7d516",
+    "qa/course-v21.test.mjs": "6f82d4304b6fb85b83ec4911f831c60954da211e00f855fe85da53358f2e90b1",
+    "qa/drawing-v21.test.mjs": "ff2fd2a02d5288dabd5708f22e6db4dfe5fc46545e380aa2cb80de11165551e1",
+    "qa/performance-v21.test.mjs": "e55a9c23a3d82ee9d03698a28d5de1b98dfa4b1c0b81a955530145ac6dd5a5ea",
+    "src/project-shortcuts-v17.js": "52d3ce0be6b2fdabc11274d2a15d25b5e2ddefc1f8aa899f2e6b502c27375639",
+    "qa/program-main-input-v21.test.mjs": "0cb49542b37ad9dbab71ef4c02b1db8eefac0ef9e0204b86ece370cf997bf668"
+  },
+  "methods": [
+    "Read actual root integration source and its diff against the baseline; traced input creation, view visibility, disposal, keyboard routing, normalization, project transport, profile banks, VM completion, course observation and pen-stroke rendering.",
+    "Executed extracted actual main.js handlers through the existing main VM harness, using real production normalizers, program banks, presets and dependencies. Rendering, notifications and storage were boundary doubles; no application handler was reimplemented.",
+    "Ran read-only inline reproductions of stale stop receipts after resumed motion and after passive gravity, then reviewed root fixes and executed qa/course-v21.test.mjs (8/8).",
+    "Compared the actual physics module to an in-memory copy with only the first-tick optical deduplication disabled, at 30/60/120/240 host frames per second. Compared every program sensor observation and every host-frame pose.",
+    "Mounted the actual drawing view in JSDOM with canvas/Path2D/ResizeObserver boundary doubles; checked stroke cache updates, inactive rendering, removal and disposal. This does not test browser rasterization.",
+    "Executed actual main loadKit/loadFieldPreset paths for TT and N20 starting with a digital-only one-sensor Arduino configuration, checking the visible model-specific lab settings and installed AO sensors.",
+    "Executed actual main document keyboard registrations in JSDOM together with the real input controller and save shortcut; checked modifier exclusion, text focus, normal program input and explicitly assigned project shortcuts.",
+    "After root live-browser follow-ups, extended the actual-main VM test with legacy front/QTR/three-sensor/custom-placement fixtures across narrow TT, wide TT and round N20, explicit lab loading, actual Undo, saved-project normalization and custom-builder preservation. The targeted suite passes 6/6 on the recorded current main source.",
+    "Read constructor sidebar ownership and its local Catalog/Assembly/search rendering paths: root now supplies the trusted virtual-input HTML callback to createConstructorUI, and every sidebar render includes it for wheeled robots. Main no longer appends a second copy. Native browser behavior is checked by root; this reviewer did not add a rendering simulation for this small remount fix."
+  ],
+  "findings": [
+    {
+      "id": "V21-INT-01",
+      "severity": "medium",
+      "status": "resolved",
+      "file": "src/course-results-v21.js",
+      "function": "observeCourseMotionV21 / courseResultSnapshotV21",
+      "problem": "A historical successful stop became current again after resumed movement followed by a powered stall, because the old receipt remained while moving became false.",
+      "reproduction": "Confirm a program stop inside finish; observe motion with commands .3/.3; move the current pose outside finish and report zero physical speed with .3/.3 commands. Before the fix the snapshot still returned success at the old finish.",
+      "resolution": "Root now invalidates the current stop on measured movement or any nonzero motor command, preserving event history. The regression also covers immediate powered stall without an intervening moving tick.",
+      "verification": "qa/course-v21.test.mjs: resuming a drive invalidates its old stop even when the robot subsequently stalls; PASS."
+    },
+    {
+      "id": "V21-INT-02",
+      "severity": "low",
+      "status": "resolved",
+      "file": "src/course-results-v21.js",
+      "function": "appendStop",
+      "problem": "Runtime error receipts had the event label for a manual stop although source=error and the main result label were correct.",
+      "resolution": "Root added the distinct error event label.",
+      "verification": "Read the corrected source; source remains error and the event label is now Остановка из-за ошибки."
+    },
+    {
+      "id": "V21-INT-03",
+      "severity": "medium",
+      "status": "resolved",
+      "file": "src/physics.js / src/course-results-v21.js",
+      "function": "stepSimulation passive branch / invalidateDisplacedCourseStopV21",
+      "problem": "After VM completion, passive gravity could move or overturn the robot away from its finish pose while the current result remained a successful program stop.",
+      "reproduction": "Standard TT overhanging a .4×.4×.15 m platform, accepted finish at y=.15, program completion at (.25,.15,0) or (.30,.15,0), then 4 seconds of actual passive physics. Both final poses are outside the elevated finish.",
+      "resolution": "Root invalidates the current receipt after each passive physics step when displacement exceeds .008 m in 3D or finish containment changes. The helper does not modify motors, running, finish time or event history.",
+      "verification": "New reviewer-authored physical regression in qa/course-v21.test.mjs passes both tipping and vertical-fall fixtures; measurements are in assets/validation/course-v21.json."
+    },
+    {
+      "id": "V21-INT-04",
+      "severity": "medium",
+      "status": "resolved",
+      "file": "src/main.js",
+      "function": "global document keydown listener",
+      "problem": "Modified motion keys bypass virtual input handling and fall through to legacy manual drive.",
+      "reproduction": "Execute the actual document handler with running=true, tab=field, active field inputs and keyboard capability enabled; dispatch Ctrl+ArrowUp on a noneditable main element. The result is manual={forward:1,turn:0} and defaultPrevented=true although virtual keyboard input deliberately excludes modifiers.",
+      "recommendation": "Exclude Ctrl/Alt/Meta combinations before legacy WASD/arrow motion handling, preserving the already explicit save/undo/copy/paste/duplicate shortcuts.",
+      "resolution": "Root excludes modified Space from play/pause and returns on Ctrl/Meta/Alt after explicit project shortcuts, before legacy movement and editing keys.",
+      "verification": "qa/program-main-input-v21.test.mjs 3/3 PASS: nine modifier-motion/Space combinations, ordinary virtual keys, text focus, Ctrl/Cmd undo/copy/paste/duplicate/save and explicit unmodified legacy behavior."
+    }
+  ],
+  "verified": {
+    "inputLifecycle": {
+      "mountedForActualFieldView": true,
+      "activeOnlyInFieldOrProgramAndOutsideModal": true,
+      "controlsDisposedBeforeInputAndView": true,
+      "refreshedWithVisibility": true,
+      "keyboardEntryAndModifiersPreserved": true,
+      "scope": "Root hook integration inspected; detailed input implementation is excluded from independent approval.",
+      "modifiersCannotEngageLegacyManualDrive": true,
+      "constructorVirtualInputRemount": {
+        "method": "Source review of actual root callback ownership and all constructor local render paths",
+        "callback": "virtualInputsHTML",
+        "sourceFile": "src/constructor-ui.js",
+        "singleInsertionPoint": true,
+        "coversLocalCatalogAssemblySwitch": true,
+        "suppressedForManipulator": true,
+        "delegatedMainChangeListenerRetained": true,
+        "liveBrowserVerificationOwner": "/root"
+      }
+    },
+    "persistence": {
+      "actualMainHandlers": true,
+      "programBanks": [
+        "mobile",
+        "arm-articulated",
+        "arm-articulated-long",
+        "arm-parallel"
+      ],
+      "separateLongAndStandardStartProfiles": true,
+      "explicitFalseVirtualInputsSurviveProjectRoundTrip": true,
+      "drawingPreviewChoiceSurvivesRoundTrip": true,
+      "legacyStopAtFinishRestoredAsFalse": true
+    },
+    "labIntegration": {
+      "actualMainHandlers": true,
+      "cases": [
+        {
+          "chassis": "chassis-user-platform",
+          "speed": 30,
+          "lineSensor": "lineSensor-tcrt5000-analog",
+          "count": 2,
+          "terrain": true,
+          "explicitPlacementRemoved": true
+        },
+        {
+          "chassis": "chassis-user-platform-wide",
+          "speed": 30,
+          "lineSensor": "lineSensor-tcrt5000-analog",
+          "count": 2,
+          "terrain": true,
+          "explicitPlacementRemoved": true
+        },
+        {
+          "chassis": "chassis-round-160",
+          "speed": 45,
+          "lineSensor": "lineSensor-tcrt5000-analog",
+          "count": 2,
+          "terrain": true,
+          "explicitPlacementRemoved": true
+        }
+      ],
+      "noZoneTriggeredMotorStop": true,
+      "stopStripeIsOrdinaryInk": true,
+      "threeTerrainInkAttachments": true,
+      "checkpoints": 4,
+      "mirroredSeedLayoutVerified": true,
+      "n20Acceptance": {
+        "model": "round N20",
+        "seed": 1,
+        "mode": "blocks",
+        "requestedSpeed": 45,
+        "defaultTtSpeed": 30,
+        "stoppedAt": 94.66666666668807,
+        "finishTime": 94.0161080945058,
+        "stopPose": [
+          0.7857245542500622,
+          0,
+          -0.6932393707690612
+        ],
+        "maxY": 0.03,
+        "travel": 5.824184998094306,
+        "checkpoints": [
+          "lab-cp1",
+          "lab-cp2",
+          "lab-cp3",
+          "lab-cp4"
+        ],
+        "doneAtFirstZero": false,
+        "status": "Ожидание",
+        "doneAfterSettling": true
+      },
+      "n20AcceptanceReport": "assets/validation/program-lab-round-v21.json",
+      "n20Reason": "The old shared speed 30 yielded only 21% straight-line duty in the visible follower and stalled N20 on the incline. The root-owned helper now explicitly selects 45 for the round chassis; no drive or collision model was weakened.",
+      "explicitSelectionMigration": {
+        "source": "Actual main loadFieldPreset and normalizeRobot functions",
+        "standardChassisCount": 3,
+        "legacyFixture": {
+          "sensor": "lineSensor-qtr",
+          "count": 3,
+          "lineSensorLayout": "front",
+          "roundLineLayout": "front",
+          "customPlacement": true
+        },
+        "preparedSensor": "lineSensor-tcrt5000-analog",
+        "preparedCount": 2,
+        "bothLayouts": "terrain",
+        "standardOwnPlacementRemoved": true,
+        "undoRestoresAuthoredSensorCountLayoutsAndPlacement": true,
+        "importPreservesExplicitSavedSensorCountLayoutsAndPlacement": true,
+        "customBuilderPreservesLayoutsAndPlacement": true,
+        "freshStartupTerrainAoPair": true,
+        "freshStartupProgramBlank": true,
+        "report": "assets/validation/program-main-input-v21.json",
+        "testsInThisSuite": 6,
+        "failed": 0,
+        "staleSources": []
+      }
+    },
+    "course": {
+      "passed": 8,
+      "failed": 0,
+      "report": "assets/validation/course-v21.json",
+      "programManualPauseAndErrorSourcesSeparate": true,
+      "startIdleAndPoweredStallDoNotCreateStop": true,
+      "passiveStops": [
+        {
+          "before": [
+            0.25,
+            0.15,
+            0
+          ],
+          "after": [
+            0.3781968126140843,
+            0.10412388447176651,
+            -0.017001745094127524
+          ],
+          "status": "Робот опрокинут",
+          "outcome": "Финиш пройден · остановка не подтверждена",
+          "historyPreserved": true
+        },
+        {
+          "before": [
+            0.3,
+            0.15,
+            0
+          ],
+          "after": [
+            0.30000004452712126,
+            0,
+            -4.559644377864769e-08
+          ],
+          "status": "Приземление",
+          "outcome": "Финиш пройден · остановка не подтверждена",
+          "historyPreserved": true
+        }
+      ]
+    },
+    "drawing": {
+      "usesPhysicalPenHistoryOnly": true,
+      "authoredObserverChoicesPreserved": true,
+      "unchangedRefreshesWithoutCanvasRepaint": 100,
+      "inactiveViewSuspendsRendering": true,
+      "revisionAndPointChangesRebuildCachedPath": true,
+      "strokeRemovalUpdatesEmptyState": true,
+      "resizeObserverDisconnectedOnDispose": true,
+      "browserCanvasBoundaryDouble": true
+    },
+    "armFields": {
+      "variants": 9,
+      "allCircularAndBordered": true,
+      "standardDiameterM": 1.2,
+      "longDiameterM": 1.4,
+      "fieldDocumentRoundTripVerified": true
+    },
+    "optics": {
+      "method": "Same production solver and closed-loop sensor-dependent commands; only duplicate first-tick sensor sampling restored in the comparison module.",
+      "simulatedSecondsPerCase": 1,
+      "cases": [
+        {
+          "renderHz": 30,
+          "programObservations": 120,
+          "samples": 150,
+          "duplicateSamples": 180
+        },
+        {
+          "renderHz": 60,
+          "programObservations": 120,
+          "samples": 180,
+          "duplicateSamples": 240
+        },
+        {
+          "renderHz": 120,
+          "programObservations": 120,
+          "samples": 240,
+          "duplicateSamples": 360
+        },
+        {
+          "renderHz": 240,
+          "programObservations": 120,
+          "samples": 480,
+          "duplicateSamples": 600
+        }
+      ],
+      "everyProgramObservationAndEveryHostFramePoseIdentical": true,
+      "at60HzSampleReductionPercent": 25,
+      "browserFpsClaim": false
+    },
+    "mainKeyboard": {
+      "passed": 3,
+      "failed": 0,
+      "report": "assets/validation/program-main-input-v21.json",
+      "actualMainEventHandlers": true,
+      "actualDomEvents": true,
+      "modifiedSpaceDoesNotRunOrStop": true,
+      "modifiedMotionDoesNotDrive": true,
+      "ordinaryVirtualKeysWork": true,
+      "textEditingUntouched": true,
+      "explicitProjectShortcutsPreserved": true
+    }
+  },
+  "limitations": [
+    "No new live-browser interaction or physical phone test was performed by this reviewer; root owns browser QA. Canvas paint and pointer hit testing remain outside the JSDOM probes.",
+    "No full product build, full regression suite, commit, push or publication was performed in this slice.",
+    "The physics acceptance is a simulator result, not calibration against physical robots.",
+    "The isolated N20 full-course acceptance covers seed 1, Blocks and the standard terrain sensor assembly at visible speed 45. It does not certify arbitrary sensor placements, speeds or custom assemblies.",
+    "Earlier programming suite evidence remains bound to its recorded source hashes. Later root-only course observer fixes and mechanics changes require the release owner to assess and refresh the applicable final evidence."
+  ],
+  "ownershipReturned": [
+    "qa/course-v21.test.mjs"
+  ],
+  "recommendation": "Root may continue its final evidence and browser/release gates; no unresolved defect remains in the bounded independently reviewed integration scope.",
+  "rootBrowserFollowupsReviewed": [
+    {
+      "id": "V21-ROOT-LAB-LAYOUT",
+      "status": "verified",
+      "problem": "A saved explicit v20 front/QTR layout can stall before the hill checkpoint even though fresh terrain fixtures pass.",
+      "resolution": "Explicit guided lab loading installs the supported AO pair and terrain mounting on standard chassis, with actual Undo and import preservation tested.",
+      "evidence": "assets/validation/program-main-input-v21.json: 3 added lifecycle cases, all pass."
+    },
+    {
+      "id": "V21-ROOT-INPUT-REMOUNT",
+      "status": "source-reviewed",
+      "problem": "Local constructor Catalog/Assembly rendering replaced the container after main appended the virtual input controls.",
+      "resolution": "Constructor owns insertion through the supplied callback on every local sidebar render.",
+      "evidence": "Read actual renderSidebar, mode/category/search handlers and main initialization; root performs live-browser check."
+    }
+  ],
+  "lastAmendment": {
+    "reason": "Root fixes found in final live browser",
+    "mainSourceSha256": "55d53dda22e3ed5ef2c78ee2be4c9a9e84b7cfc0fac703aa01001e780e16beeb",
+    "targetedTests": {
+      "suite": "program-main-input-v21",
+      "passed": 6,
+      "failed": 0,
+      "staleSources": []
+    },
+    "unchangedPreviouslyReviewedRootSources": [
+      "src/course-results-v21.js",
+      "src/course-lab-v21.js",
+      "src/drawing-view-v21.js",
+      "src/manipulator-fields-v21.js",
+      "src/physics.js"
+    ],
+    "fullSuiteRerunByReviewer": false
+  }
+}

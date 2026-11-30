@@ -61,17 +61,17 @@
     },
     "optics": {
       "materialReflectance": 0.9551639215686274,
-      "paintZ": -0.067,
+      "paintZ": -0.046536,
       "opticalPoints": [
         {
-          "x": -0.021500000000000002,
+          "x": -0.022,
           "y": 0.009999999999999995,
-          "z": -0.067
+          "z": -0.046536
         },
         {
-          "x": 0.021500000000000002,
+          "x": 0.022,
           "y": 0.009999999999999995,
-          "z": -0.067
+          "z": -0.046536
         }
       ],
       "topPaint": [
@@ -90,20 +90,20 @@
         "robot": "chassis-user-platform-wide",
         "lineSensor": "lineSensor-tcrt5000-analog",
         "drive": "realistic",
-        "elapsed": 167.1500000000123,
-        "wallSeconds": 33.901285704,
-        "travel": 29.364630659571365,
+        "elapsed": 167.35000000001213,
+        "wallSeconds": 33.304030647000005,
+        "travel": 29.399386744125074,
         "maximumHeight": 0.36,
-        "largestStep": 0.0021306503109910064,
-        "corrections": 557,
+        "largestStep": 0.0021306548726812693,
+        "corrections": 566,
         "unreadableSteps": 0,
-        "upperCrossings": 159,
+        "upperCrossings": 157,
         "lowerCrossings": 159,
         "finalPose": [
-          -2.1521005403813236,
+          -2.153645013105022,
           0,
-          1.337198599904306,
-          2.1412287251928612
+          1.3366855935140023,
+          2.117154766023196
         ],
         "course": {
           "passed": [
@@ -126,65 +126,85 @@
               "id": "multilevel-check-1",
               "label": "Контрольная зона",
               "type": "checkpoint",
-              "time": 28.263110050767033,
+              "time": 28.297516098936516,
               "directionAccepted": true
             },
             {
               "id": "multilevel-check-2",
               "label": "Контрольная зона",
               "type": "checkpoint",
-              "time": 66.1558702010944,
+              "time": 66.25127854001823,
               "directionAccepted": true
             },
             {
               "id": "multilevel-check-3",
               "label": "Контрольная зона",
               "type": "checkpoint",
-              "time": 77.71526581043574,
+              "time": 77.81674758295739,
               "directionAccepted": true
             },
             {
               "id": "multilevel-check-4",
               "label": "Контрольная зона",
               "type": "checkpoint",
-              "time": 99.93346034390663,
+              "time": 100.06330127381639,
               "directionAccepted": true
             },
             {
               "id": "multilevel-check-5",
               "label": "Контрольная зона",
               "type": "checkpoint",
-              "time": 125.7903346084266,
+              "time": 125.94638008464491,
               "directionAccepted": true
             },
             {
               "id": "multilevel-check-6",
               "label": "Контрольная зона",
               "type": "checkpoint",
-              "time": 152.37438492272423,
+              "time": 152.57251570675538,
               "directionAccepted": true
             },
             {
               "id": "multilevel-finish",
               "label": "Финиш",
               "type": "finish",
-              "time": 167.14968876832046,
+              "time": 167.3419311169634,
               "directionAccepted": true
             }
           ],
           "started": true,
           "startTime": 0,
           "finished": true,
-          "elapsed": 167.14968876832046,
+          "elapsed": 167.3419311169634,
           "inside": [
             "multilevel-finish"
           ],
           "next": null,
-          "finishTime": 167.14968876832046,
+          "moving": true,
+          "motionObserved": true,
+          "stationaryFor": 0,
+          "stopLatched": false,
+          "finishTime": 167.3419311169634,
           "completion": "finish-zone"
         },
         "runtimeError": null,
-        "geometryNavigatorUsed": false
+        "geometryNavigatorUsed": false,
+        "afterFinish": {
+          "seconds": 1,
+          "continuedTravel": 0.18108710416103432,
+          "running": true,
+          "motors": [
+            0.35,
+            0.35
+          ],
+          "pose": [
+            -2.306869657600073,
+            0,
+            1.4331545386476707
+          ],
+          "finishTimeUnchanged": true,
+          "finishEventCount": 1
+        }
       },
       "round": {
         "program": "same saved actual sensor block VM",
@@ -192,20 +212,20 @@
         "robot": "chassis-round-160",
         "lineSensor": "lineSensor-tcrt5000-analog",
         "drive": "realistic",
-        "elapsed": 406.92499999979424,
-        "wallSeconds": 72.765431378,
-        "travel": 29.339294723384512,
+        "elapsed": 407.48333333312706,
+        "wallSeconds": 69.42638937699999,
+        "travel": 29.384179812880458,
         "maximumHeight": 0.36,
-        "largestStep": 0.0010922427536438559,
-        "corrections": 1216,
+        "largestStep": 0.001092242862052673,
+        "corrections": 1224,
         "unreadableSteps": 0,
-        "upperCrossings": 368,
+        "upperCrossings": 367,
         "lowerCrossings": 368,
         "finalPose": [
-          -2.1514409932235194,
+          -2.1520855940633545,
           0,
-          1.340870108428671,
-          2.136723736425541
+          1.3374927350519854,
+          2.1325666581233387
         ],
         "course": {
           "passed": [
@@ -228,65 +248,85 @@
               "id": "multilevel-check-1",
               "label": "Контрольная зона",
               "type": "checkpoint",
-              "time": 77.22522202974547,
+              "time": 77.33281137548329,
               "directionAccepted": true
             },
             {
               "id": "multilevel-check-2",
               "label": "Контрольная зона",
               "type": "checkpoint",
-              "time": 176.96879383817455,
+              "time": 177.23031148005867,
               "directionAccepted": true
             },
             {
               "id": "multilevel-check-3",
               "label": "Контрольная зона",
               "type": "checkpoint",
-              "time": 203.84696216710955,
+              "time": 204.10561348797452,
               "directionAccepted": true
             },
             {
               "id": "multilevel-check-4",
               "label": "Контрольная зона",
               "type": "checkpoint",
-              "time": 255.39488930955517,
+              "time": 255.74514997251438,
               "directionAccepted": true
             },
             {
               "id": "multilevel-check-5",
               "label": "Контрольная зона",
               "type": "checkpoint",
-              "time": 310.9087673420049,
+              "time": 311.3466379136495,
               "directionAccepted": true
             },
             {
               "id": "multilevel-check-6",
               "label": "Контрольная зона",
               "type": "checkpoint",
-              "time": 372.55674090468364,
+              "time": 373.14033796503077,
               "directionAccepted": true
             },
             {
               "id": "multilevel-finish",
               "label": "Финиш",
               "type": "finish",
-              "time": 406.9220316114868,
+              "time": 407.4818396037531,
               "directionAccepted": true
             }
           ],
           "started": true,
           "startTime": 0,
           "finished": true,
-          "elapsed": 406.9220316114868,
+          "elapsed": 407.4818396037531,
           "inside": [
             "multilevel-finish"
           ],
           "next": null,
-          "finishTime": 406.9220316114868,
+          "moving": true,
+          "stationaryFor": 0,
+          "stopLatched": false,
+          "motionObserved": true,
+          "finishTime": 407.4818396037531,
           "completion": "finish-zone"
         },
         "runtimeError": null,
-        "geometryNavigatorUsed": false
+        "geometryNavigatorUsed": false,
+        "afterFinish": {
+          "seconds": 1,
+          "continuedTravel": 0.0785931007756408,
+          "running": true,
+          "motors": [
+            0.35,
+            0.35
+          ],
+          "pose": [
+            -2.2189461355006976,
+            0,
+            1.378801361053611
+          ],
+          "finishTimeUnchanged": true,
+          "finishEventCount": 1
+        }
       }
     }
   },
@@ -295,23 +335,25 @@
   "sourceSha256": {
     "src/field-surfaces-v19.js": "4211dff8a2bc61ea337c5a4f4459a2b384c4ffd1f046c5f319b38970ce1b2343",
     "src/field-multilevel-v19.js": "9676d7db943415518c6d643c04acabb570566a38ca389242cceb57f1cdd31f3d",
-    "src/field-properties-v10.js": "e1ab661e2a06040e3284139de646053b96b450549a7f38c73253ad1b6cfbbf14",
-    "src/field-catalog-v9.js": "30869add7fd7f8cae2104714dbaf63a3c41e8f76182a2424ac254ae2e4815500",
+    "src/field-properties-v10.js": "5d9cb2f465863edd2ec39994d9b57166c0a72338508b7294e8b3323a62a5b26e",
+    "src/field-catalog-v9.js": "971aa476addcaf41405e1c3d257bf0a1dd3f934d7a012add21d76cfaedf1b4e8",
     "src/field-runtime-v9.js": "0b4313647f4b365f4bcfa08a497064c7043d6184600185aaa82199087b57eb94",
     "src/field-geometry-v8.js": "569beb24b86669fe7ac11c7f2fbb69c405e351e97193f895bdf2081305d87c9e",
     "src/field-palette-v12.js": "b6eec2d417d928859ca22213c7d1e9aef5e821b2a24554e27a2ac884572750c7",
     "src/field-zones-v17.js": "850b9bf98091cca5ddea5a553ec28872313e9c70170ecdf4437b3bf9f9ce9422",
     "src/field-appearance-v11.js": "e211d75b67535aa3d060239a6f79c37d4954fbd09c099c7dbded4add1c1946c9",
-    "src/field-library-v12.js": "75bb5aafc782075010593a541edba809d25c6929859f4c605b7d9e0150d636a0",
+    "src/field-library-v12.js": "c977c0f943e830ddf71a213af64b9edc66059b2628ce42721fbe070f10e799c3",
     "src/field-annotations-v11.js": "223ae875ade0d6b5be6e2fb806845789e8a33489ea311924e89a7b77ffe3eb33",
-    "src/scene.js": "dd029ef3729adaed5b8ee9913c356c970b09d6818b415aa1aedf6b733a4d8057",
-    "src/physics.js": "43a83248a7466ea337b81aca15afa7afb4ff5674b9f25dd6dfbb99fc73c004ed",
-    "src/program-runtime-v14.js": "8d1e7c212d2b64ed99c3d21138c907ca3c58f8f6d291819cda1fecc4c59c876e",
-    "src/robot-presets-v14.js": "e1d8638d004910a5b1d1e986a2220c79cb5f7f315d5e7afb018075b67b61b8f3",
-    "src/robot-model.js": "a3ca564118d0a7c15ff410a23cc9b72059d13c306bb743b8750da68d0032e379",
+    "src/scene.js": "e4c038d7805e68411eb87f874ec6462ef23cf02c07a4b0cb532cb781b2598ae2",
+    "src/physics.js": "bb55b94582984c67d4d6691dff52c4249748507f9912f1bea53517296f179263",
+    "src/program-runtime-v14.js": "cdb52ce25e948af9b122cbcfa695c306d47b50f59a579de9a127351a7b7b0c9a",
+    "src/robot-presets-v14.js": "7cc645041e653d6482feb172f7d8729ae085c2422c3458abf244bf6335a59b62",
+    "src/robot-model.js": "9a9f02877c15a24eb926ccac291609b2f69aa73c7c4ae73e2980639fbf3b0410",
+    "src/wheel-parts-v21.js": "e170311797198d25f6f1fa7fa624243708c2ccc100af3b5a85d044116b24e357",
+    "assets/wheel-v21/generated.js": "6770d297d4e524894b32e8fab5fe45c070840c105830bc6aa489d8a1728a9bf0",
     "src/line-sensor-v19.js": "58da2ad35448849b4027db7ce8820f0315828bedb074ccc195516a930332bfc2",
     "src/drive-model-v17.js": "e5fbde0b707f6aa5689c08d1b0757260cc12e336cbc4b42285ef950c8d02905d",
-    "qa/terrain-v19.test.mjs": "d0e7653038406f2579a8af1d625ec93a4e865f102a5f733b85118d6ead44fea6"
+    "qa/terrain-v19.test.mjs": "b04d269f0b21897bbe53ae4c85e43728b83d7e0169da23d5c3dfaae274b0fd83"
   },
   "sourceChangedDuringRun": []
 }

@@ -17,7 +17,7 @@ export function robotPresetConfig(id) {
   if (!ROBOT_PRESETS_V14.some(item => item.id === id)) return null;
   return normalizeRobot({
     parts: kitParts(id), builderMode: 'standard', customParts: [], placements: {},
-    lineSensorCount: 2, color: '#4263ed', explode: 0, ...readAssemblySettings({}, 9), lineSensorLayout: 'front', roundLineLayout: 'near',
+    lineSensorCount: 2, color: '#4263ed', explode: 0, ...readAssemblySettings({}, 21), lineSensorLayout: 'terrain', roundLineLayout: 'terrain',
   });
 }
 

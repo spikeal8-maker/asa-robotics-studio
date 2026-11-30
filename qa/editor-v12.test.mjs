@@ -35,18 +35,18 @@ function mainHarness(saved={}){
   window:{matchMedia:()=>({matches:false}),Robotics3D:{resetSimulation:(...args)=>{calls.push('resetSimulation');return resetSimulation(...args);}}},mockFieldUI:{close:()=>calls.push('close'),refreshPanel:()=>calls.push('panel')},mockMainView:{fit:()=>calls.push('fit'),setCamera:(...args)=>calls.push(['camera',...args])},mockAudio:{setEnabled:(...args)=>calls.push(['audio',args[0]]),unlock:()=>calls.push('unlock')}
  });
  vm.runInContext(names.map(actualFunction).join('\n')+'\n'+declarations+'\n'+restoreSaved+'\nfieldUI=mockFieldUI;mainView=mockMainView;fieldAudio=mockAudio;',context,{filename:'actual-main-v12-handlers.js'});
- const run=text=>vm.runInContext(text,context);return{calls,messages,storage,context,run,get state(){return run('state');},get baseline(){return run('baselineObjects');},get history(){return run('history');},call:(name,...args)=>context[name](...args),setObjects(objects){context.fixtureObjects=structuredClone(objects);run('state.objects=fixtureObjects;baselineObjects=clone(state.objects);');}};
+ const run=text=>vm.runInContext(text,context);return{calls,messages,storage,context,run,get state(){return run('state');},get baseline(){return run('baselineObjects');},get history(){return run('history');},call:(name,...args)=>context[name](...args),setObjects(objects){context.fixtureObjects=structuredClone(objects);run('state.objects=fixtureObjects;state.lines=state.lines.filter(mark=>mark.surface?.kind!=="object"||state.objects.some(object=>object.id===mark.surface.objectId));baselineObjects=clone(state.objects);');}};
 }
 const copy=v=>structuredClone(v),near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,`${a} != ${b}`);
 const checks=[],failures=[],measurements={};
 async function check(name,fn){try{await fn();checks.push(name);}catch(e){failures.push({name,message:e.message,stack:e.stack});}}
 
 await check('actual startup uses two empty program hats and quiet view defaults',()=>{
- const h=mainHarness();assert.equal(h.state.tab,'field');assert.equal(h.state.program.pattern,'empty');assert.equal(h.state.program.speed,24);assert.equal(h.state.program.avoid,false);
+ const h=mainHarness();assert.equal(h.state.tab,'field');assert.equal(h.state.program.pattern,'empty');assert.equal(h.state.program.speed,30);assert.equal(h.state.program.avoid,false);
  assert.deepEqual(copy(h.state.program.workspace),{version:1,setup:[],loop:[]});
  const hats=programToScratchStateV15(h.state.program.workspace,h.state.program.control).blocks.blocks;
  assert.deepEqual(hats.map(block=>block.type),['robot_start','robot_forever']);assert.ok(hats.every(block=>!block.inputs.DO));
- assert.equal(h.state.field.stopAtFinish,true);assert.deepEqual(copy(h.state.view),{grid:true,checkpoints:true,checkpointNumbers:true,rays:false,lineSensors:false,trail:true,sound:false,finishEffects:true});assert.equal(h.state.objects.filter(o=>o.zoneType==='checkpoint').length,3);
+ assert.equal(h.state.field.stopAtFinish,false);assert.deepEqual(copy(h.state.view),{grid:true,checkpoints:true,checkpointNumbers:true,rays:false,lineSensors:false,trail:true,sound:false,finishEffects:true});assert.equal(h.state.objects.filter(o=>o.zoneType==='checkpoint').length,4);
 });
 await check('field-only application keeps robot, program and circuit, replaces only the arena and is undoable',()=>{
  const h=mainHarness();Object.assign(h.state.program,{mode:'cpp',cppCustom:'const int preserved = 7;',speed:17,pattern:'square'});Object.assign(h.state.circuit,{powered:false,motorLeft:false,lineSensorConnected:false});h.state.robot.servoLevel='upper';h.state.view.centerMass=true;h.state.view.trail=false;h.state.sim.time=24;h.state.sim.running=true;h.state.selected={kind:'object',id:'lab-prop-1'};
@@ -62,7 +62,7 @@ await check('actual current project save/reopen retains every view toggle, stop-
 });
 await check('legacy JSON1–11 migration disables old distance overlays and supplies new view defaults',()=>{
  const h=mainHarness(),base=copy(h.call('projectData'));
- for(let version=1;version<=11;version++){const d={...copy(base),version,view:{grid:false,rays:true}};delete d.field.stopAtFinish;const migrated=h.call('validateProject',d);assert.equal(migrated.view.rays,false,'version '+version);assert.equal(migrated.view.grid,false);assert.equal(migrated.view.lineSensors,false);assert.equal(migrated.view.trail,true);assert.equal(migrated.view.sound,false);assert.equal(migrated.view.finishEffects,true);assert.equal(migrated.field.stopAtFinish,true);}
+ for(let version=1;version<=11;version++){const d={...copy(base),version,view:{grid:false,rays:true}};delete d.field.stopAtFinish;const migrated=h.call('validateProject',d);assert.equal(migrated.view.rays,false,'version '+version);assert.equal(migrated.view.grid,false);assert.equal(migrated.view.lineSensors,false);assert.equal(migrated.view.trail,true);assert.equal(migrated.view.sound,false);assert.equal(migrated.view.finishEffects,true);assert.equal(migrated.field.stopAtFinish,false);d.field.stopAtFinish=true;assert.equal(h.call('validateProject',d).field.stopAtFinish,false,'legacy finish must not restore hidden braking');}
  const old={...copy(base),version:11,view:{rays:true}};const fallback=mainHarness({'asa-robotics-studio-v11':JSON.stringify(old)});assert.equal(fallback.state.view.rays,false);fallback.call('saveProject');assert.ok(fallback.storage.has('asa-robotics-studio-v17'));assert.ok(fallback.storage.has('asa-robotics-studio-v11'));
 });
 await check('v17 text drafts and splitter edits avoid scene rebuilds, normalization and global undo while block edits retain the real transaction',()=>{
@@ -171,7 +171,7 @@ await check('annotation migration preserves thin ring markers and typed metadata
  const text=normalizeFieldMark({text:' Финиш ',x:0,z:0,fontSize:.08,color:'#4479cb',role:'finish-label',editLocked:true},'label',field);assert.equal(text.text,'Финиш');assert.equal(text.role,'finish-label');assert.equal(text.editLocked,true);
 });
 await check('manager displays actual saved thumbnails and human-readable storage failures',()=>{
- const h=managerHarness();try{h.entries.set(FIELD_LIBRARY_STORAGE_KEY,'{broken');h.manager.openGallery('saved');assert.ok(h.overlay.innerHTML.includes('Не удалось прочитать сохранённые поля'));assert.equal(h.overlay.innerHTML.includes('[object Object]'),false);h.manager.close();h.entries.delete(FIELD_LIBRARY_STORAGE_KEY);h.manager.openGallery('presets');assert.equal((h.overlay.innerHTML.match(/viewBox="0 0 160 100"/g)||[]).length,FIELD_PRESETS.length);assert.ok(h.overlay.innerHTML.includes('Старт → арка'));
+ const h=managerHarness();try{h.entries.set(FIELD_LIBRARY_STORAGE_KEY,'{broken');h.manager.openGallery('saved');assert.ok(h.overlay.innerHTML.includes('Не удалось прочитать сохранённые поля'));assert.equal(h.overlay.innerHTML.includes('[object Object]'),false);h.manager.close();h.entries.delete(FIELD_LIBRARY_STORAGE_KEY);h.manager.openGallery('presets');assert.equal(FIELD_PRESETS.length,26);assert.equal((h.overlay.innerHTML.match(/viewBox="0 0 160 100"/g)||[]).length,FIELD_PRESETS.length);assert.ok(h.overlay.innerHTML.includes('Программа останавливает робота по поперечной полосе'));
  }finally{h.dispose();}
 });
 const tracked=['src/manipulator-v15.js','src/program-runtime-v14.js','src/main.js','src/field-manager-ui-v12.js','src/field-library-v12.js','src/field-catalog-v9.js','src/field-annotations-v11.js','src/field-palette-v12.js','qa/editor-v12.test.mjs'];

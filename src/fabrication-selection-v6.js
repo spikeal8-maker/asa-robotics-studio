@@ -1,4 +1,5 @@
 import {getRoundFabricationFiles} from './round-platform-v8.js';
+import {getWheelFabricationFilesV21} from './wheel-parts-v21.js';
 import { FABRICATION_FILES } from './fabrication.js';
 import { USER_CHASSIS_FILES, MOUNT_FILES_V6 } from './user-chassis.js';
 import { WHEEL_FABRICATION_FILES } from './wheel-fabrication-v6.js';
@@ -18,6 +19,7 @@ function mountFiles(id){return rawFiles(id).map(f=>({...f,label:`${f.filename.sp
 /** Downloads correspond to the selected assembly mode; no alternate hanger
  * is silently presented as the one currently installed. */
 export function getComponentFabricationFiles(id,robot={}) {
+  const revisedPlate=getWheelFabricationFilesV21(id);if(revisedPlate.length)return revisedPlate;
   const roundFiles=getRoundFabricationFiles(id);if(roundFiles?.length)return roundFiles;
   if(WHEEL_FABRICATION_FILES[id])return WHEEL_FABRICATION_FILES[id];
   if(id==='battery-2x18650')return PREPARED_BATTERY_FILES_V7;

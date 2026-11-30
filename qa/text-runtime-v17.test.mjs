@@ -16,8 +16,8 @@ import {foamTaskLayoutV17} from '../src/manipulator-task-v17.js';
 
 const root=path.resolve(import.meta.dirname,'..'),checks=[],failures=[],metrics={};
 const check=(name,fn)=>test(name,async()=>{try{await fn();checks.push(name);}catch(error){failures.push({name,error:error.message});throw error;}});
-function state({mode='cpp',control='simple',kind='mobile',pattern='straight',text,workspace}={}){
- const robot={parts:{sensor:'sensor-hcsr04',lineSensor:'lineSensor-tcrt5000'},lineSensorCount:2,servoAngle:0,...(kind!=='mobile'?{manipulator:{kind,angles:kind==='parallel'?[0,35,20,0]:[0,35,70,0],targets:kind==='parallel'?[0,35,20,0]:[0,35,70,0],tool:'gripper'}}:{})};
+function state({mode='cpp',control='simple',kind='mobile',pattern='straight',text,workspace,lineSensor='lineSensor-tcrt5000-analog'}={}){
+ const robot={parts:{sensor:'sensor-hcsr04',lineSensor},lineSensorCount:2,servoAngle:0,...(kind!=='mobile'?{manipulator:{kind,angles:kind==='parallel'?[0,35,20,0]:[0,35,70,0],targets:kind==='parallel'?[0,35,20,0]:[0,35,70,0],tool:'gripper'}}:{})};
  const program=normalizeProgramV14({mode,control,pattern,workspace:workspace===null?null:workspace||(kind==='mobile'?templateProgramV17(pattern,control):templateArmProgramV15(robot))});
  if(text!==undefined)program.codeDrafts[programCodeKeyV17(program,robot)]={text,generatedFrom:''};
  return {robot,program,sim:{running:true,time:0,distance:1,lineAnalog:[1023,1023],lineReflectance:[1,1],lineSignals:[0,0]},circuit:{}};
@@ -138,10 +138,27 @@ check('pause, resume, reset, source edits and simulation rewinds preserve the in
  s.program.codeDrafts[programCodeKeyV17(s.program,s.robot)]={text:'void setup(){motors.wheels(7,9);} void loop(){wait(1);}'};
  near(step(s).left,.07);s.sim.time=0;near(stepSourceProgramV17(s,1/120).left,.07);
 });
-check('DO ADC readings and virtual reflection remain separate in edited source',()=>{
- const s=state({control:'arduino',text:'void setup(){Serial.begin(9600);} void loop(){Serial.println(digitalRead(A0));Serial.println(analogRead(A0));Serial.println(sensors.reflection(LineSensor::Left));delay(1000);}'});
- s.sim.lineSignals=[0,0];s.sim.lineReflectance=[.25,.7];s.sim.lineAnalog=[256,716];assert.equal(step(s).error,null);assert.deepEqual(s.sim.programRuntime.serial,['0','0','256']);
- resetSourceProgramV17(s);s.sim.time=0;s.sim.lineSignals=[1,0];step(s);assert.deepEqual(s.sim.programRuntime.serial,['1','1023','256']);
+check('installed DO reads digital levels and only zero or 1023 through ADC in edited source',()=>{
+ const s=state({control:'arduino',lineSensor:'lineSensor-tcrt5000',text:'void setup(){Serial.begin(9600);} void loop(){Serial.println(digitalRead(A0));Serial.println(analogRead(A0));delay(1000);}'});
+ s.sim.lineSignals=[0,0];s.sim.lineReflectance=[.25,.7];s.sim.lineAnalog=[256,716];assert.equal(step(s).error,null);assert.deepEqual(s.sim.programRuntime.serial,['0','0']);
+ resetSourceProgramV17(s);s.sim.time=0;s.sim.lineSignals=[1,0];assert.equal(step(s).error,null);assert.deepEqual(s.sim.programRuntime.serial,['1','1023']);
+ metrics.digitalLineReadings=[[0,0],[1,1023]];
+});
+check('installed AO supplies continuous reflection through the actual edited text runtime',()=>{
+ const s=state({control:'arduino',lineSensor:'lineSensor-tcrt5000-analog',text:'void setup(){Serial.begin(9600);} void loop(){Serial.println(analogRead(A0));Serial.println(sensors.reflection(LineSensor::Left));delay(1000);}'});
+ s.sim.lineSignals=[0,0];s.sim.lineReflectance=[.25,.7];s.sim.lineAnalog=[256,716];assert.equal(step(s).error,null);assert.deepEqual(s.sim.programRuntime.serial,['767','256']);
+ resetSourceProgramV17(s);s.sim.time=0;s.sim.lineAnalog=[716,256];s.sim.lineReflectance=[.7,.25];assert.equal(step(s).error,null);assert.deepEqual(s.sim.programRuntime.serial,['307','716']);
+ metrics.analogLineReadings={columns:['rawAdc','normalizedReflection'],samples:[[767,256],[307,716]]};
+});
+check('DO plus analog reflection rejects before preceding actuator commands can execute',()=>{
+ const results=[];
+ for(const mode of ['cpp','python'])for(const control of ['simple','arduino']){
+  const text=mode==='cpp'?'void setup(){analogWrite(5,120);Serial.println(sensors.reflection(LineSensor::Left));}void loop(){}':'from asa_robot import sensors\ndef setup():\n  print(sensors.reflection("left"))\n';
+  const s=state({mode,control,lineSensor:'lineSensor-tcrt5000',text}),drive=step(s);
+  assert.match(drive.error,/аналоговый датчик линии \(AO\)/);assert.equal(drive.left,0);assert.equal(drive.right,0);assert.deepEqual(s.sim.programRuntime.serial,[]);
+  results.push({mode,control,error:drive.error,motors:[drive.left,drive.right]});
+ }
+ metrics.digitalReflectionRejected=results;
 });
 check('edited Python executes variables, precedence, strings, descending range and numeric helpers',()=>{
  const text='def setup():\n  x = 2\n  print("a=b")\n  print(not x == 3)\n  print(-7 // 3)\n  print(-7 % 3)\n  print(5 / 2)\n  for i in range(2, -1, -1):\n    print(i)\n    wait(.01)\n  x %= 2\n  print(x)\n',s=state({mode:'python',text});

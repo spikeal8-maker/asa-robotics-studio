@@ -112,14 +112,14 @@
       {
         "size": 0.02,
         "mass": 0.00028000000000000003,
-        "raised": 0.036434030055507806,
-        "released": -0.0000017953043855833267
+        "raised": 0.0649976158595729,
+        "released": -0.0000017953043780615657
       },
       {
         "size": 0.05,
         "mass": 0.004375000000000001,
-        "raised": 0.026889458577155176,
-        "released": -0.000001990427030022779
+        "raised": 0.06499758455308166,
+        "released": -0.0000019904270127553414
       }
     ],
     "foamTasks": [
@@ -133,23 +133,23 @@
         "results": [
           {
             "id": "arm-cube-0",
-            "targetError": 0.0001255913195120898,
-            "peakBottom": 0.06507258188954229,
+            "targetError": 0.0001257920273516027,
+            "peakBottom": 0.06505830247664493,
             "final": {
-              "x": -0.21656922748596788,
-              "y": -0.0000017952917532922802,
-              "z": -0.12503275756436805
+              "x": -0.21656907046143226,
+              "y": -0.0000017952917532957496,
+              "z": -0.12503262958931943
             },
             "mass": 0.00028000000000000003
           },
           {
             "id": "arm-cube-1",
-            "targetError": 0.000007360978280063685,
-            "peakBottom": 0.06506139873180491,
+            "targetError": 0.000007360984114732162,
+            "peakBottom": 0.06505602031870514,
             "final": {
-              "x": 0.19708727773905368,
+              "x": 0.19708727773069648,
               "y": -0.000001990426872391926,
-              "z": -0.11379678682543395
+              "z": -0.11379678682616777
             },
             "mass": 0.004375000000000001
           }
@@ -179,12 +179,12 @@
         "results": [
           {
             "id": "arm-cube-0",
-            "targetError": 0.00012583505407184854,
+            "targetError": 0.00012583505407184133,
             "peakBottom": 0.06505734145729414,
             "final": {
               "x": -0.18008474001937544,
               "y": -0.0000017952917532974844,
-              "z": -0.10396838447719753
+              "z": -0.10396838447719754
             },
             "mass": 0.00028000000000000003
           },
@@ -218,18 +218,18 @@
     ]
   },
   "sourceSha256": {
-    "src/physics.js": "43a83248a7466ea337b81aca15afa7afb4ff5674b9f25dd6dfbb99fc73c004ed",
+    "src/physics.js": "bb55b94582984c67d4d6691dff52c4249748507f9912f1bea53517296f179263",
     "src/drive-model-v17.js": "e5fbde0b707f6aa5689c08d1b0757260cc12e336cbc4b42285ef950c8d02905d",
-    "src/manipulator-task-v17.js": "79aa87db0c7e149e530cd5a138f2433e504fdcf7916b75f645d50a18a71b79b5",
-    "src/manipulator-task-runtime-v17.js": "890c86758422ba0cda0409bca76d7b0c21a6d5836bf075fcf003c9f91d85a5df",
-    "src/manipulator-v15.js": "35c1d9184483cfccce44782131d5bee6bacb3871fdb8ffddb51a78b744959bb1",
-    "src/manipulator-physics-v16.js": "d65f507c8be41f09b60b0ff2b799479e07d54363c30dfc03273e9898151b1fd8",
-    "src/program-runtime-v14.js": "8d1e7c212d2b64ed99c3d21138c907ca3c58f8f6d291819cda1fecc4c59c876e",
+    "src/manipulator-task-v17.js": "e992dcc89e6218b77e57ccd341a4b1bde08514ca6c25ace768b9ce33de50c183",
+    "src/manipulator-task-runtime-v17.js": "0435e2b1310a04077dc2ffb77fae6f684e7e7c4f957d82d196e7ea664dc4ee9c",
+    "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
+    "src/manipulator-physics-v16.js": "0576cd03268c3520fea016045a5c69ab3afa1d8c81cb7c11b9563eb95e1de191",
+    "src/program-runtime-v14.js": "cdb52ce25e948af9b122cbcfa695c306d47b50f59a579de9a127351a7b7b0c9a",
     "src/field-zones-v17.js": "850b9bf98091cca5ddea5a553ec28872313e9c70170ecdf4437b3bf9f9ce9422",
     "src/catalog.js": "1e83bd3cad7ddcafff495243ecc0f920e4b6321674e16bc305d4823f9b2fa9e5",
     "src/line-sensor-v18.js": "1af6218e27d054eb0d0e9b2b895863532859e26097ee990656336f71e847f8de",
     "src/line-sensor-v19.js": "58da2ad35448849b4027db7ce8820f0315828bedb074ccc195516a930332bfc2",
-    "qa/physics-v17.test.mjs": "20bc4aa69104a1378cb1ce2d348d2d891ec2074afaf265f761ea2ff0c77ef7d2"
+    "qa/physics-v17.test.mjs": "10c5d0b7707caf0acc8f8bf5ba0444b0f40d11e6358550cb3bc47b18a1cb9362"
   },
   "physicalDeviceTest": false,
   "model": "Deterministic educational motor response and normalized optical footprint; finite contact-limited grasp. No claim of measured motor calibration or spectral infrared reflectance."

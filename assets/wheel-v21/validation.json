@@ -1,0 +1,398 @@
+{
+  "revision": 21,
+  "physicalTest": false,
+  "units": "mm",
+  "plates": {
+    "tt-narrow": {
+      "source": "assets/user-chassis/user-platform-200x138x4-v8.dxf",
+      "sourceSha256": "36928c1b2df94dea07e1e302dc0e820be4ab04a8534dfec455c8fbb12b514080",
+      "originalVolumeMm3": 59517.31891338885,
+      "volumeMm3": 59281.09336283936,
+      "newHoles": [
+        {
+          "x": 0,
+          "z": -37.536,
+          "diameter": 3.3,
+          "purpose": "M3 terrain centre line module"
+        },
+        {
+          "x": -11,
+          "z": -28,
+          "diameter": 2.3,
+          "purpose": "M2 fixed TT optical reader carrier"
+        },
+        {
+          "x": -11,
+          "z": -35,
+          "diameter": 2.3,
+          "purpose": "M2 fixed TT optical reader carrier"
+        },
+        {
+          "x": 11,
+          "z": -28,
+          "diameter": 2.3,
+          "purpose": "M2 fixed TT optical reader carrier"
+        },
+        {
+          "x": 11,
+          "z": -35,
+          "diameter": 2.3,
+          "purpose": "M2 fixed TT optical reader carrier"
+        }
+      ],
+      "newSlots": [
+        {
+          "x": -16.8,
+          "z": -14.10570562,
+          "width": 2.2,
+          "depth": 8,
+          "purpose": "22 x 1 mm authored inner-shaft encoder disk"
+        },
+        {
+          "x": 16.8,
+          "z": -14.10570562,
+          "width": 2.2,
+          "depth": 8,
+          "purpose": "22 x 1 mm authored inner-shaft encoder disk"
+        }
+      ],
+      "outerBoundsUnchanged": true,
+      "validSolid": true,
+      "solidCount": 1,
+      "triangles": 19046,
+      "renderTopology": {
+        "inputVertices": 24936,
+        "inputTriangles": 19280,
+        "vertices": 24861,
+        "triangles": 19046,
+        "weldLimit": 2e-09,
+        "maximumWeldDisplacement": 1.877140660839749e-09,
+        "collapsedFacesRemoved": 234,
+        "duplicateFacesRemoved": 0,
+        "collinearTJunctionsSplit": 0,
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 0,
+        "zeroAreaFaces": 0,
+        "windingConsistent": true,
+        "watertight": true,
+        "faceLocalNormalGroupsPreserved": true,
+        "units": "m",
+        "linearDeflectionMm": 0.04,
+        "angularDeflectionRadians": 0.1
+      },
+      "stlTopology": {
+        "inputVertices": 24861,
+        "inputTriangles": 19046,
+        "vertices": 24851,
+        "triangles": 19036,
+        "weldLimit": 2e-06,
+        "maximumWeldDisplacement": 1.922192036699903e-06,
+        "collapsedFacesRemoved": 10,
+        "duplicateFacesRemoved": 0,
+        "collinearTJunctionsSplit": 0,
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 0,
+        "zeroAreaFaces": 0,
+        "windingConsistent": true,
+        "watertight": true,
+        "faceLocalNormalGroupsPreserved": true,
+        "units": "mm"
+      },
+      "files": [
+        {
+          "filename": "user-platform-200x138x4-v21.stl",
+          "name": "user-platform-200x138x4-v21.stl",
+          "label": "\u041f\u043b\u0430\u0441\u0442\u0438\u043d\u0430 v21 \u00b7 STL",
+          "description": "\u0422\u043e\u043b\u044c\u043a\u043e \u043c\u0435\u0441\u0442\u043d\u044b\u0435 \u043a\u0440\u0435\u043f\u043b\u0435\u043d\u0438\u044f \u0438 \u043f\u0440\u043e\u0440\u0435\u0437\u0438. \u0413\u0435\u043e\u043c\u0435\u0442\u0440\u0438\u044f \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u0430 \u0432 CAD; \u0444\u0438\u0437\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u0441\u0431\u043e\u0440\u043a\u0430 \u043d\u0435 \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u0430.",
+          "mime": "model/stl",
+          "units": "mm",
+          "sha256": "0678c8eae90391ec16127a7db63aeff9553fab990ab5db177363a11015159195",
+          "bytes": 951884,
+          "encoding": "gzip-base64"
+        },
+        {
+          "filename": "user-platform-200x138x4-v21.dxf",
+          "name": "user-platform-200x138x4-v21.dxf",
+          "label": "\u041a\u043e\u043d\u0442\u0443\u0440\u044b v21 \u00b7 DXF",
+          "description": "\u0422\u043e\u043b\u044c\u043a\u043e \u043c\u0435\u0441\u0442\u043d\u044b\u0435 \u043a\u0440\u0435\u043f\u043b\u0435\u043d\u0438\u044f \u0438 \u043f\u0440\u043e\u0440\u0435\u0437\u0438. \u0413\u0435\u043e\u043c\u0435\u0442\u0440\u0438\u044f \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u0430 \u0432 CAD; \u0444\u0438\u0437\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u0441\u0431\u043e\u0440\u043a\u0430 \u043d\u0435 \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u0430.",
+          "mime": "image/vnd.dxf",
+          "units": "mm",
+          "sha256": "00f7c97946d233204dd598cf111329ace2377d7d95e7a85f0998c67ab74cffb5",
+          "bytes": 113119,
+          "encoding": "gzip-base64"
+        },
+        {
+          "filename": "user-platform-200x138x4-v21.svg",
+          "name": "user-platform-200x138x4-v21.svg",
+          "label": "\u041a\u043e\u043d\u0442\u0443\u0440\u044b v21 1:1 \u00b7 SVG",
+          "description": "\u0422\u043e\u043b\u044c\u043a\u043e \u043c\u0435\u0441\u0442\u043d\u044b\u0435 \u043a\u0440\u0435\u043f\u043b\u0435\u043d\u0438\u044f \u0438 \u043f\u0440\u043e\u0440\u0435\u0437\u0438. \u0413\u0435\u043e\u043c\u0435\u0442\u0440\u0438\u044f \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u0430 \u0432 CAD; \u0444\u0438\u0437\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u0441\u0431\u043e\u0440\u043a\u0430 \u043d\u0435 \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u0430.",
+          "mime": "image/svg+xml",
+          "units": "mm",
+          "sha256": "64495f84ec7c6be029adc7a6e57c4662e65657e45c7d12d030ae477e731ea93f",
+          "bytes": 68275,
+          "encoding": "gzip-base64"
+        }
+      ]
+    },
+    "tt-wide": {
+      "source": "assets/user-chassis/user-platform-200x148x4-v8.dxf",
+      "sourceSha256": "8d9ff84d49a7d2782eda72206a948b598c5f51f0d87355ce33829f1d596948b7",
+      "originalVolumeMm3": 67499.44173497151,
+      "volumeMm3": 67263.21618442195,
+      "newHoles": [
+        {
+          "x": 0,
+          "z": -37.536,
+          "diameter": 3.3,
+          "purpose": "M3 terrain centre line module"
+        },
+        {
+          "x": -16,
+          "z": -28,
+          "diameter": 2.3,
+          "purpose": "M2 fixed TT optical reader carrier"
+        },
+        {
+          "x": -16,
+          "z": -35,
+          "diameter": 2.3,
+          "purpose": "M2 fixed TT optical reader carrier"
+        },
+        {
+          "x": 16,
+          "z": -28,
+          "diameter": 2.3,
+          "purpose": "M2 fixed TT optical reader carrier"
+        },
+        {
+          "x": 16,
+          "z": -35,
+          "diameter": 2.3,
+          "purpose": "M2 fixed TT optical reader carrier"
+        }
+      ],
+      "newSlots": [
+        {
+          "x": -21.8,
+          "z": -14.10570562,
+          "width": 2.2,
+          "depth": 8,
+          "purpose": "22 x 1 mm authored inner-shaft encoder disk"
+        },
+        {
+          "x": 21.8,
+          "z": -14.10570562,
+          "width": 2.2,
+          "depth": 8,
+          "purpose": "22 x 1 mm authored inner-shaft encoder disk"
+        }
+      ],
+      "outerBoundsUnchanged": true,
+      "validSolid": true,
+      "solidCount": 1,
+      "triangles": 19138,
+      "renderTopology": {
+        "inputVertices": 25068,
+        "inputTriangles": 19374,
+        "vertices": 24989,
+        "triangles": 19138,
+        "weldLimit": 2e-09,
+        "maximumWeldDisplacement": 1.877140660839749e-09,
+        "collapsedFacesRemoved": 236,
+        "duplicateFacesRemoved": 0,
+        "collinearTJunctionsSplit": 1,
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 0,
+        "zeroAreaFaces": 0,
+        "windingConsistent": true,
+        "watertight": true,
+        "faceLocalNormalGroupsPreserved": true,
+        "units": "m",
+        "linearDeflectionMm": 0.04,
+        "angularDeflectionRadians": 0.1
+      },
+      "stlTopology": {
+        "inputVertices": 24989,
+        "inputTriangles": 19138,
+        "vertices": 24979,
+        "triangles": 19128,
+        "weldLimit": 2e-06,
+        "maximumWeldDisplacement": 1.922192036699903e-06,
+        "collapsedFacesRemoved": 10,
+        "duplicateFacesRemoved": 0,
+        "collinearTJunctionsSplit": 0,
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 0,
+        "zeroAreaFaces": 0,
+        "windingConsistent": true,
+        "watertight": true,
+        "faceLocalNormalGroupsPreserved": true,
+        "units": "mm"
+      },
+      "files": [
+        {
+          "filename": "user-platform-200x148x4-v21.stl",
+          "name": "user-platform-200x148x4-v21.stl",
+          "label": "\u041f\u043b\u0430\u0441\u0442\u0438\u043d\u0430 v21 \u00b7 STL",
+          "description": "\u0422\u043e\u043b\u044c\u043a\u043e \u043c\u0435\u0441\u0442\u043d\u044b\u0435 \u043a\u0440\u0435\u043f\u043b\u0435\u043d\u0438\u044f \u0438 \u043f\u0440\u043e\u0440\u0435\u0437\u0438. \u0413\u0435\u043e\u043c\u0435\u0442\u0440\u0438\u044f \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u0430 \u0432 CAD; \u0444\u0438\u0437\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u0441\u0431\u043e\u0440\u043a\u0430 \u043d\u0435 \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u0430.",
+          "mime": "model/stl",
+          "units": "mm",
+          "sha256": "d9dfa103b3c932e402cddd9277375ca6f3aa81e4fd721663e2d93403bc643adc",
+          "bytes": 956484,
+          "encoding": "gzip-base64"
+        },
+        {
+          "filename": "user-platform-200x148x4-v21.dxf",
+          "name": "user-platform-200x148x4-v21.dxf",
+          "label": "\u041a\u043e\u043d\u0442\u0443\u0440\u044b v21 \u00b7 DXF",
+          "description": "\u0422\u043e\u043b\u044c\u043a\u043e \u043c\u0435\u0441\u0442\u043d\u044b\u0435 \u043a\u0440\u0435\u043f\u043b\u0435\u043d\u0438\u044f \u0438 \u043f\u0440\u043e\u0440\u0435\u0437\u0438. \u0413\u0435\u043e\u043c\u0435\u0442\u0440\u0438\u044f \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u0430 \u0432 CAD; \u0444\u0438\u0437\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u0441\u0431\u043e\u0440\u043a\u0430 \u043d\u0435 \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u0430.",
+          "mime": "image/vnd.dxf",
+          "units": "mm",
+          "sha256": "ba6de57f5e108834a009868167d10130beb1214b0593ee1c24da8eb36b566cc3",
+          "bytes": 115141,
+          "encoding": "gzip-base64"
+        },
+        {
+          "filename": "user-platform-200x148x4-v21.svg",
+          "name": "user-platform-200x148x4-v21.svg",
+          "label": "\u041a\u043e\u043d\u0442\u0443\u0440\u044b v21 1:1 \u00b7 SVG",
+          "description": "\u0422\u043e\u043b\u044c\u043a\u043e \u043c\u0435\u0441\u0442\u043d\u044b\u0435 \u043a\u0440\u0435\u043f\u043b\u0435\u043d\u0438\u044f \u0438 \u043f\u0440\u043e\u0440\u0435\u0437\u0438. \u0413\u0435\u043e\u043c\u0435\u0442\u0440\u0438\u044f \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u0430 \u0432 CAD; \u0444\u0438\u0437\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u0441\u0431\u043e\u0440\u043a\u0430 \u043d\u0435 \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u0430.",
+          "mime": "image/svg+xml",
+          "units": "mm",
+          "sha256": "c41b864abd277ecf31b4eed54c5459b90090a9e651f94326fb001fa07715071c",
+          "bytes": 69694,
+          "encoding": "gzip-base64"
+        }
+      ]
+    },
+    "round": {
+      "source": "assets/round-v9/round-160-plate-v9.dxf",
+      "sourceSha256": "b087e0290b9563e12401c62752c0299ea10120c7a934d3852493942f6c7365aa",
+      "originalVolumeMm3": 67670.02942538411,
+      "volumeMm3": 67500.91749284169,
+      "newHoles": [
+        {
+          "x": -16,
+          "z": -29,
+          "diameter": 3.3,
+          "purpose": "M3 terrain line module"
+        },
+        {
+          "x": 0,
+          "z": -25.25,
+          "diameter": 3.3,
+          "purpose": "M3 terrain line module"
+        },
+        {
+          "x": 16,
+          "z": -29,
+          "diameter": 3.3,
+          "purpose": "M3 terrain line module"
+        },
+        {
+          "x": -40.5,
+          "z": -28,
+          "diameter": 2.3,
+          "purpose": "M2 N20 wheel-aperture reader carrier"
+        },
+        {
+          "x": -40.5,
+          "z": -36,
+          "diameter": 2.3,
+          "purpose": "M2 N20 wheel-aperture reader carrier"
+        },
+        {
+          "x": 40.5,
+          "z": -28,
+          "diameter": 2.3,
+          "purpose": "M2 N20 wheel-aperture reader carrier"
+        },
+        {
+          "x": 40.5,
+          "z": -36,
+          "diameter": 2.3,
+          "purpose": "M2 N20 wheel-aperture reader carrier"
+        }
+      ],
+      "newSlots": [],
+      "outerBoundsUnchanged": true,
+      "validSolid": true,
+      "solidCount": 1,
+      "triangles": 32096,
+      "renderTopology": {
+        "inputVertices": 31998,
+        "inputTriangles": 32096,
+        "vertices": 31998,
+        "triangles": 32096,
+        "weldLimit": 2e-09,
+        "maximumWeldDisplacement": 0.0,
+        "collapsedFacesRemoved": 0,
+        "duplicateFacesRemoved": 0,
+        "collinearTJunctionsSplit": 0,
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 0,
+        "zeroAreaFaces": 0,
+        "windingConsistent": true,
+        "watertight": true,
+        "faceLocalNormalGroupsPreserved": true,
+        "units": "m",
+        "linearDeflectionMm": 0.04,
+        "angularDeflectionRadians": 0.1
+      },
+      "stlTopology": {
+        "inputVertices": 31998,
+        "inputTriangles": 32096,
+        "vertices": 31998,
+        "triangles": 32096,
+        "weldLimit": 2e-06,
+        "maximumWeldDisplacement": 0.0,
+        "collapsedFacesRemoved": 0,
+        "duplicateFacesRemoved": 0,
+        "collinearTJunctionsSplit": 0,
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 0,
+        "zeroAreaFaces": 0,
+        "windingConsistent": true,
+        "watertight": true,
+        "faceLocalNormalGroupsPreserved": true,
+        "units": "mm"
+      },
+      "files": [
+        {
+          "filename": "round-160-plate-v21.stl",
+          "name": "round-160-plate-v21.stl",
+          "label": "\u041f\u043b\u0430\u0441\u0442\u0438\u043d\u0430 v21 \u00b7 STL",
+          "description": "\u0422\u043e\u043b\u044c\u043a\u043e \u043c\u0435\u0441\u0442\u043d\u044b\u0435 \u043a\u0440\u0435\u043f\u043b\u0435\u043d\u0438\u044f \u0438 \u043f\u0440\u043e\u0440\u0435\u0437\u0438. \u0413\u0435\u043e\u043c\u0435\u0442\u0440\u0438\u044f \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u0430 \u0432 CAD; \u0444\u0438\u0437\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u0441\u0431\u043e\u0440\u043a\u0430 \u043d\u0435 \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u0430.",
+          "mime": "model/stl",
+          "units": "mm",
+          "sha256": "5a015234fc4afe197c62bcde0b36842cd249f50be4a7c0fb12f09ee9a2b907bd",
+          "bytes": 1604884,
+          "encoding": "gzip-base64"
+        },
+        {
+          "filename": "round-160-plate-v21.dxf",
+          "name": "round-160-plate-v21.dxf",
+          "label": "\u041a\u043e\u043d\u0442\u0443\u0440\u044b v21 \u00b7 DXF",
+          "description": "\u0422\u043e\u043b\u044c\u043a\u043e \u043c\u0435\u0441\u0442\u043d\u044b\u0435 \u043a\u0440\u0435\u043f\u043b\u0435\u043d\u0438\u044f \u0438 \u043f\u0440\u043e\u0440\u0435\u0437\u0438. \u0413\u0435\u043e\u043c\u0435\u0442\u0440\u0438\u044f \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u0430 \u0432 CAD; \u0444\u0438\u0437\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u0441\u0431\u043e\u0440\u043a\u0430 \u043d\u0435 \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u0430.",
+          "mime": "image/vnd.dxf",
+          "units": "mm",
+          "sha256": "219ec403eb7de1bbbec4c91f9ab667c34d60f82734bcae77615c93412d908490",
+          "bytes": 22560,
+          "encoding": "gzip-base64"
+        },
+        {
+          "filename": "round-160-plate-v21.svg",
+          "name": "round-160-plate-v21.svg",
+          "label": "\u041a\u043e\u043d\u0442\u0443\u0440\u044b v21 1:1 \u00b7 SVG",
+          "description": "\u0422\u043e\u043b\u044c\u043a\u043e \u043c\u0435\u0441\u0442\u043d\u044b\u0435 \u043a\u0440\u0435\u043f\u043b\u0435\u043d\u0438\u044f \u0438 \u043f\u0440\u043e\u0440\u0435\u0437\u0438. \u0413\u0435\u043e\u043c\u0435\u0442\u0440\u0438\u044f \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u0430 \u0432 CAD; \u0444\u0438\u0437\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u0441\u0431\u043e\u0440\u043a\u0430 \u043d\u0435 \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u0430.",
+          "mime": "image/svg+xml",
+          "units": "mm",
+          "sha256": "eb4c9f391e149eb35175c9c202897caf9896ba2111f2a5b3d04fb68072132155",
+          "bytes": 6718,
+          "encoding": "gzip-base64"
+        }
+      ]
+    }
+  },
+  "generatorSha256": "ece59cb7ce916addc8993f13974f7344e1b79e4e14f00bc3dc037a3896cab4ef"
+}

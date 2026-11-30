@@ -51,7 +51,7 @@ export function createProgramBlockV14(type,control='simple') {
   if(SIMPLE_MOTOR_SENSOR_TYPES_V19.includes(type))return {type,fields:{MOTOR:'LEFT'}};
   if(type==='robot_color')return {type,fields:{CHANNEL:'r'}};
   if(type==='robot_key_pressed')return {type,fields:{KEY:'Space'}};
-  if(type==='robot_pointer_x'||type==='robot_pointer_y')return {type,fields:{}};
+  if(['robot_pointer_available','robot_pointer_x','robot_pointer_y'].includes(type))return {type,fields:{}};
   if(type==='robot_motor_stop')return node(type,{},{MOTOR:'ALL'});
   if(type==='robot_wheels')return node(type,{LEFT:val(45),RIGHT:val(45)});
   if(type==='robot_stop')return node(type);
@@ -230,6 +230,7 @@ function evaluate(expr,ctx,state){
     case 'asa_analog_read':return readPin(ctx,state,get('PIN'),true);
     case 'robot_color':return readManipulatorInputV20(state,'color',f.CHANNEL);
     case 'robot_key_pressed':return !!readManipulatorInputV20(state,'keyboard',f.KEY);
+    case 'robot_pointer_available':return !!readManipulatorInputV20(state,'pointerAvailable');
     case 'robot_pointer_x':return readManipulatorInputV20(state,'pointerX');
     case 'robot_pointer_y':return readManipulatorInputV20(state,'pointerY');
     case 'robot_distance':case 'asa_ultrasonic':{
@@ -341,6 +342,7 @@ function codeExpression(expr,python=false,simple=false){if(!expr)return '0';cons
     case 'asa_ultrasonic':return 'distanceCm()';
     case 'robot_color':{const channel=String(f.CHANNEL||'r').toLowerCase();if(!['r','g','b'].includes(channel))throw Error('Канал цвета: r, g или b');return 'sensors.color('+(python?JSON.stringify(channel):'ColorChannel::'+({r:'Red',g:'Green',b:'Blue'}[channel]))+')';}
     case 'robot_key_pressed':{const key=PROGRAM_KEYS_V20[programKeyIndexV20(f.KEY)];return python?'input.key_pressed('+JSON.stringify(key.name)+')':'input.keyPressed('+key.index+')';}
+    case 'robot_pointer_available':return python?'input.pointer_available()':'input.pointerAvailable()';
     case 'robot_pointer_x':return python?'input.pointer_x()':'input.pointerX()';
     case 'robot_pointer_y':return python?'input.pointer_y()':'input.pointerY()';
     case 'robot_distance':return python?'sensors.distance_cm()':'sensors.distanceCm()';

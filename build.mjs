@@ -21,7 +21,7 @@ const bootstrap=await build({stdin:{contents:`import {gunzipSync,strFromU8} from
   const entry=document.createElement('script');entry.textContent=code;document.body.appendChild(entry);entry.remove();
  }catch(error){console.error(error);host.textContent='Не удалось открыть лабораторию: '+error.message;}
 })();`,resolveDir:process.cwd(),sourcefile:'bootstrap-v15.js'},bundle:true,minify:true,format:'iife',target:['chrome100','firefox100','safari16'],write:false,legalComments:'inline',logLevel:'warning'});
-const cssFiles=['styles.css','editors.css','studio-v2.css','constructor-v3.css','ruler-v7.css','field-v9.css','field-v10.css','field-v11.css','field-v12.css','field-v13.css','field-v14.css','studio-v15.css','program-scratch-v15.css','manipulator-v16.css','studio-v17.css','field-inspector-v19.css'];
+const cssFiles=['styles.css','editors.css','studio-v2.css','constructor-v3.css','ruler-v7.css','field-v9.css','field-v10.css','field-v11.css','field-v12.css','field-v13.css','field-v14.css','studio-v15.css','program-scratch-v15.css','manipulator-v16.css','studio-v17.css','field-inspector-v19.css','course-results-v21.css','drawing-view-v21.css','studio-input-controls-v21.css'];
 const css=(await Promise.all(cssFiles.map(file=>readFile('src/'+file,'utf8')))).join('\n');
 const template=await readFile('src/index.html','utf8');
 const licensePaths=['three/LICENSE','cannon-es/LICENSE','scratch-blocks/LICENSE','fflate/LICENSE'];
@@ -36,10 +36,10 @@ const boot=bootstrap.outputFiles[0].text.replace(/<\/script/gi,'<\\/script');
 const html=template.replace('/*APP_STYLES*/',()=>css).replace('<script>/*APP_SCRIPT*/</script>',()=>'<script id="asa-payload-v15" type="application/gzip-base64" data-sha256="'+createHash('sha256').update(script).digest('hex')+'">'+packed.toString('base64')+'</script><script>'+boot+'</script>').replace('</head>',()=>'<!-- Third-party licenses\n'+licenses.join('\n\n')+'\n-->\n</head>');
 if(Buffer.byteLength(html)>25*1024*1024)throw Error('Standalone HTML exceeds 25 MiB');
 await mkdir('dist',{recursive:true});
-for(const file of await readdir('dist'))if(/^__qa-.*\.html$/.test(file)||(/^ASA-Robotics-Studio-v\d+\.html$/.test(file)&&file!=='ASA-Robotics-Studio-v20.html'))await unlink('dist/'+file);
+for(const file of await readdir('dist'))if(/^__qa-.*\.html$/.test(file)||(/^ASA-Robotics-Studio-v\d+\.html$/.test(file)&&file!=='ASA-Robotics-Studio-v21.html'))await unlink('dist/'+file);
 await writeFile('dist/index.html',html);
 await copyFile('dist/index.html','dist/ASA-Robotics-Studio.html');
-await copyFile('dist/index.html','dist/ASA-Robotics-Studio-v20.html');
+await copyFile('dist/index.html','dist/ASA-Robotics-Studio-v21.html');
 await copyFile('dist/index.html','main.html');
 await mkdir('assets/validation',{recursive:true});
 await writeFile(STANDALONE_REPORT,JSON.stringify(buildEvidence(process.cwd(),Buffer.from(html),createHash('sha256').update(script).digest('hex')),null,2)+'\n');

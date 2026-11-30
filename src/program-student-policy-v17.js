@@ -12,7 +12,7 @@ export function studentProjectTransportV17(document){
   // Whitelisting the bank and rebuilding each entry removes every block graph,
   // including inactive workspaces and unrecognized nested transport fields.
   const bank={};
-  for(const family of ['mobile','arm-articulated','arm-parallel']){
+  for(const family of ['mobile','arm-articulated','arm-articulated-long','arm-parallel']){
     const program=document.robotProgramBank?.[family];
     if(program&&typeof program==='object'&&!Array.isArray(program))bank[family]=studentProgramTransportV17(program);
   }

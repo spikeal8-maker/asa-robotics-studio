@@ -4,7 +4,7 @@
 import {readProgramSensorValueV20,requireProgramSensorV20,requireProgramHardwareDistanceV20} from './manipulator-inputs-v20.js';
 import {readMotorTelemetryV19} from './program-simple-v16.js';
 export const STUDIO_VALUE_CALLS_V17=Object.freeze({
-  _asaColor:[1,1],_asaKeyPressed:[1,1],_asaPointerX:[0,0],_asaPointerY:[0,0],
+  _asaColor:[1,1],_asaKeyPressed:[1,1],_asaPointerAvailable:[0,0],_asaPointerX:[0,0],_asaPointerY:[0,0],
   _asaDistance:[0,0],_asaReflection:[1,1],_asaLine:[1,1],_asaPulse:[2,3],
   _asaMotorAngle:[1,1],_asaMotorTurns:[1,1],_asaMotorPower:[1,1],
   _asaServoRead:[1,1],_asaFmod:[2,2],_asaInt:[1,1],_asaFloorDiv:[2,2],
@@ -27,6 +27,7 @@ export function studioValueV17(name,args,inputs,validateOnly=false){
   const capability={_asaDistance:'distance',_asaReflection:'reflection',_asaLine:'line',_asaMotorAngle:'motor',_asaMotorTurns:'motor',_asaMotorPower:'motor'}[name];if(capability)requireProgramSensorV20(observation.capabilities,capability);
   if(name==='_asaColor')return readProgramSensorValueV20(observation,'color',args[0]);
   if(name==='_asaKeyPressed')return readProgramSensorValueV20(observation,'keyboard',args[0]);
+  if(name==='_asaPointerAvailable')return readProgramSensorValueV20(observation,'pointerAvailable');
   if(name==='_asaPointerX'||name==='_asaPointerY')return readProgramSensorValueV20(observation,name==='_asaPointerX'?'pointerX':'pointerY');
   if(name==='_asaDistance')return observation.isManipulator?readProgramSensorValueV20(observation,'distance'):finite(observation.distanceCm??999);
   if(name==='_asaReflection')return finite(observation.reflection?.[index(args[0])]??1023);

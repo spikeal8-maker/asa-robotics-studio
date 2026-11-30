@@ -9,13 +9,14 @@ const icon=kind=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 const jointDescriptions=kind=>['Поворот всей руки вокруг вертикальной оси','Подъём основного звена',kind==='parallel'?'Поворот второго звена относительно вертикального рычага':'Поворот предплечья относительно плеча',kind==='parallel'?'Вращение инструмента вокруг вертикальной оси; наклон сохраняется':'Наклон кисти относительно предплечья','Независимое вращение инструмента вокруг его собственной оси'];
 
 export function manipulatorCardsHTML(robot){
- return `<div class="arm-ready-cards" role="group" aria-label="Стационарные манипуляторы">${MANIPULATOR_PRESETS.map(p=>`<button type="button" class="arm-ready-card${robot.manipulator?.kind===p.kind?' selected':''}" data-cu-action="kit-${p.id}" aria-pressed="${robot.manipulator?.kind===p.kind}" title="${p.label} · ${p.description}">${manipulatorPreviewSVG(p.kind)}<strong>${p.label}</strong><small>${p.description}</small></button>`).join('')}</div>`;
+ const arm=normalizeManipulator(robot.manipulator),selected=p=>arm?.kind===p.kind&&arm?.profile===p.profile;
+ return `<div class="arm-ready-cards" role="group" aria-label="Стационарные манипуляторы">${MANIPULATOR_PRESETS.map(p=>`<button type="button" class="arm-ready-card${selected(p)?' selected':''}" data-cu-action="kit-${p.id}" aria-pressed="${selected(p)}" title="${p.label} · ${p.description}">${manipulatorPreviewSVG(p.kind)}<strong>${p.label}</strong><small>${p.description}</small></button>`).join('')}</div>`;
 }
 export function manipulatorControlsHTML(robot){
  const a=normalizeManipulator(robot.manipulator);if(!a)return '';
  const labels=manipulatorJointLabels(a.kind),descriptions=jointDescriptions(a.kind);
  return `<section class="arm-inspector arm-inspector-v16" aria-label="Управление манипулятором">
-  <header class="arm-heading"><div><h3>${a.kind==='parallel'?'Параллелограмм':'Угловой манипулятор'}</h3><span>Неподвижное основание</span></div><span class="arm-axis-count">${a.angles.length===5?'5 осей':'4 оси'}</span></header>
+  <header class="arm-heading"><div><h3>${a.kind==='parallel'?'Параллелограмм':a.profile==='long-reach'?'Большой угловой':'Угловой манипулятор'}</h3><span>${a.profile==='long-reach'?'Звенья 180 / 190 мм':'Неподвижное основание'}</span></div><span class="arm-axis-count">${a.angles.length===5?'5 осей':'4 оси'}</span></header>
   <div class="arm-tool-picker" role="group" aria-label="Рабочий инструмент">${MANIPULATOR_TOOLS.map(t=>`<button type="button" data-arm-tool="${t.id}" aria-pressed="${a.tool===t.id}" class="${a.tool===t.id?'selected':''}" title="Установить: ${t.label}">${icon(t.id)}<span>${t.label}</span></button>`).join('')}</div>
   <section class="arm-tool-operation" aria-label="Действие инструмента">
    <div data-arm-tool-settings="gripper"${a.tool!=='gripper'?' hidden':''}><label class="arm-joint-row arm-grip-row"><span>Раскрытие</span><output data-arm-gripper-output>${Math.round(a.gripper*100)}%</output><input type="range" data-arm-gripper min="0" max="100" step="1" value="${a.targetGripper*100}" aria-label="Раскрытие захвата"></label><div class="arm-grip-scale"><span>Закрыт</span><span>Открыт</span></div></div>
@@ -49,7 +50,7 @@ export function updateManipulatorControls(root,state){
  const p=getManipulatorPose(state.robot),coordinates=p.tcp.toArray().map(n=>Math.round(n*1000));
  const tcp=root.querySelector('[data-arm-tcp]');if(tcp)tcp.textContent=coordinates.join(' / ');
  root.querySelectorAll('[data-arm-coordinate]').forEach(e=>e.textContent=coordinates[+e.dataset.armCoordinate]);
- const status=root.querySelector('[data-arm-status]');if(status)status.textContent=state.sim.armBlocked?'Достигнута поверхность. Измените угол.':state.sim.running?'Выполняется программа':'Ручное управление';
+ const status=root.querySelector('[data-arm-status]');if(status)status.textContent=state.sim.armBlocked?(String(state.sim.armBlockedBy||'').startsWith('self:')?'Части руки соприкоснулись. Отведите сустав.':'Достигнута поверхность. Измените угол.'):state.sim.running?'Выполняется программа':'Ручное управление';
  const toolStatus=root.querySelector('[data-arm-tool-status]'),physicalStatus=state.sim.armToolStatus||state.sim.manipulatorTool?.message;
  if(toolStatus)toolStatus.textContent=(typeof physicalStatus==='string'?physicalStatus:physicalStatus?.message)||(a.tool==='gripper'?`Просвет между губками ${Math.round(getManipulatorToolPose(state.robot).opening*1000)} мм`:a.tool==='suction'?(a.toolActive?'Вакуум включён · ожидает контакт':'Вакуум выключен'):(a.toolActive?'Рисование включено · ожидает касание':'Рисование выключено'));
 }

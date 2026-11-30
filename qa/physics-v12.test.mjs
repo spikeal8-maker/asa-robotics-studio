@@ -116,12 +116,13 @@ test('an explicit finish waits for checkpoint order and produces one completion'
  updateCourse(state,{x:0,z:-.2},{x:0,z:-.6},1);assert.equal(state.sim.course.finished,true);assert.equal(state.sim.course.completion,'finish-zone');assert.equal(state.sim.course.events.filter(event=>event.type==='finish').length,1);
 });
 
-test('simulation stops on finish by default and can explicitly keep driving afterwards',()=>{
+test('finish records the result and keeps driving for both values of the legacy stopAtFinish flag',()=>{
  for(const stopAtFinish of [true,false]){
-  const state=stateWith(simpleRobot(),[zone('finish','finish',-.3)],{stopAtFinish});state.sim.running=true;run(state,2,{...idle,speed:.6});
-  assert.equal(state.sim.course.finished,true);assert.equal(state.sim.running,!stopAtFinish);assert.equal(state.sim.experienceEvents.filter(event=>event.type==='finish').length,1);
-  if(stopAtFinish){assert.equal(state.sim.status,'Финиш');near(state.sim.left,0);near(state.sim.right,0);assert.ok(state.sim.z>-.27);}else assert.ok(state.sim.z<-.35);
-  run(state,1,{...idle,speed:.6});assert.equal(state.sim.experienceEvents.filter(event=>event.type==='finish').length,1);
+  const state=stateWith(simpleRobot(),[zone('finish','finish',-.3)],{stopAtFinish,width:5,depth:5,border:false});state.sim.running=true;run(state,2,{...idle,speed:.6});
+  assert.equal(state.sim.course.finished,true);assert.equal(state.sim.running,true);assert.equal(state.sim.experienceEvents.filter(event=>event.type==='finish').length,1);
+  assert.ok(state.sim.z<-.35);assert.ok(state.sim.left>0);assert.ok(state.sim.right>0);
+  const position=state.sim.z,finishTime=state.sim.course.finishTime;
+  run(state,1,{...idle,speed:.6});assert.ok(state.sim.z<position-.1);assert.equal(state.sim.course.finishTime,finishTime);assert.equal(state.sim.experienceEvents.filter(event=>event.type==='finish').length,1);
  }
 });
 

@@ -1,17 +1,19 @@
 /** Installed sensor capabilities and ephemeral human input for the teaching VM.
  * No text, events, mouse buttons or runtime samples are saved in the project.
  * Field coordinates use metres internally; the public teaching API uses cm. */
-const labels={distance:'датчик расстояния',color:'датчик цвета',keyboard:'клавиатура',pointer:'указатель',reflection:'датчик линии',line:'датчик линии',motor:'датчик колёсного привода'};
+import {isAnalogLineSensorV19} from './line-sensor-v19.js';
+const labels={distance:'датчик расстояния',color:'датчик цвета',keyboard:'клавиатура',pointer:'указатель',reflection:'аналоговый датчик линии (AO)',line:'датчик линии',motor:'датчик колёсного привода'};
 const installed=value=>typeof value==='string'&&value.length>0&&value!=='none';
 export function programSensorCapabilitiesV20(robot={}){
   if(robot.manipulator){const sensors=robot.manipulator.sensors||{};return Object.freeze({distance:sensors.distance===true,color:sensors.color===true,keyboard:sensors.keyboard===true,pointer:sensors.pointer===true,reflection:false,line:false,motor:false});}
   const line=installed(robot.parts?.lineSensor)&&robot.lineSensorCount!==0;
-  return Object.freeze({distance:installed(robot.parts?.sensor),reflection:line,line,color:false,keyboard:false,pointer:false,motor:true});
+  const reflection=line&&(isAnalogLineSensorV19(robot.parts.lineSensor)||robot.parts.lineSensor==='lineSensor-qtr');
+  return Object.freeze({distance:installed(robot.parts?.sensor),reflection,line,color:false,keyboard:robot.inputs?.keyboard!==false,pointer:robot.inputs?.pointer!==false,motor:true});
 }
 export function requireProgramSensorV20(capabilities,name){if(!capabilities?.[name])throw new Error('Не установлен '+(labels[name]||name));}
 export function programHardwareDistanceAvailableV20(robot={}){return !robot.manipulator&&programSensorCapabilitiesV20(robot).distance;}
 export function requireProgramHardwareDistanceV20(available){if(available!==true)throw new Error('Аппаратный дальномер не установлен: виртуальному датчику манипулятора не назначена распиновка TRIG/ECHO');}
-export const PROGRAM_SENSOR_BLOCKS_V20=Object.freeze({robot_distance:'distance',robot_reflectance:'reflection',robot_line:'line',robot_color:'color',robot_key_pressed:'keyboard',robot_pointer_x:'pointer',robot_pointer_y:'pointer',robot_motor_angle:'motor',robot_motor_turns:'motor',robot_motor_power:'motor'});
+export const PROGRAM_SENSOR_BLOCKS_V20=Object.freeze({robot_distance:'distance',robot_reflectance:'reflection',robot_line:'line',robot_color:'color',robot_key_pressed:'keyboard',robot_pointer_available:'pointer',robot_pointer_x:'pointer',robot_pointer_y:'pointer',robot_motor_angle:'motor',robot_motor_turns:'motor',robot_motor_power:'motor'});
 export function programSensorBlockAvailableV20(type,robot){const capability=PROGRAM_SENSOR_BLOCKS_V20[type];return !capability||programSensorCapabilitiesV20(robot)[capability];}
 
 const specialKeys=[['Пробел','Space','space'],['↑','ArrowUp','up'],['↓','ArrowDown','down'],['←','ArrowLeft','left'],['→','ArrowRight','right'],['Enter','Enter','enter'],['Escape','Escape','escape']];
@@ -56,6 +58,10 @@ export function readProgramSensorValueV20(observation,name,arg){
     requireProgramSensorV20(capabilities,'keyboard');
     return observation.input?.keys?.includes(programKeyIndexV20(arg))?1:0;
   }
+  if(name==='pointerAvailable'){
+    requireProgramSensorV20(capabilities,'pointer');
+    return observation.input?.pointer?1:0;
+  }
   if(name==='pointerX'||name==='pointerY'){
     requireProgramSensorV20(capabilities,'pointer');
     return finite(observation.input?.pointer?.[name==='pointerX'?'x':'y'],'Наведите указатель на поле, чтобы получить координаты');
@@ -71,31 +77,47 @@ export function installManipulatorInputsV20({target,getState,toField,isActive=()
   const document=target.ownerDocument;let lastState=null,disposed=false;
   const editable=element=>!!element?.closest?.('input,textarea,select,[contenteditable]:not([contenteditable="false"]),[role="textbox"]');
   const owner={active:state=>!disposed&&!document.hidden&&getState()===state&&isActive()};
+  const keyOwners=new Map();
+  function keyOwner(source){let token=keyOwners.get(source);if(!token){token={active:owner.active};keyOwners.set(source,token);}return token;}
   function releasePointer(state){const value=state&&snapshots.get(state);if(value?.pointerOwner===owner){value.pointer=null;value.pointerOwner=null;}}
-  function release(state){const value=state&&snapshots.get(state);if(value)for(const [key,owners] of value.pressed){owners.delete(owner);if(!owners.size)value.pressed.delete(key);}releasePointer(state);}
+  function release(state){const value=state&&snapshots.get(state);if(value)for(const [key,owners] of value.pressed){for(const token of keyOwners.values())owners.delete(token);if(!owners.size)value.pressed.delete(key);}releasePointer(state);}
   function current(){const state=getState();if(state!==lastState){release(lastState);lastState=state;}return state&&typeof state==='object'?state:null;}
-  function clear(){release(lastState);release(current());}
-  function clearAll(){clearManipulatorInputsV20(lastState);clearManipulatorInputsV20(current());}
+  function clear(){release(lastState);release(current());keyOwners.clear();}
+  function clearAll(){clearManipulatorInputsV20(lastState);clearManipulatorInputsV20(current());keyOwners.clear();}
+  function pressKey(key,source='screen'){
+    const state=current();if(!state||!owner.active(state)||!state.sim?.running||!programSensorCapabilitiesV20(state.robot).keyboard)return false;
+    const index=programKeyIndexV20(key),value=snapshot(state);if(!value.pressed.has(index))value.pressed.set(index,new Set());value.pressed.get(index).add(keyOwner(source));return true;
+  }
+  function releaseKey(key,source='screen'){
+    const state=current(),token=keyOwners.get(source);if(!state||!token)return;
+    const index=programKeyIndexV20(key),value=snapshots.get(state),owners=value?.pressed.get(index);owners?.delete(token);if(owners&&!owners.size)value.pressed.delete(index);
+    if(source!=='physical'&&(!value||![...value.pressed.values()].some(pressed=>pressed.has(token))))keyOwners.delete(source);
+  }
+  function setPointerFromClient(x,y){
+    const state=current();if(!state||!owner.active(state)||!programSensorCapabilitiesV20(state.robot).pointer){releasePointer(state);return null;}
+    const point=toField(x,y),fieldX=point?.x,fieldY=point?.z??point?.y;
+    const value=snapshot(state);value.pointer=Number.isFinite(fieldX)&&Number.isFinite(fieldY)?{x:fieldX*100,y:fieldY*100}:null;value.pointerOwner=value.pointer?owner:null;return value.pointer?{...value.pointer}:null;
+  }
   function keydown(event){
     const state=current();if(!state)return;
     if(!isActive())return;
     if(document.hidden||editable(event.target)||editable(document.activeElement)||event.isComposing||event.ctrlKey||event.altKey||event.metaKey){clearAll();return;}
     if(!state.sim?.running||!programSensorCapabilitiesV20(state.robot).keyboard){snapshots.get(state)?.pressed.clear();return;}
-    const key=PROGRAM_KEYS_V20.find(item=>item.code===event.code);if(key){const value=snapshot(state);if(!value.pressed.has(key.index))value.pressed.set(key.index,new Set());value.pressed.get(key.index).add(owner);}
+    const key=PROGRAM_KEYS_V20.find(item=>item.code===event.code);if(key)pressKey(key.index,'physical');
   }
-  function keyup(event){const state=current(),key=PROGRAM_KEYS_V20.find(item=>item.code===event.code);if(state&&key)snapshots.get(state)?.pressed.delete(key.index);}
+  function keyup(event){const key=PROGRAM_KEYS_V20.find(item=>item.code===event.code);if(key)releaseKey(key.index,'physical');}
   function focusin(event){if(editable(event.target))clearAll();}
   function pointermove(event){
     const state=current();if(!state)return;
     if(!isActive())return;
+    if(event.pointerType==='touch'||event.pointerType==='pen'||event.target?.closest?.('[data-studio-input-controls]'))return;
     if(document.hidden||editable(event.target)||!programSensorCapabilitiesV20(state.robot).pointer){releasePointer(state);return;}
-    const point=toField(event.clientX,event.clientY),x=point?.x,y=point?.z??point?.y;
-    const value=snapshot(state);value.pointer=Number.isFinite(x)&&Number.isFinite(y)?{x:x*100,y:y*100}:null;value.pointerOwner=value.pointer?owner:null;
+    setPointerFromClient(event.clientX,event.clientY);
   }
   function pointerleave(){releasePointer(current());}
   function visibility(){if(document.hidden)clearAll();}
   hostWindow.addEventListener('keydown',keydown);hostWindow.addEventListener('keyup',keyup);hostWindow.addEventListener('blur',clearAll);
   document.addEventListener('focusin',focusin);document.addEventListener('visibilitychange',visibility);
   target.addEventListener('pointermove',pointermove);target.addEventListener('pointerleave',pointerleave);
-  return {clear,dispose(){if(disposed)return;disposed=true;clear();hostWindow.removeEventListener('keydown',keydown);hostWindow.removeEventListener('keyup',keyup);hostWindow.removeEventListener('blur',clearAll);document.removeEventListener('focusin',focusin);document.removeEventListener('visibilitychange',visibility);target.removeEventListener('pointermove',pointermove);target.removeEventListener('pointerleave',pointerleave);}};
+  return {clear,pressKey,releaseKey,setPointerFromClient,clearPointer:()=>releasePointer(current()),dispose(){if(disposed)return;clear();disposed=true;keyOwners.clear();hostWindow.removeEventListener('keydown',keydown);hostWindow.removeEventListener('keyup',keyup);hostWindow.removeEventListener('blur',clearAll);document.removeEventListener('focusin',focusin);document.removeEventListener('visibilitychange',visibility);target.removeEventListener('pointermove',pointermove);target.removeEventListener('pointerleave',pointerleave);}};
 }

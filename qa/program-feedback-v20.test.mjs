@@ -143,7 +143,7 @@ check('pointer needs a real field observation and deactivated sensors cannot rev
 check('new sensor and input command references compile and execute in both text languages',()=>{
  for(const language of ['cpp','python']){
   const robot=arm({distance:true,color:true,keyboard:true,pointer:true});for(const entry of programCommandReferenceV17('simple',language,robot).filter(item=>['distance','color','key_pressed','pointer_x','pointer_y'].includes(item.id))){
-   const s=state({robot,mode:language,blank:true}),h=inputHarness(s),source=language==='cpp'?'void setup(){'+entry.example+'} void loop(){}':'def setup():\n    '+entry.example+'\ndef loop():\n    pass';s.program.codeDrafts[programCodeKeyV17(s.program,s.robot)]={text:source,generatedFrom:''};try{h.move(13,27);assert.equal(run(s).error,null,entry.id+' '+language);}finally{h.dispose();}
+   const s=state({robot,mode:language,blank:true}),h=inputHarness(s),source=language==='cpp'?'void setup(){'+entry.example+'} void loop(){}':'def setup():\n'+entry.example.split('\n').map(line=>'    '+line).join('\n')+'\ndef loop():\n    pass';s.program.codeDrafts[programCodeKeyV17(s.program,s.robot)]={text:source,generatedFrom:''};try{h.move(13,27);assert.equal(run(s).error,null,entry.id+' '+language);}finally{h.dispose();}
   }
  }
 });

@@ -1,0 +1,63 @@
+{
+  "revision": 21,
+  "status": "PASS_REVIEWED_SCOPES",
+  "records": [
+    {
+      "path": "docs/execution/review-v21-integration-independent.json",
+      "sha256": "fa9c827c0a306b6e1a6720d0880090112bbe3209492810c530d56fe81bb8fa5b",
+      "status": null,
+      "currentSourceCount": 7,
+      "currentSourceMismatch": []
+    },
+    {
+      "path": "docs/execution/review-v21-legacy-fixtures-independent.json",
+      "sha256": "f6f06be192d5bb3fe8ad9eb1369a8c001bc37163cb63d285541cd24b0e3e2a36",
+      "status": "PASS",
+      "currentSourceCount": 4,
+      "currentSourceMismatch": []
+    },
+    {
+      "path": "docs/execution/review-v21-mechanics-independent.json",
+      "sha256": "45cb4b1ad4a6f1b829868a7be98b53e3fadb2613a42399faf38351e783f4cd11",
+      "status": null,
+      "currentSourceCount": 8,
+      "currentSourceMismatch": []
+    },
+    {
+      "path": "docs/execution/review-v21-programming-independent.json",
+      "sha256": "8d691396ecd408acd2aa8441136af9148b6851ff92ff934e20ab4eedee65fe5f",
+      "status": "PASS",
+      "currentSourceCount": 14,
+      "currentSourceMismatch": []
+    },
+    {
+      "path": "docs/execution/review-v21-render-detail-independent.json",
+      "sha256": "4e9ed690fb03b0bb367c7f494667def2bdb159e950464ce32ef7ba59a33a9f49",
+      "status": "PASS",
+      "currentSourceCount": 12,
+      "currentSourceMismatch": []
+    },
+    {
+      "path": "docs/execution/review-v21-task-programs-independent.json",
+      "sha256": "086525fe257b3d5e582c2c84feab7f1a0a7cfa8d625a04b3ca9cc5cb8649ab94",
+      "status": null,
+      "currentSourceCount": 9,
+      "currentSourceMismatch": []
+    },
+    {
+      "path": "docs/execution/review-v21-wheel-independent.json",
+      "sha256": "e3130282feabf60043b8e2959b211bf92df3510ce2afe50bd6092a49a67e03fd",
+      "status": "PASS",
+      "currentSourceCount": 12,
+      "currentSourceMismatch": []
+    }
+  ],
+  "historicalEvidencePolicy": "Mechanics and render reviews retain source maps and timing reports of their actual independent probes. Current accepted source maps and explicit task delta are verified here. Final canonical reports are separately bound to the release source digest; historical measurements are not relabelled.",
+  "sourceDigest": "bfefb1fb90ccca09f6c6b286d7b8e9c0198013a36f138eaea4a3c09cf5fbf4f2",
+  "physicalDeviceTest": false,
+  "knownLimits": [
+    "Inherited 2mm mini LOD hides some M2 holes; full CAD/field stay open.",
+    "Hardware manufacture/traction calibration and a physical phone were not tested.",
+    "Serial J5 is virtual-simple-mode only; fixed Arduino map remains J1–J4 plus gripper."
+  ]
+}

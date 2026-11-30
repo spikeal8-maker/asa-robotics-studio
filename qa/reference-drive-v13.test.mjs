@@ -29,9 +29,9 @@ function drive(id,kit){
  measurements[id]||={};measurements[id][kit]=result;
  assert.equal(state.sim.course.finished,true,`${id}/${kit}: ${state.sim.status} at ${state.sim.x}, ${state.sim.z}`);
  assert.deepEqual(state.sim.course.passed,expected);assert.equal(unreadableFrames,0,'actual TCRT5000 probes must remain within the configured 15 mm range');
- assert.ok(maxGap<=.015001);assert.equal(state.sim.running,false);assert.equal(state.sim.status,'Финиш');assert.equal(state.sim.left,0);assert.equal(state.sim.right,0);
+ assert.ok(maxGap<=.015001);assert.equal(state.sim.running,true);assert.ok(Math.abs(state.sim.left)+Math.abs(state.sim.right)>0,'finish must not replace the drive commands');
  assert.equal(state.sim.course.events.filter(event=>event.type==='start').length,1);assert.equal(state.sim.course.events.filter(event=>event.type==='finish').length,1);assert.equal(state.sim.experienceEvents.filter(event=>event.type==='finish').length,1);
- const pose=[state.sim.x,state.sim.z];stepSimulation(state,.1,commands);assert.deepEqual([state.sim.x,state.sim.z],pose);assert.equal(state.sim.experienceEvents.filter(event=>event.type==='finish').length,1);
+ const pose=[state.sim.x,state.sim.z],finishTime=state.sim.course.finishTime;stepSimulation(state,.1,commands);assert.ok(Math.hypot(state.sim.x-pose[0],state.sim.z-pose[1])>.0001,'the active drive must continue after the finish');assert.equal(state.sim.course.finishTime,finishTime);assert.equal(state.sim.experienceEvents.filter(event=>event.type==='finish').length,1);
  if(id==='s-line'){
   assert.equal(preset.field.width,3.8);assert.equal(preset.field.depth,2.4);assert.equal(preset.lines[0].width,.05);assert.ok(travel>11.5&&travel<13.5);assert.equal(peak,0);
  }else{
@@ -46,7 +46,7 @@ for(const kit of ['default','round'])test(`the ${kit} robot completes the modula
 after(()=>{
  const sources=['src/physics.js','src/reference-courses-v13.js','src/field-catalog-v9.js','qa/reference-drive-v13.test.mjs'];
  const report={revision:13,passed:checks.filter(check=>check.passed).length,failed:checks.filter(check=>!check.passed).length,checks,measurements,physicalDeviceTest:false,
-  scope:'Actual standard assemblies run with the existing vector-guided line demonstration, real support poses, component clearance, 15 mm optical range, ordered checkpoints and stop at finish. This validates simulator traversability, not a hardware line algorithm, torque, traction or universal junction navigation.',
+  scope:'Actual standard assemblies run with the existing vector-guided line demonstration, real support poses, component clearance, 15 mm optical range, ordered checkpoints and finish registration while the drive continues. This validates simulator traversability, not a hardware line algorithm, torque, traction or universal junction navigation. The v21 program-stop acceptance uses the real optical stripe in separate program-v21 scenarios.',
   sourceSha256:Object.fromEntries(sources.map(path=>[path,createHash('sha256').update(readFileSync(new URL('../'+path,import.meta.url))).digest('hex')]))};
  mkdirSync(new URL('../assets/validation/',import.meta.url),{recursive:true});writeFileSync(new URL('../assets/validation/reference-drive-v13.json',import.meta.url),JSON.stringify(report,null,2)+'\n');
 });

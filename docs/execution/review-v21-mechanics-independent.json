@@ -1,0 +1,1433 @@
+{
+  "revision": 21,
+  "review": "Independent mechanics and shared compound-body integration review",
+  "actor": "/root/wheel_v21",
+  "reviewer": "/root/wheel_v21",
+  "implementer": "/root/audit_mechanics",
+  "sharedPhysicsImplementer": "/root",
+  "completedAt": "2026-11-30T21:16:40.832Z",
+  "baselineCommit": "88d60e0258b2fdd2b54d0731c0bd538e2684ec90",
+  "verdict": "PASS",
+  "openFindings": [],
+  "independence": {
+    "scope": [
+      "src/manipulator-v15.js",
+      "src/manipulator-physics-v16.js",
+      "src/manipulator-sensors-v20.js",
+      "src/manipulator-sensor-contract-v20.js",
+      "src/manipulator-task-v17.js",
+      "src/manipulator-task-runtime-v17.js",
+      "src/manipulator-ui-v15.js",
+      "src/physics.js"
+    ],
+    "productionChangesByReviewer": [],
+    "qaChangesByReviewer": [],
+    "excludedSelfAuthored": [
+      "src/robot-model.js",
+      "src/robot-presets-v14.js",
+      "src/encoder-v19.js",
+      "src/assembly-layout-v6.js",
+      "src/layout-settings-v6.js",
+      "src/round-platform-v8.js",
+      "src/fabrication-selection-v6.js",
+      "src/wheel-parts-v21.js",
+      "assets/wheel-v21/",
+      "qa/wheel-v21.test.mjs"
+    ],
+    "note": "Wheel-owned files are dependencies of the fixtures, not independently approved by their own implementer. All arm repairs were made by the arm author; the shared body transform patch was owned by root. The reviewer wrote only this report and ignored local probe receipts."
+  },
+  "sourceSha256": {
+    "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
+    "src/manipulator-physics-v16.js": "0576cd03268c3520fea016045a5c69ab3afa1d8c81cb7c11b9563eb95e1de191",
+    "src/manipulator-sensors-v20.js": "586c5ce5ae36930aad9a15e4cb64e498a6995e9998249a20b053979b95974ae2",
+    "src/manipulator-sensor-contract-v20.js": "ae7dd6dff4107f6208859dd4b66e7898691ddc1976933df9894614abc4795056",
+    "src/manipulator-task-v17.js": "e992dcc89e6218b77e57ccd341a4b1bde08514ca6c25ace768b9ce33de50c183",
+    "src/manipulator-task-runtime-v17.js": "0435e2b1310a04077dc2ffb77fae6f684e7e7c4f957d82d196e7ea664dc4ee9c",
+    "src/manipulator-ui-v15.js": "639f8fd3413b4b96bdbde85495646ad1948d085a14db6796ba9bbd64451dc77f",
+    "src/physics.js": "bb55b94582984c67d4d6691dff52c4249748507f9912f1bea53517296f179263"
+  },
+  "supportingSha256": {
+    "src/field-properties-v10.js": "5d9cb2f465863edd2ec39994d9b57166c0a72338508b7294e8b3323a62a5b26e",
+    "src/field-runtime-v9.js": "0b4313647f4b365f4bcfa08a497064c7043d6184600185aaa82199087b57eb94",
+    "src/field-geometry-v8.js": "569beb24b86669fe7ac11c7f2fbb69c405e351e97193f895bdf2081305d87c9e",
+    "src/robot-presets-v14.js": "7cc645041e653d6482feb172f7d8729ae085c2422c3458abf244bf6335a59b62",
+    "src/robot-model.js": "9a9f02877c15a24eb926ccac291609b2f69aa73c7c4ae73e2980639fbf3b0410",
+    "qa/manipulator-v21.test.mjs": "27afce7ba75f36074544962ec9fef047918a57a27883f5cb8e976f7daa287bf3"
+  },
+  "acceptedAuthorFreeze": {
+    "sourceDigest": "a6d65a758af7ee96a74ac39120bcbf10ec24546dab79a313f0c035aca85aacb7",
+    "sourceSha256": {
+      "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
+      "src/manipulator-physics-v16.js": "0576cd03268c3520fea016045a5c69ab3afa1d8c81cb7c11b9563eb95e1de191",
+      "src/manipulator-sensors-v20.js": "586c5ce5ae36930aad9a15e4cb64e498a6995e9998249a20b053979b95974ae2",
+      "src/manipulator-sensor-contract-v20.js": "ae7dd6dff4107f6208859dd4b66e7898691ddc1976933df9894614abc4795056",
+      "src/manipulator-task-v17.js": "9c9d7acfebe604bc13d5d133c713b52865a7e31be65540e4755014fccc998d83",
+      "src/manipulator-task-runtime-v17.js": "0435e2b1310a04077dc2ffb77fae6f684e7e7c4f957d82d196e7ea664dc4ee9c",
+      "src/manipulator-ui-v15.js": "639f8fd3413b4b96bdbde85495646ad1948d085a14db6796ba9bbd64451dc77f",
+      "src/manipulator-v16.css": "accf1a2d0a57199a58f0a6393a937dfff9e56f498c0c184187933289e311cc0f",
+      "src/pen-strokes-v16.js": "dcf9fb9a042fef7ad43b74df2944090aeb9f8e838a3969c404b0e7ff15415b0e",
+      "src/physics.js": "bb55b94582984c67d4d6691dff52c4249748507f9912f1bea53517296f179263",
+      "qa/manipulator-v15.test.mjs": "3d0fbfe070b87c2d4cd9c48484709bfae23646d331cbcbbf689b92092121a1f3",
+      "qa/manipulator-v16.test.mjs": "8ea8d4cedeccdadae11a287817d4e1744ce7fc98c45f2b1fa0839511904a8aa3",
+      "qa/manipulator-v19.test.mjs": "372a40765c6e640621a957881a934aced63c95aaaa55c9bca5cad6ca8c1dcafb",
+      "qa/manipulator-v21.test.mjs": "27afce7ba75f36074544962ec9fef047918a57a27883f5cb8e976f7daa287bf3"
+    },
+    "allHashesMatchAtCompletion": true,
+    "note": "Historical mechanics-author freeze at the original completedAt; retained with its original hashes. The later task-generator change is accepted separately in finalSourceAcceptance."
+  },
+  "methods": [
+    "Read actual model, kinematics, collision guard, attachment, own-arm optics, profile-aware task layout and shared Cannon body integration; inspected the relevant changes against the source-open baseline.",
+    "Independently cast actual mesh edges against actual triangles in both directions for 245 selected adjacent-part comparisons across 15 home, yaw, wrist, pickup and approach poses; all three presets used a translated and yawed root. AABB tests were used only to skip distant pairs. Designed hinge pins through bores and mating flanges were excluded from these whole-housing comparisons.",
+    "After the final gripper collision-envelope repair, reviewed its bounded source delta and checked the changed behavior through full single-axis motion and held-object rotation. Rendering and kinematics were unchanged; the broader mesh sweep was not repeated solely to restate the same visible geometry.",
+    "Captured bodies created by the actual resetSimulation by temporarily observing Cannon World.addBody in isolated Node processes. Compared actual compound shape dimensions, centers and orientations with production specifications after root translation and yaw. Did not substitute the collision solver.",
+    "Ran all 14 joint axes separately through the stated physically usable intervals in actual production stepSimulation, each minimum, maximum and return: 42 successful legs. Also closed, opened and returned all three grippers, using floating-point tolerances for their scalar positions.",
+    "Ran real sphere attachments for three presets at identity and translated/yawed roots. Verified actual physical wrist rotation to 45 degrees, continuing constraint ownership and measured payload-center offsets.",
+    "Reproduced the static-sphere collision issue with an actual locked cup whose compound handle contains 21 STATIC Cannon spheres. Compared actual production runtime with an in-memory control that removed only the symmetric dispatch line from the current production guard. Measured handle-sphere distance to actual forearm triangles.",
+    "Checked held-sphere motion against actual locked Box, Convex platform and ramp objects, with a clear-path control. Checked the two restricted joint paths at the stopping pose and two degrees beyond it using actual visible surfaces, rather than judging only their final requested pose.",
+    "Read the author-owned current 11-check focused report and its source hashes as additional evidence. Its 66-pose geometry sweep, 15 sphere journeys and standard tasks remain author-run evidence, separately identified from the reviewer runs."
+  ],
+  "findings": [
+    {
+      "id": "V21-MECH-01",
+      "severity": "high",
+      "status": "resolved",
+      "files": [
+        "src/manipulator-v15.js",
+        "src/manipulator-physics-v16.js"
+      ],
+      "problem": "The initial arm revision contained real adjacent housing penetrations: turret/shoulder, motor cases/link end bridges, parallel wrist/forearm, and serial tilt/roll housings. Runtime neighbour exclusions did not make those solids physically separate.",
+      "evidence": "The reviewer found noncoplanar actual edge/triangle crossings, including the turret and shoulder at [0.005529764,0.073799999,0.027799999] m and the serial wrist/roll at [-0.009582497,0.150535894,-0.229332782] m. Edge-interior distances were not presented as penetration depth.",
+      "resolution": "The author lowered the turret, added a shoulder support, replaced central link ends with bored outside forks, separated the wrist roll motor laterally and added a visible shaft, belt and bearing arrangement while retaining the TCP.",
+      "verification": "Independent 245 selected actual-surface comparisons passed. Final author report additionally passed 1276 comparisons in 66 working poses."
+    },
+    {
+      "id": "V21-MECH-02",
+      "severity": "high",
+      "status": "resolved",
+      "files": [
+        "src/manipulator-v15.js"
+      ],
+      "problem": "Parallel coupler bodies at lateral ±29 mm entered the shoulder and elbow motor cases; rod eyes shared the same plane at their common elbow.",
+      "evidence": "Actual RoundedBox-to-RoundedBox crossings were found, including shoulder/coupler at [-0.030530770,0.106049267,-0.010000000] m and [0.031228017,0.104225619,0.009905552] m. This was more than an intended shaft/bore interface.",
+      "resolution": "Fixed couplers use ±52.5 mm planes, upper rods ±64.5 mm and fore rods ±76.5 mm. Visible bored eyes, 120 mm main hinge shafts and 38 mm upper cross pins connect the separate planes.",
+      "verification": "Independent coupler/body, coupler/rod, upper/fore-rod and fork/rod surface comparisons passed in the reviewed poses."
+    },
+    {
+      "id": "V21-MECH-03",
+      "severity": "medium",
+      "status": "resolved",
+      "files": [
+        "src/manipulator-physics-v16.js"
+      ],
+      "problem": "Collision shape dispatch handled a sphere only in the first argument; the actual arm-box versus fixed-sphere path could return zero. Sphere-versus-convex support was also incomplete.",
+      "resolution": "The author added symmetric dispatch and closest-triangle/inside-face depth for sphere/convex contacts.",
+      "correctedInitialReproduction": "The reviewer withdrew the initial locked-ball interpretation: ball and can are forced dynamic by the current field runtime even when supplied locked:true. That comparison is not used as proof. The valid production reproduction uses a locked compound cup, whose actual body type and 21 spherical handle shapes were observed.",
+      "verification": "The actual locked-cup runtime stopped at J1 27.150390625 degrees before its 30-degree target. Removing only symmetric dispatch in the in-memory control allowed 30 degrees and actual forearm/handle penetration of 3.226291877 mm. Current numerical contact was 0.004381034 mm within the guard tolerance. Held balls also stopped against Box and Convex terrain controls."
+    },
+    {
+      "id": "V21-MECH-04",
+      "severity": "low",
+      "status": "resolved",
+      "files": [
+        "src/manipulator-v15.js"
+      ],
+      "problem": "A temporary shoulder mount used an unrotated offset center with a rotated frame, so its center would not follow base yaw.",
+      "resolution": "The mount center now applies the same base rotation to its 8.2 mm local X offset before positioning.",
+      "verification": "Reviewed the corrected frame expression; transformed actual compound-body bindings matched production centers and quaternions."
+    },
+    {
+      "id": "V21-MECH-05",
+      "severity": "high",
+      "status": "resolved",
+      "files": [
+        "src/manipulator-v15.js"
+      ],
+      "problem": "The first finalized serial revision could not rotate J5 from home: its full rectangular gripper-case collision box had corners outside the actual rounded body and touched the wrist bearing. Both standard and long serial variants stayed at 0 degrees for a 45-degree target with 150 blocked ticks, even without a payload.",
+      "evidence": "Actual bearing/tool meshes were clear at J5 0, 1, 45 and 90 degrees; suction and pen wrists rotated. The blocking pair was arm-wrist-yoke-bearing:6 / arm-tool:1.",
+      "resolution": "Only the rounded gripper case contact envelope changed: two overlapping cross boxes conservatively cover its 4 mm rounded corners while fitting inside the bearing. No neighbour exclusion, visible geometry or TCP change was used to bypass the problem.",
+      "verification": "Independent final-hash J5 motion reached both ±90-degree limits and returned with zero blocked ticks. Independent held-sphere rotations reached 45 degrees on all three presets at both root poses. Author-owned free/held ±45/±90 regression also passed."
+    }
+  ],
+  "verified": {
+    "visibleGeometry": {
+      "sourceSha256": {
+        "src/manipulator-v15.js": "2ad48aeb021275f0e1683ae9a2397dfe75e5cb7cd7b1110ec95b29ab5c87de14",
+        "src/manipulator-physics-v16.js": "0576cd03268c3520fea016045a5c69ab3afa1d8c81cb7c11b9563eb95e1de191",
+        "src/manipulator-sensors-v20.js": "586c5ce5ae36930aad9a15e4cb64e498a6995e9998249a20b053979b95974ae2",
+        "src/manipulator-sensor-contract-v20.js": "ae7dd6dff4107f6208859dd4b66e7898691ddc1976933df9894614abc4795056",
+        "src/manipulator-task-v17.js": "9c9d7acfebe604bc13d5d133c713b52865a7e31be65540e4755014fccc998d83",
+        "src/manipulator-task-runtime-v17.js": "0435e2b1310a04077dc2ffb77fae6f684e7e7c4f957d82d196e7ea664dc4ee9c",
+        "src/manipulator-ui-v15.js": "639f8fd3413b4b96bdbde85495646ad1948d085a14db6796ba9bbd64451dc77f",
+        "src/manipulator-v16.css": "accf1a2d0a57199a58f0a6393a937dfff9e56f498c0c184187933289e311cc0f",
+        "src/pen-strokes-v16.js": "dcf9fb9a042fef7ad43b74df2944090aeb9f8e838a3969c404b0e7ff15415b0e",
+        "src/physics.js": "bb55b94582984c67d4d6691dff52c4249748507f9912f1bea53517296f179263"
+      },
+      "sourceChangedDuringRun": [],
+      "methods": "Both directions of actual noncoplanar mesh-edge versus triangle segment intersection. No AABB-only verdict; numerical surface-touch exclusion 0.1 micrometre. Pairs deliberately exclude designed shafts through bores and mating output flanges.",
+      "cases": [
+        {
+          "preset": "parallel",
+          "pose": "factory-home",
+          "angles": [
+            0,
+            35,
+            20,
+            0
+          ],
+          "pairs": 29,
+          "root": {
+            "x": 0.25,
+            "y": 0,
+            "z": -0.1,
+            "yaw": 0.65
+          }
+        },
+        {
+          "preset": "parallel",
+          "pose": "base-yaw73",
+          "angles": [
+            73,
+            35,
+            20,
+            0
+          ],
+          "pairs": 29,
+          "root": {
+            "x": 0.25,
+            "y": 0,
+            "z": -0.1,
+            "yaw": 0.65
+          }
+        },
+        {
+          "preset": "parallel",
+          "pose": "wrist20",
+          "angles": [
+            0,
+            35,
+            20,
+            20
+          ],
+          "pairs": 29,
+          "root": {
+            "x": 0.25,
+            "y": 0,
+            "z": -0.1,
+            "yaw": 0.65
+          }
+        },
+        {
+          "preset": "parallel",
+          "pose": "pickup60mm",
+          "angles": [
+            0,
+            40.37289965504689,
+            20.653441788556734,
+            0
+          ],
+          "pairs": 29,
+          "root": {
+            "x": 0.25,
+            "y": 0,
+            "z": -0.1,
+            "yaw": 0.65
+          }
+        },
+        {
+          "preset": "parallel",
+          "pose": "approach60mm",
+          "angles": [
+            0,
+            35.35596189619383,
+            -2.299336477865827,
+            0
+          ],
+          "pairs": 29,
+          "root": {
+            "x": 0.25,
+            "y": 0,
+            "z": -0.1,
+            "yaw": 0.65
+          }
+        },
+        {
+          "preset": "articulated",
+          "pose": "factory-home",
+          "angles": [
+            0,
+            35,
+            70,
+            0,
+            0
+          ],
+          "pairs": 10,
+          "root": {
+            "x": 0.25,
+            "y": 0,
+            "z": -0.1,
+            "yaw": 0.65
+          }
+        },
+        {
+          "preset": "articulated",
+          "pose": "base-yaw73",
+          "angles": [
+            73,
+            35,
+            70,
+            0,
+            0
+          ],
+          "pairs": 10,
+          "root": {
+            "x": 0.25,
+            "y": 0,
+            "z": -0.1,
+            "yaw": 0.65
+          }
+        },
+        {
+          "preset": "articulated",
+          "pose": "wrist20",
+          "angles": [
+            0,
+            35,
+            70,
+            20,
+            0
+          ],
+          "pairs": 10,
+          "root": {
+            "x": 0.25,
+            "y": 0,
+            "z": -0.1,
+            "yaw": 0.65
+          }
+        },
+        {
+          "preset": "articulated",
+          "pose": "pickup60mm",
+          "angles": [
+            0,
+            40.37289965504689,
+            70.28054213350985,
+            20.653441788556734,
+            0
+          ],
+          "pairs": 10,
+          "root": {
+            "x": 0.25,
+            "y": 0,
+            "z": -0.1,
+            "yaw": 0.65
+          }
+        },
+        {
+          "preset": "articulated",
+          "pose": "approach60mm",
+          "angles": [
+            0,
+            35.35596189619383,
+            52.34470162594034,
+            -2.299336477865827,
+            0
+          ],
+          "pairs": 10,
+          "root": {
+            "x": 0.25,
+            "y": 0,
+            "z": -0.1,
+            "yaw": 0.65
+          }
+        },
+        {
+          "preset": "arm-articulated-long",
+          "pose": "factory-home",
+          "angles": [
+            0,
+            35,
+            70,
+            0,
+            0
+          ],
+          "pairs": 10,
+          "root": {
+            "x": 0.25,
+            "y": 0,
+            "z": -0.1,
+            "yaw": 0.65
+          }
+        },
+        {
+          "preset": "arm-articulated-long",
+          "pose": "base-yaw73",
+          "angles": [
+            73,
+            35,
+            70,
+            0,
+            0
+          ],
+          "pairs": 10,
+          "root": {
+            "x": 0.25,
+            "y": 0,
+            "z": -0.1,
+            "yaw": 0.65
+          }
+        },
+        {
+          "preset": "arm-articulated-long",
+          "pose": "wrist20",
+          "angles": [
+            0,
+            35,
+            70,
+            20,
+            0
+          ],
+          "pairs": 10,
+          "root": {
+            "x": 0.25,
+            "y": 0,
+            "z": -0.1,
+            "yaw": 0.65
+          }
+        },
+        {
+          "preset": "arm-articulated-long",
+          "pose": "pickup60mm",
+          "angles": [
+            0,
+            52.24003392459497,
+            62.40325982930126,
+            24.643293753896227,
+            0
+          ],
+          "pairs": 10,
+          "root": {
+            "x": 0.25,
+            "y": 0,
+            "z": -0.1,
+            "yaw": 0.65
+          }
+        },
+        {
+          "preset": "arm-articulated-long",
+          "pose": "approach60mm",
+          "angles": [
+            0,
+            45.12098152317272,
+            54.272370679157575,
+            9.393352202330297,
+            0
+          ],
+          "pairs": 10,
+          "root": {
+            "x": 0.25,
+            "y": 0,
+            "z": -0.1,
+            "yaw": 0.65
+          }
+        }
+      ],
+      "totalComparisons": 245,
+      "failures": [],
+      "finalSourceAcceptance": {
+        "fromModelSha256": "2ad48aeb021275f0e1683ae9a2397dfe75e5cb7cd7b1110ec95b29ab5c87de14",
+        "toModelSha256": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
+        "change": "Only includeContacts=true gripper main-case corner decomposition changed. The includeContacts=false visible specifications, mesh builders, poses and TCP were unchanged; the reviewer inspected that conditional code and the author explicitly confirmed the sole production delta.",
+        "finalBehaviorRechecked": true,
+        "repeatBroadVisualSweep": false
+      }
+    },
+    "compoundBodyBindings": [
+      {
+        "preset": "parallel",
+        "parts": 31,
+        "shapes": 64,
+        "rotatedSections": 0,
+        "maximumPositionOrQuaternionResidual": 2.220446049250313e-16
+      },
+      {
+        "preset": "articulated",
+        "parts": 21,
+        "shapes": 86,
+        "rotatedSections": 30,
+        "maximumPositionOrQuaternionResidual": 2.220446049250313e-16
+      },
+      {
+        "preset": "arm-articulated-long",
+        "parts": 21,
+        "shapes": 86,
+        "rotatedSections": 30,
+        "maximumPositionOrQuaternionResidual": 2.220446049250313e-16
+      }
+    ],
+    "heldObjectTransforms": {
+      "rootCases": [
+        {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "yawRadians": 0
+        },
+        {
+          "position": [
+            0.25,
+            0,
+            -0.1
+          ],
+          "yawRadians": 0.65
+        }
+      ],
+      "sphereDiameterMm": 40,
+      "measurements": [
+        {
+          "preset": "parallel",
+          "transformed": false,
+          "finalJointDegrees": 45,
+          "blockedTicks": 0,
+          "maximumGripCenterOffsetMm": 0.002976867342088796,
+          "held": true
+        },
+        {
+          "preset": "parallel",
+          "transformed": true,
+          "finalJointDegrees": 45,
+          "blockedTicks": 0,
+          "maximumGripCenterOffsetMm": 0.002976867342088796,
+          "held": true
+        },
+        {
+          "preset": "articulated",
+          "transformed": false,
+          "finalJointDegrees": 45,
+          "blockedTicks": 0,
+          "maximumGripCenterOffsetMm": 0.043365128724744316,
+          "held": true
+        },
+        {
+          "preset": "articulated",
+          "transformed": true,
+          "finalJointDegrees": 45,
+          "blockedTicks": 0,
+          "maximumGripCenterOffsetMm": 0.03624646931637748,
+          "held": true
+        },
+        {
+          "preset": "arm-articulated-long",
+          "transformed": false,
+          "finalJointDegrees": 45,
+          "blockedTicks": 0,
+          "maximumGripCenterOffsetMm": 0.043365128724798745,
+          "held": true
+        },
+        {
+          "preset": "arm-articulated-long",
+          "transformed": true,
+          "finalJointDegrees": 45,
+          "blockedTicks": 0,
+          "maximumGripCenterOffsetMm": 0.03624646931637805,
+          "held": true
+        }
+      ],
+      "maximumObservedCenterOffsetMm": 0.043365128724798745
+    },
+    "singleAxisMotion": {
+      "axes": 14,
+      "successfulLegs": 42,
+      "blockedTicksInStatedIntervals": 0,
+      "angleToleranceDegrees": 1e-9,
+      "scalarGripperTolerance": 1e-12,
+      "results": [
+        {
+          "preset": "parallel",
+          "joint": 1,
+          "start": [
+            0,
+            35,
+            20,
+            0
+          ],
+          "rangeDegrees": [
+            -90,
+            90
+          ],
+          "legs": [
+            {
+              "targetDegrees": -90,
+              "actualDegrees": -90,
+              "blockedTicks": 0
+            },
+            {
+              "targetDegrees": 90,
+              "actualDegrees": 90,
+              "blockedTicks": 0
+            },
+            {
+              "targetDegrees": 0,
+              "actualDegrees": 0,
+              "blockedTicks": 0
+            }
+          ]
+        },
+        {
+          "preset": "parallel",
+          "joint": 2,
+          "start": [
+            0,
+            35,
+            -45,
+            0
+          ],
+          "rangeDegrees": [
+            0,
+            85
+          ],
+          "legs": [
+            {
+              "targetDegrees": 0,
+              "actualDegrees": 0,
+              "blockedTicks": 0
+            },
+            {
+              "targetDegrees": 85,
+              "actualDegrees": 85,
+              "blockedTicks": 0
+            },
+            {
+              "targetDegrees": 35,
+              "actualDegrees": 35,
+              "blockedTicks": 0
+            }
+          ]
+        },
+        {
+          "preset": "parallel",
+          "joint": 3,
+          "start": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rangeDegrees": [
+            -35,
+            30
+          ],
+          "legs": [
+            {
+              "targetDegrees": -35,
+              "actualDegrees": -35,
+              "blockedTicks": 0
+            },
+            {
+              "targetDegrees": 30,
+              "actualDegrees": 30,
+              "blockedTicks": 0
+            },
+            {
+              "targetDegrees": 0,
+              "actualDegrees": 0,
+              "blockedTicks": 0
+            }
+          ]
+        },
+        {
+          "preset": "parallel",
+          "joint": 4,
+          "start": [
+            0,
+            35,
+            20,
+            0
+          ],
+          "rangeDegrees": [
+            -90,
+            90
+          ],
+          "legs": [
+            {
+              "targetDegrees": -90,
+              "actualDegrees": -90,
+              "blockedTicks": 0
+            },
+            {
+              "targetDegrees": 90,
+              "actualDegrees": 90,
+              "blockedTicks": 0
+            },
+            {
+              "targetDegrees": 0,
+              "actualDegrees": 0,
+              "blockedTicks": 0
+            }
+          ]
+        },
+        {
+          "preset": "articulated",
+          "joint": 1,
+          "start": [
+            0,
+            35,
+            70,
+            0,
+            0
+          ],
+          "rangeDegrees": [
+            -90,
+            90
+          ],
+          "legs": [
+            {
+              "targetDegrees": -90,
+              "actualDegrees": -90,
+              "blockedTicks": 0
+            },
+            {
+              "targetDegrees": 90,
+              "actualDegrees": 90,
+              "blockedTicks": 0
+            },
+            {
+              "targetDegrees": 0,
+              "actualDegrees": 0,
+              "blockedTicks": 0
+            }
+          ]
+        },
+        {
+          "preset": "articulated",
+          "joint": 2,
+          "start": [
+            0,
+            35,
+            0,
+            90,
+            0
+          ],
+          "rangeDegrees": [
+            0,
+            85
+          ],
+          "legs": [
+            {
+              "targetDegrees": 0,
+              "actualDegrees": 0,
+              "blockedTicks": 0
+            },
+            {
+              "targetDegrees": 85,
+              "actualDegrees": 85,
+              "blockedTicks": 0
+            },
+            {
+              "targetDegrees": 35,
+              "actualDegrees": 35,
+              "blockedTicks": 0
+            }
+          ]
+        },
+        {
+          "preset": "articulated",
+          "joint": 3,
+          "start": [
+            0,
+            0,
+            0,
+            90,
+            0
+          ],
+          "rangeDegrees": [
+            -60,
+            85
+          ],
+          "legs": [
+            {
+              "targetDegrees": -60,
+              "actualDegrees": -60,
+              "blockedTicks": 0
+            },
+            {
+              "targetDegrees": 85,
+              "actualDegrees": 85,
+              "blockedTicks": 0
+            },
+            {
+              "targetDegrees": 0,
+              "actualDegrees": 0,
+              "blockedTicks": 0
+            }
+          ]
+        },
+        {
+          "preset": "articulated",
+          "joint": 4,
+          "start": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rangeDegrees": [
+            -20,
+            90
+          ],
+          "legs": [
+            {
+              "targetDegrees": -20,
+              "actualDegrees": -20,
+              "blockedTicks": 0
+            },
+            {
+              "targetDegrees": 90,
+              "actualDegrees": 90,
+              "blockedTicks": 0
+            },
+            {
+              "targetDegrees": 0,
+              "actualDegrees": 0,
+              "blockedTicks": 0
+            }
+          ]
+        },
+        {
+          "preset": "articulated",
+          "joint": 5,
+          "start": [
+            0,
+            35,
+            70,
+            0,
+            0
+          ],
+          "rangeDegrees": [
+            -90,
+            90
+          ],
+          "legs": [
+            {
+              "targetDegrees": -90,
+              "actualDegrees": -90,
+              "blockedTicks": 0
+            },
+            {
+              "targetDegrees": 90,
+              "actualDegrees": 90,
+              "blockedTicks": 0
+            },
+            {
+              "targetDegrees": 0,
+              "actualDegrees": 0,
+              "blockedTicks": 0
+            }
+          ]
+        },
+        {
+          "preset": "arm-articulated-long",
+          "joint": 1,
+          "start": [
+            0,
+            35,
+            70,
+            0,
+            0
+          ],
+          "rangeDegrees": [
+            -90,
+            90
+          ],
+          "legs": [
+            {
+              "targetDegrees": -90,
+              "actualDegrees": -90,
+              "blockedTicks": 0
+            },
+            {
+              "targetDegrees": 90,
+              "actualDegrees": 90,
+              "blockedTicks": 0
+            },
+            {
+              "targetDegrees": 0,
+              "actualDegrees": 0,
+              "blockedTicks": 0
+            }
+          ]
+        },
+        {
+          "preset": "arm-articulated-long",
+          "joint": 2,
+          "start": [
+            0,
+            35,
+            0,
+            90,
+            0
+          ],
+          "rangeDegrees": [
+            0,
+            85
+          ],
+          "legs": [
+            {
+              "targetDegrees": 0,
+              "actualDegrees": 0,
+              "blockedTicks": 0
+            },
+            {
+              "targetDegrees": 85,
+              "actualDegrees": 85,
+              "blockedTicks": 0
+            },
+            {
+              "targetDegrees": 35,
+              "actualDegrees": 35,
+              "blockedTicks": 0
+            }
+          ]
+        },
+        {
+          "preset": "arm-articulated-long",
+          "joint": 3,
+          "start": [
+            0,
+            0,
+            0,
+            90,
+            0
+          ],
+          "rangeDegrees": [
+            -60,
+            85
+          ],
+          "legs": [
+            {
+              "targetDegrees": -60,
+              "actualDegrees": -60,
+              "blockedTicks": 0
+            },
+            {
+              "targetDegrees": 85,
+              "actualDegrees": 85,
+              "blockedTicks": 0
+            },
+            {
+              "targetDegrees": 0,
+              "actualDegrees": 0,
+              "blockedTicks": 0
+            }
+          ]
+        },
+        {
+          "preset": "arm-articulated-long",
+          "joint": 4,
+          "start": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rangeDegrees": [
+            -20,
+            90
+          ],
+          "legs": [
+            {
+              "targetDegrees": -20,
+              "actualDegrees": -20,
+              "blockedTicks": 0
+            },
+            {
+              "targetDegrees": 90,
+              "actualDegrees": 90,
+              "blockedTicks": 0
+            },
+            {
+              "targetDegrees": 0,
+              "actualDegrees": 0,
+              "blockedTicks": 0
+            }
+          ]
+        },
+        {
+          "preset": "arm-articulated-long",
+          "joint": 5,
+          "start": [
+            0,
+            35,
+            70,
+            0,
+            0
+          ],
+          "rangeDegrees": [
+            -90,
+            90
+          ],
+          "legs": [
+            {
+              "targetDegrees": -90,
+              "actualDegrees": -90,
+              "blockedTicks": 0
+            },
+            {
+              "targetDegrees": 90,
+              "actualDegrees": 90,
+              "blockedTicks": 0
+            },
+            {
+              "targetDegrees": 0,
+              "actualDegrees": 0,
+              "blockedTicks": 0
+            }
+          ]
+        }
+      ],
+      "grippers": [
+        {
+          "preset": "parallel",
+          "poses": [
+            {
+              "target": 0,
+              "actual": 2.393918396847994e-16
+            },
+            {
+              "target": 1,
+              "actual": 0.9999999999999988
+            },
+            {
+              "target": 0.65,
+              "actual": 0.65
+            }
+          ],
+          "passed": true
+        },
+        {
+          "preset": "articulated",
+          "poses": [
+            {
+              "target": 0,
+              "actual": 2.393918396847994e-16
+            },
+            {
+              "target": 1,
+              "actual": 0.9999999999999988
+            },
+            {
+              "target": 0.65,
+              "actual": 0.65
+            }
+          ],
+          "passed": true
+        },
+        {
+          "preset": "arm-articulated-long",
+          "poses": [
+            {
+              "target": 0,
+              "actual": 2.393918396847994e-16
+            },
+            {
+              "target": 1,
+              "actual": 0.9999999999999988
+            },
+            {
+              "target": 0.65,
+              "actual": 0.65
+            }
+          ],
+          "passed": true
+        }
+      ]
+    },
+    "legitimateMotionLimits": {
+      "note": "Mechanical command limits are not a claim that every angle is reachable from every other pose. These two sweeps encountered a real fork crossbar. Their stopping poses were surface-clear; two degrees farther on the attempted path produced actual intersections. The serial requested -60-degree endpoint had already emerged on the other side, which does not make the crossing path valid.",
+      "sourceSha256": {
+        "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
+        "src/manipulator-physics-v16.js": "0576cd03268c3520fea016045a5c69ab3afa1d8c81cb7c11b9563eb95e1de191",
+        "src/physics.js": "bb55b94582984c67d4d6691dff52c4249748507f9912f1bea53517296f179263"
+      },
+      "results": [
+        {
+          "preset": "parallel",
+          "joint": 3,
+          "pair": [
+            "arm-fore",
+            "arm-tool"
+          ],
+          "samples": [
+            {
+              "angle": -37.97265625,
+              "cross": null
+            },
+            {
+              "angle": -39.97265625,
+              "cross": {
+                "left": "RoundedBoxGeometry",
+                "leftLocal": [
+                  0,
+                  0.03349999999999998,
+                  -0.01
+                ],
+                "right": "RoundedBoxGeometry",
+                "rightLocal": [
+                  0,
+                  0.0032,
+                  0
+                ],
+                "point": [
+                  -0.011348115423335366,
+                  0.28262353401913304,
+                  -0.09221202173542657
+                ]
+              }
+            },
+            {
+              "angle": -60,
+              "cross": {
+                "left": "RoundedBoxGeometry",
+                "leftLocal": [
+                  0,
+                  0.03349999999999998,
+                  -0.01
+                ],
+                "right": "RoundedBoxGeometry",
+                "rightLocal": [
+                  0,
+                  0,
+                  0
+                ],
+                "point": [
+                  -0.01750000007450581,
+                  0.3104657737476823,
+                  -0.0651513892497616
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "preset": "articulated",
+          "joint": 4,
+          "pair": [
+            "arm-fore",
+            "arm-wrist-yoke-bearing"
+          ],
+          "samples": [
+            {
+              "angle": -22.8955078125,
+              "cross": null
+            },
+            {
+              "angle": -24.8955078125,
+              "cross": {
+                "left": "RoundedBoxGeometry",
+                "leftLocal": [
+                  0,
+                  0.033499999999999995,
+                  -0.01
+                ],
+                "right": "wrist-output-bearing",
+                "rightLocal": [
+                  0,
+                  0,
+                  0
+                ],
+                "point": [
+                  -0.0049723123343324155,
+                  0.3308728174350301,
+                  -0.011307046085555626
+                ]
+              }
+            },
+            {
+              "angle": -60,
+              "cross": null
+            }
+          ]
+        },
+        {
+          "preset": "arm-articulated-long",
+          "joint": 4,
+          "pair": [
+            "arm-fore",
+            "arm-wrist-yoke-bearing"
+          ],
+          "samples": [
+            {
+              "angle": -22.8955078125,
+              "cross": null
+            },
+            {
+              "angle": -24.8955078125,
+              "cross": {
+                "left": "RoundedBoxGeometry",
+                "leftLocal": [
+                  0,
+                  0.055000000000000014,
+                  -0.01
+                ],
+                "right": "wrist-output-bearing",
+                "rightLocal": [
+                  0,
+                  0,
+                  0
+                ],
+                "point": [
+                  -0.0049723123343324155,
+                  0.4388728174350301,
+                  -0.011307046085555626
+                ]
+              }
+            },
+            {
+              "angle": -60,
+              "cross": null
+            }
+          ]
+        }
+      ],
+      "retreatObserved": "Both original attempted sweeps subsequently reached their positive endpoint and returned to zero without blocked ticks."
+    },
+    "staticCupAndHeldSphereDispatch": {
+      "fixedCup": [
+        {
+          "mode": "actual-runtime",
+          "fixture": {
+            "id": "fixed-cup",
+            "type": "cup",
+            "locked": true,
+            "x": -0.13980351229591714,
+            "y": 0.16005430412736682,
+            "z": -0.08674039841737155,
+            "rotation": 0
+          },
+          "bodyType": 2,
+          "handleSphereCount": 21,
+          "finalAngles": [
+            27.150390625,
+            35,
+            70,
+            0,
+            0
+          ],
+          "blockedTicks": 186,
+          "minimumActualHandleVsForeGapMm": -0.004381033575454399
+        },
+        {
+          "mode": "control-symmetric-dispatch-removed",
+          "fixture": {
+            "id": "fixed-cup",
+            "type": "cup",
+            "locked": true,
+            "x": -0.13980351229591714,
+            "y": 0.16005430412736682,
+            "z": -0.08674039841737155,
+            "rotation": 0
+          },
+          "bodyType": 2,
+          "handleSphereCount": 21,
+          "finalAngles": [
+            30,
+            35,
+            70,
+            0,
+            0
+          ],
+          "blockedTicks": 0,
+          "minimumActualHandleVsForeGapMm": -3.226291876763846
+        }
+      ],
+      "payloadObstacles": [
+        {
+          "obstacleType": "none",
+          "finalJ1Degrees": 60,
+          "blockedTicks": 0,
+          "held": true
+        },
+        {
+          "obstacleType": "block",
+          "finalJ1Degrees": 18.9306640625,
+          "blockedTicks": 203,
+          "held": true
+        },
+        {
+          "obstacleType": "platform",
+          "finalJ1Degrees": 18.9306640625,
+          "blockedTicks": 203,
+          "held": true
+        },
+        {
+          "obstacleType": "ramp",
+          "finalJ1Degrees": 18.9306640625,
+          "blockedTicks": 203,
+          "held": true
+        }
+      ]
+    },
+    "longProfileAndOptics": {
+      "sourceReview": true,
+      "profileDimensionsPersisted": true,
+      "taskIKUsesProfileLengths": true,
+      "sharedPhysicsSignatureContainsProfile": true,
+      "ownArmOpticsUseVisibleTriangles": true,
+      "boundedModelReuseInspected": true,
+      "authorFocusedEvidence": "Long profile persistence/reach, actual two-cube transfer, own-arm distance/color and cached-model checks all passed in the current source-bound author report."
+    },
+    "unchangedSourcesDuringFinalIndependentProbes": {
+      "bindingsAndAttachment": [],
+      "axisMatrix": [],
+      "contactDispatch": [],
+      "restrictedPathMeshes": []
+    }
+  },
+  "additionalAuthorEvidence": {
+    "reviewerRanTheseSuites": false,
+    "report": "assets/validation/manipulator-v21.json",
+    "reportSha256": "3ac79ab54ce5349dfc91c3b02c9d211c7260be84d4300ac4fce8882c19150d7d",
+    "passed": 11,
+    "failed": 0,
+    "staleSources": [],
+    "sourceSha256": {
+      "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
+      "src/manipulator-physics-v16.js": "0576cd03268c3520fea016045a5c69ab3afa1d8c81cb7c11b9563eb95e1de191",
+      "src/manipulator-ui-v15.js": "639f8fd3413b4b96bdbde85495646ad1948d085a14db6796ba9bbd64451dc77f",
+      "src/manipulator-sensors-v20.js": "586c5ce5ae36930aad9a15e4cb64e498a6995e9998249a20b053979b95974ae2",
+      "src/manipulator-sensor-contract-v20.js": "ae7dd6dff4107f6208859dd4b66e7898691ddc1976933df9894614abc4795056",
+      "src/manipulator-task-v17.js": "9c9d7acfebe604bc13d5d133c713b52865a7e31be65540e4755014fccc998d83",
+      "src/manipulator-task-runtime-v17.js": "0435e2b1310a04077dc2ffb77fae6f684e7e7c4f957d82d196e7ea664dc4ee9c",
+      "src/physics.js": "bb55b94582984c67d4d6691dff52c4249748507f9912f1bea53517296f179263",
+      "src/field-properties-v10.js": "5d9cb2f465863edd2ec39994d9b57166c0a72338508b7294e8b3323a62a5b26e",
+      "src/field-geometry-v8.js": "569beb24b86669fe7ac11c7f2fbb69c405e351e97193f895bdf2081305d87c9e",
+      "src/field-runtime-v9.js": "0b4313647f4b365f4bcfa08a497064c7043d6184600185aaa82199087b57eb94",
+      "qa/manipulator-v21.test.mjs": "27afce7ba75f36074544962ec9fef047918a57a27883f5cb8e976f7daa287bf3"
+    },
+    "checks": [
+      {
+        "name": "a folded serial wrist stops at its own link contact and can retract; actual meshes stay separate",
+        "passed": true
+      },
+      {
+        "name": "adjacent motor housings, bored forks and separate parallel rod planes have no actual surface crossings in working poses",
+        "passed": true
+      },
+      {
+        "name": "the joint collision path stops at static sphere, box and convex fixtures and can retract",
+        "passed": true
+      },
+      {
+        "name": "actual simulation stops the forearm at a locked cup handle made of static spheres",
+        "passed": true
+      },
+      {
+        "name": "all three wrists turn through both ±90 degree limits freely and while holding a real sphere",
+        "passed": true
+      },
+      {
+        "name": "parallel: 20–60 mm balls approach, grip, lift, travel and release without entering actual arm solids",
+        "passed": true
+      },
+      {
+        "name": "articulated: 20–60 mm balls approach, grip, lift, travel and release without entering actual arm solids",
+        "passed": true
+      },
+      {
+        "name": "arm-articulated-long: 20–60 mm balls approach, grip, lift, travel and release without entering actual arm solids",
+        "passed": true
+      },
+      {
+        "name": "distance and color see the actual own arm, and optical animation reuses one bounded model",
+        "passed": true
+      },
+      {
+        "name": "the long serial configuration has persistent dimensions, exclusive selection and a larger real reachable workspace",
+        "passed": true
+      },
+      {
+        "name": "the long serial arm physically completes its larger two-cube transfer task without self-contact",
+        "passed": true
+      }
+    ],
+    "otherAuthorReportedFocusedChecks": {
+      "oldMechanicsGeometryV16": 15,
+      "standardPhysicalTasksAfterFinalGeometry": 6
+    }
+  },
+  "limitations": [
+    "This is simulator evidence, not physical robot testing, a manufacturing drawing approval, strength analysis or calibration of real motor torque/friction.",
+    "Contact bodies approximate curved surfaces. The gripper repair bounds its visible rounded outline, but tiny conservative margins and micrometre-scale numerical contact remain; exact continuum collision certification is not claimed.",
+    "Runtime SAT excludes intended mechanically connected families. Their whole housings and link planes were independently checked in the listed poses, with deliberate pins/bores and mating flanges excluded; arbitrary joint combinations and all continuous trajectories are not certified.",
+    "The free single-axis ranges use the explicit valid starting poses in this report. In particular parallel J3 was verified free from -35 to 30 degrees and serial J4 from -20 to 90 degrees. Deeper commands can meet a real crossbar or the floor; the guard is expected to stop them.",
+    "The locked cup is an intentionally elevated fixed fixture for the collision-path test. Ordinary ball/can locking is not supported by the existing field contract and was not changed or represented as tested.",
+    "The broad independent visible-mesh sweep used the preceding model hash. The sole subsequent model change was the non-rendered gripper collision decomposition, documented above and validated independently on the final hash. The current broader author-owned geometry regression is additional evidence, not a substitute for independence.",
+    "No browser rendering or phone interaction, full product build, canonical regression gate, commit, push or publication was performed by this reviewer. Root owns those release checks.",
+    "The wheel implementation is excluded from this independent arm approval because this reviewer implemented it."
+  ],
+  "recommendation": "PASS for the bounded mechanics scope on currentSourceSha256, with the finite task-generator delta accepted through the separate independent review identified in finalSourceAcceptance. Historical physical measurements remain bound to their recorded versions. Root owns canonical/browser/release verification.",
+  "sourceChangedBeforeSave": [],
+  "historicalSourceSha256": {
+    "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
+    "src/manipulator-physics-v16.js": "0576cd03268c3520fea016045a5c69ab3afa1d8c81cb7c11b9563eb95e1de191",
+    "src/manipulator-sensors-v20.js": "586c5ce5ae36930aad9a15e4cb64e498a6995e9998249a20b053979b95974ae2",
+    "src/manipulator-sensor-contract-v20.js": "ae7dd6dff4107f6208859dd4b66e7898691ddc1976933df9894614abc4795056",
+    "src/manipulator-task-v17.js": "9c9d7acfebe604bc13d5d133c713b52865a7e31be65540e4755014fccc998d83",
+    "src/manipulator-task-runtime-v17.js": "0435e2b1310a04077dc2ffb77fae6f684e7e7c4f957d82d196e7ea664dc4ee9c",
+    "src/manipulator-ui-v15.js": "639f8fd3413b4b96bdbde85495646ad1948d085a14db6796ba9bbd64451dc77f",
+    "src/physics.js": "bb55b94582984c67d4d6691dff52c4249748507f9912f1bea53517296f179263"
+  },
+  "finalSourceAcceptance": {
+    "acceptedAt": "2026-11-30T21:38:44.896Z",
+    "verdict": "PASS",
+    "originalMechanicsReviewSha256": "b7875d043880c539357ffa3d31d82deb0c930d5b00572f30141a7b169150404c",
+    "currentSourceSha256": {
+      "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
+      "src/manipulator-physics-v16.js": "0576cd03268c3520fea016045a5c69ab3afa1d8c81cb7c11b9563eb95e1de191",
+      "src/manipulator-sensors-v20.js": "586c5ce5ae36930aad9a15e4cb64e498a6995e9998249a20b053979b95974ae2",
+      "src/manipulator-sensor-contract-v20.js": "ae7dd6dff4107f6208859dd4b66e7898691ddc1976933df9894614abc4795056",
+      "src/manipulator-task-v17.js": "e992dcc89e6218b77e57ccd341a4b1bde08514ca6c25ace768b9ce33de50c183",
+      "src/manipulator-task-runtime-v17.js": "0435e2b1310a04077dc2ffb77fae6f684e7e7c4f957d82d196e7ea664dc4ee9c",
+      "src/manipulator-ui-v15.js": "639f8fd3413b4b96bdbde85495646ad1948d085a14db6796ba9bbd64451dc77f",
+      "src/physics.js": "bb55b94582984c67d4d6691dff52c4249748507f9912f1bea53517296f179263"
+    },
+    "unchangedMechanicsSources": [
+      "src/manipulator-v15.js",
+      "src/manipulator-physics-v16.js",
+      "src/manipulator-sensors-v20.js",
+      "src/manipulator-sensor-contract-v20.js",
+      "src/manipulator-task-runtime-v17.js",
+      "src/manipulator-ui-v15.js",
+      "src/physics.js"
+    ],
+    "acceptedDeltaReviews": [
+      {
+        "path": "docs/execution/review-v21-task-programs-independent.json",
+        "sha256": "086525fe257b3d5e582c2c84feab7f1a0a7cfa8d625a04b3ca9cc5cb8649ab94",
+        "verdict": "PASS",
+        "reviewer": "/root/audit_inputs",
+        "changeAuthor": "/root/audit_mechanics",
+        "scope": [
+          "src/manipulator-task-v17.js: manipulatorTaskProgramV19 move() compaction",
+          "qa/manipulator-v19.test.mjs: all-nine preset acceptance and native editor persistence coverage"
+        ],
+        "sourceBefore": {
+          "src/manipulator-task-v17.js": "9c9d7acfebe604bc13d5d133c713b52865a7e31be65540e4755014fccc998d83"
+        },
+        "sourceAfter": {
+          "src/manipulator-task-v17.js": "e992dcc89e6218b77e57ccd341a4b1bde08514ca6c25ace768b9ce33de50c183"
+        },
+        "supportingQASha256": {
+          "qa/manipulator-v19.test.mjs": "e4bb6cbb8fc584d80f90c42e791a3c79d48d5da3820abd2df701015b2b34bf9e"
+        },
+        "acceptance": "The independent delta review compared all nine finite task target/wait traces, real VM behavior for the eight dense programs within the unchanged budget, all nine normalizer/Scratch roundtrips and the unchanged 256-node/depth8 guards. Long drawing is compacted from 297 to 241 nodes with all 22 waypoints. It also inspected the source-bound author 17/17 native-editor and physical acceptance report."
+      }
+    ],
+    "historicalProbePolicy": "Existing geometry, joint-motion, attachment, contact and author-suite measurements below retain their original source maps and timestamps. No historical run is relabelled as having used the compacted task generator. This amendment adds the independently reviewed task delta; it does not claim another mechanics/physics execution.",
+    "supportingReportPolicy": "Existing supporting report hashes are historical here. Root may reconcile canonical regenerated reports only after verifying their contents and source equivalence.",
+    "sourceChangedDuringAmendment": []
+  }
+}

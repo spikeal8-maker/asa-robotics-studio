@@ -35,9 +35,9 @@ function routePoseDistance(point,marks){let minimum=Infinity;for(const mark of m
 test('catalogue replaces S and exposes all four reference courses without duplicate or raster presets',()=>{
  for(const id of ids){assert.equal(FIELD_PRESETS.filter(p=>p.id===id).length,1);const p=createFieldPresetV9(id);assert.ok(p);assert.equal(p.field.image,undefined);assert.equal(p.field.preset,id);assert.ok(p.field.courseNote.length>70);}
  assert.equal(REFERENCE_COURSE_SPECS['s-line'].scale,'dimensioned-reference');for(const id of ids.slice(1))assert.equal(REFERENCE_COURSE_SPECS[id].scale,'chosen');
- // V19 adds the multilevel field and four further arm exercises without replacing earlier routes.
- assert.equal(FIELD_PRESETS.length,23);assert.equal(new Set(FIELD_PRESETS.map(p=>p.id)).size,23);
- assert.deepEqual(FIELD_PRESETS.filter(p=>p.id.startsWith('arm-')).map(p=>p.id).sort(),['arm-articulated','arm-articulated-draw','arm-articulated-sort','arm-parallel','arm-parallel-draw','arm-parallel-sort']);
+ // V21 adds three long-reach arm exercises without replacing earlier routes.
+ assert.equal(FIELD_PRESETS.length,26);assert.equal(new Set(FIELD_PRESETS.map(p=>p.id)).size,26);
+ assert.deepEqual(FIELD_PRESETS.filter(p=>p.id.startsWith('arm-')).map(p=>p.id).sort(),['arm-articulated','arm-articulated-draw','arm-articulated-long','arm-articulated-long-draw','arm-articulated-long-sort','arm-articulated-sort','arm-parallel','arm-parallel-draw','arm-parallel-sort']);
  assert.equal(createFieldPresetV9('multilevel').field.preset,'multilevel');
  assert.equal(createFieldPresetV9('missing-reference'),null);
 });

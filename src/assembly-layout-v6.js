@@ -28,6 +28,10 @@ export const ASSEMBLY_V6 = Object.freeze({
     centre: { x: 0, z: -.0885, rotation: 0 },
     frontCentre: { x: 0, z: -.0885, rotation: 0 },
     front: [{x:-.0165,z:-.058,rotation:0},{x:.0165,z:-.058,rotation:0}],
+    // The original author's pair is fixed when the plate is widened. Moving
+    // from the front pair to these holes halves the mount-to-axle overhang.
+    terrainCentre: { x: 0, z: -.037536, rotation: 0 },
+    terrain: [{x:-.022,z:-.037536,rotation:0},{x:.022,z:-.037536,rotation:0}],
     insetCentre: { x: 0, z: -.0075, rotation: 0 },
     inset: [{x:-.0165,z:-.0075,rotation:0},{x:.0165,z:-.0075,rotation:0}],
     narrow: [{x:-.0165,z:-.085,rotation:0},{x:.0165,z:-.085,rotation:0}],
@@ -74,11 +78,11 @@ export function controllerMountingHolesV6(alternate = false) {
 /** A line module's own mounting hole is 5 mm forward of its local origin. */
 export function lineSensorPlacementsV6(count = 1, layout = 'front', chassisId = 'chassis-user-platform') {
   const shift = AUTHOR_VARIANTS_V6[chassisId]?.sideShift || 0;
-  const mode = ['front','inset','narrow','wide'].includes(layout) ? layout : 'front';
-  const pair = ASSEMBLY_V6.line[mode], centre = mode === 'front' ? ASSEMBLY_V6.line.frontCentre : mode === 'inset' ? ASSEMBLY_V6.line.insetCentre : ASSEMBLY_V6.line.centre;
+  const mode = ['terrain','front','inset','narrow','wide'].includes(layout) ? layout : 'front';
+  const pair = ASSEMBLY_V6.line[mode], centre = mode === 'terrain' ? ASSEMBLY_V6.line.terrainCentre : mode === 'front' ? ASSEMBLY_V6.line.frontCentre : mode === 'inset' ? ASSEMBLY_V6.line.insetCentre : ASSEMBLY_V6.line.centre;
   const anchors = count < 2 ? [centre] : count < 3 ? pair : [pair[0], centre, pair[1]];
   return anchors.map(original => {
-    const a = { ...original, x: original.x + Math.sign(original.x) * shift };
+    const a = { ...original, x: original.x + (mode === 'terrain' ? 0 : Math.sign(original.x) * shift) };
     return {
     x: a.x + Math.sin(a.rotation) * .005,
     z: a.z + Math.cos(a.rotation) * .005,

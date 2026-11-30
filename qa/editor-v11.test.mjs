@@ -26,6 +26,8 @@ function actualFunction(name){
  let end=source.indexOf('\n',start);while(end>=0){const candidate=source.slice(start,end);try{new vm.Script('('+candidate+')');return candidate;}catch(error){if(!(error instanceof SyntaxError))throw error;}end=source.indexOf('\n',end+1);}throw Error('Cannot parse '+name);
 }
 const declarations=source.slice(source.indexOf('const clone='),source.indexOf('function button('));
+const observerDeclaration=source.split('\n').find(line=>line.startsWith('let observerKindsV21='));
+assert.ok(observerDeclaration,'Actual observer-view signature declaration exists');
 const restoreSaved=source.split('\n').find(line=>line.startsWith('try{const raw=localStorage.getItem(STORE)'));
 const names=['normalizeRobot','adaptRearSupport','compactRobot','projectData','historyData','checkpoint','pause','stop','editStart','editEnd','restoreSnapshot','undo','redo','markDirty','saveProject','validateProject','editFieldObject','quarterTurnFieldObject','copySelected','pasteSelection','duplicateSelected','deleteSelected','addTextMark','editLineMark','play','programDriveStep','commands','loadFieldPreset','setServoAngle','setTab','disposeViews','makeView','previewCard','servoControlHTML','renderWorkspace','refreshViews','ensureObserverViews','syncViewVisibility','togglePanels','button'];
 const handlers=names.map(actualFunction).join('\n');
@@ -55,9 +57,9 @@ function harness(saved={},mobile=false){
   mockFieldUI:{refreshPanel:()=>calls.push('panel'),select:selection=>calls.push(['select',selection]),close:()=>calls.push('close'),disposeViews:()=>calls.push('disposeFieldCards'),setActive:active=>calls.push(['catalogActive',active])},
   mockConstructorUI:{disposeViews:()=>calls.push('disposeConstructorCards')},mockMainView:{fit:()=>calls.push('fit'),resize:()=>calls.push('mainResize')},
  });
- vm.runInContext(handlers+'\n'+declarations+'\n'+restoreSaved+'\nmainView=mockMainView;fieldUI=mockFieldUI;constructorUI=mockConstructorUI;',context,{filename:'actual-main-v11-handlers.js'});
+ vm.runInContext(handlers+'\n'+declarations+'\n'+observerDeclaration+'\n'+restoreSaved+'\nmainView=mockMainView;fieldUI=mockFieldUI;constructorUI=mockConstructorUI;',context,{filename:'actual-main-v11-handlers.js'});
  const run=text=>vm.runInContext(text,context);
- return {calls,messages,storage,elements,apiRecords,media,document,run,context,get state(){return run('state');},get history(){return run('history');},get views(){return run('views');},call:(name,...args)=>context[name](...args),setObjects(objects){context.fixtureObjects=structuredClone(objects);run('state.objects=fixtureObjects;baselineObjects=clone(state.objects);state.selected=null;');}};
+ return {calls,messages,storage,elements,apiRecords,media,document,run,context,get state(){return run('state');},get history(){return run('history');},get views(){return run('views');},call:(name,...args)=>context[name](...args),setObjects(objects){context.fixtureObjects=structuredClone(objects);run('state.objects=fixtureObjects;state.lines=state.lines.filter(mark=>mark.surface?.kind!=="object"||state.objects.some(object=>object.id===mark.surface.objectId));baselineObjects=clone(state.objects);state.selected=null;');}};
 }
 const checks=[],failures=[],measurements={};
 const copy=value=>structuredClone(value),near=(a,b,t=1e-8)=>assert.ok(Math.abs(a-b)<t,`${a} != ${b}`);

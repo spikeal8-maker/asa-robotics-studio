@@ -48,7 +48,7 @@
       "passed": true
     },
     {
-      "name": "simulation stops on finish by default and can explicitly keep driving afterwards",
+      "name": "finish records the result and keeps driving for both values of the legacy stopAtFinish flag",
       "passed": true
     },
     {
@@ -96,10 +96,10 @@
   "physicalDeviceTest": false,
   "scope": "Collision-constrained kinematic servo against fixed bodies; Cannon contacts for movable props; bounded route/events; checkpoint completion; oriented soft snapping. No motor torque, chassis recoil, suspension or acoustic calibration.",
   "sourceSha256": {
-    "src/physics.js": "43a83248a7466ea337b81aca15afa7afb4ff5674b9f25dd6dfbb99fc73c004ed",
+    "src/physics.js": "bb55b94582984c67d4d6691dff52c4249748507f9912f1bea53517296f179263",
     "src/field-runtime-v9.js": "0b4313647f4b365f4bcfa08a497064c7043d6184600185aaa82199087b57eb94",
     "src/field-interaction-v10.js": "534df448ff54f0e875c2660fceefb747f4ba2a71b01ae5d160679f4196740b0f",
     "src/field-experience-v12.js": "7d727de36991ea748b80b3ff74b08c27b1da09152fbb074c9b727e8877f10360",
-    "qa/physics-v12.test.mjs": "0f75d73c89d10d048ce722eb70522f204d842903474fb3678f9fcbfa2ef32747"
+    "qa/physics-v12.test.mjs": "131c4bfe9d3d68e79908386851dfeb83ef901b18f3e0590908947f60484e12b5"
   }
 }

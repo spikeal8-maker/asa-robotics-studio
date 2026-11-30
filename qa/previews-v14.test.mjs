@@ -40,6 +40,7 @@ checked('ready preset creation never shares mutable placements or part choices',
 checked('cached turntables are byte-identical to checked-in images rendered from the actual model sources',()=>{
  const proof=JSON.parse(readFileSync('assets/previews/robot-presets-v14.json','utf8'));
  assert.equal(proof.frameCount,24);assert.deepEqual(ROBOT_PRESET_SPRITE_GEOMETRY_V14,{count:24,width:160,height:108});
+ for(const file of ['src/wheel-parts-v21.js','assets/wheel-v21/generated.js','src/encoder-pattern-v20.js','src/encoder-v19.js','qa/render-robot-presets-v14.mjs'])assert.ok(proof.sourceSha256[file],'Turntable provenance must include '+file);
  for(const id of ['user','round']){
   const bytes=readFileSync('assets/previews/robot-'+id+'-v14.webp');
   assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(bytes.toString('ascii',8,12),'WEBP');

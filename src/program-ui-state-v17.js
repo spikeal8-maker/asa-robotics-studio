@@ -8,13 +8,13 @@ export function normalizeProgramUiV17(raw={}){
   const layout=raw.editorLayout||{},editorLayout={categoryWidth:Math.round(bounded(layout.categoryWidth,38,96,64)),paletteWidth:Math.round(bounded(layout.paletteWidth,160,520,260)),paletteScale:bounded(layout.paletteScale,.7,1.4,1),referenceWidth:Math.round(bounded(layout.referenceWidth,170,420,250)),sound:layout.sound===true,learning:layout.learning===true,learningLanguage:layout.learningLanguage==='cpp'?'cpp':'python'};
   const codeDrafts={};let total=0;
   for(const [key,draft]of Object.entries(raw.codeDrafts||{})){
-    if(!/^(mobile|arm-articulated|arm-parallel):(simple|arduino):(cpp|python)$/.test(key)||!draft||typeof draft.text!=='string')continue;
+    if(!/^(mobile|arm-articulated|arm-articulated-long|arm-parallel):(simple|arduino):(cpp|python)$/.test(key)||!draft||typeof draft.text!=='string')continue;
     if(draft.text.length>1_000_000||(total+=draft.text.length)>6_000_000)throw Error('Текст программы превышает допустимый размер');
     codeDrafts[key]={text:draft.text,generatedFrom:typeof draft.generatedFrom==='string'?draft.generatedFrom.slice(0,64):''};
   }
   return {editorLayout,codeDrafts,textStartMode:raw.textStartMode==='blank'?'blank':'legacy-generated'};
 }
-export function programCodeKeyV17(program,robot={},language=program.mode){return `${robot.manipulator?'arm-'+robot.manipulator.kind:'mobile'}:${program.control==='arduino'?'arduino':'simple'}:${language==='python'?'python':'cpp'}`;}
+export function programCodeKeyV17(program,robot={},language=program.mode){const family=robot.manipulator?robot.manipulator.kind==='articulated'&&robot.manipulator.profile==='long-reach'?'arm-articulated-long':'arm-'+robot.manipulator.kind:'mobile';return `${family}:${program.control==='arduino'?'arduino':'simple'}:${language==='python'?'python':'cpp'}`;}
 // A change detector, not a security signature. This avoids storing a second
 // multi-kilobyte generated program in every text draft.
 export function programSourceFingerprintV17(source){let a=2166136261,b=0x9e3779b9;for(let i=0;i<source.length;i++){const c=source.charCodeAt(i);a=Math.imul(a^c,16777619);b=Math.imul(b+c,2246822519);}return `${(a>>>0).toString(16)}-${(b>>>0).toString(16)}-${source.length}`;}

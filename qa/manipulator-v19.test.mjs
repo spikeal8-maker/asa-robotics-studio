@@ -1,8 +1,11 @@
 import nodeTest,{after} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync,writeFileSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs';
 import {createHash} from 'node:crypto';
+import os from 'node:os';
+import path from 'node:path';
 import vm from 'node:vm';
+import {build} from 'esbuild';
 import {JSDOM} from 'jsdom';
 import * as THREE from 'three';
 import {MAIN_DEPENDENCIES_V17} from './main-dependencies-v17.mjs';
@@ -11,6 +14,8 @@ import {manipulatorControlsHTML,updateManipulatorControls} from '../src/manipula
 import {manipulatorTaskLayoutV19,manipulatorTaskProgramV19,solveManipulatorTopPoseV19} from '../src/manipulator-task-v17.js';
 import {resetManipulatorTaskV17} from '../src/manipulator-task-runtime-v17.js';
 import {normalizeProgramV14,stepProgramV14,resetProgramV14,PROGRAM_LIMITS} from '../src/program-runtime-v14.js';
+import {programToScratchStateV15} from '../src/program-scratch-adapter-v15.js';
+import {scratchDomHarnessV17} from './scratch-dom-harness-v17.mjs';
 import {SLOT_LABELS,defaultRobotParts,kitParts,getComponent,normalizeRobot as normalizeCatalogRobot} from '../src/catalog.js';
 import {validateCustomParts,getCustomComponent} from '../src/custom-parts-v8.js';
 import {readAssemblySettings,migrateStarterLayoutV8} from '../src/layout-settings-v6.js';
@@ -20,7 +25,10 @@ import {normalizeFieldImage} from '../src/field-image-v13.js';
 import {fieldQuaternion} from '../src/field-properties-v10.js';
 import {resetSimulation,stepSimulation,invalidateSimulation,getPhysicsDiagnostics} from '../src/physics.js';
 
-const checks=[],measurements={programs:[],tasks:[],drawing:[]};
+const checks=[],measurements={programs:[],nativeEditors:[],tasks:[],drawing:[]};
+const taskArms=['articulated','parallel','arm-articulated-long'];
+const root=path.resolve(new URL('../',import.meta.url).pathname),temporary=mkdtempSync(path.join(os.tmpdir(),'asa-arm-editor-v21-'));
+let nativePromise;
 const test=(name,run)=>nodeTest(name,async()=>{try{await run();checks.push({name,passed:true});}catch(error){checks.push({name,passed:false,error:error.message});throw error;}});
 const near=(a,b,tolerance=1e-7)=>assert.ok(Math.abs(a-b)<=tolerance,`${a} != ${b}`);
 const vectorNear=(a,b,tolerance=1e-7)=>assert.ok(a.distanceTo(b)<=tolerance,`${a.toArray()} != ${b.toArray()}`);
@@ -47,7 +55,7 @@ function application(kind='articulated'){
  vm.runInContext(defaults+'\n'+['normalizeRobot','adaptRearSupport','compactRobot','projectData','validateProject','pause','stop','play','reset','programDriveStep','editManipulatorControlV18','loadFieldPreset'].map(actualFunction).join('\n'),context);
  return context;
 }
-function taskApplication(kind,task){const app=application(kind);app.loadFieldPreset('arm-'+kind+(task==='transfer'?'':'-'+task),{confirmed:true});return app;}
+function taskApplication(kind,task){const app=application(kind);app.loadFieldPreset((kind.startsWith('arm-')?kind:'arm-'+kind)+(task==='transfer'?'':'-'+task),{confirmed:true});return app;}
 function executeTask(app,{beforeStep=()=>{},afterStep=()=>{},maxSteps=7200}={}){
  app.play();assert.equal(app.state.sim.running,true);
  for(let step=0;step<maxSteps&&app.state.sim.running;step++){
@@ -56,6 +64,31 @@ function executeTask(app,{beforeStep=()=>{},afterStep=()=>{},maxSteps=7200}={}){
  assert.equal(app.state.sim.programRuntime?.error,null);assert.equal(app.state.sim.programRuntime?.done,true);assert.equal(app.state.sim.running,false);
 }
 const countNodes=value=>value&&typeof value==='object'?(value.type?1:0)+Object.values(value).reduce((total,item)=>total+countNodes(item),0):0;
+const semanticGraph=workspace=>JSON.parse(JSON.stringify({setup:workspace.setup,loop:workspace.loop},(key,value)=>{
+ if(key==='id')return undefined;
+ if(value?.type)return {...value,inputs:value.inputs||{},...(value.type==='asa_number'?{fields:{...value.fields,VALUE:Number(value.fields.VALUE)}}:{})};
+ return value;
+}));
+async function openTaskInNativeEditor(app,label){
+ if(!nativePromise)nativePromise=(async()=>{const outfile=path.join(temporary,'native.mjs');await build({stdin:{contents:"import * as S from 'scratch-blocks';export {S};export {createProgramV14} from './src/program-editor-v14.js';",resolveDir:root},bundle:true,platform:'node',format:'esm',outfile});return import(outfile);})();
+ const native=await nativePromise,h=scratchDomHarnessV17('',{width:1100,height:650});
+ native.S.utils.xml.injectDependencies({document:h.document,DOMParser:h.window.DOMParser,XMLSerializer:h.window.XMLSerializer});
+ const expected=semanticGraph(app.state.program.workspace),editor=native.createProgramV14(h.container,{state:app.state,onChange:patch=>{app.state.program=normalizeProgramV14({...app.state.program,...patch.program});}});
+ try{
+  for(let attempt=0;attempt<15&&!h.container.querySelector('.blocklySvg');attempt++)await h.frames();await h.frames();
+  assert.ok(h.container.querySelector('.blocklySvg'),label+' mounts the actual native editor: '+h.container.textContent);
+  assert.ok(!h.container.textContent.includes('Не удалось открыть'),label+' has no editor load error');
+  const workspace=native.S.Workspace.getAll().find(item=>!item.isFlyout&&item.getInjectionDiv?.()?.isConnected);
+  assert.ok(workspace,label+' has a live Scratch workspace');
+  const first=workspace.getTopBlocks(false)[0],position=first.getRelativeToSurfaceXY();first.moveBy(18,11);await h.frames();assert.equal(editor.flush(),true);
+  const reopened=app.validateProject(plain(app.projectData()));
+  assert.ok(reopened.program.workspace.scratch,label+' persists actual native serialization');
+  assert.deepEqual(semanticGraph(reopened.program.workspace),expected,label+' preserves every executable command after editor roundtrip');
+  const saved=reopened.program.workspace.scratch.blocks.blocks.find(block=>block.id===first.id);near(saved.x,position.x+18);near(saved.y,position.y+11);
+  app.state.program=normalizeProgramV14(reopened.program);
+  measurements.nativeEditors.push({label,statements:app.state.program.workspace.setup.length,nodes:countNodes({setup:app.state.program.workspace.setup,loop:app.state.program.workspace.loop}),nativeSerialization:true,positionPersisted:true});
+ }finally{editor.dispose();h.dispose();}
+}
 function distanceToSegment(point,a,b){const dx=b.x-a.x,dz=b.z-a.z,t=Math.max(0,Math.min(1,((point.x-a.x)*dx+(point.z-a.z)*dz)/(dx*dx+dz*dz)));return Math.hypot(point.x-a.x-t*dx,point.z-a.z-t*dz);}
 
 test('old four-value serial poses append neutral J5 while parallel imports remain four axes',()=>{
@@ -107,11 +140,11 @@ test('actual main saves authored J5 through manual preview, program execution, p
 
 test('all task poses have exact vertical tool solutions and unreachable requests fail explicitly',()=>{
  let poses=0,maxHeightDeviation=0;
- for(const kind of ['articulated','parallel']){
+ for(const kind of taskArms){
   assert.equal(solveManipulatorTopPoseV19(kind,{x:2,z:-2,height:.02}),null);assert.equal(solveManipulatorTopPoseV19(kind,{x:0,z:-.2,height:-1}),null);assert.equal(solveManipulatorTopPoseV19(kind,{x:0,z:-.2,height:NaN}),null);
   for(const task of ['transfer','sort','draw']){
    const layout=manipulatorTaskLayoutV19(kind,task),robot={manipulator:{...createManipulatorConfig(kind),tool:layout.tool}};
-   const verify=(angles,target,height)=>{robot.manipulator.angles=angles;const pose=getManipulatorPose(robot);vectorNear(pose.axis,new THREE.Vector3(0,-1,0));near(pose.tcp.x,target.x);near(pose.tcp.z,target.z);near(pose.tcp.y,height);assert.equal(angles.length,kind==='articulated'?5:4);angles.forEach((angle,index)=>assert.ok(angle>=MANIPULATOR_LIMITS[index][0]&&angle<=MANIPULATOR_LIMITS[index][1]));poses++;};
+   const verify=(angles,target,height)=>{robot.manipulator.angles=angles;const pose=getManipulatorPose(robot);vectorNear(pose.axis,new THREE.Vector3(0,-1,0));near(pose.tcp.x,target.x);near(pose.tcp.z,target.z);near(pose.tcp.y,height);assert.equal(angles.length,layout.kind==='articulated'?5:4);angles.forEach((angle,index)=>assert.ok(angle>=MANIPULATOR_LIMITS[index][0]&&angle<=MANIPULATOR_LIMITS[index][1]));poses++;};
    for(const item of layout.items){verify(item.pickup,item.source,item.size);verify(item.release,item.target,item.size);verify(item.approach,item.source,item.size+(task==='sort'?.06:.065));verify(item.aboveTarget,item.target,item.size+(task==='sort'?.06:.065));}
    if(layout.drawing){const drawing=layout.drawing;drawing.poses.forEach((pose,index)=>verify(pose,drawing.points[index],drawing.height));for(let index=1;index<drawing.poses.length;index++)for(let step=0;step<=20;step++){robot.manipulator.angles=drawing.poses[index].map((angle,j)=>drawing.poses[index-1][j]+(angle-drawing.poses[index-1][j])*step/20);const pose=getManipulatorPose(robot);maxHeightDeviation=Math.max(maxHeightDeviation,Math.abs(pose.tcp.y-drawing.height));assert.ok(pose.tcp.y>=.0002&&pose.tcp.y<=.003,'continuous motion stays in the real pen contact band');}}
   }
@@ -119,18 +152,20 @@ test('all task poses have exact vertical tool solutions and unreachable requests
  assert.ok(maxHeightDeviation<.00007);measurements.inverseKinematics={poses,maxHeightDeviationMetres:maxHeightDeviation};
 });
 
-test('all six fields load visible finite programs with the right arm, tool and unchanged 256-node budget',()=>{
- for(const kind of ['articulated','parallel'])for(const task of ['transfer','sort','draw']){
+test('all nine fields load and roundtrip finite programs with the right arm, tool and unchanged 256-node budget',()=>{
+ for(const kind of taskArms)for(const task of ['transfer','sort','draw']){
   const app=taskApplication(kind,task),layout=manipulatorTaskLayoutV19(kind,task),program=normalizeProgramV14(app.state.program),nodes=countNodes(program.workspace);
   assert.ok(nodes<=PROGRAM_LIMITS.nodes);assert.deepEqual(plain(program.workspace),plain(normalizeProgramV14({workspace:manipulatorTaskProgramV19(kind,task)}).workspace));assert.equal(program.workspace.loop.length,0);
-  assert.equal(app.state.robot.manipulator.tool,layout.tool);assert.equal(app.state.robot.manipulator.kind,kind);assert.equal(app.state.robot.manipulator.angles.length,kind==='articulated'?5:4);assert.equal(program.control,'simple');assert.equal(program.mode,'blocks');assert.ok(app.state.field.courseNote.length>40);if(task!=='transfer')assert.equal(app.state.field.courseNote,layout.instruction);
-  assert.equal(app.state.objects.filter(object=>object.material==='foam').length,layout.items.length);if(task==='draw'){assert.equal(app.state.objects.filter(object=>object.type==='zone').length,0);assert.equal(app.state.lines.length,1);assert.equal(app.state.lines[0].role,'arm-draw-guide');}
+  const roundtrip=normalizeProgramV14({control:'simple',workspace:{scratch:programToScratchStateV15(program.workspace,'simple')}});assert.deepEqual(semanticGraph(roundtrip.workspace),semanticGraph(program.workspace));
+  assert.equal(PROGRAM_LIMITS.nodes,256);assert.equal(PROGRAM_LIMITS.depth,8);assert.equal(app.state.robot.manipulator.tool,layout.tool);assert.equal(app.state.robot.manipulator.kind,layout.kind);assert.equal(app.state.robot.manipulator.profile,layout.profile);assert.equal(app.state.robot.manipulator.angles.length,layout.kind==='articulated'?5:4);assert.equal(program.control,'simple');assert.equal(program.mode,'blocks');assert.ok(app.state.field.courseNote.startsWith(layout.instruction));assert.equal(app.state.field.shape,'circle');assert.equal(app.state.field.border,true);assert.ok(app.state.field.width>=1.2);
+  assert.equal(app.state.objects.filter(object=>object.material==='foam').length,layout.items.length);if(task==='draw'){assert.equal(app.state.objects.filter(object=>object.type==='zone').length,0);assert.equal(app.state.lines.filter(line=>line.role==='arm-draw-guide').length,1);}
   measurements.programs.push({kind,task,nodes,statements:program.workspace.setup.length,points:layout.drawing?.points.length||0});
  }
 });
 
-for(const kind of ['articulated','parallel'])for(const task of ['transfer','sort'])test(`${kind}/${task}: actual main and VM grasp, lift, rotate, release and settle every cube`,()=>{
+for(const kind of taskArms)for(const task of ['transfer','sort'])test(`${kind}/${task}: native editor roundtrip, actual main and VM grasp, lift, rotate, release and settle every cube`,async()=>{
  const app=taskApplication(kind,task),state=app.state,layout=manipulatorTaskLayoutV19(kind,task),picked=new Set(),peaks=new Map(),previous=new Map();let blocked=0,maxTravelPerStep=0,maxHeldRoll=0;
+ await openTaskInNativeEditor(app,kind+'/'+task);
  const cubes=layout.items.map(item=>state.objects.find(object=>object.id===item.cubeId));for(const object of cubes)previous.set(object.id,[object.x,object.y,object.z]);
  executeTask(app,{afterStep:()=>{
   const held=state.sim.manipulatorTool?.heldObjectId;if(held){picked.add(held);maxHeldRoll=Math.max(maxHeldRoll,Math.abs(state.robot.manipulator.angles.at(-1)));}if(state.sim.armBlocked)blocked++;
@@ -151,8 +186,9 @@ test('a real suction constraint transmits pure serial J5 rotation to its raised 
  measurements.heldJ5={requestedDegrees:60,measuredDegrees:before.angleTo(afterRotation)*180/Math.PI,positionErrorMetres:position.distanceTo(new THREE.Vector3(object.x,object.y,object.z))};
 });
 
-for(const kind of ['articulated','parallel'])test(`${kind}/draw: physical pen writes one continuous contour, then lifts without a fabricated score`,()=>{
+for(const kind of taskArms)test(`${kind}/draw: native editor roundtrip and physical pen write one continuous contour, then lift without a fabricated score`,async()=>{
  const app=taskApplication(kind,'draw'),state=app.state,drawing=manipulatorTaskLayoutV19(kind,'draw').drawing;let blocked=0;
+ await openTaskInNativeEditor(app,kind+'/draw');
  executeTask(app,{afterStep:()=>{if(state.sim.armBlocked)blocked++;}});assert.equal(blocked,0);assert.equal(state.sim.manipulatorTask,undefined);assert.equal(state.sim.penStrokes.length,1);assert.equal(state.robot.manipulator.toolActive,false);assert.ok(getManipulatorToolPose(state.robot).tcp.y>.05);
  const stroke=state.sim.penStrokes[0],points=stroke.points.map(point=>({x:point[0],z:point[2]}));assert.equal(stroke.surfaceId,'field-floor');assert.ok(points.length>70);let maxError=0,maxGap=0;
  for(const [index,point]of points.entries()){const error=Math.min(...drawing.vertices.slice(1).map((b,i)=>distanceToSegment(point,drawing.vertices[i],b)));maxError=Math.max(maxError,error);near(stroke.points[index][1],.0005);if(index)maxGap=Math.max(maxGap,Math.hypot(point.x-points[index-1].x,point.z-points[index-1].z));}
@@ -170,11 +206,12 @@ test('editor placement and a removed cube cannot complete sorting; drawing witho
  const draw=taskApplication('articulated','draw');draw.state.program.workspace.setup=draw.state.program.workspace.setup.filter(node=>node.type!=='asa_robot_tool_active'||node.fields.ACTIVE!=='ON');executeTask(draw);assert.deepEqual(draw.state.sim.penStrokes,[]);assert.equal(draw.state.sim.manipulatorTask,undefined);
 });
 
-const sources=['src/manipulator-v15.js','src/manipulator-ui-v15.js','src/manipulator-v16.css','src/manipulator-task-v17.js','src/manipulator-task-runtime-v17.js','src/manipulator-physics-v16.js','src/field-catalog-v9.js','src/physics.js','src/main.js','src/program-runtime-v14.js','src/field-properties-v10.js','qa/main-dependencies-v17.mjs','qa/manipulator-v19.test.mjs'];
+const sources=['src/manipulator-v15.js','src/manipulator-ui-v15.js','src/manipulator-v16.css','src/manipulator-task-v17.js','src/manipulator-task-runtime-v17.js','src/manipulator-physics-v16.js','src/manipulator-fields-v21.js','src/field-catalog-v9.js','src/physics.js','src/main.js','src/program-runtime-v14.js','src/program-editor-v14.js','src/program-scratch-adapter-v15.js','src/scratch-workspace-v15.js','src/field-properties-v10.js','qa/main-dependencies-v17.mjs','qa/scratch-dom-harness-v17.mjs','qa/manipulator-v19.test.mjs','package-lock.json'];
 const sha=path=>createHash('sha256').update(readFileSync(new URL('../'+path,import.meta.url))).digest('hex');
 const sourceSha256=Object.fromEntries(sources.map(path=>[path,sha(path)]));
 after(()=>{
  const staleSources=sources.filter(path=>sourceSha256[path]!==sha(path));
- writeFileSync(new URL('../assets/validation/manipulator-v19.json',import.meta.url),JSON.stringify({revision:19,suite:'manipulator',passed:checks.filter(check=>check.passed).length,failed:checks.filter(check=>!check.passed).length,checks,measurements,sourceSha256,staleSources,references:[{url:'https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/rx150.html',usedFor:'Five-axis arrangement with independent wrist tilt and wrist rotation. Authored teaching dimensions and limits, no imported CAD.'},{url:'https://www.dobot-robots.com/products/education/magician.html',usedFor:'Four-axis educational parallel mechanism and interchangeable tools. Authored closed linkage geometry.'}],scope:'Actual production main handlers, five-axis migration, physical output flange, DOM controls, persistence and pause/reset, inverse geometry, six finite visible programs under the shared node budget, real rigid contacts and suction constraints, placement settling and real contact pen strokes. Browser layout and physical hardware are separate checks.',browserLayoutTest:false,physicalDeviceTest:false},null,2)+'\n');
+ writeFileSync(new URL('../assets/validation/manipulator-v19.json',import.meta.url),JSON.stringify({revision:19,suite:'manipulator',passed:checks.filter(check=>check.passed).length,failed:checks.filter(check=>!check.passed).length,checks,measurements,sourceSha256,staleSources,references:[{url:'https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/rx150.html',usedFor:'Five-axis arrangement with independent wrist tilt and wrist rotation. Authored teaching dimensions and limits, no imported CAD.'},{url:'https://www.dobot-robots.com/products/education/magician.html',usedFor:'Four-axis educational parallel mechanism and interchangeable tools. Authored closed linkage geometry.'}],scope:'Actual production main handlers, five-axis migration, physical output flange, DOM controls, persistence and pause/reset, inverse geometry, nine finite programs under the unchanged shared node budget, actual native editor open and saved Scratch roundtrip, real rigid contacts and suction constraints, placement settling and real contact pen strokes. SVG geometry is a DOM boundary double; browser painting and physical hardware are separate checks.',nativeScratchRenderedDom:true,svgGeometryBoundaryDouble:true,browserLayoutTest:false,physicalDeviceTest:false},null,2)+'\n');
+ rmSync(temporary,{recursive:true,force:true});
  assert.deepEqual(staleSources,[],'Tested sources must remain unchanged during the run');
 });

@@ -394,7 +394,7 @@ export function createView(container, options = {}) {
     if(circle){
       const floor=cylinder(diameter/2,.008,material(state.field?.color||'#27313c',{roughness:.95}),0,-.004,0,128);floor.userData.cpuLayer=-20;fieldGroup.add(floor);
       if(state.field?.lineBoundary!==false){const bw=clamp(number(state.field?.boundaryWidth,.02),.005,.1),ring=new THREE.Mesh(new THREE.RingGeometry(Math.max(.01,diameter/2-bw/2),diameter/2+bw/2,128),new THREE.MeshStandardMaterial({color:state.field?.boundaryColor||'#ffffff',roughness:.98,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=.001;fieldGroup.add(ring);}
-      if(fieldHasBorders(state.field)){const lip=new THREE.Mesh(new THREE.CylinderGeometry(diameter/2+.025,diameter/2+.025,.055,128,1,true),material('#69727d',{side:THREE.DoubleSide}));lip.position.y=.0275;fieldGroup.add(lip);}
+      if(fieldHasBorders(state.field)){const lip=new THREE.Mesh(new THREE.CylinderGeometry(diameter/2+.025,diameter/2+.025,.055,128,1,true),material('#69727d',{side:THREE.DoubleSide}));lip.position.y=.0275;fieldGroup.add(lip);const rim=new THREE.Mesh(new THREE.RingGeometry(diameter/2+.009,diameter/2+.034,128),material('#7b8da7',{roughness:.65,side:THREE.DoubleSide}));rim.rotation.x=-Math.PI/2;rim.position.y=.055;fieldGroup.add(rim);}
     }else{
       const foundation=box(width+.04,.025,depth+.04,material('#d4d8df'),0,-.022,0);foundation.userData.cpuLayer=-22;fieldGroup.add(foundation);
       const floor=box(width,.012,depth,material(state.field?.color||'#f4f3ee',{roughness:.95}),0,-.006,0);floor.userData.cpuLayer=-20;fieldGroup.add(floor);
@@ -544,7 +544,7 @@ export function createView(container, options = {}) {
   }
 
   function updateStructures() {
-    const cfgKey=JSON.stringify([state.robot.parts,state.robot.wheelRadius,state.robot.wheelStyle,state.robot.sensor,state.robot.topPlate,state.robot.color,state.robot.bodyWidth,state.robot.bodyDepth,state.robot.specs,state.robot.lineSensorCount,state.robot.lineSensorLayout,state.robot.rangeMount,state.robot.servoLevel,state.robot.builderMode,state.robot.customRevision,state.robot.customBaseId,state.robot.manipulator?.kind,state.robot.manipulator?.tool]);
+    const cfgKey=JSON.stringify([state.robot.parts,state.robot.wheelRadius,state.robot.wheelStyle,state.robot.sensor,state.robot.topPlate,state.robot.color,state.robot.bodyWidth,state.robot.bodyDepth,state.robot.specs,state.robot.lineSensorCount,state.robot.lineSensorLayout,state.robot.roundLineLayout,state.robot.roundRangeMount,state.robot.rangeMount,state.robot.servoLevel,state.robot.builderMode,state.robot.customRevision,state.robot.customBaseId,state.robot.manipulator?.kind,state.robot.manipulator?.profile,state.robot.manipulator?.tool]);
     if (cfgKey !== robotKey) {
       if (robot) { scene.remove(robot.group); disposeObject(robot.group); }
       robot = createRobot(state.robot, kind === 'field');

@@ -1,6 +1,6 @@
 {
   "revision": 17,
-  "passed": 3,
+  "passed": 4,
   "failed": 0,
   "checks": [
     {
@@ -14,23 +14,29 @@
     {
       "name": "the compact N20 assembly follows a circle using its own analog probes and drive characteristics",
       "passed": true
+    },
+    {
+      "name": "focused source files remained unchanged during the run",
+      "passed": true
     }
   ],
   "measurements": {
     "lab": {
       "kit": "default",
-      "requestedSpeed": 24,
+      "requestedSpeed": 30,
       "mode": "realistic",
-      "elapsed": 70.53333333333553,
-      "travel": 3.7536071924306125,
-      "largestStep": 0.0004503968369063912,
-      "turnSteps": 362,
+      "elapsed": 77.46666666667439,
+      "travel": 5.7892537581211085,
+      "largestStep": 0.0012050570481045156,
+      "maximumHeight": 0.03,
+      "turnSteps": 530,
       "reverseSteps": 0,
       "course": {
         "passed": [
           "lab-cp1",
           "lab-cp2",
-          "lab-cp3"
+          "lab-cp3",
+          "lab-cp4"
         ],
         "events": [
           {
@@ -44,60 +50,101 @@
             "id": "lab-cp1",
             "label": "Контрольная зона",
             "type": "checkpoint",
-            "time": 4.715517469541224,
+            "time": 3.0687622254218954,
             "directionAccepted": true
           },
           {
             "id": "lab-cp2",
             "label": "Контрольная зона",
             "type": "checkpoint",
-            "time": 33.959356474585846,
+            "time": 22.066883596866603,
             "directionAccepted": true
           },
           {
             "id": "lab-cp3",
             "label": "Контрольная зона",
             "type": "checkpoint",
-            "time": 59.71718941856354,
+            "time": 38.83438909076672,
+            "directionAccepted": true
+          },
+          {
+            "id": "lab-cp4",
+            "label": "Подиум",
+            "type": "checkpoint",
+            "time": 68.8051725663948,
             "directionAccepted": true
           },
           {
             "id": "lab-finish",
             "label": "Финиш",
             "type": "finish",
-            "time": 70.52756195693799,
+            "time": 77.46146759876099,
             "directionAccepted": true
           }
         ],
         "started": true,
         "startTime": 0,
         "finished": true,
-        "elapsed": 70.52756195693799,
+        "elapsed": 77.46146759876099,
         "inside": [
           "lab-finish"
         ],
         "next": null,
-        "finishTime": 70.52756195693799,
+        "moving": true,
+        "stationaryFor": 0,
+        "stopLatched": false,
+        "motionObserved": true,
+        "finishTime": 77.46146759876099,
         "completion": "finish-zone"
       },
       "finalPose": [
-        0.14744264097898432,
+        0.7888237893748444,
         0,
-        0.6303106988569636,
-        -3.052749495788445
+        -0.6504354746903952,
+        -0.008611921439684932
       ],
       "runtimeError": null,
-      "wallSeconds": 10.450347049,
-      "legacyVectorGuideUsed": false
+      "wallSeconds": 12.795537422999999,
+      "legacyVectorGuideUsed": false,
+      "afterFinish": {
+        "continuedTravel": 0.00837632552262604,
+        "running": true,
+        "motors": [
+          0.21,
+          0.21
+        ],
+        "pose": [
+          0.788903209632504,
+          0,
+          -0.6588114227987576
+        ]
+      },
+      "authoredRouteLength": 6.113191712544131,
+      "programStop": {
+        "at": 77.92500000000808,
+        "done": true,
+        "motors": [
+          0,
+          0
+        ],
+        "pose": [
+          0.7888585143250209,
+          0,
+          -0.6896898348725033
+        ],
+        "insideFinish": true,
+        "travelAfterCrossing": 0.03925595385872924
+      }
     },
     "short-track": {
       "kit": "default",
       "requestedSpeed": 30,
       "mode": "realistic",
-      "elapsed": 168.50000000001108,
-      "travel": 13.785931641427576,
-      "largestStep": 0.0006980271538963906,
-      "turnSteps": 1134,
+      "elapsed": 169.20833333334377,
+      "travel": 13.845422995731834,
+      "largestStep": 0.0006980271538963925,
+      "maximumHeight": 0,
+      "turnSteps": 1145,
       "reverseSteps": 0,
       "course": {
         "passed": [
@@ -122,108 +169,133 @@
             "id": "short-cp1",
             "label": "Контрольная зона",
             "type": "checkpoint",
-            "time": 15.2438888918355,
+            "time": 15.283992942132015,
             "directionAccepted": true
           },
           {
             "id": "short-cp2",
             "label": "Контрольная зона",
             "type": "checkpoint",
-            "time": 34.53970861547453,
+            "time": 34.644422029764854,
             "directionAccepted": true
           },
           {
             "id": "short-cp3",
             "label": "Контрольная зона",
             "type": "checkpoint",
-            "time": 53.60796908750317,
+            "time": 53.77223076963959,
             "directionAccepted": true
           },
           {
             "id": "short-cp4",
             "label": "Контрольная зона",
             "type": "checkpoint",
-            "time": 73.11298758933462,
+            "time": 73.51418987049908,
             "directionAccepted": true
           },
           {
             "id": "short-cp5",
             "label": "Контрольная зона",
             "type": "checkpoint",
-            "time": 91.8522245265513,
+            "time": 92.24613339007668,
             "directionAccepted": true
           },
           {
             "id": "short-cp6",
             "label": "Контрольная зона",
             "type": "checkpoint",
-            "time": 111.26584824664069,
+            "time": 111.83207913426709,
             "directionAccepted": true
           },
           {
             "id": "short-cp7",
             "label": "Контрольная зона",
             "type": "checkpoint",
-            "time": 130.44143932498696,
+            "time": 131.04173788715786,
             "directionAccepted": true
           },
           {
             "id": "short-cp8",
             "label": "Контрольная зона",
             "type": "checkpoint",
-            "time": 149.67273564605424,
+            "time": 150.33323263432268,
             "directionAccepted": true
           },
           {
             "id": "short-finish",
             "label": "Финиш",
             "type": "finish",
-            "time": 168.49990292726616,
+            "time": 169.2023294039787,
             "directionAccepted": true
           }
         ],
         "started": true,
         "startTime": 0,
         "finished": true,
-        "elapsed": 168.49990292726616,
+        "elapsed": 169.2023294039787,
         "inside": [
           "short-finish"
         ],
         "next": null,
-        "finishTime": 168.49990292726616,
+        "moving": true,
+        "stationaryFor": 0,
+        "stopLatched": false,
+        "motionObserved": true,
+        "finishTime": 169.2023294039787,
         "completion": "finish-zone"
       },
       "finalPose": [
-        -0.10439187032979162,
+        -0.1038976796964869,
         0,
-        -0.6852387200597301,
-        -1.587416649676794
+        -0.6834840537323161,
+        -1.5314043129086825
       ],
       "runtimeError": null,
-      "wallSeconds": 12.690125995,
-      "legacyVectorGuideUsed": false
+      "wallSeconds": 13.265785996,
+      "legacyVectorGuideUsed": false,
+      "afterFinish": {
+        "continuedTravel": 0.08307732287598142,
+        "running": true,
+        "motors": [
+          0.21,
+          0.21
+        ],
+        "pose": [
+          -0.02085380234275409,
+          0,
+          -0.6857535450806261
+        ]
+      }
     },
     "compactCircle": {
       "elapsed": 90.00000000001769,
-      "travel": 2.92507108048042,
+      "travel": 2.9267263115922777,
       "minRadius": 0.4000000007020001,
-      "maxRadius": 0.4025291060660212,
-      "corrections": 1088,
+      "maxRadius": 0.4074876200500564,
+      "corrections": 1077,
       "mode": "realistic",
       "motor": "motor-n20",
       "runtimeError": null,
       "legacyVectorGuideUsed": false
     }
   },
-  "scope": "Visible V17 block program, numerical optical probes, deterministic realistic drive; no route geometry supplied to the controller. These are simulator checks, not hardware calibration or a guarantee of arbitrary junction navigation.",
+  "scope": "Visible block VM and numerical optical probes with deterministic realistic drive; v21 guided line-stop lesson for lab and unchanged legacy programs for other courses. No route geometry is supplied to the controller. VM completion is observed directly; application play/stop UI, hardware calibration and arbitrary junction navigation are outside this check.",
   "physicalDeviceTest": false,
   "sourceSha256": {
-    "src/physics.js": "43a83248a7466ea337b81aca15afa7afb4ff5674b9f25dd6dfbb99fc73c004ed",
+    "src/physics.js": "bb55b94582984c67d4d6691dff52c4249748507f9912f1bea53517296f179263",
     "src/drive-model-v17.js": "e5fbde0b707f6aa5689c08d1b0757260cc12e336cbc4b42285ef950c8d02905d",
-    "src/program-runtime-v14.js": "8d1e7c212d2b64ed99c3d21138c907ca3c58f8f6d291819cda1fecc4c59c876e",
-    "src/field-catalog-v9.js": "30869add7fd7f8cae2104714dbaf63a3c41e8f76182a2424ac254ae2e4815500",
+    "src/program-runtime-v14.js": "cdb52ce25e948af9b122cbcfa695c306d47b50f59a579de9a127351a7b7b0c9a",
+    "src/program-examples-v21.js": "076e0b1740efe6ca8c22dc3e72f41801b3060ab070e3b6fc687b9dce07899bea",
+    "src/course-lab-v21.js": "7fc1c1cc513de003f700b61b59796ac0a414ab2005ec3c7ce0a2a49439fcda9e",
+    "src/robot-model.js": "9a9f02877c15a24eb926ccac291609b2f69aa73c7c4ae73e2980639fbf3b0410",
+    "src/robot-presets-v14.js": "7cc645041e653d6482feb172f7d8729ae085c2422c3458abf244bf6335a59b62",
+    "src/wheel-parts-v21.js": "e170311797198d25f6f1fa7fa624243708c2ccc100af3b5a85d044116b24e357",
+    "assets/wheel-v21/generated.js": "6770d297d4e524894b32e8fab5fe45c070840c105830bc6aa489d8a1728a9bf0",
+    "src/line-sensor-v19.js": "58da2ad35448849b4027db7ce8820f0315828bedb074ccc195516a930332bfc2",
+    "src/field-catalog-v9.js": "971aa476addcaf41405e1c3d257bf0a1dd3f934d7a012add21d76cfaedf1b4e8",
     "src/field-zones-v17.js": "850b9bf98091cca5ddea5a553ec28872313e9c70170ecdf4437b3bf9f9ce9422",
     "src/field-runtime-v9.js": "0b4313647f4b365f4bcfa08a497064c7043d6184600185aaa82199087b57eb94",
-    "qa/line-follow-v17.test.mjs": "3064e37c368708689c4156b98a36cf0379953115abb0d04b6377beca67f4460d"
-  }
+    "qa/line-follow-v17.test.mjs": "7182353a8bf47db08b2f3be7a3f718ca69edb3cb2b19b99b1d6628bb92bd8289"
+  },
+  "sourceChangedDuringRun": []
 }

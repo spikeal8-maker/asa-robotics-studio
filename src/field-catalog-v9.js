@@ -4,6 +4,8 @@ import {resolveFieldAppearance} from './field-palette-v12.js';
 import {createReferenceCourseV13,createSReferencePoints} from './reference-courses-v13.js';
 import {createMazeLayoutV14} from './maze-layout-v14.js';
 import {createMultilevelFieldV19} from './field-multilevel-v19.js';
+import {createLabCourseV21} from './course-lab-v21.js';
+import {createManipulatorFieldV21} from './manipulator-fields-v21.js';
 /** All dimensions are metres and masses kilograms. Estimated values are marked. */
 const ball=(id,label,diameter,mass,color,material,extra={})=>({id,type:'ball',category:'balls',label,radius:diameter/2,mass,color,material,locked:false,...extra});
 const can=(id,label,height,diameter,volume,filled)=>({id,type:'can',category:'props',label,height,radius:diameter/2,volume,filled,mass:(volume===330?.013:.017)+(filled?volume/1000:0),color:volume===330?(filled?'#e5b56c':'#8ec6d0'):(filled?'#dd9d84':'#9dbacf'),material:'aluminium',locked:false,massEstimated:true,sourceUrl:'https://www.webpackaging.com/en/portals/ballcorporation/assets/'+(volume===330?'11059496/330ml-standard/':'11059503/500ml-standard/'),note:'Габариты по каталогу Ball. Масса оболочки приближённая; заполнение рассчитано как вода. Можно задать измеренную массу.'});
@@ -15,7 +17,7 @@ export const FIELD_OBJECT_CATALOG=[
  ball('ball-tennis','Теннисный мяч · 67 мм',.067,.058,'#d5e84b','felt',{surfacePattern:'tennis',sourceUrl:'https://www.itftennis.com/media/14859/2026-itf-ball-approval-procedures.pdf',note:'Номинальный пример внутри диапазона ITF: диаметр 65,4–68,6 мм, масса 56–59,4 г.'}),
  ball('ball-basketball-7','Баскетбольный мяч · № 7',.242,.600,'#c77639','rubber',{surfacePattern:'basketball',sourceUrl:'https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2026-equipment-v1-0.pdf',note:'Номинальный мяч № 7: диаметр 242 мм (окружность около 760 мм), масса 600 г. В пределах FIBA 2026: 750–770 мм и 580–620 г. Резиновая оболочка; рисунок собственной модели.'}),
  ball('ball-football-5','Футбольный мяч · № 5',.220,.430,'#eeeee7','rubber',{surfacePattern:'football',surfaceType:'synthetic-leather',sourceUrl:'https://www.theifab.com/laws/latest/the-ball/',note:'Номинальный мяч: диаметр 220 мм (окружность около 691 мм), масса 430 г. В пределах IFAB: окружность 680–700 мм и масса 410–450 г. Покрытие показано как синтетическая кожа; контакты приближены эластичным материалом.'}),
- ...[.02,.03,.05].map((size,index)=>({id:'foam-'+Math.round(size*1000),type:'block',category:'props',label:'Поролоновый кубик · '+Math.round(size*100)+' см',width:size,depth:size,height:size,mass:size**3*35,color:['#e4ad98','#8cbcd9','#abd8cf'][index],material:'foam',locked:false,suctionSurface:'sealed-top',massEstimated:true,note:'Учебный кубик из поролона плотностью 35 кг/м³. Верхняя грань с тонким гладким герметичным покрытием для присоски. Открытый поролон без покрытия пропускает воздух; для него используйте клешню. Масса оценочная.'})),
+ ...[.02,.03,.05].map((size,index)=>({id:'foam-'+Math.round(size*1000),type:'block',category:'props',label:'Лёгкий кубик · '+Math.round(size*100)+' см',width:size,depth:size,height:size,mass:size**3*35,color:['#e4ad98','#8cbcd9','#abd8cf'][index],material:'foam',locked:false,suctionSurface:'sealed-top',massEstimated:true,note:'Учебная модель лёгкого вспененного полимера. Реальный материал образца не установлен; плотность 35 кг/м³ и масса — оценки, их можно изменить. Верхняя грань имеет условное герметичное покрытие для присоски; для пористого образца используйте клешню.'})),
  {id:'block-wood',type:'block',category:'props',label:'Деревянный брусок',width:.12,depth:.06,height:.12,mass:.5184,color:'#c8a981',material:'wood',locked:false,massEstimated:true},
  {id:'wall-board',type:'wall',category:'structures',label:'Стенка · доска',width:.30,depth:.018,height:.12,mass:.40,color:'#d5dbe4',material:'wood',locked:true,massEstimated:true,note:'Закреплённая доска или фанера. Размеры и массу можно изменить.'},
  can('can-330-empty','Банка 330 мл · пустая',.1152,.0663,330,false),
@@ -43,7 +45,7 @@ export const FIELD_LINE_COLORS=Object.freeze([
  {value:'#4479cb',label:'Синий'},{value:'#4b9d71',label:'Зелёный'},{value:'#e2b441',label:'Жёлтый'}
 ]);
 export const FIELD_PRESETS=Object.freeze([
- {id:'lab',label:'Полигон',size:'2,4 × 2,4 м',randomized:true,description:'Старт → арка → широкий разворот → три зоны → финиш. Сбоку — горка и предметы для опытов.'},
+ {id:'lab',label:'Полигон',size:'2,4 × 2,4 м',randomized:true,description:'Арка, два плавных разворота и линия через горку. Программа останавливает робота по поперечной полосе; финиш фиксирует результат.'},
  {id:'multilevel',label:'Три уровня',size:'10 × 8 м',description:'Замкнутая трасса: два подъёма, три яруса, спуски и проезд под мостом. Линия нанесена на каждую опорную поверхность.'},
  {id:'ramp',label:'Заезд и спуск',size:'1,8 × 1,8 м',description:'Старт, плавный заезд, подиум, спуск и финиш. Высота каждого модуля — 3 см.'},
  {id:'s-line',label:'S-линия',size:'3,8 × 2,4 м',description:'По размерному чертежу: линия 50 мм, дуги R300/R450, четыре зоны и финиш после круга.'},
@@ -55,10 +57,10 @@ export const FIELD_PRESETS=Object.freeze([
  {id:'pusher',label:'Мяч на чашке',size:'1,2 × 1,2 м',description:'Проверьте толкатель на низкой кофейной чашке. Управление сервоприводом — у предпросмотра робота.'},
  {id:'garage',label:'Гараж',size:'1,8 × 1,8 м',description:'Цельный тоннель и задняя стенка. Въезд отмечен линией, парковочное место — зоной.'},
  ...[1,2,3,4,5].map(number=>({id:number===1?'maze':'maze-'+number,label:'Лабиринт · '+number,size:'2,4 × 2,4 м',randomized:true,description:'Вариант '+number+': 7 × 7 клеток по 30 см, извилистый путь и тупики. Стены на линиях сетки; можно переставлять и создавать новые варианты.'})),
- ...[['articulated','Угловой'],['parallel','Параллельный']].map(([kind,label])=>({id:'arm-'+kind,label:label+' · кубики',size:'80 × 80 см',description:'Манипулятор, кубики 2 и 5 см, два места укладки. Верх кубиков герметичный для присоски; клешня берёт обычный поролон.'})),
- ...[['articulated','Угловой'],['parallel','Параллельный']].flatMap(([kind,label])=>[
-  {id:'arm-'+kind+'-sort',label:label+' · сортировка',size:'1 × 0,8 м',description:'Три цветных кубика разных размеров: захват, поворот кисти и укладка в подходящие зоны.'},
-  {id:'arm-'+kind+'-draw',label:label+' · рисунок',size:'1 × 0,8 м',description:'Контур домика и ручка: рисунок появляется при физическом контакте кончика с полем.'}
+ ...[['articulated','Угловой'],['parallel','Параллельный'],['articulated-long','Длиннорычажный']].map(([kind,label])=>({id:'arm-'+kind,label:label+' · кубики',size:kind==='articulated-long'?'Круглый стол · Ø 1,4 м':'Круглый стол · Ø 1,2 м',description:'Манипулятор, кубики 2 и 5 см, два места укладки. Верх кубиков герметичный для присоски; клешня берёт пористые предметы.'})),
+ ...[['articulated','Угловой'],['parallel','Параллельный'],['articulated-long','Длиннорычажный']].flatMap(([kind,label])=>[
+  {id:'arm-'+kind+'-sort',label:label+' · сортировка',size:kind==='articulated-long'?'Круглый стол · Ø 1,4 м':'Круглый стол · Ø 1,2 м',description:'Три цветных кубика разных размеров: захват, поворот кисти и укладка в подходящие зоны.'},
+  {id:'arm-'+kind+'-draw',label:label+' · рисунок',size:kind==='articulated-long'?'Круглый стол · Ø 1,4 м':'Круглый стол · Ø 1,2 м',description:'Контур домика и ручка: рисунок появляется при физическом контакте кончика с полем.'}
  ]),
  {id:'empty',label:'Пустое поле',size:'5 × 5 м',description:'Чистая площадка для своей трассы.'}
 ]);
@@ -93,34 +95,11 @@ export function closedSLinePoints(){return createSReferencePoints();}
 export function createFieldPresetV9(name,{seed=1}={}){
  if(name==='multilevel')return createMultilevelFieldV19(makeFieldObject,{seed});
  const reference=createReferenceCourseV13(name,makeFieldObject,{seed});if(reference){if(reference.field.robotEditLocked===undefined)reference.field.robotEditLocked=true;if(name==='short-track')reference.program.speed=30;for(const zone of reference.objects||[])if(zone.type==='zone'&&['start','finish'].includes(zone.zoneType)){zone.width=.3;zone.depth=.3;}return reference;}
- const common={width:1.8,depth:1.8,shape:'rectangle',border:true,color:'#f1f0e9',preset:name,seed:(Number(seed)>>>0)||1,presetSeed:(Number(seed)>>>0)||1,start:{x:0,z:.65,yaw:0},checkpointOrder:true,stopAtFinish:true,robotEditLocked:true};let field={...common},objects=[],lines=[],program={pattern:'straight',speed:30,avoid:false};
+ const common={width:1.8,depth:1.8,shape:'rectangle',border:true,color:'#f1f0e9',preset:name,seed:(Number(seed)>>>0)||1,presetSeed:(Number(seed)>>>0)||1,start:{x:0,z:.65,yaw:0},checkpointOrder:true,stopAtFinish:false,robotEditLocked:true};let field={...common},objects=[],lines=[],program={pattern:'straight',speed:30,avoid:false};
  const random=fieldPresetRandom(seed),add=(variant,id,x,z,extra={})=>{const o=makeFieldObject(variant,id,{x,z,...extra});objects.push(o);return o;};
  const zone=(kind,id,x,z,extra={})=>add('zone-'+kind,id,x,z,{width:.3,depth:.3,...extra,...(['start','finish'].includes(kind)?{width:.3,depth:.3}:{})});
- if(name==='lab'){
-  // A complete beginner route, with separate stations for ramps/pushing. Random variants
-  // mirror the route and move station props in bounded slots; never clutter the path.
-  const mirror=((Number(seed)>>>0)||1)%2?1:-1,x=v=>v*mirror;
-  field={...field,width:2.4,depth:2.4,start:{x:x(-.75),z:.8,yaw:0}};
-  add('ramp-30','lab-ramp-up',x(.78),.30,{locked:true});add('platform-30','lab-platform',x(.78),0,{locked:true});add('ramp-30','lab-ramp-down',x(.78),-.30,{rotation:Math.PI,locked:true});
-  add('arch-garage','lab-arch',x(-.75),.08,{height:.26,depth:.18,locked:true});
-  const stations=[['ball-pool-70',-.31,.64],['can-330-empty',-.31,.36],['block-wood',-.31,.08],['wall-board',-.31,-.25],['book-pocket',.82,.79],['ball-tennis',.82,-.77],['can-500-empty',.48,.70]];
-  for(let i=0;i<stations.length;i++){
-   const [variant,sx,sz]=stations[i],dx=(random()-.5)*.05,dz=(random()-.5)*.05;
-   add(variant,'lab-prop-'+i,x(sx+dx),sz+dz,{locked:variant==='wall-board'});
-  }
-  const pts=[];
-  for(let i=0;i<=80;i++)pts.push([x(-.75),.9-1.35*i/80]);
-  for(let i=1;i<=120;i++){const angle=Math.PI+Math.PI*i/120;pts.push([x(-.30+.45*Math.cos(angle)),-.45+.45*Math.sin(angle)]);}
-  for(let i=1;i<=80;i++)pts.push([x(.15),-.45+1.35*i/80]);
-  lines=[{id:'lab-line',points:pts,width:.025,color:'#252d3d'}];
-  zone('start','lab-start',x(-.75),.8,{direction:0});
-  zone('checkpoint','lab-cp1',x(-.75),.40,{direction:0,sequence:1});
-  zone('checkpoint','lab-cp2',x(-.30),-.9,{direction:-mirror*Math.PI/2,sequence:2});
-  zone('checkpoint','lab-cp3',x(.15),.20,{direction:Math.PI,sequence:3});
-  zone('finish','lab-finish',x(.15),.78,{direction:Math.PI});
-  field.courseNote='Авторский начальный маршрут: линия, проход под аркой, широкий разворот и три контрольные зоны. Горка и предметы стоят отдельно от пути.';
-  program={pattern:'line',speed:24,avoid:false};
- }else if(name==='ramp'){
+ if(name==='lab')return createLabCourseV21(makeFieldObject,{seed});
+ if(name==='ramp'){
   field.start={x:0,z:.68,yaw:0};add('ramp-30','module-climb',0,.3,{locked:true});add('platform-30','module-platform',0,0,{locked:true});add('ramp-30','module-descent',0,-.3,{rotation:Math.PI,locked:true});
   zone('start','ramp-start',0,.68,{direction:0});zone('checkpoint','ramp-top',0,0,{sequence:1,direction:0});zone('finish','ramp-finish',0,-.68,{direction:0});
   lines=[{id:'ramp-guide',points:[[0,.8],[0,-.8]],width:.025,color:'#252d3d'}];program={pattern:'straight',speed:25,avoid:false};
@@ -143,20 +122,8 @@ export function createFieldPresetV9(name,{seed=1}={}){
   for(let i=1;i<=4;i++){const cellId=graph.path[Math.floor((graph.path.length-1)*i/5)],[x,z]=centres[cellId];zone('checkpoint','maze-cp'+i,x,z,{sequence:i,width:.18,depth:.18});}
   field.maze={cols,rows,cell,passages:graph.passages,path:graph.path,entry:graph.entry,exit:graph.exit};field.courseNote='Лабиринт '+variant+': '+graph.path.length+' клеток на маршруте, '+graph.turns+' поворотов, '+graph.deadEnds+' тупиков. Ширина прохода 28,2 см. Переставьте стенку или создайте новую расстановку.';
   program={pattern:'avoid',speed:20,avoid:true};
- }else if(/^arm-(articulated|parallel)-(sort|draw)$/.test(name)){
-  const [,kind,task]=name.match(/^arm-(articulated|parallel)-(sort|draw)$/),layout=manipulatorTaskLayoutV19(kind,task);
-  field={...field,width:1,depth:.8,border:false,gridStep:.1,tileSize:.1,start:{x:0,z:0,yaw:0},checkpointOrder:false,stopAtFinish:false,courseNote:layout.instruction};
-  for(const item of layout.items){
-   add(item.id,item.cubeId,item.source.x,item.source.z,{width:item.size,depth:item.size,height:item.size,color:item.color,material:'foam',suctionSurface:'sealed-top',locked:false,label:item.label});
-   zone('checkpoint',item.goalId,item.target.x,item.target.z,{width:item.goalDiameter,depth:item.goalDiameter,sequence:layout.items.indexOf(item)+1,label:item.label,inkEnabled:false,color:item.color});
-  }
-  if(layout.drawing)lines.push({id:'arm-draw-guide',points:layout.drawing.vertices.map(point=>[point.x,point.z]),width:.003,color:'#aebbd2',surface:{kind:'ground'},role:'arm-draw-guide'});
-  program={pattern:'arm',speed:layout.speed,avoid:false};
- }else if(name==='arm-articulated'||name==='arm-parallel'){
-  const kind=name.slice(4),parallel=kind==='parallel';
-  field={...field,width:.8,depth:.8,border:false,gridStep:.1,tileSize:.1,start:{x:0,z:0,yaw:0},checkpointOrder:false,stopAtFinish:false};
-  for(const [i,item] of foamTaskLayoutV17(kind).entries()){add(item.id,'arm-cube-'+i,item.source.x,item.source.z);zone('checkpoint','arm-place-'+i,item.target.x,item.target.z,{width:i?.08:.05,depth:i?.08:.05,sequence:i+1,label:'Место для кубика '+(i?5:2)+' см',inkEnabled:false});}
-  field.courseNote='Кубики с гладкой герметичной верхней гранью. Переносите их присоской в отмеченные места; числовые координаты даны в метрах внутри файла. Открытый поролон захватывается клешнёй.';program={pattern:'arm',speed:30,avoid:false};
+ }else if(name.startsWith('arm-')){
+  return createManipulatorFieldV21(name,makeFieldObject);
  }else if(name==='empty'){
   field={...field,width:5,depth:5,start:{x:0,z:.7,yaw:0}};program={pattern:'straight',speed:30,avoid:false};
  }else if(name==='pusher'){
@@ -171,7 +138,7 @@ const svgEscape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 export function fieldPresetPreviewSVG(name,{seed=1}={}){
  const preset=createFieldPresetV9(name,{seed}),meta=FIELD_PRESETS.find(p=>p.id===name);if(!preset)return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" aria-hidden="true"><rect x="1" y="1" width="94" height="62" rx="6" fill="#f1f3f8" stroke="#d3dbea"/><path d="M15 44L37 19 58 42 81 27" fill="none" stroke="#687ca0" stroke-width="2"/></svg>';
  const {field,objects,lines}=preset,scale=Math.min(88/field.width,56/field.depth),x=v=>48+v*scale,z=v=>32+v*scale,rect=(cx,cz,w,d,fill,stroke='#7c8a9d',rotation=0)=>'<rect x="'+(x(cx)-w*scale/2).toFixed(2)+'" y="'+(z(cz)-d*scale/2).toFixed(2)+'" width="'+Math.max(.6,w*scale).toFixed(2)+'" height="'+Math.max(.6,d*scale).toFixed(2)+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width=".5" transform="rotate('+(-rotation*180/Math.PI).toFixed(2)+' '+x(cx).toFixed(2)+' '+z(cz).toFixed(2)+')"/>';
- let body=rect(0,0,field.width,field.depth,'#f8f8f4','#cfd7e3');
+ let body=field.shape==='circle'?'<circle cx="48" cy="32" r="'+(field.diameter*scale/2).toFixed(2)+'" fill="#f8f8f4" stroke="#7185a5" stroke-width="1.5"/>':rect(0,0,field.width,field.depth,'#f8f8f4','#cfd7e3');
  const stroke=l=>l.points?.length?'<polyline points="'+l.points.filter((_,i)=>i%3===0||i===l.points.length-1).map(p=>x(p[0]).toFixed(2)+','+z(p[1]).toFixed(2)).join(' ')+'" fill="none" stroke="'+svgEscape(l.color)+'" stroke-width="'+Math.max(.6,l.width*scale).toFixed(2)+'" stroke-linejoin="round" stroke-linecap="round"/>':'';
  for(const line of lines.filter(l=>l.surface?.kind!=='object'))body+=stroke(line);
  for(const o of objects.filter(o=>o.type!=='zone').sort((a,b)=>(a.y||0)+(a.height||0)-(b.y||0)-(b.height||0))){

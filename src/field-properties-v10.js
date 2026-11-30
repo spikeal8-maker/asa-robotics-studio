@@ -11,7 +11,7 @@ export const fieldDimensionLimit=(o,key)=>key==='height'?3:FIELD_EDIT_LIMIT;
 /** Representative teaching densities, not a material certificate or a measured
  * print weight. PLA prints assume a 2 mm shell and the selected core infill. */
 export const FIELD_MATERIAL_PROFILES=Object.freeze({
- foam:{label:'Поролон',density:35,color:'#abd8cf',roughness:.96,metalness:0,texture:'foam',friction:.72,restitution:.12,rollingResistance:.02},
+ foam:{label:'Вспененный полимер',density:35,color:'#abd8cf',roughness:.96,metalness:0,texture:'foam',friction:.72,restitution:.12,rollingResistance:.02},
  wood:{label:'Дерево',density:600,color:'#c9a474',roughness:.82,metalness:0,texture:'wood',friction:.48,restitution:.12,rollingResistance:.006},
  plastic:{label:'Пластик / PLA',density:1240,color:'#8eabc9',roughness:.58,metalness:0,texture:'plastic',friction:.3,restitution:.5,rollingResistance:.0025},
  pvc:{label:'ПВХ',density:1400,color:'#f4f4ee',roughness:.48,metalness:0,texture:'plastic',friction:.4,restitution:.12,rollingResistance:.005,construction:'shell'},

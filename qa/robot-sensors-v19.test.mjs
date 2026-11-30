@@ -23,12 +23,12 @@ const near=(a,b,t=1e-7)=>assert.ok(Math.abs(a-b)<t,`${a} != ${b}`);
 const check=(name,fn)=>test(name,()=>{try{fn();checks.push({name,passed:true});}catch(error){checks.push({name,passed:false,error:error.message});throw error;}});
 const dispose=group=>group.traverse(n=>{n.geometry?.dispose();for(const m of Array.isArray(n.material)?n.material:n.material?[n.material]:[])m.dispose();});
 
-check('new TT/N20 presets expose their AO optics ahead of the wheels, while saved KY-033 remains digital',()=>{
+check('new TT/N20 presets bring AO optics closer to the wheels, while saved KY-033 remains digital',()=>{
   for(const preset of ['user','round']){
     const robot=robotPresetConfig(preset);assert.equal(getInstallationCompatibility(robot,Q.id).allowed,true);assert.deepEqual(getStandardCompatibilityIssues(robot).filter(x=>x.severity==='error'),[]);assert.equal(robot.parts.lineSensor,Q.id);assert.equal(isAnalogLineSensorV19(robot.parts.lineSensor),true);
-    assert.equal(robot[preset==='user'?'lineSensorLayout':'roundLineLayout'],preset==='user'?'front':'near');
+    assert.equal(robot[preset==='user'?'lineSensorLayout':'roundLineLayout'],'terrain');
     const points=getRobotLineSensorPoints(robot),mechanics=getRobotMechanics(robot);assert.equal(points.length,2);
-    for(const point of points){near(point.y,.010);const lead=mechanics.wheelZ-mechanics.radiusL-point.z;assert.ok(lead>.015&&lead<.025,`front optical lead ${lead}`);}
+    for(const point of points){near(point.y,.010);const lead=mechanics.wheelZ-mechanics.radiusL-point.z;assert.ok(lead>-.02&&lead<.01,`terrain optical lead ${lead}`);}
   }
   const saved={parts:{...defaultRobotParts(),lineSensor:'lineSensor-tcrt5000'},lineSensorLayout:'front',placements:{lineSensor:{x:.002,y:-.029,z:.003,deck:'base',rotation:0}}};
   const robot=normalizeRobot({...structuredClone(saved),...readAssemblySettings(saved,17)});

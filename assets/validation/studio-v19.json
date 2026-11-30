@@ -1,6 +1,6 @@
 {
   "revision": 19,
-  "passed": 65,
+  "passed": 68,
   "failed": 0,
   "suites": [
     {
@@ -154,7 +154,7 @@
       "failed": 0,
       "checks": [
         {
-          "name": "new TT/N20 presets expose their AO optics ahead of the wheels, while saved KY-033 remains digital",
+          "name": "new TT/N20 presets bring AO optics closer to the wheels, while saved KY-033 remains digital",
           "passed": true
         },
         {
@@ -214,7 +214,7 @@
     {
       "name": "manipulator",
       "report": "assets/validation/manipulator-v19.json",
-      "passed": 14,
+      "passed": 17,
       "failed": 0,
       "checks": [
         {
@@ -238,23 +238,31 @@
           "passed": true
         },
         {
-          "name": "all six fields load visible finite programs with the right arm, tool and unchanged 256-node budget",
+          "name": "all nine fields load and roundtrip finite programs with the right arm, tool and unchanged 256-node budget",
           "passed": true
         },
         {
-          "name": "articulated/transfer: actual main and VM grasp, lift, rotate, release and settle every cube",
+          "name": "articulated/transfer: native editor roundtrip, actual main and VM grasp, lift, rotate, release and settle every cube",
           "passed": true
         },
         {
-          "name": "articulated/sort: actual main and VM grasp, lift, rotate, release and settle every cube",
+          "name": "articulated/sort: native editor roundtrip, actual main and VM grasp, lift, rotate, release and settle every cube",
           "passed": true
         },
         {
-          "name": "parallel/transfer: actual main and VM grasp, lift, rotate, release and settle every cube",
+          "name": "parallel/transfer: native editor roundtrip, actual main and VM grasp, lift, rotate, release and settle every cube",
           "passed": true
         },
         {
-          "name": "parallel/sort: actual main and VM grasp, lift, rotate, release and settle every cube",
+          "name": "parallel/sort: native editor roundtrip, actual main and VM grasp, lift, rotate, release and settle every cube",
+          "passed": true
+        },
+        {
+          "name": "arm-articulated-long/transfer: native editor roundtrip, actual main and VM grasp, lift, rotate, release and settle every cube",
+          "passed": true
+        },
+        {
+          "name": "arm-articulated-long/sort: native editor roundtrip, actual main and VM grasp, lift, rotate, release and settle every cube",
           "passed": true
         },
         {
@@ -262,11 +270,15 @@
           "passed": true
         },
         {
-          "name": "articulated/draw: physical pen writes one continuous contour, then lifts without a fabricated score",
+          "name": "articulated/draw: native editor roundtrip and physical pen write one continuous contour, then lift without a fabricated score",
           "passed": true
         },
         {
-          "name": "parallel/draw: physical pen writes one continuous contour, then lifts without a fabricated score",
+          "name": "parallel/draw: native editor roundtrip and physical pen write one continuous contour, then lift without a fabricated score",
+          "passed": true
+        },
+        {
+          "name": "arm-articulated-long/draw: native editor roundtrip and physical pen write one continuous contour, then lift without a fabricated score",
           "passed": true
         },
         {
@@ -277,78 +289,84 @@
     }
   ],
   "sourceSha256": {
-    "src/field-ui-v9.js": "f195ad4fa38d07d92489a8bd2251a3214b22352840e3619fff7bcfe0ab733664",
+    "src/field-ui-v9.js": "5ea5f815cb0bf6b4336c164b86c7e808d594e629d96b8e25a8df3f30b6b21bcb",
     "src/field-inspector-v19.js": "1ffea7f447004a69b5830e1d8b03be49e22e0f3e93c2dcfd3971c48360550a1c",
     "src/field-inspector-v19.css": "e952656586f1ff3070827987b0ef325ae5007383a38712a3dee784097a133f04",
     "src/field-controls-v14.js": "733ef30df323955db6586df2a0af4424218cc9ab504b85ae5c234e9be272cc4a",
     "src/field-manager-ui-v12.js": "564b87d2f50a40ec52ccfa460a02c295c118b80a6aa84cdbf27cf185a6a5b173",
     "src/field-image-controls-v13.js": "65d982a499c092985aeebf95af358f365c0f2f340b487c24a96109b706a59ea0",
-    "src/field-properties-v10.js": "e1ab661e2a06040e3284139de646053b96b450549a7f38c73253ad1b6cfbbf14",
+    "src/field-properties-v10.js": "5d9cb2f465863edd2ec39994d9b57166c0a72338508b7294e8b3323a62a5b26e",
     "src/field-geometry-v8.js": "569beb24b86669fe7ac11c7f2fbb69c405e351e97193f895bdf2081305d87c9e",
-    "src/field-catalog-v9.js": "30869add7fd7f8cae2104714dbaf63a3c41e8f76182a2424ac254ae2e4815500",
+    "src/field-catalog-v9.js": "971aa476addcaf41405e1c3d257bf0a1dd3f934d7a012add21d76cfaedf1b4e8",
     "src/field-zones-v17.js": "850b9bf98091cca5ddea5a553ec28872313e9c70170ecdf4437b3bf9f9ce9422",
     "src/field-runtime-v9.js": "0b4313647f4b365f4bcfa08a497064c7043d6184600185aaa82199087b57eb94",
-    "src/field-library-v12.js": "75bb5aafc782075010593a541edba809d25c6929859f4c605b7d9e0150d636a0",
+    "src/field-library-v12.js": "c977c0f943e830ddf71a213af64b9edc66059b2628ce42721fbe070f10e799c3",
     "src/field-image-v13.js": "667cac7d719a0efcac2179b2818d823cef687b11ebabf723b42abd5bbde9a6aa",
     "src/field-lock-v19.js": "ece5996de99ba003d12a1143ff34a96681c06dbf854bff9220244ca2d064081a",
     "qa/field-inspector-v19.test.mjs": "2dabdbc73cdeb166d999eb03f0bc820a8a5febc14e93ec85c5199499c657b181",
-    "assets/validation/field-inspector-v19.json": "d3344405dcb3412766b8f8779de1fc2bf2c37b336b73f379f751e96d53dd4f36",
+    "assets/validation/field-inspector-v19.json": "69de8cfa2ce2d1b373d598a10038885cb290222f7c82839541c6320081d2005c",
     "src/field-surfaces-v19.js": "4211dff8a2bc61ea337c5a4f4459a2b384c4ffd1f046c5f319b38970ce1b2343",
     "src/field-multilevel-v19.js": "9676d7db943415518c6d643c04acabb570566a38ca389242cceb57f1cdd31f3d",
     "src/field-palette-v12.js": "b6eec2d417d928859ca22213c7d1e9aef5e821b2a24554e27a2ac884572750c7",
     "src/field-appearance-v11.js": "e211d75b67535aa3d060239a6f79c37d4954fbd09c099c7dbded4add1c1946c9",
     "src/field-annotations-v11.js": "223ae875ade0d6b5be6e2fb806845789e8a33489ea311924e89a7b77ffe3eb33",
-    "src/scene.js": "dd029ef3729adaed5b8ee9913c356c970b09d6818b415aa1aedf6b733a4d8057",
-    "src/physics.js": "43a83248a7466ea337b81aca15afa7afb4ff5674b9f25dd6dfbb99fc73c004ed",
-    "src/program-runtime-v14.js": "8d1e7c212d2b64ed99c3d21138c907ca3c58f8f6d291819cda1fecc4c59c876e",
-    "src/robot-presets-v14.js": "e1d8638d004910a5b1d1e986a2220c79cb5f7f315d5e7afb018075b67b61b8f3",
-    "src/robot-model.js": "a3ca564118d0a7c15ff410a23cc9b72059d13c306bb743b8750da68d0032e379",
+    "src/scene.js": "e4c038d7805e68411eb87f874ec6462ef23cf02c07a4b0cb532cb781b2598ae2",
+    "src/physics.js": "bb55b94582984c67d4d6691dff52c4249748507f9912f1bea53517296f179263",
+    "src/program-runtime-v14.js": "cdb52ce25e948af9b122cbcfa695c306d47b50f59a579de9a127351a7b7b0c9a",
+    "src/robot-presets-v14.js": "7cc645041e653d6482feb172f7d8729ae085c2422c3458abf244bf6335a59b62",
+    "src/robot-model.js": "9a9f02877c15a24eb926ccac291609b2f69aa73c7c4ae73e2980639fbf3b0410",
+    "src/wheel-parts-v21.js": "e170311797198d25f6f1fa7fa624243708c2ccc100af3b5a85d044116b24e357",
+    "assets/wheel-v21/generated.js": "6770d297d4e524894b32e8fab5fe45c070840c105830bc6aa489d8a1728a9bf0",
     "src/line-sensor-v19.js": "58da2ad35448849b4027db7ce8820f0315828bedb074ccc195516a930332bfc2",
     "src/drive-model-v17.js": "e5fbde0b707f6aa5689c08d1b0757260cc12e336cbc4b42285ef950c8d02905d",
-    "qa/terrain-v19.test.mjs": "d0e7653038406f2579a8af1d625ec93a4e865f102a5f733b85118d6ead44fea6",
-    "assets/validation/terrain-v19.json": "08ddfe0eb392197ebae9127f47ee72b0b88b37bb5ee38fa59afc4fc33eec6a37",
+    "qa/terrain-v19.test.mjs": "b04d269f0b21897bbe53ae4c85e43728b83d7e0169da23d5c3dfaae274b0fd83",
+    "assets/validation/terrain-v19.json": "e3fe58666fd4242f58b77924dc6627ff3d7dfd92b408af367c91e27d964b335c",
     "src/program-learning-v19.js": "e293ed99f7cd89218a5a0b79f14ae3f611a70d6a2adb41283b41659b6ff9f58c",
-    "src/program-simple-v16.js": "76d7b7327ea3d6a8e06f79386bc65373d87b3566d95cd353015eab4d7a8e3d80",
+    "src/program-simple-v16.js": "11725522c435b252a8631013623d990986c7c00f7b2a705e5ebb35d97cda8927",
     "src/program-simple-code-v16.js": "452594bf44ce9123608c4f6693c208747113c1f2f85379a4661f09d4fc9c9c5a",
-    "src/program-source-bridge-v17.js": "c7b5e6c1a338a25f4672dbf94d177dd8361d09f18c5e0aee0fdbc2a750d1f408",
-    "src/program-source-runtime-v17.js": "3271af6d1fa2cfde7cba971eb7c2f5f854d9f2b78cbe7b453316420c90844e69",
-    "src/program-source-compiler-v17.js": "19f7ca484b09e94f9716762996d9934c442b1531098f1bb2d0a20b8b0d2d968c",
-    "src/program-editor-v14.js": "448ecf3ef540945b9f93f41bfa02a5759ae9af6e69464e5dc8d66934bdbd3f70",
-    "src/program-ui-state-v17.js": "58b10d8727bebf46b45e39c30ecc6ea552668f3009928bc00f140776ccec8c39",
-    "src/program-code-reference-v17.js": "15c082ed3dd76b4663819d66fb68078645e09250c932220d5289ad52dfb91de5",
-    "src/scratch-workspace-v15.js": "d91c97001c7a6bd89fe4acbca26bc5f9ccd377f592f6fc9fc389eb3f83ed28ed",
+    "src/program-source-bridge-v17.js": "8c3141c7135e430c2794536e15b69c7843e08e4330db984a034280a109925f6f",
+    "src/program-source-runtime-v17.js": "8da381f529fdeb72907aa5776c87c7462cfc5d2644325b169208730708b9239a",
+    "src/program-source-compiler-v17.js": "433fc434c332fc6706a6bf0145de61e9d5eedd0d20602ab55548226d71fb648c",
+    "src/program-editor-v14.js": "6e9f351338ad5994be1d56d8d7a16fc3814f588aa915b6a5df15a40a30a466d2",
+    "src/program-ui-state-v17.js": "ce7cf318c9a9531a87858bc7ee6cfcd12d2531ce0f73ebd5c98e5adedfbf2771",
+    "src/program-code-reference-v17.js": "1aba1105d60d31ed780ccd3ef0fd9a6fbc3fd36a2170c068edad7ddf5e73bdfd",
+    "src/scratch-workspace-v15.js": "6f3fc90d920884994e2bd948393435678a804fadd6c82afc4cdf62179f675d1c",
     "src/program-scratch-v15.css": "dcea19fcb07764b59e70be9223b233879d2e6f538a0954272a4f166e2920f927",
-    "qa/program-learning-v19.test.mjs": "e29d1c61f169ef1c5024aa1d4d85e121be1479450637f3a935806a709618eca7",
-    "assets/validation/program-learning-v19.json": "503ac546fcd93ef6c255c5dc176c37dd56db721089dc49c5ba818c3328f18320",
+    "qa/program-learning-v19.test.mjs": "a132f8d2619ade29b2b397f37de9cf96463cd4b40b92ff2114cc9f0d46674110",
+    "assets/validation/program-learning-v19.json": "ebad97acaf2ae1e8b1ee0b562a0f78ffe972bac9983a81948ff07ab06b02b675",
     "src/line-sensor-v18.js": "1af6218e27d054eb0d0e9b2b895863532859e26097ee990656336f71e847f8de",
     "src/catalog.js": "1e83bd3cad7ddcafff495243ecc0f920e4b6321674e16bc305d4823f9b2fa9e5",
     "src/compatibility-v8.js": "a5c5f44363aeebbe18df57898bafb0a77bc7a5bc8c6f037328edbda377960ac5",
-    "src/assembly-layout-v6.js": "64c04574d9da67cb5604e9f0d5984800e653d62ebfab7594cc029d2ddbf3a063",
-    "src/round-platform-v8.js": "ce82baf3ed81625361c59d2e55f2550dbf1424365a9e51a93063766e46810127",
-    "src/layout-settings-v6.js": "528fee53b38ba8193b9574a5b80b21b983858499013961332df6422b5cbcf24b",
-    "src/encoder-v19.js": "b809b45c36ba2c0644591035e08944d19b31a576e7946e5ffdaa10e9dbeefa63",
+    "src/assembly-layout-v6.js": "6aeab429fe3307d788115d5280b84ed9a14d6ca499fe58f0423abc590995ed01",
+    "src/round-platform-v8.js": "2e89080c02061d2eae7100b98d492370197478bfe65d74604c6667ee77f2ef90",
+    "src/layout-settings-v6.js": "aa8f399013141de203bbe6abdb1f41a7a9a3033673b24d62cc6db98d65101168",
+    "src/encoder-v19.js": "e4b7eb469a56fa4982d6b6cf410c74f690c029dfa63660331247b7e4a453731f",
     "src/encoder-pattern-v20.js": "d6cd050a708e9240288f319726862ebb2bc20cd70389e15ee93bdb1a267d832b",
     "src/electronics-view-v14.js": "fe90869a4a07490d37763b34b3d2d5eea669e28c2d9f62902ef501b192a4fb1d",
-    "qa/robot-sensors-v19.test.mjs": "29c91c299005104608a64bb92f33be7e84feda7c70b688df1d19918e769dfdce",
-    "assets/validation/robot-sensors-v19.json": "0f1e8cd9ba00c7326791e36ed349893b06abe80ca95f07bc90b1732bb83df953",
+    "qa/robot-sensors-v19.test.mjs": "1d9c028c74fe94a5f3cd893f79f2d60816e91d258f4c4dd1bd851907f6909c00",
+    "assets/validation/robot-sensors-v19.json": "54bfb9a1c526ad0d3f3ffd4799e138eea1ea4fc1bd2a7f4d54ddab60829d4e4a",
     "src/motor-telemetry-v19.js": "361c36f7211ca3b4f723f16c92113f43566204456b5e9bad20ebf09fad9aaf17",
     "qa/motor-telemetry-v19.test.mjs": "6ab78fe4bf18a41c2d5f6d2b40b8eb6ceeb8ffdcd2807ff8b37aed81092ba395",
-    "assets/validation/motor-telemetry-v19.json": "a3e11ce1fcdcc6083eaff4916f2c9015a3c9fdd2ec7eeac00685f20daf6d1ece",
-    "src/manipulator-v15.js": "35c1d9184483cfccce44782131d5bee6bacb3871fdb8ffddb51a78b744959bb1",
-    "src/manipulator-ui-v15.js": "887e75f7fb5c142aaf7595b00fd58604ca1f7deea9d9e28327f96df19faea6b5",
+    "assets/validation/motor-telemetry-v19.json": "21613dc9671adc67b57dbde13f91ba5cf5694e07bbe6e62441af98624acab148",
+    "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
+    "src/manipulator-ui-v15.js": "639f8fd3413b4b96bdbde85495646ad1948d085a14db6796ba9bbd64451dc77f",
     "src/manipulator-v16.css": "accf1a2d0a57199a58f0a6393a937dfff9e56f498c0c184187933289e311cc0f",
-    "src/manipulator-task-v17.js": "79aa87db0c7e149e530cd5a138f2433e504fdcf7916b75f645d50a18a71b79b5",
-    "src/manipulator-task-runtime-v17.js": "890c86758422ba0cda0409bca76d7b0c21a6d5836bf075fcf003c9f91d85a5df",
-    "src/manipulator-physics-v16.js": "d65f507c8be41f09b60b0ff2b799479e07d54363c30dfc03273e9898151b1fd8",
-    "src/main.js": "12366c86897bf68e88aa6c49c6a7366e159c5ce9e779802e911d0014f17aa917",
-    "qa/main-dependencies-v17.mjs": "2d1cc8c700442dc84bf7b7292b19b619a11d6d06c0e78bd0b87f8554b4f86a86",
-    "qa/manipulator-v19.test.mjs": "466598bca0f80b7590c39e3b6fb08ecf03fca01d52d155bccc039c1b036f08cb",
-    "assets/validation/manipulator-v19.json": "383cab06b9f165142d3e1f0988d936078e520a6fe017f655284a427d3467fd2f",
+    "src/manipulator-task-v17.js": "e992dcc89e6218b77e57ccd341a4b1bde08514ca6c25ace768b9ce33de50c183",
+    "src/manipulator-task-runtime-v17.js": "0435e2b1310a04077dc2ffb77fae6f684e7e7c4f957d82d196e7ea664dc4ee9c",
+    "src/manipulator-physics-v16.js": "0576cd03268c3520fea016045a5c69ab3afa1d8c81cb7c11b9563eb95e1de191",
+    "src/manipulator-fields-v21.js": "deaf2f856f4a90ad3b889b45a31d6a9867a080b6a102cafbe85c809ce4b60743",
+    "src/main.js": "55d53dda22e3ed5ef2c78ee2be4c9a9e84b7cfc0fac703aa01001e780e16beeb",
+    "src/program-scratch-adapter-v15.js": "347356ab19da8490b3aebc5c021ce5fb4b781f37b86c37221d5714c1a98f9885",
+    "qa/main-dependencies-v17.mjs": "93d53a503f14feac6779122a4569185afca0e059e40da8ad55f904a1dfa7d516",
+    "qa/scratch-dom-harness-v17.mjs": "7a02e011c4daa8268e58ee416d87404da545ce0972726f1fb5fa11395c0707cb",
+    "qa/manipulator-v19.test.mjs": "e4bb6cbb8fc584d80f90c42e791a3c79d48d5da3820abd2df701015b2b34bf9e",
+    "package-lock.json": "f2af8fd500731fdb3cd50b52e8aa266634bfed9acd94636eeab6eed3679148dc",
+    "assets/validation/manipulator-v19.json": "a33b0a532d0fbce2cec7fadf0ac80097aa1eac895d89d753897b0db29c7cd92a",
     "src/field-authoring-v18.js": "bb47e308ad8e667ce851486686a187301254644cce46d7af9cd7b93e86b0ee33",
     "qa/collect-v19.mjs": "3c39db677e12bab54910d243899d6b9088415d40c9b8586abb69ab60f3640b46",
     "qa/package-v19.py": "dc1f4dd6f67ec9b5c180df9dc71a823b602c86cf693bd1d09236efcd49327145",
-    "package.json": "90b667607334366cac5bb7d785221a5aa7ade2c736f2c476007b90a1d5b5597c",
-    "build.mjs": "68a6daf5a4e51a5334f03659788af0472b4022d747a15c9bf1a199adcc4848c3"
+    "package.json": "31897ad6cb0aa9a22bb5575d313cf0e945388833450fd4ca92f37d11bf5db2d9",
+    "build.mjs": "4026ba145f53d640f0586217d3da28a65134901e3bbf5e2630a462b2aee2d70f"
   },
   "scope": "Executed owner-feedback v19 behavior: field inspector and atomic gestures, shell masses, surface-bound ink and underpass physics, complete sensor-driven multilevel laps, native Scratch and actual ASA text execution, new AO reference geometry, shaft/power model and articulated/parallel mechanisms. Full historical gate, browser layout, electrical calibration and manufactured hardware are separate.",
   "physicalDeviceTest": false,

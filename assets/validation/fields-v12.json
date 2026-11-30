@@ -15,17 +15,25 @@
     "quota, blocked storage, corrupt data, missing items and library limits are explicit non-destructive errors",
     "actual thumbnail reflects placement, rotation, text and all geometry; strings cannot create SVG markup",
     "actual thumbnails share the renderer material palette, including older dark cans and stale wood colours",
-    "default course has one start, three ordered checkpoints, finish, clear route and reproducible variations"
+    "default course has four ordered checkpoints, supported hill ink, a stop stripe and reproducible variations"
   ],
   "measurements": {
-    "defaultPreviewBytes": 8749,
-    "defaultRouteLengthM": 4.113676321705203,
-    "minimumRouteToSolidClearanceM": 0.2652268920768984
+    "builtinFields": {
+      "total": 26,
+      "circularArmTables": 9,
+      "legacyFinishCannotStop": true
+    },
+    "defaultPreviewBytes": 11812,
+    "defaultRouteLengthM": 6.113191712544131,
+    "minimumRouteToNonSupportSolidClearanceM": 0.2029479807347525
   },
   "sourceSha256": {
-    "src/field-library-v12.js": "75bb5aafc782075010593a541edba809d25c6929859f4c605b7d9e0150d636a0",
-    "src/field-catalog-v9.js": "30869add7fd7f8cae2104714dbaf63a3c41e8f76182a2424ac254ae2e4815500",
+    "src/field-library-v12.js": "c977c0f943e830ddf71a213af64b9edc66059b2628ce42721fbe070f10e799c3",
+    "src/field-catalog-v9.js": "971aa476addcaf41405e1c3d257bf0a1dd3f934d7a012add21d76cfaedf1b4e8",
     "src/field-palette-v12.js": "b6eec2d417d928859ca22213c7d1e9aef5e821b2a24554e27a2ac884572750c7",
-    "qa/fields-v12.test.mjs": "599c3b69df6e99c58477a150d2ec1405774b837d8df31e331b3f867e05bf7cd5"
+    "src/course-lab-v21.js": "7fc1c1cc513de003f700b61b59796ac0a414ab2005ec3c7ce0a2a49439fcda9e",
+    "src/manipulator-fields-v21.js": "deaf2f856f4a90ad3b889b45a31d6a9867a080b6a102cafbe85c809ce4b60743",
+    "src/field-surfaces-v19.js": "4211dff8a2bc61ea337c5a4f4459a2b384c4ffd1f046c5f319b38970ce1b2343",
+    "qa/fields-v12.test.mjs": "8b965c5a96cb3f917b959f5c7908aa7b4416aca8b4231a0991680d36ff293fa4"
   }
 }

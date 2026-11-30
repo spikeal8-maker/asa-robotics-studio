@@ -23,7 +23,7 @@ for(const kind of ['articulated','parallel']){
   for(const shoulder of [0,25,50,75])for(const elbow of [-20,20,50,75]){
    robot.manipulator.angles=[20,shoulder,elbow,15];const p=getManipulatorPose(robot);
    close(p.base.distanceTo(p.elbow),.135);close(p.elbow.distanceTo(p.wrist),.147);
-   close(p.toolMount.distanceTo(p.tcp),.066);assert.ok(p.tcp.toArray().every(Number.isFinite));
+   close(p.toolMount.distanceTo(p.tcp),.096);assert.ok(p.tcp.toArray().every(Number.isFinite));
   }
  });
  check(`${kind}: every joint and gripper move at bounded rates`,()=>{

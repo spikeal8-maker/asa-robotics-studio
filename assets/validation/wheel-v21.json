@@ -1,0 +1,422 @@
+{
+  "revision": 21,
+  "suite": "wheel-mechanics",
+  "passed": 8,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "new terrain assemblies use measured optical points and retain explicitly saved layouts",
+      "passed": true
+    },
+    {
+      "name": "line PCBs and clips clear actual motor triangles, and the two N20 PCBs do not intersect",
+      "passed": true
+    },
+    {
+      "name": "new holes are real plate voids and previous line mounts retain material and holes",
+      "passed": true
+    },
+    {
+      "name": "TT rotors are on the inner second shaft and pass through real slots through a full revolution",
+      "passed": true
+    },
+    {
+      "name": "stationary optical beams see 20 TT slots and the five existing N20 hub apertures; telemetry agrees",
+      "passed": true
+    },
+    {
+      "name": "new presets climb steeper ramps in production physics while explicit previous layouts stop at entry",
+      "passed": true
+    },
+    {
+      "name": "CAD downloads match rendered bounds, have new bores, and preserve source files",
+      "passed": true
+    },
+    {
+      "name": "all three plates are closed oriented surfaces in actual scene Float32 and downloaded STL coordinates",
+      "passed": true
+    }
+  ],
+  "measurements": {
+    "lineSensors": [
+      {
+        "id": "user",
+        "points": [
+          {
+            "x": -0.022,
+            "y": 0.009999999999999995,
+            "z": -0.046536
+          },
+          {
+            "x": 0.022,
+            "y": 0.009999999999999995,
+            "z": -0.046536
+          }
+        ],
+        "mounts": [
+          [
+            -0.022,
+            -0.037536
+          ],
+          [
+            0.022,
+            -0.037536
+          ]
+        ],
+        "mountToAxleBeforeMm": 43.894294380000005,
+        "mountToAxleAfterMm": 23.43029438
+      },
+      {
+        "id": "round",
+        "points": [
+          {
+            "x": -0.01937145934074321,
+            "y": 0.009999999999999998,
+            "z": -0.037344654691101084
+          },
+          {
+            "x": 0.01937145934074321,
+            "y": 0.009999999999999998,
+            "z": -0.037344654691101084
+          }
+        ],
+        "mounts": [
+          [
+            -0.016,
+            -0.029
+          ],
+          [
+            0.016,
+            -0.029
+          ]
+        ],
+        "mountToAxleBeforeMm": 33.5,
+        "mountToAxleAfterMm": 20.5
+      }
+    ],
+    "lineFit": [
+      {
+        "id": "user",
+        "smallPartMeshes": 64,
+        "motorMeshes": 16,
+        "triangleEnvelopeIntersections": 0
+      },
+      {
+        "id": "round",
+        "smallPartMeshes": 64,
+        "motorMeshes": 6,
+        "triangleEnvelopeIntersections": 0
+      }
+    ],
+    "mounts": [
+      {
+        "id": "user",
+        "side": "Left",
+        "pointMm": [
+          -16,
+          43,
+          -28
+        ]
+      },
+      {
+        "id": "user",
+        "side": "Left",
+        "pointMm": [
+          -16,
+          43,
+          -35
+        ]
+      },
+      {
+        "id": "user",
+        "side": "Right",
+        "pointMm": [
+          16,
+          43,
+          -28
+        ]
+      },
+      {
+        "id": "user",
+        "side": "Right",
+        "pointMm": [
+          16,
+          43,
+          -35
+        ]
+      },
+      {
+        "id": "round",
+        "side": "Left",
+        "pointMm": [
+          -40.49999999999999,
+          26.200000000000003,
+          -28
+        ]
+      },
+      {
+        "id": "round",
+        "side": "Left",
+        "pointMm": [
+          -40.49999999999999,
+          26.200000000000003,
+          -36
+        ]
+      },
+      {
+        "id": "round",
+        "side": "Right",
+        "pointMm": [
+          40.49999999999999,
+          26.200000000000003,
+          -28
+        ]
+      },
+      {
+        "id": "round",
+        "side": "Right",
+        "pointMm": [
+          40.49999999999999,
+          26.200000000000003,
+          -36
+        ]
+      }
+    ],
+    "innerShaft": [
+      {
+        "side": "Left",
+        "centerMm": [
+          -21.8,
+          32.5,
+          -14.10570562
+        ],
+        "fromMotorMm": 14.499999999999998,
+        "capChecks": 240,
+        "diskDiameterMm": 22,
+        "diskThicknessMm": 1,
+        "forkGapMm": 3
+      },
+      {
+        "side": "Right",
+        "centerMm": [
+          21.8,
+          32.5,
+          -14.10570562
+        ],
+        "fromMotorMm": 14.499999999999998,
+        "capChecks": 240,
+        "diskDiameterMm": 22,
+        "diskThicknessMm": 1,
+        "forkGapMm": 3
+      }
+    ],
+    "encoders": [
+      {
+        "id": "user",
+        "side": "Left",
+        "rayDetectedApertures": 20,
+        "pulses": -20,
+        "fixedReader": true
+      },
+      {
+        "id": "user",
+        "side": "Right",
+        "rayDetectedApertures": 20,
+        "pulses": 20,
+        "fixedReader": true
+      },
+      {
+        "id": "round",
+        "side": "Left",
+        "rayDetectedApertures": 5,
+        "pulses": -5,
+        "fixedReader": true
+      },
+      {
+        "id": "round",
+        "side": "Right",
+        "rayDetectedApertures": 5,
+        "pulses": 5,
+        "fixedReader": true
+      }
+    ],
+    "ramps": [
+      {
+        "id": "user",
+        "legacy": false,
+        "angleDegrees": 14,
+        "endZ": -0.3511880745738051,
+        "peakHeight": 0.21222502267741916,
+        "minimumClearance": 0.0016919774712581635,
+        "seconds": 3.716666666666667,
+        "status": "Движение",
+        "geometricApproachDegrees": 15.803805169958505
+      },
+      {
+        "id": "user",
+        "legacy": true,
+        "angleDegrees": 14,
+        "endZ": 0.5303256500487299,
+        "peakHeight": 0,
+        "minimumClearance": -0.00037624993838866055,
+        "seconds": 1.125,
+        "status": "Датчик линии упирается в рельеф",
+        "geometricApproachDegrees": 10.161223372067893
+      },
+      {
+        "id": "round",
+        "legacy": false,
+        "angleDegrees": 16,
+        "endZ": -0.3502123094347138,
+        "peakHeight": 0.243794456645744,
+        "minimumClearance": 0.0009838066758292713,
+        "seconds": 13.383333333333333,
+        "status": "Движение",
+        "geometricApproachDegrees": 16.64705706896938
+      },
+      {
+        "id": "round",
+        "legacy": true,
+        "angleDegrees": 16,
+        "endZ": 0.5203582448690045,
+        "peakHeight": 0,
+        "minimumClearance": -0.00003089052319658371,
+        "seconds": 1.9666666666666666,
+        "status": "Датчик линии упирается в рельеф",
+        "geometricApproachDegrees": 12.421862721003443
+      }
+    ],
+    "cad": [
+      {
+        "id": "chassis-user-platform",
+        "sourceSha256": "36928c1b2df94dea07e1e302dc0e820be4ab04a8534dfec455c8fbb12b514080",
+        "stlSha256": "0678c8eae90391ec16127a7db63aeff9553fab990ab5db177363a11015159195",
+        "removedVolumeMm3": 236.22555054949044,
+        "outerBoundsUnchanged": true
+      },
+      {
+        "id": "chassis-user-platform-wide",
+        "sourceSha256": "8d9ff84d49a7d2782eda72206a948b598c5f51f0d87355ce33829f1d596948b7",
+        "stlSha256": "d9dfa103b3c932e402cddd9277375ca6f3aa81e4fd721663e2d93403bc643adc",
+        "removedVolumeMm3": 236.22555054955592,
+        "outerBoundsUnchanged": true
+      },
+      {
+        "id": "chassis-round-160",
+        "sourceSha256": "b087e0290b9563e12401c62752c0299ea10120c7a934d3852493942f6c7365aa",
+        "stlSha256": "5a015234fc4afe197c62bcde0b36842cd249f50be4a7c0fb12f09ee9a2b907bd",
+        "removedVolumeMm3": 169.11193254242244,
+        "outerBoundsUnchanged": true
+      }
+    ],
+    "topology": [
+      {
+        "id": "chassis-user-platform",
+        "render": {
+          "vertices": 9357,
+          "triangles": 19046,
+          "edges": 28569,
+          "volume": 0.000059281268644367355,
+          "boundaryEdges": 0,
+          "nonManifoldEdges": 0,
+          "zeroAreaFaces": 0,
+          "watertight": true,
+          "volumeMm3": 59281.26864436735
+        },
+        "stl": {
+          "vertices": 9352,
+          "triangles": 19036,
+          "edges": 28554,
+          "volume": 59281.266435412006,
+          "boundaryEdges": 0,
+          "nonManifoldEdges": 0,
+          "zeroAreaFaces": 0,
+          "watertight": true,
+          "volumeMm3": 59281.266435412006
+        },
+        "renderWeldNm": 1.8771406608397487,
+        "stlWeldNm": 1.9221920366999028
+      },
+      {
+        "id": "chassis-user-platform-wide",
+        "render": {
+          "vertices": 9401,
+          "triangles": 19138,
+          "edges": 28707,
+          "volume": 0.00006726339459186702,
+          "boundaryEdges": 0,
+          "nonManifoldEdges": 0,
+          "zeroAreaFaces": 0,
+          "watertight": true,
+          "volumeMm3": 67263.39459186702
+        },
+        "stl": {
+          "vertices": 9396,
+          "triangles": 19128,
+          "edges": 28692,
+          "volume": 67263.38855873939,
+          "boundaryEdges": 0,
+          "nonManifoldEdges": 0,
+          "zeroAreaFaces": 0,
+          "watertight": true,
+          "volumeMm3": 67263.38855873939
+        },
+        "renderWeldNm": 1.8771406608397487,
+        "stlWeldNm": 1.9221920366999028
+      },
+      {
+        "id": "chassis-round-160",
+        "render": {
+          "vertices": 15916,
+          "triangles": 32096,
+          "edges": 48144,
+          "volume": 0.00006746838882397145,
+          "boundaryEdges": 0,
+          "nonManifoldEdges": 0,
+          "zeroAreaFaces": 0,
+          "watertight": true,
+          "volumeMm3": 67468.38882397144
+        },
+        "stl": {
+          "vertices": 15916,
+          "triangles": 32096,
+          "edges": 48144,
+          "volume": 67468.38462433411,
+          "boundaryEdges": 0,
+          "nonManifoldEdges": 0,
+          "zeroAreaFaces": 0,
+          "watertight": true,
+          "volumeMm3": 67468.38462433411
+        },
+        "renderWeldNm": 0,
+        "stlWeldNm": 0
+      }
+    ]
+  },
+  "sourceSha256": {
+    "src/robot-model.js": "9a9f02877c15a24eb926ccac291609b2f69aa73c7c4ae73e2980639fbf3b0410",
+    "src/robot-presets-v14.js": "7cc645041e653d6482feb172f7d8729ae085c2422c3458abf244bf6335a59b62",
+    "src/layout-settings-v6.js": "aa8f399013141de203bbe6abdb1f41a7a9a3033673b24d62cc6db98d65101168",
+    "src/assembly-layout-v6.js": "6aeab429fe3307d788115d5280b84ed9a14d6ca499fe58f0423abc590995ed01",
+    "src/round-platform-v8.js": "2e89080c02061d2eae7100b98d492370197478bfe65d74604c6667ee77f2ef90",
+    "src/line-sensor-v19.js": "58da2ad35448849b4027db7ce8820f0315828bedb074ccc195516a930332bfc2",
+    "src/line-sensor-v18.js": "1af6218e27d054eb0d0e9b2b895863532859e26097ee990656336f71e847f8de",
+    "src/encoder-v19.js": "e4b7eb469a56fa4982d6b6cf410c74f690c029dfa63660331247b7e4a453731f",
+    "src/encoder-pattern-v20.js": "d6cd050a708e9240288f319726862ebb2bc20cd70389e15ee93bdb1a267d832b",
+    "src/motor-telemetry-v19.js": "361c36f7211ca3b4f723f16c92113f43566204456b5e9bad20ebf09fad9aaf17",
+    "src/wheel-parts-v21.js": "e170311797198d25f6f1fa7fa624243708c2ccc100af3b5a85d044116b24e357",
+    "src/fabrication-selection-v6.js": "874b09d6a5dcfde3dd2948e5d0246f006bfb38967dba1d55597f7cee018884ef",
+    "src/mechanics-v5.js": "8414577dd6c04eadd3bf9cce02c5dc904cc1b199fae82718048b42cf6d48089e",
+    "src/physics.js": "bb55b94582984c67d4d6691dff52c4249748507f9912f1bea53517296f179263",
+    "src/field-surfaces-v19.js": "4211dff8a2bc61ea337c5a4f4459a2b384c4ffd1f046c5f319b38970ce1b2343",
+    "assets/wheel-v21/generate.py": "ece59cb7ce916addc8993f13974f7344e1b79e4e14f00bc3dc037a3896cab4ef",
+    "assets/wheel-v21/generated.js": "6770d297d4e524894b32e8fab5fe45c070840c105830bc6aa489d8a1728a9bf0",
+    "assets/wheel-v21/validation.json": "3700a28ab6d234ac300c14bcac35ea28e76176d26ab1904795966e46ad7661e4",
+    "assets/round-v9/generated.js": "53031ee4efe2c4ad70fc4addcc17102d5fa5c7d0fb932dbb3cb7fbe22ef4383e",
+    "src/user-chassis.js": "f4f9f5ecb1bf5b191f541b35067c0dbb105d279277c085efb9da69898bfce12e",
+    "qa/wheel-v21.test.mjs": "eb44405e4cecf869120e62da4037e2f2e47494193eb320d4558af30b663a77ba"
+  },
+  "sourceChangedDuringRun": [],
+  "physicalDeviceTest": false,
+  "scope": "Actual source motor triangles versus oriented PCB/clip envelopes; disk cap against real cutouts; real optical ray apertures and production telemetry; production fixed-step ramp entry/traversal; immutable source CAD and matching current downloads; exact closed Float32 scene/STL topology, orientation and connectedness. No fabricated mount, physical grip-fit, traction or structural-strength validation."
+}

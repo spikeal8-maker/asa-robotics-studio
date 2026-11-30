@@ -59,6 +59,22 @@ function materialKey(material,node) {
   return JSON.stringify([material.type,material.color?.getHex(),material.roughness,material.metalness,material.side,material.opacity,material.transparent,material.depthTest,material.depthWrite,material.toneMapped,material.map?.uuid,material.alphaMap?.uuid,material.emissive?.getHex(),material.emissiveIntensity,material.vertexColors,node.visible,node.renderOrder,node.castShadow,node.receiveShadow,!!node.userData.noFeatureEdges,node.userData.cpuLayer]);
 }
 
+/** The observer needs fewer facets on sub-6-mm pins and screw heads, not
+ * larger CAD welding cells. Twelve smooth sides retain the exact axial and
+ * cardinal bounds; the maximum radial chord error is 0.103 mm at 6 mm diameter.
+ * Parameters can outlive edits to BufferGeometry, so verify the complete stock
+ * mesh before rebuilding it. A transformed, cut, open or textured part keeps
+ * the existing surface path, including every authored hole. */
+function miniatureCylinderCopy(source) {
+  const p=source.parameters;
+  if(source.type!=='CylinderGeometry'||!p||!(p.radiusTop>0&&p.radiusTop<=.003)||p.radiusTop!==p.radiusBottom||!(p.height>0)||p.radialSegments<=12||p.radialSegments%4!==0||p.heightSegments!==1||p.openEnded||p.thetaStart!==0||p.thetaLength!==Math.PI*2||source.drawRange.start!==0||source.drawRange.count!==Infinity||Object.keys(source.morphAttributes).length)return null;
+  const reference=new THREE.CylinderGeometry(p.radiusTop,p.radiusBottom,p.height,p.radialSegments,1,false,0,Math.PI*2);
+  const sameArray=(a,b)=>!!a&&!!b&&a.length===b.length&&a.every((value,i)=>value===b[i]);
+  const unchanged=['position','normal'].every(name=>sameArray(source.attributes[name]?.array,reference.attributes[name]?.array))&&sameArray(source.index?.array,reference.index?.array);
+  reference.dispose();
+  return unchanged?new THREE.CylinderGeometry(p.radiusTop,p.radiusBottom,p.height,12,1,false,0,Math.PI*2):null;
+}
+
 /** Field and observer views use a smaller copy of the same measured CAD. This
  * is a visual LOD, not a different robot or a collision shape. Moving nodes and
  * their parent transforms survive batching, including each wheel and pusher. */
@@ -79,8 +95,9 @@ export function optimizeRobotViewV15(robot,{mini=false}={}) {
     let anchor=node.parent;while(anchor&&!anchors.has(anchor))anchor=anchor.parent;
     if(!anchor)continue;
     const transform=anchor.matrixWorld.clone().invert().multiply(node.matrixWorld);
-    let geometry=node.geometry.clone().applyMatrix4(transform);
     const textured=!!(node.material.map||node.material.alphaMap);
+    let geometry=(mini&&!textured?miniatureCylinderCopy(node.geometry):null)??node.geometry.clone();
+    geometry.applyMatrix4(transform);
     if(!textured){for(const name of Object.keys(geometry.attributes))if(name!=='position'&&name!=='normal')geometry.deleteAttribute(name);geometry=reduceRobotSurfaceV17(geometry,tolerance);}
     if(!geometry.index){const index=Array.from({length:geometry.attributes.position.count},(_,i)=>i);geometry.setIndex(index);}
     const key=materialKey(node.material,node)+'|'+Object.keys(geometry.attributes).sort().join(',');

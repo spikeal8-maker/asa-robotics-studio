@@ -1,4 +1,5 @@
 import {createEncoderV19} from './encoder-v19.js';
+import {buildWheelPlateV21} from './wheel-parts-v21.js';
 import {encoderPatternV20} from './encoder-pattern-v20.js';
 import {SMART_TCRT_AO_V19,isSmartAnalogLineSensorV19,smartAnalogLinePlacementsV19} from './line-sensor-v19.js';
 import {QTR_1A_V18,isQtr1aV18,qtr1aPlacementsV18} from './line-sensor-v18.js';
@@ -271,7 +272,7 @@ function referenceChassis(spec, colors) {
 export function buildComponentModel(componentOrId) {
   const spec = typeof componentOrId === 'string' ? getComponent(componentOrId) || { id: componentOrId } : componentOrId || {};
   if(spec.customPart)return buildCustomPartModel(spec.customPart);
-  const colors = palette(), cadId = spec.cadId || FALLBACK_CAD[spec.id], detailed = buildRoundPart(spec) || buildDetailedComponent(spec);
+  const colors = palette(), cadId = spec.cadId || FALLBACK_CAD[spec.id], detailed = buildWheelPlateV21(spec) || buildRoundPart(spec) || buildDetailedComponent(spec);
   const data = detailed ? null : userChassisModels[spec.id] || fabricationModels[spec.fabricationId || spec.id] || importedCadModels[cadId];
   let content = detailed || (data ? meshDataGroup(data, cadId || spec.id) : null);
   if (!content) {
@@ -293,7 +294,7 @@ export function buildComponentModel(componentOrId) {
   const shift = new THREE.Vector3(-center.x, -bounds.min.y, -center.z); content.position.add(shift);
   root.updateMatrixWorld(true); bounds.setFromObject(root);
   const size = bounds.getSize(new THREE.Vector3()), rawShaft = data?.shaftCenter || content.userData.shaftCenter || content.userData.referenceShaft;
-  root.userData.componentId = spec.id; root.userData.cadId = detailed ? null : cadId; root.userData.modelKind = data ? data.fabrication ? 'fabrication' : 'cad' : 'reference';
+  root.userData.componentId = spec.id; root.userData.cadId = detailed ? null : cadId; root.userData.modelKind = content.userData.geometryRole==='authored-fabrication'?'fabrication':data ? data.fabrication ? 'fabrication' : 'cad' : 'reference';
   root.userData.dimensions = [size.x, size.y, size.z]; root.userData.cadSize = size.clone(); root.userData.bounds = { min: bounds.min.toArray(), max: bounds.max.toArray() };
   root.userData.originShift = shift.toArray(); root.userData.shaftAxis = data?.shaftAxis || 'X';
   root.userData.shaftCenter = rawShaft ? new THREE.Vector3(...rawShaft).add(shift).toArray() : [0, size.y / 2, 0];
@@ -626,7 +627,7 @@ export function getRobotStability(config) {
 
 const groundProbeCache = new Map();
 function groundProbeKey(config) {
-  return JSON.stringify([config.parts,config.specs,config.placements,config.lineSensorCount,config.lineSensorLayout,config.servoLevel,config.servoAngle,config.builderMode,config.customRevision,config.customBaseId,(config.customParts||[]).map(p=>[p.id,p.size,p.position,p.rotation])]);
+  return JSON.stringify([config.parts,config.specs,config.placements,config.lineSensorCount,config.lineSensorLayout,config.roundLineLayout,config.roundRangeMount,config.servoLevel,config.servoAngle,config.builderMode,config.customRevision,config.customBaseId,(config.customParts||[]).map(p=>[p.id,p.size,p.position,p.rotation])]);
 }
 /** Real mesh vertices reduced in 6 mm X/Z columns, preserving the lowest
  * and directional extremes for 15-degree and 45-degree terrain planes.
@@ -637,8 +638,9 @@ export function getRobotGroundProbes(config) {
   const clean={...config,explode:0},model=createRobotModel(clean);
   model.update({robot:clean,sim:{servoAngle:clean.servoAngle}},false);model.group.updateMatrixWorld(true);
   const probes=[];
-  for (const slot of ['chassis','driver','lineSensor','servo','motorLeft','motorRight','motorMounts','sensor',...(config.builderMode==='custom'?(config.customParts||[]).map(p=>p.id):[])]) {
-    const node=model.parts.get(slot);if(!node)continue;
+  for (const slot of ['chassis','driver','lineSensor','servo','motorLeft','motorRight','motorMounts','sensor','wheelLeft','wheelRight',...(config.builderMode==='custom'?(config.customParts||[]).map(p=>p.id):[])]) {
+    // Fixed encoder carriers can touch terrain; rolling tyres remain excluded.
+    const part=model.parts.get(slot),node=slot.startsWith('wheel')?part?.getObjectByName('optical-encoder-reader-v19'):part;if(!node)continue;
     const columns=new Map(),directions=[[0,0],[.27,0],[-.27,0],[0,.27],[0,-.27],[1,0],[-1,0],[0,1],[0,-1]];
     node.traverse(o=>{
       if(!o.isMesh||o.userData.printedLabel||o.material?.transparent)return;
@@ -712,7 +714,7 @@ export function createRobotModel(config, onField = false) {
       const node = addPart(wheelSlot, [wheelPose.x, wheelPose.y, wheelPose.z], [side * .110, .022, 0], spin);
       node.rotation.y = wheelPose.rotation;
       if(p[motorSlot]){
-        const pattern=encoderPatternV20({parts:p},side<0?'left':'right'),encoder=createEncoderV19({side,wheelWidth:number(spec(wheelSlot).width,.015),compact:pattern.kind==='wheel-apertures'});
+        const pattern=encoderPatternV20({parts:p},side<0?'left':'right'),encoder=createEncoderV19({side,wheelWidth:number(spec(wheelSlot).width,.015),compact:pattern.kind==='wheel-apertures',axleToWheel:wheelPose.axleToWheel,innerBody:motorPose.envelope.innerBody,plateY:baseY-wheelPose.y});
         spin.add(encoder.disk);node.add(encoder.sensor);
         node.userData.encoderPpr=pattern.pulsesPerRevolution;
       }
@@ -850,7 +852,7 @@ export function createRobotModel(config, onField = false) {
         const screw=lowHeadScrew(.005,colors,q.screwDiameter,true,0);screw.name='qtr1a-number2-screw';screw.userData.fastenerType='#2';screw.position.set(a.boardHole[0],-q.boardThickness,a.boardHole[1]);sensors.add(screw);
       }
       if(smart){
-        const clip=new THREE.Group(),shape=roundedOutline(.0152,.018,.0015);
+        const clip=new THREE.Group(),shape=roundedOutline(a.holderBridgeSize?.[0]||.0152,a.holderBridgeSize?.[1]||.018,.0015);
         hole(shape,0,.005,.00165);
         const bridge=extrudeXZ(shape,.0012,colors.ivory);clip.add(bridge);if(padHeight>.0012){const pad=plainSpacer(padHeight-.0012,colors,.00325,.00165);pad.position.set(0,.0012,-.005);clip.add(pad);}
         for(const side of [-1,1]){

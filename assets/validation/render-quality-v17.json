@@ -1,11 +1,12 @@
 {
   "revision": 17,
   "suite": "render-quality",
-  "passed": 11,
+  "passed": 12,
   "failed": 0,
   "checks": [
     "smooth cup-sized tubes keep only real end boundaries, while boxes and cylinder rims keep creases",
     "safe reduction preserves a thin plate plane and separates opposite faces",
+    "observer reduces tiny stock fasteners without closing edited bores or changing field CAD",
     "yellow wheel keeps its five open windows and no triangulation crosses the spoke interiors",
     "robot view stays below 30% of the source CAD and preserves dimensions and wheel motion",
     "world-space lighting is reused across static camera frames, then invalidated by a real mesh rotation",
@@ -19,6 +20,12 @@
   "failures": [],
   "measurements": {
     "tubeStaticEdges": 20,
+    "miniatureFasteners": {
+      "sourceTriangles": 96,
+      "observerTriangles": 48,
+      "maximumRadialErrorMillimetres": 0.1022225712279598,
+      "excludedCases": 6
+    },
     "wheelInterior": {
       "referencePixels": 9418,
       "falseDarkPixels": 19,
@@ -29,37 +36,37 @@
         "id": "user",
         "mode": "observer",
         "tolerance": 0.002,
-        "triangles": 54981,
-        "meshes": 140,
-        "sourceTriangles": 238793,
-        "sourceMeshes": 685
+        "triangles": 54695,
+        "meshes": 146,
+        "sourceTriangles": 253285,
+        "sourceMeshes": 703
       },
       {
         "id": "user",
         "mode": "field",
         "tolerance": 0.00124,
-        "triangles": 71231,
-        "meshes": 140,
-        "sourceTriangles": 238793,
-        "sourceMeshes": 685
+        "triangles": 73470,
+        "meshes": 146,
+        "sourceTriangles": 253285,
+        "sourceMeshes": 703
       },
       {
         "id": "round",
         "mode": "observer",
         "tolerance": 0.002,
-        "triangles": 43275,
-        "meshes": 115,
-        "sourceTriangles": 251686,
-        "sourceMeshes": 630
+        "triangles": 42033,
+        "meshes": 117,
+        "sourceTriangles": 270038,
+        "sourceMeshes": 644
       },
       {
         "id": "round",
         "mode": "field",
         "tolerance": 0.00124,
-        "triangles": 56700,
-        "meshes": 115,
-        "sourceTriangles": 251686,
-        "sourceMeshes": 630
+        "triangles": 58646,
+        "meshes": 117,
+        "sourceTriangles": 270038,
+        "sourceMeshes": 644
       }
     ],
     "lightSamples": {
@@ -73,13 +80,13 @@
       "views": [
         {
           "angle": 0.45,
-          "candidates": 36982,
-          "culled": 23660
+          "candidates": 37068,
+          "culled": 24106
         },
         {
           "angle": 1.9,
-          "candidates": 37013,
-          "culled": 21294
+          "candidates": 37115,
+          "culled": 21891
         }
       ]
     },
@@ -93,11 +100,11 @@
   "sourceSha256": {
     "src/model-edges.js": "c1f2af9a2d582b4e337d5e3d8047359654299eaf6ab0647a83cece4256c968d7",
     "src/canvas-renderer.js": "a0b7877e0a56eb828a8a749e18dd9da95a29ca450e45a5434d039b24a047c1af",
-    "src/render-detail-v15.js": "42eeb09e2fb52bdfc8b47dd7de128c24c40c2eba46493834b7eb3d88b4d67304",
+    "src/render-detail-v15.js": "07b13dcf4ead5fe9f749cd5631aa9d32bf4ec97b88f5be7ac1566a02a03a7e7a",
     "src/field-appearance-v11.js": "e211d75b67535aa3d060239a6f79c37d4954fbd09c099c7dbded4add1c1946c9",
-    "src/manipulator-v15.js": "35c1d9184483cfccce44782131d5bee6bacb3871fdb8ffddb51a78b744959bb1",
-    "src/scene.js": "dd029ef3729adaed5b8ee9913c356c970b09d6818b415aa1aedf6b733a4d8057",
-    "src/field-catalog-v9.js": "30869add7fd7f8cae2104714dbaf63a3c41e8f76182a2424ac254ae2e4815500",
-    "qa/render-quality-v17.test.mjs": "716379d44d5cf726e2f2369727ead12b69728ce7f5eb69780cf6a8b413f7a71a"
+    "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
+    "src/scene.js": "e4c038d7805e68411eb87f874ec6462ef23cf02c07a4b0cb532cb781b2598ae2",
+    "src/field-catalog-v9.js": "971aa476addcaf41405e1c3d257bf0a1dd3f934d7a012add21d76cfaedf1b4e8",
+    "qa/render-quality-v17.test.mjs": "a493a2ad75a7033c94ead5d3deaffa6c0336fa349ae63422395bf547ba2fdd08"
   }
 }

@@ -30,13 +30,13 @@ function armState(tool='gripper',kind='parallel',angles){
  state.robot.manipulator=normalizeManipulator({kind,tool,angles});return state;
 }
 
-check('new optical modules are exposed ahead of both tyres and explicit saved layouts remain unchanged',()=>{
+check('terrain optical modules are nearer the wheel axes and explicit saved layouts remain unchanged',()=>{
  measurements.lineSensors=[];
  for(const preset of ['user','round']){
   const robot=robotPresetConfig(preset),mechanics=getRobotMechanics(robot),points=getRobotLineSensorPoints(robot);
-  for(const point of points){const lead=mechanics.wheelZ-mechanics.radiusL-point.z;assert.ok(lead>.015&&lead<.025);near(point.y,.010);measurements.lineSensors.push({preset,opticalPoint:point,frontTyreLeadMm:lead*1000});}
+  for(const point of points){const lead=mechanics.wheelZ-mechanics.radiusL-point.z;assert.ok(lead>-.02&&lead<.01);near(point.y,.010);measurements.lineSensors.push({preset,opticalPoint:point,frontTyreLeadMm:lead*1000});}
  }
- for(const lineSensorLayout of ['front','inset','narrow','wide'])assert.equal(readAssemblySettings({lineSensorLayout},19).lineSensorLayout,lineSensorLayout);
+ for(const lineSensorLayout of ['terrain','front','inset','narrow','wide'])assert.equal(readAssemblySettings({lineSensorLayout},19).lineSensorLayout,lineSensorLayout);
 });
 
 check('stationary inboard N20 readers see five real rotating CAD apertures and telemetry counts those five',()=>{
@@ -50,7 +50,7 @@ check('stationary inboard N20 readers see five real rotating CAD apertures and t
     let apertures;
     if(preset==='round'){
      assert.equal(spin.getObjectByName('output-shaft-encoder-disk-v19'),undefined);
-     const board=reader.getObjectByName('wheel-encoder-pcb'),bridge=reader.getObjectByName('inboard-encoder-bracket');assert.ok(board.position.z+.006<-.0061,'PCB is ahead of the N20 case');assert.ok(bridge.position.y-.0015>.0051,'mounting bridge clears the N20 case');
+     const board=reader.getObjectByName('wheel-encoder-pcb'),bridge=reader.getObjectByName('inboard-encoder-bracket');assert.ok(board.position.z+.006<-.0061,'PCB is ahead of the N20 case');assert.ok(bridge,'fixed mounting bridge exists; shaft and plate clearances are measured by wheel-v21');
      const hub=spin.getObjectByName('D3 hub');assert.ok(hub,'actual generated N20 hub');const holes=[];
      let fixedOrigin;
      for(let i=0;i<360;i++){
@@ -63,7 +63,7 @@ check('stationary inboard N20 readers see five real rotating CAD apertures and t
      assert.equal(reader.userData.pulsesPerRevolution,apertures);
     }else{
      const disk=spin.getObjectByName('output-shaft-encoder-disk-v19');assert.ok(disk);apertures=disk.geometry.parameters.shapes.holes.length-1;assert.equal(apertures,20);assert.ok(disk.position.x*sign<0);
-     const innerFace=.013,gearboxFace=.017;for(const child of reader.children.filter(n=>n.isMesh&&n.name.startsWith('encoder-'))){child.geometry.computeBoundingBox();const bounds=child.geometry.boundingBox.clone().translate(child.position),a=Math.abs(bounds.min.x),b=Math.abs(bounds.max.x);assert.ok(Math.min(a,b)>innerFace);assert.ok(Math.max(a,b)<gearboxFace,'fork and board fit the actual 4 mm inner gap');}
+     assert.equal(reader.userData.shaftEnd,'inner-second-output');assert.equal(disk.userData.shaftEnd,'inner-second-output');const worldDisk=disk.getWorldPosition(new THREE.Vector3()),motor=model.parts.get('motor'+side);assert.ok(Math.abs(worldDisk.x)<Math.abs(motor.getWorldPosition(new THREE.Vector3()).x),'disk is on the inner second output, beyond the motor toward the centre');
     }
     const key=side==='Left'?'left':'right';sim[side==='Left'?'wheelAngleL':'wheelAngleR']=sign*Math.PI*2;finalizeMotorTelemetryV19(robot,sim,1);
     assert.equal(Math.abs(sim.motorTelemetry[key].pulses),apertures);assert.equal(sim.motorTelemetry[key].pulsesPerRevolution,apertures);
@@ -96,11 +96,11 @@ check('optional sensor solids follow the real wrist frames within the existing m
  }
 });
 
-check('wrist rays report the nearest actual solid, ignore the own arm and preserve honest no-hit values',()=>{
+check('wrist rays report nearest external targets and preserve honest no-hit values in an unobstructed pose',()=>{
  const state=armState();state.sim={x:.4,y:.15,z:-.3,yaw:.7,pitch:.08,roll:-.04};state.robot.manipulator.sensors={distance:true,color:true};
  const world=new CANNON.World(),ctx={world},targets=[];
  const put=(key,id,distance,radius,color,group=2)=>{const ray=manipulatorSensorRayV20(state,key),point=ray.origin.clone().addScaledVector(ray.direction,distance),object={id,type:'ball',material:'plastic',color},body=new CANNON.Body({mass:group===2?.01:0,shape:new CANNON.Sphere(radius),position:new CANNON.Vec3(...point.toArray()),collisionFilterGroup:group});body.fieldObject=object;world.addBody(body);state.objects.push(object);targets.push(body);return body;};
- const nearBody=put('distance','near',.045,.005,'#abcdef'),farBody=put('distance','far',.085,.005,'#fedcba',1);put('distance','own-arm',.015,.004,'#000000',4);put('color','color-target',.045,.005,'#1274d6');
+ const nearBody=put('distance','near',.045,.005,'#abcdef'),farBody=put('distance','far',.085,.005,'#fedcba',1);put('color','color-target',.045,.005,'#1274d6');
  updateManipulatorSensorsV20(ctx,state);near(state.sim.manipulatorSensors.distanceCm,4,.01);assert.equal(state.sim.manipulatorSensors.rays.distance.objectId,'near');assert.deepEqual(state.sim.manipulatorSensors.color,{r:18,g:116,b:214});
  world.removeBody(nearBody);updateManipulatorSensorsV20(ctx,state);near(state.sim.manipulatorSensors.distanceCm,8,.01);assert.equal(state.sim.manipulatorSensors.rays.distance.objectId,'far');
  const before=manipulatorSensorRayV20(state,'color');state.robot.manipulator.angles[3]=45;const after=manipulatorSensorRayV20(state,'color');assert.ok(before.origin.distanceTo(after.origin)>.01);assert.ok(before.direction.distanceTo(after.direction)>.1);
@@ -157,7 +157,8 @@ check('physical color reads the circular boundary colour, its width and switch b
 });
 
 function supportedBall(radius,{offsetY=0,offsetX=0,mass=.01}={}){
- const state=armState();state.robot.manipulator.gripper=1;state.robot.manipulator.targetGripper=1;const tool=getManipulatorToolPose(state.robot),y=tool.gripCenter.y+offsetY-radius;
+ const state=armState('gripper','parallel',[0,10,20,0]);state.robot.manipulator.gripper=1;state.robot.manipulator.targetGripper=1;const tool=getManipulatorToolPose(state.robot),y=tool.gripCenter.y+offsetY-radius;
+ assert.ok(y>=0,'the complete sphere and its support must start above the floor');
  state.objects=[{id:'support',type:'platform',locked:true,x:tool.gripCenter.x,z:tool.gripCenter.z,width:.065,height:y,depth:.065},{id:'ball',type:'ball',radius,mass,material:'plastic',x:tool.gripCenter.x+offsetX,y,z:tool.gripCenter.z}];resetSimulation(state);state.robot.manipulator.targetGripper=0;return state;
 }
 

@@ -67,6 +67,9 @@ check('constructor card labels QTR clearance honestly and preserves existing KY 
     ui=createConstructorUI({getState:()=>state,onAssemblySetting:(key,value)=>{state.robot[key]=value;}});
     ui.render(null,host);ui.chooseComponent(Q.id,'lineSensor');
     let select=host.querySelector('[data-cu-assembly-setting="lineSensorLayout"]');
+    assert.equal(select.value,'terrain');assert.equal(select.selectedOptions[0].textContent,'Для подъёмов · ближе к колёсам');
+    select.value='front';select.dispatchEvent(new dom.window.Event('change',{bubbles:true}));ui.refreshPanel();
+    select=host.querySelector('[data-cu-assembly-setting="lineSensorLayout"]');
     assert.equal(select.value,'front');assert.equal(select.selectedOptions[0].textContent,'Спереди · зазор 3–6 мм');
     const placements=JSON.stringify(state.robot.placements);
     select.value='wide';select.dispatchEvent(new dom.window.Event('change',{bubbles:true}));
@@ -162,7 +165,7 @@ check('AO values control real source motor commands rather than returning a cann
 check('raw ADC stays finite across unavailable inputs while absent simple sensors fail closed',()=>{
   const scenarios=[['disconnected',s=>s.circuit.lineSensorConnected=false,0,1023],['power-off',s=>s.circuit.powered=false,0,0],['switch-off',s=>s.robot.powerSwitchOn=false,0,0],['no-battery',s=>s.robot.parts.battery=null,0,0],['no-controller',s=>s.robot.parts.controller=null,0,0],['no-sensor',s=>s.robot.parts.lineSensor=null,0,1023],['unreadable',s=>{s.sim.lineReflectance=[null,null,null];s.sim.lineAnalog=[null,null,null];s.sim.lineSignals=[false,false,false];},1023,1023],['nonfinite',s=>{s.sim.lineReflectance=[NaN,Infinity,-Infinity];},1023,1023]];
   for(const [name,mutate,adc,pullup]of scenarios)for(const mode of ['blocks','cpp','python'])for(const control of ['simple','arduino']){
-    const s=project('#000000');mutate(s);const expected=control==='simple'?1023:adc,expectedError=name==='no-sensor'&&control==='simple'?'Не установлен датчик линии':null;
+    const s=project('#000000');mutate(s);const expected=control==='simple'?1023:adc,expectedError=name==='no-sensor'&&control==='simple'?'Не установлен аналоговый датчик линии (AO)':null;
     assert.equal(readProgramPinV17(s,'A0',{analog:true}),adc,name);assert.equal(readProgramPinV17(s,'A0',{analog:true,pinModes:{A0:'INPUT_PULLUP'}}),pullup,name);
     assert.equal(simpleLineReadingV18(s,0).line,false,name);assert.deepEqual(execute(s,mode,control,undefined,expectedError),expectedError?[]:[String(expected),String(expected),String(expected)],name+'/'+mode+'/'+control);
   }
@@ -186,12 +189,20 @@ check('A0–A2 and Uno numeric aliases respect the installed count; KY-033 stays
 });
 
 check('sensor changes invalidate prepared generated source while retaining an explicit saved draft',()=>{
-  const s=project();s.robot.parts.lineSensor='lineSensor-tcrt5000';s.program=normalizeProgramV14({mode:'cpp',control:'simple',workspace:workspace('simple')});
-  const legacy=prepareSourceProgramV17(s);assert.equal(legacy.ok,true);s.robot.parts.lineSensor=Q.id;assert.equal(getPreparedSourceProgramV17(s),null);const analog=prepareSourceProgramV17(s);assert.equal(analog.ok,true);assert.notEqual(analog.source,legacy.source);assert.match(analog.source,/analogRead\(pins\[\(int\)sensor\]\) >= 512/);
+  const s=project();s.robot.parts.lineSensor='lineSensor-tcrt5000';s.sim.lineSignals=[false,true,false];s.program=normalizeProgramV14({mode:'cpp',control:'simple',workspace:{setup:[],loop:[print({type:'robot_line',fields:{INDEX:0}}),wait]}});
+  const legacy=prepareSourceProgramV17(s);assert.equal(legacy.ok,true);s.sim.running=true;assert.equal(stepSourceProgramV17(s,1/120).error,null);assert.deepEqual(s.sim.programRuntime.serial,['0']);
+  s.robot.parts.lineSensor=Q.id;s.sim.lineReflectance[0]=.1;s.sim.lineAnalog[0]=102;assert.equal(getPreparedSourceProgramV17(s),null);const analog=prepareSourceProgramV17(s);assert.equal(analog.ok,true);assert.notEqual(analog.source,legacy.source);assert.equal(stepSourceProgramV17(s,1/120).error,null);assert.deepEqual(s.sim.programRuntime.serial,['1']);
   s.robot.lineSensorCount=1;assert.equal(getPreparedSourceProgramV17(s),null);assert.notEqual(prepareSourceProgramV17(s),analog);
   const key=programCodeKeyV17(s.program,s.robot);s.program.codeDrafts[key]={text:legacy.source,generatedFrom:''};assert.equal(prepareSourceProgramV17(s).source,legacy.source);
-  assert.equal(compileSourceProgramV17(legacy.source,'cpp',{robot:s.robot}).ok,true);
+  assert.equal(compileSourceProgramV17(legacy.source,'cpp',{robot:s.robot}).ok,true);assert.equal(stepSourceProgramV17(s,1/120).error,null);assert.deepEqual(s.sim.programRuntime.serial,['1']);
   assert.equal(compileSourceProgramV17(analog.source.replace('>= 512','>= 613'),'cpp',{robot:s.robot}).ok,false,'unrecognized edits to support helpers remain fail-closed');
+
+  const numeric=project();numeric.program=normalizeProgramV14({mode:'cpp',control:'simple',workspace:workspace('simple')});numeric.sim.lineReflectance[0]=.25;numeric.sim.lineAnalog[0]=256;numeric.sim.running=true;
+  const reflection=prepareSourceProgramV17(numeric);assert.equal(reflection.ok,true);assert.equal(stepSourceProgramV17(numeric,1/120).error,null);assert.equal(numeric.sim.programRuntime.serial[0],'256');
+  const numericKey=programCodeKeyV17(numeric.program,numeric.robot);numeric.program.codeDrafts[numericKey]={text:reflection.source,generatedFrom:''};numeric.robot.parts.lineSensor='lineSensor-tcrt5000';assert.equal(getPreparedSourceProgramV17(numeric),null);
+  const rejected=prepareSourceProgramV17(numeric),stopped=stepSourceProgramV17(numeric,1/120);assert.equal(rejected.ok,false);assert.match(rejected.error,/аналоговый датчик линии \(AO\)/);assert.match(stopped.error,/аналоговый датчик линии \(AO\)/);assert.equal(stopped.left,0);assert.equal(stopped.right,0);assert.equal(numeric.program.codeDrafts[numericKey].text,reflection.source,'saved text survives removal of the required AO module');
+  numeric.robot.parts.lineSensor=Q.id;assert.equal(prepareSourceProgramV17(numeric).ok,true);assert.equal(stepSourceProgramV17(numeric,1/120).error,null);assert.equal(numeric.sim.programRuntime.serial[0],'256');
+  measurements.sensorSwitch={logicalDo:'0',logicalAo:'1',continuousAo:'256',savedReflectionRejectedWithDo:true,savedTextRestoredWithAo:true};
 });
 
 check('generated QTR C++ compiles and executes its ADC helpers with an actual C++ compiler',()=>{

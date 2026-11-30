@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import * as CANNON from 'cannon-es';
-import {getManipulatorPose} from './manipulator-v15.js';
+import {getManipulatorPose,createManipulatorModel} from './manipulator-v15.js';
 import {MANIPULATOR_SENSOR_MODULES_V20,normalizeManipulatorSensorsV20} from './manipulator-sensor-contract-v20.js';
 import {resolveFieldAppearance} from './field-palette-v12.js';
 import {fieldImagePixels,fieldImageUV} from './field-image-v13.js';
@@ -29,6 +29,32 @@ export function manipulatorSensorRayV20(state,key) {
   const origin=new THREE.Vector3(...module.center).add(new THREE.Vector3(0,-module.size[1]/2,0)).applyQuaternion(pose.toolRotation).add(pose.toolMount).applyQuaternion(rootQ).add(rootP);
   const direction=new THREE.Vector3(-Math.sign(module.center[0])*.12,-1,-.30).normalize().applyQuaternion(pose.toolRotation).applyQuaternion(rootQ);
   return {origin,direction,range:module.range};
+}
+
+/** The rigid world uses conservative contact boxes, including hollow links.
+ * Optical self-occlusion instead intersects the actual reusable visible solids.
+ * One CPU-only model is retained per physics context; no meshes or materials
+ * are allocated by subsequent sensor frames or by changing joint angles. */
+function ownArmHit(ctx,state,ray,key){
+ let cache=ctx.manipulatorOpticsV21;
+ if(!cache){
+  const model=createManipulatorModel(state.robot,true,{decorative:false});
+  cache=ctx.manipulatorOpticsV21={model,raycaster:new THREE.Raycaster(),poseKey:'',meshKey:'',meshes:[],modelBuilds:1,poseUpdates:0};
+ }
+ const arm=state.robot.manipulator,sim=state.sim||{},meshKey=[arm.kind,arm.profile||'',arm.tool,arm.sensors?.distance===true,arm.sensors?.color===true].join(':'),poseKey=[meshKey,...(arm.angles||[]),arm.gripper,sim.x||0,sim.y||0,sim.z||0,sim.yaw||0,sim.pitch||0,sim.roll||0].join(':');
+ if(cache.poseKey!==poseKey){cache.model.update(state);cache.model.group.updateMatrixWorld(true);cache.poseKey=poseKey;cache.poseUpdates++;}
+ if(cache.meshKey!==meshKey){
+  cache.meshKey=meshKey;cache.meshes=[];
+  for(const [id,frame]of cache.model.parts){
+   if(id==='chassis')continue;
+   frame.traverse(mesh=>{if(!mesh.isMesh||mesh.userData.decorative)return;mesh.userData.opticalPartId=id;for(const material of [].concat(mesh.material||[]))material.side=THREE.DoubleSide;cache.meshes.push(mesh);});
+  }
+ }
+ cache.raycaster.set(ray.origin,ray.direction);cache.raycaster.near=.00005;cache.raycaster.far=ray.range;
+ const hit=cache.raycaster.intersectObjects(cache.meshes,false).find(item=>item.object.userData.opticalPartId!=='arm-sensor-'+key);
+ if(!hit)return null;
+ const material=Array.isArray(hit.object.material)?hit.object.material[hit.face?.materialIndex||0]:hit.object.material;
+ return {distance:hit.distance,point:hit.point,partId:hit.object.userData.opticalPartId,color:rgb(material?.color||'#e7edf2')};
 }
 
 function imageColor(field,x,z,base) {
@@ -87,12 +113,14 @@ export function updateManipulatorSensorsV20(ctx,state,options={}) {
   for(const key of ['distance','color']){
     if(!installed[key])continue;
     const ray=manipulatorSensorRayV20(state,key),from=new CANNON.Vec3(...ray.origin.toArray()),to=new CANNON.Vec3(...ray.origin.clone().addScaledVector(ray.direction,ray.range).toArray()),hit=new CANNON.RaycastResult();
-    // Own arm is group 4, targets/floor are groups 1|2. A held target remains
-    // visible even after its collision mask stops it fighting the gripper.
+    // Targets/floor use rigid world groups 1|2. Own arm group 4 has conservative
+    // collision envelopes, so compare against its actual triangle hit below.
+    // A held target remains visible after its collision mask changes.
     ctx.world.raycastClosest(from,to,{collisionFilterMask:1|2,skipBackfaces:false,checkCollisionResponse:false},hit);
-    sample.rays[key]={origin:from.toArray(),end:hit.hasHit?hit.hitPointWorld.toArray():to.toArray(),hit:hit.hasHit,objectId:hit.body?.fieldObject?.id||null};
-    if(key==='distance'){sample.distanceCm=hit.hasHit?Math.round(hit.distance*10000)/100:ray.range*100;sample.distanceHit=hit.hasHit;}
-    else if(hit.hasHit){sample.color=manipulatorSurfaceColorV20(ctx,state,hit,options);sample.colorHit=true;}
+    const own=ownArmHit(ctx,state,ray,key),occluded=own&&(!hit.hasHit||own.distance<hit.distance),hasHit=!!occluded||hit.hasHit;
+    sample.rays[key]={origin:from.toArray(),end:occluded?own.point.toArray():hit.hasHit?hit.hitPointWorld.toArray():to.toArray(),hit:hasHit,objectId:occluded?null:hit.body?.fieldObject?.id||null,ownArm:!!occluded,partId:occluded?own.partId:null};
+    if(key==='distance'){sample.distanceCm=hasHit?Math.round((occluded?own.distance:hit.distance)*10000)/100:ray.range*100;sample.distanceHit=hasHit;}
+    else if(hasHit){sample.color=occluded?own.color:manipulatorSurfaceColorV20(ctx,state,hit,options);sample.colorHit=true;}
   }
   state.sim.manipulatorSensors=sample;
 }

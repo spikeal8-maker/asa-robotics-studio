@@ -34,34 +34,34 @@
       "author": {
         "initialHeight": 0.015,
         "endZ": 1.4605209097556056,
-        "minimumClearance": 0.0044922155992706565
+        "minimumClearance": 0.006506021019892675
       },
       "round": {
         "initialHeight": 0.015,
         "endZ": 0.8452147601032453,
-        "minimumClearance": 0.00554001423974793
+        "minimumClearance": 0.00671334845503753
       }
     },
     "passiveDrop": {
       "maximumVerticalStep": 0.019275028082837084,
-      "minimumColliderClearance": -0.0019039016525924587,
-      "finalClearance": -6.938893903907228e-18,
+      "minimumColliderClearance": -0.00190394072353587,
+      "finalClearance": -1.734723475976807e-18,
       "height": 0
     },
     "ledge": {
       "author": {
-        "endZ": -0.5235435943752649,
-        "endY": 0.10009638567321345,
-        "maximumTilt": 3.1415926377302834,
-        "minimumColliderClearance": -0.00038711027480274607,
+        "endZ": -0.5035662814235335,
+        "endY": 0.09983749374817183,
+        "maximumTilt": 3.14157176338425,
+        "minimumColliderClearance": -0.000696692477750005,
         "fallen": true
       },
       "round": {
-        "endZ": -0.6913789846148388,
-        "endY": 0,
-        "maximumTilt": 3.138668984536055,
-        "minimumColliderClearance": -0.0009286605774106978,
-        "fallen": false
+        "endZ": -0.23439670638664556,
+        "endY": 0.08560485825444714,
+        "maximumTilt": 3.141592569249387,
+        "minimumColliderClearance": -0.0006535640063247278,
+        "fallen": true
       }
     },
     "sidePush": [
@@ -97,29 +97,29 @@
         "kind": "round",
         "type": "ball",
         "radius": 0.02,
-        "displacement": 0.21566309455762883,
+        "displacement": 0.21568099830280324,
         "peakBottom": 0
       },
       {
         "kind": "round",
         "type": "ball",
         "radius": 0.0335,
-        "displacement": 0.32981316353654466,
+        "displacement": 0.32983106728171907,
         "peakBottom": 0
       },
       {
         "kind": "round",
         "type": "ball",
         "radius": 0.11,
-        "displacement": 0.40597501956316506,
+        "displacement": 0.40599292330833947,
         "peakBottom": 0
       },
       {
         "kind": "round",
         "type": "can",
         "radius": 0.033,
-        "displacement": 0.3301256678372133,
-        "peakBottom": 0.008609312142719143
+        "displacement": 0.2722230742748205,
+        "peakBottom": 0.00874413773945406
       }
     ],
     "returnBall": {
@@ -164,11 +164,11 @@
     }
   },
   "sourceSha256": {
-    "src/physics.js": "43a83248a7466ea337b81aca15afa7afb4ff5674b9f25dd6dfbb99fc73c004ed",
+    "src/physics.js": "bb55b94582984c67d4d6691dff52c4249748507f9912f1bea53517296f179263",
     "src/robot-contact-v15.js": "359a45c55f15e2f9fa21b3d06ac6bea6d7c0756b2dfeb106a2caa2443a641a5b",
     "src/track-surface-v15.js": "38899a345d230057a1c3fac2f8737d0e820113ca154be7c09908248b50bfef89",
-    "src/manipulator-v15.js": "35c1d9184483cfccce44782131d5bee6bacb3871fdb8ffddb51a78b744959bb1",
-    "src/field-library-v12.js": "75bb5aafc782075010593a541edba809d25c6929859f4c605b7d9e0150d636a0",
+    "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
+    "src/field-library-v12.js": "c977c0f943e830ddf71a213af64b9edc66059b2628ce42721fbe070f10e799c3",
     "qa/physics-v15.test.mjs": "2895cee757fbb8dd2307b88c1e86f709c7589b6fbe0d9bf2fe513ec86f0e1053"
   },
   "physicalDeviceTest": false,

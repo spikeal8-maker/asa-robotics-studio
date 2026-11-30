@@ -167,11 +167,16 @@ check('fixed-wiring input disconnection, pull-up, Uno aliases and legacy AO have
   const state=makeState();state.sim.lineSignals=[1,0];for(const alias of ['A0',14,0])assert.equal(readProgramPinV17(state,alias,{analog:true}),1023);
   state.robot.parts.lineSensor='unknown-module';assert.throws(()=>readProgramPinV17(state,'A0',{analog:true}),/модель.*не поддерживается/);
 });
-check('simple reflection remains the optical educational value independently of the comparator DO',()=>{
+check('installed AO reflection stays continuous while digital-only DO rejects the reflection command',()=>{
   for(const value of [0,120,500,850,1023]){
-    const state=makeState('blocks');state.sim={running:true,time:0,lineSignals:[1],lineAnalog:[value],lineReflectance:[.25]};
-    state.program=normalizeProgramV14({control:'simple',workspace:{setup:[],loop:[print({type:'robot_reflectance',fields:{INDEX:0}}),wait]}});stepProgramV14(state,.01);assert.deepEqual(state.sim.programRuntime.serial,[String(value)]);
+    const state=makeState('blocks');state.robot.parts.lineSensor='lineSensor-qtr';state.sim={running:true,time:0,lineSignals:[1],lineAnalog:[value],lineReflectance:[.25]};
+    state.program=normalizeProgramV14({control:'simple',workspace:{setup:[],loop:[print({type:'robot_reflectance',fields:{INDEX:0}}),wait]}});
+    assert.equal(stepProgramV14(state,.01).error,null);assert.deepEqual(state.sim.programRuntime.serial,[String(value)]);
   }
+  const digital=makeState('blocks');digital.sim={running:true,time:0,lineSignals:[1],lineAnalog:[500],lineReflectance:[.25]};
+  digital.program=normalizeProgramV14({control:'simple',workspace:{setup:[],loop:[print({type:'robot_reflectance',fields:{INDEX:0}}),wait]}});
+  assert.equal(stepProgramV14(digital,.01).error,'Не установлен аналоговый датчик линии (AO)');
+  assert.deepEqual(digital.sim.programRuntime.serial,[],'DO cannot fabricate a continuous reflection report');
 });
 function executionHarness(language='cpp'){
   const state=makeState(language),calls=[],messages=[];state.field={};state.view={};state.layout={programSecondaryAuto:false};state.tab='program';state.sim.left=state.sim.right=0;

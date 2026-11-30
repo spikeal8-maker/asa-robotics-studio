@@ -12,10 +12,12 @@ const error=(fn,code)=>assert.throws(fn,e=>e.name==='FieldDocumentError'&&(!code
 function memoryStorage(){const data=new Map();return{getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v),raw:()=>data.get(FIELD_LIBRARY_STORAGE_KEY)};}
 function library(storage,extra={}){let i=0;return createFieldLibrary(storage,{now:()=> '2026-11-29T12:00:00.000Z',idFactory:()=> 'field-test-'+(++i),...extra});}
 
-// v17 adds stationary arm fields: they deliberately have no finish zone and
-// stopAtFinish=false. Roundtrip must preserve each preset, not invent a finish.
+// v21 keeps finish events independent from motors for every field. Legacy
+// stopAtFinish is normalized to false; geometry still roundtrips unchanged.
 test('every builtin field roundtrips as an independent field document with its actual geometry',()=>{
- for(const preset of FIELD_PRESETS){const source=createFieldPresetV9(preset.id,{seed:19}),document=createFieldDocument(source,{name:preset.label}),restored=parseFieldDocument(JSON.stringify(document));assert.deepEqual(restored,document);assert.equal(document.objects.length,source.objects.length);assert.equal(document.lines.length,source.lines.length);assert.equal(document.field.width,source.field.width);assert.equal(document.field.depth,source.field.depth);assert.equal(document.field.start.x,source.field.start.x);assert.equal(document.field.start.z,source.field.start.z);assert.equal(document.field.stopAtFinish,source.field.stopAtFinish!==false);}
+ assert.equal(FIELD_PRESETS.length,26);let armTables=0;
+ for(const preset of FIELD_PRESETS){const source=createFieldPresetV9(preset.id,{seed:19}),document=createFieldDocument(source,{name:preset.label}),restored=parseFieldDocument(JSON.stringify(document));assert.deepEqual(restored,document);assert.equal(document.objects.length,source.objects.length);assert.equal(document.lines.length,source.lines.length);assert.equal(document.field.width,source.field.width);assert.equal(document.field.depth,source.field.depth);assert.equal(document.field.start.x,source.field.start.x);assert.equal(document.field.start.z,source.field.start.z);assert.equal(document.field.stopAtFinish,false);if(preset.id.startsWith('arm-')){armTables++;assert.equal(document.field.shape,'circle');assert.equal(document.field.diameter,preset.id.startsWith('arm-articulated-long')?1.4:1.2);assert.equal(document.field.border,true);}const legacy=clone(document);legacy.field.stopAtFinish=true;assert.equal(parseFieldDocument(legacy).field.stopAtFinish,false);}
+ assert.equal(armTables,9);measurements.builtinFields={total:FIELD_PRESETS.length,circularArmTables:armTables,legacyFinishCannotStop:true};
 });
 test('field-only snapshots strip robot, circuit, code, account, layout and simulation without mutating source',()=>{
  // v17 visibility controls are field data and default to showing checkpoints
@@ -37,7 +39,8 @@ test('fingerprints ignore names/runtime and respect baseline objects while detec
  for(const o of other.objects)Object.assign(o,{vx:7,vy:3,vz:1,rollX:.3,rollZ:.8,contact:{impulse:15},sleeping:false});
  assert.equal(fieldDocumentFingerprint(initial),fieldDocumentFingerprint(other));
  other.objects[0].x+=.2;assert.notEqual(fieldDocumentFingerprint(initial),fieldDocumentFingerprint(other));assert.equal(fieldDocumentFingerprint(initial),fieldDocumentFingerprint(createFieldDocument(other,{objects:base})));
- for(const mutate of [d=>d.objects[0].height+=.01,d=>d.objects[0].editLocked=true,d=>d.objects[0].locked=false,d=>d.lines[0].points[1][0]+=.01,d=>d.field.start.z-=.01,d=>d.view.sound=true,d=>d.field.stopAtFinish=false]){const d=clone(initial);mutate(d);assert.notEqual(fieldDocumentFingerprint(d),fieldDocumentFingerprint(initial));}
+ for(const mutate of [d=>d.objects[0].height+=.01,d=>d.objects[0].editLocked=true,d=>d.objects[0].locked=false,d=>d.lines[0].points[1][0]+=.01,d=>d.field.start.z-=.01,d=>d.view.sound=true]){const d=clone(initial);mutate(d);assert.notEqual(fieldDocumentFingerprint(d),fieldDocumentFingerprint(initial));}
+ const legacy=clone(initial);legacy.field.stopAtFinish=true;assert.equal(fieldDocumentFingerprint(legacy),fieldDocumentFingerprint(initial),'obsolete finish braking is not an authored behavior');
 });
 test('imports reject incompatible formats, missing required fields and unknown objects rather than loading a fragment',()=>{
  const d=sample();for(const mutate of [v=>v.format='ASA-Robotics-Studio',v=>v.version=99,v=>delete v.objects,v=>delete v.field.start,v=>v.name='',v=>v.program={speed:100},v=>v.objects[0].variantId='unknown-robot',v=>v.objects[0].type='motor',v=>v.objects[0].unexpected=true]){const bad=clone(d);mutate(bad);error(()=>parseFieldDocument(bad));}
@@ -48,7 +51,7 @@ test('finite dimensions, poses and line bounds are strict with no NaN fallback o
  const d=createFieldDocument(createFieldPresetV9('empty'));d.field.shape='circle';d.field.diameter=1;error(()=>parseFieldDocument(d));
 });
 test('missing IDs receive stable values; duplicated IDs, oversized arrays and point budgets are rejected',()=>{
- const d=sample();delete d.objects[0].id;delete d.lines[0].id;const a=parseFieldDocument(d),b=parseFieldDocument(d);assert.equal(a.objects[0].id,'object-1');assert.equal(a.lines[0].id,'mark-1');assert.deepEqual(a,b);
+ const d=sample(),index=d.objects.findIndex(object=>!d.lines.some(mark=>mark.surface?.kind==='object'&&mark.surface.objectId===object.id));assert.ok(index>=0);delete d.objects[index].id;delete d.lines[0].id;const a=parseFieldDocument(d),b=parseFieldDocument(d);assert.equal(a.objects[index].id,'object-'+(index+1));assert.equal(a.lines[0].id,'mark-1');assert.deepEqual(a,b);
  const duplicate=sample();duplicate.objects[1].id=duplicate.objects[0].id;error(()=>parseFieldDocument(duplicate));
  const tooMany=sample();tooMany.objects=Array.from({length:101},(_,i)=>({...tooMany.objects[0],id:'object-'+i}));error(()=>parseFieldDocument(tooMany),'limit');
  const points=sample();points.lines=[{id:'line',points:Array.from({length:1501},()=>[0,0]),width:.02,color:'#252d3d'}];error(()=>parseFieldDocument(points),'limit');
@@ -79,15 +82,16 @@ test('actual thumbnails share the renderer material palette, including older dar
  const source=createFieldPresetV9('empty');source.objects=[makeFieldObject('ramp-30','wood',{x:-.4,z:0,color:'#b3c5e2'}),makeFieldObject('can-330-empty','old-can',{x:.2,z:0,color:'#000000'}),makeFieldObject('block-wood','rubber',{x:.4,z:.3,material:'rubber',color:'#c8a981'})];
  const svg=fieldDocumentPreviewSVG(createFieldDocument(source));for(const object of source.objects)assert.ok(svg.includes('fill="'+resolveFieldAppearance(object).color+'"'));assert.equal(svg.includes('fill="#000000"'),false);assert.equal(svg.includes('fill="#b3c5e2"'),false);
 });
-test('default course has one start, three ordered checkpoints, finish, clear route and reproducible variations',()=>{
- const fields=Array.from({length:20},(_,i)=>createFieldPresetV9('lab',{seed:i+1}));assert.equal(fields[0].program.pattern,'line');assert.equal(fields[0].program.avoid,false);assert.equal(fields[0].program.speed,24);assert.deepEqual(fields[0],createFieldPresetV9('lab',{seed:1}));assert.notDeepEqual(fields[0].field.start,fields[1].field.start);
+test('default course has four ordered checkpoints, supported hill ink, a stop stripe and reproducible variations',()=>{
+ const fields=Array.from({length:20},(_,i)=>createFieldPresetV9('lab',{seed:i+1}));assert.equal(fields[0].program.pattern,'line');assert.equal(fields[0].program.avoid,false);assert.equal(fields[0].program.speed,30);assert.equal(fields[0].program.exampleId,'line-stop');assert.deepEqual(fields[0],createFieldPresetV9('lab',{seed:1}));assert.notDeepEqual(fields[0].field.start,fields[1].field.start);
  let minClearance=Infinity;
- for(const p of fields){const zones=p.objects.filter(o=>o.type==='zone');assert.equal(zones.filter(o=>o.zoneType==='start').length,1);assert.equal(zones.filter(o=>o.zoneType==='finish').length,1);assert.deepEqual(zones.filter(o=>o.zoneType==='checkpoint').map(o=>o.sequence),[1,2,3]);const start=zones.find(o=>o.zoneType==='start');assert.equal(start.x,p.field.start.x);assert.equal(start.z,p.field.start.z);
-  for(const point of p.lines[0].points)for(const o of p.objects.filter(o=>o.type!=='zone'&&o.type!=='arch')){const hw=(o.width||o.radius*2)/2,hd=(o.depth||o.radius*2)/2,clearance=Math.hypot(Math.max(0,Math.abs(point[0]-o.x)-hw),Math.max(0,Math.abs(point[1]-o.z)-hd));minClearance=Math.min(minClearance,clearance);assert.ok(clearance>.12,`${o.id}: route has only ${clearance} m clearance`);}
+ for(const p of fields){const zones=p.objects.filter(o=>o.type==='zone');assert.equal(zones.filter(o=>o.zoneType==='start').length,1);assert.equal(zones.filter(o=>o.zoneType==='finish').length,1);assert.deepEqual(zones.filter(o=>o.zoneType==='checkpoint').map(o=>o.sequence),[1,2,3,4]);const start=zones.find(o=>o.zoneType==='start');assert.equal(start.x,p.field.start.x);assert.equal(start.z,p.field.start.z);assert.equal(p.field.stopAtFinish,false);assert.equal(p.lines.filter(mark=>mark.role==='stop-stripe').length,1);
+  const supports=new Set(p.lines.filter(mark=>mark.surface?.kind==='object').map(mark=>mark.surface.objectId));assert.equal(supports.size,3);for(const id of supports)assert.ok(p.objects.some(o=>o.id===id&&o.locked&&['ramp','platform'].includes(o.type)),'route ink has an actual fixed terrain support');
+  for(const line of p.lines.filter(mark=>mark.role!=='stop-stripe'))for(const point of line.points)for(const o of p.objects.filter(o=>o.type!=='zone'&&o.type!=='arch'&&!supports.has(o.id))){const hw=(o.width||o.radius*2)/2,hd=(o.depth||o.radius*2)/2,clearance=Math.hypot(Math.max(0,Math.abs(point[0]-o.x)-hw),Math.max(0,Math.abs(point[1]-o.z)-hd));minClearance=Math.min(minClearance,clearance);assert.ok(clearance>.12,`${o.id}: route has only ${clearance} m clearance`);}
   const arch=p.objects.find(o=>o.type==='arch');assert.ok(arch.height>=.24);assert.equal(arch.locked,true);
  }
- measurements.defaultRouteLengthM=fields[0].lines[0].points.slice(1).reduce((sum,p,i)=>sum+Math.hypot(p[0]-fields[0].lines[0].points[i][0],p[1]-fields[0].lines[0].points[i][1]),0);measurements.minimumRouteToSolidClearanceM=minClearance;
+ measurements.defaultRouteLengthM=fields[0].lines.filter(mark=>mark.role!=='stop-stripe').reduce((total,line)=>total+line.points.slice(1).reduce((sum,p,i)=>sum+Math.hypot(p[0]-line.points[i][0],p[1]-line.points[i][1]),0),0);measurements.minimumRouteToNonSupportSolidClearanceM=minClearance;
 });
-const sourceFiles=['src/field-library-v12.js','src/field-catalog-v9.js','src/field-palette-v12.js','qa/fields-v12.test.mjs'];
+const sourceFiles=['src/field-library-v12.js','src/field-catalog-v9.js','src/field-palette-v12.js','src/course-lab-v21.js','src/manipulator-fields-v21.js','src/field-surfaces-v19.js','qa/fields-v12.test.mjs'];
 const report={revision:12,passed:checks.length,failed:0,checks,measurements,sourceSha256:Object.fromEntries(sourceFiles.map(path=>[path,createHash('sha256').update(readFileSync(path)).digest('hex')]))};
 mkdirSync('assets/validation',{recursive:true});writeFileSync('assets/validation/fields-v12.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));

@@ -85,7 +85,9 @@ function harness(saved = {}) {
     call(name, ...args) { return context[name](...args); },
     setObjects(objects) {
       context.fixtureObjects = structuredClone(objects);
-      run('state.objects=fixtureObjects;baselineObjects=clone(state.objects);state.selected=null;');
+      // Replacing an entire fixture also removes ink whose terrain support was
+      // removed. Otherwise the v21 default hill leaves an invalid project.
+      run('state.objects=fixtureObjects;state.lines=state.lines.filter(mark=>mark.surface?.kind!=="object"||state.objects.some(object=>object.id===mark.surface.objectId));baselineObjects=clone(state.objects);state.selected=null;');
     },
   };
 }

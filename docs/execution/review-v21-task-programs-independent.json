@@ -1,0 +1,435 @@
+{
+  "revision": 21,
+  "review": "Independent delta review of the v21 finite manipulator task compaction",
+  "reviewer": "/root/audit_inputs",
+  "completedAt": "2026-11-30T21:33:34.141Z",
+  "baselineCommit": "88d60e0258b2fdd2b54d0731c0bd538e2684ec90",
+  "verdict": "PASS",
+  "openFindings": [],
+  "independence": {
+    "changeAuthor": "/root/audit_mechanics",
+    "scope": [
+      "src/manipulator-task-v17.js: manipulatorTaskProgramV19 move() compaction",
+      "qa/manipulator-v19.test.mjs: all-nine preset acceptance and native editor persistence coverage"
+    ],
+    "productionChangesByReviewer": [],
+    "qaChangesByReviewer": [],
+    "reportOnlyChange": "docs/execution/review-v21-task-programs-independent.json",
+    "note": "This review is independent of the manipulator task generator repair. Runtime, editor and Scratch modules are supporting context, not a new independent approval of the reviewer-authored v21 programming/input changes. The wider profile/kinematics changes in the Git baseline diff were reviewed separately."
+  },
+  "sourceSha256": {
+    "src/manipulator-task-v17.js": "e992dcc89e6218b77e57ccd341a4b1bde08514ca6c25ace768b9ce33de50c183",
+    "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
+    "src/manipulator-physics-v16.js": "0576cd03268c3520fea016045a5c69ab3afa1d8c81cb7c11b9563eb95e1de191",
+    "src/manipulator-fields-v21.js": "deaf2f856f4a90ad3b889b45a31d6a9867a080b6a102cafbe85c809ce4b60743",
+    "src/program-runtime-v14.js": "cdb52ce25e948af9b122cbcfa695c306d47b50f59a579de9a127351a7b7b0c9a",
+    "src/program-scratch-adapter-v15.js": "347356ab19da8490b3aebc5c021ce5fb4b781f37b86c37221d5714c1a98f9885",
+    "src/program-editor-v14.js": "6e9f351338ad5994be1d56d8d7a16fc3814f588aa915b6a5df15a40a30a466d2",
+    "src/scratch-workspace-v15.js": "6f3fc90d920884994e2bd948393435678a804fadd6c82afc4cdf62179f675d1c",
+    "src/main.js": "55d53dda22e3ed5ef2c78ee2be4c9a9e84b7cfc0fac703aa01001e780e16beeb"
+  },
+  "supportingSha256": {
+    "qa/manipulator-v19.test.mjs": "e4bb6cbb8fc584d80f90c42e791a3c79d48d5da3820abd2df701015b2b34bf9e",
+    "assets/validation/manipulator-v19.json": "a33b0a532d0fbce2cec7fadf0ac80097aa1eac895d89d753897b0db29c7cd92a"
+  },
+  "methods": [
+    "Read the source diff, all generator call sites in the task builder, the shared normalizer, real VM joint setter and wait loop, and the actual-main/native-editor QA harness. Verified that tool changes and activation do not write armTargets.",
+    "Read-only current generator with only move() replaced in memory by its baseline dense implementation; current layout and inverse geometry shared by both variants",
+    "Every non-joint command and every wait boundary compared with full current target vector for all nine programs",
+    "Actual production VM output, wait and completion identical at every 1/120 second tick for the eight dense programs within the unchanged normalizer budget; over-budget long-draw deliberately rejected",
+    "Actual production normalizer and Scratch adapter roundtrip for all nine compact programs",
+    "Actual 256/257-node and depth8/depth9 acceptance/rejection; Scratch257 rejection",
+    "Independently inspected the author full 17/17 report and its assertions. The nine fixtures call the actual main loadFieldPreset, native createProgramV14/Scratch mount, actual editor flush, projectData/validateProject, and actual main play/programDriveStep with production physics. Verified all nineteen report source hashes still match. Did not rerun that entire physical suite during review."
+  ],
+  "findings": [
+    {
+      "id": "V21-TASK-PROGRAM-01",
+      "severity": "high",
+      "status": "resolved",
+      "file": "src/manipulator-task-v17.js",
+      "function": "manipulatorTaskProgramV19",
+      "problem": "The long serial drawing fixture generated 297 typed nodes, so the shared 256-node normalizer rejected both program opening and Run.",
+      "resolution": "The first pose still initializes every joint. Each later pose emits only joint target values that differ after the same six-decimal rounding, while keeping every wait and non-joint instruction. The long drawing program now contains 241 nodes and all 22 contour waypoints remain.",
+      "verification": "Independent nine-case target/wait trace comparison and Scratch roundtrip PASS; original 297-node form still rejects. Author full suite opens, persists and physically executes all nine tasks, including long drawing."
+    }
+  ],
+  "semanticEquivalence": {
+    "reference": "Current full v21 generator with only move() replaced in memory by the exact dense move line read from baseline Git source. Current inverse geometry, layouts, contour samples and all non-move code remain identical between variants.",
+    "cases": [
+      {
+        "kind": "articulated",
+        "task": "transfer",
+        "denseNodes": 159,
+        "compactNodes": 109,
+        "denseStatements": 83,
+        "compactStatements": 58,
+        "waits": 16,
+        "totalWaitSeconds": 23.5,
+        "targetAndNonJointEventTraceIdentical": true,
+        "firstPoseInitializesAllJoints": true,
+        "scratchRoundtripIdentical": true,
+        "comparedVmTicks": 2821,
+        "denseGuardRejected": false
+      },
+      {
+        "kind": "articulated",
+        "task": "sort",
+        "denseNodes": 237,
+        "compactNodes": 171,
+        "denseStatements": 123,
+        "compactStatements": 90,
+        "waits": 24,
+        "totalWaitSeconds": 35.25,
+        "targetAndNonJointEventTraceIdentical": true,
+        "firstPoseInitializesAllJoints": true,
+        "scratchRoundtripIdentical": true,
+        "comparedVmTicks": 4231,
+        "denseGuardRejected": false
+      },
+      {
+        "kind": "articulated",
+        "task": "draw",
+        "denseNodes": 237,
+        "compactNodes": 197,
+        "denseStatements": 121,
+        "compactStatements": 101,
+        "waits": 21,
+        "totalWaitSeconds": 9.75,
+        "targetAndNonJointEventTraceIdentical": true,
+        "firstPoseInitializesAllJoints": true,
+        "scratchRoundtripIdentical": true,
+        "comparedVmTicks": 1171,
+        "denseGuardRejected": false
+      },
+      {
+        "kind": "parallel",
+        "task": "transfer",
+        "denseNodes": 135,
+        "compactNodes": 89,
+        "denseStatements": 71,
+        "compactStatements": 48,
+        "waits": 16,
+        "totalWaitSeconds": 23.5,
+        "targetAndNonJointEventTraceIdentical": true,
+        "firstPoseInitializesAllJoints": true,
+        "scratchRoundtripIdentical": true,
+        "comparedVmTicks": 2821,
+        "denseGuardRejected": false
+      },
+      {
+        "kind": "parallel",
+        "task": "sort",
+        "denseNodes": 201,
+        "compactNodes": 141,
+        "denseStatements": 105,
+        "compactStatements": 75,
+        "waits": 24,
+        "totalWaitSeconds": 35.25,
+        "targetAndNonJointEventTraceIdentical": true,
+        "firstPoseInitializesAllJoints": true,
+        "scratchRoundtripIdentical": true,
+        "comparedVmTicks": 4231,
+        "denseGuardRejected": false
+      },
+      {
+        "kind": "parallel",
+        "task": "draw",
+        "denseNodes": 199,
+        "compactNodes": 159,
+        "denseStatements": 102,
+        "compactStatements": 82,
+        "waits": 21,
+        "totalWaitSeconds": 9.75,
+        "targetAndNonJointEventTraceIdentical": true,
+        "firstPoseInitializesAllJoints": true,
+        "scratchRoundtripIdentical": true,
+        "comparedVmTicks": 1171,
+        "denseGuardRejected": false
+      },
+      {
+        "kind": "arm-articulated-long",
+        "task": "transfer",
+        "denseNodes": 159,
+        "compactNodes": 109,
+        "denseStatements": 83,
+        "compactStatements": 58,
+        "waits": 16,
+        "totalWaitSeconds": 23.5,
+        "targetAndNonJointEventTraceIdentical": true,
+        "firstPoseInitializesAllJoints": true,
+        "scratchRoundtripIdentical": true,
+        "comparedVmTicks": 2821,
+        "denseGuardRejected": false
+      },
+      {
+        "kind": "arm-articulated-long",
+        "task": "sort",
+        "denseNodes": 237,
+        "compactNodes": 171,
+        "denseStatements": 123,
+        "compactStatements": 90,
+        "waits": 24,
+        "totalWaitSeconds": 35.25,
+        "targetAndNonJointEventTraceIdentical": true,
+        "firstPoseInitializesAllJoints": true,
+        "scratchRoundtripIdentical": true,
+        "comparedVmTicks": 4231,
+        "denseGuardRejected": false
+      },
+      {
+        "kind": "arm-articulated-long",
+        "task": "draw",
+        "denseNodes": 297,
+        "compactNodes": 241,
+        "denseStatements": 151,
+        "compactStatements": 123,
+        "waits": 26,
+        "totalWaitSeconds": 11,
+        "targetAndNonJointEventTraceIdentical": true,
+        "firstPoseInitializesAllJoints": true,
+        "scratchRoundtripIdentical": true,
+        "comparedVmTicks": null,
+        "denseGuardRejected": true
+      }
+    ],
+    "vmOutputComparison": "Compared targets, tool, tool activation, gripper, wait remaining and done at each 1/120-second step for all eight dense programs below the unchanged limit. The over-budget dense long-draw was not executed through a bypass; its non-joint boundary trace was compared and its normalizer rejection asserted.",
+    "jointSetterSafety": "The actual VM stores the requested joint value in ctx.armTargets and leaves all other targets intact. Reissuing an equal target has no reset/timer/trigger side effect. No other instruction emitted by these finite tasks changes armTargets.",
+    "instructionBudget": "Both variants reach every wait after at most one pose plus a few tool statements, below the unchanged 128 instructions per step; the reduction does not introduce a time-budget boundary change.",
+    "blockIds": "Generated statement IDs shift when redundant statements are removed; executable semantics are unchanged. There are no branches or jump references to these IDs in the finite task templates."
+  },
+  "guardAcceptance": {
+    "nodes256Accepted": true,
+    "nodes257Rejected": true,
+    "depth8Accepted": true,
+    "depth9Rejected": true,
+    "scratch257Rejected": true,
+    "instructionsPerStep": 128
+  },
+  "supportingAcceptance": {
+    "report": "assets/validation/manipulator-v19.json",
+    "passed": 17,
+    "failed": 0,
+    "nativeEditorCases": 9,
+    "physicalTransferOrSortCases": 6,
+    "physicalDrawingCases": 3,
+    "programs": [
+      {
+        "kind": "articulated",
+        "task": "transfer",
+        "nodes": 109,
+        "statements": 58,
+        "points": 0
+      },
+      {
+        "kind": "articulated",
+        "task": "sort",
+        "nodes": 171,
+        "statements": 90,
+        "points": 0
+      },
+      {
+        "kind": "articulated",
+        "task": "draw",
+        "nodes": 197,
+        "statements": 101,
+        "points": 17
+      },
+      {
+        "kind": "parallel",
+        "task": "transfer",
+        "nodes": 89,
+        "statements": 48,
+        "points": 0
+      },
+      {
+        "kind": "parallel",
+        "task": "sort",
+        "nodes": 141,
+        "statements": 75,
+        "points": 0
+      },
+      {
+        "kind": "parallel",
+        "task": "draw",
+        "nodes": 159,
+        "statements": 82,
+        "points": 17
+      },
+      {
+        "kind": "arm-articulated-long",
+        "task": "transfer",
+        "nodes": 109,
+        "statements": 58,
+        "points": 0
+      },
+      {
+        "kind": "arm-articulated-long",
+        "task": "sort",
+        "nodes": 171,
+        "statements": 90,
+        "points": 0
+      },
+      {
+        "kind": "arm-articulated-long",
+        "task": "draw",
+        "nodes": 241,
+        "statements": 123,
+        "points": 22
+      }
+    ],
+    "nativeEditors": [
+      {
+        "label": "articulated/transfer",
+        "statements": 58,
+        "nodes": 109,
+        "nativeSerialization": true,
+        "positionPersisted": true
+      },
+      {
+        "label": "articulated/sort",
+        "statements": 90,
+        "nodes": 171,
+        "nativeSerialization": true,
+        "positionPersisted": true
+      },
+      {
+        "label": "parallel/transfer",
+        "statements": 48,
+        "nodes": 89,
+        "nativeSerialization": true,
+        "positionPersisted": true
+      },
+      {
+        "label": "parallel/sort",
+        "statements": 75,
+        "nodes": 141,
+        "nativeSerialization": true,
+        "positionPersisted": true
+      },
+      {
+        "label": "arm-articulated-long/transfer",
+        "statements": 58,
+        "nodes": 109,
+        "nativeSerialization": true,
+        "positionPersisted": true
+      },
+      {
+        "label": "arm-articulated-long/sort",
+        "statements": 90,
+        "nodes": 171,
+        "nativeSerialization": true,
+        "positionPersisted": true
+      },
+      {
+        "label": "articulated/draw",
+        "statements": 101,
+        "nodes": 197,
+        "nativeSerialization": true,
+        "positionPersisted": true
+      },
+      {
+        "label": "parallel/draw",
+        "statements": 82,
+        "nodes": 159,
+        "nativeSerialization": true,
+        "positionPersisted": true
+      },
+      {
+        "label": "arm-articulated-long/draw",
+        "statements": 123,
+        "nodes": 241,
+        "nativeSerialization": true,
+        "positionPersisted": true
+      }
+    ],
+    "physicalTasks": [
+      {
+        "kind": "articulated",
+        "task": "transfer",
+        "timeSeconds": 23.499999999999307,
+        "pickedObjects": 2,
+        "maxTravelPerStepMetres": 0.0021733229521831805,
+        "maximumFinalTargetErrorMetres": 0.00012583506177696896
+      },
+      {
+        "kind": "articulated",
+        "task": "sort",
+        "timeSeconds": 35.24999999999864,
+        "pickedObjects": 3,
+        "maxTravelPerStepMetres": 0.0021964493856368424,
+        "maximumFinalTargetErrorMetres": 0.0001245416692630052
+      },
+      {
+        "kind": "parallel",
+        "task": "transfer",
+        "timeSeconds": 23.499999999999307,
+        "pickedObjects": 2,
+        "maxTravelPerStepMetres": 0.002340470773062923,
+        "maximumFinalTargetErrorMetres": 0.00012579202784714406
+      },
+      {
+        "kind": "parallel",
+        "task": "sort",
+        "timeSeconds": 35.24999999999864,
+        "pickedObjects": 3,
+        "maxTravelPerStepMetres": 0.0021964493856368424,
+        "maximumFinalTargetErrorMetres": 0.0001245416692630135
+      },
+      {
+        "kind": "arm-articulated-long",
+        "task": "transfer",
+        "timeSeconds": 23.499999999999307,
+        "pickedObjects": 2,
+        "maxTravelPerStepMetres": 0.0028276683238760013,
+        "maximumFinalTargetErrorMetres": 0.00014359953105099835
+      },
+      {
+        "kind": "arm-articulated-long",
+        "task": "sort",
+        "timeSeconds": 35.24999999999864,
+        "pickedObjects": 3,
+        "maxTravelPerStepMetres": 0.0029519233201156818,
+        "maximumFinalTargetErrorMetres": 0.00012472961731594846
+      }
+    ],
+    "drawing": [
+      {
+        "kind": "articulated",
+        "timeSeconds": 9.750000000000087,
+        "points": 139,
+        "maxContourErrorMetres": 0.00019325594061061037,
+        "maxSampleGapMetres": 0.0027896442392004147
+      },
+      {
+        "kind": "parallel",
+        "timeSeconds": 9.750000000000087,
+        "points": 124,
+        "maxContourErrorMetres": 0.00019155740631816154,
+        "maxSampleGapMetres": 0.003307613059361743
+      },
+      {
+        "kind": "arm-articulated-long",
+        "timeSeconds": 11.000000000000016,
+        "points": 140,
+        "maxContourErrorMetres": 0.00013458041239864993,
+        "maxSampleGapMetres": 0.0031185581732774
+      }
+    ],
+    "scope": "Actual production main handlers, five-axis migration, physical output flange, DOM controls, persistence and pause/reset, inverse geometry, nine finite programs under the unchanged shared node budget, actual native editor open and saved Scratch roundtrip, real rigid contacts and suction constraints, placement settling and real contact pen strokes. SVG geometry is a DOM boundary double; browser painting and physical hardware are separate checks."
+  },
+  "sourceChangedDuringReviewerProbe": [],
+  "sourceChangedSinceAuthorSuite": [],
+  "limitations": [
+    "The native Scratch editor test uses real editor/workspace code with a DOM SVG geometry boundary double; it is not browser painting or layout proof. Root owns the native browser recheck of the previously failing long drawing task.",
+    "This delta review does not certify physical hardware, Arduino J5 pin wiring, or the full repository release gate.",
+    "The 241-node long-draw template has fifteen nodes of remaining shared editor capacity; deliberately larger user programs continue to receive the existing complexity error."
+  ],
+  "localProbe": {
+    "script": "/tmp/v21-task-program-independent-probe.mjs",
+    "scriptSha256": "48c0fa24d16e1e23a54b5f5196563e82eebc25ae6ec0ac5275f2b0c64de8738e",
+    "result": "/tmp/v21-task-program-independent-probe.json",
+    "resultSha256": "0d7d735ecaeeed7a417c6c450a63d77e2558195a1725c9c640d19471a5ea9111",
+    "status": "PASS"
+  },
+  "disposition": "No open blocker in this task-generator delta. Preserve source freeze and continue root-owned browser and canonical release verification."
+}

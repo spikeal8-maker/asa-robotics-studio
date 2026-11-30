@@ -1,7 +1,7 @@
 {
   "revision": 17,
   "suite": "text-runtime",
-  "passed": 27,
+  "passed": 29,
   "failed": 0,
   "checks": [
     "ASA Lab sources match upstream Git blobs and the reproducible JavaScript port",
@@ -15,7 +15,9 @@
     "edited generated C++ hardware helpers fail closed while whitespace and comments remain editable",
     "runaway loops are bounded by the ASA interpreter and stop actuators",
     "pause, resume, reset, source edits and simulation rewinds preserve the intended execution state",
-    "DO ADC readings and virtual reflection remain separate in edited source",
+    "installed DO reads digital levels and only zero or 1023 through ADC in edited source",
+    "installed AO supplies continuous reflection through the actual edited text runtime",
+    "DO plus analog reflection rejects before preceding actuator commands can execute",
     "edited Python executes variables, precedence, strings, descending range and numeric helpers",
     "Python numeric helper functions and generated shared variables execute across simulation waits",
     "invalid arithmetic and range arguments stop the text program with a visible error",
@@ -50,6 +52,70 @@
       "cpp": true,
       "python": true
     },
+    "digitalLineReadings": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1023
+      ]
+    ],
+    "analogLineReadings": {
+      "columns": [
+        "rawAdc",
+        "normalizedReflection"
+      ],
+      "samples": [
+        [
+          767,
+          256
+        ],
+        [
+          307,
+          716
+        ]
+      ]
+    },
+    "digitalReflectionRejected": [
+      {
+        "mode": "cpp",
+        "control": "simple",
+        "error": "Не установлен аналоговый датчик линии (AO)",
+        "motors": [
+          0,
+          0
+        ]
+      },
+      {
+        "mode": "cpp",
+        "control": "arduino",
+        "error": "Не установлен аналоговый датчик линии (AO)",
+        "motors": [
+          0,
+          0
+        ]
+      },
+      {
+        "mode": "python",
+        "control": "simple",
+        "error": "Не установлен аналоговый датчик линии (AO)",
+        "motors": [
+          0,
+          0
+        ]
+      },
+      {
+        "mode": "python",
+        "control": "arduino",
+        "error": "Не установлен аналоговый датчик линии (AO)",
+        "motors": [
+          0,
+          0
+        ]
+      }
+    ],
     "sourcePhysicsFoamTasks": [
       {
         "kind": "parallel",
@@ -60,13 +126,13 @@
         "placements": [
           {
             "id": "arm-cube-0",
-            "error": 0.00012559132149746337,
-            "peak": 0.06507258422255251
+            "error": 0.00012579202425214538,
+            "peak": 0.06505830024854131
           },
           {
             "id": "arm-cube-1",
-            "error": 0.000007360978114341933,
-            "peak": 0.0650614044410461
+            "error": 0.000007360984038287924,
+            "peak": 0.06505602194243246
           }
         ]
       },
@@ -79,13 +145,13 @@
         "placements": [
           {
             "id": "arm-cube-0",
-            "error": 0.00012559132149746337,
-            "peak": 0.06507258422255251
+            "error": 0.00012579202425214538,
+            "peak": 0.06505830024854131
           },
           {
             "id": "arm-cube-1",
-            "error": 0.000007360978114341933,
-            "peak": 0.0650614044410461
+            "error": 0.000007360984038287924,
+            "peak": 0.06505602194243246
           }
         ]
       },
@@ -98,13 +164,13 @@
         "placements": [
           {
             "id": "arm-cube-0",
-            "error": 0.00012559132149746337,
-            "peak": 0.065072584222541
+            "error": 0.0001257920242521217,
+            "peak": 0.06505830024854006
           },
           {
             "id": "arm-cube-1",
-            "error": 0.000007360978114341933,
-            "peak": 0.06506140444104383
+            "error": 0.000007360984038287924,
+            "peak": 0.06505602194243151
           }
         ]
       },
@@ -117,13 +183,13 @@
         "placements": [
           {
             "id": "arm-cube-0",
-            "error": 0.00012559132149746337,
-            "peak": 0.065072584222541
+            "error": 0.0001257920242521217,
+            "peak": 0.06505830024854006
           },
           {
             "id": "arm-cube-1",
-            "error": 0.000007360978114341933,
-            "peak": 0.06506140444104383
+            "error": 0.000007360984038287924,
+            "peak": 0.06505602194243151
           }
         ]
       },
@@ -141,7 +207,7 @@
           },
           {
             "id": "arm-cube-1",
-            "error": 0.000007360997819114616,
+            "error": 0.00000736099781909306,
             "peak": 0.06505163014945511
           }
         ]
@@ -160,7 +226,7 @@
           },
           {
             "id": "arm-cube-1",
-            "error": 0.000007360997819114616,
+            "error": 0.00000736099781909306,
             "peak": 0.06505163014945511
           }
         ]
@@ -174,7 +240,7 @@
         "placements": [
           {
             "id": "arm-cube-0",
-            "error": 0.000125835040134666,
+            "error": 0.00012583504013465876,
             "peak": 0.0650573417238821
           },
           {
@@ -193,7 +259,7 @@
         "placements": [
           {
             "id": "arm-cube-0",
-            "error": 0.000125835040134666,
+            "error": 0.00012583504013465876,
             "peak": 0.0650573417238821
           },
           {
@@ -222,7 +288,7 @@
     "assets/asa-lab-v17/text-runtime/source/models/device-model.ts": "4047a80a18cd0faae675825ce63eaa5902c7bef44fe75ff7c20a7e76b83e3884",
     "assets/asa-lab-v17/text-runtime/upstream-files.json": "2e1cfbb3d891abaffc951993b568fe394fa4dc1c5305850bcdb58a34f344a76c",
     "qa/build-text-runtime-v17.mjs": "6d2f7aa024271588ff6258a041b987c14ae7aa77181cb1d18a3d70042629f86b",
-    "qa/text-runtime-v17.test.mjs": "fb4a6f50327b081ed9e8fb9d2c3ebc711d90e0f45eed4d33a0e8364784ab364e",
+    "qa/text-runtime-v17.test.mjs": "36867502b5be70d3a61f4ebb89eefc66a02496c5211867a8c2f706d3990bc9e0",
     "src/asa-runtime-v17/arduino-adc-observation.js": "60b5c4a51c6bf7b3c183fdddff798fafac06761fb0789e49882a25c9b77aca82",
     "src/asa-runtime-v17/arduino-program-runtime.js": "051ebb2d0f96cb2df88390e1bfcda3fc10cfc527577c125e464a9079fac06b1e",
     "src/asa-runtime-v17/arduino-pulse-runtime.js": "86455820c172a5f368004cc19c57e0a49df7f55070984300d1bf905ca3cac2f9",
@@ -238,24 +304,24 @@
     "src/asa-runtime-v17/models/device-model.js": "2536207dbb9af9bef80d91e4009f2ca1383d3e80e4f77eed11c57579f018834c",
     "src/catalog.js": "1e83bd3cad7ddcafff495243ecc0f920e4b6321674e16bc305d4823f9b2fa9e5",
     "src/drive-model-v17.js": "e5fbde0b707f6aa5689c08d1b0757260cc12e336cbc4b42285ef950c8d02905d",
-    "src/field-catalog-v9.js": "30869add7fd7f8cae2104714dbaf63a3c41e8f76182a2424ac254ae2e4815500",
+    "src/field-catalog-v9.js": "971aa476addcaf41405e1c3d257bf0a1dd3f934d7a012add21d76cfaedf1b4e8",
     "src/field-zones-v17.js": "850b9bf98091cca5ddea5a553ec28872313e9c70170ecdf4437b3bf9f9ce9422",
-    "src/manipulator-physics-v16.js": "d65f507c8be41f09b60b0ff2b799479e07d54363c30dfc03273e9898151b1fd8",
-    "src/manipulator-task-runtime-v17.js": "890c86758422ba0cda0409bca76d7b0c21a6d5836bf075fcf003c9f91d85a5df",
-    "src/manipulator-task-v17.js": "79aa87db0c7e149e530cd5a138f2433e504fdcf7916b75f645d50a18a71b79b5",
-    "src/manipulator-v15.js": "35c1d9184483cfccce44782131d5bee6bacb3871fdb8ffddb51a78b744959bb1",
-    "src/physics.js": "43a83248a7466ea337b81aca15afa7afb4ff5674b9f25dd6dfbb99fc73c004ed",
+    "src/manipulator-physics-v16.js": "0576cd03268c3520fea016045a5c69ab3afa1d8c81cb7c11b9563eb95e1de191",
+    "src/manipulator-task-runtime-v17.js": "0435e2b1310a04077dc2ffb77fae6f684e7e7c4f957d82d196e7ea664dc4ee9c",
+    "src/manipulator-task-v17.js": "e992dcc89e6218b77e57ccd341a4b1bde08514ca6c25ace768b9ce33de50c183",
+    "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
+    "src/physics.js": "bb55b94582984c67d4d6691dff52c4249748507f9912f1bea53517296f179263",
     "src/program-definitions-v14.js": "8830d028c3159a5d3ea29f9bb7796ec603a341dd9da7fe4b530348ea029a8210",
     "src/program-definitions-v15.js": "9575d72106a0043c27ad24e76a54f16fddff24e4e7a5571f11b859f28b617960",
-    "src/program-runtime-v14.js": "8d1e7c212d2b64ed99c3d21138c907ca3c58f8f6d291819cda1fecc4c59c876e",
+    "src/program-runtime-v14.js": "cdb52ce25e948af9b122cbcfa695c306d47b50f59a579de9a127351a7b7b0c9a",
     "src/program-scratch-adapter-v15.js": "347356ab19da8490b3aebc5c021ce5fb4b781f37b86c37221d5714c1a98f9885",
     "src/program-simple-code-v16.js": "452594bf44ce9123608c4f6693c208747113c1f2f85379a4661f09d4fc9c9c5a",
-    "src/program-simple-v16.js": "76d7b7327ea3d6a8e06f79386bc65373d87b3566d95cd353015eab4d7a8e3d80",
-    "src/program-source-bridge-v17.js": "c7b5e6c1a338a25f4672dbf94d177dd8361d09f18c5e0aee0fdbc2a750d1f408",
-    "src/program-source-compiler-v17.js": "19f7ca484b09e94f9716762996d9934c442b1531098f1bb2d0a20b8b0d2d968c",
-    "src/program-source-runtime-v17.js": "3271af6d1fa2cfde7cba971eb7c2f5f854d9f2b78cbe7b453316420c90844e69",
-    "src/program-ui-state-v17.js": "58b10d8727bebf46b45e39c30ecc6ea552668f3009928bc00f140776ccec8c39",
-    "src/robot-model.js": "a3ca564118d0a7c15ff410a23cc9b72059d13c306bb743b8750da68d0032e379"
+    "src/program-simple-v16.js": "11725522c435b252a8631013623d990986c7c00f7b2a705e5ebb35d97cda8927",
+    "src/program-source-bridge-v17.js": "8c3141c7135e430c2794536e15b69c7843e08e4330db984a034280a109925f6f",
+    "src/program-source-compiler-v17.js": "433fc434c332fc6706a6bf0145de61e9d5eedd0d20602ab55548226d71fb648c",
+    "src/program-source-runtime-v17.js": "8da381f529fdeb72907aa5776c87c7462cfc5d2644325b169208730708b9239a",
+    "src/program-ui-state-v17.js": "ce7cf318c9a9531a87858bc7ee6cfcd12d2531ce0f73ebd5c98e5adedfbf2771",
+    "src/robot-model.js": "9a9f02877c15a24eb926ccac291609b2f69aa73c7c4ae73e2980639fbf3b0410"
   },
   "sourceAuthority": "edited text; no block fallback",
   "cppRuntime": "ASA Lab bounded interpreter, legacy-ms-v1",

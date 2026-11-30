@@ -88,17 +88,18 @@ check('colored start ink changes reflection, while hidden overlays and text do n
 });
 check('the 16 mm suction cup seals, raises and releases both foam cube sizes with their real small masses',()=>{
  measurements.foam=[];
- for(const [size,angles]of [[.02,[-30,61,26,0]],[.05,[30,45,26,0]]]){
-  const s=armProject('parallel','suction',angles),tool=getManipulatorToolPose(s.robot);near(tool.suctionRadius,.008);
+ for(const {size,pickup:angles,approach}of foamTaskLayoutV17('parallel')){
+  const s=armProject('parallel','suction',angles),tool=getManipulatorToolPose(s.robot);near(tool.suctionRadius,.008);near(tool.tcp.y,size);
   s.objects=[{id:'foam',type:'block',material:'foam',suctionSurface:'sealed-top',width:size,depth:size,height:size,mass:35*size**3,x:tool.tcp.x,z:tool.tcp.z,y:0,locked:false}];resetSimulation(s);s.robot.manipulator.toolActive=true;stepSimulation(s,1/120,idle);
   assert.equal(s.sim.manipulatorTool.status,'holding');assert.equal(getPhysicsDiagnostics(s).activeConstraints,1);
-  const before=s.objects[0].y;s.robot.manipulator.targets[1]=angles[1]-20;run(s,.6);assert.equal(s.sim.manipulatorTool.status,'holding');assert.ok(s.objects[0].y>before+.025);const raised=s.objects[0].y;
+  const before=s.objects[0].y;s.robot.manipulator.targets=[...approach];run(s,.6);assert.equal(s.sim.manipulatorTool.status,'holding');assert.ok(s.objects[0].y>before+.025);const raised=s.objects[0].y;
   s.robot.manipulator.toolActive=false;run(s,1);assert.equal(getPhysicsDiagnostics(s).activeConstraints,0);assert.ok(Math.abs(s.objects[0].y)<.003);measurements.foam.push({size,mass:s.objects[0].mass,raised,released:s.objects[0].y});
  }
 });
 check('unsealed foam and a cup overhanging an edge cannot be vacuum picked',()=>{
+ const pickup=foamTaskLayoutV17('parallel').find(item=>item.size===.02).pickup;
  for(const scenario of ['porous','overhang']){
-  const s=armProject('parallel','suction',[-30,61,26,0]),tool=getManipulatorToolPose(s.robot);s.objects=[{id:'foam',type:'block',material:'foam',suctionSurface:scenario==='overhang'?'sealed-top':undefined,width:.02,depth:.02,height:.02,mass:.00028,x:tool.tcp.x+(scenario==='overhang'?.006:0),z:tool.tcp.z,y:0,locked:false}];resetSimulation(s);s.robot.manipulator.toolActive=true;stepSimulation(s,1/120,idle);assert.equal(s.sim.manipulatorTool.status,'unsealed');assert.equal(getPhysicsDiagnostics(s).activeConstraints,0);
+  const s=armProject('parallel','suction',pickup),tool=getManipulatorToolPose(s.robot);near(tool.tcp.y,.02);s.objects=[{id:'foam',type:'block',material:'foam',suctionSurface:scenario==='overhang'?'sealed-top':undefined,width:.02,depth:.02,height:.02,mass:.00028,x:tool.tcp.x+(scenario==='overhang'?.006:0),z:tool.tcp.z,y:0,locked:false}];resetSimulation(s);s.robot.manipulator.toolActive=true;stepSimulation(s,1/120,idle);assert.equal(s.sim.manipulatorTool.status,'unsealed');assert.equal(getPhysicsDiagnostics(s).activeConstraints,0);
  }
 });
 

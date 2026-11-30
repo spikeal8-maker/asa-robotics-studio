@@ -20,6 +20,7 @@ import {stepDriveModelV17,resetDriveModelV17} from './drive-model-v17.js';
 import {checkpointInkAt} from './field-zones-v17.js';
 import {resetManipulatorTaskV17,updateManipulatorTaskV17,invalidateManipulatorTaskCubeV17} from './manipulator-task-runtime-v17.js';
 import {updateManipulatorSensorsV20} from './manipulator-sensors-v20.js';
+import {observeCourseMotionV21,invalidateDisplacedCourseStopV21} from './course-results-v21.js';
 
 /**
  * Browser-local robotics runtime.
@@ -78,7 +79,7 @@ export function placeFieldObject(state,object,x,z,options){
 }
 
 function refreshRobotProfile(state){
-  const r=state.robot||{},contactKey=robotContactKey(r),key=JSON.stringify([contactKey,r.manipulator?.kind,r.manipulator?.tool,r.wheelRadius,r.wheelRadiusLeft,r.wheelRadiusRight,r.trackWidth,r.bodyWidth,r.bodyDepth,r.motorRPM,r.motorRPMLeft,r.motorRPMRight,r.sensorPitch]);
+  const r=state.robot||{},contactKey=robotContactKey(r),key=JSON.stringify([contactKey,r.manipulator?.kind,r.manipulator?.profile,r.manipulator?.tool,r.wheelRadius,r.wheelRadiusLeft,r.wheelRadiusRight,r.trackWidth,r.bodyWidth,r.bodyDepth,r.motorRPM,r.motorRPMLeft,r.motorRPMRight,r.sensorPitch]);
   const previous=robotProfiles.get(state);if(previous?.key===key)return previous;
   const mechanics=!r.manipulator&&r.parts?.chassis?getRobotMechanics(r):null,contactGeometry=!r.manipulator&&r.parts?.chassis?getRobotContactGeometry(r,contactKey):null;
   const dims={
@@ -160,7 +161,7 @@ export function beginRobotDrag(state){
  refreshRobotProfile(state);heldRobots.add(state);const ctx=contexts.get(state)||createContext(state);if(ctx.robotDynamic)setRobotDynamic(ctx,false);ctx.lastRobotPose=robotPose(state.sim);ctx.lastEditorPointerTime=n(ctx.elapsed);
 }
 export function endRobotDrag(state){heldRobots.delete(state);return robotPose(state.sim);}
-export function getPhysicsDiagnostics(state){const ctx=contexts.get(state);return {editor:editorContactStats(ctx),profileBuilds:robotProfiles.get(state)?.builds||0,worldEpoch:n(ctx?.worldEpoch),manipulatorColliders:[...(ctx?.manipulatorBodies?.keys()||[])],activeConstraints:ctx?.world.constraints.length||0};}
+export function getPhysicsDiagnostics(state){const ctx=contexts.get(state);return {editor:editorContactStats(ctx),profileBuilds:robotProfiles.get(state)?.builds||0,worldEpoch:n(ctx?.worldEpoch),opticalSamples:n(ctx?.opticalSamples),manipulatorColliders:[...(ctx?.manipulatorBodies?.keys()||[])],activeConstraints:ctx?.world.constraints.length||0};}
 
 /** Minimum clearance of actual low component vertices to the field terrain.
  * This guards against a sensor or heatsink passing through a ramp; it is not
@@ -181,7 +182,7 @@ export function getTerrainClearance(state, pose=state.sim,{fixedOnly=false}={}) 
 
 function signature(state) {
   const r = robotDims(state), f = fieldSize(state);
-  return JSON.stringify([f.width, f.depth, f.circle,fieldHasBorders(state.field),r.width, r.depth, r.track, r.radiusL, r.radiusR,(robotProfiles.get(state)||refreshRobotProfile(state)).contactKey,state.robot.manipulator?.kind,state.robot.manipulator?.tool,state.robot.manipulator?.sensors?.distance,state.robot.manipulator?.sensors?.color, state.robot.parts?.servo, state.robot.parts?.chassis, state.robot.placements?.servo, state.robot.servoLevel, state.robot.parts?.topPlate, state.robot.parts?.standoffs, (state.objects || []).filter(o => !trackTypes.has(o.type)&&o.type!=='zone').map(o => [o.id, o.type, o.width, o.depth, o.height, o.radius, o.scale, o.mass,o.locked,o.material, ...(isMovableFieldObject(o) ? [] : [o.x, o.z, o.y, o.rotation,o.quaternion])])]);
+  return JSON.stringify([f.width, f.depth, f.circle,fieldHasBorders(state.field),r.width, r.depth, r.track, r.radiusL, r.radiusR,(robotProfiles.get(state)||refreshRobotProfile(state)).contactKey,state.robot.manipulator?.kind,state.robot.manipulator?.profile,state.robot.manipulator?.tool,state.robot.manipulator?.sensors?.distance,state.robot.manipulator?.sensors?.color, state.robot.parts?.servo, state.robot.parts?.chassis, state.robot.placements?.servo, state.robot.servoLevel, state.robot.parts?.topPlate, state.robot.parts?.standoffs, (state.objects || []).filter(o => !trackTypes.has(o.type)&&o.type!=='zone').map(o => [o.id, o.type, o.width, o.depth, o.height, o.radius, o.scale, o.mass,o.locked,o.material, ...(isMovableFieldObject(o) ? [] : [o.x, o.z, o.y, o.rotation,o.quaternion])])]);
 }
 
 function addBox(ctx, size, position, yaw = 0, material = ctx.staticMaterial,object=null) {
@@ -398,7 +399,8 @@ function createManipulatorBodies(ctx,state){
  for(const spec of getManipulatorCollisionBoxes(state.robot)){
   if(spec.id==='arm-base')continue;
   const body=new CANNON.Body({type:CANNON.Body.KINEMATIC,mass:0,allowSleep:false,material:ctx.robotMaterial,collisionFilterGroup:4,collisionFilterMask:2});
-  body.addShape(new CANNON.Box(new CANNON.Vec3(...spec.size.map(v=>v/2))));ctx.world.addBody(body);ctx.manipulatorBodies.set(spec.id,{body,initialized:false});
+  for(const contact of spec.contactBoxes||[{size:spec.size,center:[0,0,0]}])body.addShape(new CANNON.Box(new CANNON.Vec3(...contact.size.map(v=>v/2))),new CANNON.Vec3(...contact.center),new CANNON.Quaternion(...(contact.quaternion||[0,0,0,1])));
+  ctx.world.addBody(body);ctx.manipulatorBodies.set(spec.id,{body,initialized:false});
  }
  positionManipulatorBodies(ctx,state,0);
 }
@@ -800,6 +802,7 @@ function lineProbeReading(ctx,state,point,limit,segments){
   return {reflectance:clamp(reflectance,0,1),surface,readable:true,surfaceId:ground?'field-floor':object?.id||'field-border',spotDiameter:radius*2};
 }
 function sampleLineSensors(ctx, state, commands) {
+  ctx.opticalSamples=n(ctx.opticalSamples)+1;
   const count = clamp(Math.round(n(state.robot?.lineSensorCount, 3)), 1, 3);
   state.sim.lineSensorRays=[];
   if ((state.robot?.parts && !state.robot.parts.lineSensor) || commands.lineSensorConnected === false || state.circuit?.lineSensorConnected === false || !lineSensorPoweredV18(state,commands)) { state.sim.lineSignals = [];state.sim.lineReflectance=[];state.sim.lineAnalog=[]; return; }
@@ -1047,6 +1050,7 @@ export function stepSimulation(state, dt, commands = {}) {
       stepServo(ctx,state,FIXED_DT,commands);
       preparePassiveRobot(ctx,state,FIXED_DT);updateManipulatorAttachment(ctx,state);positionPusherBodies(ctx,state,FIXED_DT);
       stepPhysicsWorld(ctx,state,FIXED_DT);finishDynamicRobot(ctx,state,FIXED_DT);
+      if(!state.robot.manipulator)invalidateDisplacedCourseStopV21(state);
       if(!ctx.robotDynamic)positionRobotBody(ctx,sim);positionPusherBodies(ctx,state,0);
       finishManipulatorTools(ctx,state);
       emitSlidingContacts(ctx,state);ctx.lastRobotPose=robotPose(sim);ctx.editorAccumulator-=FIXED_DT;
@@ -1062,11 +1066,15 @@ export function stepSimulation(state, dt, commands = {}) {
   if(typeof commands.programStep==='function')commands={...commands};
   let steps = 0;
   while (ctx.accumulator + 1e-10 >= FIXED_DT && steps++ < 30) {
-    const previous={x:n(sim.x),y:n(sim.y),z:n(sim.z)};
+    const previous={x:n(sim.x),y:n(sim.y),z:n(sim.z),yaw:n(sim.yaw)};
     sim.distance = senseDistance(ctx, state, commands);
     if(typeof commands.programStep==='function'){
-      sampleLineSensors(ctx,state,commands);
-      updateManipulatorSensorsV20(ctx,state,{tilePaths});
+      // The first tick already has the exact sample taken above: no physical
+      // time, pose or input has changed. Later ticks need a fresh observation.
+      if(steps>1){ // optical-sample-dedup-v21
+        sampleLineSensors(ctx,state,commands);
+        updateManipulatorSensorsV20(ctx,state,{tilePaths});
+      }
       const drive=commands.programStep(FIXED_DT);
       commands.programDrive=drive&&typeof drive==='object'?drive:null;
       if(ctx.manipulatorTool!==(state.robot.manipulator?.tool||null)){
@@ -1095,14 +1103,14 @@ export function stepSimulation(state, dt, commands = {}) {
     updateCourse(state,previous,{x:sim.x,y:sim.y,z:sim.z},FIXED_DT);
     sim.outOfArena=!insideField(state.field,sim.x,sim.z);
     sim.time = n(sim.time) + FIXED_DT;
+    if(!state.robot.manipulator)observeCourseMotionV21(state,{dt:FIXED_DT,speed:Math.hypot(sim.x-previous.x,sim.z-previous.z)/FIXED_DT,angularSpeed:wrap(sim.yaw-previous.yaw)/FIXED_DT,left:commands.programDrive?.left??sim.left,right:commands.programDrive?.right??sim.right,manual:!!commands.manual});
     stepFieldExperience(state,FIXED_DT,{running:true});
     ctx.accumulator -= FIXED_DT;
     if(!alreadyFinished&&sim.course?.finished){
       const finish=sim.course.events.findLast(event=>event.type==='finish');
       emitFieldExperienceEvent(state,'finish',{strength:1,objectId:finish?.id,key:'course-finish',interval:0});
-      if(state.field?.stopAtFinish!==false){
-        sim.running=false;sim.paused=false;sim.left=0;sim.right=0;sim.speed=0;sim.status='Финиш';ctx.accumulator=0;break;
-      }
+      // Race timing observes the crossing. Only a program or the operator can
+      // change the actuator command; legacy stopAtFinish is intentionally inert.
     }
   }
   writeProps(ctx, state);

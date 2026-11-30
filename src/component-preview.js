@@ -9,13 +9,23 @@ let activeAutoPreview = null;
 const fieldPreviewCategories = new Set(['balls', 'props', 'structures', 'books', 'tracks', 'zones']);
 
 /** Shared camera scales preserve relative sizes within each comparable family.
- * The foam scale fits the 50 mm cube, its sealed top and contact-shadow plane.
+ * The foam scale fits the 50 mm cube and its sealed top.
  * Inspectors still fit their selected object. */
 export function previewFramingRadius(component, geometryRadius, mini = false) {
   if (mini && component?.type === 'ball') return .127;
-  if (mini && component?.type === 'block' && component?.material === 'foam' && /^foam-(20|30|50)$/.test(component.variantId || component.id || '')) return Math.max(.059, geometryRadius);
+  if (mini && component?.type === 'block' && component?.material === 'foam' && /^foam-(20|30|50)$/.test(component.variantId || component.id || '')) return Math.max(.044, geometryRadius);
   if (mini && component?.type === 'robot-preset') return .185;
   return Math.max(.002, geometryRadius);
+}
+
+export function componentSolidBoundsV21(model){
+  const bounds=new THREE.Box3();model.updateWorldMatrix(true,true);
+  model.traverse(node=>{
+    if(!node.isMesh||node.name==='contact-shadow'||node.userData.noPick||node.material?.isShadowMaterial)return;
+    for(let parent=node;parent;parent=parent.parent)if(!parent.visible)return;
+    if(!node.geometry.boundingBox)node.geometry.computeBoundingBox();
+    if(node.geometry.boundingBox)bounds.union(node.geometry.boundingBox.clone().applyMatrix4(node.matrixWorld));
+  });return bounds;
 }
 
 function disposeModel(model) {
@@ -117,7 +127,7 @@ export function createComponentPreview(container, { component, interactive = fal
     if (model) { pivot.remove(model); disposeModel(model); }
     model = selected ? addModelEdges(modelFactory(selected), { opacity: mini ? .76 : .8 }) : null;
     if (model) {
-      const box = new THREE.Box3().setFromObject(model), size = box.getSize(new THREE.Vector3()), center = box.getCenter(new THREE.Vector3());
+      const box = componentSolidBoundsV21(model), size = box.getSize(new THREE.Vector3()), center = box.getCenter(new THREE.Vector3());
       if (![size.x, size.y, size.z].every(Number.isFinite) || size.length() <= 0) throw new Error('Component geometry has no finite bounds');
       model.position.sub(center); pivot.add(model); radius = Math.max(.002, size.length() / 2);
     } else radius = .03;

@@ -1,0 +1,53 @@
+{
+  "revision": 21,
+  "reviewer": "root",
+  "author": "wheel_v21",
+  "method": "Independent source/diff review and inspection of actual-geometry, telemetry, fabrication and production-ramp evidence. Reviewer did not edit the wheel implementation.",
+  "status": "PASS",
+  "unresolvedFindings": [],
+  "examined": [
+    "Terrain placement is a named new preset; explicitly saved previous layouts and placements retain their coordinates.",
+    "TT rotating disk is parented to wheel spin and located on the motor inner second shaft; the reader is parented to stationary wheel assembly.",
+    "Single-channel optics count 20 TT slots and five existing N20 hub apertures; signed motion is explicitly simulator information.",
+    "Rendered derivative plates and downloaded STL/DXF/SVG share generated CAD, with original source hashes and outer contours preserved.",
+    "Current N20 pair uses 22-degree plate rotations checked against actual motor mesh triangles, not the superseded intersecting parallel placement.",
+    "Ramp evidence uses production fixed-step physics and real sensor ground clearance: TT14 degrees and N20 16 degrees; old saved layouts remain blocked at entry.",
+    "Float32 topology repair independently read: exact source coordinates are reconciled only within 2 nm; degenerate and duplicate faces are removed; a collinear seam splits its single existing neighbour at an existing vertex. No arbitrary hole caps or CAD cuts are introduced.",
+    "Render JSON uses nine significant digits to round-trip Float32. STL derives from the same cleaned triangulation, then independently reconciles its millimetre Float32 representation within 2 nm.",
+    "New QA counts actual scene and downloaded STL edges by exact coordinate equality, asserting two opposite incident faces, no collapsed/duplicate faces, positive volume and one connected surface for all three plates. No edge rounding or weakened Boolean tolerances.",
+    "Author focused report8/8 PASS and all6 scene/STL surfaces closed. Subsequent independent legacy Boolean regeneration reported49 cases,692 logical pairs/871 actual Boolean operations, zero intersections and zero unclosed bodies. Final canonical gate rebinds derived proofs."
+  ],
+  "evidence": [
+    "assets/validation/wheel-v21.json",
+    "assets/wheel-v21/validation.json",
+    "docs/wheel-v21.md"
+  ],
+  "limits": [
+    "Authored reader carrier geometry is a simulation reference; physical manufacturing fit, strength, traction and electronics calibration are untested."
+  ],
+  "sourceSha256": {
+    "src/robot-model.js": "9a9f02877c15a24eb926ccac291609b2f69aa73c7c4ae73e2980639fbf3b0410",
+    "src/robot-presets-v14.js": "7cc645041e653d6482feb172f7d8729ae085c2422c3458abf244bf6335a59b62",
+    "src/layout-settings-v6.js": "aa8f399013141de203bbe6abdb1f41a7a9a3033673b24d62cc6db98d65101168",
+    "src/assembly-layout-v6.js": "6aeab429fe3307d788115d5280b84ed9a14d6ca499fe58f0423abc590995ed01",
+    "src/round-platform-v8.js": "2e89080c02061d2eae7100b98d492370197478bfe65d74604c6667ee77f2ef90",
+    "src/encoder-v19.js": "e4b7eb469a56fa4982d6b6cf410c74f690c029dfa63660331247b7e4a453731f",
+    "src/wheel-parts-v21.js": "e170311797198d25f6f1fa7fa624243708c2ccc100af3b5a85d044116b24e357",
+    "src/fabrication-selection-v6.js": "874b09d6a5dcfde3dd2948e5d0246f006bfb38967dba1d55597f7cee018884ef",
+    "assets/wheel-v21/generate.py": "ece59cb7ce916addc8993f13974f7344e1b79e4e14f00bc3dc037a3896cab4ef",
+    "qa/wheel-v21.test.mjs": "eb44405e4cecf869120e62da4037e2f2e47494193eb320d4558af30b663a77ba",
+    "assets/wheel-v21/generated.js": "6770d297d4e524894b32e8fab5fe45c070840c105830bc6aa489d8a1728a9bf0",
+    "assets/wheel-v21/validation.json": "3700a28ab6d234ac300c14bcac35ea28e76176d26ab1904795966e46ad7661e4"
+  },
+  "topologyRepair": {
+    "reviewedAt": "2026-11-30T21:36:01.315441+00:00",
+    "status": "PASS",
+    "sourceChangedDuringAuthorRun": [],
+    "maximumSceneWeldNanometres": 1.877,
+    "maximumSTLWeldNanometres": 1.922,
+    "physicalOutlineOrPlacementChanged": false,
+    "authorFocusedChecks": 8,
+    "actualSceneAndSTLSurfaces": 6,
+    "reviewScope": "Source and test reading plus fresh author and independent Boolean evidence; reviewer did not re-export CAD or edit implementation."
+  }
+}

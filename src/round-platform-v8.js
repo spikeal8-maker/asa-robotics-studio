@@ -8,6 +8,7 @@ import { importedCadModels } from './asset-data.js';
 import { buildV6DetailedComponent } from './parts-v6.js';
 import { flatPrintedLabel } from './component-labels-v5.js';
 import { ROUND_V9_MODELS, ROUND_V9_FILES } from '../assets/round-v9/generated.js';
+import {buildWheelPlateV21,getWheelFabricationFilesV21} from './wheel-parts-v21.js';
 
 const n=(value,fallback=0)=>Number.isFinite(+value)?+value:fallback;
 const mounts=[[-.044,-.049],[.044,-.049],[-.044,.049],[.044,.049]];
@@ -79,8 +80,18 @@ export function getRoundPlacementOptions(config,slot,layout=getRoundMechanics(co
 }
 export function getRoundLinePlacements(input=2){
  const config=typeof input==='object'?input:{lineSensorCount:input};const count=n(config.lineSensorCount,2),layout=config.roundLineLayout||'front';
+ if(layout==='terrain'&&count>1){
+  // AO boards are 43 mm long. Parallel boards at the closer row would run
+  // into the inner N20 cans; a mirrored 22-degree toe-out keeps both tails
+  // inside the centre channel, with a gap between them.
+  const rows=[-1,1].map(side=>{const rotation=-side*22*Math.PI/180,x=side*.016,z=-.029;return{x:x+Math.sin(rotation)*.005,z:z+Math.cos(rotation)*.005,rotation,hole:[x,z],holderBridgeSize:[.0144,.0144]};});
+  // The third long board uses the existing forward centre mount; it cannot
+  // occupy the same central channel as the two inward-pointing tails.
+  if(count>2)rows.splice(1,0,{x:0,z:-.052,rotation:0,hole:[0,-.057]});
+  return rows;
+ }
  if(layout==='wide'&&count>1){const rows=[{x:-.029,z:-.053,rotation:Math.PI/2,hole:[-.034,-.053]},{x:.029,z:-.053,rotation:-Math.PI/2,hole:[.034,-.053]}];if(count>2)rows.splice(1,0,{x:0,z:-.052,rotation:0,hole:[0,-.057]});return rows;}
- const span=layout==='near'?.016:.012,xs=count<2?[0]:count<3?[-span,span]:[-span,0,span],holeZ=layout==='near'?-.042:-.057;
+ const span=['near','terrain'].includes(layout)?.016:.012,xs=count<2?[0]:count<3?[-span,span]:[-span,0,span],holeZ=layout==='terrain'?-.02525:layout==='near'?-.042:-.057;
  return xs.map(x=>({x,z:holeZ+.005,rotation:0,hole:[x,holeZ]}));
 }
 
@@ -96,6 +107,7 @@ export function buildRoundPart(spec={}){
  const keys={'chassis-round-160':'plate','topPlate-round-160':'plate','wheel-n20-42':'wheel','mount-n20-round':'clamp','caster-riser-round':'riser','caster-ball':'caster','battery-2x18650-longmount':'battery18650'};
  if(spec.id==='motor-n20'){const group=meshGroup(importedCadModels['sparkfun-n20-12125']);group.userData.shaftCenter=[...shaftDatum];group.userData.source='https://github.com/sparkfun/3D_Models/tree/master/products/12125';group.userData.geometryRole='manufacturer-cad';group.userData.sourceMeshClosed=false;return group;}
  const key=keys[spec.id];if(!key)return null;
+ if(key==='plate')return buildWheelPlateV21(spec);
  const group=meshGroup(ROUND_V9_MODELS[key]);
  if(key==='caster'){const ball=new THREE.Mesh(new THREE.SphereGeometry(.00635,40,24),new THREE.MeshStandardMaterial({color:'#c6d3dd',metalness:.66,roughness:.28}));ball.position.y=.00635;ball.name='Steel ball Ø12.7';ball.castShadow=true;group.add(ball);}
  if(key==='battery18650'){for(const x of [-.009565,.009565]){const label=flatPrintedLabel('18650 · 3.7V',.032,.004,'#effaf7');label.position.set(x,.02015,0);label.rotation.set(-Math.PI/2,0,Math.PI/2);group.add(label);}group.userData.mountingPlaneY=0;group.userData.batteryMountDatum={headBottomY:.0023,headTopY:.0041,floorY:.0018,fastener:'M3-pan',length:.010};group.userData.containsBattery=true;group.userData.referenceSource=spec.sourceUrl;}
@@ -127,4 +139,4 @@ export function buildRoundSupports(config={},kind,layout=getRoundMechanics(confi
  else if(kind==='casterRiser')group.add(meshGroup(ROUND_V9_MODELS.riser));
  return group;
 }
-export function getRoundFabricationFiles(id){return ROUND_V9_FILES[id]||[];}
+export function getRoundFabricationFiles(id){return getWheelFabricationFilesV21(id).length?getWheelFabricationFilesV21(id):ROUND_V9_FILES[id]||[];}

@@ -1,0 +1,183 @@
+{
+  "revision": 21,
+  "result": {
+    "schemaVersion": 1,
+    "runId": "2026-11-30T21-50-54-688Z-repository-18",
+    "gate": "repository",
+    "status": "PASS",
+    "startedAt": "2026-11-30T21:50:54.688Z",
+    "completedAt": "2026-11-30T21:59:02.084Z",
+    "elapsedMs": 487396,
+    "taskId": "studio-v21-owner-course-and-completeness",
+    "commit": "88d60e0258b2fdd2b54d0731c0bd538e2684ec90",
+    "branch": "main",
+    "workingTreeDirty": true,
+    "sourceDigest": "bfefb1fb90ccca09f6c6b286d7b8e9c0198013a36f138eaea4a3c09cf5fbf4f2",
+    "finalSourceDigest": "bfefb1fb90ccca09f6c6b286d7b8e9c0198013a36f138eaea4a3c09cf5fbf4f2",
+    "sourceChangedDuringRun": false,
+    "stateSha256": "5f014d1d4b149565f9343e59483d7d4f5aacfc3316bc17c447f5c2454293b50b",
+    "cache": {
+      "used": false,
+      "nxSkipNxCache": "true",
+      "note": "Every listed command executed in this run; dependency download cache is not test-result evidence."
+    },
+    "steps": [
+      {
+        "id": "policy-state-provenance",
+        "gate": "governance",
+        "command": [
+          "node",
+          "scripts/validate-governance.mjs"
+        ],
+        "status": "PASS",
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "elapsedMs": 122,
+        "stdoutBytes": 281,
+        "stderrBytes": 0
+      },
+      {
+        "id": "governance-regressions",
+        "gate": "governance",
+        "command": [
+          "node",
+          "--test",
+          "qa/governance-v17.test.mjs"
+        ],
+        "status": "PASS",
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "elapsedMs": 1067,
+        "stdoutBytes": 2380,
+        "stderrBytes": 0
+      },
+      {
+        "id": "whitespace-javascript-syntax",
+        "gate": "code",
+        "command": [
+          "node",
+          "scripts/check-code.mjs"
+        ],
+        "status": "PASS",
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "elapsedMs": 17049,
+        "stdoutBytes": 175,
+        "stderrBytes": 0
+      },
+      {
+        "id": "standalone-provenance-regressions",
+        "gate": "code",
+        "command": [
+          "node",
+          "--test",
+          "qa/standalone-v17.test.mjs"
+        ],
+        "status": "PASS",
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "elapsedMs": 199,
+        "stdoutBytes": 468,
+        "stderrBytes": 0
+      },
+      {
+        "id": "standalone-build",
+        "gate": "code",
+        "command": [
+          "npm",
+          "run",
+          "build"
+        ],
+        "status": "PASS",
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "elapsedMs": 4543,
+        "stdoutBytes": 190,
+        "stderrBytes": 150
+      },
+      {
+        "id": "standalone-integrity",
+        "gate": "code",
+        "command": [
+          "node",
+          "scripts/check-standalone.mjs"
+        ],
+        "status": "PASS",
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "elapsedMs": 450,
+        "stdoutBytes": 389,
+        "stderrBytes": 0
+      },
+      {
+        "id": "all-executable-tests",
+        "gate": "simulation",
+        "command": [
+          "npm",
+          "test"
+        ],
+        "status": "PASS",
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "elapsedMs": 463194,
+        "stdoutBytes": 119030,
+        "stderrBytes": 860
+      },
+      {
+        "id": "current-source-evidence",
+        "gate": "repository",
+        "command": [
+          "node",
+          "scripts/check-evidence.mjs"
+        ],
+        "status": "PASS",
+        "exitCode": 0,
+        "signal": null,
+        "error": null,
+        "elapsedMs": 303,
+        "stdoutBytes": 5349,
+        "stderrBytes": 0
+      }
+    ],
+    "error": null,
+    "notRunByThisGate": [
+      "browser WebGL journey",
+      "physical robot",
+      "physical phone",
+      "electrical hardware calibration"
+    ],
+    "notApplicable": [
+      "ASA Lab PostgreSQL/RLS gates",
+      "ASA Lab Docker update/backup/restore",
+      "Nx cache accounting"
+    ],
+    "gitHubRun": null,
+    "logs": {
+      "events": "events.jsonl",
+      "output": "output.log",
+      "source": "source-manifest.json"
+    }
+  },
+  "nodeTestGroups": [
+    16,
+    4,
+    175,
+    39,
+    44,
+    120,
+    59,
+    67,
+    39,
+    54
+  ],
+  "nodeTestsPassed": 617,
+  "pythonPackagingTestsPassed": 11,
+  "note": "Actual canonical process completed successfully on the frozen source. Intentional governance negative fixtures are included in passing governance tests."
+}

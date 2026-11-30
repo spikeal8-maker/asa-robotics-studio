@@ -5,7 +5,7 @@ import {emitFieldExperienceEvent} from './field-experience-v12.js';
 
 const contexts=new WeakMap();
 const number=(value,fallback=0)=>Number.isFinite(Number(value))?Number(value):fallback;
-function taskCount(state){const match=/^arm-(?:articulated|parallel)(-sort)?$/.exec(state.field?.preset||'');return state.robot?.manipulator&&match?(match[1]?3:2):0;}
+function taskCount(state){const match=/^arm-(?:articulated(?:-long)?|parallel)(-sort)?$/.exec(state.field?.preset||'');return state.robot?.manipulator&&match?(match[1]?3:2):0;}
 function isTask(state){return taskCount(state)>0;}
 function context(state){let value=contexts.get(state);if(!value){value={held:null,picked:new Set(),released:new Set(),settling:new Map()};contexts.set(state,value);}return value;}
 

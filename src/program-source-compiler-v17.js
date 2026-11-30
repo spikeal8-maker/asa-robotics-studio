@@ -10,6 +10,7 @@ export const SOURCE_LIMITS_V17=Object.freeze({characters:100000,tokens:18000,nes
 const knownCalls=Object.freeze({
  'sensors.color':'_asaColor','input.keyPressed':'_asaKeyPressed','input.key_pressed':'_asaKeyPressed',
  'input.pointerX':'_asaPointerX','input.pointer_x':'_asaPointerX','input.pointerY':'_asaPointerY','input.pointer_y':'_asaPointerY',
+  'input.pointerAvailable':'_asaPointerAvailable','input.pointer_available':'_asaPointerAvailable',
  'motors.set':'_asaMotor','motors.turn':'_asaTurn','motors.stop':'_asaStop','motors.wheels':'_asaWheels',
  'motors.begin':'_asaBegin','sensors.begin':'_asaSensorsBegin',
  'sensors.distanceCm':'_asaDistance','sensors.distance_cm':'_asaDistance',
@@ -337,8 +338,9 @@ export function compileSourceProgramV17(source,language='cpp',{robot={},control=
    for(let i=1;i<declarations.length;i++)if(reservedBindings.has(declarations[i].text)&&['int','long','float','double','bool','boolean','byte','char','String'].includes(declarations[i-1].text))fail('Имя занято API Studio: '+declarations[i].text);
   }
   const executableTokens=language==='python'?sourceTokens:tokens(clean),capabilities=programSensorCapabilitiesV20(robot);
-  const installedCalls={_asaColor:'color',_asaKeyPressed:'keyboard',_asaPointerX:'pointer',_asaPointerY:'pointer',...(robot.manipulator?{_asaDistance:'distance',_asaReflection:'reflection',_asaLine:'line',_asaMotorAngle:'motor',_asaMotorTurns:'motor',_asaMotorPower:'motor'}:{})};
-  for(let i=0;i<executableTokens.length;i++){const mapped=knownCalls[executableTokens[i].text],capability=installedCalls[mapped];if(executableTokens[i+1]?.text!=='(')continue;if(mapped==='_asaPulse'&&robot.manipulator)requireProgramHardwareDistanceV20(programHardwareDistanceAvailableV20(robot));if(!capability)continue;if(control==='arduino')fail('Виртуальные датчики манипулятора и ввод доступны только в простом управлении; аппаратная распиновка не назначена');requireProgramSensorV20(capabilities,capability);}
+  const installedCalls={_asaColor:'color',_asaKeyPressed:'keyboard',_asaPointerAvailable:'pointer',_asaPointerX:'pointer',_asaPointerY:'pointer',_asaDistance:'distance',_asaReflection:'reflection',_asaLine:'line',_asaMotorAngle:'motor',_asaMotorTurns:'motor',_asaMotorPower:'motor'};
+  const simpleOnly=new Set(['_asaColor','_asaKeyPressed','_asaPointerAvailable','_asaPointerX','_asaPointerY']);
+  for(let i=0;i<executableTokens.length;i++){const mapped=knownCalls[executableTokens[i].text],capability=installedCalls[mapped];if(executableTokens[i+1]?.text!=='(')continue;if(mapped==='_asaPulse')requireProgramHardwareDistanceV20(programHardwareDistanceAvailableV20(robot));if(!capability)continue;if(control==='arduino'&&(simpleOnly.has(mapped)||robot.manipulator))fail('Виртуальные датчики манипулятора и ввод доступны только в простом управлении; аппаратная распиновка не назначена');requireProgramSensorV20(capabilities,capability);}
   const converted=language==='python'?pythonToCpp(source):{code:rewriteCpp(clean),finite:false},code=converted.code;
   const diagnostics=analyseArduinoProgramSyntax(code).map(d=>sourceDiagnosticV17(converted,d));
   if(diagnostics.length)return {ok:false,error:diagnostics[0].message,diagnostics,language,source,code};
