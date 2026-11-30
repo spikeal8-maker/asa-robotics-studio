@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "checkedAt": "2026-11-30T19:08:18.175Z",
+  "url": "https://asa-robotics-studio-a28.spikeal8.chatgpt.site/",
+  "title": "ASA Robotics Studio · v20",
+  "payloadSha256": "3ee8a4987d8832a2d7464b582902a803385a83dabb6a8bc32222b1ddb333f69e",
+  "checks": [
+    {
+      "id": "public-version",
+      "observed": "ASA Robotics Studio · v20"
+    },
+    {
+      "id": "exact-payload",
+      "observed": "Unpacked DOM-backed payload SHA-256 equals the locally tested and packaged build"
+    },
+    {
+      "id": "catalog",
+      "observed": "2/3/5 cm foam cubes adjacent; 30 × 30 × 30 mm option; wood block and board adjacent; smooth football and basketball miniatures visibly rendered"
+    },
+    {
+      "id": "trace-image-entry",
+      "observed": "Upload image and configure image controls present directly in Tracks"
+    },
+    {
+      "id": "palette",
+      "observed": "Opened complete color button; visible Black, White, Red, Blue, Green, Yellow swatches and names"
+    },
+    {
+      "id": "angular-arm",
+      "observed": "Rendered five-axis arm with J1–J5 controls"
+    },
+    {
+      "id": "installed-inputs",
+      "observed": "Distance, Color, Keyboard and Pointer all checked through actual UI"
+    },
+    {
+      "id": "empty-text-editors",
+      "observed": "New arm Python and C++ each contain zero characters"
+    },
+    {
+      "id": "installed-reference",
+      "observed": "distanceCm, color, keyPressed, pointerX and pointerY available in C++ reference; no mouse-button sensor command"
+    }
+  ],
+  "appConsoleErrors": [],
+  "excludedExtensionErrors": 33,
+  "consoleAssessment": "All 33 captured error entries were individually filtered by the exact chrome-extension URL scheme and metadata-send message; no application JS errors were observed.",
+  "physicalDeviceTest": false,
+  "hardwareRobotTest": false,
+  "projectSaved": false,
+  "screenshots": [
+    {
+      "path": "docs/execution/screenshots/v20-live-field.jpg",
+      "bytes": 120400,
+      "sha256": "3923a48366941ffaff558780eb11496bf03ab9f246b1d1fe2633547557d30d29"
+    },
+    {
+      "path": "docs/execution/screenshots/v20-live-tracks.jpg",
+      "bytes": 119381,
+      "sha256": "eaef714f695e0741556923cc2588d2adb3068b0ade3df8d97bc0b1aee584ccee"
+    },
+    {
+      "path": "docs/execution/screenshots/v20-live-manipulator.jpg",
+      "bytes": 125980,
+      "sha256": "ca13d22eaee849f9b021f496e539e95ffcf1e0a82bfc50dc8e8a9f4f8189254e"
+    }
+  ],
+  "scope": "Post-publication UI and exact-payload smoke. Full scenario execution, real file round-trip and narrow viewport evidence are separate source-bound local/browser and canonical CI records. Temporary arm selections were not saved."
+}

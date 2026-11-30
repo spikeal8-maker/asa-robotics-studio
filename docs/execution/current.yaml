@@ -6,14 +6,14 @@
   },
   "task": {
     "id": "studio-v20-recovery-owner-feedback",
-    "status": "in_progress",
+    "status": "completed",
     "goal": "Восстановить незавершённую работу после v19, реализовать новые замечания владельца по каталогу, трассе, роботам, манипуляторам и программированию; сохранить в main и опубликовать существующий сайт.",
     "owner_authorization": {
       "source": "Current user continuation instruction; recovered owner message 2026-11-30T14:45:18Z in 6b0d8520-93fc-83e9-b09b-86f59a223504",
       "summary": "Продолжить разработку и все переданные особенности; ранее действующее поручение main + видимый сайт сохраняется. ASA Lab integration вне scope."
     },
     "requirements": "docs/requirements-v20.md",
-    "checkpoint": "The complete canonical repository gate passed on frozen v20 inputs (557 Node tests, 11 Python packaging checks, software EGL, current evidence), plus 14 browser layouts and 12 real user journeys. All six independent reviews passed. Preparing the exact source commit, GitHub main mirror with exact-SHA CI, and existing-site publication."
+    "checkpoint": "Recovered v20 requirements implemented and independently reviewed; complete local gate and exact product GitHub CI passed. The same source commit is published on the existing public Site and its actual live payload/UI verified. This is the single post-publication receipt update. Verify its containing GitHub commit CI externally after push; do not make a further commit to record its own SHA or run. Owner acceptance remains pending."
   },
   "program": {
     "controller": "root",
@@ -45,7 +45,7 @@
       {
         "id": "release",
         "owner": "root",
-        "status": "in_progress",
+        "status": "completed",
         "goal": "Integration, required gates, independent review, exact-SHA CI and existing site publication."
       }
     ]
@@ -55,17 +55,17 @@
       "kind": "Sites",
       "baselineCommit": "473cf32437dd1ea9c71468ba3817e8e4da881130",
       "projectId": "appgprj_6b0aed90b114819194190656ff1f8d00",
-      "lastObservedCommit": "c24f6f6bb21906ae73ce9d263adfbe129f40df0f",
-      "lastObservedAt": "2026-11-30T18:47:27Z",
-      "observationMethod": "Official authenticated Sites source-helper open/fetch reconfirmed unchanged c24f6f6 before release. External receipt SHA-256 0d04208df4ec82178a7425db40e1bba7da74456aae1d4de2069b32166681b6df."
+      "lastObservedCommit": "cb6e6fd1f41945a3eff3297c31dd1ab11d59f6f2",
+      "lastObservedAt": "2026-11-30T19:09:59Z",
+      "observationMethod": "Official authenticated Sites source helper verified the exact product push; saved version and successful deployment bind the same immutable source commit."
     },
     "githubMirror": {
       "repository": "spikeal8-maker/asa-robotics-studio",
       "baselineCommit": "6d49eefb79934b370f09052ce9cec9809c300046",
-      "lastObservedCommit": "6fdcf425ce0590e69853c52b890eaa8f4839d1f4",
+      "lastObservedCommit": "1fd1e6927268f650b6a754c713347f285ee0fd2a",
       "policy": "Independent history; synchronize exact source blobs and main.html. dist is generated only in the Sites source checkout. Never rebase these histories onto each other.",
-      "observationMethod": "Native GitHub ref and git commit reads independently reconfirmed main 6fdcf425 and tree bd9071ff immediately before immutable v20 source commit.",
-      "lastObservedAt": "2026-11-30T18:47:27Z"
+      "observationMethod": "Root independently observed the exact main ref, completed canonical Actions run, jobs and artifact through native GitHub API.",
+      "lastObservedAt": "2026-11-30T19:09:13Z"
     },
     "upstreamRules": {
       "repository": "spikeal8-maker/asa-lab",
@@ -79,16 +79,16 @@
     ],
     "last_known": {
       "gate:repository": {
-        "commit": "a6d56fcd23ec0909eca9c8ed5393f2321242c551",
+        "commit": "1fd1e6927268f650b6a754c713347f285ee0fd2a",
         "conclusion": "success",
-        "runId": 46430166928
+        "runId": 46489895119
       }
     }
   },
   "delivery": {
-    "code": "V20_TESTED_LOCALLY_READY_TO_COMMIT",
-    "githubCI": "NOT_RUN_FOR_V20; baseline main 6fdcf42 success run 46443637619",
-    "siteDeployment": "NOT_RUN_FOR_V20; previous publishedRelease remains live",
+    "code": "V20_PRODUCT_COMMITTED_AND_PUSHED",
+    "githubCI": "SUCCESS_FOR_EXACT_PUBLISHED_PRODUCT_SHA",
+    "siteDeployment": "SUCCEEDED_EXISTING_PUBLIC_SITE",
     "asaLabDeployment": "OUT_OF_SCOPE",
     "databaseActions": "NONE",
     "ownerAcceptance": "PENDING_USER_REVIEW",
@@ -132,49 +132,53 @@
       "decision": "No dirty source on recovery; source and GitHub independent histories verified. Existing authored assets retained. New slice paths delegated exclusively; root owns main.js and release/state."
     },
     "packagingValidator": {
-      "status": "NOT_RUN_FOR_V20",
-      "previousRecord": "docs/execution/package-catalog-v19.json"
+      "status": "PASS",
+      "record": "docs/execution/release-v20-package.json",
+      "exactSourceCommit": "cb6e6fd1f41945a3eff3297c31dd1ab11d59f6f2"
     },
-    "releaseRecord": "PENDING_V20_RELEASE",
+    "releaseRecord": "docs/execution/release-v20-completed.json",
     "publishedRelease": {
-      "applicationVersion": 19,
-      "sitesSavedVersionNumber": 18,
-      "sitesSavedVersionId": "appgprj_6b0aed90b114819194190656ff1f8d00~appgver_26a373cb661c8191b869d3d210cb5a3d",
-      "sitesSourceCommit": "05f9537351b108022c4d63185d77904ff8debe95",
-      "githubCommit": "a6d56fcd23ec0909eca9c8ed5393f2321242c551",
-      "githubRunId": 46430166928,
-      "githubRunUrl": "https://github.com/spikeal8-maker/asa-robotics-studio/actions/runs/46430166928",
+      "applicationVersion": 20,
+      "sitesSavedVersionNumber": 19,
+      "sitesSavedVersionId": "appgprj_6b0aed90b114819194190656ff1f8d00~appgver_bd664f78363481918fa761e8f1ee8935",
+      "sitesSourceCommit": "cb6e6fd1f41945a3eff3297c31dd1ab11d59f6f2",
+      "githubCommit": "1fd1e6927268f650b6a754c713347f285ee0fd2a",
+      "githubRunId": 46489895119,
+      "githubRunUrl": "https://github.com/spikeal8-maker/asa-robotics-studio/actions/runs/46489895119",
       "githubCIConclusion": "success",
-      "githubCICompletedAt": "2026-11-30T13:41:26Z",
-      "evidenceArtifactId": 15385098222,
-      "evidenceArtifactUrl": "https://github.com/spikeal8-maker/asa-robotics-studio/actions/runs/46430166928/artifacts/15385098222",
-      "deploymentId": "appgdep_6b0d7dafdcb48191a3a5e4ba49621114",
+      "githubCICompletedAt": "2026-11-30T19:03:34Z",
+      "evidenceArtifactId": 15410714374,
+      "evidenceArtifactUrl": "https://github.com/spikeal8-maker/asa-robotics-studio/actions/runs/46489895119/artifacts/15410714374",
+      "deploymentId": "appgdep_6b0dc8ca4a988191b178c64434961152",
       "deploymentStatus": "succeeded",
       "publicUrl": "https://asa-robotics-studio-a28.spikeal8.chatgpt.site/",
       "audience": "public",
-      "deployedAt": "2026-11-30T13:44:30.613242+00:00",
-      "sourceDigest": "99e6cb3fb5e6040b2671739ef0a95e0ae07d36511871df7720504a81c2a6fb56",
-      "htmlSha256": "d067f52404d053cb23e03f8d90815a1c418af5d681f1217cf0a250a47508c722",
-      "htmlBytes": 9295683,
-      "payloadSha256": "f9eeab4fe8f1601a586c917f06601602f7c8f6ea320bc87cd6058ab312127de5",
-      "manifestInputFiles": 606,
-      "mirroredReleaseFiles": 800,
+      "deployedAt": "2026-11-30T19:04:49.771982+00:00",
+      "sourceDigest": "2cfcd914323bc97d04052439a2c32e5b28c7b642e7b1a5664500a41e15b9cf1d",
+      "htmlSha256": "bf22eabd841cf566bd2ee20458bdafb34d24058d11c025b5a3f7a709a5e411f0",
+      "htmlBytes": 9302831,
+      "payloadSha256": "3ee8a4987d8832a2d7464b582902a803385a83dabb6a8bc32222b1ddb333f69e",
+      "manifestInputFiles": 616,
+      "mirroredReleaseFiles": 837,
       "sourceBlobMismatches": 0,
       "sourceDistHtmlCopiesEqual": true,
-      "sitesArchiveStorageContentHash": "sha256:3ae6cb6259b8b3845425d5519eb416d2eb1ee983a3034577ae18999f135f1db8",
-      "packageRecord": "docs/execution/release-v19-package.json",
-      "parityRecord": "docs/execution/release-v19-parity.json",
-      "ciRecord": "docs/execution/release-v19-ci.json",
-      "note": "Sites saved-version numbering is independent: saved version 18 contains application v19. Later receipt-only source/GitHub commits are not the deployed build; their product inputs, HTML and common source digest are unchanged."
+      "sitesLocalArchiveSha256": "b8e995eed6c151e22adc0e46bcbd43ab966d43fa617d64857f2ccc4f191a70e2",
+      "sitesArchiveStorageContentHash": "sha256:27ab6b125c93ec4aacfb05f69b7a5aa8093b5d63711b2dc956ea854c73157ffa",
+      "packageRecord": "docs/execution/release-v20-package.json",
+      "parityRecord": "docs/execution/release-v20-parity.json",
+      "ciRecord": "docs/execution/release-v20-ci.json",
+      "note": "Sites saved-version numbering is independent: saved version 19 contains application v20. Later receipt-only source/GitHub commits preserve the same product inputs, HTML and source digest. Local archive hash and server storage content hash identify separate packaging layers and are recorded separately."
     },
     "liveVerification": {
-      "status": "NOT_RUN_FOR_V20",
-      "previousRecord": "docs/execution/release-v19-live.json"
+      "status": "PASS",
+      "record": "docs/execution/release-v20-live.json",
+      "checkedAt": "2026-11-30T19:08:18.175Z",
+      "payloadSha256": "3ee8a4987d8832a2d7464b582902a803385a83dabb6a8bc32222b1ddb333f69e"
     }
   },
   "nextAllowedTask": {
     "scope": "studio",
-    "task": "Finish the explicitly assigned v20 slices, verify and publish the same existing site.",
+    "task": "Review owner feedback on published v20; continue from current execution state and preserved requirements. ASA Lab integration remains a separately assigned task.",
     "entrypoint": "START_HERE_FOR_AI.md",
     "currentState": "docs/execution/current.yaml",
     "integrationBacklog": "Интеграция ASA Lab отложена: host lifecycle, Project Core, серверные права, общий электрический расчёт, Worker/часы и observability. Сервер и база этим выпуском не изменялись."

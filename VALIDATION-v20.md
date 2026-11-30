@@ -12,8 +12,11 @@
 Текущий статус выпуска и точные ревизии: [execution state](docs/execution/current.yaml).
 Локальный canonical gate пройден на неизменных входах v20: 557 Node-проверок,
 11 Python-проверок упаковки и software EGL. Выполнены 14 браузерных измерений
-и 12 пользовательских сценариев; независимые reviews завершены. На этом этапе
-публикация и CI ожидают сохранения точного commit и внешнего подтверждения.
+и 12 пользовательских сценариев; независимые reviews завершены. [GitHub CI](https://github.com/spikeal8-maker/asa-robotics-studio/actions/runs/46489895119)
+успешен для точной опубликованной ревизии `1fd1e6927268f650b6a754c713347f285ee0fd2a`.
+Существующий сайт обновлён из source `cb6e6fd1f41945a3eff3297c31dd1ab11d59f6f2`;
+его фактический runtime и интерфейс проверены после публикации.
+Полная связь ревизий, проверок и deployment: [журнал выпуска](docs/execution/release-v20-completed.json).
 
 [Результат полного прогона](docs/execution/release-v20-local-gate.json) и
 [история выявленных несовпадений и исправлений](docs/execution/release-v20-verification-history.json)

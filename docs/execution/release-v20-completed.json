@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "task": {
+    "id": "studio-v20-recovery-owner-feedback",
+    "status": "completed",
+    "goal": "Восстановить незавершённую работу после v19, реализовать новые замечания владельца по каталогу, трассе, роботам, манипуляторам и программированию; сохранить в main и опубликовать существующий сайт.",
+    "owner_authorization": {
+      "source": "Current user continuation instruction; recovered owner message 2026-11-30T14:45:18Z in 6b0d8520-93fc-83e9-b09b-86f59a223504",
+      "summary": "Продолжить разработку и все переданные особенности; ранее действующее поручение main + видимый сайт сохраняется. ASA Lab integration вне scope."
+    },
+    "requirements": "docs/requirements-v20.md",
+    "checkpoint": "Recovered v20 requirements implemented and independently reviewed; complete local gate and exact product GitHub CI passed. The same source commit is published on the existing public Site and its actual live payload/UI verified. This is the single post-publication receipt update. Verify its containing GitHub commit CI externally after push; do not make a further commit to record its own SHA or run. Owner acceptance remains pending."
+  },
+  "publishedRelease": {
+    "applicationVersion": 20,
+    "sitesSavedVersionNumber": 19,
+    "sitesSavedVersionId": "appgprj_6b0aed90b114819194190656ff1f8d00~appgver_bd664f78363481918fa761e8f1ee8935",
+    "sitesSourceCommit": "cb6e6fd1f41945a3eff3297c31dd1ab11d59f6f2",
+    "githubCommit": "1fd1e6927268f650b6a754c713347f285ee0fd2a",
+    "githubRunId": 46489895119,
+    "githubRunUrl": "https://github.com/spikeal8-maker/asa-robotics-studio/actions/runs/46489895119",
+    "githubCIConclusion": "success",
+    "githubCICompletedAt": "2026-11-30T19:03:34Z",
+    "evidenceArtifactId": 15410714374,
+    "evidenceArtifactUrl": "https://github.com/spikeal8-maker/asa-robotics-studio/actions/runs/46489895119/artifacts/15410714374",
+    "deploymentId": "appgdep_6b0dc8ca4a988191b178c64434961152",
+    "deploymentStatus": "succeeded",
+    "publicUrl": "https://asa-robotics-studio-a28.spikeal8.chatgpt.site/",
+    "audience": "public",
+    "deployedAt": "2026-11-30T19:04:49.771982+00:00",
+    "sourceDigest": "2cfcd914323bc97d04052439a2c32e5b28c7b642e7b1a5664500a41e15b9cf1d",
+    "htmlSha256": "bf22eabd841cf566bd2ee20458bdafb34d24058d11c025b5a3f7a709a5e411f0",
+    "htmlBytes": 9302831,
+    "payloadSha256": "3ee8a4987d8832a2d7464b582902a803385a83dabb6a8bc32222b1ddb333f69e",
+    "manifestInputFiles": 616,
+    "mirroredReleaseFiles": 837,
+    "sourceBlobMismatches": 0,
+    "sourceDistHtmlCopiesEqual": true,
+    "sitesLocalArchiveSha256": "b8e995eed6c151e22adc0e46bcbd43ab966d43fa617d64857f2ccc4f191a70e2",
+    "sitesArchiveStorageContentHash": "sha256:27ab6b125c93ec4aacfb05f69b7a5aa8093b5d63711b2dc956ea854c73157ffa",
+    "packageRecord": "docs/execution/release-v20-package.json",
+    "parityRecord": "docs/execution/release-v20-parity.json",
+    "ciRecord": "docs/execution/release-v20-ci.json",
+    "note": "Sites saved-version numbering is independent: saved version 19 contains application v20. Later receipt-only source/GitHub commits preserve the same product inputs, HTML and source digest. Local archive hash and server storage content hash identify separate packaging layers and are recorded separately."
+  },
+  "localFullGate": {
+    "status": "PASS",
+    "record": "docs/execution/release-v20-local-gate.json",
+    "history": "docs/execution/release-v20-verification-history.json",
+    "sourceDigest": "2cfcd914323bc97d04052439a2c32e5b28c7b642e7b1a5664500a41e15b9cf1d",
+    "completedAt": "2026-11-30T18:48:54.534Z",
+    "elapsedMs": 337355,
+    "nodeTestsPassed": 557,
+    "pythonPackagingTestsPassed": 11,
+    "sourceChangedDuringRun": false,
+    "cacheUsed": false
+  },
+  "browser": {
+    "status": "PASS",
+    "report": "qa/responsive-layout-v20.json",
+    "cases": 14,
+    "journeys": 12,
+    "payloadSha256": "3ee8a4987d8832a2d7464b582902a803385a83dabb6a8bc32222b1ddb333f69e",
+    "physicalDeviceTest": false
+  },
+  "independentReview": {
+    "status": "PASS_REVIEWED_SCOPES",
+    "records": [
+      "docs/execution/review-v20-field.json",
+      "docs/execution/review-v20-programming.json",
+      "docs/execution/review-v20-render.json",
+      "docs/execution/review-v20-physics.json",
+      "docs/execution/review-v20-terrain-fixture.json",
+      "docs/execution/review-v20-browser.json"
+    ],
+    "remainingFindings": 0,
+    "scope": "Independent source reviews and focused production probes passed; final browser evidence revalidated against identical HTML/payload after five QA-only changes. Canonical PASS, GitHub exact-SHA CI and deployment are separate observations."
+  },
+  "liveVerification": {
+    "status": "PASS",
+    "record": "docs/execution/release-v20-live.json",
+    "checkedAt": "2026-11-30T19:08:18.175Z",
+    "payloadSha256": "3ee8a4987d8832a2d7464b582902a803385a83dabb6a8bc32222b1ddb333f69e"
+  },
+  "receipt": {
+    "kind": "POST_PUBLICATION_RECORD",
+    "changedScope": "Execution records, README/validation status, generated governance evidence and live-site screenshots",
+    "applicationSourceChanged": false,
+    "htmlChanged": false,
+    "containingCommitCI": "Observe the containing GitHub receipt commit externally after push; do not predict or recursively commit its own CI result."
+  },
+  "ownerAcceptance": "PENDING_USER_REVIEW",
+  "databaseActions": "NONE",
+  "asaLabDeployment": "OUT_OF_SCOPE"
+}

@@ -10,6 +10,8 @@
 
 Требования и границы восстановления — [матрица v20](docs/requirements-v20.md), проверки — [VALIDATION-v20.md](VALIDATION-v20.md), точные ревизии и текущий статус публикации — [execution state](docs/execution/current.yaml). Предыдущий выпуск сохранён в [журнале v19](VALIDATION-v19.md). [Аудит интеграции](docs/asa-lab-integration-audit-v18.md) отделяет Studio от переноса в ASA Lab. Текстовый режим использует ограниченный исполнитель ASA Lab с адаптерами Studio: [контракт](docs/text-runtime-v17.md).
 
+**Выпуск v20 опубликован и проверен.** Полный локальный gate: 557 Node-проверок, 11 Python-проверок упаковки и software EGL; браузер: 14 компоновок и 12 сценариев. [GitHub CI точной опубликованной ревизии](https://github.com/spikeal8-maker/asa-robotics-studio/actions/runs/46489895119) завершён успешно. Связь исходников, автономного файла, GitHub и публикации записана в [итоговом журнале v20](docs/execution/release-v20-completed.json).
+
 ## Запуск и сохранение
 
 [Открыть ASA Robotics Studio в браузере](https://asa-robotics-studio-a28.spikeal8.chatgpt.site/).
