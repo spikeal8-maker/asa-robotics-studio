@@ -32,6 +32,25 @@ CI workflow, package.json и лицензионные уведомления. Gi
 | GitHub push ≠ deployment ≠ acceptance | delivery route и current.delivery | только владелец принимает видимый результат |
 | единая ASA установка и portable deployment | host integration contract без серверных мутаций | Studio stage не имеет БД/Compose/ролей сервера |
 
+## Профильные контракты и границы интеграции
+
+[Аудит профильной совместимости](../asa-lab-integration-audit-v18.md)
+связывает проверенные исходники с Electronics/Robotics, Project Core, identity
+и observability ASA Lab. Его таблица разделяет самостоятельную реализацию,
+будущий контракт и отсутствующее подключение.
+
+| Требование | Применение в Studio | Доказательство перед включением в ASA Lab |
+| --- | --- | --- |
+| Авторский документ отдельно от опыта | Не сохранять runtime-позы вместо начальной сцены | Run/Pause/Stop/error/completion, Undo/Redo и повторное открытие |
+| Один электрический тракт и время | Честно обозначать фиксированный standalone-адаптер | Canonical solver/runtime/Worker, committed observations и timed inputs |
+| Host persistence и права | Не выдавать localStorage за серверное сохранение | Project Core CAS/idempotency, точная ревизия, principal/project isolation |
+| Lifecycle приложения | Отдельный dispose сцены не равен размонтированию Studio | Повторные mount/unmount без старых RAF/listeners/audio/Worker |
+| Host observability | Локальный JSON и CI artifacts имеют отдельное назначение | Безопасный конверт, correlation, ограниченная доставка, правдивый partial status |
+
+Наличие документа или интерфейса адаптера не означает выполненное подключение.
+Приёмка интеграции использует основной маршрут и настоящие Web/API/PostgreSQL
+основного проекта; standalone gate этого результата не подтверждает.
+
 ## ADR-STUDIO-PREVIEW-001 — управляемый preview
 
 **Статус:** применимо к автономному Studio на платформе Sites.

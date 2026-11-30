@@ -21,7 +21,7 @@ def git(repo, *args):
                           stdout=subprocess.PIPE, stderr=subprocess.PIPE).stdout
 
 
-def package(repo, destination, expected):
+def package(repo, destination, expected, revision=17):
     repo, destination = repo.resolve(), destination.resolve()
     if destination == repo or destination.is_relative_to(repo):
         raise RuntimeError('Release destination must be outside the source checkout')
@@ -64,6 +64,7 @@ def package(repo, destination, expected):
         raise RuntimeError('Inconsistent check counts')
 
     gates = json.loads(blob('docs/delivery/gates.json'))
+    additional_suites = []
     for path in gates['requiredEvidence']:
         evidence = json.loads(blob(path))
         passed = evidence.get('passed')
@@ -73,9 +74,11 @@ def package(repo, destination, expected):
         if evidence.get('failed', 0) != 0 or evidence.get('gates', {}).get('passed') is False or not successful:
             raise RuntimeError('Required release evidence failed: ' + path)
         hashes(evidence, 'sourceSha256' if evidence.get('sourceSha256') else 'sourceHashes')
+        if revision > 17 and evidence.get('revision') == revision and type(passed) is int and evidence.get('suite'):
+            additional_suites.append({'name': evidence['suite'], 'passed': passed, 'failed': 0})
 
-    browser = json.loads(blob('qa/responsive-layout-v17.json'))
-    if browser.get('revision') != 17 or len(browser.get('cases', [])) < 6:
+    browser = json.loads(blob(f'qa/responsive-layout-v{revision}.json'))
+    if browser.get('revision') != revision or len(browser.get('cases', [])) < 6:
         raise RuntimeError('Actual browser layout cases are missing')
     hashes(browser)
     for case in browser['cases']:
@@ -92,7 +95,7 @@ def package(repo, destination, expected):
     spec.loader.exec_module(legacy)
     gpu = legacy.validate_gpu_depth_report(json.loads(blob('assets/validation/gpu-depth-v16.json')), blob)
     html = blob('main.html')
-    for path in ['dist/index.html', 'dist/ASA-Robotics-Studio.html', 'dist/ASA-Robotics-Studio-v17.html']:
+    for path in ['dist/index.html', 'dist/ASA-Robotics-Studio.html', f'dist/ASA-Robotics-Studio-v{revision}.html']:
         if blob(path) != html:
             raise RuntimeError('HTML copies differ: ' + path)
     if not 1_000_000 < len(html) < 25*1024*1024:
@@ -125,24 +128,25 @@ def package(repo, destination, expected):
             raise RuntimeError('Missing bundled license: ' + marker.decode())
 
     destination.mkdir(parents=True, exist_ok=True)
-    html_name = 'ASA-Robotics-Studio-v17.html'
-    source_name = 'ASA-Robotics-Studio-v17-source.zip'
+    html_name = f'ASA-Robotics-Studio-v{revision}.html'
+    source_name = f'ASA-Robotics-Studio-v{revision}-source.zip'
     (destination/html_name).write_bytes(html)
-    git(repo, 'archive', '--format=zip', '--prefix=ASA-Robotics-Studio-v17-source/',
+    git(repo, 'archive', '--format=zip', f'--prefix=ASA-Robotics-Studio-v{revision}-source/',
         '--output=' + str(destination/source_name), head)
     with zipfile.ZipFile(destination/source_name) as archive:
-        if archive.read('ASA-Robotics-Studio-v17-source/main.html') != html:
+        if archive.read(f'ASA-Robotics-Studio-v{revision}-source/main.html') != html:
             raise RuntimeError('Source archive contains a different application')
     result = {
-        'revision': 17, 'commit': head, 'checks': aggregate['passed'],
-        'suites': [{k: row[k] for k in ['name', 'passed', 'failed']} for row in suites],
+        'revision': revision, 'commit': head, 'checks': aggregate['passed'] + sum(row['passed'] for row in additional_suites),
+        'checkScope': 'v17 field aggregate and required revision-specific suites; full historical gate is recorded separately',
+        'suites': [{k: row[k] for k in ['name', 'passed', 'failed']} for row in suites] + additional_suites,
         'browserCases': len(browser['cases']), 'physicalDeviceTest': False,
         'gpu': {'api': gpu['api'], 'renderer': gpu['renderer'], 'browserWebGL': False},
         'method': 'Exact committed main.html and git archive of the same clean commit; no rebuild',
         'files': [{'name': name, 'bytes': (destination/name).stat().st_size,
                    'sha256': sha((destination/name).read_bytes())} for name in [html_name, source_name]],
     }
-    (destination/'ASA-Robotics-Studio-v17-release.json').write_text(json.dumps(result, ensure_ascii=False, indent=2)+'\n')
+    (destination/f'ASA-Robotics-Studio-v{revision}-release.json').write_text(json.dumps(result, ensure_ascii=False, indent=2)+'\n')
     return result
 
 

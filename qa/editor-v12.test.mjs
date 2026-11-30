@@ -86,7 +86,7 @@ await check('field snapshots use authored baseline during run, pause and stop wh
  const h=mainHarness();h.setObjects([makeFieldObject('can-330-empty','can',{x:.3,z:.2})]);const initial=createFieldDocument(copy(h.state),{name:'Опыт',objects:copy(h.baseline)}),fingerprint=fieldDocumentFingerprint(initial);
  h.state.sim.running=true;h.state.objects[0].x=.7;h.state.objects[0].z=-.3;h.state.objects[0].vx=3;
  for(const action of [null,'pause','stop']){if(action)h.call(action);const d=createFieldDocument(copy(h.state),{name:'Опыт',objects:copy(h.baseline)});assert.equal(fieldDocumentFingerprint(d),fingerprint);near(d.objects[0].x,.3);near(h.state.objects[0].x,.7);}
- h.state.objects[0].x=.4;h.state.objects[0].z=.1;delete h.state.objects[0].vx;h.call('editEnd');const edited=createFieldDocument(copy(h.state),{objects:copy(h.baseline)});near(edited.objects[0].x,.4);assert.notEqual(fieldDocumentFingerprint(edited),fingerprint);
+ h.call('editStart',{id:'can'});h.state.objects[0].x=.4;h.state.objects[0].z=.1;delete h.state.objects[0].vx;h.call('editEnd',{id:'can'});const edited=createFieldDocument(copy(h.state),{objects:copy(h.baseline)});near(edited.objects[0].x,.4);assert.notEqual(fieldDocumentFingerprint(edited),fingerprint);
 });
 await check('project save during a running experiment uses baseline and never mutates the live object',()=>{
  const h=mainHarness();h.setObjects([makeFieldObject('ball-pool-50','ball',{x:.2,z:.1})]);h.state.sim.running=true;h.state.objects[0].x=.8;h.state.objects[0].vx=2;h.call('saveProject');const d=JSON.parse(h.storage.get('asa-robotics-studio-v17'));near(d.objects[0].x,.2);assert.equal('vx'in d.objects[0],false);near(h.state.objects[0].x,.8);

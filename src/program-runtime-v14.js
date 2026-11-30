@@ -1,3 +1,4 @@
+import {isQtr1aV18,qtr1aReadingV18,simpleLineReadingV18,lineSensorAvailableV18,lineSensorPoweredV18} from './line-sensor-v18.js';
 /* Bounded robotics adapter for ASA Lab block definitions. No eval, worker or network.
  * This is a logical pin/actuator executor, not an AVR or analogue-circuit emulator.
  * Public state is serializable; execution stacks live outside project documents. */
@@ -160,7 +161,7 @@ export function resetProgramV14(state){contexts.delete(state);if(state?.sim)dele
 function initialContext(p){return {program:p,workspace:p.workspace,control:p.control,stack:[{list:p.workspace.setup,index:0,repeats:1}],phase:'setup',pins:{},pinModes:{},left:0,right:0,servoAngle:null,clock:0,wait:0,activeId:null,error:null,serial:[],done:false,variables:{},randomSeed:0x61c88647,armTargets:null,armGripper:null,armTool:null,armToolActive:null};}
 /** Fixed Uno wiring shared by block and source executors. Reading a comparator
  * DO with the ADC measures a digital voltage: it cannot reveal hidden optics.
- * The retired QTR-3A is the only explicitly modeled legacy AO module. */
+ * QTR-1A has its own inverse-polarity AO model; QTR-3A stays a legacy ID. */
 export function readProgramPinV17(state,p,{analog=false,pinModes={},pins={}}={}){
   let name=String(p);
   if(/^\d+$/.test(name)){
@@ -172,8 +173,10 @@ export function readProgramPinV17(state,p,{analog=false,pinModes={},pins={}}={})
   const pullup=pinModes[name]==='INPUT_PULLUP';
   const m=/^A([0-2])$/.exec(name);
   if(m){
-    const i=Number(m[1]),sensor=state.robot?.parts?.lineSensor,present=sensor&&state.circuit?.lineSensorConnected!==false&&i<(state.robot?.lineSensorCount||2);
+    const i=Number(m[1]),sensor=state.robot?.parts?.lineSensor,present=lineSensorAvailableV18(state,i);
+    if(!lineSensorPoweredV18(state))return 0;
     if(!present)return pullup?(analog?1023:1):0;
+    if(isQtr1aV18(sensor)){const reading=qtr1aReadingV18(state,i);return analog?reading.adc:reading.digital;}
     if(sensor!=='lineSensor-tcrt5000'&&sensor!=='lineSensor-qtr')throw Error('Электрическая модель датчика линии не поддерживается: '+sensor);
     const high=!!state.sim?.lineSignals?.[i];
     if(!analog)return high?1:0;
@@ -198,8 +201,8 @@ function evaluate(expr,ctx,state){
       if(state.circuit?.sensorConnected===false||!state.robot?.parts?.sensor)return 999;
       return Number.isFinite(state.sim?.distance)?Math.max(0,state.sim.distance*100):999;
     }
-    case 'robot_reflectance':{const index=Math.round(number(f.INDEX,0,2)),present=!!state.robot?.parts?.lineSensor&&state.circuit?.lineSensorConnected!==false&&index<(state.robot?.lineSensorCount||2);return present?number(state.sim?.lineAnalog?.[index]??(state.sim?.lineReflectance?.[index]==null?1023:state.sim.lineReflectance[index]*1023),0,1023,1023):1023;}
-    case 'robot_line':{const index=Math.round(number(f.INDEX,0,2));return !!state.robot?.parts?.lineSensor&&state.circuit?.lineSensorConnected!==false&&index<(state.robot?.lineSensorCount||2)&&!!state.sim?.lineSignals?.[index];}
+    case 'robot_reflectance':return simpleLineReadingV18(state,Math.round(number(f.INDEX,0,2))).reflection;
+    case 'robot_line':return simpleLineReadingV18(state,Math.round(number(f.INDEX,0,2))).line;
     case 'asa_millis':return Math.round(ctx.clock*1000);
     case 'asa_math_add':return number(get('A'))+number(get('B'));
     case 'asa_math_minus':return number(get('A'))-number(get('B'));
@@ -369,7 +372,7 @@ export function generateProgramCodeV14(program,robot={},language='cpp') {
   if(usesArm)header+=`Servo armJoints[4];\nServo gripperServo;\nconst byte armPins[4] = {3, 5, 6, 9};\nconst int armOffsets[4] = {90, 0, 90, 90};\nconst int armMinimum[4] = {-90, 0, -60, -90};\nconst int armMaximum[4] = {90, 85, 85, 90};\nvoid armJoint(int index, int angle) {\n  if (index < 1 || index > 4) return;\n  int i = index - 1;\n  if (!armJoints[i].attached()) armJoints[i].attach(armPins[i]);\n  armJoints[i].write(constrain(constrain(angle, armMinimum[i], armMaximum[i]) + armOffsets[i], 0, 180));\n}\nvoid armGripper(int percent) {\n  if (!gripperServo.attached()) gripperServo.attach(10);\n  gripperServo.write(20 + constrain(percent, 0, 100) * 80 / 100);\n}\n`;
   for(const [name,type]of vars)header+=`${type} ${codeVariable(name)} = ${type==='String'?'""':'0'};\n`;
   if(simple&&!usesArm){
-    const api=simpleCppSupportV16({single,servo:usesServo});
+    const api=simpleCppSupportV16({single,servo:usesServo,lineAnalog:isQtr1aV18(robot?.parts?.lineSensor)});
     return header+'// Простое управление: направление и скорость каждого мотора.\n'+api.declarations+'\n// Алгоритм из блоков.\nvoid setup() {\n  Serial.begin(9600);\n  motors.begin(); sensors.begin();\n'+generatedBody(workspace.setup,false,1,true)+'}\nvoid loop() {\n'+generatedBody(workspace.loop,false,1,true)+'}\n\n'+api.implementation;
   }
   if(simple&&usesArm)header+='void wait(float seconds) { delay((unsigned long)(constrain(seconds, 0.0f, 600.0f) * 1000.0f)); }\n';

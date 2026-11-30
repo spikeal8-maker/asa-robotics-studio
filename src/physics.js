@@ -1,3 +1,4 @@
+import {isQtr1aV18,lineSensorMaxDistanceV18,lineSensorPoweredV18} from './line-sensor-v18.js';
 import * as CANNON from 'cannon-es';
 import { fieldObjectDimensions, isTerrainType, createTerrainSampler, terrainSurfaceAt, getTerrainPolyhedron } from './field-geometry-v8.js';
 import { SERVO_RANGE } from './layout-settings-v6.js';
@@ -796,18 +797,18 @@ function lineProbeReading(ctx,state,point,limit,segments){
 function sampleLineSensors(ctx, state, commands) {
   const count = clamp(Math.round(n(state.robot?.lineSensorCount, 3)), 1, 3);
   state.sim.lineSensorRays=[];
-  if ((state.robot?.parts && !state.robot.parts.lineSensor) || commands.lineSensorConnected === false) { state.sim.lineSignals = [];state.sim.lineReflectance=[];state.sim.lineAnalog=[]; return; }
+  if ((state.robot?.parts && !state.robot.parts.lineSensor) || commands.lineSensorConnected === false || state.circuit?.lineSensorConnected === false || !lineSensorPoweredV18(state,commands)) { state.sim.lineSignals = [];state.sim.lineReflectance=[];state.sim.lineAnalog=[]; return; }
   const points=lineProbePoints(state,count), segments = lineSegments(ctx, state),oldSignals=state.sim.lineSignals||[];
   state.sim.lineReflectance = points.map(local => {
     const point = robotPoint(state, [local.x,local.y,local.z]);
-    const limit=state.robot?.parts?.lineSensor==="lineSensor-tcrt5000"?.015:.04;
+    const limit=lineSensorMaxDistanceV18(state.robot?.parts?.lineSensor);
     const {reflectance,surface,readable,surfaceId,spotDiameter}=lineProbeReading(ctx,state,point,limit,segments);
     if(state.view?.lineSensors===true)state.sim.lineSensorRays.push({origin:[point.x,point.y,point.z],end:[point.x,clamp(surface,point.y-limit,point.y),point.z],signal:readable&&reflectance<.5,readable,surfaceId,spotDiameter,reflectance});
     return readable?reflectance:null;
   });
   state.sim.lineAnalog=state.sim.lineReflectance.map(value=>value===null?null:Math.round(value*1023));
-  const threshold=clamp(n(state.robot.lineThreshold,512),0,1023)/1023,hysteresis=clamp(n(state.robot.lineHysteresis,0),0,64)/1023;
-  state.sim.lineSignals=state.sim.lineReflectance.map((value,i)=>value!==null&&value<(oldSignals[i]?threshold+hysteresis:threshold-hysteresis));
+  const analog=isQtr1aV18(state.robot?.parts?.lineSensor),threshold=clamp(n(state.robot.lineThreshold,512),0,1023)/1023,hysteresis=clamp(n(state.robot.lineHysteresis,0),0,64)/1023;
+  state.sim.lineSignals=state.sim.lineReflectance.map((value,i)=>value!==null&&(analog?1023-Math.round(value*1023)>=512:value<(oldSignals[i]?threshold+hysteresis:threshold-hysteresis)));
 }
 function lineProbePoints(state,count=3) {
   if(state.robot?.parts?.chassis)return (robotProfiles.get(state)||refreshRobotProfile(state)).linePoints;
@@ -849,8 +850,8 @@ function followLine(ctx, state, commands, baseSpeed,dt=FIXED_DT) {
   if(!points.length)return {speed:0,turn:0,status:'Установите датчик линии'};
   if(state.field?.image?.sensors===true)return followImageLine(ctx,state,commands,baseSpeed,points,dt);
   s.lineControl='vector-guide';
-  if(state.robot?.parts?.lineSensor==='lineSensor-tcrt5000'&&!points.some(p=>{
-    const v=robotPoint(state,[p.x,p.y,p.z]),height=v.y-terrainHeight(state,v.x,v.z,n(state.sim.y)+.012);return height>=0&&height<=.015;
+  if(state.robot?.parts?.lineSensor&&!points.some(p=>{
+    const v=robotPoint(state,[p.x,p.y,p.z]),height=v.y-terrainHeight(state,v.x,v.z,n(state.sim.y)+.012);return height>=0&&height<=lineSensorMaxDistanceV18(state.robot?.parts?.lineSensor);
   }))return {speed:0,turn:0,status:'Датчик линии вне рабочего расстояния'};
   const centre=points.reduce((a,p)=>({x:a.x+p.x/points.length,y:a.y+p.y/points.length,z:a.z+p.z/points.length}),{x:0,y:0,z:0});
   const probe = robotPoint(state,[centre.x,centre.y,centre.z]), x = probe.x, z = probe.z;
@@ -858,7 +859,7 @@ function followLine(ctx, state, commands, baseSpeed,dt=FIXED_DT) {
   const paintedSurface=ctx.trackSurface(x,z);
   for (const seg of lineSegments(ctx, state)) {
     const surface=seg.surfaceY===null?paintedSurface:seg.surfaceY;
-    const gap=probe.y-surface,limit=state.robot?.parts?.lineSensor==='lineSensor-tcrt5000'?.015:.04;
+    const gap=probe.y-surface,limit=lineSensorMaxDistanceV18(state.robot?.parts?.lineSensor);
     if(gap<0||gap>limit)continue;
     const t = clamp((x - seg.ax) * seg.dx + (z - seg.az) * seg.dz, 0, seg.length);
     const px = seg.ax + seg.dx * t, pz = seg.az + seg.dz * t, distance = Math.hypot(px - x, pz - z);

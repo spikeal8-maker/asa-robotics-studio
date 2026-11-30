@@ -1,3 +1,4 @@
+import {simpleLineReadingV18} from './line-sensor-v18.js';
 /** Simulation-time adapter for edited C++/Python, using the ASA Lab interpreter.
  * The runtime never reads the block graph after selecting the source. Neither
  * compilation nor stepping uses eval, network, filesystem, DOM or wall-clock time.
@@ -17,7 +18,7 @@ export function prepareSourceProgramV17(state){
  const p=state?.program;
  if(!textMode(p))return {ok:true,language:'blocks',source:null};
  const language=p.mode,key=programCodeKeyV17(p,state.robot,language),draft=p.codeDrafts?.[key]?.text;
- const signature=JSON.stringify([key,p.pattern,p.speed,p.threshold,p.turn,p.avoid,state.robot?.parts?.sensor]);
+ const signature=JSON.stringify([key,p.pattern,p.speed,p.threshold,p.turn,p.avoid,state.robot?.parts?.sensor,state.robot?.parts?.lineSensor,state.robot?.lineSensorCount]);
  let prior=prepared.get(state);
  if(prior&&prior.signature===signature&&prior.workspace===p.workspace&&prior.draft===draft)return prior.compilation;
  let source;
@@ -35,16 +36,15 @@ export function getPreparedSourceProgramV17(state){
  const p=state?.program,record=prepared.get(state);
  if(!textMode(p)||!record?.compilation?.ok)return null;
  const language=p.mode,key=programCodeKeyV17(p,state.robot,language);
- const signature=JSON.stringify([key,p.pattern,p.speed,p.threshold,p.turn,p.avoid,state.robot?.parts?.sensor]);
+ const signature=JSON.stringify([key,p.pattern,p.speed,p.threshold,p.turn,p.avoid,state.robot?.parts?.sensor,state.robot?.parts?.lineSensor,state.robot?.lineSensorCount]);
  if(record.signature!==signature||record.workspace!==p.workspace||record.draft!==p.codeDrafts?.[key]?.text)return null;
  return Object.freeze({language:record.compilation.language,source:record.compilation.source});
 }
 export function resetSourceProgramV17(state){contexts.delete(state);prepared.delete(state);if(state?.sim?.programRuntime?.sourceAuthority==='text')delete state.sim.programRuntime;}
 function initial(compilation,state){return {compilation,source:compilation.source,clock:0,lastSimTime:state.sim?.time||0,runtime:null,left:0,right:0,pins:{},servoAngle:null,armTargets:null,armGripper:null,armTool:null,armToolActive:null,error:null,done:false,trace:[]};}
 function observations(state,ctx){
- const connected=!!state.robot?.parts?.lineSensor&&state.circuit?.lineSensorConnected!==false,count=state.robot?.lineSensorCount||2;
- const reflection=[0,1,2].map(i=>connected&&i<count?clamp(state.sim?.lineAnalog?.[i]??(state.sim?.lineReflectance?.[i]==null?1023:state.sim.lineReflectance[i]*1023),0,1023):1023);
- return {distanceCm:state.circuit?.sensorConnected!==false&&state.robot?.parts?.sensor&&Number.isFinite(state.sim?.distance)?Math.max(0,state.sim.distance*100):999,reflection,line:[0,1,2].map(i=>connected&&i<count&&!!state.sim?.lineSignals?.[i]),echoPin:/ping/i.test(state.robot?.parts?.sensor||'')?9:10,servoAngle:ctx.servoAngle??state.robot?.servoAngle??0};
+ const readings=[0,1,2].map(i=>simpleLineReadingV18(state,i)),reflection=readings.map(reading=>reading.reflection);
+ return {distanceCm:state.circuit?.sensorConnected!==false&&state.robot?.parts?.sensor&&Number.isFinite(state.sim?.distance)?Math.max(0,state.sim.distance*100):999,reflection,line:readings.map(reading=>reading.line),echoPin:/ping/i.test(state.robot?.parts?.sensor||'')?9:10,servoAngle:ctx.servoAngle??state.robot?.servoAngle??0};
 }
 function inputReader(state,observation){
  return electrical=>{

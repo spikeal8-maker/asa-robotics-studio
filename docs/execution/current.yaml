@@ -5,71 +5,74 @@
     "mode": "direct_main"
   },
   "task": {
-    "id": "studio-v17-recovery",
-    "status": "ready_for_review",
-    "goal": "Завершить найденную v17, внести все согласованные исправления владельца и перенести применимые правила, тесты и журналы ASA Lab для будущего включения Studio в основной проект.",
+    "id": "studio-v18-delivery",
+    "status": "in_progress",
+    "goal": "Доставить все сохранённые наработки v18 в main GitHub и обновить существующий публичный сайт после CI точной ревизии; сохранить проверяемые результаты и точку продолжения.",
     "owner_authorization": {
-      "source": "Current owner conversation, 2026-11-30 Europe/Moscow",
-      "summary": "Владелец прямо поручил полноценно продолжить предыдущую работу, внести все его правки и взять из ASA Lab правила разработки, тесты и логи. Продолжение выполняется в существующем Studio; перенос в ASA Lab и изменение его серверов не входят в этот этап."
+      "source": "Owner instruction in current conversation, 2026-11-30 Europe/Moscow",
+      "summary": "Владелец явно поручил продолжить список аудита, отправить все результаты и наработки в main GitHub и обновить существующий сайт, чтобы видеть и контролировать результат. Повторное согласование этих действий не требуется."
     },
-    "checkpoint": "Implementation and source reviews complete. Full repository gate PASS on eaf896b…; subsequent one-byte EOF-only cleanup independently verified and all four bound suites rerun, 60/60 PASS. Final source digest 150bd1be1d3e579ca9d1e33b66842ef240972cfa34f049d180b2dc538a41995e. HTML/payload unchanged from actual Chrome checks: eight layouts, native palette hits, edited Python/C++ and Python arm 2/2. Exact committed-blob review and external delivery pending."
+    "checkpoint": "Recovered v18 source commit 3531f9cc7543a98393d132605f5b3774d19faa79 is committed and pushed to Sites source; official source-helper open confirmed it. All 588 product-source manifest files match the saved canonical 8-step PASS. README contradictions are corrected. Exact GitHub mirror and candidate CI are next; current public Site remains v16."
   },
   "program": {
     "controller": "Root agent coordinates existing owner-authorized recovery program",
     "slices": [
       {
-        "id": "governance",
+        "id": "last-bot-recovery",
         "status": "completed",
-        "goal": "Adapt actual ASA Lab rules, recovery, gates, development logs, provenance and GitHub CI.",
-        "evidence": "Final repository gate PASS; governance 16/16 and controller independent reading. assets/validation/governance-v17.json; assets/validation/gate-v17/."
+        "goal": "Reconcile attachments, source remote, mirror HEAD and exact-SHA CI.",
+        "evidence": "Sites helper f6b1249; GitHub 526fe5e5 / run 46317021730 success; source is clean v17; no durable v18 identified."
       },
       {
-        "id": "editor-recovery",
+        "id": "program-editor",
         "status": "completed",
-        "goal": "Correct save shortcuts/native field flush, family text transport and DO/ADC semantics.",
-        "evidence": "Final repository gate PASS, editor-recovery 16/16; Ctrl+S, actual reload and six-mode browser journeys confirmed."
+        "goal": "Working C++/Python highlighting, indentation, supported suggestions/reference, compact UI and Cyrillic Ctrl+S.",
+        "owner": "programming_audit"
       },
       {
-        "id": "text-runtime",
+        "id": "start-and-source-persistence",
         "status": "completed",
-        "goal": "Execute edited C++ and educational Python through the ASA Lab bounded interpreter, with simulation-time parity and explicit unsupported errors.",
-        "evidence": "assets/validation/text-runtime-v17.json: 26/26; eight real source-driven foam tasks 2/2. Read-only getter preserves exact prepared source through editor recreation. Independent language review 29/29 plus four repaired repros."
+        "goal": "На старт action and visible undo/redo; preserve authored scene and arm pose across running/paused/stopped save.",
+        "owner": "handoff_audit"
       },
       {
-        "id": "runtime-diagnostics",
+        "id": "asa-integration-audit",
         "status": "completed",
-        "goal": "Add bounded local lifecycle/error diagnostics export without student source or project contents.",
-        "evidence": "Final repository gate PASS, diagnostics 10/10. Bounded local allowlisted export, no source/project payload. Actual iframe browser download retrieval not confirmed; see qa/responsive-layout-v17.json."
+        "goal": "Verify actual ASA Lab profile rules and explain concrete host/electrical/lifecycle/data gaps.",
+        "owner": "asa_integration_audit"
       },
       {
-        "id": "compact-program-controls",
+        "id": "analog-sensor",
         "status": "completed",
-        "goal": "Replace expanded language/control switches with one compact accessible selector, preserving all workspaces and text drafts.",
-        "evidence": "Final repository gate PASS, program-ui 18/18 and editor-recovery 16/16. Browser exercised all six combinations and exact edited source execution."
-      },
-      {
-        "id": "palette-hit-target",
-        "status": "completed",
-        "goal": "Keep native Scratch flyout layers below palette controls and resizers; verify actual browser hit target and scale change.",
-        "evidence": "Native Scratch regression PASS and independent supplemental review PASS. Actual Chrome elementFromPoint returned BUTTON; ordinary clicks changed 100→90→80 at 390/320; category width 48 verified."
+        "goal": "Recover requested QTR-1A AO only after verified scope and real catalog/runtime behavior.",
+        "owner": "asa_integration_audit"
       },
       {
         "id": "release-verification",
         "status": "in_progress",
-        "goal": "Run full canonical gates, final browser verification and independent review; synchronize exact candidate to GitHub and the existing Site.",
-        "evidence": "Final gate PASS (115 v17 checks; full legacy suites; EGL), eight final browser layout cases PASS and full Python arm task 2/2. Source review PASS. Pending exact-commit comparison, source/GitHub synchronization, current-SHA CI and publication."
+        "goal": "Frozen-source full gate, independent review, browser journey, exact GitHub CI and same existing Site publication."
+      },
+      {
+        "id": "derived-geometry-evidence",
+        "status": "completed",
+        "owner": "asa_integration_audit",
+        "goal": "Regenerate source-bound mechanical Boolean proof and robot preview atlas using actual existing generators; preserve manufacturing source assets and test assertions.",
+        "evidence": "Actual unchanged mesh/Manifold and CPU turntable generators rerun; 49 scenes, 692 pairs, 871 Boolean operations; preview atlases byte-identical; focused PASS, stable source."
       }
     ]
   },
   "repositories": {
     "source": {
       "kind": "Sites",
-      "baselineCommit": "01b7d91abadb1d9de0b676b762b0fff315d66448",
-      "projectId": "appgprj_6b0aed90b114819194190656ff1f8d00"
+      "baselineCommit": "f6b124979de366de33a621e0a98c944f999e115c",
+      "projectId": "appgprj_6b0aed90b114819194190656ff1f8d00",
+      "lastObservedCommit": "3531f9cc7543a98393d132605f5b3774d19faa79",
+      "lastObservedAt": "2026-11-30T09:29:39.347782+00:00",
+      "observationMethod": "Official Sites source helper open; authenticated remote query and fetch"
     },
     "githubMirror": {
       "repository": "spikeal8-maker/asa-robotics-studio",
-      "baselineCommit": "823187759558dbfebe39c35aad6160d59060cc93",
+      "baselineCommit": "526fe5e5635f41348fe4286f6940dac235f1b008",
       "policy": "Independent history; synchronize exact source blobs and main.html. dist is generated only in the Sites source checkout. Never rebase these histories onto each other."
     },
     "upstreamRules": {
@@ -77,39 +80,76 @@
       "commit": "c63d19de69e63bcc9cb51e64ea35f3cabe600679"
     }
   },
-  "blocking": [],
+  "blocking": [
+    {
+      "id": "candidate-ci-pending",
+      "kind": "acceptance_blocker",
+      "scope": "studio",
+      "blocks": [
+        "publish",
+        "release",
+        "claim_release_ready"
+      ],
+      "reason": "Recovered v18 has current-source local, browser and independent review evidence and a verified pushed Sites source commit. The exact new GitHub mirror commit must complete CI before publication; v17 baseline CI does not clear this blocker."
+    }
+  ],
   "gates": {
     "required": [
       "gate:repository"
     ],
-    "last_known": {}
+    "last_known": {
+      "gate:repository": {
+        "commit": "526fe5e5635f41348fe4286f6940dac235f1b008",
+        "conclusion": "success",
+        "runId": 46317021730
+      }
+    }
   },
   "delivery": {
-    "code": "implemented, locally verified and independently reviewed; candidate frozen",
-    "githubCI": "NOT_RUN",
-    "siteDeployment": "NOT_RUN_FOR_CURRENT_CANDIDATE",
+    "code": "V18_SOURCE_COMMITTED_PUSHED_LOCAL_CANONICAL_PASS_BROWSER_PASS_REVIEW_PASS",
+    "githubCI": "BASELINE_V17_SUCCESS_V18_CANDIDATE_PENDING",
+    "siteDeployment": "VERSION_16_LIVE_V18_NOT_DEPLOYED",
     "asaLabDeployment": "NOT_REQUESTED",
-    "databaseActions": "NOT_REQUESTED",
-    "ownerAcceptance": "NOT_REQUESTED",
+    "databaseActions": "NONE",
+    "ownerAcceptance": "PENDING_AFTER_PUBLICATION",
+    "baseline": {
+      "sitesSource": "f6b124979de366de33a621e0a98c944f999e115c",
+      "githubCommit": "526fe5e5635f41348fe4286f6940dac235f1b008",
+      "githubRunId": 46317021730,
+      "conclusion": "success"
+    },
     "localGate": {
       "status": "PASS",
-      "runId": "2026-11-29T22-01-09-584Z-repository-18",
-      "sourceDigest": "eaf896b20e7314a689db0df9098d6e02468b1b89d6fec59248ee893299e40f72",
-      "evidence": "assets/validation/gate-v17/result.json"
+      "runId": "2026-11-30T08-49-23-671Z-repository-16",
+      "sourceDigest": "7e28a1db8db6c12c0a25fb8d4428f5471068da7aa4aed1ac1526c9c705605e1c",
+      "elapsedMs": 411718,
+      "sourceChangedDuringRun": false,
+      "steps": 8,
+      "baseCommit": "f6b124979de366de33a621e0a98c944f999e115c",
+      "workingTreeDirtyAtTest": true
     },
     "browser": {
       "status": "PASS",
-      "cases": 8,
-      "armTask": "2/2",
-      "evidence": "qa/responsive-layout-v17.json",
-      "physicalPhone": "NOT_RUN"
+      "evidence": "qa/responsive-layout-v18.json",
+      "layoutCases": 14,
+      "finalBuildLayoutCases": 6,
+      "physicalDeviceTest": false
     },
-    "sourceDigest": "150bd1be1d3e579ca9d1e33b66842ef240972cfa34f049d180b2dc538a41995e",
-    "postGateRepair": {
-      "status": "PASS",
-      "passed": 60,
-      "evidence": "assets/validation/gate-v17/eof-repair/result.json",
-      "effect": "Removed one trailing LF only; shipped HTML and payload unchanged"
+    "sourceRecovery": {
+      "commit": "3531f9cc7543a98393d132605f5b3774d19faa79",
+      "status": "REMOTE_VERIFIED",
+      "workingTreeAtAudit": "CLEAN",
+      "manifestFilesChecked": 588,
+      "manifestMismatches": 0,
+      "htmlSha256": "eec7f86e91106f190f6d4e35d7e853facbeab021519e352d6f58df90676128b2"
+    },
+    "recoveryClassification": {
+      "preflight": "RECOVERY_REQUIRED_KNOWN_DIFF_CLASSIFIED",
+      "dirtyPaths": [
+        "README.md"
+      ],
+      "owner": "history_recovery",
+      "decision": "Preserve assigned README-only changes; independently reviewed by controller. No unknown work or divergence."
     }
   }
 }

@@ -12,7 +12,8 @@
         "docs/delivery/",
         ".github/workflows/",
         "assets/asa-lab-v17/governance/",
-        "qa/governance-v17.test.mjs"
+        "qa/governance-v17.test.mjs",
+        ".gitignore"
       ],
       "read": [
         "docs/delivery/ASA_LAB_RULES_ADAPTATION.md",
@@ -58,14 +59,18 @@
         "src/program-ui-state-v17.js",
         "src/project-shortcuts-v17.js",
         "src/scratch-media-v15.js",
-        "src/scratch-workspace-v15.js"
+        "src/scratch-workspace-v15.js",
+        "src/program-text-editor-v18.js",
+        "qa/program-editor-v18.test.mjs"
       ],
       "read": [
+        "docs/requirements-v18.md",
         "docs/programming-v17.md",
         "docs/text-runtime-v17.md",
         "docs/requirements-v17.md"
       ],
       "tests": [
+        "node --test qa/program-editor-v18.test.mjs",
         "node --test --test-concurrency=1 qa/program-ui-v17.test.mjs qa/editor-recovery-v17.test.mjs qa/text-runtime-v17.test.mjs",
         "node --test qa/program-scratch-v15.test.mjs qa/program-simple-v16.test.mjs"
       ],
@@ -106,13 +111,18 @@
         "src/field-v13.css",
         "src/field-v14.css",
         "src/field-v9.css",
-        "src/field-zones-v17.js"
+        "src/field-zones-v17.js",
+        "src/field-start-v18.js",
+        "src/field-authoring-v18.js",
+        "qa/robot-start-v18.test.mjs"
       ],
       "read": [
+        "docs/requirements-v18.md",
         "docs/requirements-v17.md",
         "docs/physics-v17.md"
       ],
       "tests": [
+        "node --test qa/robot-start-v18.test.mjs",
         "node --test qa/field-ui-v17.test.mjs qa/editor-v12.test.mjs"
       ],
       "invariants": [
@@ -131,13 +141,27 @@
         "src/manipulator-task-runtime-v17.js",
         "src/manipulator-task-v17.js",
         "src/manipulator-v15.js",
-        "src/physics.js"
+        "src/physics.js",
+        "src/compatibility-v8.js",
+        "src/assembly-layout-v6.js",
+        "src/robot-model.js",
+        "src/electronics-view-v14.js",
+        "src/line-sensor-v18.js",
+        "qa/analog-sensor-v18.test.mjs",
+        "docs/analog-sensor-v18.md",
+        "qa/mechanics-v8-report.json",
+        "qa/export-mechanics-v8.mjs",
+        "qa/validate-mechanics-v8.py",
+        "qa/mechanics-v8.test.mjs"
       ],
       "read": [
+        "docs/analog-sensor-v18.md",
+        "docs/requirements-v18.md",
         "docs/physics-v17.md",
         "docs/requirements-v17.md"
       ],
       "tests": [
+        "node --test qa/analog-sensor-v18.test.mjs",
         "node --test qa/physics-v17.test.mjs qa/line-follow-v17.test.mjs"
       ],
       "invariants": [
@@ -154,7 +178,11 @@
         "src/scene.js",
         "src/render-detail-v15.js",
         "src/canvas-renderer.js",
-        "src/model-edges.js"
+        "src/model-edges.js",
+        "src/robot-preset-sprites-v14.js",
+        "assets/previews/",
+        "qa/render-robot-presets-v14.mjs",
+        "qa/previews-v14.test.mjs"
       ],
       "read": [
         "docs/render-quality-v17.md",
@@ -175,6 +203,7 @@
       "id": "integration",
       "paths": [
         "THIRD_PARTY_NOTICES.md",
+        "README.md",
         "build.mjs",
         "docs/asa-lab-integration-v17.md",
         "package-lock.json",
@@ -182,12 +211,21 @@
         "qa/collect-field-v17.mjs",
         "qa/main-dependencies-v17.mjs",
         "qa/package-v17.py",
+        "qa/package-v18.py",
         "qa/standalone-v17.test.mjs",
         "requirements-qa.txt",
         "src/index.html",
-        "src/main.js"
+        "src/main.js",
+        "docs/asa-lab-integration-audit-v18.md",
+        "docs/requirements-v18.md",
+        "VALIDATION-v18.md",
+        "qa/responsive-layout-v18.json",
+        "qa/program-editor-v18.jpg",
+        "qa/robot-start-v18.jpg",
+        "qa/python-narrow-v18.jpg"
       ],
       "read": [
+        "docs/asa-lab-integration-audit-v18.md",
         "docs/asa-lab-integration-v17.md",
         "docs/delivery/AGENT_CHANGE_WORKFLOW.md"
       ],

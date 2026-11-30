@@ -1,0 +1,49 @@
+{
+  "revision": 18,
+  "suite": "program-editor",
+  "passed": 22,
+  "failed": 0,
+  "checks": [
+    "Python tokens preserve Unicode, escaped strings, multiline strings and comment boundaries",
+    "both actual source editors render escaped colored tokens and line numbers",
+    "Enter creates Python block indentation and ignores punctuation in strings and comments",
+    "C++ Enter opens a brace pair and keeps the caret in the indented body",
+    "Tab and Shift+Tab indent selected lines without swallowing the following line",
+    "edit transactions use native insertText and never assign the complete textarea value",
+    "Ctrl/Cmd+Z, composition and ordinary navigation stay native",
+    "reference insertion preserves a nested Python body and its executable meaning",
+    "multiline snippets inserted on empty and populated lines retain every existing statement",
+    "snippet drag targets use the rendered line height, padding and scroll position",
+    "completions are language-aware, ignore strings/comments and insert an expression at its cursor",
+    "moving the caret by mouse after a completion never replaces intervening program lines",
+    "stale completion clicks reject changed source, moved caret and forward or backward selections",
+    "completion navigation keeps selection shortcuts native and dismisses obsolete ranges",
+    "setup and loop completions replace only the declared name and produce executable programs",
+    "declaration and call completions preserve existing arguments, bodies and the rest of an identifier",
+    "custom helper declarations stay untouched and completions in their bodies execute through calls",
+    "unconnected upstream modules are absent from the actual Arduino completion UI",
+    "all visible examples compile and execute for both languages, controls and robot families",
+    "selected C++/Python source in both control modes drives exact independent wheel commands",
+    "service strips remain hidden for drafts and legacy text while runtime errors stay visible",
+    "the 320-pixel editor constrains suggestions inside its width and keeps help on demand"
+  ],
+  "failures": [],
+  "metrics": {
+    "executedDeclarationCompletions": 8,
+    "executableExamples": 435
+  },
+  "sourceSha256": {
+    "src/program-editor-v14.js": "20a2390390c8f2ffa7df4bb81296d1be79525dcf200b2691c771d7ed865f1432",
+    "src/program-text-editor-v18.js": "d8274c64bad9b8ed2e03ea9695226bd49069ebca35482f3a5027a5ef187b89a6",
+    "src/program-code-reference-v17.js": "71230847c1d32bf956a4e094c243dc4e13d36e4748a1526ee4b2ef2f077ba516",
+    "src/program-scratch-v15.css": "e9c1ef163b31a1a5bb2567f69753c25d3bef835507ec7a68ce5076247b834a6a",
+    "src/program-source-compiler-v17.js": "526f69b032c3a7033007313623c32c7be44624eaf14d38f1a7cca00221d41768",
+    "src/program-source-runtime-v17.js": "62e3de8cd233d1e58272029129d66496fa8ce570a1d690cf0e56729db68372b8",
+    "src/program-runtime-v14.js": "5469bc21f719b09bac05546a5f82b513abbc7c2296a2cd407f85b28c6b761082",
+    "src/project-shortcuts-v17.js": "52d3ce0be6b2fdabc11274d2a15d25b5e2ddefc1f8aa899f2e6b502c27375639",
+    "qa/program-editor-v18.test.mjs": "e1c3d030c0b89e7034e0703b08fa2a8c13acc45d569a7e485cb5ff757b620b43"
+  },
+  "editorDOMTest": true,
+  "browserNativeUndo": "NOT_RUN",
+  "browserLayout": "NOT_RUN"
+}

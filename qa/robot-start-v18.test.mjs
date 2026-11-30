@@ -1,0 +1,217 @@
+import test,{after} from 'node:test';
+import {JSDOM} from 'jsdom';
+import {resolveRobotStartV18} from '../src/field-start-v18.js';
+import {createFieldUI} from '../src/field-ui-v9.js';
+import {generateProgramCodeV14} from '../src/program-runtime-v14.js';
+import {stepSimulation} from '../src/physics.js';
+import {createView} from '../src/scene.js';
+import {CanvasSceneRenderer} from '../src/canvas-renderer.js';
+import {fakeDom} from './dom-harness-v16.mjs';
+import {MAIN_DEPENDENCIES_V17} from './main-dependencies-v17.mjs';
+import {normalizeManipulator,createManipulatorConfig,MANIPULATOR_PRESETS,MANIPULATOR_LIMITS} from '../src/manipulator-v15.js';
+import {normalizeProgramV14,stepProgramV14,resetProgramV14,templateProgramV14,templateArmProgramV15} from '../src/program-runtime-v14.js';
+import {applyCourseWidth} from '../src/field-controls-v14.js';
+import {programToScratchStateV15} from '../src/program-scratch-adapter-v15.js';
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import vm from 'node:vm';
+import {SLOT_LABELS,defaultRobotParts,kitParts,getComponent,normalizeRobot as normalizeCatalogRobot,getAssemblyIssues} from '../src/catalog.js';
+import {getRobotMechanics,getRobotMassProperties,getRobotPusherPose} from '../src/robot-model.js';
+import {getStandardCompatibilityIssues} from '../src/compatibility-v8.js';
+import {validateCustomParts,getCustomComponent,customGeometryWarnings} from '../src/custom-parts-v8.js';
+import {readAssemblySettings,migrateStarterLayoutV8} from '../src/layout-settings-v6.js';
+import {FIELD_PRESETS,makeFieldObject,normalizeFieldObject,createFieldPresetV9,getFieldVariant} from '../src/field-catalog-v9.js';
+import {applyFieldPropertyPatch,getFieldObjectExtents} from '../src/field-properties-v10.js';
+import {normalizeFieldMark,translatedFieldMark} from '../src/field-annotations-v11.js';
+import {resetSimulation,invalidateSimulation,placeRobotOnSurface,placeFieldObject} from '../src/physics.js';
+import {createPusherExperiment} from '../src/pusher-experiment-v6.js';
+import {createFieldDocument,parseFieldDocument,fieldDocumentFingerprint,createFieldLibrary,FIELD_LIBRARY_STORAGE_KEY} from '../src/field-library-v12.js';
+import {createFieldWorkspaceManager} from '../src/field-manager-ui-v12.js';
+
+// Execute actual production main.js functions. Only rendering, DOM creation,
+// notifications and storage are boundary doubles; production normalizers run.
+const source=readFileSync(new URL('../src/main.js',import.meta.url),'utf8');
+function actualFunction(name){const start=source.indexOf('function '+name+'(');assert.ok(start>=0,'Production handler '+name);let end=source.indexOf('\n',start);while(end>=0){const text=source.slice(start,end);try{new vm.Script('('+text+')');return text;}catch(e){if(!(e instanceof SyntaxError))throw e;}end=source.indexOf('\n',end+1);}throw Error('Cannot extract '+name);}
+const declarations=source.slice(source.indexOf('const clone='),source.indexOf('function button('));
+const restoreSaved=source.split('\n').find(line=>line.startsWith('try{const raw=localStorage.getItem(STORE)'));
+const names=['normalizeRobot','adaptRearSupport','compactRobot','projectData','historyData','checkpoint','pause','stop','editStart','editEnd','restoreSnapshot','undo','redo','markDirty','saveProject','validateProject','applyFieldDocument','protectedFieldResize','changeFieldSetting','loadFieldPreset','mergePatch','returnRobotToStartV18','editRobotFieldPose','play','reset','programDriveStep','editManipulatorControlV18','editFieldObject','addObject','deleteSelected','duplicateSelected','copySelected','pasteSelection','editLineMark','settingChange','makeView'];
+function mainHarness(saved={}){
+ const calls=[],messages=[],storage=new Map(Object.entries(saved));
+ const context=vm.createContext({...MAIN_DEPENDENCIES_V17,resolveRobotStartV18,normalizeManipulator,createManipulatorConfig,MANIPULATOR_PRESETS,MANIPULATOR_LIMITS,placeRobotOnSurface,getFieldVariant,translatedFieldMark,select:()=>{},handlePartMove:()=>{},normalizeProgramV14:raw=>{calls.push('normalizeProgram');return normalizeProgramV14(raw);},stepProgramV14,resetProgramV14:state=>{calls.push('resetProgram');return resetProgramV14(state);},templateProgramV14,templateArmProgramV15,applyCourseWidth,...Object.fromEntries(['refreshViews','renderToolbar','renderInspector','renderWorkspace','updateMetrics','updateHistory','updateSaveStatus'].map(k=>[k,()=>calls.push(k)])),structuredClone,Blob,
+  console:{info:(...args)=>messages.push(args.join(' ')),error:(...args)=>messages.push(args.join(' '))},SLOT_LABELS,defaultRobotParts,kitParts,getComponent,normalizeCatalogRobot:robot=>{calls.push('normalizeCatalogRobot');return normalizeCatalogRobot(robot);},getAssemblyIssues,getRobotMechanics,getRobotMassProperties,getRobotPusherPose,getStandardCompatibilityIssues,validateCustomParts,getCustomComponent,customGeometryWarnings,readAssemblySettings,migrateStarterLayoutV8,makeFieldObject,normalizeFieldObject,createFieldPresetV9,applyFieldPropertyPatch,getFieldObjectExtents,normalizeFieldMark,createPusherExperiment,
+  invalidateSimulation:state=>{calls.push('invalidate');return invalidateSimulation(state);},toast:message=>messages.push(message),localStorage:{getItem:key=>storage.get(key)??null,setItem:(key,value)=>storage.set(key,value)},
+  window:{matchMedia:()=>({matches:false}),Robotics3D:{placeFieldObject,createView:(_container,options)=>{context.fieldViewOptions=options;return {};},resetSimulation:(...args)=>{calls.push('resetSimulation');return resetSimulation(...args);}}},mockFieldUI:{select:()=>calls.push('select'),close:()=>calls.push('close'),refreshPanel:()=>calls.push('panel')},mockMainView:{fit:()=>calls.push('fit'),setCamera:(...args)=>calls.push(['camera',...args])},mockAudio:{setEnabled:(...args)=>calls.push(['audio',args[0]]),unlock:()=>calls.push('unlock')}
+ });
+ vm.runInContext(names.map(actualFunction).join('\n')+'\n'+declarations+'\n'+restoreSaved+'\nfieldUI=mockFieldUI;mainView=mockMainView;fieldAudio=mockAudio;',context,{filename:'actual-main-v12-handlers.js'});
+ const run=text=>vm.runInContext(text,context);return{calls,messages,storage,context,run,get state(){return run('state');},get baseline(){return run('baselineObjects');},get history(){return run('history');},call:(name,...args)=>context[name](...args),setObjects(objects){context.fixtureObjects=structuredClone(objects);run('state.objects=fixtureObjects;baselineObjects=clone(state.objects);');}};
+}
+const copy=v=>structuredClone(v),near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,`${a} != ${b}`);
+const checks=[];
+const check=(name,run)=>test(name,async()=>{try{await run();checks.push({name,passed:true});}catch(error){checks.push({name,passed:false,error:error.message});throw error;}});
+after(()=>{
+ const paths=['src/main.js','src/field-authoring-v18.js','qa/main-dependencies-v17.mjs','src/field-start-v18.js','src/field-ui-v9.js','src/physics.js','src/manipulator-v15.js','src/field-runtime-v9.js','qa/robot-start-v18.test.mjs'];
+ writeFileSync('assets/validation/robot-start-v18.json',JSON.stringify({revision:18,suite:'robot-start-and-persistence',passed:checks.filter(c=>c.passed).length,failed:checks.filter(c=>!c.passed).length,scope:'Actual production main handlers, production physics and source executor; real field-panel DOM clicks and actual scene transforms with renderer boundary capture. Browser layout and physical robot are not covered.',checks,sourceSha256:Object.fromEntries(paths.map(path=>[path,createHash('sha256').update(readFileSync(path)).digest('hex')]))},null,2)+'\n');
+});
+
+check('start resolver chooses the active zone and uses absolute direction, never rotation plus direction',()=>{
+ const first=makeFieldObject('zone-start','first',{x:-.7,z:.6,rotation:.3,direction:1.2}),active=makeFieldObject('zone-start','active',{x:.6,z:-.4,rotation:1.5,direction:-.8});
+ const state={objects:[first,active],field:{start:{x:-.7,z:.6,yaw:.1}},sim:{course:{events:[{type:'start',id:'active'}]}}};
+ assert.deepEqual(resolveRobotStartV18(state),{x:.6,z:-.4,yaw:-.8,zoneId:'active'});
+ state.sim={};assert.equal(resolveRobotStartV18(state).zoneId,'first');state.field.start={x:0,z:0,yaw:.1};assert.equal(resolveRobotStartV18(state).zoneId,'first');
+ active.direction=null;state.selected={kind:'object',id:'active'};near(resolveRobotStartV18(state).yaw,1.5);
+ state.objects=[];state.field.start={x:.2,z:-.3,yaw:.8,y:.06};assert.deepEqual(resolveRobotStartV18(state),{...state.field.start,zoneId:null});
+});
+
+check('ordinary Run keeps the user placement; return to start stops running and paused experiments and resets execution',()=>{
+ for(const paused of [false,true]){
+  const h=mainHarness(),zone=makeFieldObject('zone-start','start',{x:.5,z:-.4,rotation:1.4,direction:.7});h.setObjects([zone]);h.state.field.start={x:-.4,z:.45,yaw:-.6};
+  h.call('editRobotFieldPose',{x:-.4,z:.45,yaw:-.6});h.call('play');near(h.state.sim.x,-.4);near(h.state.sim.z,.45);near(h.state.sim.yaw,-.6);
+  h.state.sim.time=3;h.state.sim.x=.12;h.state.sim.z=.2;h.state.sim.yaw=-1;h.state.sim.left=.5;h.state.sim.right=.3;h.state.sim.course={events:[]};
+  if(paused)h.call('pause');const historyBefore=h.history.length;assert.equal(h.call('returnRobotToStartV18'),true);
+  assert.equal(h.history.length,historyBefore+1);assert.equal(h.state.sim.running,false);assert.equal(h.state.sim.paused,false);near(h.state.sim.time,0);near(h.state.sim.left,0);near(h.state.sim.right,0);
+  near(h.state.sim.x,.5);near(h.state.sim.z,-.4);near(h.state.sim.yaw,.7);assert.equal(h.state.sim.course.events[0].id,'start');
+  assert.equal(h.state.sim.programRuntime,undefined);near(h.state.field.start.x,.5);assert.deepEqual(copy(h.state.selected),{kind:'robot',id:'robot'});
+ }
+});
+
+check('undo and redo restore both authored launch and actual rendered robot transforms',()=>{
+ const h=mainHarness(),zone=makeFieldObject('zone-start','start',{x:.5,z:-.4,direction:.9});h.setObjects([zone]);h.call('editRobotFieldPose',{x:-.4,z:.45,yaw:-.6});
+ const dom=fakeDom(),originalRender=CanvasSceneRenderer.prototype.render,rendered=[];let view;
+ CanvasSceneRenderer.prototype.render=function(scene){const robot=scene.children.find(child=>child.children.some(node=>node.name==='chassis'));assert.ok(robot,'actual rendered robot group');rendered.push({x:robot.position.x,y:robot.position.y,z:robot.position.z,yaw:robot.rotation.y});};
+ try{
+  view=createView(new dom.Node(),{state:h.state,kind:'field',mini:true});const paint=()=>{view.setState(h.state);dom.step();assert.ok(rendered.length);return rendered.at(-1);};
+  near(paint().x,-.4);h.call('returnRobotToStartV18');near(paint().x,.5);near(rendered.at(-1).yaw,.9);
+  h.call('undo');near(h.state.field.start.x,-.4);near(h.state.sim.x,-.4);near(paint().x,-.4);near(rendered.at(-1).yaw,-.6);
+  h.call('redo');near(h.state.field.start.x,.5);near(h.state.sim.x,.5);near(paint().x,.5);near(rendered.at(-1).yaw,.9);
+  stepSimulation(h.state,0,{});near(h.state.sim.x,.5);assert.equal(h.state.sim.running,false);assert.equal(h.state.sim.paused,false);
+ }finally{view?.dispose();CanvasSceneRenderer.prototype.render=originalRender;dom.restore();}
+});
+
+check('return to start without a zone uses saved placement and respects the robot edit lock',()=>{
+ const h=mainHarness();h.setObjects([]);h.call('editRobotFieldPose',{x:-.35,z:.4,yaw:.8});h.state.sim.x=.6;h.state.sim.z=-.3;h.state.sim.yaw=-1;
+ h.state.field.robotEditLocked=true;const before=copy(h.state.sim),history=h.history.length;assert.equal(h.call('returnRobotToStartV18'),false);assert.deepEqual(copy(h.state.sim),before);assert.equal(h.history.length,history);
+ h.state.field.robotEditLocked=false;assert.equal(h.call('returnRobotToStartV18'),true);near(h.state.sim.x,-.35);near(h.state.sim.z,.4);near(h.state.sim.yaw,.8);
+});
+
+check('start placement and reload preserve actual platform support and an equivalent bounded heading',()=>{
+ const h=mainHarness(),platform=makeFieldObject('platform-30','platform',{x:.2,z:.2}),zone=makeFieldObject('zone-start','start',{x:.2,z:.2,direction:Math.PI*4+.4});
+ h.setObjects([platform,zone]);h.call('returnRobotToStartV18');near(h.state.sim.y,platform.height);near(h.state.sim.yaw,.4);near(h.state.field.start.y,platform.height);
+ h.call('saveProject');const reopened=mainHarness(Object.fromEntries(h.storage));resetSimulation(reopened.state,{preserveObjectPose:true});near(reopened.state.sim.y,platform.height);near(reopened.state.sim.yaw,.4);
+});
+
+check('save, validation and reload retain authored objects while running, paused, stopped and reset',()=>{
+ const h=mainHarness(),ball=makeFieldObject('ball-pool-50','ball',{x:.2,z:.1});h.setObjects([ball]);h.call('play');
+ const initial=copy(h.baseline);h.state.objects[0].x=.8;h.state.objects[0].z=-.3;h.state.objects[0].vx=2;
+ for(const action of [null,'pause','stop','reset']){
+  if(action)h.call(action);const live=copy(h.state.objects);h.call('saveProject');assert.deepEqual(copy(h.state.objects),live,'save does not mutate the current experiment');
+  const saved=JSON.parse(h.storage.get('asa-robotics-studio-v17'));assert.deepEqual(saved.objects,initial,action||'running');
+  const reopened=mainHarness(Object.fromEntries(h.storage));near(reopened.state.objects[0].x,.2);near(reopened.state.objects[0].z,.1);assert.equal('vx'in saved.objects[0],false);
+ }
+ h.call('editStart',{id:'ball'});h.state.objects[0].x=.35;h.call('editEnd',{id:'ball'});h.call('saveProject');near(JSON.parse(h.storage.get('asa-robotics-studio-v17')).objects[0].x,.35,'explicit author edit updates baseline');
+});
+
+check('history around a running return-to-start never promotes runtime objects into saved authoring data',()=>{
+ const h=mainHarness(),ball=makeFieldObject('ball-pool-50','ball',{x:.2,z:.1}),zone=makeFieldObject('zone-start','start',{x:-.5,z:-.4});h.setObjects([ball,zone]);h.call('play');h.state.objects[0].x=.7;
+ h.call('returnRobotToStartV18');h.call('undo');near(h.state.objects[0].x,.7);h.call('saveProject');near(JSON.parse(h.storage.get('asa-robotics-studio-v17')).objects[0].x,.2);
+ h.call('redo');h.call('saveProject');near(JSON.parse(h.storage.get('asa-robotics-studio-v17')).objects[0].x,.2);
+});
+
+function movedFieldFixture(){
+ const h=mainHarness(),a=makeFieldObject('block-wood','A',{x:-.3,z:.1,rotation:.2,locked:false}),b=makeFieldObject('ball-pool-50','B',{x:.2,z:.1});h.setObjects([a,b]);h.state.lines=[{id:'line',points:[[0,0],[0,.4]],width:.02,color:'#252d3d'}];h.call('play');
+ Object.assign(h.state.objects[0],{x:-.7,z:-.4,y:.15,rotation:.8,quaternion:[0,Math.sin(.4)*(1+1e-12),0,Math.cos(.4)*(1+1e-12)],physicsPosition:[-.7,.15+a.height/2,-.4],vx:1,vy:2,vz:3,outOfArena:true});
+ Object.assign(h.state.objects[1],{x:.8,z:-.3,vx:2,vy:1,vz:-1});return h;
+}
+const authoredObject=(h,id)=>copy(h.call('projectData').objects.find(object=>object.id===id));
+const documentPose=object=>Object.fromEntries(['x','y','z','rotation','quaternion','physicsPosition'].filter(key=>key in object).map(key=>[key,copy(object[key])]));
+function noRuntimeFields(objects){for(const object of objects)for(const key of ['vx','vy','vz','outOfArena'])assert.equal(key in object,false,`${object.id} leaked ${key}`);}
+
+check('inspector edits preserve the edited and unrelated objects authored poses after a paused experiment',()=>{
+ const h=movedFieldFixture(),initialA=authoredObject(h,'A'),initialB=authoredObject(h,'B');h.call('pause');
+ h.call('editFieldObject','A',{color:'#114477'});const coloured=authoredObject(h,'A');assert.equal(coloured.color,'#114477');assert.deepEqual(documentPose(coloured),documentPose(initialA));assert.deepEqual(authoredObject(h,'B'),initialB);
+ near(h.state.objects[0].x,-.7);near(h.state.objects[0].z,-.4);assert.ok(h.state.objects[0].quaternion,'visible runtime orientation remains independent');
+ h.call('editFieldObject','A',{x:-.5});const moved=authoredObject(h,'A');near(moved.x,-.5);near(moved.z,initialA.z);near(moved.y,initialA.y);near(moved.rotation,initialA.rotation);assert.equal('quaternion'in moved,false);assert.deepEqual(authoredObject(h,'B'),initialB);
+ noRuntimeFields(h.call('projectData').objects);h.call('saveProject');h.call('stop');h.call('saveProject');const reopened=mainHarness(Object.fromEntries(h.storage));assert.deepEqual(documentPose(reopened.state.objects[0]),documentPose(moved));assert.deepEqual(authoredObject(reopened,'B'),initialB);
+});
+
+check('add, delete, duplicate and paste change only their explicit object identities through save, history and reset',()=>{
+ for(const action of ['add','delete','duplicate','paste']){
+  const h=movedFieldFixture(),initialA=authoredObject(h,'A'),initialB=authoredObject(h,'B');h.state.selected={kind:'object',id:'A'};
+  if(action==='add')h.call('addObject','can-330-empty',{x:.4,z:.4});else if(action==='delete')h.call('deleteSelected');else if(action==='duplicate')h.call('duplicateSelected');else{h.call('copySelected');h.call('pasteSelection');}
+  const expected=copy(h.call('projectData').objects),live=copy(h.state.objects);assert.deepEqual(authoredObject(h,'B'),initialB,action);if(action!=='delete')assert.deepEqual(authoredObject(h,'A'),initialA,action);else assert.equal(authoredObject(h,'A'),undefined);
+  noRuntimeFields(expected);assert.equal(expected.length,action==='delete'?1:3);h.call('saveProject');assert.deepEqual(JSON.parse(h.storage.get('asa-robotics-studio-v17')).objects,expected);
+  h.call('undo');assert.deepEqual(authoredObject(h,'A'),initialA);assert.deepEqual(authoredObject(h,'B'),initialB);near(h.state.objects.find(object=>object.id==='B').x,.8);
+  h.call('redo');assert.deepEqual(copy(h.call('projectData').objects),expected);for(const object of live)assert.deepEqual(documentPose(h.state.objects.find(item=>item.id===object.id)),documentPose(object));
+  h.call('stop');h.call('saveProject');assert.deepEqual(JSON.parse(h.storage.get('asa-robotics-studio-v17')).objects,expected);h.call('reset');for(const object of expected)assert.deepEqual(documentPose(h.state.objects.find(item=>item.id===object.id)),documentPose(object));
+ }
+});
+
+check('real main scene callbacks author only the dragged object delta and preserve distinct visible history poses',()=>{
+ const h=movedFieldFixture(),initial=copy(h.call('projectData').objects);h.call('makeView',{},'field');const callbacks=h.context.fieldViewOptions;assert.equal(typeof callbacks.onMove,'function');
+ callbacks.onEditStart({kind:'object',id:'A'});const a=h.state.objects[0];a.x=-.55;h.state.objects[1].x=.9;
+ callbacks.onMove('A',Object.fromEntries(['x','y','z','rotation','width','height','depth','quaternion','physicsPosition'].filter(key=>key in a).map(key=>[key,a[key]])));callbacks.onEditEnd({kind:'object',id:'A'});
+ const edited=copy(h.call('projectData').objects);near(edited[0].x,-.55);near(edited[0].z,initial[0].z);near(edited[0].rotation,initial[0].rotation);assert.equal('quaternion'in edited[0],false);assert.deepEqual(edited[1],initial[1]);noRuntimeFields(edited);
+ h.call('undo');assert.deepEqual(copy(h.call('projectData').objects),initial);near(h.state.objects[0].x,-.7);near(h.state.objects[1].x,.8);
+ h.call('redo');assert.deepEqual(copy(h.call('projectData').objects),edited);near(h.state.objects[0].x,-.55);near(h.state.objects[1].x,.9);h.call('reset');near(h.state.objects[0].x,-.55);near(h.state.objects[0].z,.1);near(h.state.objects[1].x,.2);
+});
+
+check('line and unrelated editing transactions never capture runtime field props',()=>{
+ const h=movedFieldFixture(),initial=copy(h.call('projectData').objects);h.call('makeView',{},'field');const callbacks=h.context.fieldViewOptions;
+ callbacks.onEditStart({kind:'line',id:'line'});callbacks.onLineMove('line',{points:[[0,0],[.2,.4]]});h.state.objects[1].x=.9;callbacks.onEditEnd({kind:'line',id:'line'});assert.deepEqual(copy(h.call('projectData').objects),initial);
+ // Imported line IDs occupy a different collection and may equal a prop ID.
+ h.state.lines[0].id='A';callbacks.onEditStart({kind:'line',id:'A'});h.state.objects[0].x=-.75;callbacks.onEditEnd({kind:'line',id:'A'});assert.deepEqual(copy(h.call('projectData').objects),initial);
+ h.call('editLineMark','A','lineColor','#445577');assert.equal(h.state.lines[0].color,'#445577');assert.deepEqual(copy(h.call('projectData').objects),initial);h.call('editStart');h.state.objects[0].x=-.8;h.call('editEnd');assert.deepEqual(copy(h.call('projectData').objects),initial);
+ h.call('undo');assert.deepEqual(copy(h.call('projectData').objects),initial);h.call('redo');h.call('saveProject');assert.deepEqual(JSON.parse(h.storage.get('asa-robotics-studio-v17')).objects,initial);
+});
+
+check('field resize clamps authored and live placements independently and protects authored locked poses',()=>{
+ const h=movedFieldFixture(),initial=copy(h.call('projectData').objects);h.call('changeFieldSetting','width',1);const saved=copy(h.call('projectData').objects);
+ near(saved[0].x,initial[0].x);near(saved[1].x,initial[1].x);near(saved[0].z,initial[0].z);near(h.state.objects[1].x,.475);assert.notEqual(h.state.objects[0].x,saved[0].x);noRuntimeFields(saved);
+ h.call('reset');near(h.state.objects[0].x,initial[0].x);near(h.state.objects[1].x,initial[1].x);
+ const locked=mainHarness();locked.setObjects([makeFieldObject('block-wood','locked',{x:.8,z:0,editLocked:true})]);locked.state.objects[0].x=.1;const width=locked.state.field.width;assert.equal(locked.call('protectedFieldResize','width',1),true);locked.call('changeFieldSetting','width',1);near(locked.state.field.width,width);near(authoredObject(locked,'locked').x,.8);
+});
+
+check('legacy inspector colour and width handlers also preserve the authored arena',()=>{
+ const h=movedFieldFixture(),initial=copy(h.call('projectData').objects);h.state.selected={kind:'object',id:'A'};
+ h.call('settingChange',{dataset:{setting:'object-color'},type:'color',value:'#556677'});assert.equal(authoredObject(h,'A').color,'#556677');assert.deepEqual(documentPose(authoredObject(h,'A')),documentPose(initial[0]));assert.deepEqual(authoredObject(h,'B'),initial[1]);
+ h.call('settingChange',{dataset:{setting:'field-width'},type:'number',value:'1'});near(authoredObject(h,'A').x,initial[0].x);near(authoredObject(h,'B').x,initial[1].x);noRuntimeFields(h.call('projectData').objects);
+});
+
+check('arm save uses authored angles and targets for running, pause, stop and reset without moving the live arm',()=>{
+ for(const kind of ['articulated','parallel']){
+  const h=mainHarness();h.setObjects([]);h.state.robot.manipulator=createManipulatorConfig(kind);h.call('normalizeRobot',h.state.robot);h.state.program.workspace=templateArmProgramV15(h.state.robot);
+  h.call('play');const authored=copy(h.state.sim.armStartPose);h.state.sim.time=4;h.state.robot.manipulator.angles[0]=37;h.state.robot.manipulator.targets[0]=52;h.state.robot.manipulator.gripper=.2;h.state.robot.manipulator.targetGripper=.1;
+  for(const action of [null,'pause','stop','reset']){
+   if(action)h.call(action);const live=copy(h.state.robot.manipulator);h.call('saveProject');const saved=JSON.parse(h.storage.get('asa-robotics-studio-v17'));
+   assert.deepEqual(saved.robot.manipulator,authored,kind+' '+action);assert.deepEqual(copy(h.state.robot.manipulator),live,'saving leaves actual arm untouched');
+   const reopened=mainHarness(Object.fromEntries(h.storage));assert.deepEqual(copy(reopened.state.robot.manipulator),authored);
+  }
+ }
+});
+
+check('explicit manual arm controls update authored joints, gripper and speed without stale resume targets',()=>{
+ const h=mainHarness();h.state.robot.manipulator=createManipulatorConfig('parallel');h.call('normalizeRobot',h.state.robot);h.state.program.workspace=templateArmProgramV15(h.state.robot);h.call('play');h.state.sim.time=2;h.state.robot.manipulator.angles[0]=35;h.call('pause');assert.ok(h.state.sim.armResumeTargets);
+ assert.equal(h.call('editManipulatorControlV18','joint',0,48),true);assert.equal(h.call('editManipulatorControlV18','gripper',null,25),true);assert.equal(h.call('editManipulatorControlV18','speed',null,80),true);assert.equal(h.state.sim.armResumeTargets,undefined);
+ const saved=h.call('projectData');near(saved.robot.manipulator.angles[0],48);near(saved.robot.manipulator.targets[0],48);near(saved.robot.manipulator.gripper,.25);near(saved.robot.manipulator.targetGripper,.25);near(saved.robot.manipulator.speed,80);
+});
+
+check('return-to-start persists and a repeated edited C++ run still executes the selected source',()=>{
+ const h=mainHarness(),zone=makeFieldObject('zone-start','start',{x:.5,z:-.4,direction:.6});h.setObjects([zone]);h.state.program.mode='cpp';h.state.program.workspace=templateProgramV14('straight','simple',{speed:20});
+ const text=generateProgramCodeV14({...h.state.program,workspace:templateProgramV14('straight','simple',{speed:43})},h.state.robot,'cpp');h.state.program.codeDrafts={'mobile:simple:cpp':{text,generatedFrom:'edited-test'}};
+ h.call('play');near(h.call('programDriveStep',.01).left,.43);h.state.sim.x=.2;h.call('returnRobotToStartV18');h.call('saveProject');
+ const reopened=mainHarness(Object.fromEntries(h.storage));resetSimulation(reopened.state,{preserveObjectPose:true});near(reopened.state.sim.x,.5);near(reopened.state.sim.z,-.4);near(reopened.state.sim.yaw,.6);
+ reopened.call('play');near(reopened.call('programDriveStep',.01).left,.43);assert.equal(reopened.state.sim.programRuntime.sourceAuthority,'text');
+});
+
+check('actual compact robot panel places the two buttons together, dispatches return and disables it when locked',()=>{
+ const h=mainHarness(),zone=makeFieldObject('zone-start','start',{x:.5,z:-.4,direction:.6});h.setObjects([zone]);
+ const dom=new JSDOM('<aside id="sidebar"></aside><main id="field"></main>',{pretendToBeVisual:true,url:'https://studio.invalid/'});
+ const globals=['window','document','matchMedia','IntersectionObserver','requestAnimationFrame','cancelAnimationFrame'],previous=new Map(globals.map(key=>[key,Object.getOwnPropertyDescriptor(globalThis,key)]));let ui;
+ Object.assign(globalThis,{window:dom.window,document:dom.window.document,matchMedia:()=>({matches:false}),IntersectionObserver:class{observe(){}disconnect(){}},requestAnimationFrame:()=>1,cancelAnimationFrame(){}});
+ try{
+  ui=createFieldUI({getState:()=>h.state,onRobotStart:()=>h.call('returnRobotToStartV18'),onRobotInspect:()=>h.calls.push('inspect')});ui.render(document.querySelector('#sidebar'),document.querySelector('#field'));ui.select({kind:'robot',id:'robot'});
+  const footer=document.querySelector('.fu-detail-panel.is-robot footer'),buttons=footer.querySelectorAll('button');assert.deepEqual([...buttons].map(button=>button.textContent),['Сборка робота','На старт']);
+  buttons[0].click();assert.ok(h.calls.includes('inspect'));buttons[1].click();near(h.state.sim.x,.5);near(h.state.sim.yaw,.6);
+  h.state.field.robotEditLocked=true;ui.refreshPanel();const locked=document.querySelector('[data-fu-action="robot-start"]');assert.equal(locked.disabled,true);const history=h.history.length;locked.click();assert.equal(h.history.length,history);
+ }finally{ui?.disposeViews();dom.window.close();for(const[key,value]of previous)if(value)Object.defineProperty(globalThis,key,value);else delete globalThis[key];}
+});

@@ -1,3 +1,4 @@
+import {QTR_1A_V18,isQtr1aV18} from './line-sensor-v18.js';
 /** Shared manufacturing/assembly contract. Lengths are metres; +Y up,
  * front is -Z. Hole centres are in the source plate frame, not a visual grid.
  * Both decks use the same revised plate. Original uploaded files remain intact.
@@ -99,7 +100,7 @@ export function componentPlacementDefaultsV6(config, layout) {
     breadboard: { x: ASSEMBLY_V6.breadboard.x, z: ASSEMBLY_V6.breadboard.z, y: 0, deck, rotation: ASSEMBLY_V6.breadboard.rotation },
     sensor: { x: 0, z: upperServo ? ASSEMBLY_V6.range.underUpperZ : ASSEMBLY_V6.range.z,
       y: 0, deck: upperServo ? 'underUpper' : deck, rotation: 0 },
-    lineSensor: { x: 0, z: 0, y: -lineSupportHeightV7(layout.baseY,config.lineSensorLayout) - layout.thickness, deck: 'base', rotation: 0 },
+    lineSensor: { x: 0, z: 0, y: isQtr1aV18(layout.p.lineSensor) ? QTR_1A_V18.defaultGap + QTR_1A_V18.height - layout.baseY - layout.thickness : -lineSupportHeightV7(layout.baseY,config.lineSensorLayout) - layout.thickness, deck: 'base', rotation: 0 },
     servo: { x: layout.servoMount.x, z: layout.servoMount.z, y: -servoThickness - (layout.servoMount.adapterHeight || 0), deck: upperServo ? 'upper' : 'base', rotation: 0 },
     auxServo: { x: .030, z: .038, y: 0, deck, rotation: 0 }
   };

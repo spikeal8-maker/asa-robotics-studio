@@ -6,7 +6,7 @@ export const STANDALONE_REPORT = 'assets/validation/standalone-v17.json';
 export function buildEvidence(root, html, payloadSha256) {
   const source = sourceManifest(root);
   return {
-    revision: 17, passed: true, failed: 0,
+    revision: 18, passed: true, failed: 0,
     method: 'Build output bound to the complete canonical source manifest; generated HTML and validation output excluded from inputs',
     sourceDigest: source.digest, sourceSha256: source.files,
     htmlSha256: sha256(html), htmlBytes: Buffer.byteLength(html), payloadSha256,

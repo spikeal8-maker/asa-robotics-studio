@@ -52,6 +52,17 @@ check('Ctrl/Cmd+S inside the real source editor saves the complete project and p
     }finally{h.dispose();}
   }
 });
+check('physical Ctrl/Cmd+S saves Russian-layout source and ignores composition and Alt',()=>{
+  for(const modifier of ['ctrlKey','metaKey']){
+    const h=saveHarness();try{
+      const area=h.container.querySelector('.ps-code'),text='// русский текст\nvoid loop(){wait(.02);}';area.value=text;
+      const key=new h.dom.window.KeyboardEvent('keydown',{key:'ы',code:'KeyS',[modifier]:true,bubbles:true,cancelable:true});area.dispatchEvent(key);
+      assert.equal(key.defaultPrevented,true);assert.equal(h.read().program.codeDrafts[programCodeKeyV17(h.state.program,h.state.robot)].text,text);
+      for(const extra of [{isComposing:true},{altKey:true}]){const skipped=new h.dom.window.KeyboardEvent('keydown',{key:'ы',code:'KeyS',[modifier]:true,...extra,bubbles:true,cancelable:true});area.dispatchEvent(skipped);assert.equal(skipped.defaultPrevented,false);}
+      assert.equal(h.messages.length,1);
+    }finally{h.dispose();}
+  }
+});
 check('project Save flushes an uncommitted editor value before serializing local storage',()=>{
   const h=saveHarness();try{
     const area=h.container.querySelector('.ps-code'),text='// latest native value\nvoid loop(){ delay(40); }\n';area.value=text;

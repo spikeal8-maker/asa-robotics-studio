@@ -14,23 +14,80 @@
   },
   "gates": {
     "governance": [
-      {"id": "policy-state-provenance", "command": ["node", "scripts/validate-governance.mjs"]},
-      {"id": "governance-regressions", "command": ["node", "--test", "qa/governance-v17.test.mjs"]}
+      {
+        "id": "policy-state-provenance",
+        "command": [
+          "node",
+          "scripts/validate-governance.mjs"
+        ]
+      },
+      {
+        "id": "governance-regressions",
+        "command": [
+          "node",
+          "--test",
+          "qa/governance-v17.test.mjs"
+        ]
+      }
     ],
     "code": [
-      {"id": "whitespace-javascript-syntax", "command": ["node", "scripts/check-code.mjs"]},
-      {"id": "standalone-provenance-regressions", "command": ["node", "--test", "qa/standalone-v17.test.mjs"]},
-      {"id": "standalone-build", "command": ["npm", "run", "build"]},
-      {"id": "standalone-integrity", "command": ["node", "scripts/check-standalone.mjs"]}
+      {
+        "id": "whitespace-javascript-syntax",
+        "command": [
+          "node",
+          "scripts/check-code.mjs"
+        ]
+      },
+      {
+        "id": "standalone-provenance-regressions",
+        "command": [
+          "node",
+          "--test",
+          "qa/standalone-v17.test.mjs"
+        ]
+      },
+      {
+        "id": "standalone-build",
+        "command": [
+          "npm",
+          "run",
+          "build"
+        ]
+      },
+      {
+        "id": "standalone-integrity",
+        "command": [
+          "node",
+          "scripts/check-standalone.mjs"
+        ]
+      }
     ],
     "simulation": [
-      {"id": "all-executable-tests", "command": ["npm", "test"]}
+      {
+        "id": "all-executable-tests",
+        "command": [
+          "npm",
+          "test"
+        ]
+      }
     ],
     "repository": [
-      {"gate": "governance"},
-      {"gate": "code"},
-      {"gate": "simulation"},
-      {"id": "current-source-evidence", "command": ["node", "scripts/check-evidence.mjs"]}
+      {
+        "gate": "governance"
+      },
+      {
+        "gate": "code"
+      },
+      {
+        "gate": "simulation"
+      },
+      {
+        "id": "current-source-evidence",
+        "command": [
+          "node",
+          "scripts/check-evidence.mjs"
+        ]
+      }
     ]
   },
   "requiredEvidence": [
@@ -38,13 +95,38 @@
     "assets/validation/governance-v17.json",
     "assets/validation/field-v17.json",
     "assets/validation/render-benchmark-v17.json",
-    "assets/validation/gpu-depth-v16.json"
+    "assets/validation/gpu-depth-v16.json",
+    "assets/validation/robot-start-v18.json",
+    "assets/validation/program-editor-v18.json",
+    "assets/validation/analog-sensor-v18.json"
   ],
   "separateAcceptance": [
-    {"kind": "browserJourney", "requiredForRelease": true, "evidence": "qa/responsive-layout-v17.json", "note": "Run and review against the final built HTML; viewport checks are not a physical touch-device test."},
-    {"kind": "independentReview", "requiredForRelease": true, "note": "Read-only review of the final candidate and material risks by another reviewer."},
-    {"kind": "ownerAcceptance", "requiredForRelease": false, "note": "Only the owner can declare acceptance; a green gate does not grant it."}
+    {
+      "kind": "browserJourney",
+      "requiredForRelease": true,
+      "evidence": "qa/responsive-layout-v18.json",
+      "note": "Run and review against the final built HTML; viewport checks are not a physical touch-device test."
+    },
+    {
+      "kind": "independentReview",
+      "requiredForRelease": true,
+      "note": "Read-only review of the final candidate and material risks by another reviewer."
+    },
+    {
+      "kind": "ownerAcceptance",
+      "requiredForRelease": false,
+      "note": "Only the owner can declare acceptance; a green gate does not grant it."
+    }
   ],
-  "notApplicable": ["ASA Lab PostgreSQL/RLS gates", "ASA Lab Docker update/backup/restore", "Nx cache accounting"],
-  "notRunByThisGate": ["browser WebGL journey", "physical robot", "physical phone", "electrical hardware calibration"]
+  "notApplicable": [
+    "ASA Lab PostgreSQL/RLS gates",
+    "ASA Lab Docker update/backup/restore",
+    "Nx cache accounting"
+  ],
+  "notRunByThisGate": [
+    "browser WebGL journey",
+    "physical robot",
+    "physical phone",
+    "electrical hardware calibration"
+  ]
 }

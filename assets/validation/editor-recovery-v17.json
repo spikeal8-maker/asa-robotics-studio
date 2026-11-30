@@ -1,10 +1,11 @@
 {
   "revision": 17,
   "suite": "editor-recovery",
-  "passed": 16,
+  "passed": 17,
   "failed": 0,
   "checks": [
     "Ctrl/Cmd+S inside the real source editor saves the complete project and prevents browser Save As",
+    "physical Ctrl/Cmd+S saves Russian-layout source and ignores composition and Alt",
     "project Save flushes an uncommitted editor value before serializing local storage",
     "capture Save crosses a Blockly input stopPropagation boundary and retains block workspaces",
     "Save ignores hidden views and an unrefreshed source editor cannot overwrite a newer draft",
@@ -23,17 +24,17 @@
   ],
   "failures": [],
   "sourceSha256": {
-    "src/main.js": "a5a32d766c5e83420f5f03b2d8173165d994baf74a56563a948865d4aae533e0",
-    "src/program-editor-v14.js": "2b7ed14af5d14ba66de33bbb7476d23ab9f245032e2e7d8e503129ea39456b14",
+    "src/main.js": "a2a6c04355e1505bd3a6413912c07f534ca4418850ff219ccaac177b62c95c5b",
+    "src/program-editor-v14.js": "20a2390390c8f2ffa7df4bb81296d1be79525dcf200b2691c771d7ed865f1432",
     "src/program-student-policy-v17.js": "d729882fac4861e739ab96984ce5a31abfb1091b3e4db4062911547856eb8acb",
-    "src/program-runtime-v14.js": "523a78a8f75173fabd3c0151964277666197dc7225bbdb659d599a7d1cea22cd",
-    "src/program-source-runtime-v17.js": "134addd0305e4043f0071f3de17f2c9f96f97b1873bf0f547307fd7e3694c546",
-    "src/program-source-compiler-v17.js": "aaf98150bc59e1a5b6be30a4c7263df89d6b4e0a1d9f14404f244caa6f0b9245",
+    "src/program-runtime-v14.js": "5469bc21f719b09bac05546a5f82b513abbc7c2296a2cd407f85b28c6b761082",
+    "src/program-source-runtime-v17.js": "62e3de8cd233d1e58272029129d66496fa8ce570a1d690cf0e56729db68372b8",
+    "src/program-source-compiler-v17.js": "526f69b032c3a7033007313623c32c7be44624eaf14d38f1a7cca00221d41768",
     "src/manipulator-v15.js": "ce44e080264be421b72ab9cad27af97eb51f2c49796350a006d8054660d16872",
-    "src/project-shortcuts-v17.js": "d8d6e658ae50282f0263a173e247a1d0de854a25d53c2d08a3fa93f4926c82fd",
+    "src/project-shortcuts-v17.js": "52d3ce0be6b2fdabc11274d2a15d25b5e2ddefc1f8aa899f2e6b502c27375639",
     "src/scratch-workspace-v15.js": "61c11d30b5e6fd01063ed9f95f996f38aee7e1989ebfc672365a4c99606369a1",
     "src/program-scratch-adapter-v15.js": "347356ab19da8490b3aebc5c021ce5fb4b781f37b86c37221d5714c1a98f9885",
-    "qa/editor-recovery-v17.test.mjs": "9aef7a37495139bcc25864ce6ad6f54680be93900a1c3517d373387e25c4991a"
+    "qa/editor-recovery-v17.test.mjs": "4683429174abc701de109ca51d60dd09041c752db72da63c2757c1c4fc55064c"
   },
   "actualProductionSave": true,
   "DOMKeyboardEvents": true,

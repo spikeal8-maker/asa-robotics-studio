@@ -1,3 +1,4 @@
+import {QTR_1A_V18,isQtr1aV18,qtr1aPlacementsV18} from './line-sensor-v18.js';
 import {buildRoundPart,buildRoundSupports,getRoundPlacementOptions,getRoundLinePlacements} from './round-platform-v8.js';
 import {buildCustomPartModel,getCustomPlacementOptions,attachCustomParts,updateCustomPartNodes,customPartMassRecords} from './custom-parts-v8.js';
 import * as THREE from 'three';
@@ -123,7 +124,23 @@ function referenceBattery(spec, colors) {
 }
 function referenceSensor(spec, colors) {
   const root = new THREE.Group();
-  if (spec.id?.includes('qtr') || spec.slots?.includes('lineSensor')) {
+  if (isQtr1aV18(spec.id)) {
+    // Original dimension-based model, with a real #2 bore and three pin bores.
+    // extrudeXZ reverses shape Y into model Z, hence the negative hole Z here.
+    const q=QTR_1A_V18,outline=roundedOutline(q.width,q.depth,.00035);
+    hole(outline,0,-q.holeZ,q.holeDiameter/2);
+    for(const x of [-q.terminalPitch,0,q.terminalPitch])hole(outline,x,-q.terminalZ,.00051);
+    const pcb=extrudeXZ(outline,q.boardThickness,material('#a92e38'));pcb.name='qtr1a-pcb';root.add(pcb);
+    const optical=box(.004,.00152,.003,colors.black,0,q.boardThickness+.00076,q.opticalZ);optical.name='qtr1a-reflectance-package';root.add(optical);
+    for(const x of [-.001,.001])root.add(cylinder(.00048,.00006,x<0?colors.ivory:colors.black,x,q.height-.00003,q.opticalZ,20));
+    for(const x of [-q.terminalPitch,0,q.terminalPitch]){
+      const ring=new THREE.Shape();ring.absarc(0,0,.00083,0,Math.PI*2);hole(ring,0,0,.00051);
+      const pad=extrudeXZ(ring,.00002,colors.brass);pad.position.set(x,q.boardThickness-.00002,q.terminalZ);root.add(pad);
+    }
+    root.userData.mountingHoles=[{center:[0,0,q.holeZ],diameter:q.holeDiameter,fastener:'#2'}];
+    root.userData.opticalOrigin=[0,q.height,q.opticalZ];root.userData.opticalDirection=[0,1,0];
+    root.userData.mountingPlaneY=0;root.userData.sourceRole='studio-authored-reference';
+  } else if (spec.id?.includes('qtr') || spec.slots?.includes('lineSensor')) {
     root.add(box(.032, .0016, .008, colors.board, 0, .0016, 0));
     for (let i = -1; i <= 1; i++) root.add(box(.004, .003, .004, colors.black, i * .010, .004, 0));
   } else {
@@ -332,7 +349,7 @@ function componentSpec(config, slot) {
   const id = configurationParts(config)[slot];
   return id ? { ...(getComponent(id) || {}), ...(config.specs?.[slot] || {}), id } : null;
 }
-function linePlacements(config,count){return config.parts?.chassis==='chassis-round-160'?getRoundLinePlacements(config):lineSensorPlacementsV6(count,config.lineSensorLayout,config.parts?.chassis);}
+function linePlacements(config,count){const points=config.parts?.chassis==='chassis-round-160'?getRoundLinePlacements(config):lineSensorPlacementsV6(count,config.lineSensorLayout,config.parts?.chassis);return isQtr1aV18(config.parts?.lineSensor)?qtr1aPlacementsV18(points):points;}
 function robotLayout(config) {
   return getRobotMechanics(config);
 }
@@ -373,8 +390,10 @@ export function getRobotPlacementOptions(config, slot) {
     presets = [{id:'default',label:upperServo?'Между ярусами · передний подвес':'Верхний ярус · кронштейн',...defaults.sensor}];
   }
   if (slot === 'lineSensor') {
-    bounds={minX:-.012,maxX:.012,minZ:-.012,maxZ:.012,minY:defaults.lineSensor.y-.003,maxY:defaults.lineSensor.y+.008};
-    presets=[{id:'default',label:'По отверстиям выбранной раскладки',...defaults.lineSensor}];
+    const analog=isQtr1aV18(part.id);
+    bounds=analog?{minX:0,maxX:0,minZ:0,maxZ:0,minY:defaults.lineSensor.y,maxY:defaults.lineSensor.y+.003}:{minX:-.012,maxX:.012,minZ:-.012,maxZ:.012,minY:defaults.lineSensor.y-.003,maxY:defaults.lineSensor.y+.008};
+    presets=[{id:'default',label:analog?'Держатель QTR-1A · M3 → #2 · зазор 3 мм':'По отверстиям выбранной раскладки',...defaults.lineSensor}];
+    if(analog)decks.splice(1);
   }
   if (slot === 'battery'&&config.builderMode==='custom') presets=[{id:'default',label:'Нижняя пластина · сзади',...defaults.battery},
     {id:'upper',label:'На верхнем ярусе · ручная компоновка',...defaults.battery,deck,z:0}];
@@ -418,8 +437,9 @@ export function getRobotLineSensorPoints(config) {
   const p = resolvedPlacement(config, 'lineSensor'); if (!p) return [];
   const count=clamp(Math.round(number(config.lineSensorCount,1)),1,3),c=Math.cos(p.rotation),s=Math.sin(p.rotation),orientation=isUnderside(p.deck)?-1:1;
   return linePlacements(config,count).map(a=>{
-    const x=(a.x-Math.sin(a.rotation)*.017)*orientation,z=a.z-Math.cos(a.rotation)*.017;
-    return {x:p.x+x*c+z*s,y:p.y-.00805*orientation,z:p.z-x*s+z*c};
+    const analog=isQtr1aV18(config.parts.lineSensor),offset=analog?QTR_1A_V18.opticalZ:-.017,height=analog?QTR_1A_V18.height:.00805;
+    const x=(a.x+Math.sin(a.rotation)*offset)*orientation,z=a.z+Math.cos(a.rotation)*offset;
+    return {x:p.x+x*c+z*s,y:p.y-height*orientation,z:p.z-x*s+z*c};
   });
 }
 
@@ -526,7 +546,11 @@ export function getRobotMassProperties(config) {
   if (l.p.lineSensor) {
     const p = resolvedPlacement(config,'lineSensor'), points = linePlacements(config,clamp(Math.round(number(config.lineSensorCount,2)),1,3));
     const height = Math.max(0,l.baseY-p.y), mass = .0066 * height / .030;
-    for (const [i,a] of points.entries()) parts.push({slot:`lineSpacer${i+1}`,mass,quantity:1,x:p.x+a.hole[0],y:p.y+height/2,z:p.z+a.hole[1]});
+    for (const [i,a] of points.entries()) {
+      const c=Math.cos(p.rotation),s=Math.sin(p.rotation),x=p.x+a.hole[0]*c+a.hole[1]*s,z=p.z-a.hole[0]*s+a.hole[1]*c;
+      parts.push({slot:`lineSpacer${i+1}`,mass,quantity:1,x,y:p.y+height/2,z});
+      if(isQtr1aV18(l.p.lineSensor))parts.push({slot:`qtr1aHolder${i+1}`,mass:QTR_1A_V18.holderMass,quantity:1,x:p.x+(a.hole[0]+a.boardHole[0])/2*c+(a.hole[1]+a.boardHole[1])/2*s,y:p.y+.001,z:p.z-(a.hole[0]+a.boardHole[0])/2*s+(a.hole[1]+a.boardHole[1])/2*c});
+    }
   }
   if (l.p.controller) {const p=resolvedPlacement(config,'controller');parts.push({slot:'unoSpacers',mass:.00528,quantity:4,x:p.x,y:p.y+.003,z:p.z});}
   if (l.p.driver) {const p=resolvedPlacement(config,'driver');parts.push({slot:'driverInsulators',mass:4*number(userChassisModels['board-spacer-4-v7']?.massEstimateKg,.0001156),quantity:4,x:p.x,y:p.y-.002,z:p.z});}
@@ -782,10 +806,25 @@ export function createRobotModel(config, onField = false) {
     for(const [i,a]of linePlacements(config,count).entries()){
       const model=buildComponentModel(spec('lineSensor'));model.userData.lineSensorIndex=i;
       model.position.set(a.x,0,a.z);model.rotation.set(0,a.rotation,Math.PI);sensors.add(model);
-      const support=hexStandoff(supportHeight,colors);support.name='line-threaded-spacer';support.position.set(a.hole[0],0,a.hole[1]);sensors.add(support);
+      const analog=isQtr1aV18(p.lineSensor),q=QTR_1A_V18;
+      // QTR's #2 bore never receives the existing M3 spacer. A separate bridge
+      // joins the plate anchor to the board. The pad makes a stock 5 mm-step
+      // M3 spacer fit the chosen 3–6 mm optical clearance.
+      const spacerHeight=analog?Math.max(.005,Math.floor((supportHeight-q.holderThickness)/.005)*.005):supportHeight;
+      const padHeight=analog?Math.max(q.holderThickness,supportHeight-spacerHeight):0;
+      if(analog){
+        const bridge=new THREE.Group(),distance=-(q.holderOffsetZ+q.holeZ),shape=roundedOutline(.0065,distance+.0065,.002);
+        hole(shape,0,-distance/2,.00165);hole(shape,0,distance/2,q.holeDiameter/2);
+        const plate=extrudeXZ(shape,q.holderThickness,colors.ivory);plate.position.z=-distance/2;bridge.add(plate);
+        const pad=plainSpacer(padHeight,colors,.00325,.00165);bridge.add(pad);
+        bridge.name='qtr1a-m3-to-number2-holder';bridge.position.set(a.hole[0],0,a.hole[1]);bridge.rotation.y=a.rotation;
+        bridge.userData={sourceRole:'studio-authored-reference',manufacturable:false,plateFastener:'M3',sensorFastener:'#2',sensorHoleDiameter:q.holeDiameter,spacerHeight,padHeight};sensors.add(bridge);
+        const screw=lowHeadScrew(.005,colors,q.screwDiameter,true,0);screw.name='qtr1a-number2-screw';screw.userData.fastenerType='#2';screw.position.set(a.boardHole[0],-q.boardThickness,a.boardHole[1]);sensors.add(screw);
+      }
+      const support=hexStandoff(spacerHeight,colors);support.name='line-threaded-spacer';support.position.set(a.hole[0],padHeight,a.hole[1]);sensors.add(support);
       if(p.fasteners){
         const upper=lowHeadScrew(.008,colors,.003,false);upper.name='line-upper-short-screw';upper.position.set(a.hole[0],supportHeight+l.thickness-.008,a.hole[1]);sensors.add(upper);
-        const lower=lowHeadScrew(.006,colors,.003,false);lower.name='line-lower-short-screw';lower.rotation.z=Math.PI;lower.position.set(a.hole[0],.006-.0016,a.hole[1]);sensors.add(lower);
+        const lower=lowHeadScrew(.006,colors,.003,false);lower.name='line-lower-short-screw';lower.rotation.z=Math.PI;lower.position.set(a.hole[0],analog?.006:.006-.0016,a.hole[1]);sensors.add(lower);
       }
     }
     addMovable('lineSensor',sensors,[0,.040,-.100]);

@@ -1,6 +1,6 @@
 /* Complete Arduino helpers for the simple algorithm. Definitions are placed
  * after setup/loop so users first see the same motors/sensors API as in blocks. */
-export function simpleCppSupportV16({single=false,servo=false}={}){
+export function simpleCppSupportV16({single=false,servo=false,lineAnalog=false}={}){
   const declarations=`enum class Motor { Left, Right, All };
 enum class Direction { Forward, Backward };
 enum class LineSensor { Left, Right, Third };
@@ -68,7 +68,7 @@ float AsaSensors::distanceCm() {
 }
 bool AsaSensors::line(LineSensor sensor) {
   const byte pins[] = {A0, A1, A2};
-  return digitalRead(pins[(int)sensor]) == HIGH;
+  ${lineAnalog?'// Учебный порог АЦП; для реальной поверхности требуется калибровка.\n  return analogRead(pins[(int)sensor]) >= 512;':'return digitalRead(pins[(int)sensor]) == HIGH;'}
 }
 // Для reflection нужен аналоговый выход AO отражательного датчика.
 // Трёхконтактный KY-033 с DO даёт только пороговый сигнал для line().

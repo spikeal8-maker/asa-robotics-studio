@@ -75,11 +75,12 @@ const supportNames=/\b(?:AsaMotors|AsaSensors|AsaPusher|Motor|Direction|LineSens
 const helperDefinition=/\b(?:void|float|int|bool)\s+(?:servoWrite|armJoint|armGripper|armTool|armToolActive|wait|wheels|distanceCm|AsaMotors::\w+|AsaSensors::\w+|AsaPusher::\w+)\s*\(/;
 const supportCache=new Map();
 function supportUnits(robot={}){
- const sensor=robot.parts?.sensor||'sensor-hcsr04',kind=robot.manipulator?.kind||'mobile',tool=robot.manipulator?.tool||'gripper',key=JSON.stringify([sensor,kind,tool]);
+ const sensor=robot.parts?.sensor||'sensor-hcsr04',kind=robot.manipulator?.kind||'mobile',tool=robot.manipulator?.tool||'gripper',lineSensor=robot.parts?.lineSensor||'lineSensor-tcrt5000',lineSensorCount=robot.lineSensorCount||2,key=JSON.stringify([sensor,kind,tool,lineSensor,lineSensorCount]);
  if(supportCache.has(key))return supportCache.get(key);
  const allowed=new Set();
- for(const control of ['simple','arduino']){
-  const fixture={parts:{sensor},...(kind!=='mobile'?{manipulator:{kind,tool}}:{})};
+ // Both known helper forms remain valid when a saved draft changes sensor.
+ for(const control of ['simple','arduino'])for(const lineId of new Set([lineSensor,'lineSensor-tcrt5000','lineSensor-qtr1a'])){
+  const fixture={parts:{sensor,lineSensor:lineId},lineSensorCount,...(kind!=='mobile'?{manipulator:{kind,tool}}:{})};
   const workspace=kind==='mobile'?templateProgramV17('straight',control):templateArmProgramV15(fixture);
   if(kind==='mobile')workspace.setup.push(createProgramBlockV14(control==='simple'?'robot_servo':'asa_servo_write',control));
   const generated=stripComments(generateProgramCodeV14({control,workspace},fixture,'cpp')).replace(/^\s*#include\s*<[^>]+>\s*$/gm,'');

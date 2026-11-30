@@ -1,36 +1,119 @@
 import arduinoEntries from '../assets/asa-lab-v17/arduino-reference-data.json' with {type:'json'};
 export {insertArduinoSnippet as insertProgramSnippetV17,arduinoSnippetDropTarget as programSnippetDropTargetV17} from './program-arduino-insertion-v17.js';
 export const PROGRAM_SNIPPET_MIME_V17='application/x-asa-robot-code-snippet';
-const item=(id,title,signature,example,limits,category='robot')=>({id,command:id,title,signature,example,limits,category});
+
+// Keep the pinned upstream reference intact. This explicit Studio profile is
+// checked by compiling and executing its examples with the actual text runtime.
+const item=(id,title,signature,example,limits,category='robot',extra={})=>({id,command:id,title,signature,example,limits,category,completion:example,...extra});
+const lineAdcLimits=robot=>robot.parts?.lineSensor==='lineSensor-qtr1a'?'АЦП 0–1023. QTR-1A: больше отражение — меньше AO.':'АЦП 0–1023. Цифровой DO KY-033 даёт только 0 или 1023; промежуточные значения требуют AO.';
+const cppLanguage=new Set(['comment','statement','type-int','type-long','type-float','type-bool','type-byte','constant','assignment','if','if-else','for','while','switch','do-while','comparison','equality','logical-and','logical-or','logical-not','arithmetic']);
+const cppCommands=new Set(['pinMode','digitalWrite','digitalRead','analogRead','analogWrite','delay','delayMicroseconds','map','constrain','abs','min','max','millis','micros','pulseIn','random','randomSeed','Serial.begin','Serial.print','Serial.println','Serial.available','Serial.read','HIGH','LOW','INPUT','INPUT_PULLUP','OUTPUT']);
+const cppCommon=new Set(['map','constrain','abs','min','max','random','randomSeed','millis','micros','Serial.begin','Serial.print','Serial.println']);
+function cppReference(control,robot){
+  const read=control==='arduino'?'analogRead(A0)':'sensors.reflection(LineSensor::Left)',signal=control==='arduino'?'lowSignal':'dark',wait=control==='arduino'?'delay(20);':'wait(0.02);',echo=/ping/i.test(robot.parts?.sensor||'')?9:10;
+  const samples={
+    'language:comment':'// Моя программа робота',
+    'language:statement':wait,
+    'language:type-int':'int brightness = '+read+';',
+    'language:type-long':'unsigned long elapsed = millis();',
+    'language:type-float':'float value = 5.0 / 2.0;',
+    'language:type-bool':'bool '+signal+' = '+read+' < 500;',
+    'language:type-byte':'byte speed = 35;',
+    'language:constant':'const int threshold = 500;',
+    'language:assignment':'int counter = 0;\ncounter += 1;',
+    'language:if':'if ('+read+' < 500) {\n  '+wait+'\n}',
+    'language:if-else':'if ('+read+' < 500) {\n  '+wait+'\n} else {\n  '+wait+'\n}',
+    'language:for':'for (int i = 0; i < 3; i++) {\n  '+wait+'\n}',
+    'language:while':'int count = 0;\nwhile (count < 3) {\n  count++;\n  '+wait+'\n}',
+    'language:switch':'int choice = 1;\nswitch (choice) {\n  case 1: '+wait+' break;\n  default: break;\n}',
+    'language:do-while':'int count = 0;\ndo {\n  count++;\n  '+wait+'\n} while (count < 3);',
+    'language:comparison':'bool '+signal+' = '+read+' < 500;',
+    'language:equality':'bool equal = 40 == 40;',
+    'language:logical-and':'int brightness = '+read+';\nbool middle = brightness > 300 && brightness < 700;',
+    'language:logical-or':'int brightness = '+read+';\nbool outside = brightness < 300 || brightness > 700;',
+    'language:logical-not':'bool stopped = true;\nbool moving = !stopped;',
+    'command:pinMode':'pinMode(5, OUTPUT);',
+    'command:digitalWrite':'pinMode(4, OUTPUT);\ndigitalWrite(4, HIGH);',
+    'command:digitalRead':'int detected = digitalRead(A0);',
+    'command:analogWrite':'pinMode(5, OUTPUT);\nanalogWrite(5, 128);',
+    'command:map':'int pwm = map(512, 0, 1023, 0, 255);',
+    'command:constrain':'int speed = constrain(120, 0, 100);',
+    'command:abs':'int magnitude = abs(-35);',
+    'command:min':'int limited = min(120, 100);',
+    'command:max':'int limited = max(-20, 0);',
+    'command:pulseIn':'long width = pulseIn('+echo+', HIGH, 30000);',
+    'command:HIGH':'digitalWrite(4, HIGH);',
+    'command:LOW':'digitalWrite(4, LOW);',
+    'command:INPUT':'pinMode(A0, INPUT);',
+    'command:INPUT_PULLUP':'pinMode(A0, INPUT_PULLUP);',
+    'command:OUTPUT':'pinMode(5, OUTPUT);',
+  };
+  const expressions={digitalRead:'digitalRead(A0)',analogRead:'analogRead(A0)',analogWrite:'analogWrite(5, 128);',digitalWrite:'digitalWrite(4, HIGH);',pinMode:'pinMode(5, OUTPUT);',map:'map(512, 0, 1023, 0, 255)',constrain:'constrain(120, 0, 100)',abs:'abs(-35)',min:'min(120, 100)',max:'max(-20, 0)',millis:'millis()',micros:'micros()',pulseIn:'pulseIn('+echo+', HIGH, 30000)',random:'random(0, 100)','Serial.available':'Serial.available()','Serial.read':'Serial.read()'};
+  const entries=arduinoEntries.filter(e=>e.id.startsWith('language:')?cppLanguage.has(e.id.slice(9)):(control==='arduino'?cppCommands:cppCommon).has(e.command)).map(e=>{
+    const example=samples[e.id]??e.example;return {...e,example,completion:expressions[e.command]??example};
+  });
+  for(const e of entries){
+    if(e.command==='pulseIn')e.limits='Длительность вычисляется по показанию выбранного дальномера. Форма электрического эхо-импульса не моделируется.';
+    if(e.command==='analogRead')e.limits=lineAdcLimits(robot);
+    if(e.command==='analogWrite')e.limits='ШИМ 0–255. D5 — левый мотор, D6 — правый; направление задаётся отдельно.';
+  }
+  return [
+    item('command:setup','Начало программы','void setup()','void setup() {\n  '+wait+'\n}','Один раз при запуске.','program',{command:'setup',placement:'program'}),
+    item('command:loop','Повторяющаяся программа','void loop()','void loop() {\n  '+wait+'\n}','Повторяется до остановки.','program',{command:'loop',placement:'program'}),...entries
+  ];
+}
+function pythonReference(control){
+  const read=control==='arduino'?'analogRead(A0)':'sensors.reflection("left")';
+  return [
+    item('setup','Начало программы','def setup():','def setup():\n    wait(0.02)','Один раз при запуске.','program',{placement:'program'}),
+    item('loop','Повторяющаяся программа','def loop():','def loop():\n    wait(0.02)','Повторяется до остановки.','program',{placement:'program'}),
+    item('if','Условие','if условие:','if '+read+' < 500:\n    wait(0.02)','Тело условия выделяется отступом.','control'),
+    item('if_else','Две ветви','if условие: … else:','if '+read+' < 500:\n    wait(0.02)\nelse:\n    wait(0.04)','Выполняется одна ветвь.','control',{completionLabel:'if'}),
+    item('while','Цикл с условием','while условие:','count = 0\nwhile count < 3:\n    count += 1\n    wait(0.02)','В цикле оставляйте ожидание.','control'),
+    item('for','Повторить N раз','for i in range(N):','for i in range(4):\n    wait(0.02)','i от 0 до N − 1.','control'),
+    item('variable','Переменная','имя = значение','speed = 35','Числовая переменная.','types',{completionLabel:'speed'}),
+    item('print','Вывести значение','print(value)','print('+read+')','Вывод в монитор.','serial',{completion:'print(42)'}),
+    item('int','Целая часть','int(value)','value = int(3.8)','Отбрасывает дробную часть.','math',{completion:'int(3.8)'}),
+    item('float','Числовое значение','float(value)','value = float(3)','Числовой профиль учебного исполнителя.','math',{completion:'float(3)'}),
+    item('abs','Модуль числа','abs(value)','value = abs(-35)','Неотрицательный модуль.','math',{completion:'abs(-35)'}),
+    item('min','Меньшее число','min(left, right)','value = min(120, 100)','Два числовых аргумента.','math',{completion:'min(120, 100)'}),
+    item('max','Большее число','max(left, right)','value = max(-20, 0)','Два числовых аргумента.','math',{completion:'max(-20, 0)'}),
+    item('random.randint','Случайное целое','random.randint(low, high)','value = random.randint(0, 100)','Целые границы от −1 000 000 до 1 000 000 включены.','math',{completion:'random.randint(0, 100)'}),
+    item('millis','Время симуляции','millis()','elapsed = millis()','Миллисекунды симуляции.','time',{completion:'millis()'}),
+  ];
+}
 export function programCommandReferenceV17(control,language,robot={}){
-  const py=language==='python',arm=!!robot.manipulator;
-  const common=py?[
-    item('if','Условие','if условие:', 'if sensors.reflection("left") < 500:\n    motors.stop("left")','Отступы определяют тело условия.','control'),
-    item('while','Повторение','while условие:', 'while True:\n    wait(0.02)','В цикле оставляйте ожидание.','control'),
-    item('for','Повторить N раз','for i in range(N):','for i in range(4):\n    wait(1)','i принимает значения от 0 до N − 1.','control'),
-    item('variable','Переменная','имя = значение','speed = 35','Числовая переменная хранит значение.','types'),
-    item('print','Вывести значение','print(value)','print(sensors.distance_cm())','Вывод значения в монитор.','serial')
-  ]:arduinoEntries.filter(e=>control==='arduino'||['basics','control','logic','types','math'].includes(e.category));
-  if(control==='arduino'&&!py)return common;
-  if(control==='arduino'&&py)return [
-    item('pinMode','Режим вывода','pinMode(pin, mode)','pinMode(5, OUTPUT)','Настройка аппаратного вывода.','io'),
-    item('digitalWrite','Цифровой выход','digitalWrite(pin, level)','digitalWrite(4, HIGH)','HIGH/LOW задают логический уровень.','io'),
-    item('analogWrite','Скорость через ШИМ','analogWrite(pin, value)','analogWrite(5, 128)','Значение от 0 до 255.','io'),
-    item('analogRead','Аналоговый вход','analogRead(pin)','value = analogRead(A0)','Значение АЦП от 0 до 1023.','io'),
-    item('delay','Пауза','delay(ms)','delay(20)','Длительность в миллисекундах.','time'),...common.filter(e=>!['if','print'].includes(e.id))
-  ];
+  const py=language==='python',arm=!!robot.manipulator,common=py?pythonReference(control):cppReference(control,robot);
   const drive=arm?[
-    item('joint','Повернуть сустав',py?'robot.joint(index, angle)':'armJoint(index, angle)',py?'robot.joint(1, 45)':'armJoint(1, 45);','Суставы 1–4; диапазон определяется механизмом.'),
-    item('tool','Выбрать инструмент',py?'robot.tool(name)':'armTool(tool)',py?'robot.tool("suction")':'armTool(ArmTool::Suction);','gripper — захват, suction — присоска, pen — перо.'),
-    item('tool_active','Включить инструмент',py?'robot.tool_active(enabled)':'armToolActive(enabled)',py?'robot.tool_active(True)':'armToolActive(true);','Выключение освобождает предмет; перо рисует при контакте.')
-  ]:[
-    item('motor','Задать мотору скорость',py?'motors.set(motor, direction, speed)':'motors.set(motor, direction, speed)',py?'motors.set("left", "forward", 35)':'motors.set(Motor::Left, Direction::Forward, 35);','Левый/правый, вперёд/назад, команда 0–100%. Фактическая скорость зависит от нагрузки.'),
-    item('stop','Остановить мотор',py?'motors.stop(motor)':'motors.stop(motor)',py?'motors.stop("left")':'motors.stop(Motor::Left);','Выбранный мотор остановится; другой сохраняет команду.'),
-    item('stop_all','Остановить оба мотора','motors.stop()',py?'motors.stop()':'motors.stop();','Команда нулевой скорости обоим моторам.'),
-    item('distance','Прочитать расстояние',py?'sensors.distance_cm()':'sensors.distanceCm()',py?'distance = sensors.distance_cm()':'float distance = sensors.distanceCm();','Сантиметры. Дальномер учитывает высоту объектов.','sensors'),
-    item('reflection','Прочитать отражённый свет','sensors.reflection(sensor)',py?'brightness = sensors.reflection("left")':'int brightness = sensors.reflection(LineSensor::Left);','0 — тёмная поверхность, 1023 — светлая. На реальном датчике требуется аналоговый выход AO.','sensors'),
-    item('pusher','Угол сервопривода толкателя','pusher.angle(degrees)',py?'pusher.angle(90)':'pusher.angle(90);','Угол от 0 до 180°; физический ход ограничивают препятствия.')
-  ];
-  return [...drive,item('wait','Подождать','wait(seconds)',py?'wait(0.02)':'wait(0.02);','Длительность в секундах.','time'),...common];
+    item('joint','Повернуть сустав',py?'robot.joint(index, angle)':'armJoint(index, angle)',py?'robot.joint(1, 45)':'armJoint(1, 45);','Суставы 1–4; диапазон определяется механизмом.','robot',{completionLabel:py?'robot.joint':'armJoint'}),
+    item('gripper','Открыть захват',py?'robot.gripper(percent)':'armGripper(percent)',py?'robot.gripper(100)':'armGripper(100);','0 — закрыт, 100 — открыт.','robot',{completionLabel:py?'robot.gripper':'armGripper'}),
+    item('tool','Выбрать инструмент',py?'robot.tool(name)':'armTool(tool)',py?'robot.tool("suction")':'armTool(ArmTool::Suction);','gripper — захват, suction — присоска, pen — перо.','robot',{completionLabel:py?'robot.tool':'armTool'}),
+    item('tool_active','Включить инструмент',py?'robot.tool_active(enabled)':'armToolActive(enabled)',py?'robot.tool_active(True)':'armToolActive(true);','Выключение освобождает предмет; перо рисует при контакте.','robot',{completionLabel:py?'robot.tool_active':'armToolActive'}),
+  ]:control==='simple'?[
+    item('motor','Задать скорость мотора','motors.set(motor, direction, speed)',py?'motors.set("left", "forward", 35)':'motors.set(Motor::Left, Direction::Forward, 35);','Мотор, направление, скорость 0–100%.','robot',{completionLabel:'motors.set'}),
+    item('wheels','Задать обе скорости','motors.wheels(left, right)',py?'motors.wheels(40, 60)':'motors.wheels(40, 60);','От −100% назад до 100% вперёд.','robot',{completionLabel:'motors.wheels'}),
+    item('stop','Остановить мотор','motors.stop(motor)',py?'motors.stop("left")':'motors.stop(Motor::Left);','Другой мотор сохраняет команду.','robot',{completionLabel:'motors.stop'}),
+    item('stop_all','Остановить оба мотора','motors.stop()',py?'motors.stop()':'motors.stop();','Нулевая скорость обоим моторам.','robot',{completionLabel:'motors.stop'}),
+    item('distance','Прочитать расстояние',py?'sensors.distance_cm()':'sensors.distanceCm()',py?'distance = sensors.distance_cm()':'float distance = sensors.distanceCm();','Сантиметры; учитывается высота объектов.','sensors',{completionLabel:py?'sensors.distance_cm':'sensors.distanceCm',completion:py?'sensors.distance_cm()':'sensors.distanceCm()'}),
+    item('reflection','Отражённый свет','sensors.reflection(sensor)',py?'brightness = sensors.reflection("left")':'int brightness = sensors.reflection(LineSensor::Left);','0 — тёмная поверхность, 1023 — светлая. Физическому датчику требуется AO.','sensors',{completionLabel:'sensors.reflection',completion:py?'sensors.reflection("left")':'sensors.reflection(LineSensor::Left)'}),
+    item('line','Датчик линии','sensors.line(sensor)',py?'detected = sensors.line("left")':'bool detected = sensors.line(LineSensor::Left);','Цифровое показание выбранного датчика.','sensors',{completionLabel:'sensors.line',completion:py?'sensors.line("left")':'sensors.line(LineSensor::Left)'}),
+    item('pusher','Угол толкателя','pusher.angle(degrees)',py?'pusher.angle(90)':'pusher.angle(90);','От 0 до 180°; ход ограничивают препятствия.','robot',{completionLabel:'pusher.angle'}),
+  ]:[];
+  const pins=control==='arduino'&&py?[
+    item('pinMode','Режим вывода','pinMode(pin, mode)','pinMode(5, OUTPUT)','Настройка аппаратного вывода.','io'),
+    item('digitalWrite','Цифровой выход','digitalWrite(pin, level)','pinMode(4, OUTPUT)\ndigitalWrite(4, HIGH)','HIGH/LOW — логический уровень.','io',{completion:'digitalWrite(4, HIGH)'}),
+    item('digitalRead','Цифровой вход','digitalRead(pin)','detected = digitalRead(A0)','Значение 0 или 1.','io',{completion:'digitalRead(A0)'}),
+    item('analogWrite','Скорость через ШИМ','analogWrite(pin, value)','pinMode(5, OUTPUT)\nanalogWrite(5, 128)','ШИМ 0–255, D5/D6 — моторы; направление отдельно.','io',{completion:'analogWrite(5, 128)'}),
+    item('analogRead','Аналоговый вход','analogRead(pin)','value = analogRead(A0)',lineAdcLimits(robot),'io',{completion:'analogRead(A0)'}),
+    item('delay','Пауза в миллисекундах','delay(ms)','delay(20)','Время симуляции.','time'),
+    item('delayMicroseconds','Пауза в микросекундах','delayMicroseconds(us)','delayMicroseconds(50)','Время симуляции.','time'),
+    item('micros','Время в микросекундах','micros()','elapsed = micros()','Микросекунды симуляции.','time',{completion:'micros()'}),
+  ]:[];
+  const servo=control==='arduino'&&!arm?[
+    item('servoWrite','Угол сервопривода','servoWrite(pin, angle)',py?'servoWrite(3, 90)':'servoWrite(3, 90);','Стандартный сервопривод на D3.','io'),
+    item('servoRead','Прочитать угол','servoRead(pin)',py?'angle = servoRead(3)':'int angle = servoRead(3);','Заданный угол сервопривода D3.','io',{completion:'servoRead(3)'}),
+    item('distanceCm','Прочитать расстояние','distanceCm()',py?'distance = distanceCm()':'float distance = distanceCm();','Сантиметры от выбранного дальномера.','sensors',{completion:'distanceCm()'}),
+  ]:[];
+  return [...drive,...pins,...servo,item('wait','Подождать','wait(seconds)',py?'wait(0.02)':'wait(0.02);','Длительность в секундах.','time'),...common];
 }
 export function filterProgramReferenceV17(entries,query){const q=String(query||'').trim().toLocaleLowerCase('ru');return q?entries.filter(e=>[e.title,e.signature,e.limits,e.example].join(' ').toLocaleLowerCase('ru').includes(q)):entries;}

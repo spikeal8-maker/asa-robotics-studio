@@ -2,7 +2,7 @@
  * The capture listener owns only Ctrl/Cmd+S; native editor shortcuts are kept. */
 export function installProjectSaveShortcutV17(target,onSave){
   const keydown=event=>{
-    if(!(event.ctrlKey||event.metaKey)||event.altKey||event.isComposing||String(event.key).toLowerCase()!=='s')return;
+    if(!(event.ctrlKey||event.metaKey)||event.altKey||event.isComposing||!(event.code==='KeyS'||String(event.key).toLowerCase()==='s'))return;
     event.preventDefault();
     event.stopPropagation();
     if(!event.repeat)onSave();

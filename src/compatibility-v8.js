@@ -6,7 +6,7 @@ const common = {
   lineSensor: ['lineSensor-tcrt5000'], standoffs: ['standoffs-hex-30'], fasteners: ['fasteners-m3-kit'], breadboard: ['breadboard-mini170'],
 };
 const fits = {
-  [author]: { ...common, motorLeft: ['motor-tt'], motorRight: ['motor-tt'], wheelLeft: ['wheel-tt65'], wheelRight: ['wheel-tt65'],
+  [author]: { ...common, lineSensor: ['lineSensor-tcrt5000','lineSensor-qtr1a'], motorLeft: ['motor-tt'], motorRight: ['motor-tt'], wheelLeft: ['wheel-tt65'], wheelRight: ['wheel-tt65'],
     battery: ['battery-2x18650', 'battery-3aa', 'battery-4aa', 'battery-6aa', 'battery-8aa'],
     topPlate: ['topPlate-user-wide-copy'], motorMounts: ['mount-user-tt'], caster: ['caster-swivel-21'], casterRiser: ['caster-riser-user'],
     servo: ['servo-sg90'], auxServo: [], powerSwitch: ['power-switch'], auxSwitch: ['power-switch-kcd1'] },
@@ -15,6 +15,7 @@ const fits = {
     caster: ['caster-ball'], casterRiser: ['caster-riser-round'], servo: [], auxServo: [], powerSwitch: ['power-switch'], auxSwitch: [] },
 };
 function reasonFor(slot, part, chassis) {
+  if (part.id === 'lineSensor-qtr1a') return 'QTR-1A крепится винтом #2 через отдельный держатель авторской TT-платформы. Для круглой платформы такой держатель пока не согласован.';
   if (part.id === 'motor-tt-metal' && chassis === author) return 'Корпус TT 90:1 пересекается с пластиной и креплением. Здесь проверен мотор TT 48:1.';
   if (/^motor/.test(slot) && slot !== 'motorMounts') return chassis === round ? 'Круглое основание рассчитано на моторы N20 с D-валом 3 мм.' : 'На этом основании предусмотрены крепления TT. Для N20 выберите круглую сборку.';
   if (/^wheel/.test(slot)) return chassis === round ? 'Здесь используются колёса 42 мм с D-посадкой 3 мм. Другая высота требует нового крепления задней опоры.' : 'Стандартная высота задней опоры согласована с TT65. Другому диаметру нужна отдельная компоновка опоры.';

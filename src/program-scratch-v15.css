@@ -88,3 +88,22 @@
 .program-editor-v17 .ps-code-note{padding:5px 9px;font-size:10px;background:#fffbea;color:#866b33}
 @container robot-program (max-width:540px){.program-editor-v17 .ps-reference{position:absolute;left:0;top:0;bottom:0;z-index:7;box-shadow:5px 0 20px #2439702a;width:min(var(--ps-reference-width),calc(100% - 24px))}.program-editor-v17 .ps-reference-resizer{position:absolute;left:min(var(--ps-reference-width),calc(100% - 24px));top:0;bottom:0;z-index:8}.program-editor-v17 .ps-categories button{font-size:9px;min-height:43px}.program-editor-v17 .ps-code,.program-editor-v17 .ps-code-highlight{font-size:12px}.program-editor-v17 .ps-toolbar{padding:4px 5px;gap:3px}.program-editor-v17 .ps-icon{width:25px;height:26px;padding:5px}.program-editor-v17 .ps-source-actions{padding:0;gap:1px}.program-editor-v17 .ps-source-actions .ps-icon{padding:5px;min-height:26px}.program-editor-v17 .ps-representation{height:30px;font-size:11px}.program-editor-v17 .ps-categories .ps-palette-toggle{min-height:29px}}
 @container robot-program (max-width:365px){.program-editor-v17 .ps-toolbar{gap:2px}.program-editor-v17 .ps-representation{padding-left:4px;min-width:112px}.program-editor-v17 .ps-block-tools .ps-icon{width:23px}.program-editor-v17 .ps-toolbar>.ps-icon{width:23px}}
+
+/* Text editing v18: the native textarea owns input, selection and Undo. */
+.program-editor-v18 .ps-code,.program-editor-v18 .ps-code-highlight{font-size:14px;line-height:1.6;padding:12px 12px 12px 3.3rem;tab-size:4;font-variant-ligatures:none}
+.program-editor-v18 .ps-code{caret-color:#1c3554}
+.program-editor-v18 .ps-code-lines{position:absolute;inset:0 auto 0 0;box-sizing:border-box;width:2.7rem;margin:0;padding:12px 8px 12px 0;overflow:hidden;white-space:pre;text-align:right;font:12px/22.4px ui-monospace,SFMono-Regular,Consolas,monospace;background:#f4f6fa;color:#76829a;border-right:1px solid #e5eaf1;pointer-events:none;z-index:3}
+.program-editor-v18 .ps-code-highlight{color:#273d5d;background:#fbfcff}
+.program-editor-v18 .ps-token-keyword{color:#863b96;font-weight:600}
+.program-editor-v18 .ps-token-type{color:#08747c}
+.program-editor-v18 .ps-token-builtin{color:#245bb4}
+.program-editor-v18 .ps-token-constant,.program-editor-v18 .ps-token-number{color:#a44816}
+.program-editor-v18 .ps-token-string{color:#25734e}
+.program-editor-v18 .ps-token-comment{color:#687b92;font-style:italic}
+.program-editor-v18 .ps-completions{bottom:auto;right:auto;max-width:calc(100% - 16px);box-sizing:border-box;overscroll-behavior:contain;scrollbar-width:thin}
+.program-editor-v18 .ps-completions button{min-height:36px;padding:7px 9px;gap:7px}
+.program-editor-v18 .ps-completions code{font-size:13px}
+.program-editor-v18 .ps-completions span{font-size:12px;color:#657792}
+.program-editor-v18 .ps-status{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.45}
+.program-editor-v18 .ps-footer{max-height:7rem;overflow:auto;min-height:0;padding:7px 10px}
+.program-editor-v18 .ps-code-note{display:none}

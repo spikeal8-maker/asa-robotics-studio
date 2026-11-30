@@ -1,0 +1,88 @@
+{
+  "revision": 18,
+  "suite": "robot-start-and-persistence",
+  "passed": 17,
+  "failed": 0,
+  "scope": "Actual production main handlers, production physics and source executor; real field-panel DOM clicks and actual scene transforms with renderer boundary capture. Browser layout and physical robot are not covered.",
+  "checks": [
+    {
+      "name": "start resolver chooses the active zone and uses absolute direction, never rotation plus direction",
+      "passed": true
+    },
+    {
+      "name": "ordinary Run keeps the user placement; return to start stops running and paused experiments and resets execution",
+      "passed": true
+    },
+    {
+      "name": "undo and redo restore both authored launch and actual rendered robot transforms",
+      "passed": true
+    },
+    {
+      "name": "return to start without a zone uses saved placement and respects the robot edit lock",
+      "passed": true
+    },
+    {
+      "name": "start placement and reload preserve actual platform support and an equivalent bounded heading",
+      "passed": true
+    },
+    {
+      "name": "save, validation and reload retain authored objects while running, paused, stopped and reset",
+      "passed": true
+    },
+    {
+      "name": "history around a running return-to-start never promotes runtime objects into saved authoring data",
+      "passed": true
+    },
+    {
+      "name": "inspector edits preserve the edited and unrelated objects authored poses after a paused experiment",
+      "passed": true
+    },
+    {
+      "name": "add, delete, duplicate and paste change only their explicit object identities through save, history and reset",
+      "passed": true
+    },
+    {
+      "name": "real main scene callbacks author only the dragged object delta and preserve distinct visible history poses",
+      "passed": true
+    },
+    {
+      "name": "line and unrelated editing transactions never capture runtime field props",
+      "passed": true
+    },
+    {
+      "name": "field resize clamps authored and live placements independently and protects authored locked poses",
+      "passed": true
+    },
+    {
+      "name": "legacy inspector colour and width handlers also preserve the authored arena",
+      "passed": true
+    },
+    {
+      "name": "arm save uses authored angles and targets for running, pause, stop and reset without moving the live arm",
+      "passed": true
+    },
+    {
+      "name": "explicit manual arm controls update authored joints, gripper and speed without stale resume targets",
+      "passed": true
+    },
+    {
+      "name": "return-to-start persists and a repeated edited C++ run still executes the selected source",
+      "passed": true
+    },
+    {
+      "name": "actual compact robot panel places the two buttons together, dispatches return and disables it when locked",
+      "passed": true
+    }
+  ],
+  "sourceSha256": {
+    "src/main.js": "a2a6c04355e1505bd3a6413912c07f534ca4418850ff219ccaac177b62c95c5b",
+    "src/field-authoring-v18.js": "222c510edf4952b4f2f875d879e03217de494c3cf1f7c7e737464b38d948a09e",
+    "qa/main-dependencies-v17.mjs": "db2d1f8f5806ab003efbabc025883cdd1ef4f56652e69bed94acade1a7f707eb",
+    "src/field-start-v18.js": "44725a45fa1302b3435ddfacf3edbd4cf7b6191241cb0dec4669048e62153cb0",
+    "src/field-ui-v9.js": "857aa3948e43aed99bc0b5204d758fa1e07200f712162121a7c1d8715718f747",
+    "src/physics.js": "f96cc4955194e098e51900a39cf111b502d5e42019a781e73850a9cd14ebb4a5",
+    "src/manipulator-v15.js": "ce44e080264be421b72ab9cad27af97eb51f2c49796350a006d8054660d16872",
+    "src/field-runtime-v9.js": "aa08309310bd8897f695458d1971e96464c6bd7bf01de3d2180e1976a356ae85",
+    "qa/robot-start-v18.test.mjs": "3a31ecb29db9b0577722fc7d59c483155b6ea9b6e8c9b21814561ab6548f199c"
+  }
+}
