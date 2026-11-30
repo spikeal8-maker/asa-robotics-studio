@@ -76,6 +76,7 @@ export function installManipulatorInputsV20({target,getState,toField,isActive=()
   if(!target?.addEventListener||typeof getState!=='function'||typeof toField!=='function'||!hostWindow)throw new Error('Для ввода нужны поле, состояние и преобразование координат');
   const document=target.ownerDocument;let lastState=null,disposed=false;
   const editable=element=>!!element?.closest?.('input,textarea,select,[contenteditable]:not([contenteditable="false"]),[role="textbox"]');
+  const nativeControl=element=>!!element?.closest?.('button,summary,a[href],[role="button"],[role="tab"],[role="separator"]');
   const owner={active:state=>!disposed&&!document.hidden&&getState()===state&&isActive()};
   const keyOwners=new Map();
   function keyOwner(source){let token=keyOwners.get(source);if(!token){token={active:owner.active};keyOwners.set(source,token);}return token;}
@@ -101,12 +102,12 @@ export function installManipulatorInputsV20({target,getState,toField,isActive=()
   function keydown(event){
     const state=current();if(!state)return;
     if(!isActive())return;
-    if(document.hidden||editable(event.target)||editable(document.activeElement)||event.isComposing||event.ctrlKey||event.altKey||event.metaKey){clearAll();return;}
+    if(document.hidden||editable(event.target)||editable(document.activeElement)||nativeControl(event.target)||nativeControl(document.activeElement)||event.isComposing||event.ctrlKey||event.altKey||event.metaKey){clearAll();return;}
     if(!state.sim?.running||!programSensorCapabilitiesV20(state.robot).keyboard){snapshots.get(state)?.pressed.clear();return;}
     const key=PROGRAM_KEYS_V20.find(item=>item.code===event.code);if(key)pressKey(key.index,'physical');
   }
   function keyup(event){const key=PROGRAM_KEYS_V20.find(item=>item.code===event.code);if(key)releaseKey(key.index,'physical');}
-  function focusin(event){if(editable(event.target))clearAll();}
+  function focusin(event){if(editable(event.target)||(nativeControl(event.target)&&!event.target.closest?.('[data-screen-key]')))clearAll();}
   function pointermove(event){
     const state=current();if(!state)return;
     if(!isActive())return;

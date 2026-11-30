@@ -1,0 +1,42 @@
+{
+  "revision": 22,
+  "suite": "compact-field-authoring",
+  "passed": 5,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "field header keeps gallery and three labelled icon actions in one group without random regeneration",
+      "passed": true
+    },
+    {
+      "name": "one explicit width edit updates the route and future brush while preserving terminal stripes and undo source",
+      "passed": true
+    },
+    {
+      "name": "compact track controls open the named colour palette and keep one tool configuration",
+      "passed": true
+    },
+    {
+      "name": "lower image tile uploads and only the attached preview exposes editable image transforms",
+      "passed": true
+    },
+    {
+      "name": "settings groups retain disclosure state while toggles and image navigation remain distinct",
+      "passed": true
+    }
+  ],
+  "sourceSha256": {
+    "src/field-ui-v9.js": "151f25b487e23e2a2d9fc5ebfd85af15fd25ceef4bb6e59e97abb88ccbe5a798",
+    "src/field-compact-v22.css": "61c422d4490180a87f7c1e039167d242998441e75149965dda4dd0924b98d37d",
+    "src/field-image-controls-v13.js": "b0d262f51cd97383ee57525834782f5596468120c3264e02b9d21f059575eba9",
+    "src/field-inspector-v19.js": "1ffea7f447004a69b5830e1d8b03be49e22e0f3e93c2dcfd3971c48360550a1c",
+    "src/field-controls-v14.js": "733ef30df323955db6586df2a0af4424218cc9ab504b85ae5c234e9be272cc4a",
+    "src/field-catalog-v9.js": "4d0bd2c5d5b205951e0120de73749354a095057092bd76b46924d1c7e32098ac",
+    "src/field-library-v12.js": "c977c0f943e830ddf71a213af64b9edc66059b2628ce42721fbe070f10e799c3",
+    "src/field-image-v13.js": "667cac7d719a0efcac2179b2818d823cef687b11ebabf723b42abd5bbde9a6aa",
+    "qa/field-compact-v22.test.mjs": "b25509a1a15b9d76920de68efd84c76c5c060d17c5d2300d805a978e7d97839d"
+  },
+  "sourceChangedDuringRun": [],
+  "browserLayoutTest": false,
+  "scope": "Real field UI DOM events, production course-width patch, named palette, image transform and field document round trip. Callback snapshots verify one edit transaction. Pixel layout and physical touch devices are separate checks."
+}

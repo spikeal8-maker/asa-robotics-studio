@@ -17,9 +17,11 @@ import {normalizeFieldMark} from '../src/field-annotations-v11.js';
 import {normalizeProgramV14,resetProgramV14} from '../src/program-runtime-v14.js';
 import {createManipulatorConfig} from '../src/manipulator-v15.js';
 import {resetSimulation,invalidateSimulation} from '../src/physics.js';
+import {LESSON_FIELDS_V22} from '../src/lesson-fields-v22.js';
+import {programExampleWorkspaceV21} from '../src/program-examples-v21.js';
 
 const source=readFileSync('src/main.js','utf8'),checks=[],failures=[],measurements={};
-const files=['src/main.js','src/manipulator-inputs-v20.js','src/project-shortcuts-v17.js','src/layout-settings-v6.js','src/robot-model.js','src/field-catalog-v9.js','src/course-lab-v21.js','qa/main-dependencies-v17.mjs','qa/program-main-input-v21.test.mjs'];
+const files=['src/main.js','src/manipulator-inputs-v20.js','src/project-shortcuts-v17.js','src/layout-settings-v6.js','src/robot-model.js','src/field-catalog-v9.js','src/course-lab-v21.js','src/lesson-fields-v22.js','src/program-examples-v21.js','qa/main-dependencies-v17.mjs','qa/program-main-input-v21.test.mjs'];
 const sha=file=>createHash('sha256').update(readFileSync(file)).digest('hex'),sourceSha256=Object.fromEntries(files.map(file=>[file,sha(file)]));
 const check=(name,fn)=>test(name,()=>{try{fn();checks.push(name);}catch(error){failures.push({name,error:error.message});throw error;}});
 function harness(){
@@ -76,6 +78,19 @@ check('ordinary program controls still reach inputs while native text editing st
   }finally{h.dispose();}
 });
 
+check('focused disclosure and action controls keep native Space Enter and arrows without triggering scene commands',()=>{
+  const h=harness();try{
+    for(const enabled of [false,true])for(const running of [false,true]){
+      h.state.robot.inputs.keyboard=enabled;h.state.sim.running=running;
+      for(const markup of ['<details><summary>Настройки поля</summary></details>','<button>Сохранить поле</button>','<a href="#help">Справка</a>','<div role="button" tabindex="0">Действие</div>','<div role="tab" tabindex="0">Поле</div>']){
+        const holder=h.document.createElement('div');holder.innerHTML=markup;h.document.body.append(holder);const element=holder.querySelector('summary,button,a,[role]');element.focus();
+        for(const [code,key]of [['Space',' '],['Enter','Enter'],['ArrowUp','ArrowUp']]){const before=h.calls.length,event=h.key('keydown',code,key,{},element);assert.equal(event.defaultPrevented,false);assert.equal(h.calls.length,before);assert.equal(h.context.manual.forward,0);assert.equal(h.context.manual.turn,0);assert.deepEqual(manipulatorInputSnapshotV20(h.state).keys,[]);h.key('keyup',code,key,{},element);}
+        holder.remove();
+      }
+    }
+  }finally{h.dispose();}
+});
+
 check('explicit project shortcuts and unmodified legacy controls retain their assigned actions',()=>{
   const h=harness();try{
     for(const modifier of ['ctrlKey','metaKey'])for(const [code,key,action]of [['KeyZ','z','undo'],['KeyC','c','copySelected'],['KeyV','v','pasteSelection'],['KeyD','d','duplicateSelected'],['KeyS','s','saveProject']]){
@@ -113,8 +128,64 @@ check('lab selection preserves a custom builder layout and placement',()=>{
   h.call('loadFieldPreset','lab',{confirmed:true});assert.equal(h.state.robot.builderMode,'custom');assert.equal(h.state.robot.lineSensorLayout,'front');assert.equal(h.state.robot.roundLineLayout,'wide');assert.deepEqual(plain(h.state.robot.placements.lineSensor),legacyPlacement());
 });
 
+function authoredLessonScene(h,kit){
+  h.call('loadKit',kit);
+  const snapshot=plain(h.call('historyData'));
+  Object.assign(snapshot.field,{preset:'empty',width:2,depth:1.6,color:'#ddeedd',start:{x:-.12,z:.42,yaw:.2},courseNote:'Авторская сцена до выбора урока'});
+  snapshot.objects=[normalizeFieldObject({variantId:'foam-50',x:.42,y:0,z:.18,rotation:.3,color:'#b594d0'},'authored-block',snapshot.field)];
+  snapshot.authoringObjects=plain(snapshot.objects);
+  snapshot.lines=[normalizeFieldMark({id:'authored-line',points:[[-.6,-.4],[.25,-.25]],width:.018,color:'#4479cb'},'authored-line',snapshot.field)];
+  snapshot.robot.parts.sensor=null;snapshot.robot.placements.lineSensor=legacyPlacement();
+  snapshot.robot.driveModel={mode:'realistic',mismatchPercent:4.8,responseMs:92,deadzonePercent:8,voltage:7.2};
+  snapshot.circuit.sensorConnected=false;
+  snapshot.robotPose={x:.22,y:0,z:.18,yaw:.4,pitch:0,roll:0};
+  snapshot.program=normalizeProgramV14({mode:'cpp',control:'arduino',pattern:'empty',textStartMode:'blank',workspace:{version:1,setup:[{id:'authored-wait',type:'asa_wait',fields:{UNIT:'SECONDS'},inputs:{TIME:{type:'asa_number',fields:{VALUE:.125}}},body:[],elseBody:[]}],loop:[]},codeDrafts:{'mobile:arduino:cpp':{text:'void setup() { delay(125); }\nvoid loop() {}',generatedFrom:''}}});
+  h.call('restoreSnapshot',snapshot);
+}
+
+for(const kit of ['user','round'])for(const {id} of LESSON_FIELDS_V22)check(`actual ${kit} loadFieldPreset ${id} prepares its graph, preserves drivetrain and undoes the entire authored scene`,()=>{
+  const h=lifecycleHarness();authoredLessonScene(h,kit);
+  const before=plain(h.call('projectData')),beforePose=plain(h.call('historyData').robotPose),expected=createFieldPresetV9(id);
+  h.call('loadFieldPreset',id,{confirmed:true});
+  assert.equal(h.state.field.preset,id);assert.equal(h.state.program.exampleId,id);assert.equal(h.state.program.control,'simple');assert.equal(h.state.program.mode,'blocks');assert.equal(h.state.program.pattern,'empty');
+  for(const [key,value] of Object.entries(expected.field))assert.deepEqual(plain(h.state.field[key]),plain(value),'field '+key);
+  assert.deepEqual(plain(h.call('projectData').objects),plain(expected.objects.map(object=>normalizeFieldObject(object,object.id,h.state.field))));
+  assert.deepEqual(plain(h.state.lines),plain(expected.lines));
+  assert.deepEqual(plain(h.state.program.workspace),plain(programExampleWorkspaceV21(id,{robot:h.state.robot,control:'simple'})));
+  assert.ok(h.state.program.workspace.setup.length>0);assert.equal(h.state.program.workspace.loop.length,0);
+  assert.equal(h.state.robot.parts.sensor,id==='lesson-distance'?'sensor-hcsr04':null);assert.equal(h.state.circuit.sensorConnected,true);
+  for(const [slot,part] of Object.entries(before.robot.parts))if(slot!=='sensor')assert.equal(h.state.robot.parts[slot],part,'preserved '+slot);
+  assert.deepEqual(plain(h.state.robot.placements),before.robot.placements);assert.deepEqual(plain(h.state.robot.driveModel),before.robot.driveModel);
+  assert.deepEqual(plain(h.state.program.codeDrafts),before.program.codeDrafts);assert.equal(h.state.sim.running,false);assert.equal(h.state.sim.paused,false);
+  assert.deepEqual(plain(h.state.field.start),{x:expected.field.start.x,z:expected.field.start.z,yaw:expected.field.start.yaw});
+  measurements.lessonsPrepared||=[];measurements.lessonsPrepared.push({kit,id,chassis:h.state.robot.parts.chassis,mode:h.state.program.mode,control:h.state.program.control,rangeSensor:h.state.robot.parts.sensor,graphMatches:true,drivetrainPreserved:true});
+  h.call('undo');assert.deepEqual(plain(h.call('projectData')),before);assert.deepEqual(plain(h.call('historyData').robotPose),beforePose);
+  measurements.lessonsPrepared.at(-1).authoredSceneRestored=true;
+});
+
+check('actual distance lesson selection keeps an already installed range sensor on both assemblies',()=>{
+  for(const kit of ['user','round']){
+    const h=lifecycleHarness();h.call('loadKit',kit);h.state.robot.parts.sensor='sensor-ping3';
+    h.call('loadFieldPreset','lesson-distance',{confirmed:true});assert.equal(h.state.robot.parts.sensor,'sensor-ping3');assert.equal(h.state.circuit.sensorConnected,true);
+    assert.deepEqual(plain(h.state.program.workspace),plain(programExampleWorkspaceV21('lesson-distance',{robot:h.state.robot,control:'simple'})));
+  }
+});
+
+check('actual loadKit preserves every authored lesson graph and text draft when TT and N20 are exchanged',()=>{
+  measurements.lessonKitChanges=[];
+  for(const kit of ['user','round'])for(const {id} of LESSON_FIELDS_V22){
+    const h=lifecycleHarness();h.call('loadKit',kit);h.call('loadFieldPreset',id,{confirmed:true});
+    h.state.program.workspace.setup.unshift({id:'owner-edited-'+id,type:'asa_comment',fields:{TEXT:'Автор изменил этот урок; сохранить без регенерации'},inputs:{},body:[],elseBody:[]});
+    h.state.program.codeDrafts['mobile:simple:python']={text:'print("Мой сохранённый черновик")\n',generatedFrom:''};
+    const graph=h.state.program.workspace,before=plain(h.state.program),next=kit==='user'?'round':'user';
+    h.call('loadKit',next);
+    assert.equal(h.state.robot.parts.chassis,kitParts(next).chassis);assert.equal(h.state.program.workspace,graph);assert.deepEqual(plain(h.state.program),before);
+    measurements.lessonKitChanges.push({id,from:kit,to:next,graphPreserved:true,textDraftPreserved:true});
+  }
+});
+
 after(()=>{
   const staleSources=files.filter(file=>sourceSha256[file]!==sha(file));
-  writeFileSync('assets/validation/program-main-input-v21.json',JSON.stringify({revision:21,suite:'program-main-input-v21',passed:checks.length,failed:failures.length,checks,failures,measurements,sourceSha256,staleSources,actualMainEventHandlers:true,actualMainPresetMigrationAndUndo:true,actualDomKeyboardEvents:true,scope:'Global application keyboard routing, fresh defaults, saved-project layout preservation and explicit guided lab setup with Undo; no browser painting or physical-device claim.'},null,2)+'\n');
+  writeFileSync('assets/validation/program-main-input-v21.json',JSON.stringify({revision:21,suite:'program-main-input-v21',passed:checks.length,failed:failures.length,checks,failures,measurements,sourceSha256,staleSources,actualMainEventHandlers:true,actualMainPresetMigrationAndUndo:true,actualDomKeyboardEvents:true,actualPairedLessonLoading:true,scope:'Global application keyboard routing, fresh defaults, saved-project layout preservation, explicit guided lab and five paired lesson selections on TT/N20, authored-scene Undo, drivetrain preservation and unchanged owner graphs/drafts on assembly switches; no browser painting or physical-device claim.'},null,2)+'\n');
   assert.deepEqual(staleSources,[],'Source changed during the main-input regression run');
 });

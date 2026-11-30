@@ -62,7 +62,7 @@ export function courseResultSnapshotV21(state){
   const course=state.sim?.course,checkpoints=(state.objects||[]).filter(object=>object.type==='zone'&&object.zoneType==='checkpoint');
   if(!course||!finishZones(state).length&&!checkpoints.length)return null;
   const stop=course.stop,currentStop=stop&&!course.moving;
-  let outcome='Ожидание запуска',tone='idle';
+  let outcome='',tone='idle';
   if(state.sim.running)outcome=course.finished?'Финиш пройден · движение продолжается':'Заезд идёт';
   else if(state.sim.paused)outcome='Пауза';
   if(currentStop&&!state.sim.paused){
@@ -73,7 +73,7 @@ export function courseResultSnapshotV21(state){
   return {started:course.started===true,passed:course.passed?.length||0,total:checkpoints.length,finished:course.finished===true,elapsed:Math.floor(finite(course.elapsed)*10)/10,outcome,tone};
 }
 
-export function courseResultsMarkupV21(){return '<section class="course-results-v21" data-course-results aria-label="Результаты заезда" hidden><div class="course-results-facts"><span data-course-start>Старт —</span><span data-course-zones>Зоны 0/0</span><span data-course-finish>Финиш —</span><time data-course-time>0,0 с</time></div><span class="course-results-outcome" data-course-outcome role="status" aria-live="polite"></span></section>';}
+export function courseResultsMarkupV21(){return '<section class="course-results-v21" data-course-results aria-label="Результаты заезда" tabindex="0" hidden><div class="course-results-facts"><span data-course-start>Старт —</span><span data-course-zones>Зоны 0/0</span><span data-course-finish>Финиш —</span><time data-course-time>0,0 с</time></div><span class="course-results-outcome" data-course-outcome role="status" aria-live="polite"></span></section>';}
 
 /** A stable snapshot avoids rebuilding nodes on every physics/UI tick. */
 export function updateCourseResultsV21(container,state){
@@ -85,5 +85,13 @@ export function updateCourseResultsV21(container,state){
   const set=(selector,text)=>{const node=container.querySelector(selector);if(node&&node.textContent!==text)node.textContent=text;};
   set('[data-course-start]',value.startLabel||(value.started?'Старт ✓':'Старт —'));set('[data-course-zones]',value.zonesLabel||'Зоны '+value.passed+'/'+value.total);
   set('[data-course-finish]',value.finishLabel||(value.finished?'Финиш ✓':'Финиш —'));set('[data-course-time]',value.elapsed.toFixed(1).replace('.',',')+' с');
-  set('[data-course-outcome]',value.outcome);return true;
+  const detail=value.outcome||'';
+  const facts=[value.startLabel||(value.started?'Старт ✓':'Старт —'),value.zonesLabel||'Зоны '+value.passed+'/'+value.total,value.finishLabel||(value.finished?'Финиш ✓':'Финиш —'),value.elapsed.toFixed(1).replace('.',',')+' с'];
+  container.title=facts.join(' · ')+(detail?' — '+detail:'');
+  container.setAttribute('aria-description',detail||facts.join(', '));
+  if(detail)container.dataset.detail=detail;else delete container.dataset.detail;
+  const short=detail.startsWith('Программа остановила')?(value.tone==='success'?'Стоп ✓':'Стоп !'):detail.startsWith('Ручная остановка')?'Вручную':detail.includes('ошибки')?'Ошибка':detail==='Пауза'?'Пауза':detail.includes('движение продолжается')?'Движение':detail.includes('не подтверждена')?'Стоп ?':'';
+  set('[data-course-outcome]',short);
+  const outcome=container.querySelector('[data-course-outcome]');if(outcome){outcome.hidden=!short;outcome.setAttribute('aria-label',detail);}
+  return true;
 }

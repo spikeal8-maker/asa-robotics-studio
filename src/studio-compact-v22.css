@@ -1,0 +1,46 @@
+/* The workspace is the final grid row. No reserved footer space. */
+.app{height:100dvh;min-height:0;min-width:0;grid-template-columns:minmax(0,1fr);grid-template-rows:34px 36px minmax(0,1fr)}
+.header{min-width:0;gap:12px;padding:0 10px}
+.brand{font-size:17px;gap:5px;letter-spacing:-.5px}.brand svg{width:20px;height:20px}
+.project-title{min-width:100px;max-width:170px;gap:0}.project-title small{display:none}.project-title strong{font-size:13px}
+.header .topnav{height:30px;min-width:300px;max-width:610px;padding:1px;border:0;border-radius:7px;gap:2px}
+.header .nav-tab{height:28px;font-size:13px;gap:6px;border-radius:5px}.header .nav-tab svg{width:17px;height:17px}
+.header-actions{gap:5px}.header-actions .button.primary{height:26px;min-height:0;padding:0 9px;font-size:12px}.header-actions .icon-button{width:26px;height:26px}.header-actions .saved-indicator{font-size:11px}
+.toolbar{height:36px;min-height:0;padding:0 8px;gap:6px;flex-wrap:nowrap;min-width:0}
+.toolbar-left{flex:1 1 auto;flex-basis:auto;width:auto;min-width:0;min-height:28px;max-height:34px;max-width:none;gap:3px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+.toolbar-left>*{flex-shrink:0}.toolbar .tool-group,.toolbar .robot-tool-group{gap:2px;flex-wrap:nowrap}
+.toolbar .icon-button,.toolbar .tool-labelled{height:28px;min-height:0;flex-shrink:0}.toolbar .icon-button{width:28px}.toolbar .tool-labelled{padding:0 6px;gap:4px;font-size:12px}
+.toolbar .button{height:28px;min-height:0;padding:0 8px;font-size:12px;flex-shrink:0}.toolbar .tool-separator{margin:0 2px;height:18px}.toolbar .toolbar-context{display:none}
+.toolbar .sim-controls{flex:0 0 auto;flex-wrap:nowrap;width:auto;max-width:100%;min-width:0;gap:4px;margin-left:auto;justify-content:flex-end}
+.toolbar .course-results-v21{flex:none;max-width:none;min-width:0;margin-right:2px;flex-basis:auto}
+.toolbar .sim-time{display:block;min-width:62px;font-size:12px;padding-left:3px}
+.toolbar .robot-preset-select{height:28px;max-width:190px;font-size:12px}
+.workspace{min-height:0;padding:6px 8px 4px}.main-panel,.observation,.inspector{min-height:0}
+.menu-popover{top:38px;right:10px}
+.program-editor-v17 .ps-toolbar{min-height:34px;height:34px;padding:2px 6px;gap:4px}
+.program-editor-v17 .ps-representation{height:28px;padding:2px 6px;font-size:12px}
+.program-editor-v17 .ps-icon{height:27px;width:27px;min-height:0;padding:5px}
+.program-editor-v17 .ps-toolbar-spacer{flex:1;min-width:0}
+.program-editor-v17 .ps-block-tools{margin-left:0}.program-editor-v17 .ps-source-actions{margin-left:0}
+.program-editor-v17 .ps-examples{top:35px;right:6px;width:min(340px,calc(100% - 12px));max-width:none;max-height:min(540px,calc(100% - 45px));padding:5px;display:flex;flex-direction:column;overflow:hidden;border-radius:7px;z-index:12}
+.program-editor-v17 .ps-examples[hidden]{display:none}
+.ps-example-list{overflow:auto;min-height:0;scrollbar-width:thin;overscroll-behavior:contain}
+.program-editor-v17 .ps-example-list button{display:block;width:100%;min-height:30px;padding:6px 9px;border-radius:4px;text-align:left;font-family:inherit;font-size:12px;line-height:1.4;color:#334563;white-space:normal}
+.program-editor-v17 .ps-example-list button:hover,.program-editor-v17 .ps-example-list button:focus-visible{background:#edf2ff;color:#294dc2;outline:0}
+.program-editor-v17 .ps-example-description{flex:none;margin:4px 2px 1px;padding:8px;border-top:1px solid #e5eaf2;color:#65748d;font-size:12px;line-height:1.45}
+.program-editor-v17 .ps-example-description[hidden]{display:none}
+.program-editor-v17 .ps-example-empty{padding:10px;font-size:12px;color:#65748d}
+@media(max-width:1280px) and (min-width:901px){.header .project-title{display:none}.toolbar .tool-labelled span{display:none}.toolbar .tool-labelled{width:28px;padding:0;justify-content:center}.toolbar .sim-time{display:none}.toolbar .tool-separator{margin:0 1px}.toolbar-left{gap:2px}}
+@media(max-width:900px){
+ :root{--mobile-header-size:64px}
+ .app{grid-template-rows:calc(64px + env(safe-area-inset-top,0px)) auto minmax(0,1fr)}
+ .header{display:grid;grid-template-columns:1fr auto;grid-template-rows:28px 30px;gap:2px 6px;padding:calc(2px + env(safe-area-inset-top,0px)) 6px 2px}.header .brand{font-size:16px}.header .project-title{display:none}
+ .header .topnav{grid-column:1/-1;grid-row:2;width:100%;min-width:0;max-width:none;margin:0;height:30px}.header .nav-tab{height:28px;font-size:12px;gap:5px}.header .header-actions{grid-column:2;grid-row:1}.header .saved-indicator{display:none}
+ .toolbar{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:30px 30px;height:auto;min-height:64px;padding:2px 5px;gap:0;align-content:start}
+ .toolbar-left{flex:none;width:100%;max-height:30px;min-height:0;gap:2px}.toolbar .sim-controls{width:100%;justify-content:flex-end;margin-left:0;gap:3px}.toolbar .course-results-v21{flex:0 1 auto;margin-right:auto}.toolbar .sim-time{display:none}
+ .toolbar .tool-labelled span{display:none}.toolbar .tool-labelled{width:28px;justify-content:center;padding:0}.toolbar .button{padding:0 6px}.toolbar .robot-preset-select{max-width:160px}
+ .workspace{padding:4px 4px 0}.menu-popover{top:calc(34px + env(safe-area-inset-top,0px));right:6px}
+}
+@media(max-width:600px){.toolbar .sim-controls .button span{display:none}.toolbar .sim-controls .button,.toolbar .sim-controls .run-control{width:28px;min-width:28px;padding:0;justify-content:center}.toolbar .sim-controls .icon-button{width:26px}.toolbar .course-results-v21{min-width:0}.course-results-outcome{max-width:50px;overflow:hidden;text-overflow:ellipsis}}
+@media(max-width:380px){.course-results-v21 [data-course-time]{display:none}}
+@media(pointer:coarse){.ps-example-list button{min-height:38px!important}.program-editor-v17 .ps-examples{max-height:calc(100% - 40px)}}

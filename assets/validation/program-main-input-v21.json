@@ -1,15 +1,28 @@
 {
   "revision": 21,
   "suite": "program-main-input-v21",
-  "passed": 6,
+  "passed": 19,
   "failed": 0,
   "checks": [
     "actual page handling ignores modified motion and Space without engaging legacy manual drive",
     "ordinary program controls still reach inputs while native text editing stays untouched",
+    "focused disclosure and action controls keep native Space Enter and arrows without triggering scene commands",
     "explicit project shortcuts and unmodified legacy controls retain their assigned actions",
     "fresh startup uses terrain AO geometry while importing saved explicit layouts preserves them",
     "explicit lab selection prepares supported TT and N20 sensors and Undo restores the authored layout",
-    "lab selection preserves a custom builder layout and placement"
+    "lab selection preserves a custom builder layout and placement",
+    "actual user loadFieldPreset lesson-distance prepares its graph, preserves drivetrain and undoes the entire authored scene",
+    "actual user loadFieldPreset lesson-push-block prepares its graph, preserves drivetrain and undoes the entire authored scene",
+    "actual user loadFieldPreset lesson-ball-gate prepares its graph, preserves drivetrain and undoes the entire authored scene",
+    "actual user loadFieldPreset lesson-shuttle prepares its graph, preserves drivetrain and undoes the entire authored scene",
+    "actual user loadFieldPreset lesson-square prepares its graph, preserves drivetrain and undoes the entire authored scene",
+    "actual round loadFieldPreset lesson-distance prepares its graph, preserves drivetrain and undoes the entire authored scene",
+    "actual round loadFieldPreset lesson-push-block prepares its graph, preserves drivetrain and undoes the entire authored scene",
+    "actual round loadFieldPreset lesson-ball-gate prepares its graph, preserves drivetrain and undoes the entire authored scene",
+    "actual round loadFieldPreset lesson-shuttle prepares its graph, preserves drivetrain and undoes the entire authored scene",
+    "actual round loadFieldPreset lesson-square prepares its graph, preserves drivetrain and undoes the entire authored scene",
+    "actual distance lesson selection keeps an already installed range sensor on both assemblies",
+    "actual loadKit preserves every authored lesson graph and text draft when TT and N20 are exchanged"
   ],
   "failures": [],
   "measurements": {
@@ -38,22 +51,209 @@
         "terrain": true,
         "explicitPlacementRemoved": true
       }
+    ],
+    "lessonsPrepared": [
+      {
+        "kit": "user",
+        "id": "lesson-distance",
+        "chassis": "chassis-user-platform-wide",
+        "mode": "blocks",
+        "control": "simple",
+        "rangeSensor": "sensor-hcsr04",
+        "graphMatches": true,
+        "drivetrainPreserved": true,
+        "authoredSceneRestored": true
+      },
+      {
+        "kit": "user",
+        "id": "lesson-push-block",
+        "chassis": "chassis-user-platform-wide",
+        "mode": "blocks",
+        "control": "simple",
+        "rangeSensor": null,
+        "graphMatches": true,
+        "drivetrainPreserved": true,
+        "authoredSceneRestored": true
+      },
+      {
+        "kit": "user",
+        "id": "lesson-ball-gate",
+        "chassis": "chassis-user-platform-wide",
+        "mode": "blocks",
+        "control": "simple",
+        "rangeSensor": null,
+        "graphMatches": true,
+        "drivetrainPreserved": true,
+        "authoredSceneRestored": true
+      },
+      {
+        "kit": "user",
+        "id": "lesson-shuttle",
+        "chassis": "chassis-user-platform-wide",
+        "mode": "blocks",
+        "control": "simple",
+        "rangeSensor": null,
+        "graphMatches": true,
+        "drivetrainPreserved": true,
+        "authoredSceneRestored": true
+      },
+      {
+        "kit": "user",
+        "id": "lesson-square",
+        "chassis": "chassis-user-platform-wide",
+        "mode": "blocks",
+        "control": "simple",
+        "rangeSensor": null,
+        "graphMatches": true,
+        "drivetrainPreserved": true,
+        "authoredSceneRestored": true
+      },
+      {
+        "kit": "round",
+        "id": "lesson-distance",
+        "chassis": "chassis-round-160",
+        "mode": "blocks",
+        "control": "simple",
+        "rangeSensor": "sensor-hcsr04",
+        "graphMatches": true,
+        "drivetrainPreserved": true,
+        "authoredSceneRestored": true
+      },
+      {
+        "kit": "round",
+        "id": "lesson-push-block",
+        "chassis": "chassis-round-160",
+        "mode": "blocks",
+        "control": "simple",
+        "rangeSensor": null,
+        "graphMatches": true,
+        "drivetrainPreserved": true,
+        "authoredSceneRestored": true
+      },
+      {
+        "kit": "round",
+        "id": "lesson-ball-gate",
+        "chassis": "chassis-round-160",
+        "mode": "blocks",
+        "control": "simple",
+        "rangeSensor": null,
+        "graphMatches": true,
+        "drivetrainPreserved": true,
+        "authoredSceneRestored": true
+      },
+      {
+        "kit": "round",
+        "id": "lesson-shuttle",
+        "chassis": "chassis-round-160",
+        "mode": "blocks",
+        "control": "simple",
+        "rangeSensor": null,
+        "graphMatches": true,
+        "drivetrainPreserved": true,
+        "authoredSceneRestored": true
+      },
+      {
+        "kit": "round",
+        "id": "lesson-square",
+        "chassis": "chassis-round-160",
+        "mode": "blocks",
+        "control": "simple",
+        "rangeSensor": null,
+        "graphMatches": true,
+        "drivetrainPreserved": true,
+        "authoredSceneRestored": true
+      }
+    ],
+    "lessonKitChanges": [
+      {
+        "id": "lesson-distance",
+        "from": "user",
+        "to": "round",
+        "graphPreserved": true,
+        "textDraftPreserved": true
+      },
+      {
+        "id": "lesson-push-block",
+        "from": "user",
+        "to": "round",
+        "graphPreserved": true,
+        "textDraftPreserved": true
+      },
+      {
+        "id": "lesson-ball-gate",
+        "from": "user",
+        "to": "round",
+        "graphPreserved": true,
+        "textDraftPreserved": true
+      },
+      {
+        "id": "lesson-shuttle",
+        "from": "user",
+        "to": "round",
+        "graphPreserved": true,
+        "textDraftPreserved": true
+      },
+      {
+        "id": "lesson-square",
+        "from": "user",
+        "to": "round",
+        "graphPreserved": true,
+        "textDraftPreserved": true
+      },
+      {
+        "id": "lesson-distance",
+        "from": "round",
+        "to": "user",
+        "graphPreserved": true,
+        "textDraftPreserved": true
+      },
+      {
+        "id": "lesson-push-block",
+        "from": "round",
+        "to": "user",
+        "graphPreserved": true,
+        "textDraftPreserved": true
+      },
+      {
+        "id": "lesson-ball-gate",
+        "from": "round",
+        "to": "user",
+        "graphPreserved": true,
+        "textDraftPreserved": true
+      },
+      {
+        "id": "lesson-shuttle",
+        "from": "round",
+        "to": "user",
+        "graphPreserved": true,
+        "textDraftPreserved": true
+      },
+      {
+        "id": "lesson-square",
+        "from": "round",
+        "to": "user",
+        "graphPreserved": true,
+        "textDraftPreserved": true
+      }
     ]
   },
   "sourceSha256": {
-    "src/main.js": "55d53dda22e3ed5ef2c78ee2be4c9a9e84b7cfc0fac703aa01001e780e16beeb",
-    "src/manipulator-inputs-v20.js": "f78cbb0e80788fbd6b1e1e833b2bf2d7ab103d089002a9bacfcb1d955089948e",
+    "src/main.js": "e38799f3a47cd0fdc7620c11377be72093505aacfcd2a3ccc9ea8534dbdf36d4",
+    "src/manipulator-inputs-v20.js": "9f469f2fd3993558c55ce9b84e01cbb55bf474fea4cd2dfc51a96207bb344be3",
     "src/project-shortcuts-v17.js": "52d3ce0be6b2fdabc11274d2a15d25b5e2ddefc1f8aa899f2e6b502c27375639",
     "src/layout-settings-v6.js": "aa8f399013141de203bbe6abdb1f41a7a9a3033673b24d62cc6db98d65101168",
     "src/robot-model.js": "9a9f02877c15a24eb926ccac291609b2f69aa73c7c4ae73e2980639fbf3b0410",
-    "src/field-catalog-v9.js": "971aa476addcaf41405e1c3d257bf0a1dd3f934d7a012add21d76cfaedf1b4e8",
+    "src/field-catalog-v9.js": "4d0bd2c5d5b205951e0120de73749354a095057092bd76b46924d1c7e32098ac",
     "src/course-lab-v21.js": "7fc1c1cc513de003f700b61b59796ac0a414ab2005ec3c7ce0a2a49439fcda9e",
-    "qa/main-dependencies-v17.mjs": "93d53a503f14feac6779122a4569185afca0e059e40da8ad55f904a1dfa7d516",
-    "qa/program-main-input-v21.test.mjs": "0cb49542b37ad9dbab71ef4c02b1db8eefac0ef9e0204b86ece370cf997bf668"
+    "src/lesson-fields-v22.js": "f24d3354c74e695361ade2e76e1a6110fb36a3634eb55c5a85f59cf7c84e439a",
+    "src/program-examples-v21.js": "64893ce3bb05551e460dc83abb5ec0d923c3bc53fa91eea79bcca861777e0bb0",
+    "qa/main-dependencies-v17.mjs": "262d5fff7274e004e6e39b83b906ca93bd23ce9d297f5a6962dafec4ec8f4dc5",
+    "qa/program-main-input-v21.test.mjs": "dce8c0112ef95a11363ba2927d49fa98bf23a8f956a3a3eb2b4d3aab1f90fa18"
   },
   "staleSources": [],
   "actualMainEventHandlers": true,
   "actualMainPresetMigrationAndUndo": true,
   "actualDomKeyboardEvents": true,
-  "scope": "Global application keyboard routing, fresh defaults, saved-project layout preservation and explicit guided lab setup with Undo; no browser painting or physical-device claim."
+  "actualPairedLessonLoading": true,
+  "scope": "Global application keyboard routing, fresh defaults, saved-project layout preservation, explicit guided lab and five paired lesson selections on TT/N20, authored-scene Undo, drivetrain preservation and unchanged owner graphs/drafts on assembly switches; no browser painting or physical-device claim."
 }

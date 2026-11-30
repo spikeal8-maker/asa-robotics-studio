@@ -1,0 +1,37 @@
+{
+  "revision": 22,
+  "suite": "program-menu-v22",
+  "passed": 4,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "example menu opens without replacing code, explains focused choices and closes with keyboard focus restored",
+      "passed": true
+    },
+    {
+      "name": "hover descriptions and outside dismissal are scoped to the editor and removed on disposal",
+      "passed": true
+    },
+    {
+      "name": "explicit menu selection generates the selected text draft and executes to a zero-motor result without replacing the other language",
+      "passed": true
+    },
+    {
+      "name": "compact result exposes distinct stopped outcomes without idle prose or motor writes",
+      "passed": true
+    }
+  ],
+  "sourceSha256": {
+    "src/program-editor-v14.js": "f81afec265bff3af4207b35b194325b7e34b171d80c4a6074dd6ec25bc6f3f18",
+    "src/program-examples-v21.js": "64893ce3bb05551e460dc83abb5ec0d923c3bc53fa91eea79bcca861777e0bb0",
+    "src/lesson-fields-v22.js": "f24d3354c74e695361ade2e76e1a6110fb36a3634eb55c5a85f59cf7c84e439a",
+    "src/program-ui-state-v17.js": "ce7cf318c9a9531a87858bc7ee6cfcd12d2531ce0f73ebd5c98e5adedfbf2771",
+    "src/program-source-runtime-v17.js": "8da381f529fdeb72907aa5776c87c7462cfc5d2644325b169208730708b9239a",
+    "src/course-results-v21.js": "6b69b88b99d5a515d3b798deb91943f98002a5be5b59726656f68a988aaea649",
+    "src/course-results-v21.css": "5d7e60984d19d1514d8558d3cd3759a8105bfb3fdeb1a14d2664e4c759c7bc0b",
+    "src/studio-compact-v22.css": "64042519e751099a89aa2ed750e9af0a8bfea6d53cd4d994f3bb450d98ac040a",
+    "qa/program-menu-v22.test.mjs": "499185f0561c5d844dc8fb988152c01cf9504004fbd6fa3fdcf17f3620185040"
+  },
+  "sourceChangedDuringRun": [],
+  "scope": "Real DOM menu keyboard/pointer behavior, draft preservation and executable text ramp; observable race-result compact presentation. Pixel geometry is checked separately in the browser."
+}

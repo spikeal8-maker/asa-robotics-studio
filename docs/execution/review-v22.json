@@ -1,0 +1,84 @@
+{
+  "revision": 22,
+  "status": "PASS",
+  "passed": true,
+  "failed": 0,
+  "openBlockers": [],
+  "reviews": [
+    {
+      "reviewer": "camera_v22",
+      "mode": "independent read-only review of root and field agent changes",
+      "result": "PASS",
+      "scope": [
+        "program menu focus and draft preservation",
+        "race result statuses without motor writes",
+        "shell and field CSS",
+        "native keyboard isolation at document and window",
+        "image callbacks and field persistence",
+        "build CSS ordering"
+      ],
+      "behavioralProbes": {
+        "groups": 3,
+        "failed": 0,
+        "focusedMainReportChecks": 19
+      },
+      "sourceSha256": {
+        "src/studio-compact-v22.css": "64042519e751099a89aa2ed750e9af0a8bfea6d53cd4d994f3bb450d98ac040a",
+        "src/field-compact-v22.css": "61c422d4490180a87f7c1e039167d242998441e75149965dda4dd0924b98d37d",
+        "src/field-ui-v9.js": "151f25b487e23e2a2d9fc5ebfd85af15fd25ceef4bb6e59e97abb88ccbe5a798",
+        "src/field-image-controls-v13.js": "b0d262f51cd97383ee57525834782f5596468120c3264e02b9d21f059575eba9",
+        "src/main.js": "e38799f3a47cd0fdc7620c11377be72093505aacfcd2a3ccc9ea8534dbdf36d4",
+        "src/manipulator-inputs-v20.js": "9f469f2fd3993558c55ce9b84e01cbb55bf474fea4cd2dfc51a96207bb344be3",
+        "src/program-editor-v14.js": "f81afec265bff3af4207b35b194325b7e34b171d80c4a6074dd6ec25bc6f3f18",
+        "src/course-results-v21.js": "6b69b88b99d5a515d3b798deb91943f98002a5be5b59726656f68a988aaea649",
+        "src/course-results-v21.css": "5d7e60984d19d1514d8558d3cd3759a8105bfb3fdeb1a14d2664e4c759c7bc0b",
+        "build.mjs": "b9fd064c1c5541607e9c10aa4e1889bee733e741393f4c4f959df3069febe478",
+        "qa/program-main-input-v21.test.mjs": "dce8c0112ef95a11363ba2927d49fa98bf23a8f956a3a3eb2b4d3aab1f90fa18"
+      }
+    },
+    {
+      "reviewer": "compact_field_v22",
+      "mode": "independent read-only review of lesson agent and integration",
+      "result": "PASS",
+      "scope": [
+        "10 native Scratch serialization cases",
+        "10 actual main loading/import/Undo cases",
+        "final shuttle checkpoint/finish semantics",
+        "final shuttle native graph235 blocks, matching generated C++ and Python"
+      ],
+      "sourceSha256": {
+        "src/lesson-fields-v22.js": "f24d3354c74e695361ade2e76e1a6110fb36a3634eb55c5a85f59cf7c84e439a",
+        "src/program-examples-v21.js": "64893ce3bb05551e460dc83abb5ec0d923c3bc53fa91eea79bcca861777e0bb0",
+        "src/field-catalog-v9.js": "4d0bd2c5d5b205951e0120de73749354a095057092bd76b46924d1c7e32098ac",
+        "src/main.js": "e38799f3a47cd0fdc7620c11377be72093505aacfcd2a3ccc9ea8534dbdf36d4"
+      },
+      "mainScopeNote": "Lesson integration was reviewed before the separately reviewed global keyboard guard; the later main change does not change loadFieldPreset."
+    }
+  ],
+  "resolvedFindings": [
+    {
+      "id": "shuttle-early-finish",
+      "finding": "Finish at the start was accepted on the first return",
+      "resolution": "Separate finish and visible final28cm reverse segment after3 trips; independent updateCourse and full physical matrix confirm no early finish."
+    },
+    {
+      "id": "native-space-and-vm-keys",
+      "finding": "Space on summary started simulation; document-only exclusion still leaked through window into VM",
+      "resolution": "Both input paths exclude native controls; screen-key focus preserves simultaneous screen presses. Main regression19/19; real browser Space opens details without starting."
+    },
+    {
+      "id": "narrow-field-tools",
+      "finding": "180px desktop inspector clipped palette and search",
+      "resolution": "Container-scoped horizontal scrolling below250px; browser Tab reaches search inside the inspector."
+    },
+    {
+      "id": "image-qa-input",
+      "finding": "Synthetic fill did not dispatch change and appeared to lose transforms",
+      "resolution": "Visible event recorder identified a QA method issue. Native key events persisted width1.5m, depth.7515m, rotation30degrees to downloaded JSON; product code unchanged."
+    }
+  ],
+  "limitations": [
+    "Review does not replace canonical gate or final browser verification",
+    "No physical hardware or phone test"
+  ]
+}

@@ -5,7 +5,7 @@ import {verifyStandaloneEvidence} from './standalone-evidence.mjs';
 try {
   const html = readFileSync(safePath(ROOT, 'main.html'));
   if (html.length < 1_000_000 || html.length > 25 * 1024 * 1024) throw new Error('Unexpected standalone size');
-  const copies = ['dist/index.html', 'dist/ASA-Robotics-Studio.html', 'dist/ASA-Robotics-Studio-v21.html'];
+  const copies = ['dist/index.html', 'dist/ASA-Robotics-Studio.html', 'dist/ASA-Robotics-Studio-v22.html'];
   for (const path of copies) if (!html.equals(readFileSync(safePath(ROOT, path)))) throw new Error('Different HTML copy: ' + path);
   if (readdirSync(safePath(ROOT, 'dist')).some(path => path.startsWith('__qa-'))) throw new Error('Temporary browser harness remains in dist');
   const text = html.toString('utf8');

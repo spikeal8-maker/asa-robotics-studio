@@ -1,0 +1,515 @@
+{
+  "task": "studio-v22-compact-workspace-and-lessons",
+  "observedAt": "2026-11-30T23:49:22.411023+00:00",
+  "preflightMode": "RECOVERY_REQUIRED",
+  "reason": "Existing changes must be classified and preserved before a new bounded slice",
+  "classification": "All existing changes are the preserved authorized v22 slices, their generated evidence and release documentation. No incoming or unknown owner changes. This continues the current task, not a new unclassified slice.",
+  "controller": "root",
+  "sourceHead": "1a6e1414278adc65d44cbce1527b8af494aea5f7",
+  "remote": {
+    "status": "EXTERNAL_RECEIPT",
+    "head": "1a6e1414278adc65d44cbce1527b8af494aea5f7",
+    "observedAt": "2026-11-30T23:48:14.057Z",
+    "method": "Fresh official authenticated Sites source helper open immediately before release; existing changes preserved and remote HEAD unchanged.",
+    "receiptSha256": "1a4d128cb7089cec4091fbe484713e1522e2406d41e45aba8face5c05965188f",
+    "note": "Authenticated helper observation supplied by the controller; this script did not make a network request."
+  },
+  "sourceDigest": "ddbb2755a557a2ad232800347d4daf376b39800eb806efb9bc04a88689d27f18",
+  "canonicalGate": "docs/execution/gate-v22-completed.json",
+  "review": "docs/execution/review-v22.json",
+  "dirtyPaths": [
+    {
+      "status": " M",
+      "path": ".gitignore"
+    },
+    {
+      "status": " M",
+      "path": "README.md"
+    },
+    {
+      "status": " M",
+      "path": "assets/previews/robot-presets-v14.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/analog-sensor-v18.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/basketball-v16.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/catalog-render-v20.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/controls-v14.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/course-v21.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/courses-v11.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/courses-v13.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/diagnostics-v17.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/drawing-v21.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/editor-images-v13.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/editor-recovery-v17.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/editor-v10.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/editor-v11.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/editor-v12.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/field-image-v13.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/field-inspector-v19.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/field-interaction-v10.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/field-physics-v11.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/field-properties-v10.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/field-ui-v17.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/field-v10.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/field-v11.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/field-v12.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/field-v13.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/field-v14.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/field-v15.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/field-v16.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/field-v17.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/field-v9.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/field-world-v14.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/fields-v12.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/governance-v17.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/gpu-depth-v16.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/line-follow-v17.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/manipulator-v15.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/manipulator-v16.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/manipulator-v19.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/performance-v21.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/physics-v16.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/previews-v14.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/program-editor-v18.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/program-feedback-v20.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/program-lab-round-v21.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/program-learning-v19.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/program-main-input-v21.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/program-scratch-v15.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/program-simple-v16.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/program-ui-v17.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/program-v14.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/program-v21.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/pusher-v9.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/reference-drive-v13.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/render-benchmark-v17.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/render-quality-v17.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/render-v12.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/rendering-v15.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/rendering-v16.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/robot-feedback-v20.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/robot-start-v18.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/scene-v11.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/standalone-v17.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/studio-v19.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/terrain-v19.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/text-runtime-v17.json"
+    },
+    {
+      "status": " M",
+      "path": "build.mjs"
+    },
+    {
+      "status": " D",
+      "path": "dist/ASA-Robotics-Studio-v21.html"
+    },
+    {
+      "status": " M",
+      "path": "dist/ASA-Robotics-Studio.html"
+    },
+    {
+      "status": " M",
+      "path": "dist/index.html"
+    },
+    {
+      "status": " M",
+      "path": "docs/delivery/gates.json"
+    },
+    {
+      "status": " M",
+      "path": "docs/delivery/surfaces.json"
+    },
+    {
+      "status": " M",
+      "path": "docs/execution/current.yaml"
+    },
+    {
+      "status": " M",
+      "path": "main.html"
+    },
+    {
+      "status": " M",
+      "path": "package-lock.json"
+    },
+    {
+      "status": " M",
+      "path": "package.json"
+    },
+    {
+      "status": " M",
+      "path": "qa/courses-v13.test.mjs"
+    },
+    {
+      "status": " M",
+      "path": "qa/editor-v12.test.mjs"
+    },
+    {
+      "status": " M",
+      "path": "qa/field-inspector-v19.test.mjs"
+    },
+    {
+      "status": " M",
+      "path": "qa/fields-v12.test.mjs"
+    },
+    {
+      "status": " M",
+      "path": "qa/main-dependencies-v17.mjs"
+    },
+    {
+      "status": " M",
+      "path": "qa/mechanics-v8-report.json"
+    },
+    {
+      "status": " M",
+      "path": "qa/program-learning-v19.test.mjs"
+    },
+    {
+      "status": " M",
+      "path": "qa/program-main-input-v21.test.mjs"
+    },
+    {
+      "status": " M",
+      "path": "qa/program-v21.test.mjs"
+    },
+    {
+      "status": " M",
+      "path": "scripts/check-standalone.mjs"
+    },
+    {
+      "status": " M",
+      "path": "src/course-results-v21.css"
+    },
+    {
+      "status": " M",
+      "path": "src/course-results-v21.js"
+    },
+    {
+      "status": " M",
+      "path": "src/field-catalog-v9.js"
+    },
+    {
+      "status": " M",
+      "path": "src/field-image-controls-v13.js"
+    },
+    {
+      "status": " M",
+      "path": "src/field-ui-v9.js"
+    },
+    {
+      "status": " M",
+      "path": "src/index.html"
+    },
+    {
+      "status": " M",
+      "path": "src/main.js"
+    },
+    {
+      "status": " M",
+      "path": "src/manipulator-inputs-v20.js"
+    },
+    {
+      "status": " M",
+      "path": "src/program-editor-v14.js"
+    },
+    {
+      "status": " M",
+      "path": "src/program-examples-v21.js"
+    },
+    {
+      "status": " M",
+      "path": "src/scene.js"
+    },
+    {
+      "status": "??",
+      "path": "VALIDATION-v22.md"
+    },
+    {
+      "status": "??",
+      "path": "assets/validation/field-compact-v22.json"
+    },
+    {
+      "status": "??",
+      "path": "assets/validation/lessons-v22.json"
+    },
+    {
+      "status": "??",
+      "path": "assets/validation/program-menu-v22.json"
+    },
+    {
+      "status": "??",
+      "path": "dist/ASA-Robotics-Studio-v22.html"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/gate-v22-completed.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/review-v22.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/requirements-v22.md"
+    },
+    {
+      "status": "??",
+      "path": "qa/field-compact-v22.test.mjs"
+    },
+    {
+      "status": "??",
+      "path": "qa/lessons-v22.test.mjs"
+    },
+    {
+      "status": "??",
+      "path": "qa/make-responsive-harness-v22.mjs"
+    },
+    {
+      "status": "??",
+      "path": "qa/package-v22.py"
+    },
+    {
+      "status": "??",
+      "path": "qa/program-menu-v22.test.mjs"
+    },
+    {
+      "status": "??",
+      "path": "qa/responsive-layout-v22.json"
+    },
+    {
+      "status": "??",
+      "path": "qa/robot-camera-v22.test.mjs"
+    },
+    {
+      "status": "??",
+      "path": "qa/v22-before-field.jpg"
+    },
+    {
+      "status": "??",
+      "path": "qa/v22-before-layout.json"
+    },
+    {
+      "status": "??",
+      "path": "qa/v22-before-track.jpg"
+    },
+    {
+      "status": "??",
+      "path": "qa/v22-field-desktop.jpg"
+    },
+    {
+      "status": "??",
+      "path": "qa/v22-mobile-390.jpg"
+    },
+    {
+      "status": "??",
+      "path": "qa/v22-program-desktop.jpg"
+    },
+    {
+      "status": "??",
+      "path": "qa/v22-track-desktop.jpg"
+    },
+    {
+      "status": "??",
+      "path": "src/field-compact-v22.css"
+    },
+    {
+      "status": "??",
+      "path": "src/lesson-fields-v22.js"
+    },
+    {
+      "status": "??",
+      "path": "src/studio-compact-v22.css"
+    }
+  ],
+  "action": "Continue already-authorized exact publication without reset/stash/force or source edits."
+}

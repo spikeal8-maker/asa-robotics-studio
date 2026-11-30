@@ -365,7 +365,7 @@ export function createView(container, options = {}) {
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   renderer.shadowMap.enabled = !mini; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   const canvas = renderer.domElement; canvas.style.cssText = 'display:block;width:100%;height:100%;touch-action:none;outline:none;'; canvas.tabIndex = 0;
-  canvas.setAttribute('aria-label', kind === 'robot' ? 'Интерактивная 3D-модель робота. Перетаскивайте для вращения, колесо для приближения.' : 'Интерактивное 3D-поле. Левая кнопка выбирает и переносит предмет; правая вращает вокруг выбранного предмета, средняя перемещает камеру. Колесо приближает к выбранному предмету. На телефоне один палец переносит предмет или вращает фон, два пальца меняют масштаб и перемещают камеру.');
+  canvas.setAttribute('aria-label', kind === 'robot' ? 'Интерактивная 3D-модель робота. Левая кнопка выбирает деталь и переносит её в режиме перемещения; правая вращает модель, средняя или Shift с правой перемещает камеру. Колесо меняет масштаб. На телефоне один палец вращает модель, два пальца меняют масштаб и перемещают камеру.' : 'Интерактивное 3D-поле. Левая кнопка выбирает и переносит предмет; правая вращает вокруг выбранного предмета, средняя перемещает камеру. Колесо приближает к выбранному предмету. На телефоне один палец переносит предмет или вращает фон, два пальца меняют масштаб и перемещают камеру.');
   container.appendChild(canvas);
   const scene = new THREE.Scene(); scene.background = new THREE.Color(kind === 'robot' ? '#f0f3f7' : '#edf0f5');
   const camera = new THREE.PerspectiveCamera(kind === 'robot' ? 34 : 42, 1, kind === 'robot' ? 0.005 : 0.025, 80);
@@ -376,7 +376,7 @@ export function createView(container, options = {}) {
   const balance = kind === 'robot' && !mini ? createBalanceOverlay({container,camera,getState:()=>state}) : null;
   controls.minDistance = kind === 'robot' ? 0.19 : 0.07; controls.maxDistance = kind === 'robot' ? 1.6 : 13;
   controls.maxPolarAngle = kind === 'robot' ? Math.PI - .02 : Math.PI / 2 - 0.035; controls.minPolarAngle = 0.02;
-  controls.mouseButtons = kind==='field'?{LEFT:null,MIDDLE:THREE.MOUSE.PAN,RIGHT:THREE.MOUSE.ROTATE}:{LEFT:THREE.MOUSE.ROTATE,MIDDLE:THREE.MOUSE.DOLLY,RIGHT:THREE.MOUSE.PAN};
+  controls.mouseButtons = {LEFT:null,MIDDLE:THREE.MOUSE.PAN,RIGHT:THREE.MOUSE.ROTATE};
   scene.add(new THREE.HemisphereLight('#ffffff', '#8c98ad', 1.9));
   const sun = new THREE.DirectionalLight('#fffaf3', 2.7); sun.position.set(3, 5, 3); sun.castShadow = !mini;
   sun.shadow.mapSize.set(1024, 1024); const extent = kind === 'robot' ? 0.5 : 3.7;
@@ -1038,7 +1038,7 @@ export function createView(container, options = {}) {
     screenToField(clientX,clientY){return pointerInsideCanvas(clientX,clientY,canvas.getBoundingClientRect())?groundAt({clientX,clientY}):null;},
     setCatalogPreview,
     getScaleBar:scaleBar,
-    setTool(next){tool=['select','move','move-part','rotate','camera','draw','line','erase','start','measure'].includes(next)?next:'select';if(kind==='field')controls.mouseButtons.LEFT=tool==='camera'?THREE.MOUSE.ROTATE:null;ruler?.setEnabled(tool==='measure');canvas.style.cursor=['draw','line','erase','start','rotate','measure'].includes(tool)?'crosshair':['camera','move','move-part'].includes(tool)?'grab':'default';dirty=true;},
+    setTool(next){tool=['select','move','move-part','rotate','camera','draw','line','erase','start','measure'].includes(next)?next:'select';controls.mouseButtons.LEFT=tool==='camera'?THREE.MOUSE.ROTATE:null;ruler?.setEnabled(tool==='measure');canvas.style.cursor=['draw','line','erase','start','rotate','measure'].includes(tool)?'crosshair':['camera','move','move-part'].includes(tool)?'grab':'default';dirty=true;},
     zoom(amount) { if(kind==='field')retargetFieldCamera();const offset = camera.position.clone().sub(controls.target); offset.multiplyScalar(amount > 0 ? 0.85 : 1.17); const len = clamp(offset.length(), controls.minDistance, controls.maxDistance); offset.setLength(len); camera.position.copy(controls.target).add(offset); controls.update(); },
     fit() { setCamera('perspective', true); },
     resize,

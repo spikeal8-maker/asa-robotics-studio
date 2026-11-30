@@ -35,8 +35,10 @@ function routePoseDistance(point,marks){let minimum=Infinity;for(const mark of m
 test('catalogue replaces S and exposes all four reference courses without duplicate or raster presets',()=>{
  for(const id of ids){assert.equal(FIELD_PRESETS.filter(p=>p.id===id).length,1);const p=createFieldPresetV9(id);assert.ok(p);assert.equal(p.field.image,undefined);assert.equal(p.field.preset,id);assert.ok(p.field.courseNote.length>70);}
  assert.equal(REFERENCE_COURSE_SPECS['s-line'].scale,'dimensioned-reference');for(const id of ids.slice(1))assert.equal(REFERENCE_COURSE_SPECS[id].scale,'chosen');
- // V21 adds three long-reach arm exercises without replacing earlier routes.
- assert.equal(FIELD_PRESETS.length,26);assert.equal(new Set(FIELD_PRESETS.map(p=>p.id)).size,26);
+ // V22 preserves all 26 earlier fields and adds exactly five paired lessons.
+ assert.equal(FIELD_PRESETS.length,31);assert.equal(new Set(FIELD_PRESETS.map(p=>p.id)).size,31);
+ assert.equal(FIELD_PRESETS.filter(p=>!p.id.startsWith('lesson-')).length,26);
+ assert.deepEqual(FIELD_PRESETS.filter(p=>p.id.startsWith('lesson-')).map(p=>p.id).sort(),['lesson-ball-gate','lesson-distance','lesson-push-block','lesson-shuttle','lesson-square']);
  assert.deepEqual(FIELD_PRESETS.filter(p=>p.id.startsWith('arm-')).map(p=>p.id).sort(),['arm-articulated','arm-articulated-draw','arm-articulated-long','arm-articulated-long-draw','arm-articulated-long-sort','arm-articulated-sort','arm-parallel','arm-parallel-draw','arm-parallel-sort']);
  assert.equal(createFieldPresetV9('multilevel').field.preset,'multilevel');
  assert.equal(createFieldPresetV9('missing-reference'),null);
@@ -117,6 +119,6 @@ test('every course survives strict file roundtrip and both preview paths use its
  }
 });
 
-const sourceFiles=['src/reference-courses-v13.js','src/field-catalog-v9.js','src/field-library-v12.js','src/field-runtime-v9.js','src/field-geometry-v8.js','qa/courses-v13.test.mjs'];
+const sourceFiles=['src/reference-courses-v13.js','src/field-catalog-v9.js','src/lesson-fields-v22.js','src/field-library-v12.js','src/field-runtime-v9.js','src/field-geometry-v8.js','qa/courses-v13.test.mjs'];
 const report={revision:13,passed:checks.length,failed:0,checks,measurements,sourceSha256:Object.fromEntries(sourceFiles.map(path=>[path,createHash('sha256').update(readFileSync(path)).digest('hex')]))};
 mkdirSync('assets/validation',{recursive:true});writeFileSync('assets/validation/courses-v13.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));

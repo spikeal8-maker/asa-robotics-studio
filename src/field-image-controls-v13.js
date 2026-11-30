@@ -48,3 +48,19 @@ export function fieldImageSettingsHTML(field,{expanded=false,status='ready'}={})
  if(expanded)html+='<div class="fu-image-dimensions">'+input('x','Смещение X, см',image.x*100,'min="-1200" max="1200" step="1"')+input('z','Смещение Y, см',image.z*100,'min="-1200" max="1200" step="1"')+'</div><div class="fu-image-position">'+input('rotation','Поворот картинки, °',(image.rotation||0)*180/Math.PI,'min="-3600" max="3600" step="1"')+'<span>0, 0 — центр поля</span></div><label class="fu-image-opacity"><span>Непрозрачность</span><input type="range" data-fu-image="opacity" aria-label="Непрозрачность изображения, %" min="0" max="100" step="5" value="'+rounded(image.opacity*100)+'"><output>'+rounded(image.opacity*100)+'%</output></label>';
  return html+'<p class="fu-note">Рисунок прикреплён к полю. Масштаб и смещение сохраняются в файле поля вместе с картинкой.</p></section>';
 }
+
+/** The bitmap owns its controls: the empty tile uploads, the attached preview
+ * opens the physical transform without replacing the track/object catalogue. */
+export function fieldImageTileHTMLV22(field,{open=false,expanded=false,status='ready'}={}){
+ const image=field.image;
+ if(!image)return '<section class="fu-image-section fu-image-tile-v22"><button type="button" class="fu-image-empty-v22" data-fu-action="image-upload" aria-label="Загрузить изображение трассы" title="Загрузить PNG, JPEG или WebP; размер изображения задаётся в метрах">'+icon('image',24)+'<span>Загрузить изображение</span></button></section>';
+ const name=escapeHTML(image.name||'Изображение трассы'),size=rounded(image.width)+' × '+rounded(image.depth)+' м',note=status==='loading'?'Подготовка изображения…':status==='error'?'Изображение не загрузилось':size;
+ let html='<section class="fu-image-section fu-image-tile-v22"><div class="fu-image-tile-head-v22"><button type="button" class="fu-image-preview-v22" data-fu-action="image-settings" aria-label="Размер и положение изображения трассы" aria-expanded="'+open+'" title="'+name+' · '+size+' · нажмите, чтобы изменить размер и положение"><img src="'+escapeHTML(image.dataUrl)+'" alt="Подложка поля" draggable="false"><span><strong>'+name+'</strong><small>'+note+'</small></span>'+icon(open?'minus':'tune',15)+'</button><button type="button" class="icon-button" data-fu-action="image-remove" aria-label="Удалить изображение поля" title="Удалить изображение поля">'+icon('trash',15)+'</button></div>';
+ if(!open)return html+'</section>';
+ html+='<div class="fu-image-controls-v22"><div class="fu-image-dimensions">'+input('width','Ширина, м',image.width,'min="0.05" max="12" step="0.01"')+input('depth','Длина, м',image.depth,'min="0.05" max="12" step="0.01"')+input('rotation','Поворот, °',(image.rotation||0)*180/Math.PI,'min="-3600" max="3600" step="1"')+'</div>';
+ html+='<div class="fu-image-actions">'+action('fit','fit','Вписать','title="Вписать изображение в поле с сохранением пропорций"')+action('rotate','rotate','90°','title="Повернуть изображение на 90°"')+action('upload','upload','Заменить','title="Заменить изображение трассы"')+'</div>';
+ html+='<label class="fu-checkbox fu-image-sensing"><input type="checkbox" data-fu-image="sensors" '+(image.sensors?'checked':'')+'>Датчики видят изображение</label>';
+ html+='<button type="button" class="fu-image-more" data-fu-action="image-more" aria-expanded="'+expanded+'" title="Смещение от центра поля и прозрачность">'+icon(expanded?'minus':'plus',13)+'Положение и прозрачность</button>';
+ if(expanded)html+='<div class="fu-image-offset-v22">'+input('x','X, см',image.x*100,'min="-1200" max="1200" step="1"')+input('z','Y, см',image.z*100,'min="-1200" max="1200" step="1"')+'</div><label class="fu-image-opacity"><span>Непрозрачность</span><input type="range" data-fu-image="opacity" aria-label="Непрозрачность изображения, %" min="0" max="100" step="5" value="'+rounded(image.opacity*100)+'"><output>'+rounded(image.opacity*100)+'%</output></label>';
+ return html+'</div></section>';
+}

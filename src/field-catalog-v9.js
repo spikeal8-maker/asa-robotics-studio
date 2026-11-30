@@ -6,6 +6,7 @@ import {createMazeLayoutV14} from './maze-layout-v14.js';
 import {createMultilevelFieldV19} from './field-multilevel-v19.js';
 import {createLabCourseV21} from './course-lab-v21.js';
 import {createManipulatorFieldV21} from './manipulator-fields-v21.js';
+import {LESSON_FIELDS_V22,createLessonFieldV22} from './lesson-fields-v22.js';
 /** All dimensions are metres and masses kilograms. Estimated values are marked. */
 const ball=(id,label,diameter,mass,color,material,extra={})=>({id,type:'ball',category:'balls',label,radius:diameter/2,mass,color,material,locked:false,...extra});
 const can=(id,label,height,diameter,volume,filled)=>({id,type:'can',category:'props',label,height,radius:diameter/2,volume,filled,mass:(volume===330?.013:.017)+(filled?volume/1000:0),color:volume===330?(filled?'#e5b56c':'#8ec6d0'):(filled?'#dd9d84':'#9dbacf'),material:'aluminium',locked:false,massEstimated:true,sourceUrl:'https://www.webpackaging.com/en/portals/ballcorporation/assets/'+(volume===330?'11059496/330ml-standard/':'11059503/500ml-standard/'),note:'Габариты по каталогу Ball. Масса оболочки приближённая; заполнение рассчитано как вода. Можно задать измеренную массу.'});
@@ -45,6 +46,7 @@ export const FIELD_LINE_COLORS=Object.freeze([
  {value:'#4479cb',label:'Синий'},{value:'#4b9d71',label:'Зелёный'},{value:'#e2b441',label:'Жёлтый'}
 ]);
 export const FIELD_PRESETS=Object.freeze([
+ ...LESSON_FIELDS_V22.map(({id,label,size,description})=>({id,label,size,description})),
  {id:'lab',label:'Полигон',size:'2,4 × 2,4 м',randomized:true,description:'Арка, два плавных разворота и линия через горку. Программа останавливает робота по поперечной полосе; финиш фиксирует результат.'},
  {id:'multilevel',label:'Три уровня',size:'10 × 8 м',description:'Замкнутая трасса: два подъёма, три яруса, спуски и проезд под мостом. Линия нанесена на каждую опорную поверхность.'},
  {id:'ramp',label:'Заезд и спуск',size:'1,8 × 1,8 м',description:'Старт, плавный заезд, подиум, спуск и финиш. Высота каждого модуля — 3 см.'},
@@ -93,6 +95,7 @@ function circlePoints(radius,cx=0,cz=0,count=160){return Array.from({length:coun
 /** Public legacy entry point now returns the dimensioned 3.8 × 2.4 m S course. */
 export function closedSLinePoints(){return createSReferencePoints();}
 export function createFieldPresetV9(name,{seed=1}={}){
+ const lesson=createLessonFieldV22(name,makeFieldObject);if(lesson)return lesson;
  if(name==='multilevel')return createMultilevelFieldV19(makeFieldObject,{seed});
  const reference=createReferenceCourseV13(name,makeFieldObject,{seed});if(reference){if(reference.field.robotEditLocked===undefined)reference.field.robotEditLocked=true;if(name==='short-track')reference.program.speed=30;for(const zone of reference.objects||[])if(zone.type==='zone'&&['start','finish'].includes(zone.zoneType)){zone.width=.3;zone.depth=.3;}return reference;}
  const common={width:1.8,depth:1.8,shape:'rectangle',border:true,color:'#f1f0e9',preset:name,seed:(Number(seed)>>>0)||1,presetSeed:(Number(seed)>>>0)||1,start:{x:0,z:.65,yaw:0},checkpointOrder:true,stopAtFinish:false,robotEditLocked:true};let field={...common},objects=[],lines=[],program={pattern:'straight',speed:30,avoid:false};

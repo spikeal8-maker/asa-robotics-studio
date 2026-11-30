@@ -1,0 +1,7681 @@
+{
+  "revision": 22,
+  "passed": 45,
+  "failed": 0,
+  "scope": "Browser iframe CSS layout and real tab buttons; not a physical device test",
+  "testedHtmlSha256": "c7ec50434b621badf384b861f3bdbc78947e426f05162a5401cc2f0daeb1ae12",
+  "testedPayloadSha256": "7093d50594aab726427c2c09176abdd384293002a43917f77ce6cedf0177a7c7",
+  "sourceSha256": {
+    "src/studio-compact-v22.css": "64042519e751099a89aa2ed750e9af0a8bfea6d53cd4d994f3bb450d98ac040a",
+    "src/field-compact-v22.css": "61c422d4490180a87f7c1e039167d242998441e75149965dda4dd0924b98d37d",
+    "src/course-results-v21.js": "6b69b88b99d5a515d3b798deb91943f98002a5be5b59726656f68a988aaea649",
+    "src/course-results-v21.css": "5d7e60984d19d1514d8558d3cd3759a8105bfb3fdeb1a14d2664e4c759c7bc0b",
+    "src/field-ui-v9.js": "151f25b487e23e2a2d9fc5ebfd85af15fd25ceef4bb6e59e97abb88ccbe5a798",
+    "src/field-image-controls-v13.js": "b0d262f51cd97383ee57525834782f5596468120c3264e02b9d21f059575eba9",
+    "src/field-catalog-v9.js": "4d0bd2c5d5b205951e0120de73749354a095057092bd76b46924d1c7e32098ac",
+    "src/lesson-fields-v22.js": "f24d3354c74e695361ade2e76e1a6110fb36a3634eb55c5a85f59cf7c84e439a",
+    "src/scene.js": "6523cd85e7a595f42f273d52ec5a1cf5caf3074b34d318ac7b3e1cf0e39631fe",
+    "src/main.js": "e38799f3a47cd0fdc7620c11377be72093505aacfcd2a3ccc9ea8534dbdf36d4",
+    "src/manipulator-inputs-v20.js": "9f469f2fd3993558c55ce9b84e01cbb55bf474fea4cd2dfc51a96207bb344be3",
+    "src/program-editor-v14.js": "f81afec265bff3af4207b35b194325b7e34b171d80c4a6074dd6ec25bc6f3f18",
+    "src/program-examples-v21.js": "64893ce3bb05551e460dc83abb5ec0d923c3bc53fa91eea79bcca861777e0bb0",
+    "src/index.html": "8fadf41237c8b68bd5980978599effea59b8ab8d6ae834b077b57f36b6bc3a9e",
+    "build.mjs": "b9fd064c1c5541607e9c10aa4e1889bee733e741393f4c4f959df3069febe478",
+    "qa/make-responsive-harness-v22.mjs": "98634ffb19cb32a907974f23879297ce56cecd491340b58568621b0ea2b45b10"
+  },
+  "cases": [
+    {
+      "kind": "field",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "field",
+      "pageWidth": 1920,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080,
+          "right": 1920,
+          "bottom": 1080,
+          "display": "grid",
+          "scrollWidth": 1920,
+          "clientWidth": 1920
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 34,
+          "right": 1920,
+          "bottom": 34,
+          "display": "flex",
+          "scrollWidth": 1920,
+          "clientWidth": 1920
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 34,
+          "width": 1920,
+          "height": 36,
+          "right": 1920,
+          "bottom": 70,
+          "display": "flex",
+          "scrollWidth": 1920,
+          "clientWidth": 1920
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 70,
+          "width": 1920,
+          "height": 1010,
+          "right": 1920,
+          "bottom": 1080,
+          "display": "grid",
+          "scrollWidth": 1920,
+          "clientWidth": 1920
+        },
+        ".main-panel": {
+          "x": 295,
+          "y": 76,
+          "width": 1336,
+          "height": 1000,
+          "right": 1631,
+          "bottom": 1076,
+          "display": "block",
+          "scrollWidth": 1334,
+          "clientWidth": 1334
+        },
+        "#inspector": {
+          "x": 1638,
+          "y": 76,
+          "width": 274,
+          "height": 1000,
+          "right": 1912,
+          "bottom": 1076,
+          "display": "block",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".toolbar-left": {
+          "x": 8,
+          "y": 35.5,
+          "width": 1354.796875,
+          "height": 32,
+          "right": 1362.796875,
+          "bottom": 67.5,
+          "display": "flex",
+          "scrollWidth": 1355,
+          "clientWidth": 1355
+        },
+        ".sim-controls": {
+          "x": 1368.796875,
+          "y": 37.5,
+          "width": 543.203125,
+          "height": 28,
+          "right": 1912,
+          "bottom": 65.5,
+          "display": "flex",
+          "scrollWidth": 542,
+          "clientWidth": 542
+        },
+        "[data-course-results]": {
+          "x": 1376.796875,
+          "y": 38.5,
+          "width": 221.3125,
+          "height": 26,
+          "right": 1598.109375,
+          "bottom": 64.5,
+          "display": "flex",
+          "scrollWidth": 219,
+          "clientWidth": 219
+        },
+        ".fu-preset-head": {
+          "x": 1639,
+          "y": 77,
+          "width": 272,
+          "height": 74,
+          "right": 1911,
+          "bottom": 151,
+          "display": "flex",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".fu-file-actions": {
+          "x": 1881,
+          "y": 81,
+          "width": 24,
+          "height": 65,
+          "right": 1905,
+          "bottom": 146,
+          "display": "flex",
+          "scrollWidth": 24,
+          "clientWidth": 24
+        },
+        ".fu-track-tools-v22": null,
+        ".fu-image-dock-v22": null,
+        ".fu-card-grid": {
+          "x": 1639,
+          "y": 217,
+          "width": 272,
+          "height": 858,
+          "right": 1911,
+          "bottom": 1075,
+          "display": "grid",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".ps-toolbar": null,
+        ".ps-representation": null,
+        "[data-action=\"examples\"]": null,
+        ".ps-scratch": null,
+        ".ps-examples": null
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "robot",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "robot",
+      "pageWidth": 1920,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080,
+          "right": 1920,
+          "bottom": 1080,
+          "display": "grid",
+          "scrollWidth": 1920,
+          "clientWidth": 1920
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 34,
+          "right": 1920,
+          "bottom": 34,
+          "display": "flex",
+          "scrollWidth": 1920,
+          "clientWidth": 1920
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 34,
+          "width": 1920,
+          "height": 36,
+          "right": 1920,
+          "bottom": 70,
+          "display": "flex",
+          "scrollWidth": 1920,
+          "clientWidth": 1920
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 70,
+          "width": 1920,
+          "height": 1010,
+          "right": 1920,
+          "bottom": 1080,
+          "display": "grid",
+          "scrollWidth": 1920,
+          "clientWidth": 1920
+        },
+        ".main-panel": {
+          "x": 295,
+          "y": 76,
+          "width": 1336,
+          "height": 1000,
+          "right": 1631,
+          "bottom": 1076,
+          "display": "block",
+          "scrollWidth": 1334,
+          "clientWidth": 1334
+        },
+        "#inspector": {
+          "x": 1638,
+          "y": 76,
+          "width": 274,
+          "height": 1000,
+          "right": 1912,
+          "bottom": 1076,
+          "display": "block",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".toolbar-left": {
+          "x": 8,
+          "y": 35.5,
+          "width": 1354.796875,
+          "height": 32,
+          "right": 1362.796875,
+          "bottom": 67.5,
+          "display": "flex",
+          "scrollWidth": 1355,
+          "clientWidth": 1355
+        },
+        ".sim-controls": {
+          "x": 1368.796875,
+          "y": 37.5,
+          "width": 543.203125,
+          "height": 28,
+          "right": 1912,
+          "bottom": 65.5,
+          "display": "flex",
+          "scrollWidth": 542,
+          "clientWidth": 542
+        },
+        "[data-course-results]": {
+          "x": 1376.796875,
+          "y": 38.5,
+          "width": 221.3125,
+          "height": 26,
+          "right": 1598.109375,
+          "bottom": 64.5,
+          "display": "flex",
+          "scrollWidth": 219,
+          "clientWidth": 219
+        },
+        ".fu-preset-head": null,
+        ".fu-file-actions": null,
+        ".fu-track-tools-v22": null,
+        ".fu-image-dock-v22": null,
+        ".fu-card-grid": null,
+        ".ps-toolbar": null,
+        ".ps-representation": null,
+        "[data-action=\"examples\"]": null,
+        ".ps-scratch": null,
+        ".ps-examples": null
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "electronics",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "electronics",
+      "pageWidth": 1920,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080,
+          "right": 1920,
+          "bottom": 1080,
+          "display": "grid",
+          "scrollWidth": 1920,
+          "clientWidth": 1920
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 34,
+          "right": 1920,
+          "bottom": 34,
+          "display": "flex",
+          "scrollWidth": 1920,
+          "clientWidth": 1920
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 34,
+          "width": 1920,
+          "height": 36,
+          "right": 1920,
+          "bottom": 70,
+          "display": "flex",
+          "scrollWidth": 1920,
+          "clientWidth": 1920
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 70,
+          "width": 1920,
+          "height": 1010,
+          "right": 1920,
+          "bottom": 1080,
+          "display": "grid",
+          "scrollWidth": 1920,
+          "clientWidth": 1920
+        },
+        ".main-panel": {
+          "x": 295,
+          "y": 76,
+          "width": 1336,
+          "height": 1000,
+          "right": 1631,
+          "bottom": 1076,
+          "display": "block",
+          "scrollWidth": 1334,
+          "clientWidth": 1334
+        },
+        "#inspector": {
+          "x": 1638,
+          "y": 76,
+          "width": 274,
+          "height": 1000,
+          "right": 1912,
+          "bottom": 1076,
+          "display": "block",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".toolbar-left": {
+          "x": 8,
+          "y": 35.5,
+          "width": 1354.796875,
+          "height": 32,
+          "right": 1362.796875,
+          "bottom": 67.5,
+          "display": "flex",
+          "scrollWidth": 1355,
+          "clientWidth": 1355
+        },
+        ".sim-controls": {
+          "x": 1368.796875,
+          "y": 37.5,
+          "width": 543.203125,
+          "height": 28,
+          "right": 1912,
+          "bottom": 65.5,
+          "display": "flex",
+          "scrollWidth": 542,
+          "clientWidth": 542
+        },
+        "[data-course-results]": {
+          "x": 1376.796875,
+          "y": 38.5,
+          "width": 221.3125,
+          "height": 26,
+          "right": 1598.109375,
+          "bottom": 64.5,
+          "display": "flex",
+          "scrollWidth": 219,
+          "clientWidth": 219
+        },
+        ".fu-preset-head": null,
+        ".fu-file-actions": null,
+        ".fu-track-tools-v22": null,
+        ".fu-image-dock-v22": null,
+        ".fu-card-grid": null,
+        ".ps-toolbar": null,
+        ".ps-representation": null,
+        "[data-action=\"examples\"]": null,
+        ".ps-scratch": null,
+        ".ps-examples": null
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "program",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "program",
+      "pageWidth": 1920,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080,
+          "right": 1920,
+          "bottom": 1080,
+          "display": "grid",
+          "scrollWidth": 1920,
+          "clientWidth": 1920
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 34,
+          "right": 1920,
+          "bottom": 34,
+          "display": "flex",
+          "scrollWidth": 1920,
+          "clientWidth": 1920
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 34,
+          "width": 1920,
+          "height": 36,
+          "right": 1920,
+          "bottom": 70,
+          "display": "flex",
+          "scrollWidth": 1920,
+          "clientWidth": 1920
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 70,
+          "width": 1920,
+          "height": 1010,
+          "right": 1920,
+          "bottom": 1080,
+          "display": "grid",
+          "scrollWidth": 1920,
+          "clientWidth": 1920
+        },
+        ".main-panel": {
+          "x": 738.515625,
+          "y": 76,
+          "width": 1173.484375,
+          "height": 1000,
+          "right": 1912,
+          "bottom": 1076,
+          "display": "block",
+          "scrollWidth": 1171,
+          "clientWidth": 1171
+        },
+        "#inspector": {
+          "x": 1912,
+          "y": 76,
+          "width": 2,
+          "height": 1000,
+          "right": 1914,
+          "bottom": 1076,
+          "display": "block",
+          "scrollWidth": 0,
+          "clientWidth": 0
+        },
+        ".toolbar-left": {
+          "x": 8,
+          "y": 35.5,
+          "width": 1386.796875,
+          "height": 32,
+          "right": 1394.796875,
+          "bottom": 67.5,
+          "display": "flex",
+          "scrollWidth": 1387,
+          "clientWidth": 1387
+        },
+        ".sim-controls": {
+          "x": 1400.796875,
+          "y": 37.5,
+          "width": 511.203125,
+          "height": 28,
+          "right": 1912,
+          "bottom": 65.5,
+          "display": "flex",
+          "scrollWidth": 510,
+          "clientWidth": 510
+        },
+        "[data-course-results]": {
+          "x": 1408.796875,
+          "y": 38.5,
+          "width": 221.3125,
+          "height": 26,
+          "right": 1630.109375,
+          "bottom": 64.5,
+          "display": "flex",
+          "scrollWidth": 219,
+          "clientWidth": 219
+        },
+        ".fu-preset-head": null,
+        ".fu-file-actions": null,
+        ".fu-track-tools-v22": null,
+        ".fu-image-dock-v22": null,
+        ".fu-card-grid": null,
+        ".ps-toolbar": {
+          "x": 739.515625,
+          "y": 77,
+          "width": 1171.484375,
+          "height": 34,
+          "right": 1911,
+          "bottom": 111,
+          "display": "flex",
+          "scrollWidth": 1171,
+          "clientWidth": 1171
+        },
+        ".ps-representation": {
+          "x": 745.515625,
+          "y": 79.5,
+          "width": 190,
+          "height": 28,
+          "right": 935.515625,
+          "bottom": 107.5,
+          "display": "block",
+          "scrollWidth": 188,
+          "clientWidth": 188
+        },
+        "[data-action=\"examples\"]": {
+          "x": 1816,
+          "y": 80,
+          "width": 27,
+          "height": 27,
+          "right": 1843,
+          "bottom": 107,
+          "display": "flex",
+          "scrollWidth": 27,
+          "clientWidth": 27
+        },
+        ".ps-scratch": {
+          "x": 809.515625,
+          "y": 111,
+          "width": 1101.484375,
+          "height": 964,
+          "right": 1911,
+          "bottom": 1075,
+          "display": "block",
+          "scrollWidth": 1101,
+          "clientWidth": 1101
+        },
+        ".ps-examples": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "right": 0,
+          "bottom": 0,
+          "display": "none",
+          "scrollWidth": 0,
+          "clientWidth": 0
+        }
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "tracks",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "tracks",
+      "pageWidth": 1920,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080,
+          "right": 1920,
+          "bottom": 1080,
+          "display": "grid",
+          "scrollWidth": 1920,
+          "clientWidth": 1920
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 34,
+          "right": 1920,
+          "bottom": 34,
+          "display": "flex",
+          "scrollWidth": 1920,
+          "clientWidth": 1920
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 34,
+          "width": 1920,
+          "height": 36,
+          "right": 1920,
+          "bottom": 70,
+          "display": "flex",
+          "scrollWidth": 1920,
+          "clientWidth": 1920
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 70,
+          "width": 1920,
+          "height": 1010,
+          "right": 1920,
+          "bottom": 1080,
+          "display": "grid",
+          "scrollWidth": 1920,
+          "clientWidth": 1920
+        },
+        ".main-panel": {
+          "x": 295,
+          "y": 76,
+          "width": 1336,
+          "height": 1000,
+          "right": 1631,
+          "bottom": 1076,
+          "display": "block",
+          "scrollWidth": 1334,
+          "clientWidth": 1334
+        },
+        "#inspector": {
+          "x": 1638,
+          "y": 76,
+          "width": 274,
+          "height": 1000,
+          "right": 1912,
+          "bottom": 1076,
+          "display": "block",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".toolbar-left": {
+          "x": 8,
+          "y": 35.5,
+          "width": 1354.796875,
+          "height": 32,
+          "right": 1362.796875,
+          "bottom": 67.5,
+          "display": "flex",
+          "scrollWidth": 1355,
+          "clientWidth": 1355
+        },
+        ".sim-controls": {
+          "x": 1368.796875,
+          "y": 37.5,
+          "width": 543.203125,
+          "height": 28,
+          "right": 1912,
+          "bottom": 65.5,
+          "display": "flex",
+          "scrollWidth": 542,
+          "clientWidth": 542
+        },
+        "[data-course-results]": {
+          "x": 1376.796875,
+          "y": 38.5,
+          "width": 221.3125,
+          "height": 26,
+          "right": 1598.109375,
+          "bottom": 64.5,
+          "display": "flex",
+          "scrollWidth": 219,
+          "clientWidth": 219
+        },
+        ".fu-preset-head": {
+          "x": 1639,
+          "y": 77,
+          "width": 272,
+          "height": 74,
+          "right": 1911,
+          "bottom": 151,
+          "display": "flex",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".fu-file-actions": {
+          "x": 1881,
+          "y": 81,
+          "width": 24,
+          "height": 65,
+          "right": 1905,
+          "bottom": 146,
+          "display": "flex",
+          "scrollWidth": 24,
+          "clientWidth": 24
+        },
+        ".fu-track-tools-v22": {
+          "x": 1639,
+          "y": 183,
+          "width": 272,
+          "height": 36,
+          "right": 1911,
+          "bottom": 219,
+          "display": "flex",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".fu-image-dock-v22": {
+          "x": 1639,
+          "y": 996,
+          "width": 272,
+          "height": 79,
+          "right": 1911,
+          "bottom": 1075,
+          "display": "block",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".fu-card-grid": {
+          "x": 1639,
+          "y": 219,
+          "width": 272,
+          "height": 777,
+          "right": 1911,
+          "bottom": 996,
+          "display": "grid",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".ps-toolbar": null,
+        ".ps-representation": null,
+        "[data-action=\"examples\"]": null,
+        ".ps-scratch": null,
+        ".ps-examples": null
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "field",
+      "viewport": {
+        "width": 1363,
+        "height": 936
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "field",
+      "pageWidth": 1363,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 1363,
+          "height": 936,
+          "right": 1363,
+          "bottom": 936,
+          "display": "grid",
+          "scrollWidth": 1363,
+          "clientWidth": 1363
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 1363,
+          "height": 34,
+          "right": 1363,
+          "bottom": 34,
+          "display": "flex",
+          "scrollWidth": 1363,
+          "clientWidth": 1363
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 34,
+          "width": 1363,
+          "height": 36,
+          "right": 1363,
+          "bottom": 70,
+          "display": "flex",
+          "scrollWidth": 1363,
+          "clientWidth": 1363
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 70,
+          "width": 1363,
+          "height": 866,
+          "right": 1363,
+          "bottom": 936,
+          "display": "grid",
+          "scrollWidth": 1363,
+          "clientWidth": 1363
+        },
+        ".main-panel": {
+          "x": 295,
+          "y": 76,
+          "width": 779,
+          "height": 856,
+          "right": 1074,
+          "bottom": 932,
+          "display": "block",
+          "scrollWidth": 777,
+          "clientWidth": 777
+        },
+        "#inspector": {
+          "x": 1081,
+          "y": 76,
+          "width": 274,
+          "height": 856,
+          "right": 1355,
+          "bottom": 932,
+          "display": "block",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".toolbar-left": {
+          "x": 8,
+          "y": 35.5,
+          "width": 797.796875,
+          "height": 32,
+          "right": 805.796875,
+          "bottom": 67.5,
+          "display": "flex",
+          "scrollWidth": 798,
+          "clientWidth": 798
+        },
+        ".sim-controls": {
+          "x": 811.796875,
+          "y": 37.5,
+          "width": 543.203125,
+          "height": 28,
+          "right": 1355,
+          "bottom": 65.5,
+          "display": "flex",
+          "scrollWidth": 542,
+          "clientWidth": 542
+        },
+        "[data-course-results]": {
+          "x": 819.796875,
+          "y": 38.5,
+          "width": 221.3125,
+          "height": 26,
+          "right": 1041.109375,
+          "bottom": 64.5,
+          "display": "flex",
+          "scrollWidth": 219,
+          "clientWidth": 219
+        },
+        ".fu-preset-head": {
+          "x": 1082,
+          "y": 77,
+          "width": 272,
+          "height": 74,
+          "right": 1354,
+          "bottom": 151,
+          "display": "flex",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".fu-file-actions": {
+          "x": 1324,
+          "y": 81,
+          "width": 24,
+          "height": 65,
+          "right": 1348,
+          "bottom": 146,
+          "display": "flex",
+          "scrollWidth": 24,
+          "clientWidth": 24
+        },
+        ".fu-track-tools-v22": {
+          "x": 1082,
+          "y": 183,
+          "width": 272,
+          "height": 36,
+          "right": 1354,
+          "bottom": 219,
+          "display": "flex",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".fu-image-dock-v22": {
+          "x": 1082,
+          "y": 852,
+          "width": 272,
+          "height": 79,
+          "right": 1354,
+          "bottom": 931,
+          "display": "block",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".fu-card-grid": {
+          "x": 1082,
+          "y": 219,
+          "width": 272,
+          "height": 633,
+          "right": 1354,
+          "bottom": 852,
+          "display": "grid",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".ps-toolbar": null,
+        ".ps-representation": null,
+        "[data-action=\"examples\"]": null,
+        ".ps-scratch": null,
+        ".ps-examples": null
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "robot",
+      "viewport": {
+        "width": 1363,
+        "height": 936
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "robot",
+      "pageWidth": 1363,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 1363,
+          "height": 936,
+          "right": 1363,
+          "bottom": 936,
+          "display": "grid",
+          "scrollWidth": 1363,
+          "clientWidth": 1363
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 1363,
+          "height": 34,
+          "right": 1363,
+          "bottom": 34,
+          "display": "flex",
+          "scrollWidth": 1363,
+          "clientWidth": 1363
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 34,
+          "width": 1363,
+          "height": 36,
+          "right": 1363,
+          "bottom": 70,
+          "display": "flex",
+          "scrollWidth": 1363,
+          "clientWidth": 1363
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 70,
+          "width": 1363,
+          "height": 866,
+          "right": 1363,
+          "bottom": 936,
+          "display": "grid",
+          "scrollWidth": 1363,
+          "clientWidth": 1363
+        },
+        ".main-panel": {
+          "x": 295,
+          "y": 76,
+          "width": 779,
+          "height": 856,
+          "right": 1074,
+          "bottom": 932,
+          "display": "block",
+          "scrollWidth": 777,
+          "clientWidth": 777
+        },
+        "#inspector": {
+          "x": 1081,
+          "y": 76,
+          "width": 274,
+          "height": 856,
+          "right": 1355,
+          "bottom": 932,
+          "display": "block",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".toolbar-left": {
+          "x": 8,
+          "y": 35.5,
+          "width": 797.796875,
+          "height": 32,
+          "right": 805.796875,
+          "bottom": 67.5,
+          "display": "flex",
+          "scrollWidth": 798,
+          "clientWidth": 798
+        },
+        ".sim-controls": {
+          "x": 811.796875,
+          "y": 37.5,
+          "width": 543.203125,
+          "height": 28,
+          "right": 1355,
+          "bottom": 65.5,
+          "display": "flex",
+          "scrollWidth": 542,
+          "clientWidth": 542
+        },
+        "[data-course-results]": {
+          "x": 819.796875,
+          "y": 38.5,
+          "width": 221.3125,
+          "height": 26,
+          "right": 1041.109375,
+          "bottom": 64.5,
+          "display": "flex",
+          "scrollWidth": 219,
+          "clientWidth": 219
+        },
+        ".fu-preset-head": null,
+        ".fu-file-actions": null,
+        ".fu-track-tools-v22": null,
+        ".fu-image-dock-v22": null,
+        ".fu-card-grid": null,
+        ".ps-toolbar": null,
+        ".ps-representation": null,
+        "[data-action=\"examples\"]": null,
+        ".ps-scratch": null,
+        ".ps-examples": null
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "electronics",
+      "viewport": {
+        "width": 1363,
+        "height": 936
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "electronics",
+      "pageWidth": 1363,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 1363,
+          "height": 936,
+          "right": 1363,
+          "bottom": 936,
+          "display": "grid",
+          "scrollWidth": 1363,
+          "clientWidth": 1363
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 1363,
+          "height": 34,
+          "right": 1363,
+          "bottom": 34,
+          "display": "flex",
+          "scrollWidth": 1363,
+          "clientWidth": 1363
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 34,
+          "width": 1363,
+          "height": 36,
+          "right": 1363,
+          "bottom": 70,
+          "display": "flex",
+          "scrollWidth": 1363,
+          "clientWidth": 1363
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 70,
+          "width": 1363,
+          "height": 866,
+          "right": 1363,
+          "bottom": 936,
+          "display": "grid",
+          "scrollWidth": 1363,
+          "clientWidth": 1363
+        },
+        ".main-panel": {
+          "x": 295,
+          "y": 76,
+          "width": 779,
+          "height": 856,
+          "right": 1074,
+          "bottom": 932,
+          "display": "block",
+          "scrollWidth": 777,
+          "clientWidth": 777
+        },
+        "#inspector": {
+          "x": 1081,
+          "y": 76,
+          "width": 274,
+          "height": 856,
+          "right": 1355,
+          "bottom": 932,
+          "display": "block",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".toolbar-left": {
+          "x": 8,
+          "y": 35.5,
+          "width": 797.796875,
+          "height": 32,
+          "right": 805.796875,
+          "bottom": 67.5,
+          "display": "flex",
+          "scrollWidth": 798,
+          "clientWidth": 798
+        },
+        ".sim-controls": {
+          "x": 811.796875,
+          "y": 37.5,
+          "width": 543.203125,
+          "height": 28,
+          "right": 1355,
+          "bottom": 65.5,
+          "display": "flex",
+          "scrollWidth": 542,
+          "clientWidth": 542
+        },
+        "[data-course-results]": {
+          "x": 819.796875,
+          "y": 38.5,
+          "width": 221.3125,
+          "height": 26,
+          "right": 1041.109375,
+          "bottom": 64.5,
+          "display": "flex",
+          "scrollWidth": 219,
+          "clientWidth": 219
+        },
+        ".fu-preset-head": null,
+        ".fu-file-actions": null,
+        ".fu-track-tools-v22": null,
+        ".fu-image-dock-v22": null,
+        ".fu-card-grid": null,
+        ".ps-toolbar": null,
+        ".ps-representation": null,
+        "[data-action=\"examples\"]": null,
+        ".ps-scratch": null,
+        ".ps-examples": null
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "program",
+      "viewport": {
+        "width": 1363,
+        "height": 936
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "program",
+      "pageWidth": 1363,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 1363,
+          "height": 936,
+          "right": 1363,
+          "bottom": 936,
+          "display": "grid",
+          "scrollWidth": 1363,
+          "clientWidth": 1363
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 1363,
+          "height": 34,
+          "right": 1363,
+          "bottom": 34,
+          "display": "flex",
+          "scrollWidth": 1363,
+          "clientWidth": 1363
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 34,
+          "width": 1363,
+          "height": 36,
+          "right": 1363,
+          "bottom": 70,
+          "display": "flex",
+          "scrollWidth": 1363,
+          "clientWidth": 1363
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 70,
+          "width": 1363,
+          "height": 866,
+          "right": 1363,
+          "bottom": 936,
+          "display": "grid",
+          "scrollWidth": 1363,
+          "clientWidth": 1363
+        },
+        ".main-panel": {
+          "x": 526.859375,
+          "y": 76,
+          "width": 828.140625,
+          "height": 856,
+          "right": 1355,
+          "bottom": 932,
+          "display": "block",
+          "scrollWidth": 826,
+          "clientWidth": 826
+        },
+        "#inspector": {
+          "x": 1355,
+          "y": 76,
+          "width": 2,
+          "height": 856,
+          "right": 1357,
+          "bottom": 932,
+          "display": "block",
+          "scrollWidth": 0,
+          "clientWidth": 0
+        },
+        ".toolbar-left": {
+          "x": 8,
+          "y": 35.5,
+          "width": 829.796875,
+          "height": 32,
+          "right": 837.796875,
+          "bottom": 67.5,
+          "display": "flex",
+          "scrollWidth": 830,
+          "clientWidth": 830
+        },
+        ".sim-controls": {
+          "x": 843.796875,
+          "y": 37.5,
+          "width": 511.203125,
+          "height": 28,
+          "right": 1355,
+          "bottom": 65.5,
+          "display": "flex",
+          "scrollWidth": 510,
+          "clientWidth": 510
+        },
+        "[data-course-results]": {
+          "x": 851.796875,
+          "y": 38.5,
+          "width": 221.3125,
+          "height": 26,
+          "right": 1073.109375,
+          "bottom": 64.5,
+          "display": "flex",
+          "scrollWidth": 219,
+          "clientWidth": 219
+        },
+        ".fu-preset-head": null,
+        ".fu-file-actions": null,
+        ".fu-track-tools-v22": null,
+        ".fu-image-dock-v22": null,
+        ".fu-card-grid": null,
+        ".ps-toolbar": {
+          "x": 527.859375,
+          "y": 77,
+          "width": 826.140625,
+          "height": 34,
+          "right": 1354,
+          "bottom": 111,
+          "display": "flex",
+          "scrollWidth": 826,
+          "clientWidth": 826
+        },
+        ".ps-representation": {
+          "x": 533.859375,
+          "y": 79.5,
+          "width": 190,
+          "height": 28,
+          "right": 723.859375,
+          "bottom": 107.5,
+          "display": "block",
+          "scrollWidth": 188,
+          "clientWidth": 188
+        },
+        "[data-action=\"examples\"]": {
+          "x": 1259,
+          "y": 80,
+          "width": 27,
+          "height": 27,
+          "right": 1286,
+          "bottom": 107,
+          "display": "flex",
+          "scrollWidth": 27,
+          "clientWidth": 27
+        },
+        ".ps-scratch": {
+          "x": 597.859375,
+          "y": 111,
+          "width": 756.140625,
+          "height": 820,
+          "right": 1354,
+          "bottom": 931,
+          "display": "block",
+          "scrollWidth": 756,
+          "clientWidth": 756
+        },
+        ".ps-examples": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "right": 0,
+          "bottom": 0,
+          "display": "none",
+          "scrollWidth": 0,
+          "clientWidth": 0
+        }
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "tracks",
+      "viewport": {
+        "width": 1363,
+        "height": 936
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "tracks",
+      "pageWidth": 1363,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 1363,
+          "height": 936,
+          "right": 1363,
+          "bottom": 936,
+          "display": "grid",
+          "scrollWidth": 1363,
+          "clientWidth": 1363
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 1363,
+          "height": 34,
+          "right": 1363,
+          "bottom": 34,
+          "display": "flex",
+          "scrollWidth": 1363,
+          "clientWidth": 1363
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 34,
+          "width": 1363,
+          "height": 36,
+          "right": 1363,
+          "bottom": 70,
+          "display": "flex",
+          "scrollWidth": 1363,
+          "clientWidth": 1363
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 70,
+          "width": 1363,
+          "height": 866,
+          "right": 1363,
+          "bottom": 936,
+          "display": "grid",
+          "scrollWidth": 1363,
+          "clientWidth": 1363
+        },
+        ".main-panel": {
+          "x": 295,
+          "y": 76,
+          "width": 779,
+          "height": 856,
+          "right": 1074,
+          "bottom": 932,
+          "display": "block",
+          "scrollWidth": 777,
+          "clientWidth": 777
+        },
+        "#inspector": {
+          "x": 1081,
+          "y": 76,
+          "width": 274,
+          "height": 856,
+          "right": 1355,
+          "bottom": 932,
+          "display": "block",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".toolbar-left": {
+          "x": 8,
+          "y": 35.5,
+          "width": 797.796875,
+          "height": 32,
+          "right": 805.796875,
+          "bottom": 67.5,
+          "display": "flex",
+          "scrollWidth": 798,
+          "clientWidth": 798
+        },
+        ".sim-controls": {
+          "x": 811.796875,
+          "y": 37.5,
+          "width": 543.203125,
+          "height": 28,
+          "right": 1355,
+          "bottom": 65.5,
+          "display": "flex",
+          "scrollWidth": 542,
+          "clientWidth": 542
+        },
+        "[data-course-results]": {
+          "x": 819.796875,
+          "y": 38.5,
+          "width": 221.3125,
+          "height": 26,
+          "right": 1041.109375,
+          "bottom": 64.5,
+          "display": "flex",
+          "scrollWidth": 219,
+          "clientWidth": 219
+        },
+        ".fu-preset-head": {
+          "x": 1082,
+          "y": 77,
+          "width": 272,
+          "height": 74,
+          "right": 1354,
+          "bottom": 151,
+          "display": "flex",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".fu-file-actions": {
+          "x": 1324,
+          "y": 81,
+          "width": 24,
+          "height": 65,
+          "right": 1348,
+          "bottom": 146,
+          "display": "flex",
+          "scrollWidth": 24,
+          "clientWidth": 24
+        },
+        ".fu-track-tools-v22": {
+          "x": 1082,
+          "y": 183,
+          "width": 272,
+          "height": 36,
+          "right": 1354,
+          "bottom": 219,
+          "display": "flex",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".fu-image-dock-v22": {
+          "x": 1082,
+          "y": 852,
+          "width": 272,
+          "height": 79,
+          "right": 1354,
+          "bottom": 931,
+          "display": "block",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".fu-card-grid": {
+          "x": 1082,
+          "y": 219,
+          "width": 272,
+          "height": 633,
+          "right": 1354,
+          "bottom": 852,
+          "display": "grid",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".ps-toolbar": null,
+        ".ps-representation": null,
+        "[data-action=\"examples\"]": null,
+        ".ps-scratch": null,
+        ".ps-examples": null
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "field",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "field",
+      "pageWidth": 1280,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 1280,
+          "height": 800,
+          "right": 1280,
+          "bottom": 800,
+          "display": "grid",
+          "scrollWidth": 1280,
+          "clientWidth": 1280
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 1280,
+          "height": 34,
+          "right": 1280,
+          "bottom": 34,
+          "display": "flex",
+          "scrollWidth": 1280,
+          "clientWidth": 1280
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 34,
+          "width": 1280,
+          "height": 36,
+          "right": 1280,
+          "bottom": 70,
+          "display": "flex",
+          "scrollWidth": 1280,
+          "clientWidth": 1280
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 70,
+          "width": 1280,
+          "height": 730,
+          "right": 1280,
+          "bottom": 800,
+          "display": "grid",
+          "scrollWidth": 1280,
+          "clientWidth": 1280
+        },
+        ".main-panel": {
+          "x": 295,
+          "y": 76,
+          "width": 696,
+          "height": 720,
+          "right": 991,
+          "bottom": 796,
+          "display": "block",
+          "scrollWidth": 694,
+          "clientWidth": 694
+        },
+        "#inspector": {
+          "x": 998,
+          "y": 76,
+          "width": 274,
+          "height": 720,
+          "right": 1272,
+          "bottom": 796,
+          "display": "block",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".toolbar-left": {
+          "x": 8,
+          "y": 35.5,
+          "width": 785.796875,
+          "height": 32,
+          "right": 793.796875,
+          "bottom": 67.5,
+          "display": "flex",
+          "scrollWidth": 786,
+          "clientWidth": 786
+        },
+        ".sim-controls": {
+          "x": 799.796875,
+          "y": 37.5,
+          "width": 472.203125,
+          "height": 28,
+          "right": 1272,
+          "bottom": 65.5,
+          "display": "flex",
+          "scrollWidth": 471,
+          "clientWidth": 471
+        },
+        "[data-course-results]": {
+          "x": 807.796875,
+          "y": 38.5,
+          "width": 221.3125,
+          "height": 26,
+          "right": 1029.109375,
+          "bottom": 64.5,
+          "display": "flex",
+          "scrollWidth": 219,
+          "clientWidth": 219
+        },
+        ".fu-preset-head": {
+          "x": 999,
+          "y": 77,
+          "width": 272,
+          "height": 74,
+          "right": 1271,
+          "bottom": 151,
+          "display": "flex",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".fu-file-actions": {
+          "x": 1241,
+          "y": 81,
+          "width": 24,
+          "height": 65,
+          "right": 1265,
+          "bottom": 146,
+          "display": "flex",
+          "scrollWidth": 24,
+          "clientWidth": 24
+        },
+        ".fu-track-tools-v22": {
+          "x": 999,
+          "y": 183,
+          "width": 272,
+          "height": 36,
+          "right": 1271,
+          "bottom": 219,
+          "display": "flex",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".fu-image-dock-v22": {
+          "x": 999,
+          "y": 716,
+          "width": 272,
+          "height": 79,
+          "right": 1271,
+          "bottom": 795,
+          "display": "block",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".fu-card-grid": {
+          "x": 999,
+          "y": 219,
+          "width": 272,
+          "height": 497,
+          "right": 1271,
+          "bottom": 716,
+          "display": "grid",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".ps-toolbar": null,
+        ".ps-representation": null,
+        "[data-action=\"examples\"]": null,
+        ".ps-scratch": null,
+        ".ps-examples": null
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "robot",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "robot",
+      "pageWidth": 1280,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 1280,
+          "height": 800,
+          "right": 1280,
+          "bottom": 800,
+          "display": "grid",
+          "scrollWidth": 1280,
+          "clientWidth": 1280
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 1280,
+          "height": 34,
+          "right": 1280,
+          "bottom": 34,
+          "display": "flex",
+          "scrollWidth": 1280,
+          "clientWidth": 1280
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 34,
+          "width": 1280,
+          "height": 36,
+          "right": 1280,
+          "bottom": 70,
+          "display": "flex",
+          "scrollWidth": 1280,
+          "clientWidth": 1280
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 70,
+          "width": 1280,
+          "height": 730,
+          "right": 1280,
+          "bottom": 800,
+          "display": "grid",
+          "scrollWidth": 1280,
+          "clientWidth": 1280
+        },
+        ".main-panel": {
+          "x": 295,
+          "y": 76,
+          "width": 696,
+          "height": 720,
+          "right": 991,
+          "bottom": 796,
+          "display": "block",
+          "scrollWidth": 694,
+          "clientWidth": 694
+        },
+        "#inspector": {
+          "x": 998,
+          "y": 76,
+          "width": 274,
+          "height": 720,
+          "right": 1272,
+          "bottom": 796,
+          "display": "block",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".toolbar-left": {
+          "x": 8,
+          "y": 35.5,
+          "width": 785.796875,
+          "height": 32,
+          "right": 793.796875,
+          "bottom": 67.5,
+          "display": "flex",
+          "scrollWidth": 786,
+          "clientWidth": 786
+        },
+        ".sim-controls": {
+          "x": 799.796875,
+          "y": 37.5,
+          "width": 472.203125,
+          "height": 28,
+          "right": 1272,
+          "bottom": 65.5,
+          "display": "flex",
+          "scrollWidth": 471,
+          "clientWidth": 471
+        },
+        "[data-course-results]": {
+          "x": 807.796875,
+          "y": 38.5,
+          "width": 221.3125,
+          "height": 26,
+          "right": 1029.109375,
+          "bottom": 64.5,
+          "display": "flex",
+          "scrollWidth": 219,
+          "clientWidth": 219
+        },
+        ".fu-preset-head": null,
+        ".fu-file-actions": null,
+        ".fu-track-tools-v22": null,
+        ".fu-image-dock-v22": null,
+        ".fu-card-grid": null,
+        ".ps-toolbar": null,
+        ".ps-representation": null,
+        "[data-action=\"examples\"]": null,
+        ".ps-scratch": null,
+        ".ps-examples": null
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "electronics",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "electronics",
+      "pageWidth": 1280,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 1280,
+          "height": 800,
+          "right": 1280,
+          "bottom": 800,
+          "display": "grid",
+          "scrollWidth": 1280,
+          "clientWidth": 1280
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 1280,
+          "height": 34,
+          "right": 1280,
+          "bottom": 34,
+          "display": "flex",
+          "scrollWidth": 1280,
+          "clientWidth": 1280
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 34,
+          "width": 1280,
+          "height": 36,
+          "right": 1280,
+          "bottom": 70,
+          "display": "flex",
+          "scrollWidth": 1280,
+          "clientWidth": 1280
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 70,
+          "width": 1280,
+          "height": 730,
+          "right": 1280,
+          "bottom": 800,
+          "display": "grid",
+          "scrollWidth": 1280,
+          "clientWidth": 1280
+        },
+        ".main-panel": {
+          "x": 295,
+          "y": 76,
+          "width": 696,
+          "height": 720,
+          "right": 991,
+          "bottom": 796,
+          "display": "block",
+          "scrollWidth": 694,
+          "clientWidth": 694
+        },
+        "#inspector": {
+          "x": 998,
+          "y": 76,
+          "width": 274,
+          "height": 720,
+          "right": 1272,
+          "bottom": 796,
+          "display": "block",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".toolbar-left": {
+          "x": 8,
+          "y": 35.5,
+          "width": 785.796875,
+          "height": 32,
+          "right": 793.796875,
+          "bottom": 67.5,
+          "display": "flex",
+          "scrollWidth": 786,
+          "clientWidth": 786
+        },
+        ".sim-controls": {
+          "x": 799.796875,
+          "y": 37.5,
+          "width": 472.203125,
+          "height": 28,
+          "right": 1272,
+          "bottom": 65.5,
+          "display": "flex",
+          "scrollWidth": 471,
+          "clientWidth": 471
+        },
+        "[data-course-results]": {
+          "x": 807.796875,
+          "y": 38.5,
+          "width": 221.3125,
+          "height": 26,
+          "right": 1029.109375,
+          "bottom": 64.5,
+          "display": "flex",
+          "scrollWidth": 219,
+          "clientWidth": 219
+        },
+        ".fu-preset-head": null,
+        ".fu-file-actions": null,
+        ".fu-track-tools-v22": null,
+        ".fu-image-dock-v22": null,
+        ".fu-card-grid": null,
+        ".ps-toolbar": null,
+        ".ps-representation": null,
+        "[data-action=\"examples\"]": null,
+        ".ps-scratch": null,
+        ".ps-examples": null
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "program",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "program",
+      "pageWidth": 1280,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 1280,
+          "height": 800,
+          "right": 1280,
+          "bottom": 800,
+          "display": "grid",
+          "scrollWidth": 1280,
+          "clientWidth": 1280
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 1280,
+          "height": 34,
+          "right": 1280,
+          "bottom": 34,
+          "display": "flex",
+          "scrollWidth": 1280,
+          "clientWidth": 1280
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 34,
+          "width": 1280,
+          "height": 36,
+          "right": 1280,
+          "bottom": 70,
+          "display": "flex",
+          "scrollWidth": 1280,
+          "clientWidth": 1280
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 70,
+          "width": 1280,
+          "height": 730,
+          "right": 1280,
+          "bottom": 800,
+          "display": "grid",
+          "scrollWidth": 1280,
+          "clientWidth": 1280
+        },
+        ".main-panel": {
+          "x": 495.3125,
+          "y": 76,
+          "width": 776.6875,
+          "height": 720,
+          "right": 1272,
+          "bottom": 796,
+          "display": "block",
+          "scrollWidth": 775,
+          "clientWidth": 775
+        },
+        "#inspector": {
+          "x": 1272,
+          "y": 76,
+          "width": 2,
+          "height": 720,
+          "right": 1274,
+          "bottom": 796,
+          "display": "block",
+          "scrollWidth": 0,
+          "clientWidth": 0
+        },
+        ".toolbar-left": {
+          "x": 8,
+          "y": 35.5,
+          "width": 817.796875,
+          "height": 32,
+          "right": 825.796875,
+          "bottom": 67.5,
+          "display": "flex",
+          "scrollWidth": 818,
+          "clientWidth": 818
+        },
+        ".sim-controls": {
+          "x": 831.796875,
+          "y": 37.5,
+          "width": 440.203125,
+          "height": 28,
+          "right": 1272,
+          "bottom": 65.5,
+          "display": "flex",
+          "scrollWidth": 439,
+          "clientWidth": 439
+        },
+        "[data-course-results]": {
+          "x": 839.796875,
+          "y": 38.5,
+          "width": 221.3125,
+          "height": 26,
+          "right": 1061.109375,
+          "bottom": 64.5,
+          "display": "flex",
+          "scrollWidth": 219,
+          "clientWidth": 219
+        },
+        ".fu-preset-head": null,
+        ".fu-file-actions": null,
+        ".fu-track-tools-v22": null,
+        ".fu-image-dock-v22": null,
+        ".fu-card-grid": null,
+        ".ps-toolbar": {
+          "x": 496.3125,
+          "y": 77,
+          "width": 774.6875,
+          "height": 34,
+          "right": 1271,
+          "bottom": 111,
+          "display": "flex",
+          "scrollWidth": 775,
+          "clientWidth": 775
+        },
+        ".ps-representation": {
+          "x": 502.3125,
+          "y": 79.5,
+          "width": 190,
+          "height": 28,
+          "right": 692.3125,
+          "bottom": 107.5,
+          "display": "block",
+          "scrollWidth": 188,
+          "clientWidth": 188
+        },
+        "[data-action=\"examples\"]": {
+          "x": 1176,
+          "y": 80,
+          "width": 27,
+          "height": 27,
+          "right": 1203,
+          "bottom": 107,
+          "display": "flex",
+          "scrollWidth": 27,
+          "clientWidth": 27
+        },
+        ".ps-scratch": {
+          "x": 566.3125,
+          "y": 111,
+          "width": 704.6875,
+          "height": 684,
+          "right": 1271,
+          "bottom": 795,
+          "display": "block",
+          "scrollWidth": 705,
+          "clientWidth": 705
+        },
+        ".ps-examples": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "right": 0,
+          "bottom": 0,
+          "display": "none",
+          "scrollWidth": 0,
+          "clientWidth": 0
+        }
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "tracks",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "tracks",
+      "pageWidth": 1280,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 1280,
+          "height": 800,
+          "right": 1280,
+          "bottom": 800,
+          "display": "grid",
+          "scrollWidth": 1280,
+          "clientWidth": 1280
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 1280,
+          "height": 34,
+          "right": 1280,
+          "bottom": 34,
+          "display": "flex",
+          "scrollWidth": 1280,
+          "clientWidth": 1280
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 34,
+          "width": 1280,
+          "height": 36,
+          "right": 1280,
+          "bottom": 70,
+          "display": "flex",
+          "scrollWidth": 1280,
+          "clientWidth": 1280
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 70,
+          "width": 1280,
+          "height": 730,
+          "right": 1280,
+          "bottom": 800,
+          "display": "grid",
+          "scrollWidth": 1280,
+          "clientWidth": 1280
+        },
+        ".main-panel": {
+          "x": 295,
+          "y": 76,
+          "width": 696,
+          "height": 720,
+          "right": 991,
+          "bottom": 796,
+          "display": "block",
+          "scrollWidth": 694,
+          "clientWidth": 694
+        },
+        "#inspector": {
+          "x": 998,
+          "y": 76,
+          "width": 274,
+          "height": 720,
+          "right": 1272,
+          "bottom": 796,
+          "display": "block",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".toolbar-left": {
+          "x": 8,
+          "y": 35.5,
+          "width": 785.796875,
+          "height": 32,
+          "right": 793.796875,
+          "bottom": 67.5,
+          "display": "flex",
+          "scrollWidth": 786,
+          "clientWidth": 786
+        },
+        ".sim-controls": {
+          "x": 799.796875,
+          "y": 37.5,
+          "width": 472.203125,
+          "height": 28,
+          "right": 1272,
+          "bottom": 65.5,
+          "display": "flex",
+          "scrollWidth": 471,
+          "clientWidth": 471
+        },
+        "[data-course-results]": {
+          "x": 807.796875,
+          "y": 38.5,
+          "width": 221.3125,
+          "height": 26,
+          "right": 1029.109375,
+          "bottom": 64.5,
+          "display": "flex",
+          "scrollWidth": 219,
+          "clientWidth": 219
+        },
+        ".fu-preset-head": {
+          "x": 999,
+          "y": 77,
+          "width": 272,
+          "height": 74,
+          "right": 1271,
+          "bottom": 151,
+          "display": "flex",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".fu-file-actions": {
+          "x": 1241,
+          "y": 81,
+          "width": 24,
+          "height": 65,
+          "right": 1265,
+          "bottom": 146,
+          "display": "flex",
+          "scrollWidth": 24,
+          "clientWidth": 24
+        },
+        ".fu-track-tools-v22": {
+          "x": 999,
+          "y": 183,
+          "width": 272,
+          "height": 36,
+          "right": 1271,
+          "bottom": 219,
+          "display": "flex",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".fu-image-dock-v22": {
+          "x": 999,
+          "y": 716,
+          "width": 272,
+          "height": 79,
+          "right": 1271,
+          "bottom": 795,
+          "display": "block",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".fu-card-grid": {
+          "x": 999,
+          "y": 219,
+          "width": 272,
+          "height": 497,
+          "right": 1271,
+          "bottom": 716,
+          "display": "grid",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".ps-toolbar": null,
+        ".ps-representation": null,
+        "[data-action=\"examples\"]": null,
+        ".ps-scratch": null,
+        ".ps-examples": null
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "field",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "field",
+      "pageWidth": 1024,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 1024,
+          "height": 768,
+          "right": 1024,
+          "bottom": 768,
+          "display": "grid",
+          "scrollWidth": 1024,
+          "clientWidth": 1024
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 1024,
+          "height": 34,
+          "right": 1024,
+          "bottom": 34,
+          "display": "flex",
+          "scrollWidth": 1024,
+          "clientWidth": 1024
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 34,
+          "width": 1024,
+          "height": 36,
+          "right": 1024,
+          "bottom": 70,
+          "display": "flex",
+          "scrollWidth": 1024,
+          "clientWidth": 1024
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 70,
+          "width": 1024,
+          "height": 698,
+          "right": 1024,
+          "bottom": 768,
+          "display": "grid",
+          "scrollWidth": 1024,
+          "clientWidth": 1024
+        },
+        ".main-panel": {
+          "x": 295,
+          "y": 76,
+          "width": 440,
+          "height": 688,
+          "right": 735,
+          "bottom": 764,
+          "display": "block",
+          "scrollWidth": 438,
+          "clientWidth": 438
+        },
+        "#inspector": {
+          "x": 742,
+          "y": 76,
+          "width": 274,
+          "height": 688,
+          "right": 1016,
+          "bottom": 764,
+          "display": "block",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".toolbar-left": {
+          "x": 8,
+          "y": 34.5,
+          "width": 529.796875,
+          "height": 34,
+          "right": 537.796875,
+          "bottom": 68.5,
+          "display": "flex",
+          "scrollWidth": 562,
+          "clientWidth": 530
+        },
+        ".sim-controls": {
+          "x": 543.796875,
+          "y": 37.5,
+          "width": 472.203125,
+          "height": 28,
+          "right": 1016,
+          "bottom": 65.5,
+          "display": "flex",
+          "scrollWidth": 471,
+          "clientWidth": 471
+        },
+        "[data-course-results]": {
+          "x": 551.796875,
+          "y": 38.5,
+          "width": 221.3125,
+          "height": 26,
+          "right": 773.109375,
+          "bottom": 64.5,
+          "display": "flex",
+          "scrollWidth": 219,
+          "clientWidth": 219
+        },
+        ".fu-preset-head": {
+          "x": 743,
+          "y": 77,
+          "width": 272,
+          "height": 74,
+          "right": 1015,
+          "bottom": 151,
+          "display": "flex",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".fu-file-actions": {
+          "x": 985,
+          "y": 81,
+          "width": 24,
+          "height": 65,
+          "right": 1009,
+          "bottom": 146,
+          "display": "flex",
+          "scrollWidth": 24,
+          "clientWidth": 24
+        },
+        ".fu-track-tools-v22": {
+          "x": 743,
+          "y": 183,
+          "width": 272,
+          "height": 36,
+          "right": 1015,
+          "bottom": 219,
+          "display": "flex",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".fu-image-dock-v22": {
+          "x": 743,
+          "y": 684,
+          "width": 272,
+          "height": 79,
+          "right": 1015,
+          "bottom": 763,
+          "display": "block",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".fu-card-grid": {
+          "x": 743,
+          "y": 219,
+          "width": 272,
+          "height": 465,
+          "right": 1015,
+          "bottom": 684,
+          "display": "grid",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".ps-toolbar": null,
+        ".ps-representation": null,
+        "[data-action=\"examples\"]": null,
+        ".ps-scratch": null,
+        ".ps-examples": null
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "robot",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "robot",
+      "pageWidth": 1024,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 1024,
+          "height": 768,
+          "right": 1024,
+          "bottom": 768,
+          "display": "grid",
+          "scrollWidth": 1024,
+          "clientWidth": 1024
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 1024,
+          "height": 34,
+          "right": 1024,
+          "bottom": 34,
+          "display": "flex",
+          "scrollWidth": 1024,
+          "clientWidth": 1024
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 34,
+          "width": 1024,
+          "height": 36,
+          "right": 1024,
+          "bottom": 70,
+          "display": "flex",
+          "scrollWidth": 1024,
+          "clientWidth": 1024
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 70,
+          "width": 1024,
+          "height": 698,
+          "right": 1024,
+          "bottom": 768,
+          "display": "grid",
+          "scrollWidth": 1024,
+          "clientWidth": 1024
+        },
+        ".main-panel": {
+          "x": 295,
+          "y": 76,
+          "width": 440,
+          "height": 688,
+          "right": 735,
+          "bottom": 764,
+          "display": "block",
+          "scrollWidth": 438,
+          "clientWidth": 438
+        },
+        "#inspector": {
+          "x": 742,
+          "y": 76,
+          "width": 274,
+          "height": 688,
+          "right": 1016,
+          "bottom": 764,
+          "display": "block",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".toolbar-left": {
+          "x": 8,
+          "y": 34.5,
+          "width": 529.796875,
+          "height": 34,
+          "right": 537.796875,
+          "bottom": 68.5,
+          "display": "flex",
+          "scrollWidth": 609,
+          "clientWidth": 530
+        },
+        ".sim-controls": {
+          "x": 543.796875,
+          "y": 37.5,
+          "width": 472.203125,
+          "height": 28,
+          "right": 1016,
+          "bottom": 65.5,
+          "display": "flex",
+          "scrollWidth": 471,
+          "clientWidth": 471
+        },
+        "[data-course-results]": {
+          "x": 551.796875,
+          "y": 38.5,
+          "width": 221.3125,
+          "height": 26,
+          "right": 773.109375,
+          "bottom": 64.5,
+          "display": "flex",
+          "scrollWidth": 219,
+          "clientWidth": 219
+        },
+        ".fu-preset-head": null,
+        ".fu-file-actions": null,
+        ".fu-track-tools-v22": null,
+        ".fu-image-dock-v22": null,
+        ".fu-card-grid": null,
+        ".ps-toolbar": null,
+        ".ps-representation": null,
+        "[data-action=\"examples\"]": null,
+        ".ps-scratch": null,
+        ".ps-examples": null
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "electronics",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "electronics",
+      "pageWidth": 1024,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 1024,
+          "height": 768,
+          "right": 1024,
+          "bottom": 768,
+          "display": "grid",
+          "scrollWidth": 1024,
+          "clientWidth": 1024
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 1024,
+          "height": 34,
+          "right": 1024,
+          "bottom": 34,
+          "display": "flex",
+          "scrollWidth": 1024,
+          "clientWidth": 1024
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 34,
+          "width": 1024,
+          "height": 36,
+          "right": 1024,
+          "bottom": 70,
+          "display": "flex",
+          "scrollWidth": 1024,
+          "clientWidth": 1024
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 70,
+          "width": 1024,
+          "height": 698,
+          "right": 1024,
+          "bottom": 768,
+          "display": "grid",
+          "scrollWidth": 1024,
+          "clientWidth": 1024
+        },
+        ".main-panel": {
+          "x": 295,
+          "y": 76,
+          "width": 440,
+          "height": 688,
+          "right": 735,
+          "bottom": 764,
+          "display": "block",
+          "scrollWidth": 438,
+          "clientWidth": 438
+        },
+        "#inspector": {
+          "x": 742,
+          "y": 76,
+          "width": 274,
+          "height": 688,
+          "right": 1016,
+          "bottom": 764,
+          "display": "block",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".toolbar-left": {
+          "x": 8,
+          "y": 35.5,
+          "width": 529.796875,
+          "height": 32,
+          "right": 537.796875,
+          "bottom": 67.5,
+          "display": "flex",
+          "scrollWidth": 530,
+          "clientWidth": 530
+        },
+        ".sim-controls": {
+          "x": 543.796875,
+          "y": 37.5,
+          "width": 472.203125,
+          "height": 28,
+          "right": 1016,
+          "bottom": 65.5,
+          "display": "flex",
+          "scrollWidth": 471,
+          "clientWidth": 471
+        },
+        "[data-course-results]": {
+          "x": 551.796875,
+          "y": 38.5,
+          "width": 221.3125,
+          "height": 26,
+          "right": 773.109375,
+          "bottom": 64.5,
+          "display": "flex",
+          "scrollWidth": 219,
+          "clientWidth": 219
+        },
+        ".fu-preset-head": null,
+        ".fu-file-actions": null,
+        ".fu-track-tools-v22": null,
+        ".fu-image-dock-v22": null,
+        ".fu-card-grid": null,
+        ".ps-toolbar": null,
+        ".ps-representation": null,
+        "[data-action=\"examples\"]": null,
+        ".ps-scratch": null,
+        ".ps-examples": null
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "program",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "program",
+      "pageWidth": 1024,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 1024,
+          "height": 768,
+          "right": 1024,
+          "bottom": 768,
+          "display": "grid",
+          "scrollWidth": 1024,
+          "clientWidth": 1024
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 1024,
+          "height": 34,
+          "right": 1024,
+          "bottom": 34,
+          "display": "flex",
+          "scrollWidth": 1024,
+          "clientWidth": 1024
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 34,
+          "width": 1024,
+          "height": 36,
+          "right": 1024,
+          "bottom": 70,
+          "display": "flex",
+          "scrollWidth": 1024,
+          "clientWidth": 1024
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 70,
+          "width": 1024,
+          "height": 698,
+          "right": 1024,
+          "bottom": 768,
+          "display": "grid",
+          "scrollWidth": 1024,
+          "clientWidth": 1024
+        },
+        ".main-panel": {
+          "x": 398.03125,
+          "y": 76,
+          "width": 617.96875,
+          "height": 688,
+          "right": 1016,
+          "bottom": 764,
+          "display": "block",
+          "scrollWidth": 616,
+          "clientWidth": 616
+        },
+        "#inspector": {
+          "x": 1016,
+          "y": 76,
+          "width": 2,
+          "height": 688,
+          "right": 1018,
+          "bottom": 764,
+          "display": "block",
+          "scrollWidth": 0,
+          "clientWidth": 0
+        },
+        ".toolbar-left": {
+          "x": 8,
+          "y": 35.5,
+          "width": 561.796875,
+          "height": 32,
+          "right": 569.796875,
+          "bottom": 67.5,
+          "display": "flex",
+          "scrollWidth": 562,
+          "clientWidth": 562
+        },
+        ".sim-controls": {
+          "x": 575.796875,
+          "y": 37.5,
+          "width": 440.203125,
+          "height": 28,
+          "right": 1016,
+          "bottom": 65.5,
+          "display": "flex",
+          "scrollWidth": 439,
+          "clientWidth": 439
+        },
+        "[data-course-results]": {
+          "x": 583.796875,
+          "y": 38.5,
+          "width": 221.3125,
+          "height": 26,
+          "right": 805.109375,
+          "bottom": 64.5,
+          "display": "flex",
+          "scrollWidth": 219,
+          "clientWidth": 219
+        },
+        ".fu-preset-head": null,
+        ".fu-file-actions": null,
+        ".fu-track-tools-v22": null,
+        ".fu-image-dock-v22": null,
+        ".fu-card-grid": null,
+        ".ps-toolbar": {
+          "x": 399.03125,
+          "y": 77,
+          "width": 615.96875,
+          "height": 34,
+          "right": 1015,
+          "bottom": 111,
+          "display": "flex",
+          "scrollWidth": 616,
+          "clientWidth": 616
+        },
+        ".ps-representation": {
+          "x": 405.03125,
+          "y": 79.5,
+          "width": 190,
+          "height": 28,
+          "right": 595.03125,
+          "bottom": 107.5,
+          "display": "block",
+          "scrollWidth": 188,
+          "clientWidth": 188
+        },
+        "[data-action=\"examples\"]": {
+          "x": 920,
+          "y": 80,
+          "width": 27,
+          "height": 27,
+          "right": 947,
+          "bottom": 107,
+          "display": "flex",
+          "scrollWidth": 27,
+          "clientWidth": 27
+        },
+        ".ps-scratch": {
+          "x": 469.03125,
+          "y": 111,
+          "width": 545.96875,
+          "height": 652,
+          "right": 1015,
+          "bottom": 763,
+          "display": "block",
+          "scrollWidth": 546,
+          "clientWidth": 546
+        },
+        ".ps-examples": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "right": 0,
+          "bottom": 0,
+          "display": "none",
+          "scrollWidth": 0,
+          "clientWidth": 0
+        }
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "tracks",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "tracks",
+      "pageWidth": 1024,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 1024,
+          "height": 768,
+          "right": 1024,
+          "bottom": 768,
+          "display": "grid",
+          "scrollWidth": 1024,
+          "clientWidth": 1024
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 1024,
+          "height": 34,
+          "right": 1024,
+          "bottom": 34,
+          "display": "flex",
+          "scrollWidth": 1024,
+          "clientWidth": 1024
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 34,
+          "width": 1024,
+          "height": 36,
+          "right": 1024,
+          "bottom": 70,
+          "display": "flex",
+          "scrollWidth": 1024,
+          "clientWidth": 1024
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 70,
+          "width": 1024,
+          "height": 698,
+          "right": 1024,
+          "bottom": 768,
+          "display": "grid",
+          "scrollWidth": 1024,
+          "clientWidth": 1024
+        },
+        ".main-panel": {
+          "x": 295,
+          "y": 76,
+          "width": 440,
+          "height": 688,
+          "right": 735,
+          "bottom": 764,
+          "display": "block",
+          "scrollWidth": 438,
+          "clientWidth": 438
+        },
+        "#inspector": {
+          "x": 742,
+          "y": 76,
+          "width": 274,
+          "height": 688,
+          "right": 1016,
+          "bottom": 764,
+          "display": "block",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".toolbar-left": {
+          "x": 8,
+          "y": 34.5,
+          "width": 529.796875,
+          "height": 34,
+          "right": 537.796875,
+          "bottom": 68.5,
+          "display": "flex",
+          "scrollWidth": 562,
+          "clientWidth": 530
+        },
+        ".sim-controls": {
+          "x": 543.796875,
+          "y": 37.5,
+          "width": 472.203125,
+          "height": 28,
+          "right": 1016,
+          "bottom": 65.5,
+          "display": "flex",
+          "scrollWidth": 471,
+          "clientWidth": 471
+        },
+        "[data-course-results]": {
+          "x": 551.796875,
+          "y": 38.5,
+          "width": 221.3125,
+          "height": 26,
+          "right": 773.109375,
+          "bottom": 64.5,
+          "display": "flex",
+          "scrollWidth": 219,
+          "clientWidth": 219
+        },
+        ".fu-preset-head": {
+          "x": 743,
+          "y": 77,
+          "width": 272,
+          "height": 74,
+          "right": 1015,
+          "bottom": 151,
+          "display": "flex",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".fu-file-actions": {
+          "x": 985,
+          "y": 81,
+          "width": 24,
+          "height": 65,
+          "right": 1009,
+          "bottom": 146,
+          "display": "flex",
+          "scrollWidth": 24,
+          "clientWidth": 24
+        },
+        ".fu-track-tools-v22": {
+          "x": 743,
+          "y": 183,
+          "width": 272,
+          "height": 36,
+          "right": 1015,
+          "bottom": 219,
+          "display": "flex",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".fu-image-dock-v22": {
+          "x": 743,
+          "y": 684,
+          "width": 272,
+          "height": 79,
+          "right": 1015,
+          "bottom": 763,
+          "display": "block",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".fu-card-grid": {
+          "x": 743,
+          "y": 219,
+          "width": 272,
+          "height": 465,
+          "right": 1015,
+          "bottom": 684,
+          "display": "grid",
+          "scrollWidth": 272,
+          "clientWidth": 272
+        },
+        ".ps-toolbar": null,
+        ".ps-representation": null,
+        "[data-action=\"examples\"]": null,
+        ".ps-scratch": null,
+        ".ps-examples": null
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "field",
+      "viewport": {
+        "width": 900,
+        "height": 700
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "field",
+      "pageWidth": 900,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 900,
+          "height": 700,
+          "right": 900,
+          "bottom": 700,
+          "display": "grid",
+          "scrollWidth": 900,
+          "clientWidth": 900
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 900,
+          "height": 64,
+          "right": 900,
+          "bottom": 64,
+          "display": "grid",
+          "scrollWidth": 900,
+          "clientWidth": 900
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 64,
+          "width": 900,
+          "height": 65,
+          "right": 900,
+          "bottom": 129,
+          "display": "grid",
+          "scrollWidth": 900,
+          "clientWidth": 900
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 129,
+          "width": 900,
+          "height": 571,
+          "right": 900,
+          "bottom": 700,
+          "display": "grid",
+          "scrollWidth": 900,
+          "clientWidth": 900
+        },
+        ".main-panel": {
+          "x": 0,
+          "y": 129,
+          "width": 900,
+          "height": 307,
+          "right": 900,
+          "bottom": 436,
+          "display": "block",
+          "scrollWidth": 900,
+          "clientWidth": 900
+        },
+        "#inspector": {
+          "x": 0,
+          "y": 436,
+          "width": 900,
+          "height": 264,
+          "right": 900,
+          "bottom": 700,
+          "display": "block",
+          "scrollWidth": 900,
+          "clientWidth": 900
+        },
+        ".toolbar-left": {
+          "x": 5,
+          "y": 66,
+          "width": 890,
+          "height": 30,
+          "right": 895,
+          "bottom": 96,
+          "display": "flex",
+          "scrollWidth": 890,
+          "clientWidth": 890
+        },
+        ".sim-controls": {
+          "x": 5,
+          "y": 96,
+          "width": 890,
+          "height": 30,
+          "right": 895,
+          "bottom": 126,
+          "display": "flex",
+          "scrollWidth": 889,
+          "clientWidth": 889
+        },
+        "[data-course-results]": {
+          "x": 9,
+          "y": 98,
+          "width": 198.953125,
+          "height": 26,
+          "right": 207.953125,
+          "bottom": 124,
+          "display": "flex",
+          "scrollWidth": 197,
+          "clientWidth": 197
+        },
+        ".fu-preset-head": {
+          "x": 0,
+          "y": 437,
+          "width": 900,
+          "height": 36,
+          "right": 900,
+          "bottom": 473,
+          "display": "flex",
+          "scrollWidth": 900,
+          "clientWidth": 900
+        },
+        ".fu-file-actions": {
+          "x": 807,
+          "y": 439,
+          "width": 88,
+          "height": 31,
+          "right": 895,
+          "bottom": 470,
+          "display": "flex",
+          "scrollWidth": 88,
+          "clientWidth": 88
+        },
+        ".fu-track-tools-v22": {
+          "x": 0,
+          "y": 502,
+          "width": 900,
+          "height": 32,
+          "right": 900,
+          "bottom": 534,
+          "display": "flex",
+          "scrollWidth": 900,
+          "clientWidth": 900
+        },
+        ".fu-image-dock-v22": {
+          "x": 0,
+          "y": 643,
+          "width": 900,
+          "height": 57,
+          "right": 900,
+          "bottom": 700,
+          "display": "block",
+          "scrollWidth": 900,
+          "clientWidth": 900
+        },
+        ".fu-card-grid": {
+          "x": 0,
+          "y": 534,
+          "width": 900,
+          "height": 109,
+          "right": 900,
+          "bottom": 643,
+          "display": "grid",
+          "scrollWidth": 1594,
+          "clientWidth": 900
+        },
+        ".ps-toolbar": null,
+        ".ps-representation": null,
+        "[data-action=\"examples\"]": null,
+        ".ps-scratch": null,
+        ".ps-examples": null
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "robot",
+      "viewport": {
+        "width": 900,
+        "height": 700
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "robot",
+      "pageWidth": 900,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 900,
+          "height": 700,
+          "right": 900,
+          "bottom": 700,
+          "display": "grid",
+          "scrollWidth": 900,
+          "clientWidth": 900
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 900,
+          "height": 64,
+          "right": 900,
+          "bottom": 64,
+          "display": "grid",
+          "scrollWidth": 900,
+          "clientWidth": 900
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 64,
+          "width": 900,
+          "height": 65,
+          "right": 900,
+          "bottom": 129,
+          "display": "grid",
+          "scrollWidth": 900,
+          "clientWidth": 900
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 129,
+          "width": 900,
+          "height": 571,
+          "right": 900,
+          "bottom": 700,
+          "display": "grid",
+          "scrollWidth": 900,
+          "clientWidth": 900
+        },
+        ".main-panel": {
+          "x": 0,
+          "y": 129,
+          "width": 900,
+          "height": 375,
+          "right": 900,
+          "bottom": 504,
+          "display": "block",
+          "scrollWidth": 900,
+          "clientWidth": 900
+        },
+        "#inspector": {
+          "x": 0,
+          "y": 504,
+          "width": 900,
+          "height": 196,
+          "right": 900,
+          "bottom": 700,
+          "display": "block",
+          "scrollWidth": 900,
+          "clientWidth": 900
+        },
+        ".toolbar-left": {
+          "x": 5,
+          "y": 67,
+          "width": 890,
+          "height": 28,
+          "right": 895,
+          "bottom": 95,
+          "display": "flex",
+          "scrollWidth": 890,
+          "clientWidth": 890
+        },
+        ".sim-controls": {
+          "x": 5,
+          "y": 96,
+          "width": 890,
+          "height": 30,
+          "right": 895,
+          "bottom": 126,
+          "display": "flex",
+          "scrollWidth": 889,
+          "clientWidth": 889
+        },
+        "[data-course-results]": {
+          "x": 9,
+          "y": 98,
+          "width": 198.953125,
+          "height": 26,
+          "right": 207.953125,
+          "bottom": 124,
+          "display": "flex",
+          "scrollWidth": 197,
+          "clientWidth": 197
+        },
+        ".fu-preset-head": null,
+        ".fu-file-actions": null,
+        ".fu-track-tools-v22": null,
+        ".fu-image-dock-v22": null,
+        ".fu-card-grid": null,
+        ".ps-toolbar": null,
+        ".ps-representation": null,
+        "[data-action=\"examples\"]": null,
+        ".ps-scratch": null,
+        ".ps-examples": null
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "electronics",
+      "viewport": {
+        "width": 900,
+        "height": 700
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "electronics",
+      "pageWidth": 900,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 900,
+          "height": 700,
+          "right": 900,
+          "bottom": 700,
+          "display": "grid",
+          "scrollWidth": 900,
+          "clientWidth": 900
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 900,
+          "height": 64,
+          "right": 900,
+          "bottom": 64,
+          "display": "grid",
+          "scrollWidth": 900,
+          "clientWidth": 900
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 64,
+          "width": 900,
+          "height": 65,
+          "right": 900,
+          "bottom": 129,
+          "display": "grid",
+          "scrollWidth": 900,
+          "clientWidth": 900
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 129,
+          "width": 900,
+          "height": 571,
+          "right": 900,
+          "bottom": 700,
+          "display": "grid",
+          "scrollWidth": 900,
+          "clientWidth": 900
+        },
+        ".main-panel": {
+          "x": 0,
+          "y": 129,
+          "width": 900,
+          "height": 403,
+          "right": 900,
+          "bottom": 532,
+          "display": "block",
+          "scrollWidth": 900,
+          "clientWidth": 900
+        },
+        "#inspector": {
+          "x": 0,
+          "y": 532,
+          "width": 900,
+          "height": 168,
+          "right": 900,
+          "bottom": 700,
+          "display": "block",
+          "scrollWidth": 900,
+          "clientWidth": 900
+        },
+        ".toolbar-left": {
+          "x": 5,
+          "y": 67,
+          "width": 890,
+          "height": 28,
+          "right": 895,
+          "bottom": 95,
+          "display": "flex",
+          "scrollWidth": 890,
+          "clientWidth": 890
+        },
+        ".sim-controls": {
+          "x": 5,
+          "y": 96,
+          "width": 890,
+          "height": 30,
+          "right": 895,
+          "bottom": 126,
+          "display": "flex",
+          "scrollWidth": 889,
+          "clientWidth": 889
+        },
+        "[data-course-results]": {
+          "x": 9,
+          "y": 98,
+          "width": 198.953125,
+          "height": 26,
+          "right": 207.953125,
+          "bottom": 124,
+          "display": "flex",
+          "scrollWidth": 197,
+          "clientWidth": 197
+        },
+        ".fu-preset-head": null,
+        ".fu-file-actions": null,
+        ".fu-track-tools-v22": null,
+        ".fu-image-dock-v22": null,
+        ".fu-card-grid": null,
+        ".ps-toolbar": null,
+        ".ps-representation": null,
+        "[data-action=\"examples\"]": null,
+        ".ps-scratch": null,
+        ".ps-examples": null
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "program",
+      "viewport": {
+        "width": 900,
+        "height": 700
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "program",
+      "pageWidth": 900,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 900,
+          "height": 700,
+          "right": 900,
+          "bottom": 700,
+          "display": "grid",
+          "scrollWidth": 900,
+          "clientWidth": 900
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 900,
+          "height": 64,
+          "right": 900,
+          "bottom": 64,
+          "display": "grid",
+          "scrollWidth": 900,
+          "clientWidth": 900
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 64,
+          "width": 900,
+          "height": 65,
+          "right": 900,
+          "bottom": 129,
+          "display": "grid",
+          "scrollWidth": 900,
+          "clientWidth": 900
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 129,
+          "width": 900,
+          "height": 571,
+          "right": 900,
+          "bottom": 700,
+          "display": "grid",
+          "scrollWidth": 900,
+          "clientWidth": 900
+        },
+        ".main-panel": {
+          "x": 0,
+          "y": 129,
+          "width": 900,
+          "height": 571,
+          "right": 900,
+          "bottom": 700,
+          "display": "block",
+          "scrollWidth": 900,
+          "clientWidth": 900
+        },
+        "#inspector": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "right": 0,
+          "bottom": 0,
+          "display": "none",
+          "scrollWidth": 0,
+          "clientWidth": 0
+        },
+        ".toolbar-left": {
+          "x": 5,
+          "y": 67,
+          "width": 890,
+          "height": 28,
+          "right": 895,
+          "bottom": 95,
+          "display": "flex",
+          "scrollWidth": 890,
+          "clientWidth": 890
+        },
+        ".sim-controls": {
+          "x": 5,
+          "y": 96,
+          "width": 890,
+          "height": 30,
+          "right": 895,
+          "bottom": 126,
+          "display": "flex",
+          "scrollWidth": 889,
+          "clientWidth": 889
+        },
+        "[data-course-results]": {
+          "x": 9,
+          "y": 98,
+          "width": 198.953125,
+          "height": 26,
+          "right": 207.953125,
+          "bottom": 124,
+          "display": "flex",
+          "scrollWidth": 197,
+          "clientWidth": 197
+        },
+        ".fu-preset-head": null,
+        ".fu-file-actions": null,
+        ".fu-track-tools-v22": null,
+        ".fu-image-dock-v22": null,
+        ".fu-card-grid": null,
+        ".ps-toolbar": {
+          "x": 0,
+          "y": 129,
+          "width": 900,
+          "height": 34,
+          "right": 900,
+          "bottom": 163,
+          "display": "flex",
+          "scrollWidth": 900,
+          "clientWidth": 900
+        },
+        ".ps-representation": {
+          "x": 6,
+          "y": 131.5,
+          "width": 190,
+          "height": 28,
+          "right": 196,
+          "bottom": 159.5,
+          "display": "block",
+          "scrollWidth": 188,
+          "clientWidth": 188
+        },
+        "[data-action=\"examples\"]": {
+          "x": 805,
+          "y": 132,
+          "width": 27,
+          "height": 27,
+          "right": 832,
+          "bottom": 159,
+          "display": "flex",
+          "scrollWidth": 27,
+          "clientWidth": 27
+        },
+        ".ps-scratch": {
+          "x": 70,
+          "y": 163,
+          "width": 830,
+          "height": 537,
+          "right": 900,
+          "bottom": 700,
+          "display": "block",
+          "scrollWidth": 830,
+          "clientWidth": 830
+        },
+        ".ps-examples": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "right": 0,
+          "bottom": 0,
+          "display": "none",
+          "scrollWidth": 0,
+          "clientWidth": 0
+        }
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "tracks",
+      "viewport": {
+        "width": 900,
+        "height": 700
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "tracks",
+      "pageWidth": 900,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 900,
+          "height": 700,
+          "right": 900,
+          "bottom": 700,
+          "display": "grid",
+          "scrollWidth": 900,
+          "clientWidth": 900
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 900,
+          "height": 64,
+          "right": 900,
+          "bottom": 64,
+          "display": "grid",
+          "scrollWidth": 900,
+          "clientWidth": 900
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 64,
+          "width": 900,
+          "height": 65,
+          "right": 900,
+          "bottom": 129,
+          "display": "grid",
+          "scrollWidth": 900,
+          "clientWidth": 900
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 129,
+          "width": 900,
+          "height": 571,
+          "right": 900,
+          "bottom": 700,
+          "display": "grid",
+          "scrollWidth": 900,
+          "clientWidth": 900
+        },
+        ".main-panel": {
+          "x": 0,
+          "y": 129,
+          "width": 900,
+          "height": 307,
+          "right": 900,
+          "bottom": 436,
+          "display": "block",
+          "scrollWidth": 900,
+          "clientWidth": 900
+        },
+        "#inspector": {
+          "x": 0,
+          "y": 436,
+          "width": 900,
+          "height": 264,
+          "right": 900,
+          "bottom": 700,
+          "display": "block",
+          "scrollWidth": 900,
+          "clientWidth": 900
+        },
+        ".toolbar-left": {
+          "x": 5,
+          "y": 66,
+          "width": 890,
+          "height": 30,
+          "right": 895,
+          "bottom": 96,
+          "display": "flex",
+          "scrollWidth": 890,
+          "clientWidth": 890
+        },
+        ".sim-controls": {
+          "x": 5,
+          "y": 96,
+          "width": 890,
+          "height": 30,
+          "right": 895,
+          "bottom": 126,
+          "display": "flex",
+          "scrollWidth": 889,
+          "clientWidth": 889
+        },
+        "[data-course-results]": {
+          "x": 9,
+          "y": 98,
+          "width": 198.953125,
+          "height": 26,
+          "right": 207.953125,
+          "bottom": 124,
+          "display": "flex",
+          "scrollWidth": 197,
+          "clientWidth": 197
+        },
+        ".fu-preset-head": {
+          "x": 0,
+          "y": 437,
+          "width": 900,
+          "height": 36,
+          "right": 900,
+          "bottom": 473,
+          "display": "flex",
+          "scrollWidth": 900,
+          "clientWidth": 900
+        },
+        ".fu-file-actions": {
+          "x": 807,
+          "y": 439,
+          "width": 88,
+          "height": 31,
+          "right": 895,
+          "bottom": 470,
+          "display": "flex",
+          "scrollWidth": 88,
+          "clientWidth": 88
+        },
+        ".fu-track-tools-v22": {
+          "x": 0,
+          "y": 502,
+          "width": 900,
+          "height": 32,
+          "right": 900,
+          "bottom": 534,
+          "display": "flex",
+          "scrollWidth": 900,
+          "clientWidth": 900
+        },
+        ".fu-image-dock-v22": {
+          "x": 0,
+          "y": 643,
+          "width": 900,
+          "height": 57,
+          "right": 900,
+          "bottom": 700,
+          "display": "block",
+          "scrollWidth": 900,
+          "clientWidth": 900
+        },
+        ".fu-card-grid": {
+          "x": 0,
+          "y": 534,
+          "width": 900,
+          "height": 109,
+          "right": 900,
+          "bottom": 643,
+          "display": "grid",
+          "scrollWidth": 1594,
+          "clientWidth": 900
+        },
+        ".ps-toolbar": null,
+        ".ps-representation": null,
+        "[data-action=\"examples\"]": null,
+        ".ps-scratch": null,
+        ".ps-examples": null
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "field",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "field",
+      "pageWidth": 768,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 768,
+          "height": 1024,
+          "right": 768,
+          "bottom": 1024,
+          "display": "grid",
+          "scrollWidth": 768,
+          "clientWidth": 768
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 768,
+          "height": 64,
+          "right": 768,
+          "bottom": 64,
+          "display": "grid",
+          "scrollWidth": 768,
+          "clientWidth": 768
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 64,
+          "width": 768,
+          "height": 65,
+          "right": 768,
+          "bottom": 129,
+          "display": "grid",
+          "scrollWidth": 768,
+          "clientWidth": 768
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 129,
+          "width": 768,
+          "height": 895,
+          "right": 768,
+          "bottom": 1024,
+          "display": "grid",
+          "scrollWidth": 768,
+          "clientWidth": 768
+        },
+        ".main-panel": {
+          "x": 0,
+          "y": 129,
+          "width": 768,
+          "height": 589,
+          "right": 768,
+          "bottom": 718,
+          "display": "block",
+          "scrollWidth": 768,
+          "clientWidth": 768
+        },
+        "#inspector": {
+          "x": 0,
+          "y": 718,
+          "width": 768,
+          "height": 306,
+          "right": 768,
+          "bottom": 1024,
+          "display": "block",
+          "scrollWidth": 768,
+          "clientWidth": 768
+        },
+        ".toolbar-left": {
+          "x": 5,
+          "y": 66,
+          "width": 758,
+          "height": 30,
+          "right": 763,
+          "bottom": 96,
+          "display": "flex",
+          "scrollWidth": 758,
+          "clientWidth": 758
+        },
+        ".sim-controls": {
+          "x": 5,
+          "y": 96,
+          "width": 758,
+          "height": 30,
+          "right": 763,
+          "bottom": 126,
+          "display": "flex",
+          "scrollWidth": 757,
+          "clientWidth": 757
+        },
+        "[data-course-results]": {
+          "x": 9,
+          "y": 98,
+          "width": 198.953125,
+          "height": 26,
+          "right": 207.953125,
+          "bottom": 124,
+          "display": "flex",
+          "scrollWidth": 197,
+          "clientWidth": 197
+        },
+        ".fu-preset-head": {
+          "x": 0,
+          "y": 719,
+          "width": 768,
+          "height": 36,
+          "right": 768,
+          "bottom": 755,
+          "display": "flex",
+          "scrollWidth": 768,
+          "clientWidth": 768
+        },
+        ".fu-file-actions": {
+          "x": 675,
+          "y": 721,
+          "width": 88,
+          "height": 31,
+          "right": 763,
+          "bottom": 752,
+          "display": "flex",
+          "scrollWidth": 88,
+          "clientWidth": 88
+        },
+        ".fu-track-tools-v22": {
+          "x": 0,
+          "y": 784,
+          "width": 768,
+          "height": 32,
+          "right": 768,
+          "bottom": 816,
+          "display": "flex",
+          "scrollWidth": 768,
+          "clientWidth": 768
+        },
+        ".fu-image-dock-v22": {
+          "x": 0,
+          "y": 967,
+          "width": 768,
+          "height": 57,
+          "right": 768,
+          "bottom": 1024,
+          "display": "block",
+          "scrollWidth": 768,
+          "clientWidth": 768
+        },
+        ".fu-card-grid": {
+          "x": 0,
+          "y": 816,
+          "width": 768,
+          "height": 151,
+          "right": 768,
+          "bottom": 967,
+          "display": "grid",
+          "scrollWidth": 1594,
+          "clientWidth": 768
+        },
+        ".ps-toolbar": null,
+        ".ps-representation": null,
+        "[data-action=\"examples\"]": null,
+        ".ps-scratch": null,
+        ".ps-examples": null
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "robot",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "robot",
+      "pageWidth": 768,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 768,
+          "height": 1024,
+          "right": 768,
+          "bottom": 1024,
+          "display": "grid",
+          "scrollWidth": 768,
+          "clientWidth": 768
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 768,
+          "height": 64,
+          "right": 768,
+          "bottom": 64,
+          "display": "grid",
+          "scrollWidth": 768,
+          "clientWidth": 768
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 64,
+          "width": 768,
+          "height": 65,
+          "right": 768,
+          "bottom": 129,
+          "display": "grid",
+          "scrollWidth": 768,
+          "clientWidth": 768
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 129,
+          "width": 768,
+          "height": 895,
+          "right": 768,
+          "bottom": 1024,
+          "display": "grid",
+          "scrollWidth": 768,
+          "clientWidth": 768
+        },
+        ".main-panel": {
+          "x": 0,
+          "y": 129,
+          "width": 768,
+          "height": 671,
+          "right": 768,
+          "bottom": 800,
+          "display": "block",
+          "scrollWidth": 768,
+          "clientWidth": 768
+        },
+        "#inspector": {
+          "x": 0,
+          "y": 800,
+          "width": 768,
+          "height": 224,
+          "right": 768,
+          "bottom": 1024,
+          "display": "block",
+          "scrollWidth": 768,
+          "clientWidth": 768
+        },
+        ".toolbar-left": {
+          "x": 5,
+          "y": 67,
+          "width": 758,
+          "height": 28,
+          "right": 763,
+          "bottom": 95,
+          "display": "flex",
+          "scrollWidth": 758,
+          "clientWidth": 758
+        },
+        ".sim-controls": {
+          "x": 5,
+          "y": 96,
+          "width": 758,
+          "height": 30,
+          "right": 763,
+          "bottom": 126,
+          "display": "flex",
+          "scrollWidth": 757,
+          "clientWidth": 757
+        },
+        "[data-course-results]": {
+          "x": 9,
+          "y": 98,
+          "width": 198.953125,
+          "height": 26,
+          "right": 207.953125,
+          "bottom": 124,
+          "display": "flex",
+          "scrollWidth": 197,
+          "clientWidth": 197
+        },
+        ".fu-preset-head": null,
+        ".fu-file-actions": null,
+        ".fu-track-tools-v22": null,
+        ".fu-image-dock-v22": null,
+        ".fu-card-grid": null,
+        ".ps-toolbar": null,
+        ".ps-representation": null,
+        "[data-action=\"examples\"]": null,
+        ".ps-scratch": null,
+        ".ps-examples": null
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "electronics",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "electronics",
+      "pageWidth": 768,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 768,
+          "height": 1024,
+          "right": 768,
+          "bottom": 1024,
+          "display": "grid",
+          "scrollWidth": 768,
+          "clientWidth": 768
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 768,
+          "height": 64,
+          "right": 768,
+          "bottom": 64,
+          "display": "grid",
+          "scrollWidth": 768,
+          "clientWidth": 768
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 64,
+          "width": 768,
+          "height": 65,
+          "right": 768,
+          "bottom": 129,
+          "display": "grid",
+          "scrollWidth": 768,
+          "clientWidth": 768
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 129,
+          "width": 768,
+          "height": 895,
+          "right": 768,
+          "bottom": 1024,
+          "display": "grid",
+          "scrollWidth": 768,
+          "clientWidth": 768
+        },
+        ".main-panel": {
+          "x": 0,
+          "y": 129,
+          "width": 768,
+          "height": 703,
+          "right": 768,
+          "bottom": 832,
+          "display": "block",
+          "scrollWidth": 768,
+          "clientWidth": 768
+        },
+        "#inspector": {
+          "x": 0,
+          "y": 832,
+          "width": 768,
+          "height": 192,
+          "right": 768,
+          "bottom": 1024,
+          "display": "block",
+          "scrollWidth": 768,
+          "clientWidth": 768
+        },
+        ".toolbar-left": {
+          "x": 5,
+          "y": 67,
+          "width": 758,
+          "height": 28,
+          "right": 763,
+          "bottom": 95,
+          "display": "flex",
+          "scrollWidth": 758,
+          "clientWidth": 758
+        },
+        ".sim-controls": {
+          "x": 5,
+          "y": 96,
+          "width": 758,
+          "height": 30,
+          "right": 763,
+          "bottom": 126,
+          "display": "flex",
+          "scrollWidth": 757,
+          "clientWidth": 757
+        },
+        "[data-course-results]": {
+          "x": 9,
+          "y": 98,
+          "width": 198.953125,
+          "height": 26,
+          "right": 207.953125,
+          "bottom": 124,
+          "display": "flex",
+          "scrollWidth": 197,
+          "clientWidth": 197
+        },
+        ".fu-preset-head": null,
+        ".fu-file-actions": null,
+        ".fu-track-tools-v22": null,
+        ".fu-image-dock-v22": null,
+        ".fu-card-grid": null,
+        ".ps-toolbar": null,
+        ".ps-representation": null,
+        "[data-action=\"examples\"]": null,
+        ".ps-scratch": null,
+        ".ps-examples": null
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "program",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "program",
+      "pageWidth": 768,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 768,
+          "height": 1024,
+          "right": 768,
+          "bottom": 1024,
+          "display": "grid",
+          "scrollWidth": 768,
+          "clientWidth": 768
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 768,
+          "height": 64,
+          "right": 768,
+          "bottom": 64,
+          "display": "grid",
+          "scrollWidth": 768,
+          "clientWidth": 768
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 64,
+          "width": 768,
+          "height": 65,
+          "right": 768,
+          "bottom": 129,
+          "display": "grid",
+          "scrollWidth": 768,
+          "clientWidth": 768
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 129,
+          "width": 768,
+          "height": 895,
+          "right": 768,
+          "bottom": 1024,
+          "display": "grid",
+          "scrollWidth": 768,
+          "clientWidth": 768
+        },
+        ".main-panel": {
+          "x": 0,
+          "y": 129,
+          "width": 768,
+          "height": 895,
+          "right": 768,
+          "bottom": 1024,
+          "display": "block",
+          "scrollWidth": 768,
+          "clientWidth": 768
+        },
+        "#inspector": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "right": 0,
+          "bottom": 0,
+          "display": "none",
+          "scrollWidth": 0,
+          "clientWidth": 0
+        },
+        ".toolbar-left": {
+          "x": 5,
+          "y": 67,
+          "width": 758,
+          "height": 28,
+          "right": 763,
+          "bottom": 95,
+          "display": "flex",
+          "scrollWidth": 758,
+          "clientWidth": 758
+        },
+        ".sim-controls": {
+          "x": 5,
+          "y": 96,
+          "width": 758,
+          "height": 30,
+          "right": 763,
+          "bottom": 126,
+          "display": "flex",
+          "scrollWidth": 757,
+          "clientWidth": 757
+        },
+        "[data-course-results]": {
+          "x": 9,
+          "y": 98,
+          "width": 198.953125,
+          "height": 26,
+          "right": 207.953125,
+          "bottom": 124,
+          "display": "flex",
+          "scrollWidth": 197,
+          "clientWidth": 197
+        },
+        ".fu-preset-head": null,
+        ".fu-file-actions": null,
+        ".fu-track-tools-v22": null,
+        ".fu-image-dock-v22": null,
+        ".fu-card-grid": null,
+        ".ps-toolbar": {
+          "x": 0,
+          "y": 129,
+          "width": 768,
+          "height": 34,
+          "right": 768,
+          "bottom": 163,
+          "display": "flex",
+          "scrollWidth": 768,
+          "clientWidth": 768
+        },
+        ".ps-representation": {
+          "x": 6,
+          "y": 131.5,
+          "width": 190,
+          "height": 28,
+          "right": 196,
+          "bottom": 159.5,
+          "display": "block",
+          "scrollWidth": 188,
+          "clientWidth": 188
+        },
+        "[data-action=\"examples\"]": {
+          "x": 673,
+          "y": 132,
+          "width": 27,
+          "height": 27,
+          "right": 700,
+          "bottom": 159,
+          "display": "flex",
+          "scrollWidth": 27,
+          "clientWidth": 27
+        },
+        ".ps-scratch": {
+          "x": 70,
+          "y": 163,
+          "width": 698,
+          "height": 861,
+          "right": 768,
+          "bottom": 1024,
+          "display": "block",
+          "scrollWidth": 698,
+          "clientWidth": 698
+        },
+        ".ps-examples": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "right": 0,
+          "bottom": 0,
+          "display": "none",
+          "scrollWidth": 0,
+          "clientWidth": 0
+        }
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "tracks",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "tracks",
+      "pageWidth": 768,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 768,
+          "height": 1024,
+          "right": 768,
+          "bottom": 1024,
+          "display": "grid",
+          "scrollWidth": 768,
+          "clientWidth": 768
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 768,
+          "height": 64,
+          "right": 768,
+          "bottom": 64,
+          "display": "grid",
+          "scrollWidth": 768,
+          "clientWidth": 768
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 64,
+          "width": 768,
+          "height": 65,
+          "right": 768,
+          "bottom": 129,
+          "display": "grid",
+          "scrollWidth": 768,
+          "clientWidth": 768
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 129,
+          "width": 768,
+          "height": 895,
+          "right": 768,
+          "bottom": 1024,
+          "display": "grid",
+          "scrollWidth": 768,
+          "clientWidth": 768
+        },
+        ".main-panel": {
+          "x": 0,
+          "y": 129,
+          "width": 768,
+          "height": 589,
+          "right": 768,
+          "bottom": 718,
+          "display": "block",
+          "scrollWidth": 768,
+          "clientWidth": 768
+        },
+        "#inspector": {
+          "x": 0,
+          "y": 718,
+          "width": 768,
+          "height": 306,
+          "right": 768,
+          "bottom": 1024,
+          "display": "block",
+          "scrollWidth": 768,
+          "clientWidth": 768
+        },
+        ".toolbar-left": {
+          "x": 5,
+          "y": 66,
+          "width": 758,
+          "height": 30,
+          "right": 763,
+          "bottom": 96,
+          "display": "flex",
+          "scrollWidth": 758,
+          "clientWidth": 758
+        },
+        ".sim-controls": {
+          "x": 5,
+          "y": 96,
+          "width": 758,
+          "height": 30,
+          "right": 763,
+          "bottom": 126,
+          "display": "flex",
+          "scrollWidth": 757,
+          "clientWidth": 757
+        },
+        "[data-course-results]": {
+          "x": 9,
+          "y": 98,
+          "width": 198.953125,
+          "height": 26,
+          "right": 207.953125,
+          "bottom": 124,
+          "display": "flex",
+          "scrollWidth": 197,
+          "clientWidth": 197
+        },
+        ".fu-preset-head": {
+          "x": 0,
+          "y": 719,
+          "width": 768,
+          "height": 36,
+          "right": 768,
+          "bottom": 755,
+          "display": "flex",
+          "scrollWidth": 768,
+          "clientWidth": 768
+        },
+        ".fu-file-actions": {
+          "x": 675,
+          "y": 721,
+          "width": 88,
+          "height": 31,
+          "right": 763,
+          "bottom": 752,
+          "display": "flex",
+          "scrollWidth": 88,
+          "clientWidth": 88
+        },
+        ".fu-track-tools-v22": {
+          "x": 0,
+          "y": 784,
+          "width": 768,
+          "height": 32,
+          "right": 768,
+          "bottom": 816,
+          "display": "flex",
+          "scrollWidth": 768,
+          "clientWidth": 768
+        },
+        ".fu-image-dock-v22": {
+          "x": 0,
+          "y": 967,
+          "width": 768,
+          "height": 57,
+          "right": 768,
+          "bottom": 1024,
+          "display": "block",
+          "scrollWidth": 768,
+          "clientWidth": 768
+        },
+        ".fu-card-grid": {
+          "x": 0,
+          "y": 816,
+          "width": 768,
+          "height": 151,
+          "right": 768,
+          "bottom": 967,
+          "display": "grid",
+          "scrollWidth": 1594,
+          "clientWidth": 768
+        },
+        ".ps-toolbar": null,
+        ".ps-representation": null,
+        "[data-action=\"examples\"]": null,
+        ".ps-scratch": null,
+        ".ps-examples": null
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "field",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "field",
+      "pageWidth": 390,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844,
+          "right": 390,
+          "bottom": 844,
+          "display": "grid",
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 64,
+          "right": 390,
+          "bottom": 64,
+          "display": "grid",
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 64,
+          "width": 390,
+          "height": 65,
+          "right": 390,
+          "bottom": 129,
+          "display": "grid",
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 129,
+          "width": 390,
+          "height": 715,
+          "right": 390,
+          "bottom": 844,
+          "display": "grid",
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        ".main-panel": {
+          "x": 0,
+          "y": 129,
+          "width": 390,
+          "height": 409,
+          "right": 390,
+          "bottom": 538,
+          "display": "block",
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "#inspector": {
+          "x": 0,
+          "y": 538,
+          "width": 390,
+          "height": 306,
+          "right": 390,
+          "bottom": 844,
+          "display": "block",
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        ".toolbar-left": {
+          "x": 5,
+          "y": 66,
+          "width": 380,
+          "height": 30,
+          "right": 385,
+          "bottom": 96,
+          "display": "flex",
+          "scrollWidth": 534,
+          "clientWidth": 380
+        },
+        ".sim-controls": {
+          "x": 5,
+          "y": 96,
+          "width": 380,
+          "height": 30,
+          "right": 385,
+          "bottom": 126,
+          "display": "flex",
+          "scrollWidth": 379,
+          "clientWidth": 379
+        },
+        "[data-course-results]": {
+          "x": 9,
+          "y": 98,
+          "width": 198.953125,
+          "height": 26,
+          "right": 207.953125,
+          "bottom": 124,
+          "display": "flex",
+          "scrollWidth": 197,
+          "clientWidth": 197
+        },
+        ".fu-preset-head": {
+          "x": 0,
+          "y": 539,
+          "width": 390,
+          "height": 36,
+          "right": 390,
+          "bottom": 575,
+          "display": "flex",
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        ".fu-file-actions": {
+          "x": 297,
+          "y": 541,
+          "width": 88,
+          "height": 31,
+          "right": 385,
+          "bottom": 572,
+          "display": "flex",
+          "scrollWidth": 88,
+          "clientWidth": 88
+        },
+        ".fu-track-tools-v22": {
+          "x": 0,
+          "y": 604,
+          "width": 390,
+          "height": 32,
+          "right": 390,
+          "bottom": 636,
+          "display": "flex",
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        ".fu-image-dock-v22": {
+          "x": 0,
+          "y": 787,
+          "width": 390,
+          "height": 57,
+          "right": 390,
+          "bottom": 844,
+          "display": "block",
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        ".fu-card-grid": {
+          "x": 0,
+          "y": 636,
+          "width": 390,
+          "height": 151,
+          "right": 390,
+          "bottom": 787,
+          "display": "grid",
+          "scrollWidth": 1594,
+          "clientWidth": 390
+        },
+        ".ps-toolbar": null,
+        ".ps-representation": null,
+        "[data-action=\"examples\"]": null,
+        ".ps-scratch": null,
+        ".ps-examples": null
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "robot",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "robot",
+      "pageWidth": 390,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844,
+          "right": 390,
+          "bottom": 844,
+          "display": "grid",
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 64,
+          "right": 390,
+          "bottom": 64,
+          "display": "grid",
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 64,
+          "width": 390,
+          "height": 65,
+          "right": 390,
+          "bottom": 129,
+          "display": "grid",
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 129,
+          "width": 390,
+          "height": 715,
+          "right": 390,
+          "bottom": 844,
+          "display": "grid",
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        ".main-panel": {
+          "x": 0,
+          "y": 129,
+          "width": 390,
+          "height": 491,
+          "right": 390,
+          "bottom": 620,
+          "display": "block",
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "#inspector": {
+          "x": 0,
+          "y": 620,
+          "width": 390,
+          "height": 224,
+          "right": 390,
+          "bottom": 844,
+          "display": "block",
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        ".toolbar-left": {
+          "x": 5,
+          "y": 66,
+          "width": 380,
+          "height": 30,
+          "right": 385,
+          "bottom": 96,
+          "display": "flex",
+          "scrollWidth": 568,
+          "clientWidth": 380
+        },
+        ".sim-controls": {
+          "x": 5,
+          "y": 96,
+          "width": 380,
+          "height": 30,
+          "right": 385,
+          "bottom": 126,
+          "display": "flex",
+          "scrollWidth": 379,
+          "clientWidth": 379
+        },
+        "[data-course-results]": {
+          "x": 9,
+          "y": 98,
+          "width": 198.953125,
+          "height": 26,
+          "right": 207.953125,
+          "bottom": 124,
+          "display": "flex",
+          "scrollWidth": 197,
+          "clientWidth": 197
+        },
+        ".fu-preset-head": null,
+        ".fu-file-actions": null,
+        ".fu-track-tools-v22": null,
+        ".fu-image-dock-v22": null,
+        ".fu-card-grid": null,
+        ".ps-toolbar": null,
+        ".ps-representation": null,
+        "[data-action=\"examples\"]": null,
+        ".ps-scratch": null,
+        ".ps-examples": null
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "electronics",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "electronics",
+      "pageWidth": 390,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844,
+          "right": 390,
+          "bottom": 844,
+          "display": "grid",
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 64,
+          "right": 390,
+          "bottom": 64,
+          "display": "grid",
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 64,
+          "width": 390,
+          "height": 65,
+          "right": 390,
+          "bottom": 129,
+          "display": "grid",
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 129,
+          "width": 390,
+          "height": 715,
+          "right": 390,
+          "bottom": 844,
+          "display": "grid",
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        ".main-panel": {
+          "x": 0,
+          "y": 129,
+          "width": 390,
+          "height": 523,
+          "right": 390,
+          "bottom": 652,
+          "display": "block",
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "#inspector": {
+          "x": 0,
+          "y": 652,
+          "width": 390,
+          "height": 192,
+          "right": 390,
+          "bottom": 844,
+          "display": "block",
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        ".toolbar-left": {
+          "x": 5,
+          "y": 67,
+          "width": 380,
+          "height": 28,
+          "right": 385,
+          "bottom": 95,
+          "display": "flex",
+          "scrollWidth": 380,
+          "clientWidth": 380
+        },
+        ".sim-controls": {
+          "x": 5,
+          "y": 96,
+          "width": 380,
+          "height": 30,
+          "right": 385,
+          "bottom": 126,
+          "display": "flex",
+          "scrollWidth": 379,
+          "clientWidth": 379
+        },
+        "[data-course-results]": {
+          "x": 9,
+          "y": 98,
+          "width": 198.953125,
+          "height": 26,
+          "right": 207.953125,
+          "bottom": 124,
+          "display": "flex",
+          "scrollWidth": 197,
+          "clientWidth": 197
+        },
+        ".fu-preset-head": null,
+        ".fu-file-actions": null,
+        ".fu-track-tools-v22": null,
+        ".fu-image-dock-v22": null,
+        ".fu-card-grid": null,
+        ".ps-toolbar": null,
+        ".ps-representation": null,
+        "[data-action=\"examples\"]": null,
+        ".ps-scratch": null,
+        ".ps-examples": null
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "program",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "program",
+      "pageWidth": 390,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844,
+          "right": 390,
+          "bottom": 844,
+          "display": "grid",
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 64,
+          "right": 390,
+          "bottom": 64,
+          "display": "grid",
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 64,
+          "width": 390,
+          "height": 65,
+          "right": 390,
+          "bottom": 129,
+          "display": "grid",
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 129,
+          "width": 390,
+          "height": 715,
+          "right": 390,
+          "bottom": 844,
+          "display": "grid",
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        ".main-panel": {
+          "x": 0,
+          "y": 129,
+          "width": 390,
+          "height": 715,
+          "right": 390,
+          "bottom": 844,
+          "display": "block",
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "#inspector": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "right": 0,
+          "bottom": 0,
+          "display": "none",
+          "scrollWidth": 0,
+          "clientWidth": 0
+        },
+        ".toolbar-left": {
+          "x": 5,
+          "y": 67,
+          "width": 380,
+          "height": 28,
+          "right": 385,
+          "bottom": 95,
+          "display": "flex",
+          "scrollWidth": 380,
+          "clientWidth": 380
+        },
+        ".sim-controls": {
+          "x": 5,
+          "y": 96,
+          "width": 380,
+          "height": 30,
+          "right": 385,
+          "bottom": 126,
+          "display": "flex",
+          "scrollWidth": 379,
+          "clientWidth": 379
+        },
+        "[data-course-results]": {
+          "x": 9,
+          "y": 98,
+          "width": 198.953125,
+          "height": 26,
+          "right": 207.953125,
+          "bottom": 124,
+          "display": "flex",
+          "scrollWidth": 197,
+          "clientWidth": 197
+        },
+        ".fu-preset-head": null,
+        ".fu-file-actions": null,
+        ".fu-track-tools-v22": null,
+        ".fu-image-dock-v22": null,
+        ".fu-card-grid": null,
+        ".ps-toolbar": {
+          "x": 0,
+          "y": 129,
+          "width": 390,
+          "height": 34,
+          "right": 390,
+          "bottom": 163,
+          "display": "flex",
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        ".ps-representation": {
+          "x": 6,
+          "y": 131.5,
+          "width": 190,
+          "height": 28,
+          "right": 196,
+          "bottom": 159.5,
+          "display": "block",
+          "scrollWidth": 188,
+          "clientWidth": 188
+        },
+        "[data-action=\"examples\"]": {
+          "x": 295,
+          "y": 132,
+          "width": 27,
+          "height": 27,
+          "right": 322,
+          "bottom": 159,
+          "display": "flex",
+          "scrollWidth": 27,
+          "clientWidth": 27
+        },
+        ".ps-scratch": {
+          "x": 62,
+          "y": 163,
+          "width": 328,
+          "height": 681,
+          "right": 390,
+          "bottom": 844,
+          "display": "block",
+          "scrollWidth": 328,
+          "clientWidth": 328
+        },
+        ".ps-examples": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "right": 0,
+          "bottom": 0,
+          "display": "none",
+          "scrollWidth": 0,
+          "clientWidth": 0
+        }
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "tracks",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "tracks",
+      "pageWidth": 390,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844,
+          "right": 390,
+          "bottom": 844,
+          "display": "grid",
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 64,
+          "right": 390,
+          "bottom": 64,
+          "display": "grid",
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 64,
+          "width": 390,
+          "height": 65,
+          "right": 390,
+          "bottom": 129,
+          "display": "grid",
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 129,
+          "width": 390,
+          "height": 715,
+          "right": 390,
+          "bottom": 844,
+          "display": "grid",
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        ".main-panel": {
+          "x": 0,
+          "y": 129,
+          "width": 390,
+          "height": 409,
+          "right": 390,
+          "bottom": 538,
+          "display": "block",
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        "#inspector": {
+          "x": 0,
+          "y": 538,
+          "width": 390,
+          "height": 306,
+          "right": 390,
+          "bottom": 844,
+          "display": "block",
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        ".toolbar-left": {
+          "x": 5,
+          "y": 66,
+          "width": 380,
+          "height": 30,
+          "right": 385,
+          "bottom": 96,
+          "display": "flex",
+          "scrollWidth": 534,
+          "clientWidth": 380
+        },
+        ".sim-controls": {
+          "x": 5,
+          "y": 96,
+          "width": 380,
+          "height": 30,
+          "right": 385,
+          "bottom": 126,
+          "display": "flex",
+          "scrollWidth": 379,
+          "clientWidth": 379
+        },
+        "[data-course-results]": {
+          "x": 9,
+          "y": 98,
+          "width": 198.953125,
+          "height": 26,
+          "right": 207.953125,
+          "bottom": 124,
+          "display": "flex",
+          "scrollWidth": 197,
+          "clientWidth": 197
+        },
+        ".fu-preset-head": {
+          "x": 0,
+          "y": 539,
+          "width": 390,
+          "height": 36,
+          "right": 390,
+          "bottom": 575,
+          "display": "flex",
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        ".fu-file-actions": {
+          "x": 297,
+          "y": 541,
+          "width": 88,
+          "height": 31,
+          "right": 385,
+          "bottom": 572,
+          "display": "flex",
+          "scrollWidth": 88,
+          "clientWidth": 88
+        },
+        ".fu-track-tools-v22": {
+          "x": 0,
+          "y": 604,
+          "width": 390,
+          "height": 32,
+          "right": 390,
+          "bottom": 636,
+          "display": "flex",
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        ".fu-image-dock-v22": {
+          "x": 0,
+          "y": 787,
+          "width": 390,
+          "height": 57,
+          "right": 390,
+          "bottom": 844,
+          "display": "block",
+          "scrollWidth": 390,
+          "clientWidth": 390
+        },
+        ".fu-card-grid": {
+          "x": 0,
+          "y": 636,
+          "width": 390,
+          "height": 151,
+          "right": 390,
+          "bottom": 787,
+          "display": "grid",
+          "scrollWidth": 1594,
+          "clientWidth": 390
+        },
+        ".ps-toolbar": null,
+        ".ps-representation": null,
+        "[data-action=\"examples\"]": null,
+        ".ps-scratch": null,
+        ".ps-examples": null
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "field",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "field",
+      "pageWidth": 320,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 568,
+          "right": 320,
+          "bottom": 568,
+          "display": "grid",
+          "scrollWidth": 320,
+          "clientWidth": 320
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 64,
+          "right": 320,
+          "bottom": 64,
+          "display": "grid",
+          "scrollWidth": 320,
+          "clientWidth": 320
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 64,
+          "width": 320,
+          "height": 65,
+          "right": 320,
+          "bottom": 129,
+          "display": "grid",
+          "scrollWidth": 320,
+          "clientWidth": 320
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 129,
+          "width": 320,
+          "height": 439,
+          "right": 320,
+          "bottom": 568,
+          "display": "grid",
+          "scrollWidth": 320,
+          "clientWidth": 320
+        },
+        ".main-panel": {
+          "x": 0,
+          "y": 129,
+          "width": 320,
+          "height": 175,
+          "right": 320,
+          "bottom": 304,
+          "display": "block",
+          "scrollWidth": 320,
+          "clientWidth": 320
+        },
+        "#inspector": {
+          "x": 0,
+          "y": 304,
+          "width": 320,
+          "height": 264,
+          "right": 320,
+          "bottom": 568,
+          "display": "block",
+          "scrollWidth": 320,
+          "clientWidth": 320
+        },
+        ".toolbar-left": {
+          "x": 5,
+          "y": 66,
+          "width": 310,
+          "height": 30,
+          "right": 315,
+          "bottom": 96,
+          "display": "flex",
+          "scrollWidth": 534,
+          "clientWidth": 310
+        },
+        ".sim-controls": {
+          "x": 5,
+          "y": 96,
+          "width": 310,
+          "height": 30,
+          "right": 315,
+          "bottom": 126,
+          "display": "flex",
+          "scrollWidth": 309,
+          "clientWidth": 309
+        },
+        "[data-course-results]": {
+          "x": 9,
+          "y": 98,
+          "width": 112.796875,
+          "height": 26,
+          "right": 121.796875,
+          "bottom": 124,
+          "display": "flex",
+          "scrollWidth": 111,
+          "clientWidth": 111
+        },
+        ".fu-preset-head": {
+          "x": 0,
+          "y": 305,
+          "width": 320,
+          "height": 36,
+          "right": 320,
+          "bottom": 341,
+          "display": "flex",
+          "scrollWidth": 320,
+          "clientWidth": 320
+        },
+        ".fu-file-actions": {
+          "x": 227,
+          "y": 307,
+          "width": 88,
+          "height": 31,
+          "right": 315,
+          "bottom": 338,
+          "display": "flex",
+          "scrollWidth": 88,
+          "clientWidth": 88
+        },
+        ".fu-track-tools-v22": {
+          "x": 0,
+          "y": 370,
+          "width": 320,
+          "height": 32,
+          "right": 320,
+          "bottom": 402,
+          "display": "flex",
+          "scrollWidth": 320,
+          "clientWidth": 320
+        },
+        ".fu-image-dock-v22": {
+          "x": 0,
+          "y": 511,
+          "width": 320,
+          "height": 57,
+          "right": 320,
+          "bottom": 568,
+          "display": "block",
+          "scrollWidth": 320,
+          "clientWidth": 320
+        },
+        ".fu-card-grid": {
+          "x": 0,
+          "y": 402,
+          "width": 320,
+          "height": 109,
+          "right": 320,
+          "bottom": 511,
+          "display": "grid",
+          "scrollWidth": 1594,
+          "clientWidth": 320
+        },
+        ".ps-toolbar": null,
+        ".ps-representation": null,
+        "[data-action=\"examples\"]": null,
+        ".ps-scratch": null,
+        ".ps-examples": null
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "robot",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "robot",
+      "pageWidth": 320,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 568,
+          "right": 320,
+          "bottom": 568,
+          "display": "grid",
+          "scrollWidth": 320,
+          "clientWidth": 320
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 64,
+          "right": 320,
+          "bottom": 64,
+          "display": "grid",
+          "scrollWidth": 320,
+          "clientWidth": 320
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 64,
+          "width": 320,
+          "height": 65,
+          "right": 320,
+          "bottom": 129,
+          "display": "grid",
+          "scrollWidth": 320,
+          "clientWidth": 320
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 129,
+          "width": 320,
+          "height": 439,
+          "right": 320,
+          "bottom": 568,
+          "display": "grid",
+          "scrollWidth": 320,
+          "clientWidth": 320
+        },
+        ".main-panel": {
+          "x": 0,
+          "y": 129,
+          "width": 320,
+          "height": 249,
+          "right": 320,
+          "bottom": 378,
+          "display": "block",
+          "scrollWidth": 320,
+          "clientWidth": 320
+        },
+        "#inspector": {
+          "x": 0,
+          "y": 378,
+          "width": 320,
+          "height": 190,
+          "right": 320,
+          "bottom": 568,
+          "display": "block",
+          "scrollWidth": 320,
+          "clientWidth": 320
+        },
+        ".toolbar-left": {
+          "x": 5,
+          "y": 66,
+          "width": 310,
+          "height": 30,
+          "right": 315,
+          "bottom": 96,
+          "display": "flex",
+          "scrollWidth": 568,
+          "clientWidth": 310
+        },
+        ".sim-controls": {
+          "x": 5,
+          "y": 96,
+          "width": 310,
+          "height": 30,
+          "right": 315,
+          "bottom": 126,
+          "display": "flex",
+          "scrollWidth": 309,
+          "clientWidth": 309
+        },
+        "[data-course-results]": {
+          "x": 9,
+          "y": 98,
+          "width": 112.796875,
+          "height": 26,
+          "right": 121.796875,
+          "bottom": 124,
+          "display": "flex",
+          "scrollWidth": 111,
+          "clientWidth": 111
+        },
+        ".fu-preset-head": null,
+        ".fu-file-actions": null,
+        ".fu-track-tools-v22": null,
+        ".fu-image-dock-v22": null,
+        ".fu-card-grid": null,
+        ".ps-toolbar": null,
+        ".ps-representation": null,
+        "[data-action=\"examples\"]": null,
+        ".ps-scratch": null,
+        ".ps-examples": null
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "electronics",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "electronics",
+      "pageWidth": 320,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 568,
+          "right": 320,
+          "bottom": 568,
+          "display": "grid",
+          "scrollWidth": 320,
+          "clientWidth": 320
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 64,
+          "right": 320,
+          "bottom": 64,
+          "display": "grid",
+          "scrollWidth": 320,
+          "clientWidth": 320
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 64,
+          "width": 320,
+          "height": 65,
+          "right": 320,
+          "bottom": 129,
+          "display": "grid",
+          "scrollWidth": 320,
+          "clientWidth": 320
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 129,
+          "width": 320,
+          "height": 439,
+          "right": 320,
+          "bottom": 568,
+          "display": "grid",
+          "scrollWidth": 320,
+          "clientWidth": 320
+        },
+        ".main-panel": {
+          "x": 0,
+          "y": 129,
+          "width": 320,
+          "height": 279,
+          "right": 320,
+          "bottom": 408,
+          "display": "block",
+          "scrollWidth": 320,
+          "clientWidth": 320
+        },
+        "#inspector": {
+          "x": 0,
+          "y": 408,
+          "width": 320,
+          "height": 160,
+          "right": 320,
+          "bottom": 568,
+          "display": "block",
+          "scrollWidth": 320,
+          "clientWidth": 320
+        },
+        ".toolbar-left": {
+          "x": 5,
+          "y": 67,
+          "width": 310,
+          "height": 28,
+          "right": 315,
+          "bottom": 95,
+          "display": "flex",
+          "scrollWidth": 310,
+          "clientWidth": 310
+        },
+        ".sim-controls": {
+          "x": 5,
+          "y": 96,
+          "width": 310,
+          "height": 30,
+          "right": 315,
+          "bottom": 126,
+          "display": "flex",
+          "scrollWidth": 309,
+          "clientWidth": 309
+        },
+        "[data-course-results]": {
+          "x": 9,
+          "y": 98,
+          "width": 112.796875,
+          "height": 26,
+          "right": 121.796875,
+          "bottom": 124,
+          "display": "flex",
+          "scrollWidth": 111,
+          "clientWidth": 111
+        },
+        ".fu-preset-head": null,
+        ".fu-file-actions": null,
+        ".fu-track-tools-v22": null,
+        ".fu-image-dock-v22": null,
+        ".fu-card-grid": null,
+        ".ps-toolbar": null,
+        ".ps-representation": null,
+        "[data-action=\"examples\"]": null,
+        ".ps-scratch": null,
+        ".ps-examples": null
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "program",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "program",
+      "pageWidth": 320,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 568,
+          "right": 320,
+          "bottom": 568,
+          "display": "grid",
+          "scrollWidth": 320,
+          "clientWidth": 320
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 64,
+          "right": 320,
+          "bottom": 64,
+          "display": "grid",
+          "scrollWidth": 320,
+          "clientWidth": 320
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 64,
+          "width": 320,
+          "height": 65,
+          "right": 320,
+          "bottom": 129,
+          "display": "grid",
+          "scrollWidth": 320,
+          "clientWidth": 320
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 129,
+          "width": 320,
+          "height": 439,
+          "right": 320,
+          "bottom": 568,
+          "display": "grid",
+          "scrollWidth": 320,
+          "clientWidth": 320
+        },
+        ".main-panel": {
+          "x": 0,
+          "y": 129,
+          "width": 320,
+          "height": 439,
+          "right": 320,
+          "bottom": 568,
+          "display": "block",
+          "scrollWidth": 320,
+          "clientWidth": 320
+        },
+        "#inspector": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "right": 0,
+          "bottom": 0,
+          "display": "none",
+          "scrollWidth": 0,
+          "clientWidth": 0
+        },
+        ".toolbar-left": {
+          "x": 5,
+          "y": 67,
+          "width": 310,
+          "height": 28,
+          "right": 315,
+          "bottom": 95,
+          "display": "flex",
+          "scrollWidth": 310,
+          "clientWidth": 310
+        },
+        ".sim-controls": {
+          "x": 5,
+          "y": 96,
+          "width": 310,
+          "height": 30,
+          "right": 315,
+          "bottom": 126,
+          "display": "flex",
+          "scrollWidth": 309,
+          "clientWidth": 309
+        },
+        "[data-course-results]": {
+          "x": 9,
+          "y": 98,
+          "width": 112.796875,
+          "height": 26,
+          "right": 121.796875,
+          "bottom": 124,
+          "display": "flex",
+          "scrollWidth": 111,
+          "clientWidth": 111
+        },
+        ".fu-preset-head": null,
+        ".fu-file-actions": null,
+        ".fu-track-tools-v22": null,
+        ".fu-image-dock-v22": null,
+        ".fu-card-grid": null,
+        ".ps-toolbar": {
+          "x": 0,
+          "y": 129,
+          "width": 320,
+          "height": 34,
+          "right": 320,
+          "bottom": 163,
+          "display": "flex",
+          "scrollWidth": 320,
+          "clientWidth": 320
+        },
+        ".ps-representation": {
+          "x": 6,
+          "y": 131.5,
+          "width": 148,
+          "height": 28,
+          "right": 154,
+          "bottom": 159.5,
+          "display": "block",
+          "scrollWidth": 146,
+          "clientWidth": 146
+        },
+        "[data-action=\"examples\"]": {
+          "x": 237,
+          "y": 132,
+          "width": 23,
+          "height": 27,
+          "right": 260,
+          "bottom": 159,
+          "display": "flex",
+          "scrollWidth": 23,
+          "clientWidth": 23
+        },
+        ".ps-scratch": {
+          "x": 62,
+          "y": 163,
+          "width": 258,
+          "height": 405,
+          "right": 320,
+          "bottom": 568,
+          "display": "block",
+          "scrollWidth": 258,
+          "clientWidth": 258
+        },
+        ".ps-examples": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "right": 0,
+          "bottom": 0,
+          "display": "none",
+          "scrollWidth": 0,
+          "clientWidth": 0
+        }
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "tracks",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "tracks",
+      "pageWidth": 320,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 568,
+          "right": 320,
+          "bottom": 568,
+          "display": "grid",
+          "scrollWidth": 320,
+          "clientWidth": 320
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 64,
+          "right": 320,
+          "bottom": 64,
+          "display": "grid",
+          "scrollWidth": 320,
+          "clientWidth": 320
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 64,
+          "width": 320,
+          "height": 65,
+          "right": 320,
+          "bottom": 129,
+          "display": "grid",
+          "scrollWidth": 320,
+          "clientWidth": 320
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 129,
+          "width": 320,
+          "height": 439,
+          "right": 320,
+          "bottom": 568,
+          "display": "grid",
+          "scrollWidth": 320,
+          "clientWidth": 320
+        },
+        ".main-panel": {
+          "x": 0,
+          "y": 129,
+          "width": 320,
+          "height": 175,
+          "right": 320,
+          "bottom": 304,
+          "display": "block",
+          "scrollWidth": 320,
+          "clientWidth": 320
+        },
+        "#inspector": {
+          "x": 0,
+          "y": 304,
+          "width": 320,
+          "height": 264,
+          "right": 320,
+          "bottom": 568,
+          "display": "block",
+          "scrollWidth": 320,
+          "clientWidth": 320
+        },
+        ".toolbar-left": {
+          "x": 5,
+          "y": 66,
+          "width": 310,
+          "height": 30,
+          "right": 315,
+          "bottom": 96,
+          "display": "flex",
+          "scrollWidth": 534,
+          "clientWidth": 310
+        },
+        ".sim-controls": {
+          "x": 5,
+          "y": 96,
+          "width": 310,
+          "height": 30,
+          "right": 315,
+          "bottom": 126,
+          "display": "flex",
+          "scrollWidth": 309,
+          "clientWidth": 309
+        },
+        "[data-course-results]": {
+          "x": 9,
+          "y": 98,
+          "width": 112.796875,
+          "height": 26,
+          "right": 121.796875,
+          "bottom": 124,
+          "display": "flex",
+          "scrollWidth": 111,
+          "clientWidth": 111
+        },
+        ".fu-preset-head": {
+          "x": 0,
+          "y": 305,
+          "width": 320,
+          "height": 36,
+          "right": 320,
+          "bottom": 341,
+          "display": "flex",
+          "scrollWidth": 320,
+          "clientWidth": 320
+        },
+        ".fu-file-actions": {
+          "x": 227,
+          "y": 307,
+          "width": 88,
+          "height": 31,
+          "right": 315,
+          "bottom": 338,
+          "display": "flex",
+          "scrollWidth": 88,
+          "clientWidth": 88
+        },
+        ".fu-track-tools-v22": {
+          "x": 0,
+          "y": 370,
+          "width": 320,
+          "height": 32,
+          "right": 320,
+          "bottom": 402,
+          "display": "flex",
+          "scrollWidth": 320,
+          "clientWidth": 320
+        },
+        ".fu-image-dock-v22": {
+          "x": 0,
+          "y": 511,
+          "width": 320,
+          "height": 57,
+          "right": 320,
+          "bottom": 568,
+          "display": "block",
+          "scrollWidth": 320,
+          "clientWidth": 320
+        },
+        ".fu-card-grid": {
+          "x": 0,
+          "y": 402,
+          "width": 320,
+          "height": 109,
+          "right": 320,
+          "bottom": 511,
+          "display": "grid",
+          "scrollWidth": 1594,
+          "clientWidth": 320
+        },
+        ".ps-toolbar": null,
+        ".ps-representation": null,
+        "[data-action=\"examples\"]": null,
+        ".ps-scratch": null,
+        ".ps-examples": null
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "field",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "field",
+      "pageWidth": 844,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 844,
+          "height": 390,
+          "right": 844,
+          "bottom": 390,
+          "display": "grid",
+          "scrollWidth": 844,
+          "clientWidth": 844
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 844,
+          "height": 64,
+          "right": 844,
+          "bottom": 64,
+          "display": "grid",
+          "scrollWidth": 844,
+          "clientWidth": 844
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 64,
+          "width": 844,
+          "height": 65,
+          "right": 844,
+          "bottom": 129,
+          "display": "grid",
+          "scrollWidth": 844,
+          "clientWidth": 844
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 129,
+          "width": 844,
+          "height": 261,
+          "right": 844,
+          "bottom": 390,
+          "display": "grid",
+          "scrollWidth": 844,
+          "clientWidth": 844
+        },
+        ".main-panel": {
+          "x": 0,
+          "y": 129,
+          "width": 844,
+          "height": 87,
+          "right": 844,
+          "bottom": 216,
+          "display": "block",
+          "scrollWidth": 844,
+          "clientWidth": 844
+        },
+        "#inspector": {
+          "x": 0,
+          "y": 216,
+          "width": 844,
+          "height": 174,
+          "right": 844,
+          "bottom": 390,
+          "display": "block",
+          "scrollWidth": 844,
+          "clientWidth": 844
+        },
+        ".toolbar-left": {
+          "x": 5,
+          "y": 66,
+          "width": 834,
+          "height": 30,
+          "right": 839,
+          "bottom": 96,
+          "display": "flex",
+          "scrollWidth": 834,
+          "clientWidth": 834
+        },
+        ".sim-controls": {
+          "x": 5,
+          "y": 96,
+          "width": 834,
+          "height": 30,
+          "right": 839,
+          "bottom": 126,
+          "display": "flex",
+          "scrollWidth": 833,
+          "clientWidth": 833
+        },
+        "[data-course-results]": {
+          "x": 9,
+          "y": 98,
+          "width": 198.953125,
+          "height": 26,
+          "right": 207.953125,
+          "bottom": 124,
+          "display": "flex",
+          "scrollWidth": 197,
+          "clientWidth": 197
+        },
+        ".fu-preset-head": {
+          "x": 0,
+          "y": 217,
+          "width": 844,
+          "height": 34,
+          "right": 844,
+          "bottom": 251,
+          "display": "flex",
+          "scrollWidth": 844,
+          "clientWidth": 844
+        },
+        ".fu-file-actions": {
+          "x": 751,
+          "y": 219,
+          "width": 88,
+          "height": 29,
+          "right": 839,
+          "bottom": 248,
+          "display": "flex",
+          "scrollWidth": 88,
+          "clientWidth": 88
+        },
+        ".fu-track-tools-v22": {
+          "x": 0,
+          "y": 280,
+          "width": 844,
+          "height": 32,
+          "right": 844,
+          "bottom": 312,
+          "display": "flex",
+          "scrollWidth": 844,
+          "clientWidth": 844
+        },
+        ".fu-image-dock-v22": {
+          "x": 710,
+          "y": 312,
+          "width": 134,
+          "height": 78,
+          "right": 844,
+          "bottom": 390,
+          "display": "block",
+          "scrollWidth": 133,
+          "clientWidth": 133
+        },
+        ".fu-card-grid": {
+          "x": 0,
+          "y": 312,
+          "width": 710,
+          "height": 78,
+          "right": 710,
+          "bottom": 390,
+          "display": "grid",
+          "scrollWidth": 1594,
+          "clientWidth": 710
+        },
+        ".ps-toolbar": null,
+        ".ps-representation": null,
+        "[data-action=\"examples\"]": null,
+        ".ps-scratch": null,
+        ".ps-examples": null
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "robot",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "robot",
+      "pageWidth": 844,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 844,
+          "height": 390,
+          "right": 844,
+          "bottom": 390,
+          "display": "grid",
+          "scrollWidth": 844,
+          "clientWidth": 844
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 844,
+          "height": 64,
+          "right": 844,
+          "bottom": 64,
+          "display": "grid",
+          "scrollWidth": 844,
+          "clientWidth": 844
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 64,
+          "width": 844,
+          "height": 65,
+          "right": 844,
+          "bottom": 129,
+          "display": "grid",
+          "scrollWidth": 844,
+          "clientWidth": 844
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 129,
+          "width": 844,
+          "height": 261,
+          "right": 844,
+          "bottom": 390,
+          "display": "grid",
+          "scrollWidth": 844,
+          "clientWidth": 844
+        },
+        ".main-panel": {
+          "x": 0,
+          "y": 129,
+          "width": 844,
+          "height": 91,
+          "right": 844,
+          "bottom": 220,
+          "display": "block",
+          "scrollWidth": 844,
+          "clientWidth": 844
+        },
+        "#inspector": {
+          "x": 0,
+          "y": 220,
+          "width": 844,
+          "height": 170,
+          "right": 844,
+          "bottom": 390,
+          "display": "block",
+          "scrollWidth": 844,
+          "clientWidth": 844
+        },
+        ".toolbar-left": {
+          "x": 5,
+          "y": 67,
+          "width": 834,
+          "height": 28,
+          "right": 839,
+          "bottom": 95,
+          "display": "flex",
+          "scrollWidth": 834,
+          "clientWidth": 834
+        },
+        ".sim-controls": {
+          "x": 5,
+          "y": 96,
+          "width": 834,
+          "height": 30,
+          "right": 839,
+          "bottom": 126,
+          "display": "flex",
+          "scrollWidth": 833,
+          "clientWidth": 833
+        },
+        "[data-course-results]": {
+          "x": 9,
+          "y": 98,
+          "width": 198.953125,
+          "height": 26,
+          "right": 207.953125,
+          "bottom": 124,
+          "display": "flex",
+          "scrollWidth": 197,
+          "clientWidth": 197
+        },
+        ".fu-preset-head": null,
+        ".fu-file-actions": null,
+        ".fu-track-tools-v22": null,
+        ".fu-image-dock-v22": null,
+        ".fu-card-grid": null,
+        ".ps-toolbar": null,
+        ".ps-representation": null,
+        "[data-action=\"examples\"]": null,
+        ".ps-scratch": null,
+        ".ps-examples": null
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "electronics",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "electronics",
+      "pageWidth": 844,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 844,
+          "height": 390,
+          "right": 844,
+          "bottom": 390,
+          "display": "grid",
+          "scrollWidth": 844,
+          "clientWidth": 844
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 844,
+          "height": 64,
+          "right": 844,
+          "bottom": 64,
+          "display": "grid",
+          "scrollWidth": 844,
+          "clientWidth": 844
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 64,
+          "width": 844,
+          "height": 65,
+          "right": 844,
+          "bottom": 129,
+          "display": "grid",
+          "scrollWidth": 844,
+          "clientWidth": 844
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 129,
+          "width": 844,
+          "height": 261,
+          "right": 844,
+          "bottom": 390,
+          "display": "grid",
+          "scrollWidth": 844,
+          "clientWidth": 844
+        },
+        ".main-panel": {
+          "x": 0,
+          "y": 129,
+          "width": 844,
+          "height": 129,
+          "right": 844,
+          "bottom": 258,
+          "display": "block",
+          "scrollWidth": 844,
+          "clientWidth": 844
+        },
+        "#inspector": {
+          "x": 0,
+          "y": 258,
+          "width": 844,
+          "height": 132,
+          "right": 844,
+          "bottom": 390,
+          "display": "block",
+          "scrollWidth": 844,
+          "clientWidth": 844
+        },
+        ".toolbar-left": {
+          "x": 5,
+          "y": 67,
+          "width": 834,
+          "height": 28,
+          "right": 839,
+          "bottom": 95,
+          "display": "flex",
+          "scrollWidth": 834,
+          "clientWidth": 834
+        },
+        ".sim-controls": {
+          "x": 5,
+          "y": 96,
+          "width": 834,
+          "height": 30,
+          "right": 839,
+          "bottom": 126,
+          "display": "flex",
+          "scrollWidth": 833,
+          "clientWidth": 833
+        },
+        "[data-course-results]": {
+          "x": 9,
+          "y": 98,
+          "width": 198.953125,
+          "height": 26,
+          "right": 207.953125,
+          "bottom": 124,
+          "display": "flex",
+          "scrollWidth": 197,
+          "clientWidth": 197
+        },
+        ".fu-preset-head": null,
+        ".fu-file-actions": null,
+        ".fu-track-tools-v22": null,
+        ".fu-image-dock-v22": null,
+        ".fu-card-grid": null,
+        ".ps-toolbar": null,
+        ".ps-representation": null,
+        "[data-action=\"examples\"]": null,
+        ".ps-scratch": null,
+        ".ps-examples": null
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "program",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "program",
+      "pageWidth": 844,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 844,
+          "height": 390,
+          "right": 844,
+          "bottom": 390,
+          "display": "grid",
+          "scrollWidth": 844,
+          "clientWidth": 844
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 844,
+          "height": 64,
+          "right": 844,
+          "bottom": 64,
+          "display": "grid",
+          "scrollWidth": 844,
+          "clientWidth": 844
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 64,
+          "width": 844,
+          "height": 65,
+          "right": 844,
+          "bottom": 129,
+          "display": "grid",
+          "scrollWidth": 844,
+          "clientWidth": 844
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 129,
+          "width": 844,
+          "height": 261,
+          "right": 844,
+          "bottom": 390,
+          "display": "grid",
+          "scrollWidth": 844,
+          "clientWidth": 844
+        },
+        ".main-panel": {
+          "x": 0,
+          "y": 129,
+          "width": 844,
+          "height": 261,
+          "right": 844,
+          "bottom": 390,
+          "display": "block",
+          "scrollWidth": 844,
+          "clientWidth": 844
+        },
+        "#inspector": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "right": 0,
+          "bottom": 0,
+          "display": "none",
+          "scrollWidth": 0,
+          "clientWidth": 0
+        },
+        ".toolbar-left": {
+          "x": 5,
+          "y": 67,
+          "width": 834,
+          "height": 28,
+          "right": 839,
+          "bottom": 95,
+          "display": "flex",
+          "scrollWidth": 834,
+          "clientWidth": 834
+        },
+        ".sim-controls": {
+          "x": 5,
+          "y": 96,
+          "width": 834,
+          "height": 30,
+          "right": 839,
+          "bottom": 126,
+          "display": "flex",
+          "scrollWidth": 833,
+          "clientWidth": 833
+        },
+        "[data-course-results]": {
+          "x": 9,
+          "y": 98,
+          "width": 198.953125,
+          "height": 26,
+          "right": 207.953125,
+          "bottom": 124,
+          "display": "flex",
+          "scrollWidth": 197,
+          "clientWidth": 197
+        },
+        ".fu-preset-head": null,
+        ".fu-file-actions": null,
+        ".fu-track-tools-v22": null,
+        ".fu-image-dock-v22": null,
+        ".fu-card-grid": null,
+        ".ps-toolbar": {
+          "x": 0,
+          "y": 129,
+          "width": 844,
+          "height": 34,
+          "right": 844,
+          "bottom": 163,
+          "display": "flex",
+          "scrollWidth": 844,
+          "clientWidth": 844
+        },
+        ".ps-representation": {
+          "x": 6,
+          "y": 131.5,
+          "width": 190,
+          "height": 28,
+          "right": 196,
+          "bottom": 159.5,
+          "display": "block",
+          "scrollWidth": 188,
+          "clientWidth": 188
+        },
+        "[data-action=\"examples\"]": {
+          "x": 749,
+          "y": 132,
+          "width": 27,
+          "height": 27,
+          "right": 776,
+          "bottom": 159,
+          "display": "flex",
+          "scrollWidth": 27,
+          "clientWidth": 27
+        },
+        ".ps-scratch": {
+          "x": 70,
+          "y": 163,
+          "width": 774,
+          "height": 227,
+          "right": 844,
+          "bottom": 390,
+          "display": "block",
+          "scrollWidth": 774,
+          "clientWidth": 774
+        },
+        ".ps-examples": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "right": 0,
+          "bottom": 0,
+          "display": "none",
+          "scrollWidth": 0,
+          "clientWidth": 0
+        }
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    },
+    {
+      "kind": "tracks",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "view": "tracks",
+      "pageWidth": 844,
+      "bottomGap": 0,
+      "boxes": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "width": 844,
+          "height": 390,
+          "right": 844,
+          "bottom": 390,
+          "display": "grid",
+          "scrollWidth": 844,
+          "clientWidth": 844
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "width": 844,
+          "height": 64,
+          "right": 844,
+          "bottom": 64,
+          "display": "grid",
+          "scrollWidth": 844,
+          "clientWidth": 844
+        },
+        "#toolbar": {
+          "x": 0,
+          "y": 64,
+          "width": 844,
+          "height": 65,
+          "right": 844,
+          "bottom": 129,
+          "display": "grid",
+          "scrollWidth": 844,
+          "clientWidth": 844
+        },
+        "#workspace": {
+          "x": 0,
+          "y": 129,
+          "width": 844,
+          "height": 261,
+          "right": 844,
+          "bottom": 390,
+          "display": "grid",
+          "scrollWidth": 844,
+          "clientWidth": 844
+        },
+        ".main-panel": {
+          "x": 0,
+          "y": 129,
+          "width": 844,
+          "height": 87,
+          "right": 844,
+          "bottom": 216,
+          "display": "block",
+          "scrollWidth": 844,
+          "clientWidth": 844
+        },
+        "#inspector": {
+          "x": 0,
+          "y": 216,
+          "width": 844,
+          "height": 174,
+          "right": 844,
+          "bottom": 390,
+          "display": "block",
+          "scrollWidth": 844,
+          "clientWidth": 844
+        },
+        ".toolbar-left": {
+          "x": 5,
+          "y": 66,
+          "width": 834,
+          "height": 30,
+          "right": 839,
+          "bottom": 96,
+          "display": "flex",
+          "scrollWidth": 834,
+          "clientWidth": 834
+        },
+        ".sim-controls": {
+          "x": 5,
+          "y": 96,
+          "width": 834,
+          "height": 30,
+          "right": 839,
+          "bottom": 126,
+          "display": "flex",
+          "scrollWidth": 833,
+          "clientWidth": 833
+        },
+        "[data-course-results]": {
+          "x": 9,
+          "y": 98,
+          "width": 198.953125,
+          "height": 26,
+          "right": 207.953125,
+          "bottom": 124,
+          "display": "flex",
+          "scrollWidth": 197,
+          "clientWidth": 197
+        },
+        ".fu-preset-head": {
+          "x": 0,
+          "y": 217,
+          "width": 844,
+          "height": 34,
+          "right": 844,
+          "bottom": 251,
+          "display": "flex",
+          "scrollWidth": 844,
+          "clientWidth": 844
+        },
+        ".fu-file-actions": {
+          "x": 751,
+          "y": 219,
+          "width": 88,
+          "height": 29,
+          "right": 839,
+          "bottom": 248,
+          "display": "flex",
+          "scrollWidth": 88,
+          "clientWidth": 88
+        },
+        ".fu-track-tools-v22": {
+          "x": 0,
+          "y": 280,
+          "width": 844,
+          "height": 32,
+          "right": 844,
+          "bottom": 312,
+          "display": "flex",
+          "scrollWidth": 844,
+          "clientWidth": 844
+        },
+        ".fu-image-dock-v22": {
+          "x": 710,
+          "y": 312,
+          "width": 134,
+          "height": 78,
+          "right": 844,
+          "bottom": 390,
+          "display": "block",
+          "scrollWidth": 133,
+          "clientWidth": 133
+        },
+        ".fu-card-grid": {
+          "x": 0,
+          "y": 312,
+          "width": 710,
+          "height": 78,
+          "right": 710,
+          "bottom": 390,
+          "display": "grid",
+          "scrollWidth": 1594,
+          "clientWidth": 710
+        },
+        ".ps-toolbar": null,
+        ".ps-representation": null,
+        "[data-action=\"examples\"]": null,
+        ".ps-scratch": null,
+        ".ps-examples": null
+      },
+      "visibleText": "compact",
+      "issues": [],
+      "passed": true
+    }
+  ],
+  "outcomeCssFixtures": {
+    "scope": "CSS fixtures cloned from the real toolbar, all outcome texts; no simulated race claim",
+    "passed": 20,
+    "failed": 0,
+    "records": [
+      {
+        "viewport": "320×568",
+        "outcome": "Движение",
+        "resultRight": 173.6875,
+        "runLeft": 186,
+        "children": [
+          {
+            "text": "Зоны 0/4",
+            "right": 61
+          },
+          {
+            "text": "Финиш ✓",
+            "right": 116
+          },
+          {
+            "text": "Движение",
+            "right": 169.6875
+          }
+        ],
+        "passed": true
+      },
+      {
+        "viewport": "320×568",
+        "outcome": "Стоп ✓",
+        "resultRight": 159.296875,
+        "runLeft": 186,
+        "children": [
+          {
+            "text": "Зоны 0/4",
+            "right": 61
+          },
+          {
+            "text": "Финиш ✓",
+            "right": 116
+          },
+          {
+            "text": "Стоп ✓",
+            "right": 155.296875
+          }
+        ],
+        "passed": true
+      },
+      {
+        "viewport": "320×568",
+        "outcome": "Стоп !",
+        "resultRight": 154.25,
+        "runLeft": 186,
+        "children": [
+          {
+            "text": "Зоны 0/4",
+            "right": 61
+          },
+          {
+            "text": "Финиш ✓",
+            "right": 116
+          },
+          {
+            "text": "Стоп !",
+            "right": 150.25
+          }
+        ],
+        "passed": true
+      },
+      {
+        "viewport": "320×568",
+        "outcome": "Вручную",
+        "resultRight": 168.71875,
+        "runLeft": 186,
+        "children": [
+          {
+            "text": "Зоны 0/4",
+            "right": 61
+          },
+          {
+            "text": "Финиш ✓",
+            "right": 116
+          },
+          {
+            "text": "Вручную",
+            "right": 164.71875
+          }
+        ],
+        "passed": true
+      },
+      {
+        "viewport": "320×568",
+        "outcome": "Ошибка",
+        "resultRight": 163.015625,
+        "runLeft": 186,
+        "children": [
+          {
+            "text": "Зоны 0/4",
+            "right": 61
+          },
+          {
+            "text": "Финиш ✓",
+            "right": 116
+          },
+          {
+            "text": "Ошибка",
+            "right": 159.015625
+          }
+        ],
+        "passed": true
+      },
+      {
+        "viewport": "390×844",
+        "outcome": "Движение",
+        "resultRight": 253,
+        "runLeft": 256,
+        "children": [
+          {
+            "text": "Старт ✓",
+            "right": 58.6875
+          },
+          {
+            "text": "Зоны 0/4",
+            "right": 112.6875
+          },
+          {
+            "text": "Финиш ✓",
+            "right": 169.6875
+          },
+          {
+            "text": "123,4 с",
+            "right": 212.390625
+          },
+          {
+            "text": "Движение",
+            "right": 247
+          }
+        ],
+        "passed": true
+      },
+      {
+        "viewport": "390×844",
+        "outcome": "Стоп ✓",
+        "resultRight": 253,
+        "runLeft": 256,
+        "children": [
+          {
+            "text": "Старт ✓",
+            "right": 58.6875
+          },
+          {
+            "text": "Зоны 0/4",
+            "right": 112.6875
+          },
+          {
+            "text": "Финиш ✓",
+            "right": 169.6875
+          },
+          {
+            "text": "123,4 с",
+            "right": 212.390625
+          },
+          {
+            "text": "Стоп ✓",
+            "right": 247
+          }
+        ],
+        "passed": true
+      },
+      {
+        "viewport": "390×844",
+        "outcome": "Стоп !",
+        "resultRight": 253,
+        "runLeft": 256,
+        "children": [
+          {
+            "text": "Старт ✓",
+            "right": 58.6875
+          },
+          {
+            "text": "Зоны 0/4",
+            "right": 112.6875
+          },
+          {
+            "text": "Финиш ✓",
+            "right": 169.6875
+          },
+          {
+            "text": "123,4 с",
+            "right": 212.390625
+          },
+          {
+            "text": "Стоп !",
+            "right": 247
+          }
+        ],
+        "passed": true
+      },
+      {
+        "viewport": "390×844",
+        "outcome": "Вручную",
+        "resultRight": 253,
+        "runLeft": 256,
+        "children": [
+          {
+            "text": "Старт ✓",
+            "right": 58.6875
+          },
+          {
+            "text": "Зоны 0/4",
+            "right": 112.6875
+          },
+          {
+            "text": "Финиш ✓",
+            "right": 169.6875
+          },
+          {
+            "text": "123,4 с",
+            "right": 212.390625
+          },
+          {
+            "text": "Вручную",
+            "right": 247
+          }
+        ],
+        "passed": true
+      },
+      {
+        "viewport": "390×844",
+        "outcome": "Ошибка",
+        "resultRight": 253,
+        "runLeft": 256,
+        "children": [
+          {
+            "text": "Старт ✓",
+            "right": 58.6875
+          },
+          {
+            "text": "Зоны 0/4",
+            "right": 112.6875
+          },
+          {
+            "text": "Финиш ✓",
+            "right": 169.6875
+          },
+          {
+            "text": "123,4 с",
+            "right": 212.390625
+          },
+          {
+            "text": "Ошибка",
+            "right": 247
+          }
+        ],
+        "passed": true
+      },
+      {
+        "viewport": "844×390",
+        "outcome": "Движение",
+        "resultRight": 273.078125,
+        "runLeft": 669,
+        "children": [
+          {
+            "text": "Старт ✓",
+            "right": 58.6875
+          },
+          {
+            "text": "Зоны 0/4",
+            "right": 112.6875
+          },
+          {
+            "text": "Финиш ✓",
+            "right": 169.6875
+          },
+          {
+            "text": "123,4 с",
+            "right": 212.390625
+          },
+          {
+            "text": "Движение",
+            "right": 267.078125
+          }
+        ],
+        "passed": true
+      },
+      {
+        "viewport": "844×390",
+        "outcome": "Стоп ✓",
+        "resultRight": 258.6875,
+        "runLeft": 669,
+        "children": [
+          {
+            "text": "Старт ✓",
+            "right": 58.6875
+          },
+          {
+            "text": "Зоны 0/4",
+            "right": 112.6875
+          },
+          {
+            "text": "Финиш ✓",
+            "right": 169.6875
+          },
+          {
+            "text": "123,4 с",
+            "right": 212.390625
+          },
+          {
+            "text": "Стоп ✓",
+            "right": 252.6875
+          }
+        ],
+        "passed": true
+      },
+      {
+        "viewport": "844×390",
+        "outcome": "Стоп !",
+        "resultRight": 253.640625,
+        "runLeft": 669,
+        "children": [
+          {
+            "text": "Старт ✓",
+            "right": 58.6875
+          },
+          {
+            "text": "Зоны 0/4",
+            "right": 112.6875
+          },
+          {
+            "text": "Финиш ✓",
+            "right": 169.6875
+          },
+          {
+            "text": "123,4 с",
+            "right": 212.390625
+          },
+          {
+            "text": "Стоп !",
+            "right": 247.640625
+          }
+        ],
+        "passed": true
+      },
+      {
+        "viewport": "844×390",
+        "outcome": "Вручную",
+        "resultRight": 268.109375,
+        "runLeft": 669,
+        "children": [
+          {
+            "text": "Старт ✓",
+            "right": 58.6875
+          },
+          {
+            "text": "Зоны 0/4",
+            "right": 112.6875
+          },
+          {
+            "text": "Финиш ✓",
+            "right": 169.6875
+          },
+          {
+            "text": "123,4 с",
+            "right": 212.390625
+          },
+          {
+            "text": "Вручную",
+            "right": 262.109375
+          }
+        ],
+        "passed": true
+      },
+      {
+        "viewport": "844×390",
+        "outcome": "Ошибка",
+        "resultRight": 262.40625,
+        "runLeft": 669,
+        "children": [
+          {
+            "text": "Старт ✓",
+            "right": 58.6875
+          },
+          {
+            "text": "Зоны 0/4",
+            "right": 112.6875
+          },
+          {
+            "text": "Финиш ✓",
+            "right": 169.6875
+          },
+          {
+            "text": "123,4 с",
+            "right": 212.390625
+          },
+          {
+            "text": "Ошибка",
+            "right": 256.40625
+          }
+        ],
+        "passed": true
+      },
+      {
+        "viewport": "1024×768",
+        "outcome": "Движение",
+        "resultRight": 773.109375,
+        "runLeft": 779.109375,
+        "children": [
+          {
+            "text": "Старт ✓",
+            "right": 534.40625
+          },
+          {
+            "text": "Зоны 0/4",
+            "right": 593.765625
+          },
+          {
+            "text": "Финиш ✓",
+            "right": 656.40625
+          },
+          {
+            "text": "123,4 с",
+            "right": 703.453125
+          },
+          {
+            "text": "Движение",
+            "right": 765.109375
+          }
+        ],
+        "passed": true
+      },
+      {
+        "viewport": "1024×768",
+        "outcome": "Стоп ✓",
+        "resultRight": 773.109375,
+        "runLeft": 779.109375,
+        "children": [
+          {
+            "text": "Старт ✓",
+            "right": 550.234375
+          },
+          {
+            "text": "Зоны 0/4",
+            "right": 609.59375
+          },
+          {
+            "text": "Финиш ✓",
+            "right": 672.234375
+          },
+          {
+            "text": "123,4 с",
+            "right": 719.28125
+          },
+          {
+            "text": "Стоп ✓",
+            "right": 765.109375
+          }
+        ],
+        "passed": true
+      },
+      {
+        "viewport": "1024×768",
+        "outcome": "Стоп !",
+        "resultRight": 773.109375,
+        "runLeft": 779.109375,
+        "children": [
+          {
+            "text": "Старт ✓",
+            "right": 555.78125
+          },
+          {
+            "text": "Зоны 0/4",
+            "right": 615.140625
+          },
+          {
+            "text": "Финиш ✓",
+            "right": 677.78125
+          },
+          {
+            "text": "123,4 с",
+            "right": 724.828125
+          },
+          {
+            "text": "Стоп !",
+            "right": 765.109375
+          }
+        ],
+        "passed": true
+      },
+      {
+        "viewport": "1024×768",
+        "outcome": "Вручную",
+        "resultRight": 773.109375,
+        "runLeft": 779.109375,
+        "children": [
+          {
+            "text": "Старт ✓",
+            "right": 539.875
+          },
+          {
+            "text": "Зоны 0/4",
+            "right": 599.234375
+          },
+          {
+            "text": "Финиш ✓",
+            "right": 661.875
+          },
+          {
+            "text": "123,4 с",
+            "right": 708.921875
+          },
+          {
+            "text": "Вручную",
+            "right": 765.109375
+          }
+        ],
+        "passed": true
+      },
+      {
+        "viewport": "1024×768",
+        "outcome": "Ошибка",
+        "resultRight": 773.109375,
+        "runLeft": 779.109375,
+        "children": [
+          {
+            "text": "Старт ✓",
+            "right": 546.15625
+          },
+          {
+            "text": "Зоны 0/4",
+            "right": 605.515625
+          },
+          {
+            "text": "Финиш ✓",
+            "right": 668.15625
+          },
+          {
+            "text": "123,4 с",
+            "right": 715.203125
+          },
+          {
+            "text": "Ошибка",
+            "right": 765.109375
+          }
+        ],
+        "passed": true
+      }
+    ]
+  },
+  "desktopComparison": {
+    "viewport": {
+      "width": 1363,
+      "height": 936
+    },
+    "before": {
+      "header": 68,
+      "toolbar": 93,
+      "bottomBlank": 30,
+      "workspace": 745
+    },
+    "after": {
+      "header": 34,
+      "toolbar": 36,
+      "bottomBlank": 0,
+      "workspace": 866
+    },
+    "workspaceHeightGainPx": 121,
+    "workspaceHeightGainPercent": 16.241610738255034
+  },
+  "journeys": [
+    {
+      "kind": "examples-menu",
+      "passed": true,
+      "observed": "Right toolbar button; 340px overlay does not resize editor; End focuses final entry and its description; Escape restores focus."
+    },
+    {
+      "kind": "image-upload",
+      "passed": true,
+      "observed": "Native file chooser opened from the lower image tile and PNG became visible."
+    },
+    {
+      "kind": "image-transform-and-download",
+      "passed": true,
+      "observed": "Native key entry changed width to1.5m and rotation30degrees. Downloaded field JSON contains width1.5, depth.7515000000000001, rotation.5235987755982988."
+    },
+    {
+      "kind": "image-open-roundtrip",
+      "passed": true,
+      "observed": "Removed image, reopened downloaded field using Open icon and confirmed replace; restored UI1.5m/.752m/30degrees."
+    },
+    {
+      "kind": "save-my-field",
+      "passed": true,
+      "observed": "Save icon saved named QA field and showed success toast."
+    },
+    {
+      "kind": "native-space-isolation",
+      "passed": true,
+      "observed": "Space on settings summary opens disclosure while Run remains idle and clock0; no simulation start."
+    },
+    {
+      "kind": "narrow-inspector-keyboard",
+      "passed": true,
+      "observed": "Actual180px inspector, tools42px high with horizontal scroll; Tab reaches search within bounds after scroll69px."
+    },
+    {
+      "kind": "tt-blocks-push-completion",
+      "passed": true,
+      "observed": {
+        "result": "Старт ✓\nЗоны 0/0\nФиниш ✓\n4,5 с\nСтоп ✓",
+        "detail": "Старт ✓ · Зоны 0/0 · Финиш ✓ · 4,5 с — Программа остановила на финише",
+        "serial": "Задание завершено",
+        "motors": [
+          "0 / 0%",
+          "0 / 0%"
+        ]
+      },
+      "note": "Selected paired field from gallery, ran normal matching blocks through finish and stable zero motors."
+    },
+    {
+      "kind": "n20-python-ball-completion",
+      "passed": true,
+      "observed": {
+        "result": "Старт ✓\nЗоны 0/0\nФиниш ✓\n5,2 с\nСтоп ✓",
+        "detail": "Старт ✓ · Зоны 0/0 · Финиш ✓ · 5,2 с — Программа остановила на финише",
+        "serial": "Задание завершено",
+        "motors": [
+          "0 / 0%",
+          "0 / 0%"
+        ],
+        "runtime": "00:11.7"
+      },
+      "note": "Changed kit through Robot UI, loaded paired field, switched to initially empty Python, explicitly selected example then ran to completion message and stable zero motors. Empty language loop remains active."
+    }
+  ],
+  "screenshots": [
+    "qa/v22-before-field.jpg",
+    "qa/v22-before-track.jpg",
+    "qa/v22-field-desktop.jpg",
+    "qa/v22-track-desktop.jpg",
+    "qa/v22-program-desktop.jpg",
+    "qa/v22-mobile-390.jpg"
+  ],
+  "limitations": [
+    "Browser iframe viewport cases are not physical phones",
+    "Outcome fixtures check CSS only; the two recorded lesson journeys and executable physics suite separately check actual outcomes",
+    "After these browser checks only legacy test expectations and genuinely regenerated preview/Boolean provenance changed; shipping HTML equality is checked during release packaging."
+  ],
+  "finalBuildEquality": {
+    "passed": true,
+    "sourceDigest": "ddbb2755a557a2ad232800347d4daf376b39800eb806efb9bc04a88689d27f18",
+    "htmlSha256": "c7ec50434b621badf384b861f3bdbc78947e426f05162a5401cc2f0daeb1ae12",
+    "payloadSha256": "7093d50594aab726427c2c09176abdd384293002a43917f77ce6cedf0177a7c7",
+    "note": "Canonical rebuild after QA-only provenance/count fixes is byte-identical to the complete browser-tested HTML."
+  }
+}

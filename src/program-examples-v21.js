@@ -1,5 +1,6 @@
 import {templateProgramV19,templateArmProgramV15} from './program-runtime-v14.js';
 import {programSensorCapabilitiesV20} from './manipulator-inputs-v20.js';
+import {LESSON_FIELDS_V22,lessonDefinitionV22,lessonProgramWorkspaceV22} from './lesson-fields-v22.js';
 
 const example=(id,title,family,controls=['simple'],requirements=[],minimumLines=0,description='')=>Object.freeze({id,title,family,controls,requirements,minimumLines,description});
 export const PROGRAM_EXAMPLES_V21=Object.freeze([
@@ -15,6 +16,7 @@ export const PROGRAM_EXAMPLES_V21=Object.freeze([
   example('drive-ramp','Плавный разгон и остановка','mobile',['simple','arduino'],[],0,'Четыре ступени скорости, затем нулевая команда обоим моторам.'),
   example('line-stop','Линия · стоп по поперечной полосе','mobile',['simple'],['reflection','line'],2,'Два датчика следят за трассой. Стартовая чернота игнорируется; поперечная полоса подтверждается восемью отсчётами. Финиш не останавливает программу.'),
   example('led-blink','Arduino · мигание светодиода','mobile',['arduino'],[],0,'Четыре мигания встроенного светодиода D13.'),
+  ...LESSON_FIELDS_V22.map(item=>example(item.id,item.label,'mobile',['simple'],item.requirements,0,item.description+' Подходящее поле: «'+item.label+'».')),
   example('arm','Движение суставов','arm',['simple','arduino'],[],0,'Исходный пример суставов и схвата.'),
   example('arm-wave','Манипулятор · безопасная волна','arm',['simple','arduino'],[],0,'Основание поворачивается на ±20°, плечо — на 5° от домашнего положения.'),
   example('arm-grip','Манипулятор · цикл схвата','arm',['simple','arduino'],[],0,'Открыть и закрыть губки три раза; предмет захватывается только при физическом контакте.'),
@@ -32,6 +34,7 @@ export function programExamplesV21({robot={},control='simple'}={}){
  * only actual sensor observations, never field routes, checkpoints or finish. */
 export function programExampleWorkspaceV21(id,{robot={},control='simple',settings={}}={}){
   const definition=programExamplesV21({robot,control}).find(item=>item.id===id);if(!definition)throw Error('Для этого примера выберите подходящего робота и установите нужные датчики');
+  if(lessonDefinitionV22(id))return lessonProgramWorkspaceV22(id,{robot});
   if(['avoid','line','line-analog-one','line-digital','square'].includes(id))return templateProgramV19(id,control,settings);
   if(id==='arm')return templateArmProgramV15(robot);
   let sequence=0;

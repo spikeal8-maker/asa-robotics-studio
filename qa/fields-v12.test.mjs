@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {FIELD_PRESETS,createFieldPresetV9,makeFieldObject} from '../src/field-catalog-v9.js';
+import {FIELD_PRESETS,createFieldPresetV9,makeFieldObject,fieldPresetPreviewSVG} from '../src/field-catalog-v9.js';
 import {resolveFieldAppearance} from '../src/field-palette-v12.js';
 import {createFieldDocument,parseFieldDocument,fieldDocumentFingerprint,fieldDocumentPreviewSVG,fieldDocumentFilename,createFieldLibrary,FIELD_LIBRARY_STORAGE_KEY} from '../src/field-library-v12.js';
 const checks=[],measurements={};
@@ -15,9 +15,12 @@ function library(storage,extra={}){let i=0;return createFieldLibrary(storage,{no
 // v21 keeps finish events independent from motors for every field. Legacy
 // stopAtFinish is normalized to false; geometry still roundtrips unchanged.
 test('every builtin field roundtrips as an independent field document with its actual geometry',()=>{
- assert.equal(FIELD_PRESETS.length,26);let armTables=0;
- for(const preset of FIELD_PRESETS){const source=createFieldPresetV9(preset.id,{seed:19}),document=createFieldDocument(source,{name:preset.label}),restored=parseFieldDocument(JSON.stringify(document));assert.deepEqual(restored,document);assert.equal(document.objects.length,source.objects.length);assert.equal(document.lines.length,source.lines.length);assert.equal(document.field.width,source.field.width);assert.equal(document.field.depth,source.field.depth);assert.equal(document.field.start.x,source.field.start.x);assert.equal(document.field.start.z,source.field.start.z);assert.equal(document.field.stopAtFinish,false);if(preset.id.startsWith('arm-')){armTables++;assert.equal(document.field.shape,'circle');assert.equal(document.field.diameter,preset.id.startsWith('arm-articulated-long')?1.4:1.2);assert.equal(document.field.border,true);}const legacy=clone(document);legacy.field.stopAtFinish=true;assert.equal(parseFieldDocument(legacy).field.stopAtFinish,false);}
- assert.equal(armTables,9);measurements.builtinFields={total:FIELD_PRESETS.length,circularArmTables:armTables,legacyFinishCannotStop:true};
+ assert.equal(FIELD_PRESETS.length,31);assert.equal(new Set(FIELD_PRESETS.map(p=>p.id)).size,31);let armTables=0,previewPairs=0;
+ const lessonIds=FIELD_PRESETS.filter(p=>p.id.startsWith('lesson-')).map(p=>p.id).sort();assert.deepEqual(lessonIds,['lesson-ball-gate','lesson-distance','lesson-push-block','lesson-shuttle','lesson-square']);assert.equal(FIELD_PRESETS.filter(p=>!p.id.startsWith('lesson-')).length,26);
+ for(const preset of FIELD_PRESETS){const source=createFieldPresetV9(preset.id,{seed:19}),document=createFieldDocument(source,{name:preset.label}),restored=parseFieldDocument(JSON.stringify(document));assert.deepEqual(restored,document);assert.equal(document.objects.length,source.objects.length);assert.equal(document.lines.length,source.lines.length);assert.equal(document.field.width,source.field.width);assert.equal(document.field.depth,source.field.depth);assert.equal(document.field.start.x,source.field.start.x);assert.equal(document.field.start.z,source.field.start.z);assert.equal(document.field.stopAtFinish,false);if(preset.id.startsWith('arm-')){armTables++;assert.equal(document.field.shape,'circle');assert.equal(document.field.diameter,preset.id.startsWith('arm-articulated-long')?1.4:1.2);assert.equal(document.field.border,true);}const legacy=clone(document);legacy.field.stopAtFinish=true;assert.equal(parseFieldDocument(legacy).field.stopAtFinish,false);
+  const small=fieldPresetPreviewSVG(preset.id,{seed:19}),large=fieldDocumentPreviewSVG(document);assert.ok(small.includes('viewBox="0 0 96 64"'),preset.id);assert.ok(large.includes('viewBox="0 0 160 100"'),preset.id);assert.equal(/<script|NaN|Infinity|undefined/.test(small+large),false,preset.id);previewPairs++;
+ }
+ assert.equal(armTables,9);assert.equal(previewPairs,31);measurements.builtinFields={total:FIELD_PRESETS.length,circularArmTables:armTables,lessonIds,previewPairs,legacyFinishCannotStop:true};
 });
 test('field-only snapshots strip robot, circuit, code, account, layout and simulation without mutating source',()=>{
  // v17 visibility controls are field data and default to showing checkpoints
@@ -92,6 +95,6 @@ test('default course has four ordered checkpoints, supported hill ink, a stop st
  }
  measurements.defaultRouteLengthM=fields[0].lines.filter(mark=>mark.role!=='stop-stripe').reduce((total,line)=>total+line.points.slice(1).reduce((sum,p,i)=>sum+Math.hypot(p[0]-line.points[i][0],p[1]-line.points[i][1]),0),0);measurements.minimumRouteToNonSupportSolidClearanceM=minClearance;
 });
-const sourceFiles=['src/field-library-v12.js','src/field-catalog-v9.js','src/field-palette-v12.js','src/course-lab-v21.js','src/manipulator-fields-v21.js','src/field-surfaces-v19.js','qa/fields-v12.test.mjs'];
+const sourceFiles=['src/field-library-v12.js','src/field-catalog-v9.js','src/lesson-fields-v22.js','src/field-palette-v12.js','src/course-lab-v21.js','src/manipulator-fields-v21.js','src/field-surfaces-v19.js','qa/fields-v12.test.mjs'];
 const report={revision:12,passed:checks.length,failed:0,checks,measurements,sourceSha256:Object.fromEntries(sourceFiles.map(path=>[path,createHash('sha256').update(readFileSync(path)).digest('hex')]))};
 mkdirSync('assets/validation',{recursive:true});writeFileSync('assets/validation/fields-v12.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));

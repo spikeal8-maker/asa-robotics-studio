@@ -115,8 +115,8 @@ check('pointer availability safely guards coordinates in all runtimes and both f
   }
 });
 
-check('18 explicit examples normalize and execute in every available family mode and text representation',()=>{
-  assert.equal(PROGRAM_EXAMPLES_V21.length,18);let count=0;
+check('23 explicit examples normalize and execute in every available family mode and text representation',()=>{
+  assert.equal(PROGRAM_EXAMPLES_V21.length,23);let count=0;
   for(const robot of [wheel(),...armConfigurations.map(arm)])for(const control of ['simple','arduino'])for(const item of programExamplesV21({robot,control}))for(const mode of ['blocks','cpp','python']){
     const s=state(robot,mode,item.id,control),result=advance(s);assert.equal(result.error,null,[robot.manipulator?.kind||'wheel',control,item.id,mode,result.error].join(' '));count++;
   }
@@ -145,7 +145,7 @@ check('new editors remain empty until an explicit example choice and preserve th
     const s={robot,sim:{running:false},program:normalizeProgramV14({mode,control,textStartMode:'blank',workspace:{version:1,setup:[],loop:[]}})};
     const other=programCodeKeyV17(s.program,robot,mode==='cpp'?'python':'cpp');s.program.codeDrafts[other]={text:'owner saved text',generatedFrom:''};
     const dom=new JSDOM('<main></main>',{pretendToBeVisual:true}),container=dom.window.document.querySelector('main'),editor=createProgramV14(container,{state:s,mountScratch:false,onChange:patch=>{s.program=normalizeProgramV14({...s.program,...patch.program});}});
-    try{assert.equal(editor.getCode(),'');assert.match(prepareSourceProgramV17(s).error,/Программа пуста/);container.querySelector('[data-action="examples"]').click();assert.equal(container.querySelector('.ps-examples').hidden,false);const select=container.querySelector('[data-template]');select.value=robot.manipulator?'arm-wave':'drive-ramp';select.dispatchEvent(new dom.window.Event('change',{bubbles:true}));assert.ok(editor.getCode().length>20);assert.equal(prepareSourceProgramV17(s).ok,true);assert.equal(s.program.codeDrafts[other].text,'owner saved text');count++;}finally{editor.dispose();dom.window.close();}
+    try{assert.equal(editor.getCode(),'');assert.match(prepareSourceProgramV17(s).error,/Программа пуста/);container.querySelector('[data-action="examples"]').click();assert.equal(container.querySelector('.ps-examples').hidden,false);const choice=robot.manipulator?'arm-wave':'drive-ramp';container.querySelector('[data-example="'+choice+'"]').click();assert.ok(editor.getCode().length>20);assert.equal(prepareSourceProgramV17(s).ok,true);assert.equal(s.program.codeDrafts[other].text,'owner saved text');count++;}finally{editor.dispose();dom.window.close();}
   }
   measurements.emptyAndExplicitEditors=count;
 });

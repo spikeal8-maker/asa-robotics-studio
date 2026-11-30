@@ -5,6 +5,7 @@ import {SMART_TCRT_AO_V19} from '../src/line-sensor-v19.js';
 import {installManipulatorInputsV20,clearManipulatorInputsV20,programSensorCapabilitiesV20} from '../src/manipulator-inputs-v20.js';
 import {manipulatorFieldDescriptorV21,robotProgramFamilyV21} from '../src/manipulator-fields-v21.js';
 import {programExampleWorkspaceV21} from '../src/program-examples-v21.js';
+import {lessonDefinitionV22,prepareLessonRobotV22} from '../src/lesson-fields-v22.js';
 import {courseResultsMarkupV21,updateCourseResultsV21,recordCourseStopV21} from '../src/course-results-v21.js';
 import {labProgramSettingsV21} from '../src/course-lab-v21.js';
 import {createDrawingViewV21,drawingPreviewKindsV21} from '../src/drawing-view-v21.js';
@@ -26,7 +27,7 @@ export const MAIN_DEPENDENCIES_V17=Object.freeze({
  studentProjectTransportV17,sourceExecutionNoticeV17,prepareSourceProgramV17,stepSourceProgramV17,resetSourceProgramV17,
  normalizeManipulator,MANIPULATOR_PRESETS,setManipulatorTool,setManipulatorToolActive,setManipulatorSensorV20,installManipulatorInputsV20,clearManipulatorInputsV20,
  applyAuthoredFieldPatchV18,addAuthoredFieldObjectV18,cleanAuthoredFieldObjectV18,
- manipulatorFieldDescriptorV21,robotProgramFamilyV21,programExampleWorkspaceV21,courseResultsMarkupV21,updateCourseResultsV21,recordCourseStopV21,labProgramSettingsV21,
+ manipulatorFieldDescriptorV21,robotProgramFamilyV21,programExampleWorkspaceV21,lessonDefinitionV22,prepareLessonRobotV22,courseResultsMarkupV21,updateCourseResultsV21,recordCourseStopV21,labProgramSettingsV21,
  createDrawingViewV21,drawingPreviewKindsV21,createStudioInputControlsV21,programSensorCapabilitiesV20,
  previewLabels:{field:'Поле',robot:'Робот',electronics:'Электроника',program:'Программа',drawing:'Рисунок'},
 });

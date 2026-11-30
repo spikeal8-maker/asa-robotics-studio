@@ -5,48 +5,48 @@
     "mode": "direct_main"
   },
   "task": {
-    "id": "studio-v21-owner-course-and-completeness",
-    "status": "completed",
-    "goal": "Исправить все подтверждённые пропуски v20 и новые требования владельца: программная остановка/результаты, трасса через горку, монтаж датчиков/энкодеров, физика и поля манипуляторов, примеры/ввод/оптимизация; GitHub main и прежний сайт.",
+    "id": "studio-v22-compact-workspace-and-lessons",
+    "status": "in_progress",
+    "goal": "Вернуть пространство рабочим видам: компактные панели, поле/трасса/примеры, единое вращение правой кнопкой; добавить подходящие учебные поля и программы с проверенным физическим результатом.",
     "owner_authorization": {
-      "source": "Current direct owner message following completeness audit, 2026-11-30",
-      "summary": "Продолжить исправление найденного и выполнить новые требования. Поставка в main и существующий сайт сохраняет ранее данное разрешение. ASA Lab host/server/database вне задачи."
+      "source": "Прямое сообщение Александра в текущем чате, 1 декабря 2026 МСК",
+      "summary": "Исправить перечисленные проблемы компоновки и управления, убрать случайную расстановку, расширить и полноценно проверить программы с полями. Продолжается ранее разрешённая поставка в GitHub main и прежний публичный Site."
     },
-    "requirements": "docs/requirements-v21.md",
-    "checkpoint": "V21 implementation, independent review, canonical local gate, exact product GitHub CI, existing public Site deployment and postpublication payload/UI verification are complete. This is the single postpublication receipt update. Verify its containing GitHub commit CI externally after push; do not make a further commit to record its own SHA or run. Owner acceptance remains pending."
+    "requirements": "docs/requirements-v22.md",
+    "checkpoint": "Canonical repository PASS on frozen source digest ddbb2755a557a2ad232800347d4daf376b39800eb806efb9bc04a88689d27f18;8 steps,589305ms. Browser45/45,20/20 status fixtures,9 journeys and independent review PASS. Preparing exact source/GitHub mirror and publication."
   },
   "program": {
     "controller": "root",
     "slices": [
       {
-        "id": "course-results-and-fields",
+        "id": "compact-shell-and-program-menu",
         "owner": "root",
         "status": "completed",
-        "goal": "Финиш без автоторможения; наблюдаемые результаты, трасса через рельеф, круговые поля, drawing preview, каталог/оптимизация."
+        "goal": "Три реальные строки shell без пустого низа; шапка34px, инструменты одной строкой на desktop, результаты без отдельной строки ожидания; примеры справа и описания по наведению/фокусу."
       },
       {
-        "id": "programming-inputs-examples",
-        "owner": "audit_inputs",
+        "id": "compact-field-sidebar",
+        "owner": "compact_field_v22",
         "status": "completed",
-        "goal": "Единый ввод wheel/arm, телефон, capability filtering, проверенные новые примеры."
+        "goal": "Карточка поля и три малых кнопки; без случайной расстановки; одна строка инструментов трассы, единая толщина, нижний блок изображения и компактные настройки."
       },
       {
-        "id": "wheel-mechanics",
-        "owner": "wheel_v21",
+        "id": "right-button-camera",
+        "owner": "camera_v22",
         "status": "completed",
-        "goal": "Датчики ближе к колёсам, монтаж, TT внутренний двойной вал/прорезь, N20 окна/держатель, проверка уклонов."
+        "goal": "Правая кнопка вращает робот как поле; выбор/перенос левой, масштаб, pan и touch сохраняются."
       },
       {
-        "id": "manipulator-mechanics",
-        "owner": "audit_mechanics",
+        "id": "paired-lessons-and-full-programs",
+        "owner": "lessons_v22",
         "status": "completed",
-        "goal": "Self-collision, actual gripper clearance20–60mm, optical occlusion, расширение моделей и корректные задания."
+        "goal": "Пять новых полей с реальными короткими/длинными программами, препятствиями и толканием предметов; полный результат в физике и text/block runtime."
       },
       {
-        "id": "integration-review-release",
+        "id": "integration-review-publication",
         "owner": "root",
-        "status": "completed",
-        "goal": "Integration, canonical gate, independent review, browser QA, exact-source main and Site."
+        "status": "in_progress",
+        "goal": "Canonical gate, независимое review, final browser QA, exact GitHub CI и публикация прежнего Site."
       }
     ]
   },
@@ -55,17 +55,17 @@
       "kind": "Sites",
       "baselineCommit": "473cf32437dd1ea9c71468ba3817e8e4da881130",
       "projectId": "appgprj_6b0aed90b114819194190656ff1f8d00",
-      "lastObservedCommit": "1456bd1217d3af5138ea4d18756da446578a5b17",
-      "lastObservedAt": "2026-11-30T22:29:43Z",
-      "observationMethod": "Official Sites source helper push and saved-version source binding; refreshed authenticated source observation before this receipt."
+      "lastObservedCommit": "1a6e1414278adc65d44cbce1527b8af494aea5f7",
+      "lastObservedAt": "2026-11-30T23:48:14.057Z",
+      "observationMethod": "Fresh official authenticated Sites source helper open immediately before release; existing changes preserved and remote HEAD unchanged."
     },
     "githubMirror": {
       "repository": "spikeal8-maker/asa-robotics-studio",
       "baselineCommit": "6d49eefb79934b370f09052ce9cec9809c300046",
-      "lastObservedCommit": "74b3c5e2c182422a501981d589bb1783cd23842f",
+      "lastObservedCommit": "1b15f870ecbdc1e1f7526b2926755102a9122529",
       "policy": "Independent history; synchronize exact source blobs and main.html. dist is generated only in the Sites source checkout. Never rebase these histories onto each other.",
-      "observationMethod": "Native GitHub exact-ref read, complete recursive path/mode/blob parity and successful exact-SHA Actions run.",
-      "lastObservedAt": "2026-11-30T22:21:12Z"
+      "observationMethod": "Native GitHub ref read; previous turn externally verified exact-SHA CI46528181555 success.",
+      "lastObservedAt": "2026-11-30T22:53:10Z"
     },
     "upstreamRules": {
       "repository": "spikeal8-maker/asa-lab",
@@ -79,35 +79,28 @@
     ],
     "last_known": {
       "gate:repository": {
-        "commit": "74b3c5e2c182422a501981d589bb1783cd23842f",
+        "commit": "1b15f870ecbdc1e1f7526b2926755102a9122529",
         "conclusion": "success",
-        "runId": 46524188332
+        "runId": 46528181555
       }
     }
   },
   "delivery": {
-    "status": "completed",
-    "previousReleaseRecord": "docs/execution/release-v20-completed.json",
-    "auditRecord": "docs/execution/audit-v20-2026-11-30.html",
-    "localFocused": "All assigned feature/fix suites PASS; LOD20/20 plus independent31/31, repaired legacy suites70/70; runtime code frozen.",
-    "canonicalGate": "PASS: docs/execution/release-v21-local-gate.json;617 Node tests and11 Python packaging tests; sourceChangedDuringRun=false",
-    "independentReview": "PASS all reviewed slices including compact task programs, exact mesh topology, final arm contacts, tiny-fastener observer LOD and legacy QA fixture delta.",
-    "browser": "PASS final payload f8417b51:6 layouts, complete TT finish then optical-program stop, actual long-arm drawing, native Scratch and persistent input controls; physical phone not tested.",
-    "githubPush": "PASS: exact 906-file product mirror, 0 mismatches; product CI success",
-    "deployment": "PASS: existing public Site, exact product source and live payload verified",
-    "ownerAcceptance": "PENDING_USER_REVIEW",
-    "recoveryClassification": {
-      "preflight": "RECOVERY_REQUIRED_KNOWN_DIRTY",
-      "owner": "root continuation controller",
-      "decision": "All211 dirty paths are the explicitly assigned, reviewed and canonical-tested v21 work; exact plan is PLAN_VALID with no unexpected paths. Authenticated source remote equals local88d60e baseline, divergence0/0, no blockers. Preserve and commit this known work under the existing owner authorization; no new bounded implementation slice is started. The classified product was committed, pushed, verified and published; this final bounded receipt changes delivery records only."
-    },
-    "releaseRecord": "docs/execution/release-v21-completed.json"
+    "status": "in_progress",
+    "previousReleaseRecord": "docs/execution/release-v21-completed.json",
+    "localFocused": "PASS: complete npm test, canonical code/governance/build/evidence;30 new full physical runs,36 lesson checks. Exact totals recorded after log accounting.",
+    "canonicalGate": "PASS: docs/execution/gate-v22-completed.json; all8 steps,589305ms, no source mutation,29 fresh required reports.",
+    "independentReview": "PASS: docs/execution/review-v22.json; no open blockers; final product SHA bindings verified.",
+    "browser": "PASS:45 final viewport cases,20 CSS outcome fixtures,9 user journeys including TT blocks push and N20 Python ball completion; qa/responsive-layout-v22.json.",
+    "githubPush": "NOT_RUN v22",
+    "deployment": "Published v21 remains current until verified v22 candidate",
+    "ownerAcceptance": "PENDING_USER_REVIEW"
   },
   "nextAllowedTask": {
     "scope": "studio",
-    "task": "Finish the single postpublication receipt push and externally verify its exact GitHub CI. Then await owner review or the next requested Studio change; no recursive self-SHA receipt commit.",
+    "task": "Complete the authorized v22 bounded slices, verify, review and publish. Preserve concurrent work and ASA Lab boundary.",
     "entrypoint": "START_HERE_FOR_AI.md",
     "currentState": "docs/execution/current.yaml",
-    "integrationBacklog": "ASA Lab integration remains separately assigned; no server/database changes."
+    "integrationBacklog": "ASA Lab host/server/database remains separately assigned."
   }
 }
