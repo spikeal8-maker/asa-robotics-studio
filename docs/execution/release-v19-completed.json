@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "task": {
+    "id": "studio-v19-owner-feedback",
+    "status": "completed",
+    "goal": "Разложить и реализовать полный список замечаний владельца от 30.11.2026: поле и материалы, многоуровневая трасса, датчики/механика, манипуляторы, простое программирование; сохранить все результаты в main и опубликовать проверенный v19.",
+    "owner_authorization": {
+      "source": "Current user instruction and attached owner-feedback-2026-11-30.md",
+      "summary": "Владелец поручил разложить все замечания по задачам и реализовать. Предыдущая инструкция об обязательном сохранении всех наработок в main и обновлении существующего сайта действует. Интеграцию с ASA Lab отложить; электронику и Arduino не переписывать."
+    },
+    "requirements": "docs/requirements-v19.md",
+    "originalFeedback": "docs/execution/owner-feedback-2026-11-30.md",
+    "checkpoint": "All 48 owner requirements implemented, independently reviewed, committed and mirrored to GitHub main. Exact published product M1 canonical GitHub CI succeeded. Source S2 was packaged and published to the existing public Site; live browser smoke PASS. This is the single post-publication receipt update. Its containing GitHub commit CI must be observed externally after push; do not create another commit solely to record its own SHA or CI. Owner acceptance remains pending."
+  },
+  "publishedRelease": {
+    "applicationVersion": 19,
+    "sitesSavedVersionNumber": 18,
+    "sitesSavedVersionId": "appgprj_6b0aed90b114819194190656ff1f8d00~appgver_26a373cb661c8191b869d3d210cb5a3d",
+    "sitesSourceCommit": "05f9537351b108022c4d63185d77904ff8debe95",
+    "githubCommit": "a6d56fcd23ec0909eca9c8ed5393f2321242c551",
+    "githubRunId": 46430166928,
+    "githubRunUrl": "https://github.com/spikeal8-maker/asa-robotics-studio/actions/runs/46430166928",
+    "githubCIConclusion": "success",
+    "githubCICompletedAt": "2026-11-30T13:41:26Z",
+    "evidenceArtifactId": 15385098222,
+    "evidenceArtifactUrl": "https://github.com/spikeal8-maker/asa-robotics-studio/actions/runs/46430166928/artifacts/15385098222",
+    "deploymentId": "appgdep_6b0d7dafdcb48191a3a5e4ba49621114",
+    "deploymentStatus": "succeeded",
+    "publicUrl": "https://asa-robotics-studio-a28.spikeal8.chatgpt.site/",
+    "audience": "public",
+    "deployedAt": "2026-11-30T13:44:30.613242+00:00",
+    "sourceDigest": "99e6cb3fb5e6040b2671739ef0a95e0ae07d36511871df7720504a81c2a6fb56",
+    "htmlSha256": "d067f52404d053cb23e03f8d90815a1c418af5d681f1217cf0a250a47508c722",
+    "htmlBytes": 9295683,
+    "payloadSha256": "f9eeab4fe8f1601a586c917f06601602f7c8f6ea320bc87cd6058ab312127de5",
+    "manifestInputFiles": 606,
+    "mirroredReleaseFiles": 800,
+    "sourceBlobMismatches": 0,
+    "sourceDistHtmlCopiesEqual": true,
+    "sitesArchiveStorageContentHash": "sha256:3ae6cb6259b8b3845425d5519eb416d2eb1ee983a3034577ae18999f135f1db8",
+    "packageRecord": "docs/execution/release-v19-package.json",
+    "parityRecord": "docs/execution/release-v19-parity.json",
+    "ciRecord": "docs/execution/release-v19-ci.json",
+    "note": "Sites saved-version numbering is independent: saved version 18 contains application v19. Later receipt-only source/GitHub commits are not the deployed build; their product inputs, HTML and common source digest are unchanged."
+  },
+  "liveVerification": {
+    "schemaVersion": 1,
+    "status": "PASS",
+    "checkedAt": "2026-11-30T13:47:03.996Z",
+    "url": "https://asa-robotics-studio-a28.spikeal8.chatgpt.site/",
+    "title": "ASA Robotics Studio · v19",
+    "payloadSha256": "f9eeab4fe8f1601a586c917f06601602f7c8f6ea320bc87cd6058ab312127de5",
+    "checks": [
+      {
+        "id": "public-version",
+        "observed": "ASA Robotics Studio · v19"
+      },
+      {
+        "id": "gallery",
+        "observed": "23 built-in fields including Three levels and six arm tasks"
+      },
+      {
+        "id": "three-level-field",
+        "observed": "10 × 8 m; six zones; rendered bridge, ramps and lower path"
+      },
+      {
+        "id": "paired-programming",
+        "observed": "Blocks/simple, readonly Python alongside actual visible line-following blocks"
+      },
+      {
+        "id": "angular-five-axis",
+        "observed": "J1, J2, J3, J4 and J5 sliders present; J5 wrist rotation"
+      },
+      {
+        "id": "live-run-stop",
+        "observed": "Angular sorting started from UI; joint motion rendered; manually stopped after displayed 00:07.5; full task completion not retested in this public smoke"
+      }
+    ],
+    "appConsoleErrors": [],
+    "excludedExtensionErrors": 31,
+    "physicalDeviceTest": false,
+    "fullTaskCompletionEvidence": "Existing source-bound automated and browser regression evidence; public smoke did not repeat full task run",
+    "screenshots": [
+      {
+        "path": "docs/execution/screenshots/v19-live-gallery.jpg",
+        "sha256": "f1adde8859281789b65ed2ea64b5466d5fe0aaf427cefc7ba276929a82976582",
+        "bytes": 89498
+      },
+      {
+        "path": "docs/execution/screenshots/v19-live-multilevel.jpg",
+        "sha256": "028e4cba6ea3abf187316cba78cf2316e737fff29c70791f473ab2aad172e138",
+        "bytes": 125528
+      },
+      {
+        "path": "docs/execution/screenshots/v19-live-programming-wide.jpg",
+        "sha256": "7ff3f2bffc3d16290a12f218f597514a875c7b2762e73ac3431585804ef087f7",
+        "bytes": 145358
+      },
+      {
+        "path": "docs/execution/screenshots/v19-live-arm-five-axes.jpg",
+        "sha256": "3a3d12d1b313f2c476a3d24465670910e61b200f12f9b7e34480a8b577ff9f93",
+        "bytes": 107292
+      },
+      {
+        "path": "docs/execution/screenshots/v19-live-arm-field.jpg",
+        "sha256": "951288c69da38cd5c195789654db3851e47489844a660052a006cf5aa8a02d84",
+        "bytes": 85305
+      }
+    ],
+    "hardwareRobotTest": false,
+    "scope": "Post-publication UI smoke on the exact reviewed payload; full scenario completion is supported by separate local/browser and canonical CI evidence. No project Save was performed."
+  },
+  "localFullGate": {
+    "status": "PASS",
+    "runId": "2026-11-30T13-08-54-828Z-repository-19",
+    "sourceDigest": "f5e0ff40b126055af7c2f4c286cb650398aaa5866f9b79dccc640620cc98c2c7",
+    "elapsedMs": 623010,
+    "sourceChangedDuringRun": false,
+    "steps": 8,
+    "baseCommit": "473cf32437dd1ea9c71468ba3817e8e4da881130",
+    "workingTreeDirtyAtTest": true,
+    "record": "docs/execution/release-v19-local-gate.json",
+    "scope": "Full canonical local product snapshot before the later QA-only packaging validator repair. The original tested source digest and run are not relabelled."
+  },
+  "affectedCodeGate": {
+    "status": "PASS",
+    "runId": "2026-11-30T13-28-38-630Z-code-19",
+    "sourceDigest": "99e6cb3fb5e6040b2671739ef0a95e0ae07d36511871df7720504a81c2a6fb56",
+    "record": "docs/execution/release-v19-code-gate.json",
+    "runtimeHtmlUnchanged": true
+  },
+  "independentReview": {
+    "status": "PASS",
+    "highCriticalFindings": 0,
+    "evidence": "docs/execution/review-v19.json",
+    "productDigestSha256": "fd15c78d30f26980b7797bde7b70ee4c30a0548f1d862c30fa115b9bf68b8786"
+  },
+  "receipt": {
+    "kind": "POST_PUBLICATION_RECORD",
+    "changedScope": "Execution records, README/validation status, generated governance evidence and public-site screenshots",
+    "applicationSourceChanged": false,
+    "htmlChanged": false,
+    "publishedSourceCommit": "05f9537351b108022c4d63185d77904ff8debe95",
+    "publishedGithubCommit": "a6d56fcd23ec0909eca9c8ed5393f2321242c551",
+    "containingCommitCI": "Verify the actual containing GitHub commit after pushing. Do not write a predicted self-referential CI result or republish this record-only update.",
+    "focusedGates": [
+      "gate:governance",
+      "gate:evidence"
+    ],
+    "owner": "root release controller"
+  },
+  "ownerAcceptance": "PENDING_USER_REVIEW",
+  "asaLabDeployment": "OUT_OF_SCOPE",
+  "databaseActions": "NONE"
+}

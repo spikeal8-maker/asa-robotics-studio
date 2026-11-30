@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "repository": "spikeal8-maker/asa-robotics-studio",
+  "headSha": "a6d56fcd23ec0909eca9c8ed5393f2321242c551",
+  "runId": 46430166928,
+  "runUrl": "https://github.com/spikeal8-maker/asa-robotics-studio/actions/runs/46430166928",
+  "status": "completed",
+  "conclusion": "success",
+  "createdAt": "2026-11-30T13:36:52Z",
+  "updatedAt": "2026-11-30T13:41:26Z",
+  "runAttempt": 1,
+  "workflow": ".github/workflows/studio-gates.yml",
+  "jobs": [
+    {
+      "id": 141887489387,
+      "headSha": "a6d56fcd23ec0909eca9c8ed5393f2321242c551",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-11-30T13:36:54Z",
+      "completedAt": "2026-11-30T13:41:26Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-30T13:36:55Z",
+          "completed_at": "2026-11-30T13:36:56Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-30T13:36:56Z",
+          "completed_at": "2026-11-30T13:37:16Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-30T13:37:16Z",
+          "completed_at": "2026-11-30T13:37:16Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-30T13:37:16Z",
+          "completed_at": "2026-11-30T13:37:16Z"
+        },
+        {
+          "name": "Install exact JavaScript dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-30T13:37:16Z",
+          "completed_at": "2026-11-30T13:37:18Z"
+        },
+        {
+          "name": "Install CPU and software EGL verification dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-30T13:37:18Z",
+          "completed_at": "2026-11-30T13:37:32Z"
+        },
+        {
+          "name": "Run the same canonical gate as local development",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-30T13:37:32Z",
+          "completed_at": "2026-11-30T13:41:22Z"
+        },
+        {
+          "name": "Preserve exact-run evidence even after a failure",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-11-30T13:41:22Z",
+          "completed_at": "2026-11-30T13:41:23Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-11-30T13:41:23Z",
+          "completed_at": "2026-11-30T13:41:23Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-30T13:41:23Z",
+          "completed_at": "2026-11-30T13:41:24Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-11-30T13:41:24Z",
+          "completed_at": "2026-11-30T13:41:24Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-30T13:41:24Z",
+          "completed_at": "2026-11-30T13:41:24Z"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15385098222,
+      "name": "studio-evidence-a6d56fcd23ec0909eca9c8ed5393f2321242c551-46430166928-1",
+      "sizeBytes": 1388956,
+      "expired": false,
+      "digest": "sha256:978bac04bacca00cc7650917394ab10a84e290410d572db029ead61bd1e36f22",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/actions/runs/46430166928/artifacts/15385098222"
+    }
+  ],
+  "observation": "GitHub native API, exact published product commit; this is not a predicted result for the receipt commit"
+}

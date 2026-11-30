@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "checkedAt": "2026-11-30T13:47:03.996Z",
+  "url": "https://asa-robotics-studio-a28.spikeal8.chatgpt.site/",
+  "title": "ASA Robotics Studio · v19",
+  "payloadSha256": "f9eeab4fe8f1601a586c917f06601602f7c8f6ea320bc87cd6058ab312127de5",
+  "checks": [
+    {
+      "id": "public-version",
+      "observed": "ASA Robotics Studio · v19"
+    },
+    {
+      "id": "gallery",
+      "observed": "23 built-in fields including Three levels and six arm tasks"
+    },
+    {
+      "id": "three-level-field",
+      "observed": "10 × 8 m; six zones; rendered bridge, ramps and lower path"
+    },
+    {
+      "id": "paired-programming",
+      "observed": "Blocks/simple, readonly Python alongside actual visible line-following blocks"
+    },
+    {
+      "id": "angular-five-axis",
+      "observed": "J1, J2, J3, J4 and J5 sliders present; J5 wrist rotation"
+    },
+    {
+      "id": "live-run-stop",
+      "observed": "Angular sorting started from UI; joint motion rendered; manually stopped after displayed 00:07.5; full task completion not retested in this public smoke"
+    }
+  ],
+  "appConsoleErrors": [],
+  "excludedExtensionErrors": 31,
+  "physicalDeviceTest": false,
+  "fullTaskCompletionEvidence": "Existing source-bound automated and browser regression evidence; public smoke did not repeat full task run",
+  "screenshots": [
+    {
+      "path": "docs/execution/screenshots/v19-live-gallery.jpg",
+      "sha256": "f1adde8859281789b65ed2ea64b5466d5fe0aaf427cefc7ba276929a82976582",
+      "bytes": 89498
+    },
+    {
+      "path": "docs/execution/screenshots/v19-live-multilevel.jpg",
+      "sha256": "028e4cba6ea3abf187316cba78cf2316e737fff29c70791f473ab2aad172e138",
+      "bytes": 125528
+    },
+    {
+      "path": "docs/execution/screenshots/v19-live-programming-wide.jpg",
+      "sha256": "7ff3f2bffc3d16290a12f218f597514a875c7b2762e73ac3431585804ef087f7",
+      "bytes": 145358
+    },
+    {
+      "path": "docs/execution/screenshots/v19-live-arm-five-axes.jpg",
+      "sha256": "3a3d12d1b313f2c476a3d24465670910e61b200f12f9b7e34480a8b577ff9f93",
+      "bytes": 107292
+    },
+    {
+      "path": "docs/execution/screenshots/v19-live-arm-field.jpg",
+      "sha256": "951288c69da38cd5c195789654db3851e47489844a660052a006cf5aa8a02d84",
+      "bytes": 85305
+    }
+  ],
+  "hardwareRobotTest": false,
+  "scope": "Post-publication UI smoke on the exact reviewed payload; full scenario completion is supported by separate local/browser and canonical CI evidence. No project Save was performed."
+}

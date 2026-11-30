@@ -10,6 +10,8 @@
 
 Полный список задач и критериев — [матрица v19](docs/requirements-v19.md), проверки — [VALIDATION-v19.md](VALIDATION-v19.md), точные ревизии GitHub/сайта — [execution state](docs/execution/current.yaml). [Аудит интеграции](docs/asa-lab-integration-audit-v18.md) отделяет Studio от отложенного переноса в ASA Lab. Текстовый режим использует ограниченный исполнитель ASA Lab с адаптерами Studio: [контракт](docs/text-runtime-v17.md). База данных и сервер ASA Lab этим выпуском не изменяются.
 
+**v19 опубликована 30 ноября 2026 года.** [Проверка GitHub опубликованного кода](https://github.com/spikeal8-maker/asa-robotics-studio/actions/runs/46430166928) завершилась успешно. [Запись выпуска](docs/execution/release-v19-completed.json) связывает исходники, сайт, архив, проверки и скриншоты. Последующая запись результатов выпуска сохраняет то же приложение.
+
 ## Запуск и сохранение
 
 [Открыть ASA Robotics Studio в браузере](https://asa-robotics-studio-a28.spikeal8.chatgpt.site/).
