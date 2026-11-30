@@ -1,0 +1,68 @@
+{
+  "revision": 20,
+  "method": "Observed canonical gate outcomes; no earlier failed or cancelled attempt is claimed as success.",
+  "earlierCancelledAttempts": "Initial runs intentionally stopped before the optical fix and aligned terrain fixture; not completion evidence.",
+  "failedAttempts": [
+    {
+      "runId": "2026-11-30T18-14-46-156Z-repository-19",
+      "status": "FAIL",
+      "startedAt": "2026-11-30T18:14:46.156Z",
+      "completedAt": "2026-11-30T18:16:43.553Z",
+      "sourceDigest": "3aaf6635a9a2b0c898d236c59881971649ae520a8bff36adb7eae52f88206fdd",
+      "sourceChangedDuringRun": false,
+      "reason": "Stale mechanical Boolean source provenance",
+      "resolution": "Actual mesh export and Manifold Boolean recomputed: 49 scenes, 692 component pairs, 871 intersections; no invalid or open bodies."
+    },
+    {
+      "runId": "2026-11-30T18-24-22-630Z-repository-20",
+      "status": "FAIL",
+      "startedAt": "2026-11-30T18:24:22.630Z",
+      "completedAt": "2026-11-30T18:26:40.699Z",
+      "sourceDigest": "3aaf6635a9a2b0c898d236c59881971649ae520a8bff36adb7eae52f88206fdd",
+      "sourceChangedDuringRun": false,
+      "reason": "Obsolete exact pen-mesh vertex count",
+      "resolution": "Behavioral width/height/cap and negative coverage probes replace vertex-count expectation; production unchanged."
+    },
+    {
+      "runId": "2026-11-30T18-29-47-276Z-repository-21",
+      "status": "FAIL",
+      "startedAt": "2026-11-30T18:29:47.276Z",
+      "completedAt": "2026-11-30T18:32:59.320Z",
+      "sourceDigest": "b541fa7197f5bdbb916813b97fa188195ddc607b286f1be296d4eba8da85372c",
+      "sourceChangedDuringRun": false,
+      "reason": "Legacy extracted-main VM fixtures missing real input lifecycle dependencies",
+      "resolution": "Actual production imports added; bfcache/disposal/reset assertions strengthened; production unchanged."
+    },
+    {
+      "runId": "2026-11-30T18-36-08-021Z-repository-20",
+      "status": "FAIL",
+      "startedAt": "2026-11-30T18:36:08.021Z",
+      "completedAt": "2026-11-30T18:39:34.158Z",
+      "sourceDigest": "2a0081ba9ab3076e9765d9b4554ba35ba990dd4cb2fce4de6bd7703b1dfb5bf6",
+      "sourceChangedDuringRun": false,
+      "reason": "Legacy no-sensor/simple expectation contradicted reviewed v20 capability contract",
+      "resolution": "Exact expected unavailable-sensor error for three combinations; all 48 combinations and raw ADC assertions retained; production unchanged."
+    }
+  ],
+  "finalPass": {
+    "record": "docs/execution/release-v20-local-gate.json",
+    "runId": "2026-11-30T18-43-17-179Z-repository-20",
+    "sourceDigest": "2cfcd914323bc97d04052439a2c32e5b28c7b642e7b1a5664500a41e15b9cf1d",
+    "nodeTestBatches": [
+      16,
+      4,
+      175,
+      39,
+      44,
+      117,
+      59,
+      64,
+      39
+    ],
+    "nodeTestsPassed": 557,
+    "pythonPackagingTestsPassed": 11,
+    "failed": 0
+  },
+  "browserBinding": "qa/responsive-layout-v20.json",
+  "qaOnlyRevalidation": "docs/execution/review-v20-browser.json"
+}

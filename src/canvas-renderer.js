@@ -41,7 +41,7 @@ export class CanvasSceneRenderer {
     return this.littleEndian ? ((255 << 24) | (b << 16) | (g << 8) | r) >>> 0 : ((r << 24) | (g << 16) | (b << 8) | 255) >>> 0;
   }
 
-  setPixelRatio(ratio) { this.pixelRatio = Math.min(1.5, Math.max(.65, ratio)); }
+  setPixelRatio(ratio) { this.pixelRatio = Math.min(this.mini ? 2 : 1.5, Math.max(.65, ratio)); }
 
   setSize(width, height, updateStyle = false) {
     // Ignore transient invalid layout measurements; retain the last completed
@@ -99,7 +99,28 @@ export class CanvasSceneRenderer {
         const ctx = c.getContext('2d', { willReadFrequently: true }); ctx.drawImage(image, 0, 0);
         pixels = ctx.getImageData(0, 0, width, height).data;
       }
-      const data = { pixels, width, height, flipY: texture.flipY !== false, bilinear: texture.userData?.fieldImage===true, version: texture.version };
+      const data = { pixels, width, height, flipY: texture.flipY !== false, bilinear: texture.userData?.fieldImage===true||texture.userData?.cpuMipmaps===true, version: texture.version };
+      // Surface grain can be much finer than a catalogue pixel. Bilinear
+      // magnification alone still samples that grain arbitrarily on rotation.
+      // Opted-in surfaces get a cached, bounded chain in linear colour space;
+      // ordinary CAD and uploaded-image sampling keep their existing path.
+      if(texture.userData?.cpuMipmaps===true){
+        data.mipmaps=[{...data}];let previous=data;
+        while(previous.width>1||previous.height>1){
+          const w=Math.max(1,Math.floor(previous.width/2)),h=Math.max(1,Math.floor(previous.height/2)),next=new Uint8Array(w*h*4);
+          for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+            let alpha=0,red=0,green=0,blue=0,count=0;
+            for(let yy=Math.floor(y*previous.height/h);yy<Math.floor((y+1)*previous.height/h);yy++)for(let xx=Math.floor(x*previous.width/w);xx<Math.floor((x+1)*previous.width/w);xx++){
+              const i=(yy*previous.width+xx)*4,a=previous.pixels[i+3]/255;alpha+=a;count++;
+              red+=SRGB_TO_LINEAR[previous.pixels[i]]*a;green+=SRGB_TO_LINEAR[previous.pixels[i+1]]*a;blue+=SRGB_TO_LINEAR[previous.pixels[i+2]]*a;
+            }
+            const i=(y*w+x)*4;
+            if(alpha){next[i]=LINEAR_TO_SRGB[Math.round(red/alpha*4096)];next[i+1]=LINEAR_TO_SRGB[Math.round(green/alpha*4096)];next[i+2]=LINEAR_TO_SRGB[Math.round(blue/alpha*4096)];}
+            next[i+3]=Math.round(alpha/count*255);
+          }
+          previous={pixels:next,width:w,height:h,flipY:data.flipY,bilinear:true,version:data.version};data.mipmaps.push(previous);
+        }
+      }
       this.textureCache.set(texture, data); return data;
     } catch { return null; }
   }
@@ -278,7 +299,19 @@ export class CanvasSceneRenderer {
     const z0 = f.z0 - f.z2, z1 = f.z1 - f.z2, l0 = f.l0 - f.l2, l1 = f.l1 - f.l2;
     const depth = this.depth, pixels32 = this.pixels32, pixels = this.pixels;
     const flat = Math.abs(l0) + Math.abs(l1) < .015, flatColor = s.palette[Math.max(0, Math.min(255, f.l2 * 200)) | 0];
-    const tex = s.texture, opaque = s.opacity > .999 && !tex;
+    let tex=s.texture;
+    if(tex?.mipmaps){
+      // Perspective-correct UV derivatives at the triangle centre estimate
+      // its texel footprint. Pick the level before the raster loop, not for
+      // every fragment. Geometry, seams and physical sizes remain unchanged.
+      const q=(f.q0+f.q1+f.q2)/3,u=(f.u0*f.q0+f.u1*f.q1+f.u2*f.q2)/3,v=(f.v0*f.q0+f.v1*f.q1+f.v2*f.q2)/3;
+      const dq0=f.q0-f.q2,dq1=f.q1-f.q2,du0=f.u0*f.q0-f.u2*f.q2,du1=f.u1*f.q1-f.u2*f.q2,dv0=f.v0*f.q0-f.v2*f.q2,dv1=f.v1*f.q1-f.v2*f.q2;
+      const derivative=(a,b,coordinate,dx,dy)=>((a*dx+b*dy)*q-coordinate*(dq0*dx+dq1*dy))/(q*q);
+      const footprint=Math.max(Math.hypot(derivative(du0,du1,u,dx0,dx1)*tex.width,derivative(dv0,dv1,v,dx0,dx1)*tex.height),Math.hypot(derivative(du0,du1,u,dy0,dy1)*tex.width,derivative(dv0,dv1,v,dy0,dy1)*tex.height));
+      const level=Math.min(tex.mipmaps.length-1,Math.max(0,Math.ceil(Math.log2(Math.max(1,footprint)))));
+      tex=tex.mipmaps[Number.isFinite(level)?level:0];
+    }
+    const opaque = s.opacity > .999 && !tex;
     // A translucent image must cover the shared edge of its triangles once.
     // CAD uses the existing coverage rule; floor image ink uses a half-open
     // edge convention to avoid a dark diagonal when its opacity is reduced.

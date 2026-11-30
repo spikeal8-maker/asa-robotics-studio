@@ -53,7 +53,7 @@ export function createFieldMaterialTexture(type,color,{pattern=null,size=128,spa
     }
     const i=(y*size+x)*4;data[i]=clamp(Math.round(rgb.r*255*shade),0,255);data[i+1]=clamp(Math.round(rgb.g*255*shade),0,255);data[i+2]=clamp(Math.round(rgb.b*255*shade),0,255);data[i+3]=255;
   }
-  const texture=new THREE.DataTexture(data,size,size,THREE.RGBAFormat);texture.colorSpace=THREE.SRGBColorSpace;texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.magFilter=THREE.LinearFilter;texture.minFilter=THREE.LinearMipmapLinearFilter;texture.generateMipmaps=true;texture.needsUpdate=true;texture.anisotropy=4;texture.name=`field-${type}${pattern?'-'+pattern:''}`;return texture;
+  const texture=new THREE.DataTexture(data,size,size,THREE.RGBAFormat);texture.colorSpace=THREE.SRGBColorSpace;texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.magFilter=THREE.LinearFilter;texture.minFilter=THREE.LinearMipmapLinearFilter;texture.generateMipmaps=true;texture.needsUpdate=true;texture.anisotropy=4;texture.name=`field-${type}${pattern?'-'+pattern:''}`;texture.userData.cpuMipmaps=pattern==='basketball'||pattern==='football';return texture;
 }
 
 export function fieldSurfaceMaterialV11(def={}) {
@@ -132,7 +132,10 @@ function basketballChannel(path,r,width,index,{colors=['#292723','#8d4e2c'],roug
   for(let j=0;j<3;j++){const start=indices.length;for(let i=0;i<segments;i++){const a=i*4+j,b=a+4;indices.push(a,b,a+1,b,b+1,a+1);}geometry.addGroup(start,indices.length-start,j===1?0:1);}
   geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.setAttribute('normal',new THREE.Float32BufferAttribute(normals,3));geometry.setIndex(indices);
   geometry.parameters={path,width,segments,profile:'surface-channel'};
-  const material=colors.map(color=>new THREE.MeshStandardMaterial({color,roughness,side:THREE.DoubleSide}));
+  // The shell and the curved skin use different triangulations. Their chords
+  // can cross between vertices even with a 25 µm radial offset. Treat the skin
+  // as a surface decal in both renderers instead of inflating the physical ball.
+  const material=colors.map(color=>new THREE.MeshStandardMaterial({color,roughness,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}));
   const mesh=new THREE.Mesh(geometry,material);mesh.name='ball-seam';mesh.userData.noFeatureEdges=true;mesh.userData.channelKind=index<2?'equator':'four-tangent-bows';mesh.renderOrder=1;return mesh;
 }
 

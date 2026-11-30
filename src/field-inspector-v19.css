@@ -2,7 +2,10 @@
 .fu-swatch-select{display:flex;flex-direction:column;gap:4px;min-width:0;color:#62728a;font-size:11px}
 .fu-swatch-select .fu-color-input{width:100%;min-width:0}
 .fu-swatch-select .fu-color-input select{width:100%;padding-left:29px}
-.fu-swatch-button{position:absolute;inset:0 auto 0 0;width:28px;display:flex;align-items:center;justify-content:center;z-index:2;border:0!important;border-radius:5px 0 0 5px!important;background:transparent!important;padding:0!important;cursor:pointer}
+.fu-swatch-button{position:relative;width:100%;min-width:0;min-height:32px;display:flex;align-items:center;justify-content:flex-start;gap:8px;border:1px solid #dce3ef;border-radius:6px;background:#fff;color:#25344d;padding:5px 8px;font:inherit;font-size:13px;cursor:pointer}
+.fu-swatch-button>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.fu-swatch-button>svg,.fu-swatch-button>i{flex-shrink:0}
+.fu-color-input select.fu-swatch-native{position:absolute;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none;overflow:hidden;clip-path:inset(50%)}
 .fu-swatch-button i{position:static;width:14px;height:14px;display:block;border-radius:50%;background:var(--selected-ink);border:1px solid #66799380;box-shadow:0 0 0 2px #fff;pointer-events:none}
 .fu-swatch-button:hover i{box-shadow:0 0 0 2px #d9e3ff}
 .fu-swatch-button:disabled{opacity:.5;cursor:default}
@@ -100,6 +103,21 @@
 .fu-image-section .fu-checkbox{align-items:center;font-size:11px;gap:5px}
 .fu-image-section .fu-checkbox>svg{color:#7e93b3;flex-shrink:0}
 
+/* Image upload stays in the trace tab; its detail view uses the same dock. */
+.fu-track-extras>.fu-image-shortcut:first-child{flex:1;justify-content:flex-start;min-height:32px;font-size:12px}
+.fu-track-extras>.fu-image-options{width:32px;min-height:32px;flex:0 0 32px}
+.fu-track-image-scroll{flex:1;min-height:0;overflow:auto;padding:0 8px 8px;overscroll-behavior:contain;scrollbar-width:thin}
+.fu-track-image-scroll .fu-image-section{margin-top:0}
+@media(max-width:900px){
+ .fu-sidebar[data-fu-mode="tracks"]>.fu-track-image-scroll{grid-row:6;grid-column:1/-1}
+ .fu-track-extras>.fu-image-shortcut:first-child{font-size:12px;min-height:29px}
+ .fu-track-extras>.fu-image-options{min-height:29px}
+}
+@media(max-width:900px) and (max-height:520px){
+ .fu-sidebar[data-fu-mode="tracks"]>.fu-track-image-scroll{grid-row:4;grid-column:1/-1}
+ .fu-track-extras>.fu-image-shortcut:first-child{font-size:10px;min-height:25px}
+}
+
 /* Size is persistent metadata, including when the working field is dirty. */
 .fm-gallery{width:1020px}
 .fm-field-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -140,3 +158,28 @@
  .fu-angle-dial>output{font-size:18px;inset:calc(50% - 16px) 32px auto}
 }
 @media(pointer:coarse){.fu-number-wrap>.fu-scrub-handle{width:19px}.fu-number-wrap>input{padding-left:23px!important}.fu-palette-popup [role="option"]{min-height:39px}.fu-rotation-dialog input,.fu-rotation-dialog select{font-size:16px}}
+
+.fu-sidebar[data-fu-mode="tracks"] .fu-track-extras{display:grid;grid-template-columns:minmax(0,1fr) 32px;align-items:center}
+.fu-track-extras .fu-course-width{grid-column:1/-1;max-width:none;display:flex;flex-direction:row;justify-content:space-between}
+.fu-track-extras .fu-course-width>span{max-width:none}
+@media(max-width:900px) and (max-height:520px){
+ .fu-sidebar[data-fu-mode="tracks"] .fu-track-extras{grid-template-columns:minmax(0,1fr) 28px}
+ .fu-track-extras>.fu-image-options{display:flex;width:28px;min-height:25px;padding:2px}
+ .fu-track-extras .fu-course-width{display:none}
+}
+@media(max-width:900px){
+ .fu-sidebar[data-fu-mode="tracks"]:has(>.fu-track-image-scroll)>.fu-track-palette{display:none}
+ .fu-sidebar[data-fu-mode="tracks"]:has(>.fu-track-image-scroll){grid-template-rows:36px 31px 30px auto minmax(0,1fr)}
+ .fu-sidebar[data-fu-mode="tracks"]:has(>.fu-track-image-scroll)>.fu-track-extras{grid-row:4}
+ .fu-sidebar[data-fu-mode="tracks"]:has(>.fu-track-image-scroll)>.fu-track-image-scroll{grid-row:5}
+ body[data-active-tab="field"] #workspace:not(.hide-inspector):has(.fu-sidebar[data-fu-mode="tracks"]>.fu-track-image-scroll){--mobile-dock-size:clamp(310px,52dvh,460px)}
+}
+@media(max-width:900px) and (max-height:520px){
+ .fu-sidebar[data-fu-mode="tracks"]:has(>.fu-track-image-scroll){grid-template-rows:30px 28px 32px minmax(0,1fr)}
+ .fu-sidebar[data-fu-mode="tracks"]:has(>.fu-track-image-scroll)>.fu-track-extras{grid-row:3;grid-column:1/-1}
+ .fu-sidebar[data-fu-mode="tracks"]:has(>.fu-track-image-scroll)>.fu-track-image-scroll{grid-row:4}
+ body[data-active-tab="field"] #workspace:not(.hide-inspector):has(.fu-sidebar[data-fu-mode="tracks"]>.fu-track-image-scroll){--mobile-dock-size:200px}
+ .fu-track-image-scroll .fu-image-summary{display:none}
+ .fu-track-image-scroll .fu-image-section>h3{display:none}
+ .fu-track-image-scroll .fu-image-subheading{margin-top:0}
+}

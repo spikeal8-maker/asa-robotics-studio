@@ -13,7 +13,7 @@
       "passed": true
     },
     {
-      "name": "colour samples operate actual mark and drawing selections through keyboard-accessible native controls",
+      "name": "whole colour selectors display samples and labels with keyboard selection",
       "passed": true
     },
     {
@@ -57,7 +57,7 @@
       "passed": true
     },
     {
-      "name": "the image shortcut reveals upload and attached image scale, translation and arbitrary rotation persist",
+      "name": "track image upload stays in Tracks and attached scale, translation and arbitrary rotation persist",
       "passed": true
     },
     {
@@ -66,21 +66,21 @@
     }
   ],
   "sourceSha256": {
-    "src/field-ui-v9.js": "a2750fb46087104c6d388d24729c345b784d4c1e2ee7ea5212f629f7f1c82acd",
-    "src/field-inspector-v19.js": "6153f06c3f8695b0d12190d4b3e1625a2f152c8632a1829d48ab520b30b659db",
-    "src/field-inspector-v19.css": "a20e486376b7ab58bcbc035b596b2dda2910ab312918911275a3cbe4954be4f3",
+    "src/field-ui-v9.js": "f195ad4fa38d07d92489a8bd2251a3214b22352840e3619fff7bcfe0ab733664",
+    "src/field-inspector-v19.js": "1ffea7f447004a69b5830e1d8b03be49e22e0f3e93c2dcfd3971c48360550a1c",
+    "src/field-inspector-v19.css": "e952656586f1ff3070827987b0ef325ae5007383a38712a3dee784097a133f04",
     "src/field-controls-v14.js": "733ef30df323955db6586df2a0af4424218cc9ab504b85ae5c234e9be272cc4a",
     "src/field-manager-ui-v12.js": "564b87d2f50a40ec52ccfa460a02c295c118b80a6aa84cdbf27cf185a6a5b173",
-    "src/field-image-controls-v13.js": "c0fc09d412d87024466e54a453e73159e5c613bace7ad71cb408064c61461375",
+    "src/field-image-controls-v13.js": "65d982a499c092985aeebf95af358f365c0f2f340b487c24a96109b706a59ea0",
     "src/field-properties-v10.js": "e1ab661e2a06040e3284139de646053b96b450549a7f38c73253ad1b6cfbbf14",
     "src/field-geometry-v8.js": "569beb24b86669fe7ac11c7f2fbb69c405e351e97193f895bdf2081305d87c9e",
-    "src/field-catalog-v9.js": "ed980058d04425de1b3edc5585844a1e22810fa5caa05d905e37baf846084fe2",
+    "src/field-catalog-v9.js": "30869add7fd7f8cae2104714dbaf63a3c41e8f76182a2424ac254ae2e4815500",
     "src/field-zones-v17.js": "850b9bf98091cca5ddea5a553ec28872313e9c70170ecdf4437b3bf9f9ce9422",
     "src/field-runtime-v9.js": "0b4313647f4b365f4bcfa08a497064c7043d6184600185aaa82199087b57eb94",
     "src/field-library-v12.js": "75bb5aafc782075010593a541edba809d25c6929859f4c605b7d9e0150d636a0",
     "src/field-image-v13.js": "667cac7d719a0efcac2179b2818d823cef687b11ebabf723b42abd5bbde9a6aa",
     "src/field-lock-v19.js": "ece5996de99ba003d12a1143ff34a96681c06dbf854bff9220244ca2d064081a",
-    "qa/field-inspector-v19.test.mjs": "b141a3b2499aeb1c02bafdfa3de62b770b9fb511d634faa53674591e495a42bf"
+    "qa/field-inspector-v19.test.mjs": "2dabdbc73cdeb166d999eb03f0bc820a8a5febc14e93ec85c5199499c657b181"
   },
   "staleSources": [],
   "scope": "Actual field UI DOM events with production geometry, material, zone ink, course trigger, image transform and portable field schema. Pointer scrub/dial transactions, keyboard selection, cancellation and actual gallery metadata. Application callbacks are a state/history boundary; main.js integration and browser layout are separate checks.",

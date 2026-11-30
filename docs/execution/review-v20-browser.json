@@ -1,0 +1,468 @@
+{
+  "revision": 20,
+  "status": "PASS",
+  "reviewer": "sites_recovery_independent_browser_evidence_review",
+  "observedAt": "2026-11-30T18:27:19.242Z",
+  "method": "Independent read-only verification of all canonical source hashes, gzip payload and delivered HTML copies; arithmetic review of recorded native DOM bounds and journeys; direct visual inspection of the three saved screenshots. No browser session, tests, build, source or test-file mutation was performed.",
+  "findings": [],
+  "highCriticalFindings": 0,
+  "report": {
+    "file": "qa/responsive-layout-v20.json",
+    "sha256": "1a85fe2ce731ae18400ee8347d0d264ba4ed4aecd642668323581ade261a06fe",
+    "cases": 14,
+    "journeys": 12,
+    "reportedPassed": 26,
+    "reportedFailed": 0,
+    "countMatches": true,
+    "allJourneysMarkedPassed": true,
+    "originalSha256": "9d6c9e2466c8e24a8c7ab3aaac673fd48da2b64da2d94a67b3eba9db1ac1d26e"
+  },
+  "buildVerification": {
+    "sourceFilesVerified": 616,
+    "canonicalSourceManifestMatches": true,
+    "sourceDigest": "2cfcd914323bc97d04052439a2c32e5b28c7b642e7b1a5664500a41e15b9cf1d",
+    "htmlSha256": "bf22eabd841cf566bd2ee20458bdafb34d24058d11c025b5a3f7a709a5e411f0",
+    "payloadSha256": "3ee8a4987d8832a2d7464b582902a803385a83dabb6a8bc32222b1ddb333f69e",
+    "payloadDeclarationMatchesDecompressedBytes": true,
+    "allCasePayloadHashesMatch": true,
+    "buildCopies": [
+      {
+        "file": "main.html",
+        "sha256": "bf22eabd841cf566bd2ee20458bdafb34d24058d11c025b5a3f7a709a5e411f0",
+        "matchesMain": true
+      },
+      {
+        "file": "dist/index.html",
+        "sha256": "bf22eabd841cf566bd2ee20458bdafb34d24058d11c025b5a3f7a709a5e411f0",
+        "matchesMain": true
+      },
+      {
+        "file": "dist/ASA-Robotics-Studio.html",
+        "sha256": "bf22eabd841cf566bd2ee20458bdafb34d24058d11c025b5a3f7a709a5e411f0",
+        "matchesMain": true
+      },
+      {
+        "file": "dist/ASA-Robotics-Studio-v20.html",
+        "sha256": "bf22eabd841cf566bd2ee20458bdafb34d24058d11c025b5a3f7a709a5e411f0",
+        "matchesMain": true
+      }
+    ],
+    "originalBrowserSourceDigest": "3aaf6635a9a2b0c898d236c59881971649ae520a8bff36adb7eae52f88206fdd",
+    "postBrowserQaOnlyChanges": [
+      "qa/rendering-v16.test.mjs",
+      "qa/diagnostics-v17.test.mjs",
+      "qa/editor-recovery-v17.test.mjs",
+      "qa/main-dependencies-v17.mjs",
+      "qa/analog-sensor-v18.test.mjs"
+    ]
+  },
+  "measuredBounds": [
+    {
+      "kind": "field-390",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "issues": []
+    },
+    {
+      "kind": "field-320",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "issues": []
+    },
+    {
+      "kind": "track-image-390",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "issues": []
+    },
+    {
+      "kind": "track-image-320",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "issues": []
+    },
+    {
+      "kind": "track-reloaded-390",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "issues": []
+    },
+    {
+      "kind": "arm-sensors-390",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "issues": []
+    },
+    {
+      "kind": "cpp-blank-390",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "issues": []
+    },
+    {
+      "kind": "python-blank-320",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "issues": []
+    },
+    {
+      "kind": "python-reference-320",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "issues": []
+    },
+    {
+      "kind": "python-native-input-1280",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "issues": []
+    },
+    {
+      "kind": "arm-inspector-1280",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "issues": []
+    },
+    {
+      "kind": "arm-landscape-844",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "issues": []
+    },
+    {
+      "kind": "blocks-1280",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "issues": []
+    },
+    {
+      "kind": "blocks-320",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "issues": []
+    }
+  ],
+  "nativeScratchDrag": {
+    "identity": "Match normalized hat text rather than DOM array order; the dragged SVG group is reordered by Scratch.",
+    "deltas": [
+      {
+        "text": "в начале",
+        "dx": 160,
+        "dy": 212
+      },
+      {
+        "text": "повторять всегда",
+        "dx": 0,
+        "dy": 0
+      }
+    ]
+  },
+  "visualReview": [
+    {
+      "file": "qa/v20-track-image-390.jpg",
+      "sha256": "0558283b0c4836a62bc00803b70da5630d3d81bc399139a2200784b9bf231720",
+      "visuallyInspected": true,
+      "observation": "The 390 px mobile screen keeps navigation, field, selected Tracks tab, image replacement action, image file card, paired scale controls and sensor checkbox inside the panel width. The lower image settings continue inside the visible internal scroller; the page itself does not widen."
+    },
+    {
+      "file": "qa/v20-manipulator-1280.jpg",
+      "sha256": "f9bbd4ef0e4b1a9106ef2d4cb4dd9fd81faa1d4daa9459730d79d45af01bf17d",
+      "visuallyInspected": true,
+      "observation": "The parallel manipulator is visibly rendered in the central scene without clipping. Field/electronics observers and the robot inspector remain separated. The inspector presents tool, gripper and installed-sensor controls; additional controls continue below the fold inside its scroller."
+    },
+    {
+      "file": "qa/v20-blocks-1280.jpg",
+      "sha256": "5f468c5af0ac6c22d95fb112368607ce5822412927431bd8d15326783f1a41f3",
+      "visuallyInspected": true,
+      "observation": "The native Scratch palette and workspace are visible with two readable orange event hats. Their initial placement is near the top-left of the editable area after accounting for the palette. This screenshot documents the initial arrangement; the separately recorded native drag demonstrates mobility."
+    }
+  ],
+  "consoleAssessment": {
+    "reportedInspectedEntries": 374,
+    "reportedExtensionErrors": 374,
+    "reportedApplicationErrors": 0,
+    "countConsistent": true,
+    "classificationProvenance": "The browser QA operator reports all 374 inspected errors as extension metadata transport errors. The saved report contains aggregate classification, not the 374 raw entries, so this independent review verifies consistency but does not claim to have reclassified every entry."
+  },
+  "scopeAssessment": [
+    "14 measured cases plus 12 interaction journeys correctly total 26. The report identifies browser viewport emulation and explicitly excludes physical touch-device testing.",
+    "Measured page/body widths and primary visible container rectangles fit each recorded viewport. withinViewport is understood as the visible application panels; scrollable contents may legitimately extend beyond their clipping container. The source CSS explicitly enables internal image/inspector scrolling.",
+    "The recorded keyboard monitor changes from 0 to 1 under a native A key press. Blank-editor counts, image scale/rotation and saved sensor flags are concrete journey observations, rather than a claim of full hardware validation.",
+    "The Scratch drag record preserves the same two text identities while their DOM order reverses. The start hat moved by 160 x 212 CSS px; the repeat hat did not move.",
+    "The report discloses the unsuccessful initial iframe download capture and limits the successful export/import claim to the top-level native file round trip.",
+    "No browser replay or additional test execution was performed for this review. Existing simulator/render/physics gates remain separate evidence."
+  ],
+  "limits": [
+    "Native journeys were performed by the root browser QA operator; this reviewer checked their saved evidence and did not replay them.",
+    "Only the three supplied screenshots were visually inspected.",
+    "The 374 raw console records are not embedded in the saved browser report.",
+    "Full canonical gate completion and deployment remain separate root tasks.",
+    "This receipt is excluded from canonical build inputs; no frozen source, test or execution-state file was changed."
+  ],
+  "sourceChangedDuringReview": [],
+  "revalidatedAt": "2026-11-30T18:48:02.657Z",
+  "qaOnlyRevalidations": [
+    {
+      "status": "PASS",
+      "observedAt": "2026-11-30T18:34:20.082Z",
+      "priorReviewSha256": "ba7228358088dda036333a868cd00cdfd9a7f405efaffd31ecaa4ff6f7d8224a",
+      "method": "Read-only comparison of the updated browser disclosure and complete canonical manifest; restored the previous test hash in memory to prove the one-file delta; independently hashed existing HTML and decompressed payload. Inspected the changed test and production stroke geometry without executing either.",
+      "changedCanonicalInputs": [
+        {
+          "path": "qa/rendering-v16.test.mjs",
+          "previousSha256": "75dcdb4c68fdf6e2c66ccfee7a43579638a2601db121f215ca0b4342d7ed4ba1",
+          "currentSha256": "714f3027eef67d49d38f3292814dbada8466725d44d4dd076400f99be730b6c5"
+        }
+      ],
+      "unchangedCanonicalInputs": 615,
+      "originalBrowserSourceDigest": "3aaf6635a9a2b0c898d236c59881971649ae520a8bff36adb7eae52f88206fdd",
+      "currentSourceDigest": "b541fa7197f5bdbb916813b97fa188195ddc607b286f1be296d4eba8da85372c",
+      "restoredOriginalManifestDigest": "3aaf6635a9a2b0c898d236c59881971649ae520a8bff36adb7eae52f88206fdd",
+      "productSourceChanged": false,
+      "browserRetestRequiredForThisDelta": false,
+      "artifactIdentity": {
+        "htmlSha256": "bf22eabd841cf566bd2ee20458bdafb34d24058d11c025b5a3f7a709a5e411f0",
+        "payloadSha256": "3ee8a4987d8832a2d7464b582902a803385a83dabb6a8bc32222b1ddb333f69e",
+        "allFourBuildCopiesByteIdentical": true,
+        "unchangedFromOriginalBrowserReview": true
+      },
+      "disclosureAssessment": "The browser report retains originalBrowserSourceDigest, names the exact QA-only path and both test hashes, explains the canonical rebuild with identical product bytes, and does not claim a second browser run.",
+      "testAssessment": [
+        "The removed p.count===12 assertion encoded the old two-quad triangulation and was invalid once already-reviewed production geometry gained endpoint caps and an outside-turn join.",
+        "The replacement requires nonempty drawable triangles and finite coordinates; it retains the original measured world-height range, 1e-5 m surface lift, depthWrite:false, noPick:true and empty-stroke behavior.",
+        "Every vertex must remain within half of the requested 2 mm stroke width from the actual X/Z path. Both X/Z bounds must agree with the path extrema plus the 1 mm cap radius within 1e-7 m.",
+        "Five non-vacuous ray probes inspect actual render triangles at the start cap, flat section, outside corner, rising section and end cap. Every hit must have the independently specified measured or interpolated height within 1e-7 m.",
+        "Three negative ray probes reject extension beyond either cap and an unwanted diagonal bridge through the empty interior of the turn.",
+        "Calling THREE.Mesh.prototype.raycast directly is appropriate because the production mesh intentionally disables selection raycasts; the noPick behavior is separately retained as an assertion. The test changes neither geometry nor rendering state to obtain a pass.",
+        "The surrounding six checks are unchanged. The new assertions validate stroke behavior and are stronger than an exact allocation count; they do not weaken the physical-height requirement."
+      ],
+      "existingAuthorFocusedReport": {
+        "file": "assets/validation/rendering-v16.json",
+        "sha256": "040721e4f31bccc5bffd56cd6dc817f6cf96c56446eefe27dc30486ea7cf4d24",
+        "passed": 7,
+        "failed": 0,
+        "sourceMatchesCurrent": true,
+        "penContactGeometry": {
+          "vertices": 93,
+          "bounds": {
+            "min": [
+              0.0989999994635582,
+              0.030009999871253967,
+              0.0989999994635582
+            ],
+            "max": [
+              0.12099999934434891,
+              0.0400100015103817,
+              0.12099999934434891
+            ]
+          },
+          "width": 0.002,
+          "contactProbes": 5,
+          "emptyProbes": 3
+        },
+        "note": "Read from the existing author/gate report; the reviewer did not rerun tests."
+      },
+      "testsRunByReviewer": 0,
+      "sourceChangedDuringReview": []
+    },
+    {
+      "status": "PASS",
+      "observedAt": "2026-11-30T18:40:04.490Z",
+      "priorReviewSha256": "9611561c59f9b1a045ac183776f0dd3c8066ac4ee5a8aef22f3dc4e335c83511",
+      "method": "Read-only inspection of the three latest QA diffs and existing focused reports, reconstruction of both prior canonical manifests from the disclosed test hashes, and independent SHA-256 verification of all existing production output copies. No tests or production functions were executed.",
+      "cumulativeChangedCanonicalInputs": [
+        {
+          "path": "qa/rendering-v16.test.mjs",
+          "previousSha256": "75dcdb4c68fdf6e2c66ccfee7a43579638a2601db121f215ca0b4342d7ed4ba1",
+          "currentSha256": "714f3027eef67d49d38f3292814dbada8466725d44d4dd076400f99be730b6c5"
+        },
+        {
+          "path": "qa/diagnostics-v17.test.mjs",
+          "previousSha256": "7d25d9ce95ac91c522f69b358d01ea95b447b88f36c6576a923922f326752394",
+          "currentSha256": "4c978a13aa8a1f1299d3d86724d1b73f5df532a0944aa80f4f692b1ff7068d4b"
+        },
+        {
+          "path": "qa/editor-recovery-v17.test.mjs",
+          "previousSha256": "fbfbc47554e68623e25233f3c9e8325fe15a2fb15e305f601a035b482da31dcd",
+          "currentSha256": "df3f4c830bd3e79389bd8043baa47dc1ca5c15316d5ff7c5c5e1cc04d25d0fbc"
+        },
+        {
+          "path": "qa/main-dependencies-v17.mjs",
+          "previousSha256": "f9b6bfe3004275000b61912118ed5254b8a7418cac88b985dc424c1b90127a4a",
+          "currentSha256": "2d1cc8c700442dc84bf7b7292b19b619a11d6d06c0e78bd0b87f8554b4f86a86"
+        }
+      ],
+      "latestChangedCanonicalInputs": [
+        "qa/diagnostics-v17.test.mjs",
+        "qa/editor-recovery-v17.test.mjs",
+        "qa/main-dependencies-v17.mjs"
+      ],
+      "unchangedCanonicalInputs": 612,
+      "originalBrowserSourceDigest": "3aaf6635a9a2b0c898d236c59881971649ae520a8bff36adb7eae52f88206fdd",
+      "previousReviewSourceDigest": "b541fa7197f5bdbb916813b97fa188195ddc607b286f1be296d4eba8da85372c",
+      "currentSourceDigest": "2a0081ba9ab3076e9765d9b4554ba35ba990dd4cb2fce4de6bd7703b1dfb5bf6",
+      "restoredOriginalManifestDigest": "3aaf6635a9a2b0c898d236c59881971649ae520a8bff36adb7eae52f88206fdd",
+      "restoredPreviousReviewManifestDigest": "b541fa7197f5bdbb916813b97fa188195ddc607b286f1be296d4eba8da85372c",
+      "helperPriorBytesProof": {
+        "path": "qa/main-dependencies-v17.mjs",
+        "method": "Remove only the normalizeManipulator identifier from its actual import and dependency export in memory; this reconstructs the pre-change helper bytes.",
+        "previousSha256": "f9b6bfe3004275000b61912118ed5254b8a7418cac88b985dc424c1b90127a4a",
+        "matchesDisclosure": true
+      },
+      "productSourceChanged": false,
+      "artifactIdentity": {
+        "htmlSha256": "bf22eabd841cf566bd2ee20458bdafb34d24058d11c025b5a3f7a709a5e411f0",
+        "payloadSha256": "3ee8a4987d8832a2d7464b582902a803385a83dabb6a8bc32222b1ddb333f69e",
+        "allFourBuildCopiesByteIdentical": true,
+        "unchangedFromOriginalBrowserReview": true
+      },
+      "disclosureAssessment": "The updated array names all four QA-only changes since the original browser run, retains the original browser source digest and old/current per-file hashes, and binds the current manifest through byte-identical HTML and runtime payload. It does not claim a new browser run.",
+      "testAssessment": [
+        "qa/main-dependencies-v17.mjs directly imports normalizeManipulator from the production manipulator module and exports that function in the frozen dependency map. The input lifecycle and sensor-setting bindings are also direct production imports, already present in the originally browser-tested helper. No no-op replacement is introduced for any newly required dependency.",
+        "The diagnostics VM contexts and editor-recovery VM contexts spread the real MAIN_DEPENDENCIES_V17 map before their existing context-specific values. Explicit runtime functions remain real imported production functions; unchanged rendering/storage boundary doubles do not replace input clearing or manipulator normalization.",
+        "The pagehide check evaluates the exact registration extracted from current main.js. It installs real input listeners, enables real manipulator capabilities and dispatches real JSDOM keyboard and pointer events to populate the production ephemeral snapshot.",
+        "persisted:true must clear keys and pointer while retaining listeners, demonstrated by repopulating input afterward. persisted:false must clear input and dispose listeners, demonstrated by later events leaving the snapshot empty. Existing diagnostics history and disposal assertions remain present.",
+        "The Reset scenario creates a real parallel manipulator, enables its keyboard sensor, executes the extracted production reset function with the actual normalizer, and compares the full resulting arm configuration with the authored configuration.",
+        "Editor save/recovery checks and previous runtime assertions are retained. Evidence source lists now include the actual input module and shared dependency file, avoiding an untracked harness dependency.",
+        "The previously accepted pen-geometry QA change remains the fourth cumulative QA-only delta; no product or browser artifact changed in either revalidation."
+      ],
+      "existingAuthorFocusedReports": [
+        {
+          "file": "assets/validation/diagnostics-v17.json",
+          "sha256": "91aeda12cc148c2f321f97d5025883e48c7959f3567463bb305d0aa5bd5f2830",
+          "passed": 10,
+          "failed": 0,
+          "sourceMatchesCurrent": true
+        },
+        {
+          "file": "assets/validation/editor-recovery-v17.json",
+          "sha256": "fd90d8c3c98eee935a58fe965555f7c502936cd7220921f5ada6b59331f1ccc9",
+          "passed": 17,
+          "failed": 0,
+          "sourceMatchesCurrent": true
+        }
+      ],
+      "focusedPassed": 27,
+      "testsRunByReviewer": 0,
+      "sourceChangedDuringReview": [],
+      "limits": [
+        "Synthetic JSDOM pagehide events verify production callback behavior and real listener lifecycle; this review does not claim a new native-browser bfcache navigation.",
+        "The root canonical gate is separate and was not run or altered by this reviewer."
+      ]
+    },
+    {
+      "status": "PASS",
+      "observedAt": "2026-11-30T18:48:02.657Z",
+      "priorReviewSha256": "a4008833e30e077cc7ae3c5a9f03dddcd5b8dfec87aa6e9c9a1e00a2574e3d93",
+      "method": "Read-only review of the exact analog-sensor QA diff and production capability guards; byte comparisons of unchanged matrix definitions; cryptographic reconstruction of original and preceding manifests; verification of existing canonical build and focused reports. No build, test or production API was executed.",
+      "cumulativeChangedCanonicalInputs": [
+        {
+          "path": "qa/rendering-v16.test.mjs",
+          "previousSha256": "75dcdb4c68fdf6e2c66ccfee7a43579638a2601db121f215ca0b4342d7ed4ba1",
+          "currentSha256": "714f3027eef67d49d38f3292814dbada8466725d44d4dd076400f99be730b6c5"
+        },
+        {
+          "path": "qa/diagnostics-v17.test.mjs",
+          "previousSha256": "7d25d9ce95ac91c522f69b358d01ea95b447b88f36c6576a923922f326752394",
+          "currentSha256": "4c978a13aa8a1f1299d3d86724d1b73f5df532a0944aa80f4f692b1ff7068d4b"
+        },
+        {
+          "path": "qa/editor-recovery-v17.test.mjs",
+          "previousSha256": "fbfbc47554e68623e25233f3c9e8325fe15a2fb15e305f601a035b482da31dcd",
+          "currentSha256": "df3f4c830bd3e79389bd8043baa47dc1ca5c15316d5ff7c5c5e1cc04d25d0fbc"
+        },
+        {
+          "path": "qa/main-dependencies-v17.mjs",
+          "previousSha256": "f9b6bfe3004275000b61912118ed5254b8a7418cac88b985dc424c1b90127a4a",
+          "currentSha256": "2d1cc8c700442dc84bf7b7292b19b619a11d6d06c0e78bd0b87f8554b4f86a86"
+        },
+        {
+          "path": "qa/analog-sensor-v18.test.mjs",
+          "previousSha256": "59cf56b9b3ca6e0b8a67030d16e3d95e38a3d697e91621f8dd077fcf0cb652d6",
+          "currentSha256": "42ac5ce609a0589bcfc303b0d76c9b0057b6cb217c20fd099a9803c99ed4e08c"
+        }
+      ],
+      "latestChangedCanonicalInputs": [
+        "qa/analog-sensor-v18.test.mjs"
+      ],
+      "unchangedCanonicalInputs": 611,
+      "originalBrowserSourceDigest": "3aaf6635a9a2b0c898d236c59881971649ae520a8bff36adb7eae52f88206fdd",
+      "previousReviewSourceDigest": "2a0081ba9ab3076e9765d9b4554ba35ba990dd4cb2fce4de6bd7703b1dfb5bf6",
+      "currentSourceDigest": "2cfcd914323bc97d04052439a2c32e5b28c7b642e7b1a5664500a41e15b9cf1d",
+      "restoredOriginalManifestDigest": "3aaf6635a9a2b0c898d236c59881971649ae520a8bff36adb7eae52f88206fdd",
+      "restoredPreviousReviewManifestDigest": "2a0081ba9ab3076e9765d9b4554ba35ba990dd4cb2fce4de6bd7703b1dfb5bf6",
+      "productSourceChanged": false,
+      "artifactIdentity": {
+        "htmlSha256": "bf22eabd841cf566bd2ee20458bdafb34d24058d11c025b5a3f7a709a5e411f0",
+        "payloadSha256": "3ee8a4987d8832a2d7464b582902a803385a83dabb6a8bc32222b1ddb333f69e",
+        "allFourBuildCopiesByteIdentical": true,
+        "unchangedFromOriginalBrowserReview": true,
+        "canonicalBuildReportMatchesCurrentManifest": true
+      },
+      "matrixPreservation": {
+        "scenarioDefinitionByteIdentical": true,
+        "loopDefinitionByteIdentical": true,
+        "scenarios": 8,
+        "languages": 3,
+        "controlModes": 2,
+        "totalCombinations": 48,
+        "unchangedOutputExpectations": 45,
+        "explicitAbsentSimpleSensorErrorExpectations": 3,
+        "rawAdcAssertionsRetainedForAll48": true,
+        "pullupAssertionsRetainedForAll48": true,
+        "digitalLineFalseAssertionsRetainedForAll48": true
+      },
+      "testAssessment": [
+        "All eight scenarios and the Blocks/C++/Python by simple/Arduino nested loops are unchanged. No case is skipped or excluded.",
+        "Only no-sensor plus simple control expects the exact error Не установлен датчик линии in the three runtimes. This agrees with the already-reviewed capability guards in block evaluation and the text source bridge: an absent high-level sensor must not return fabricated optical values.",
+        "Raw analogRead and INPUT_PULLUP expectations remain asserted independently in all 48 cases. The disconnected, power-off, switch-off, no-battery, no-controller, unreadable and nonfinite cases retain their previous behavior, as does no-sensor in Arduino mode.",
+        "execute defaults expectedError to null. It breaks on the first runtime error and then asserts exact equality, so unexpected errors still fail rather than being ignored. Expected-error cases additionally assert the public runtime error and an empty serial buffer.",
+        "All 45 non-error combinations retain the same exact three serial values. Raised sensor height, unreadable rays, powered-off analog state, ADC alias/count checks, native C++ helper execution and other suite checks remain present.",
+        "The evidence source list now includes the real capability and source-bridge modules which determine this contract. No production code, guard, threshold or source compiler behavior was changed to obtain a pass."
+      ],
+      "disclosureAssessment": "The browser report transparently appends the fifth QA-only path and old/current hashes, preserves originalBrowserSourceDigest, and binds the current inputs through the unchanged browser-tested HTML and payload. It makes no claim that the native browser journeys were rerun.",
+      "existingAuthorFocusedReport": {
+        "file": "assets/validation/analog-sensor-v18.json",
+        "sha256": "20aa705ef8e8701fb1bd3f6a1046f857e701dce691bdbfdf4dc7db2e2ab4ec5a",
+        "passed": 13,
+        "failed": 0,
+        "sourceMatchesCurrent": true,
+        "note": "Existing author/gate evidence read by the reviewer; no tests rerun."
+      },
+      "testsRunByReviewer": 0,
+      "sourceChangedDuringReview": [],
+      "limits": [
+        "This is a source and evidence revalidation, not another native-browser execution.",
+        "The canonical gate is already running under root control and remains separate evidence."
+      ]
+    }
+  ]
+}

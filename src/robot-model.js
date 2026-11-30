@@ -1,4 +1,5 @@
 import {createEncoderV19} from './encoder-v19.js';
+import {encoderPatternV20} from './encoder-pattern-v20.js';
 import {SMART_TCRT_AO_V19,isSmartAnalogLineSensorV19,smartAnalogLinePlacementsV19} from './line-sensor-v19.js';
 import {QTR_1A_V18,isQtr1aV18,qtr1aPlacementsV18} from './line-sensor-v18.js';
 import {buildRoundPart,buildRoundSupports,getRoundPlacementOptions,getRoundLinePlacements} from './round-platform-v8.js';
@@ -574,7 +575,7 @@ export function getRobotMassProperties(config) {
   if (l.p.driver) {const p=resolvedPlacement(config,'driver');parts.push({slot:'driverInsulators',mass:4*number(userChassisModels['board-spacer-4-v7']?.massEstimateKg,.0001156),quantity:4,x:p.x,y:p.y-.002,z:p.z});}
   for(const side of [-1,1]){
     const suffix=side<0?'Left':'Right',wheel=l.wheels['wheel'+suffix];
-    if(l.p['motor'+suffix]&&l.p['wheel'+suffix])parts.push({slot:'encoder'+suffix,mass:l.roundV8?.004:.006,quantity:1,x:wheel.x,y:wheel.y,z:wheel.z});
+    if(l.p['motor'+suffix]&&l.p['wheel'+suffix])parts.push({slot:'encoder'+suffix,mass:l.p['wheel'+suffix]==='wheel-n20-42'?.003:.006,quantity:1,x:wheel.x,y:wheel.y,z:wheel.z});
   }
   parts.push(...customPartMassRecords(config));
   const totalMass = parts.reduce((n, p) => n + p.mass, 0);
@@ -711,9 +712,9 @@ export function createRobotModel(config, onField = false) {
       const node = addPart(wheelSlot, [wheelPose.x, wheelPose.y, wheelPose.z], [side * .110, .022, 0], spin);
       node.rotation.y = wheelPose.rotation;
       if(p[motorSlot]){
-        const encoder=createEncoderV19({side,wheelWidth:number(spec(wheelSlot).width,.015),compact:l.roundV8});
+        const pattern=encoderPatternV20({parts:p},side<0?'left':'right'),encoder=createEncoderV19({side,wheelWidth:number(spec(wheelSlot).width,.015),compact:pattern.kind==='wheel-apertures'});
         spin.add(encoder.disk);node.add(encoder.sensor);
-        node.userData.encoderPpr=20;
+        node.userData.encoderPpr=pattern.pulsesPerRevolution;
       }
     }
   }

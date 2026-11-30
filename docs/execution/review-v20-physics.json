@@ -1,0 +1,202 @@
+{
+  "revision": 20,
+  "reviewer": "repo_recovery",
+  "status": "PASS",
+  "observedAt": "2026-11-30T18:11:55.229Z",
+  "independentOfPhysicsAuthor": true,
+  "method": "Read-only independent source/diff and contract review; actual production resetSimulation/stepSimulation probes for missing optical layers. No source/test mutation and no suite/gate execution by reviewer. After author fixes, re-read shared optical contracts and independently re-executed six production probes without writing source/tests or invoking suites.",
+  "reviewedPaths": [
+    "qa/robot-feedback-v20.test.mjs",
+    "src/encoder-pattern-v20.js",
+    "src/encoder-v19.js",
+    "src/field-image-v13.js",
+    "src/field-runtime-v9.js",
+    "src/field-surfaces-v19.js",
+    "src/field-zones-v17.js",
+    "src/layout-settings-v6.js",
+    "src/manipulator-physics-v16.js",
+    "src/manipulator-sensor-contract-v20.js",
+    "src/manipulator-sensors-v20.js",
+    "src/manipulator-v15.js",
+    "src/motor-telemetry-v19.js",
+    "src/pen-strokes-v16.js",
+    "src/physics.js",
+    "src/robot-model.js",
+    "src/robot-presets-v14.js"
+  ],
+  "sourceSha256": {
+    "qa/robot-feedback-v20.test.mjs": "b40025e6e321d06e4271f9a130fb3cac0f3bb07f5c50bebae99cd5ebb0ed62e8",
+    "src/encoder-pattern-v20.js": "d6cd050a708e9240288f319726862ebb2bc20cd70389e15ee93bdb1a267d832b",
+    "src/encoder-v19.js": "b809b45c36ba2c0644591035e08944d19b31a576e7946e5ffdaa10e9dbeefa63",
+    "src/field-image-v13.js": "667cac7d719a0efcac2179b2818d823cef687b11ebabf723b42abd5bbde9a6aa",
+    "src/field-runtime-v9.js": "0b4313647f4b365f4bcfa08a497064c7043d6184600185aaa82199087b57eb94",
+    "src/field-surfaces-v19.js": "4211dff8a2bc61ea337c5a4f4459a2b384c4ffd1f046c5f319b38970ce1b2343",
+    "src/field-zones-v17.js": "850b9bf98091cca5ddea5a553ec28872313e9c70170ecdf4437b3bf9f9ce9422",
+    "src/layout-settings-v6.js": "528fee53b38ba8193b9574a5b80b21b983858499013961332df6422b5cbcf24b",
+    "src/manipulator-physics-v16.js": "d65f507c8be41f09b60b0ff2b799479e07d54363c30dfc03273e9898151b1fd8",
+    "src/manipulator-sensor-contract-v20.js": "ae7dd6dff4107f6208859dd4b66e7898691ddc1976933df9894614abc4795056",
+    "src/manipulator-sensors-v20.js": "2bc0c2b61dc53d6d4bc52d1df016f46a8976d8fb73cbf171b10dbf3426ad9296",
+    "src/manipulator-v15.js": "35c1d9184483cfccce44782131d5bee6bacb3871fdb8ffddb51a78b744959bb1",
+    "src/motor-telemetry-v19.js": "361c36f7211ca3b4f723f16c92113f43566204456b5e9bad20ebf09fad9aaf17",
+    "src/pen-strokes-v16.js": "dcf9fb9a042fef7ad43b74df2944090aeb9f8e838a3969c404b0e7ff15415b0e",
+    "src/physics.js": "43a83248a7466ea337b81aca15afa7afb4ff5674b9f25dd6dfbb99fc73c004ed",
+    "src/robot-model.js": "a3ca564118d0a7c15ff410a23cc9b72059d13c306bb743b8750da68d0032e379",
+    "src/robot-presets-v14.js": "e1d8638d004910a5b1d1e986a2220c79cb5f7f315d5e7afb018075b67b61b8f3"
+  },
+  "reviewedDigestSha256": "5e571b06bf56485913401f87fcb593dc7f8e444fe887105e373fa7c7876d87e4",
+  "digestMethod": "SHA-256 of sorted UTF-8 path + space + SHA-256(file bytes) + LF records",
+  "findings": [
+    {
+      "id": "V20-REVIEW-PHYSICS-01",
+      "severity": "medium",
+      "status": "RESOLVED",
+      "path": "src/manipulator-sensors-v20.js",
+      "function": "manipulatorSurfaceColorV20",
+      "finding": "Manipulator color sensor ignores enabled coloured zone rims despite the existing Sensors see zone UI control.",
+      "reproduction": {
+        "robot": "parallel gripper, angles [0,50,20,0], color:true",
+        "hit": [
+          0.001380076051342858,
+          0,
+          -0.24110062494823342
+        ],
+        "zone": "checkpoint, 0.3m diameter, centerX=hitX-0.1492, centerZ=hitZ, y=0, color #ff0000, inkEnabled:true",
+        "existingZoneReflectance": 0.2126,
+        "actualColor": {
+          "r": 240,
+          "g": 240,
+          "b": 240
+        },
+        "expectedColor": {
+          "r": 255,
+          "g": 0,
+          "b": 0
+        }
+      },
+      "requestedResolution": "Respect zoneInkEnabledV17, zoneDistanceV17, zoneShapeV17, scale, rotation and support height; preserve authored-line priority.",
+      "resolution": "Zone paint now uses enabled shared rim geometry, scale, rotation, defaults and support elevation before authored lines.",
+      "afterFixColor": {
+        "r": 255,
+        "g": 0,
+        "b": 0
+      }
+    },
+    {
+      "id": "V20-REVIEW-PHYSICS-02",
+      "severity": "medium",
+      "status": "RESOLVED",
+      "path": "src/manipulator-sensors-v20.js",
+      "function": "manipulatorSurfaceColorV20",
+      "finding": "Manipulator color sensor ignores enabled painted circular-field boundary, inconsistent with existing opticalSurfaceReflectance.",
+      "reproduction": {
+        "field": "circle diameter 0.6m, lineBoundary:true, boundaryColor #ff0000, boundaryWidth .02m",
+        "hit": [
+          0.1785230759581833,
+          0,
+          -0.24110062494823342
+        ],
+        "radius": 0.3,
+        "actualColor": {
+          "r": 240,
+          "g": 240,
+          "b": 240
+        },
+        "expectedColor": {
+          "r": 255,
+          "g": 0,
+          "b": 0
+        }
+      },
+      "requestedResolution": "Respect circular boundary enable/color/width on ground with existing optical layer ordering.",
+      "resolution": "Ground circular boundary now uses shared field bounds plus enable flag, actual colour and width before zones and authored lines.",
+      "afterFixColor": {
+        "r": 255,
+        "g": 0,
+        "b": 0
+      }
+    }
+  ],
+  "reviewedWithoutAdditionalFindings": [
+    "N20 five actual wheel apertures and TT twenty-slot disk share selected per-wheel PPR with telemetry; raw angle remains continuous and encoder angle quantized.",
+    "Readers remain outside rotating spin while disks/wheels rotate; inboard geometry and mass selection agree with pattern selection.",
+    "Installed wrist sensor solids and world rays use common physical mount contract and both root/tool rotations.",
+    "Sensor ray masks exclude arm and allow held object; removed sensors/no-hit values are explicit; readings refresh before fixed-step program callbacks and on zero-time sampling.",
+    "Sphere gripper checks actual pad-span chord in tool coordinates and both contacts before LockConstraint; mass/size/release limits remain.",
+    "Pen points remain physical contact samples at world elevation; first dot and outside joins have bounded geometry; raised pen stops sampling.",
+    "New line sensor defaults preserve explicit saved layouts."
+  ],
+  "existingEvidence": {
+    "path": "assets/validation/robot-feedback-v20.json",
+    "passed": 12,
+    "failed": 0,
+    "sourceHashMismatches": [],
+    "reportSha256": "bc58a3fbed3871be6fc3dcd77123fb6aac6f6f9ae6688fd83b4f5dddac1ede18",
+    "reviewerDidNotRerunSuite": true
+  },
+  "limits": [
+    "No physical hardware calibration",
+    "No browser painting/layout or physical device performance review",
+    "Canonical gate and exact-SHA CI are root responsibilities"
+  ],
+  "beforeFixDigestSha256": "7273a7809537f2399b5a017909ffb66d3c30bbb5839be7dde177b3c425346ed1",
+  "findingsResolved": [
+    "V20-REVIEW-PHYSICS-01",
+    "V20-REVIEW-PHYSICS-02"
+  ],
+  "remainingFindings": [],
+  "independentRecheck": {
+    "productionProbes": 6,
+    "passed": 6,
+    "failed": 0,
+    "observations": [
+      {
+        "label": "enabled checkpoint",
+        "rgb": [
+          255,
+          0,
+          0
+        ]
+      },
+      {
+        "label": "disabled checkpoint",
+        "rgb": [
+          240,
+          240,
+          240
+        ]
+      },
+      {
+        "label": "authored guide above checkpoint",
+        "rgb": [
+          18,
+          52,
+          86
+        ]
+      },
+      {
+        "label": "enabled circular boundary",
+        "rgb": [
+          255,
+          0,
+          0
+        ]
+      },
+      {
+        "label": "disabled circular boundary",
+        "rgb": [
+          240,
+          240,
+          240
+        ]
+      },
+      {
+        "label": "changed circular boundary colour",
+        "rgb": [
+          34,
+          68,
+          238
+        ]
+      }
+    ]
+  }
+}

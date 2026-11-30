@@ -19,6 +19,7 @@ import {stepManipulatorPhysics,updateManipulatorAttachment,finishManipulatorTool
 import {stepDriveModelV17,resetDriveModelV17} from './drive-model-v17.js';
 import {checkpointInkAt} from './field-zones-v17.js';
 import {resetManipulatorTaskV17,updateManipulatorTaskV17,invalidateManipulatorTaskCubeV17} from './manipulator-task-runtime-v17.js';
+import {updateManipulatorSensorsV20} from './manipulator-sensors-v20.js';
 
 /**
  * Browser-local robotics runtime.
@@ -180,7 +181,7 @@ export function getTerrainClearance(state, pose=state.sim,{fixedOnly=false}={}) 
 
 function signature(state) {
   const r = robotDims(state), f = fieldSize(state);
-  return JSON.stringify([f.width, f.depth, f.circle,fieldHasBorders(state.field),r.width, r.depth, r.track, r.radiusL, r.radiusR,(robotProfiles.get(state)||refreshRobotProfile(state)).contactKey,state.robot.manipulator?.kind,state.robot.manipulator?.tool, state.robot.parts?.servo, state.robot.parts?.chassis, state.robot.placements?.servo, state.robot.servoLevel, state.robot.parts?.topPlate, state.robot.parts?.standoffs, (state.objects || []).filter(o => !trackTypes.has(o.type)&&o.type!=='zone').map(o => [o.id, o.type, o.width, o.depth, o.height, o.radius, o.scale, o.mass,o.locked,o.material, ...(isMovableFieldObject(o) ? [] : [o.x, o.z, o.y, o.rotation,o.quaternion])])]);
+  return JSON.stringify([f.width, f.depth, f.circle,fieldHasBorders(state.field),r.width, r.depth, r.track, r.radiusL, r.radiusR,(robotProfiles.get(state)||refreshRobotProfile(state)).contactKey,state.robot.manipulator?.kind,state.robot.manipulator?.tool,state.robot.manipulator?.sensors?.distance,state.robot.manipulator?.sensors?.color, state.robot.parts?.servo, state.robot.parts?.chassis, state.robot.placements?.servo, state.robot.servoLevel, state.robot.parts?.topPlate, state.robot.parts?.standoffs, (state.objects || []).filter(o => !trackTypes.has(o.type)&&o.type!=='zone').map(o => [o.id, o.type, o.width, o.depth, o.height, o.radius, o.scale, o.mass,o.locked,o.material, ...(isMovableFieldObject(o) ? [] : [o.x, o.z, o.y, o.rotation,o.quaternion])])]);
 }
 
 function addBox(ctx, size, position, yaw = 0, material = ctx.staticMaterial,object=null) {
@@ -1013,6 +1014,7 @@ export function resetSimulation(state,{preserveObjectPose=false}={}) {
   contexts.delete(state);
   const ctx = createContext(state); syncExternalProps(ctx, state);
   state.sim.distance = senseDistance(ctx, state, { sensorConnected: state.circuit?.sensorConnected !== false });
+  updateManipulatorSensorsV20(ctx,state,{tilePaths});
   resetCourse(state);
   resetManipulatorTaskV17(state);
   return state;
@@ -1030,6 +1032,7 @@ export function stepSimulation(state, dt, commands = {}) {
   if(!ctx.robotDynamic)positionRobotBody(ctx, sim);
   sim.distance = senseDistance(ctx, state, commands);
   sampleLineSensors(ctx, state, commands);
+  updateManipulatorSensorsV20(ctx,state,{tilePaths});
   // Inspector/preview refreshes may request a zero-time sensor sample. They
   // must not brake motors or erase actuator inertia while a program is running.
   if(n(dt)<=0)return sim;
@@ -1048,7 +1051,7 @@ export function stepSimulation(state, dt, commands = {}) {
       finishManipulatorTools(ctx,state);
       emitSlidingContacts(ctx,state);ctx.lastRobotPose=robotPose(sim);ctx.editorAccumulator-=FIXED_DT;
     }
-    writeProps(ctx,state);sim.distance=senseDistance(ctx,state,commands);sampleLineSensors(ctx,state,commands);return sim;
+    writeProps(ctx,state);sim.distance=senseDistance(ctx,state,commands);sampleLineSensors(ctx,state,commands);updateManipulatorSensorsV20(ctx,state,{tilePaths});return sim;
   }
   // The host supplies elapsed time. Clamp only long background-tab gaps; all
   // ordinary frames are accumulated and integrated at the same fixed step.
@@ -1063,6 +1066,7 @@ export function stepSimulation(state, dt, commands = {}) {
     sim.distance = senseDistance(ctx, state, commands);
     if(typeof commands.programStep==='function'){
       sampleLineSensors(ctx,state,commands);
+      updateManipulatorSensorsV20(ctx,state,{tilePaths});
       const drive=commands.programStep(FIXED_DT);
       commands.programDrive=drive&&typeof drive==='object'?drive:null;
       if(ctx.manipulatorTool!==(state.robot.manipulator?.tool||null)){
@@ -1104,6 +1108,7 @@ export function stepSimulation(state, dt, commands = {}) {
   writeProps(ctx, state);
   sim.distance = senseDistance(ctx, state, commands);
   sampleLineSensors(ctx, state, commands);
+  updateManipulatorSensorsV20(ctx,state,{tilePaths});
   return sim;
 }
 

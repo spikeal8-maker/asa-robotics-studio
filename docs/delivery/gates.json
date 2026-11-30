@@ -105,13 +105,16 @@
     "assets/validation/robot-sensors-v19.json",
     "assets/validation/motor-telemetry-v19.json",
     "assets/validation/manipulator-v19.json",
-    "assets/validation/studio-v19.json"
+    "assets/validation/studio-v19.json",
+    "assets/validation/catalog-render-v20.json",
+    "assets/validation/program-feedback-v20.json",
+    "assets/validation/robot-feedback-v20.json"
   ],
   "separateAcceptance": [
     {
       "kind": "browserJourney",
       "requiredForRelease": true,
-      "evidence": "qa/responsive-layout-v19.json",
+      "evidence": "qa/responsive-layout-v20.json",
       "note": "Run and review against the final built HTML; viewport checks are not a physical touch-device test."
     },
     {

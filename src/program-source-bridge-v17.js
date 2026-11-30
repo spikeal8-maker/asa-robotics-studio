@@ -1,8 +1,10 @@
 /** Explicit Studio host extension for the ASA Lab bounded Arduino interpreter.
  * Inputs are observations from the simulation, never access to route geometry.
  * Commands are returned as records; this module cannot mutate a robot or DOM. */
+import {readProgramSensorValueV20,requireProgramSensorV20,requireProgramHardwareDistanceV20} from './manipulator-inputs-v20.js';
 import {readMotorTelemetryV19} from './program-simple-v16.js';
 export const STUDIO_VALUE_CALLS_V17=Object.freeze({
+  _asaColor:[1,1],_asaKeyPressed:[1,1],_asaPointerX:[0,0],_asaPointerY:[0,0],
   _asaDistance:[0,0],_asaReflection:[1,1],_asaLine:[1,1],_asaPulse:[2,3],
   _asaMotorAngle:[1,1],_asaMotorTurns:[1,1],_asaMotorPower:[1,1],
   _asaServoRead:[1,1],_asaFmod:[2,2],_asaInt:[1,1],_asaFloorDiv:[2,2],
@@ -22,12 +24,16 @@ export function studioValueV17(name,args,inputs,validateOnly=false){
   if(validateOnly)return 0;
   args.forEach(finite);
   const observation=inputs?.__studio||{};
-  if(name==='_asaDistance')return finite(observation.distanceCm??999);
+  const capability={_asaDistance:'distance',_asaReflection:'reflection',_asaLine:'line',_asaMotorAngle:'motor',_asaMotorTurns:'motor',_asaMotorPower:'motor'}[name];if(capability)requireProgramSensorV20(observation.capabilities,capability);
+  if(name==='_asaColor')return readProgramSensorValueV20(observation,'color',args[0]);
+  if(name==='_asaKeyPressed')return readProgramSensorValueV20(observation,'keyboard',args[0]);
+  if(name==='_asaPointerX'||name==='_asaPointerY')return readProgramSensorValueV20(observation,name==='_asaPointerX'?'pointerX':'pointerY');
+  if(name==='_asaDistance')return observation.isManipulator?readProgramSensorValueV20(observation,'distance'):finite(observation.distanceCm??999);
   if(name==='_asaReflection')return finite(observation.reflection?.[index(args[0])]??1023);
   if(name==='_asaLine')return observation.line?.[index(args[0])]?1:0;
   if(name==='_asaMotorAngle'||name==='_asaMotorTurns'||name==='_asaMotorPower')return readMotorTelemetryV19(observation.motorTelemetry,args[0],{_asaMotorAngle:'angleDeg',_asaMotorTurns:'revolutions',_asaMotorPower:'powerW'}[name]);
   if(name==='_asaServoRead'){if(args[0]!==3)throw new SyntaxError('Сервопривод стандартной схемы подключён к D3');return finite(observation.servoAngle??0);}
-  if(name==='_asaPulse'){if(args[0]!==observation.echoPin)throw new SyntaxError('Импульс дальномера считывается с D'+observation.echoPin);return args[1]&&observation.distanceCm<999?Math.round(observation.distanceCm*58):0;}
+  if(name==='_asaPulse'){requireProgramHardwareDistanceV20(observation.hardwareDistance);if(args[0]!==observation.echoPin)throw new SyntaxError('Импульс дальномера считывается с D'+observation.echoPin);return args[1]&&observation.distanceCm<999?Math.round(observation.distanceCm*58):0;}
   if(name==='_asaFmod'){if(args[1]===0)throw new SyntaxError('Остаток от деления на ноль');return finite(args[0]%args[1]);}
   if(name==='_asaFloorDiv'){if(args[1]===0)throw new SyntaxError('Деление на ноль');return finite(Math.floor(args[0]/args[1]));}
   if(name==='_asaModulo'){if(args[1]===0)throw new SyntaxError('Остаток от деления на ноль');return finite(args[0]-Math.floor(args[0]/args[1])*args[1]);}

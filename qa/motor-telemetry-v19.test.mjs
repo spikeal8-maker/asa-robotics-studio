@@ -55,9 +55,10 @@ check('production fixed-step physics reports the actual wheel angle for both def
     for(let i=0;i<120;i++)stepSimulation(state,1/120,{powered:true,speed:.4,pattern:'straight'});
     assert.ok(state.sim.wheelAngleL>0);near(state.sim.motorTelemetry.left.angleDeg,state.sim.wheelAngleL*180/Math.PI);
     near(state.sim.motorTelemetry.right.revolutions,state.sim.wheelAngleR/(Math.PI*2));assert.ok(state.sim.motorTelemetry.left.powerW>0);
+    for(const side of ['left','right']){const motor=state.sim.motorTelemetry[side],ppr=preset==='round'?5:20;assert.equal(motor.pulsesPerRevolution,ppr);assert.equal(motor.pulses,Math.trunc(motor.revolutions*ppr));}
     state.sim.running=false;stepSimulation(state,1/120,{powered:true,speed:0,pattern:'straight'});assert.equal(state.sim.motorTelemetry.left.powerW,0);
     resetSimulation(state);assert.equal(state.sim.motorTelemetry.left.revolutions,0);
   }
 });
 
-after(()=>{const paths=['src/motor-telemetry-v19.js','src/drive-model-v17.js','src/physics.js','src/encoder-v19.js','qa/motor-telemetry-v19.test.mjs'];writeFileSync('assets/validation/motor-telemetry-v19.json',JSON.stringify({revision:19,suite:'motor-telemetry',passed:checks.filter(x=>x.passed).length,failed:checks.filter(x=>!x.passed).length,scope:'Executed shaft telemetry and production DC/fixed-step mechanics; power parameters are educational assumptions, no physical electrical calibration.',checks,sourceSha256:Object.fromEntries(paths.map(p=>[p,createHash('sha256').update(readFileSync(p)).digest('hex')]))},null,2)+'\n');});
+after(()=>{const paths=['src/motor-telemetry-v19.js','src/encoder-pattern-v20.js','src/drive-model-v17.js','src/physics.js','src/encoder-v19.js','qa/motor-telemetry-v19.test.mjs'];writeFileSync('assets/validation/motor-telemetry-v19.json',JSON.stringify({revision:19,suite:'motor-telemetry',passed:checks.filter(x=>x.passed).length,failed:checks.filter(x=>!x.passed).length,scope:'Executed shaft telemetry and production DC/fixed-step mechanics; power parameters are educational assumptions, no physical electrical calibration.',checks,sourceSha256:Object.fromEntries(paths.map(p=>[p,createHash('sha256').update(readFileSync(p)).digest('hex')]))},null,2)+'\n');});

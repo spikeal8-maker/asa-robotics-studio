@@ -25,10 +25,10 @@
       "default": {
         "kit": "default",
         "chassis": "chassis-user-platform-wide",
-        "time": 141.43333333336903,
-        "elapsed": 141.4276978053135,
-        "frames": 8486,
-        "travel": 12.503573143524758,
+        "time": 138.01666666670548,
+        "elapsed": 138.01559702794302,
+        "frames": 8281,
+        "travel": 12.20445499675549,
         "finished": true,
         "passed": [
           "s-cp1",
@@ -45,27 +45,27 @@
           {
             "id": "s-cp1",
             "type": "checkpoint",
-            "time": 28.31698338555344
+            "time": 27.430064109356405
           },
           {
             "id": "s-cp2",
             "type": "checkpoint",
-            "time": 57.44832141056061
+            "time": 55.940543487984456
           },
           {
             "id": "s-cp3",
             "type": "checkpoint",
-            "time": 86.54082115398852
+            "time": 84.64174961483634
           },
           {
             "id": "s-cp4",
             "type": "checkpoint",
-            "time": 116.03397665375358
+            "time": 112.9179752092414
           },
           {
             "id": "s-finish",
             "type": "finish",
-            "time": 141.4276978053135
+            "time": 138.01559702794302
           }
         ],
         "peakHeight": 0,
@@ -74,10 +74,10 @@
         "maximumOpticalGap": 0.009999999999999998,
         "unreadableFrames": 0,
         "finalPose": [
-          -1.5760487943696546,
+          -1.5645347798491074,
           0,
-          0.4194977773482593,
-          0.006674833266907543
+          0.4199046707866208,
+          0.07338688923530287
         ],
         "status": "Финиш"
       },
@@ -145,10 +145,10 @@
       "default": {
         "kit": "default",
         "chassis": "chassis-user-platform-wide",
-        "time": 108.00833333336536,
-        "elapsed": 108.00042649794679,
-        "frames": 6481,
-        "travel": 8.002735301422952,
+        "time": 105.95000000003039,
+        "elapsed": 105.94258432935742,
+        "frames": 6357,
+        "travel": 7.853971414872882,
         "finished": true,
         "passed": [
           "modular-cp1",
@@ -169,29 +169,29 @@
           {
             "id": "modular-cp2",
             "type": "checkpoint",
-            "time": 34.93925923405273
+            "time": 34.439362522805006
           },
           {
             "id": "modular-cp3",
             "type": "checkpoint",
-            "time": 73.58073765143233
+            "time": 72.0330131505162
           },
           {
             "id": "modular-finish",
             "type": "finish",
-            "time": 108.00042649794679
+            "time": 105.94258432935742
           }
         ],
         "peakHeight": 0.012,
         "maximumPitchRadians": 0.039978687123290065,
-        "minimumLowComponentClearance": 0.007774574735956129,
-        "maximumOpticalGap": 0.010094892052178108,
+        "minimumLowComponentClearance": 0.007719192776025384,
+        "maximumOpticalGap": 0.012110625783840444,
         "unreadableFrames": 0,
         "finalPose": [
-          0.6000000000009689,
+          0.5999999727887668,
           0,
-          -1.100592021336194,
-          9.982096903257938e-12
+          -1.1005552455545349,
+          -1.8289865834302455e-7
         ],
         "status": "Финиш"
       },
@@ -253,9 +253,9 @@
   "physicalDeviceTest": false,
   "scope": "Actual standard assemblies run with the existing vector-guided line demonstration, real support poses, component clearance, 15 mm optical range, ordered checkpoints and stop at finish. This validates simulator traversability, not a hardware line algorithm, torque, traction or universal junction navigation.",
   "sourceSha256": {
-    "src/physics.js": "ddc296fbc2fba2cc9762bac24ac373d365707505d801a678128c3a982b2bc6b9",
+    "src/physics.js": "43a83248a7466ea337b81aca15afa7afb4ff5674b9f25dd6dfbb99fc73c004ed",
     "src/reference-courses-v13.js": "ddbe62c68e4981ad5c92d050e3845bb021b1befead5cd5c6f830651b9334acb4",
-    "src/field-catalog-v9.js": "ed980058d04425de1b3edc5585844a1e22810fa5caa05d905e37baf846084fe2",
+    "src/field-catalog-v9.js": "30869add7fd7f8cae2104714dbaf63a3c41e8f76182a2424ac254ae2e4815500",
     "qa/reference-drive-v13.test.mjs": "dd8d60ff5cedbbdb1f2c1626f4e61984d1172c92ca1aff996a07f81acf7ddb87"
   }
 }

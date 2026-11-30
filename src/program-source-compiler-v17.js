@@ -3,10 +3,13 @@
  * The source algorithm is authoritative. Exact generated hardware support is
  * recognized as the fixed Studio host API; edited support fails closed. */
 import {generateProgramCodeV14,templateArmProgramV15,templateProgramV17,createProgramBlockV14} from './program-runtime-v14.js';
+import {PROGRAM_KEYS_V20,programSensorCapabilitiesV20,requireProgramSensorV20,programHardwareDistanceAvailableV20,requireProgramHardwareDistanceV20} from './manipulator-inputs-v20.js';
 import {analyseArduinoProgramSyntax} from './asa-runtime-v17/arduino-program-runtime.js';
 
 export const SOURCE_LIMITS_V17=Object.freeze({characters:100000,tokens:18000,nesting:48,continuousStatements:512,statementsPerAdvance:16384});
 const knownCalls=Object.freeze({
+ 'sensors.color':'_asaColor','input.keyPressed':'_asaKeyPressed','input.key_pressed':'_asaKeyPressed',
+ 'input.pointerX':'_asaPointerX','input.pointer_x':'_asaPointerX','input.pointerY':'_asaPointerY','input.pointer_y':'_asaPointerY',
  'motors.set':'_asaMotor','motors.turn':'_asaTurn','motors.stop':'_asaStop','motors.wheels':'_asaWheels',
  'motors.begin':'_asaBegin','sensors.begin':'_asaSensorsBegin',
  'sensors.distanceCm':'_asaDistance','sensors.distance_cm':'_asaDistance',
@@ -21,12 +24,16 @@ const knownCalls=Object.freeze({
  wait:'_asaWait',pulseIn:'_asaPulse',fmod:'_asaFmod','math.fmod':'_asaFmod',
 });
 const enums=Object.freeze({
+ 'ColorChannel::Red':'0','ColorChannel::Green':'1','ColorChannel::Blue':'2',
+ ...Object.fromEntries(PROGRAM_KEYS_V20.map(key=>['Key::'+(key.code.startsWith('Key')?key.code.slice(3):key.code.startsWith('Arrow')?key.code.slice(5):key.code),String(key.index)])),
  'Motor::Left':'0','Motor::Right':'1','Motor::All':'2','Direction::Forward':'0','Direction::Backward':'1',
  'Turn::Left':'0','Turn::Right':'1',
  'LineSensor::Left':'0','LineSensor::Right':'1','LineSensor::Third':'2',
  'ArmTool::Gripper':'0','ArmTool::Suction':'1','ArmTool::Pen':'2',
 });
 const enumArguments=Object.freeze({
+ _asaColor:[{r:0,g:1,b:2,red:0,green:1,blue:2}],
+ _asaKeyPressed:[Object.fromEntries(PROGRAM_KEYS_V20.flatMap(key=>[[key.name,key.index],[key.code,key.index],[key.label,key.index]]))],
  _asaMotor:[{left:0,right:1,all:2},{forward:0,backward:1}],
  _asaTurn:[{left:0,right:1}],
  _asaStop:[{left:0,right:1,all:2}],
@@ -34,7 +41,7 @@ const enumArguments=Object.freeze({
  _asaReflection:[{left:0,right:1,third:2}],_asaLine:[{left:0,right:1,third:2}],
  _asaTool:[{gripper:0,suction:1,pen:2}],
 });
-const reservedBindings=new Set(['motors','sensors','robot','pusher','math','random','Serial','robotServo','wait','print','range','int','float','True','False','None','true','false','and','or','not','if','elif','else','for','while','def','return','pass','break','continue','in','is','lambda','class','global','nonlocal','yield','await','async',...Object.keys(knownCalls).filter(name=>!name.includes('.'))]);
+const reservedBindings=new Set(['motors','sensors','robot','input','pusher','math','random','Serial','robotServo','wait','print','range','int','float','True','False','None','true','false','and','or','not','if','elif','else','for','while','def','return','pass','break','continue','in','is','lambda','class','global','nonlocal','yield','await','async',...Object.keys(knownCalls).filter(name=>!name.includes('.'))]);
 function fail(message,line){throw new SyntaxError((line?'Строка '+line+': ':'')+message);}
 function quotedEnd(source,start){const quote=source[start];for(let i=start+1;i<source.length;i++){if(source[i]==='\\')i++;else if(source[i]===quote)return i+1;}fail('Не закрыта строка');}
 function stripComments(source,python=false){
@@ -247,7 +254,7 @@ function pythonAssignment(source){
 function pythonToCpp(source){
  const nodes=pythonNodes(source),vars=new Map(),functions=[],top=[],functionNames=new Set();let rangeSequence=0;
  const allowedImports=/^(?:import (?:math|random)|from collections import defaultdict|from asa_robot import (?:\([A-Za-z0-9_, ]+\)|[A-Za-z0-9_, ]+))$/;
- const asaExports=new Set(['motors','sensors','wait','millis','micros','pusher','robot','pinMode','digitalWrite','analogWrite','digitalRead','analogRead','servoWrite','distanceCm','delay','delayMicroseconds','INPUT','OUTPUT','INPUT_PULLUP','HIGH','LOW','A0','A1','A2','A3','A4','A5','pulseIn','servoRead','serialAvailable','serialRead']);
+ const asaExports=new Set(['motors','sensors','input','wait','millis','micros','pusher','robot','pinMode','digitalWrite','analogWrite','digitalRead','analogRead','servoWrite','distanceCm','delay','delayMicroseconds','INPUT','OUTPUT','INPUT_PULLUP','HIGH','LOW','A0','A1','A2','A3','A4','A5','pulseIn','servoRead','serialAvailable','serialRead']);
  for(const n of nodes){
   if(/^import |^from /.test(n.text)){
    if(!allowedImports.test(n.text))fail('В Studio доступны только math, random и asa_robot',n.line);
@@ -329,6 +336,9 @@ export function compileSourceProgramV17(source,language='cpp',{robot={},control=
    const declarations=tokens(clean);
    for(let i=1;i<declarations.length;i++)if(reservedBindings.has(declarations[i].text)&&['int','long','float','double','bool','boolean','byte','char','String'].includes(declarations[i-1].text))fail('Имя занято API Studio: '+declarations[i].text);
   }
+  const executableTokens=language==='python'?sourceTokens:tokens(clean),capabilities=programSensorCapabilitiesV20(robot);
+  const installedCalls={_asaColor:'color',_asaKeyPressed:'keyboard',_asaPointerX:'pointer',_asaPointerY:'pointer',...(robot.manipulator?{_asaDistance:'distance',_asaReflection:'reflection',_asaLine:'line',_asaMotorAngle:'motor',_asaMotorTurns:'motor',_asaMotorPower:'motor'}:{})};
+  for(let i=0;i<executableTokens.length;i++){const mapped=knownCalls[executableTokens[i].text],capability=installedCalls[mapped];if(executableTokens[i+1]?.text!=='(')continue;if(mapped==='_asaPulse'&&robot.manipulator)requireProgramHardwareDistanceV20(programHardwareDistanceAvailableV20(robot));if(!capability)continue;if(control==='arduino')fail('Виртуальные датчики манипулятора и ввод доступны только в простом управлении; аппаратная распиновка не назначена');requireProgramSensorV20(capabilities,capability);}
   const converted=language==='python'?pythonToCpp(source):{code:rewriteCpp(clean),finite:false},code=converted.code;
   const diagnostics=analyseArduinoProgramSyntax(code).map(d=>sourceDiagnosticV17(converted,d));
   if(diagnostics.length)return {ok:false,error:diagnostics[0].message,diagnostics,language,source,code};

@@ -3,6 +3,7 @@
  * Angles use the simulated output shaft, including wheel slip; direction is
  * known by the simulator, not inferred from a single-channel optical encoder.
  */
+import {encoderPatternV20} from './encoder-pattern-v20.js';
 const TAU = 2 * Math.PI;
 const finite = (value, fallback = 0) => Number.isFinite(Number(value)) ? Number(value) : fallback;
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
@@ -63,12 +64,14 @@ export function finalizeMotorTelemetryV19(robot = {}, sim = {}, dt = 0) {
     const revolutions = angle / TAU;
     const angularSpeedRadS = dt > 0 && Number.isFinite(previous[side]) ? (angle - previous[side]) / dt : 0;
     const power = estimateMotorPowerV19(robot, side, raw, angularSpeedRadS);
+    const encoder=encoderPatternV20(robot,side),ppr=encoder.pulsesPerRevolution;
     next[side] = {
       angleDeg: revolutions * 360,
       revolutions,
-      pulses: Math.trunc(revolutions * MOTOR_ENCODER_PPR_V19),
-      pulsesPerRevolution: MOTOR_ENCODER_PPR_V19,
-      encoderAngleDeg: Math.trunc(revolutions * MOTOR_ENCODER_PPR_V19) * 360 / MOTOR_ENCODER_PPR_V19,
+      pulses: Math.trunc(revolutions * ppr),
+      pulsesPerRevolution: ppr,
+      encoderAngleDeg: Math.trunc(revolutions * ppr) * 360 / ppr,
+      encoderPattern: encoder.kind,
       angularSpeedRadS,
       rpm: angularSpeedRadS * 60 / TAU,
       powerW: power.powerW,
@@ -81,7 +84,7 @@ export function finalizeMotorTelemetryV19(robot = {}, sim = {}, dt = 0) {
     };
   }
   sim._motorEncoderV19 = { left: finite(sim.wheelAngleL), right: finite(sim.wheelAngleR) };
-  sim.motorTelemetry = { ...raw, ...next, powerModel: 'educational-dc-v19', encoderPpr: MOTOR_ENCODER_PPR_V19 };
+  sim.motorTelemetry = { ...raw, ...next, powerModel: 'educational-dc-v19', encoderPpr: next.left.pulsesPerRevolution===next.right.pulsesPerRevolution?next.left.pulsesPerRevolution:null };
   return sim.motorTelemetry;
 }
 

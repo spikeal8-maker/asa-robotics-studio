@@ -73,9 +73,18 @@ function nearbyGrasp(ctx,tool){
  const tolerance=tool.contactTolerance;
  for(const {body}of ctx.props.values()){
   if(body.type!==CANNON.Body.DYNAMIC||body.position.distanceTo(tool.gripCenter)>body.boundingRadius+.06)continue;
-  const b=boundsInFrame(body,tool.gripCenter,tool.rotation),width=b.max.x-b.min.x;
+  const b=boundsInFrame(body,tool.gripCenter,tool.rotation);let width=b.max.x-b.min.x;
   if(width>.066+2*tolerance||b.min.y>tool.gripHeight/2||b.max.y<-tool.gripHeight/2||b.min.z>tool.gripDepth/2||b.max.z<-tool.gripDepth/2)continue;
-  if(Math.abs(b.min.x+tool.opening/2)>tolerance||Math.abs(b.max.x-tool.opening/2)>tolerance)continue;
+  if(body.shapes.length===1&&body.shapes[0] instanceof CANNON.Sphere){
+   // The pads may meet a sphere away from its equator. Its AABB diameter is
+   // not the contacted chord: it can report two false contacts while both
+   // pads still have a gap. Use the real sphere section inside their span.
+   const center=tool.rotation.conjugate().vmult(body.quaternion.vmult(body.shapeOffsets[0]).vadd(body.position).vsub(tool.gripCenter)),radius=body.shapes[0].radius;
+   const dy=Math.max(Math.abs(center.y)-tool.gripHeight/2,0),dz=Math.max(Math.abs(center.z)-tool.gripDepth/2,0),square=radius*radius-dy*dy-dz*dz;
+   if(square<=0)continue;
+   const chord=Math.sqrt(square);width=2*chord;
+   if(Math.abs(center.x-chord+tool.opening/2)>tolerance||Math.abs(center.x+chord-tool.opening/2)>tolerance)continue;
+  }else if(Math.abs(b.min.x+tool.opening/2)>tolerance||Math.abs(b.max.x-tool.opening/2)>tolerance)continue;
   return {body,gripPosition:clamp((width-.006)/.060,0,1)};
  }
  return null;

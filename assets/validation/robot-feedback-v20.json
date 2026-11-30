@@ -1,0 +1,324 @@
+{
+  "revision": 20,
+  "suite": "robot-feedback",
+  "passed": 12,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "new optical modules are exposed ahead of both tyres and explicit saved layouts remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "stationary inboard N20 readers see five real rotating CAD apertures and telemetry counts those five",
+      "passed": true
+    },
+    {
+      "name": "optional sensor solids follow the real wrist frames within the existing manipulator geometry budget",
+      "passed": true
+    },
+    {
+      "name": "wrist rays report the nearest actual solid, ignore the own arm and preserve honest no-hit values",
+      "passed": true
+    },
+    {
+      "name": "production sensor ticks read material and surface-bound paint before the program step",
+      "passed": true
+    },
+    {
+      "name": "physical color reads the decoded field image, its opacity and sensor switch, then actual pen ink",
+      "passed": true
+    },
+    {
+      "name": "physical color reads only enabled zone rims at the hit elevation, with authored lines above them",
+      "passed": true
+    },
+    {
+      "name": "physical color reads the circular boundary colour, its width and switch before overlying ink",
+      "passed": true
+    },
+    {
+      "name": "real 3, 4 and 5 cm spheres close into the gripper, lift, travel and return to gravity on release",
+      "passed": true
+    },
+    {
+      "name": "off-equator capture requires both real spherical pad contacts; distant, oversized and heavy balls are rejected",
+      "passed": true
+    },
+    {
+      "name": "the first physical pen touch renders a round dot at the elevated TCP contact and raised pen stops drawing",
+      "passed": true
+    },
+    {
+      "name": "pen turns and endpoints remain visibly joined at the stored world elevation",
+      "passed": true
+    }
+  ],
+  "measurements": {
+    "lineSensors": [
+      {
+        "preset": "user",
+        "opticalPoint": {
+          "x": -0.021500000000000002,
+          "y": 0.009999999999999995,
+          "z": -0.067
+        },
+        "frontTyreLeadMm": 20.394294380000005
+      },
+      {
+        "preset": "user",
+        "opticalPoint": {
+          "x": 0.021500000000000002,
+          "y": 0.009999999999999995,
+          "z": -0.067
+        },
+        "frontTyreLeadMm": 20.394294380000005
+      },
+      {
+        "preset": "round",
+        "opticalPoint": {
+          "x": -0.016,
+          "y": 0.009999999999999998,
+          "z": -0.051000000000000004
+        },
+        "frontTyreLeadMm": 21.5
+      },
+      {
+        "preset": "round",
+        "opticalPoint": {
+          "x": 0.016,
+          "y": 0.009999999999999998,
+          "z": -0.051000000000000004
+        },
+        "frontTyreLeadMm": 21.5
+      }
+    ],
+    "encoders": [
+      {
+        "preset": "user",
+        "side": "Left",
+        "actualApertures": 20,
+        "pulses": -20,
+        "readerInboard": true
+      },
+      {
+        "preset": "user",
+        "side": "Right",
+        "actualApertures": 20,
+        "pulses": 20,
+        "readerInboard": true
+      },
+      {
+        "preset": "round",
+        "side": "Left",
+        "actualApertures": 5,
+        "pulses": -5,
+        "readerInboard": true
+      },
+      {
+        "preset": "round",
+        "side": "Right",
+        "actualApertures": 5,
+        "pulses": 5,
+        "readerInboard": true
+      }
+    ],
+    "manipulatorGeometry": [
+      {
+        "kind": "articulated",
+        "tool": "gripper",
+        "meshes": 181,
+        "triangles": 13988
+      },
+      {
+        "kind": "articulated",
+        "tool": "suction",
+        "meshes": 154,
+        "triangles": 11552
+      },
+      {
+        "kind": "articulated",
+        "tool": "pen",
+        "meshes": 157,
+        "triangles": 11640
+      },
+      {
+        "kind": "parallel",
+        "tool": "gripper",
+        "meshes": 227,
+        "triangles": 15980
+      },
+      {
+        "kind": "parallel",
+        "tool": "suction",
+        "meshes": 200,
+        "triangles": 13544
+      },
+      {
+        "kind": "parallel",
+        "tool": "pen",
+        "meshes": 203,
+        "triangles": 13632
+      }
+    ],
+    "optics": {
+      "nearestDistanceCm": 4,
+      "secondDistanceCm": 8,
+      "rangeCm": 200,
+      "firstColor": {
+        "r": 18,
+        "g": 116,
+        "b": 214
+      },
+      "rootYaw": 0.7,
+      "wristRotationDegrees": 45
+    },
+    "productionSensors": {
+      "firstDistanceCm": 5.1,
+      "changedDistanceCm": 4.05,
+      "colorBeforeProgram": {
+        "r": 213,
+        "g": 40,
+        "b": 58
+      }
+    },
+    "colorImage": {
+      "rgba": [
+        80,
+        120,
+        200,
+        255
+      ],
+      "opacity": 0.5,
+      "composited": {
+        "r": 160,
+        "g": 180,
+        "b": 220
+      },
+      "disabled": {
+        "r": 240,
+        "g": 240,
+        "b": 240
+      },
+      "pen": {
+        "r": 66,
+        "g": 100,
+        "b": 213
+      }
+    },
+    "zoneInkColor": {
+      "enabledCheckpoint": {
+        "r": 255,
+        "g": 0,
+        "b": 0
+      },
+      "disabledOrOtherElevation": {
+        "r": 240,
+        "g": 240,
+        "b": 240
+      },
+      "rotatedStart": {
+        "r": 41,
+        "g": 155,
+        "b": 121
+      },
+      "overlyingGuide": {
+        "r": 34,
+        "g": 34,
+        "b": 34
+      }
+    },
+    "circularBoundaryColor": {
+      "hit": [
+        0.1785230759581833,
+        0,
+        -0.24110062494823342
+      ],
+      "red": {
+        "r": 255,
+        "g": 0,
+        "b": 0
+      },
+      "changed": {
+        "r": 49,
+        "g": 101,
+        "b": 184
+      },
+      "disabledOrOutsideBand": {
+        "r": 240,
+        "g": 240,
+        "b": 240
+      },
+      "overlyingGuide": {
+        "r": 34,
+        "g": 34,
+        "b": 34
+      }
+    },
+    "sphereGrips": [
+      {
+        "diameterMm": 30,
+        "liftMm": 63.08833007259745,
+        "releasedBottom": -0.0000020434744303510916
+      },
+      {
+        "diameterMm": 40,
+        "liftMm": 63.08832049480366,
+        "releasedBottom": -0.000002028486135952079
+      },
+      {
+        "diameterMm": 50,
+        "liftMm": 63.08781132630437,
+        "releasedBottom": -0.0000020726317459911214
+      }
+    ],
+    "offEquatorGrip": {
+      "sphereDiameterMm": 50,
+      "openingMm": 38.15261197862942,
+      "verticalOffsetMm": -30,
+      "liftMm": 63.088041823000566
+    },
+    "penContact": {
+      "surfaceHeight": 0.0603085649101406,
+      "firstPoint": [
+        0,
+        0.0608085649101406,
+        -0.21556763416291974
+      ],
+      "firstDotBluePixels": 188,
+      "hoveringPenAddedPoints": 0
+    },
+    "penJoinTriangles": 31
+  },
+  "physicalDeviceTest": false,
+  "scope": "Actual imported wheel-hole ray intersections, installed wrist optical modules, production fixed-step contacts and program sensor ticks, decoded field pixels, real sphere lift/release and CPU-rendered first pen contact. Teaching geometry and optical model; no hardware calibration.",
+  "sourceSha256": {
+    "src/robot-model.js": "a3ca564118d0a7c15ff410a23cc9b72059d13c306bb743b8750da68d0032e379",
+    "src/robot-presets-v14.js": "e1d8638d004910a5b1d1e986a2220c79cb5f7f315d5e7afb018075b67b61b8f3",
+    "src/layout-settings-v6.js": "528fee53b38ba8193b9574a5b80b21b983858499013961332df6422b5cbcf24b",
+    "src/line-sensor-v19.js": "58da2ad35448849b4027db7ce8820f0315828bedb074ccc195516a930332bfc2",
+    "src/assembly-layout-v6.js": "64c04574d9da67cb5604e9f0d5984800e653d62ebfab7594cc029d2ddbf3a063",
+    "src/round-platform-v8.js": "ce82baf3ed81625361c59d2e55f2550dbf1424365a9e51a93063766e46810127",
+    "assets/round-v9/generate.py": "cd9fffa8c6410c4308f5b2c982ff8c1e88cfece5e9c325ddac506a3fcc825a00",
+    "assets/round-v9/generated.js": "53031ee4efe2c4ad70fc4addcc17102d5fa5c7d0fb932dbb3cb7fbe22ef4383e",
+    "src/encoder-v19.js": "b809b45c36ba2c0644591035e08944d19b31a576e7946e5ffdaa10e9dbeefa63",
+    "src/encoder-pattern-v20.js": "d6cd050a708e9240288f319726862ebb2bc20cd70389e15ee93bdb1a267d832b",
+    "src/motor-telemetry-v19.js": "361c36f7211ca3b4f723f16c92113f43566204456b5e9bad20ebf09fad9aaf17",
+    "src/manipulator-v15.js": "35c1d9184483cfccce44782131d5bee6bacb3871fdb8ffddb51a78b744959bb1",
+    "src/manipulator-physics-v16.js": "d65f507c8be41f09b60b0ff2b799479e07d54363c30dfc03273e9898151b1fd8",
+    "src/manipulator-ui-v15.js": "887e75f7fb5c142aaf7595b00fd58604ca1f7deea9d9e28327f96df19faea6b5",
+    "src/manipulator-v16.css": "accf1a2d0a57199a58f0a6393a937dfff9e56f498c0c184187933289e311cc0f",
+    "src/manipulator-sensor-contract-v20.js": "ae7dd6dff4107f6208859dd4b66e7898691ddc1976933df9894614abc4795056",
+    "src/manipulator-sensors-v20.js": "2bc0c2b61dc53d6d4bc52d1df016f46a8976d8fb73cbf171b10dbf3426ad9296",
+    "src/pen-strokes-v16.js": "dcf9fb9a042fef7ad43b74df2944090aeb9f8e838a3969c404b0e7ff15415b0e",
+    "src/physics.js": "43a83248a7466ea337b81aca15afa7afb4ff5674b9f25dd6dfbb99fc73c004ed",
+    "src/main.js": "12366c86897bf68e88aa6c49c6a7366e159c5ce9e779802e911d0014f17aa917",
+    "src/scene.js": "dd029ef3729adaed5b8ee9913c356c970b09d6818b415aa1aedf6b733a4d8057",
+    "src/canvas-renderer.js": "a0b7877e0a56eb828a8a749e18dd9da95a29ca450e45a5434d039b24a047c1af",
+    "src/field-image-v13.js": "667cac7d719a0efcac2179b2818d823cef687b11ebabf723b42abd5bbde9a6aa",
+    "src/field-palette-v12.js": "b6eec2d417d928859ca22213c7d1e9aef5e821b2a24554e27a2ac884572750c7",
+    "src/field-surfaces-v19.js": "4211dff8a2bc61ea337c5a4f4459a2b384c4ffd1f046c5f319b38970ce1b2343",
+    "src/field-zones-v17.js": "850b9bf98091cca5ddea5a553ec28872313e9c70170ecdf4437b3bf9f9ce9422",
+    "src/field-runtime-v9.js": "0b4313647f4b365f4bcfa08a497064c7043d6184600185aaa82199087b57eb94",
+    "qa/robot-feedback-v20.test.mjs": "b40025e6e321d06e4271f9a130fb3cac0f3bb07f5c50bebae99cd5ebb0ed62e8"
+  }
+}

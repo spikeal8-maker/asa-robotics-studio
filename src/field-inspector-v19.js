@@ -6,17 +6,17 @@ const finite=value=>Number.isFinite(Number(value));
 const rounded=value=>Number(Number(value).toFixed(6));
 let closePalette=null,closeRotation=null;
 
-/** Keep the native select for typing and keyboard navigation. The adjacent
- * palette shows the same options with visible, individually named swatches. */
+/** One full-width trigger opens the labelled colour palette. The select keeps
+ * the value/change contract used by the editor and saved-project controls. */
 export function fieldSwatchSelectV19(value,{scope='property',key='color',label='Цвет',choices=[],disabled=false,className='',title=''}={}){
  const selected=choices.find(choice=>String(choice.value)===String(value))||choices[0];
  const attribute=scope==='property'?'data-fu-property':'data-fu-setting';
- return '<div class="fu-swatch-select '+escapeHTML(className)+'"><span class="fu-control-label">'+escapeHTML(label)+'</span><span class="fu-color-input" style="--selected-ink:'+color(selected?.color||selected?.value)+'"><button type="button" class="fu-swatch-button" data-fu-palette aria-label="Палитра: '+escapeHTML(label)+'" title="Выбрать по цветному образцу" aria-haspopup="dialog"'+(disabled?' disabled':'')+'><i aria-hidden="true"></i></button><select '+attribute+'="'+escapeHTML(key)+'" aria-label="'+escapeHTML(label)+'" title="'+escapeHTML(title||label)+'"'+(disabled?' disabled':'')+'>'+choices.map(choice=>'<option value="'+escapeHTML(choice.value)+'" data-fu-color="'+color(choice.color||choice.value)+'"'+(String(choice.value)===String(value)?' selected':'')+'>'+escapeHTML(choice.label)+'</option>').join('')+'</select></span></div>';
+ return '<div class="fu-swatch-select '+escapeHTML(className)+'"><span class="fu-control-label">'+escapeHTML(label)+'</span><span class="fu-color-input" style="--selected-ink:'+color(selected?.color||selected?.value)+'"><button type="button" class="fu-swatch-button" data-fu-palette aria-label="Палитра: '+escapeHTML(label)+'" title="'+escapeHTML(title||'Выбрать по цветному образцу')+'" aria-haspopup="dialog" aria-expanded="false"'+(disabled?' disabled':'')+'><i aria-hidden="true"></i><span data-fu-selected-label>'+escapeHTML(selected?.label||'')+'</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><select class="fu-swatch-native" '+attribute+'="'+escapeHTML(key)+'" aria-label="'+escapeHTML(label)+'" aria-hidden="true" tabindex="-1"'+(disabled?' disabled':'')+'>'+choices.map(choice=>'<option value="'+escapeHTML(choice.value)+'" data-fu-color="'+color(choice.color||choice.value)+'"'+(String(choice.value)===String(value)?' selected':'')+'>'+escapeHTML(choice.label)+'</option>').join('')+'</select></span></div>';
 }
 
 export function syncFieldSwatchV19(select){
  const option=select.selectedOptions?.[0],wrapper=select.closest('.fu-color-input');
- if(option&&wrapper)wrapper.style.setProperty('--selected-ink',color(option.dataset.fuColor||option.value));
+ if(option&&wrapper){wrapper.style.setProperty('--selected-ink',color(option.dataset.fuColor||option.value));const label=wrapper.querySelector('[data-fu-selected-label]');if(label)label.textContent=option.textContent;}
 }
 
 export function closeFieldInspectorPopupsV19(){closePalette?.();closeRotation?.(false);}
@@ -37,12 +37,12 @@ export function handleFieldSwatchClickV19(event){
  }
  function outside(e){if(!popup.contains(e.target)&&!button.contains(e.target))close();}
  function scroll(e){if(!popup.contains(e.target))close();}
- function choose(value){select.value=value;syncFieldSwatchV19(select);close();select.focus({preventScroll:true});select.dispatchEvent(new win.Event('change',{bubbles:true}));}
+ function choose(value){select.value=value;syncFieldSwatchV19(select);close();button.focus({preventScroll:true});select.dispatchEvent(new win.Event('change',{bubbles:true}));}
  function keydown(e){
   if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close();button.focus({preventScroll:true});return;}
   if(!popup.contains(e.target))return;e.stopPropagation();const items=[...popup.querySelectorAll('[data-fu-choice]')],index=items.indexOf(doc.activeElement);
   if(['ArrowDown','ArrowRight','ArrowUp','ArrowLeft','Home','End'].includes(e.key)){e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?items.length-1:(index+(['ArrowDown','ArrowRight'].includes(e.key)?1:-1)+items.length)%items.length;items[next]?.focus();}
-  else if(e.key==='Tab'){close();select.focus({preventScroll:true});}
+  else if(e.key==='Tab'){close();button.focus({preventScroll:true});}
  }
  popup.addEventListener('click',e=>{const option=e.target.closest('[data-fu-choice]');if(option)choose(option.dataset.fuChoice);});
  closePalette=close;doc.addEventListener('pointerdown',outside,true);doc.addEventListener('keydown',keydown,true);win.addEventListener('resize',close);doc.addEventListener('scroll',scroll,true);popup.querySelector('[aria-selected="true"]')?.focus({preventScroll:true});return true;

@@ -1,0 +1,69 @@
+{
+  "revision": 20,
+  "status": "PASS",
+  "reviewer": "sites_recovery_independent_terrain_fixture_review",
+  "observedAt": "2026-11-30T18:16:16.885Z",
+  "scope": "Only the final optical-stripe fixture change in qa/terrain-v19.test.mjs after moving the default TT line modules forward.",
+  "method": "Read-only comparison with the base revision, inspection of the production coordinate and optical sampling paths, and reading the existing author-generated focused report. No test, simulation, gate, build or product-code execution was performed by this reviewer.",
+  "findings": [],
+  "highCriticalFindings": 0,
+  "reasoning": [
+    "The former stripe centre was fixed at Z=-0.0165 m with width 0.1 m. Its forward edge was -0.0665 m. The actual new optical centres are Z=-0.067 m, so both centres lie 0.0005 m beyond that edge; expecting a fully black optical footprint there was no longer a valid fixture.",
+    "The replacement changes only the stripe Z coordinate to the midpoint of the actual optical-point range. Both strips retain their original endpoints X=-0.5 to +0.5 m, width 0.1 m, colour, and ground/object bindings. The robot and physical scene are not moved to satisfy the test.",
+    "getRobotLineSensorPoints supplies robot-local geometry, not a reading or a reflectance expectation. The fixture uses X=Z=yaw=0 on a horizontal roof, so local X/Z correspond to the world stripe coordinates.",
+    "The new assertions require nonempty actual optical points and place every centre at least 3 mm inside the strip and its endpoints. At the fixture gap of 10 mm, the production optical footprint radius is 1 mm + 0.18 times 10 mm = 2.8 mm, so the margin covers the complete sampling footprint.",
+    "The original strict checks remain: robot support elevation 0.34 m; unpainted roof and ground-only paint equal the rendered material reflectance; paint bound to the roof reads 0; the lower robot reads white ground 1 and does not see roof-bound paint. The 1e-8 comparison tolerance is unchanged.",
+    "The fixture now isolates surface-height and paint-binding correctness. Absolute forward mounting is separately constrained in qa/robot-feedback-v20.test.mjs: optical points must lead the tyre front by 15 to 25 mm, remain 10 mm above the support plane, and saved explicit layouts remain preserved."
+  ],
+  "sourceSha256": {
+    "qa/terrain-v19.test.mjs": "d0e7653038406f2579a8af1d625ec93a4e865f102a5f733b85118d6ead44fea6",
+    "qa/robot-feedback-v20.test.mjs": "b40025e6e321d06e4271f9a130fb3cac0f3bb07f5c50bebae99cd5ebb0ed62e8",
+    "src/robot-presets-v14.js": "e1d8638d004910a5b1d1e986a2220c79cb5f7f315d5e7afb018075b67b61b8f3",
+    "src/robot-model.js": "a3ca564118d0a7c15ff410a23cc9b72059d13c306bb743b8750da68d0032e379",
+    "src/assembly-layout-v6.js": "64c04574d9da67cb5604e9f0d5984800e653d62ebfab7594cc029d2ddbf3a063",
+    "src/layout-settings-v6.js": "528fee53b38ba8193b9574a5b80b21b983858499013961332df6422b5cbcf24b",
+    "src/line-sensor-v19.js": "58da2ad35448849b4027db7ce8820f0315828bedb074ccc195516a930332bfc2",
+    "src/physics.js": "43a83248a7466ea337b81aca15afa7afb4ff5674b9f25dd6dfbb99fc73c004ed",
+    "src/field-surfaces-v19.js": "4211dff8a2bc61ea337c5a4f4459a2b384c4ffd1f046c5f319b38970ce1b2343",
+    "src/field-palette-v12.js": "b6eec2d417d928859ca22213c7d1e9aef5e821b2a24554e27a2ac884572750c7",
+    "src/field-runtime-v9.js": "0b4313647f4b365f4bcfa08a497064c7043d6184600185aaa82199087b57eb94"
+  },
+  "observedAuthorReport": {
+    "file": "assets/validation/terrain-v19.json",
+    "sha256": "cf991ab2f71357e7f8ca60f9f457035413e082f43501397417086ced557e9cdc",
+    "passed": 2,
+    "failed": 0,
+    "optics": {
+      "materialReflectance": 0.9551639215686274,
+      "paintZ": -0.067,
+      "opticalPoints": [
+        {
+          "x": -0.021500000000000002,
+          "y": 0.009999999999999995,
+          "z": -0.067
+        },
+        {
+          "x": 0.021500000000000002,
+          "y": 0.009999999999999995,
+          "z": -0.067
+        }
+      ],
+      "topPaint": [
+        0,
+        0
+      ],
+      "lowerFloor": [
+        1,
+        1
+      ]
+    },
+    "sourceChangedDuringRun": [],
+    "note": "This is the existing report snapshot at review time, not a claim about completion of the root full gate."
+  },
+  "limits": [
+    "The reviewer did not run or alter tests.",
+    "Full canonical gate completion remains the root gate task.",
+    "The only file written by this review is this excluded-input receipt."
+  ],
+  "sourceChangedDuringReview": []
+}

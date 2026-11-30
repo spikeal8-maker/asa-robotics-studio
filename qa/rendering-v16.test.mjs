@@ -92,10 +92,37 @@ check('real camera changes redraw the robot without recalculating stationary CAD
   }finally{dom.restore();}
 });
 check('pen ink preserves measured contact heights rather than projecting a tool from the air',()=>{
-  const mesh=createPenStrokeMeshV16({width:.002,points:[[.1,.03,.1],[.12,.03,.1],[.12,.04,.12]],color:'#4264d5'}),p=mesh.geometry.attributes.position;
-  assert.equal(p.count,12);for(let i=0;i<p.count;i++)assert.ok(p.getY(i)>=.030009&&p.getY(i)<=.040011);
-  const first=new THREE.Box3().setFromBufferAttribute(p);assert.ok(first.max.y>.04);assert.equal(mesh.material.depthWrite,false);assert.equal(mesh.userData.noPick,true);
-  assert.equal(createPenStrokeMeshV16({points:[]}).geometry.attributes.position.count,0);
+  const points=[[.1,.03,.1],[.12,.03,.1],[.12,.04,.12]],width=.002,half=width/2,epsilon=1e-7;
+  const mesh=createPenStrokeMeshV16({width,points,color:'#4264d5'}),empty=createPenStrokeMeshV16({points:[]}),p=mesh.geometry.attributes.position;
+  try{
+    const vertexCount=mesh.geometry.index?.count??p.count;assert.ok(vertexCount>=3&&vertexCount%3===0,'contacts produce drawable triangles');
+    const distanceToSegment=(x,z,a,b)=>{
+      const dx=b[0]-a[0],dz=b[2]-a[2],t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[2])*dz)/(dx*dx+dz*dz)));
+      return Math.hypot(x-a[0]-t*dx,z-a[2]-t*dz);
+    };
+    for(let i=0;i<p.count;i++){
+      const x=p.getX(i),y=p.getY(i),z=p.getZ(i);assert.ok([x,y,z].every(Number.isFinite),'ink vertices are finite');
+      assert.ok(y>=.030009&&y<=.040011,'elevated contacts never project down to the floor');
+      assert.ok(Math.min(distanceToSegment(x,z,points[0],points[1]),distanceToSegment(x,z,points[1],points[2]))<=half+epsilon,'ink stays within half the stroke width of the actual path');
+    }
+    const bounds=new THREE.Box3().setFromBufferAttribute(p);
+    for(const [axis,index]of [['x',0],['z',2]]){
+      assert.ok(Math.abs(bounds.min[axis]-(Math.min(...points.map(point=>point[index]))-half))<epsilon);
+      assert.ok(Math.abs(bounds.max[axis]-(Math.max(...points.map(point=>point[index]))+half))<epsilon);
+    }
+    assert.ok(bounds.max.y>.04);assert.equal(mesh.material.depthWrite,false);assert.equal(mesh.userData.noPick,true);
+    mesh.updateMatrixWorld(true);
+    const hitsAt=(x,z)=>{
+      const hits=[],ray=new THREE.Raycaster(new THREE.Vector3(x,.06,z),new THREE.Vector3(0,-1,0),0,.1);
+      // Selection intentionally ignores ink; inspect the actual render triangles.
+      THREE.Mesh.prototype.raycast.call(mesh,ray,hits);return hits;
+    };
+    const contacts=[['start cap',.1-half*.6,.1+half*.4,.03001],['flat segment',.11,.1,.03001],['outside turn',.12+half*.4,.1-half*.4,.03001],['rising segment',.12,.11,.03501],['end cap',.12+half*.4,.12+half*.6,.04001]];
+    for(const [name,x,z,y]of contacts){const hits=hitsAt(x,z);assert.ok(hits.length>0,`${name} contains ink triangles`);for(const hit of hits)assert.ok(Math.abs(hit.point.y-y)<epsilon,`${name} retains the measured or interpolated world height`);}
+    for(const [x,z]of [[.1-half*1.5,.1],[.12,.12+half*1.5],[.11,.11]])assert.equal(hitsAt(x,z).length,0,'ink does not extend beyond its caps or bridge empty space inside a turn');
+    assert.equal(empty.geometry.attributes.position.count,0);
+    measurements.penContactGeometry={vertices:vertexCount,bounds:{min:bounds.min.toArray(),max:bounds.max.toArray()},width,contactProbes:contacts.length,emptyProbes:3};
+  }finally{for(const item of [mesh,empty]){item.geometry.dispose();item.material.dispose();}}
 });
 check('pen history reuses completed buffers and clears after simulation reset',()=>{
   const layer=createPenStrokeLayerV16(),first={id:'a',points:[[0,0,0],[.01,0,0]]},second={id:'b',points:[[.1,0,0],[.11,0,0]]},sim={penStrokes:[first,second],penStrokeVersion:1};layer.update(sim);

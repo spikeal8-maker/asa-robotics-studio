@@ -12,7 +12,7 @@ export function normalizeProgramUiV17(raw={}){
     if(draft.text.length>1_000_000||(total+=draft.text.length)>6_000_000)throw Error('Текст программы превышает допустимый размер');
     codeDrafts[key]={text:draft.text,generatedFrom:typeof draft.generatedFrom==='string'?draft.generatedFrom.slice(0,64):''};
   }
-  return {editorLayout,codeDrafts};
+  return {editorLayout,codeDrafts,textStartMode:raw.textStartMode==='blank'?'blank':'legacy-generated'};
 }
 export function programCodeKeyV17(program,robot={},language=program.mode){return `${robot.manipulator?'arm-'+robot.manipulator.kind:'mobile'}:${program.control==='arduino'?'arduino':'simple'}:${language==='python'?'python':'cpp'}`;}
 // A change detector, not a security signature. This avoids storing a second

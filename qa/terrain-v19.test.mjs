@@ -14,6 +14,7 @@ import {fieldZoneContainsPoint,resetCourse,updateCourse,colorReflectance} from '
 import {checkpointInkAt} from '../src/field-zones-v17.js';
 import {normalizeProgramV14,stepProgramV14} from '../src/program-runtime-v14.js';
 import {robotPresetConfig} from '../src/robot-presets-v14.js';
+import {getRobotLineSensorPoints} from '../src/robot-model.js';
 import {fakeDom} from './dom-harness-v16.mjs';
 import {createFieldDocument,parseFieldDocument} from '../src/field-library-v12.js';
 import {normalizeMarkSurfaceV19} from '../src/field-annotations-v11.js';
@@ -84,10 +85,14 @@ check('actual optical rays read paint only on the physical surface and use the r
   const roof=makeFieldObject('platform-30','roof',{width:1.2,depth:1.2,height:.04,y:.30,locked:true,color:'#000000'}),state=project([roof],{x:0,z:0,yaw:0,y:.34});
   resetSimulation(state);stepSimulation(state,0,idle);near(state.sim.y,.34);
   const expected=colorReflectance(resolveFieldAppearance(roof).color);state.sim.lineReflectance.forEach(value=>near(value,expected));
-  state.lines=[{id:'bottom',points:[[-.5,-.0165],[.5,-.0165]],width:.1,color:'#000000',surface:{kind:'ground'}}];stepSimulation(state,0,idle);state.sim.lineReflectance.forEach(value=>near(value,expected));
-  state.lines.push({id:'top',points:[[-.5,-.0165],[.5,-.0165]],width:.1,color:'#000000',surface:objectInkSurfaceV19(roof)});stepSimulation(state,0,idle);state.sim.lineReflectance.forEach(value=>near(value,0));
+  const opticalPoints=getRobotLineSensorPoints(state.robot);assert.ok(opticalPoints.length>0);const paintZ=(Math.min(...opticalPoints.map(point=>point.z))+Math.max(...opticalPoints.map(point=>point.z)))/2;
+  // This fixture isolates surface height, not one historical sensor mount.
+  // Keep every real optical footprint inside both same-width paint strips.
+  for(const point of opticalPoints){assert.ok(Math.abs(point.x)<.5-.003);assert.ok(Math.abs(point.z-paintZ)<.05-.003);}
+  state.lines=[{id:'bottom',points:[[-.5,paintZ],[.5,paintZ]],width:.1,color:'#000000',surface:{kind:'ground'}}];stepSimulation(state,0,idle);state.sim.lineReflectance.forEach(value=>near(value,expected));
+  state.lines.push({id:'top',points:[[-.5,paintZ],[.5,paintZ]],width:.1,color:'#000000',surface:objectInkSurfaceV19(roof)});stepSimulation(state,0,idle);state.sim.lineReflectance.forEach(value=>near(value,0));
   const lower=project([roof]);lower.lines=[state.lines[1]];resetSimulation(lower);stepSimulation(lower,0,idle);lower.sim.lineReflectance.forEach(value=>near(value,1));
-  measurements.optics={materialReflectance:expected,topPaint:state.sim.lineReflectance,lowerFloor:lower.sim.lineReflectance};
+  measurements.optics={materialReflectance:expected,paintZ,opticalPoints,topPaint:state.sim.lineReflectance,lowerFloor:lower.sim.lineReflectance};
 });
 
 check('visible selection uses object contours and 30 cm start/finish use rounded rectangles',()=>{

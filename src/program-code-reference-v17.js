@@ -1,4 +1,5 @@
 import arduinoEntries from '../assets/asa-lab-v17/arduino-reference-data.json' with {type:'json'};
+import {programSensorCapabilitiesV20,programHardwareDistanceAvailableV20} from './manipulator-inputs-v20.js';
 import {isAnalogLineSensorV19} from './line-sensor-v19.js';
 export {insertArduinoSnippet as insertProgramSnippetV17,arduinoSnippetDropTarget as programSnippetDropTargetV17} from './program-arduino-insertion-v17.js';
 export const PROGRAM_SNIPPET_MIME_V17='application/x-asa-robot-code-snippet';
@@ -11,7 +12,7 @@ const cppLanguage=new Set(['comment','statement','type-int','type-long','type-fl
 const cppCommands=new Set(['pinMode','digitalWrite','digitalRead','analogRead','analogWrite','delay','delayMicroseconds','map','constrain','abs','min','max','millis','micros','pulseIn','random','randomSeed','Serial.begin','Serial.print','Serial.println','Serial.available','Serial.read','HIGH','LOW','INPUT','INPUT_PULLUP','OUTPUT']);
 const cppCommon=new Set(['map','constrain','abs','min','max','random','randomSeed','millis','micros','Serial.begin','Serial.print','Serial.println']);
 function cppReference(control,robot){
-  const read=control==='arduino'?'analogRead(A0)':'sensors.reflection(LineSensor::Left)',signal=control==='arduino'?'lowSignal':'dark',wait=control==='arduino'?'delay(20);':'wait(0.02);',echo=/ping/i.test(robot.parts?.sensor||'')?9:10;
+  const read=control==='arduino'?'analogRead(A0)':programSensorCapabilitiesV20(robot).reflection?'sensors.reflection(LineSensor::Left)':'millis()',signal=control==='arduino'?'lowSignal':'dark',wait=control==='arduino'?'delay(20);':'wait(0.02);',echo=/ping/i.test(robot.parts?.sensor||'')?9:10;
   const samples={
     'language:comment':'// Моя программа робота',
     'language:statement':wait,
@@ -63,8 +64,8 @@ function cppReference(control,robot){
     item('command:loop','Повторяющаяся программа','void loop()','void loop() {\n  '+wait+'\n}','Повторяется до остановки.','program',{command:'loop',placement:'program'}),...entries
   ];
 }
-function pythonReference(control){
-  const read=control==='arduino'?'analogRead(A0)':'sensors.reflection("left")';
+function pythonReference(control,robot){
+  const read=control==='arduino'?'analogRead(A0)':programSensorCapabilitiesV20(robot).reflection?'sensors.reflection("left")':'millis()';
   return [
     item('setup','Начало программы','def setup():','def setup():\n    wait(0.02)','Один раз при запуске.','program',{placement:'program'}),
     item('loop','Повторяющаяся программа','def loop():','def loop():\n    wait(0.02)','Повторяется до остановки.','program',{placement:'program'}),
@@ -83,8 +84,8 @@ function pythonReference(control){
     item('millis','Время симуляции','millis()','elapsed = millis()','Миллисекунды симуляции.','time',{completion:'millis()'}),
   ];
 }
-export function programCommandReferenceV17(control,language,robot={}){
-  const py=language==='python',arm=!!robot.manipulator,common=py?pythonReference(control):cppReference(control,robot);
+export function programCommandReferenceV17(control,language,robot={parts:{sensor:'sensor-hcsr04',lineSensor:'lineSensor-tcrt5000'},lineSensorCount:2}){
+  const py=language==='python',arm=!!robot.manipulator,common=py?pythonReference(control,robot):cppReference(control,robot),capabilities=programSensorCapabilitiesV20(robot);
   const drive=arm?[
     item('joint','Повернуть сустав',py?'robot.joint(index, angle)':'armJoint(index, angle)',py?'robot.joint(1, 45)':'armJoint(1, 45);',robot.manipulator?.kind==='articulated'?'Суставы 1–5: основание, плечо, локоть, наклон и вращение кисти. J5 от −90° до 90°; аппаратная распиновка J5 не назначена.':'Суставы 1–4; диапазон определяется механизмом.','robot',{completionLabel:py?'robot.joint':'armJoint'}),
     item('gripper','Открыть захват',py?'robot.gripper(percent)':'armGripper(percent)',py?'robot.gripper(100)':'armGripper(100);','0 — закрыт, 100 — открыт.','robot',{completionLabel:py?'robot.gripper':'armGripper'}),
@@ -118,6 +119,13 @@ export function programCommandReferenceV17(control,language,robot={}){
     item('servoRead','Прочитать угол','servoRead(pin)',py?'angle = servoRead(3)':'int angle = servoRead(3);','Заданный угол сервопривода D3.','io',{completion:'servoRead(3)'}),
     item('distanceCm','Прочитать расстояние','distanceCm()',py?'distance = distanceCm()':'float distance = distanceCm();','Сантиметры от выбранного дальномера.','sensors',{completion:'distanceCm()'}),
   ]:[];
-  return [...drive,...pins,...servo,item('wait','Подождать','wait(seconds)',py?'wait(0.02)':'wait(0.02);','Длительность в секундах.','time'),...common];
+  const virtual=arm&&control==='simple'?[
+    ...(capabilities.distance?[item('distance','Прочитать расстояние',py?'sensors.distance_cm()':'sensors.distanceCm()',py?'distance = sensors.distance_cm()':'float distance = sensors.distanceCm();','Расстояние от установленного на кисти датчика, см. Если препятствия нет в пределах 200 см, возвращается 200.','sensors',{completionLabel:py?'sensors.distance_cm':'sensors.distanceCm',completion:py?'sensors.distance_cm()':'sensors.distanceCm()'})]:[]),
+    ...(capabilities.color?[item('color','Канал датчика цвета','sensors.color(channel)',py?'red = sensors.color("r")':'int red = sensors.color(ColorChannel::Red);','RGB 0–255: r / g / b, C++ ColorChannel::Red / Green / Blue. Датчик на кисти видит поверхность в пределах 10 см; отсутствие поверхности сообщает ошибку.','sensors',{completionLabel:'sensors.color',completion:py?'sensors.color("r")':'sensors.color(ColorChannel::Red)'})]:[]),
+    ...(capabilities.keyboard?[item('key_pressed','Клавиша нажата',py?'input.key_pressed(key)':'input.keyPressed(key)',py?'pressed = input.key_pressed("space")':'bool pressed = input.keyPressed(Key::Space);','Учебные клавиши: space, up/down/left/right, enter, escape, a–z, 0–9. C++ Key::Space/Up/Down/Left/Right/Enter/Escape/A…Z/Digit0…Digit9. Ввод в редакторах и сочетания Ctrl/Alt/Meta не считываются.','sensors',{completionLabel:py?'input.key_pressed':'input.keyPressed',completion:py?'input.key_pressed("space")':'input.keyPressed(Key::Space)'})]:[]),
+    ...(capabilities.pointer?[item('pointer_x','Указатель X, см',py?'input.pointer_x()':'input.pointerX()',py?'x = input.pointer_x()':'float x = input.pointerX();','Координата X поля в сантиметрах от центра. Наведите указатель на поле. Кнопки мыши не считываются.','sensors',{completionLabel:py?'input.pointer_x':'input.pointerX',completion:py?'input.pointer_x()':'input.pointerX()'}),item('pointer_y','Указатель Y, см',py?'input.pointer_y()':'input.pointerY()',py?'y = input.pointer_y()':'float y = input.pointerY();','Координата Y поля в сантиметрах от центра; соответствует второй горизонтальной оси поля.','sensors',{completionLabel:py?'input.pointer_y':'input.pointerY',completion:py?'input.pointer_y()':'input.pointerY()'})]:[])
+  ]:[];
+  const sensorRequirement={distance:'distance',distanceCm:'distance',reflection:'reflection',line:'line','command:pulseIn':'distance'};
+  return [...drive,...pins,...servo,...virtual,item('wait','Подождать','wait(seconds)',py?'wait(0.02)':'wait(0.02);','Длительность в секундах.','time'),...common].filter(entry=>entry.id==='command:pulseIn'?programHardwareDistanceAvailableV20(robot):!sensorRequirement[entry.id]||capabilities[sensorRequirement[entry.id]]);
 }
 export function filterProgramReferenceV17(entries,query){const q=String(query||'').trim().toLocaleLowerCase('ru');return q?entries.filter(e=>[e.title,e.signature,e.limits,e.example].join(' ').toLocaleLowerCase('ru').includes(q)):entries;}

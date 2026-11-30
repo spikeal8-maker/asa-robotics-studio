@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {createFieldBookModelV20} from './catalog-visual-v20.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CanvasSceneRenderer } from './canvas-renderer.js';
 import { createRobotModel } from './robot-model.js';
@@ -205,11 +206,7 @@ export function buildFieldObject(def) {
     const base = OBJECTS[def.type] || {width:.25,height:.065,depth:.12}; group.add(box(number(def.width, base.width), number(def.height, base.height), number(def.depth, base.depth), mat, 0, number(def.height, base.height) / 2, 0));
     if(def.material==='foam'&&def.suctionSurface==='sealed-top'){const top=new THREE.Mesh(new THREE.PlaneGeometry(def.width*.94,def.depth*.94),material('#d7eeeb',{roughness:.32,metalness:0}));top.rotation.x=-Math.PI/2;top.position.y=def.height+.00015;top.name='sealed-suction-face';top.userData.noFeatureEdges=true;top.userData.noPick=true;group.add(top);}
   } else if(def.type==='book'){
-    const d=fieldObjectDimensions({...def,scale:1}),cover=Math.min(.003,d.height*.12),pages=material('#eee9db',{roughness:.96});
-    group.add(box(d.width-.004,d.height-cover*2,d.depth-.004,pages,.001,d.height/2,0));
-    group.add(box(d.width,cover,d.depth,mat,0,cover/2,0),box(d.width,cover,d.depth,mat,0,d.height-cover/2,0),box(cover,d.height,d.depth,mat,-d.width/2+cover/2,d.height/2,0));
-    for(let i=1;i<6;i++)group.add(box(d.width-.006,.00035,.00045,material('#c8c3b7'),.001,cover+(d.height-cover*2)*i/6,d.depth/2-.001));
-    const label=surfaceLabel(textureCanvas(384,512,(ctx,w,h)=>{ctx.fillStyle=color;ctx.fillRect(0,0,w,h);ctx.strokeStyle='#ffffff88';ctx.lineWidth=3;ctx.strokeRect(22,22,w-44,h-44);ctx.fillStyle='#ffffff';ctx.textAlign='center';ctx.font='bold 34px Arial';const title=String(def.bookTitle||def.label||'СЛОВАРЬ').slice(0,32).split(' ');title.slice(0,4).forEach((word,i)=>ctx.fillText(word,w/2,h*.36+i*45));}),d.width-.012,d.depth-.012,d.height+.0001);group.add(label);
+    group.add(createFieldBookModelV20(def,fieldObjectDimensions({...def,scale:1}),mat));
   } else if(def.type==='cup'){
     const {cup:c}=fieldObjectShape(def),body=new THREE.Group();
     const lathe=(profile)=>{const mesh=new THREE.Mesh(new THREE.LatheGeometry(profile.map(([x,y])=>new THREE.Vector2(x,y)),c.segments),mat);mesh.position.x=c.centerX;mesh.castShadow=mesh.receiveShadow=true;return mesh;};
@@ -1038,6 +1035,7 @@ export function createView(container, options = {}) {
     getRenderStats:()=>({renderer:renderer.isSoftwareRenderer?'canvas3d':'webgl2',frames:renderCount,cameraPosition:camera.position.toArray(),cameraTarget:controls.target.toArray(),selectionRadius:selectionHalo.visible?[Math.max(Math.abs(selectionHalo.geometry.boundingBox?.min.x??-1),Math.abs(selectionHalo.geometry.boundingBox?.max.x??1))*selectionHalo.scale.x,Math.max(Math.abs(selectionHalo.geometry.boundingBox?.min.z??-1),Math.abs(selectionHalo.geometry.boundingBox?.max.z??1))*selectionHalo.scale.z]:null,poseUpdates:poseUpdateCount,triangles:renderer.info?.render?.triangles||0,calls:renderer.info?.render?.calls||0}),
     setCamera,
     getFieldPoint:fieldPoint,
+    screenToField(clientX,clientY){return pointerInsideCanvas(clientX,clientY,canvas.getBoundingClientRect())?groundAt({clientX,clientY}):null;},
     setCatalogPreview,
     getScaleBar:scaleBar,
     setTool(next){tool=['select','move','move-part','rotate','camera','draw','line','erase','start','measure'].includes(next)?next:'select';if(kind==='field')controls.mouseButtons.LEFT=tool==='camera'?THREE.MOUSE.ROTATE:null;ruler?.setEnabled(tool==='measure');canvas.style.cursor=['draw','line','erase','start','rotate','measure'].includes(tool)?'crosshair':['camera','move','move-part'].includes(tool)?'grab':'default';dirty=true;},

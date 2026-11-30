@@ -1,0 +1,449 @@
+{
+  "revision": 20,
+  "reviewer": "robot_physics",
+  "status": "PASS_REVIEWED_SCOPE",
+  "observedAt": "2026-11-30T18:09:08.681Z",
+  "method": "Independent read-only source diff review plus ad-hoc executed probes of current production modules and extracted main handlers; no src/test modifications.",
+  "reviewedPaths": [
+    "src/canvas-renderer.js",
+    "src/component-preview.js",
+    "src/catalog-visual-v20.js",
+    "src/field-appearance-v11.js",
+    "src/field-catalog-v9.js",
+    "src/scene.js",
+    "src/field-ui-v9.js",
+    "src/main.js",
+    "src/manipulator-inputs-v20.js",
+    "qa/catalog-render-v20.test.mjs",
+    "qa/robot-start-v18.test.mjs",
+    "qa/program-feedback-v20.test.mjs"
+  ],
+  "sourceSha256": {
+    "src/canvas-renderer.js": "a0b7877e0a56eb828a8a749e18dd9da95a29ca450e45a5434d039b24a047c1af",
+    "src/component-preview.js": "6392f9c6f4f0c7c7530f552d683e73d6c4cedc0984bb703a25e2c9dcb5046529",
+    "src/catalog-visual-v20.js": "9c209a6321e175098ff23179b63f724204c976fc56809503ead3c903b0b7935c",
+    "src/field-appearance-v11.js": "e211d75b67535aa3d060239a6f79c37d4954fbd09c099c7dbded4add1c1946c9",
+    "src/field-catalog-v9.js": "30869add7fd7f8cae2104714dbaf63a3c41e8f76182a2424ac254ae2e4815500",
+    "src/scene.js": "dd029ef3729adaed5b8ee9913c356c970b09d6818b415aa1aedf6b733a4d8057",
+    "src/field-ui-v9.js": "f195ad4fa38d07d92489a8bd2251a3214b22352840e3619fff7bcfe0ab733664",
+    "src/main.js": "12366c86897bf68e88aa6c49c6a7366e159c5ce9e779802e911d0014f17aa917",
+    "src/manipulator-inputs-v20.js": "b327013861a7372acf3bb1ac47accf5f86eaef7352f7793cefe1028946463d3c",
+    "qa/catalog-render-v20.test.mjs": "b4338f0ff7bd4c0d916d1b752c0ef147a0cef72a21540cb840d433e22699bd1e",
+    "qa/robot-start-v18.test.mjs": "ae6d671fb0e47aeac8f1a05ce70e06669c985d6183e2732d82c0ffee23a1576f",
+    "qa/program-feedback-v20.test.mjs": "46583f507b91a41dfdf254c163cca35274b25cbd09fd8a8889ff5200e28f5695"
+  },
+  "reviewedDigestSha256": "bc2883a3973b80c306dc04ae5102857b99d3d6f00afadd30d94ea4779ad9e40a",
+  "digestMethod": "SHA-256 of sorted UTF-8 path + space + SHA-256(file bytes) + LF records",
+  "remainingFindingsInReviewedScope": [],
+  "probes": {
+    "mipmaps": {
+      "transparentPremultiplication": [
+        255,
+        0,
+        0,
+        128
+      ],
+      "cacheReuse": true,
+      "versionInvalidation": true,
+      "largestCoverBaseBytes": 1572864,
+      "largestCoverChainBytes": 2097148,
+      "extraMemoryFactor": 1.333330790201823,
+      "buildMilliseconds": 22.35671000000002,
+      "largeCardBacking": [
+        283,
+        283
+      ],
+      "disposedCache": true
+    },
+    "previews": {
+      "framesChecked": 64,
+      "clippedFrames": 0,
+      "rows": [
+        {
+          "id": "foam-20",
+          "css": [
+            144,
+            100
+          ],
+          "backing": [
+            288,
+            200
+          ],
+          "bounds": [
+            120,
+            76,
+            166,
+            125
+          ],
+          "size": [
+            47,
+            50
+          ]
+        },
+        {
+          "id": "foam-30",
+          "css": [
+            144,
+            100
+          ],
+          "backing": [
+            288,
+            200
+          ],
+          "bounds": [
+            109,
+            66,
+            178,
+            137
+          ],
+          "size": [
+            70,
+            72
+          ]
+        },
+        {
+          "id": "foam-50",
+          "css": [
+            144,
+            100
+          ],
+          "backing": [
+            288,
+            200
+          ],
+          "bounds": [
+            85,
+            46,
+            201,
+            165
+          ],
+          "size": [
+            117,
+            120
+          ]
+        },
+        {
+          "id": "block-wood",
+          "css": [
+            144,
+            100
+          ],
+          "backing": [
+            288,
+            200
+          ],
+          "bounds": [
+            91,
+            40,
+            200,
+            168
+          ],
+          "size": [
+            110,
+            129
+          ]
+        },
+        {
+          "id": "wall-board",
+          "css": [
+            144,
+            100
+          ],
+          "backing": [
+            288,
+            200
+          ],
+          "bounds": [
+            100,
+            63,
+            197,
+            143
+          ],
+          "size": [
+            98,
+            81
+          ]
+        },
+        {
+          "id": "book-ozhegov",
+          "css": [
+            144,
+            100
+          ],
+          "backing": [
+            288,
+            200
+          ],
+          "bounds": [
+            82,
+            64,
+            200,
+            145
+          ],
+          "size": [
+            119,
+            82
+          ]
+        },
+        {
+          "id": "ball-basketball-7",
+          "css": [
+            144,
+            100
+          ],
+          "backing": [
+            288,
+            200
+          ],
+          "bounds": [
+            55,
+            11,
+            232,
+            188
+          ],
+          "size": [
+            178,
+            178
+          ]
+        },
+        {
+          "id": "ball-football-5",
+          "css": [
+            144,
+            100
+          ],
+          "backing": [
+            288,
+            200
+          ],
+          "bounds": [
+            63,
+            19,
+            224,
+            180
+          ],
+          "size": [
+            162,
+            162
+          ]
+        },
+        {
+          "id": "foam-20",
+          "css": [
+            96,
+            128
+          ],
+          "backing": [
+            192,
+            256
+          ],
+          "bounds": [
+            73,
+            105,
+            118,
+            152
+          ],
+          "size": [
+            46,
+            48
+          ]
+        },
+        {
+          "id": "foam-30",
+          "css": [
+            96,
+            128
+          ],
+          "backing": [
+            192,
+            256
+          ],
+          "bounds": [
+            62,
+            94,
+            129,
+            164
+          ],
+          "size": [
+            68,
+            71
+          ]
+        },
+        {
+          "id": "foam-50",
+          "css": [
+            96,
+            128
+          ],
+          "backing": [
+            192,
+            256
+          ],
+          "bounds": [
+            39,
+            74,
+            151,
+            190
+          ],
+          "size": [
+            113,
+            117
+          ]
+        },
+        {
+          "id": "block-wood",
+          "css": [
+            96,
+            128
+          ],
+          "backing": [
+            192,
+            256
+          ],
+          "bounds": [
+            45,
+            68,
+            149,
+            193
+          ],
+          "size": [
+            105,
+            126
+          ]
+        },
+        {
+          "id": "wall-board",
+          "css": [
+            96,
+            128
+          ],
+          "backing": [
+            192,
+            256
+          ],
+          "bounds": [
+            52,
+            91,
+            146,
+            169
+          ],
+          "size": [
+            95,
+            79
+          ]
+        },
+        {
+          "id": "book-ozhegov",
+          "css": [
+            96,
+            128
+          ],
+          "backing": [
+            192,
+            256
+          ],
+          "bounds": [
+            36,
+            92,
+            151,
+            171
+          ],
+          "size": [
+            116,
+            80
+          ]
+        },
+        {
+          "id": "ball-basketball-7",
+          "css": [
+            96,
+            128
+          ],
+          "backing": [
+            192,
+            256
+          ],
+          "bounds": [
+            10,
+            42,
+            181,
+            213
+          ],
+          "size": [
+            172,
+            172
+          ]
+        },
+        {
+          "id": "ball-football-5",
+          "css": [
+            96,
+            128
+          ],
+          "backing": [
+            192,
+            256
+          ],
+          "bounds": [
+            17,
+            50,
+            173,
+            206
+          ],
+          "size": [
+            157,
+            157
+          ]
+        }
+      ],
+      "hiddenFramesCancelled": true,
+      "documentListenersReturnedToBaseline": true,
+      "observersDisconnected": true
+    },
+    "mainIntegration": {
+      "actualFunctions": [
+        "makeView",
+        "disposeViews",
+        "pause",
+        "stop",
+        "reset",
+        "editManipulatorSensorV20"
+      ],
+      "realInputController": true,
+      "fieldCoordinatesCm": [
+        125,
+        -40
+      ],
+      "modalClears": true,
+      "pauseClears": true,
+      "inactiveViewClears": true,
+      "disposeClears": true,
+      "sensorEditUpdatesAuthoredStart": true,
+      "resetBeforeRunPreservesSensors": true,
+      "sceneProjectionBoundary": "The view factory returns a known projection; production screenToField separately tested in source-bound catalogue suite."
+    }
+  },
+  "inspectedAuthorEvidence": {
+    "path": "assets/validation/catalog-render-v20.json",
+    "sha256": "b9047e7710ac85e65107b7902b529947cf3dd569906aa9652477e227e1479858",
+    "passed": 8,
+    "failed": 0,
+    "staleSources": [],
+    "negativeControls": [
+      "Aliasing reappears without mipmaps",
+      "Basketball channel gaps reappear without polygon offset"
+    ]
+  },
+  "sourceReview": {
+    "physicalDimensions": "Existing catalogue radius, width, depth, height and mass were not changed by render fixes; only new foam-30 and default foam colours added. Book collision inputs remain authored fieldObjectDimensions.",
+    "memory": "Mip levels are cached per texture version in a WeakMap, averaging alpha-weighted linear colour; preview disposal clears render caches, disposes textures/materials/geometries and disconnects observers.",
+    "framing": "Shared foam scale uses 0.059 m including contact-shadow bounds. Field-only 1.06 padding retains the robot-component/non-mini 1.15 padding.",
+    "mainLifecycle": "Real field-view controllers use the unsnapped projection API; hidden/modal/tab/dispose ownership gates and pause/reset clear ephemeral input. Installed sensor changes are checkpointed and update authored start."
+  },
+  "limits": [
+    "No native browser layout or glyph rasterization acceptance; book typography remains a browser check.",
+    "No independent WebGL pixel execution; polygonOffset code and CPU negative-control evidence reviewed.",
+    "Runtime timings are local observations, not hardware performance guarantees.",
+    "Whole-product canonical gate, final browser journey and exact-SHA CI remain root responsibilities."
+  ]
+}

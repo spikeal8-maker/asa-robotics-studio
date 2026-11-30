@@ -23,6 +23,7 @@ export function manipulatorControlsHTML(robot){
    <div class="arm-tool-toggle-row" data-arm-tool-settings="pen"${a.tool!=='pen'?' hidden':''}><span><i class="arm-ink-dot"></i>Рисование<span class="arm-operation-hint">След при касании</span></span><button type="button" data-arm-tool-active="${!a.toolActive}" aria-pressed="${a.toolActive}">${a.toolActive?'Выключить':'Включить'}</button></div>
    <p class="arm-tool-status" data-arm-tool-status role="status">${a.tool==='gripper'?'Перемещайте губки до контакта с предметом.':a.tool==='suction'?'Подведите присоску к ровной поверхности.':'Подведите кончик ручки к полю.'}</p>
   </section>
+  <section class="arm-sensors-v20" aria-label="Датчики и управление"><h4>Датчики и управление</h4><div class="arm-sensor-options">${[['distance','Расстояние'],['color','Цвет'],['keyboard','Клавиатура'],['pointer','Указатель']].map(([key,label])=>`<label><input type="checkbox" data-arm-sensor="${key}"${a.sensors[key]?' checked':''}><span>${label}</span></label>`).join('')}</div><div class="arm-sensor-readings"><output data-arm-sensor-distance${a.sensors.distance?'':' hidden'}>—</output><output data-arm-sensor-color${a.sensors.color?'':' hidden'}>—</output></div></section>
   <section class="arm-joints" aria-label="Оси манипулятора"><h4>Положение</h4>${a.targets.map((value,i)=>`<label class="arm-joint-row${i===4?' arm-wrist-roll-row':''}" title="${descriptions[i]}"><span><b class="arm-joint-id">J${i+1}</b>${labels[i]}</span><output data-arm-angle-output="${i}">${Math.round(a.angles[i])}°</output><input type="range" data-arm-joint="${i}" min="${MANIPULATOR_LIMITS[i][0]}" max="${MANIPULATOR_LIMITS[i][1]}" step="1" value="${value}" aria-label="J${i+1}: ${labels[i]}"></label>`).join('')}</section>
   <label class="arm-joint-row arm-speed-row"><span>Скорость</span><output data-arm-speed-output>${a.speed}°/с</output><input type="range" data-arm-speed min="5" max="120" step="5" value="${a.speed}" aria-label="Скорость суставов"></label>
   <div class="arm-actions"><button type="button" data-action="arm-home" title="Плавно вернуться в исходную позу"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 9a6 6 0 1 1 1 5M4 4v5h5"/></svg>Исходная поза</button><button type="button" data-action="arm-hold" title="Остановить суставы в текущем положении"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 4v12M13 4v12"/></svg>Удерживать</button></div>
@@ -32,6 +33,10 @@ export function manipulatorControlsHTML(robot){
 }
 export function updateManipulatorControls(root,state){
  const a=normalizeManipulator(state.robot?.manipulator);if(!a)return;
+ root.querySelectorAll('[data-arm-sensor]').forEach(e=>e.checked=a.sensors[e.dataset.armSensor]===true);
+ const sensors=state.sim.manipulatorSensors,distance=root.querySelector('[data-arm-sensor-distance]'),color=root.querySelector('[data-arm-sensor-color]');
+ if(distance){distance.hidden=!a.sensors.distance;distance.textContent=sensors?.distanceCm===null||!sensors?'Расстояние: —':sensors.distanceHit?`Расстояние: ${sensors.distanceCm.toFixed(1)} см`:'Дальше 200 см';}
+ if(color){color.hidden=!a.sensors.color;const c=sensors?.color;color.textContent=c?`Цвет: ${c.r}, ${c.g}, ${c.b}`:'Цвет: нет поверхности';color.style.borderLeft=c?`10px solid rgb(${c.r},${c.g},${c.b})`:'';}
  root.querySelectorAll('[data-arm-angle-output]').forEach(e=>e.textContent=Math.round(a.angles[+e.dataset.armAngleOutput])+'°');
  root.querySelectorAll('[data-arm-joint]').forEach(e=>{if(e!==document.activeElement)e.value=a.targets[+e.dataset.armJoint];});
  const grip=root.querySelector('[data-arm-gripper-output]');if(grip)grip.textContent=Math.round(a.gripper*100)+'%';

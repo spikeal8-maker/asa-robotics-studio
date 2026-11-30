@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {MANIPULATOR_SENSOR_MODULES_V20,MANIPULATOR_SENSOR_KEYS_V20,normalizeManipulatorSensorsV20} from './manipulator-sensor-contract-v20.js';
 
 // Authored teaching mechanisms, not manufacturer CAD or a hardware calibration.
 // Serial five-axis arrangement: separate wrist tilt / roll, as in the official
@@ -32,9 +33,14 @@ export function normalizeManipulator(raw){
   const defaults=raw.kind==='parallel'?[0,35,20,0]:[0,35,70,0,0];
   const angles=defaults.map((fallback,i)=>clamp(raw.angles?.[i]??fallback,...MANIPULATOR_LIMITS[i]));
   const targets=angles.map((a,i)=>clamp(raw.targets?.[i]??a,...MANIPULATOR_LIMITS[i]));
-  return {kind:raw.kind,angles,targets,gripper:clamp(raw.gripper??.65,0,1),targetGripper:clamp(raw.targetGripper??raw.gripper??.65,0,1),speed:clamp(raw.speed??60,5,120),tool:toolDefinition(raw.tool).id,toolActive:raw.toolActive===true};
+  return {kind:raw.kind,angles,targets,gripper:clamp(raw.gripper??.65,0,1),targetGripper:clamp(raw.targetGripper??raw.gripper??.65,0,1),speed:clamp(raw.speed??60,5,120),tool:toolDefinition(raw.tool).id,toolActive:raw.toolActive===true,sensors:normalizeManipulatorSensorsV20(raw.sensors)};
 }
 export function createManipulatorConfig(kind){return normalizeManipulator({kind});}
+export function setManipulatorSensorV20(robot,key,installed){
+  const arm=robot?.manipulator;if(!arm||!MANIPULATOR_SENSOR_KEYS_V20.includes(key))return false;
+  const sensors=normalizeManipulatorSensorsV20(arm.sensors),changed=sensors[key]!== (installed===true);
+  sensors[key]=installed===true;arm.sensors=sensors;return changed;
+}
 export function setManipulatorTool(robot,tool){
   const arm=robot?.manipulator;if(!arm||!MANIPULATOR_TOOLS.some(t=>t.id===tool))return false;
   const changed=arm.tool!==tool;arm.tool=tool;arm.toolActive=false;return changed;
@@ -126,6 +132,7 @@ export function getManipulatorCollisionBoxes(robot){
     result.push(part('arm-pen-shaft',point(0,-.0445,0),[.009,.063,.009],q,'pen-shaft'));
     result.push(part('arm-pen-tip',point(0,-.080,0),[.002,.008,.002],q,'pen-tip'));
   }
+  for(const [key,module] of Object.entries(MANIPULATOR_SENSOR_MODULES_V20))if(arm.sensors[key])result.push(part('arm-sensor-'+key,point(...module.center),[...module.size],q,'optical-module',{sensorKind:key}));
   return result;
 }
 export function stepManipulator(state,dt){
@@ -240,6 +247,10 @@ export function createManipulatorModel(config,onField=false){
     }else if(spec.style==='gripper-body'){
       box(frame,w,.010,.021,mats.lightMetal,[0,-h/2+.005,0],true,.002);box(frame,.035,h-.0004,.034,mats.shell,[0,0,0],true,.004);box(frame,.026,h*.67,d,mats.blue,[0,h*.08,0],true,.003);cylinder(frame,.016,.004,mats.metal,[0,h/2-.002,0],'y',true,20);
       for(const x of [-w*.39,w*.39])screw(frame,[x,-h/2+.004,.010],'z',.0014);for(let i=0;i<9;i++)box(frame,.001,.003,.003,mats.graphite,[(i-4)*.007,-h/2+.007,.011],false,.0003);
+      // Two exposed linear guides explain how the jaws stay parallel. Their
+      // bearings and drive housing lie inside the same contact envelope.
+      for(const z of [-.008,.008])cylinder(frame,.0018,w*.88,mats.lightMetal,[0,-.012,z],'x',false,12).name='gripper-linear-guide';
+      for(const x of [-w*.37,w*.37])box(frame,.008,.011,.020,mats.graphite,[x,-.009,0],true,.0012);
       ledNodes.push(box(frame,.006,.003,.001,mats.led,[0,.006,d/2-.0005],false,.0003));
     }else if(spec.style==='finger'){
       box(frame,w-.0008,h,d,mats.lightMetal,[0,0,0],true,.002);box(frame,.0013,h*.76,d*.86,mats.rubber,[-spec.side*(w/2-.0008),-.002,0],true,.0006);
@@ -259,6 +270,13 @@ export function createManipulatorModel(config,onField=false){
     }else if(spec.style==='pen-shaft'){
       cylinder(frame,w/2-.00015,h,mats.ink,[0,0,0],'y',true,12);cylinder(frame,w/2,.009,mats.white,[0,h/2-.0045,0],'y',false,12);cylinder(frame,w/2,.006,mats.lightMetal,[0,-h/2+.003,0],'y',true,12);
     }else if(spec.style==='pen-tip')mesh(frame,cached('pen-nib',()=>new THREE.CylinderGeometry(.001,.0001,.008,12)),mats.graphite,[0,0,0],false);
+    else if(spec.style==='optical-module'){
+      box(frame,w,.0016,d,mats.blue,[0,h/2-.0008,0],true,.0005);
+      box(frame,.012,h-.0016,.006,mats.graphite,[0,-.0008,0],true,.001);
+      for(const x of [-.003,.003])cylinder(frame,.0018,.0003,spec.sensorKind==='color'?mats.white:mats.led,[x,-h/2+.00015,0],'y',false,12).name='arm-'+spec.sensorKind+'-optical-port';
+      for(const x of [-w*.40,w*.40])screw(frame,[x,h/2-.0006,0],'y',.0013);
+      frame.userData.sensorKind=spec.sensorKind;
+    }
     return frame;
   }
   const cableGroup=new THREE.Group();cableGroup.name='arm-cable-harness';cableGroup.userData.decorative=true;group.add(cableGroup);
@@ -266,7 +284,7 @@ export function createManipulatorModel(config,onField=false){
   let modelKey='';
   function update(state){
     const robot=state?.robot||config,p=getManipulatorPose(robot);if(!p)return;
-    const specs=getManipulatorCollisionBoxes(robot),key=p.arm.kind+':'+p.arm.tool;
+    const specs=getManipulatorCollisionBoxes(robot),key=p.arm.kind+':'+p.arm.tool+':'+p.arm.sensors.distance+':'+p.arm.sensors.color;
     if(key!==modelKey){for(const node of nodes.values())group.remove(node);nodes.clear();parts.clear();ledNodes.length=0;for(const spec of specs)buildPart(spec);modelKey=key;}
     for(const spec of specs){const frame=nodes.get(spec.id);frame.position.fromArray(spec.center);frame.quaternion.fromArray(spec.quaternion);}
     const off=(point,x,y,z)=>point.clone().add(v(x,y,z).applyQuaternion(p.rotation));

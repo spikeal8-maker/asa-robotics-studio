@@ -1,0 +1,94 @@
+{
+  "revision": 20,
+  "reviewer": "repo_recovery",
+  "status": "PASS_REVIEWED_SCOPE",
+  "observedAt": "2026-11-30T18:05:42.722Z",
+  "method": "Read-only source review; independent catalogue/field/root main integration review, programming integration self-review. Before-fix actual extracted main functions and JSDOM createFieldUI reproductions; after-fix source re-review and inspected focused production-main/UI regression results.",
+  "reviewedPaths": [
+    "qa/field-inspector-v19.test.mjs",
+    "qa/robot-start-v18.test.mjs",
+    "src/canvas-renderer.js",
+    "src/catalog-visual-v20.js",
+    "src/component-preview.js",
+    "src/field-appearance-v11.js",
+    "src/field-catalog-v9.js",
+    "src/field-image-controls-v13.js",
+    "src/field-inspector-v19.css",
+    "src/field-inspector-v19.js",
+    "src/field-ui-v9.js",
+    "src/main.js",
+    "src/scene.js"
+  ],
+  "sourceSha256": {
+    "qa/field-inspector-v19.test.mjs": "2dabdbc73cdeb166d999eb03f0bc820a8a5febc14e93ec85c5199499c657b181",
+    "qa/robot-start-v18.test.mjs": "ae6d671fb0e47aeac8f1a05ce70e06669c985d6183e2732d82c0ffee23a1576f",
+    "src/canvas-renderer.js": "a0b7877e0a56eb828a8a749e18dd9da95a29ca450e45a5434d039b24a047c1af",
+    "src/catalog-visual-v20.js": "9c209a6321e175098ff23179b63f724204c976fc56809503ead3c903b0b7935c",
+    "src/component-preview.js": "6392f9c6f4f0c7c7530f552d683e73d6c4cedc0984bb703a25e2c9dcb5046529",
+    "src/field-appearance-v11.js": "e211d75b67535aa3d060239a6f79c37d4954fbd09c099c7dbded4add1c1946c9",
+    "src/field-catalog-v9.js": "30869add7fd7f8cae2104714dbaf63a3c41e8f76182a2424ac254ae2e4815500",
+    "src/field-image-controls-v13.js": "65d982a499c092985aeebf95af358f365c0f2f340b487c24a96109b706a59ea0",
+    "src/field-inspector-v19.css": "e952656586f1ff3070827987b0ef325ae5007383a38712a3dee784097a133f04",
+    "src/field-inspector-v19.js": "1ffea7f447004a69b5830e1d8b03be49e22e0f3e93c2dcfd3971c48360550a1c",
+    "src/field-ui-v9.js": "f195ad4fa38d07d92489a8bd2251a3214b22352840e3619fff7bcfe0ab733664",
+    "src/main.js": "12366c86897bf68e88aa6c49c6a7366e159c5ce9e779802e911d0014f17aa917",
+    "src/scene.js": "dd029ef3729adaed5b8ee9913c356c970b09d6818b415aa1aedf6b733a4d8057"
+  },
+  "reviewedDigestSha256": "2955dcfeed7692be93176dd397d22f00f0671588248686d42368864f52df6865",
+  "digestMethod": "SHA-256 of sorted UTF-8 path + space + SHA-256(file bytes) + LF records",
+  "findingsResolved": [
+    {
+      "id": "V20-REVIEW-FIELD-01",
+      "severity": "high",
+      "finding": "Reset before first Run after loading a saved arm replaced authored configuration with default disabled sensors",
+      "resolution": "reset uses normalized current arm when authored start pose is absent",
+      "regression": "v20 installed arm sensors and authored pose survive reload and Reset before first Run"
+    },
+    {
+      "id": "V20-REVIEW-FIELD-02",
+      "severity": "medium",
+      "finding": "Space and arrows were swallowed on Robot/Electronics while keyboard input view was inactive",
+      "resolution": "shortcut guard uses field/program tabs and an active installed input controller",
+      "regression": "v20 Space belongs to the keyboard sensor only while an eligible field view is active"
+    },
+    {
+      "id": "V20-REVIEW-FIELD-03",
+      "severity": "medium",
+      "finding": "Editing lower image controls in Tracks reset the new scroll container to top",
+      "resolution": "renderSidebar preserves .fu-track-image-scroll with the existing settings scroll path",
+      "regression": "track image upload stays in Tracks and attached scale, translation and arbitrary rotation persist, including scrollTop 180 preservation"
+    }
+  ],
+  "remainingFindingsInReviewedScope": [],
+  "focusedVerification": {
+    "command": "node --test --test-concurrency=1 qa/field-inspector-v19.test.mjs qa/robot-start-v18.test.mjs",
+    "tests": 39,
+    "passed": 39,
+    "failed": 0,
+    "logPath": ".openai/.local/main-field-v20-regressions.log",
+    "logSha256": "e56d3d0ddd3ac460749339eb931faeff7d0a8083da3049e42ab371e9a64e9157",
+    "limits": "The 39-test log verifies the three functional root/field fixes. Later catalogue framing and mobile CSS bytes were reviewed separately without rerunning these suites; the canonical gate must regenerate their source-bound evidence."
+  },
+  "separatePendingFollowup": "The programming author corrected the separate sites-review findings with four initially failing regressions, now passing; the complete focused programming run reports 125/125 PASS and v20 19/19 PASS. Independent sites re-review is separate from this field/root receipt.",
+  "limits": [
+    "No browser layout or painting review",
+    "No physical device performance review",
+    "Canonical gate and exact-SHA CI separate",
+    "Not a whole-product independent review; programming integration reviewed by its author"
+  ],
+  "laterChangesReviewed": {
+    "paths": [
+      "src/component-preview.js",
+      "src/field-inspector-v19.css"
+    ],
+    "method": "Read-only review of late catalogue shared foam framing/padding and mobile image-dock CSS changes; no additional defects found. Browser layout and regenerated canonical reports remain separate."
+  },
+  "programmingAuthorFollowup": {
+    "status": "FIXED_PENDING_INDEPENDENT_REVIEW",
+    "tests": 125,
+    "passed": 125,
+    "failed": 0,
+    "report": "assets/validation/program-feedback-v20.json",
+    "logPath": ".openai/.local/program-v20-review-regressions.log"
+  }
+}

@@ -247,6 +247,29 @@ check('v19 authored shell thickness survives a manual inspector edit, save and r
  h.call('saveProject');const reopened=mainHarness(Object.fromEntries(h.storage));near(reopened.state.objects[0].shellThickness,.004);
 });
 
+check('v20 installed arm sensors and authored pose survive reload and Reset before first Run',()=>{
+ const h=mainHarness();h.call('loadKit','arm-parallel');
+ h.state.robot.manipulator.sensors={distance:true,color:false,keyboard:true,pointer:true};
+ h.state.sim.armStartPose.sensors=copy(h.state.robot.manipulator.sensors);
+ h.call('editManipulatorControlV18','joint',1,32);h.call('saveProject');
+ const reopened=mainHarness(Object.fromEntries(h.storage)),before=copy(reopened.state.robot.manipulator);
+ assert.equal(reopened.state.sim.armStartPose,undefined);reopened.call('reset');
+ assert.deepEqual(copy(reopened.state.robot.manipulator),before);assert.equal(reopened.state.sim.running,false);
+ reopened.call('saveProject');const again=mainHarness(Object.fromEntries(reopened.storage));assert.deepEqual(copy(again.state.robot.manipulator.sensors),before.sensors);
+});
+
+check('v20 Space belongs to the keyboard sensor only while an eligible field view is active',()=>{
+ const handler=source.split('\n').find(line=>line.startsWith("document.addEventListener('keydown',e=>"));assert.ok(handler);
+ for(const tab of ['field','program','robot','electronics'])for(const active of [false,true]){
+  const dom=new JSDOM('<body><div id="modal-root"></div></body>'),document=dom.window.document;let plays=0;
+  try{
+   vm.runInNewContext(handler,{document,state:{tab,sim:{running:true},robot:{manipulator:{sensors:{keyboard:true}}}},views:[{inputs:{},active}],$:selector=>document.querySelector(selector),play:()=>plays++});
+   const event=new dom.window.KeyboardEvent('keydown',{key:' ',code:'Space',bubbles:true,cancelable:true});document.body.dispatchEvent(event);
+   assert.equal(plays,active&&['field','program'].includes(tab)?0:1,tab+' active='+active);
+  }finally{dom.window.close();}
+ }
+});
+
 check('v19 arm task selection preserves the entire previous family program before applying preset settings',()=>{
  for(const field of ['arm-articulated-sort','arm-parallel-draw']){
   const h=mainHarness();h.state.program=normalizeProgramV14({...h.state.program,control:'simple',mode:'python',speed:73,pattern:'line',workspace:templateProgramV14('straight','simple',{speed:37}),codeDrafts:{'mobile:simple:python':{text:'from asa_robot import *\n\ndef setup():\n    motors.set(\"all\", \"forward\", 37)\n\ndef loop():\n    pass\n',generatedFrom:'edited-test'}}});

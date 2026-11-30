@@ -1,0 +1,296 @@
+{
+  "revision": 20,
+  "reviewer": "sites_recovery_independent_program_review",
+  "status": "PASS",
+  "method": "Independent source review plus direct execution of the production block and text runtimes and real JSDOM keyboard/pointer event handlers. The reviewer did not edit product or test files; this receipt is the only review write.",
+  "scope": [
+    "Blank new C++/Python editors and migration of existing generated programs and saved drafts",
+    "Installed sensor filtering across native Scratch palettes, reference/completion entries, and all three runtimes",
+    "Simulation-bounded C++/Python execution and exclusion of mouse-button APIs",
+    "Ephemeral input ownership, multiple field views, and main input/sensor lifecycle"
+  ],
+  "highCriticalFindings": 0,
+  "findings": [
+    {
+      "id": "V20-PROGRAM-01",
+      "severity": "medium",
+      "title": "Inactive field controllers clear another field controller's pointer sample",
+      "files": [
+        "src/manipulator-inputs-v20.js"
+      ],
+      "reproduction": "Install two controllers for the same state, one active and one inactive. Dispatch pointermove(clientX=125,clientY=40) to the active target with a centimetre-preserving conversion. Snapshot is {x:125,y:40}. Dispatch pointerleave on the inactive target: snapshot becomes null. Refill the active sample and dispose the inactive controller: snapshot again becomes null.",
+      "impact": "A still-active field can lose its coordinate observation when another view leaves or is disposed, and the running program can fail with the pointer-unavailable error.",
+      "status": "resolved",
+      "resolution": "Per-controller pointer ownership and per-key owner sets preserve another active field. Snapshot reads invalidate owners whose view is hidden, disposed, or bound to a different state."
+    },
+    {
+      "id": "V20-PROGRAM-02",
+      "severity": "medium",
+      "title": "Hidden unsupported saved block reporters return invented arm observations",
+      "files": [
+        "src/program-runtime-v14.js",
+        "src/program-source-compiler-v17.js",
+        "src/program-source-bridge-v17.js"
+      ],
+      "reproduction": "Use an articulated arm with sensors:{} and a saved setup block that prints robot_reflectance, robot_line, or robot_motor_angle. The actual block runtime returns error:null and serial 1023, false, or 0 respectively when stale/default motor telemetry is present, although these arm capabilities are false and their palette entries are hidden.",
+      "impact": "Opening an existing program bypasses palette filtering and silently fabricates sensor values instead of giving the specified unsupported-sensor error. Text and block behavior can diverge.",
+      "status": "resolved",
+      "resolution": "Block evaluation and the text observation bridge require the declared capability before returning distance, line, reflection or wheel telemetry. The text compiler also rejects absent arm reporters."
+    },
+    {
+      "id": "V20-PROGRAM-03",
+      "severity": "medium",
+      "title": "Virtual arm distance capability exposes an unassigned Arduino hardware input",
+      "files": [
+        "src/scratch-workspace-v15.js",
+        "src/program-code-reference-v17.js",
+        "src/program-runtime-v14.js"
+      ],
+      "reproduction": "For arm sensors:{distance:true}, the Arduino input palette filter allows asa_ultrasonic and asa_pulse_in. Execute a saved asa_ultrasonic(TRIG D9,ECHO D10) print with actual arm distanceCm=12.5 and no mobile sensor parts: blocks print 999 with no error. Generated C++ and Python from the same workspace correctly reject the unassigned arm hardware mapping. The C++ command:pulseIn reference is also visible for this virtual sensor.",
+      "impact": "The UI suggests an Arduino input that has no hardware mapping and the block runtime substitutes 999, contrary to the text runtime and the simple-mode-only requirement.",
+      "status": "resolved",
+      "resolution": "A separate hardware-distance capability requires an installed mobile sensor and excludes manipulators. Arduino palette/reference filters and all three runtimes use that distinction."
+    }
+  ],
+  "positiveChecks": [
+    "Direct C++ and Python source preparation with textStartMode=blank returns an empty source, without silently selecting the block graph.",
+    "Legacy generated source fallback is preserved for programs without the blank-start marker.",
+    "Both empty and nonempty saved C++/Python drafts survive JSON serialization and normalization and remain the source authority.",
+    "Actual infinite C++ and Python loops are stopped by the existing 512-operation limit in one advance; observed calls returned in under 5 ms.",
+    "input.mouseButton and input.mouse_button calls are rejected by actual source compilation.",
+    "Input state is held in WeakMap snapshots and no mouse-button listener or serialized event/key log was introduced.",
+    "Main mounts input handlers only on field views and uses the unsnapped field-plane screenToField projection.",
+    "Main pause, disposal and pagehide paths clear/dispose ephemeral input; sensor edits pause execution, invalidate observations and reset compiled/runtime state."
+  ],
+  "initialSourceSha256": {
+    "src/manipulator-inputs-v20.js": "c105f2b697df88b4d5acae354d5b96c849006a0be1037393e214c3d1d391cf2b",
+    "src/program-runtime-v14.js": "e907da81e39f9054660b5b7179bda09801e0be054dfd2a27d1d6b9c6dd6d053d",
+    "src/program-source-compiler-v17.js": "0bf26b70d740e89a14d2c62b54abff41a06cc305f562d4e92b6fa4b9ab38d623",
+    "src/program-source-runtime-v17.js": "3271af6d1fa2cfde7cba971eb7c2f5f854d9f2b78cbe7b453316420c90844e69",
+    "src/program-code-reference-v17.js": "27b2f35bfd803987672ee8f303eca76adf572b94982f8ae04cb7543a654e95ec",
+    "src/program-editor-v14.js": "448ecf3ef540945b9f93f41bfa02a5759ae9af6e69464e5dc8d66934bdbd3f70",
+    "src/program-ui-state-v17.js": "58b10d8727bebf46b45e39c30ecc6ea552668f3009928bc00f140776ccec8c39",
+    "src/scratch-workspace-v15.js": "e1621699668ad32e242c267b484e86ebda4634886f44c0427360c98edc7a4897",
+    "src/main.js": "12366c86897bf68e88aa6c49c6a7366e159c5ce9e779802e911d0014f17aa917",
+    "qa/program-feedback-v20.test.mjs": "fbd31c916f4cff0360d9a711646f2c7f91c58e469904b2ce3be42dd2570529e9"
+  },
+  "limits": [
+    "Browser painting, focus transfer, and pointer hit testing remain the root browser QA task.",
+    "Main lifecycle review is source-level here; direct event probes exercised the production input module.",
+    "The full canonical gate, exact commit review, packaging and publication are separate root responsibilities.",
+    "No ASA Lab host, database, physical device, repository commit, push or deployment was touched."
+  ],
+  "observedAt": "2026-11-30T18:07:40.901Z",
+  "openFindings": 0,
+  "resolutionVerification": {
+    "actualUnsupportedReporterExecutions": 15,
+    "actualUnassignedHardwareExecutions": 12,
+    "referenceLanguageInstallationCases": 4,
+    "multipleViewEventChecks": [
+      "inactive leave preserves active pointer",
+      "inactive disposal preserves active pointer",
+      "active ownership transfer survives prior owner leave/disposal",
+      "hidden owner invalidates pointer and keyboard without new events"
+    ],
+    "executions": [
+      {
+        "finding": "V20-PROGRAM-02",
+        "type": "robot_reflectance",
+        "mode": "blocks",
+        "error": "Не установлен датчик линии"
+      },
+      {
+        "finding": "V20-PROGRAM-02",
+        "type": "robot_reflectance",
+        "mode": "cpp",
+        "error": "Не установлен датчик линии"
+      },
+      {
+        "finding": "V20-PROGRAM-02",
+        "type": "robot_reflectance",
+        "mode": "python",
+        "error": "Не установлен датчик линии"
+      },
+      {
+        "finding": "V20-PROGRAM-02",
+        "type": "robot_line",
+        "mode": "blocks",
+        "error": "Не установлен датчик линии"
+      },
+      {
+        "finding": "V20-PROGRAM-02",
+        "type": "robot_line",
+        "mode": "cpp",
+        "error": "Не установлен датчик линии"
+      },
+      {
+        "finding": "V20-PROGRAM-02",
+        "type": "robot_line",
+        "mode": "python",
+        "error": "Не установлен датчик линии"
+      },
+      {
+        "finding": "V20-PROGRAM-02",
+        "type": "robot_motor_angle",
+        "mode": "blocks",
+        "error": "Не установлен датчик колёсного привода"
+      },
+      {
+        "finding": "V20-PROGRAM-02",
+        "type": "robot_motor_angle",
+        "mode": "cpp",
+        "error": "Не установлен датчик колёсного привода"
+      },
+      {
+        "finding": "V20-PROGRAM-02",
+        "type": "robot_motor_angle",
+        "mode": "python",
+        "error": "Не установлен датчик колёсного привода"
+      },
+      {
+        "finding": "V20-PROGRAM-02",
+        "type": "robot_motor_turns",
+        "mode": "blocks",
+        "error": "Не установлен датчик колёсного привода"
+      },
+      {
+        "finding": "V20-PROGRAM-02",
+        "type": "robot_motor_turns",
+        "mode": "cpp",
+        "error": "Не установлен датчик колёсного привода"
+      },
+      {
+        "finding": "V20-PROGRAM-02",
+        "type": "robot_motor_turns",
+        "mode": "python",
+        "error": "Не установлен датчик колёсного привода"
+      },
+      {
+        "finding": "V20-PROGRAM-02",
+        "type": "robot_motor_power",
+        "mode": "blocks",
+        "error": "Не установлен датчик колёсного привода"
+      },
+      {
+        "finding": "V20-PROGRAM-02",
+        "type": "robot_motor_power",
+        "mode": "cpp",
+        "error": "Не установлен датчик колёсного привода"
+      },
+      {
+        "finding": "V20-PROGRAM-02",
+        "type": "robot_motor_power",
+        "mode": "python",
+        "error": "Не установлен датчик колёсного привода"
+      },
+      {
+        "finding": "V20-PROGRAM-03",
+        "type": "asa_ultrasonic",
+        "installed": false,
+        "mode": "blocks",
+        "error": "Аппаратный дальномер не установлен: виртуальному датчику манипулятора не назначена распиновка TRIG/ECHO"
+      },
+      {
+        "finding": "V20-PROGRAM-03",
+        "type": "asa_ultrasonic",
+        "installed": false,
+        "mode": "cpp",
+        "error": "Виртуальные датчики манипулятора и ввод доступны только в простом управлении; аппаратная распиновка не назначена"
+      },
+      {
+        "finding": "V20-PROGRAM-03",
+        "type": "asa_ultrasonic",
+        "installed": false,
+        "mode": "python",
+        "error": "Виртуальные датчики манипулятора и ввод доступны только в простом управлении; аппаратная распиновка не назначена"
+      },
+      {
+        "finding": "V20-PROGRAM-03",
+        "type": "asa_ultrasonic",
+        "installed": true,
+        "mode": "blocks",
+        "error": "Аппаратный дальномер не установлен: виртуальному датчику манипулятора не назначена распиновка TRIG/ECHO"
+      },
+      {
+        "finding": "V20-PROGRAM-03",
+        "type": "asa_ultrasonic",
+        "installed": true,
+        "mode": "cpp",
+        "error": "Виртуальные датчики манипулятора и ввод доступны только в простом управлении; аппаратная распиновка не назначена"
+      },
+      {
+        "finding": "V20-PROGRAM-03",
+        "type": "asa_ultrasonic",
+        "installed": true,
+        "mode": "python",
+        "error": "Виртуальные датчики манипулятора и ввод доступны только в простом управлении; аппаратная распиновка не назначена"
+      },
+      {
+        "finding": "V20-PROGRAM-03",
+        "type": "asa_pulse_in",
+        "installed": false,
+        "mode": "blocks",
+        "error": "Аппаратный дальномер не установлен: виртуальному датчику манипулятора не назначена распиновка TRIG/ECHO"
+      },
+      {
+        "finding": "V20-PROGRAM-03",
+        "type": "asa_pulse_in",
+        "installed": false,
+        "mode": "cpp",
+        "error": "Аппаратный дальномер не установлен: виртуальному датчику манипулятора не назначена распиновка TRIG/ECHO"
+      },
+      {
+        "finding": "V20-PROGRAM-03",
+        "type": "asa_pulse_in",
+        "installed": false,
+        "mode": "python",
+        "error": "Аппаратный дальномер не установлен: виртуальному датчику манипулятора не назначена распиновка TRIG/ECHO"
+      },
+      {
+        "finding": "V20-PROGRAM-03",
+        "type": "asa_pulse_in",
+        "installed": true,
+        "mode": "blocks",
+        "error": "Аппаратный дальномер не установлен: виртуальному датчику манипулятора не назначена распиновка TRIG/ECHO"
+      },
+      {
+        "finding": "V20-PROGRAM-03",
+        "type": "asa_pulse_in",
+        "installed": true,
+        "mode": "cpp",
+        "error": "Аппаратный дальномер не установлен: виртуальному датчику манипулятора не назначена распиновка TRIG/ECHO"
+      },
+      {
+        "finding": "V20-PROGRAM-03",
+        "type": "asa_pulse_in",
+        "installed": true,
+        "mode": "python",
+        "error": "Аппаратный дальномер не установлен: виртуальному датчику манипулятора не назначена распиновка TRIG/ECHO"
+      }
+    ],
+    "sourceSha256": {
+      "src/manipulator-inputs-v20.js": "b327013861a7372acf3bb1ac47accf5f86eaef7352f7793cefe1028946463d3c",
+      "src/program-runtime-v14.js": "8d1e7c212d2b64ed99c3d21138c907ca3c58f8f6d291819cda1fecc4c59c876e",
+      "src/program-source-compiler-v17.js": "19f7ca484b09e94f9716762996d9934c442b1531098f1bb2d0a20b8b0d2d968c",
+      "src/program-source-runtime-v17.js": "3271af6d1fa2cfde7cba971eb7c2f5f854d9f2b78cbe7b453316420c90844e69",
+      "src/program-code-reference-v17.js": "15c082ed3dd76b4663819d66fb68078645e09250c932220d5289ad52dfb91de5",
+      "src/program-editor-v14.js": "448ecf3ef540945b9f93f41bfa02a5759ae9af6e69464e5dc8d66934bdbd3f70",
+      "src/program-ui-state-v17.js": "58b10d8727bebf46b45e39c30ecc6ea552668f3009928bc00f140776ccec8c39",
+      "src/scratch-workspace-v15.js": "d91c97001c7a6bd89fe4acbca26bc5f9ccd377f592f6fc9fc389eb3f83ed28ed",
+      "src/main.js": "12366c86897bf68e88aa6c49c6a7366e159c5ce9e779802e911d0014f17aa917",
+      "qa/program-feedback-v20.test.mjs": "46583f507b91a41dfdf254c163cca35274b25cbd09fd8a8889ff5200e28f5695",
+      "src/program-source-bridge-v17.js": "c7b5e6c1a338a25f4672dbf94d177dd8361d09f18c5e0aee0fdbc2a750d1f408",
+      "src/program-simple-v16.js": "76d7b7327ea3d6a8e06f79386bc65373d87b3566d95cd353015eab4d7a8e3d80",
+      "src/program-student-policy-v17.js": "37ec15abe9e9b50b4bbda04dcf0ee1ade57c10bf5e293d4f10d05334934a7661"
+    },
+    "staleSources": []
+  },
+  "authorSuiteReceipt": {
+    "file": "assets/validation/program-feedback-v20.json",
+    "passed": 19,
+    "failed": 0,
+    "staleSources": [],
+    "reportSourceMatchesCurrent": true,
+    "note": "The author ran this suite; independent reviewer directly executed the reproduction matrix above."
+  }
+}

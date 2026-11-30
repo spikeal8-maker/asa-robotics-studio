@@ -28,15 +28,18 @@ const number=value=>({type:'asa_number',fields:{VALUE:value}}),pin=value=>({type
 const print=expression=>({type:'asa_serial_print',inputs:{TEXT:expression}});
 const wait={type:'asa_wait',fields:{UNIT:'SECONDS'},inputs:{TIME:number(1)}};
 function workspace(control){return {setup:[],loop:[...[0,1,2].map(i=>print(control==='simple'?{type:'robot_reflectance',fields:{INDEX:i}}:{type:'asa_analog_read',inputs:{PIN:pin('A'+i)}})),wait]};}
-function execute(state,mode,control,source){
+function execute(state,mode,control,source,expectedError=null){
   state.program=normalizeProgramV14({mode,control,workspace:workspace(control)});
   if(source!==undefined)state.program.codeDrafts[programCodeKeyV17(state.program,state.robot)]={text:source,generatedFrom:''};
   state.sim.running=true;state.sim.time=0;
+  let result;
   for(let i=0;i<8&&!state.sim.programRuntime?.serial?.length;i++){
     state.sim.time+=1/120;
-    const result=mode==='blocks'?stepProgramV14(state,1/120):stepSourceProgramV17(state,1/120);
-    assert.equal(result.error,null,result.error);
+    result=mode==='blocks'?stepProgramV14(state,1/120):stepSourceProgramV17(state,1/120);
+    if(result.error!==null)break;
   }
+  assert.equal(result?.error,expectedError,result?.error);
+  if(expectedError!==null){assert.equal(state.sim.programRuntime.error,expectedError);assert.deepEqual(state.sim.programRuntime.serial,[],'an absent high-level sensor must not fabricate readings');}
   return state.sim.programRuntime.serial;
 }
 function dispose(group){group.traverse(node=>{node.geometry?.dispose();for(const material of Array.isArray(node.material)?node.material:[node.material])material?.dispose();});}
@@ -156,12 +159,12 @@ check('AO values control real source motor commands rather than returning a cann
   }
 });
 
-check('power loss, disconnect, absent modules and unreadable optics share one finite API contract',()=>{
+check('raw ADC stays finite across unavailable inputs while absent simple sensors fail closed',()=>{
   const scenarios=[['disconnected',s=>s.circuit.lineSensorConnected=false,0,1023],['power-off',s=>s.circuit.powered=false,0,0],['switch-off',s=>s.robot.powerSwitchOn=false,0,0],['no-battery',s=>s.robot.parts.battery=null,0,0],['no-controller',s=>s.robot.parts.controller=null,0,0],['no-sensor',s=>s.robot.parts.lineSensor=null,0,1023],['unreadable',s=>{s.sim.lineReflectance=[null,null,null];s.sim.lineAnalog=[null,null,null];s.sim.lineSignals=[false,false,false];},1023,1023],['nonfinite',s=>{s.sim.lineReflectance=[NaN,Infinity,-Infinity];},1023,1023]];
   for(const [name,mutate,adc,pullup]of scenarios)for(const mode of ['blocks','cpp','python'])for(const control of ['simple','arduino']){
-    const s=project('#000000');mutate(s);const expected=control==='simple'?1023:adc;
+    const s=project('#000000');mutate(s);const expected=control==='simple'?1023:adc,expectedError=name==='no-sensor'&&control==='simple'?'Не установлен датчик линии':null;
     assert.equal(readProgramPinV17(s,'A0',{analog:true}),adc,name);assert.equal(readProgramPinV17(s,'A0',{analog:true,pinModes:{A0:'INPUT_PULLUP'}}),pullup,name);
-    assert.equal(simpleLineReadingV18(s,0).line,false,name);assert.deepEqual(execute(s,mode,control),[String(expected),String(expected),String(expected)],name+'/'+mode+'/'+control);
+    assert.equal(simpleLineReadingV18(s,0).line,false,name);assert.deepEqual(execute(s,mode,control,undefined,expectedError),expectedError?[]:[String(expected),String(expected),String(expected)],name+'/'+mode+'/'+control);
   }
   const raised=project('#000000');raised.robot.placements={lineSensor:{...getRobotPlacementOptions(raised.robot,'lineSensor').default,y:.2}};stepSimulation(raised,0,idle);assert.deepEqual(raised.sim.lineReflectance,[null,null,null]);assert.deepEqual(raised.sim.lineSignals,[false,false,false]);assert.equal(qtr1aReadingV18(raised,0).adc,1023);
   const powered=project('#000000');stepSimulation(powered,0,{...idle,powered:false});assert.deepEqual(powered.sim.lineAnalog,[]);
@@ -203,7 +206,7 @@ check('generated QTR C++ compiles and executes its ADC helpers with an actual C+
 });
 
 after(()=>{
-  const files=['src/line-sensor-v18.js','src/catalog.js','src/compatibility-v8.js','src/assembly-layout-v6.js','src/robot-model.js','src/physics.js','src/electronics-view-v14.js','src/program-runtime-v14.js','src/program-source-runtime-v17.js','src/program-source-compiler-v17.js','src/program-simple-code-v16.js','src/constructor-ui.js','qa/analog-sensor-v18.test.mjs'];
+  const files=['src/line-sensor-v18.js','src/catalog.js','src/compatibility-v8.js','src/assembly-layout-v6.js','src/robot-model.js','src/physics.js','src/electronics-view-v14.js','src/program-runtime-v14.js','src/program-source-runtime-v17.js','src/program-source-compiler-v17.js','src/program-source-bridge-v17.js','src/manipulator-inputs-v20.js','src/program-simple-code-v16.js','src/constructor-ui.js','qa/analog-sensor-v18.test.mjs'];
   const sourceSha256=Object.fromEntries(files.map(path=>[path,createHash('sha256').update(readFileSync(new URL('../'+path,import.meta.url))).digest('hex')]));
   writeFileSync(new URL('../assets/validation/analog-sensor-v18.json',import.meta.url),JSON.stringify({revision:18,suite:'analog-sensor',passed:checks.filter(c=>c.passed).length,failed:checks.filter(c=>!c.passed).length,checks,measurements,sourceSha256,sourceAuthority:'optical scene samples and actual bounded source execution',manufacturerCalibration:false,physicalDeviceTest:false,holderManufactureTest:false,asaHostIntegration:false},null,2)+'\n');
 });

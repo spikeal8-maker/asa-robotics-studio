@@ -37,8 +37,8 @@ export function patchFieldImage(image,key,value,field){
 
 export function fieldImageSettingsHTML(field,{expanded=false,status='ready'}={}){
  const image=field.image;
- let html='<section class="fu-settings-section fu-image-section"><h3>'+icon('image',15)+'Картинка поля</h3>';
- if(!image)return html+action('upload','upload','Загрузить изображение')+'<p class="fu-note">PNG, JPEG или WebP · вид сверху. После загрузки здесь появятся размер картинки на поле, смещение и поворот.</p></section>';
+ let html='<section class="fu-settings-section fu-image-section"><h3>'+icon('image',15)+'Изображение трассы</h3>';
+ if(!image)return html+action('upload','upload','Загрузить изображение')+'<p class="fu-note">PNG, JPEG или WebP · вид сверху. Задайте реальный размер, чтобы использовать рисунок как трассу.</p></section>';
  const note=status==='loading'?'Подготовка изображения…':status==='error'?'Изображение не загрузилось':image.pixelWidth+' × '+image.pixelHeight+' px';
  html+='<div class="fu-image-summary"><img src="'+escapeHTML(image.dataUrl)+'" alt="Подложка поля" draggable="false"><div><strong title="'+escapeHTML(image.name)+'">'+escapeHTML(image.name)+'</strong><small>'+note+'</small></div><button type="button" class="icon-button" data-fu-action="image-remove" aria-label="Удалить изображение поля" title="Удалить изображение поля">'+icon('trash',15)+'</button></div>';
  html+='<h4 class="fu-image-subheading">'+icon('ruler',13)+'Масштаб · размер на поле</h4><div class="fu-image-dimensions">'+input('width','Ширина изображения, м',image.width,'min="0.05" max="12" step="0.01"')+input('depth','Длина изображения, м',image.depth,'min="0.05" max="12" step="0.01"')+'</div><p class="fu-note">Пропорции сохраняются. Потяните ↔ у числа или введите точный размер.</p>';

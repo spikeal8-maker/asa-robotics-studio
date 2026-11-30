@@ -6,9 +6,10 @@ import {isAnalogLineSensorV19} from './line-sensor-v19.js';
 import {ASA_BLOCK_DEFINITIONS} from './program-definitions-v14.js';
 import {ASA_ALL_BLOCK_DEFINITIONS} from './program-definitions-v15.js';
 import {scratchStateToProgramV15} from './program-scratch-adapter-v15.js';
-import {SIMPLE_ALLOWED_TYPES_V16,SIMPLE_MOTOR_TYPES_V16,SIMPLE_MOTOR_SENSOR_TYPES_V19,ROBOT_LIFECYCLE_TYPES_V16,readMotorTelemetryV19} from './program-simple-v16.js';
+import {SIMPLE_ALLOWED_TYPES_V16,SIMPLE_MOTOR_TYPES_V16,SIMPLE_MOTOR_SENSOR_TYPES_V19,SIMPLE_INPUT_TYPES_V20,ROBOT_LIFECYCLE_TYPES_V16,readMotorTelemetryV19} from './program-simple-v16.js';
 import {simpleCppSupportV16} from './program-simple-code-v16.js';
 import {normalizeProgramUiV17} from './program-ui-state-v17.js';
+import {readManipulatorInputV20,programKeyIndexV20,PROGRAM_KEYS_V20,PROGRAM_SENSOR_BLOCKS_V20,programSensorCapabilitiesV20,requireProgramSensorV20,programHardwareDistanceAvailableV20,requireProgramHardwareDistanceV20} from './manipulator-inputs-v20.js';
 import {foamTaskLayoutV17} from './manipulator-task-v17.js';
 
 export const ROBOT_PIN_MAP = Object.freeze({leftPwm:5,rightPwm:6,leftIn1:4,leftIn2:7,rightIn1:8,rightIn2:12,trig:9,echo:10,servo:3,line:['A0','A1','A2']});
@@ -16,11 +17,11 @@ export const PROGRAM_LIMITS = Object.freeze({nodes:256,depth:8,instructionsPerSt
 export const SIMPLE_BLOCK_TYPES = Object.freeze(['robot_motor','robot_motors','robot_turn','robot_motor_stop','robot_wheels','robot_stop','robot_servo','asa_wait','asa_if_else','asa_repeat','asa_serial_print']);
 export const ARDUINO_BLOCK_TYPES = Object.freeze(['robot_pin_mode','asa_digital_write','asa_analog_write','asa_servo_write','asa_wait','asa_if_else','asa_repeat','asa_serial_print']);
 const statementTypes=new Set([...SIMPLE_BLOCK_TYPES,...ARDUINO_BLOCK_TYPES,...Object.values(ASA_ALL_BLOCK_DEFINITIONS).filter(d=>!('output' in d)&&!['asa_setup','asa_loop'].includes(d.type)).map(d=>d.type),'asa_robot_joint_set','asa_robot_gripper','asa_robot_tool','asa_robot_tool_active']);
-const expressionTypes=new Set(['asa_number','asa_level','asa_text','asa_pin','asa_pwm_pin','asa_analog_pin','asa_digital_read','asa_analog_read','asa_ultrasonic','asa_millis','asa_compare_lt','asa_compare_gt','asa_compare_eq','asa_logic_and','asa_logic_or','asa_logic_not','robot_distance','robot_line','robot_reflectance','robot_boolean',...SIMPLE_MOTOR_SENSOR_TYPES_V19]);
+const expressionTypes=new Set(['asa_number','asa_level','asa_text','asa_pin','asa_pwm_pin','asa_analog_pin','asa_digital_read','asa_analog_read','asa_ultrasonic','asa_millis','asa_compare_lt','asa_compare_gt','asa_compare_eq','asa_logic_and','asa_logic_or','asa_logic_not','robot_distance','robot_line','robot_reflectance','robot_boolean',...SIMPLE_MOTOR_SENSOR_TYPES_V19,...SIMPLE_INPUT_TYPES_V20]);
 const simpleAllowed=new Set(SIMPLE_ALLOWED_TYPES_V16);
 function validateModeType(type,control){
   if(control==='simple'&&!simpleAllowed.has(type))throw Error('Команды выводов и модулей доступны в режиме Arduino: '+type);
-  if(control==='arduino'&&SIMPLE_MOTOR_TYPES_V16.includes(type)&&type!=='robot_boolean')throw Error('В режиме Arduino используйте команды выводов');
+  if(control==='arduino'&&(SIMPLE_MOTOR_TYPES_V16.includes(type)||SIMPLE_INPUT_TYPES_V20.includes(type))&&type!=='robot_boolean')throw Error('В режиме Arduino используйте команды выводов');
 }
 for(const definition of Object.values(ASA_ALL_BLOCK_DEFINITIONS))if('output' in definition)expressionTypes.add(definition.type);
 export const ARM_JOINT_LIMITS_V15=Object.freeze([[-90,90],[0,85],[-60,85],[-90,90]]);
@@ -48,6 +49,9 @@ export function createProgramBlockV14(type,control='simple') {
   if(type==='robot_motors')return node(type,{SPEED:val(45)},{DIRECTION:'FORWARD'});
   if(type==='robot_turn')return node(type,{SPEED:val(35)},{DIRECTION:'LEFT'});
   if(SIMPLE_MOTOR_SENSOR_TYPES_V19.includes(type))return {type,fields:{MOTOR:'LEFT'}};
+  if(type==='robot_color')return {type,fields:{CHANNEL:'r'}};
+  if(type==='robot_key_pressed')return {type,fields:{KEY:'Space'}};
+  if(type==='robot_pointer_x'||type==='robot_pointer_y')return {type,fields:{}};
   if(type==='robot_motor_stop')return node(type,{},{MOTOR:'ALL'});
   if(type==='robot_wheels')return node(type,{LEFT:val(45),RIGHT:val(45)});
   if(type==='robot_stop')return node(type);
@@ -215,6 +219,7 @@ export function readProgramPinV17(state,p,{analog=false,pinModes={},pins={}}={})
 function readPin(ctx,state,p,analog=false){return readProgramPinV17(state,p,{analog,pinModes:ctx.pinModes,pins:ctx.pins});}
 function evaluate(expr,ctx,state){
   if(!expr)return 0;const f=expr.fields||{},i=expr.inputs||{},get=name=>evaluate(i[name],ctx,state);
+  const capability=PROGRAM_SENSOR_BLOCKS_V20[expr.type];if(capability)requireProgramSensorV20(programSensorCapabilitiesV20(state.robot),capability);
   switch(expr.type){
     case 'asa_number':return number(f.VALUE);
     case 'asa_text':return String(f.VALUE||'');
@@ -223,7 +228,13 @@ function evaluate(expr,ctx,state){
     case 'asa_pin':case 'asa_pwm_pin':case 'asa_analog_pin':return String(f.VALUE??'0');
     case 'asa_digital_read':return readPin(ctx,state,get('PIN'));
     case 'asa_analog_read':return readPin(ctx,state,get('PIN'),true);
+    case 'robot_color':return readManipulatorInputV20(state,'color',f.CHANNEL);
+    case 'robot_key_pressed':return !!readManipulatorInputV20(state,'keyboard',f.KEY);
+    case 'robot_pointer_x':return readManipulatorInputV20(state,'pointerX');
+    case 'robot_pointer_y':return readManipulatorInputV20(state,'pointerY');
     case 'robot_distance':case 'asa_ultrasonic':{
+      if(expr.type==='robot_distance'&&state.robot?.manipulator)return readManipulatorInputV20(state,'distance');
+      if(expr.type==='asa_ultrasonic')requireProgramHardwareDistanceV20(programHardwareDistanceAvailableV20(state.robot));
       if(expr.type==='asa_ultrasonic'&&(String(get('TRIG'))!=='9'||(!/ping/i.test(state.robot?.parts?.sensor||'')&&String(get('ECHO'))!=='10')))throw Error('Дальномер стандартной схемы: TRIG D9, ECHO D10');
       if(state.circuit?.sensorConnected===false||!state.robot?.parts?.sensor)return 999;
       return Number.isFinite(state.sim?.distance)?Math.max(0,state.sim.distance*100):999;
@@ -245,7 +256,7 @@ function evaluate(expr,ctx,state){
     case 'asa_constrain':return number(get('VALUE'),Math.min(get('MIN'),get('MAX')),Math.max(get('MIN'),get('MAX')));
     case 'asa_abs':return Math.abs(number(get('VALUE')));
     case 'asa_servo_read':if(String(get('PIN'))!=='3')throw Error('В этой сборке сервопривод подключён к D3');return ctx.servoAngle??state.robot.servoAngle??0;
-    case 'asa_pulse_in':if(String(get('PIN'))!=='10')throw Error('В стандартной схеме импульс дальномера считывается с D10');return get('LEVEL')?Math.round((state.sim.distance||0)*5800):0;
+    case 'asa_pulse_in':requireProgramHardwareDistanceV20(programHardwareDistanceAvailableV20(state.robot));if(String(get('PIN'))!=='10')throw Error('В стандартной схеме импульс дальномера считывается с D10');return get('LEVEL')?Math.round((state.sim.distance||0)*5800):0;
     case 'asa_serial_available':return 0;
     case 'asa_serial_read':return -1;
     case 'asa_temperature':throw Error('Датчик температуры не установлен в стандартной сборке');
@@ -328,6 +339,10 @@ function codeExpression(expr,python=false,simple=false){if(!expr)return '0';cons
     case 'asa_digital_read':return `digitalRead(${get('PIN')})`;
     case 'asa_analog_read':return `analogRead(${get('PIN')})`;
     case 'asa_ultrasonic':return 'distanceCm()';
+    case 'robot_color':{const channel=String(f.CHANNEL||'r').toLowerCase();if(!['r','g','b'].includes(channel))throw Error('Канал цвета: r, g или b');return 'sensors.color('+(python?JSON.stringify(channel):'ColorChannel::'+({r:'Red',g:'Green',b:'Blue'}[channel]))+')';}
+    case 'robot_key_pressed':{const key=PROGRAM_KEYS_V20[programKeyIndexV20(f.KEY)];return python?'input.key_pressed('+JSON.stringify(key.name)+')':'input.keyPressed('+key.index+')';}
+    case 'robot_pointer_x':return python?'input.pointer_x()':'input.pointerX()';
+    case 'robot_pointer_y':return python?'input.pointer_y()':'input.pointerY()';
     case 'robot_distance':return python?'sensors.distance_cm()':'sensors.distanceCm()';
     case 'robot_reflectance':{const side=['left','right','third'][Math.round(number(f.INDEX,0,2))];return python?'sensors.reflection('+JSON.stringify(side)+')':'sensors.reflection(LineSensor::'+side[0].toUpperCase()+side.slice(1)+')';}
     case 'robot_line':{const side=['left','right','third'][Math.round(number(f.INDEX,0,2))];return python?'sensors.line('+JSON.stringify(side)+')':'sensors.line(LineSensor::'+side[0].toUpperCase()+side.slice(1)+')';}
@@ -393,12 +408,13 @@ export function generateProgramCodeV14(program,robot={},language='cpp',{runtimeO
   const p=normalizeProgramV14(program),workspace=p.workspace||templateProgramV19(p.pattern,p.control,p),python=language==='python',simple=p.control==='simple',single=/ping/i.test(robot.parts?.sensor||''),arm=!!robot.manipulator;
   const vars=new Map(),types=new Set();let fifthJoint=false;function scan(value){if(!value||typeof value!=='object')return;if(value.type)types.add(value.type);if(value.type==='asa_robot_joint_set'&&Number(value.fields?.JOINT)===5)fifthJoint=true;if(['asa_var_get','asa_var_set','asa_var_change','asa_for'].includes(value.type)){const name=String(value.fields?.NAME||'variable');if(!vars.has(name))vars.set(name,value.inputs?.VALUE?.type==='asa_text'?'String':'double');}for(const [key,child]of Object.entries(value))if(key!=='scratch')scan(child);}scan(workspace);
   const usesArm=arm||['asa_robot_joint_set','asa_robot_gripper','asa_robot_tool','asa_robot_tool_active'].some(type=>types.has(type));
+  const usesInputs=SIMPLE_INPUT_TYPES_V20.some(type=>types.has(type));
   const pythonExtra=[...(types.has('asa_pulse_in')?['pulseIn']:[]),...(types.has('asa_servo_read')?['servoRead']:[]),...(types.has('asa_serial_available')?['serialAvailable']:[]),...(types.has('asa_serial_read')?['serialRead']:[]),...(usesArm?['robot']:[])];
   if(python){
-    const imports=simple?['motors','sensors','wait','millis',...(!usesArm?['pusher']:[]),...(usesArm?['robot']:[])].join(', '):'pinMode, digitalWrite, analogWrite, digitalRead, analogRead, servoWrite, distanceCm, delay, delayMicroseconds, millis, INPUT, OUTPUT, INPUT_PULLUP, HIGH, LOW, A0, A1, A2, A3, A4, A5'+(pythonExtra.length?', '+pythonExtra.join(', '):'');
+    const imports=simple?['motors','sensors','wait','millis',...(!usesArm?['pusher']:[]),...(usesArm?['robot']:[]),...(usesInputs?['input']:[])].join(', '):'pinMode, digitalWrite, analogWrite, digitalRead, analogRead, servoWrite, distanceCm, delay, delayMicroseconds, millis, INPUT, OUTPUT, INPUT_PULLUP, HIGH, LOW, A0, A1, A2, A3, A4, A5'+(pythonExtra.length?', '+pythonExtra.join(', '):'');
     return '# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import ('+imports+')\n'+([...types].some(t=>['asa_tone','asa_play_note','asa_no_tone'].includes(t))?'from asa_robot import tone, noTone\n':'')+'_vars = defaultdict(float)\n\ndef setup():\n'+(generatedBody(workspace.setup,true,1,simple)||'  pass\n')+'\ndef loop():\n'+(generatedBody(workspace.loop,true,1,simple)||'  pass\n')+'\nsetup()\nwhile True:\n  loop()\n';
   }
-  if(simple&&(runtimeOnly||fifthJoint||SIMPLE_MOTOR_SENSOR_TYPES_V19.some(type=>types.has(type)))){
+  if(simple&&(runtimeOnly||fifthJoint||usesInputs||(arm&&types.has('robot_distance'))||SIMPLE_MOTOR_SENSOR_TYPES_V19.some(type=>types.has(type)))){
     const declarations=[...vars].map(([name,type])=>`${type} ${codeVariable(name)} = ${type==='String'?'""':'0'};\n`).join('');
     const notice=fifthJoint?'// Сустав 5 — вращение кисти виртуального манипулятора; аппаратная распиновка не назначена.\n':'';
     const telemetryNotice=SIMPLE_MOTOR_SENSOR_TYPES_V19.some(type=>types.has(type))?'// Энкодер и расчётная мощность доступны из физической модели; для Arduino нужны реальные датчики.\n':'';

@@ -81,10 +81,10 @@ test('a zone optical checkbox changes real rim reflectance independently of hidd
  }finally{f.close();}
 });
 
-test('colour samples operate actual mark and drawing selections through keyboard-accessible native controls',()=>{
+test('whole colour selectors display samples and labels with keyboard selection',()=>{
  const f=fixture({lines:[{id:'line',points:[[0,0],[.1,.1]],width:.02,color:'#252d3d'}]});
  try{
-  f.ui.select({kind:'line',id:'line'});f.doc.querySelector('[data-fu-palette]').click();let popup=f.doc.querySelector('.fu-palette-popup');assert.ok(popup);assert.equal(popup.querySelectorAll('[role="option"] i').length,FIELD_LINE_COLORS.length);
+  f.ui.select({kind:'line',id:'line'});const trigger=f.doc.querySelector('[data-fu-palette]');assert.ok(trigger.querySelector('[data-fu-selected-label]')?.textContent.trim());assert.equal(trigger.getAttribute('aria-haspopup'),'dialog');assert.equal(f.doc.querySelector('select[data-fu-property="lineColor"]').tabIndex,-1);trigger.querySelector('[data-fu-selected-label]').click();let popup=f.doc.querySelector('.fu-palette-popup');assert.ok(popup);assert.equal(popup.querySelectorAll('[role="option"] i').length,FIELD_LINE_COLORS.length);
   const selected=f.doc.activeElement;selected.dispatchEvent(new f.dom.window.KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true,cancelable:true}));assert.notEqual(f.doc.activeElement,selected);
   const choice=popup.querySelectorAll('[data-fu-choice]')[2],value=choice.dataset.fuChoice;choice.click();assert.equal(f.doc.querySelector('.fu-palette-popup'),null);assert.equal(f.state.lines[0].color,value);assert.equal(f.doc.querySelector('select[data-fu-property="lineColor"]').value,value);
   f.ui.setMode('tracks');f.change('[data-fu-setting="lineColor"]','#ffffff');assert.equal(f.state.field.lineColor,'#ffffff');assert.equal(f.doc.querySelector('[data-fu-setting="lineColor"]').closest('.fu-color-input').style.getPropertyValue('--selected-ink'),'#ffffff');
@@ -189,13 +189,13 @@ test('robot protection updates live: stopped and paused controls edit, running c
  }finally{f.close();}
 });
 
-test('the image shortcut reveals upload and attached image scale, translation and arbitrary rotation persist',()=>{
+test('track image upload stays in Tracks and attached scale, translation and arbitrary rotation persist',()=>{
  const f=fixture();
  try{
-  f.ui.setMode('tracks');f.doc.querySelector('[data-fu-action="image-settings"]').click();f.doc.querySelector('[data-fu-action="image-upload"]').click();assert.deepEqual(f.calls,['image-upload']);
+  f.ui.setMode('tracks');f.doc.querySelector('[data-fu-action="image-upload"]').click();assert.deepEqual(f.calls,['image-upload']);assert.equal(f.doc.querySelector('[data-fu-mode]').dataset.fuMode,'tracks');f.doc.querySelector('[data-fu-action="image-settings"]').click();assert.equal(f.doc.querySelector('[data-fu-mode]').dataset.fuMode,'tracks');assert.ok(f.doc.querySelector('.fu-track-image-scroll'));
   const png=readFileSync(new URL('../assets/reference-fields-v13/short-track-reference.png',import.meta.url)),pixelWidth=png.readUInt32BE(16),pixelHeight=png.readUInt32BE(20);
   f.state.field.image=normalizeFieldImage({version:1,name:'Трасса',dataUrl:'data:image/png;base64,'+png.toString('base64'),pixelWidth,pixelHeight,width:2,depth:2*pixelHeight/pixelWidth,x:0,z:0,rotation:0,opacity:1,sensors:true});f.ui.refreshSidebar();assert.ok(f.doc.querySelector('[data-fu-image="x"]'));
-  f.change('[data-fu-image="width"]',1.2);near(f.state.field.image.width,1.2);near(f.state.field.image.depth,1.2*pixelHeight/pixelWidth);f.change('[data-fu-image="x"]',18.5);f.change('[data-fu-image="z"]',-12);f.change('[data-fu-image="rotation"]',17.5);
+  f.doc.querySelector('.fu-track-image-scroll').scrollTop=180;f.change('[data-fu-image="width"]',1.2);assert.equal(f.doc.querySelector('.fu-track-image-scroll').scrollTop,180);near(f.state.field.image.width,1.2);near(f.state.field.image.depth,1.2*pixelHeight/pixelWidth);f.change('[data-fu-image="x"]',18.5);f.change('[data-fu-image="z"]',-12);f.change('[data-fu-image="rotation"]',17.5);
   near(f.state.field.image.x,.185);near(f.state.field.image.z,-.12);near(f.state.field.image.rotation,17.5*Math.PI/180);const uv=fieldImageUV(f.state.field.image,.185,-.12);near(uv.u,.5);near(uv.v,.5);
   const reopened=parseFieldDocument(JSON.stringify(createFieldDocument(f.state)));assert.deepEqual(reopened.field.image,f.state.field.image);
  }finally{f.close();}

@@ -23,12 +23,12 @@ const near=(a,b,t=1e-7)=>assert.ok(Math.abs(a-b)<t,`${a} != ${b}`);
 const check=(name,fn)=>test(name,()=>{try{fn();checks.push({name,passed:true});}catch(error){checks.push({name,passed:false,error:error.message});throw error;}});
 const dispose=group=>group.traverse(n=>{n.geometry?.dispose();for(const m of Array.isArray(n.material)?n.material:n.material?[n.material]:[])m.dispose();});
 
-check('new TT/N20 presets use real AO modules near the wheels, while saved KY-033 remains digital',()=>{
+check('new TT/N20 presets expose their AO optics ahead of the wheels, while saved KY-033 remains digital',()=>{
   for(const preset of ['user','round']){
     const robot=robotPresetConfig(preset);assert.equal(getInstallationCompatibility(robot,Q.id).allowed,true);assert.deepEqual(getStandardCompatibilityIssues(robot).filter(x=>x.severity==='error'),[]);assert.equal(robot.parts.lineSensor,Q.id);assert.equal(isAnalogLineSensorV19(robot.parts.lineSensor),true);
-    assert.equal(robot[preset==='user'?'lineSensorLayout':'roundLineLayout'],preset==='user'?'inset':'near');
+    assert.equal(robot[preset==='user'?'lineSensorLayout':'roundLineLayout'],preset==='user'?'front':'near');
     const points=getRobotLineSensorPoints(robot),mechanics=getRobotMechanics(robot);assert.equal(points.length,2);
-    for(const point of points){near(point.y,.010);assert.ok(Math.abs(point.z-mechanics.wheelZ)<.045);}
+    for(const point of points){near(point.y,.010);const lead=mechanics.wheelZ-mechanics.radiusL-point.z;assert.ok(lead>.015&&lead<.025,`front optical lead ${lead}`);}
   }
   const saved={parts:{...defaultRobotParts(),lineSensor:'lineSensor-tcrt5000'},lineSensorLayout:'front',placements:{lineSensor:{x:.002,y:-.029,z:.003,deck:'base',rotation:0}}};
   const robot=normalizeRobot({...structuredClone(saved),...readAssemblySettings(saved,17)});
@@ -43,15 +43,16 @@ check('visible Smart AO reference has the specified envelope and two optical win
   }finally{dispose(model);}
 });
 
-check('the two perforated encoder disks rotate with their wheels, optical readers stay fixed',()=>{
+check('TT disks rotate with the wheels and N20 readers watch existing wheel apertures from fixed mounts',()=>{
   for(const preset of ['user','round']){
     const robot=robotPresetConfig(preset),model=createRobotModel(robot);
     try{
       model.update({robot,sim:{wheelAngleL:1.2,wheelAngleR:-.7},selected:null,view:{}},true);
       for(const [side,angle] of [['Left',1.2],['Right',-.7]]){
         const wheel=model.parts.get('wheel'+side),spin=wheel.getObjectByName('spin'),disk=spin.getObjectByName('output-shaft-encoder-disk-v19'),reader=wheel.getObjectByName('optical-encoder-reader-v19');
-        assert.ok(disk&&reader);assert.equal(disk.geometry.parameters.shapes.holes.length,21);near(spin.rotation.x,-angle);assert.notEqual(reader.parent,spin);
-        assert.equal(disk.userData.pulsesPerRevolution,20);assert.equal(reader.userData.channels,1);
+        assert.ok(reader);near(spin.rotation.x,-angle);assert.notEqual(reader.parent,spin);assert.equal(reader.userData.channels,1);
+        if(preset==='user'){assert.ok(disk);assert.equal(disk.geometry.parameters.shapes.holes.length,21);assert.equal(disk.userData.pulsesPerRevolution,20);}
+        else{assert.equal(disk,undefined);assert.equal(reader.userData.pattern,'wheel-apertures');assert.equal(reader.userData.pulsesPerRevolution,5);}
       }
     }finally{dispose(model.group);}
   }
@@ -96,4 +97,4 @@ check('attached ink keeps its source frame when its support moves and the field 
 
 });
 
-after(()=>{const paths=['src/line-sensor-v19.js','src/line-sensor-v18.js','src/catalog.js','src/compatibility-v8.js','src/robot-model.js','src/robot-presets-v14.js','src/assembly-layout-v6.js','src/round-platform-v8.js','src/layout-settings-v6.js','src/electronics-view-v14.js','src/field-library-v12.js','src/field-annotations-v11.js','src/physics.js','qa/robot-sensors-v19.test.mjs'];writeFileSync('assets/validation/robot-sensors-v19.json',JSON.stringify({revision:19,suite:'robot-sensors',passed:checks.filter(x=>x.passed).length,failed:checks.filter(x=>!x.passed).length,scope:'Actual dimensioned Three.js geometry, production optical/pin model and document transport; no manufactured mount or physical sensor calibration.',checks,sourceSha256:Object.fromEntries(paths.map(p=>[p,createHash('sha256').update(readFileSync(p)).digest('hex')]))},null,2)+'\n');});
+after(()=>{const paths=['src/line-sensor-v19.js','src/line-sensor-v18.js','src/catalog.js','src/compatibility-v8.js','src/robot-model.js','src/robot-presets-v14.js','src/assembly-layout-v6.js','src/round-platform-v8.js','src/layout-settings-v6.js','src/encoder-v19.js','src/encoder-pattern-v20.js','src/electronics-view-v14.js','src/field-library-v12.js','src/field-annotations-v11.js','src/physics.js','qa/robot-sensors-v19.test.mjs'];writeFileSync('assets/validation/robot-sensors-v19.json',JSON.stringify({revision:19,suite:'robot-sensors',passed:checks.filter(x=>x.passed).length,failed:checks.filter(x=>!x.passed).length,scope:'Actual dimensioned Three.js geometry, production optical/pin model and document transport; no manufactured mount or physical sensor calibration.',checks,sourceSha256:Object.fromEntries(paths.map(p=>[p,createHash('sha256').update(readFileSync(p)).digest('hex')]))},null,2)+'\n');});

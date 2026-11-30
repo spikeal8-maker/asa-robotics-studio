@@ -8,6 +8,9 @@ import {createStudioDiagnosticsV17,classifyDiagnosticErrorV17,diagnosticEnvironm
 import {normalizeProgramV14,templateProgramV17,templateProgramV19,templateArmProgramV15,stepProgramV14,resetProgramV14} from '../src/program-runtime-v14.js';
 import {prepareSourceProgramV17,stepSourceProgramV17,resetSourceProgramV17} from '../src/program-source-runtime-v17.js';
 import {resetMotorTelemetryV19} from '../src/motor-telemetry-v19.js';
+import {createManipulatorConfig} from '../src/manipulator-v15.js';
+import {manipulatorInputSnapshotV20,programKeyIndexV20} from '../src/manipulator-inputs-v20.js';
+import {MAIN_DEPENDENCIES_V17} from './main-dependencies-v17.mjs';
 
 const checks=[],failures=[];
 const check=(name,fn)=>test(name,async()=>{try{await fn();checks.push(name);}catch(error){failures.push({name,error:error.message});throw error;}});
@@ -67,15 +70,25 @@ check('real window error/rejection listeners attach once, detach, and stop after
   }finally{log.dispose();dom.window.close();}
 });
 check('production pagehide teardown keeps back-forward cache history and releases a closed page',()=>{
-  const dom=new JSDOM(),log=createStudioDiagnosticsV17({environment:dom.window}),context=vm.createContext({diagnostics:log,window:dom.window});
+  const dom=new JSDOM('<div id="field"></div>',{pretendToBeVisual:true}),state={robot:{manipulator:createManipulatorConfig('parallel')},sim:{running:true,time:0},program:{mode:'blocks',control:'simple'}},target=dom.window.document.querySelector('#field');
+  MAIN_DEPENDENCIES_V17.setManipulatorSensorV20(state.robot,'keyboard',true);MAIN_DEPENDENCIES_V17.setManipulatorSensorV20(state.robot,'pointer',true);
+  const inputs=MAIN_DEPENDENCIES_V17.installManipulatorInputsV20({target,getState:()=>state,toField:(x,y)=>({x:x/100,z:y/100})});
+  const log=createStudioDiagnosticsV17({environment:dom.window,getState:()=>state}),context=vm.createContext({...MAIN_DEPENDENCIES_V17,diagnostics:log,window:dom.window,state,views:[{kind:'field',active:true,inputs}]});
+  const observeInput=()=>{dom.window.dispatchEvent(new dom.window.KeyboardEvent('keydown',{key:' ',code:'Space'}));target.dispatchEvent(new dom.window.MouseEvent('pointermove',{clientX:125,clientY:40}));};
+  const populated={keys:[programKeyIndexV20('Space')],pointer:{x:125,y:40}},empty={keys:[],pointer:null};
   try{
     log.attach(dom.window);const registration=source.split('\n').find(x=>x.startsWith("diagnostics.record('app.ready');"));assert.ok(registration);vm.runInContext(registration,context);
-    dom.window.dispatchEvent(new dom.window.PageTransitionEvent('pagehide',{persisted:true}));dom.window.dispatchEvent(new dom.window.ErrorEvent('error',{error:new Error('private')}));assert.equal(log.snapshot().events.length,2);
-    dom.window.dispatchEvent(new dom.window.PageTransitionEvent('pagehide',{persisted:false}));dom.window.dispatchEvent(new dom.window.ErrorEvent('error',{error:new Error('private')}));assert.equal(log.snapshot().events.length,2);
-  }finally{log.dispose();dom.window.close();}
+    observeInput();assert.deepEqual(manipulatorInputSnapshotV20(state),populated);
+    dom.window.dispatchEvent(new dom.window.PageTransitionEvent('pagehide',{persisted:true}));assert.deepEqual(manipulatorInputSnapshotV20(state),empty);
+    dom.window.dispatchEvent(new dom.window.ErrorEvent('error',{error:new Error('private')}));assert.equal(log.snapshot().events.length,2);
+    observeInput();assert.deepEqual(manipulatorInputSnapshotV20(state),populated,'bfcache retains the real input listeners');
+    dom.window.dispatchEvent(new dom.window.PageTransitionEvent('pagehide',{persisted:false}));assert.deepEqual(manipulatorInputSnapshotV20(state),empty);
+    dom.window.dispatchEvent(new dom.window.ErrorEvent('error',{error:new Error('private')}));assert.equal(log.snapshot().events.length,2);
+    observeInput();assert.deepEqual(manipulatorInputSnapshotV20(state),empty,'closed page releases the real input listeners');
+  }finally{inputs.dispose();log.dispose();dom.window.close();}
 });
 check('actual menu exports JSON on click and exposes the fixed source/license link',async()=>{
-  const dom=new JSDOM(),downloads=[],log=createStudioDiagnosticsV17(),context=vm.createContext({document:dom.window.document,menuOpen:false,$:selector=>dom.window.document.querySelector(selector),diagnostics:log,Blob,icon:()=>'<svg></svg>',esc:value=>String(value),downloadBlob:(blob,name)=>downloads.push({blob,name})});
+  const dom=new JSDOM(),downloads=[],log=createStudioDiagnosticsV17(),context=vm.createContext({...MAIN_DEPENDENCIES_V17,document:dom.window.document,menuOpen:false,$:selector=>dom.window.document.querySelector(selector),diagnostics:log,Blob,icon:()=>'<svg></svg>',esc:value=>String(value),downloadBlob:(blob,name)=>downloads.push({blob,name})});
   try{
     vm.runInContext(['button','closeMenu','openMenu','downloadDiagnostics','handleAction'].map(productionFunction).join('\n'),context);context.openMenu();
     const button=dom.window.document.querySelector('[data-action="download-diagnostics"]');assert.equal(button.textContent,'Скачать диагностику');const link=dom.window.document.querySelector('a');assert.equal(link.getAttribute('href'),'https://github.com/spikeal8-maker/asa-robotics-studio');assert.equal(link.textContent,'Исходный код · AGPL-3.0');assert.ok(link.rel.includes('noreferrer'));assert.equal(downloads.length,0);
@@ -85,7 +98,7 @@ check('actual menu exports JSON on click and exposes the fixed source/license li
 });
 function runtimeHarness(){
   const state={program:normalizeProgramV14({workspace:templateProgramV17('straight','simple',{speed:30})}),sim:{running:false,time:0,left:0,right:0},robot:{parts:{}},circuit:{},field:{},view:{},objects:[],tab:'field'},messages=[];
-  const diagnostics=createStudioDiagnosticsV17({getState:()=>state}),noop=()=>{},context=vm.createContext({state,diagnostics,views:[],manual:{forward:0,turn:0},pressed:new Set(),baselineObjects:[],clone:structuredClone,clamp:(x,a,b)=>Math.max(a,Math.min(b,x)),prepareSourceProgramV17,stepSourceProgramV17,resetSourceProgramV17,stepProgramV14,resetProgramV14,normalizeProgramV14,templateProgramV17,templateProgramV19,templateArmProgramV15,resetMotorTelemetryV19,
+  const diagnostics=createStudioDiagnosticsV17({getState:()=>state}),noop=()=>{},context=vm.createContext({...MAIN_DEPENDENCIES_V17,state,diagnostics,views:[],manual:{forward:0,turn:0},pressed:new Set(),baselineObjects:[],clone:structuredClone,clamp:(x,a,b)=>Math.max(a,Math.min(b,x)),prepareSourceProgramV17,stepSourceProgramV17,resetSourceProgramV17,stepProgramV14,resetProgramV14,normalizeProgramV14,templateProgramV17,templateProgramV19,templateArmProgramV15,resetMotorTelemetryV19,
     normalizeRobot:noop,getAssemblyIssues:()=>[],fieldAudio:null,fieldImageStatus:()=>({status:'ready'}),toast:message=>messages.push(message),...Object.fromEntries(['renderToolbar','updateMetrics','refreshViews','renderInspector','markDirty','updateSaveStatus','invalidateSimulation'].map(name=>[name,noop])),
     localStorage:{setItem(){const error=new Error('private student content');error.name='QuotaExceededError';throw error;}},STORE:'private',projectData:()=>state,window:{Robotics3D:{resetSimulation(s){s.sim.time=0;}}}});
   vm.runInContext(['pause','stop','play','reset','programDriveStep','saveProject'].map(productionFunction).join('\n'),context);return {state,context,diagnostics,messages};
@@ -93,6 +106,7 @@ function runtimeHarness(){
 check('production lifecycle records start, pause, resume, stop and reset while successful steps stay quiet',()=>{
   const h=runtimeHarness();h.context.play();assert.equal(h.diagnostics.snapshot().events[0].event,'simulation.start');const count=h.diagnostics.snapshot().events.length;for(let i=0;i<100;i++){h.context.programDriveStep(.01);h.state.sim.time+=.01;}assert.equal(h.diagnostics.snapshot().events.length,count);
   h.context.pause();h.context.play();h.context.stop();h.context.reset();const events=h.diagnostics.snapshot().events;assert.ok(events.some(e=>e.event==='simulation.pause'));assert.ok(events.some(e=>e.event==='simulation.start'&&e.resumed));assert.ok(events.some(e=>e.event==='simulation.stop'));assert.equal(events.at(-1).event,'simulation.reset');assert.equal(events.at(-1).simulationTime,0);
+  h.state.robot.manipulator=createManipulatorConfig('parallel');MAIN_DEPENDENCIES_V17.setManipulatorSensorV20(h.state.robot,'keyboard',true);const authoredArm=structuredClone(h.state.robot.manipulator);h.context.reset();assert.deepEqual(h.state.robot.manipulator,authoredArm,'Reset uses the actual manipulator normalizer and retains authored sensors');
 });
 check('production compile/runtime/storage failures record normalized codes without student text',()=>{
   const h=runtimeHarness();h.state.program=normalizeProgramV14({...h.state.program,mode:'cpp',codeDrafts:{'mobile:simple:cpp':{text:'void setup(){} void loop(){ privateStudentSolution(); }',generatedFrom:''}}});h.context.play();assert.equal(h.state.sim.running,false);assert.equal(h.diagnostics.snapshot().events.at(-1).event,'program.compile_error');
@@ -100,7 +114,7 @@ check('production compile/runtime/storage failures record normalized codes witho
   h.context.saveProject();const last=h.diagnostics.snapshot().events.at(-1);assert.equal(last.event,'storage.failure');assert.equal(last.code,'storage_quota');assert.equal(last.operation,'project_save');assert.equal(h.diagnostics.serialize().includes('privateStudentSolution'),false);assert.equal(h.diagnostics.serialize().includes('private student'),false);
 });
 after(()=>{
-  const files=['src/studio-diagnostics-v17.js','src/main.js','src/motor-telemetry-v19.js','src/program-runtime-v14.js','qa/diagnostics-v17.test.mjs'];
+  const files=['src/studio-diagnostics-v17.js','src/main.js','src/motor-telemetry-v19.js','src/program-runtime-v14.js','src/manipulator-v15.js','src/manipulator-inputs-v20.js','qa/main-dependencies-v17.mjs','qa/diagnostics-v17.test.mjs'];
   const sourceSha256=Object.fromEntries(files.map(file=>[file,crypto.createHash('sha256').update(fs.readFileSync(new URL('../'+file,import.meta.url))).digest('hex')]));
   fs.writeFileSync(new URL('../assets/validation/diagnostics-v17.json',import.meta.url),JSON.stringify({revision:17,suite:'diagnostics',passed:checks.length,failed:failures.length,checks,failures,sourceSha256,memoryOnly:true,actualProductionLifecycle:true,DOMEvents:true,browserDownloadDialog:false,automaticNetworkTransmission:false},null,2)+'\n');
 });

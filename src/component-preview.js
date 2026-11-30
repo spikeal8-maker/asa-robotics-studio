@@ -6,11 +6,14 @@ import { getComponent } from './catalog.js';
 import { addModelEdges, updateModelEdges } from './model-edges.js';
 
 let activeAutoPreview = null;
+const fieldPreviewCategories = new Set(['balls', 'props', 'structures', 'books', 'tracks', 'zones']);
 
-/** A shared camera scale makes the catalogue's 40 mm and 242 mm balls
- * recognisably different in size. Inspectors still fit their selected object. */
+/** Shared camera scales preserve relative sizes within each comparable family.
+ * The foam scale fits the 50 mm cube, its sealed top and contact-shadow plane.
+ * Inspectors still fit their selected object. */
 export function previewFramingRadius(component, geometryRadius, mini = false) {
   if (mini && component?.type === 'ball') return .127;
+  if (mini && component?.type === 'block' && component?.material === 'foam' && /^foam-(20|30|50)$/.test(component.variantId || component.id || '')) return Math.max(.059, geometryRadius);
   if (mini && component?.type === 'robot-preset') return .185;
   return Math.max(.002, geometryRadius);
 }
@@ -52,7 +55,9 @@ export function createComponentPreview(container, { component, interactive = fal
     } catch { renderer = null; }
   }
   if (!renderer) renderer = new CanvasSceneRenderer({ mini, maxPixels: mini ? 80000 : 340000 });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mini ? 1 : 1.5));
+  // Small catalogue cards need antialiasing even on a 1x screen. The software
+  // pixel budget still caps large cards, and only the hovered card animates.
+  renderer.setPixelRatio(mini ? 2 : Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1;
   container.dataset.previewRenderer = renderer.isSoftwareRenderer ? 'depth-buffer' : 'webgl2';
@@ -74,7 +79,8 @@ export function createComponentPreview(container, { component, interactive = fal
   function invalidate() { dirty = true; schedule(); }
   function fitDistance() {
     const halfVertical=THREE.MathUtils.degToRad(camera.fov/2),halfHorizontal=Math.atan(Math.tan(halfVertical)*Math.max(.2,camera.aspect));
-    return previewFramingRadius(selected,radius,mini)/Math.sin(Math.min(halfVertical,halfHorizontal))*(mini&&selected?.type==='ball'?1.06:1.15);
+    const padding=mini&&(selected?.type==='ball'||fieldPreviewCategories.has(selected?.category))?1.06:1.15;
+    return previewFramingRadius(selected,radius,mini)/Math.sin(Math.min(halfVertical,halfHorizontal))*padding;
   }
   function frameCamera(name = preset) {
     preset = name;

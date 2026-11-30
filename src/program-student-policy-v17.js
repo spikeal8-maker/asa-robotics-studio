@@ -3,8 +3,8 @@
  * This is a product workflow, not an authorization or DRM boundary. */
 import {normalizeProgramUiV17} from './program-ui-state-v17.js';
 export function studentProgramTransportV17(raw={}){
-  const {codeDrafts}=normalizeProgramUiV17(raw);
-  return {mode:raw.mode==='cpp'?'cpp':raw.mode==='python'?'python':'blocks',control:raw.control==='arduino'?'arduino':'simple',pattern:'avoid',speed:35,threshold:20,turn:90,avoid:true,workspace:null,workspaces:{},cppCustom:typeof raw.cppCustom==='string'?raw.cppCustom.slice(0,1_000_000):null,codeDrafts};
+  const {codeDrafts,textStartMode}=normalizeProgramUiV17(raw);
+  return {mode:raw.mode==='cpp'?'cpp':raw.mode==='python'?'python':'blocks',control:raw.control==='arduino'?'arduino':'simple',pattern:textStartMode==='blank'?'empty':'avoid',speed:35,threshold:20,turn:90,avoid:textStartMode!=='blank',workspace:null,workspaces:{},cppCustom:typeof raw.cppCustom==='string'?raw.cppCustom.slice(0,1_000_000):null,codeDrafts,textStartMode};
 }
 export function studentProjectTransportV17(document){
   const copy=structuredClone(document);copy.program=studentProgramTransportV17(document.program);
