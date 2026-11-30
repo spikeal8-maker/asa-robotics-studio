@@ -12,7 +12,7 @@
       "source": "Owner instruction in current conversation, 2026-11-30 Europe/Moscow",
       "summary": "Владелец явно поручил продолжить список аудита, отправить все результаты и наработки в main GitHub и обновить существующий сайт, чтобы видеть и контролировать результат. Повторное согласование этих действий не требуется."
     },
-    "checkpoint": "Recovered v18 source commit 3531f9cc7543a98393d132605f5b3774d19faa79 is committed and pushed to Sites source; official source-helper open confirmed it. All 588 product-source manifest files match the saved canonical 8-step PASS. README contradictions are corrected. Exact GitHub mirror and candidate CI are next; current public Site remains v16."
+    "checkpoint": "Exact v18 GitHub candidate a1b9d8380d86ad85b3de727605e5b9c62665ff3a completed canonical CI successfully in run 46391957277; 52 v18 tests, 116 v17 regressions and all repository gates passed. 758 source/mirror blobs matched. Product digest and published HTML candidate are unchanged. This state-only follow-up records that observed success; its own CI is checked externally before publication. Existing Site is still v16."
   },
   "program": {
     "controller": "Root agent coordinates existing owner-authorized recovery program",
@@ -66,49 +66,38 @@
       "kind": "Sites",
       "baselineCommit": "f6b124979de366de33a621e0a98c944f999e115c",
       "projectId": "appgprj_6b0aed90b114819194190656ff1f8d00",
-      "lastObservedCommit": "3531f9cc7543a98393d132605f5b3774d19faa79",
-      "lastObservedAt": "2026-11-30T09:29:39.347782+00:00",
+      "lastObservedCommit": "27f5914eb4dce238f3769812be4839f9bda79a85",
+      "lastObservedAt": "2026-11-30T09:41:46.068430+00:00",
       "observationMethod": "Official Sites source helper open; authenticated remote query and fetch"
     },
     "githubMirror": {
       "repository": "spikeal8-maker/asa-robotics-studio",
       "baselineCommit": "526fe5e5635f41348fe4286f6940dac235f1b008",
-      "policy": "Independent history; synchronize exact source blobs and main.html. dist is generated only in the Sites source checkout. Never rebase these histories onto each other."
+      "policy": "Independent history; synchronize exact source blobs and main.html. dist is generated only in the Sites source checkout. Never rebase these histories onto each other.",
+      "lastObservedCommit": "a1b9d8380d86ad85b3de727605e5b9c62665ff3a"
     },
     "upstreamRules": {
       "repository": "spikeal8-maker/asa-lab",
       "commit": "c63d19de69e63bcc9cb51e64ea35f3cabe600679"
     }
   },
-  "blocking": [
-    {
-      "id": "candidate-ci-pending",
-      "kind": "acceptance_blocker",
-      "scope": "studio",
-      "blocks": [
-        "publish",
-        "release",
-        "claim_release_ready"
-      ],
-      "reason": "Recovered v18 has current-source local, browser and independent review evidence and a verified pushed Sites source commit. The exact new GitHub mirror commit must complete CI before publication; v17 baseline CI does not clear this blocker."
-    }
-  ],
+  "blocking": [],
   "gates": {
     "required": [
       "gate:repository"
     ],
     "last_known": {
       "gate:repository": {
-        "commit": "526fe5e5635f41348fe4286f6940dac235f1b008",
+        "commit": "a1b9d8380d86ad85b3de727605e5b9c62665ff3a",
         "conclusion": "success",
-        "runId": 46317021730
+        "runId": 46391957277
       }
     }
   },
   "delivery": {
     "code": "V18_SOURCE_COMMITTED_PUSHED_LOCAL_CANONICAL_PASS_BROWSER_PASS_REVIEW_PASS",
-    "githubCI": "BASELINE_V17_SUCCESS_V18_CANDIDATE_PENDING",
-    "siteDeployment": "VERSION_16_LIVE_V18_NOT_DEPLOYED",
+    "githubCI": "SUCCESS_FOR_RECORDED_V18_CANDIDATE; containing state-only follow-up CI is verified externally, not predicted",
+    "siteDeployment": "VERSION_16_LIVE_V18_CI_PASSED_PUBLICATION_PENDING",
     "asaLabDeployment": "NOT_REQUESTED",
     "databaseActions": "NONE",
     "ownerAcceptance": "PENDING_AFTER_PUBLICATION",
@@ -150,6 +139,24 @@
       ],
       "owner": "history_recovery",
       "decision": "Preserve assigned README-only changes; independently reviewed by controller. No unknown work or divergence."
+    },
+    "approvedCandidate": {
+      "sitesSourceCommit": "27f5914eb4dce238f3769812be4839f9bda79a85",
+      "githubCommit": "a1b9d8380d86ad85b3de727605e5b9c62665ff3a",
+      "githubRunId": 46391957277,
+      "conclusion": "success",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/actions/runs/46391957277",
+      "sourceDigest": "7e28a1db8db6c12c0a25fb8d4428f5471068da7aa4aed1ac1526c9c705605e1c",
+      "htmlSha256": "eec7f86e91106f190f6d4e35d7e853facbeab021519e352d6f58df90676128b2",
+      "mirroredFiles": 758,
+      "sourceBlobMismatches": 0,
+      "testSummary": {
+        "v18": 52,
+        "v17Regression": 116,
+        "governance": 16,
+        "standaloneProvenance": 4
+      },
+      "note": "Exact observed product candidate CI. This record does not claim the conclusion of the commit that contains it."
     }
   }
 }
