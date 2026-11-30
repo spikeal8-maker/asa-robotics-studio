@@ -1,3 +1,4 @@
+import {SMART_TCRT_AO_V19,isAnalogLineSensorV19,isSmartAnalogLineSensorV19} from './line-sensor-v19.js';
 /** Standalone optical/pin contract, not an electrical solver.
  * QTR-1A dimensions: Pololu product 2458 and drawing 0J1287. SI units.
  * Original Studio geometry/holder/schematic; no owner or manufacturer CAD.
@@ -34,7 +35,7 @@ export function lineSensorAvailableV18(state={},index=0,commands={}) {
     &&lineSensorPoweredV18(state,commands);
 }
 export function lineSensorMaxDistanceV18(id) {
-  return isQtr1aV18(id)?QTR_1A_V18.maximumGap:id==='lineSensor-tcrt5000'?.015:.04;
+  return isQtr1aV18(id)?QTR_1A_V18.maximumGap:isSmartAnalogLineSensorV19(id)?SMART_TCRT_AO_V19.maximumGap:id==='lineSensor-tcrt5000'?.015:.04;
 }
 export function qtr1aPlacementsV18(anchors) {
   return anchors.map(a=>{
@@ -57,7 +58,7 @@ export function qtr1aReadingV18(state,index=0) {
  * uses the existing safe 1023 fallback; callers must not treat it as a colour
  * measurement. Low-level AO still reports saturation for missing reflection. */
 export function simpleLineReadingV18(state,index=0) {
-  if(isQtr1aV18(state.robot?.parts?.lineSensor))return qtr1aReadingV18(state,index);
+  if(isAnalogLineSensorV19(state.robot?.parts?.lineSensor))return qtr1aReadingV18(state,index);
   if(!lineSensorAvailableV18(state,index))return {available:false,readable:false,reflection:1023,line:false};
   const raw=state.sim?.lineAnalog?.[index],optical=state.sim?.lineReflectance?.[index];
   const value=typeof raw==='number'&&Number.isFinite(raw)?raw:typeof optical==='number'&&Number.isFinite(optical)?optical*1023:1023;

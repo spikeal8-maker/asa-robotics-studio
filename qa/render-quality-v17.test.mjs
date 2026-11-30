@@ -92,12 +92,18 @@ check('CPU line preparation uses only the active drawRange, and conservative hid
  }finally{renderer.dispose();dom.restore();}
 });
 
-check('manipulator inlays are separated from their shell without leaving the physical envelope',()=>{
+check('manipulator base inlays and open link plates stay separated inside the physical envelope',()=>{
  for(const kind of ['articulated','parallel']){
   const config={manipulator:createManipulatorConfig(kind)},model=createManipulatorModel(config),base=model.parts.get('arm-base'),upper=model.parts.get('arm-upper');
   const localBox=mesh=>{mesh.updateMatrix();return new THREE.Box3().setFromBufferAttribute(mesh.geometry.attributes.position).applyMatrix4(mesh.matrix);};
   const baseShell=localBox(base.children[0]),basePanel=localBox(base.children[1]);assert.ok(basePanel.max.y-baseShell.max.y>.00015);assert.ok(basePanel.max.y<=.0200001);
-  const shell=localBox(upper.children[0]),front=localBox(upper.children[2]);assert.ok(front.max.z-shell.max.z>.00015);assert.ok(front.max.z<=.0150001);
+  const plates=upper.children.filter(child=>child.name==='open-link-side');assert.equal(plates.length,2);
+  const bounds=plates.map(localBox).sort((a,b)=>a.min.x-b.min.x);assert.ok(bounds[1].min.x-bounds[0].max.x>.015);
+  for(const boundsOfPlate of bounds)assert.ok(boundsOfPlate.min.z>=-.0150001&&boundsOfPlate.max.z<=.0150001);
+  model.group.updateMatrixWorld(true);
+  const ray=new THREE.Raycaster(),direction=new THREE.Vector3(-1,0,0).transformDirection(upper.matrixWorld);
+  ray.set(upper.localToWorld(new THREE.Vector3(.1,0,0)),direction);assert.equal(ray.intersectObjects(plates,false).length,0,'central openings are real empty mesh space');
+  ray.set(upper.localToWorld(new THREE.Vector3(.1,.042,0)),direction);assert.ok(ray.intersectObjects(plates,false).length>0,'the same ray meets the solid end of a link plate');
   let before=0;model.group.traverse(n=>{if(n.isLine)before++;});assert.equal(before,0,'model does not carry a duplicate EdgesGeometry pass');
   addModelEdges(model.group);let excessive=0;model.group.traverse(n=>{if(n.isMesh&&n.children.filter(c=>c.isLine).length>2)excessive++;});assert.equal(excessive,0,'one static + one silhouette pass at most');dispose(model.group);
  }

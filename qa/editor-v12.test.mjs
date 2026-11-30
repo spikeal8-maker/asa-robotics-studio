@@ -41,8 +41,12 @@ const copy=v=>structuredClone(v),near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,`${a} 
 const checks=[],failures=[],measurements={};
 async function check(name,fn){try{await fn();checks.push(name);}catch(e){failures.push({name,message:e.message,stack:e.stack});}}
 
-await check('actual startup uses the purposeful starter program and quiet view defaults',()=>{
- const h=mainHarness();assert.equal(h.state.tab,'field');assert.equal(h.state.program.pattern,'line');assert.equal(h.state.program.speed,24);assert.equal(h.state.program.avoid,false);assert.equal(h.state.field.stopAtFinish,true);assert.deepEqual(copy(h.state.view),{grid:true,checkpoints:true,checkpointNumbers:true,rays:false,lineSensors:false,trail:true,sound:false,finishEffects:true});assert.equal(h.state.objects.filter(o=>o.zoneType==='checkpoint').length,3);
+await check('actual startup uses two empty program hats and quiet view defaults',()=>{
+ const h=mainHarness();assert.equal(h.state.tab,'field');assert.equal(h.state.program.pattern,'empty');assert.equal(h.state.program.speed,24);assert.equal(h.state.program.avoid,false);
+ assert.deepEqual(copy(h.state.program.workspace),{version:1,setup:[],loop:[]});
+ const hats=programToScratchStateV15(h.state.program.workspace,h.state.program.control).blocks.blocks;
+ assert.deepEqual(hats.map(block=>block.type),['robot_start','robot_forever']);assert.ok(hats.every(block=>!block.inputs.DO));
+ assert.equal(h.state.field.stopAtFinish,true);assert.deepEqual(copy(h.state.view),{grid:true,checkpoints:true,checkpointNumbers:true,rays:false,lineSensors:false,trail:true,sound:false,finishEffects:true});assert.equal(h.state.objects.filter(o=>o.zoneType==='checkpoint').length,3);
 });
 await check('field-only application keeps robot, program and circuit, replaces only the arena and is undoable',()=>{
  const h=mainHarness();Object.assign(h.state.program,{mode:'cpp',cppCustom:'const int preserved = 7;',speed:17,pattern:'square'});Object.assign(h.state.circuit,{powered:false,motorLeft:false,lineSensorConnected:false});h.state.robot.servoLevel='upper';h.state.view.centerMass=true;h.state.view.trail=false;h.state.sim.time=24;h.state.sim.running=true;h.state.selected={kind:'object',id:'lab-prop-1'};
@@ -51,10 +55,10 @@ await check('field-only application keeps robot, program and circuit, replaces o
  h.call('undo');assert.deepEqual(copy(h.state.field),before.field);assert.deepEqual(copy(h.state.view),before.view);assert.deepEqual(copy(h.state.program),before.program);assert.deepEqual(copy(h.state.circuit),before.circuit);
 });
 await check('actual current project save/reopen retains every view toggle, stop-at-finish and local field association',()=>{
- // Current local project format is v17; legacy-version fixtures below keep
- // their original keys, so migration and local preservation are still tested.
+ // The document format is v19; the v17 storage key deliberately stays stable.
+ // Legacy-version fixtures below keep their original migration inputs.
  const h=mainHarness();Object.assign(h.state.view,{grid:false,rays:true,lineSensors:true,trail:false,sound:true,finishEffects:false,centerMass:true});Object.assign(h.state.field,{stopAtFinish:false,libraryId:'field-lesson-2',libraryName:'Урок 2'});h.call('saveProject');assert.ok(h.storage.has('asa-robotics-studio-v17'));
- const data=JSON.parse(h.storage.get('asa-robotics-studio-v17'));assert.equal(data.version,17);const reopened=mainHarness(Object.fromEntries(h.storage));assert.deepEqual(copy(reopened.state.view),copy(h.state.view));assert.equal(reopened.state.field.stopAtFinish,false);assert.equal(reopened.state.field.libraryId,'field-lesson-2');assert.equal(reopened.state.field.libraryName,'Урок 2');assert.equal(reopened.state.tab,'field');
+ const data=JSON.parse(h.storage.get('asa-robotics-studio-v17'));assert.equal(data.version,19);const reopened=mainHarness(Object.fromEntries(h.storage));assert.deepEqual(copy(reopened.state.view),copy(h.state.view));assert.equal(reopened.state.field.stopAtFinish,false);assert.equal(reopened.state.field.libraryId,'field-lesson-2');assert.equal(reopened.state.field.libraryName,'Урок 2');assert.equal(reopened.state.tab,'field');
 });
 await check('legacy JSON1–11 migration disables old distance overlays and supplies new view defaults',()=>{
  const h=mainHarness(),base=copy(h.call('projectData'));

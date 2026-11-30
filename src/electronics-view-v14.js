@@ -1,3 +1,4 @@
+import {isAnalogLineSensorV19,isSmartAnalogLineSensorV19} from './line-sensor-v19.js';
 import {isQtr1aV18,lineSensorCountV18,lineSensorPoweredV18} from './line-sensor-v18.js';
 import {electronicsArtV14} from './electronics-art-v14.js';
 import {ROBOT_PIN_MAP} from './program-runtime-v14.js';
@@ -19,8 +20,8 @@ export function circuitLayoutV14(state={}) {
   const board={id:'board',asset:'arduino-uno',label:'Arduino Uno',x:350,y:240,w:275,h:205};
   const driver={id:'driver',asset:'l298n-motor-driver',label:'Драйвер L298N',x:690,y:320,w:158,h:158};
   const components=[board,driver,{id:'sensor',asset:single?'ultrasonic-sensor':'ultrasonic-hc-sr04',label:single?'PING))) · D9':'HC-SR04 · D9 / D10',x:120,y:100,w:175,h:single?103:98},{id:'motor-left',asset:'gearmotor',label:'Левый мотор',x:920,y:180,w:84,h:132},{id:'motor-right',asset:'gearmotor',label:'Правый мотор',x:920,y:475,w:84,h:132},{id:'battery',asset:battery,label:(b.voltage||7.4).toLocaleString('ru-RU')+' В · '+(b.batteryType==='9v'?'Крона':b.batteryType==='aa'?(b.count||2)+' × AA':'2 × 18650'),x:65,y:475,w:batteryWidth,h:batteryHeight},{id:'servo',asset:'servo-motor',label:'Сервопривод · D3',x:505,y:535,w:42,h:108}];
-  const count=lineSensorCountV18(state.robot),analog=isQtr1aV18(state.robot?.parts?.lineSensor);
-  for(let i=0;i<count;i++)components.push(analog?{id:'line-sensor',instance:i,kind:'qtr-1a',output:'AO',label:'QTR-1A · A'+i,x:55+i*82,y:310,w:44,h:74}:{id:'line-sensor',instance:i,asset:'line-sensor-ky033',output:'DO',label:'KY-033 · A'+i,x:60+i*64,y:310,w:36,h:90});
+  const count=lineSensorCountV18(state.robot),analog=isAnalogLineSensorV19(state.robot?.parts?.lineSensor),smart=isSmartAnalogLineSensorV19(state.robot?.parts?.lineSensor),analogLabel=smart?'TCRT5000 AO':'QTR-1A';
+  for(let i=0;i<count;i++)components.push(analog?{id:'line-sensor',instance:i,kind:smart?'smart-tcrt-ao':'qtr-1a',output:'AO',label:analogLabel+' · A'+i,x:55+i*82,y:310,w:44,h:74}:{id:'line-sensor',instance:i,asset:'line-sensor-ky033',output:'DO',label:'KY-033 · A'+i,x:60+i*64,y:310,w:36,h:90});
   function point(id,pin){const c=components.find(c=>c.id===id),meta=id==='board'?UNO:DRIVER;const p=meta.pins[pin];return [c.x+c.w*p[0]/meta.width,c.y+c.h*p[1]/meta.height];}
   const wires=[];const wire=(id,from,to,via,color='#6472b4',owners=[])=>wires.push({id,from,to,via,color,owners,net:/gnd|ground/.test(id)?'GND':/battery-vin|arduino-vin/.test(id)?'VIN':/power|5v/.test(id)?'5V':id});
   const upperPins=['5','6','4','7','8','12'];const destinations=['ENA','ENB','IN1','IN2','IN3','IN4'];
@@ -35,7 +36,7 @@ export function circuitLayoutV14(state={}) {
     const c=components.find(c=>c.id==='line-sensor'&&c.instance===i),out=[c.x+(analog?c.w*5/6:26),c.y],power=[c.x+(analog?c.w/2:18),c.y],ground=[c.x+(analog?c.w/6:10),c.y],lp=point('board','A'+i);
     c.terminals={GND:ground,VIN:power,[c.output]:out};
     wire('line-'+i,lp,out,[[lp[0],493+i*9],[249+i*15,493+i*9],[249+i*15,284-i*8],[out[0],284-i*8]],['#518cad','#ab7aba','#459b8d'][i],['board','line-sensor']);
-    Object.assign(wires.at(-1),{output:c.output,fromRef:['board','A'+i],toRef:['line-sensor',i,c.output],label:(analog?'QTR-1A · AO':'KY-033 · DO')+' → Arduino A'+i});
+    Object.assign(wires.at(-1),{output:c.output,fromRef:['board','A'+i],toRef:['line-sensor',i,c.output],label:(analog?analogLabel+' · AO':'KY-033 · DO')+' → Arduino A'+i});
     wire('line-power-'+i,vcc,power,[[vcc[0],466],[30,466],[30,273],[power[0],273]],'#d56769',['board','line-sensor']);
     Object.assign(wires.at(-1),{fromRef:['board','5V'],toRef:['line-sensor',i,'VIN']});
     wire('line-ground-'+i,gnd,ground,[[gnd[0],680],[20,680],[20,263],[ground[0],263]],'#71818c',['board','line-sensor']);
@@ -86,6 +87,7 @@ function manipulatorCircuitLayoutV15(state){
 
 function componentArt(component){
   const c=component;
+  if(c.kind==='smart-tcrt-ao')return `<g aria-label="TCRT5000 аналоговый: GND, питание 5 В, AO" data-art-origin="studio-authored-symbol"><rect x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" rx="3" fill="#267859" stroke="#185842"/><rect x="${c.x+6}" y="${c.y+c.h*.65}" width="${c.w-12}" height="16" rx="3" fill="#252b33"/><circle cx="${c.x+15}" cy="${c.y+c.h*.65+8}" r="4" fill="#60718a"/><circle cx="${c.x+29}" cy="${c.y+c.h*.65+8}" r="4" fill="#171e25"/><rect x="${c.x+c.w/2-4}" y="${c.y+30}" width="8" height="4" fill="#d5c2a2"/>${['GND','+','S'].map((name,i)=>`<circle cx="${c.x+c.w*(i+.5)/3}" cy="${c.y}" r="3" fill="#d8b96c"/><text x="${c.x+c.w*(i+.5)/3}" y="${c.y+13}" text-anchor="middle" fill="#fff" font-size="7">${name}</text>`).join('')}</g>`;
   if(c.kind==='qtr-1a')return `<g aria-label="QTR-1A: GND, VIN 5 В, аналоговый выход AO" data-art-origin="studio-authored-symbol"><rect x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" rx="3" fill="#ab3945" stroke="#792d37"/><circle cx="${c.x+c.w/2}" cy="${c.y+c.h*.36}" r="6" fill="#fff" stroke="#e3b970" stroke-width="2"/><rect x="${c.x+9}" y="${c.y+c.h*.57}" width="${c.w-18}" height="16" rx="3" fill="#252b33"/><circle cx="${c.x+17}" cy="${c.y+c.h*.57+8}" r="4" fill="#d0d8dc"/><circle cx="${c.x+28}" cy="${c.y+c.h*.57+8}" r="4" fill="#191d24"/>${['GND','VIN','AO'].map((name,i)=>`<circle cx="${c.x+c.w*(i+.5)/3}" cy="${c.y}" r="3" fill="#d8b96c"/><text x="${c.x+c.w*(i+.5)/3}" y="${c.y+13}" text-anchor="middle" fill="#fff" font-size="7">${name}</text>`).join('')}</g>`;
   if(c.kind!=='regulated-power')return `<image x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" href="${electronicsArtV14(c.asset)}"/>`;
   return `<g aria-label="Стабилизированный внешний источник 5 В"><rect x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" rx="12" fill="#eff3f7" stroke="#9caec1" stroke-width="1.5"/><text x="${c.x+c.w/2}" y="${c.y+36}" text-anchor="middle" fill="#334961" font-family="Arial, sans-serif" font-size="22" font-weight="600">5 В DC</text><text x="${c.x+60}" y="${c.y+65}" text-anchor="middle" fill="#b35259" font-size="13">+</text><text x="${c.x+110}" y="${c.y+65}" text-anchor="middle" fill="#5c6f80" font-size="13">−</text><circle cx="${c.x+60}" cy="${c.y+c.h-10}" r="4" fill="#d56769"/><circle cx="${c.x+110}" cy="${c.y+c.h-10}" r="4" fill="#71818c"/></g>`;

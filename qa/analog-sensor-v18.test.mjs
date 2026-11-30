@@ -42,11 +42,11 @@ function execute(state,mode,control,source){
 function dispose(group){group.traverse(node=>{node.geometry?.dispose();for(const material of Array.isArray(node.material)?node.material:[node.material])material?.dispose();});}
 
 check('QTR-1A is separate AO hardware; the existing KY-033 project remains DO',()=>{
-  const q=getComponent(Q.id),legacy=normalizeRobot({parts:defaultRobotParts(),placements:{lineSensor:{x:.001,y:-.029,z:.002,deck:'base',rotation:0}}});
+  const q=getComponent(Q.id),legacy=normalizeRobot({parts:{...defaultRobotParts(),lineSensor:'lineSensor-tcrt5000'},placements:{lineSensor:{x:.001,y:-.029,z:.002,deck:'base',rotation:0}}});
   assert.equal(q.output,'AO');assert.equal(q.interface,'analog');assert.equal(q.mountingThread,'#2');near(q.mass,.0002);
   assert.equal(legacy.parts.lineSensor,'lineSensor-tcrt5000');assert.equal(getComponent(legacy.parts.lineSensor).output,'DO');
   assert.deepEqual(legacy.placements.lineSensor,{x:.001,y:-.029,z:.002,deck:'base',rotation:0});
-  const normal=normalizeRobot({parts:defaultRobotParts()});for(const p of getRobotLineSensorPoints(normal))near(p.y,.00995);
+  const normal=normalizeRobot({parts:{...defaultRobotParts(),lineSensor:'lineSensor-tcrt5000'},lineSensorLayout:'front'});for(const p of getRobotLineSensorPoints(normal))near(p.y,.00995);
   assert.equal(getInstallationCompatibility(robot(),Q.id).allowed,true);
   assert.equal(getInstallationCompatibility(normalizeRobot({parts:kitParts('round')}),Q.id).allowed,false);
 });
@@ -74,7 +74,7 @@ check('constructor card labels QTR clearance honestly and preserves existing KY 
     state.robot.parts.lineSensor='lineSensor-tcrt5000';state.robot.lineSensorLayout='front';ui.chooseComponent(state.robot.parts.lineSensor,'lineSensor');
     select=host.querySelector('[data-cu-assembly-setting="lineSensorLayout"]');
     assert.equal(select.selectedOptions[0].textContent,'Спереди · просвет 10 мм');
-    state.robot=normalizeRobot({parts:kitParts('round')});ui.chooseComponent(state.robot.parts.lineSensor,'lineSensor');
+    state.robot=normalizeRobot({parts:{...kitParts('round'),lineSensor:'lineSensor-tcrt5000'},roundLineLayout:'front'});ui.chooseComponent(state.robot.parts.lineSensor,'lineSensor');
     select=host.querySelector('[data-cu-assembly-setting="roundLineLayout"]');
     assert.equal(select.selectedOptions[0].textContent,'Спереди · просвет 12 мм');
     measurements.constructorLabels={qtr:'3–6 mm',kyAuthor:'10 mm',kyRound:'12 mm',layoutSelectionPreserved:true,domOnly:true};

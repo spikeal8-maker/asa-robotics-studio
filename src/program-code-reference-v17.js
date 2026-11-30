@@ -1,11 +1,12 @@
 import arduinoEntries from '../assets/asa-lab-v17/arduino-reference-data.json' with {type:'json'};
+import {isAnalogLineSensorV19} from './line-sensor-v19.js';
 export {insertArduinoSnippet as insertProgramSnippetV17,arduinoSnippetDropTarget as programSnippetDropTargetV17} from './program-arduino-insertion-v17.js';
 export const PROGRAM_SNIPPET_MIME_V17='application/x-asa-robot-code-snippet';
 
 // Keep the pinned upstream reference intact. This explicit Studio profile is
 // checked by compiling and executing its examples with the actual text runtime.
 const item=(id,title,signature,example,limits,category='robot',extra={})=>({id,command:id,title,signature,example,limits,category,completion:example,...extra});
-const lineAdcLimits=robot=>robot.parts?.lineSensor==='lineSensor-qtr1a'?'АЦП 0–1023. QTR-1A: больше отражение — меньше AO.':'АЦП 0–1023. Цифровой DO KY-033 даёт только 0 или 1023; промежуточные значения требуют AO.';
+const lineAdcLimits=robot=>isAnalogLineSensorV19(robot.parts?.lineSensor)?'АЦП 0–1023. Аналоговый выход AO: больше отражение — меньше напряжение.':'АЦП 0–1023. Цифровой DO KY-033 даёт только 0 или 1023; промежуточные значения требуют AO.';
 const cppLanguage=new Set(['comment','statement','type-int','type-long','type-float','type-bool','type-byte','constant','assignment','if','if-else','for','while','switch','do-while','comparison','equality','logical-and','logical-or','logical-not','arithmetic']);
 const cppCommands=new Set(['pinMode','digitalWrite','digitalRead','analogRead','analogWrite','delay','delayMicroseconds','map','constrain','abs','min','max','millis','micros','pulseIn','random','randomSeed','Serial.begin','Serial.print','Serial.println','Serial.available','Serial.read','HIGH','LOW','INPUT','INPUT_PULLUP','OUTPUT']);
 const cppCommon=new Set(['map','constrain','abs','min','max','random','randomSeed','millis','micros','Serial.begin','Serial.print','Serial.println']);
@@ -85,18 +86,21 @@ function pythonReference(control){
 export function programCommandReferenceV17(control,language,robot={}){
   const py=language==='python',arm=!!robot.manipulator,common=py?pythonReference(control):cppReference(control,robot);
   const drive=arm?[
-    item('joint','Повернуть сустав',py?'robot.joint(index, angle)':'armJoint(index, angle)',py?'robot.joint(1, 45)':'armJoint(1, 45);','Суставы 1–4; диапазон определяется механизмом.','robot',{completionLabel:py?'robot.joint':'armJoint'}),
+    item('joint','Повернуть сустав',py?'robot.joint(index, angle)':'armJoint(index, angle)',py?'robot.joint(1, 45)':'armJoint(1, 45);',robot.manipulator?.kind==='articulated'?'Суставы 1–5: основание, плечо, локоть, наклон и вращение кисти. J5 от −90° до 90°; аппаратная распиновка J5 не назначена.':'Суставы 1–4; диапазон определяется механизмом.','robot',{completionLabel:py?'robot.joint':'armJoint'}),
     item('gripper','Открыть захват',py?'robot.gripper(percent)':'armGripper(percent)',py?'robot.gripper(100)':'armGripper(100);','0 — закрыт, 100 — открыт.','robot',{completionLabel:py?'robot.gripper':'armGripper'}),
     item('tool','Выбрать инструмент',py?'robot.tool(name)':'armTool(tool)',py?'robot.tool("suction")':'armTool(ArmTool::Suction);','gripper — захват, suction — присоска, pen — перо.','robot',{completionLabel:py?'robot.tool':'armTool'}),
     item('tool_active','Включить инструмент',py?'robot.tool_active(enabled)':'armToolActive(enabled)',py?'robot.tool_active(True)':'armToolActive(true);','Выключение освобождает предмет; перо рисует при контакте.','robot',{completionLabel:py?'robot.tool_active':'armToolActive'}),
   ]:control==='simple'?[
+    item('motors','Оба мотора вместе','motors.set(motor, direction, speed)',py?'motors.set("all", "forward", 35)':'motors.set(Motor::All, Direction::Forward, 35);','Одна команда задаёт обоим моторам направление и скорость 0–100%.','robot',{completionLabel:'motors.set'}),
     item('motor','Задать скорость мотора','motors.set(motor, direction, speed)',py?'motors.set("left", "forward", 35)':'motors.set(Motor::Left, Direction::Forward, 35);','Мотор, направление, скорость 0–100%.','robot',{completionLabel:'motors.set'}),
+    item('turn','Развернуться на месте','motors.turn(direction, speed)',py?'motors.turn("left", 35)':'motors.turn(Turn::Left, 35);','Противоположное вращение колёс. Длительность или энкодер определяют угол; команда задаёт скорость 0–100%.','robot',{completionLabel:'motors.turn'}),
     item('wheels','Задать обе скорости','motors.wheels(left, right)',py?'motors.wheels(40, 60)':'motors.wheels(40, 60);','От −100% назад до 100% вперёд.','robot',{completionLabel:'motors.wheels'}),
     item('stop','Остановить мотор','motors.stop(motor)',py?'motors.stop("left")':'motors.stop(Motor::Left);','Другой мотор сохраняет команду.','robot',{completionLabel:'motors.stop'}),
     item('stop_all','Остановить оба мотора','motors.stop()',py?'motors.stop()':'motors.stop();','Нулевая скорость обоим моторам.','robot',{completionLabel:'motors.stop'}),
     item('distance','Прочитать расстояние',py?'sensors.distance_cm()':'sensors.distanceCm()',py?'distance = sensors.distance_cm()':'float distance = sensors.distanceCm();','Сантиметры; учитывается высота объектов.','sensors',{completionLabel:py?'sensors.distance_cm':'sensors.distanceCm',completion:py?'sensors.distance_cm()':'sensors.distanceCm()'}),
     item('reflection','Отражённый свет','sensors.reflection(sensor)',py?'brightness = sensors.reflection("left")':'int brightness = sensors.reflection(LineSensor::Left);','0 — тёмная поверхность, 1023 — светлая. Физическому датчику требуется AO.','sensors',{completionLabel:'sensors.reflection',completion:py?'sensors.reflection("left")':'sensors.reflection(LineSensor::Left)'}),
     item('line','Датчик линии','sensors.line(sensor)',py?'detected = sensors.line("left")':'bool detected = sensors.line(LineSensor::Left);','Цифровое показание выбранного датчика.','sensors',{completionLabel:'sensors.line',completion:py?'sensors.line("left")':'sensors.line(LineSensor::Left)'}),
+    ...[['motor_angle','motorAngle','Угол виртуального энкодера','angle','Накопленный угол выходного вала / колеса в градусах со знаком.'],['motor_turns','motorTurns','Обороты виртуального энкодера','turns','Накопленные обороты выходного вала / колеса со знаком; один оборот равен 360°.'],['motor_power','motorPower','Расчётная мощность мотора','power','Неотрицательная электрическая мощность DC-модели в ваттах; это оценка, а не измерение реального датчика.']].map(([pythonName,cppName,title,variable,description])=>{const name=py?pythonName:cppName,call='sensors.'+name+'('+(py?'"left"':'Motor::Left')+')';return item(pythonName,title,'sensors.'+name+'(motor)',py?variable+' = '+call:'float '+variable+' = '+call+';',description+' Только простое управление; на Arduino нужны аппаратные энкодер и датчик тока.','sensors',{completionLabel:'sensors.'+name,completion:call});}),
     item('pusher','Угол толкателя','pusher.angle(degrees)',py?'pusher.angle(90)':'pusher.angle(90);','От 0 до 180°; ход ограничивают препятствия.','robot',{completionLabel:'pusher.angle'}),
   ]:[];
   const pins=control==='arduino'&&py?[

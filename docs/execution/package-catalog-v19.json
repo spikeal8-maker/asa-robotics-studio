@@ -1,0 +1,118 @@
+{
+  "status": "PASS",
+  "realCatalog": {
+    "passed": true,
+    "variants": [
+      {
+        "id": "foam-20",
+        "type": "block",
+        "material": "foam",
+        "dimensionsMetres": {
+          "width": 0.02,
+          "depth": 0.02,
+          "height": 0.02
+        },
+        "sealedTop": true
+      },
+      {
+        "id": "foam-50",
+        "type": "block",
+        "material": "foam",
+        "dimensionsMetres": {
+          "width": 0.05,
+          "depth": 0.05,
+          "height": 0.05
+        },
+        "sealedTop": true
+      }
+    ]
+  },
+  "negativeCases": 16,
+  "rejections": [
+    {
+      "case": "missing foam-20",
+      "rejected": true,
+      "error": "Require exactly one field variant: foam-20"
+    },
+    {
+      "case": "duplicate foam-20",
+      "rejected": true,
+      "error": "Require exactly one field variant: foam-20"
+    },
+    {
+      "case": "wrong width foam-20",
+      "rejected": true,
+      "error": "Invalid foam cube dimensions: foam-20"
+    },
+    {
+      "case": "wrong depth foam-20",
+      "rejected": true,
+      "error": "Invalid foam cube dimensions: foam-20"
+    },
+    {
+      "case": "wrong height foam-20",
+      "rejected": true,
+      "error": "Invalid foam cube dimensions: foam-20"
+    },
+    {
+      "case": "wrong suctionSurface foam-20",
+      "rejected": true,
+      "error": "Foam cube lacks a sealed top: foam-20"
+    },
+    {
+      "case": "wrong type foam-20",
+      "rejected": true,
+      "error": "Invalid foam cube type/material: foam-20"
+    },
+    {
+      "case": "wrong material foam-20",
+      "rejected": true,
+      "error": "Invalid foam cube type/material: foam-20"
+    },
+    {
+      "case": "missing foam-50",
+      "rejected": true,
+      "error": "Require exactly one field variant: foam-50"
+    },
+    {
+      "case": "duplicate foam-50",
+      "rejected": true,
+      "error": "Require exactly one field variant: foam-50"
+    },
+    {
+      "case": "wrong width foam-50",
+      "rejected": true,
+      "error": "Invalid foam cube dimensions: foam-50"
+    },
+    {
+      "case": "wrong depth foam-50",
+      "rejected": true,
+      "error": "Invalid foam cube dimensions: foam-50"
+    },
+    {
+      "case": "wrong height foam-50",
+      "rejected": true,
+      "error": "Invalid foam cube dimensions: foam-50"
+    },
+    {
+      "case": "wrong suctionSurface foam-50",
+      "rejected": true,
+      "error": "Foam cube lacks a sealed top: foam-50"
+    },
+    {
+      "case": "wrong type foam-50",
+      "rejected": true,
+      "error": "Invalid foam cube type/material: foam-50"
+    },
+    {
+      "case": "wrong material foam-50",
+      "rejected": true,
+      "error": "Invalid foam cube type/material: foam-50"
+    }
+  ],
+  "sourceSha256": {
+    "qa/package-v17.py": "1b8b4d72eb2efdf31cc2cfc9285a146bb8d38cb3fbbbca74e75ecbe6e76a3992",
+    "src/field-catalog-v9.js": "ed980058d04425de1b3edc5585844a1e22810fa5caa05d905e37baf846084fe2"
+  },
+  "scope": "Helper execution against the real current catalog and scratch mutation cases; full clean-commit packaging will run after the controller commits the tooling change"
+}

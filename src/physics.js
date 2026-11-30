@@ -1,14 +1,18 @@
-import {isQtr1aV18,lineSensorMaxDistanceV18,lineSensorPoweredV18} from './line-sensor-v18.js';
+import {lineSensorMaxDistanceV18,lineSensorPoweredV18} from './line-sensor-v18.js';
 import * as CANNON from 'cannon-es';
-import { fieldObjectDimensions, isTerrainType, createTerrainSampler, terrainSurfaceAt, getTerrainPolyhedron } from './field-geometry-v8.js';
+import {isAnalogLineSensorV19} from './line-sensor-v19.js';
+import { fieldObjectDimensions, isTerrainType, terrainSurfaceAt, getTerrainPolyhedron } from './field-geometry-v8.js';
 import { SERVO_RANGE } from './layout-settings-v6.js';
 import { getRobotPlacementOptions, getRobotMechanics, getRobotPusherPose, getRobotLineSensorPoints, getRobotRangeSensorPose, getRobotSupportPolygon, getRobotGroundProbes } from './robot-model.js';
-import {fieldQuaternion,cupCollisionParts,getFieldObjectExtents,FIELD_MATERIAL_PROFILES} from './field-properties-v10.js';
+import {fieldQuaternion,cupCollisionParts,getFieldObjectExtents,FIELD_MATERIAL_PROFILES,FIELD_MASS_LIMIT} from './field-properties-v10.js';
 import { isMovableFieldObject, fieldHasBorders, fieldBounds, insideField, supportHeightForObject, seatedObjectPosition, resetCourse, updateCourse, getCourseSummary, colorReflectance } from './field-runtime-v9.js';
 import {resetFieldExperience,stepFieldExperience,emitFieldExperienceEvent} from './field-experience-v12.js';
 import {sampleFieldImageReflectance,fieldImageStatus} from './field-image-v13.js';
 import {getRobotContactGeometry,robotContactKey} from './robot-contact-v15.js';
 import {createTrackSurfaceSamplerV15} from './track-surface-v15.js';
+import {createFieldSurfaceSamplerV19,isFieldSupportV19,createInkSurfaceSamplerV19,inkWorldPointsV19} from './field-surfaces-v19.js';
+import {resolveFieldAppearance} from './field-palette-v12.js';
+import {finalizeMotorTelemetryV19,resetMotorTelemetryV19} from './motor-telemetry-v19.js';
 import {getManipulatorCollisionBoxes} from './manipulator-v15.js';
 import {sweepEditedRobot,editorContactStats} from './robot-editor-contact-v16.js';
 import {stepManipulatorPhysics,updateManipulatorAttachment,finishManipulatorTools,clearManipulatorTools} from './manipulator-physics-v16.js';
@@ -61,11 +65,11 @@ const dimensions = fieldObjectDimensions;
 
 /** Surface top accessible from the selected floor, with raised-deck support. */
 export function terrainHeight(state,x,z,referenceY=Infinity) {
-  const sample=contexts.get(state)?.terrainSample || createTerrainSampler(state.objects || []);
+  const sample=contexts.get(state)?.terrainSample || createFieldSurfaceSamplerV19(state.objects || []);
   return sample(x,z,referenceY);
 }
 /** Put a newly created or dragged prop on a support instead of inside it. */
-export function propSupportHeight(state,x,z,excludeId=null) {return supportHeightForObject(state.objects,x,z,excludeId);}
+export function propSupportHeight(state,x,z,excludeId=null,referenceY=Infinity) {return supportHeightForObject(state.objects,x,z,excludeId,referenceY);}
 export function beginObjectDrag(state,id){let held=heldProps.get(state);if(!held){held=new Set();heldProps.set(state,held);}held.add(id);invalidateManipulatorTaskCubeV17(state,id);}
 export function endObjectDrag(state,id){heldProps.get(state)?.delete(id);const p=contexts.get(state)?.props.get(id);if(p){p.body.type=CANNON.Body.DYNAMIC;p.body.collisionResponse=true;p.body.velocity.set(0,0,0);p.body.angularVelocity.set(0,0,0);p.body.wakeUp();}}
 export function placeFieldObject(state,object,x,z,options){
@@ -93,7 +97,7 @@ function refreshRobotProfile(state){
 function robotDims(state){return (robotProfiles.get(state)||refreshRobotProfile(state)).dims;}
 
 function supportAt(state, x, z, yaw, d, reference=n(state.sim?.y)+.012) {
-  const sample=contexts.get(state)?.terrainSample||createTerrainSampler(state.objects||[]);
+  const sample=contexts.get(state)?.terrainSample||createFieldSurfaceSamplerV19(state.objects||[]);
   if(d.contacts?.length===3){
     // Fit the support plane through the two driven wheels and the rear caster.
     // Iterate projected contact locations as the body tilts; the nose is not
@@ -163,7 +167,7 @@ export function getPhysicsDiagnostics(state){const ctx=contexts.get(state);retur
 export function getTerrainClearance(state, pose=state.sim,{fixedOnly=false}={}) {
   if(!state.robot?.parts?.chassis)return {clearance:Infinity,slot:null};
   const ctx=contexts.get(state),probes=fixedOnly&&ctx?(ctx.groundProbes||=getRobotGroundProbes(state.robot)):getRobotGroundProbes(state.robot),q=new CANNON.Quaternion();
-  const sample=fixedOnly?(ctx?.fixedTerrainSample||createTerrainSampler((state.objects||[]).filter(o=>!isMovableFieldObject(o)))):(ctx?.terrainSample||createTerrainSampler(state.objects||[]));
+  const sample=fixedOnly?(ctx?.fixedTerrainSample||createFieldSurfaceSamplerV19((state.objects||[]).filter(o=>!isMovableFieldObject(o)))):(ctx?.terrainSample||createFieldSurfaceSamplerV19(state.objects||[]));
   q.setFromEuler(n(pose.pitch),n(pose.yaw),n(pose.roll),'YXZ');
   let clearance=Infinity,slot=null,point=null;
   for(const p of probes){
@@ -219,9 +223,9 @@ function createContext(state) {
   world.broadphase = new CANNON.SAPBroadphase(world);
   world.defaultContactMaterial.friction = 0.45;
   world.defaultContactMaterial.restitution = 0.15;
-  const ctx = { world, key: signature(state), props: new Map(), accumulator: 0, staticMaterial: new CANNON.Material('field'), ballMaterial: new CANNON.Material('ball'), canMaterial: new CANNON.Material('can'), robotMaterial: new CANNON.Material('robot'), lineKey: '', lineSegments: [], rayResult: new CANNON.RaycastResult(),terrainSample:createTerrainSampler(state.objects||[]),trackSurface:createTrackSurfaceSamplerV15(state.objects||[]),hasTerrain:(state.objects||[]).some(o=>isTerrainType(o.type)) };
+  const ctx = { world, key: signature(state), props: new Map(), accumulator: 0, staticMaterial: new CANNON.Material('field'), ballMaterial: new CANNON.Material('ball'), canMaterial: new CANNON.Material('can'), robotMaterial: new CANNON.Material('robot'), lineKey: '', lineSegments: [], rayResult: new CANNON.RaycastResult(),terrainSample:createFieldSurfaceSamplerV19(state.objects||[]),trackSurface:createTrackSurfaceSamplerV15(state.objects||[]),hasTerrain:(state.objects||[]).some(isFieldSupportV19) };
   ctx.manipulatorTool=state.robot.manipulator?.tool||null;
-  ctx.fixedTerrainSample=createTerrainSampler((state.objects||[]).filter(o=>!isMovableFieldObject(o)));
+  ctx.fixedTerrainSample=createFieldSurfaceSamplerV19((state.objects||[]).filter(o=>!isMovableFieldObject(o)));
   world.addContactMaterial(new CANNON.ContactMaterial(ctx.staticMaterial, ctx.ballMaterial, { friction: 0.35, restitution: 0.55, contactEquationStiffness: 1e7, contactEquationRelaxation: 4 }));
   world.addContactMaterial(new CANNON.ContactMaterial(ctx.staticMaterial, ctx.canMaterial, { friction: 0.4, restitution: 0.12 }));
   world.addContactMaterial(new CANNON.ContactMaterial(ctx.robotMaterial, ctx.ballMaterial, { friction: 0.25, restitution: 0.25 }));
@@ -246,7 +250,7 @@ function createContext(state) {
     if(trackTypes.has(o.type)||o.type==='zone')continue;
     const supported=['ball','can','wall','block','book','brick','cup','ramp','hill','platform','arch'].includes(o.type);if(!supported)continue;
     const d=dimensions(o),half=d.height/2,movable=isMovableFieldObject(o);
-    const body=new CANNON.Body({mass:movable?clamp(n(o.mass,.1),.0001,50):0,material:fieldBodyMaterial(ctx,o,o.type==='ball'?ctx.ballMaterial:movable?ctx.canMaterial:ctx.staticMaterial),collisionFilterGroup:movable?2:1,collisionFilterMask:movable?1|2|4:2|4,linearDamping:.08,angularDamping:o.type==='ball'?.08:.2,sleepSpeedLimit:.018,sleepTimeLimit:.8});
+    const body=new CANNON.Body({mass:movable?clamp(n(o.mass,.1),.0001,FIELD_MASS_LIMIT):0,material:fieldBodyMaterial(ctx,o,o.type==='ball'?ctx.ballMaterial:movable?ctx.canMaterial:ctx.staticMaterial),collisionFilterGroup:movable?2:1,collisionFilterMask:movable?1|2|4:2|4,linearDamping:.08,angularDamping:o.type==='ball'?.08:.2,sleepSpeedLimit:.018,sleepTimeLimit:.8});
     if(o.type==='ball')body.addShape(new CANNON.Sphere(d.radius));
     else if(o.type==='can')body.addShape(new CANNON.Cylinder(d.radius,d.radius,d.height,24));
     else if(isTerrainType(o.type)){const part=terrainSolid(o,half);body.addShape(part.shape,part.offset);}
@@ -570,7 +574,7 @@ function writeProps(ctx, state) {
     o.outOfArena=!insideField(state.field,b.position.x,b.position.z,-(o.type==='ball'?dimensions(o).radius:0));
     p.last = [o.x, o.y, o.z, n(o.rotation),...fieldQuaternion(o)];
   }
-  if((state.objects||[]).some(o=>isTerrainType(o.type)&&isMovableFieldObject(o))){ctx.terrainSample=createTerrainSampler(state.objects);ctx.trackSurface=createTrackSurfaceSamplerV15(state.objects);}
+  if((state.objects||[]).some(o=>isFieldSupportV19(o)&&isMovableFieldObject(o))){ctx.terrainSample=createFieldSurfaceSamplerV19(state.objects);ctx.trackSurface=createTrackSurfaceSamplerV15(state.objects);}
 }
 
 /** Approximate rolling losses caused by surface deformation, separate from
@@ -722,16 +726,16 @@ function lineSegments(ctx, state) {
   if(ctx.lineSampleFrame!==undefined&&ctx.lineSampleFrame===ctx.sampleFrame)return ctx.lineSegments;
   ctx.lineSampleFrame=ctx.sampleFrame;
   const trackObjects = (state.objects || []).filter(o => trackTypes.has(o.type));
-  const key = JSON.stringify([state.lines || [], trackObjects.map(o => [o.type, o.x, o.z, o.y, o.rotation, o.width, o.depth, o.scale,o.inverted,o.lineColor,o.color,o.lineWidth])]);
+  const key = JSON.stringify([state.lines || [], (state.objects||[]).filter(isFieldSupportV19).map(o=>[o.id,o.x,o.z,o.y,o.rotation,o.width,o.depth,o.height,o.quaternion]), trackObjects.map(o => [o.type, o.x, o.z, o.y, o.rotation, o.width, o.depth, o.scale,o.inverted,o.lineColor,o.color,o.lineWidth])]);
   if (key === ctx.lineKey) return ctx.lineSegments;
   const all = [];
-  function append(points, width = 0.02, surfaceY=null,reflectance=0) {
+  function append(points, width = 0.02, surfaceY=null,reflectance=0,surfaceSample=null) {
     for (let i = 1; i < points.length; i++) {
       const a = points[i - 1], b = points[i], dx = n(b[0]) - n(a[0]), dz = n(b[1]) - n(a[1]), length = Math.hypot(dx, dz);
-      if (length > 0.0001) all.push({ ax: n(a[0]), az: n(a[1]), bx: n(b[0]), bz: n(b[1]), dx: dx / length, dz: dz / length, length, width, surfaceY,reflectance });
+      if (length > 0.0001) all.push({ ax: n(a[0]), az: n(a[1]), bx: n(b[0]), bz: n(b[1]), dx: dx / length, dz: dz / length, length, width, surfaceY,reflectance,surfaceSample });
     }
   }
-  for (const line of state.lines || []) append(line.points || [], n(line.width, 0.02),null,colorReflectance(line.color,0));
+  for (const line of state.lines || []) append(inkWorldPointsV19(line,state.objects), n(line.width, 0.02),null,colorReflectance(line.color,0),line.surface?createInkSurfaceSamplerV19(state.objects,line):null);
   for (const o of trackObjects) {
     const paths = tilePaths(o.type, dimensions(o).width,dimensions(o).depth);
     for (const path of paths) append(path.map(([x, z]) => worldXZ(x, z, o)), n(o.lineWidth, 0.02)*dimensions(o).scale,n(o.y),o.inverted?1:colorReflectance(o.lineColor,0));
@@ -750,7 +754,7 @@ function lineSegments(ctx, state) {
  * infrared spectral responses of a pigment or a particular sensor specimen. */
 function opticalSurfaceReflectance(ctx,state,point,surface,ground,object,segments){
   const base=colorReflectance(state.field?.color,1);
-  let reflectance=ground?sampleFieldImageReflectance(state.field,point.x,point.z,base):colorReflectance(object?.color||FIELD_MATERIAL_PROFILES[object?.material]?.color,base);
+  let reflectance=ground?sampleFieldImageReflectance(state.field,point.x,point.z,base):colorReflectance(object?resolveFieldAppearance(object).color:null,base);
   for(const o of state.objects||[]){
     if(!trackTypes.has(o.type)||Math.abs(n(o.y)-surface)>.001)continue;
     const p=localXZ(point.x,point.z,o),d=dimensions(o);
@@ -764,12 +768,12 @@ function opticalSurfaceReflectance(ctx,state,point,surface,ground,object,segment
   }
   // Semantic route zones are invisible to optics unless the author explicitly
   // enabled their painted outline. The dark guide remains on top of the ink.
-  const checkpoint=ground?checkpointInkAt(state.field,state.objects||[],point.x,point.z):null;
+  const checkpoint=checkpointInkAt(state.field,state.objects||[],point.x,point.z,surface);
   if(checkpoint!==null)reflectance=Math.min(reflectance,checkpoint);
   const paintedSurface=segments.length?ctx.trackSurface(point.x,point.z):0;
   for(const seg of segments){
-    const lineSurface=seg.surfaceY===null?paintedSurface:seg.surfaceY;
-    if(Math.abs(lineSurface-surface)>.001)continue;
+    const lineSurface=seg.surfaceSample?seg.surfaceSample(point.x,point.z):seg.surfaceY===null?paintedSurface:seg.surfaceY;
+    if(lineSurface===null||Math.abs(lineSurface-surface)>.001)continue;
     const t=clamp((point.x-seg.ax)*seg.dx+(point.z-seg.az)*seg.dz,0,seg.length);
     if(Math.hypot(seg.ax+seg.dx*t-point.x,seg.az+seg.dz*t-point.z)<=seg.width/2)reflectance=seg.reflectance;
   }
@@ -807,7 +811,7 @@ function sampleLineSensors(ctx, state, commands) {
     return readable?reflectance:null;
   });
   state.sim.lineAnalog=state.sim.lineReflectance.map(value=>value===null?null:Math.round(value*1023));
-  const analog=isQtr1aV18(state.robot?.parts?.lineSensor),threshold=clamp(n(state.robot.lineThreshold,512),0,1023)/1023,hysteresis=clamp(n(state.robot.lineHysteresis,0),0,64)/1023;
+  const analog=isAnalogLineSensorV19(state.robot?.parts?.lineSensor),threshold=clamp(n(state.robot.lineThreshold,512),0,1023)/1023,hysteresis=clamp(n(state.robot.lineHysteresis,0),0,64)/1023;
   state.sim.lineSignals=state.sim.lineReflectance.map((value,i)=>value!==null&&(analog?1023-Math.round(value*1023)>=512:value<(oldSignals[i]?threshold+hysteresis:threshold-hysteresis)));
 }
 function lineProbePoints(state,count=3) {
@@ -997,13 +1001,13 @@ export function resetSimulation(state,{preserveObjectPose=false}={}) {
   const support = state.robot.manipulator?{height:terrainHeight(state,x,z,state.sim.y+.012),pitch:0,roll:0}:supportAt(state, x, z, yaw, r);
   Object.assign(state.sim, { x, z, yaw, y: support.height, pitch: support.pitch, roll: support.roll, time: 0, running: false, left: 0, right: 0, speed: 0, altitude: support.height, slope: support.pitch * 180 / Math.PI, grounded: true,fallen:false, wheelAngleL: 0, wheelAngleR: 0, servoAngle:clamp(n(state.robot.servoAngle),SERVO_RANGE.min,SERVO_RANGE.max), _turnRemaining: 0, _segment: 0, _verticalSpeed: 0, status: 'Готов к запуску' });
   state.sim.servoBlocked=false;state.sim.servoBlockedBy=null;state.sim.servoRequestedAngle=state.sim.servoAngle;
-  clearManipulatorTools(state);resetDriveModelV17(state.sim);
+  clearManipulatorTools(state);resetDriveModelV17(state.sim);resetMotorTelemetryV19(state.robot,state.sim);
   resetFieldExperience(state);
   for (const o of state.objects || []) {
     if (!isMovableFieldObject(o)) continue;
     o.vx = 0; o.vy = 0; o.vz = 0;
     if(preserveObjectPose&&Array.isArray(o.physicsPosition)&&o.physicsPosition.length===3&&o.physicsPosition.every(Number.isFinite)&&Array.isArray(o.quaternion)&&o.quaternion.length===4&&o.quaternion.every(Number.isFinite))continue;
-    o.y = ['ball','can'].includes(o.type)?Math.max(n(o.y),propSupportHeight(state,n(o.x),n(o.z),o.id)):Math.max(0,n(o.y));
+    o.y = ['ball','can'].includes(o.type)?Math.max(n(o.y),propSupportHeight(state,n(o.x),n(o.z),o.id,n(o.y)+dimensions(o).height)):Math.max(0,n(o.y));
     delete o.physicsPosition; delete o.quaternion;
   }
   contexts.delete(state);
@@ -1031,7 +1035,7 @@ export function stepSimulation(state, dt, commands = {}) {
   if(n(dt)<=0)return sim;
   if (!sim.running) {
     ctx.dynamicDrive=null;
-    sim.left=0;sim.right=0;sim.speed=0;resetDriveModelV17(sim);
+    sim.left=0;sim.right=0;sim.speed=0;resetDriveModelV17(sim);resetMotorTelemetryV19(state.robot,sim);
     if(!ctx.robotDynamic){ctx.robotBody.velocity.set(0,0,0);ctx.robotBody.angularVelocity.set(0,0,0);}
     ctx.editorAccumulator=n(ctx.editorAccumulator)+clamp(n(dt),0,.25);
     let editorSteps=0;while(ctx.editorAccumulator+1e-10>=FIXED_DT&&editorSteps++<30){
@@ -1055,7 +1059,7 @@ export function stepSimulation(state, dt, commands = {}) {
   if(typeof commands.programStep==='function')commands={...commands};
   let steps = 0;
   while (ctx.accumulator + 1e-10 >= FIXED_DT && steps++ < 30) {
-    const previous={x:n(sim.x),z:n(sim.z)};
+    const previous={x:n(sim.x),y:n(sim.y),z:n(sim.z)};
     sim.distance = senseDistance(ctx, state, commands);
     if(typeof commands.programStep==='function'){
       sampleLineSensors(ctx,state,commands);
@@ -1077,13 +1081,14 @@ export function stepSimulation(state, dt, commands = {}) {
     updateManipulatorAttachment(ctx,state);positionPusherBodies(ctx,state,FIXED_DT);
     stepPhysicsWorld(ctx,state,FIXED_DT);
     finishDynamicRobot(ctx,state,FIXED_DT);
+    finalizeMotorTelemetryV19(state.robot,sim,FIXED_DT);
     emitSlidingContacts(ctx,state);
     positionPusherBodies(ctx,state,0);
     finishManipulatorTools(ctx,state);
     updateManipulatorTaskV17(state,FIXED_DT,{bodyFor:id=>ctx.props.get(id)?.body,editedIds:heldProps.get(state)});
     if(!ctx.robotDynamic){positionRobotBody(ctx, sim);ctx.robotBody.velocity.set(0, 0, 0); ctx.robotBody.angularVelocity.set(0, 0, 0);}
     const alreadyFinished=sim.course?.finished===true;
-    updateCourse(state,previous,{x:sim.x,z:sim.z},FIXED_DT);
+    updateCourse(state,previous,{x:sim.x,y:sim.y,z:sim.z},FIXED_DT);
     sim.outOfArena=!insideField(state.field,sim.x,sim.z);
     sim.time = n(sim.time) + FIXED_DT;
     stepFieldExperience(state,FIXED_DT,{running:true});

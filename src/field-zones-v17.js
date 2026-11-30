@@ -15,10 +15,10 @@ export function zoneDistanceV17(zone,x,z){
   return (Math.hypot(Math.max(qx,0),Math.max(qz,0))+Math.min(Math.max(qx,qz),0)-radius)*scale;
 }
 export function zoneInkEnabledV17(zone){return zone.inkEnabled===true||(zone.inkEnabled!==false&&(zone.zoneType==='start'||zone.zoneType==='finish'));}
-export function checkpointInkAt(field,objects,x,z){
+export function checkpointInkAt(field,objects,x,z,surfaceY=0){
   let result=null;
   for(const zone of objects||[]){
-    if(zone.type!=='zone'||!zoneInkEnabledV17(zone))continue;
+    if(zone.type!=='zone'||!zoneInkEnabledV17(zone)||Math.abs(finite(zone.y)-surfaceY)>.002)continue;
     const distance=zoneDistanceV17(zone,x,z),{rim}=zoneShapeV17(zone);
     if(distance>0||distance < -rim*zoneScaleV17(zone))continue;
     const color=/^#[0-9a-f]{6}$/i.test(zone.color||'')?zone.color:ZONE_COLORS_V17[zone.zoneType]||ZONE_COLORS_V17.checkpoint;

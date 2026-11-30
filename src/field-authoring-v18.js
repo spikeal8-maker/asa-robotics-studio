@@ -4,7 +4,7 @@ import {placeFieldObject} from './physics.js';
 
 const persistentKeys=new Set([...FIELD_OBJECT_CATALOG.flatMap(object=>Object.keys(object)),
  'id','variantId','x','y','z','rotation','quaternion','physicsPosition','editLocked',
- 'massMode','infillPercent','referenceMass','referenceMaterial','referenceShellMass','lineWidth']);
+ 'massMode','infillPercent','referenceMass','referenceMaterial','referenceShellMass','lineWidth','shellThickness','inkEnabled']);
 const poseKeys=new Set(['x','y','z','rotation','quaternion','physicsPosition','width','depth','height','radius','variantId','type']);
 // Physics and geometry may renormalize a quaternion by a few ulps when an
 // inspector sends its full pose. Those rounding changes are not authored edits.

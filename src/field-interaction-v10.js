@@ -40,7 +40,7 @@ export function pointerAxisCoordinate(origin,direction,axisOrigin,axisDirection)
   return Number.isFinite(value)?value:null;
 }
 
-export function resizedDimension(original,axisDelta,{sign=1,symmetric=true,snap=false,step=.01,min=.005,max=.3}={}) {
+export function resizedDimension(original,axisDelta,{sign=1,symmetric=true,snap=false,step=.01,min=.005,max=5}={}) {
   let value=finite(original,min)+finite(axisDelta)*sign*(symmetric?2:1);
   if(snap)value=Math.round(value/Math.max(.001,finite(step,.01)))*Math.max(.001,finite(step,.01));
   return clamp(value,min,max);

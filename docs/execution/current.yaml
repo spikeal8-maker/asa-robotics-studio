@@ -5,77 +5,72 @@
     "mode": "direct_main"
   },
   "task": {
-    "id": "studio-v18-delivery",
-    "status": "completed",
-    "goal": "Доставить все сохранённые наработки v18 в main GitHub и обновить существующий публичный сайт после CI точной ревизии; сохранить проверяемые результаты и точку продолжения.",
+    "id": "studio-v19-owner-feedback",
+    "status": "in_progress",
+    "goal": "Разложить и реализовать полный список замечаний владельца от 30.11.2026: поле и материалы, многоуровневая трасса, датчики/механика, манипуляторы, простое программирование; сохранить все результаты в main и опубликовать проверенный v19.",
     "owner_authorization": {
-      "source": "Owner instruction in current conversation, 2026-11-30 Europe/Moscow",
-      "summary": "Владелец явно поручил продолжить список аудита, отправить все результаты и наработки в main GitHub и обновить существующий сайт, чтобы видеть и контролировать результат. Повторное согласование этих действий не требуется."
+      "source": "Current user instruction and attached owner-feedback-2026-11-30.md",
+      "summary": "Владелец поручил разложить все замечания по задачам и реализовать. Предыдущая инструкция об обязательном сохранении всех наработок в main и обновлении существующего сайта действует. Интеграцию с ASA Lab отложить; электронику и Arduino не переписывать."
     },
-    "checkpoint": "v18 опубликована на существующем публичном сайте из Sites source ff6b3994f59179d8e482ac951f48a4d7d746e4a0 после успешного CI точного GitHub commit cba27ab45392ac7ae9fe16d25ea6b7f46df3c1ab. Публичный browser smoke подтвердил редакторы Python/C++, отдельный QTR-1A AO и возврат робота на старт с Undo/Redo. Эта завершающая запись добавляет только результат поставки и снимок экрана; исполняемый HTML и source digest неизменны. CI содержащего запись коммита проверяется отдельно и не предсказывается внутри него."
+    "requirements": "docs/requirements-v19.md",
+    "originalFeedback": "docs/execution/owner-feedback-2026-11-30.md",
+    "checkpoint": "All 48 requirements implemented. Full local canonical product PASS is retained at original f5e0ff40b126055af7c2f4c286cb650398aaa5866f9b79dccc640620cc98c2c7. The subsequent QA-only catalog packaging repair passed real catalog and negative checks, independent review, fresh code/build gate, collector and evidence validation. Runtime HTML remains byte-identical to 35-case browser proof. Next: exact clean-commit packaging, GitHub main mirror, full exact-SHA canonical GitHub CI, existing public Site publication, and final receipt."
   },
   "program": {
-    "controller": "Root agent coordinates existing owner-authorized recovery program",
+    "controller": "root",
     "slices": [
       {
-        "id": "last-bot-recovery",
+        "id": "field-inspector",
+        "owner": "field_ux_v19",
         "status": "completed",
-        "goal": "Reconcile attachments, source remote, mirror HEAD and exact-SHA CI.",
-        "evidence": "Initial v17 baseline: Sites f6b124979de366de33a621e0a98c944f999e115c, GitHub 526fe5e5635f41348fe4286f6940dac235f1b008 / run 46317021730 success. Subsequent recovery verified durable v18 source 3531f9cc7543a98393d132605f5b3774d19faa79, all 588 manifest inputs and full local canonical PASS; recovered v18 is now delivered."
+        "goal": "Compact cards, colour/material swatches, rotation dial, numeric scrub, visible field image controls, gallery layout."
       },
       {
-        "id": "program-editor",
+        "id": "terrain-and-materials",
+        "owner": "terrain_v19",
         "status": "completed",
-        "goal": "Working C++/Python highlighting, indentation, supported suggestions/reference, compact UI and Cyrillic Ctrl+S.",
-        "owner": "programming_audit"
+        "goal": "Surface-bound ink, multi-level support/underpass, PVC/cardboard shells, exact selection, three-level field, zone optics."
       },
       {
-        "id": "start-and-source-persistence",
+        "id": "simple-programming",
+        "owner": "programming_v19",
         "status": "completed",
-        "goal": "На старт action and visible undo/redo; preserve authored scene and arm pose across running/paused/stopped save.",
-        "owner": "handoff_audit"
+        "goal": "Empty entry-point starter, inactive stacks, paired code view, richer motor/sensor blocks and meaningful examples."
       },
       {
-        "id": "asa-integration-audit",
+        "id": "robots-and-telemetry",
+        "owner": "root",
         "status": "completed",
-        "goal": "Verify actual ASA Lab profile rules and explain concrete host/electrical/lifecycle/data gaps.",
-        "owner": "asa_integration_audit"
+        "goal": "Realistic affordable analog sensors default in both robots, inset placement, encoder geometry and bounded drive telemetry."
       },
       {
-        "id": "analog-sensor",
+        "id": "manipulators",
+        "owner": "field_ux_v19",
         "status": "completed",
-        "goal": "Recover requested QTR-1A AO only after verified scope and real catalog/runtime behavior.",
-        "owner": "asa_integration_audit"
+        "goal": "Detailed angular/parallelogram mechanisms, angular wrist rotation and varied task fields."
       },
       {
-        "id": "release-verification",
-        "status": "completed",
-        "goal": "Frozen-source full gate, independent review, browser journey, exact GitHub CI and same existing Site publication.",
-        "evidence": "Published source ff6b3994f59179d8e482ac951f48a4d7d746e4a0; GitHub cba27ab45392ac7ae9fe16d25ea6b7f46df3c1ab / run 46393161702 success; deployment appgdep_6b0d46442a6c8191a4c19885762ef4f8 succeeded; public browser smoke PASS. See delivery.publishedRelease and delivery.liveVerification."
-      },
-      {
-        "id": "derived-geometry-evidence",
-        "status": "completed",
-        "owner": "asa_integration_audit",
-        "goal": "Regenerate source-bound mechanical Boolean proof and robot preview atlas using actual existing generators; preserve manufacturing source assets and test assertions.",
-        "evidence": "Actual unchanged mesh/Manifold and CPU turntable generators rerun; 49 scenes, 692 pairs, 871 Boolean operations; preview atlases byte-identical; focused PASS, stable source."
+        "id": "integration-and-release",
+        "owner": "root",
+        "status": "in_progress",
+        "goal": "Wire shared APIs, preserve saved projects, independent review, canonical exact-SHA CI and existing Site publication."
       }
     ]
   },
   "repositories": {
     "source": {
       "kind": "Sites",
-      "baselineCommit": "f6b124979de366de33a621e0a98c944f999e115c",
+      "baselineCommit": "473cf32437dd1ea9c71468ba3817e8e4da881130",
       "projectId": "appgprj_6b0aed90b114819194190656ff1f8d00",
-      "lastObservedCommit": "ff6b3994f59179d8e482ac951f48a4d7d746e4a0",
-      "lastObservedAt": "2026-11-30T09:56:12.254Z",
-      "observationMethod": "Official Sites source helper re-open after deployment; authenticated remote query and fetch matched clean source S2"
+      "lastObservedCommit": "18a4938d3c705905d539587603841336efd3c802",
+      "lastObservedAt": "2026-11-30T13:27:09.800Z",
+      "observationMethod": "Authenticated Sites source-helper open/fetch matched baseline; owned v19 working changes retained"
     },
     "githubMirror": {
       "repository": "spikeal8-maker/asa-robotics-studio",
-      "baselineCommit": "526fe5e5635f41348fe4286f6940dac235f1b008",
-      "policy": "Independent history; synchronize exact source blobs and main.html. dist is generated only in the Sites source checkout. Never rebase these histories onto each other.",
-      "lastObservedCommit": "cba27ab45392ac7ae9fe16d25ea6b7f46df3c1ab"
+      "baselineCommit": "6d49eefb79934b370f09052ce9cec9809c300046",
+      "lastObservedCommit": "6d49eefb79934b370f09052ce9cec9809c300046",
+      "policy": "Independent history; synchronize exact source blobs and main.html. dist is generated only in the Sites source checkout. Never rebase these histories onto each other."
     },
     "upstreamRules": {
       "repository": "spikeal8-maker/asa-lab",
@@ -89,185 +84,76 @@
     ],
     "last_known": {
       "gate:repository": {
-        "commit": "cba27ab45392ac7ae9fe16d25ea6b7f46df3c1ab",
+        "commit": "6d49eefb79934b370f09052ce9cec9809c300046",
         "conclusion": "success",
-        "runId": 46393161702
+        "runId": 46395775330
       }
     }
   },
   "delivery": {
-    "code": "V18_ALL_SOURCE_AND_MAIN_HTML_IN_GITHUB_MAIN",
-    "githubCI": "SUCCESS_FOR_PUBLISHED_RELEASE; receipt-only follow-up CI verified externally, not predicted in its own state",
-    "siteDeployment": "SUCCEEDED",
-    "asaLabDeployment": "NOT_REQUESTED",
+    "code": "V19_LOCAL_CANONICAL_BROWSER_AND_INDEPENDENT_REVIEW_PASS",
+    "githubCI": "V18_BASELINE_SUCCESS_V19_PENDING",
+    "siteDeployment": "V18_LIVE_V19_NOT_YET_PUBLISHED",
+    "asaLabDeployment": "OUT_OF_SCOPE",
     "databaseActions": "NONE",
-    "ownerAcceptance": "PENDING_USER_REVIEW_OF_PUBLISHED_V18",
-    "baseline": {
-      "sitesSource": "f6b124979de366de33a621e0a98c944f999e115c",
-      "githubCommit": "526fe5e5635f41348fe4286f6940dac235f1b008",
-      "githubRunId": 46317021730,
-      "conclusion": "success"
-    },
+    "ownerAcceptance": "PENDING_AFTER_V19_PUBLICATION",
+    "previousReleaseRecord": "docs/execution/release-v18-completed.json",
     "localGate": {
       "status": "PASS",
-      "runId": "2026-11-30T08-49-23-671Z-repository-16",
-      "sourceDigest": "7e28a1db8db6c12c0a25fb8d4428f5471068da7aa4aed1ac1526c9c705605e1c",
-      "elapsedMs": 411718,
+      "runId": "2026-11-30T13-08-54-828Z-repository-19",
+      "sourceDigest": "f5e0ff40b126055af7c2f4c286cb650398aaa5866f9b79dccc640620cc98c2c7",
+      "elapsedMs": 623010,
       "sourceChangedDuringRun": false,
       "steps": 8,
-      "baseCommit": "f6b124979de366de33a621e0a98c944f999e115c",
-      "workingTreeDirtyAtTest": true
+      "baseCommit": "473cf32437dd1ea9c71468ba3817e8e4da881130",
+      "workingTreeDirtyAtTest": true,
+      "record": "docs/execution/release-v19-local-gate.json",
+      "scope": "Full canonical local product snapshot before the later QA-only packaging validator repair. The original tested source digest and run are not relabelled."
     },
     "browser": {
       "status": "PASS",
-      "evidence": "qa/responsive-layout-v18.json",
-      "layoutCases": 14,
-      "finalBuildLayoutCases": 6,
+      "evidence": "qa/responsive-layout-v19.json",
+      "layoutCases": 35,
+      "finalBuildLayoutCases": 10,
+      "htmlSha256": "d067f52404d053cb23e03f8d90815a1c418af5d681f1217cf0a250a47508c722",
+      "payloadSha256": "f9eeab4fe8f1601a586c917f06601602f7c8f6ea320bc87cd6058ab312127de5",
       "physicalDeviceTest": false
     },
-    "sourceRecovery": {
-      "commit": "3531f9cc7543a98393d132605f5b3774d19faa79",
-      "status": "REMOTE_VERIFIED",
-      "workingTreeAtAudit": "CLEAN",
-      "manifestFilesChecked": 588,
-      "manifestMismatches": 0,
-      "htmlSha256": "eec7f86e91106f190f6d4e35d7e853facbeab021519e352d6f58df90676128b2"
+    "independentReview": {
+      "status": "PASS",
+      "highCriticalFindings": 0,
+      "evidence": "docs/execution/review-v19.json",
+      "productDigestSha256": "fd15c78d30f26980b7797bde7b70ee4c30a0548f1d862c30fa115b9bf68b8786"
     },
     "recoveryClassification": {
       "preflight": "RECOVERY_REQUIRED_KNOWN_DIFF_CLASSIFIED",
-      "dirtyPaths": [
-        "README.md"
+      "owner": "root and assigned v19 slices",
+      "decision": "All dirty paths are owned implementation, generated evidence/build, preserved owner feedback and release documentation. No unknown incoming work; remote source matches baseline. All writers frozen."
+    },
+    "packagingValidator": {
+      "status": "FOCUSED_CODE_BUILD_AGGREGATE_EVIDENCE_REVIEW_PASS_EXACT_COMMIT_PACKAGE_PENDING",
+      "record": "docs/execution/package-catalog-v19.json",
+      "negativeCases": 16,
+      "runtimeChanged": false,
+      "followupGates": [
+        "gate:code",
+        "gate:governance",
+        "field-v17 collector",
+        "gate:evidence",
+        "exact clean-commit package",
+        "full exact-SHA GitHub canonical gate"
       ],
-      "owner": "history_recovery",
-      "decision": "Preserve assigned README-only changes; independently reviewed by controller. No unknown work or divergence."
-    },
-    "approvedCandidate": {
-      "sitesSourceCommit": "27f5914eb4dce238f3769812be4839f9bda79a85",
-      "githubCommit": "a1b9d8380d86ad85b3de727605e5b9c62665ff3a",
-      "githubRunId": 46391957277,
-      "conclusion": "success",
-      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/actions/runs/46391957277",
-      "sourceDigest": "7e28a1db8db6c12c0a25fb8d4428f5471068da7aa4aed1ac1526c9c705605e1c",
-      "htmlSha256": "eec7f86e91106f190f6d4e35d7e853facbeab021519e352d6f58df90676128b2",
-      "mirroredFiles": 758,
-      "sourceBlobMismatches": 0,
-      "testSummary": {
-        "v18": 52,
-        "v17Regression": 116,
-        "governance": 16,
-        "standaloneProvenance": 4
-      },
-      "note": "Exact observed product candidate CI. This record does not claim the conclusion of the commit that contains it."
-    },
-    "publishedRelease": {
-      "applicationVersion": 18,
-      "sitesSavedVersionNumber": 17,
-      "sitesSavedVersionId": "appgprj_6b0aed90b114819194190656ff1f8d00~appgver_1d89106a5030819198a60cd839676f04",
-      "sitesSourceCommit": "ff6b3994f59179d8e482ac951f48a4d7d746e4a0",
-      "githubCommit": "cba27ab45392ac7ae9fe16d25ea6b7f46df3c1ab",
-      "githubRunId": 46393161702,
-      "githubRunUrl": "https://github.com/spikeal8-maker/asa-robotics-studio/actions/runs/46393161702",
-      "githubCIConclusion": "success",
-      "githubCICompletedAt": "2026-11-30T09:47:26Z",
-      "evidenceArtifactId": 15364627968,
-      "evidenceArtifactUrl": "https://github.com/spikeal8-maker/asa-robotics-studio/actions/runs/46393161702/artifacts/15364627968",
-      "deploymentId": "appgdep_6b0d46442a6c8191a4c19885762ef4f8",
-      "deploymentStatus": "succeeded",
-      "publicUrl": "https://asa-robotics-studio-a28.spikeal8.chatgpt.site/",
-      "audience": "public",
-      "deployedAt": "2026-11-30T09:48:01.729497+00:00",
-      "sourceDigest": "7e28a1db8db6c12c0a25fb8d4428f5471068da7aa4aed1ac1526c9c705605e1c",
-      "htmlSha256": "eec7f86e91106f190f6d4e35d7e853facbeab021519e352d6f58df90676128b2",
-      "htmlBytes": 9244931,
-      "manifestInputFiles": 588,
-      "mirroredReleaseFiles": 758,
-      "sourceBlobMismatches": 0,
-      "sourceDistHtmlCopiesEqual": true,
-      "localArchiveSha256": "6e3d328ada059d1b16075c13ea4954a047ef8d5c895509346ce0a3b1e3b47a08",
-      "sitesArchiveStorageContentHash": "sha256:3e0018f776c68b7743644465df9b9bd7980d4c2ef509b9ab950208b53e0cce8b",
-      "testSummary": {
-        "v18": 52,
-        "v17Regression": 116,
-        "governance": 16,
-        "standaloneProvenance": 4,
-        "canonicalGate": "PASS",
-        "requiredEvidenceReports": 8
-      },
-      "note": "Site saved-version numbering is independent: saved version 17 contains application v18. Later receipt-only source/GitHub commits are not the published build; their application blobs and common source digest remain identical."
-    },
-    "liveVerification": {
-      "status": "PASS",
-      "checkedAt": "2026-11-30T09:58:06.404Z",
-      "surface": "Public production URL in connected Chrome; real browser UI and WebGL",
-      "url": "https://asa-robotics-studio-a28.spikeal8.chatgpt.site/",
-      "checks": [
-        {
-          "id": "public_load",
-          "result": "PASS",
-          "observed": "3D field, electronics diagram, robot view and catalogue rendered"
-        },
-        {
-          "id": "python_editor",
-          "result": "PASS",
-          "observed": "Python · простое; Код Python textarea enabled and readOnly=false; visible line numbering"
-        },
-        {
-          "id": "cpp_editor",
-          "result": "PASS",
-          "observed": "C++ · простое; Код C++ textarea enabled and readOnly=false; six language/control options"
-        },
-        {
-          "id": "analog_sensor_catalogue",
-          "result": "PASS",
-          "observed": "Separate Датчик линии QTR-1A · аналоговый AO and Датчик линии KY-033 · TCRT5000 entries"
-        },
-        {
-          "id": "return_to_start_undo_redo",
-          "result": "PASS",
-          "observed": "Canvas drag moved robot X from -75 to -55.84 cm. На старт returned X=-75,Y=80; Undo restored X=-55.84; Redo restored X=-75. Button is next to Сборка робота in selected-robot card"
-        },
-        {
-          "id": "restore_saved_project",
-          "result": "PASS",
-          "observed": "No project Save during smoke. Reload restored saved project and Проект открыт indicator; final screenshot captured after reload"
-        },
-        {
-          "id": "browser_console",
-          "result": "PASS",
-          "observed": "No error-level console entries during smoke; Three.js PCFSoftShadowMap deprecation warning observed"
-        }
-      ],
-      "screenshot": "docs/execution/release-v18-live.jpg",
-      "screenshotSha256": "54f9b232c356eae3e1c8d2f6c152070e51211cd1b019231de9ba178ad0361ebd",
-      "physicalDeviceTest": false,
-      "hardwareRobotTest": false,
-      "scope": "Publication smoke supplements the source-bound local browser/layout report and canonical CI; it does not claim physical phone/robot acceptance.",
-      "automationLimitation": {
-        "case": "Numeric robot X via Playwright fill('-55') followed by Tab",
-        "result": "NOT_CONFIRMED_BY_THIS_AUTOMATION_METHOD",
-        "note": "The field remained at its original value; this is not counted as a numeric-input PASS. Read-only review found change-on-blur handling, no required Enter. Prior qa/responsive-layout-v18.json records the same fill limitation and a native keyboard+Tab PASS. The current verified start/undo/redo flow used an actual canvas drag.",
-        "priorNativeInputEvidence": "qa/responsive-layout-v18.json"
+      "codeGate": {
+        "status": "PASS",
+        "runId": "2026-11-30T13-28-38-630Z-code-19",
+        "sourceDigest": "99e6cb3fb5e6040b2671739ef0a95e0ae07d36511871df7720504a81c2a6fb56",
+        "record": "docs/execution/release-v19-code-gate.json",
+        "runtimeHtmlUnchanged": true
       }
-    },
-    "receipt": {
-      "kind": "POST_PUBLICATION_RECORD",
-      "changedScope": "Execution state, its generated governance evidence and one public-site screenshot",
-      "expectedMirrorFilesAfterReceipt": 759,
-      "applicationSourceChanged": false,
-      "htmlChanged": false,
-      "publishedSourceCommit": "ff6b3994f59179d8e482ac951f48a4d7d746e4a0",
-      "publishedGithubCommit": "cba27ab45392ac7ae9fe16d25ea6b7f46df3c1ab",
-      "containingCommitCI": "Verify the actual containing GitHub commit after pushing; do not write a predicted self-referential CI result or republish this record-only update.",
-      "owner": "Root release controller"
     }
   },
   "nextAllowedTask": {
     "scope": "studio",
-    "task": "Проверить опубликованную v18 с владельцем и выполнять следующие согласованные изменения отдельными срезами с сохранением результата в main и обновлением сайта.",
-    "integrationBacklog": "Полная интеграция с ASA Lab остаётся отдельным этапом: host lifecycle, Project Core и серверные права, общий электрический расчёт, Worker/часы и host observability.",
-    "entrypoint": "START_HERE_FOR_AI.md",
-    "currentState": "docs/execution/current.yaml",
-    "integrationAudit": "docs/asa-lab-integration-audit-v18.md",
-    "requiresBeforeHostChanges": "Read current root/nested ASA Lab rules and integration contracts; this release performed no ASA Lab deployment or database changes."
+    "task": "Continue all assigned slices of owner-feedback v19, review each, then integrate and publish after exact CI. No ASA Lab server/database/electronics rewrite."
   }
 }

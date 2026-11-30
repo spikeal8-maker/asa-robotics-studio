@@ -21,6 +21,39 @@ def git(repo, *args):
                           stdout=subprocess.PIPE, stderr=subprocess.PIPE).stdout
 
 
+def validate_foam_catalog(catalog):
+    """Check actual exported variants, including computed catalog IDs."""
+    if not isinstance(catalog, list):
+        raise RuntimeError('Field catalog did not export an array')
+    checked = []
+    for variant_id, size in [('foam-20', 0.02), ('foam-50', 0.05)]:
+        matches = [row for row in catalog
+                   if isinstance(row, dict) and row.get('id') == variant_id]
+        if len(matches) != 1:
+            raise RuntimeError('Require exactly one field variant: ' + variant_id)
+        variant = matches[0]
+        if variant.get('type') != 'block' or variant.get('material') != 'foam':
+            raise RuntimeError('Invalid foam cube type/material: ' + variant_id)
+        dimensions = {key: variant.get(key) for key in ['width', 'depth', 'height']}
+        if any(type(value) not in (int, float) or value != size
+               for value in dimensions.values()):
+            raise RuntimeError('Invalid foam cube dimensions: ' + variant_id)
+        if variant.get('suctionSurface') != 'sealed-top':
+            raise RuntimeError('Foam cube lacks a sealed top: ' + variant_id)
+        checked.append({'id': variant_id, 'type': 'block', 'material': 'foam',
+                        'dimensionsMetres': dimensions, 'sealedTop': True})
+    return {'passed': True, 'variants': checked}
+
+
+def inspect_foam_catalog(repo):
+    exported = subprocess.run(
+        ['node', '--input-type=module', '-e',
+         "import {FIELD_OBJECT_CATALOG} from './src/field-catalog-v9.js';"
+         "process.stdout.write(JSON.stringify(FIELD_OBJECT_CATALOG));"],
+        cwd=repo, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    return validate_foam_catalog(json.loads(exported.stdout))
+
+
 def package(repo, destination, expected, revision=17):
     repo, destination = repo.resolve(), destination.resolve()
     if destination == repo or destination.is_relative_to(repo):
@@ -120,9 +153,20 @@ def package(repo, destination, expected, revision=17):
         raise RuntimeError('Standalone build does not cover the complete current source manifest')
     if re.search(rb'<script\b[^>]*\bsrc\s*=', html, re.I):
         raise RuntimeError('Standalone file depends on an external script')
-    for marker in [b'checkpointNumbers', b'robot_reflectance', b'foam-20', b'foam-50', b'sealed-top', b'codeDrafts', b'editorLayout', b'ps-scratch', b'arm-suction-cup']:
+    for marker in [b'checkpointNumbers', b'robot_reflectance', b'foam-', b'sealed-top', b'codeDrafts', b'editorLayout', b'ps-scratch', b'arm-suction-cup']:
         if marker not in script:
             raise RuntimeError('Missing bundled feature: ' + marker.decode())
+    # This checkout has already passed exact-commit, complete source-manifest,
+    # HTML and payload checks. Inspect its real catalog instead of requiring
+    # constant-folded ID strings in a minifier's output.
+    foam_catalog = inspect_foam_catalog(repo)
+    if git(repo, 'rev-parse', 'HEAD').decode().strip() != head or git(repo, 'status', '--porcelain=v1').strip():
+        raise RuntimeError('Source changed during field catalog verification')
+    foam_catalog.update({
+        'method': 'Node import of the actual FIELD_OBJECT_CATALOG from the exact clean source commit',
+        'commit': head, 'sourceDigest': build['sourceDigest'],
+        'sourceSha256': {'src/field-catalog-v9.js': sha(blob('src/field-catalog-v9.js'))},
+    })
     for marker in [b'three/LICENSE', b'cannon-es/LICENSE', b'scratch-blocks/LICENSE', b'fflate/LICENSE', b'Blockly 12.5.1', b'AGPL-3.0-only', b'The Regents of the University of California']:
         if marker not in html:
             raise RuntimeError('Missing bundled license: ' + marker.decode())
@@ -141,6 +185,7 @@ def package(repo, destination, expected, revision=17):
         'checkScope': 'v17 field aggregate and required revision-specific suites; full historical gate is recorded separately',
         'suites': [{k: row[k] for k in ['name', 'passed', 'failed']} for row in suites] + additional_suites,
         'browserCases': len(browser['cases']), 'physicalDeviceTest': False,
+        'foamCatalog': foam_catalog,
         'gpu': {'api': gpu['api'], 'renderer': gpu['renderer'], 'browserWebGL': False},
         'method': 'Exact committed main.html and git archive of the same clean commit; no rebuild',
         'files': [{'name': name, 'bytes': (destination/name).stat().st_size,

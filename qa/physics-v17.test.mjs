@@ -75,7 +75,11 @@ check('unreadable or disconnected sensors do not masquerade as black paint',()=>
 check('the visible simple line program executes actual analog tests, braking and reverse pivots',()=>{
  const workspace=templateProgramV17('line','simple',{speed:30});const results=[];
  for(const [readings,expected]of [[[1023,1023],[.21,.21]],[[0,1023],[-.12,.3]],[[350,1023],[0,.3]],[[1023,0],[.3,-.12]],[[0,0],[.21,.21]]]){
-  const s=project();s.program=normalizeProgramV14({control:'simple',workspace});s.sim.lineAnalog=readings;s.sim.running=true;const out=stepProgramV14(s,1/120);assert.equal(out.error,null);near(out.left,expected[0]);near(out.right,expected[1]);results.push({readings,left:out.left,right:out.right});
+  const s=project();s.program=normalizeProgramV14({control:'simple',workspace});
+  // The AO contract reads normalized optical reflection; lineAnalog is its
+  // display value. Keep the injected sample consistent with updateLineSensors.
+  s.sim.lineReflectance=readings.map(value=>value/1023);s.sim.lineAnalog=readings;
+  s.sim.running=true;const out=stepProgramV14(s,1/120);assert.equal(out.error,null);near(out.left,expected[0]);near(out.right,expected[1]);results.push({readings,left:out.left,right:out.right});
  }
  const code=generateProgramCodeV14({control:'simple',workspace},{},'cpp'),python=generateProgramCodeV14({control:'simple',workspace},{},'python');assert.match(code,/sensors\.reflection\(LineSensor::Left\)/);assert.match(python,/sensors\.reflection\("left"\)/);assert.doesNotMatch(JSON.stringify(workspace),/robot_line/);measurements.lineProgram=results;
 });
@@ -147,7 +151,7 @@ check('both complete block tasks pick, pause, carry and place both cubes at thei
 });
 
 after(()=>{
- const files=['src/physics.js','src/drive-model-v17.js','src/manipulator-task-v17.js','src/manipulator-task-runtime-v17.js','src/manipulator-v15.js','src/manipulator-physics-v16.js','src/program-runtime-v14.js','src/field-zones-v17.js','qa/physics-v17.test.mjs'];
+ const files=['src/physics.js','src/drive-model-v17.js','src/manipulator-task-v17.js','src/manipulator-task-runtime-v17.js','src/manipulator-v15.js','src/manipulator-physics-v16.js','src/program-runtime-v14.js','src/field-zones-v17.js','src/catalog.js','src/line-sensor-v18.js','src/line-sensor-v19.js','qa/physics-v17.test.mjs'];
  const report={revision:17,passed:checks.length,failed:failures.length,checks,failures,measurements,sourceSha256:Object.fromEntries(files.map(p=>[p,createHash('sha256').update(readFileSync(new URL('../'+p,import.meta.url))).digest('hex')])),physicalDeviceTest:false,model:'Deterministic educational motor response and normalized optical footprint; finite contact-limited grasp. No claim of measured motor calibration or spectral infrared reflectance.'};
  writeFileSync(new URL('../assets/validation/physics-v17.json',import.meta.url),JSON.stringify(report,null,2)+'\n');
 });

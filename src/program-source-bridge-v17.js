@@ -1,8 +1,10 @@
 /** Explicit Studio host extension for the ASA Lab bounded Arduino interpreter.
  * Inputs are observations from the simulation, never access to route geometry.
  * Commands are returned as records; this module cannot mutate a robot or DOM. */
+import {readMotorTelemetryV19} from './program-simple-v16.js';
 export const STUDIO_VALUE_CALLS_V17=Object.freeze({
   _asaDistance:[0,0],_asaReflection:[1,1],_asaLine:[1,1],_asaPulse:[2,3],
+  _asaMotorAngle:[1,1],_asaMotorTurns:[1,1],_asaMotorPower:[1,1],
   _asaServoRead:[1,1],_asaFmod:[2,2],_asaInt:[1,1],_asaFloorDiv:[2,2],
   _asaModulo:[2,2],_asaRangeInt:[1,1],_asaRangeStep:[1,1],
   _asaMinimum:[2,2],_asaMaximum:[2,2],_asaAbsolute:[1,1],
@@ -10,7 +12,7 @@ export const STUDIO_VALUE_CALLS_V17=Object.freeze({
   _asaRandomInt:[2,2],
 });
 export const STUDIO_COMMAND_CALLS_V17=Object.freeze({
-  _asaMotor:[3,3],_asaStop:[0,1],_asaWheels:[2,2],_asaServo:[1,2],
+  _asaMotor:[3,3],_asaTurn:[2,2],_asaStop:[0,1],_asaWheels:[2,2],_asaServo:[1,2],
   _asaJoint:[2,2],_asaGripper:[1,1],_asaTool:[1,1],_asaToolActive:[1,1],
   _asaWait:[1,1],_asaBegin:[0,0],_asaSensorsBegin:[0,0],
 });
@@ -23,6 +25,7 @@ export function studioValueV17(name,args,inputs,validateOnly=false){
   if(name==='_asaDistance')return finite(observation.distanceCm??999);
   if(name==='_asaReflection')return finite(observation.reflection?.[index(args[0])]??1023);
   if(name==='_asaLine')return observation.line?.[index(args[0])]?1:0;
+  if(name==='_asaMotorAngle'||name==='_asaMotorTurns'||name==='_asaMotorPower')return readMotorTelemetryV19(observation.motorTelemetry,args[0],{_asaMotorAngle:'angleDeg',_asaMotorTurns:'revolutions',_asaMotorPower:'powerW'}[name]);
   if(name==='_asaServoRead'){if(args[0]!==3)throw new SyntaxError('Сервопривод стандартной схемы подключён к D3');return finite(observation.servoAngle??0);}
   if(name==='_asaPulse'){if(args[0]!==observation.echoPin)throw new SyntaxError('Импульс дальномера считывается с D'+observation.echoPin);return args[1]&&observation.distanceCm<999?Math.round(observation.distanceCm*58):0;}
   if(name==='_asaFmod'){if(args[1]===0)throw new SyntaxError('Остаток от деления на ноль');return finite(args[0]%args[1]);}
@@ -39,9 +42,10 @@ export function studioStatementV17(name,args,state){
   if(state.validateOnly)return;
   args.forEach(finite);
   if(name==='_asaMotor'&&(![0,1,2].includes(args[0])||![0,1].includes(args[1])))throw new SyntaxError('Неверный мотор или направление');
+  if(name==='_asaTurn'&&![0,1].includes(args[0]))throw new SyntaxError('Направление разворота: left или right');
   if(name==='_asaStop'&&args.length&&![0,1,2].includes(args[0]))throw new SyntaxError('Неверный мотор');
   if(name==='_asaTool'&&![0,1,2].includes(args[0]))throw new SyntaxError('Инструмент: gripper, suction или pen');
-  if(name==='_asaJoint'&&(!Number.isInteger(args[0])||args[0]<1||args[0]>4))throw new SyntaxError('Номер сустава должен быть от 1 до 4');
+  if(name==='_asaJoint'&&(!Number.isInteger(args[0])||args[0]<1||args[0]>5))throw new SyntaxError('Номер сустава должен быть от 1 до 5');
   if(name==='_asaServo'&&args.length===2&&args[0]!==3)throw new SyntaxError('Сервопривод стандартной схемы подключён к D3');
   if(name==='_asaWait'){state.actions.push({kind:'delay',durationMs:Math.max(0,Math.min(600,args[0]))*1000});return;}
   if(name==='_asaServo'&&state.inputs?.__studio)state.inputs.__studio.servoAngle=Math.max(0,Math.min(180,args.at(-1)));

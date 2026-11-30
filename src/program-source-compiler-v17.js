@@ -7,10 +7,13 @@ import {analyseArduinoProgramSyntax} from './asa-runtime-v17/arduino-program-run
 
 export const SOURCE_LIMITS_V17=Object.freeze({characters:100000,tokens:18000,nesting:48,continuousStatements:512,statementsPerAdvance:16384});
 const knownCalls=Object.freeze({
- 'motors.set':'_asaMotor','motors.stop':'_asaStop','motors.wheels':'_asaWheels',
+ 'motors.set':'_asaMotor','motors.turn':'_asaTurn','motors.stop':'_asaStop','motors.wheels':'_asaWheels',
  'motors.begin':'_asaBegin','sensors.begin':'_asaSensorsBegin',
  'sensors.distanceCm':'_asaDistance','sensors.distance_cm':'_asaDistance',
  'sensors.reflection':'_asaReflection','sensors.line':'_asaLine',
+ 'sensors.motorAngle':'_asaMotorAngle','sensors.motor_angle':'_asaMotorAngle',
+ 'sensors.motorTurns':'_asaMotorTurns','sensors.motor_turns':'_asaMotorTurns',
+ 'sensors.motorPower':'_asaMotorPower','sensors.motor_power':'_asaMotorPower',
  'pusher.angle':'_asaServo',servoWrite:'_asaServo',servoRead:'_asaServoRead',
  'robotServo.read':'_asaServoRead',distanceCm:'_asaDistance',wheels:'_asaWheels',
  armJoint:'_asaJoint','robot.joint':'_asaJoint',armGripper:'_asaGripper','robot.gripper':'_asaGripper',
@@ -19,12 +22,15 @@ const knownCalls=Object.freeze({
 });
 const enums=Object.freeze({
  'Motor::Left':'0','Motor::Right':'1','Motor::All':'2','Direction::Forward':'0','Direction::Backward':'1',
+ 'Turn::Left':'0','Turn::Right':'1',
  'LineSensor::Left':'0','LineSensor::Right':'1','LineSensor::Third':'2',
  'ArmTool::Gripper':'0','ArmTool::Suction':'1','ArmTool::Pen':'2',
 });
 const enumArguments=Object.freeze({
  _asaMotor:[{left:0,right:1,all:2},{forward:0,backward:1}],
+ _asaTurn:[{left:0,right:1}],
  _asaStop:[{left:0,right:1,all:2}],
+ _asaMotorAngle:[{left:0,right:1}],_asaMotorTurns:[{left:0,right:1}],_asaMotorPower:[{left:0,right:1}],
  _asaReflection:[{left:0,right:1,third:2}],_asaLine:[{left:0,right:1,third:2}],
  _asaTool:[{gripper:0,suction:1,pen:2}],
 });
@@ -71,7 +77,7 @@ function topUnits(source){
  if(source.slice(start).trim())out.push({text:source.slice(start),start,end:source.length});
  return out;
 }
-const supportNames=/\b(?:AsaMotors|AsaSensors|AsaPusher|Motor|Direction|LineSensor|ArmTool|Servo|armPins|armOffsets|armMinimum|armMaximum|activeTool)\b/;
+const supportNames=/\b(?:AsaMotors|AsaSensors|AsaPusher|Motor|Direction|Turn|LineSensor|ArmTool|Servo|armPins|armOffsets|armMinimum|armMaximum|activeTool)\b/;
 const helperDefinition=/\b(?:void|float|int|bool)\s+(?:servoWrite|armJoint|armGripper|armTool|armToolActive|wait|wheels|distanceCm|AsaMotors::\w+|AsaSensors::\w+|AsaPusher::\w+)\s*\(/;
 const supportCache=new Map();
 function supportUnits(robot={}){
@@ -79,10 +85,11 @@ function supportUnits(robot={}){
  if(supportCache.has(key))return supportCache.get(key);
  const allowed=new Set();
  // Both known helper forms remain valid when a saved draft changes sensor.
- for(const control of ['simple','arduino'])for(const lineId of new Set([lineSensor,'lineSensor-tcrt5000','lineSensor-qtr1a'])){
+ for(const control of ['simple','arduino'])for(const lineId of new Set([lineSensor,'lineSensor-tcrt5000','lineSensor-qtr1a','lineSensor-tcrt5000-analog']))for(const withTurn of control==='simple'&&kind==='mobile'?[false,true]:[false]){
   const fixture={parts:{sensor,lineSensor:lineId},lineSensorCount,...(kind!=='mobile'?{manipulator:{kind,tool}}:{})};
   const workspace=kind==='mobile'?templateProgramV17('straight',control):templateArmProgramV15(fixture);
   if(kind==='mobile')workspace.setup.push(createProgramBlockV14(control==='simple'?'robot_servo':'asa_servo_write',control));
+  if(withTurn)workspace.setup.push(createProgramBlockV14('robot_turn','simple'));
   const generated=stripComments(generateProgramCodeV14({control,workspace},fixture,'cpp')).replace(/^\s*#include\s*<[^>]+>\s*$/gm,'');
   for(const unit of topUnits(generated))if(!/\bvoid\s+(?:setup|loop)\s*\(/.test(unit.text))allowed.add(canonical(unit.text));
  }
@@ -307,12 +314,13 @@ export function sourceDiagnosticV17(compilation,diagnostic){
  if(!mapped)return {...diagnostic};
  return {...diagnostic,line:mapped,message:diagnostic.message.replace(/Строка \d+:/,'Строка '+mapped+':')};
 }
-export function compileSourceProgramV17(source,language='cpp',{robot={}}={}){
+export function compileSourceProgramV17(source,language='cpp',{robot={},control='simple'}={}){
  try{
   if(typeof source!=='string'||source.length>SOURCE_LIMITS_V17.characters)fail('Текст программы должен содержать не более '+SOURCE_LIMITS_V17.characters+' символов');
   if(!source.trim())fail('Программа пуста');
   const plain=stripComments(source,language==='python');
   const sourceTokens=tokens(plain);
+  if(control==='arduino'&&sourceTokens.some(t=>['_asaMotorAngle','_asaMotorTurns','_asaMotorPower'].includes(knownCalls[t.text])))fail('Виртуальный энкодер и расчётная мощность доступны только в простом управлении. В Arduino используйте реальные датчики своей схемы.');
   if(sourceTokens.some(t=>t.kind==='word'&&/^_(?:asa|pyvar_|py_range_)/.test(t.text)))fail('Имена с префиксом _asa и _py зарезервированы исполнителем');
   if(sourceTokens.some((t,i)=>['tone','noTone','readUltrasonicCm'].includes(t.text)&&sourceTokens[i+1]?.text==='('))fail('Этот модуль не подключён к исполнителю Studio. Для дальномера используйте distanceCm()/sensors.distance_cm(); звуковой модуль не установлен.');
   let clean;

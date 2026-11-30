@@ -7,7 +7,7 @@ import {simpleLineReadingV18} from './line-sensor-v18.js';
 import {advanceArduinoRuntime} from './asa-runtime-v17/arduino-program-runtime.js';
 import {compileSourceProgramV17,sourceDiagnosticV17} from './program-source-compiler-v17.js';
 import {programCodeKeyV17,programSourceFingerprintV17} from './program-ui-state-v17.js';
-import {generateProgramCodeV14,templateProgramV17,templateArmProgramV15,readProgramPinV17,ARM_JOINT_LIMITS_V15} from './program-runtime-v14.js';
+import {generateProgramCodeV14,templateProgramV19,readProgramPinV17,armJointLimitsV19} from './program-runtime-v14.js';
 
 const prepared=new WeakMap(),contexts=new WeakMap();
 const clamp=(value,min,max)=>Math.max(min,Math.min(max,Number.isFinite(Number(value))?Number(value):0));
@@ -23,9 +23,9 @@ export function prepareSourceProgramV17(state){
  if(prior&&prior.signature===signature&&prior.workspace===p.workspace&&prior.draft===draft)return prior.compilation;
  let source;
  try{
-  const workspace=p.workspace||(state.robot?.manipulator?templateArmProgramV15(state.robot):templateProgramV17(p.pattern,p.control,p));
+  const workspace=p.workspace||templateProgramV19(state.robot?.manipulator?'empty':p.pattern,p.control,p);
   source=draft??generateProgramCodeV14({...p,workspace},state.robot,language);
-  const compilation=compileSourceProgramV17(source,language,{robot:state.robot});
+  const compilation=compileSourceProgramV17(source,language,{robot:state.robot,control:p.control});
   prepared.set(state,{signature,workspace:p.workspace,draft,compilation});
   return compilation;
  }catch(error){return {ok:false,source,language,error:error.message||'Не удалось подготовить текстовую программу'};}
@@ -44,7 +44,7 @@ export function resetSourceProgramV17(state){contexts.delete(state);prepared.del
 function initial(compilation,state){return {compilation,source:compilation.source,clock:0,lastSimTime:state.sim?.time||0,runtime:null,left:0,right:0,pins:{},servoAngle:null,armTargets:null,armGripper:null,armTool:null,armToolActive:null,error:null,done:false,trace:[]};}
 function observations(state,ctx){
  const readings=[0,1,2].map(i=>simpleLineReadingV18(state,i)),reflection=readings.map(reading=>reading.reflection);
- return {distanceCm:state.circuit?.sensorConnected!==false&&state.robot?.parts?.sensor&&Number.isFinite(state.sim?.distance)?Math.max(0,state.sim.distance*100):999,reflection,line:readings.map(reading=>reading.line),echoPin:/ping/i.test(state.robot?.parts?.sensor||'')?9:10,servoAngle:ctx.servoAngle??state.robot?.servoAngle??0};
+ return {distanceCm:state.circuit?.sensorConnected!==false&&state.robot?.parts?.sensor&&Number.isFinite(state.sim?.distance)?Math.max(0,state.sim.distance*100):999,reflection,line:readings.map(reading=>reading.line),motorTelemetry:state.sim?.motorTelemetry,echoPin:/ping/i.test(state.robot?.parts?.sensor||'')?9:10,servoAngle:ctx.servoAngle??state.robot?.servoAngle??0};
 }
 function inputReader(state,observation){
  return electrical=>{
@@ -68,11 +68,12 @@ function applyAction(action,ctx,state){
  const a=action.args,name=action.name;
  const requireArm=()=>{if(!state.robot?.manipulator)throw new SyntaxError('Выберите стационарный манипулятор');};
  if(name==='_asaMotor'){const amount=clamp(a[2],0,100)/100*(a[1]===1?-1:1);if(a[0]!==1)ctx.left=amount;if(a[0]!==0)ctx.right=amount;}
+ else if(name==='_asaTurn'){const speed=clamp(a[1],0,100)/100;ctx.left=a[0]===1?speed:-speed;ctx.right=-ctx.left;}
  else if(name==='_asaStop'){if(a[0]!==1)ctx.left=0;if(a[0]!==0)ctx.right=0;}
  else if(name==='_asaWheels'){ctx.left=clamp(a[0],-100,100)/100;ctx.right=clamp(a[1],-100,100)/100;}
  else if(name==='_asaBegin')ctx.left=ctx.right=0;
  else if(name==='_asaServo')ctx.servoAngle=clamp(a.at(-1),0,180);
- else if(name==='_asaJoint'){requireArm();ctx.armTargets||=[...(state.robot.manipulator.targets||state.robot.manipulator.angles)];ctx.armTargets[a[0]-1]=clamp(a[1],...ARM_JOINT_LIMITS_V15[a[0]-1]);}
+ else if(name==='_asaJoint'){requireArm();const limits=armJointLimitsV19(state.robot);if(a[0]>limits.length)throw new SyntaxError('У этого манипулятора суставы от 1 до '+limits.length);if(a[0]===5&&state.program.control==='arduino')throw new SyntaxError('Пятый сустав доступен в простом управлении; аппаратная распиновка для Arduino не назначена');ctx.armTargets||=[...(state.robot.manipulator.targets||state.robot.manipulator.angles)];ctx.armTargets[a[0]-1]=clamp(a[1],...limits[a[0]-1]);}
  else if(name==='_asaGripper'){requireArm();ctx.armGripper=clamp(a[0],0,100)/100;}
  else if(name==='_asaTool'){requireArm();ctx.armTool=['gripper','suction','pen'][a[0]];ctx.armToolActive=false;}
  else if(name==='_asaToolActive'){requireArm();ctx.armToolActive=!!a[0];if((ctx.armTool||state.robot.manipulator.tool||'gripper')==='gripper')ctx.armGripper=ctx.armToolActive?0:1;}

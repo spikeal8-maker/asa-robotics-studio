@@ -74,26 +74,26 @@
         {
           "origin": [
             -0.021500000000000002,
-            0.009949999999999999,
-            -0.07
+            0.009999999999999995,
+            -0.0165
           ],
           "end": [
             -0.021500000000000002,
             0,
-            -0.07
+            -0.0165
           ],
           "signal": true
         },
         {
           "origin": [
             0.021500000000000002,
-            0.009949999999999999,
-            -0.07
+            0.009999999999999995,
+            -0.0165
           ],
           "end": [
             0.021500000000000002,
             0,
-            -0.07
+            -0.0165
           ],
           "signal": false
         }
@@ -101,37 +101,53 @@
       "round": [
         {
           "origin": [
-            -0.012,
-            0.012150000000000003,
-            -0.069
+            -0.016,
+            0.009999999999999998,
+            -0.051000000000000004
           ],
           "end": [
-            -0.012,
+            -0.016,
             0,
-            -0.069
+            -0.051000000000000004
           ],
           "signal": true
         },
         {
           "origin": [
-            0.012,
-            0.012150000000000003,
-            -0.069
+            0.016,
+            0.009999999999999998,
+            -0.051000000000000004
           ],
           "end": [
-            0.012,
+            0.016,
             0,
-            -0.069
+            -0.051000000000000004
           ],
           "signal": false
         }
       ]
     },
+    "raisedOcclusion": {
+      "ramp": {
+        "material": "pvc",
+        "materialColor": "#f4f4ee",
+        "reflectance": 0.9551639215686274,
+        "height": 0.01,
+        "paintReflectance": 0
+      },
+      "platform": {
+        "material": "pvc",
+        "materialColor": "#f4f4ee",
+        "reflectance": 0.9551639215686274,
+        "height": 0.02,
+        "paintReflectance": 0
+      }
+    },
     "imageDrive": {
       "default": {
         "time": 3.9999999999999885,
         "travel": 0.3593981995706841,
-        "sideError": -1.988415668602184e-18,
+        "sideError": -2.6454573677924604e-18,
         "signals": [
           true,
           true
@@ -140,7 +156,7 @@
       "round": {
         "time": 3.9999999999999885,
         "travel": 0.1625585702673661,
-        "sideError": -8.468757605723118e-19,
+        "sideError": 2.0390294681528284e-19,
         "signals": [
           true,
           true
@@ -150,16 +166,16 @@
     "curvedImageDrive": {
       "default": {
         "time": 39.99999999999837,
-        "travel": 3.419847961348595,
+        "travel": 3.4193775687558885,
         "minRadius": 0.5000022424787535,
-        "maxRadius": 0.507164898919533,
+        "maxRadius": 0.5122033470770851,
         "lostFrames": 0
       },
       "round": {
         "time": 39.99999999999837,
-        "travel": 1.5553780094401792,
+        "travel": 1.5553264772173765,
         "minRadius": 0.5000004587721639,
-        "maxRadius": 0.516532105186002,
+        "maxRadius": 0.5148606377505001,
         "lostFrames": 0
       }
     },
@@ -171,9 +187,12 @@
   "physicalDeviceTest": false,
   "scope": "Real decoded PNG pixels sampled by downward point IR probes; surface occlusion; bounded two-probe dark-line demonstration with local loss search. No camera, universal junction navigation, inverted-line auto-detection, calibrated optical response or motor dynamics.",
   "sourceSha256": {
-    "src/physics.js": "f96cc4955194e098e51900a39cf111b502d5e42019a781e73850a9cd14ebb4a5",
+    "src/physics.js": "ddc296fbc2fba2cc9762bac24ac373d365707505d801a678128c3a982b2bc6b9",
     "src/field-image-v13.js": "667cac7d719a0efcac2179b2818d823cef687b11ebabf723b42abd5bbde9a6aa",
+    "src/field-palette-v12.js": "b6eec2d417d928859ca22213c7d1e9aef5e821b2a24554e27a2ac884572750c7",
+    "src/field-properties-v10.js": "e1ab661e2a06040e3284139de646053b96b450549a7f38c73253ad1b6cfbbf14",
+    "src/field-runtime-v9.js": "0b4313647f4b365f4bcfa08a497064c7043d6184600185aaa82199087b57eb94",
     "qa/field-image-fixtures-v13.mjs": "2024e7de7fe208a1fe9a47aa9ce33897c5b2922a0ab0d740d11dc41739709e58",
-    "qa/image-sensors-v13.test.mjs": "9c7369aac0ac96de6dd871391950e1b6e88144491cd04eaa9d99d66ed476086c"
+    "qa/image-sensors-v13.test.mjs": "f83f1f345fd3deca4bbcb1dfe1e8acbd5b807070f6b14b8ab90d85fc96d6764a"
   }
 }

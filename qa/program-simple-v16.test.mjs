@@ -30,12 +30,12 @@ const step=(s,dt=.01)=>{const output=stepProgramV14(s,dt);s.sim.time+=dt;return 
 
 check('simple palette includes lifecycle, motors, sensors, operators and variables without pin IO',()=>{
  const keys=programCategoriesV16('simple');
- assert.deepEqual(keys,['events','motion','sensors','control','data','variables','comment']);
+ assert.deepEqual(keys,['motion','sensors','control','data','variables','comment']);
  const types=keys.flatMap(key=>scratchCategoryTypesV16(key,'simple'));
  assert.ok(types.includes('robot_start')&&types.includes('robot_forever')&&types.includes('robot_motor')&&types.includes('robot_motor_stop'));
  for(const type of types)assert.ok(SIMPLE_ALLOWED_TYPES_V16.includes(type),type);
  assert.ok(!types.some(type=>/pin|digital|analog|ultrasonic|temperature|lcd|tone|neopixel|builtin/.test(type)));
- assert.deepEqual(scratchCategoryTypesV16('events','simple'),['robot_start','robot_forever']);
+ assert.deepEqual(scratchCategoryTypesV16('control','simple').slice(0,2),['robot_start','robot_forever']);
  assert.deepEqual(scratchCategoryTypesV16('events','arduino'),['asa_setup','asa_loop']);
 });
 check('blank native workspace accepts both lifecycle hats and connected individual motors',()=>{
@@ -106,7 +106,7 @@ check('separate banks preserve native positions, variables and prior C++ over re
   const spare=w.newBlock('asa_var_get','keep-this-id');spare.setFieldValue('own-speed','NAME');spare.moveBy(92,213);
   const workspace=scratchStateToProgramV15(S.serialization.workspaces.save(w)),source=structuredClone(workspace);
   let p=normalizeProgramV14({control:'simple',workspace,cppCustom:'// прежний код\r\n'});
-  for(let i=0;i<3;i++){p=normalizeProgramV14({...p,...switchProgramControlV14(p,'arduino')});assert.ok(p.workspace.setup.some(b=>b.type==='robot_pin_mode'));p=normalizeProgramV14({...p,...switchProgramControlV14(p,'simple')});}
+  for(let i=0;i<3;i++){p=normalizeProgramV14({...p,...switchProgramControlV14(p,'arduino')});assert.deepEqual(p.workspace.setup,[]);assert.deepEqual(p.workspace.loop,[]);p=normalizeProgramV14({...p,...switchProgramControlV14(p,'simple')});}
   assert.deepEqual(p.workspace,normalizeProgramV14({control:'simple',workspace:source}).workspace);assert.equal(p.cppCustom,'// прежний код\r\n');assert.equal(p.workspace.scratch.blocks.blocks.find(b=>b.id==='keep-this-id').x,92);
  }finally{w.dispose();}
 });

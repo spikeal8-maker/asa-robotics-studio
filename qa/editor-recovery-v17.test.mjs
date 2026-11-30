@@ -8,8 +8,9 @@ import * as ScratchBlocks from 'scratch-blocks';
 import {installProjectSaveShortcutV17,commitScratchFieldEditorsV17} from '../src/project-shortcuts-v17.js';
 import {scratchStateToProgramV15} from '../src/program-scratch-adapter-v15.js';
 import {createProgramV14} from '../src/program-editor-v14.js';
-import {normalizeProgramV14,templateProgramV17,templateArmProgramV15,generateProgramCodeV14,stepProgramV14,resetProgramV14,readProgramPinV17} from '../src/program-runtime-v14.js';
+import {normalizeProgramV14,templateProgramV17,templateProgramV19,templateArmProgramV15,generateProgramCodeV14,stepProgramV14,resetProgramV14,readProgramPinV17} from '../src/program-runtime-v14.js';
 import {prepareSourceProgramV17,stepSourceProgramV17,resetSourceProgramV17} from '../src/program-source-runtime-v17.js';
+import {resetMotorTelemetryV19} from '../src/motor-telemetry-v19.js';
 import {programCodeKeyV17,programSourceFingerprintV17} from '../src/program-ui-state-v17.js';
 import {createManipulatorConfig,setManipulatorTool,setManipulatorToolActive,MANIPULATOR_LIMITS} from '../src/manipulator-v15.js';
 import {studentProjectTransportV17} from '../src/program-student-policy-v17.js';
@@ -173,7 +174,7 @@ check('simple reflection remains the optical educational value independently of 
 });
 function executionHarness(language='cpp'){
   const state=makeState(language),calls=[],messages=[];state.field={};state.view={};state.layout={programSecondaryAuto:false};state.tab='program';state.sim.left=state.sim.right=0;
-  const noop=name=>(()=>calls.push(name)),context=vm.createContext({diagnostics:null,state,views:[],manual:{forward:0,turn:0},pressed:new Set(),dirty:false,clone:structuredClone,clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),prepareSourceProgramV17,stepSourceProgramV17,resetSourceProgramV17,stepProgramV14,resetProgramV14,normalizeProgramV14,templateProgramV17,templateArmProgramV15,setManipulatorTool,setManipulatorToolActive,MANIPULATOR_LIMITS,
+  const noop=name=>(()=>calls.push(name)),context=vm.createContext({diagnostics:null,state,views:[],manual:{forward:0,turn:0},pressed:new Set(),dirty:false,clone:structuredClone,clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),prepareSourceProgramV17,stepSourceProgramV17,resetSourceProgramV17,stepProgramV14,resetProgramV14,normalizeProgramV14,templateProgramV17,templateProgramV19,templateArmProgramV15,resetMotorTelemetryV19,setManipulatorTool,setManipulatorToolActive,MANIPULATOR_LIMITS,
     normalizeRobot:noop('normalizeRobot'),getAssemblyIssues:()=>[],fieldAudio:null,fieldImageStatus:()=>({status:'ready'}),toast:text=>messages.push(text),...Object.fromEntries(['renderToolbar','updateMetrics','refreshViews','renderInspector','markDirty','updateSaveStatus','checkpoint'].map(name=>[name,noop(name)]))});
   vm.runInContext(['pause','stop','play','programDriveStep','commands','mergePatch'].map(productionFunction).join('\n'),context);
   const draft=speed=>{const text=generateProgramCodeV14({...state.program,workspace:templateProgramV17('straight','simple',{speed})},state.robot,language);return {[programCodeKeyV17(state.program,state.robot)]:{text,generatedFrom:'edited-source'}};};
@@ -228,7 +229,7 @@ check('live arm tool feedback and editor recreation keep the running source stab
  }finally{editor.dispose();dom.window.close();}
 });
 after(()=>{
-  const files=['src/main.js','src/program-editor-v14.js','src/program-student-policy-v17.js','src/program-runtime-v14.js','src/program-source-runtime-v17.js','src/program-source-compiler-v17.js','src/manipulator-v15.js','src/project-shortcuts-v17.js','src/scratch-workspace-v15.js','src/program-scratch-adapter-v15.js','qa/editor-recovery-v17.test.mjs'];
+  const files=['src/main.js','src/motor-telemetry-v19.js','src/program-editor-v14.js','src/program-student-policy-v17.js','src/program-runtime-v14.js','src/program-source-runtime-v17.js','src/program-source-compiler-v17.js','src/manipulator-v15.js','src/project-shortcuts-v17.js','src/scratch-workspace-v15.js','src/program-scratch-adapter-v15.js','qa/editor-recovery-v17.test.mjs'];
   const sourceSha256=Object.fromEntries(files.map(file=>[file,crypto.createHash('sha256').update(fs.readFileSync(new URL('../'+file,import.meta.url))).digest('hex')]));
   fs.writeFileSync(new URL('../assets/validation/editor-recovery-v17.json',import.meta.url),JSON.stringify({revision:17,suite:'editor-recovery',passed:checks.length,failed:failures.length,checks,failures,sourceSha256,actualProductionSave:true,DOMKeyboardEvents:true,nativeNumericFieldInputAndDisposal:true,nativeFieldGeometryBoundaryDouble:true,blockVMExecuted:true,browserSaveAsDialog:false,physicalArduino:false},null,2)+'\n');
 });

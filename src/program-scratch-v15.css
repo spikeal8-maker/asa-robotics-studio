@@ -107,3 +107,26 @@
 .program-editor-v18 .ps-status{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.45}
 .program-editor-v18 .ps-footer{max-height:7rem;overflow:auto;min-height:0;padding:7px 10px}
 .program-editor-v18 .ps-code-note{display:none}
+
+/* V19: a bright authored canvas and a live, read-only translation of its graph. */
+.program-editor-v19 .ps-block-space{position:relative;display:flex;flex:1;min-width:0;min-height:0;overflow:hidden}
+.program-editor-v19 .ps-simple-workspace,.program-editor-v19 .ps-simple-workspace .blocklySvg{background:#fff}
+.program-editor-v19 .ps-simple-workspace .blocklyMainBackground{fill:#fff!important}
+.program-editor-v19 .ps-simple-workspace .blocklyFlyoutBackground{fill:#fafbfe!important;fill-opacity:1;stroke:#e8ecf4}
+.program-editor-v19 .ps-scratch .ps-stack-inactive{opacity:.43;filter:grayscale(.88)}
+.program-editor-v19 .ps-learning{display:flex;flex-direction:column;flex:0 0 39%;width:39%;max-width:600px;min-width:250px;min-height:0;overflow:hidden;background:#fcfdff;border-left:1px solid #dfe6f2}
+.program-editor-v19 .ps-learning>header{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid #e7ecf4;flex:none}
+.program-editor-v19 .ps-learning strong{font-size:12px;font-weight:600;margin-right:auto}
+.program-editor-v19 .ps-learning select{height:28px;padding:3px 6px;border:1px solid #dce3f0;border-radius:6px;background:#fff}
+.program-editor-v19 .ps-learning>header button{width:26px;height:26px;font-size:21px;padding:0;line-height:1}
+.program-editor-v19 .ps-learning>p{margin:0;padding:7px 11px;color:#61738d;font-size:11px;line-height:1.4;border-bottom:1px solid #eef1f6;flex:none}
+.program-editor-v19 .ps-learning-code{margin:0;padding:12px;flex:1;min-height:0;min-width:0;overflow:auto;white-space:pre;tab-size:2;color:#273d5d;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-ligatures:none;outline:none}
+.program-editor-v19 .ps-learning-code:focus-visible{box-shadow:inset 0 0 0 2px #536dfe}
+@container robot-program (max-width:760px){
+  .program-editor-v19.ps-learning-open .ps-body{flex-direction:column}
+  .program-editor-v19.ps-learning-open .ps-block-space{min-height:170px}
+  .program-editor-v19 .ps-learning{flex:0 1 42%;height:42%;width:100%;max-width:none;min-width:0;min-height:135px;border-left:0;border-top:1px solid #dfe6f2}
+  .program-editor-v19 .ps-learning>header{padding:4px 8px}
+  .program-editor-v19 .ps-learning>p{padding:4px 9px}
+  .program-editor-v19 .ps-learning-code{font-size:12px;padding:9px}
+}

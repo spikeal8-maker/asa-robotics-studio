@@ -52,10 +52,10 @@ function intersectPolygons(subject,clip){
   for(let j=0;j<input.length;j++){const p=input[j],previous=input[(j+input.length-1)%input.length],s=side(p),t=side(previous);if((s>=-1e-12)!==(t>=-1e-12)){const u=t/(t-s);out.push([previous[0]+(p[0]-previous[0])*u,previous[1]+(p[1]-previous[1])*u]);}if(s>=-1e-12)out.push(p);}
  }return out;
 }
-function placementSupport(objects,object,x,z){
+function placementSupport(objects,object,x,z,referenceY=Infinity){
  // A round prop is seated on the surface directly below its centre. Sampling
  // a cup's raised foot rim would make a centred ball float above the recess.
- if(['ball','can','cup'].includes(object.type))return supportHeightForObject(objects,x,z,object.id);
+ if(['ball','can','cup'].includes(object.type))return supportHeightForObject(objects,x,z,object.id,referenceY);
  const footprint=projectedFootprint(object,x,z),area=polygonArea(footprint);let bottom=0;
  for(const support of objects){
   if(support.id===object.id||isFieldZone(support)||support.type?.startsWith('track-')||support.type==='ball')continue;
@@ -67,12 +67,12 @@ function placementSupport(objects,object,x,z){
   const spanX=Math.max(...overlap.map(p=>p[0]))-Math.min(...overlap.map(p=>p[0])),spanZ=Math.max(...overlap.map(p=>p[1]))-Math.min(...overlap.map(p=>p[1]));if(Math.min(spanX,spanZ)<.003)continue;
   const center=overlap.reduce((sum,p)=>[sum[0]+p[0]/overlap.length,sum[1]+p[1]/overlap.length],[0,0]);
   const probes=[center,...overlap.map(p=>[p[0]*.995+center[0]*.005,p[1]*.995+center[1]*.005])];
-  for(const [px,pz]of probes){const surface=terrainSurfaceAt(support,px,pz)||fieldSupportSurfaceAt(support,px,pz);if(surface)bottom=Math.max(bottom,surface.top);}
+  for(const [px,pz]of probes){const surface=terrainSurfaceAt(support,px,pz)||fieldSupportSurfaceAt(support,px,pz);if(surface&&surface.bottom<=referenceY+1e-8)bottom=Math.max(bottom,surface.top);}
  }return bottom;
 }
 export function seatedObjectPosition(state,object,x,z,{preserveElevation=false,preserveBottom=false}={}) {
  const objects=state.objects||[],d=fieldObjectDimensions(object),extent=getFieldObjectExtents(object),existingBottom=Math.max(0,n(object.y)+d.height/2-extent.y);
- let bottom=preserveBottom?existingBottom:placementSupport(objects,object,x,z);
+ let bottom=preserveBottom?existingBottom:placementSupport(objects,object,x,z,preserveElevation?existingBottom+d.height:Infinity);
  if(preserveElevation)bottom=Math.max(bottom,existingBottom);
  const centerY=bottom+extent.y,p={x,y:centerY-d.height/2,z};
  if(Array.isArray(object.quaternion))p.physicsPosition=[x,centerY,z];return p;
@@ -91,6 +91,9 @@ export function pointerInsideCanvas(clientX,clientY,rect){
 }
 
 export function fieldZoneSegmentEntry(from,to,zone){
+  // A crossing in plan is not a crossing on another floor. Legacy callers
+  // without an altitude keep their original planar interpretation.
+  if(Number.isFinite(from.y)&&Number.isFinite(to.y)&&Math.min(Math.abs(from.y-n(zone.y)),Math.abs(to.y-n(zone.y)))>.04&&((from.y-n(zone.y))*(to.y-n(zone.y))>0))return null;
   if(zone.zoneType==='start'||zone.zoneType==='finish')return roundedZoneEntryV17(from,to,zone);
   const a=fieldLocalPoint(from.x,from.z,zone),b=fieldLocalPoint(to.x,to.z,zone),d=fieldObjectDimensions(zone);
   const x=a.x/(d.width/2),z=a.z/(d.depth/2),vx=(b.x-a.x)/(d.width/2),vz=(b.z-a.z)/(d.depth/2);
@@ -102,10 +105,10 @@ export function fieldZoneSegmentEntry(from,to,zone){
 }
 /** Checkpoints are circles (legacy unequal axes remain ellipses);
  * start and finish use the same rounded rectangle for visuals and triggers. */
-export function fieldZoneContainsPoint(point,zone){if(zone.zoneType==='start'||zone.zoneType==='finish')return zoneDistanceV17(zone,point.x,point.z)<=1e-10;const p=fieldLocalPoint(point.x,point.z,zone),d=fieldObjectDimensions(zone);return (p.x/(d.width/2))**2+(p.z/(d.depth/2))**2<=1+1e-10;}
+export function fieldZoneContainsPoint(point,zone){if(Number.isFinite(point.y)&&Math.abs(point.y-n(zone.y))>.04)return false;if(zone.zoneType==='start'||zone.zoneType==='finish')return zoneDistanceV17(zone,point.x,point.z)<=1e-10;const p=fieldLocalPoint(point.x,point.z,zone),d=fieldObjectDimensions(zone);return (p.x/(d.width/2))**2+(p.z/(d.depth/2))**2<=1+1e-10;}
 const inZone=fieldZoneContainsPoint;
 export function resetCourse(state){
-  const zones=(state.objects||[]).filter(isFieldZone),position={x:n(state.sim?.x),z:n(state.sim?.z)};
+  const zones=(state.objects||[]).filter(isFieldZone),position={x:n(state.sim?.x),y:n(state.sim?.y),z:n(state.sim?.z)};
   const start=zones.find(z=>z.zoneType==='start'&&inZone(position,z));
   state.sim.course={passed:[],events:[],started:!!start||!zones.some(z=>z.zoneType==='start'),startTime:0,finished:false,elapsed:0,inside:zones.filter(z=>inZone(position,z)).map(z=>z.id),next:null};
   if(start)state.sim.course.events.push({id:start.id,label:start.label||'Старт',type:'start',time:0,directionAccepted:true});

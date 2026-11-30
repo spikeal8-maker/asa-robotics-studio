@@ -250,7 +250,7 @@ await check('variant replacement cannot bypass the editor lock even when a full 
 
 await check('shrinking the field rejects moving a protected object and succeeds after explicitly unlocking it', () => {
   const h = harness(), original = makeFieldObject('block-wood', 'edge', {editLocked: true, x: 2, z: 0});
-  Object.assign(h.state.field,{width:5,depth:5});
+  Object.assign(h.state.field,{width:5,depth:5,robotEditLocked:false});
   h.setObjects([original]); h.call('play'); h.calls.length = 0;
   h.call('changeFieldSetting', 'size', 1);
   assert.equal(h.state.field.width, 5); assert.equal(h.state.field.depth, 5);
@@ -261,9 +261,10 @@ await check('shrinking the field rejects moving a protected object and succeeds 
   assert.ok(h.state.objects[0].x + getFieldObjectExtents(h.state.objects[0]).x <= .5 + 1e-8);
 });
 
-await check('shrinking the field also protects the locked robot start independently of prop locks', () => {
+await check('shrinking the field protects the locked robot start during a run independently of prop locks', () => {
   const h = harness(); h.setObjects([]);
   Object.assign(h.state.field, {width:5,depth:5,robotEditLocked: true, start: {x: 2, z: 0, yaw: .2}});
+  h.call('play'); assert.equal(h.state.sim.running, true);
   h.call('changeFieldSetting', 'width', 1);
   assert.equal(h.state.field.width, 5); near(h.state.field.start.x, 2); assert.equal(h.history.length, 0);
   assert.equal(h.calls.includes('resetSimulation'), false);
@@ -319,9 +320,9 @@ await check('the actual JSON download action exports the current project with po
   h.run('(' + exportAction + ')()');
   // v17 separates portable student project files from full local autosave:
   // object/robot data still roundtrips, but block answers do not leave via JSON.
-  assert.equal(h.downloads.length, 1); assert.equal(h.downloads[0].name, 'ASA-Robot-Project-v17.json');
+  assert.equal(h.downloads.length, 1); assert.equal(h.downloads[0].name, 'ASA-Robot-Project-v19.json');
   const data = JSON.parse(await h.downloads[0].blob.text());
-  assert.equal(data.version, 17); assert.equal(data.format, 'ASA-Robotics-Studio');
+  assert.equal(data.version, 19); assert.equal(data.format, 'ASA-Robotics-Studio');
   assert.equal(data.studentBlockProgramsExcluded, true);
   assert.equal(data.program.workspace, null); assert.deepEqual(data.program.workspaces, {});
   assert.equal(Object.hasOwn(data, 'robotProgramBank'), false);

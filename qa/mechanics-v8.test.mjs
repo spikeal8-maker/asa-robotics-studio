@@ -42,10 +42,10 @@ for(const layout of ['front','inset'])for(const count of [1,2,3]){
  near(lineSupportHeightV7(v.l.baseY,layout),layout==='front'?.025:.030);
  for(const a of anchors){near(a.hole[1],layout==='front'?(a.hole[0]===0?-.0885:-.058):-.0075);if(a.hole[0]!==0)near(Math.abs(a.hole[0]),.0215);clearHole(v.m.parts.get('chassis'),...a.hole);}
  v.m.parts.get('lineSensor').traverse(o=>{if(o.userData.lineSensorIndex!==undefined)modules.push(o);});const points=getRobotLineSensorPoints(v.c);
- assert.equal(points.length,count);for(let i=0;i<count;i++){const actual=new THREE.Vector3(...modules[i].userData.opticalOrigin).applyMatrix4(modules[i].matrixWorld);for(const k of ['x','y','z'])near(actual[k],points[i][k]);near(actual.y,layout==='front'?.00995:.00495);near(actual.z,anchors[i].hole[1]-.012);}
+ assert.equal(points.length,count);for(let i=0;i<count;i++){const actual=new THREE.Vector3(...modules[i].userData.opticalOrigin).applyMatrix4(modules[i].matrixWorld);for(const k of ['x','y','z'])near(actual[k],points[i][k]);near(actual.y,.010);near(actual.z,anchors[i].hole[1]-.009);}
  let lower=0,upper=0;v.m.parts.get('lineSensor').traverse(o=>{if(o.name==='line-upper-short-screw')upper++;if(o.name==='line-lower-short-screw')lower++;});assert.equal(lower,count);assert.equal(upper,count);
 }
-checks.push('Front line sensors use real X±21.5/Z−58 mm holes, 25 mm spacers and 9.95 mm optical clearance; centre sensors use the forward Z−88.5 mm hole outside SG90. Inset mounting retains its v7 holes and 4.95 mm clearance.');
+checks.push('Smart AO modules use real front/inset plate anchors with an external clip and 10 mm optical clearance; legacy spacer utility retains its documented KY-033 heights.');
 for(const servoLevel of ['lower','upper'])for(const sensor of ['sensor-hcsr04','sensor-ping3']){
  const v=make({servoLevel,parts:{...defaultRobotParts(),sensor}}),body=tag(v.m.parts.get('sensor'),sensor),rangePose=getRobotRangeSensorPose(v.c);
  const point=new THREE.Vector3(...body.userData.opticalOrigin).applyMatrix4(body.matrixWorld);for(const k of ['x','y','z'])near(point[k],rangePose.origin[k]);
@@ -61,7 +61,7 @@ for(const servoLevel of ['lower','upper'])for(const servoAngle of [0,30,60,90,12
  if(servoAngle===90){near(-.100-b.min.z,.04735);near(pose.pivot.y,servoLevel==='upper'?.0885:.0545);}
 }
 checks.push('The single printed pusher matches its collider on either level and reaches 47.35 mm beyond the actual front plate edge.');
-const clearance=getRobotGroundClearance(c);near(clearance.minimumY,.00995);near(clearance.bySlot.driver.minimumY,.0124);assert.ok(clearance.bySlot.lineSensor.frontApproachDegrees>9&&clearance.bySlot.lineSensor.frontApproachDegrees<11);near(clearance.frontApproachDegrees,clearance.bySlot.lineSensor.frontApproachDegrees);assert.ok(clearance.frontApproachDegrees>Math.atan2(.03,.30)*180/Math.PI);
+const clearance=getRobotGroundClearance(c);near(clearance.minimumY,.0086);near(clearance.bySlot.driver.minimumY,.0124);assert.ok(clearance.bySlot.lineSensor.frontApproachDegrees>9&&clearance.bySlot.lineSensor.frontApproachDegrees<11);near(clearance.frontApproachDegrees,clearance.bySlot.lineSensor.frontApproachDegrees);assert.ok(clearance.frontApproachDegrees>Math.atan2(.03,.30)*180/Math.PI);
 assert.ok(getRobotGroundProbes(c).every(p=>['x','y','z'].every(k=>Number.isFinite(p[k]))));assert.equal(getRobotGroundProbes(c),getRobotGroundProbes(c));
 const stability=getRobotStability(c),triangle=getRobotSupportPolygon(c);assert.equal(triangle.points.length,3);near(triangle.points[2].z,.0875);assert.equal(stability.inside,true);assert.ok(stability.criticalSlope.front>20);assert.ok(stability.totalMass>.58&&stability.totalMass<.61);
 for(const ids of [[],['wheelLeft'],['wheelLeft','wheelRight']]){const p=Object.fromEntries(Object.keys(defaultRobotParts()).map(k=>[k,ids.includes(k)?defaultRobotParts()[k]:null]));const s=getRobotStability({parts:p});assert.equal(s.inside,false);assert.ok(s.edges.every(e=>Number.isFinite(e.margin)));}

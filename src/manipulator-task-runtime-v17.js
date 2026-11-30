@@ -5,13 +5,14 @@ import {emitFieldExperienceEvent} from './field-experience-v12.js';
 
 const contexts=new WeakMap();
 const number=(value,fallback=0)=>Number.isFinite(Number(value))?Number(value):fallback;
-function isTask(state){return !!state.robot?.manipulator&&/^arm-(?:articulated|parallel)$/.test(state.field?.preset||'');}
+function taskCount(state){const match=/^arm-(?:articulated|parallel)(-sort)?$/.exec(state.field?.preset||'');return state.robot?.manipulator&&match?(match[1]?3:2):0;}
+function isTask(state){return taskCount(state)>0;}
 function context(state){let value=contexts.get(state);if(!value){value={held:null,picked:new Set(),released:new Set(),settling:new Map()};contexts.set(state,value);}return value;}
 
 export function resetManipulatorTaskV17(state){
  contexts.delete(state);
  if(!isTask(state)){delete state.sim.manipulatorTask;return null;}
- state.sim.manipulatorTask={completed:[],completedZoneIds:[],total:2,started:false,finished:false};
+ state.sim.manipulatorTask={completed:[],completedZoneIds:[],total:taskCount(state),started:false,finished:false};
  return state.sim.manipulatorTask;
 }
 
@@ -47,10 +48,10 @@ export function updateManipulatorTaskV17(state,dt,{bodyFor=()=>null,editedIds=nu
  const task=state.sim.manipulatorTask||resetManipulatorTaskV17(state);
  if(!state.sim.running||task.finished)return task;
  const ctx=context(state),held=state.sim.manipulatorTool?.heldObjectId||null;
- if(held&&/^arm-cube-[01]$/.test(held)&&!editedIds?.has(held)){ctx.picked.add(held);ctx.released.delete(held);task.started=true;}
+ if(held&&Array.from({length:task.total},(_,index)=>'arm-cube-'+index).includes(held)&&!editedIds?.has(held)){ctx.picked.add(held);ctx.released.delete(held);task.started=true;}
  if(ctx.held&&ctx.held!==held&&ctx.picked.has(ctx.held))ctx.released.add(ctx.held);
  ctx.held=held;
- for(let i=0;i<2;i++){
+ for(let i=0;i<task.total;i++){
   const id='arm-cube-'+i,goalId='arm-place-'+i;
   if(task.completed.includes(id))continue;
   const object=state.objects?.find(o=>o.id===id),goal=state.objects?.find(o=>o.id===goalId&&o.type==='zone');

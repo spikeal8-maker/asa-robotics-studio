@@ -18,7 +18,7 @@
     "replacing the 330 ml can with the 500 ml variant adopts its real dimensions and mass",
     "variant replacement cannot bypass the editor lock even when a full catalogue object contains editLocked=false",
     "shrinking the field rejects moving a protected object and succeeds after explicitly unlocking it",
-    "shrinking the field also protects the locked robot start independently of prop locks",
+    "shrinking the field protects the locked robot start during a run independently of prop locks",
     "changing to a round field checks the protected object footprint rather than only its centre",
     "robot pose editing starts from the live simulation pose, not the old start marker",
     "robot lock blocks both direct pose edits and sidebar start coordinates without disturbing a run",
@@ -36,19 +36,19 @@
     }
   },
   "sourceSha256": {
-    "src/manipulator-v15.js": "ce44e080264be421b72ab9cad27af97eb51f2c49796350a006d8054660d16872",
-    "src/program-runtime-v14.js": "5469bc21f719b09bac05546a5f82b513abbc7c2296a2cd407f85b28c6b761082",
-    "src/main.js": "a2a6c04355e1505bd3a6413912c07f534ca4418850ff219ccaac177b62c95c5b",
-    "src/field-properties-v10.js": "eed8c2fd01a6e503425736fe9917716ad8b31d09d3a40e4db85883e86510b605",
-    "src/field-catalog-v9.js": "74ac3c3278055ee7a12b2978b68483dd80a0dfef0147c5adf0e7e490e3d9039c",
-    "src/field-runtime-v9.js": "aa08309310bd8897f695458d1971e96464c6bd7bf01de3d2180e1976a356ae85",
-    "src/field-geometry-v8.js": "3d170e23c4eb4ad90e2af3dd851a8bdecb7f7641203b8024505c64d3d7ca239f",
-    "src/physics.js": "f96cc4955194e098e51900a39cf111b502d5e42019a781e73850a9cd14ebb4a5",
-    "src/catalog.js": "efbdcbb4f5d9b61c2d2e23da58440b2c2d3ce7e0bafe6b3aa63b2e1d140e2c16",
-    "src/robot-model.js": "9b730e615b3be4da5b94a2cb5f7347953f414f9a0a84a52dc1f04f73190b13a1",
-    "src/layout-settings-v6.js": "c8b4b37a1431ec69b2e9276fab5e1bf45580a6e8a392801fc78284201ced2cd4",
-    "src/compatibility-v8.js": "8cdf844c66533fdd93963afe7cffc4a98ec37bd9422884fbcd6a5c6c7f5fc036",
+    "src/manipulator-v15.js": "585cf09f5796cdced0a043f4910456d7f742d90c47664fc6babaa7c83e0db30c",
+    "src/program-runtime-v14.js": "076eb24dc3fb070087ffef23fa96140bcb50218eb2046ff111dfbb7a5b7188b9",
+    "src/main.js": "e3d5211cd4c0398bb442174f4a4afe262fe52cf1bb0d8a9d2c331ca1017d2076",
+    "src/field-properties-v10.js": "e1ab661e2a06040e3284139de646053b96b450549a7f38c73253ad1b6cfbbf14",
+    "src/field-catalog-v9.js": "ed980058d04425de1b3edc5585844a1e22810fa5caa05d905e37baf846084fe2",
+    "src/field-runtime-v9.js": "0b4313647f4b365f4bcfa08a497064c7043d6184600185aaa82199087b57eb94",
+    "src/field-geometry-v8.js": "569beb24b86669fe7ac11c7f2fbb69c405e351e97193f895bdf2081305d87c9e",
+    "src/physics.js": "ddc296fbc2fba2cc9762bac24ac373d365707505d801a678128c3a982b2bc6b9",
+    "src/catalog.js": "1e83bd3cad7ddcafff495243ecc0f920e4b6321674e16bc305d4823f9b2fa9e5",
+    "src/robot-model.js": "2e23a23e9a0a8589497e7cdb787d1354b8b862a7379c511d40043afe87d91c89",
+    "src/layout-settings-v6.js": "cab9fef75dc93d7d16a85892a837b6f8604b71114ed0df75d89bea1cd439cfcd",
+    "src/compatibility-v8.js": "a5c5f44363aeebbe18df57898bafb0a77bc7a5bc8c6f037328edbda377960ac5",
     "src/custom-parts-v8.js": "4021becd350b2368d8d94dd3b9a7e956751cdb6bb724394ace023d96bfc31be5",
-    "qa/editor-v10.test.mjs": "944af3102488fd322d3ec4915485b3dc2048821d033565bcda0676d1041d01c5"
+    "qa/editor-v10.test.mjs": "bef4b8c99f2c379d759f2a1ae1d4f228202e20cc0fcf99dfb42429926d3c102d"
   }
 }

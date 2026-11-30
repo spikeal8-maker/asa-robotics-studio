@@ -64,7 +64,9 @@ function materialKey(material,node) {
  * their parent transforms survive batching, including each wheel and pusher. */
 export function optimizeRobotViewV15(robot,{mini=false}={}) {
   const root=robot.group;if(root.userData.renderDetailV15)return robot;
-  const before=triangleCount(root),tolerance=mini?.002:.0012,anchors=new Set([root,...robot.parts.values()]);
+  // Cell boundaries make triangle counts non-monotonic. This measured field
+  // tolerance preserves the fine features while keeping both kits below 30%.
+  const before=triangleCount(root),tolerance=mini?.002:.00124,anchors=new Set([root,...robot.parts.values()]);
   root.traverse(node=>{if(animatedNames.has(node.name)||!node.visible)anchors.add(node);});
   // These assemblies contain follower groups captured by createRobotModel's
   // update closure. Keep every group rather than guessing which one moves.

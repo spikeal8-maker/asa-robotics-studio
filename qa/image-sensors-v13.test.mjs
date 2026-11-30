@@ -5,6 +5,8 @@ import {createHash} from 'node:crypto';
 import {normalizeRobot,kitParts} from '../src/catalog.js';
 import {resetSimulation,stepSimulation} from '../src/physics.js';
 import {ensureFieldImage,fieldImageStatus} from '../src/field-image-v13.js';
+import {resolveFieldAppearance} from '../src/field-palette-v12.js';
+import {colorReflectance} from '../src/field-runtime-v9.js';
 import {imageFixture,mockCanvasDecoder} from './field-image-fixtures-v13.mjs';
 
 const checks=[],measurements={};
@@ -94,10 +96,15 @@ test('books block both the raster floor and vector paint on that floor',async()=
 test('raised terrain occludes the raster while vector lines remain painted on that terrain',async()=>{
  const image=solid(0,255,{name:'ramp-occlusion.png'});
  await decoded(image,()=>{
+  measurements.raisedOcclusion={};
   for(const type of ['ramp','platform']){
-   const state=stateWith(image,{objects:[{id:type,type,x:0,z:0,y:0,width:.3,depth:.3,height:.02,locked:true,color:'#ffffff',material:'plastic'}]});
-   const height=type==='ramp'?.01:.02;near(sampleAt(state,0,0,height)[0],1);assert.equal(state.sim.lineSensorRays[0].surfaceId,type);
-   state.lines=[{id:'draped-line',points:[[0,-.4],[0,.4]],width:.04,color:'#000000'}];near(sampleAt(state,0,0,height)[0],0);
+   const surface={id:type,type,x:0,z:0,y:0,width:.3,depth:.3,height:.02,locked:true,color:'#ffffff',material:'pvc'},state=stateWith(image,{objects:[surface]});
+   const materialColor=resolveFieldAppearance(surface).color;assert.equal(materialColor,'#f4f4ee');
+   const height=type==='ramp'?.01:.02,reflectance=colorReflectance(materialColor);assert.ok(reflectance>.5);
+   near(sampleAt(state,0,0,height)[0],reflectance);assert.equal(state.sim.lineSensorRays[0].surfaceId,type);near(state.sim.lineSensorRays[0].end[1],height);
+   near(sampleAt(state,.25,0)[0],0);assert.equal(state.sim.lineSensorRays[0].surfaceId,'field-floor');
+   state.lines=[{id:'draped-line',points:[[0,-.4],[0,.4]],width:.04,color:'#000000'}];near(sampleAt(state,0,0,height)[0],0);assert.equal(state.sim.lineSensorRays[0].surfaceId,type);near(state.sim.lineSensorRays[0].end[1],height);
+   measurements.raisedOcclusion[type]={material:'pvc',materialColor,reflectance,height,paintReflectance:state.sim.lineReflectance[0]};
   }
  });
 });
@@ -203,7 +210,7 @@ test('physics frames neither decode the PNG again nor serialize its data URL',as
 });
 
 after(()=>{
- const sources=['src/physics.js','src/field-image-v13.js','qa/field-image-fixtures-v13.mjs','qa/image-sensors-v13.test.mjs'];
+ const sources=['src/physics.js','src/field-image-v13.js','src/field-palette-v12.js','src/field-properties-v10.js','src/field-runtime-v9.js','qa/field-image-fixtures-v13.mjs','qa/image-sensors-v13.test.mjs'];
  const report={revision:13,passed:checks.filter(check=>check.passed).length,failed:checks.filter(check=>!check.passed).length,checks,measurements,physicalDeviceTest:false,
   scope:'Real decoded PNG pixels sampled by downward point IR probes; surface occlusion; bounded two-probe dark-line demonstration with local loss search. No camera, universal junction navigation, inverted-line auto-detection, calibrated optical response or motor dynamics.',
   sourceSha256:Object.fromEntries(sources.map(path=>[path,createHash('sha256').update(readFileSync(new URL('../'+path,import.meta.url))).digest('hex')]))};

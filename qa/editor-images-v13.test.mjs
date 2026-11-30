@@ -61,7 +61,7 @@ await check('image validation is enforced at the field-file boundary and cannot 
 await check('own field image survives storage and actual JSON16 reload with an unchanged authored fingerprint',()=>{
  const h=mainHarness(),image=fixture();h.call('commitFieldImage',image);const doc=createFieldDocument(copy(h.state),{name:'Рисунок урока',objects:copy(h.baseline)}),entries=new Map(),library=createFieldLibrary({getItem:k=>entries.get(k)||null,setItem:(k,v)=>entries.set(k,v)});
  const saved=library.save(doc);assert.equal(saved.ok,true);h.state.field.libraryId=saved.entry.id;h.state.field.libraryName=saved.entry.name;h.call('saveProject');assert.ok(h.storage.has('asa-robotics-studio-v17'));
- const raw=JSON.parse(h.storage.get('asa-robotics-studio-v17'));assert.equal(raw.version,17);const reopened=mainHarness(Object.fromEntries(h.storage));assert.deepEqual(copy(reopened.state.field.image),copy(image));assert.equal(fieldDocumentFingerprint(createFieldDocument(copy(reopened.state),{objects:copy(reopened.baseline)})),fieldDocumentFingerprint(doc));
+ const raw=JSON.parse(h.storage.get('asa-robotics-studio-v17'));assert.equal(raw.version,19);const reopened=mainHarness(Object.fromEntries(h.storage));assert.deepEqual(copy(reopened.state.field.image),copy(image));assert.equal(fieldDocumentFingerprint(createFieldDocument(copy(reopened.state),{objects:copy(reopened.baseline)})),fieldDocumentFingerprint(doc));
  assert.equal(library.get(saved.entry.id).entry.document.field.image.dataUrl,image.dataUrl);
 });
 await check('project12 migration preserves explicit sensor-overlay preferences while current saves use version16',()=>{

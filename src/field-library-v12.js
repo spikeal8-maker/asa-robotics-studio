@@ -1,3 +1,6 @@
+import {inkWorldPointsV19} from './field-surfaces-v19.js';
+import {fieldDimensionLimit} from './field-properties-v10.js';
+import {normalizeMarkSurfaceV19} from './field-annotations-v11.js';
 import {checkpointLabelOffsetV17} from './field-zones-v17.js';
 import {FIELD_OBJECT_CATALOG,FIELD_MATERIALS,getFieldVariant,normalizeFieldObject} from './field-catalog-v9.js';
 import {resolveFieldAppearance} from './field-palette-v12.js';
@@ -48,7 +51,7 @@ function safeTree(value,{maxNodes=100000}={}){
 }
 function requireSize(value){if(byteLength(JSON.stringify(value))>FIELD_DOCUMENT_LIMITS.bytes)fail('Размер файла поля превышает 2 МиБ.','limit');}
 const FIELD_KEYS=new Set(['image','width','depth','shape','diameter','border','color','surface','tileSize','gridStep','snapStep','snapDistance','snapEnabled','lineWidth','lineColor','start','checkpointOrder','stopAtFinish','robotEditLocked','preset','seed','presetSeed','ringDiameter','boundaryWidth','boundaryColor','courseSource','courseNote','maze','servoTargetAngle']);
-const OBJECT_KEYS=new Set([...FIELD_OBJECT_CATALOG.flatMap(o=>Object.keys(o)),...['variantId','x','y','z','rotation','quaternion','physicsPosition','editLocked','massMode','infillPercent','referenceMass','referenceMaterial','referenceShellMass','lineWidth']]);
+const OBJECT_KEYS=new Set([...FIELD_OBJECT_CATALOG.flatMap(o=>Object.keys(o)),...['variantId','x','y','z','rotation','quaternion','physicsPosition','editLocked','massMode','infillPercent','referenceMass','referenceMaterial','referenceShellMass','lineWidth','shellThickness']]);
 function normalizeField(raw,{strict=false}={}){
  record(raw,'Поле');if(strict){keys(raw,FIELD_KEYS,'Поле');if(!own(raw,'width')||!own(raw,'depth')||!own(raw,'start'))fail('В файле отсутствуют размеры или старт поля.');}
  const shape=choice(raw.shape,['rectangle','circle'],'Форма поля','rectangle');
@@ -79,10 +82,11 @@ function objectRecord(raw,id,field,strict){
  record(raw,'Предмет');if(strict)keys(raw,OBJECT_KEYS,'Предмет');if(!strict&&!raw.variantId&&raw.type==='track-t')raw={...raw,type:'track-tjunction'};
  const spec=getFieldVariant(raw.variantId||raw.type);if(!spec||raw.variantId!==undefined&&spec.id!==raw.variantId)fail('Неизвестный предмет: '+String(raw.variantId||raw.type||'без типа')+'.','unknown-object');
  if(raw.type!==undefined&&raw.type!==spec.type)fail('Тип предмета не соответствует его модели.');
- for(const k of ['width','depth','height','radius'])if(raw[k]!==undefined)number(raw[k],k==='height'?.001:.005,5,'Размер предмета '+k);
+ for(const k of ['width','depth','height','radius'])if(raw[k]!==undefined)number(raw[k],k==='height'?.001:.005,fieldDimensionLimit(spec,k),'Размер предмета '+k);
  for(const k of ['x','z'])number(raw[k],-12,12,'Положение предмета '+k,0);
  number(raw.y,-5,12,'Высота размещения',0);number(raw.rotation,-Math.PI*8,Math.PI*8,'Поворот',0);
- for(const k of ['mass','referenceMass','referenceShellMass'])if(raw[k]!==undefined)number(raw[k],spec.type==='zone'||spec.type.startsWith('track-')?0:.0001,50,'Масса');
+ for(const k of ['mass','referenceMass','referenceShellMass'])if(raw[k]!==undefined)number(raw[k],spec.type==='zone'||spec.type.startsWith('track-')?0:.0001,250000,'Масса');
+ if(raw.shellThickness!==undefined)number(raw.shellThickness,.0005,.03,'Толщина стенки');
  number(raw.infillPercent,0,100,'Заполнение',20);choice(raw.massMode,['auto','manual'],'Расчёт массы','auto');
  for(const k of ['locked','editLocked','inverted','filled','inkEnabled'])if(raw[k]!==undefined)bool(raw[k],k);
  for(const k of ['material','referenceMaterial'])if(raw[k]!==undefined)choice(raw[k],Object.keys(FIELD_MATERIALS),'Материал');
@@ -111,15 +115,22 @@ function objectRecord(raw,id,field,strict){
  return Object.fromEntries(Object.entries(out).filter(([,value])=>value!==undefined));
 }
 function markRecord(raw,id,field,strict){
- record(raw,'Разметка');if(strict)keys(raw,new Set(['id','text','x','z','fontSize','color','rotation','points','width','closed','role','editLocked']),'Разметка');
+ record(raw,'Разметка');if(strict)keys(raw,new Set(['id','text','x','z','fontSize','color','rotation','points','width','closed','role','editLocked','surface']),'Разметка');
  const out={id,color:color(raw.color,'Цвет разметки','#252d3d')};
+ if(raw.surface!==undefined){
+  const surface=record(raw.surface,'Привязка разметки');
+  if(strict)keys(surface,new Set(surface.kind==='ground'?['kind']:['kind','objectId','anchor']),'Привязка разметки');
+  if(surface.anchor!==undefined&&strict)keys(record(surface.anchor,'Исходное положение разметки'),new Set(['x','z','rotation']),'Исходное положение разметки');
+  try{out.surface=normalizeMarkSurfaceV19(surface);}catch(error){fail(error.message);}
+ }
  if(raw.text!==undefined){
   if(raw.points!==undefined)fail('Разметка не может быть одновременно надписью и линией.');
   out.text=text(raw.text,'Надпись');if(!out.text)fail('Пустая надпись.');
   out.x=number(raw.x,-field.width/2,field.width/2,'Надпись X',0);out.z=number(raw.z,-field.depth/2,field.depth/2,'Надпись Z',0);out.fontSize=number(raw.fontSize,.02,.3,'Размер надписи',.08);out.rotation=number(raw.rotation,-Math.PI*8,Math.PI*8,'Поворот надписи',0);
  }else{
   if(!Array.isArray(raw.points)||raw.points.length<2||raw.points.length>FIELD_DOCUMENT_LIMITS.pointsPerMark)fail('Линия должна содержать от 2 до 1500 точек.','limit');
-  out.points=raw.points.map(p=>{if(!Array.isArray(p)||p.length!==2)fail('Повреждена точка линии.');return[number(p[0],-field.width/2,field.width/2,'Точка X'),number(p[1],-field.depth/2,field.depth/2,'Точка Z')];});
+  const hx=out.surface?.kind==='object'?12:field.width/2,hz=out.surface?.kind==='object'?12:field.depth/2;
+  out.points=raw.points.map(p=>{if(!Array.isArray(p)||p.length!==2)fail('Повреждена точка линии.');return[number(p[0],-hx,hx,'Точка X'),number(p[1],-hz,hz,'Точка Z')];});
   out.width=number(raw.width,.001,.08,'Толщина разметки',.02);if(raw.closed!==undefined)out.closed=bool(raw.closed,'Замкнутая линия');
  }
  if(raw.role!==undefined)out.role=text(raw.role,'Назначение разметки',40);
@@ -138,6 +149,7 @@ function normalizeDocument(source,{name,objects,strict=false}={}){
  const document={format:FIELD_DOCUMENT_FORMAT,version:FIELD_DOCUMENT_VERSION,name:text(name??source.name,'Название поля',80,'Моё поле')||'Моё поле',field,objects:rawObjects.map((o,i)=>objectRecord(o,id(o,'object',i),field,strict)),lines:rawLines.map((l,i)=>{totalPoints+=l?.points?.length||0;if(totalPoints>FIELD_DOCUMENT_LIMITS.totalPoints)fail('В поле допускается не более 20 000 точек разметки.','limit');return markRecord(l,id(l,'mark',i),field,strict);}),view:{}};
  const view=source.view===undefined?{}:record(source.view,'Настройки вида');if(strict)keys(view,new Set(Object.keys(FIELD_VIEW_DEFAULTS)),'Настройки вида');
  for(const [key,fallback] of Object.entries(FIELD_VIEW_DEFAULTS))document.view[key]=bool(view[key],key,fallback);
+ for(const line of document.lines)if(line.surface?.kind==='object'&&!document.objects.some(object=>object.id===line.surface.objectId))fail('Разметка ссылается на отсутствующий предмет.');
  requireSize(document);return document;
 }
 /** Pass baselineObjects to save the authored layout while a simulation is running. */
@@ -179,7 +191,12 @@ export function fieldDocumentPreviewSVG(source,{label}={}){
   const offset=checkpointLabelOffsetV17(o,d.lines),angle=o.rotation||0,lx=o.x+Math.cos(angle)*offset.x+Math.sin(angle)*offset.z,lz=o.z-Math.sin(angle)*offset.x+Math.cos(angle)*offset.z,glyph=o.zoneType==='start'?'СТАРТ':o.zoneType==='finish'?'ФИНИШ':o.sequence;
   zoneLabels.push('<text x="'+x(lx)+'" y="'+z(lz)+'" dominant-baseline="middle" text-anchor="middle" fill="'+esc(o.color)+'" font-family="Arial,sans-serif" font-size="'+(terminal?'2.8':'3.2')+'" font-weight="600">'+esc(glyph)+'</text>');
  }
- for(const mark of d.lines){if(mark.text!==undefined){body+='<text x="'+x(mark.x)+'" y="'+z(mark.z)+'" text-anchor="middle" dominant-baseline="middle" font-family="Arial,sans-serif" font-size="'+fixed(Math.max(1.5,mark.fontSize*scale))+'" fill="'+esc(mark.color)+'" transform="rotate('+fixed(-mark.rotation*180/Math.PI)+' '+x(mark.x)+' '+z(mark.z)+')">'+esc(mark.text)+'</text>';continue;}body+='<polyline points="'+mark.points.map(p=>x(p[0])+','+z(p[1])).join(' ')+'" fill="none" stroke="'+esc(mark.color)+'" stroke-width="'+fixed(Math.max(.45,mark.width*scale))+'" stroke-linecap="round" stroke-linejoin="round"/>';}
+ const markSVG=mark=>{
+  if(mark.text!==undefined)return '<text x="'+x(mark.x)+'" y="'+z(mark.z)+'" text-anchor="middle" dominant-baseline="middle" font-family="Arial,sans-serif" font-size="'+fixed(Math.max(1.5,mark.fontSize*scale))+'" fill="'+esc(mark.color)+'" transform="rotate('+fixed(-mark.rotation*180/Math.PI)+' '+x(mark.x)+' '+z(mark.z)+')">'+esc(mark.text)+'</text>';
+  const points=inkWorldPointsV19(mark,d.objects);
+  return '<polyline data-mark-id="'+esc(mark.id)+'" points="'+points.map(p=>x(p[0])+','+z(p[1])).join(' ')+'" fill="none" stroke="'+esc(mark.color)+'" stroke-width="'+fixed(Math.max(.45,mark.width*scale))+'" stroke-linecap="round" stroke-linejoin="round"/>';
+ };
+ for(const mark of d.lines)if(mark.surface?.kind!=='object')body+=markSVG(mark);
  body+=zoneLabels.join('');
  for(const o of d.objects.filter(o=>o.type!=='zone').sort((a,b)=>a.y-b.y)){
   const paint=resolveFieldAppearance(o).color;let w=o.width||o.radius*2,depth=o.depth||o.radius*2;
@@ -191,6 +208,11 @@ export function fieldDocumentPreviewSVG(source,{label}={}){
   if(o.type==='ramp'||o.type==='hill')body+='<g transform="translate('+x(o.x)+' '+z(o.z)+') rotate('+fixed(-rotation*180/Math.PI)+')"><path d="M0 '+fixed(depth*scale*.34)+'V'+fixed(-depth*scale*.34)+'m-2 2 2-2 2 2" fill="none" stroke="#506b83" stroke-width=".8"/></g>';
   if(o.type==='arch')body+='<path d="M'+x(o.x-w*.32)+' '+z(o.z-depth*.38)+'H'+x(o.x+w*.32)+'M'+x(o.x-w*.32)+' '+z(o.z+depth*.38)+'H'+x(o.x+w*.32)+'" stroke="#fff" stroke-width=".7" stroke-dasharray="1.5 1.5" transform="rotate('+fixed(-rotation*180/Math.PI)+' '+x(o.x)+' '+z(o.z)+')"/>';
   if(o.type.startsWith('track-')){const p=tilePreviewPath(o.type,w,depth,scale);body+='<g transform="translate('+x(o.x)+' '+z(o.z)+') rotate('+fixed(-rotation*180/Math.PI)+')"><path d="'+p+'" fill="none" stroke="'+esc(o.lineColor||'#252d3d')+'" stroke-width="'+fixed(Math.max(.65,(o.lineWidth||.02)*scale))+'"/></g>';}
+  const attached=d.lines.filter(mark=>mark.surface?.kind==='object'&&mark.surface.objectId===o.id);
+  if(attached.length){
+   const signature=[o.id,o.x,o.z,w,depth,rotation,f.width,f.depth].join(':'),clipId='ink-'+Math.abs(Array.from(signature).reduce((h,c)=>(Math.imul(h,31)+c.charCodeAt(0))|0,0)).toString(36);
+   body+='<defs><clipPath id="'+clipId+'">'+rect(o.x,o.z,w,depth,'#fff','none',rotation)+'</clipPath></defs><g data-surface-id="'+esc(o.id)+'" clip-path="url(#'+clipId+')">'+attached.map(markSVG).join('')+'</g>';
+  }
  }
  body+='<g transform="translate('+x(f.start.x)+' '+z(f.start.z)+') rotate('+fixed(-f.start.yaw*180/Math.PI)+')"><rect x="-3.1" y="-3.9" width="6.2" height="7.8" rx="1.5" fill="#5265d7" stroke="#fff" stroke-width=".65"/><path d="M-1.7-.5L0-2.5 1.7-.5" fill="none" stroke="#fff" stroke-width="1"/></g>';
  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" role="img" aria-label="'+esc(title)+'"><title>'+esc(title)+'</title>'+body+'</svg>';

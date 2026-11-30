@@ -8,7 +8,7 @@ import {createRobotModel,getRobotPusherPose,getRobotGroundClearance,getRobotStab
 function tag(root,id){let result;root?.traverse(o=>{if(o.userData.componentId===id)result=o;});return result;}
 const geometries={};
 function meshes(group,unite=false){const out=[];group?.traverse(o=>{if(!o.isMesh||o.userData.printedLabel||o.material?.transparent)return;const geometry=o.geometry,pa=geometry.attributes.position.array,ia=geometry.index?.array;const hash=createHash('sha256').update(Buffer.from(pa.buffer,pa.byteOffset,pa.byteLength));if(ia)hash.update(Buffer.from(ia.buffer,ia.byteOffset,ia.byteLength));const id=hash.digest('hex');if(!geometries[id])geometries[id]={positions:Array.from(pa),indices:ia?Array.from(ia):null};out.push({name:o.name,geometry:id,matrix:o.matrixWorld.elements});});return {meshes:out,unite};}
-const sourceFiles=['src/robot-model.js','src/assembly-layout-v6.js','src/mechanics-v5.js','src/user-chassis.js','src/parts-v6.js','src/battery-holder-prepared-v7.js','src/catalog.js','src/custom-parts-v8.js','qa/export-mechanics-v8.mjs','qa/validate-mechanics-v8.py'];
+const sourceFiles=['src/robot-model.js','src/assembly-layout-v6.js','src/mechanics-v5.js','src/user-chassis.js','src/parts-v6.js','src/battery-holder-prepared-v7.js','src/catalog.js','src/custom-parts-v8.js','src/line-sensor-v18.js','src/line-sensor-v19.js','src/encoder-v19.js','src/motor-telemetry-v19.js','src/layout-settings-v6.js','qa/export-mechanics-v8.mjs','qa/validate-mechanics-v8.py'];
 const hashSources=()=>Object.fromEntries(sourceFiles.map(f=>[f,createHash('sha256').update(readFileSync(new URL('../'+f,import.meta.url))).digest('hex')]));
 const sourceSha256=hashSources();
 const cases=[],summary=[];

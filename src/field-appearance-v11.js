@@ -58,10 +58,10 @@ export function createFieldMaterialTexture(type,color,{pattern=null,size=128,spa
 
 export function fieldSurfaceMaterialV11(def={}) {
   const {type,color,profile,paintedCan}=resolveFieldAppearance(def);
-  const basketball=/basketball/.test(def.surfacePattern||def.variantId||'');
+  const basketball=/basketball/.test(def.surfacePattern||def.variantId||''),tennis=def.surfacePattern==='tennis'||def.variantId==='ball-tennis';
   const span=[Math.max(.01,Number(def.width)||Number(def.radius)*TAU||.15),Math.max(.01,Number(def.height)||Number(def.depth)||.15)];
   const surfaceColor=basketball&&type==='rubber'?'#d97831':color;
-  const map=createFieldMaterialTexture(type,surfaceColor,{pattern:paintedCan?'can-painted':basketball?'basketball':def.surfacePattern,size:basketball?512:128,span:basketball?[TAU*(Number(def.radius)||.121),Math.PI*(Number(def.radius)||.121)]:span});
+  const map=createFieldMaterialTexture(type,surfaceColor,{pattern:paintedCan?'can-painted':basketball?'basketball':def.surfacePattern,size:basketball?512:tennis?256:128,span:basketball||tennis?[TAU*(Number(def.radius)||.121),Math.PI*(Number(def.radius)||.121)]:span});
   const m=new THREE.MeshStandardMaterial({color:'#ffffff',map,roughness:paintedCan?.43:profile.roughness,metalness:paintedCan?.18:type==='aluminium'?.38:profile.metalness,bumpMap:map,bumpScale:{wood:.00012,plastic:.00006,rubber:.00016,felt:.00028,foam:.00016,aluminium:.000025,paper:.00005,clay:.00013,ceramic:.00002}[type]||.0001});
   if(basketball){m.roughness=.84;m.bumpScale=.00032;m.userData.pebblePitch=.0024;}
   m.name=`material-${type}`;m.userData.fieldMaterial=type;m.userData.surfaceColor=surfaceColor;m.userData.surfaceSpan=span;return m;
@@ -142,6 +142,21 @@ function basketballChannel(path,r,width,index,{colors=['#292723','#8d4e2c'],roug
  * a raised rope (ITF Ball Manufacture: two blanks / vulcanised seam). */
 export function tennisSeamCurveV17(radius) {return basketballCurves(radius)[2];}
 
+/** Fine deterministic nap adds a soft felt silhouette in native 3D. The
+ * bounded geometry is visual only: ball radius, mass and contacts stay exact. */
+function tennisFeltNap(radius,color){
+  const vertices=[],colors=[],base=new THREE.Color(color),count=1440,golden=Math.PI*(3-Math.sqrt(5));
+  for(let i=0;i<count;i++){
+    const y=1-2*(i+.5)/count,horizontal=Math.sqrt(1-y*y),angle=i*golden,normal=new THREE.Vector3(Math.cos(angle)*horizontal,y,Math.sin(angle)*horizontal);
+    const tangent=new THREE.Vector3(-normal.z,.12*Math.sin(angle*3),normal.x).normalize(),length=radius*(.0025+.004*noise(i,0,82));
+    const start=normal.clone().multiplyScalar(radius*.9998),end=normal.clone().multiplyScalar(radius+length).addScaledVector(tangent,length*.5);
+    vertices.push(...start.toArray(),...end.toArray());const shade=base.clone().lerp(new THREE.Color('#f4f5a6'),.12+noise(i,1,84)*.35);colors.push(...shade.toArray(),...shade.toArray());
+  }
+  const geometry=new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(vertices,3)).setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+  const nap=new THREE.LineSegments(geometry,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.58,depthWrite:false}));
+  nap.name='tennis-felt-nap';nap.userData.noPick=true;nap.userData.noFeatureEdges=true;nap.userData.cpuLineWidth=.5;nap.raycast=()=>{};return nap;
+}
+
 export function createFieldBallModel(def,r,mat) {
   const group=new THREE.Group(),pattern=def.surfacePattern||(/basketball/.test(def.variantId||'')?'basketball':/football/.test(def.variantId||'')?'football':/tennis/.test(def.variantId||'')&&!/table|ping/.test(def.variantId||'')?'tennis':null);
   if(pattern==='football'){
@@ -154,6 +169,7 @@ export function createFieldBallModel(def,r,mat) {
       const width=r*.072,seam=basketballChannel(tennisSeamCurveV17(r),r,width,2,{colors:['#f0f0cf','#d8df9f'],roughness:.98});
       seam.userData.channelKind='two-felt-panels';group.add(seam);mesh.userData.noFeatureEdges=true;
       group.userData.seamPattern='two-dumbbell-felt-panels';group.userData.channelWidth=width;
+      group.add(tennisFeltNap(r,resolveFieldAppearance(def).color));group.userData.feltNap='native-short-fibres';
     }else if(pattern==='basketball'){
       const width=r*.046;mesh.userData.noFeatureEdges=true;
       basketballCurves(r).forEach((path,index)=>group.add(basketballChannel(path,r,width,index)));

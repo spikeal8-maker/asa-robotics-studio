@@ -38,8 +38,8 @@ test('axis projection uses a stable closest point and rejects parallel rays',()=
  near(pointerAxisCoordinate({x:2,y:1,z:5},{x:0,y:-1,z:-5},{x:0,y:0,z:0},{x:1,y:0,z:0}),2);
  assert.equal(pointerAxisCoordinate({x:1,y:0,z:0},{x:1,y:0,z:0},{x:0,y:0,z:0},{x:1,y:0,z:0}),null);
 });
-test('sizing has a physical 30 cm cap and one-centimetre snap without negative sizes',()=>{
- near(resizedDimension(.12,.037,{symmetric:false,snap:true}),.16);near(resizedDimension(.12,5,{symmetric:false}),.3);
+test('sizing accepts up to five metres with one-centimetre snap and positive dimensions',()=>{
+ near(resizedDimension(.12,.037,{symmetric:false,snap:true}),.16);near(resizedDimension(.12,5,{symmetric:false}),5);
  near(resizedDimension(.12,-5,{symmetric:false}),.005);near(resizedDimension(.12,-.04,{sign:-1,symmetric:false}),.16);
 });
 test('rotation is signed around the requested world axis and supports quarter-turn snap',()=>{

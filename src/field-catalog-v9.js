@@ -1,8 +1,9 @@
-import {foamTaskLayoutV17} from './manipulator-task-v17.js';
-import {FIELD_MATERIAL_PROFILES,estimateFieldMass} from './field-properties-v10.js';
+import {foamTaskLayoutV17,manipulatorTaskLayoutV19} from './manipulator-task-v17.js';
+import {FIELD_MATERIAL_PROFILES,FIELD_MASS_LIMIT,fieldDimensionLimit,fieldShellThickness,estimateFieldMass} from './field-properties-v10.js';
 import {resolveFieldAppearance} from './field-palette-v12.js';
 import {createReferenceCourseV13,createSReferencePoints} from './reference-courses-v13.js';
 import {createMazeLayoutV14} from './maze-layout-v14.js';
+import {createMultilevelFieldV19} from './field-multilevel-v19.js';
 /** All dimensions are metres and masses kilograms. Estimated values are marked. */
 const ball=(id,label,diameter,mass,color,material,extra={})=>({id,type:'ball',category:'balls',label,radius:diameter/2,mass,color,material,locked:false,...extra});
 const can=(id,label,height,diameter,volume,filled)=>({id,type:'can',category:'props',label,height,radius:diameter/2,volume,filled,mass:(volume===330?.013:.017)+(filled?volume/1000:0),color:volume===330?(filled?'#e5b56c':'#8ec6d0'):(filled?'#dd9d84':'#9dbacf'),material:'aluminium',locked:false,massEstimated:true,sourceUrl:'https://www.webpackaging.com/en/portals/ballcorporation/assets/'+(volume===330?'11059496/330ml-standard/':'11059503/500ml-standard/'),note:'Габариты по каталогу Ball. Масса оболочки приближённая; заполнение рассчитано как вода. Можно задать измеренную массу.'});
@@ -11,7 +12,7 @@ export const FIELD_OBJECT_CATALOG=[
  ball('ball-pool-50','Мяч для бассейна · 50 мм',.05,.006,'#f48d7c','plastic',{massEstimated:true,note:'Размерный учебный образец полого мяча; массу уточните взвешиванием.'}),
  ball('ball-pool-70','Мяч для бассейна · 70 мм',.07,.009,'#69aeda','plastic',{massEstimated:true,note:'Размерный учебный образец полого мяча; массу уточните взвешиванием.'}),
  ball('ball-table-tennis','Настольный теннис · 40 мм',.04,.0027,'#f7f5e9','plastic',{sourceUrl:'https://www.megaspin.net/rules/pdf/2026/ittf-rules-2.pdf',note:'Диаметр 40 мм, масса 2,7 г по правилам ITTF. Материал — пластик.'}),
- ball('ball-tennis','Теннисный мяч · 67 мм',.067,.058,'#c6d64b','felt',{surfacePattern:'tennis',sourceUrl:'https://www.itftennis.com/media/14859/2026-itf-ball-approval-procedures.pdf',note:'Номинальный пример внутри диапазона ITF: диаметр 65,4–68,6 мм, масса 56–59,4 г.'}),
+ ball('ball-tennis','Теннисный мяч · 67 мм',.067,.058,'#d5e84b','felt',{surfacePattern:'tennis',sourceUrl:'https://www.itftennis.com/media/14859/2026-itf-ball-approval-procedures.pdf',note:'Номинальный пример внутри диапазона ITF: диаметр 65,4–68,6 мм, масса 56–59,4 г.'}),
  ball('ball-basketball-7','Баскетбольный мяч · № 7',.242,.600,'#c77639','rubber',{surfacePattern:'basketball',sourceUrl:'https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2026-equipment-v1-0.pdf',note:'Номинальный мяч № 7: диаметр 242 мм (окружность около 760 мм), масса 600 г. В пределах FIBA 2026: 750–770 мм и 580–620 г. Резиновая оболочка; рисунок собственной модели.'}),
  ball('ball-football-5','Футбольный мяч · № 5',.220,.430,'#eeeee7','rubber',{surfacePattern:'football',surfaceType:'synthetic-leather',sourceUrl:'https://www.theifab.com/laws/latest/the-ball/',note:'Номинальный мяч: диаметр 220 мм (окружность около 691 мм), масса 430 г. В пределах IFAB: окружность 680–700 мм и масса 410–450 г. Покрытие показано как синтетическая кожа; контакты приближены эластичным материалом.'}),
  ...[.02,.05].map(size=>({id:'foam-'+Math.round(size*1000),type:'block',category:'props',label:'Поролоновый кубик · '+Math.round(size*100)+' см',width:size,depth:size,height:size,mass:size**3*35,color:'#abd8cf',material:'foam',locked:false,suctionSurface:'sealed-top',massEstimated:true,note:'Учебный кубик из поролона плотностью 35 кг/м³. Верхняя грань с тонким гладким герметичным покрытием для присоски. Открытый поролон без покрытия пропускает воздух; для него используйте клешню. Масса оценочная.'})),
@@ -21,11 +22,11 @@ export const FIELD_OBJECT_CATALOG=[
  can('can-500-empty','Банка 500 мл · пустая',.168,.0662,500,false),
  can('can-500-full','Банка 500 мл · полная',.168,.0662,500,true),
  {id:'wall-board',type:'wall',category:'structures',label:'Стенка · доска',width:.30,depth:.018,height:.12,mass:.40,color:'#d5dbe4',material:'wood',locked:true,massEstimated:true,note:'Закреплённая доска или фанера. Размеры и массу можно изменить.'},
- {id:'ramp-30',type:'ramp',category:'structures',label:'Заезд / съезд · 30 см',width:.3,depth:.3,height:.03,mass:.4,color:'#b3c5e2',material:'wood',locked:false},
- {id:'platform-30',type:'platform',category:'structures',label:'Подиум · 30 × 30 см',width:.3,depth:.3,height:.03,mass:.5,color:'#b3c5e2',material:'wood',locked:false},
- {id:'pedestal-10',type:'platform',category:'structures',label:'Подставка · 10 × 10 см',width:.1,depth:.1,height:.06,mass:.18,color:'#c7b8a2',material:'wood',locked:false},
- {id:'hill-30',type:'hill',category:'structures',label:'Подъём и спуск · 30 см',width:.3,depth:.3,height:.02,mass:.4,color:'#b3c5e2',material:'wood',locked:false},
- {id:'arch-garage',type:'arch',category:'structures',label:'Арка · въезд в гараж',width:.3,depth:.12,height:.20,mass:.5,color:'#bdcad5',material:'wood',locked:false,note:'Цельный П-образный проём с закруглениями. Увеличьте глубину до 30 см, чтобы получить тоннель; стенка сзади превратит его в гараж.'},
+ {id:'ramp-30',type:'ramp',category:'structures',label:'Заезд / съезд · 30 см',width:.3,depth:.3,height:.03,mass:.4,color:'#f4f4ee',material:'pvc',shellThickness:.002,locked:false},
+ {id:'platform-30',type:'platform',category:'structures',label:'Подиум · 30 × 30 см',width:.3,depth:.3,height:.03,mass:.5,color:'#f4f4ee',material:'pvc',shellThickness:.002,locked:false},
+ {id:'pedestal-10',type:'platform',category:'structures',label:'Коробка · 10 × 10 см',width:.1,depth:.1,height:.06,mass:.18,color:'#d6c3a0',material:'paper',shellThickness:.002,locked:false},
+ {id:'hill-30',type:'hill',category:'structures',label:'Подъём и спуск · 30 см',width:.3,depth:.3,height:.02,mass:.4,color:'#f4f4ee',material:'pvc',shellThickness:.002,locked:false},
+ {id:'arch-garage',type:'arch',category:'structures',label:'Арка · въезд в гараж',width:.3,depth:.12,height:.20,mass:.5,color:'#f4f4ee',material:'pvc',shellThickness:.002,locked:false,note:'Цельный П-образный проём с закруглениями. Увеличьте глубину, чтобы получить тоннель; стенка сзади превратит его в гараж.'},
  {id:'brick-solid',type:'brick',category:'props',label:'Керамический кирпич',width:.25,depth:.12,height:.065,mass:3.51,color:'#b56f54',material:'clay',locked:false,massEstimated:true,note:'Учебный размерный образец полнотелого кирпича 250 × 120 × 65 мм. Масса оценена по плотности 1800 кг/м³; не паспорт конкретного производителя.'},
  {id:'cup-inverted',type:'cup',category:'props',label:'Кофейная чашка · вверх дном',width:.102,depth:.072,height:.055,mass:.18,color:'#d9d9ce',material:'ceramic',locked:false,massEstimated:true,note:'Низкая кофейная чашка высотой 55 мм с округлой открытой ручкой. На перевёрнутом дне — кольцевая ножка: внутренний диаметр 42 мм, глубина 3 мм для мяча. Собственная размерная модель, не CAD конкретного производителя.'},
  {id:'book-a4',type:'book',category:'books',label:'Альбом · A4',width:.21,depth:.297,height:.012,mass:.32,color:'#af806e',material:'paper',locked:false,massEstimated:true,bookTitle:'АЛЬБОМ',note:'Условный альбом формата A4. Можно положить, поставить на ребро или использовать как подвижную перегородку.'},
@@ -43,6 +44,7 @@ export const FIELD_LINE_COLORS=Object.freeze([
 ]);
 export const FIELD_PRESETS=Object.freeze([
  {id:'lab',label:'Полигон',size:'2,4 × 2,4 м',randomized:true,description:'Старт → арка → широкий разворот → три зоны → финиш. Сбоку — горка и предметы для опытов.'},
+ {id:'multilevel',label:'Три уровня',size:'10 × 8 м',description:'Замкнутая трасса: два подъёма, три яруса, спуски и проезд под мостом. Линия нанесена на каждую опорную поверхность.'},
  {id:'ramp',label:'Заезд и спуск',size:'1,8 × 1,8 м',description:'Старт, плавный заезд, подиум, спуск и финиш. Высота каждого модуля — 3 см.'},
  {id:'s-line',label:'S-линия',size:'3,8 × 2,4 м',description:'По размерному чертежу: линия 50 мм, дуги R300/R450, четыре зоны и финиш после круга.'},
  {id:'short-track',label:'Шорт-трек',size:'3,6 × 1,8 м',description:'Замкнутая петля с центральным пересечением. Выбранный масштаб; на развилке нужна своя программа.'},
@@ -54,26 +56,32 @@ export const FIELD_PRESETS=Object.freeze([
  {id:'garage',label:'Гараж',size:'1,8 × 1,8 м',description:'Цельный тоннель и задняя стенка. Въезд отмечен линией, парковочное место — зоной.'},
  ...[1,2,3,4,5].map(number=>({id:number===1?'maze':'maze-'+number,label:'Лабиринт · '+number,size:'2,4 × 2,4 м',randomized:true,description:'Вариант '+number+': 7 × 7 клеток по 30 см, извилистый путь и тупики. Стены на линиях сетки; можно переставлять и создавать новые варианты.'})),
  ...[['articulated','Угловой'],['parallel','Параллельный']].map(([kind,label])=>({id:'arm-'+kind,label:label+' · кубики',size:'80 × 80 см',description:'Манипулятор, кубики 2 и 5 см, два места укладки. Верх кубиков герметичный для присоски; клешня берёт обычный поролон.'})),
+ ...[['articulated','Угловой'],['parallel','Параллельный']].flatMap(([kind,label])=>[
+  {id:'arm-'+kind+'-sort',label:label+' · сортировка',size:'1 × 0,8 м',description:'Три цветных кубика разных размеров: захват, поворот кисти и укладка в подходящие зоны.'},
+  {id:'arm-'+kind+'-draw',label:label+' · рисунок',size:'1 × 0,8 м',description:'Контур домика и ручка: рисунок появляется при физическом контакте кончика с полем.'}
+ ]),
  {id:'empty',label:'Пустое поле',size:'5 × 5 м',description:'Чистая площадка для своей трассы.'}
 ]);
 const byId=new Map(FIELD_OBJECT_CATALOG.map(o=>[o.id,o]));
 export function getFieldVariant(id){return byId.get(id)||FIELD_OBJECT_CATALOG.find(o=>o.type===id)||null;}
 export function fieldObjectName(o){return o?.label||getFieldVariant(o?.variantId||o?.type)?.label||'Предмет';}
 export function fieldObjectSize(o){if(o.radius)return 'Ø '+Number((o.radius*2000).toFixed(1)).toLocaleString('ru-RU')+' мм'+(o.height?' · '+Number((o.height*1000).toFixed(1)).toLocaleString('ru-RU')+' мм':'');return [o.width,o.depth,o.height].filter(v=>v>.001).map(v=>Number((v*1000).toFixed(1)).toLocaleString('ru-RU')).join(' × ')+' мм';}
-export function makeFieldObject(variantOrId,id,pose={}){const spec=typeof variantOrId==='object'?variantOrId:getFieldVariant(variantOrId);if(!spec)return null;const {id:variantId,...rest}=spec;const object={...structuredClone(rest),variantId,id,x:0,z:0,y:0,rotation:0,editLocked:false,massMode:'auto',infillPercent:20,referenceMass:spec.referenceMass??spec.mass,referenceMaterial:spec.referenceMaterial??spec.material,...pose};if(object.massMode!=='manual')object.mass=estimateFieldMass(object).mass;return object;}
+export function makeFieldObject(variantOrId,id,pose={}){const spec=typeof variantOrId==='object'?variantOrId:getFieldVariant(variantOrId);if(!spec)return null;const {id:variantId,...rest}=spec;const object={...structuredClone(rest),variantId,id,x:0,z:0,y:0,rotation:0,editLocked:false,massMode:'auto',infillPercent:20,shellThickness:.002,referenceMass:spec.referenceMass??spec.mass,referenceMaterial:spec.referenceMaterial??spec.material,...pose};if(object.massMode!=='manual')object.mass=estimateFieldMass(object).mass;return object;}
 const bound=(v,a,b,fallback)=>Number.isFinite(Number(v))?Math.min(b,Math.max(a,Number(v))):fallback;
 export function normalizeFieldObject(raw,id,field){
  const spec=getFieldVariant(raw.variantId||raw.type);if(!spec)return null;const o=makeFieldObject(spec,id);
- o.type=spec.type;for(const k of ['width','depth','height','radius'])if(raw[k]!==undefined)o[k]=bound(raw[k],k==='height'?.001:.005,5,o[k]);
- for(const k of ['x','z'])o[k]=bound(raw[k],-12,12,0);o.y=bound(raw.y,0,3,0);o.rotation=bound(raw.rotation,-Math.PI*8,Math.PI*8,0);
- const massFloor=o.type==='zone'||o.type.startsWith('track-')?0:o.material==='foam'?.0001:.001;o.mass=bound(raw.mass,massFloor,50,o.mass??.1);o.massMode=raw.massMode==='auto'?'auto':'manual';o.infillPercent=bound(raw.infillPercent,0,100,20);o.editLocked=!!raw.editLocked;o.referenceMass=bound(raw.referenceMass,massFloor,50,spec.mass??.1);o.referenceMaterial=FIELD_MATERIALS[raw.referenceMaterial]?raw.referenceMaterial:spec.material;o.locked=['ball','can'].includes(o.type)?false:raw.locked===undefined?o.locked:!!raw.locked;
+ o.type=spec.type;for(const k of ['width','depth','height','radius'])if(raw[k]!==undefined)o[k]=bound(raw[k],k==='height'?.001:.005,fieldDimensionLimit(o,k),o[k]);
+ for(const k of ['x','z'])o[k]=bound(raw[k],-12,12,0);o.y=bound(raw.y,0,12,0);o.rotation=bound(raw.rotation,-Math.PI*8,Math.PI*8,0);
+ const massFloor=o.type==='zone'||o.type.startsWith('track-')?0:(FIELD_MATERIALS[raw.material]?raw.material:o.material)==='foam'?.0001:.001;o.mass=bound(raw.mass,massFloor,FIELD_MASS_LIMIT,o.mass??.1);o.massMode=raw.massMode==='auto'?'auto':'manual';o.infillPercent=bound(raw.infillPercent,0,100,20);o.editLocked=!!raw.editLocked;o.referenceMass=bound(raw.referenceMass,massFloor,FIELD_MASS_LIMIT,spec.mass??.1);o.referenceMaterial=FIELD_MATERIALS[raw.referenceMaterial]?raw.referenceMaterial:spec.material;o.locked=['ball','can'].includes(o.type)?false:raw.locked===undefined?o.locked:!!raw.locked;
  if(/^#[0-9a-f]{6}$/i.test(raw.color))o.color=raw.color;if(FIELD_MATERIALS[raw.material])o.material=raw.material;if(/^#[0-9a-f]{6}$/i.test(raw.lineColor))o.lineColor=raw.lineColor;if(raw.lineWidth!==undefined)o.lineWidth=bound(raw.lineWidth,.005,.08,.02);if(raw.filled!==undefined)o.filled=!!raw.filled;
+ o.shellThickness=fieldShellThickness({...o,shellThickness:raw.shellThickness});
  if(raw.suctionSurface!==undefined)o.suctionSurface=raw.suctionSurface==='sealed-top'?'sealed-top':'porous';if(raw.inkEnabled!==undefined)o.inkEnabled=!!raw.inkEnabled;
  if(typeof raw.label==='string')o.label=raw.label.slice(0,80);if(o.type.startsWith('track-'))o.inverted=!!raw.inverted;
  if(o.type==='zone'){o.zoneType=['start','checkpoint','finish'].includes(raw.zoneType)?raw.zoneType:o.zoneType;o.direction=raw.direction===null||raw.direction===undefined?null:bound(raw.direction,-Math.PI*8,Math.PI*8,0);o.directionTolerance=bound(raw.directionTolerance,5,180,45);o.sequence=Math.round(bound(raw.sequence,1,99,1));o.mass=0;o.locked=true;o.inkEnabled=raw.inkEnabled===undefined?o.zoneType!=='checkpoint':!!raw.inkEnabled;}
  if(o.type!=='zone'&&!o.type.startsWith('track-')&&Array.isArray(raw.quaternion)&&raw.quaternion.length===4&&raw.quaternion.every(Number.isFinite)&&Array.isArray(raw.physicsPosition)&&raw.physicsPosition.length===3&&raw.physicsPosition.every(Number.isFinite)){
   const length=Math.hypot(...raw.quaternion);if(length>.000001){o.quaternion=raw.quaternion.map(v=>v/length);const centerY=bound(raw.physicsPosition[1],-5,12,0);o.physicsPosition=[o.x,centerY,o.z];o.y=centerY-(o.type==='ball'?o.radius:(o.height||0)/2);}
  }
+ if(o.massMode==='auto')o.mass=estimateFieldMass(o).mass;
  return o;
 }
 /** A reproducible layout seed is saved with the field, so a project reopens exactly. */
@@ -83,10 +91,11 @@ function circlePoints(radius,cx=0,cz=0,count=160){return Array.from({length:coun
 /** Public legacy entry point now returns the dimensioned 3.8 × 2.4 m S course. */
 export function closedSLinePoints(){return createSReferencePoints();}
 export function createFieldPresetV9(name,{seed=1}={}){
- const reference=createReferenceCourseV13(name,makeFieldObject,{seed});if(reference){if(name==='short-track')reference.program.speed=30;return reference;}
- const common={width:1.8,depth:1.8,shape:'rectangle',border:true,color:'#f1f0e9',preset:name,seed:(Number(seed)>>>0)||1,presetSeed:(Number(seed)>>>0)||1,start:{x:0,z:.65,yaw:0},checkpointOrder:true,stopAtFinish:true};let field={...common},objects=[],lines=[],program={pattern:'straight',speed:30,avoid:false};
+ if(name==='multilevel')return createMultilevelFieldV19(makeFieldObject,{seed});
+ const reference=createReferenceCourseV13(name,makeFieldObject,{seed});if(reference){if(reference.field.robotEditLocked===undefined)reference.field.robotEditLocked=true;if(name==='short-track')reference.program.speed=30;for(const zone of reference.objects||[])if(zone.type==='zone'&&['start','finish'].includes(zone.zoneType)){zone.width=.3;zone.depth=.3;}return reference;}
+ const common={width:1.8,depth:1.8,shape:'rectangle',border:true,color:'#f1f0e9',preset:name,seed:(Number(seed)>>>0)||1,presetSeed:(Number(seed)>>>0)||1,start:{x:0,z:.65,yaw:0},checkpointOrder:true,stopAtFinish:true,robotEditLocked:true};let field={...common},objects=[],lines=[],program={pattern:'straight',speed:30,avoid:false};
  const random=fieldPresetRandom(seed),add=(variant,id,x,z,extra={})=>{const o=makeFieldObject(variant,id,{x,z,...extra});objects.push(o);return o;};
- const zone=(kind,id,x,z,extra={})=>add('zone-'+kind,id,x,z,{width:.22,depth:.22,...extra});
+ const zone=(kind,id,x,z,extra={})=>add('zone-'+kind,id,x,z,{width:.3,depth:.3,...extra,...(['start','finish'].includes(kind)?{width:.3,depth:.3}:{})});
  if(name==='lab'){
   // A complete beginner route, with separate stations for ramps/pushing. Random variants
   // mirror the route and move station props in bounded slots; never clutter the path.
@@ -134,6 +143,15 @@ export function createFieldPresetV9(name,{seed=1}={}){
   for(let i=1;i<=4;i++){const cellId=graph.path[Math.floor((graph.path.length-1)*i/5)],[x,z]=centres[cellId];zone('checkpoint','maze-cp'+i,x,z,{sequence:i,width:.18,depth:.18});}
   field.maze={cols,rows,cell,passages:graph.passages,path:graph.path,entry:graph.entry,exit:graph.exit};field.courseNote='Лабиринт '+variant+': '+graph.path.length+' клеток на маршруте, '+graph.turns+' поворотов, '+graph.deadEnds+' тупиков. Ширина прохода 28,2 см. Переставьте стенку или создайте новую расстановку.';
   program={pattern:'avoid',speed:20,avoid:true};
+ }else if(/^arm-(articulated|parallel)-(sort|draw)$/.test(name)){
+  const [,kind,task]=name.match(/^arm-(articulated|parallel)-(sort|draw)$/),layout=manipulatorTaskLayoutV19(kind,task);
+  field={...field,width:1,depth:.8,border:false,gridStep:.1,tileSize:.1,start:{x:0,z:0,yaw:0},checkpointOrder:false,stopAtFinish:false,courseNote:layout.instruction};
+  for(const item of layout.items){
+   add(item.id,item.cubeId,item.source.x,item.source.z,{width:item.size,depth:item.size,height:item.size,color:item.color,material:'foam',suctionSurface:'sealed-top',locked:false,label:item.label});
+   zone('checkpoint',item.goalId,item.target.x,item.target.z,{width:item.goalDiameter,depth:item.goalDiameter,sequence:layout.items.indexOf(item)+1,label:item.label,inkEnabled:false,color:item.color});
+  }
+  if(layout.drawing)lines.push({id:'arm-draw-guide',points:layout.drawing.vertices.map(point=>[point.x,point.z]),width:.003,color:'#aebbd2',surface:{kind:'ground'},role:'arm-draw-guide'});
+  program={pattern:'arm',speed:layout.speed,avoid:false};
  }else if(name==='arm-articulated'||name==='arm-parallel'){
   const kind=name.slice(4),parallel=kind==='parallel';
   field={...field,width:.8,depth:.8,border:false,gridStep:.1,tileSize:.1,start:{x:0,z:0,yaw:0},checkpointOrder:false,stopAtFinish:false};
@@ -154,8 +172,18 @@ export function fieldPresetPreviewSVG(name,{seed=1}={}){
  const preset=createFieldPresetV9(name,{seed}),meta=FIELD_PRESETS.find(p=>p.id===name);if(!preset)return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" aria-hidden="true"><rect x="1" y="1" width="94" height="62" rx="6" fill="#f1f3f8" stroke="#d3dbea"/><path d="M15 44L37 19 58 42 81 27" fill="none" stroke="#687ca0" stroke-width="2"/></svg>';
  const {field,objects,lines}=preset,scale=Math.min(88/field.width,56/field.depth),x=v=>48+v*scale,z=v=>32+v*scale,rect=(cx,cz,w,d,fill,stroke='#7c8a9d',rotation=0)=>'<rect x="'+(x(cx)-w*scale/2).toFixed(2)+'" y="'+(z(cz)-d*scale/2).toFixed(2)+'" width="'+Math.max(.6,w*scale).toFixed(2)+'" height="'+Math.max(.6,d*scale).toFixed(2)+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width=".5" transform="rotate('+(-rotation*180/Math.PI).toFixed(2)+' '+x(cx).toFixed(2)+' '+z(cz).toFixed(2)+')"/>';
  let body=rect(0,0,field.width,field.depth,'#f8f8f4','#cfd7e3');
- for(const l of lines){if(l.points?.length)body+='<polyline points="'+l.points.filter((_,i)=>i%3===0||i===l.points.length-1).map(p=>x(p[0]).toFixed(2)+','+z(p[1]).toFixed(2)).join(' ')+'" fill="none" stroke="'+svgEscape(l.color)+'" stroke-width="'+Math.max(.6,l.width*scale).toFixed(2)+'" stroke-linejoin="round" stroke-linecap="round"/>';}
- for(const o of objects){if(o.type==='zone'){body+='<ellipse cx="'+x(o.x).toFixed(2)+'" cy="'+z(o.z).toFixed(2)+'" rx="'+(o.width*scale/2).toFixed(2)+'" ry="'+(o.depth*scale/2).toFixed(2)+'" fill="'+(o.zoneType==='start'?'#83cbb4':o.zoneType==='finish'?'#e9c57b':'#a3b5ee')+'"/>';continue;}if(o.radius){body+='<circle cx="'+x(o.x).toFixed(2)+'" cy="'+z(o.z).toFixed(2)+'" r="'+Math.max(1,o.radius*scale).toFixed(2)+'" fill="'+svgEscape(resolveFieldAppearance(o).color)+'" stroke="#607086" stroke-width=".45"/>';continue;}body+=rect(o.x,o.z,o.width,o.depth,resolveFieldAppearance(o).color,'#718095',o.rotation||0);if(o.type==='ramp')body+='<path d="M'+x(o.x-.1).toFixed(2)+' '+z(o.z+.1).toFixed(2)+'L'+x(o.x+.1).toFixed(2)+' '+z(o.z-.1).toFixed(2)+'" stroke="#72856b" stroke-width=".6"/>';}
+ const stroke=l=>l.points?.length?'<polyline points="'+l.points.filter((_,i)=>i%3===0||i===l.points.length-1).map(p=>x(p[0]).toFixed(2)+','+z(p[1]).toFixed(2)).join(' ')+'" fill="none" stroke="'+svgEscape(l.color)+'" stroke-width="'+Math.max(.6,l.width*scale).toFixed(2)+'" stroke-linejoin="round" stroke-linecap="round"/>':'';
+ for(const line of lines.filter(l=>l.surface?.kind!=='object'))body+=stroke(line);
+ for(const o of objects.filter(o=>o.type!=='zone').sort((a,b)=>(a.y||0)+(a.height||0)-(b.y||0)-(b.height||0))){
+  if(o.radius)body+='<circle cx="'+x(o.x).toFixed(2)+'" cy="'+z(o.z).toFixed(2)+'" r="'+Math.max(1,o.radius*scale).toFixed(2)+'" fill="'+svgEscape(resolveFieldAppearance(o).color)+'" stroke="#607086" stroke-width=".45"/>';
+  else body+=rect(o.x,o.z,o.width,o.depth,resolveFieldAppearance(o).color,'#718095',o.rotation||0);
+  for(const line of lines.filter(l=>l.surface?.objectId===o.id))body+=stroke(line);
+ }
+ for(const o of objects.filter(o=>o.type==='zone')){
+  const fill=o.zoneType==='start'?'#83cbb4':o.zoneType==='finish'?'#e9c57b':'#a3b5ee';
+  if(o.zoneType==='start'||o.zoneType==='finish')body+='<rect x="'+(x(o.x)-o.width*scale/2).toFixed(2)+'" y="'+(z(o.z)-o.depth*scale/2).toFixed(2)+'" width="'+(o.width*scale).toFixed(2)+'" height="'+(o.depth*scale).toFixed(2)+'" rx="'+(Math.min(o.width,o.depth)*.22*scale).toFixed(2)+'" fill="'+fill+'" transform="rotate('+(-(o.rotation||0)*180/Math.PI).toFixed(2)+' '+x(o.x).toFixed(2)+' '+z(o.z).toFixed(2)+')"/>';
+  else body+='<ellipse cx="'+x(o.x).toFixed(2)+'" cy="'+z(o.z).toFixed(2)+'" rx="'+(o.width*scale/2).toFixed(2)+'" ry="'+(o.depth*scale/2).toFixed(2)+'" fill="'+fill+'"/>';
+ }
  const {x:rx,z:rz,yaw}=field.start;body+='<g transform="translate('+x(rx).toFixed(2)+' '+z(rz).toFixed(2)+') rotate('+(-yaw*180/Math.PI).toFixed(2)+')"><rect x="-2.2" y="-2.5" width="4.4" height="5" rx="1" fill="#596cda"/><path d="M-1.3-.5L0-2 1.3-.5" fill="none" stroke="#fff" stroke-width=".65"/></g>';
  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" role="img" aria-label="'+svgEscape(meta?.label||'Поле')+'"><title>'+svgEscape(meta?.label||'Поле')+'</title>'+body+'</svg>';
 }

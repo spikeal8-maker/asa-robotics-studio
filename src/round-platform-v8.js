@@ -1,3 +1,4 @@
+import {SMART_TCRT_AO_V19,isSmartAnalogLineSensorV19} from './line-sensor-v19.js';
 /** ASA round robot: original 160 mm decks, purchased N20 / D3 wheel geometry.
  * Metres, +Y up, front -Z. No catalogue import: this module is shared with it.
  * Geometry fit is a CAD check, never a claim of physical validation.
@@ -13,7 +14,7 @@ const mounts=[[-.044,-.049],[.044,-.049],[-.044,.049],[.044,.049]];
 const shaftDatum=[-.00811923,.00501187,0];
 const clampOffset=.004861615;
 const unoPresets=[['nominal','Штатные отверстия',0,.032,-Math.PI/2],['usb-opposite','USB в другую сторону',0,.032,Math.PI/2],['forward','Вперёд на 5 мм',0,.027,-Math.PI/2],['rearward','Назад на 8 мм',0,.040,-Math.PI/2],['left','Влево 4 мм, назад 4 мм',-.004,.036,-Math.PI/2],['right','Вправо 7 мм, назад 4 мм',.007,.036,-Math.PI/2]];
-function ordinaryPlacements(config,p){const upper=p.topPlate?'upper':'base';return{battery:{x:0,z:.031,y:p.battery==='battery-2x18650-longmount'?-.00343:0,rotation:Math.PI/2,deck:'base'},controller:{x:0,z:.032,y:0,rotation:-Math.PI/2,deck:upper},driver:{x:0,z:-.037,y:0,rotation:0,deck:'base'},breadboard:{x:0,z:-.018,y:0,rotation:Math.PI/2,deck:upper},sensor:{x:0,z:-.065,y:0,rotation:0,deck:p.topPlate&&config.roundRangeMount!=='upper'?'underUpper':upper},lineSensor:{x:0,z:0,y:-.010,rotation:0,deck:'base'}};}
+function ordinaryPlacements(config,p){const upper=p.topPlate?'upper':'base';return{battery:{x:0,z:.031,y:p.battery==='battery-2x18650-longmount'?-.00343:0,rotation:Math.PI/2,deck:'base'},controller:{x:0,z:.032,y:0,rotation:-Math.PI/2,deck:upper},driver:{x:0,z:-.037,y:0,rotation:0,deck:'base'},breadboard:{x:0,z:-.018,y:0,rotation:Math.PI/2,deck:upper},sensor:{x:0,z:-.065,y:0,rotation:0,deck:p.topPlate&&config.roundRangeMount!=='upper'?'underUpper':upper},lineSensor:{x:0,z:0,y:isSmartAnalogLineSensorV19(p.lineSensor)?SMART_TCRT_AO_V19.defaultGap+SMART_TCRT_AO_V19.opticalHeight-.0262-.004:-.010,rotation:0,deck:'base'}};}
 const authored={sourceRole:'authored',geometryLevel:'authored-fabrication',sourceFormat:'STL / DXF / SVG',manufacturable:true,manufacturer:'ASA Lab · собственная конструкция'};
 export const ROUND_V8_CATALOG=[
  {id:'chassis-round-160',label:'Круглое основание · Ø160 мм',category:'chassis',slots:['chassis'],art:'chassis',shape:'round-v8',width:.160,depth:.160,height:.004,trackWidth:.114,motorType:'n20',mass:.08402,...authored,fabricationId:'chassis-round-160',description:'Собственная круглая пластина Ø160 × 4 мм для N20 и колёс Ø42 мм. Отдельные окна колёс, отверстия креплений и двух ярусов. Компоновка вдохновлена классом miniQ, геометрия Амперки не копировалась. Подтверждены размеры модели; физическая сборка ещё не проверена.',spec:'Ø160 × 4 мм · N20 · STL / DXF / SVG'},
@@ -25,7 +26,7 @@ export const ROUND_V8_CATALOG=[
  {id:'standoffs-hex-35',label:'Стойки шестигранные M3 × 35',category:'support',slots:['standoffs'],art:'chassis',shape:'hex-standoffs',thread:'M3 × 0,5',width:.0055,depth:.00635,height:.035,mass:.0077,quantity:4,manufacturer:'Стандартный крепёж M3',description:'Четыре покупные шестигранные стойки M3 длиной 35 мм с внутренней резьбой с обеих сторон. Короткие винты с двух сторон; не печатная резьба.',spec:'4 шт. · M3 · 35 мм'}
 ];
 export const ROUND_V8_DEFAULT_PARTS=Object.freeze({
- chassis:'chassis-round-160',topPlate:'topPlate-round-160',motorLeft:'motor-n20',motorRight:'motor-n20',wheelLeft:'wheel-n20-42',wheelRight:'wheel-n20-42',motorMounts:'mount-n20-round',standoffs:'standoffs-hex-35',caster:'caster-ball',casterRiser:'caster-riser-round',controller:'controller-uno',driver:'driver-l298n',battery:'battery-2x18650-longmount',sensor:'sensor-hcsr04',lineSensor:'lineSensor-tcrt5000',breadboard:'breadboard-mini170',powerSwitch:'power-switch',auxSwitch:null,servo:null,auxServo:null,fasteners:'fasteners-m3-kit'
+ chassis:'chassis-round-160',topPlate:'topPlate-round-160',motorLeft:'motor-n20',motorRight:'motor-n20',wheelLeft:'wheel-n20-42',wheelRight:'wheel-n20-42',motorMounts:'mount-n20-round',standoffs:'standoffs-hex-35',caster:'caster-ball',casterRiser:'caster-riser-round',controller:'controller-uno',driver:'driver-l298n',battery:'battery-2x18650-longmount',sensor:'sensor-hcsr04',lineSensor:SMART_TCRT_AO_V19.id,breadboard:'breadboard-mini170',powerSwitch:'power-switch',auxSwitch:null,servo:null,auxServo:null,fasteners:'fasteners-m3-kit'
 });
 export const ROUND_V8_COMPATIBLE_BATTERIES=Object.freeze(['battery-2x18650-longmount','battery-holder-9v-open']);
 

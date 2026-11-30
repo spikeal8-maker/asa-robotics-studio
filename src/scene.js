@@ -5,6 +5,8 @@ import { createRobotModel } from './robot-model.js';
 import { createManipulatorModel } from './manipulator-v15.js';
 import { optimizeRobotViewV15 } from './render-detail-v15.js';
 import { createTrackSurfaceSamplerV15 } from './track-surface-v15.js';
+import {createInkSurfaceSamplerV19,inkWorldPointsV19,objectInkSurfaceV19,fieldSelectionContourV19,isFieldSupportV19} from './field-surfaces-v19.js';
+import {isRobotPoseLockedV19} from './field-lock-v19.js';
 import { fieldInkDepthV16, viewFrameIntervalV16 } from './field-decals-v16.js';
 import {createPenStrokeLayerV16} from './pen-strokes-v16.js';
 import { addModelEdges, updateModelEdges } from './model-edges.js';
@@ -13,7 +15,7 @@ import { createBalanceOverlay } from './balance-v7.js';
 import { stepSimulation, stepEditorPhysics, resetSimulation, invalidateSimulation, terrainHeight, propSupportHeight, tilePaths, beginObjectDrag, endObjectDrag, beginRobotDrag, endRobotDrag, placeRobotOnSurface, placeFieldObject, getCourseSummary } from './physics.js';
 import { isMovableFieldObject, fieldBounds, fieldHasBorders, pointerPlanePoint, pointerInsideCanvas } from './field-runtime-v9.js';
 import { fieldMouseAction, selectionPivot, pointerAxisCoordinate, resizedDimension, rotationDragAngle, canBeginFieldEdit, advanceFieldGesture, softSnapFieldPoint, fieldWallGridOffsets, fieldObjectEdgeTargets, fieldLineBounds, translatedFieldLine, rotatedFieldLine } from './field-interaction-v10.js';
-import { canResizeFieldObject, editableFieldDimensions, clampFieldDimensions, applyFieldPropertyPatch, getFieldObjectExtents, fieldObjectShape } from './field-properties-v10.js';
+import { canResizeFieldObject, editableFieldDimensions, fieldDimensionLimit, clampFieldDimensions, applyFieldPropertyPatch, getFieldObjectExtents, fieldObjectShape } from './field-properties-v10.js';
 
 import {fieldSurfaceMaterialV11,resolveFieldAppearance,createContinuousArchGeometry,createFieldBallModel} from './field-appearance-v11.js';
 import {advanceFieldFocusV17,selectionFootprintV17} from './field-camera-v17.js';
@@ -261,15 +263,17 @@ export function defaultLines() {
 }
 
 function lineRibbon(def, y = .006, terrainState=null) {
-  const pts = terrainState?subdivideFieldLine(def.points):(def.points || []).filter(p=>Array.isArray(p)&&Number.isFinite(+p[0])&&Number.isFinite(+p[1]));
-  const sample=terrainState?createTrackSurfaceSamplerV15(terrainState.objects):()=>0;
-  const vertices=[],indices=[],half=clamp(number(def.width,.02),.005,.12)/2;
+  const input=terrainState?inkWorldPointsV19(def,terrainState.objects):def.points;
+  const pts = terrainState?subdivideFieldLine(input):(input || []).filter(p=>Array.isArray(p)&&Number.isFinite(+p[0])&&Number.isFinite(+p[1]));
+  const sample=terrainState?createInkSurfaceSamplerV19(terrainState.objects,def):()=>0;
+  const vertices=[],indices=[],valid=[],half=clamp(number(def.width,.02),.005,.12)/2;
   for(let i=0;i<pts.length;i++){
     const prev=pts[Math.max(0,i-1)],next=pts[Math.min(pts.length-1,i+1)];
     const dx=next[0]-prev[0],dz=next[1]-prev[1],len=Math.hypot(dx,dz)||1,nx=dz/len*half,nz=-dx/len*half;
     const ax=pts[i][0]+nx,az=pts[i][1]+nz,bx=pts[i][0]-nx,bz=pts[i][1]-nz;
-    vertices.push(ax,y+sample(ax,az),az,bx,y+sample(bx,bz),bz);
-    if(i<pts.length-1){const j=i*2;indices.push(j,j+1,j+2,j+1,j+3,j+2);}
+    const ay=sample(ax,az),by=sample(bx,bz);valid.push(ay!==null&&by!==null);
+    vertices.push(ax,y+(ay??0),az,bx,y+(by??0),bz);
+    if(i>0&&valid[i]&&valid[i-1]){const j=(i-1)*2;indices.push(j,j+1,j+2,j+1,j+3,j+2);}
   }
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));geo.setIndex(indices);geo.computeVertexNormals();
   // Ink shares the solid floor's depth and is composited before checkpoint
@@ -290,7 +294,7 @@ export function buildFieldAnnotation(def,state=null) {
   });
   const mesh=new THREE.Mesh(new THREE.PlaneGeometry(bounds.width,bounds.height),fieldInkDepthV16(new THREE.MeshBasicMaterial({color:texture?'#ffffff':def.color||'#29343d',map:texture,side:THREE.DoubleSide,toneMapped:false}),3));
   mesh.rotation.x=-Math.PI/2;mesh.userData.cpuLayer=-12;mesh.renderOrder=3;mesh.userData.selection={kind:'line',id:def.id};mesh.name='field-text';
-  const group=new THREE.Group();group.add(mesh);group.position.set(number(def.x),(state?createTrackSurfaceSamplerV15(state.objects)(number(def.x),number(def.z)):0)+inkHeight,number(def.z));group.rotation.y=number(def.rotation);return group;
+  const group=new THREE.Group();group.add(mesh);group.position.set(number(def.x),(state?createInkSurfaceSamplerV19(state.objects,def)(number(def.x),number(def.z))??0:0)+inkHeight,number(def.z));group.rotation.y=number(def.rotation);return group;
 }
 
 
@@ -332,7 +336,8 @@ function poseObject(group, def, state) {
     if(Array.isArray(def.quaternion))dynamic.quaternion.fromArray(def.quaternion);
     else if(def.type==='ball')dynamic.rotation.set(number(def.rollX),0,number(def.rollZ));
     else dynamic.quaternion.identity();
-    const shadow=group.getObjectByName('contact-shadow');if(shadow)shadow.position.y=(propSupportHeight(state,number(def.x),number(def.z),def.id)-group.position.y+.004)/scale;
+    const shadow=group.getObjectByName('contact-shadow');
+    if(shadow){const bottom=number(def.y)+fieldObjectDimensions(def).height/2-getFieldObjectExtents(def).y,support=propSupportHeight(state,number(def.x),number(def.z),def.id,bottom+.004);shadow.position.y=(Math.min(bottom,support)-group.position.y+.004)/scale;}
   }
   if(def.type==='zone'&&group.userData.zoneSurface){
     const passed=state.sim?.manipulatorTask?.completedZoneIds?.includes(def.id)||state.sim?.course?.events?.some(event=>event.id===def.id&&['checkpoint','finish','start'].includes(event.type));
@@ -416,6 +421,7 @@ export function createView(container, options = {}) {
   const selectionHelper = new THREE.Box3Helper(new THREE.Box3(), '#4361ee'); selectionHelper.material.transparent = true; selectionHelper.material.opacity = 0.9; selectionHelper.material.depthTest = false; selectionHelper.visible = false; selectionHelper.renderOrder = 30; scene.add(selectionHelper);
   const selectionHalo=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(Array.from({length:64},(_,i)=>new THREE.Vector3(Math.cos(i/64*TAU),0,Math.sin(i/64*TAU)))),new THREE.LineBasicMaterial({color:'#4f68df',transparent:true,opacity:.9,depthWrite:false,toneMapped:false}));
   selectionHalo.userData.cpuLineWidth=1.7;selectionHalo.userData.cpuDepthBias=0;selectionHalo.userData.cpuDepthTolerance=.0000002;selectionHalo.visible=false;selectionHalo.renderOrder=20;selectionHalo.raycast=()=>{};scene.add(selectionHalo);
+  let selectionContourKey='';
   const fieldGizmo=new THREE.Group();fieldGizmo.visible=false;fieldGizmo.name='field-transform-gizmo';scene.add(fieldGizmo);
   const gizmoHandles=[];
   if(kind==='field'&&!mini){
@@ -491,8 +497,15 @@ export function createView(container, options = {}) {
       const def=state.selected?.kind==='object'?state.objects.find(o=>o.id===state.selected.id)||{}:{},bounds=localBounds(root),footprint=selectionFootprintV17(def,bounds);
       const center=root.localToWorld(new THREE.Vector3(footprint.x,0,footprint.z));
       const yaw=state.selected?.kind==='robot'?number(state.sim.yaw):number(def.rotation);
-      selectionHalo.position.set(center.x,Math.max(.0004,number(root.position.y)+.0004),center.z);
-      selectionHalo.rotation.y=yaw;selectionHalo.scale.set(footprint.rx,1,footprint.rz);
+      const contourKey=state.selected?.kind==='object'?JSON.stringify([def.type,def.width,def.depth,def.height,def.radius,def.scale,def.rotation,def.quaternion,def.zoneType]):'ellipse';
+      if(contourKey!==selectionContourKey){
+        const points=state.selected?.kind==='object'?fieldSelectionContourV19(def):Array.from({length:64},(_,i)=>[Math.cos(i/64*TAU),Math.sin(i/64*TAU)]);
+        selectionHalo.geometry.dispose();selectionHalo.geometry=new THREE.BufferGeometry().setFromPoints(points.map(p=>new THREE.Vector3(p[0],0,p[1])));selectionHalo.geometry.computeBoundingBox();selectionContourKey=contourKey;
+      }
+      if(state.selected?.kind==='object'){
+        selectionHalo.position.set(number(def.x),Math.max(.0004,number(def.y)+fieldObjectDimensions(def).height/2-getFieldObjectExtents(def).y+.0004),number(def.z));
+        selectionHalo.rotation.y=def.type==='zone'||['ball','can','cup'].includes(def.type)?yaw:0;selectionHalo.scale.set(1,1,1);
+      }else{selectionHalo.position.set(center.x,Math.max(.0004,number(root.position.y)+.0004),center.z);selectionHalo.rotation.y=yaw;selectionHalo.scale.set(footprint.rx,1,footprint.rz);}
     }
     const object=state.selected?.kind==='object'?state.objects.find(o=>o.id===state.selected.id):null;
     fieldGizmo.visible=!!object&&!object.editLocked&&!mini&&['select','move','rotate'].includes(tool)&&!state.sim.running;
@@ -547,7 +560,7 @@ export function createView(container, options = {}) {
       if(nextFieldKey!==fieldKey){rebuildField();fieldKey=nextFieldKey;}
       updateFieldImage();
       const nextSizeKey=JSON.stringify(fieldDimensions(state));if(fieldSizeKey&&fieldSizeKey!==nextSizeKey)requestAnimationFrame(()=>{if(!disposed)setCamera(preset==='top'?'top':'perspective',true);});fieldSizeKey=nextSizeKey;
-      const nextLinesKey=JSON.stringify([state.lines||[],(state.objects||[]).filter(o=>isTerrainType(o.type)).map(o=>[o.type,o.x,o.z,o.y,o.rotation,o.width,o.depth,o.height,o.scale,o.physicsPosition,o.quaternion])]);
+      const nextLinesKey=JSON.stringify([state.lines||[],(state.objects||[]).filter(isFieldSupportV19).map(o=>[o.id,o.type,o.x,o.z,o.y,o.rotation,o.width,o.depth,o.height,o.scale,o.physicsPosition,o.quaternion])]);
       if(nextLinesKey!==linesKey){for(const line of lineGroups.values()){scene.remove(line);disposeObject(line);}lineGroups=new Map();for(const def of state.lines||[]){const mesh=buildFieldAnnotation(def,state);lineGroups.set(def.id,mesh);scene.add(mesh);}linesKey=nextLinesKey;}
       const modelKey=o=>JSON.stringify([o.type,o.width,o.height,o.depth,o.radius,o.color,o.material,o.lineWidth,o.lineColor,o.locked,o.inverted,o.variantId,o.zoneType,o.sequence,o.direction,o.bookTitle,o.surfacePattern,o.suctionSurface,o.inkEnabled]);
       const nextKey=JSON.stringify((state.objects||[]).map(o=>[o.id,modelKey(o)]));
@@ -686,6 +699,20 @@ export function createView(container, options = {}) {
     setRay(event);if(!raycaster.ray.intersectPlane(floorPlane,groundPoint))return null;
     const p=groundPoint.clone();if(constrain){const {width,depth}=fieldDimensions(state);p.x=clamp(p.x,-width/2,width/2);p.z=clamp(p.z,-depth/2,depth/2);}return p;
   }
+  function drawingAt(event,binding=null){
+    const ground=groundAt(event);if(!ground)return null;
+    if(binding?.kind==='ground')return {point:ground,surface:binding};
+    scene.updateMatrixWorld(true);setRay(event);
+    const groups=binding?.kind==='object'?[objectGroups.get(binding.objectId)].filter(Boolean):[...objectGroups.values()];
+    const hit=raycaster.intersectObjects(groups,true).find(item=>{
+      const id=item.object.userData.selection?.id,definition=state.objects.find(o=>o.id===id);
+      if(!definition||!isFieldSupportV19(definition)||item.object.userData.noPick||item.object.name==='contact-shadow')return false;
+      for(let node=item.object;node;node=node.parent)if(!node.visible)return false;
+      return item.face&&item.face.normal.clone().transformDirection(item.object.matrixWorld).y>.25;
+    });
+    if(hit){const definition=state.objects.find(o=>o.id===hit.object.userData.selection?.id);return {point:hit.point.clone(),surface:binding||objectInkSurfaceV19(definition)};}
+    return binding?.kind==='object'?null:{point:ground,surface:{kind:'ground'}};
+  }
   function fieldPoint(clientX,clientY,object=null){
     if(!pointerInsideCanvas(clientX,clientY,canvas.getBoundingClientRect()))return null;
     const event={clientX,clientY};let point=groundAt(event);if(!point)return null;
@@ -743,7 +770,7 @@ export function createView(container, options = {}) {
     return null;
   }
   function snapped(point,object=null,event={}){
-    const {width,depth}=fieldDimensions(state),ext=object?getFieldObjectExtents(object):null,marginX=ext?ext.x:.12,marginZ=ext?ext.z:.12;
+    const {width,depth}=fieldDimensions(state),ext=object?getFieldObjectExtents(object):null,marginX=Math.min(width/2,ext?ext.x:.12),marginZ=Math.min(depth/2,ext?ext.z:.12);
     const edgeTargets=object?fieldObjectEdgeTargets(object,state.objects||[]):[];
     const p=softSnapFieldPoint(point,{gridStep:number(state.field?.gridStep,FIELD_TILE_SIZE),distance:number(state.field?.snapDistance,.015),enabled:state.field?.snapEnabled!==false,altKey:!!event.altKey,edgeTargets,gridOffsets:fieldWallGridOffsets(object||{},number(state.field?.gridStep,FIELD_TILE_SIZE))});
     return{x:clamp(p.x,-width/2+marginX,width/2-marginX),z:clamp(p.z,-depth/2+marginZ,depth/2-marginZ)};
@@ -753,15 +780,16 @@ export function createView(container, options = {}) {
   function setDraft(points,color=state.field?.lineColor||'#29343d',width=number(state.field?.lineWidth,.02)){
     dirty=true;
     if(draftMesh){scene.remove(draftMesh);disposeObject(draftMesh);draftMesh=null;}
-    if(points.length>1){draftMesh=lineRibbon({points,width,color},.009,state);draftMesh.userData.cpuLayer=-7;scene.add(draftMesh);}
+    if(points.length>1){draftMesh=lineRibbon({points,width,color,surface:pointer?.surface},.00008,state);draftMesh.userData.cpuLayer=-7;scene.add(draftMesh);}
   }
   function removeDraft(){dirty=true;if(draftMesh){scene.remove(draftMesh);disposeObject(draftMesh);draftMesh=null;}}
   function eraseAt(event){
-    const p=groundAt(event);if(!p)return;
+    const pick=drawingAt(event);if(!pick)return;const p=pick.point;
     let nearest=null,best=Infinity;
     for(const line of state.lines||[]){
       if(pointer?.erased?.has(line.id))continue;
-      const pts=line.points||[];
+      const sample=createInkSurfaceSamplerV19(state.objects,line);if(sample(p.x,p.z)===null||Math.abs(sample(p.x,p.z)-p.y)>.005)continue;
+      const pts=inkWorldPointsV19(line,state.objects);
       for(let i=1;i<pts.length;i++){
         const a=pts[i-1],b=pts[i],dx=b[0]-a[0],dz=b[1]-a[1],den=dx*dx+dz*dz,t=den?clamp(((p.x-a[0])*dx+(p.z-a[1])*dz)/den,0,1):0;
         const dist=Math.hypot(p.x-a[0]-dx*t,p.z-a[1]-dz*t);
@@ -805,7 +833,7 @@ export function createView(container, options = {}) {
       const coordinate=pointerAxisCoordinate(raycaster.ray.origin,raycaster.ray.direction,data.center,data.axisVector);
       let delta=coordinate!==null&&data.startCoordinate!==null?coordinate-data.startCoordinate:-(event.clientY-pointer.startY)*2*Math.tan(camera.fov*Math.PI/360)*camera.position.distanceTo(data.center)/Math.max(100,canvas.clientHeight);
       const original=number(initial[data.key],fieldObjectDimensions(initial)[data.key]);
-      const size=resizedDimension(original,delta,{sign:data.sign,symmetric:false,snap:state.field?.snapEnabled!==false&&!event.altKey,step:number(state.field?.snapStep,.01),min:data.key==='height'?.005:.01,max:.3});
+      const size=resizedDimension(original,delta,{sign:data.sign,symmetric:false,snap:state.field?.snapEnabled!==false&&!event.altKey,step:number(state.field?.snapStep,.01),min:data.key==='height'?.005:.01,max:fieldDimensionLimit(initial,data.key)});
       const offset=(size-original)*data.sign/2;
       next=applyFieldPropertyPatch(initial,{...clampFieldDimensions(initial,{[data.key]:size}),x:number(initial.x)+data.axisVector.x*offset,z:number(initial.z)+data.axisVector.z*offset});
     }else{
@@ -815,7 +843,7 @@ export function createView(container, options = {}) {
     }
     Object.assign(pointer.object,next);placeFieldObject(state,pointer.object,next.x,next.z,{preserveBottom:true});objectsKey='';needsStateUpdate=true;updateStructures();needsStateUpdate=false;updatePoses();dirty=true;canvas.style.cursor='grabbing';if(event.pointerType!=='touch')event.stopPropagation();
   }
-  function commitLine(pointerState){if(pointerState.line){const line=pointerState.line;options.onLineMove?.(line.id,typeof line.text==='string'?{x:line.x,z:line.z,rotation:number(line.rotation)}:{points:line.points});}}
+  function commitLine(pointerState){if(pointerState.line){const line=pointerState.line;options.onLineMove?.(line.id,typeof line.text==='string'?{x:line.x,z:line.z,rotation:number(line.rotation)}:{points:line.points,surface:line.surface});}}
   function commitObject(pointerState){
     const obj=pointerState.object;if(!obj)return;
     const patch={};for(const key of ['x','y','z','rotation','width','height','depth','radius','quaternion','physicsPosition'])if(obj[key]!==undefined)patch[key]=obj[key];options.onMove?.(obj.id,patch);
@@ -840,10 +868,10 @@ export function createView(container, options = {}) {
       const hit=ruler?.isPointMode()?cast(event):null;
       if(hit)pointer={id:event.pointerId,startX:event.clientX,startY:event.clientY,measure:true,point:hit.point.clone(),surface:hit.object,moved:false,blocked:false};return;
     }
-    if(kind==='field'&&tool==='start'&&state.field?.robotEditLocked){options.onSelect?.({kind:'robot',id:'robot'});return;}
+    if(kind==='field'&&tool==='start'&&isRobotPoseLockedV19(state)){options.onSelect?.({kind:'robot',id:'robot'});return;}
     if(kind==='field'&&['draw','line','erase','start'].includes(tool)){
-      const point=groundAt(event);if(!point)return;
-      pointer={id:event.pointerId,startX:event.clientX,startY:event.clientY,mode:tool,points:[[point.x,point.z]],point,blocked:true,moved:false,erased:new Set()};
+      const pick=drawingAt(event);if(!pick)return;const {point,surface}=pick;
+      pointer={id:event.pointerId,startX:event.clientX,startY:event.clientY,mode:tool,points:[[point.x,point.z]],point,surface,blocked:true,moved:false,erased:new Set()};
       capture(event);beginEdit();if(tool==='erase')eraseAt(event);else if(tool==='start')setDraft([[point.x,point.z+.1],[point.x,point.z-.1]],'#6385e9',.025);return;
     }
     const gizmoHit=castGizmo(event);if(gizmoHit&&beginHandle(event,gizmoHit))return;
@@ -863,8 +891,8 @@ export function createView(container, options = {}) {
     }
     pointer={id:event.pointerId,startX:event.clientX,startY:event.clientY,selection,moved:false,blocked:isObject||isRobot||isLine,robot:isRobot};
     if(isObject){const obj=state.objects.find(o=>o.id===selection.id);if(obj){pointer.object=obj;pointer.initialObject=structuredClone(obj);pointer.x=number(obj.x);pointer.z=number(obj.z);pointer.rotation=number(obj.rotation);pointer.startQuaternion=objectQuaternion(obj);pointer.locked=!!obj.editLocked;pointer.blocked=!obj.editLocked;pointer.plane=new THREE.Plane(new THREE.Vector3(0,1,0),-hit.point.y);pointer.ground=partPlaneAt(event,pointer.plane)?.clone();}}
-    else if(isLine){const line=state.lines?.find(l=>l.id===selection.id);if(line){const bounds=fieldLineBounds(line);pointer.line=line;pointer.initialLine=structuredClone(line);pointer.x=bounds.x;pointer.z=bounds.z;pointer.locked=!!line.editLocked;pointer.blocked=!pointer.locked;pointer.plane=new THREE.Plane(new THREE.Vector3(0,1,0),-hit.point.y);pointer.ground=partPlaneAt(event,pointer.plane)?.clone();}}
-    else if(isRobot){pointer.locked=!!state.field?.robotEditLocked;pointer.blocked=!pointer.locked;pointer.x=number(state.sim.x);pointer.z=number(state.sim.z);pointer.rotation=number(state.sim.yaw);pointer.plane=new THREE.Plane(new THREE.Vector3(0,1,0),-hit.point.y);pointer.ground=partPlaneAt(event,pointer.plane)?.clone();}
+    else if(isLine){const line=state.lines?.find(l=>l.id===selection.id);if(line){if(line.surface?.kind==='object'){line.points=inkWorldPointsV19(line,state.objects);const support=state.objects.find(o=>o.id===line.surface.objectId);if(support)line.surface=objectInkSurfaceV19(support);}const bounds=fieldLineBounds(line);pointer.line=line;pointer.initialLine=structuredClone(line);pointer.x=bounds.x;pointer.z=bounds.z;pointer.locked=!!line.editLocked;pointer.blocked=!pointer.locked;pointer.plane=new THREE.Plane(new THREE.Vector3(0,1,0),-hit.point.y);pointer.ground=partPlaneAt(event,pointer.plane)?.clone();}}
+    else if(isRobot){pointer.locked=isRobotPoseLockedV19(state);pointer.blocked=!pointer.locked;pointer.x=number(state.sim.x);pointer.z=number(state.sim.z);pointer.rotation=number(state.sim.yaw);pointer.plane=new THREE.Plane(new THREE.Vector3(0,1,0),-hit.point.y);pointer.ground=partPlaneAt(event,pointer.plane)?.clone();}
     if(pointer.blocked)capture(event);else if(kind==='field'&&event.pointerType==='touch'){options.onSelect?.(selection);pointer.selected=true;retargetFieldCamera();}
   }
   function pointerMove(event){
@@ -881,7 +909,7 @@ export function createView(container, options = {}) {
     }
     if(pointer.mode){
       if(pointer.mode==='erase'){eraseAt(event);if(event.pointerType!=='touch')event.stopPropagation();return;}
-      const p=pointer.plane?partPlaneAt(event,pointer.plane):groundAt(event);if(!p)return;
+      const p=drawingAt(event,pointer.surface)?.point;if(!p)return;
       if(pointer.mode==='draw'){
         const last=pointer.points[pointer.points.length-1];if(Math.hypot(p.x-last[0],p.z-last[1])>.008&&pointer.points.length<1200)pointer.points.push([p.x,p.z]);
         setDraft(pointer.points);
@@ -933,11 +961,11 @@ export function createView(container, options = {}) {
       if(saved.mode==='draw'||saved.mode==='line'){
         const last=saved.lastPoint||saved.point,points=saved.mode==='line'?[saved.points[0],[last.x,last.z]]:simplifyPoints(saved.points);
         const length=points.reduce((sum,p,i)=>i?sum+Math.hypot(p[0]-points[i-1][0],p[1]-points[i-1][1]):sum,0);
-        if(points.length>1&&length>.015)options.onLineCreate?.({id:'line-'+Date.now().toString(36),points,width:clamp(number(state.field?.lineWidth,.02),.005,.12),color:state.field?.lineColor||'#29343d'});
+        if(points.length>1&&length>.015)options.onLineCreate?.({id:'line-'+Date.now().toString(36),points,surface:saved.surface,width:clamp(number(state.field?.lineWidth,.02),.005,.12),color:state.field?.lineColor||'#29343d'});
       }else if(saved.mode==='start'){
         const p=snapped(saved.point),last=saved.lastPoint||saved.point,dx=last.x-saved.point.x,dz=last.z-saved.point.z;
         const yaw=Math.hypot(dx,dz)>.06?Math.atan2(-dx,-dz):number(state.field?.start?.yaw);
-        options.onStartChange?.({...p,yaw});
+        options.onStartChange?.({...p,y:saved.point.y,yaw});
       }
       removeDraft();
     }else if(saved.moved&&saved.blocked){
@@ -1007,7 +1035,7 @@ export function createView(container, options = {}) {
     setState(next){if(next)state=next;if(!active||!visible||document.hidden){needsStateUpdate=true;dirty=true;return;}const key=visualKey();if(key!==lastVisualKey){lastVisualKey=key;needsStateUpdate=true;dirty=true;}},
     setActive,
     isActive:()=>active&&visible&&!document.hidden,
-    getRenderStats:()=>({renderer:renderer.isSoftwareRenderer?'canvas3d':'webgl2',frames:renderCount,cameraPosition:camera.position.toArray(),cameraTarget:controls.target.toArray(),selectionRadius:selectionHalo.visible?[selectionHalo.scale.x,selectionHalo.scale.z]:null,poseUpdates:poseUpdateCount,triangles:renderer.info?.render?.triangles||0,calls:renderer.info?.render?.calls||0}),
+    getRenderStats:()=>({renderer:renderer.isSoftwareRenderer?'canvas3d':'webgl2',frames:renderCount,cameraPosition:camera.position.toArray(),cameraTarget:controls.target.toArray(),selectionRadius:selectionHalo.visible?[Math.max(Math.abs(selectionHalo.geometry.boundingBox?.min.x??-1),Math.abs(selectionHalo.geometry.boundingBox?.max.x??1))*selectionHalo.scale.x,Math.max(Math.abs(selectionHalo.geometry.boundingBox?.min.z??-1),Math.abs(selectionHalo.geometry.boundingBox?.max.z??1))*selectionHalo.scale.z]:null,poseUpdates:poseUpdateCount,triangles:renderer.info?.render?.triangles||0,calls:renderer.info?.render?.calls||0}),
     setCamera,
     getFieldPoint:fieldPoint,
     setCatalogPreview,

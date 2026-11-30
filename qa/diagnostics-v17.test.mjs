@@ -5,8 +5,9 @@ import crypto from 'node:crypto';
 import vm from 'node:vm';
 import {JSDOM} from 'jsdom';
 import {createStudioDiagnosticsV17,classifyDiagnosticErrorV17,diagnosticEnvironmentV17} from '../src/studio-diagnostics-v17.js';
-import {normalizeProgramV14,templateProgramV17,templateArmProgramV15,stepProgramV14,resetProgramV14} from '../src/program-runtime-v14.js';
+import {normalizeProgramV14,templateProgramV17,templateProgramV19,templateArmProgramV15,stepProgramV14,resetProgramV14} from '../src/program-runtime-v14.js';
 import {prepareSourceProgramV17,stepSourceProgramV17,resetSourceProgramV17} from '../src/program-source-runtime-v17.js';
+import {resetMotorTelemetryV19} from '../src/motor-telemetry-v19.js';
 
 const checks=[],failures=[];
 const check=(name,fn)=>test(name,async()=>{try{await fn();checks.push(name);}catch(error){failures.push({name,error:error.message});throw error;}});
@@ -84,7 +85,7 @@ check('actual menu exports JSON on click and exposes the fixed source/license li
 });
 function runtimeHarness(){
   const state={program:normalizeProgramV14({workspace:templateProgramV17('straight','simple',{speed:30})}),sim:{running:false,time:0,left:0,right:0},robot:{parts:{}},circuit:{},field:{},view:{},objects:[],tab:'field'},messages=[];
-  const diagnostics=createStudioDiagnosticsV17({getState:()=>state}),noop=()=>{},context=vm.createContext({state,diagnostics,views:[],manual:{forward:0,turn:0},pressed:new Set(),baselineObjects:[],clone:structuredClone,clamp:(x,a,b)=>Math.max(a,Math.min(b,x)),prepareSourceProgramV17,stepSourceProgramV17,resetSourceProgramV17,stepProgramV14,resetProgramV14,normalizeProgramV14,templateProgramV17,templateArmProgramV15,
+  const diagnostics=createStudioDiagnosticsV17({getState:()=>state}),noop=()=>{},context=vm.createContext({state,diagnostics,views:[],manual:{forward:0,turn:0},pressed:new Set(),baselineObjects:[],clone:structuredClone,clamp:(x,a,b)=>Math.max(a,Math.min(b,x)),prepareSourceProgramV17,stepSourceProgramV17,resetSourceProgramV17,stepProgramV14,resetProgramV14,normalizeProgramV14,templateProgramV17,templateProgramV19,templateArmProgramV15,resetMotorTelemetryV19,
     normalizeRobot:noop,getAssemblyIssues:()=>[],fieldAudio:null,fieldImageStatus:()=>({status:'ready'}),toast:message=>messages.push(message),...Object.fromEntries(['renderToolbar','updateMetrics','refreshViews','renderInspector','markDirty','updateSaveStatus','invalidateSimulation'].map(name=>[name,noop])),
     localStorage:{setItem(){const error=new Error('private student content');error.name='QuotaExceededError';throw error;}},STORE:'private',projectData:()=>state,window:{Robotics3D:{resetSimulation(s){s.sim.time=0;}}}});
   vm.runInContext(['pause','stop','play','reset','programDriveStep','saveProject'].map(productionFunction).join('\n'),context);return {state,context,diagnostics,messages};
@@ -99,7 +100,7 @@ check('production compile/runtime/storage failures record normalized codes witho
   h.context.saveProject();const last=h.diagnostics.snapshot().events.at(-1);assert.equal(last.event,'storage.failure');assert.equal(last.code,'storage_quota');assert.equal(last.operation,'project_save');assert.equal(h.diagnostics.serialize().includes('privateStudentSolution'),false);assert.equal(h.diagnostics.serialize().includes('private student'),false);
 });
 after(()=>{
-  const files=['src/studio-diagnostics-v17.js','src/main.js','qa/diagnostics-v17.test.mjs'];
+  const files=['src/studio-diagnostics-v17.js','src/main.js','src/motor-telemetry-v19.js','src/program-runtime-v14.js','qa/diagnostics-v17.test.mjs'];
   const sourceSha256=Object.fromEntries(files.map(file=>[file,crypto.createHash('sha256').update(fs.readFileSync(new URL('../'+file,import.meta.url))).digest('hex')]));
   fs.writeFileSync(new URL('../assets/validation/diagnostics-v17.json',import.meta.url),JSON.stringify({revision:17,suite:'diagnostics',passed:checks.length,failed:failures.length,checks,failures,sourceSha256,memoryOnly:true,actualProductionLifecycle:true,DOMEvents:true,browserDownloadDialog:false,automaticNetworkTransmission:false},null,2)+'\n');
 });

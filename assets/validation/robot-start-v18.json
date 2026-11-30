@@ -1,7 +1,7 @@
 {
   "revision": 18,
   "suite": "robot-start-and-persistence",
-  "passed": 17,
+  "passed": 22,
   "failed": 0,
   "scope": "Actual production main handlers, production physics and source executor; real field-panel DOM clicks and actual scene transforms with renderer boundary capture. Browser layout and physical robot are not covered.",
   "checks": [
@@ -70,19 +70,39 @@
       "passed": true
     },
     {
-      "name": "actual compact robot panel places the two buttons together, dispatches return and disables it when locked",
+      "name": "actual compact robot panel places the two buttons together, dispatches return and protects only during a running program",
+      "passed": true
+    },
+    {
+      "name": "v19 new document has empty hats and a running-only lock; saved old programs are preserved",
+      "passed": true
+    },
+    {
+      "name": "v19 live object property gesture creates one undo entry and one authored delta",
+      "passed": true
+    },
+    {
+      "name": "v19 copied surface ink cannot create a dangling support after its platform is deleted",
+      "passed": true
+    },
+    {
+      "name": "v19 authored shell thickness survives a manual inspector edit, save and reload",
+      "passed": true
+    },
+    {
+      "name": "v19 arm task selection preserves the entire previous family program before applying preset settings",
       "passed": true
     }
   ],
   "sourceSha256": {
-    "src/main.js": "a2a6c04355e1505bd3a6413912c07f534ca4418850ff219ccaac177b62c95c5b",
-    "src/field-authoring-v18.js": "222c510edf4952b4f2f875d879e03217de494c3cf1f7c7e737464b38d948a09e",
-    "qa/main-dependencies-v17.mjs": "db2d1f8f5806ab003efbabc025883cdd1ef4f56652e69bed94acade1a7f707eb",
+    "src/main.js": "e3d5211cd4c0398bb442174f4a4afe262fe52cf1bb0d8a9d2c331ca1017d2076",
+    "src/field-authoring-v18.js": "bb47e308ad8e667ce851486686a187301254644cce46d7af9cd7b93e86b0ee33",
+    "qa/main-dependencies-v17.mjs": "620bad4e9396bce7c29cd482f2c43885675d89f047b56c15a2a7cfd8e051ac57",
     "src/field-start-v18.js": "44725a45fa1302b3435ddfacf3edbd4cf7b6191241cb0dec4669048e62153cb0",
-    "src/field-ui-v9.js": "857aa3948e43aed99bc0b5204d758fa1e07200f712162121a7c1d8715718f747",
-    "src/physics.js": "f96cc4955194e098e51900a39cf111b502d5e42019a781e73850a9cd14ebb4a5",
-    "src/manipulator-v15.js": "ce44e080264be421b72ab9cad27af97eb51f2c49796350a006d8054660d16872",
-    "src/field-runtime-v9.js": "aa08309310bd8897f695458d1971e96464c6bd7bf01de3d2180e1976a356ae85",
-    "qa/robot-start-v18.test.mjs": "3a31ecb29db9b0577722fc7d59c483155b6ea9b6e8c9b21814561ab6548f199c"
+    "src/field-ui-v9.js": "a2750fb46087104c6d388d24729c345b784d4c1e2ee7ea5212f629f7f1c82acd",
+    "src/physics.js": "ddc296fbc2fba2cc9762bac24ac373d365707505d801a678128c3a982b2bc6b9",
+    "src/manipulator-v15.js": "585cf09f5796cdced0a043f4910456d7f742d90c47664fc6babaa7c83e0db30c",
+    "src/field-runtime-v9.js": "0b4313647f4b365f4bcfa08a497064c7043d6184600185aaa82199087b57eb94",
+    "qa/robot-start-v18.test.mjs": "cc26240629e9fbab5cdd0a5428c3c1c2f69cad3107923d9eee564bfcef53b651"
   }
 }

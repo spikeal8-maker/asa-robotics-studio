@@ -1,0 +1,91 @@
+{
+  "revision": 19,
+  "status": "PASS",
+  "reviewer": "release_review_v19",
+  "highCriticalFindings": 0,
+  "productFiles": 138,
+  "productDigestSha256": "fd15c78d30f26980b7797bde7b70ee4c30a0548f1d862c30fa115b9bf68b8786",
+  "mainSha256": "e3d5211cd4c0398bb442174f4a4afe262fe52cf1bb0d8a9d2c331ca1017d2076",
+  "method": "Independent read-only review and actual production main/Blocks/C++/Python execution; no changes to product or reports",
+  "checks": {
+    "actualMain": 7,
+    "programExecution": 9,
+    "portablePresets": 23,
+    "presetStartFinishZones30cm": 28,
+    "compiledArmPrograms": 12
+  },
+  "findingsResolved": [
+    "Full prior program snapshot before field preset overrides",
+    "Individual v19 report suite metadata",
+    "Valid bounded slice statuses"
+  ],
+  "limits": [
+    "Canonical gate and exact-SHA CI separate",
+    "Browser and physical device separate",
+    "No ASA Lab server/database integration"
+  ],
+  "observedAt": "2026-11-30T12:38:41.247973+00:00",
+  "supplement": {
+    "status": "PASS",
+    "highCriticalFindings": 0,
+    "scope": "Legacy QA fixtures for explicit v19 behavior and regenerated actual-model robot atlases; no guard weakening",
+    "spriteSha256": "6fbf1a753ec218f64812a1224185774b447d81d114cb6a6149f11e1c52e007ce",
+    "previewProvenanceSha256": "358da4521f8bef14de4bc5a1e746d4aa862518d8031f701018b84f36d95f2d54",
+    "unchangedCoreModules": 10,
+    "atlasFramesPerRobot": 24,
+    "atlasSourcesVerified": 12
+  },
+  "lodSupplement": {
+    "status": "PASS",
+    "highCriticalFindings": 0,
+    "renderDetailSha256": "42eeb09e2fb52bdfc8b47dd7de128c24c40c2eba46493834b7eb3d88b4d67304",
+    "scope": "Only field visual LOD 1.200 to 1.240 mm; all original thresholds retained; mini remains 2.000 mm",
+    "focusedChecks": 19,
+    "fieldTriangles": {
+      "TT": 71325,
+      "N20": 57860
+    },
+    "miniTriangles": {
+      "TT": 54995,
+      "N20": 44435
+    },
+    "mechanicalSourceHashesVerified": 15,
+    "atlasSourceHashesVerified": 12,
+    "independentFieldWheelRaycasts": "All five TT wheel windows remain open before and after reduction",
+    "productDigestScope": "Sorted JSON SHA-256 map of src/ plus build.mjs, package.json and package-lock.json"
+  },
+  "qaLifecycleSupplement": {
+    "status": "PASS",
+    "highCriticalFindings": 0,
+    "productUnchanged": true,
+    "checks": {
+      "diagnostics": 10,
+      "editorRecovery": 17,
+      "textRuntime": 27
+    },
+    "scope": "Real VM bindings, explicit former four-axis Arduino fixture, additional J5 fail-closed checks; all original behavioral and physical assertions preserved",
+    "physicalArmLanguageControlCases": 8,
+    "cubesPlacedPerCase": 2,
+    "comparedTransitions": 128,
+    "testSha256": {
+      "qa/diagnostics-v17.test.mjs": "7d25d9ce95ac91c522f69b358d01ea95b447b88f36c6576a923922f326752394",
+      "qa/editor-recovery-v17.test.mjs": "fbfbc47554e68623e25233f3c9e8325fe15a2fb15e305f601a035b482da31dcd",
+      "qa/text-runtime-v17.test.mjs": "fb4a6f50327b081ed9e8fb9d2c3ebc711d90e0f45eed4d33a0e8364784ab364e"
+    }
+  },
+  "ownerFeedbackPreservation": {
+    "originalSha256": "e5c16eb6351c2b314fed2aadc9cfa4569b5c08a3339dca5ee5e421dc10f07f62",
+    "repositorySha256": "fd496927d98b69014c462d889fc645f2b9f06bea48c0a8dd6f28a29d64c35173",
+    "note": "All original text and paragraph content retained. Only the redundant terminal empty line was normalized to one final LF for the repository whitespace gate."
+  },
+  "packagingToolSupplement": {
+    "status": "PASS",
+    "highCriticalFindings": 0,
+    "productUnchanged": true,
+    "packageValidatorSha256": "1b8b4d72eb2efdf31cc2cfc9285a146bb8d38cb3fbbbca74e75ecbe6e76a3992",
+    "actualCatalog": "PASS",
+    "independentlyRejectedInvalidCases": 25,
+    "sourceGuardAndLicensesPreserved": true,
+    "requiredFollowup": "Actual exact clean-commit package and full canonical GitHub CI of the new candidate before publication"
+  }
+}

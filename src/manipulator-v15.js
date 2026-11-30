@@ -2,22 +2,25 @@ import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 // Authored teaching mechanisms, not manufacturer CAD or a hardware calibration.
-// Serial servo arrangement: official Interbotix PincherX-100 specifications.
-// https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/px100.html
+// Serial five-axis arrangement: separate wrist tilt / roll, as in the official
+// ReactorX-150 reference. Dimensions and restricted teaching limits are ours.
+// https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/rx150.html
 // Parallel carrier / interchangeable tools: official Dobot Magician references.
 // https://www.dobot-robots.com/products/education/magician.html
 // https://www.dobot-robots.com/service/faq/337.html
 export const MANIPULATOR_PRESETS=Object.freeze([
-  {id:'arm-articulated',kind:'articulated',label:'Угловой',description:'4 оси · поворотная кисть'},
+  {id:'arm-articulated',kind:'articulated',label:'Угловой',description:'5 осей · наклон и вращение кисти'},
   {id:'arm-parallel',kind:'parallel',label:'Плоскопараллельный',description:'4 оси · параллелограмм'},
 ]);
-export const MANIPULATOR_LIMITS=Object.freeze([[-90,90],[0,85],[-60,85],[-90,90]]);
+export const MANIPULATOR_LIMITS=Object.freeze([[-90,90],[0,85],[-60,85],[-90,90],[-90,90]]);
+export function manipulatorJointCount(kindOrRobot){const kind=typeof kindOrRobot==='string'?kindOrRobot:kindOrRobot?.manipulator?.kind||kindOrRobot?.kind;return kind==='articulated'?5:4;}
+export function manipulatorJointLabels(kind){return kind==='parallel'?['Основание','Плечо','Вылет','Вращение кисти']:['Основание','Плечо','Локоть','Наклон кисти','Вращение кисти'];}
 export const MANIPULATOR_TOOLS=Object.freeze([
   {id:'gripper',label:'Захват',length:.066,maxMass:.18},
   {id:'suction',label:'Присоска',length:.066,maxMass:.12},
   {id:'pen',label:'Ручка',length:.084,maxMass:0},
 ]);
-export const MANIPULATOR_DIMENSIONS=Object.freeze({base:[.152,.040,.132],shoulderHeight:.085,upperLength:.135,foreLength:.147,parallelSeparation:.030});
+export const MANIPULATOR_DIMENSIONS=Object.freeze({base:[.152,.040,.132],shoulderHeight:.085,upperLength:.135,foreLength:.147,parallelSeparation:.030,wristExtension:.024});
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,Number.isFinite(+n)?+n:a));
 const radians=degrees=>degrees*Math.PI/180;
 const v=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z);
@@ -26,7 +29,7 @@ const toolDefinition=tool=>MANIPULATOR_TOOLS.find(t=>t.id===tool)||MANIPULATOR_T
 
 export function normalizeManipulator(raw){
   if(!raw||!['articulated','parallel'].includes(raw.kind))return null;
-  const defaults=raw.kind==='parallel'?[0,35,20,0]:[0,35,70,0];
+  const defaults=raw.kind==='parallel'?[0,35,20,0]:[0,35,70,0,0];
   const angles=defaults.map((fallback,i)=>clamp(raw.angles?.[i]??fallback,...MANIPULATOR_LIMITS[i]));
   const targets=angles.map((a,i)=>clamp(raw.targets?.[i]??a,...MANIPULATOR_LIMITS[i]));
   return {kind:raw.kind,angles,targets,gripper:clamp(raw.gripper??.65,0,1),targetGripper:clamp(raw.targetGripper??raw.gripper??.65,0,1),speed:clamp(raw.speed??60,5,120),tool:toolDefinition(raw.tool).id,toolActive:raw.toolActive===true};
@@ -45,7 +48,7 @@ export function setManipulatorToolActive(robot,active){
  * four-bar linkages, rather than a cosmetic counter-rotation of an open chain. */
 export function getManipulatorPose(robot){
   const arm=normalizeManipulator(robot?.manipulator);if(!arm)return null;
-  const [yaw,shoulder,elbow,wristAngle]=arm.angles.map(radians),{shoulderHeight,upperLength,foreLength,parallelSeparation}=MANIPULATOR_DIMENSIONS;
+  const [yaw,shoulder,elbow,wristAngle,wristRoll=0]=arm.angles.map(radians),{shoulderHeight,upperLength,foreLength,parallelSeparation,wristExtension}=MANIPULATOR_DIMENSIONS;
   const rotation=new THREE.Quaternion().setFromAxisAngle(axisY,yaw),base=v(0,shoulderHeight,0);
   const elbowPoint=v(0,shoulderHeight+upperLength*Math.cos(shoulder),-upperLength*Math.sin(shoulder)).applyQuaternion(rotation);
   const foreAngle=arm.kind==='parallel'?Math.PI/2+elbow:shoulder+elbow;
@@ -55,22 +58,22 @@ export function getManipulatorPose(robot){
   // J4 is relative to the forearm. The neutral flange has a 90-degree offset;
   // changing J2/J3 really rotates that flange in the serial mechanism.
   const toolPitch=arm.kind==='parallel'?0:Math.PI/2-foreAngle+wristAngle;
-  const toolRotation=rotation.clone().multiply(new THREE.Quaternion().setFromAxisAngle(axisX,toolPitch));
-  if(arm.kind==='parallel')toolRotation.multiply(new THREE.Quaternion().setFromAxisAngle(axisY,wristAngle));
-  const axis=v(0,-1,0).applyQuaternion(toolRotation),tcp=wrist.clone().addScaledVector(axis,toolDefinition(arm.tool).length),linkages=[];
+  const wristTiltRotation=rotation.clone().multiply(new THREE.Quaternion().setFromAxisAngle(axisX,toolPitch));
+  const toolRotation=wristTiltRotation.clone().multiply(new THREE.Quaternion().setFromAxisAngle(axisY,arm.kind==='parallel'?wristAngle:wristRoll));
+  const axis=v(0,-1,0).applyQuaternion(toolRotation),toolMount=wrist.clone().addScaledVector(axis,arm.kind==='articulated'?wristExtension:0),tcp=toolMount.clone().addScaledVector(axis,toolDefinition(arm.tool).length),linkages=[];
   if(arm.kind==='parallel')for(const side of [-1,1])for(const [stage,a,b]of [['upper',base,elbowPoint],['fore',elbowPoint,wrist]]){
     const lateral=v(side*.029,0,0).applyQuaternion(rotation),offset=v(0,parallelSeparation,0);
     const A=a.clone().add(lateral),B=b.clone().add(lateral),C=B.clone().add(offset),D=A.clone().add(offset);
     linkages.push({id:`${stage}-${side<0?'left':'right'}`,stage,side,points:[A,B,C,D]});
   }
-  return {arm,base,elbow:elbowPoint,wrist,tcp,axis,rotation,toolRotation,upperRotation,foreRotation,upperLength,foreLength,foreAngle,toolPitch,linkages};
+  return {arm,base,elbow:elbowPoint,wrist,toolMount,tcp,axis,rotation,wristTiltRotation,toolRotation,upperRotation,foreRotation,upperLength,foreLength,foreAngle,toolPitch,linkages};
 }
 
 /** Robot-local contract for physical attachments / contact ink. Callers apply
  * the robot's sim position and orientation once. Gripper 0 = closed, 1 = open. */
 export function getManipulatorToolPose(robot){
   const p=getManipulatorPose(robot);if(!p)return null;
-  const point=(x,y,z)=>v(x,y,z).applyQuaternion(p.toolRotation).add(p.wrist),definition=toolDefinition(p.arm.tool);
+  const point=(x,y,z)=>v(x,y,z).applyQuaternion(p.toolRotation).add(p.toolMount),definition=toolDefinition(p.arm.tool);
   return {kind:p.arm.tool,active:p.arm.toolActive,tcp:p.tcp,axis:p.axis,rotation:p.toolRotation,
     gripCenter:point(0,-.052,0),opening:.006+.060*p.arm.gripper,targetOpening:.006+.060*p.arm.targetGripper,
     closing:p.arm.targetGripper<p.arm.gripper-1e-4||p.arm.targetGripper<=.05,
@@ -85,7 +88,7 @@ function segment(id,a,b,width,depth,quaternion,style='link',extra={}){
 }
 export function getManipulatorCollisionBoxes(robot){
   const p=getManipulatorPose(robot);if(!p)return [];
-  const {arm,rotation,toolRotation:q}=p,parallel=arm.kind==='parallel',point=(x,y,z)=>v(x,y,z).applyQuaternion(q).add(p.wrist);
+  const {arm,rotation,toolRotation:q}=p,parallel=arm.kind==='parallel',point=(x,y,z)=>v(x,y,z).applyQuaternion(q).add(p.toolMount);
   const result=[
     part('arm-base',[0,.020,0],[.152,.040,.132],identity,'base'),
     part('arm-turret',[0,.057,0],[.104,.034,.104],rotation,'turret'),
@@ -98,6 +101,12 @@ export function getManipulatorCollisionBoxes(robot){
   // Joint housings own the trimmed end regions. The shell's contact envelope
   // remains the same size as its actual visible solid, with no invisible link.
   for(const spec of result)if(spec.style==='link')spec.size[1]-=spec.trim;
+  if(!parallel){
+    const mounted=(x,y,z)=>v(x,y,z).applyQuaternion(p.wristTiltRotation).add(p.wrist);
+    for(const side of [-1,1])result.push(part('arm-wrist-yoke-'+(side<0?'left':'right'),mounted(side*.022,-.006,0),[.006,.026,.028],p.wristTiltRotation,'wrist-yoke',{side}));
+    result.push(part('arm-wrist-roll',mounted(0,-.014,0),[.034,.020,.034],p.wristTiltRotation,'roll-wrist'));
+    result.push(part('arm-wrist-output',mounted(0,-.025,0),[.030,.004,.030],q,'roll-output'));
+  }
   for(const loop of p.linkages){
     const [A,B,C,D]=loop.points,orientation=loop.stage==='upper'?p.upperRotation:p.foreRotation;
     const rod=segment('arm-parallel-'+loop.id,D,C,.012,.012,orientation,'tie-rod');rod.size[1]+=.012;result.push(rod);
@@ -138,7 +147,7 @@ export function stepManipulator(state,dt){
   });
   state.sim||={};
   if(clear){raw.angles=arm.angles;raw.gripper=arm.gripper;state.sim.armBlocked=false;}else state.sim.armBlocked=true;
-  raw.tool=arm.tool;raw.toolActive=arm.toolActive;state.sim.left=0;state.sim.right=0;state.sim.speed=0;
+  raw.targets=arm.targets;raw.tool=arm.tool;raw.toolActive=arm.toolActive;state.sim.left=0;state.sim.right=0;state.sim.speed=0;
 }
 
 function roundedPlateGeometry(width,height,depth){
@@ -147,6 +156,14 @@ function roundedPlateGeometry(width,height,depth){
   for(const x of [-width*.38,width*.38])for(const z of [-depth*.36,depth*.36]){const hole=new THREE.Path();hole.absarc(x,z,.0036,0,Math.PI*2,true);shape.holes.push(hole);}
   const geometry=new THREE.ExtrudeGeometry(shape,{depth:height-.002,steps:1,bevelEnabled:true,bevelThickness:.001,bevelSize:.001,bevelSegments:1,curveSegments:5});
   geometry.rotateX(-Math.PI/2);geometry.translate(0,-height/2+.001,0);return geometry;
+}
+
+function linkSidePlateGeometry(height,depth,thickness){
+  const bevel=.0003,halfDepth=depth/2-bevel,halfHeight=height/2-bevel,r=Math.min(.004,depth/4),shape=new THREE.Shape();
+  shape.moveTo(-halfDepth+r,-halfHeight);shape.lineTo(halfDepth-r,-halfHeight);shape.quadraticCurveTo(halfDepth,-halfHeight,halfDepth,-halfHeight+r);shape.lineTo(halfDepth,halfHeight-r);shape.quadraticCurveTo(halfDepth,halfHeight,halfDepth-r,halfHeight);shape.lineTo(-halfDepth+r,halfHeight);shape.quadraticCurveTo(-halfDepth,halfHeight,-halfDepth,halfHeight-r);shape.lineTo(-halfDepth,-halfHeight+r);shape.quadraticCurveTo(-halfDepth,-halfHeight,-halfDepth+r,-halfHeight);
+  const opening=new THREE.Path();opening.absellipse(0,0,depth*.22,height*.29,0,Math.PI*2,true);shape.holes.push(opening);
+  const bodyDepth=thickness-2*bevel,geometry=new THREE.ExtrudeGeometry(shape,{depth:bodyDepth,steps:1,bevelEnabled:true,bevelThickness:bevel,bevelSize:bevel,bevelSegments:1,curveSegments:8});
+  geometry.rotateY(Math.PI/2);geometry.translate(-bodyDepth/2,0,0);return geometry;
 }
 
 /** Real mesh geometry shares frames and envelopes with collision geometry.
@@ -193,9 +210,13 @@ export function createManipulatorModel(config,onField=false){
       cylinder(frame,h*.15,w,mats.metal,[0,0,0],'x',false,16);flange(frame,h*.5,-w/2+.0017,h*.30);flange(frame,h*.5,w/2-.0017,h*.30);
       box(frame,w*.30,h*.18,.0012,mats.blue,[w*.12,h*.18,d/2-.0006],false,.0004);for(const y of [-h*.24,h*.24])screw(frame,[w*.23,y,-d/2+.0006],'z');
     }else if(spec.style==='link'){
-      box(frame,w-.0004,h,d-.0008,mats.shell,[0,0,0],true,.004);box(frame,w*.70,h*.72,.001,mats.white,[0,0,-d/2+.0007],true,.0004);box(frame,w*.70,h*.72,.001,mats.blue,[0,0,d/2-.0007],true,.0004);
-      for(const y of [-h*.33,h*.33])for(const x of [-w*.26,w*.26])screw(frame,[x,y,-d/2+.0006],'z',.00145);
-      box(frame,.001,h*.59,d*.40,mats.graphite,[w/2-.0005,0,0],false,.0003);
+      const thickness=.004;
+      for(const side of [-1,1])mesh(frame,cached('link-side:'+h+':'+d,()=>linkSidePlateGeometry(h,d,thickness)),side<0?mats.shell:mats.blue,[side*(w/2-thickness/2-.0002),0,0],true,'open-link-side');
+      for(const end of [-1,1]){
+        box(frame,w-.0004,.009,d-.0004,mats.lightMetal,[0,end*(h/2-.0045),0],true,.0015);
+        cylinder(frame,.003,w-.0004,mats.lightMetal,[0,end*h*.34,0],'x',false,12);
+        for(const side of [-1,1])screw(frame,[side*(w/2-.0006),end*h*.34,0],'x',.0017);
+      }
     }else if(spec.style==='tie-rod'){
       const length=h-.012;box(frame,.006,length,.009,mats.lightMetal,[0,0,0],true,.002);
       for(const y of [-length/2,length/2]){cylinder(frame,.006,.010,mats.lightMetal,[0,y,0],'x',true,16);cylinder(frame,.003,.012,mats.graphite,[0,y,0],'x',false,12);screw(frame,[.0051,y,0],'x',.0020);screw(frame,[-.0051,y,0],'x',.0020);}
@@ -205,6 +226,17 @@ export function createManipulatorModel(config,onField=false){
     }else if(spec.style==='yaw-wrist'){
       box(frame,w,h*.70,d,mats.shell,[0,h*.15,0],true,.003);cylinder(frame,w/2,.007,mats.graphite,[0,-h/2+.0035,0],'y',true,24);cylinder(frame,w*.38,.010,mats.blue,[0,-h/2+.005,0],'y',true,24);
       for(const side of [-1,1])flange(frame,.011,side*(w/2-.0018),.0065);for(const x of [-.012,.012])screw(frame,[x,h/2-.0007,.012],'y');
+    }else if(spec.style==='wrist-yoke'){
+      mesh(frame,cached('wrist-yoke-plate',()=>linkSidePlateGeometry(h,d,w-.0004)),mats.lightMetal,[0,0,0],true,'tilting-wrist-yoke');
+      for(const y of [-h*.34,h*.34])screw(frame,[spec.side*(w/2-.0006),y,0],'x',.0018);
+    }else if(spec.style==='roll-wrist'){
+      cylinder(frame,w/2,h-.0004,mats.shell,[0,0,0],'y',true,24);cylinder(frame,w*.49,.004,mats.blue,[0,-h/2+.0022,0],'y',true,24);
+      for(let i=0;i<4;i++){const angle=Math.PI/4+i*Math.PI/2;screw(frame,[Math.sin(angle)*.012,h/2-.0006,Math.cos(angle)*.012],'y',.0015);}
+      box(frame,.004,.005,.0006,mats.graphite,[0,.001,d/2-.0004],false,.0002);
+    }else if(spec.style==='roll-output'){
+      cylinder(frame,w/2,h-.0004,mats.lightMetal,[0,0,0],'y',true,24);
+      for(let i=0;i<4;i++){const angle=i*Math.PI/2;screw(frame,[Math.sin(angle)*.010,h/2-.0006,Math.cos(angle)*.010],'y',.0014);}
+      box(frame,.006,.0006,.004,mats.blue,[.010,-h/2+.0003,0],false,.0002);
     }else if(spec.style==='gripper-body'){
       box(frame,w,.010,.021,mats.lightMetal,[0,-h/2+.005,0],true,.002);box(frame,.035,h-.0004,.034,mats.shell,[0,0,0],true,.004);box(frame,.026,h*.67,d,mats.blue,[0,h*.08,0],true,.003);cylinder(frame,.016,.004,mats.metal,[0,h/2-.002,0],'y',true,20);
       for(const x of [-w*.39,w*.39])screw(frame,[x,-h/2+.004,.010],'z',.0014);for(let i=0;i<9;i++)box(frame,.001,.003,.003,mats.graphite,[(i-4)*.007,-h/2+.007,.011],false,.0003);

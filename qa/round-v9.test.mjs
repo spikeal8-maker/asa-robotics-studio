@@ -53,7 +53,7 @@ test('front / wide / near line layouts have drilled holes for every supported co
   const c={...config,roundLineLayout,lineSensorCount},nodes=getRoundLinePlacements(c);assert.equal(nodes.length,lineSensorCount);
   for(const node of nodes){assert.ok(node.hole[1]<-.0085);assert.ok(drilled(...node.hole));}
  }
- const points=getRobotLineSensorPoints(config);assert.equal(points.length,2);for(const p of points){near(p.y,.01215);near(p.z,-.069);near(Math.abs(p.x),.012);}
+ const points=getRobotLineSensorPoints(config);assert.equal(points.length,2);for(const p of points){near(p.y,.010);near(p.z,-.066);near(Math.abs(p.x),.012);}
 });
 
 test('range upper and underside placements expose real acoustic height and a through-wire window',()=>{

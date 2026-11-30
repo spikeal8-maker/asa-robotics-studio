@@ -1,0 +1,355 @@
+{
+  "revision": 19,
+  "passed": 65,
+  "failed": 0,
+  "suites": [
+    {
+      "name": "field-inspector",
+      "report": "assets/validation/field-inspector-v19.json",
+      "passed": 15,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "terminal cards show the final 30 cm default and exact custom zone sizes survive export",
+          "passed": true
+        },
+        {
+          "name": "a zone optical checkbox changes real rim reflectance independently of hidden-course triggers",
+          "passed": true
+        },
+        {
+          "name": "colour samples operate actual mark and drawing selections through keyboard-accessible native controls",
+          "passed": true
+        },
+        {
+          "name": "material swatches change the model and expose real hollow-wall mass controls",
+          "passed": true
+        },
+        {
+          "name": "numeric drag updates real ramp geometry and slope live while recording only one undo snapshot",
+          "passed": true
+        },
+        {
+          "name": "cancelled scrub restores the actual model; modifier precision, bounds and click-only actions are stable",
+          "passed": true
+        },
+        {
+          "name": "text and stroke numeric scrub commits model units without duplicate checkpoints",
+          "passed": true
+        },
+        {
+          "name": "interrupted scrub cleanup is reentrant-safe during refresh and installs one new transaction listener",
+          "passed": true
+        },
+        {
+          "name": "interrupted scrub cleanup is reentrant-safe during select and installs one new transaction listener",
+          "passed": true
+        },
+        {
+          "name": "arbitrary typed rotation composes with legacy 90 degrees and keeps physical contact",
+          "passed": true
+        },
+        {
+          "name": "the circular dial previews from the original pose, supports keyboard and cancels without accumulated error",
+          "passed": true
+        },
+        {
+          "name": "dial apply preserves a chosen axis and zone exact rotation remains editable and serializable",
+          "passed": true
+        },
+        {
+          "name": "robot protection updates live: stopped and paused controls edit, running controls reject changes",
+          "passed": true
+        },
+        {
+          "name": "the image shortcut reveals upload and attached image scale, translation and arbitrary rotation persist",
+          "passed": true
+        },
+        {
+          "name": "every preset and saved field card displays actual dimensions, and dirty header keeps size metadata",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "terrain",
+      "report": "assets/validation/terrain-v19.json",
+      "passed": 12,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "metre-sized structures preserve the contact plane, precise angles and their estimated mass",
+          "passed": true
+        },
+        {
+          "name": "PVC and cardboard have adjustable closed walls; solid materials use their entire volume",
+          "passed": true
+        },
+        {
+          "name": "a bridge, a box on its roof and a rotated arch keep separate upper and lower support levels",
+          "passed": true
+        },
+        {
+          "name": "object ink follows upper and stacked surfaces, then moves with its bound support",
+          "passed": true
+        },
+        {
+          "name": "saved field bindings and shell thickness survive round trip while invalid anchors and dangling supports are rejected",
+          "passed": true
+        },
+        {
+          "name": "actual optical rays read paint only on the physical surface and use the rendered material colour",
+          "passed": true
+        },
+        {
+          "name": "visible selection uses object contours and 30 cm start/finish use rounded rectangles",
+          "passed": true
+        },
+        {
+          "name": "checkpoint visibility, optical ink and physical floor are independent",
+          "passed": true
+        },
+        {
+          "name": "a real top-view drawing gesture selects the highest stacked mesh and emits a saved binding",
+          "passed": true
+        },
+        {
+          "name": "native tennis geometry has a joined two-panel seam and a bounded felt nap",
+          "passed": true
+        },
+        {
+          "name": "the complete three-level course runs on both robots from the same saved sensor blocks",
+          "passed": true
+        },
+        {
+          "name": "focused source files remained unchanged during the run",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "program-learning",
+      "report": "assets/validation/program-learning-v19.json",
+      "passed": 12,
+      "failed": 0,
+      "checks": [
+        "new projects expose exactly two empty hats and cannot start an example implicitly",
+        "actual native Scratch marks detached stacks inactive, preserves them and executes only after connection",
+        "combined motors and pivot commands execute with matching C++ and Python meanings",
+        "motor reporters read the host values in blocks and in the actual ASA text interpreter",
+        "unavailable or invalid motor telemetry stops execution instead of manufacturing zero",
+        "virtual encoder and power API stay outside the Arduino profile",
+        "lesson templates respond to sensor observations and their generated programs really execute",
+        "learning pane switches derived Python/C++ without modifying editable source drafts",
+        "articulated fifth joint has real bounded runtime targets and parallel arms reject it",
+        "native joint selectors offer five articulated axes and four parallel axes",
+        "new analog AO board uses the same real input polarity in blocks and generated hardware helpers",
+        "generated two-motor and pivot hardware helpers compile and drive actual stubbed pins"
+      ]
+    },
+    {
+      "name": "robot-sensors",
+      "report": "assets/validation/robot-sensors-v19.json",
+      "passed": 7,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "new TT/N20 presets use real AO modules near the wheels, while saved KY-033 remains digital",
+          "passed": true
+        },
+        {
+          "name": "visible Smart AO reference has the specified envelope and two optical windows",
+          "passed": true
+        },
+        {
+          "name": "the two perforated encoder disks rotate with their wheels, optical readers stay fixed",
+          "passed": true
+        },
+        {
+          "name": "production optics and analog pin retain dark/bright polarity for Smart AO",
+          "passed": true
+        },
+        {
+          "name": "existing circuit maps a Smart AO signal to A0 without relabelling it as digital KY-033",
+          "passed": true
+        },
+        {
+          "name": "surface anchors, shell material and large objects survive strict field/project mark transport",
+          "passed": true
+        },
+        {
+          "name": "attached ink keeps its source frame when its support moves and the field shrinks",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "motor-telemetry",
+      "report": "assets/validation/motor-telemetry-v19.json",
+      "passed": 5,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "both motor reporters are finite before the first simulation step",
+          "passed": true
+        },
+        {
+          "name": "signed shaft angle, revolutions and 20-slot count agree without double integration",
+          "passed": true
+        },
+        {
+          "name": "power responds to an explicit load and to PWM, and is zero without power",
+          "passed": true
+        },
+        {
+          "name": "DC response under a real external force slows and consumes more estimated power",
+          "passed": true
+        },
+        {
+          "name": "production fixed-step physics reports the actual wheel angle for both default robots",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "manipulator",
+      "report": "assets/validation/manipulator-v19.json",
+      "passed": 14,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "old four-value serial poses append neutral J5 while parallel imports remain four axes",
+          "passed": true
+        },
+        {
+          "name": "serial J5 rotates the real output flange about the tilted tool axis without changing TCP or J4 housing",
+          "passed": true
+        },
+        {
+          "name": "real control DOM shows and updates J5, retains focused input, and binds manual J5 to main",
+          "passed": true
+        },
+        {
+          "name": "actual main saves authored J5 through manual preview, program execution, pause, stop, reset and import",
+          "passed": true
+        },
+        {
+          "name": "all task poses have exact vertical tool solutions and unreachable requests fail explicitly",
+          "passed": true
+        },
+        {
+          "name": "all six fields load visible finite programs with the right arm, tool and unchanged 256-node budget",
+          "passed": true
+        },
+        {
+          "name": "articulated/transfer: actual main and VM grasp, lift, rotate, release and settle every cube",
+          "passed": true
+        },
+        {
+          "name": "articulated/sort: actual main and VM grasp, lift, rotate, release and settle every cube",
+          "passed": true
+        },
+        {
+          "name": "parallel/transfer: actual main and VM grasp, lift, rotate, release and settle every cube",
+          "passed": true
+        },
+        {
+          "name": "parallel/sort: actual main and VM grasp, lift, rotate, release and settle every cube",
+          "passed": true
+        },
+        {
+          "name": "a real suction constraint transmits pure serial J5 rotation to its raised cube",
+          "passed": true
+        },
+        {
+          "name": "articulated/draw: physical pen writes one continuous contour, then lifts without a fabricated score",
+          "passed": true
+        },
+        {
+          "name": "parallel/draw: physical pen writes one continuous contour, then lifts without a fabricated score",
+          "passed": true
+        },
+        {
+          "name": "editor placement and a removed cube cannot complete sorting; drawing without activation produces no ink",
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "sourceSha256": {
+    "src/field-ui-v9.js": "a2750fb46087104c6d388d24729c345b784d4c1e2ee7ea5212f629f7f1c82acd",
+    "src/field-inspector-v19.js": "6153f06c3f8695b0d12190d4b3e1625a2f152c8632a1829d48ab520b30b659db",
+    "src/field-inspector-v19.css": "a20e486376b7ab58bcbc035b596b2dda2910ab312918911275a3cbe4954be4f3",
+    "src/field-controls-v14.js": "733ef30df323955db6586df2a0af4424218cc9ab504b85ae5c234e9be272cc4a",
+    "src/field-manager-ui-v12.js": "564b87d2f50a40ec52ccfa460a02c295c118b80a6aa84cdbf27cf185a6a5b173",
+    "src/field-image-controls-v13.js": "c0fc09d412d87024466e54a453e73159e5c613bace7ad71cb408064c61461375",
+    "src/field-properties-v10.js": "e1ab661e2a06040e3284139de646053b96b450549a7f38c73253ad1b6cfbbf14",
+    "src/field-geometry-v8.js": "569beb24b86669fe7ac11c7f2fbb69c405e351e97193f895bdf2081305d87c9e",
+    "src/field-catalog-v9.js": "ed980058d04425de1b3edc5585844a1e22810fa5caa05d905e37baf846084fe2",
+    "src/field-zones-v17.js": "850b9bf98091cca5ddea5a553ec28872313e9c70170ecdf4437b3bf9f9ce9422",
+    "src/field-runtime-v9.js": "0b4313647f4b365f4bcfa08a497064c7043d6184600185aaa82199087b57eb94",
+    "src/field-library-v12.js": "75bb5aafc782075010593a541edba809d25c6929859f4c605b7d9e0150d636a0",
+    "src/field-image-v13.js": "667cac7d719a0efcac2179b2818d823cef687b11ebabf723b42abd5bbde9a6aa",
+    "src/field-lock-v19.js": "ece5996de99ba003d12a1143ff34a96681c06dbf854bff9220244ca2d064081a",
+    "qa/field-inspector-v19.test.mjs": "b141a3b2499aeb1c02bafdfa3de62b770b9fb511d634faa53674591e495a42bf",
+    "assets/validation/field-inspector-v19.json": "9f4026ad96f41164134fa04a7ffa79bbddeeb7957d20dd9bb8e4aec81192cd95",
+    "src/field-surfaces-v19.js": "4211dff8a2bc61ea337c5a4f4459a2b384c4ffd1f046c5f319b38970ce1b2343",
+    "src/field-multilevel-v19.js": "9676d7db943415518c6d643c04acabb570566a38ca389242cceb57f1cdd31f3d",
+    "src/field-palette-v12.js": "b6eec2d417d928859ca22213c7d1e9aef5e821b2a24554e27a2ac884572750c7",
+    "src/field-appearance-v11.js": "be97a1d14fbacd4c6df9851b0472b2ed522fa4608c0267b378bc0fd104da7965",
+    "src/field-annotations-v11.js": "223ae875ade0d6b5be6e2fb806845789e8a33489ea311924e89a7b77ffe3eb33",
+    "src/scene.js": "ff4b6ba8b00a1149affbf37d109db05d8fc04092bd3f732ed781e1bbbb640cee",
+    "src/physics.js": "ddc296fbc2fba2cc9762bac24ac373d365707505d801a678128c3a982b2bc6b9",
+    "src/program-runtime-v14.js": "076eb24dc3fb070087ffef23fa96140bcb50218eb2046ff111dfbb7a5b7188b9",
+    "src/robot-presets-v14.js": "8cf7016f2c28238fbc4b5ff69ebea68837ef7adbb373248e06949aec90726898",
+    "src/robot-model.js": "2e23a23e9a0a8589497e7cdb787d1354b8b862a7379c511d40043afe87d91c89",
+    "src/line-sensor-v19.js": "58da2ad35448849b4027db7ce8820f0315828bedb074ccc195516a930332bfc2",
+    "src/drive-model-v17.js": "e5fbde0b707f6aa5689c08d1b0757260cc12e336cbc4b42285ef950c8d02905d",
+    "qa/terrain-v19.test.mjs": "9b071ca2767768399b2c6ec667a67e5067813d7c70b6214571467c2ce799a6a2",
+    "assets/validation/terrain-v19.json": "c927d40325d4bf573468de3455450d019b1f2a0efe3b3fc3a305fb1148b12795",
+    "src/program-learning-v19.js": "e293ed99f7cd89218a5a0b79f14ae3f611a70d6a2adb41283b41659b6ff9f58c",
+    "src/program-simple-v16.js": "dc2531c6728ba990b75b4ed0d15480e022eec6c7960a2692bacec1793fb201aa",
+    "src/program-simple-code-v16.js": "452594bf44ce9123608c4f6693c208747113c1f2f85379a4661f09d4fc9c9c5a",
+    "src/program-source-bridge-v17.js": "6a5395a82dd5b865de13b160a2a30b7877e9e49448520c227a51ddae9457e2c6",
+    "src/program-source-runtime-v17.js": "55d12040c3b6674b1e958a4a0f34144738f20782a782fb8c98ccf9fab8d9cf26",
+    "src/program-source-compiler-v17.js": "700f5e21168c5d5277479b40299d0385b2de048637f3ef079e2f1c4dc8936b59",
+    "src/program-editor-v14.js": "6347b0c0310550b2639ff3270534e5ea335ff0429eaca716837b61f6b06d03c7",
+    "src/program-ui-state-v17.js": "182a87be814a7dc1035f2dad774be43a281f5e6164b55a488fbf2fdce8ca083e",
+    "src/program-code-reference-v17.js": "4068f874e92b672b0fc5c4659470bf2815317abb12053aafad6645608565976f",
+    "src/scratch-workspace-v15.js": "3442e41b7afe2006607aed5e008b00b2b032a4a43d3a0b94238fca3b796ed76d",
+    "src/program-scratch-v15.css": "dcea19fcb07764b59e70be9223b233879d2e6f538a0954272a4f166e2920f927",
+    "qa/program-learning-v19.test.mjs": "e29d1c61f169ef1c5024aa1d4d85e121be1479450637f3a935806a709618eca7",
+    "assets/validation/program-learning-v19.json": "e082cf89d9848f043703823fc80708e0cc52b9a2a725b5197094aa8edf98b04e",
+    "src/line-sensor-v18.js": "1af6218e27d054eb0d0e9b2b895863532859e26097ee990656336f71e847f8de",
+    "src/catalog.js": "1e83bd3cad7ddcafff495243ecc0f920e4b6321674e16bc305d4823f9b2fa9e5",
+    "src/compatibility-v8.js": "a5c5f44363aeebbe18df57898bafb0a77bc7a5bc8c6f037328edbda377960ac5",
+    "src/assembly-layout-v6.js": "64c04574d9da67cb5604e9f0d5984800e653d62ebfab7594cc029d2ddbf3a063",
+    "src/round-platform-v8.js": "ce82baf3ed81625361c59d2e55f2550dbf1424365a9e51a93063766e46810127",
+    "src/layout-settings-v6.js": "cab9fef75dc93d7d16a85892a837b6f8604b71114ed0df75d89bea1cd439cfcd",
+    "src/electronics-view-v14.js": "fe90869a4a07490d37763b34b3d2d5eea669e28c2d9f62902ef501b192a4fb1d",
+    "qa/robot-sensors-v19.test.mjs": "29c0c2ab65cb8d2f56a56e16cac2b8c935abbca2a3bc16c4435a8a2de40c1324",
+    "assets/validation/robot-sensors-v19.json": "08845d1eca0f7363f3019598ac3d8dc214b98275e28c1bb537471420de3ac4a6",
+    "src/motor-telemetry-v19.js": "0ba7476e8890bfd5b89b289797d8d231a3a1dc827c093fcd6711ca756901fe5f",
+    "src/encoder-v19.js": "f6487a9c63f4a205d41d1400bcbc5279b990f207898596765f9171ffac28b4c9",
+    "qa/motor-telemetry-v19.test.mjs": "f1dc15382ac3bc1c559b06ced93ea1c2b1892a3902f3700d395d44b3f691fa0b",
+    "assets/validation/motor-telemetry-v19.json": "540628b92b27dd71f02092f6eb81ac6c2d49a7ab568bae2392c8b06b1fe3d582",
+    "src/manipulator-v15.js": "585cf09f5796cdced0a043f4910456d7f742d90c47664fc6babaa7c83e0db30c",
+    "src/manipulator-ui-v15.js": "e3f69058fae0fe5c2a334b61c1a720667822ee84b9dd0dfa32fed307754fb403",
+    "src/manipulator-v16.css": "00c3e14f44fc1e0f8e877970a0240a0a46a2348d1b5c5a3023e0de085191500e",
+    "src/manipulator-task-v17.js": "79aa87db0c7e149e530cd5a138f2433e504fdcf7916b75f645d50a18a71b79b5",
+    "src/manipulator-task-runtime-v17.js": "890c86758422ba0cda0409bca76d7b0c21a6d5836bf075fcf003c9f91d85a5df",
+    "src/manipulator-physics-v16.js": "4eecd068cc4820efdbfb6aec7a2477cf8d74011d7dce522c01420d06097f98d0",
+    "src/main.js": "e3d5211cd4c0398bb442174f4a4afe262fe52cf1bb0d8a9d2c331ca1017d2076",
+    "qa/main-dependencies-v17.mjs": "620bad4e9396bce7c29cd482f2c43885675d89f047b56c15a2a7cfd8e051ac57",
+    "qa/manipulator-v19.test.mjs": "466598bca0f80b7590c39e3b6fb08ecf03fca01d52d155bccc039c1b036f08cb",
+    "assets/validation/manipulator-v19.json": "ba3dfa1edf32dcf7861ef5d18e193bfc503ccf0d42bd81959f41d7060197ffb9",
+    "src/field-authoring-v18.js": "bb47e308ad8e667ce851486686a187301254644cce46d7af9cd7b93e86b0ee33",
+    "qa/collect-v19.mjs": "3c39db677e12bab54910d243899d6b9088415d40c9b8586abb69ab60f3640b46",
+    "qa/package-v19.py": "dc1f4dd6f67ec9b5c180df9dc71a823b602c86cf693bd1d09236efcd49327145",
+    "package.json": "8a2814cd0a156f9dd03731f6d17a7ef79f016eda6cf05d626cf8830bf243b803",
+    "build.mjs": "89f36e51788e45943a7bc689265d26058700520b39965c08a546bfa337f5b2b6"
+  },
+  "scope": "Executed owner-feedback v19 behavior: field inspector and atomic gestures, shell masses, surface-bound ink and underpass physics, complete sensor-driven multilevel laps, native Scratch and actual ASA text execution, new AO reference geometry, shaft/power model and articulated/parallel mechanisms. Full historical gate, browser layout, electrical calibration and manufactured hardware are separate.",
+  "physicalDeviceTest": false,
+  "nativeTouchGestureTest": false
+}

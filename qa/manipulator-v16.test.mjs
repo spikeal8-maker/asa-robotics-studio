@@ -42,7 +42,7 @@ for(const kind of ['articulated','parallel'])for(const tool of ['gripper','sucti
   const bounds=localBounds(frame),min=bounds.min.toArray(),max=bounds.max.toArray();spec.size.forEach((size,i)=>{assert.ok(min[i]>=-size/2-1e-6&&max[i]<=size/2+1e-6,`${spec.id}: geometry is covered by the contact shape`);assert.ok(max[i]-min[i]>=size*.70,`${spec.id}: contact shape fits the visible geometry`);});
  }
  const p=getManipulatorPose(robot),toolPose=getManipulatorToolPose(robot),end=getManipulatorCollisionBoxes(robot).filter(b=>b.id.startsWith(tool==='gripper'?'arm-finger-':tool==='suction'?'arm-suction-cup':'arm-pen-tip'));
- near(p.wrist.distanceTo(p.tcp),MANIPULATOR_TOOLS.find(t=>t.id===tool).length);vectorNear(p.tcp,toolPose.tcp);
+ near(p.toolMount.distanceTo(p.tcp),MANIPULATOR_TOOLS.find(t=>t.id===tool).length);vectorNear(p.tcp,toolPose.tcp);
  for(const spec of end){const tip=new THREE.Vector3(0,-spec.size[1]/2,0).applyQuaternion(new THREE.Quaternion().fromArray(spec.quaternion)).add(new THREE.Vector3().fromArray(spec.center));near(tip.clone().sub(p.tcp).dot(p.axis),0);}
  let triangles=0,meshes=0;const unique=new Set();model.group.traverse(n=>{if(n.isMesh){meshes++;triangles+=(n.geometry.index?.count||n.geometry.attributes.position.count)/3;unique.add(n.geometry);}});assert.ok(triangles<20000);assert.ok(meshes<230);measurements.geometry[kind+'/'+tool]={triangles,meshes,uniqueGeometries:unique.size,contactParts:getManipulatorCollisionBoxes(robot).length};
 });
@@ -75,7 +75,7 @@ check('actual main control bridge preserves the last fractional gripper command 
 check('gripper contacts have the same gap as their visible fingers and closing/release intent',()=>{
  const robot=robotFor();
  for(const opening of [0,.2,.65,1]){robot.manipulator.gripper=opening;robot.manipulator.targetGripper=0;const pose=getManipulatorToolPose(robot),p=getManipulatorPose(robot),boxes=getManipulatorCollisionBoxes(robot),inverse=p.toolRotation.clone().invert(),left=boxes.find(b=>b.id==='arm-finger-left'),right=boxes.find(b=>b.id==='arm-finger-right');
-  const a=new THREE.Vector3().fromArray(left.center).sub(p.wrist).applyQuaternion(inverse),b=new THREE.Vector3().fromArray(right.center).sub(p.wrist).applyQuaternion(inverse);near(b.x-a.x-left.size[0]/2-right.size[0]/2,pose.opening);assert.equal(pose.closing,true);
+  const a=new THREE.Vector3().fromArray(left.center).sub(p.toolMount).applyQuaternion(inverse),b=new THREE.Vector3().fromArray(right.center).sub(p.toolMount).applyQuaternion(inverse);near(b.x-a.x-left.size[0]/2-right.size[0]/2,pose.opening);assert.equal(pose.closing,true);
   robot.manipulator.targetGripper=1;assert.equal(getManipulatorToolPose(robot).closing,false);
  }
 });
@@ -100,7 +100,7 @@ check('pen can reach the contact band without its tip crossing the mounting plan
 });
 check('controls expose all three functional tools without losing joint / hold bindings',()=>{
  for(const kind of ['articulated','parallel'])for(const tool of ['gripper','suction','pen']){
-  const html=manipulatorControlsHTML(robotFor(kind,tool));for(const id of ['gripper','suction','pen'])assert.ok(html.includes(`data-arm-tool="${id}"`));assert.equal((html.match(/data-arm-joint="/g)||[]).length,4);assert.ok(html.includes('data-arm-tool-active="true"'));assert.ok(html.includes('data-action="arm-hold"'));assert.ok(html.includes('data-arm-tcp'));assert.ok(html.includes('Не копия CAD'));
+  const html=manipulatorControlsHTML(robotFor(kind,tool));for(const id of ['gripper','suction','pen'])assert.ok(html.includes(`data-arm-tool="${id}"`));assert.equal((html.match(/data-arm-joint="/g)||[]).length,kind==='articulated'?5:4);assert.ok(html.includes('data-arm-tool-active="true"'));assert.ok(html.includes('data-action="arm-hold"'));assert.ok(html.includes('data-arm-tcp'));assert.ok(html.includes('Не копия CAD'));
  }
 });
 check('real CPU raster distinguishes both mechanisms and all three tools with readable non-black housings',()=>{
@@ -112,5 +112,5 @@ check('real CPU raster distinguishes both mechanisms and all three tools with re
 });
 after(()=>{
  const files=['src/manipulator-v15.js','src/manipulator-ui-v15.js','src/manipulator-v16.css','src/main.js','src/program-runtime-v14.js','qa/manipulator-v16.test.mjs'];
- writeFileSync('assets/validation/manipulator-v16.json',JSON.stringify({revision:16,passed:checks.length,failed:failures.length,checks,failures,measurements,sourceSha256:Object.fromEntries(files.map(p=>[p,createHash('sha256').update(readFileSync(p)).digest('hex')])),references:[{url:'https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/px100.html',usedFor:'Serial four-axis servo arrangement; authored geometry, not imported CAD.'},{url:'https://www.dobot-robots.com/products/education/magician.html',usedFor:'Parallel educational arm reference; authored dimensions and linkages.'},{url:'https://www.dobot-robots.com/service/faq/337.html',usedFor:'Interchangeable gripper, suction cup and pen holder.'}],scope:'Forward kinematics, closed parallel linkages, actual mesh/contact alignment, tool state and TCP, bounded resources, mounting-plane contact band, controls, actual CPU raster. Physical grasp integration is separately tested by physics-v16; this is not manufacturing CAD or hardware certification.',physicalDeviceTest:false},null,2)+'\n');
+ writeFileSync('assets/validation/manipulator-v16.json',JSON.stringify({revision:16,passed:checks.length,failed:failures.length,checks,failures,measurements,sourceSha256:Object.fromEntries(files.map(p=>[p,createHash('sha256').update(readFileSync(p)).digest('hex')])),references:[{url:'https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/rx150.html',usedFor:'Serial five-axis servo arrangement with independent wrist tilt and roll; authored geometry, not imported CAD.'},{url:'https://www.dobot-robots.com/products/education/magician.html',usedFor:'Parallel educational arm reference; authored dimensions and linkages.'},{url:'https://www.dobot-robots.com/service/faq/337.html',usedFor:'Interchangeable gripper, suction cup and pen holder.'}],scope:'Forward kinematics, closed parallel linkages, actual mesh/contact alignment, tool state and TCP, bounded resources, mounting-plane contact band, controls, actual CPU raster. Physical grasp integration is separately tested by physics-v16; this is not manufacturing CAD or hardware certification.',physicalDeviceTest:false},null,2)+'\n');
 });

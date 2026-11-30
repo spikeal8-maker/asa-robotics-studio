@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 1,
+  "repository": "spikeal8-maker/asa-robotics-studio",
+  "development_policy": {
+    "mode": "direct_main"
+  },
+  "task": {
+    "id": "studio-v18-delivery",
+    "status": "completed",
+    "goal": "Доставить все сохранённые наработки v18 в main GitHub и обновить существующий публичный сайт после CI точной ревизии; сохранить проверяемые результаты и точку продолжения.",
+    "owner_authorization": {
+      "source": "Owner instruction in current conversation, 2026-11-30 Europe/Moscow",
+      "summary": "Владелец явно поручил продолжить список аудита, отправить все результаты и наработки в main GitHub и обновить существующий сайт, чтобы видеть и контролировать результат. Повторное согласование этих действий не требуется."
+    },
+    "checkpoint": "v18 опубликована на существующем публичном сайте из Sites source ff6b3994f59179d8e482ac951f48a4d7d746e4a0 после успешного CI точного GitHub commit cba27ab45392ac7ae9fe16d25ea6b7f46df3c1ab. Публичный browser smoke подтвердил редакторы Python/C++, отдельный QTR-1A AO и возврат робота на старт с Undo/Redo. Эта завершающая запись добавляет только результат поставки и снимок экрана; исполняемый HTML и source digest неизменны. CI содержащего запись коммита проверяется отдельно и не предсказывается внутри него."
+  },
+  "program": {
+    "controller": "Root agent coordinates existing owner-authorized recovery program",
+    "slices": [
+      {
+        "id": "last-bot-recovery",
+        "status": "completed",
+        "goal": "Reconcile attachments, source remote, mirror HEAD and exact-SHA CI.",
+        "evidence": "Initial v17 baseline: Sites f6b124979de366de33a621e0a98c944f999e115c, GitHub 526fe5e5635f41348fe4286f6940dac235f1b008 / run 46317021730 success. Subsequent recovery verified durable v18 source 3531f9cc7543a98393d132605f5b3774d19faa79, all 588 manifest inputs and full local canonical PASS; recovered v18 is now delivered."
+      },
+      {
+        "id": "program-editor",
+        "status": "completed",
+        "goal": "Working C++/Python highlighting, indentation, supported suggestions/reference, compact UI and Cyrillic Ctrl+S.",
+        "owner": "programming_audit"
+      },
+      {
+        "id": "start-and-source-persistence",
+        "status": "completed",
+        "goal": "На старт action and visible undo/redo; preserve authored scene and arm pose across running/paused/stopped save.",
+        "owner": "handoff_audit"
+      },
+      {
+        "id": "asa-integration-audit",
+        "status": "completed",
+        "goal": "Verify actual ASA Lab profile rules and explain concrete host/electrical/lifecycle/data gaps.",
+        "owner": "asa_integration_audit"
+      },
+      {
+        "id": "analog-sensor",
+        "status": "completed",
+        "goal": "Recover requested QTR-1A AO only after verified scope and real catalog/runtime behavior.",
+        "owner": "asa_integration_audit"
+      },
+      {
+        "id": "release-verification",
+        "status": "completed",
+        "goal": "Frozen-source full gate, independent review, browser journey, exact GitHub CI and same existing Site publication.",
+        "evidence": "Published source ff6b3994f59179d8e482ac951f48a4d7d746e4a0; GitHub cba27ab45392ac7ae9fe16d25ea6b7f46df3c1ab / run 46393161702 success; deployment appgdep_6b0d46442a6c8191a4c19885762ef4f8 succeeded; public browser smoke PASS. See delivery.publishedRelease and delivery.liveVerification."
+      },
+      {
+        "id": "derived-geometry-evidence",
+        "status": "completed",
+        "owner": "asa_integration_audit",
+        "goal": "Regenerate source-bound mechanical Boolean proof and robot preview atlas using actual existing generators; preserve manufacturing source assets and test assertions.",
+        "evidence": "Actual unchanged mesh/Manifold and CPU turntable generators rerun; 49 scenes, 692 pairs, 871 Boolean operations; preview atlases byte-identical; focused PASS, stable source."
+      }
+    ]
+  },
+  "repositories": {
+    "source": {
+      "kind": "Sites",
+      "baselineCommit": "f6b124979de366de33a621e0a98c944f999e115c",
+      "projectId": "appgprj_6b0aed90b114819194190656ff1f8d00",
+      "lastObservedCommit": "ff6b3994f59179d8e482ac951f48a4d7d746e4a0",
+      "lastObservedAt": "2026-11-30T09:56:12.254Z",
+      "observationMethod": "Official Sites source helper re-open after deployment; authenticated remote query and fetch matched clean source S2"
+    },
+    "githubMirror": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "baselineCommit": "526fe5e5635f41348fe4286f6940dac235f1b008",
+      "policy": "Independent history; synchronize exact source blobs and main.html. dist is generated only in the Sites source checkout. Never rebase these histories onto each other.",
+      "lastObservedCommit": "cba27ab45392ac7ae9fe16d25ea6b7f46df3c1ab"
+    },
+    "upstreamRules": {
+      "repository": "spikeal8-maker/asa-lab",
+      "commit": "c63d19de69e63bcc9cb51e64ea35f3cabe600679"
+    }
+  },
+  "blocking": [],
+  "gates": {
+    "required": [
+      "gate:repository"
+    ],
+    "last_known": {
+      "gate:repository": {
+        "commit": "cba27ab45392ac7ae9fe16d25ea6b7f46df3c1ab",
+        "conclusion": "success",
+        "runId": 46393161702
+      }
+    }
+  },
+  "delivery": {
+    "code": "V18_ALL_SOURCE_AND_MAIN_HTML_IN_GITHUB_MAIN",
+    "githubCI": "SUCCESS_FOR_PUBLISHED_RELEASE; receipt-only follow-up CI verified externally, not predicted in its own state",
+    "siteDeployment": "SUCCEEDED",
+    "asaLabDeployment": "NOT_REQUESTED",
+    "databaseActions": "NONE",
+    "ownerAcceptance": "PENDING_USER_REVIEW_OF_PUBLISHED_V18",
+    "baseline": {
+      "sitesSource": "f6b124979de366de33a621e0a98c944f999e115c",
+      "githubCommit": "526fe5e5635f41348fe4286f6940dac235f1b008",
+      "githubRunId": 46317021730,
+      "conclusion": "success"
+    },
+    "localGate": {
+      "status": "PASS",
+      "runId": "2026-11-30T08-49-23-671Z-repository-16",
+      "sourceDigest": "7e28a1db8db6c12c0a25fb8d4428f5471068da7aa4aed1ac1526c9c705605e1c",
+      "elapsedMs": 411718,
+      "sourceChangedDuringRun": false,
+      "steps": 8,
+      "baseCommit": "f6b124979de366de33a621e0a98c944f999e115c",
+      "workingTreeDirtyAtTest": true
+    },
+    "browser": {
+      "status": "PASS",
+      "evidence": "qa/responsive-layout-v18.json",
+      "layoutCases": 14,
+      "finalBuildLayoutCases": 6,
+      "physicalDeviceTest": false
+    },
+    "sourceRecovery": {
+      "commit": "3531f9cc7543a98393d132605f5b3774d19faa79",
+      "status": "REMOTE_VERIFIED",
+      "workingTreeAtAudit": "CLEAN",
+      "manifestFilesChecked": 588,
+      "manifestMismatches": 0,
+      "htmlSha256": "eec7f86e91106f190f6d4e35d7e853facbeab021519e352d6f58df90676128b2"
+    },
+    "recoveryClassification": {
+      "preflight": "RECOVERY_REQUIRED_KNOWN_DIFF_CLASSIFIED",
+      "dirtyPaths": [
+        "README.md"
+      ],
+      "owner": "history_recovery",
+      "decision": "Preserve assigned README-only changes; independently reviewed by controller. No unknown work or divergence."
+    },
+    "approvedCandidate": {
+      "sitesSourceCommit": "27f5914eb4dce238f3769812be4839f9bda79a85",
+      "githubCommit": "a1b9d8380d86ad85b3de727605e5b9c62665ff3a",
+      "githubRunId": 46391957277,
+      "conclusion": "success",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/actions/runs/46391957277",
+      "sourceDigest": "7e28a1db8db6c12c0a25fb8d4428f5471068da7aa4aed1ac1526c9c705605e1c",
+      "htmlSha256": "eec7f86e91106f190f6d4e35d7e853facbeab021519e352d6f58df90676128b2",
+      "mirroredFiles": 758,
+      "sourceBlobMismatches": 0,
+      "testSummary": {
+        "v18": 52,
+        "v17Regression": 116,
+        "governance": 16,
+        "standaloneProvenance": 4
+      },
+      "note": "Exact observed product candidate CI. This record does not claim the conclusion of the commit that contains it."
+    },
+    "publishedRelease": {
+      "applicationVersion": 18,
+      "sitesSavedVersionNumber": 17,
+      "sitesSavedVersionId": "appgprj_6b0aed90b114819194190656ff1f8d00~appgver_1d89106a5030819198a60cd839676f04",
+      "sitesSourceCommit": "ff6b3994f59179d8e482ac951f48a4d7d746e4a0",
+      "githubCommit": "cba27ab45392ac7ae9fe16d25ea6b7f46df3c1ab",
+      "githubRunId": 46393161702,
+      "githubRunUrl": "https://github.com/spikeal8-maker/asa-robotics-studio/actions/runs/46393161702",
+      "githubCIConclusion": "success",
+      "githubCICompletedAt": "2026-11-30T09:47:26Z",
+      "evidenceArtifactId": 15364627968,
+      "evidenceArtifactUrl": "https://github.com/spikeal8-maker/asa-robotics-studio/actions/runs/46393161702/artifacts/15364627968",
+      "deploymentId": "appgdep_6b0d46442a6c8191a4c19885762ef4f8",
+      "deploymentStatus": "succeeded",
+      "publicUrl": "https://asa-robotics-studio-a28.spikeal8.chatgpt.site/",
+      "audience": "public",
+      "deployedAt": "2026-11-30T09:48:01.729497+00:00",
+      "sourceDigest": "7e28a1db8db6c12c0a25fb8d4428f5471068da7aa4aed1ac1526c9c705605e1c",
+      "htmlSha256": "eec7f86e91106f190f6d4e35d7e853facbeab021519e352d6f58df90676128b2",
+      "htmlBytes": 9244931,
+      "manifestInputFiles": 588,
+      "mirroredReleaseFiles": 758,
+      "sourceBlobMismatches": 0,
+      "sourceDistHtmlCopiesEqual": true,
+      "localArchiveSha256": "6e3d328ada059d1b16075c13ea4954a047ef8d5c895509346ce0a3b1e3b47a08",
+      "sitesArchiveStorageContentHash": "sha256:3e0018f776c68b7743644465df9b9bd7980d4c2ef509b9ab950208b53e0cce8b",
+      "testSummary": {
+        "v18": 52,
+        "v17Regression": 116,
+        "governance": 16,
+        "standaloneProvenance": 4,
+        "canonicalGate": "PASS",
+        "requiredEvidenceReports": 8
+      },
+      "note": "Site saved-version numbering is independent: saved version 17 contains application v18. Later receipt-only source/GitHub commits are not the published build; their application blobs and common source digest remain identical."
+    },
+    "liveVerification": {
+      "status": "PASS",
+      "checkedAt": "2026-11-30T09:58:06.404Z",
+      "surface": "Public production URL in connected Chrome; real browser UI and WebGL",
+      "url": "https://asa-robotics-studio-a28.spikeal8.chatgpt.site/",
+      "checks": [
+        {
+          "id": "public_load",
+          "result": "PASS",
+          "observed": "3D field, electronics diagram, robot view and catalogue rendered"
+        },
+        {
+          "id": "python_editor",
+          "result": "PASS",
+          "observed": "Python · простое; Код Python textarea enabled and readOnly=false; visible line numbering"
+        },
+        {
+          "id": "cpp_editor",
+          "result": "PASS",
+          "observed": "C++ · простое; Код C++ textarea enabled and readOnly=false; six language/control options"
+        },
+        {
+          "id": "analog_sensor_catalogue",
+          "result": "PASS",
+          "observed": "Separate Датчик линии QTR-1A · аналоговый AO and Датчик линии KY-033 · TCRT5000 entries"
+        },
+        {
+          "id": "return_to_start_undo_redo",
+          "result": "PASS",
+          "observed": "Canvas drag moved robot X from -75 to -55.84 cm. На старт returned X=-75,Y=80; Undo restored X=-55.84; Redo restored X=-75. Button is next to Сборка робота in selected-robot card"
+        },
+        {
+          "id": "restore_saved_project",
+          "result": "PASS",
+          "observed": "No project Save during smoke. Reload restored saved project and Проект открыт indicator; final screenshot captured after reload"
+        },
+        {
+          "id": "browser_console",
+          "result": "PASS",
+          "observed": "No error-level console entries during smoke; Three.js PCFSoftShadowMap deprecation warning observed"
+        }
+      ],
+      "screenshot": "docs/execution/release-v18-live.jpg",
+      "screenshotSha256": "54f9b232c356eae3e1c8d2f6c152070e51211cd1b019231de9ba178ad0361ebd",
+      "physicalDeviceTest": false,
+      "hardwareRobotTest": false,
+      "scope": "Publication smoke supplements the source-bound local browser/layout report and canonical CI; it does not claim physical phone/robot acceptance.",
+      "automationLimitation": {
+        "case": "Numeric robot X via Playwright fill('-55') followed by Tab",
+        "result": "NOT_CONFIRMED_BY_THIS_AUTOMATION_METHOD",
+        "note": "The field remained at its original value; this is not counted as a numeric-input PASS. Read-only review found change-on-blur handling, no required Enter. Prior qa/responsive-layout-v18.json records the same fill limitation and a native keyboard+Tab PASS. The current verified start/undo/redo flow used an actual canvas drag.",
+        "priorNativeInputEvidence": "qa/responsive-layout-v18.json"
+      }
+    },
+    "receipt": {
+      "kind": "POST_PUBLICATION_RECORD",
+      "changedScope": "Execution state, its generated governance evidence and one public-site screenshot",
+      "expectedMirrorFilesAfterReceipt": 759,
+      "applicationSourceChanged": false,
+      "htmlChanged": false,
+      "publishedSourceCommit": "ff6b3994f59179d8e482ac951f48a4d7d746e4a0",
+      "publishedGithubCommit": "cba27ab45392ac7ae9fe16d25ea6b7f46df3c1ab",
+      "containingCommitCI": "Verify the actual containing GitHub commit after pushing; do not write a predicted self-referential CI result or republish this record-only update.",
+      "owner": "Root release controller"
+    }
+  },
+  "nextAllowedTask": {
+    "scope": "studio",
+    "task": "Проверить опубликованную v18 с владельцем и выполнять следующие согласованные изменения отдельными срезами с сохранением результата в main и обновлением сайта.",
+    "integrationBacklog": "Полная интеграция с ASA Lab остаётся отдельным этапом: host lifecycle, Project Core и серверные права, общий электрический расчёт, Worker/часы и host observability.",
+    "entrypoint": "START_HERE_FOR_AI.md",
+    "currentState": "docs/execution/current.yaml",
+    "integrationAudit": "docs/asa-lab-integration-audit-v18.md",
+    "requiresBeforeHostChanges": "Read current root/nested ASA Lab rules and integration contracts; this release performed no ASA Lab deployment or database changes."
+  }
+}

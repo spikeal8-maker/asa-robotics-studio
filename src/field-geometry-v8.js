@@ -12,10 +12,10 @@ export const FIELD_OBJECT_DEFAULTS = Object.freeze({
  book:{width:.17,depth:.24,height:.045,color:'#526793',label:'Книга',mass:.65,locked:false},
  ball:{radius:.025,color:'#f07b68',label:'Мяч',mass:.006,locked:false},
  can:{radius:.033,height:.115,color:'#b8c4ce',label:'Банка',mass:.015,locked:false},
- ramp:{width:.3,depth:.3,height:.03,color:'#b4c5e4',label:'Заезд / съезд',locked:true},
- platform:{width:.3,depth:.3,height:.03,color:'#bdcde4',label:'Подиум',locked:true},
- hill:{width:.3,depth:.3,height:.02,color:'#acbfdc',label:'Подъём и спуск',locked:true},
- arch:{width:.3,depth:.08,height:.18,color:'#d7d4cb',label:'Арка',locked:true},
+ ramp:{width:.3,depth:.3,height:.03,color:'#f4f4ee',material:'pvc',shellThickness:.002,label:'Заезд / съезд',locked:true},
+ platform:{width:.3,depth:.3,height:.03,color:'#f4f4ee',material:'pvc',shellThickness:.002,label:'Подиум',locked:true},
+ hill:{width:.3,depth:.3,height:.02,color:'#f4f4ee',material:'pvc',shellThickness:.002,label:'Подъём и спуск',locked:true},
+ arch:{width:.3,depth:.08,height:.18,color:'#f4f4ee',material:'pvc',shellThickness:.002,label:'Арка',locked:true},
  zone:{width:.3,depth:.3,height:.002,color:'#95b4e9',label:'Чекпойнт',zoneType:'checkpoint',direction:null,sequence:1},
  'track-straight':{width:.3,depth:.3,height:.002,color:'#fafafa',label:'Прямая · 30 × 30'},
  'track-curve':{width:.3,depth:.3,height:.002,color:'#fafafa',label:'Поворот · 30 × 30'},
@@ -44,12 +44,12 @@ export function terrainSurfaceAt(o,x,z){
  if(!isTerrainType(o.type))return null;const mesh=terrainPose(o);
  if(mesh){
   if(x<mesh.minX-1e-8||x>mesh.maxX+1e-8||z<mesh.minZ-1e-8||z>mesh.maxZ+1e-8)return null;
-  let top=-Infinity;for(const face of mesh.faces)for(let i=1;i<face.length-1;i++){
+  let top=-Infinity,bottom=Infinity;for(const face of mesh.faces)for(let i=1;i<face.length-1;i++){
    const [a,b,c]=[mesh.vertices[face[0]],mesh.vertices[face[i]],mesh.vertices[face[i+1]]],det=(b[2]-c[2])*(a[0]-c[0])+(c[0]-b[0])*(a[2]-c[2]);if(Math.abs(det)<1e-12)continue;
    const u=((b[2]-c[2])*(x-c[0])+(c[0]-b[0])*(z-c[2]))/det,v=((c[2]-a[2])*(x-c[0])+(a[0]-c[0])*(z-c[2]))/det,w=1-u-v;
-   if(u>=-1e-8&&v>=-1e-8&&w>=-1e-8)top=Math.max(top,u*a[1]+v*b[1]+w*c[1]);
+   if(u>=-1e-8&&v>=-1e-8&&w>=-1e-8){const height=u*a[1]+v*b[1]+w*c[1];top=Math.max(top,height);bottom=Math.min(bottom,height);}
   }
-  return Number.isFinite(top)?{bottom:mesh.bottom,top}:null;
+  return Number.isFinite(top)?{bottom,top}:null;
  }
  const p=fieldLocalPoint(x,z,o),d=fieldObjectDimensions(o);
  if(Math.abs(p.x)>d.width/2+1e-8||Math.abs(p.z)>d.depth/2+1e-8)return null;

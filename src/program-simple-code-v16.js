@@ -1,9 +1,9 @@
 /* Complete Arduino helpers for the simple algorithm. Definitions are placed
  * after setup/loop so users first see the same motors/sensors API as in blocks. */
-export function simpleCppSupportV16({single=false,servo=false,lineAnalog=false}={}){
+export function simpleCppSupportV16({single=false,servo=false,lineAnalog=false,turn=false}={}){
   const declarations=`enum class Motor { Left, Right, All };
 enum class Direction { Forward, Backward };
-enum class LineSensor { Left, Right, Third };
+${turn?'enum class Turn { Left, Right };\n':''}enum class LineSensor { Left, Right, Third };
 class AsaMotors {
   int left_ = 0, right_ = 0;
   void apply();
@@ -12,6 +12,7 @@ public:
   void set(Motor motor, Direction direction, int speed);
   void stop(Motor motor = Motor::All);
   void wheels(int left, int right);
+${turn?'  void turn(Turn direction, int speed);\n':''}
 };
 class AsaSensors {
 public:
@@ -55,6 +56,7 @@ void AsaMotors::wheels(int left, int right) {
   right_ = constrain(right, -100, 100);
   apply();
 }
+${turn?'void AsaMotors::turn(Turn direction, int speed) {\n  int value = constrain(speed, 0, 100);\n  int left = direction == Turn::Right ? value : -value;\n  wheels(left, -left);\n}\n':''}
 void AsaSensors::begin() {
   pinMode(9, OUTPUT);
   ${single?'':'pinMode(10, INPUT);'}

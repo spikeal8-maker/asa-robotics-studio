@@ -1,14 +1,15 @@
 {
   "revision": 17,
   "suite": "text-runtime",
-  "passed": 26,
+  "passed": 27,
   "failed": 0,
   "checks": [
     "ASA Lab sources match upstream Git blobs and the reproducible JavaScript port",
     "all generated mobile examples execute C++ and Python with the same timed drive transitions as blocks",
     "both manipulator families run the complete foam command sequence in both languages and controls",
+    "fifth-joint foam commands remain simple-only and edited Arduino text fails without moving the arm",
     "edited source is authoritative even when the hidden blocks command another direction",
-    "workspace-null execution uses the exact v17 source displayed by the editor",
+    "workspace-null execution uses the displayed lesson source and keeps new arms empty",
     "dead unsupported source rejects before any actuator action and never falls back to blocks",
     "source compiler rejects arbitrary imports, host access, unsupported libraries and excessive nesting",
     "edited generated C++ hardware helpers fail closed while whitespace and comments remain editable",
@@ -38,6 +39,17 @@
     "mobileTransitionsCompared": 50,
     "manipulatorParityCases": 8,
     "manipulatorTransitionsCompared": 128,
+    "arduinoArmAxes": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "arduinoFifthJointRejected": {
+      "blocks": true,
+      "cpp": true,
+      "python": true
+    },
     "sourcePhysicsFoamTasks": [
       {
         "kind": "parallel",
@@ -124,13 +136,13 @@
         "placements": [
           {
             "id": "arm-cube-0",
-            "error": 0.0001256511389791636,
-            "peak": 0.06506330199837
+            "error": 0.000125835040134666,
+            "peak": 0.06505734172388278
           },
           {
             "id": "arm-cube-1",
-            "error": 0.0000073609700375193125,
-            "peak": 0.06505627657970617
+            "error": 0.000007360997819114616,
+            "peak": 0.06505163014945511
           }
         ]
       },
@@ -143,13 +155,13 @@
         "placements": [
           {
             "id": "arm-cube-0",
-            "error": 0.0001256511389791636,
-            "peak": 0.06506330199837
+            "error": 0.000125835040134666,
+            "peak": 0.06505734172388278
           },
           {
             "id": "arm-cube-1",
-            "error": 0.0000073609700375193125,
-            "peak": 0.06505627657970617
+            "error": 0.000007360997819114616,
+            "peak": 0.06505163014945511
           }
         ]
       },
@@ -162,13 +174,13 @@
         "placements": [
           {
             "id": "arm-cube-0",
-            "error": 0.0001256511389791636,
-            "peak": 0.06506330194588737
+            "error": 0.000125835040134666,
+            "peak": 0.0650573417238821
           },
           {
             "id": "arm-cube-1",
-            "error": 0.000007360970037530092,
-            "peak": 0.06505627657970434
+            "error": 0.00000736099781909306,
+            "peak": 0.06505163014945475
           }
         ]
       },
@@ -181,13 +193,13 @@
         "placements": [
           {
             "id": "arm-cube-0",
-            "error": 0.0001256511389791636,
-            "peak": 0.06506330194588737
+            "error": 0.000125835040134666,
+            "peak": 0.0650573417238821
           },
           {
             "id": "arm-cube-1",
-            "error": 0.000007360970037530092,
-            "peak": 0.06505627657970434
+            "error": 0.00000736099781909306,
+            "peak": 0.06505163014945475
           }
         ]
       }
@@ -210,7 +222,7 @@
     "assets/asa-lab-v17/text-runtime/source/models/device-model.ts": "4047a80a18cd0faae675825ce63eaa5902c7bef44fe75ff7c20a7e76b83e3884",
     "assets/asa-lab-v17/text-runtime/upstream-files.json": "2e1cfbb3d891abaffc951993b568fe394fa4dc1c5305850bcdb58a34f344a76c",
     "qa/build-text-runtime-v17.mjs": "6d2f7aa024271588ff6258a041b987c14ae7aa77181cb1d18a3d70042629f86b",
-    "qa/text-runtime-v17.test.mjs": "5ce83d0f5bf4fff35fde9225890905ef712c08ad5d308aa0e411e37fc6254c47",
+    "qa/text-runtime-v17.test.mjs": "fb4a6f50327b081ed9e8fb9d2c3ebc711d90e0f45eed4d33a0e8364784ab364e",
     "src/asa-runtime-v17/arduino-adc-observation.js": "60b5c4a51c6bf7b3c183fdddff798fafac06761fb0789e49882a25c9b77aca82",
     "src/asa-runtime-v17/arduino-program-runtime.js": "051ebb2d0f96cb2df88390e1bfcda3fc10cfc527577c125e464a9079fac06b1e",
     "src/asa-runtime-v17/arduino-pulse-runtime.js": "86455820c172a5f368004cc19c57e0a49df7f55070984300d1bf905ca3cac2f9",
@@ -224,26 +236,26 @@
     "src/asa-runtime-v17/arduino-values.js": "98568c93b95b74e86ec06309cd2b99335389ba66f9bccb2bc2e57d59ae1337f4",
     "src/asa-runtime-v17/arduino-waveform-runtime.js": "671f960633e0acd155330dbf88e3e27a13cc2d816fd7e94a4570d474dac7efc8",
     "src/asa-runtime-v17/models/device-model.js": "2536207dbb9af9bef80d91e4009f2ca1383d3e80e4f77eed11c57579f018834c",
-    "src/catalog.js": "efbdcbb4f5d9b61c2d2e23da58440b2c2d3ce7e0bafe6b3aa63b2e1d140e2c16",
-    "src/drive-model-v17.js": "c3a6a15131125563a950ded9468b57d4ea283f9d0c055aecd07634b47f25d2c0",
-    "src/field-catalog-v9.js": "74ac3c3278055ee7a12b2978b68483dd80a0dfef0147c5adf0e7e490e3d9039c",
-    "src/field-zones-v17.js": "334b0800f0e816eb2f2475d299a7d6ee777b689050ec598b7dc3f16dd252b94e",
+    "src/catalog.js": "1e83bd3cad7ddcafff495243ecc0f920e4b6321674e16bc305d4823f9b2fa9e5",
+    "src/drive-model-v17.js": "e5fbde0b707f6aa5689c08d1b0757260cc12e336cbc4b42285ef950c8d02905d",
+    "src/field-catalog-v9.js": "ed980058d04425de1b3edc5585844a1e22810fa5caa05d905e37baf846084fe2",
+    "src/field-zones-v17.js": "850b9bf98091cca5ddea5a553ec28872313e9c70170ecdf4437b3bf9f9ce9422",
     "src/manipulator-physics-v16.js": "4eecd068cc4820efdbfb6aec7a2477cf8d74011d7dce522c01420d06097f98d0",
-    "src/manipulator-task-runtime-v17.js": "5837a1b76886973b566bb2d74c296fe9192d6beea7995ad9b2025728f27add30",
-    "src/manipulator-task-v17.js": "adf63bffcdf72eca3f2b19958295f7c9371490815bc30712497659fe9beca606",
-    "src/manipulator-v15.js": "ce44e080264be421b72ab9cad27af97eb51f2c49796350a006d8054660d16872",
-    "src/physics.js": "f96cc4955194e098e51900a39cf111b502d5e42019a781e73850a9cd14ebb4a5",
+    "src/manipulator-task-runtime-v17.js": "890c86758422ba0cda0409bca76d7b0c21a6d5836bf075fcf003c9f91d85a5df",
+    "src/manipulator-task-v17.js": "79aa87db0c7e149e530cd5a138f2433e504fdcf7916b75f645d50a18a71b79b5",
+    "src/manipulator-v15.js": "585cf09f5796cdced0a043f4910456d7f742d90c47664fc6babaa7c83e0db30c",
+    "src/physics.js": "ddc296fbc2fba2cc9762bac24ac373d365707505d801a678128c3a982b2bc6b9",
     "src/program-definitions-v14.js": "8830d028c3159a5d3ea29f9bb7796ec603a341dd9da7fe4b530348ea029a8210",
     "src/program-definitions-v15.js": "9575d72106a0043c27ad24e76a54f16fddff24e4e7a5571f11b859f28b617960",
-    "src/program-runtime-v14.js": "5469bc21f719b09bac05546a5f82b513abbc7c2296a2cd407f85b28c6b761082",
+    "src/program-runtime-v14.js": "076eb24dc3fb070087ffef23fa96140bcb50218eb2046ff111dfbb7a5b7188b9",
     "src/program-scratch-adapter-v15.js": "347356ab19da8490b3aebc5c021ce5fb4b781f37b86c37221d5714c1a98f9885",
-    "src/program-simple-code-v16.js": "41db8d73b88b59876a3c65eae48ef65a5b538cb000cfb6b53ade9b4750726888",
-    "src/program-simple-v16.js": "b2a5ca63d70e3fb29987e4ebcfc79904f3fd0aeb3d123ed26568971ac66b4c1b",
-    "src/program-source-bridge-v17.js": "c4c5eea26d352eddda970d87e07a197b3c7c7ef96529e7d704982055bfcd0a80",
-    "src/program-source-compiler-v17.js": "526f69b032c3a7033007313623c32c7be44624eaf14d38f1a7cca00221d41768",
-    "src/program-source-runtime-v17.js": "62e3de8cd233d1e58272029129d66496fa8ce570a1d690cf0e56729db68372b8",
-    "src/program-ui-state-v17.js": "8e5d0a1a3062f750651d50b1054ca7c19ea85cbc85f19a916bc593b94b278ea8",
-    "src/robot-model.js": "9b730e615b3be4da5b94a2cb5f7347953f414f9a0a84a52dc1f04f73190b13a1"
+    "src/program-simple-code-v16.js": "452594bf44ce9123608c4f6693c208747113c1f2f85379a4661f09d4fc9c9c5a",
+    "src/program-simple-v16.js": "dc2531c6728ba990b75b4ed0d15480e022eec6c7960a2692bacec1793fb201aa",
+    "src/program-source-bridge-v17.js": "6a5395a82dd5b865de13b160a2a30b7877e9e49448520c227a51ddae9457e2c6",
+    "src/program-source-compiler-v17.js": "700f5e21168c5d5277479b40299d0385b2de048637f3ef079e2f1c4dc8936b59",
+    "src/program-source-runtime-v17.js": "55d12040c3b6674b1e958a4a0f34144738f20782a782fb8c98ccf9fab8d9cf26",
+    "src/program-ui-state-v17.js": "182a87be814a7dc1035f2dad774be43a281f5e6164b55a488fbf2fdce8ca083e",
+    "src/robot-model.js": "2e23a23e9a0a8589497e7cdb787d1354b8b862a7379c511d40043afe87d91c89"
   },
   "sourceAuthority": "edited text; no block fallback",
   "cppRuntime": "ASA Lab bounded interpreter, legacy-ms-v1",

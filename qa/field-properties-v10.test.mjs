@@ -17,9 +17,9 @@ const command={speed:.35,pattern:'straight',powered:true,motorLeft:true,motorRig
 function project(objects=[],realRobot=false){const s={robot:realRobot?normalizeRobot({parts:defaultRobotParts(),placements:{}}):{wheelRadius:.034,trackWidth:.16,bodyWidth:.14,bodyDepth:.18,motorRPM:180,sensor:true,driveReady:true,lineSensorCount:1,placements:{sensor:{x:0,y:.12,z:0,rotation:0},lineSensor:{x:0,y:.008,z:0,rotation:0}}},sim:{},objects,field:{width:3,depth:3,border:false,start:{x:0,z:.4,yaw:0}},circuit:{},lines:[]};s.robot.driveModel={mode:'ideal'};resetSimulation(s,{preserveObjectPose:true});return s;}
 function run(s,seconds,running=false){s.sim.running=running;for(let i=0;i<seconds*120;i++)stepSimulation(s,1/120,command);return s;}
 
-test('physical variants keep fixed dimensions while primitive edits clamp and snap at 300 mm',()=>{
+test('physical variants keep fixed dimensions while primitive edits accept metre-sized structures',()=>{
  const block=makeFieldObject('block-wood','block');near(block.height,.12);near(block.width,.12);near(block.depth,.06);
- const edited=applyFieldPropertyPatch(block,{width:.9,depth:.064,height:.005},{snap:true});near(edited.width,.3);near(edited.depth,.06);near(edited.height,.01);
+ const edited=applyFieldPropertyPatch(block,{width:.9,depth:.064,height:.005},{snap:true});near(edited.width,.9);near(edited.depth,.06);near(edited.height,.01);
  for(const variant of ['book-ozhegov','brick-solid','can-330-empty','ball-pool-50','cup-inverted']){const o=makeFieldObject(variant,'test');assert.equal(canResizeFieldObject(o),false);assert.equal(applyFieldPropertyPatch(o,{height:.3,width:.3,radius:.15}).height,o.height);}
 });
 test('material edits change actual estimated mass and colour; printed PLA respects shell and infill',()=>{

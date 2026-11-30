@@ -93,7 +93,8 @@ await check('text editing clamps readable sizes and rejects invalid colour or un
  const count=h.history.length,before=copy(h.state.lines[0]);h.call('editLineMark',id,'lineColor','red');h.call('editLineMark',id,'not-a-property',1);assert.equal(h.history.length,count);assert.deepEqual(copy(h.state.lines[0]),before);
 });
 await check('Run restores the fixed standard circuit including previously disconnected motors and sensors',()=>{
- const h=harness();h.setObjects([]);Object.assign(h.state.circuit,{powered:false,motorLeft:false,motorRight:true,sensorConnected:false,lineSensorConnected:false});Object.assign(h.state.robot,{powerSwitchOn:false,accessoryPowerOn:false});h.state.program.pattern='straight';resetSimulation(h.state);h.call('play');
+ const h=harness();h.setObjects([]);Object.assign(h.state.circuit,{powered:false,motorLeft:false,motorRight:true,sensorConnected:false,lineSensorConnected:false});Object.assign(h.state.robot,{powerSwitchOn:false,accessoryPowerOn:false});
+ h.state.program=normalizeProgramV14({...h.state.program,pattern:'straight',speed:30,workspace:MAIN_DEPENDENCIES_V17.templateProgramV19('straight','simple',{speed:30})});resetSimulation(h.state);h.call('play');
  assert.equal(h.state.sim.running,true);assert.equal(h.state.circuit.powered,true);assert.equal(h.state.robot.powerSwitchOn,true);assert.equal(h.state.robot.accessoryPowerOn,true);const commands=h.call('commands');assert.equal(commands.powered,true);assert.equal(commands.motorLeft,true);assert.equal(commands.motorRight,true);assert.equal(commands.sensorConnected,true);assert.equal(commands.lineSensorConnected,true);
  for(let i=0;i<30;i++)stepSimulation(h.state,1/120,commands);assert.ok(h.state.sim.left>0);assert.ok(h.state.sim.right>0);assert.equal(h.state.circuit.motorLeft,true);h.call('play');assert.equal(h.state.sim.running,false);assert.equal(h.state.circuit.powered,true);
 });

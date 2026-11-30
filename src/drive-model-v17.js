@@ -26,7 +26,7 @@ export function stepDriveModelV17(robot,sim,dims,left,right,dt,{powered=true,ext
  if(options.mode==='ideal'){
   const speeds=inputs.map((command,i)=>command*Math.min(1.4,radii[i]*TAU*rpms[i]/60*.55));
   sim._motorDynamics={mode:'ideal',speeds:[...speeds]};
-  sim.motorTelemetry={mode:options.mode,commandLeft:inputs[0],commandRight:inputs[1],wheelSpeedLeft:speeds[0],wheelSpeedRight:speeds[1],voltage,loadRatioLeft:0,loadRatioRight:0};
+  sim.motorTelemetry={powered:powered!==false,mode:options.mode,commandLeft:inputs[0],commandRight:inputs[1],wheelSpeedLeft:speeds[0],wheelSpeedRight:speeds[1],voltage,loadRatioLeft:0,loadRatioRight:0};
   return {left:speeds[0],right:speeds[1]};
  }
  if(sim._motorDynamics?.mode!=='realistic')sim._motorDynamics={mode:'realistic',speeds:[0,0]};
@@ -55,6 +55,6 @@ export function stepDriveModelV17(robot,sim,dims,left,right,dt,{powered=true,ext
   loads.push(load);targets.push(target);return result;
  });
  dynamics.speeds=speeds;
- sim.motorTelemetry={mode:options.mode,commandLeft:inputs[0],commandRight:inputs[1],wheelSpeedLeft:speeds[0],wheelSpeedRight:speeds[1],targetLeft:targets[0],targetRight:targets[1],voltage,loadRatioLeft:loads[0],loadRatioRight:loads[1]};
+ sim.motorTelemetry={powered:powered!==false,mode:options.mode,commandLeft:inputs[0],commandRight:inputs[1],wheelSpeedLeft:speeds[0],wheelSpeedRight:speeds[1],targetLeft:targets[0],targetRight:targets[1],voltage,loadRatioLeft:loads[0],loadRatioRight:loads[1]};
  return {left:speeds[0],right:speeds[1]};
 }

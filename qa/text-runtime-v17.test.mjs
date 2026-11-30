@@ -6,7 +6,7 @@ import crypto from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {compileSourceProgramV17,SOURCE_LIMITS_V17} from '../src/program-source-compiler-v17.js';
 import {prepareSourceProgramV17,getPreparedSourceProgramV17,stepSourceProgramV17,resetSourceProgramV17} from '../src/program-source-runtime-v17.js';
-import {normalizeProgramV14,templateProgramV17,templateArmProgramV15,templateFoamTaskV17,generateProgramCodeV14,stepProgramV14,resetProgramV14,createProgramBlockV14} from '../src/program-runtime-v14.js';
+import {normalizeProgramV14,templateProgramV17,templateProgramV19,templateArmProgramV15,templateFoamTaskV17,generateProgramCodeV14,stepProgramV14,resetProgramV14,createProgramBlockV14} from '../src/program-runtime-v14.js';
 import {programCodeKeyV17} from '../src/program-ui-state-v17.js';
 import {normalizeRobot,defaultRobotParts} from '../src/catalog.js';
 import {createFieldPresetV9} from '../src/field-catalog-v9.js';
@@ -30,6 +30,20 @@ function transitions(s,seconds,observe){
  const events=[];let last='';
  for(let i=0;i<seconds*120;i++){observe?.(s,i);const d=step(s);assert.equal(d.error,null,d.error);const out=outputs(d),signature=JSON.stringify(out,(_,value)=>typeof value==='number'?Math.round(value*10000)/10000:value);if(signature!==last){events.push({at:(i+1)/120,out});last=signature;}if(d.done)break;}
  return events;
+}
+function foamWorkspace(kind,control){
+ const workspace=templateFoamTaskV17(kind);
+ if(kind!=='articulated'||control!=='arduino')return workspace;
+ // Keep the former four-axis Arduino exercise. The current inverse layout
+ // appends a neutral wrist roll; it has no assigned Arduino pin and must not
+ // be silently emitted as a fifth hardware joint. Every move/wait/tool action
+ // for the original four joints remains unchanged in this explicit fixture.
+ const isRoll=node=>node.type==='asa_robot_joint_set'&&node.fields.JOINT==='5';
+ const rolls=workspace.setup.filter(isRoll);assert.equal(rolls.length,12);
+ for(const roll of rolls)assert.equal(roll.inputs.ANGLE.fields.VALUE,0);
+ const setup=workspace.setup.filter(node=>!isRoll(node));
+ assert.deepEqual([...new Set(setup.filter(node=>node.type==='asa_robot_joint_set').map(node=>node.fields.JOINT))],['1','2','3','4']);
+ return {...workspace,setup};
 }
 check('ASA Lab sources match upstream Git blobs and the reproducible JavaScript port',()=>{
  execFileSync(process.execPath,['qa/build-text-runtime-v17.mjs','--check'],{cwd:root});
@@ -55,7 +69,7 @@ check('all generated mobile examples execute C++ and Python with the same timed 
 check('both manipulator families run the complete foam command sequence in both languages and controls',()=>{
  let cases=0,totalTransitions=0;
  for(const kind of ['parallel','articulated'])for(const control of ['simple','arduino']){
-  const workspace=templateFoamTaskV17(kind),expected=transitions(state({kind,control,mode:'blocks',workspace}),25);
+  const workspace=foamWorkspace(kind,control),expected=transitions(state({kind,control,mode:'blocks',workspace}),25);
   assert.ok(expected.at(-1).at>15);
   for(const mode of ['cpp','python']){
    const actual=transitions(state({kind,control,mode,workspace}),25);assert.equal(actual.length,expected.length,kind+'/'+mode+'/'+control);
@@ -65,6 +79,16 @@ check('both manipulator families run the complete foam command sequence in both 
  }
  metrics.manipulatorParityCases=cases;metrics.manipulatorTransitionsCompared=totalTransitions;
 });
+check('fifth-joint foam commands remain simple-only and edited Arduino text fails without moving the arm',()=>{
+ const workspace=templateFoamTaskV17('articulated');
+ assert.ok(workspace.setup.some(node=>node.type==='asa_robot_joint_set'&&node.fields.JOINT==='5'));
+ assert.throws(()=>normalizeProgramV14({control:'arduino',workspace}),/аппаратная распиновка/);
+ for(const [mode,text]of [['cpp','void setup(){armJoint(5,35);}void loop(){}'],['python','def setup():\n  robot.joint(5, 35)\ndef loop():\n  pass\n']]){
+  const s=state({kind:'articulated',control:'arduino',mode,text,workspace:foamWorkspace('articulated','arduino')}),before=structuredClone(s.robot.manipulator),d=step(s);
+  assert.match(d.error,/аппаратная распиновка/);assert.equal(d.armTargets,null);assert.deepEqual(s.robot.manipulator,before);
+ }
+ metrics.arduinoArmAxes=[1,2,3,4];metrics.arduinoFifthJointRejected={blocks:true,cpp:true,python:true};
+});
 check('edited source is authoritative even when the hidden blocks command another direction',()=>{
  for(const control of ['simple','arduino'])for(const mode of ['cpp','python']){
   const text=mode==='cpp'?'void setup(){ motors.wheels(-17,63); } void loop(){ wait(1); }':'def setup():\n  motors.wheels(-17, 63)\ndef loop():\n  wait(1)\n';
@@ -73,9 +97,9 @@ check('edited source is authoritative even when the hidden blocks command anothe
   assert.equal(s.sim.programRuntime.sourceAuthority,'text');
  }
 });
-check('workspace-null execution uses the exact v17 source displayed by the editor',()=>{
+check('workspace-null execution uses the displayed lesson source and keeps new arms empty',()=>{
  for(const kind of ['mobile','parallel','articulated'])for(const mode of ['cpp','python']){
-  const s=state({kind,mode,pattern:'line',workspace:null}),workspace=kind==='mobile'?templateProgramV17('line','simple',s.program):templateArmProgramV15(s.robot);
+  const s=state({kind,mode,pattern:'line',workspace:null}),workspace=templateProgramV19(kind==='mobile'?'line':'empty','simple',s.program);
   const expected=generateProgramCodeV14({...s.program,workspace},s.robot,mode),compiled=prepareSourceProgramV17(s);
   assert.equal(compiled.ok,true,compiled.error);assert.equal(compiled.source,expected);assert.equal(run(s).error,null);
  }
@@ -226,7 +250,7 @@ check('source-driven physics picks and places both cubes for both arms, language
  for(const kind of ['parallel','articulated'])for(const control of ['simple','arduino'])for(const mode of ['cpp','python']){
   const preset=createFieldPresetV9('arm-'+kind),s={robot:normalizeRobot({parts:defaultRobotParts()}),sim:{},objects:preset.objects,lines:[],field:preset.field,circuit:{}};
   s.robot.manipulator=normalizeManipulator({kind,tool:'gripper'});resetSimulation(s);
-  s.program=normalizeProgramV14({control,mode,workspace:templateFoamTaskV17(kind)});
+  s.program=normalizeProgramV14({control,mode,workspace:foamWorkspace(kind,control)});
   // Exercise both generated source and a persisted source draft.
   if(control==='arduino')s.program.codeDrafts[programCodeKeyV17(s.program,s.robot)]={text:generateProgramCodeV14(s.program,s.robot,mode),generatedFrom:''};
   const before=prepareSourceProgramV17(s);assert.equal(before.ok,true,before.error);s.sim.running=true;

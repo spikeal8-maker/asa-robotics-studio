@@ -8,11 +8,11 @@ const structuralTypes=new Set(['wall','block','brick','arch','ramp','hill','plat
  * black. Printed book covers and ball variants keep intentional surface colours. */
 export function resolveFieldAppearance(def={}) {
   const ballKind=def.surfacePattern||def.variantId||'',ballMaterial=/tennis/.test(ballKind)&&!/table/.test(ballKind)?'felt':/basketball|football/.test(ballKind)?'rubber':'plastic';
-  const original={can:'aluminium',book:'paper',ball:ballMaterial,cup:'ceramic',brick:'clay',wall:'wood',block:'wood',arch:'wood',ramp:'wood',hill:'wood',platform:'wood'}[def.type]||'plastic';
+  const original={can:'aluminium',book:'paper',ball:ballMaterial,cup:'ceramic',brick:'clay',wall:'wood',block:'wood',arch:'pvc',ramp:'pvc',hill:'pvc',platform:def.variantId==='pedestal-10'?'paper':'pvc'}[def.type]||'plastic';
   const type=FIELD_MATERIAL_PROFILES[def.material]?def.material:original,profile=FIELD_MATERIAL_PROFILES[type];
   const paintedCan=def.type==='can'&&type==='aluminium';
   let color=def.color||profile.color;
   if(paintedCan)color=CAN_FINISHES[def.variantId||def.id]||(def.filled?'#e5b56c':'#9dbecb');
-  else if((def.material&&structuralTypes.has(def.type))||(def.material&&type!==original&&!def.type?.startsWith('track-')))color=profile.color;
+  else if(type!=='foam'&&((def.material&&structuralTypes.has(def.type))||(def.material&&type!==original&&!def.type?.startsWith('track-'))))color=profile.color;
   return {type,color,profile,paintedCan};
 }

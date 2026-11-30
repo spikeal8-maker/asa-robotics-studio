@@ -98,13 +98,20 @@
     "assets/validation/gpu-depth-v16.json",
     "assets/validation/robot-start-v18.json",
     "assets/validation/program-editor-v18.json",
-    "assets/validation/analog-sensor-v18.json"
+    "assets/validation/analog-sensor-v18.json",
+    "assets/validation/field-inspector-v19.json",
+    "assets/validation/terrain-v19.json",
+    "assets/validation/program-learning-v19.json",
+    "assets/validation/robot-sensors-v19.json",
+    "assets/validation/motor-telemetry-v19.json",
+    "assets/validation/manipulator-v19.json",
+    "assets/validation/studio-v19.json"
   ],
   "separateAcceptance": [
     {
       "kind": "browserJourney",
       "requiredForRelease": true,
-      "evidence": "qa/responsive-layout-v18.json",
+      "evidence": "qa/responsive-layout-v19.json",
       "note": "Run and review against the final built HTML; viewport checks are not a physical touch-device test."
     },
     {

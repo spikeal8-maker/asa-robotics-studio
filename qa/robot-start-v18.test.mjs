@@ -35,7 +35,7 @@ const source=readFileSync(new URL('../src/main.js',import.meta.url),'utf8');
 function actualFunction(name){const start=source.indexOf('function '+name+'(');assert.ok(start>=0,'Production handler '+name);let end=source.indexOf('\n',start);while(end>=0){const text=source.slice(start,end);try{new vm.Script('('+text+')');return text;}catch(e){if(!(e instanceof SyntaxError))throw e;}end=source.indexOf('\n',end+1);}throw Error('Cannot extract '+name);}
 const declarations=source.slice(source.indexOf('const clone='),source.indexOf('function button('));
 const restoreSaved=source.split('\n').find(line=>line.startsWith('try{const raw=localStorage.getItem(STORE)'));
-const names=['normalizeRobot','adaptRearSupport','compactRobot','projectData','historyData','checkpoint','pause','stop','editStart','editEnd','restoreSnapshot','undo','redo','markDirty','saveProject','validateProject','applyFieldDocument','protectedFieldResize','changeFieldSetting','loadFieldPreset','mergePatch','returnRobotToStartV18','editRobotFieldPose','play','reset','programDriveStep','editManipulatorControlV18','editFieldObject','addObject','deleteSelected','duplicateSelected','copySelected','pasteSelection','editLineMark','settingChange','makeView'];
+const names=['normalizeRobot','adaptRearSupport','compactRobot','projectData','historyData','checkpoint','pause','stop','editStart','editEnd','restoreSnapshot','undo','redo','markDirty','saveProject','validateProject','applyFieldDocument','protectedFieldResize','changeFieldSetting','loadKit','loadFieldPreset','mergePatch','returnRobotToStartV18','editRobotFieldPose','play','reset','programDriveStep','editManipulatorControlV18','editFieldObject','addObject','deleteSelected','duplicateSelected','copySelected','pasteSelection','editLineMark','settingChange','makeView'];
 function mainHarness(saved={}){
  const calls=[],messages=[],storage=new Map(Object.entries(saved));
  const context=vm.createContext({...MAIN_DEPENDENCIES_V17,resolveRobotStartV18,normalizeManipulator,createManipulatorConfig,MANIPULATOR_PRESETS,MANIPULATOR_LIMITS,placeRobotOnSurface,getFieldVariant,translatedFieldMark,select:()=>{},handlePartMove:()=>{},normalizeProgramV14:raw=>{calls.push('normalizeProgram');return normalizeProgramV14(raw);},stepProgramV14,resetProgramV14:state=>{calls.push('resetProgram');return resetProgramV14(state);},templateProgramV14,templateArmProgramV15,applyCourseWidth,...Object.fromEntries(['refreshViews','renderToolbar','renderInspector','renderWorkspace','updateMetrics','updateHistory','updateSaveStatus'].map(k=>[k,()=>calls.push(k)])),structuredClone,Blob,
@@ -65,7 +65,7 @@ check('start resolver chooses the active zone and uses absolute direction, never
 
 check('ordinary Run keeps the user placement; return to start stops running and paused experiments and resets execution',()=>{
  for(const paused of [false,true]){
-  const h=mainHarness(),zone=makeFieldObject('zone-start','start',{x:.5,z:-.4,rotation:1.4,direction:.7});h.setObjects([zone]);h.state.field.start={x:-.4,z:.45,yaw:-.6};
+  const h=mainHarness(),zone=makeFieldObject('zone-start','start',{x:.5,z:-.4,rotation:1.4,direction:.7});h.setObjects([zone]);h.state.field.robotEditLocked=false;h.state.field.start={x:-.4,z:.45,yaw:-.6};
   h.call('editRobotFieldPose',{x:-.4,z:.45,yaw:-.6});h.call('play');near(h.state.sim.x,-.4);near(h.state.sim.z,.45);near(h.state.sim.yaw,-.6);
   h.state.sim.time=3;h.state.sim.x=.12;h.state.sim.z=.2;h.state.sim.yaw=-1;h.state.sim.left=.5;h.state.sim.right=.3;h.state.sim.course={events:[]};
   if(paused)h.call('pause');const historyBefore=h.history.length;assert.equal(h.call('returnRobotToStartV18'),true);
@@ -90,8 +90,8 @@ check('undo and redo restore both authored launch and actual rendered robot tran
 
 check('return to start without a zone uses saved placement and respects the robot edit lock',()=>{
  const h=mainHarness();h.setObjects([]);h.call('editRobotFieldPose',{x:-.35,z:.4,yaw:.8});h.state.sim.x=.6;h.state.sim.z=-.3;h.state.sim.yaw=-1;
- h.state.field.robotEditLocked=true;const before=copy(h.state.sim),history=h.history.length;assert.equal(h.call('returnRobotToStartV18'),false);assert.deepEqual(copy(h.state.sim),before);assert.equal(h.history.length,history);
- h.state.field.robotEditLocked=false;assert.equal(h.call('returnRobotToStartV18'),true);near(h.state.sim.x,-.35);near(h.state.sim.z,.4);near(h.state.sim.yaw,.8);
+ h.state.field.robotEditLocked=true;h.state.sim.running=true;const before=copy(h.state.sim),history=h.history.length;assert.equal(h.call('returnRobotToStartV18'),false);assert.deepEqual(copy(h.state.sim),before);assert.equal(h.history.length,history);
+ h.call('pause');assert.equal(h.state.field.robotEditLocked,true);assert.equal(h.call('returnRobotToStartV18'),true);near(h.state.sim.x,-.35);near(h.state.sim.z,.4);near(h.state.sim.yaw,.8);
 });
 
 check('start placement and reload preserve actual platform support and an equivalent bounded heading',()=>{
@@ -165,7 +165,7 @@ check('line and unrelated editing transactions never capture runtime field props
 });
 
 check('field resize clamps authored and live placements independently and protects authored locked poses',()=>{
- const h=movedFieldFixture(),initial=copy(h.call('projectData').objects);h.call('changeFieldSetting','width',1);const saved=copy(h.call('projectData').objects);
+ const h=movedFieldFixture(),initial=copy(h.call('projectData').objects);h.state.field.robotEditLocked=false;h.call('changeFieldSetting','width',1);const saved=copy(h.call('projectData').objects);
  near(saved[0].x,initial[0].x);near(saved[1].x,initial[1].x);near(saved[0].z,initial[0].z);near(h.state.objects[1].x,.475);assert.notEqual(h.state.objects[0].x,saved[0].x);noRuntimeFields(saved);
  h.call('reset');near(h.state.objects[0].x,initial[0].x);near(h.state.objects[1].x,initial[1].x);
  const locked=mainHarness();locked.setObjects([makeFieldObject('block-wood','locked',{x:.8,z:0,editLocked:true})]);locked.state.objects[0].x=.1;const width=locked.state.field.width;assert.equal(locked.call('protectedFieldResize','width',1),true);locked.call('changeFieldSetting','width',1);near(locked.state.field.width,width);near(authoredObject(locked,'locked').x,.8);
@@ -196,14 +196,14 @@ check('explicit manual arm controls update authored joints, gripper and speed wi
 });
 
 check('return-to-start persists and a repeated edited C++ run still executes the selected source',()=>{
- const h=mainHarness(),zone=makeFieldObject('zone-start','start',{x:.5,z:-.4,direction:.6});h.setObjects([zone]);h.state.program.mode='cpp';h.state.program.workspace=templateProgramV14('straight','simple',{speed:20});
+ const h=mainHarness(),zone=makeFieldObject('zone-start','start',{x:.5,z:-.4,direction:.6});h.setObjects([zone]);h.state.field.robotEditLocked=false;h.state.program.mode='cpp';h.state.program.workspace=templateProgramV14('straight','simple',{speed:20});
  const text=generateProgramCodeV14({...h.state.program,workspace:templateProgramV14('straight','simple',{speed:43})},h.state.robot,'cpp');h.state.program.codeDrafts={'mobile:simple:cpp':{text,generatedFrom:'edited-test'}};
  h.call('play');near(h.call('programDriveStep',.01).left,.43);h.state.sim.x=.2;h.call('returnRobotToStartV18');h.call('saveProject');
  const reopened=mainHarness(Object.fromEntries(h.storage));resetSimulation(reopened.state,{preserveObjectPose:true});near(reopened.state.sim.x,.5);near(reopened.state.sim.z,-.4);near(reopened.state.sim.yaw,.6);
  reopened.call('play');near(reopened.call('programDriveStep',.01).left,.43);assert.equal(reopened.state.sim.programRuntime.sourceAuthority,'text');
 });
 
-check('actual compact robot panel places the two buttons together, dispatches return and disables it when locked',()=>{
+check('actual compact robot panel places the two buttons together, dispatches return and protects only during a running program',()=>{
  const h=mainHarness(),zone=makeFieldObject('zone-start','start',{x:.5,z:-.4,direction:.6});h.setObjects([zone]);
  const dom=new JSDOM('<aside id="sidebar"></aside><main id="field"></main>',{pretendToBeVisual:true,url:'https://studio.invalid/'});
  const globals=['window','document','matchMedia','IntersectionObserver','requestAnimationFrame','cancelAnimationFrame'],previous=new Map(globals.map(key=>[key,Object.getOwnPropertyDescriptor(globalThis,key)]));let ui;
@@ -212,6 +212,45 @@ check('actual compact robot panel places the two buttons together, dispatches re
   ui=createFieldUI({getState:()=>h.state,onRobotStart:()=>h.call('returnRobotToStartV18'),onRobotInspect:()=>h.calls.push('inspect')});ui.render(document.querySelector('#sidebar'),document.querySelector('#field'));ui.select({kind:'robot',id:'robot'});
   const footer=document.querySelector('.fu-detail-panel.is-robot footer'),buttons=footer.querySelectorAll('button');assert.deepEqual([...buttons].map(button=>button.textContent),['Сборка робота','На старт']);
   buttons[0].click();assert.ok(h.calls.includes('inspect'));buttons[1].click();near(h.state.sim.x,.5);near(h.state.sim.yaw,.6);
-  h.state.field.robotEditLocked=true;ui.refreshPanel();const locked=document.querySelector('[data-fu-action="robot-start"]');assert.equal(locked.disabled,true);const history=h.history.length;locked.click();assert.equal(h.history.length,history);
+  h.state.field.robotEditLocked=true;h.state.sim.running=true;ui.refreshPanel();const locked=document.querySelector('[data-fu-action="robot-start"]');assert.equal(locked.disabled,true);const history=h.history.length;locked.click();assert.equal(h.history.length,history);h.call('pause');ui.refreshPanel();assert.equal(document.querySelector('[data-fu-action="robot-start"]').disabled,false);
  }finally{ui?.disposeViews();dom.window.close();for(const[key,value]of previous)if(value)Object.defineProperty(globalThis,key,value);else delete globalThis[key];}
+});
+
+
+check('v19 new document has empty hats and a running-only lock; saved old programs are preserved',()=>{
+ const h=mainHarness();assert.equal(h.state.field.robotEditLocked,true);assert.equal(h.state.program.pattern,'empty');assert.equal(h.state.program.workspace.setup.length,0);assert.equal(h.state.program.workspace.loop.length,0);
+ h.call('play');const drive=h.call('programDriveStep',.01);near(drive.left,0);near(drive.right,0);
+ h.call('pause');h.call('editRobotFieldPose',{x:.22,z:.33,yaw:.4});near(h.state.sim.x,.22);
+ h.state.program.workspace=templateProgramV14('straight','simple',{speed:31});h.state.program.pattern='straight';h.call('saveProject');const raw=JSON.parse(h.storage.get('asa-robotics-studio-v17'));assert.equal(raw.version,19);
+ const reopened=mainHarness(Object.fromEntries(h.storage));assert.deepEqual(copy(reopened.state.program.workspace),copy(normalizeProgramV14(h.state.program).workspace));near(reopened.state.field.start.x,.22);reopened.call('play');near(reopened.call('programDriveStep',.01).left,.31);
+});
+
+check('v19 live object property gesture creates one undo entry and one authored delta',()=>{
+ const h=movedFieldFixture(),initial=copy(h.call('projectData').objects),before=h.state.objects[0].x,count=h.history.length;
+ h.call('editStart',{kind:'object',id:'A'});h.call('editFieldObject','A',{x:before+.1},{record:false,refreshPanel:false});h.call('editFieldObject','A',{x:before+.2},{record:false,refreshPanel:false});
+ assert.equal(h.history.length,count+1);near(authoredObject(h,'A').x,initial[0].x);
+ h.call('editEnd',{kind:'object',id:'A'});near(authoredObject(h,'A').x,before+.2);assert.deepEqual(authoredObject(h,'B'),initial[1]);
+ h.call('undo');near(authoredObject(h,'A').x,initial[0].x);h.call('redo');near(authoredObject(h,'A').x,before+.2);
+});
+
+
+check('v19 copied surface ink cannot create a dangling support after its platform is deleted',()=>{
+ const h=mainHarness();h.setObjects([makeFieldObject('platform-30','support',{x:0,z:0})]);
+ h.state.lines=[{id:'paint',points:[[-.1,0],[.1,0]],width:.02,color:'#222222',surface:{kind:'object',objectId:'support',anchor:{x:0,z:0,rotation:0}}}];
+ h.state.selected={kind:'line',id:'paint'};h.call('copySelected');h.state.selected={kind:'object',id:'support'};h.call('deleteSelected');assert.equal(h.state.lines.length,0);
+ const history=h.history.length;h.call('pasteSelection');assert.equal(h.history.length,history);assert.equal(h.state.lines.length,0);assert.match(h.messages.at(-1),/предмет.*удалён/);
+ h.call('saveProject');const reopened=mainHarness(Object.fromEntries(h.storage));assert.equal(reopened.state.objects.length,0);assert.equal(reopened.state.lines.length,0);assert.equal(reopened.state.program.pattern,'empty');
+});
+
+check('v19 authored shell thickness survives a manual inspector edit, save and reload',()=>{
+ const h=mainHarness();h.setObjects([makeFieldObject('platform-30','shell',{x:0,z:0,material:'pvc'})]);h.call('editFieldObject','shell',{shellThickness:.004});near(authoredObject(h,'shell').shellThickness,.004);
+ h.call('saveProject');const reopened=mainHarness(Object.fromEntries(h.storage));near(reopened.state.objects[0].shellThickness,.004);
+});
+
+check('v19 arm task selection preserves the entire previous family program before applying preset settings',()=>{
+ for(const field of ['arm-articulated-sort','arm-parallel-draw']){
+  const h=mainHarness();h.state.program=normalizeProgramV14({...h.state.program,control:'simple',mode:'python',speed:73,pattern:'line',workspace:templateProgramV14('straight','simple',{speed:37}),codeDrafts:{'mobile:simple:python':{text:'from asa_robot import *\n\ndef setup():\n    motors.set(\"all\", \"forward\", 37)\n\ndef loop():\n    pass\n',generatedFrom:'edited-test'}}});
+  const prior=copy(h.state.program);h.call('loadFieldPreset',field,{confirmed:true});assert.deepEqual(copy(h.state.robotProgramBank.mobile),prior);
+  h.call('loadKit','user');assert.deepEqual(copy(h.state.program),prior);h.call('saveProject');const reopened=mainHarness(Object.fromEntries(h.storage));assert.deepEqual(copy(reopened.state.program),prior);
+ }
 });

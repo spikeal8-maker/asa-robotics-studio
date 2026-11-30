@@ -14,7 +14,7 @@ import {stepSourceProgramV17} from '../src/program-source-runtime-v17.js';
 const checks=[],failures=[],metrics={};
 const check=(name,fn)=>test(name,async()=>{try{await fn();checks.push(name);}catch(error){failures.push({name,error:error.message});throw error;}});
 function robot(kind='mobile'){return {parts:{sensor:'sensor-hcsr04',lineSensor:'lineSensor-tcrt5000'},lineSensorCount:2,servoAngle:0,...(kind==='mobile'?{}:{manipulator:{kind,angles:[0,35,20,0],targets:[0,35,20,0],tool:'gripper'}})};}
-function state(language='python',control='simple',kind='mobile',text){const s={robot:robot(kind),program:normalizeProgramV14({mode:language,control,workspace:templateProgramV17('straight',control)}),sim:{running:false,time:0,distance:1,lineAnalog:[256,716],lineReflectance:[.25,.7],lineSignals:[0,1]},circuit:{}};if(text!==undefined)s.program.codeDrafts[programCodeKeyV17(s.program,s.robot)]={text,generatedFrom:''};return s;}
+function state(language='python',control='simple',kind='mobile',text){const s={robot:robot(kind),program:normalizeProgramV14({mode:language,control,workspace:templateProgramV17('straight',control)}),sim:{running:false,time:0,distance:1,lineAnalog:[256,716],lineReflectance:[.25,.7],lineSignals:[0,1],motorTelemetry:{left:{angleDeg:180,revolutions:.5,powerW:1.2},right:{angleDeg:-90,revolutions:-.25,powerW:.8}}},circuit:{}};if(text!==undefined)s.program.codeDrafts[programCodeKeyV17(s.program,s.robot)]={text,generatedFrom:''};return s;}
 function harness(language='python',control='simple',kind='mobile',width=800){
   const dom=new JSDOM('<div id="editor"></div>'),container=dom.window.document.querySelector('#editor'),s=state(language,control,kind);
   Object.defineProperty(container,'clientWidth',{value:width});

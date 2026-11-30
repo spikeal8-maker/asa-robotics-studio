@@ -1,0 +1,36 @@
+{
+  "revision": 19,
+  "suite": "motor-telemetry",
+  "passed": 5,
+  "failed": 0,
+  "scope": "Executed shaft telemetry and production DC/fixed-step mechanics; power parameters are educational assumptions, no physical electrical calibration.",
+  "checks": [
+    {
+      "name": "both motor reporters are finite before the first simulation step",
+      "passed": true
+    },
+    {
+      "name": "signed shaft angle, revolutions and 20-slot count agree without double integration",
+      "passed": true
+    },
+    {
+      "name": "power responds to an explicit load and to PWM, and is zero without power",
+      "passed": true
+    },
+    {
+      "name": "DC response under a real external force slows and consumes more estimated power",
+      "passed": true
+    },
+    {
+      "name": "production fixed-step physics reports the actual wheel angle for both default robots",
+      "passed": true
+    }
+  ],
+  "sourceSha256": {
+    "src/motor-telemetry-v19.js": "0ba7476e8890bfd5b89b289797d8d231a3a1dc827c093fcd6711ca756901fe5f",
+    "src/drive-model-v17.js": "e5fbde0b707f6aa5689c08d1b0757260cc12e336cbc4b42285ef950c8d02905d",
+    "src/physics.js": "ddc296fbc2fba2cc9762bac24ac373d365707505d801a678128c3a982b2bc6b9",
+    "src/encoder-v19.js": "f6487a9c63f4a205d41d1400bcbc5279b990f207898596765f9171ffac28b4c9",
+    "qa/motor-telemetry-v19.test.mjs": "f1dc15382ac3bc1c559b06ced93ea1c2b1892a3902f3700d395d44b3f691fa0b"
+  }
+}

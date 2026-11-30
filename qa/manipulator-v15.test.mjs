@@ -23,12 +23,12 @@ for(const kind of ['articulated','parallel']){
   for(const shoulder of [0,25,50,75])for(const elbow of [-20,20,50,75]){
    robot.manipulator.angles=[20,shoulder,elbow,15];const p=getManipulatorPose(robot);
    close(p.base.distanceTo(p.elbow),.135);close(p.elbow.distanceTo(p.wrist),.147);
-   close(p.wrist.distanceTo(p.tcp),.066);assert.ok(p.tcp.toArray().every(Number.isFinite));
+   close(p.toolMount.distanceTo(p.tcp),.066);assert.ok(p.tcp.toArray().every(Number.isFinite));
   }
  });
- check(`${kind}: all four joints and gripper move at bounded rates`,()=>{
+ check(`${kind}: every joint and gripper move at bounded rates`,()=>{
   const arm=createManipulatorConfig(kind),state={robot:{manipulator:arm},sim:{left:.5,right:.5,speed:.2}};
-  arm.targets=kind==='parallel'?[25,25,10,30]:[25,25,45,10];arm.targetGripper=.1;
+  arm.targets=kind==='parallel'?[25,25,10,30]:[25,25,45,10,35];arm.targetGripper=.1;
   for(let n=0;n<240;n++){const old=[...arm.angles];stepManipulator(state,1/120);arm.angles.forEach((angle,i)=>assert.ok(Math.abs(angle-old[i])<=arm.speed/120+1e-8));}
   arm.angles.forEach((angle,i)=>close(angle,arm.targets[i]));close(arm.gripper,.1);assert.equal(state.sim.speed,0);assert.equal(state.sim.left,0);assert.equal(state.sim.right,0);
  });
@@ -107,7 +107,7 @@ check('program banks preserve mobile and both arms independently and update only
 });
 
 check('pause holds all joints and gripper, play resumes targets, and stop freezes running or manual motion',()=>{
- const app=applicationFixture('articulated'),s=app.state;s.robot.manipulator.targets=[25,25,45,10];s.robot.manipulator.targetGripper=.1;s.sim.running=true;s.sim.time=3;
+ const app=applicationFixture('articulated'),s=app.state;s.robot.manipulator.targets=[25,25,45,10,35];s.robot.manipulator.targetGripper=.1;s.sim.running=true;s.sim.time=3;
  const goal=plain(s.robot.manipulator.targets),pose=plain(s.robot.manipulator.angles),grip=s.robot.manipulator.gripper,resetCount=app.resets;
  app.pause();assert.equal(s.sim.paused,true);assert.deepEqual(plain(s.robot.manipulator.targets),pose);close(s.robot.manipulator.targetGripper,grip);
  for(let i=0;i<30;i++)stepManipulator(s,1/120);assert.deepEqual(plain(s.robot.manipulator.angles),pose);
@@ -118,5 +118,5 @@ check('pause holds all joints and gripper, play resumes targets, and stop freeze
 });
 after(()=>{
  const sourceSha256=Object.fromEntries(['src/manipulator-v15.js','src/manipulator-ui-v15.js','src/main.js','qa/manipulator-v15.test.mjs'].map(path=>[path,createHash('sha256').update(readFileSync(path)).digest('hex')]));
- writeFileSync('assets/validation/manipulator-v15.json',JSON.stringify({revision:15,passed:checks.length,failed:failures.length,checks,failures,sourceSha256,scope:'Four-axis forward kinematics, rendering/collision agreement, gripper opening, joint bounds, speed, mounting-plane constraints, actual main.js pause/stop/play/reset lifecycle, family program banks and automatic observer choice. Physical hardware and full grasp stability not tested.',physicalDeviceTest:false},null,2)+'\n');
+ writeFileSync('assets/validation/manipulator-v15.json',JSON.stringify({revision:15,passed:checks.length,failed:failures.length,checks,failures,sourceSha256,scope:'Four-axis parallel and five-axis serial forward kinematics, rendering/collision agreement, gripper opening, joint bounds, speed, mounting-plane constraints, actual main.js pause/stop/play/reset lifecycle, family program banks and automatic observer choice. Physical hardware and full grasp stability not tested.',physicalDeviceTest:false},null,2)+'\n');
 });

@@ -3,10 +3,10 @@ import { getComponent } from './catalog.js';
 const author = 'chassis-user-platform-wide', round = 'chassis-round-160';
 const common = {
   controller: ['controller-uno'], driver: ['driver-l298n'], sensor: ['sensor-hcsr04', 'sensor-ping3'],
-  lineSensor: ['lineSensor-tcrt5000'], standoffs: ['standoffs-hex-30'], fasteners: ['fasteners-m3-kit'], breadboard: ['breadboard-mini170'],
+  lineSensor: ['lineSensor-tcrt5000','lineSensor-tcrt5000-analog'], standoffs: ['standoffs-hex-30'], fasteners: ['fasteners-m3-kit'], breadboard: ['breadboard-mini170'],
 };
 const fits = {
-  [author]: { ...common, lineSensor: ['lineSensor-tcrt5000','lineSensor-qtr1a'], motorLeft: ['motor-tt'], motorRight: ['motor-tt'], wheelLeft: ['wheel-tt65'], wheelRight: ['wheel-tt65'],
+  [author]: { ...common, lineSensor: ['lineSensor-tcrt5000','lineSensor-qtr1a','lineSensor-tcrt5000-analog'], motorLeft: ['motor-tt'], motorRight: ['motor-tt'], wheelLeft: ['wheel-tt65'], wheelRight: ['wheel-tt65'],
     battery: ['battery-2x18650', 'battery-3aa', 'battery-4aa', 'battery-6aa', 'battery-8aa'],
     topPlate: ['topPlate-user-wide-copy'], motorMounts: ['mount-user-tt'], caster: ['caster-swivel-21'], casterRiser: ['caster-riser-user'],
     servo: ['servo-sg90'], auxServo: [], powerSwitch: ['power-switch'], auxSwitch: ['power-switch-kcd1'] },

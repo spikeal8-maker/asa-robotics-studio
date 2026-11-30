@@ -1,3 +1,4 @@
+import {isSmartAnalogLineSensorV19} from './line-sensor-v19.js';
 export const SERVO_RANGE = Object.freeze({ min: 0, max: 180, parked: 0, forward: 90 });
 
 const angle = value => {
@@ -9,10 +10,10 @@ const angle = value => {
 export function normalizeAssemblySettings(robot) {
   robot.servoAngle = angle(robot.servoAngle);
   robot.servoLevel = robot.servoLevel === 'upper' ? 'upper' : 'lower';
-  robot.lineSensorLayout = ['front','inset','narrow','wide'].includes(robot.lineSensorLayout) ? robot.lineSensorLayout : 'front';
+  robot.lineSensorLayout = ['front','inset','narrow','wide'].includes(robot.lineSensorLayout) ? robot.lineSensorLayout : isSmartAnalogLineSensorV19(robot.parts?.lineSensor) ? 'inset' : 'front';
   robot.rangeMount = 'bracket';
   robot.roundRangeMount = robot.roundRangeMount === 'upper' ? 'upper' : 'under';
-  robot.roundLineLayout = ['front','wide','near'].includes(robot.roundLineLayout) ? robot.roundLineLayout : 'front';
+  robot.roundLineLayout = ['front','wide','near'].includes(robot.roundLineLayout) ? robot.roundLineLayout : isSmartAnalogLineSensorV19(robot.parts?.lineSensor) ? 'near' : 'front';
   robot.powerSwitchOn = robot.parts?.powerSwitch ? robot.powerSwitchOn !== false : true;
   robot.accessoryPowerOn = robot.parts?.auxSwitch ? robot.accessoryPowerOn !== false : true;
   return robot;

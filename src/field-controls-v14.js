@@ -1,4 +1,5 @@
 import {FIELD_LINE_COLORS} from './field-catalog-v9.js';
+import {fieldSwatchSelectV19} from './field-inspector-v19.js';
 
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hex=value=>/^#[0-9a-f]{6}$/i.test(value||'')?value:'#252d3d';
@@ -7,8 +8,8 @@ const hex=value=>/^#[0-9a-f]{6}$/i.test(value||'')?value:'#252d3d';
 export function fieldColorSelect(value,{scope='setting',key='lineColor',label='Цвет',disabled=false}={}){
  const paint=hex(value),choices=[...FIELD_LINE_COLORS];
  if(!choices.some(c=>c.value.toLowerCase()===paint.toLowerCase()))choices.push({value:paint,label:'Из поля'});
- const attribute=scope==='property'?'data-fu-property':'data-fu-setting';
- return '<label class="fu-color-select"><span>'+esc(label)+'</span><span class="fu-color-input" style="--selected-ink:'+paint+'"><i aria-hidden="true"></i><select '+attribute+'="'+esc(key)+'" aria-label="'+esc(label)+'"'+(disabled?' disabled':'')+'>'+choices.map(c=>'<option value="'+c.value+'"'+(c.value.toLowerCase()===paint.toLowerCase()?' selected':'')+'>'+esc(c.label)+'</option>').join('')+'</select></span></label>';
+ const selected=choices.find(c=>c.value.toLowerCase()===paint.toLowerCase())?.value||paint;
+ return fieldSwatchSelectV19(selected,{scope,key,label,disabled,className:'fu-color-select',choices});
 }
 
 export function drawingWidthInput(value,{label='Толщина, мм',scope='setting'}={}){
