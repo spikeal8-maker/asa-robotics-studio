@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "task": {
+    "id": "studio-v21-owner-course-and-completeness",
+    "status": "completed",
+    "goal": "Исправить все подтверждённые пропуски v20 и новые требования владельца: программная остановка/результаты, трасса через горку, монтаж датчиков/энкодеров, физика и поля манипуляторов, примеры/ввод/оптимизация; GitHub main и прежний сайт.",
+    "owner_authorization": {
+      "source": "Current direct owner message following completeness audit, 2026-11-30",
+      "summary": "Продолжить исправление найденного и выполнить новые требования. Поставка в main и существующий сайт сохраняет ранее данное разрешение. ASA Lab host/server/database вне задачи."
+    },
+    "requirements": "docs/requirements-v21.md",
+    "checkpoint": "V21 implementation, independent review, canonical local gate, exact product GitHub CI, existing public Site deployment and postpublication payload/UI verification are complete. This is the single postpublication receipt update. Verify its containing GitHub commit CI externally after push; do not make a further commit to record its own SHA or run. Owner acceptance remains pending."
+  },
+  "publishedRelease": {
+    "applicationVersion": 21,
+    "sitesSavedVersionNumber": 20,
+    "sitesSavedVersionId": "appgprj_6b0aed90b114819194190656ff1f8d00~appgver_0e0ad43757588191b0b533ceb91d8037",
+    "sitesSourceCommit": "1456bd1217d3af5138ea4d18756da446578a5b17",
+    "githubCommit": "74b3c5e2c182422a501981d589bb1783cd23842f",
+    "githubRunId": 46524188332,
+    "githubRunUrl": "https://github.com/spikeal8-maker/asa-robotics-studio/actions/runs/46524188332",
+    "githubCIConclusion": "success",
+    "githubCICompletedAt": "2026-11-30T22:20:32Z",
+    "evidenceArtifactId": 15430235767,
+    "evidenceArtifactUrl": "https://github.com/spikeal8-maker/asa-robotics-studio/actions/runs/46524188332/artifacts/15430235767",
+    "deploymentId": "appgdep_6b0df6bff35c819193a399ff1bcdee6e",
+    "deploymentStatus": "succeeded",
+    "publicUrl": "https://asa-robotics-studio-a28.spikeal8.chatgpt.site",
+    "audience": "public",
+    "deployedAt": "2026-11-30T22:21:04.400679+00:00",
+    "sourceDigest": "bfefb1fb90ccca09f6c6b286d7b8e9c0198013a36f138eaea4a3c09cf5fbf4f2",
+    "htmlSha256": "d43100b2abed9e9370e809abcaa4858ddceccd75a2acfc5ddc7019c755ed8552",
+    "htmlBytes": 11413562,
+    "payloadSha256": "f8417b51bd336d6160947c67fac24c6c1dcf0bd8f54869eaecb85dabe4c84289",
+    "manifestInputFiles": 648,
+    "mirroredReleaseFiles": 906,
+    "sourceBlobMismatches": 0,
+    "sourceDistHtmlCopiesEqual": true,
+    "sitesLocalArchiveSha256": "92a1360936fa0950d8baf3ce880f5d3d62a1aae33402c70fbf395723a9bde009",
+    "sitesArchiveStorageContentHash": "sha256:7a0019797d32b968e7480db1889326c043c237efce3aefa62e7a6f7a95c8db62",
+    "publicationRecovery": {
+      "initialSaveToolResult": "INTERNAL_ERROR",
+      "reconciledBy": [
+        "get_site latest_version_number=20",
+        "list_site_versions exact source and archive",
+        "get_deployment_status existing exact version/type=publish/status=succeeded"
+      ],
+      "repeatedSave": false,
+      "repeatedDeployment": false,
+      "note": "The save call returned an internal tool error after the backend had saved and published the matching version. Its existing successful deployment was reused after native verification."
+    },
+    "packageRecord": "docs/execution/release-v21-package.json",
+    "parityRecord": "docs/execution/release-v21-parity.json",
+    "ciRecord": "docs/execution/release-v21-ci.json",
+    "note": "Sites saved-version numbering is independent of the application revision. The later receipt-only source/GitHub commits preserve the same product inputs, HTML and source digest. Local archive hash and server storage content hash identify separate packaging layers."
+  },
+  "localFullGate": {
+    "status": "PASS",
+    "record": "docs/execution/release-v21-local-gate.json",
+    "history": "docs/execution/release-v21-verification-history.json",
+    "sourceDigest": "bfefb1fb90ccca09f6c6b286d7b8e9c0198013a36f138eaea4a3c09cf5fbf4f2",
+    "completedAt": "2026-11-30T21:59:02.084Z",
+    "elapsedMs": 487396,
+    "nodeTestsPassed": 617,
+    "pythonPackagingTestsPassed": 11,
+    "sourceChangedDuringRun": false,
+    "cacheUsed": false
+  },
+  "browser": {
+    "status": "PASS",
+    "report": "qa/responsive-layout-v21.json",
+    "journeysReport": "qa/browser-journeys-v21.json",
+    "cases": 6,
+    "payloadSha256": "f8417b51bd336d6160947c67fac24c6c1dcf0bd8f54869eaecb85dabe4c84289",
+    "physicalDeviceTest": false,
+    "scope": "Six layout cases, full TT course with a separately observed finish-crossing/motion stage and program stop, actual long-arm drawing, native Scratch display and persistent installed inputs."
+  },
+  "independentReview": {
+    "status": "PASS_REVIEWED_SCOPES",
+    "index": "docs/execution/release-v21-review.json",
+    "records": [
+      "docs/execution/review-v21-integration-independent.json",
+      "docs/execution/review-v21-legacy-fixtures-independent.json",
+      "docs/execution/review-v21-mechanics-independent.json",
+      "docs/execution/review-v21-programming-independent.json",
+      "docs/execution/review-v21-render-detail-independent.json",
+      "docs/execution/review-v21-task-programs-independent.json",
+      "docs/execution/review-v21-wheel-independent.json"
+    ],
+    "reconciliation": "docs/execution/release-v21-evidence-reconciliation.json",
+    "scope": "Mechanics and render reviews retain source maps and timing reports of their actual independent probes. Current accepted source maps and explicit task delta are verified here. Final canonical reports are separately bound to the release source digest; historical measurements are not relabelled."
+  },
+  "liveVerification": {
+    "status": "PASS",
+    "record": "docs/execution/release-v21-live.json",
+    "checkedAt": "2026-11-30T22:25:14.988Z",
+    "payloadSha256": "f8417b51bd336d6160947c67fac24c6c1dcf0bd8f54869eaecb85dabe4c84289"
+  },
+  "receipt": {
+    "kind": "POST_PUBLICATION_RECORD",
+    "changedScope": "Execution records, README/validation status, generated governance evidence and live-site screenshots",
+    "applicationSourceChanged": false,
+    "htmlChanged": false,
+    "containingCommitCI": "Observe the containing GitHub receipt commit externally after push; do not predict or recursively commit its own CI result."
+  },
+  "ownerAcceptance": "PENDING_USER_REVIEW",
+  "databaseActions": "NONE",
+  "asaLabDeployment": "OUT_OF_SCOPE"
+}

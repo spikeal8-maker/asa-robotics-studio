@@ -6,14 +6,14 @@
   },
   "task": {
     "id": "studio-v21-owner-course-and-completeness",
-    "status": "in_progress",
+    "status": "completed",
     "goal": "Исправить все подтверждённые пропуски v20 и новые требования владельца: программная остановка/результаты, трасса через горку, монтаж датчиков/энкодеров, физика и поля манипуляторов, примеры/ввод/оптимизация; GitHub main и прежний сайт.",
     "owner_authorization": {
       "source": "Current direct owner message following completeness audit, 2026-11-30",
       "summary": "Продолжить исправление найденного и выполнить новые требования. Поставка в main и существующий сайт сохраняет ранее данное разрешение. ASA Lab host/server/database вне задачи."
     },
     "requirements": "docs/requirements-v21.md",
-    "checkpoint": "Final canonical attempt3 PASS:617 Node and11 Python packaging tests,487.396s, immutable source digest. Final native browser payload f8417b51 verifies six layouts, TT finish-continues then program-stop81.4s, long-arm actual drawing11s and Scratch display. Exact source commit, GitHub CI and existing Site publication are next; no v21 push/deployment yet."
+    "checkpoint": "V21 implementation, independent review, canonical local gate, exact product GitHub CI, existing public Site deployment and postpublication payload/UI verification are complete. This is the single postpublication receipt update. Verify its containing GitHub commit CI externally after push; do not make a further commit to record its own SHA or run. Owner acceptance remains pending."
   },
   "program": {
     "controller": "root",
@@ -45,7 +45,7 @@
       {
         "id": "integration-review-release",
         "owner": "root",
-        "status": "in_progress",
+        "status": "completed",
         "goal": "Integration, canonical gate, independent review, browser QA, exact-source main and Site."
       }
     ]
@@ -55,17 +55,17 @@
       "kind": "Sites",
       "baselineCommit": "473cf32437dd1ea9c71468ba3817e8e4da881130",
       "projectId": "appgprj_6b0aed90b114819194190656ff1f8d00",
-      "lastObservedCommit": "88d60e0258b2fdd2b54d0731c0bd538e2684ec90",
-      "lastObservedAt": "2026-11-30T21:51:34.218Z",
-      "observationMethod": "Official authenticated Sites workflow open; fresh external receipt verified by preflight."
+      "lastObservedCommit": "1456bd1217d3af5138ea4d18756da446578a5b17",
+      "lastObservedAt": "2026-11-30T22:29:43Z",
+      "observationMethod": "Official Sites source helper push and saved-version source binding; refreshed authenticated source observation before this receipt."
     },
     "githubMirror": {
       "repository": "spikeal8-maker/asa-robotics-studio",
       "baselineCommit": "6d49eefb79934b370f09052ce9cec9809c300046",
-      "lastObservedCommit": "cdbfd04e78045a823be787d0414949e6933a7be1",
+      "lastObservedCommit": "74b3c5e2c182422a501981d589bb1783cd23842f",
       "policy": "Independent history; synchronize exact source blobs and main.html. dist is generated only in the Sites source checkout. Never rebase these histories onto each other.",
-      "observationMethod": "Native GitHub GET refs/heads/main at start of this turn.",
-      "lastObservedAt": "2026-11-30T20:10:00Z"
+      "observationMethod": "Native GitHub exact-ref read, complete recursive path/mode/blob parity and successful exact-SHA Actions run.",
+      "lastObservedAt": "2026-11-30T22:21:12Z"
     },
     "upstreamRules": {
       "repository": "spikeal8-maker/asa-lab",
@@ -79,32 +79,33 @@
     ],
     "last_known": {
       "gate:repository": {
-        "commit": "1fd1e6927268f650b6a754c713347f285ee0fd2a",
+        "commit": "74b3c5e2c182422a501981d589bb1783cd23842f",
         "conclusion": "success",
-        "runId": 46489895119
+        "runId": 46524188332
       }
     }
   },
   "delivery": {
-    "status": "in_progress",
+    "status": "completed",
     "previousReleaseRecord": "docs/execution/release-v20-completed.json",
     "auditRecord": "docs/execution/audit-v20-2026-11-30.html",
     "localFocused": "All assigned feature/fix suites PASS; LOD20/20 plus independent31/31, repaired legacy suites70/70; runtime code frozen.",
     "canonicalGate": "PASS: docs/execution/release-v21-local-gate.json;617 Node tests and11 Python packaging tests; sourceChangedDuringRun=false",
     "independentReview": "PASS all reviewed slices including compact task programs, exact mesh topology, final arm contacts, tiny-fastener observer LOD and legacy QA fixture delta.",
     "browser": "PASS final payload f8417b51:6 layouts, complete TT finish then optical-program stop, actual long-arm drawing, native Scratch and persistent input controls; physical phone not tested.",
-    "githubPush": "NOT_RUN",
-    "deployment": "NOT_RUN",
-    "ownerAcceptance": "PENDING",
+    "githubPush": "PASS: exact 906-file product mirror, 0 mismatches; product CI success",
+    "deployment": "PASS: existing public Site, exact product source and live payload verified",
+    "ownerAcceptance": "PENDING_USER_REVIEW",
     "recoveryClassification": {
       "preflight": "RECOVERY_REQUIRED_KNOWN_DIRTY",
       "owner": "root continuation controller",
-      "decision": "All211 dirty paths are the explicitly assigned, reviewed and canonical-tested v21 work; exact plan is PLAN_VALID with no unexpected paths. Authenticated source remote equals local88d60e baseline, divergence0/0, no blockers. Preserve and commit this known work under the existing owner authorization; no new bounded implementation slice is started."
-    }
+      "decision": "All211 dirty paths are the explicitly assigned, reviewed and canonical-tested v21 work; exact plan is PLAN_VALID with no unexpected paths. Authenticated source remote equals local88d60e baseline, divergence0/0, no blockers. Preserve and commit this known work under the existing owner authorization; no new bounded implementation slice is started. The classified product was committed, pushed, verified and published; this final bounded receipt changes delivery records only."
+    },
+    "releaseRecord": "docs/execution/release-v21-completed.json"
   },
   "nextAllowedTask": {
     "scope": "studio",
-    "task": "Complete the explicitly authorized v21 slices and publication; preserve existing projects and release evidence.",
+    "task": "Finish the single postpublication receipt push and externally verify its exact GitHub CI. Then await owner review or the next requested Studio change; no recursive self-SHA receipt commit.",
     "entrypoint": "START_HERE_FOR_AI.md",
     "currentState": "docs/execution/current.yaml",
     "integrationBacklog": "ASA Lab integration remains separately assigned; no server/database changes."

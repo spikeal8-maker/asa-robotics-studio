@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "checkedAt": "2026-11-30T22:25:14.988Z",
+  "url": "https://asa-robotics-studio-a28.spikeal8.chatgpt.site/",
+  "title": "ASA Robotics Studio · v21",
+  "payloadSha256": "f8417b51bd336d6160947c67fac24c6c1dcf0bd8f54869eaecb85dabe4c84289",
+  "packedBytes": 8351136,
+  "unpackedBytes": 33641719,
+  "checks": [
+    {
+      "id": "public-version",
+      "observed": "ASA Robotics Studio · v21"
+    },
+    {
+      "id": "exact-payload",
+      "observed": "DOM script content was read, base64 decoded and gzip decompressed; computed SHA-256 matches the locally tested, committed and packaged build"
+    },
+    {
+      "id": "new-course",
+      "observed": "Explicit Полигон selection; four zones and results region before Run; visible line over ramp/platform/descent and transverse stripe beside finish; two AO modules and terrain mounts confirmed by UI"
+    },
+    {
+      "id": "preserved-catalog",
+      "observed": "2/3/5cm cubes adjacent; wood block and wall-board adjacent; basketball and football rendered smoothly in visible cards"
+    },
+    {
+      "id": "round-arm-fields",
+      "observed": "26 field presets including nine arm tasks for angular, parallel and long-arm configurations, Ø1.2/1.4m"
+    },
+    {
+      "id": "actual-long-arm-drawing",
+      "observed": "Selected Длиннорычажный · рисунок, Run once, no Stop/Pause, automatic completion at00:11.0; Run returned, Stop absent; actual closed blue house visible in drawing observer, width13cm; round rimmedØ1.4m table"
+    }
+  ],
+  "appConsoleErrors": [],
+  "excludedExtensionErrors": 26,
+  "consoleAssessment": "All26 captured error entries have the exact chrome-extension metadata-send message and URL scheme; no application errors observed in the captured last100-error window.",
+  "physicalDeviceTest": false,
+  "hardwareRobotTest": false,
+  "projectSaved": false,
+  "screenshots": [
+    {
+      "path": "docs/execution/screenshots/v21-live-course.jpg",
+      "bytes": 96692,
+      "sha256": "62daa0b0c8b938de999f6c53d767e427462a4dd9d21e5b4357449d96ba6510f2"
+    },
+    {
+      "path": "docs/execution/screenshots/v21-live-drawing.jpg",
+      "bytes": 115705,
+      "sha256": "f66334f1430be99d517cde75a3234da4e6ef44e70b75da24fad49c5bf92b1d4d"
+    }
+  ],
+  "scope": "Postpublication exact-payload/UI smoke and actual long-arm drawing. The complete TT route and separately observed finish-continues/program-stop sequence were run before publication on this identical payload and are recorded in qa/browser-journeys-v21.json; they were not repeated in this live smoke."
+}
