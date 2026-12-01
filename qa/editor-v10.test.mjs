@@ -101,11 +101,11 @@ async function check(name, callback) {
   catch (error) { failures.push({name, message: error.message, stack: error.stack}); }
 }
 
-await check('fresh startup opens the field with the actual default ready robot and populated course', () => {
+await check('fresh startup opens the empty field with the actual default ready robot', () => {
   const h = harness();
   assert.equal(h.state.tab, 'field');
   assert.equal(h.state.robot.driveReady, true);
-  assert.ok(h.state.objects.some(o => o.type === 'block'));
+  assert.equal(h.state.objects.length,0); assert.equal(h.state.lines.length,0); assert.equal(h.state.field.width,1.2); assert.equal(h.state.field.depth,2.4);
   assert.equal(h.state.sim.running, false);
 });
 

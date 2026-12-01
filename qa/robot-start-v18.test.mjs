@@ -202,7 +202,7 @@ check('explicit manual arm controls update authored joints, gripper and speed wi
 });
 
 check('return-to-start persists and a repeated edited C++ run still executes the selected source',()=>{
- const h=mainHarness(),zone=makeFieldObject('zone-start','start',{x:.5,z:-.4,direction:.6});h.setObjects([zone]);h.state.field.robotEditLocked=false;h.state.program.mode='cpp';h.state.program.workspace=templateProgramV14('straight','simple',{speed:20});
+ const h=mainHarness(),zone=makeFieldObject('zone-start','start',{x:.5,z:-.4,direction:.6});h.setObjects([zone]);h.state.field.width=2.4;h.state.field.robotEditLocked=false;h.state.program.mode='cpp';h.state.program.workspace=templateProgramV14('straight','simple',{speed:20});
  const text=generateProgramCodeV14({...h.state.program,workspace:templateProgramV14('straight','simple',{speed:43})},h.state.robot,'cpp');h.state.program.codeDrafts={'mobile:simple:cpp':{text,generatedFrom:'edited-test'}};
  h.call('play');near(h.call('programDriveStep',.01).left,.43);h.state.sim.x=.2;h.call('returnRobotToStartV18');h.call('saveProject');
  const reopened=mainHarness(Object.fromEntries(h.storage));resetSimulation(reopened.state,{preserveObjectPose:true});near(reopened.state.sim.x,.5);near(reopened.state.sim.z,-.4);near(reopened.state.sim.yaw,.6);
@@ -284,4 +284,37 @@ check('v19 arm task selection preserves the entire previous family program befor
   const prior=copy(h.state.program);h.call('loadFieldPreset',field,{confirmed:true});assert.deepEqual(copy(h.state.robotProgramBank.mobile),prior);
   h.call('loadKit','user');assert.deepEqual(copy(h.state.program),prior);h.call('saveProject');const reopened=mainHarness(Object.fromEntries(h.storage));assert.deepEqual(copy(reopened.state.program),prior);
  }
+});
+
+check('QUICK-A fresh field is empty, longitudinal and starts 100 mm behind the measured robot envelope',()=>{
+ const h=mainHarness(),s=h.state;assert.equal(s.field.width,1.2);assert.equal(s.field.depth,2.4);
+ assert.equal(s.field.gridStep,.3);assert.equal(s.field.tileSize,.3);assert.equal(s.field.surface,'white');
+ assert.equal(s.objects.length,0);assert.equal(s.lines.length,0);assert.equal(s.field.image,undefined);
+ assert.equal(s.program.workspace.setup.length,0);assert.equal(s.program.workspace.loop.length,0);
+ assert.equal(s.program.textStartMode,'blank');assert.deepEqual(copy(s.program.codeDrafts),{});assert.equal(s.program.cppCustom,null);
+ assert.equal(s.robot.driveReady,true);assert.equal(s.sim.running,false);
+ resetSimulation(s,{preserveObjectPose:true});const start=copy(s.field.start);
+ near(s.sim.x,0);near(s.sim.yaw,0);near(s.sim.z,start.z);
+ const envelope=MAIN_DEPENDENCIES_V17.getRobotCollisionEnvelope(s.robot);near(s.field.depth/2-(s.sim.z+envelope.max.z),.1);
+ s.sim.running=true;for(let i=0;i<20;i++)stepSimulation(s,.01,{programStep:dt=>h.call('programDriveStep',dt)});near(s.sim.x,start.x);near(s.sim.z,start.z);
+ s.program.workspace=templateProgramV14('straight','simple',{speed:25});resetProgramV14(s);s.sim.running=true;
+ for(let i=0;i<100;i++)stepSimulation(s,.01,{programStep:dt=>h.call('programDriveStep',dt)});assert.ok(s.sim.z<start.z-.01);assert.ok(Math.abs(s.sim.x-start.x)<.015);
+ h.call('reset');near(s.sim.x,start.x);near(s.sim.z,start.z);
+ h.call('saveProject');const reopened=mainHarness(Object.fromEntries(h.storage));assert.deepEqual(copy(reopened.state.field.start),start);assert.equal(reopened.state.objects.length,0);
+});
+
+check('QUICK-A edge-aligned grid renders exactly four by eight cells and custom step is independent of objects',async()=>{
+ const THREE=await import('three'),sceneSource=readFileSync('src/scene.js','utf8'),start=sceneSource.indexOf('function rectangleGrid('),end=sceneSource.indexOf('\nfunction simplifyPoints(',start);
+ const rectangleGrid=vm.runInNewContext('('+sceneSource.slice(start,end)+')',{THREE}),grid=rectangleGrid(1.2,2.4,.3,undefined,undefined,true);
+ const positions=grid.geometry.getAttribute('position');assert.equal(positions.count,20);
+ const xs=[],zs=[];for(let i=0;i<positions.count;i+=2){if(positions.getX(i)===positions.getX(i+1))xs.push(positions.getX(i));else zs.push(positions.getZ(i));}
+ assert.equal(xs.length,3);assert.equal(zs.length,7);assert.ok(xs.every((v,i)=>Math.abs(v-(-.6+(i+1)*.3))<1e-6));assert.ok(zs.every((v,i)=>Math.abs(v-(-1.2+(i+1)*.3))<1e-6));
+ grid.geometry.dispose();grid.material.dispose();
+ const h=mainHarness(),ball=makeFieldObject('ball-pool-50','ball',{x:.2,z:.1});h.setObjects([ball]);const before=copy(h.state.objects),field=copy(h.state.field);
+ h.call('changeFieldSetting','gridStepCm',17);near(h.state.field.gridStep,.17);near(h.state.field.tileSize,.3);near(h.state.field.width,field.width);near(h.state.field.depth,field.depth);assert.deepEqual(copy(h.state.objects),before);
+ h.call('changeFieldSetting','grid',false);assert.equal(h.state.view.grid,false);assert.equal(h.state.field.snapEnabled,true);assert.deepEqual(copy(h.state.objects),before);
+ h.call('changeFieldSetting','snapEnabled',false);assert.equal(h.state.field.snapEnabled,false);assert.deepEqual(copy(h.state.objects),before);
+ const doc=createFieldDocument(copy(h.state));assert.equal(doc.field.gridAlignment,'edge');near(parseFieldDocument(JSON.stringify(doc)).field.gridStep,.17);
+ h.call('saveProject');const reopened=mainHarness(Object.fromEntries(h.storage));near(reopened.state.field.gridStep,.17);assert.equal(reopened.state.field.gridAlignment,'edge');
+ h.call('changeFieldSetting','gridStepCm',1);near(h.state.field.gridStep,.05);h.call('changeFieldSetting','gridStepCm',999);near(h.state.field.gridStep,1);
 });

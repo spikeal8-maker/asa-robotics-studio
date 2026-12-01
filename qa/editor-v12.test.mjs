@@ -46,7 +46,7 @@ await check('actual startup uses two empty program hats and quiet view defaults'
  assert.deepEqual(copy(h.state.program.workspace),{version:1,setup:[],loop:[]});
  const hats=programToScratchStateV15(h.state.program.workspace,h.state.program.control).blocks.blocks;
  assert.deepEqual(hats.map(block=>block.type),['robot_start','robot_forever']);assert.ok(hats.every(block=>!block.inputs.DO));
- assert.equal(h.state.field.stopAtFinish,false);assert.deepEqual(copy(h.state.view),{grid:true,checkpoints:true,checkpointNumbers:true,rays:false,lineSensors:false,trail:true,sound:false,finishEffects:true});assert.equal(h.state.objects.filter(o=>o.zoneType==='checkpoint').length,4);
+ assert.equal(h.state.field.stopAtFinish,false);assert.deepEqual(copy(h.state.view),{grid:true,checkpoints:true,checkpointNumbers:true,rays:false,lineSensors:false,trail:true,sound:false,finishEffects:true});assert.equal(h.state.objects.length,0);assert.equal(h.state.lines.length,0);
 });
 await check('field-only application keeps robot, program and circuit, replaces only the arena and is undoable',()=>{
  const h=mainHarness();Object.assign(h.state.program,{mode:'cpp',cppCustom:'const int preserved = 7;',speed:17,pattern:'square'});Object.assign(h.state.circuit,{powered:false,motorLeft:false,lineSensorConnected:false});h.state.robot.servoLevel='upper';h.state.view.centerMass=true;h.state.view.trail=false;h.state.sim.time=24;h.state.sim.running=true;h.state.selected={kind:'object',id:'lab-prop-1'};

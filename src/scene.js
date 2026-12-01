@@ -321,10 +321,15 @@ export function buildFieldAnnotation(def,state=null) {
 
 function fieldDimensions(state){return fieldBounds(state.field);}
 function fieldStart(state){const {width,depth}=fieldDimensions(state),s=state.field?.start||{x:-1.45,z:1.3,yaw:0};return{x:clamp(number(s.x),-width/2+.15,width/2-.15),z:clamp(number(s.z),-depth/2+.15,depth/2-.15),yaw:number(s.yaw)};}
-function rectangleGrid(width,depth,step,color='#cbd0d7',opacity=.66){
+function rectangleGrid(width,depth,step,color='#cbd0d7',opacity=.66,edgeAligned=false){
   const points=[];
-  for(let i=Math.ceil((-width/2-step/2)/step);i<=Math.floor((width/2-step/2)/step);i++){const x=(i+.5)*step;points.push(x,.002,-depth/2,x,.002,depth/2);}
-  for(let i=Math.ceil((-depth/2-step/2)/step);i<=Math.floor((depth/2-step/2)/step);i++){const z=(i+.5)*step;points.push(-width/2,.002,z,width/2,.002,z);}
+  if(edgeAligned){
+    for(let i=1;i*step<width-1e-8;i++){const x=-width/2+i*step;points.push(x,.002,-depth/2,x,.002,depth/2);}
+    for(let i=1;i*step<depth-1e-8;i++){const z=-depth/2+i*step;points.push(-width/2,.002,z,width/2,.002,z);}
+  }else{
+    for(let i=Math.ceil((-width/2-step/2)/step);i<=Math.floor((width/2-step/2)/step);i++){const x=(i+.5)*step;points.push(x,.002,-depth/2,x,.002,depth/2);}
+    for(let i=Math.ceil((-depth/2-step/2)/step);i<=Math.floor((depth/2-step/2)/step);i++){const z=(i+.5)*step;points.push(-width/2,.002,z,width/2,.002,z);}
+  }
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(points,3));
   const grid=new THREE.LineSegments(geo,new THREE.LineBasicMaterial({color,transparent:true,opacity,depthWrite:false}));grid.userData.cpuLayer=-15;grid.userData.cpuBeforeTransparent=true;grid.renderOrder=0;return grid;
 }
@@ -424,7 +429,7 @@ export function createView(container, options = {}) {
       const floor=box(width,.012,depth,material(state.field?.color||'#f4f3ee',{roughness:.95}),0,-.006,0);floor.userData.cpuLayer=-20;fieldGroup.add(floor);
       if(fieldHasBorders(state.field)){const lip=material('#69727d',{roughness:.7});for(const side of[-1,1]){fieldGroup.add(box(width+.08,.055,.035,lip,0,.02,side*(depth/2+.02)));fieldGroup.add(box(.035,.055,depth+.08,lip,side*(width/2+.02),.02,0));}}
     }
-    grid=new THREE.Group();if(!circle){grid.add(rectangleGrid(width,depth,FIELD_TILE_SIZE));if(Math.abs(step-FIELD_TILE_SIZE)>.0001)grid.add(rectangleGrid(width,depth,step,'#d7dce3',.3));}fieldGroup.add(grid);
+    grid=new THREE.Group();if(!circle){if(state.field?.gridAlignment==='edge')grid.add(rectangleGrid(width,depth,step,'#cbd0d7',.66,true));else{grid.add(rectangleGrid(width,depth,FIELD_TILE_SIZE));if(Math.abs(step-FIELD_TILE_SIZE)>.0001)grid.add(rectangleGrid(width,depth,step,'#d7dce3',.3));}}fieldGroup.add(grid);
     const marker=createFieldStartMarker(state,fieldStart(state));if(marker)fieldGroup.add(marker);
     const sensorGeo=new THREE.BufferGeometry();sensorGeo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(36),3));
     if(sensorRay){scene.remove(sensorRay);disposeObject(sensorRay);}
@@ -602,7 +607,7 @@ export function createView(container, options = {}) {
       addModelEdges(robot.group,{opacity:kind==='robot'?.74:.58});scene.add(robot.group); robotKey = cfgKey;
     }
     if (kind === 'field') {
-      const nextFieldKey=JSON.stringify([state.field?.width,state.field?.depth,state.field?.shape,state.field?.diameter,state.field?.gridStep,state.field?.tileSize,state.field?.border,state.field?.borders,state.field?.start,state.field?.color,state.field?.boundaryWidth,state.field?.boundaryColor,state.field?.lineBoundary,(state.objects||[]).some(object=>object.type==='zone'&&object.zoneType==='start')]);
+      const nextFieldKey=JSON.stringify([state.field?.width,state.field?.depth,state.field?.shape,state.field?.diameter,state.field?.gridStep,state.field?.gridAlignment,state.field?.tileSize,state.field?.border,state.field?.borders,state.field?.start,state.field?.color,state.field?.boundaryWidth,state.field?.boundaryColor,state.field?.lineBoundary,(state.objects||[]).some(object=>object.type==='zone'&&object.zoneType==='start')]);
       if(nextFieldKey!==fieldKey){rebuildField();fieldKey=nextFieldKey;}
       updateFieldImage();
       const nextSizeKey=JSON.stringify(fieldDimensions(state));if(fieldSizeKey&&fieldSizeKey!==nextSizeKey)requestAnimationFrame(()=>{if(!disposed)setCamera(preset==='top'?'top':'perspective',true);});fieldSizeKey=nextSizeKey;
@@ -823,10 +828,16 @@ export function createView(container, options = {}) {
     }
     return imageHit?{...imageHit,selection:FIELD_IMAGE_SELECTION_V23}:null;
   }
+  function gridOffsets(object=null){
+    const step=clamp(number(state.field?.gridStep,FIELD_TILE_SIZE),.05,1),walls=fieldWallGridOffsets(object||{},step);
+    if(state.field?.gridAlignment!=='edge')return walls;
+    const {width,depth}=fieldDimensions(state),dx=-width/2+step/2,dz=-depth/2+step/2;
+    return (walls||[[0,0,'cell-centre'],[step/2,step/2,'grid-intersection']]).map(([x,z,target])=>[x+dx,z+dz,target]);
+  }
   function snapped(point,object=null,event={}){
     const {width,depth}=fieldDimensions(state),ext=object?getFieldObjectExtents(object):null,marginX=Math.min(width/2,ext?ext.x:.12),marginZ=Math.min(depth/2,ext?ext.z:.12);
     const edgeTargets=object?fieldObjectEdgeTargets(object,state.objects||[]):[];
-    const p=softSnapFieldPoint(point,{gridStep:number(state.field?.gridStep,FIELD_TILE_SIZE),distance:number(state.field?.snapDistance,.015),enabled:state.field?.snapEnabled!==false,altKey:!!event.altKey,edgeTargets,gridOffsets:fieldWallGridOffsets(object||{},number(state.field?.gridStep,FIELD_TILE_SIZE))});
+    const p=softSnapFieldPoint(point,{gridStep:number(state.field?.gridStep,FIELD_TILE_SIZE),distance:number(state.field?.snapDistance,.015),enabled:state.field?.snapEnabled!==false,altKey:!!event.altKey,edgeTargets,gridOffsets:gridOffsets(object)});
     return{x:clamp(p.x,-width/2+marginX,width/2-marginX),z:clamp(p.z,-depth/2+marginZ,depth/2-marginZ)};
   }
 
@@ -989,12 +1000,12 @@ export function createView(container, options = {}) {
     beginEdit();if(pointer.image){
       const p=partPlaneAt(event,pointer.plane);if(!p)return;
       if(tool==='rotate'){let angle=dx*.012;if(!event.altKey)angle=Math.round(angle/(Math.PI/12))*(Math.PI/12);state.field.image=transformFieldImageV23(pointer.initialImage,{rotation:pointer.rotation+angle});}
-      else{const target=softSnapFieldPoint({x:pointer.x+p.x-pointer.ground.x,z:pointer.z+p.z-pointer.ground.z},{gridStep:number(state.field?.gridStep,.3),distance:number(state.field?.snapDistance,.015),enabled:state.field?.snapEnabled!==false,altKey:event.altKey});state.field.image=transformFieldImageV23(pointer.initialImage,{x:target.x,z:target.z});}
+      else{const target=softSnapFieldPoint({x:pointer.x+p.x-pointer.ground.x,z:pointer.z+p.z-pointer.ground.z},{gridStep:number(state.field?.gridStep,.3),distance:number(state.field?.snapDistance,.015),enabled:state.field?.snapEnabled!==false,altKey:event.altKey,gridOffsets:gridOffsets()});state.field.image=transformFieldImageV23(pointer.initialImage,{x:target.x,z:target.z});}
       updateStructures();updatePoses();dirty=true;canvas.style.cursor='grabbing';if(event.pointerType!=='touch')event.stopPropagation();return;
     }if(pointer.line){
       const p=partPlaneAt(event,pointer.plane);if(!p)return;
       if(tool==='rotate'){let angle=dx*.012;if(!event.altKey)angle=Math.round(angle/(Math.PI/12))*(Math.PI/12);Object.assign(pointer.line,rotatedFieldLine(pointer.initialLine,angle));}
-      else{const target=softSnapFieldPoint({x:pointer.x+p.x-pointer.ground.x,z:pointer.z+p.z-pointer.ground.z},{gridStep:number(state.field?.gridStep,.3),distance:number(state.field?.snapDistance,.015),enabled:state.field?.snapEnabled!==false,altKey:event.altKey}),b=fieldLineBounds(pointer.initialLine),f=fieldDimensions(state);Object.assign(pointer.line,translatedFieldLine(pointer.initialLine,clamp(target.x-pointer.x,-f.width/2-b.minX,f.width/2-b.maxX),clamp(target.z-pointer.z,-f.depth/2-b.minZ,f.depth/2-b.maxZ)));}
+      else{const target=softSnapFieldPoint({x:pointer.x+p.x-pointer.ground.x,z:pointer.z+p.z-pointer.ground.z},{gridStep:number(state.field?.gridStep,.3),distance:number(state.field?.snapDistance,.015),enabled:state.field?.snapEnabled!==false,altKey:event.altKey,gridOffsets:gridOffsets()}),b=fieldLineBounds(pointer.initialLine),f=fieldDimensions(state);Object.assign(pointer.line,translatedFieldLine(pointer.initialLine,clamp(target.x-pointer.x,-f.width/2-b.minX,f.width/2-b.maxX),clamp(target.z-pointer.z,-f.depth/2-b.minZ,f.depth/2-b.maxZ)));}
       linesKey='';needsStateUpdate=true;updateStructures();needsStateUpdate=false;updatePoses();dirty=true;canvas.style.cursor='grabbing';if(event.pointerType!=='touch')event.stopPropagation();return;
     }if(!pointer.dragStarted&&(pointer.robot||pointer.object)){if(pointer.robot)beginRobotDrag(state);else beginObjectDrag(state,pointer.object.id);pointer.dragStarted=true;}
     if(tool==='rotate'){

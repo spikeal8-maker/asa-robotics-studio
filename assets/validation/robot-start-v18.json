@@ -1,7 +1,7 @@
 {
   "revision": 18,
   "suite": "robot-start-and-persistence",
-  "passed": 24,
+  "passed": 26,
   "failed": 0,
   "scope": "Actual production main handlers, production physics and source executor; real field-panel DOM clicks and actual scene transforms with renderer boundary capture. Browser layout and physical robot are not covered.",
   "checks": [
@@ -100,18 +100,26 @@
     {
       "name": "v19 arm task selection preserves the entire previous family program before applying preset settings",
       "passed": true
+    },
+    {
+      "name": "QUICK-A fresh field is empty, longitudinal and starts 100 mm behind the measured robot envelope",
+      "passed": true
+    },
+    {
+      "name": "QUICK-A edge-aligned grid renders exactly four by eight cells and custom step is independent of objects",
+      "passed": true
     }
   ],
   "sourceSha256": {
-    "src/main.js": "ffec9db7ef29688c4ddf3cd38df5654726d8cffbf19b9965757954b4397fe918",
+    "src/main.js": "b2b910757627eec087b3a8ce10606827a451db73d14e12d06db422c73e04c6f6",
     "src/field-authoring-v18.js": "bb47e308ad8e667ce851486686a187301254644cce46d7af9cd7b93e86b0ee33",
-    "qa/main-dependencies-v17.mjs": "94cc29c1636759868bf5acd83d8afde2bf5b0409f569ed0e52c49653c6282839",
+    "qa/main-dependencies-v17.mjs": "3d9560279cb3a98544dbd3c5c560ea48e2e8de95cda84147ad60037af3c3a0a3",
     "src/field-start-v18.js": "bfeeaaa6e0d8b8337735940a769e7cebe2ac11884fb3c159b1a977c9ed72f551",
-    "src/field-ui-v9.js": "7d44e3139c2feee3fd1cb9fabcb89f74226a67c0058894de50ce0a02932447c1",
+    "src/field-ui-v9.js": "e5ba3607e996eb7e3b53e303b9bab2a82f33ab214e2ed4cc377c1b8270dd9f8c",
     "src/physics.js": "d3fdc5654e360c304fe0e9012cd0ecfabe50f78ecc44d7787af4761956272ea3",
     "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
     "src/manipulator-inputs-v20.js": "9f469f2fd3993558c55ce9b84e01cbb55bf474fea4cd2dfc51a96207bb344be3",
     "src/field-runtime-v9.js": "55613741a80d1b408a653b345274b3ca63ea3487216f78960b9fdff26a95c703",
-    "qa/robot-start-v18.test.mjs": "1604b1823c06f87cb3301645dec80fb953d991ff722858a92ef75e29f0be12ac"
+    "qa/robot-start-v18.test.mjs": "7558cbce51b1c48b8baf7740af37a3d2605f98b1973130056f146ee8d7cb1be9"
   }
 }

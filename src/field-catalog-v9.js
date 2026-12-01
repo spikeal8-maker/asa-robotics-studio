@@ -8,6 +8,7 @@ import {createLabCourseV21} from './course-lab-v21.js';
 import {createManipulatorFieldV21} from './manipulator-fields-v21.js';
 import {LESSON_FIELDS_V22,createLessonFieldV22} from './lesson-fields-v22.js';
 import {CAMPUS_PRESETS_V24,createCampusPresetV24} from './lesson-campus-v24.js';
+import {getRobotCollisionEnvelope} from './robot-model.js';
 /** All dimensions are metres and masses kilograms. Estimated values are marked. */
 const ball=(id,label,diameter,mass,color,material,extra={})=>({id,type:'ball',category:'balls',label,radius:diameter/2,mass,color,material,locked:false,...extra});
 const can=(id,label,height,diameter,volume,filled)=>({id,type:'can',category:'props',label,height,radius:diameter/2,volume,filled,mass:(volume===330?.013:.017)+(filled?volume/1000:0),color:volume===330?(filled?'#e5b56c':'#8ec6d0'):(filled?'#dd9d84':'#9dbacf'),material:'aluminium',locked:false,massEstimated:true,sourceUrl:'https://www.webpackaging.com/en/portals/ballcorporation/assets/'+(volume===330?'11059496/330ml-standard/':'11059503/500ml-standard/'),note:'Габариты по каталогу Ball. Масса оболочки приближённая; заполнение рассчитано как вода. Можно задать измеренную массу.'});
@@ -66,7 +67,7 @@ export const FIELD_PRESETS=Object.freeze([
   {id:'arm-'+kind+'-sort',label:label+' · сортировка',size:kind==='articulated-long'?'Круглый стол · Ø 1,4 м':'Круглый стол · Ø 1,2 м',description:'Три цветных кубика разных размеров: захват, поворот кисти и укладка в подходящие зоны.'},
   {id:'arm-'+kind+'-draw',label:label+' · рисунок',size:kind==='articulated-long'?'Круглый стол · Ø 1,4 м':'Круглый стол · Ø 1,2 м',description:'Контур домика и ручка: рисунок появляется при физическом контакте кончика с полем.'}
  ]),
- {id:'empty',label:'Пустое поле',size:'5 × 5 м',description:'Чистая площадка для своей трассы.'}
+ {id:'empty',label:'Пустое поле',size:'1,2 × 2,4 м',description:'Чистая площадка для своей трассы.'}
 ]);
 const byId=new Map(FIELD_OBJECT_CATALOG.map(o=>[o.id,o]));
 export function getFieldVariant(id){return byId.get(id)||FIELD_OBJECT_CATALOG.find(o=>o.type===id)||null;}
@@ -131,7 +132,9 @@ export function createFieldPresetV9(name,{seed=1,robot}={}){
  }else if(name.startsWith('arm-')){
   return createManipulatorFieldV21(name,makeFieldObject);
  }else if(name==='empty'){
-  field={...field,width:5,depth:5,start:{x:0,z:.7,yaw:0}};program={pattern:'straight',speed:30,avoid:false};
+  // The stock robot faces -Z at yaw=0. Place its measured rear envelope 100 mm from the short edge.
+  const rear=robot&&!robot.manipulator?getRobotCollisionEnvelope(robot).max.z:.15;
+  field={...field,width:1.2,depth:2.4,color:'#ffffff',surface:'white',tileSize:.3,gridStep:.3,gridAlignment:'edge',start:{x:0,z:robot?.manipulator?0:1.2-.1-rear,yaw:0}};program={pattern:'empty',speed:30,avoid:false};
  }else if(name==='pusher'){
   // Generic thumbnail only. The live experiment is fitted to the selected robot's servo by createPusherExperiment.
   field={...field,width:1.2,depth:1.2,start:{x:0,z:.2,yaw:0}};add('cup-inverted','pusher-cup',0,-.15,{locked:true});add('ball-pool-50','pusher-ball',-.015,-.15,{y:.052});program={pattern:'straight',speed:0,avoid:false};

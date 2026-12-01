@@ -98,6 +98,7 @@ export function updateFieldZonePresentationV17(group,def,state,lineVersion=''){
  * Its open corners keep the grid readable and make no solid square under CAD. */
 export function createFieldStartMarker(state,start=state.field?.start||{}) {
   if((state.objects||[]).some(object=>object.type==='zone'&&object.zoneType==='start'))return null;
+  if(state.field?.preset==='empty'&&state.field?.gridAlignment==='edge')return null;
   const group=new THREE.Group();group.name='field-start-marker';
   group.position.set(finite(start.x),0,finite(start.z));group.rotation.y=finite(start.yaw);
   group.add(flatLines(cornerPoints(.3,.3,DECAL_HEIGHT+.0002,.027),'#7191d5',.7));
