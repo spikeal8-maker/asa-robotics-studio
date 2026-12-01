@@ -8,11 +8,11 @@ import { addModelEdges, updateModelEdges } from './model-edges.js';
 let activeAutoPreview = null;
 const fieldPreviewCategories = new Set(['balls', 'props', 'structures', 'books', 'tracks', 'zones']);
 
-/** Shared camera scales preserve relative sizes within each comparable family.
- * The foam scale fits the 50 mm cube and its sealed top.
- * Inspectors still fit their selected object. */
+/** Small balls need enough pixels to show their surface and seams. Their
+ * physical diameters remain on the cards. Foam cubes retain a shared scale
+ * to make the 20 / 30 / 50 mm progression apparent. */
 export function previewFramingRadius(component, geometryRadius, mini = false) {
-  if (mini && component?.type === 'ball') return .127;
+  if (mini && component?.type === 'ball') return Math.max(.024,geometryRadius*.72);
   if (mini && component?.type === 'block' && component?.material === 'foam' && /^foam-(20|30|50)$/.test(component.variantId || component.id || '')) return Math.max(.044, geometryRadius);
   if (mini && component?.type === 'robot-preset') return .185;
   return Math.max(.002, geometryRadius);
@@ -150,7 +150,7 @@ export function createComponentPreview(container, { component, interactive = fal
     if (disposed || !active || !visible || contextLost || document.hidden || container.clientWidth < 2 || container.clientHeight < 2) return;
     const resized=needsResize?applyViewport():false;
     const dt = lastTime ? Math.min((now - lastTime) / 1000, .1) : 0; lastTime = now;
-    if (rotating) { pivot.rotation.y += dt * .8; dirty = true; }
+    if (rotating) { pivot.rotation.y += dt * .8; if(selected?.type==='can'){pivot.rotation.x+=dt*.45;pivot.rotation.z=Math.sin(pivot.rotation.y*.65)*.18;} dirty = true; }
     const changing = controls?.update(); if (changing) dirty = true;
     const interval = renderer.isSoftwareRenderer ? (mini ? 55 : 40) : 16;
     if (dirty && (resized || now - lastRender >= interval)) { if (model) updateModelEdges(model, camera); renderer.render(scene, camera); lastRender = now; dirty = false; }
@@ -188,6 +188,7 @@ export function createComponentPreview(container, { component, interactive = fal
   const intersectionObserver = new IntersectionObserver(entries => { visible = entries[0]?.isIntersecting !== false; if (visible) { lastTime = performance.now(); resize();invalidate(); }else { setAutoRotate(false); suspend(); } }, { rootMargin: '0px' }); intersectionObserver.observe(container);
   const api = {
     setComponent, setAutoRotate, setView, setActive, isActive:()=>active&&visible&&!document.hidden,
+    getRenderStats:()=>({rotation:[pivot.rotation.x,pivot.rotation.y,pivot.rotation.z],radius,framingRadius:previewFramingRadius(selected,radius,mini),distance}),
     fit: () => frameCamera(preset), resize,
     zoom(amount) {
       const nextDistance = Math.max(radius * 1.25, Math.min(distance * 4, camera.position.length() * (amount > 0 ? .82 : 1.22)));

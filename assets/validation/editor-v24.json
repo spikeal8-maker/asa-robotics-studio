@@ -1,0 +1,271 @@
+{
+  "revision": 24,
+  "suite": "editor-v24",
+  "passed": 20,
+  "failed": 0,
+  "reports": [
+    "assets/validation/program-editor-v24.json",
+    "assets/validation/source-diagnostics-v24.json"
+  ],
+  "checks": [
+    {
+      "name": "all four native Scratch hats render a closed exterior and retain a connected inner stack",
+      "passed": true
+    },
+    {
+      "name": "historic external hat chains survive as detached blocks and never start executing",
+      "passed": true
+    },
+    {
+      "name": "font and 12–22px size are persisted, normalized and applied without changing source or simulation",
+      "passed": true
+    },
+    {
+      "name": "the command reference groups every supported entry and defaults to closed native categories",
+      "passed": true
+    },
+    {
+      "name": "typing a font size during execution survives telemetry, resizing, Tab and closing without depending on change",
+      "passed": true
+    },
+    {
+      "name": "click and drag insert real defaults which compile and execute for Python and C++",
+      "passed": true
+    },
+    {
+      "name": "function snippets are added at top level even when the caret is inside a body",
+      "passed": true
+    },
+    {
+      "name": "key-hold snippets command the motors only while the assigned key is held",
+      "passed": true
+    },
+    {
+      "name": "one-press snippets execute once per press, including a long hold and a later second press",
+      "passed": true
+    },
+    {
+      "name": "error diagnostics highlight the authored line and the jump button selects that exact line",
+      "passed": true
+    },
+    {
+      "name": "the closed example tree opens with keyboard focus and paired loading is delegated before fallback generation",
+      "passed": true
+    },
+    {
+      "name": "example drafts stay fresh after loading short C++ code and become stale only after blocks change",
+      "passed": true
+    },
+    {
+      "name": "C++ diagnostics preserve original lines through comments, multiline calls and helper functions",
+      "passed": true
+    },
+    {
+      "name": "Python parser and compiled diagnostics agree on the original line and readable message",
+      "passed": true
+    },
+    {
+      "name": "runtime arithmetic faults stop already moving motors and retain the authored source line",
+      "passed": true
+    },
+    {
+      "name": "infinite no-wait loops fail within the bounded runtime and cannot leave previous motor commands active",
+      "passed": true
+    },
+    {
+      "name": "Arduino faults zero exposed GPIO outputs as well as the motor command",
+      "passed": true
+    },
+    {
+      "name": "every reference snippet compiles and runs with the actual language, robot and installed capability profile",
+      "passed": true
+    },
+    {
+      "name": "unavailable sensor/input APIs and unsupported full-language features fail explicitly before movement",
+      "passed": true
+    },
+    {
+      "name": "existing generated algorithms retain executable meaning after C++ line preservation",
+      "passed": true
+    }
+  ],
+  "sourceSha256": {
+    "src/program-editor-v14.js": "afb11589c601324fcaa7607724a375db0daa357187206752c8b01d532a1d53bd",
+    "src/program-ui-v24.css": "4a7c5c1b98a74c28ccb579089f52959be5897c58b72b05731ee12c206d2289e4",
+    "src/program-ui-state-v17.js": "bdc029b202f706250dbc641d8c1fba1009ab2d09873b4197cd4c2e0b700c1be6",
+    "src/program-code-reference-v17.js": "e1bc21b6b1e465d07b5e12ae1cb9c58d66c216981f2ce5dcfa2c984143c66995",
+    "src/program-text-editor-v18.js": "bc67f7baf710d24f7742119fe6d26d68df053594dcb730544a08dae72acf5a45",
+    "src/program-scratch-adapter-v15.js": "54ba0299b76c149ec5e3a51348dbb6c7f7219894e769ed3aab849afa1fb61030",
+    "src/scratch-workspace-v15.js": "e3dc1643ae09db314fc72072b4a2d8e759cb00f7a8546579fa81b2c33c44a665",
+    "src/program-source-compiler-v17.js": "bdadc29ea0552e5c5eebf498181452dabcc847014c712a40a84c317d635eccda",
+    "src/program-source-runtime-v17.js": "b2618d0ede89c41076ef9503bbe8b56fe14fffc92fa468871be597707acd1e5b",
+    "src/program-example-library-v24.js": "c420add2a6388ed91db80bdb942cd006718a38a4d7442cb94dacd91f5e518502",
+    "src/program-runtime-v14.js": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c",
+    "src/program-examples-v21.js": "65b7aa2fe3fdd39c5788c481560d5a5c926e1c8a2716364db5f836e39bbd242c",
+    "src/program-lessons-v24.js": "180c61fab1fd16c463abf0aca65aef1b027c73b5b10a9deade9343ef05578700",
+    "src/lesson-campus-v24.js": "e4c0bcfa7da94f11bd80be87d885459a854334dd04267acbe89e0344b5f4a605",
+    "qa/program-editor-v24.test.mjs": "b72e291c1f5bacd76bf03c29387902856c47ade5486cd36a27f01120079161d0",
+    "src/manipulator-inputs-v20.js": "9f469f2fd3993558c55ce9b84e01cbb55bf474fea4cd2dfc51a96207bb344be3",
+    "src/asa-runtime-v17/arduino-program-runtime.js": "051ebb2d0f96cb2df88390e1bfcda3fc10cfc527577c125e464a9079fac06b1e",
+    "qa/source-diagnostics-v24.test.mjs": "9110e6b622d7b44d771f4cc802fe522255be45e278fac6e901d9982a938f8f2c"
+  },
+  "sourceChangedDuringRun": [],
+  "staleEditorEvidence": [],
+  "metrics": {
+    "nativeHatPaths": {
+      "asa_setup": {
+        "closedPath": " m 0,16.5  h 0  c 25,-22  71,-22  96,0  h 60 a 4 4 0 0,1 4,4  v 4  V 24.5  V 56.5  V 60.5 a 4 4 0 0,1 -4,4  H 64  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,0 -4,4  v 40 a 4 4 0 0,0 4,4  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  H 156 a 4 4 0 0,1 4,4  V 120.5  V 140.5 a 4 4 0 0,1 -4,4  h -152 a 4 4 0 0,1 -4,-4 z\n",
+        "previousNotchedPath": " m 0,16.5  h 0  c 25,-22  71,-22  96,0  h 60 a 4 4 0 0,1 4,4  v 4  V 24.5  V 56.5  V 60.5 a 4 4 0 0,1 -4,4  H 64  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,0 -4,4  v 40 a 4 4 0 0,0 4,4  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  H 156 a 4 4 0 0,1 4,4  V 120.5  V 140.5 a 4 4 0 0,1 -4,4  h -108  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,1 -4,-4 z\n",
+        "innerConnected": true
+      },
+      "asa_loop": {
+        "closedPath": " m 0,16.5  h 0  c 25,-22  71,-22  96,0  h 60 a 4 4 0 0,1 4,4  v 4  V 24.5  V 56.5  V 60.5 a 4 4 0 0,1 -4,4  H 64  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,0 -4,4  v 40 a 4 4 0 0,0 4,4  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  H 156 a 4 4 0 0,1 4,4  V 120.5  V 140.5 a 4 4 0 0,1 -4,4  h -152 a 4 4 0 0,1 -4,-4 z\n",
+        "previousNotchedPath": " m 0,16.5  h 0  c 25,-22  71,-22  96,0  h 60 a 4 4 0 0,1 4,4  v 4  V 24.5  V 56.5  V 60.5 a 4 4 0 0,1 -4,4  H 64  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,0 -4,4  v 40 a 4 4 0 0,0 4,4  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  H 156 a 4 4 0 0,1 4,4  V 120.5  V 140.5 a 4 4 0 0,1 -4,4  h -108  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,1 -4,-4 z\n",
+        "innerConnected": true
+      },
+      "robot_start": {
+        "closedPath": " m 0,16.5  h 0  c 25,-22  71,-22  96,0  h 60 a 4 4 0 0,1 4,4  v 4  V 24.5  V 56.5  V 60.5 a 4 4 0 0,1 -4,4  H 64  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,0 -4,4  v 40 a 4 4 0 0,0 4,4  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  H 156 a 4 4 0 0,1 4,4  V 120.5  V 140.5 a 4 4 0 0,1 -4,4  h -152 a 4 4 0 0,1 -4,-4 z\n",
+        "previousNotchedPath": " m 0,16.5  h 0  c 25,-22  71,-22  96,0  h 60 a 4 4 0 0,1 4,4  v 4  V 24.5  V 56.5  V 60.5 a 4 4 0 0,1 -4,4  H 64  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,0 -4,4  v 40 a 4 4 0 0,0 4,4  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  H 156 a 4 4 0 0,1 4,4  V 120.5  V 140.5 a 4 4 0 0,1 -4,4  h -108  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,1 -4,-4 z\n",
+        "innerConnected": true
+      },
+      "robot_forever": {
+        "closedPath": " m 0,16.5  h 0  c 25,-22  71,-22  96,0  h 60 a 4 4 0 0,1 4,4  v 4  V 24.5  V 56.5  V 60.5 a 4 4 0 0,1 -4,4  H 64  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,0 -4,4  v 40 a 4 4 0 0,0 4,4  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  H 156 a 4 4 0 0,1 4,4  V 120.5  V 140.5 a 4 4 0 0,1 -4,4  h -152 a 4 4 0 0,1 -4,-4 z\n",
+        "previousNotchedPath": " m 0,16.5  h 0  c 25,-22  71,-22  96,0  h 60 a 4 4 0 0,1 4,4  v 4  V 24.5  V 56.5  V 60.5 a 4 4 0 0,1 -4,4  H 64  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,0 -4,4  v 40 a 4 4 0 0,0 4,4  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  H 156 a 4 4 0 0,1 4,4  V 120.5  V 140.5 a 4 4 0 0,1 -4,4  h -108  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,1 -4,-4 z\n",
+        "innerConnected": true
+      }
+    },
+    "migratedOuterChains": 4,
+    "insertedAndExecuted": 8,
+    "keyRuns": 4,
+    "diagnosticCases": [
+      {
+        "language": "cpp",
+        "line": 7,
+        "message": "Строка 7: Команда «missingCall» не поддерживается в этом выражении."
+      },
+      {
+        "language": "cpp",
+        "line": 5,
+        "message": "Строка 5: Команда «missingCall» не поддерживается в этом выражении."
+      },
+      {
+        "language": "cpp",
+        "line": 5,
+        "message": "Строка 5: Ошибка синтаксиса в setup(): команда должна заканчиваться точкой с запятой."
+      },
+      {
+        "language": "cpp",
+        "line": 2,
+        "message": "Строка 2: Не закрыта скобка «{»"
+      },
+      {
+        "language": "cpp",
+        "line": 3,
+        "message": "Строка 3: Не закрыта строка"
+      },
+      {
+        "language": "cpp",
+        "line": 4,
+        "message": "Строка 4: Неверный аргумент motors.set: unknown"
+      },
+      {
+        "language": "python",
+        "line": 6,
+        "message": "Строка 6: Команда «missingCall» не поддерживается в этом выражении."
+      },
+      {
+        "language": "python",
+        "line": 4,
+        "message": "Строка 4: Пустое выражение Python"
+      },
+      {
+        "language": "python",
+        "line": 4,
+        "message": "Строка 4: Не закрыта строка"
+      },
+      {
+        "language": "python",
+        "line": 2,
+        "message": "Строка 2: В Studio доступны только math, random и asa_robot"
+      },
+      {
+        "language": "python",
+        "line": 2,
+        "message": "Строка 2: setup() не принимает аргументы"
+      },
+      {
+        "language": "python",
+        "line": 4,
+        "message": "Строка 4: Неожиданный отступ"
+      },
+      {
+        "language": "python",
+        "line": 4,
+        "message": "Строка 4: Поместите начальные команды внутрь setup(); поддерживается один явный вход"
+      },
+      {
+        "language": "cpp",
+        "line": 6,
+        "message": "Строка 6: Деление или остаток от деления на ноль.",
+        "runtime": true
+      },
+      {
+        "language": "python",
+        "line": 6,
+        "message": "Строка 6: Деление или остаток от деления на ноль.",
+        "runtime": true
+      }
+    ],
+    "referenceExecutions": 832,
+    "referenceByProfile": {
+      "user:simple:cpp": 60,
+      "user:simple:python": 51,
+      "user:arduino:cpp": 59,
+      "user:arduino:python": 45,
+      "round:simple:cpp": 60,
+      "round:simple:python": 51,
+      "round:arduino:cpp": 59,
+      "round:arduino:python": 45,
+      "parallel:simple:cpp": 53,
+      "parallel:simple:python": 44,
+      "parallel:arduino:cpp": 59,
+      "parallel:arduino:python": 45,
+      "articulated:simple:cpp": 53,
+      "articulated:simple:python": 44,
+      "articulated:arduino:cpp": 59,
+      "articulated:arduino:python": 45
+    },
+    "budgetStops": [
+      {
+        "language": "cpp",
+        "body": "empty",
+        "milliseconds": 1.4619920000000093,
+        "code": "statement_budget_exceeded",
+        "message": "Программа превысила лимит 512 операций за один проход Arduino. Проверьте условие цикла и добавьте wait(0.02) или delay(20), чтобы дать симуляции продолжить работу."
+      },
+      {
+        "language": "cpp",
+        "body": "assignment",
+        "milliseconds": 1.605688999999984,
+        "code": "statement_budget_exceeded",
+        "message": "Программа превысила лимит 512 операций за один проход Arduino. Проверьте условие цикла и добавьте wait(0.02) или delay(20), чтобы дать симуляции продолжить работу."
+      },
+      {
+        "language": "python",
+        "body": "empty",
+        "milliseconds": 0.9613590000000158,
+        "code": "statement_budget_exceeded",
+        "message": "Программа превысила лимит 512 операций за один проход Arduino. Проверьте условие цикла и добавьте wait(0.02) или delay(20), чтобы дать симуляции продолжить работу."
+      },
+      {
+        "language": "python",
+        "body": "assignment",
+        "milliseconds": 1.0221800000000485,
+        "code": "statement_budget_exceeded",
+        "message": "Программа превысила лимит 512 операций за один проход Arduino. Проверьте условие цикла и добавьте wait(0.02) или delay(20), чтобы дать симуляции продолжить работу."
+      }
+    ],
+    "generatorRuns": 8
+  },
+  "scope": "Bounded editor/runtime slice; no full repository gate or deployment is claimed. See the two underlying reports for renderer, DOM, language and safety boundaries."
+}

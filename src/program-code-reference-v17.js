@@ -3,6 +3,20 @@ import {programSensorCapabilitiesV20,programHardwareDistanceAvailableV20} from '
 import {isAnalogLineSensorV19} from './line-sensor-v19.js';
 export {insertArduinoSnippet as insertProgramSnippetV17,arduinoSnippetDropTarget as programSnippetDropTargetV17} from './program-arduino-insertion-v17.js';
 export const PROGRAM_SNIPPET_MIME_V17='application/x-asa-robot-code-snippet';
+export const PROGRAM_REFERENCE_CATEGORIES_V24=Object.freeze([
+  {id:'program',title:'Программа',categories:['program','basics']},
+  {id:'robot',title:'Моторы и механизмы',categories:['robot']},
+  {id:'sensors',title:'Датчики',categories:['sensors']},
+  {id:'input',title:'Клавиши и указатель',categories:['input']},
+  {id:'control',title:'Условия и циклы',categories:['control']},
+  {id:'time',title:'Время и ожидание',categories:['time']},
+  {id:'io',title:'Выводы Arduino',categories:['io','constant']},
+  {id:'serial',title:'Монитор порта',categories:['serial']},
+  {id:'types',title:'Переменные',categories:['types']},
+  {id:'logic',title:'Логика',categories:['logic']},
+  {id:'math',title:'Математика',categories:['math']},
+]);
+export function groupProgramReferenceV24(entries){return PROGRAM_REFERENCE_CATEGORIES_V24.map(group=>({...group,entries:entries.filter(entry=>group.categories.includes(entry.category))})).filter(group=>group.entries.length);}
 
 // Keep the pinned upstream reference intact. This explicit Studio profile is
 // checked by compiling and executing its examples with the actual text runtime.
@@ -74,6 +88,18 @@ function pythonReference(control,robot){
     item('while','Цикл с условием','while условие:','count = 0\nwhile count < 3:\n    count += 1\n    wait(0.02)','В цикле оставляйте ожидание.','control'),
     item('for','Повторить N раз','for i in range(N):','for i in range(4):\n    wait(0.02)','i от 0 до N − 1.','control'),
     item('variable','Переменная','имя = значение','speed = 35','Числовая переменная.','types',{completionLabel:'speed'}),
+    item('assignment','Изменить переменную','имя += значение','count = 0\ncount += 1','Поддерживаются =, +=, -=, *=, /= и %= для чисел.','types'),
+    item('comment','Комментарий','# комментарий','# Пауза между показаниями датчиков\nwait(0.02)','Комментарий не исполняется. У тела функции или условия должна быть хотя бы одна команда.','basics'),
+    item('elif','Несколько условий','if … elif … else:','value = 50\nif value < 30:\n    wait(0.02)\nelif value < 70:\n    wait(0.04)\nelse:\n    wait(0.06)','Выбирается первая подходящая ветвь.','control'),
+    item('break','Прервать цикл','break','for i in range(5):\n    if i == 2:\n        break\n    wait(0.02)','break допустим только внутри цикла.','control'),
+    item('continue','Следующий шаг цикла','continue','for i in range(3):\n    if i == 1:\n        continue\n    wait(0.02)','Пропускает оставшуюся часть текущего шага.','control'),
+    item('return','Закончить свою команду','return','def pause_if_positive(seconds):\n    if seconds <= 0:\n        return\n    wait(seconds)','Без возвращаемого значения; внутри своей вспомогательной функции. В setup()/loop() ранний return не поддерживается.','control',{placement:'program'}),
+    item('function','Своя команда','def имя(аргумент):','def pause_for(seconds):\n    wait(seconds)','Параметры числовые, возвращаемое значение не поддерживается. Вызов: pause_for(0.1).','program',{placement:'program'}),
+    item('comparison','Сравнение чисел','< <= > >= == !=','equal = 40 == 40','Цепочки вроде a < b < c разделяйте через and.','logic'),
+    item('logical_and','Оба условия','and','value = 500\nmiddle = value > 300 and value < 700','and вычисляет правую часть только при истинной левой.','logic'),
+    item('logical_or','Хотя бы одно условие','or','value = 500\noutside = value < 300 or value > 700','or вычисляет правую часть только при ложной левой.','logic'),
+    item('logical_not','Отрицание условия','not','stopped = True\nmoving = not stopped','Булевы значения True и False.','logic'),
+    item('arithmetic','Числовые выражения','+ - * / // %','value = (12 + 6) / 4\nwhole = 7 // 2\nremainder = 7 % 2','/ делит дробно, // округляет вниз, % — остаток со знаком делителя. Степень ** не поддерживается.','math'),
     item('print','Вывести значение','print(value)','print('+read+')','Вывод в монитор.','serial',{completion:'print(42)'}),
     item('int','Целая часть','int(value)','value = int(3.8)','Отбрасывает дробную часть.','math',{completion:'int(3.8)'}),
     item('float','Числовое значение','float(value)','value = float(3)','Числовой профиль учебного исполнителя.','math',{completion:'float(3)'}),
@@ -81,6 +107,9 @@ function pythonReference(control,robot){
     item('min','Меньшее число','min(left, right)','value = min(120, 100)','Два числовых аргумента.','math',{completion:'min(120, 100)'}),
     item('max','Большее число','max(left, right)','value = max(-20, 0)','Два числовых аргумента.','math',{completion:'max(-20, 0)'}),
     item('random.randint','Случайное целое','random.randint(low, high)','value = random.randint(0, 100)','Целые границы от −1 000 000 до 1 000 000 включены.','math',{completion:'random.randint(0, 100)'}),
+    item('math.fmod','Дробный остаток','math.fmod(left, right)','value = math.fmod(7.5, 2.0)','Остаток со знаком делимого; делитель не должен быть нулём. Из math доступна эта функция.','math',{completion:'math.fmod(7.5, 2.0)'}),
+    item('map','Перевести диапазон','map(value, in_min, in_max, out_min, out_max)','pwm = map(512, 0, 1023, 0, 255)','Учебная команда Arduino, целочисленное отображение диапазона; это не Python map для коллекций.','math',{completion:'map(512, 0, 1023, 0, 255)'}),
+    item('constrain','Ограничить число','constrain(value, minimum, maximum)','speed = constrain(120, 0, 100)','Ограничивает число заданным диапазоном.','math',{completion:'constrain(120, 0, 100)'}),
     item('millis','Время симуляции','millis()','elapsed = millis()','Миллисекунды симуляции.','time',{completion:'millis()'}),
   ];
 }
@@ -122,10 +151,24 @@ export function programCommandReferenceV17(control,language,robot={parts:{sensor
   const virtual=control==='simple'?[
     ...(arm&&capabilities.distance?[item('distance','Прочитать расстояние',py?'sensors.distance_cm()':'sensors.distanceCm()',py?'distance = sensors.distance_cm()':'float distance = sensors.distanceCm();','Расстояние от установленного на кисти датчика, см. Если препятствия нет в пределах 200 см, возвращается 200.','sensors',{completionLabel:py?'sensors.distance_cm':'sensors.distanceCm',completion:py?'sensors.distance_cm()':'sensors.distanceCm()'})]:[]),
     ...(capabilities.color?[item('color','Канал датчика цвета','sensors.color(channel)',py?'red = sensors.color("r")':'int red = sensors.color(ColorChannel::Red);','RGB 0–255: r / g / b, C++ ColorChannel::Red / Green / Blue. Датчик на кисти видит поверхность в пределах 10 см; отсутствие поверхности сообщает ошибку.','sensors',{completionLabel:'sensors.color',completion:py?'sensors.color("r")':'sensors.color(ColorChannel::Red)'})]:[]),
-    ...(capabilities.keyboard?[item('key_pressed','Клавиша нажата',py?'input.key_pressed(key)':'input.keyPressed(key)',py?'pressed = input.key_pressed("space")':'bool pressed = input.keyPressed(Key::Space);','Учебные клавиши: space, up/down/left/right, enter, escape, a–z, 0–9. C++ Key::Space/Up/Down/Left/Right/Enter/Escape/A…Z/Digit0…Digit9. Ввод в редакторах и сочетания Ctrl/Alt/Meta не считываются.','sensors',{completionLabel:py?'input.key_pressed':'input.keyPressed',completion:py?'input.key_pressed("space")':'input.keyPressed(Key::Space)'})]:[]),
+    ...(capabilities.keyboard?[
+      item('key_pressed','Клавиша удерживается',py?'input.key_pressed(key)':'input.keyPressed(key)',py?'pressed = input.key_pressed("space")':'bool pressed = input.keyPressed(Key::Space);','Истина всё время удержания. Учебные клавиши: space, up/down/left/right, enter, escape, a–z, 0–9. C++ Key::Space/Up/Down/Left/Right/Enter/Escape/A…Z/Digit0…Digit9. Ввод в редакторах и сочетания Ctrl/Alt/Meta не считываются.','input',{completionLabel:py?'input.key_pressed':'input.keyPressed',completion:py?'input.key_pressed("space")':'input.keyPressed(Key::Space)'}),
+      item('key_press','Одно действие на нажатие',py?'while not input.key_pressed("space"):':'while (!input.keyPressed(Key::Space))',py?'while not input.key_pressed("space"):\n    wait(0.02)\nprint(1)\nwhile input.key_pressed("space"):\n    wait(0.02)':'while (!input.keyPressed(Key::Space)) {\n  wait(0.02);\n}\nSerial.begin(9600);\nSerial.println(1);\nwhile (input.keyPressed(Key::Space)) {\n  wait(0.02);\n}','Ожидает нажатие, выполняет действие один раз и ждёт отпускания. В loop() готов к следующему нажатию. Замените вывод 1 своим действием.','input'),
+      item('key_hold','Действие пока клавиша нажата',py?'if input.key_pressed("up"):':'if (input.keyPressed(Key::Up))',py?'if input.key_pressed("up"):\n    '+(arm?'robot.tool_active(True)':'motors.set("all", "forward", 35)')+'\nelse:\n    '+(arm?'robot.tool_active(False)':'motors.stop()')+'\nwait(0.02)':'if (input.keyPressed(Key::Up)) {\n  '+(arm?'armToolActive(true);':'motors.set(Motor::All, Direction::Forward, 35);')+'\n} else {\n  '+(arm?'armToolActive(false);':'motors.stop();')+'\n}\nwait(0.02);','Поместите в loop(). Отпускание клавиши выключает действие; направление и мощность задаются здесь, в программе.','input'),
+    ]:[]),
     ...(capabilities.pointer?[item('pointer_available','Указатель на поле',py?'input.pointer_available()':'input.pointerAvailable()',py?'present = input.pointer_available()':'bool present = input.pointerAvailable();','Проверьте перед чтением координат. На телефоне сигнал активен во время касания поля в режиме указателя.','sensors',{completionLabel:py?'input.pointer_available':'input.pointerAvailable',completion:py?'input.pointer_available()':'input.pointerAvailable()'}),item('pointer_x','Указатель X, см',py?'input.pointer_x()':'input.pointerX()',py?'if input.pointer_available():\n    x = input.pointer_x()':'if (input.pointerAvailable()) { float x = input.pointerX(); }','Координата X поля в сантиметрах от центра. Наведите указатель на поле. Кнопки мыши не считываются.','sensors',{completionLabel:py?'input.pointer_x':'input.pointerX',completion:py?'input.pointer_x()':'input.pointerX()'}),item('pointer_y','Указатель Y, см',py?'input.pointer_y()':'input.pointerY()',py?'if input.pointer_available():\n    y = input.pointer_y()':'if (input.pointerAvailable()) { float y = input.pointerY(); }','Координата Y поля в сантиметрах от центра; соответствует второй горизонтальной оси поля.','sensors',{completionLabel:py?'input.pointer_y':'input.pointerY',completion:py?'input.pointer_y()':'input.pointerY()'})]:[])
   ]:[];
   const sensorRequirement={distance:'distance',distanceCm:'distance',reflection:'reflection',line:'line','command:pulseIn':'distance'};
-  return [...drive,...pins,...servo,...virtual,item('wait','Подождать','wait(seconds)',py?'wait(0.02)':'wait(0.02);','Длительность в секундах.','time'),...common].filter(entry=>entry.id==='command:pulseIn'?programHardwareDistanceAvailableV20(robot):!sensorRequirement[entry.id]||capabilities[sensorRequirement[entry.id]]);
+  const extra=py?[
+    ...(control==='simple'?[item('micros','Время в микросекундах','micros()','elapsed = micros()','Микросекунды симуляции.','time',{completion:'micros()'})]:[]),
+    ...(control==='arduino'?[item('serialAvailable','Байты на входе порта','serialAvailable()','available = serialAvailable()','Количество доступных байтов. В этой Studio внешние входящие данные порта не подключены, поэтому 0.','serial'),item('serialRead','Прочитать байт порта','serialRead()','incoming = serialRead()','Нет входящего байта — возвращается −1.','serial'),...(programHardwareDistanceAvailableV20(robot)?[item('pulseIn','Длительность эха','pulseIn(pin, level, timeout)','width = pulseIn('+(/ping/i.test(robot.parts?.sensor||'')?9:10)+', HIGH, 30000)','Микросекунды, вычисленные по дальномеру; форма электрического импульса не моделируется.','time')]:[])]:[]),
+  ]:[
+    item('language:break','Прервать цикл','break;','for (int i = 0; i < 5; i++) {\n  if (i == 2) { break; }\n  wait(0.02);\n}','Внутри цикла или switch.','control'),
+    item('language:continue','Следующий шаг цикла','continue;','for (int i = 0; i < 3; i++) {\n  if (i == 1) { continue; }\n  wait(0.02);\n}','Пропускает оставшуюся часть текущего шага цикла.','control'),
+    item('language:return','Закончить свою команду','return;','void pauseIfPositive(double seconds) {\n  if (seconds <= 0) { return; }\n  wait(seconds);\n}','Без значения, внутри своей вспомогательной функции void. В setup()/loop() ранний return не поддерживается.','control',{placement:'program'}),
+    item('language:function','Своя команда','void имя(double argument)','void pauseFor(double seconds) {\n  wait(seconds);\n}','Функция void с числовыми параметрами. Вызов: pauseFor(0.1);','program',{placement:'program'}),
+    item('command:fmod','Дробный остаток','fmod(left, right)','float value = fmod(7.5, 2.0);','Делитель не должен быть нулём.','math',{completion:'fmod(7.5, 2.0)'}),
+  ];
+  return [...drive,...pins,...servo,...virtual,item('wait','Подождать','wait(seconds)',py?'wait(0.02)':'wait(0.02);','Длительность в секундах.','time'),...common,...extra].map(entry=>entry.id.startsWith('pointer_')?{...entry,category:'input'}:entry).filter(entry=>entry.id==='command:pulseIn'?programHardwareDistanceAvailableV20(robot):!sensorRequirement[entry.id]||capabilities[sensorRequirement[entry.id]]);
 }
 export function filterProgramReferenceV17(entries,query){const q=String(query||'').trim().toLocaleLowerCase('ru');return q?entries.filter(e=>[e.title,e.signature,e.limits,e.example].join(' ').toLocaleLowerCase('ru').includes(q)):entries;}

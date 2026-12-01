@@ -12,6 +12,18 @@ const uid=()=>`robot-v15-${++nextId}-${Math.random().toString(36).slice(2,8)}`;
 export function programToScratchStateV15(program,control=null) {
   if(program.scratch){
     const saved=clone(program.scratch);
+    // Older hats accepted an outer chain that the execution adapter ignored.
+    // Preserve those exact blocks as detached authoring material. Moving them
+    // into DO would silently start executing formerly inactive commands.
+    const roots=saved.blocks?.blocks||[],detached=[];
+    for(const hat of roots){
+      if(!ROBOT_LIFECYCLE_TYPES_V16.includes(hat.type)||!hat.next?.block)continue;
+      const chain=hat.next.block;delete hat.next;
+      chain.x=Number.isFinite(hat.x)?hat.x+48:78;
+      chain.y=(Number.isFinite(hat.y)?hat.y:30)+180;
+      detached.push(chain);
+    }
+    roots.push(...detached);
     if(control)for(const hat of saved.blocks?.blocks||[]){
       if(hat.type==='asa_setup'||hat.type==='robot_start')hat.type=control==='simple'?'robot_start':'asa_setup';
       if(hat.type==='asa_loop'||hat.type==='robot_forever')hat.type=control==='simple'?'robot_forever':'asa_loop';

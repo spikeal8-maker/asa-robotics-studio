@@ -1,0 +1,1001 @@
+{
+  "schemaVersion": 1,
+  "revision": 24,
+  "status": "PASS",
+  "createdAt": "2026-12-01T12:07:49.170108+00:00",
+  "reviewer": "/root/independent_handoff_review",
+  "baseCommit": "fb051f03fafd9d3476a187d85e3bdb2a81117fb6",
+  "task": "studio-v24-field-campus-and-program-library",
+  "independentFromImplementation": true,
+  "releaseReviewed": false,
+  "productionFilesEditedByReviewer": [],
+  "receiptPath": "docs/execution/review-fields-lessons-final-v24.json",
+  "scope": "Independent bounded review of recovered v24 field/scene/drive/physics changes against the base commit, the complete current campus and lesson catalog, actual main lesson/field loaders, and mobile layout visibility/focus integration. The reviewer did not author this scope. PASS means no open blocking code finding within this scope; it is not approval of the whole release or a replacement for the final canonical gate and browser acceptance.",
+  "authorshipExclusions": [
+    "src/program-text-editor-v18.js",
+    "src/program-editor-v14.js",
+    "src/scratch-workspace-v15.js",
+    "src/scratch-tap-insert-v24.js",
+    "src/program-input-v24.css",
+    "qa/program-input-v24.test.mjs"
+  ],
+  "methods": [
+    "Read changed production sources against fb051f03, inspect current field/campus/lesson generators and actual acceptance assertions; do not edit reviewed production.",
+    "Run a separate scratch probe against production modules. Extract actual normalizeRobot, loadCampusLessonV24, loadFieldPreset, applyFieldDocument and programDriveStep definitions from main.js into a VM. Stub DOM/render/history/toast boundaries, not field/robot/program normalization, source compilation or resetSimulation.",
+    "Exercise actual main loader paths in 30 combinations covering Blocks, Python and C++, wheel and arm families, compact preset selection, program-bank preservation, source draft/fingerprint preparation and stopped initial simulation.",
+    "Check all example compatibility links against the actual field catalog, count each stock lesson graph before and after normalization, inspect compact line/support world geometry and round-trip historical field dimensions/calibration.",
+    "Compare evidence input hashes with the current sources. Inspect existing physical traces and assertions without rerunning the author full physical matrix.",
+    "Read scene.setActive, field UI preview lifecycles, main visibility/drawer handlers and mobile layout controls for hidden rendering, inert state and focus return. Browser pixel geometry and real touch input remain separate acceptance.",
+    "Re-run the independent probe after the legacy hint, documentation label and root main history-selector fixes; all 28 recorded input hashes remained stable during this probe."
+  ],
+  "checks": [
+    {
+      "name": "All 61 example compatibility entries resolve to actual field IDs and exact titles",
+      "passed": true
+    },
+    {
+      "name": "Legacy paired hints correctly require opening the field before loading their program",
+      "passed": true
+    },
+    {
+      "name": "Every new stock graph remains below 256 nodes without normalization truncation",
+      "passed": true
+    },
+    {
+      "name": "Actual main loader selects field/start/robot family and source mode with fresh draft fingerprints",
+      "passed": true
+    },
+    {
+      "name": "Actual field-only document application preserves authored robot calibration and program",
+      "passed": true
+    },
+    {
+      "name": "Compact routes rebase each bound line and support together without changing heights",
+      "passed": true
+    },
+    {
+      "name": "Historical foam dimensions survive strict field save/load while new size edits stay blocked",
+      "passed": true
+    },
+    {
+      "name": "Physical commands remain ordinary motors, encoders, sensors, clock and manipulator operations; no lesson runtime pose teleport or geometry navigation was introduced",
+      "passed": true,
+      "reason": "Compact scene coordinate rebasing occurs only when loading a lesson. Program execution does not read course checkpoints, object poses or hidden lesson state to steer the robot."
+    },
+    {
+      "name": "Terrain support uses previous per-contact height; overhead support is not selected during ordinary driving",
+      "passed": true,
+      "reason": "Each wheel/caster gets its previous local support reference. Infinity remains an explicit placement path. Candidate low-component clearance uses proposed support height; landing orientation is compared with the support normal."
+    },
+    {
+      "name": "Rejected translation cannot retain a stationary yaw that sweeps a component through a fixed obstacle or border",
+      "passed": true,
+      "reason": "The remaining stationary candidate is tested separately and old yaw restored only on collision. Circular containment encloses actual collider geometry conservatively; ordinary reverse and clear turn-away remain available."
+    },
+    {
+      "name": "Twenty-degree and sharp breakover limitations are reported as geometric failures, not successful climbing",
+      "passed": true,
+      "reason": "Current terrain evidence contains separate success/entry-blocked results. Stress finiteness and floor tolerance do not count as a completed route."
+    },
+    {
+      "name": "Arm task completion requires actual grasp/release, footprint containment and settling",
+      "passed": true,
+      "reason": "The observer records real runtime events. Empty tool/joint/draw demonstrations are not counted as object placement successes."
+    },
+    {
+      "name": "Field authoring and view changes preserve separation of authored scene and runtime",
+      "passed": true,
+      "reason": "Preview backing applies to catalog images; support-bound line geometry drives field drawing and sensing. Saved field application preserves robot calibration and program. Fixed foam dimensions reject new resize edits while old authored dimensions survive strict loading."
+    },
+    {
+      "name": "Hidden view and mobile drawer integration has explicit activation and focus boundaries",
+      "passed": true,
+      "reason": "scene.setActive suspends RAF and pointer activity; field UI deactivates preview/drag work. Main syncViewVisibility includes dock/floating/collapsed visibility. Drawer toggles preserve the editor DOM and return focus to controls; breakpoint rebuild remains a distinct operation."
+    }
+  ],
+  "metrics": {
+    "compatibility": {
+      "examples": 61,
+      "fieldLinks": 91,
+      "knownFields": 37
+    },
+    "legacyHints": {
+      "count": 5,
+      "ids": [
+        "lesson-distance",
+        "lesson-push-block",
+        "lesson-ball-gate",
+        "lesson-shuttle",
+        "lesson-square"
+      ]
+    },
+    "graphs": {
+      "count": 82,
+      "maxNodes": 243,
+      "limit": 256,
+      "mission": [
+        {
+          "id": "v24-campus-mission",
+          "kind": "user",
+          "nodes": 175
+        },
+        {
+          "id": "v24-campus-mission",
+          "kind": "round",
+          "nodes": 175
+        }
+      ]
+    },
+    "mainIntegration": {
+      "cases": 30,
+      "rows": [
+        {
+          "name": "campus-v24",
+          "inputRobot": "user",
+          "mode": "blocks",
+          "preset": "campus-v24",
+          "dimensions": [
+            10,
+            10
+          ],
+          "start": [
+            -0.75,
+            4
+          ],
+          "robot": "chassis-user-platform-wide"
+        },
+        {
+          "name": "campus-v24",
+          "inputRobot": "user",
+          "mode": "cpp",
+          "preset": "campus-v24",
+          "dimensions": [
+            10,
+            10
+          ],
+          "start": [
+            -0.75,
+            4
+          ],
+          "robot": "chassis-user-platform-wide"
+        },
+        {
+          "name": "campus-v24",
+          "inputRobot": "user",
+          "mode": "python",
+          "preset": "campus-v24",
+          "dimensions": [
+            10,
+            10
+          ],
+          "start": [
+            -0.75,
+            4
+          ],
+          "robot": "chassis-user-platform-wide"
+        },
+        {
+          "name": "campus-objects-v24",
+          "inputRobot": "round",
+          "mode": "blocks",
+          "preset": "campus-objects-v24",
+          "dimensions": [
+            3.6,
+            2.6
+          ],
+          "start": [
+            -0.10000000000000009,
+            0.4500000000000002
+          ],
+          "robot": "chassis-round-160"
+        },
+        {
+          "name": "campus-objects-v24",
+          "inputRobot": "round",
+          "mode": "cpp",
+          "preset": "campus-objects-v24",
+          "dimensions": [
+            3.6,
+            2.6
+          ],
+          "start": [
+            -0.10000000000000009,
+            0.4500000000000002
+          ],
+          "robot": "chassis-round-160"
+        },
+        {
+          "name": "campus-objects-v24",
+          "inputRobot": "round",
+          "mode": "python",
+          "preset": "campus-objects-v24",
+          "dimensions": [
+            3.6,
+            2.6
+          ],
+          "start": [
+            -0.10000000000000009,
+            0.4500000000000002
+          ],
+          "robot": "chassis-round-160"
+        },
+        {
+          "name": "campus-maze-v24",
+          "inputRobot": "user",
+          "mode": "blocks",
+          "preset": "campus-maze-v24",
+          "dimensions": [
+            2.8,
+            3
+          ],
+          "start": [
+            -0.8250000000000002,
+            0.8999999999999999
+          ],
+          "robot": "chassis-user-platform-wide"
+        },
+        {
+          "name": "campus-maze-v24",
+          "inputRobot": "user",
+          "mode": "cpp",
+          "preset": "campus-maze-v24",
+          "dimensions": [
+            2.8,
+            3
+          ],
+          "start": [
+            -0.8250000000000002,
+            0.8999999999999999
+          ],
+          "robot": "chassis-user-platform-wide"
+        },
+        {
+          "name": "campus-maze-v24",
+          "inputRobot": "user",
+          "mode": "python",
+          "preset": "campus-maze-v24",
+          "dimensions": [
+            2.8,
+            3
+          ],
+          "start": [
+            -0.8250000000000002,
+            0.8999999999999999
+          ],
+          "robot": "chassis-user-platform-wide"
+        },
+        {
+          "name": "campus-levels-v24",
+          "inputRobot": "round",
+          "mode": "blocks",
+          "preset": "campus-levels-v24",
+          "dimensions": [
+            1.4,
+            8.8
+          ],
+          "start": [
+            0,
+            4
+          ],
+          "robot": "chassis-round-160"
+        },
+        {
+          "name": "campus-levels-v24",
+          "inputRobot": "round",
+          "mode": "cpp",
+          "preset": "campus-levels-v24",
+          "dimensions": [
+            1.4,
+            8.8
+          ],
+          "start": [
+            0,
+            4
+          ],
+          "robot": "chassis-round-160"
+        },
+        {
+          "name": "campus-levels-v24",
+          "inputRobot": "round",
+          "mode": "python",
+          "preset": "campus-levels-v24",
+          "dimensions": [
+            1.4,
+            8.8
+          ],
+          "start": [
+            0,
+            4
+          ],
+          "robot": "chassis-round-160"
+        },
+        {
+          "name": "campus-arm-articulated-v24",
+          "inputRobot": "parallel",
+          "mode": "blocks",
+          "preset": "campus-arm-articulated-v24",
+          "dimensions": [
+            1.2,
+            1.2
+          ],
+          "start": [
+            0,
+            0
+          ],
+          "robot": "articulated"
+        },
+        {
+          "name": "campus-arm-articulated-v24",
+          "inputRobot": "parallel",
+          "mode": "cpp",
+          "preset": "campus-arm-articulated-v24",
+          "dimensions": [
+            1.2,
+            1.2
+          ],
+          "start": [
+            0,
+            0
+          ],
+          "robot": "articulated"
+        },
+        {
+          "name": "campus-arm-articulated-v24",
+          "inputRobot": "parallel",
+          "mode": "python",
+          "preset": "campus-arm-articulated-v24",
+          "dimensions": [
+            1.2,
+            1.2
+          ],
+          "start": [
+            0,
+            0
+          ],
+          "robot": "articulated"
+        },
+        {
+          "name": "campus-arm-parallel-v24",
+          "inputRobot": "articulated",
+          "mode": "blocks",
+          "preset": "campus-arm-parallel-v24",
+          "dimensions": [
+            1.2,
+            1.2
+          ],
+          "start": [
+            0,
+            0
+          ],
+          "robot": "parallel"
+        },
+        {
+          "name": "campus-arm-parallel-v24",
+          "inputRobot": "articulated",
+          "mode": "cpp",
+          "preset": "campus-arm-parallel-v24",
+          "dimensions": [
+            1.2,
+            1.2
+          ],
+          "start": [
+            0,
+            0
+          ],
+          "robot": "parallel"
+        },
+        {
+          "name": "campus-arm-parallel-v24",
+          "inputRobot": "articulated",
+          "mode": "python",
+          "preset": "campus-arm-parallel-v24",
+          "dimensions": [
+            1.2,
+            1.2
+          ],
+          "start": [
+            0,
+            0
+          ],
+          "robot": "parallel"
+        },
+        {
+          "name": "v24-campus-mission",
+          "inputRobot": "round",
+          "mode": "blocks",
+          "preset": "campus-v24",
+          "dimensions": [
+            10,
+            10
+          ],
+          "start": [
+            -0.75,
+            4
+          ],
+          "robot": "chassis-round-160"
+        },
+        {
+          "name": "v24-campus-mission",
+          "inputRobot": "round",
+          "mode": "cpp",
+          "preset": "campus-v24",
+          "dimensions": [
+            10,
+            10
+          ],
+          "start": [
+            -0.75,
+            4
+          ],
+          "robot": "chassis-round-160"
+        },
+        {
+          "name": "v24-campus-mission",
+          "inputRobot": "round",
+          "mode": "python",
+          "preset": "campus-v24",
+          "dimensions": [
+            10,
+            10
+          ],
+          "start": [
+            -0.75,
+            4
+          ],
+          "robot": "chassis-round-160"
+        },
+        {
+          "name": "v24-ball-football",
+          "inputRobot": "user",
+          "mode": "blocks",
+          "preset": "campus-objects-v24",
+          "dimensions": [
+            3.6,
+            2.6
+          ],
+          "start": [
+            -0.10000000000000009,
+            0.4500000000000002
+          ],
+          "robot": "chassis-user-platform-wide"
+        },
+        {
+          "name": "v24-ball-football",
+          "inputRobot": "user",
+          "mode": "cpp",
+          "preset": "campus-objects-v24",
+          "dimensions": [
+            3.6,
+            2.6
+          ],
+          "start": [
+            -0.10000000000000009,
+            0.4500000000000002
+          ],
+          "robot": "chassis-user-platform-wide"
+        },
+        {
+          "name": "v24-ball-football",
+          "inputRobot": "user",
+          "mode": "python",
+          "preset": "campus-objects-v24",
+          "dimensions": [
+            3.6,
+            2.6
+          ],
+          "start": [
+            -0.10000000000000009,
+            0.4500000000000002
+          ],
+          "robot": "chassis-user-platform-wide"
+        },
+        {
+          "name": "v24-line-single",
+          "inputRobot": "round",
+          "mode": "blocks",
+          "preset": "campus-v24",
+          "dimensions": [
+            10,
+            10
+          ],
+          "start": [
+            0.0325,
+            4
+          ],
+          "robot": "chassis-round-160"
+        },
+        {
+          "name": "v24-line-single",
+          "inputRobot": "round",
+          "mode": "cpp",
+          "preset": "campus-v24",
+          "dimensions": [
+            10,
+            10
+          ],
+          "start": [
+            0.0325,
+            4
+          ],
+          "robot": "chassis-round-160"
+        },
+        {
+          "name": "v24-line-single",
+          "inputRobot": "round",
+          "mode": "python",
+          "preset": "campus-v24",
+          "dimensions": [
+            10,
+            10
+          ],
+          "start": [
+            0.0325,
+            4
+          ],
+          "robot": "chassis-round-160"
+        },
+        {
+          "name": "v24-arm-sort",
+          "inputRobot": "arm-articulated-long",
+          "mode": "blocks",
+          "preset": "campus-arm-articulated-v24",
+          "dimensions": [
+            1.2,
+            1.2
+          ],
+          "start": [
+            0,
+            0
+          ],
+          "robot": "arm-articulated-long"
+        },
+        {
+          "name": "v24-arm-sort",
+          "inputRobot": "arm-articulated-long",
+          "mode": "cpp",
+          "preset": "campus-arm-articulated-v24",
+          "dimensions": [
+            1.2,
+            1.2
+          ],
+          "start": [
+            0,
+            0
+          ],
+          "robot": "arm-articulated-long"
+        },
+        {
+          "name": "v24-arm-sort",
+          "inputRobot": "arm-articulated-long",
+          "mode": "python",
+          "preset": "campus-arm-articulated-v24",
+          "dimensions": [
+            1.2,
+            1.2
+          ],
+          "start": [
+            0,
+            0
+          ],
+          "robot": "arm-articulated-long"
+        }
+      ]
+    },
+    "savedField": {
+      "calibrationPreserved": 2.4,
+      "voltagePreserved": 7.4,
+      "programUnchanged": true
+    },
+    "compactRebase": {
+      "fields": 3,
+      "boundPoints": 231
+    },
+    "historicalFoam": {
+      "dimensions": [
+        0.12,
+        0.08,
+        0.1
+      ],
+      "newResizeRejected": true
+    }
+  },
+  "sourceSha256": {
+    "src/physics.js": "d3fdc5654e360c304fe0e9012cd0ecfabe50f78ecc44d7787af4761956272ea3",
+    "src/drive-model-v17.js": "96d816b71ca0caeb4c8d7dee849e8ad0e96228d4dbd27a3f3cc2166d61100d3d",
+    "src/scene.js": "061390fbbf617d3d444505aa7ed5b1167103fda86cc3172eef21699603e87477",
+    "src/field-authoring-v24.js": "d332fdf098ee476957345c4f4c70c7b488f3f1515b3e9b11873bdef226fb04d9",
+    "src/field-authoring-v24.css": "6fcb81f61f295cc1cdeea2659b89c841ca6f123256f9641bfea19e2b2fdcd8e9",
+    "src/field-properties-v10.js": "843654b7a6c7c2998bb524d2078938bc5bc1f1df4be237e76e7c766c658772f0",
+    "src/field-controls-v14.js": "4a82dfd61688057fa4bd5295bd034b50ea484407fb2610abcb1070ec2056548b",
+    "src/field-ui-v9.js": "7d44e3139c2feee3fd1cb9fabcb89f74226a67c0058894de50ce0a02932447c1",
+    "src/field-catalog-v9.js": "d73d018195af0d651af52c505adf8f1f97462aa9d2746d0fae942364687eec4c",
+    "src/component-preview.js": "9d7488bdbdfd7292b2410a04ebe7736ab4346e920cf011c91495f600ff9e9053",
+    "src/lesson-campus-v24.js": "40fc8f6b14f1697af8afb77bdff6cba065ec3d5866c5365dcd156174cd544085",
+    "src/program-lessons-v24.js": "2bfb53a9fd26ad67c59538c69c66eb5e482f224751d450697a2a57ac94e6dcc8",
+    "src/program-examples-v21.js": "f8501dc0f7073a031c4ac14946d7ec4497c2b9b4a0ff5f1da9930882976a576d",
+    "src/manipulator-task-runtime-v17.js": "f8b4d69593e2e63de504df2fb16f0f2891d8f878e9c4cbfbbb0f3fe2c5109a18",
+    "src/field-library-v12.js": "0799d160078314281bd35e1871ecd55a1516cf6ed74038e59dc02275dfc360ac",
+    "src/field-runtime-v9.js": "55613741a80d1b408a653b345274b3ca63ea3487216f78960b9fdff26a95c703",
+    "src/field-surfaces-v19.js": "4211dff8a2bc61ea337c5a4f4459a2b384c4ffd1f046c5f319b38970ce1b2343",
+    "src/course-results-v21.js": "3f99d77b125d91fdbac3d91e97f54103429f793aac1b8413ba52f361931463d7",
+    "src/main.js": "d502ea3fa7b68c7caea81cd3ed5bf9ebe59a087d242421fc11d5491fc7829dc8",
+    "src/studio-layout-v24.js": "0d0c08b2ac486c6136f87b61528edb05d4d517e5c2ff3df22aa47efe9802d23b",
+    "src/studio-layout-v24.css": "38b9b6a427a6eaa86439aa6a58288390cbf5d81ce6781d9c157c39cc60095d5f",
+    "qa/studio-layout-v24.test.mjs": "2dbf6edad75b66c890cfa1314c69a1d5842c717562d8e864cd1115015cc43fe6",
+    "docs/lessons-v24.md": "8efcc4770ebaec16890ca0e87a87f4b8496c0956261074a933b5eddb210069dd",
+    "qa/terrain-drive-v24.test.mjs": "9d211a263179974d2a3228cf0242f8600d34464f35a32a1faae15d7dd80d26b1",
+    "qa/field-authoring-v24.test.mjs": "f16680b65f6c41d1d318289ae6be2409680858e49770012cd3a9b578fe15924b",
+    "qa/field-toolbar-v24.test.mjs": "b0f11d2abe1dbcbafa251330bf540399243bb096f2df4f019c910ec6d1492347",
+    "qa/catalog-v24.test.mjs": "9ae54143630014affc5cf24bb5159dfaa26bf3dc472ecc978bec9c876b2e8ba5",
+    "qa/lessons-v24.test.mjs": "af6d13ff7b1f2f8d26cb8036e99212a801fb22a26041d4472b9a4589639d43fe"
+  },
+  "sourceChangedDuringRun": [],
+  "productionFunctionSha256": {
+    "normalizeRobot": "f67c1eefef0f6237c3be7be90a30dc1164ce4688ec0415a287048c2bd3c6f1b9",
+    "loadCampusLessonV24": "5385591c136a042ef5b07d7819e6813a2c1e2056fef21e099e6dbb285cf11ed2",
+    "loadFieldPreset": "4c84bc0bf2b3379c05e33d7f63db500ec5c83e41a60322b8d83a5800ad23dd92",
+    "applyFieldDocument": "94ec6bd571ca032f3210add3e9166f735c2dcf0067bd9d35de3b485e27b16ebf",
+    "programDriveStep": "1bd85ac91fa5dd2fa694252b1c03ed9d4039a23ac9894166db071270b9bdba95"
+  },
+  "independentProbe": {
+    "script": "/workspace/scratch/51c3c35abe46/v24-independent-field-review.mjs",
+    "scriptSha256": "3fbae1b170e3b53a7a189058bd6c91ff8a591735a829009a022effe3c373d0ef",
+    "result": "/workspace/scratch/51c3c35abe46/v24-independent-field-probe.json",
+    "resultSha256": "757053e26f40e6ac801780f84d6b918e0f369923c03ec13ac9dbc757fe2b0e28",
+    "generatedAt": "2026-12-01T12:06:28.917Z",
+    "passed": 7,
+    "failed": 0,
+    "scope": "Production import and actual main loader/document functions with UI boundaries stubbed; reset initialization is real. No new full physical lesson run, no browser, no external mutations."
+  },
+  "resolvedFindings": [
+    {
+      "id": "V24-LEGACY-PREPARATION-AUTOLOAD",
+      "severity": "medium",
+      "paths": [
+        "src/program-examples-v21.js",
+        "docs/lessons-v24.md",
+        "src/main.js"
+      ],
+      "problem": "Five legacy v22 preparation hints claimed automatic field loading although the main example callback intercepts only new campus IDs. Their actual existing behavior changes only the program.",
+      "resolution": "The author corrected all five hints and documentation to require opening the named field first. No loader behavior was changed. Independently rechecked all five IDs and 61 compatibility records.",
+      "verified": true
+    },
+    {
+      "id": "V24-CODE-SETTINGS-DOC-LABEL",
+      "severity": "low",
+      "paths": [
+        "docs/lessons-v24.md"
+      ],
+      "problem": "The guide pointed to a settings title that was not the actual visible code-view control.",
+      "resolution": "Root corrected the guide label to «Вид кода». The final document hash is recorded.",
+      "verified": true
+    },
+    {
+      "id": "V24-FOLDED-DRAWING-PANEL-CASCADE",
+      "severity": "medium",
+      "paths": [
+        "src/studio-layout-v24.css",
+        "src/field-v14.css"
+      ],
+      "problem": "Five compact browser cases had correct floating drawing controls in the DOM but hidden by a legacy tracks-sidebar CSS rule.",
+      "resolution": "A narrowly scoped collapsed-field override restores the existing flex display. Independently reviewed scope, specificity and unchanged lifecycle; final browser matrix remains pending.",
+      "verified": true,
+      "verificationScope": "CODE_REVIEW_ONLY_BROWSER_PENDING"
+    }
+  ],
+  "openFindings": [],
+  "evidenceInspection": {
+    "terrain": {
+      "path": "assets/validation/terrain-drive-v24.json",
+      "sha256": "f183ee2bcca7cd28b4641caeeebaefd024028c3bd980641e2971cc551c627c6b",
+      "passed": 19,
+      "failed": 0,
+      "staleSources": [],
+      "recordedSourceChanges": [],
+      "checks": 19,
+      "acceptedForScopedPhysicalDelta": true,
+      "independentlyRerunHere": false
+    },
+    "priorIndependentPhysicsReview": {
+      "path": "docs/execution/review-physics-v24.json",
+      "sha256": "3c7762e799e24c2504a3577323cb0ef055a38367d00d038051733dc4110661e3",
+      "role": "Corroboration from a separate reviewer, including real 120 Hz 15-degree clearance and eight border escape probes. This receipt does not relabel those as its own executions."
+    },
+    "newLessonPhysicalFocused": {
+      "path": "/workspace/scratch/51c3c35abe46/v24-lessons-extension-current.json",
+      "sha256": "b6edccb899530c066e12abaefedba7145adc140af12e36752384bb2b822a6114",
+      "runs": 36,
+      "passed": 36,
+      "staleSources": [
+        "src/program-examples-v21.js"
+      ],
+      "freshForFinalRelease": false,
+      "scope": "Six new wheel lessons x two chassis x three languages; all 36 recorded physical outcomes passed. The sole subsequent source difference is legacy-example preparation metadata, outside these six program bodies. This is supplementary behavior evidence, not fresh whole-release evidence.",
+      "parityGroups": [
+        {
+          "lesson": "v24-ball-football",
+          "robot": "round",
+          "modes": [
+            "blocks",
+            "cpp",
+            "python"
+          ],
+          "allPassed": true,
+          "allFinished": true,
+          "maximumPoseXZDeltaMetres": 0.00040580425601172143,
+          "maximumTravelDeltaMetres": 0.0004058954422847538
+        },
+        {
+          "lesson": "v24-ball-football",
+          "robot": "user",
+          "modes": [
+            "blocks",
+            "cpp",
+            "python"
+          ],
+          "allPassed": true,
+          "allFinished": true,
+          "maximumPoseXZDeltaMetres": 0.0006299318590008984,
+          "maximumTravelDeltaMetres": 0.0006299318590006209
+        },
+        {
+          "lesson": "v24-ball-tennis",
+          "robot": "round",
+          "modes": [
+            "blocks",
+            "cpp",
+            "python"
+          ],
+          "allPassed": true,
+          "allFinished": true,
+          "maximumPoseXZDeltaMetres": 0.0,
+          "maximumTravelDeltaMetres": 0.0
+        },
+        {
+          "lesson": "v24-ball-tennis",
+          "robot": "user",
+          "modes": [
+            "blocks",
+            "cpp",
+            "python"
+          ],
+          "allPassed": true,
+          "allFinished": true,
+          "maximumPoseXZDeltaMetres": 0.0,
+          "maximumTravelDeltaMetres": 0.0
+        },
+        {
+          "lesson": "v24-campus-mission",
+          "robot": "round",
+          "modes": [
+            "blocks",
+            "cpp",
+            "python"
+          ],
+          "allPassed": true,
+          "allFinished": true,
+          "maximumPoseXZDeltaMetres": 0.004320352492976362,
+          "maximumTravelDeltaMetres": 0.004303332558743378
+        },
+        {
+          "lesson": "v24-campus-mission",
+          "robot": "user",
+          "modes": [
+            "blocks",
+            "cpp",
+            "python"
+          ],
+          "allPassed": true,
+          "allFinished": true,
+          "maximumPoseXZDeltaMetres": 0.008798402649920163,
+          "maximumTravelDeltaMetres": 0.03051916053001058
+        },
+        {
+          "lesson": "v24-levels-encoder",
+          "robot": "round",
+          "modes": [
+            "blocks",
+            "cpp",
+            "python"
+          ],
+          "allPassed": true,
+          "allFinished": true,
+          "maximumPoseXZDeltaMetres": 0.0,
+          "maximumTravelDeltaMetres": 0.0
+        },
+        {
+          "lesson": "v24-levels-encoder",
+          "robot": "user",
+          "modes": [
+            "blocks",
+            "cpp",
+            "python"
+          ],
+          "allPassed": true,
+          "allFinished": true,
+          "maximumPoseXZDeltaMetres": 0.0035782732990847776,
+          "maximumTravelDeltaMetres": 0.0035782732990847776
+        },
+        {
+          "lesson": "v24-levels-line",
+          "robot": "round",
+          "modes": [
+            "blocks",
+            "cpp",
+            "python"
+          ],
+          "allPassed": true,
+          "allFinished": true,
+          "maximumPoseXZDeltaMetres": 0.0024441909589796064,
+          "maximumTravelDeltaMetres": 0.0019595154675409177
+        },
+        {
+          "lesson": "v24-levels-line",
+          "robot": "user",
+          "modes": [
+            "blocks",
+            "cpp",
+            "python"
+          ],
+          "allPassed": true,
+          "allFinished": true,
+          "maximumPoseXZDeltaMetres": 0.003328735182656386,
+          "maximumTravelDeltaMetres": 3.848775773995783e-05
+        },
+        {
+          "lesson": "v24-maze-range",
+          "robot": "round",
+          "modes": [
+            "blocks",
+            "cpp",
+            "python"
+          ],
+          "allPassed": true,
+          "allFinished": true,
+          "maximumPoseXZDeltaMetres": 0.005227747901802515,
+          "maximumTravelDeltaMetres": 0.0036601861467899788
+        },
+        {
+          "lesson": "v24-maze-range",
+          "robot": "user",
+          "modes": [
+            "blocks",
+            "cpp",
+            "python"
+          ],
+          "allPassed": true,
+          "allFinished": true,
+          "maximumPoseXZDeltaMetres": 0.0027954971659797647,
+          "maximumTravelDeltaMetres": 0.0036917022360754004
+        }
+      ],
+      "textRuntimeStillActiveAfterPhysicalCompletion": 24
+    },
+    "notAcceptedAsFinalEvidence": {
+      "assets/validation/field-authoring-v24.json": {
+        "sha256": "de3b6a77008c3c37a49c77c4736166a8d877f860818c6b16e9919d94fd5ca50b",
+        "passed": 7,
+        "failed": 0,
+        "staleSources": [
+          "src/scene.js",
+          "src/field-ui-v9.js"
+        ],
+        "recordedSourceChanges": [],
+        "checks": 7
+      },
+      "assets/validation/field-toolbar-v24.json": {
+        "sha256": "3ccf65a995eedebbf2746dfa0556f46f74842acb43c2a6b79c9b71886985af02",
+        "passed": 6,
+        "failed": 0,
+        "staleSources": [
+          "src/main.js"
+        ],
+        "recordedSourceChanges": [],
+        "checks": 6
+      },
+      "assets/validation/catalog-v24.json": {
+        "sha256": "079ab8338de2a3dcadea84f16c9450b171be7702e7621defbb5d22b14b6d7800",
+        "passed": 4,
+        "failed": 0,
+        "staleSources": [
+          "src/scene.js",
+          "src/field-ui-v9.js",
+          "qa/catalog-v24.test.mjs"
+        ],
+        "recordedSourceChanges": [],
+        "checks": 4
+      },
+      "assets/validation/lessons-v24.json": {
+        "sha256": "53c9688ea26039e61b4f725e4367aeddc0e90e2dc816eb5b85b6d140d7d5b71c",
+        "passed": true,
+        "staleSources": [
+          "src/lesson-campus-v24.js",
+          "src/program-lessons-v24.js",
+          "src/program-examples-v21.js",
+          "src/physics.js",
+          "qa/lessons-v24.test.mjs"
+        ],
+        "recordedSourceChanges": [],
+        "checks": 217,
+        "runs": 210
+      }
+    },
+    "expectedFinalMatrix": {
+      "pairedLessons": 38,
+      "wheelLessons": 32,
+      "wheelConfigurations": 2,
+      "armLessons": 6,
+      "armConfigurations": 3,
+      "programGraphs": 82,
+      "languagesPerGraph": 3,
+      "physicalRuns": 246,
+      "status": "PENDING_ROOT_CANONICAL_RUN_AT_REVIEW_TIME"
+    }
+  },
+  "limitations": [
+    "Default TT and N20 geometry cannot enter the 20-degree incline because of the low line-sensor component. A PASS for the negative geometry check does not mean a successful 20-degree climb.",
+    "TT has an additional driver-heatsink breakover limit on the sharp 15-degree hill. Passing an ordinary plateau transition does not remove that distinct geometric limit.",
+    "The 60-second stress test proves finite state and a 5 mm floor-penetration tolerance, not completed traversal, recovery from every tumble, or zero penetration. Recorded minimum collider Y is -0.004270451940454403 m for TT and -0.0008737580182785962 m for N20.",
+    "The stress N20 endpoint is still landing at pitch -0.8353070383707099 rad, Y 0.04172 m, grounded=true and fallen=false; this is not evidence of a restored upright route. The original complete fall-through report was not reproduced by the recorded cases.",
+    "Circular border containment uses a conservative collider bounding box. It may stop some orientations earlier than an exact curved-contact solver would.",
+    "Stock preset defaults and explicit saved mismatch are covered; arbitrary custom robots, changed voltage/materials, and real motors/hardware are not certified by this work. Lesson preparation intentionally removes artificial mismatch, while field-only document loading preserves saved calibration.",
+    "The final print message marks completion of a program sequence. Physical course/payload assertions are separate. Python/C++ lesson loops can remain active after motor commands stop and the course is physically complete.",
+    "Static layout/lifecycle review and VM DOM-boundary probes do not establish browser rendering, pointer hit targets, actual touch gestures, viewport pixel layout or physical-phone behavior.",
+    "This reviewer authored the editor-input slice and explicitly excludes independent approval of that slice. The independent editor/main history review belongs to the other reviewer.",
+    "Full gate, final 246-run matrix, final-build browser acceptance, exact-commit CI and deployment were not completed by this reviewer. Existing stale validation reports cannot approve the final release."
+  ],
+  "verificationNotRunHere": {
+    "fullRepositoryGate": "NOT_RUN",
+    "authorFullPhysicalMatrix": "NOT_RUN",
+    "browser": "NOT_RUN",
+    "physicalDevice": "NOT_RUN",
+    "GitHubCI": "NOT_RUN",
+    "deployment": "NOT_RUN"
+  },
+  "nextRequiredAcceptance": [
+    "Root freezes final production and completes gate:repository, refreshing every stale required evidence report and verifying the complete 246-case matrix and unchanged source digest.",
+    "Root completes final-build browser acceptance, including compact field loading, drawers/view activation, text editing and native Scratch undo/redo after the independent history-selector fix.",
+    "If any reviewed production input changes, compare its hash and re-review/recheck the affected behavior before using this receipt for the release candidate.",
+    "Publish/archive only the verified exact source and matching autonomous HTML; record GitHub CI, deployment and owner acceptance separately."
+  ],
+  "workingTree": "Known recovered and preserved dirty v24 source, no commit or production edit by this review task.",
+  "preflight": "Offline read-only preflight reports RECOVERY_REQUIRED because it does not contact remote and existing changes remain dirty. Parent already completed recovery/backups and explicitly authorized this bounded receipt; no remote operation is claimed here.",
+  "updatedAt": "2026-12-01T12:18:42.456824+00:00",
+  "addenda": [
+    {
+      "id": "V24-FOLDED-DRAWING-PANEL-CASCADE",
+      "reviewedAt": "2026-12-01T12:18:42.456824+00:00",
+      "status": "PASS",
+      "productionFilesEditedByReviewer": [],
+      "scope": "Read-only independent review of the single mobile drawing-panel visibility override after the root browser matrix found five folded-panel failures. This addendum does not independently approve the reviewer-authored editor slice.",
+      "changedInput": {
+        "path": "src/studio-layout-v24.css",
+        "previousSha256": "9ef5c2cb0d945bd69da1b1ab145f73f3627362b26812efd2a3d205cbc45b24b8",
+        "sha256": "38b9b6a427a6eaa86439aa6a58288390cbf5d81ce6781d9c157c39cc60095d5f"
+      },
+      "unchangedRecordedInputs": 27,
+      "finding": "At <=900 px, the legacy field-v14.css rule hides a drawing panel whenever a connected tracks sidebar exists and #workspace lacks hide-inspector. The new collapsed dock deliberately retains that sidebar, so correct floating controls existed in the DOM but remained display:none.",
+      "resolution": "The added rule inside @media(max-width:900px) sets display:flex for body[data-active-tab=\"field\"] #workspace.mobile-field-dock-collapsed .main-panel>.fu-drawing-panel.",
+      "independentReview": [
+        "The new selector specificity (1,4,1) exceeds the legacy selector (1,4,0). It resolves the exact competing display declaration without !important.",
+        "The rule is restricted to the compact field tab, collapsed dock and a direct child of the main panel. Expanded dock, desktop, other tabs and nested panels do not match it.",
+        "display:flex preserves the horizontal v24 control composition already defined by field-authoring-v24.css. Position, dimensions, inputs, event handlers and preview activation are unchanged.",
+        "fieldUI already creates/removes this panel from the actual sidebar visibility and active drawing tool. The CSS override does not create a duplicate panel or override the DOM visibility predicate.",
+        "All other 27 recorded input hashes, including main, field UI, layout JavaScript and layout test, are unchanged. The earlier 7/7 independent loader/geometry/calibration probe remains valid for its executed behavior; its immutable output retains the pre-addendum CSS hash."
+      ],
+      "focusedAuthorEvidence": {
+        "path": "assets/validation/studio-layout-v24.json",
+        "sha256": "d4356874139041aa01fa3364c7c7594e9501ef6e58d2efeb04a2361e9802f05d",
+        "passed": 9,
+        "failed": 0,
+        "staleSources": [],
+        "sourceChangedDuringRun": [],
+        "scope": "Responsive presentation state, accessible disclosures and actual main visibility/toggle handlers with a recording canvas boundary; CSS parsing only, no browser geometry claim",
+        "independentlyRerun": false
+      },
+      "sourceChangedDuringAddendum": [],
+      "browserCascadeVerification": "PENDING_ROOT_FINAL_111_CASE_MATRIX",
+      "limitations": "Review relies on actual selector scope/specificity, production DOM lifecycle and current author DOM/CSS-parser evidence. JSDOM is not treated as a browser CSS cascade or pixel-layout engine. Root will rerun real-browser acceptance on the new build. No physical tests need repetition solely for this CSS override."
+    }
+  ]
+}

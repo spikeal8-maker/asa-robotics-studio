@@ -95,7 +95,7 @@ function assertOutcome(result){
 }
 
 check('five explicit paired lessons preserve the original 18 examples and use visible bounded graphs',()=>{
-  assert.equal(LESSON_FIELDS_V22.length,5);assert.equal(PROGRAM_EXAMPLES_V21.length,23);
+  assert.equal(LESSON_FIELDS_V22.length,5);assert.equal(PROGRAM_EXAMPLES_V21.filter(item=>!item.id.startsWith('v24-')).length,23);
   const original=['avoid','line','line-analog-one','line-digital','square','keyboard-drive','pointer-drive','distance-stop','encoder-one-turn','drive-ramp','line-stop','led-blink','arm','arm-wave','arm-grip','arm-keyboard','arm-pointer','arm-distance'];
   for(const id of original)assert.ok(PROGRAM_EXAMPLES_V21.some(item=>item.id===id));
   for(const lesson of LESSON_FIELDS_V22){

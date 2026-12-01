@@ -43,10 +43,12 @@ export function getFieldObjectExtents(o={}){
  }
  return {...out,width:out.x*2,height:out.y*2,depth:out.z*2,halfHeight:d.height/2,quaternion:q};
 }
-export function canResizeFieldObject(o={}){return solidPrimitives.has(o.type)||flatTypes(o);}
+export const isFixedFoamCubeV24=(o={})=>o.type==='block'&&/^foam-(20|30|50)$/.test(o.variantId||o.id||'');
+export function canResizeFieldObject(o={}){return !isFixedFoamCubeV24(o)&&(solidPrimitives.has(o.type)||flatTypes(o));}
 export function editableFieldDimensions(o={}){return !canResizeFieldObject(o)?[]:flatTypes(o)?['width','depth']:['width','depth','height'];}
 export function clampFieldDimensions(o,patch={},options={}){
  const next={...patch},keys=editableFieldDimensions(o),snap=options.snap,step=Math.max(.001,number(options.step,FIELD_EDIT_STEP));
+ if(isFixedFoamCubeV24(o))delete next.scale;
  for(const k of ['width','depth','height','radius'])if(k in next){
   if(!keys.includes(k)){delete next[k];continue;}
   const minimum=k==='height'?.005:.01;let v=number(next[k],number(o[k],minimum));if(snap)v=Math.round(v/step)*step;next[k]=clamp(v,minimum,fieldDimensionLimit(o,k));
@@ -190,7 +192,7 @@ export function estimateFieldMass(o={}){
 }
 export function applyFieldPropertyPatch(o,patch={},options={}){
  if(o.editLocked&&options.replaceVariant===true&&patch.variantId&&patch.variantId!==o.variantId)return {...o};
- const transformKeys=['x','y','z','rotation','quaternion','physicsPosition','width','depth','height','radius','variantId','type'];
+ const transformKeys=['x','y','z','rotation','quaternion','physicsPosition','width','depth','height','radius','scale','variantId','type'];
  let clean={...patch};if(o.editLocked&&!options.force)for(const k of transformKeys)delete clean[k];
  const replacing=options.replaceVariant===true&&!o.editLocked&&typeof clean.variantId==='string'&&clean.variantId!==o.variantId;
  if(!replacing)clean=clampFieldDimensions(o,clean,options);else if(canResizeFieldObject(clean))clean=clampFieldDimensions(clean,clean,options);const next={...o,...clean};

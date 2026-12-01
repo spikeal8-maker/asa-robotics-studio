@@ -38,8 +38,21 @@ function execute(state,mode,control,source,expectedError=null){
     result=mode==='blocks'?stepProgramV14(state,1/120):stepSourceProgramV17(state,1/120);
     if(result.error!==null)break;
   }
-  assert.equal(result?.error,expectedError,result?.error);
-  if(expectedError!==null){assert.equal(state.sim.programRuntime.error,expectedError);assert.deepEqual(state.sim.programRuntime.serial,[],'an absent high-level sensor must not fabricate readings');}
+  if(expectedError===null)assert.equal(result?.error,null,result?.error);
+  else{
+    let locatedError=expectedError;
+    if(mode!=='blocks'){
+      const diagnostic=state.sim.programRuntime.diagnostics[0];
+      assert.ok(Number.isInteger(diagnostic?.line)&&diagnostic.line>0,'a source sensor error must identify the original line');
+      const preparedSource=prepareSourceProgramV17(state);
+      assert.match(preparedSource.source.split('\n')[diagnostic.line-1],/\bsensors\.reflection\s*\(/,'the diagnostic must point to the unavailable sensor call');
+      locatedError='Строка '+diagnostic.line+': '+expectedError;
+    }
+    assert.equal(result?.error,locatedError);
+    assert.equal(state.sim.programRuntime.error,locatedError);
+    assert.equal(result.left,0);assert.equal(result.right,0);
+    assert.deepEqual(state.sim.programRuntime.serial,[],'an absent high-level sensor must not fabricate readings');
+  }
   return state.sim.programRuntime.serial;
 }
 function dispose(group){group.traverse(node=>{node.geometry?.dispose();for(const material of Array.isArray(node.material)?node.material:[node.material])material?.dispose();});}

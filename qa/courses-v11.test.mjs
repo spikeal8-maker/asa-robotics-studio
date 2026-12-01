@@ -10,7 +10,7 @@ function near(a,b,e=1e-7){assert.ok(Math.abs(a-b)<e,`${a} ≠ ${b}`);}
 function intersects(a,b,gap=0){const x=fieldObjectDimensions(a),y=fieldObjectDimensions(b);return Math.abs(a.x-b.x)<(x.width+y.width)/2+gap-1e-7&&Math.abs(a.z-b.z)<(x.depth+y.depth)/2+gap-1e-7;}
 
 test('preset catalogue has compact names, coherent goals and no unavailable mini-sumo',()=>{
- assert.equal(FIELD_PRESETS.some(x=>x.id==='sumo'),false);assert.ok(FIELD_PRESETS.some(x=>x.id==='maze'));assert.ok(FIELD_PRESETS.every(x=>!x.label.includes('Учебный')&&x.description.length>30));
+ assert.equal(FIELD_PRESETS.some(x=>x.id==='sumo'),false);assert.ok(FIELD_PRESETS.some(x=>x.id==='maze'));assert.ok(FIELD_PRESETS.every(x=>x.description.length>30));assert.ok(FIELD_PRESETS.filter(x=>!x.id.startsWith('campus-')).every(x=>!x.label.includes('Учебный')));assert.equal(FIELD_PRESETS.find(x=>x.id==='campus-v24').label,'Большой испытательный полигон · 10 × 10');
  assert.equal(new Set(FIELD_PRESETS.map(x=>x.id)).size,FIELD_PRESETS.length);assert.deepEqual(FIELD_PRESETS.filter(x=>x.randomized).map(x=>x.id),['lab','maze','maze-2','maze-3','maze-4','maze-5']);
 });
 test('every selectable preset resolves and provides an inline preview without network or scripts',()=>{

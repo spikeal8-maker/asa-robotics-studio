@@ -1,7 +1,7 @@
 {
   "revision": 21,
   "suite": "program-main-input-v21",
-  "passed": 19,
+  "passed": 26,
   "failed": 0,
   "checks": [
     "actual page handling ignores modified motion and Space without engaging legacy manual drive",
@@ -22,7 +22,14 @@
     "actual round loadFieldPreset lesson-shuttle prepares its graph, preserves drivetrain and undoes the entire authored scene",
     "actual round loadFieldPreset lesson-square prepares its graph, preserves drivetrain and undoes the entire authored scene",
     "actual distance lesson selection keeps an already installed range sensor on both assemblies",
-    "actual loadKit preserves every authored lesson graph and text draft when TT and N20 are exchanged"
+    "actual loadKit preserves every authored lesson graph and text draft when TT and N20 are exchanged",
+    "actual user campus selection prepares field, start and editable blocks, then Undo restores the whole project",
+    "actual user campus selection prepares field, start and editable cpp, then Undo restores the whole project",
+    "actual user campus selection prepares field, start and editable python, then Undo restores the whole project",
+    "actual round campus selection prepares field, start and editable blocks, then Undo restores the whole project",
+    "actual round campus selection prepares field, start and editable cpp, then Undo restores the whole project",
+    "actual round campus selection prepares field, start and editable python, then Undo restores the whole project",
+    "both new arm tables create the requested family and switching back to the campus restores wheel operation"
   ],
   "failures": [],
   "measurements": {
@@ -238,17 +245,20 @@
     ]
   },
   "sourceSha256": {
-    "src/main.js": "4abc0f8530b3c40ed3a737772fa4ad3907904d93e723e52b8d5d853ab194b47f",
+    "src/main.js": "d502ea3fa7b68c7caea81cd3ed5bf9ebe59a087d242421fc11d5491fc7829dc8",
     "src/manipulator-inputs-v20.js": "9f469f2fd3993558c55ce9b84e01cbb55bf474fea4cd2dfc51a96207bb344be3",
     "src/project-shortcuts-v17.js": "52d3ce0be6b2fdabc11274d2a15d25b5e2ddefc1f8aa899f2e6b502c27375639",
     "src/layout-settings-v6.js": "aa8f399013141de203bbe6abdb1f41a7a9a3033673b24d62cc6db98d65101168",
     "src/robot-model.js": "9a9f02877c15a24eb926ccac291609b2f69aa73c7c4ae73e2980639fbf3b0410",
-    "src/field-catalog-v9.js": "4d0bd2c5d5b205951e0120de73749354a095057092bd76b46924d1c7e32098ac",
+    "src/field-catalog-v9.js": "d73d018195af0d651af52c505adf8f1f97462aa9d2746d0fae942364687eec4c",
     "src/course-lab-v21.js": "7fc1c1cc513de003f700b61b59796ac0a414ab2005ec3c7ce0a2a49439fcda9e",
     "src/lesson-fields-v22.js": "f24d3354c74e695361ade2e76e1a6110fb36a3634eb55c5a85f59cf7c84e439a",
-    "src/program-examples-v21.js": "64893ce3bb05551e460dc83abb5ec0d923c3bc53fa91eea79bcca861777e0bb0",
-    "qa/main-dependencies-v17.mjs": "5cb6e91f1ea4556a8351a074e57960351ab7cb9764f36a33d5d71274332c9a29",
-    "qa/program-main-input-v21.test.mjs": "09805df3cb0f24cf378492afe105341884e630d489dd0483d91878b405691007"
+    "src/program-examples-v21.js": "f8501dc0f7073a031c4ac14946d7ec4497c2b9b4a0ff5f1da9930882976a576d",
+    "src/program-runtime-v14.js": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c",
+    "src/lesson-campus-v24.js": "40fc8f6b14f1697af8afb77bdff6cba065ec3d5866c5365dcd156174cd544085",
+    "src/program-lessons-v24.js": "2bfb53a9fd26ad67c59538c69c66eb5e482f224751d450697a2a57ac94e6dcc8",
+    "qa/main-dependencies-v17.mjs": "94cc29c1636759868bf5acd83d8afde2bf5b0409f569ed0e52c49653c6282839",
+    "qa/program-main-input-v21.test.mjs": "a761dfacbb184072d256c4b50b997f86e9f86c9e490fd08d4fc950cc045849c1"
   },
   "staleSources": [],
   "actualMainEventHandlers": true,

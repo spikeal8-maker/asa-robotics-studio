@@ -1,11 +1,17 @@
 /** Presentation preferences and editable source are separate from the executable
  * block graph. The future ASA Lab host can replace the text runner without
  * changing the document or silently executing stale blocks. */
-export const PROGRAM_LAYOUT_DEFAULTS_V17=Object.freeze({categoryWidth:64,paletteWidth:260,paletteScale:1,referenceWidth:250,sound:false,learning:false,learningLanguage:'python'});
+export const PROGRAM_CODE_FONTS_V24=Object.freeze([
+  {id:'system',label:'Системный моноширинный',family:'ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace'},
+  {id:'consolas',label:'Consolas',family:'Consolas, "Liberation Mono", "Courier New", monospace'},
+  {id:'menlo',label:'Menlo',family:'Menlo, Monaco, Consolas, "Liberation Mono", monospace'},
+  {id:'courier',label:'Courier New',family:'"Courier New", Courier, "Liberation Mono", monospace'},
+]);
+export const PROGRAM_LAYOUT_DEFAULTS_V17=Object.freeze({categoryWidth:64,paletteWidth:260,paletteScale:1,referenceWidth:250,sound:false,learning:false,learningLanguage:'python',codeFontSize:14,codeFont:'system',referenceExpanded:Object.freeze([])});
 const finite=(value,fallback)=>Number.isFinite(Number(value))?Number(value):fallback;
 const bounded=(value,min,max,fallback)=>Math.min(max,Math.max(min,finite(value,fallback)));
 export function normalizeProgramUiV17(raw={}){
-  const layout=raw.editorLayout||{},editorLayout={categoryWidth:Math.round(bounded(layout.categoryWidth,38,96,64)),paletteWidth:Math.round(bounded(layout.paletteWidth,160,520,260)),paletteScale:bounded(layout.paletteScale,.7,1.4,1),referenceWidth:Math.round(bounded(layout.referenceWidth,170,420,250)),sound:layout.sound===true,learning:layout.learning===true,learningLanguage:layout.learningLanguage==='cpp'?'cpp':'python'};
+  const layout=raw.editorLayout||{},editorLayout={categoryWidth:Math.round(bounded(layout.categoryWidth,38,96,64)),paletteWidth:Math.round(bounded(layout.paletteWidth,160,520,260)),paletteScale:bounded(layout.paletteScale,.7,1.4,1),referenceWidth:Math.round(bounded(layout.referenceWidth,170,420,250)),sound:layout.sound===true,learning:layout.learning===true,learningLanguage:layout.learningLanguage==='cpp'?'cpp':'python',codeFontSize:Math.round(bounded(layout.codeFontSize,12,22,14)),codeFont:PROGRAM_CODE_FONTS_V24.some(font=>font.id===layout.codeFont)?layout.codeFont:'system',referenceExpanded:[...new Set(Array.isArray(layout.referenceExpanded)?layout.referenceExpanded.filter(category=>typeof category==='string'&&/^[a-z][a-z-]{0,30}$/.test(category)).slice(0,24):[])]};
   const codeDrafts={};let total=0;
   for(const [key,draft]of Object.entries(raw.codeDrafts||{})){
     if(!/^(mobile|arm-articulated|arm-articulated-long|arm-parallel):(simple|arduino):(cpp|python)$/.test(key)||!draft||typeof draft.text!=='string')continue;

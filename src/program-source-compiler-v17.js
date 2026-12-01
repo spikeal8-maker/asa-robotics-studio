@@ -43,14 +43,15 @@ const enumArguments=Object.freeze({
  _asaTool:[{gripper:0,suction:1,pen:2}],
 });
 const reservedBindings=new Set(['motors','sensors','robot','input','pusher','math','random','Serial','robotServo','wait','print','range','int','float','True','False','None','true','false','and','or','not','if','elif','else','for','while','def','return','pass','break','continue','in','is','lambda','class','global','nonlocal','yield','await','async',...Object.keys(knownCalls).filter(name=>!name.includes('.'))]);
-function fail(message,line){throw new SyntaxError((line?'Строка '+line+': ':'')+message);}
-function quotedEnd(source,start){const quote=source[start];for(let i=start+1;i<source.length;i++){if(source[i]==='\\')i++;else if(source[i]===quote)return i+1;}fail('Не закрыта строка');}
+const lineAt=(source,offset)=>1+(source.slice(0,Math.max(0,offset)).match(/\n/g)?.length||0);
+function fail(message,line,start){const error=new SyntaxError((line?'Строка '+line+': ':'')+message);if(line)error.line=line;if(Number.isFinite(start))error.start=start;throw error;}
+function quotedEnd(source,start){const quote=source[start];for(let i=start+1;i<source.length;i++){if(source[i]==='\\')i++;else if(source[i]===quote)return i+1;else if(source[i]==='\n'||source[i]==='\r')fail('Не закрыта строка',lineAt(source,start),start);}fail('Не закрыта строка',lineAt(source,start),start);}
 function stripComments(source,python=false){
  let out='',i=0;
  while(i<source.length){const c=source[i];
   if(c==='"'||c==="'"){const end=quotedEnd(source,i);out+=source.slice(i,end);i=end;continue;}
   if(python&&c==='#'||!python&&source.slice(i,i+2)==='//'){const end=source.indexOf('\n',i);if(end<0)break;out+=' '.repeat(end-i);i=end;continue;}
-  if(!python&&source.slice(i,i+2)==='/*'){const end=source.indexOf('*/',i+2);if(end<0)fail('Не закрыт комментарий');out+=source.slice(i,end+2).replace(/[^\n]/g,' ');i=end+2;continue;}
+  if(!python&&source.slice(i,i+2)==='/*'){const end=source.indexOf('*/',i+2);if(end<0)fail('Не закрыт комментарий',lineAt(source,i),i);out+=source.slice(i,end+2).replace(/[^\n]/g,' ');i=end+2;continue;}
   out+=c;i++;
  }
  return out;
@@ -72,16 +73,18 @@ function tokens(source){
 }
 function canonical(source){return tokens(stripComments(source)).map(t=>t.text).join(' ');}
 function topUnits(source){
- const ts=tokens(source),out=[];let start=0,braces=0,parens=0,brackets=0;
+ const ts=tokens(source),out=[],open=[];let start=0,braces=0,parens=0,brackets=0;
  for(let i=0;i<ts.length;i++){
   const t=ts[i].text;if(t==='{')braces++;if(t==='}')braces--;if(t==='(')parens++;if(t===')')parens--;if(t==='[')brackets++;if(t===']')brackets--;
-  if(Math.max(braces,parens,brackets)>SOURCE_LIMITS_V17.nesting)fail('Превышена вложенность исходного кода');
-  if(braces<0||parens<0||brackets<0)fail('Лишняя закрывающая скобка');
+  if(['{','(','['].includes(t))open.push(ts[i]);
+  if(['}',')',']'].includes(t)){const expected={'}':'{',')':'(',']':'['}[t];if(open.at(-1)?.text!==expected)fail('Лишняя или неверная закрывающая скобка «'+t+'»',lineAt(source,ts[i].start),ts[i].start);open.pop();}
+  if(Math.max(braces,parens,brackets)>SOURCE_LIMITS_V17.nesting)fail('Превышена вложенность исходного кода',lineAt(source,ts[i].start),ts[i].start);
+  if(braces<0||parens<0||brackets<0)fail('Лишняя закрывающая скобка',lineAt(source,ts[i].start),ts[i].start);
   if(!braces&&!parens&&!brackets&&(t===';'||t==='}'&&ts[i+1]?.text!==';')){
    out.push({text:source.slice(start,ts[i].end),start,end:ts[i].end});start=ts[i].end;
   }
  }
- if(braces||parens||brackets)fail('Не закрыта скобка');
+ if(braces||parens||brackets)fail('Не закрыта скобка «'+open.at(-1)?.text+'»',lineAt(source,open.at(-1)?.start||0),open.at(-1)?.start);
  if(source.slice(start).trim())out.push({text:source.slice(start),start,end:source.length});
  return out;
 }
@@ -105,13 +108,13 @@ function supportUnits(robot={}){
 }
 function removeSupport(source,robot){
  let clean=stripComments(source);
- clean=clean.replace(/^[ \t]*#[^\n]*$/gm,line=>{
-  if(!/^[ \t]*#include\s*<(?:Servo\.h|math\.h)>[ \t]*$/.test(line))fail('Этот препроцессор или заголовок не поддерживается: '+line.trim());
+ clean=clean.replace(/^[ \t]*#[^\n]*$/gm,(line,offset)=>{
+  if(!/^[ \t]*#include\s*<(?:Servo\.h|math\.h)>[ \t]*$/.test(line))fail('Этот препроцессор или заголовок не поддерживается: '+line.trim(),lineAt(source,offset),offset);
   return ' '.repeat(line.length);
  });
  const allowed=supportUnits(robot);let out='',hasEntry=false,initialTool=null;
  for(const unit of topUnits(clean)){
-  const head=unit.text.trim();
+  const head=unit.text.trim(),position=unit.start+unit.text.search(/\S/),unitLine=lineAt(source,position);
   if(!head)continue;
   const tool=/^ArmTool\s+activeTool\s*=\s*ArmTool::(Gripper|Suction|Pen)\s*;$/.exec(head);
   if(tool){if(initialTool!==null)fail('activeTool объявлен повторно');initialTool=tool[1];out+=unit.text.replace(/[^\n]/g,' ');continue;}
@@ -120,9 +123,9 @@ function removeSupport(source,robot){
   if(fn&&!['servoWrite','armJoint','armGripper','armTool','armToolActive','wait','wheels','distanceCm'].includes(fn[1])){
    if(/^void\s+(?:setup|loop)\s*\(/.test(head))hasEntry=true;
   }else if(helperDefinition.test(unit.text)||supportNames.test(unit.text)){
-   fail('Изменён или не поддерживается служебный C++ адаптер. Редактируйте алгоритм setup()/loop(); нестандартную библиотеку нужно подключать отдельно.');
+   fail('Изменён или не поддерживается служебный C++ адаптер. Редактируйте алгоритм setup()/loop(); нестандартную библиотеку нужно подключать отдельно.',unitLine,position);
   }else if(!/^(?:const\s+)?(?:unsigned\s+(?:long|int)|int|long|float|double|bool|boolean|byte)\s+[A-Za-z_]\w*\s*(?:=[\s\S]+)?;$/.test(head)){
-   fail('Не поддерживается верхнеуровневая конструкция C++. Допустимы числовые переменные и функции void setup()/loop()/помощники.');
+   fail('Не поддерживается верхнеуровневая конструкция C++. Допустимы числовые переменные и функции void setup()/loop()/помощники.',unitLine,position);
   }
   out+=unit.text;
  }
@@ -154,51 +157,43 @@ function stringValue(text){
  }
  return out;
 }
-function renderCall(name,args,python=false){
+function renderCall(name,args,python=false,callSpace=''){
  const mapped=(python?{min:'_asaMinimum',max:'_asaMaximum',abs:'_asaAbsolute'}[name]:null)||knownCalls[name]||({print:'Serial.println',serialAvailable:'Serial.available',serialRead:'Serial.read'}[name])||name;
  const values=args.map((arg,i)=>{
   const table=enumArguments[mapped]?.[i];
-  if(table&&/^["']/.test(arg.trim())){const value=stringValue(arg.trim());if(!Object.hasOwn(table,value))fail('Неверный аргумент '+name+': '+value);return String(table[value]);}
+  if(table&&/^["']/.test(arg.trim())){const trimmed=arg.trim(),value=stringValue(trimmed);if(!Object.hasOwn(table,value))fail('Неверный аргумент '+name+': '+value);const start=arg.indexOf(trimmed);return arg.slice(0,start)+String(table[value])+arg.slice(start+trimmed.length);}
   return arg;
  });
- if(name==='robotServo.read')values.push('3');
+ if(name==='robotServo.read'){if(values.length===1&&!values[0].trim())values[0]+='3';else values.push('3');}
  if(python&&name==='random.randint')return '_asaRandomInt('+values.join(', ')+')';
  if(python&&name==='int')return '_asaInt('+values.join(', ')+')';
  if(python&&name==='float')return '(1.0 * ('+values.join(', ')+'))';
- if(!python&&['int','long','double','float','bool','boolean','byte'].includes(name)){if(values.length!==1)fail('Приведение типа принимает один аргумент');return '('+(name==='boolean'?'bool':name)+')('+values[0]+')';}
- return mapped+'('+values.join(', ')+')';
+ if(!python&&['int','long','double','float','bool','boolean','byte'].includes(name)){if(values.length!==1)fail('Приведение типа принимает один аргумент');return '('+(name==='boolean'?'bool':name)+')'+callSpace+'('+values[0]+')';}
+ return mapped+callSpace+'('+values.join(python?', ':',')+')';
 }
-function joinCppTokens(parts){
- return parts.map((part,index)=>{
-  const previous=parts[index-1];
-  return (index&&!(previous==='++'||previous==='--')&&!(part==='++'||part==='--')?' ':'')+part;
- }).join('');
-}
-function rewriteCpp(source){
- const ts=tokens(source);let i=0,depth=0;
- function sequence(end){
-  if(++depth>SOURCE_LIMITS_V17.nesting)fail('Превышена вложенность выражения');
-  const out=[];
-  while(i<ts.length&&ts[i].text!==end){
-   const t=ts[i++];
-   if(t.kind==='word'&&ts[i]?.text==='('){
-    i++;const args=[];let part=[],nested=0;
-    // Each argument is rewritten recursively to retain its expression structure.
-    const begin=i;
-    for(;i<ts.length;i++){
-     const s=ts[i].text;if(s==='('||s==='[')nested++;if(s===')'&&nested===0){if(i>begin||part.length)args.push(part);i++;break;}
-     if(s===')'||s===']')nested--;
-     if(s===','&&nested===0){args.push(part);part=[];}else part.push(ts[i]);
-    }
-    if(i>ts.length||ts[i-1]?.text!==')')fail('Не закрыт вызов '+t.text);
-    const rendered=args.map(a=>rewriteCpp(a.map(v=>v.text).join(' ')));
-    out.push(renderCall(t.text,rendered));continue;
+function rewriteCpp(source,depth=0,offset=0,original=source){
+ if(depth>SOURCE_LIMITS_V17.nesting)fail('Превышена вложенность выражения');
+ const ts=tokens(source);let out='',cursor=0;
+ for(let i=0;i<ts.length;i++){
+  const token=ts[i];out+=source.slice(cursor,token.start);
+  if(token.kind==='word'&&ts[i+1]?.text==='('){
+   const opening=ts[++i],args=[];let start=opening.end,nested=0,closed=false;
+   for(i++;i<ts.length;i++){
+    const part=ts[i];
+    if(part.text===')'&&nested===0){if(part.start>start||args.length)args.push({text:source.slice(start,part.start),start});closed=true;break;}
+    if(part.text==='('||part.text==='[')nested++;
+    if(part.text===')'||part.text===']')nested--;
+    if(part.text===','&&nested===0){args.push({text:source.slice(start,part.start),start});start=part.end;}
    }
-   out.push(enums[t.text]??t.text);
-  }
-  depth--;return joinCppTokens(out);
+   if(!closed)fail('Не закрыт вызов '+token.text,lineAt(original,offset+token.start),offset+token.start);
+   // Keep every original newline, including multiline arguments. The native
+   // runtime's statement locations then still refer to the author's C++ lines.
+   try{out+=renderCall(token.text,args.map(arg=>rewriteCpp(arg.text,depth+1,offset+arg.start,original)),false,source.slice(token.end,opening.start));}
+   catch(error){if(!error.line)fail(error.message,lineAt(original,offset+token.start),offset+token.start);throw error;}
+   cursor=ts[i].end;
+  }else{out+=enums[token.text]??token.text;cursor=token.end;}
  }
- return sequence(null);
+ return out+source.slice(cursor);
 }
 const pyPrecedence={or:1,and:2,'==':4,'!=':4,'<':4,'<=':4,'>':4,'>=':4,'+':5,'-':5,'*':6,'/':6,'//':6,'%':6};
 function pyExpression(source,varMap){
@@ -232,7 +227,7 @@ function pyExpression(source,varMap){
 }
 function pythonNodes(source){
  const lines=stripComments(source,true).split(/\r?\n/).map((text,index)=>({text,line:index+1})).filter(x=>x.text.trim());
- if(lines.some(x=>/^\s*\t/.test(x.text)))fail('Для отступов Python используйте пробелы');
+ const tabbed=lines.find(x=>/^\s*\t/.test(x.text));if(tabbed)fail('Для отступов Python используйте пробелы',tabbed.line);
  let at=0;
  function block(indent,depth=0){
   if(depth>SOURCE_LIMITS_V17.nesting)fail('Превышена вложенность Python');const result=[];
@@ -267,13 +262,13 @@ function pythonToCpp(source){
   }
   if(n.text==='_vars = defaultdict(float)')continue;
   const def=/^def ([A-Za-z_]\w*)\(([^)]*)\):$/.exec(n.text);
-  if(def){if(functionNames.has(def[1]))fail('Функция объявлена повторно: '+def[1],n.line);functionNames.add(def[1]);const params=def[2].trim()?def[2].split(',').map(x=>x.trim()):[];if(params.some(x=>!/^[A-Za-z_]\w*$/.test(x)))fail('Параметры функции должны быть простыми именами',n.line);functions.push({name:def[1],params,body:n.body});}
+  if(def){if(functionNames.has(def[1]))fail('Функция объявлена повторно: '+def[1],n.line);functionNames.add(def[1]);const params=def[2].trim()?def[2].split(',').map(x=>x.trim()):[];if(params.some(x=>!/^[A-Za-z_]\w*$/.test(x)))fail('Параметры функции должны быть простыми именами',n.line);functions.push({name:def[1],params,body:n.body,line:n.line});}
   else top.push(n);
  }
  // The generator's exact entrypoint is owned by the host's simulation clock.
  // Other top-level code is executed once; it is never silently discarded.
  if(top.length>=2&&top.at(-2).text==='setup()'&&top.at(-1).text==='while True:'&&top.at(-1).body.length===1&&top.at(-1).body[0].text==='loop()'&&functionNames.has('setup')&&functionNames.has('loop'))top.splice(-2);
- if(top.length&&functionNames.has('setup'))fail('Поместите начальные команды внутрь setup(); поддерживается один явный вход');
+ if(top.length&&functionNames.has('setup'))fail('Поместите начальные команды внутрь setup(); поддерживается один явный вход',top[0].line);
  if(top.length)functions.push({name:'setup',params:[],body:top});
  if(!functions.some(f=>f.name==='setup'))functions.push({name:'setup',params:[],body:[]});
  if(!functions.some(f=>f.name==='loop'))functions.push({name:'loop',params:[],body:[]});
@@ -304,13 +299,13 @@ function pythonToCpp(source){
      if(text.startsWith('return '))fail('Функции с возвращаемым значением пока не поддерживаются');
      if(item.body.length)fail('Эта конструкция Python не поддерживается: '+text);
      out+=pad+expression(text)+';\n';
-    }catch(error){if(!/^Строка /.test(error.message))fail(error.message,item.line);throw error;}
+    }catch(error){if(!error.line)fail(error.message.replace(/^Строка \d+:\s*/,''),item.line);throw error;}
    }
    return out;
   }
   const statements=body(fn.body),declarations=[...locals].map(name=>'  double '+name+';\n').join('');
-  if(['setup','loop'].includes(fn.name)&&fn.params.length)fail(fn.name+'() не принимает аргументы');
-  if(reservedBindings.has(fn.name)||fn.params.some(p=>reservedBindings.has(p)))fail('Имя функции или параметра занято API Studio');
+  if(['setup','loop'].includes(fn.name)&&fn.params.length)fail(fn.name+'() не принимает аргументы',fn.line);
+  if(reservedBindings.has(fn.name)||fn.params.some(p=>reservedBindings.has(p)))fail('Имя функции или параметра занято API Studio',fn.line);
   output.push('void '+fn.name+'('+fn.params.map(p=>'double '+p).join(', ')+') {\n'+(fn.name==='setup'?'  Serial.begin(9600);\n':'')+declarations+statements+'}\n');
  }
  const code=[...vars.values()].map(name=>'double '+name+' = 0;\n').join('')+output.join('\n');let currentLine=1;
@@ -318,9 +313,19 @@ function pythonToCpp(source){
  return {code,finite:!functionNames.has('loop'),lineMap};
 }
 export function sourceDiagnosticV17(compilation,diagnostic){
- const mapped=diagnostic.line&&compilation.lineMap?.[diagnostic.line-1];
- if(!mapped)return {...diagnostic};
- return {...diagnostic,line:mapped,message:diagnostic.message.replace(/Строка \d+:/,'Строка '+mapped+':')};
+ const requested=Number(diagnostic.line)||Number(/^Строка (\d+):/.exec(diagnostic.message||'')?.[1]);
+ const line=requested?(compilation.lineMap?.[requested-1]||requested):undefined;
+ const message=String(diagnostic.message||'Ошибка программы').replace(/^Ошибка программы Arduino:\s*/,'').replace(/^Строка \d+:\s*/,'');
+ const result={...diagnostic,message:line?'Строка '+line+': '+message:message};
+ if(line){
+  result.line=line;
+  // Highlight the original source line. Rewritten API identifiers can differ
+  // in length, so translated columns must never be shown as author columns.
+  if(typeof compilation.source==='string'){
+   const lines=compilation.source.split('\n');result.start=lines.slice(0,line-1).reduce((sum,text)=>sum+text.length+1,0);result.column=1;result.length=Math.max(1,lines[line-1]?.length||0);
+  }
+ }
+ return result;
 }
 export function compileSourceProgramV17(source,language='cpp',{robot={},control='simple'}={}){
  try{
@@ -328,22 +333,29 @@ export function compileSourceProgramV17(source,language='cpp',{robot={},control=
   if(!source.trim())fail('Программа пуста');
   const plain=stripComments(source,language==='python');
   const sourceTokens=tokens(plain);
-  if(control==='arduino'&&sourceTokens.some(t=>['_asaMotorAngle','_asaMotorTurns','_asaMotorPower'].includes(knownCalls[t.text])))fail('Виртуальный энкодер и расчётная мощность доступны только в простом управлении. В Arduino используйте реальные датчики своей схемы.');
-  if(sourceTokens.some(t=>t.kind==='word'&&/^_(?:asa|pyvar_|py_range_)/.test(t.text)))fail('Имена с префиксом _asa и _py зарезервированы исполнителем');
-  if(sourceTokens.some((t,i)=>['tone','noTone','readUltrasonicCm'].includes(t.text)&&sourceTokens[i+1]?.text==='('))fail('Этот модуль не подключён к исполнителю Studio. Для дальномера используйте distanceCm()/sensors.distance_cm(); звуковой модуль не установлен.');
+  const virtualEncoder=control==='arduino'&&sourceTokens.find(t=>['_asaMotorAngle','_asaMotorTurns','_asaMotorPower'].includes(knownCalls[t.text]));
+  if(virtualEncoder)fail('Виртуальный энкодер и расчётная мощность доступны только в простом управлении. В Arduino используйте реальные датчики своей схемы.',lineAt(source,virtualEncoder.start),virtualEncoder.start);
+  const reserved=sourceTokens.find(t=>t.kind==='word'&&/^_(?:asa|pyvar_|py_range_)/.test(t.text));
+  if(reserved)fail('Имена с префиксом _asa и _py зарезервированы исполнителем',lineAt(source,reserved.start),reserved.start);
+  const unsupported=sourceTokens.find((t,i)=>['tone','noTone','readUltrasonicCm'].includes(t.text)&&sourceTokens[i+1]?.text==='(');
+  if(unsupported)fail('Этот модуль не подключён к исполнителю Studio. Для дальномера используйте distanceCm()/sensors.distance_cm(); звуковой модуль не установлен.',lineAt(source,unsupported.start),unsupported.start);
   let clean;
   if(language!=='python'){
    clean=removeSupport(source,robot);
    const declarations=tokens(clean);
-   for(let i=1;i<declarations.length;i++)if(reservedBindings.has(declarations[i].text)&&['int','long','float','double','bool','boolean','byte','char','String'].includes(declarations[i-1].text))fail('Имя занято API Studio: '+declarations[i].text);
+   for(let i=1;i<declarations.length;i++)if(reservedBindings.has(declarations[i].text)&&['int','long','float','double','bool','boolean','byte','char','String'].includes(declarations[i-1].text))fail('Имя занято API Studio: '+declarations[i].text,lineAt(source,declarations[i].start),declarations[i].start);
   }
   const executableTokens=language==='python'?sourceTokens:tokens(clean),capabilities=programSensorCapabilitiesV20(robot);
   const installedCalls={_asaColor:'color',_asaKeyPressed:'keyboard',_asaPointerAvailable:'pointer',_asaPointerX:'pointer',_asaPointerY:'pointer',_asaDistance:'distance',_asaReflection:'reflection',_asaLine:'line',_asaMotorAngle:'motor',_asaMotorTurns:'motor',_asaMotorPower:'motor'};
   const simpleOnly=new Set(['_asaColor','_asaKeyPressed','_asaPointerAvailable','_asaPointerX','_asaPointerY']);
-  for(let i=0;i<executableTokens.length;i++){const mapped=knownCalls[executableTokens[i].text],capability=installedCalls[mapped];if(executableTokens[i+1]?.text!=='(')continue;if(mapped==='_asaPulse')requireProgramHardwareDistanceV20(programHardwareDistanceAvailableV20(robot));if(!capability)continue;if(control==='arduino'&&(simpleOnly.has(mapped)||robot.manipulator))fail('Виртуальные датчики манипулятора и ввод доступны только в простом управлении; аппаратная распиновка не назначена');requireProgramSensorV20(capabilities,capability);}
+  for(let i=0;i<executableTokens.length;i++){
+   const token=executableTokens[i],mapped=knownCalls[token.text],capability=installedCalls[mapped];if(executableTokens[i+1]?.text!=='(')continue;
+   try{if(mapped==='_asaPulse')requireProgramHardwareDistanceV20(programHardwareDistanceAvailableV20(robot));if(!capability)continue;if(control==='arduino'&&(simpleOnly.has(mapped)||robot.manipulator))fail('Виртуальные датчики манипулятора и ввод доступны только в простом управлении; аппаратная распиновка не назначена');requireProgramSensorV20(capabilities,capability);}
+   catch(error){fail(error.message,lineAt(source,token.start),token.start);}
+  }
   const converted=language==='python'?pythonToCpp(source):{code:rewriteCpp(clean),finite:false},code=converted.code;
-  const diagnostics=analyseArduinoProgramSyntax(code).map(d=>sourceDiagnosticV17(converted,d));
+  const diagnostics=analyseArduinoProgramSyntax(code).map(d=>sourceDiagnosticV17({...converted,source},d));
   if(diagnostics.length)return {ok:false,error:diagnostics[0].message,diagnostics,language,source,code};
   return {ok:true,source,code,language,finite:converted.finite,lineMap:converted.lineMap};
- }catch(error){return {ok:false,error:error.message||'Не удалось разобрать программу',diagnostics:[{code:'compile_error',severity:'error',message:error.message}],language,source};}
+ }catch(error){const diagnostic=sourceDiagnosticV17({source},{code:'compile_error',severity:'error',message:error.message||'Не удалось разобрать программу',...(error.line?{line:error.line}:{}),...(Number.isFinite(error.start)?{start:error.start}:{})});return {ok:false,error:diagnostic.message,diagnostics:[diagnostic],language,source};}
 }

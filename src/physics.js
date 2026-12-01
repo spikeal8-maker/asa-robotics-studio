@@ -105,13 +105,19 @@ function supportAt(state, x, z, yaw, d, reference=n(state.sim?.y)+.012) {
     // Fit the support plane through the two driven wheels and the rear caster.
     // Iterate projected contact locations as the body tilts; the nose is not
     // allowed to lift the robot before a real rolling contact reaches the ramp.
-    let pitch=0,roll=0,height=0,heights=[];
+    let pitch=n(state.sim?.pitch),roll=n(state.sim?.roll),height=0,heights=[];
     const q=new CANNON.Quaternion();
+    // The axle and caster sit at different world heights on a slope. Keep
+    // each contact's reachable level tied to its previous physical height;
+    // a single root height would discard the higher rear deck on descent.
+    // Infinity remains an explicit editor placement onto the highest support.
+    q.setFromEuler(pitch,0,roll,'YXZ');
+    const references=d.contacts.map(p=>reference+q.vmult(new CANNON.Vec3(p.x,p.y,p.z)).y);
     for(let iteration=0;iteration<3;iteration++){
       q.setFromEuler(pitch,0,roll,'YXZ');
-      const points=d.contacts.map(p=>{
+      const points=d.contacts.map((p,index)=>{
         const v=q.vmult(new CANNON.Vec3(p.x,p.y,p.z)),[wx,wz]=worldXZ(v.x,v.z,{x,z,rotation:yaw});
-        return {x:v.x,z:v.z,h:sample(wx,wz,reference),y:v.y};
+        return {x:v.x,z:v.z,h:sample(wx,wz,references[index]),y:v.y};
       });
       heights=points.map(p=>p.h);const [a,b,c]=points,dx1=b.x-a.x,dz1=b.z-a.z,dx2=c.x-a.x,dz2=c.z-a.z,det=dx1*dz2-dx2*dz1;
       if(Math.abs(det)<1e-10)break;
@@ -120,9 +126,9 @@ function supportAt(state, x, z, yaw, d, reference=n(state.sim?.y)+.012) {
       pitch=clamp(Math.atan(-sz),-1.05,1.05);roll=clamp(Math.atan(sx*Math.cos(pitch)),-.8,.8);
     }
     q.setFromEuler(pitch,0,roll,'YXZ');
-    for(const p of d.contacts){
+    for(const [index,p] of d.contacts.entries()){
       const v=q.vmult(new CANNON.Vec3(p.x,p.y,p.z)),[wx,wz]=worldXZ(v.x,v.z,{x,z,rotation:yaw});
-      height=Math.max(height,sample(wx,wz,reference)-v.y);
+      height=Math.max(height,sample(wx,wz,references[index])-v.y);
     }
     return {height,pitch,roll,measuredContacts:true,heights};
   }
@@ -350,11 +356,17 @@ function finishDynamicRobot(ctx,state,dt){
  if(!ctx.robotDynamic)return;
  const body=ctx.robotBody,s=state.sim,pose=poseFromRobotBody(ctx);Object.assign(s,pose);
  s.altitude=s.y;s.slope=s.pitch*180/Math.PI;s._verticalSpeed=body.velocity.y;s.speed=Math.hypot(body.velocity.x,body.velocity.z);
- const touching=ctx.world.contacts.some(c=>c.enabled&&(c.bi===body?-c.ni.y:c.bj===body?c.ni.y:0)>.35),upright=Math.abs(s.pitch)<.16&&Math.abs(s.roll)<.16;
- s.grounded=touching;s.fallen=touching&&!upright;s.status=s.fallen?'Робот опрокинут':touching?'Приземление':'Падение';
+ const touching=ctx.world.contacts.some(c=>c.enabled&&(c.bi===body?-c.ni.y:c.bj===body?c.ni.y:0)>.35),r=robotDims(state),support=supportAt(state,s.x,s.z,s.yaw,r);
+ const supportQ=new CANNON.Quaternion();supportQ.setFromEuler(support.pitch,s.yaw,support.roll,'YXZ');
+ const supportUp=supportQ.vmult(new CANNON.Vec3(0,1,0)),bodyUp=body.quaternion.vmult(new CANNON.Vec3(0,1,0));
+ // Landing upright on an incline is not an overturn. Judge the body's up
+ // axis against the accessible support plane, rather than world horizontal.
+ const alignment=bodyUp.dot(supportUp),upright=alignment>Math.cos(.16);
+ // A small transient lean while a landing settles is not an overturned body.
+ // The stricter alignment above is only the handover to supported driving.
+ s.grounded=touching;s.fallen=touching&&alignment<Math.cos(Math.PI/3);s.status=s.fallen?'Робот опрокинут':touching?'Приземление':'Падение';
  if(touching&&upright&&body.velocity.length()<.14&&body.angularVelocity.length()<.7)ctx.robotRestTime=n(ctx.robotRestTime)+dt;else ctx.robotRestTime=0;
  if(ctx.robotRestTime>.12){
-  const r=robotDims(state),support=supportAt(state,s.x,s.z,s.yaw,r);
   if(!supportHasDrop(support,r)&&Math.abs(support.height-s.y)<.008){
    setRobotDynamic(ctx,false);Object.assign(s,{y:support.height,pitch:support.pitch,roll:support.roll,grounded:true,fallen:false,_verticalSpeed:0});positionRobotBody(ctx,s);body.velocity.set(0,0,0);body.angularVelocity.set(0,0,0);
   }
@@ -608,12 +620,34 @@ function circleRect(x, z, radius, rect) {
   const p = localXZ(x, z, rect), dx = p.x - clamp(p.x, -rect.width / 2, rect.width / 2), dz = p.z - clamp(p.z, -rect.depth / 2, rect.depth / 2);
   return Math.hypot(dx, dz) < radius - 1e-6;
 }
-function robotBlocked(state, x, z, y, yaw, r) {
+function circularColliderEnvelope(r){
+  if(r.circularEnvelope)return r.circularEnvelope;
+  const min={x:Infinity,y:Infinity,z:Infinity},max={x:-Infinity,y:-Infinity,z:-Infinity};
+  const include=(center,half)=>{for(const [i,axis]of ['x','y','z'].entries()){min[axis]=Math.min(min[axis],center[i]-half[i]);max[axis]=Math.max(max[axis],center[i]+half[i]);}};
+  for(const part of r.contactGeometry?.parts||[]){
+    let half;
+    if(part.kind==='sphere')half=[part.radius,part.radius,part.radius];
+    else if(part.kind==='wheel'){const c=Math.abs(Math.cos(part.yaw||0)),s=Math.abs(Math.sin(part.yaw||0));half=[c*part.width/2+s*part.radius,part.radius,s*part.width/2+c*part.radius];}
+    else half=part.size.map(value=>value/2);
+    include(part.center,half);
+  }
+  if(!Number.isFinite(min.x))include([0,Math.max(.075,Math.max(r.radiusL,r.radiusR)*1.7)/2+.006,0],[Math.max(r.width,r.track+.022)/2,Math.max(.075,Math.max(r.radiusL,r.radiusR)*1.7)/2,r.depth/2]);
+  const corners=[];for(const x of [min.x,max.x])for(const y of [min.y,max.y])for(const z of [min.z,max.z])corners.push(new CANNON.Vec3(x,y,z));
+  // Every body collider lies inside this local box. A rigid transform keeps
+  // that inclusion, and a convex circular field contains the box whenever it
+  // contains all eight vertices. Cache only local geometry, never a world pose.
+  return r.circularEnvelope=corners;
+}
+function robotBlocked(state, x, z, y, yaw, r, support=null,dt=0) {
   const margin = Math.max(r.width / 2, r.track / 2 + 0.012), f = fieldSize(state),bottom=y+n(r.envelope?.min.y),top=y+n(r.envelope?.max.y,Math.max(r.radiusL,r.radiusR)*2+.06);
   const halfX = Math.abs(Math.cos(yaw)) * margin + Math.abs(Math.sin(yaw)) * r.depth / 2;
   const halfZ = Math.abs(Math.sin(yaw)) * margin + Math.abs(Math.cos(yaw)) * r.depth / 2;
   if(fieldHasBorders(state.field)){
-    if(f.circle){if(Math.hypot(x,z)>f.diameter/2-Math.max(halfX,halfZ))return true;}
+    if(f.circle){
+      const blend=1-Math.exp(-dt*25),pitch=support?(support.measuredContacts?support.pitch:n(state.sim.pitch)+(support.pitch-n(state.sim.pitch))*blend):n(state.sim.pitch),roll=support?(support.measuredContacts?support.roll:n(state.sim.roll)+(support.roll-n(state.sim.roll))*blend):n(state.sim.roll),q=new CANNON.Quaternion();
+      q.setFromEuler(pitch,yaw,roll,'YXZ');
+      for(const corner of circularColliderEnvelope(r)){const point=q.vmult(corner);if(Math.hypot(x+point.x,z+point.z)>f.diameter/2)return true;}
+    }
     else if (Math.abs(x) > f.width / 2 - halfX || Math.abs(z) > f.depth / 2 - halfZ) return true;
   }
   // Two discs approximate the chassis footprint and permit passing through an arch.
@@ -939,12 +973,12 @@ function driveStep(ctx, state, dt, commands) {
   // Entering the vertical back or side of a ramp is a collision; the low edge
   // and its continuous incline remain traversable.
   const stepLimit = Math.max(0.012, Math.min(r.radiusL, r.radiusR) * 0.5);
-  let blocked = robotBlocked(state, x, z, oldY, yaw, r) || (newCenterHeight > oldCenterHeight + stepLimit && newCenterHeight > oldY + stepLimit);
+  let blocked = robotBlocked(state, x, z, oldY, yaw, r,support,dt) || (newCenterHeight > oldCenterHeight + stepLimit && newCenterHeight > oldY + stepLimit);
   let lowContact=null;
   if(!blocked&&r.contacts?.length===3&&ctx.hasTerrain){
     // A fixed rise can stop a low sensor/heatsink. A movable rise is resolved
     // by the actual component colliders and must be allowed to receive a push.
-    const candidate=getTerrainClearance(state,{x,z,y:Math.max(oldY,support.height),yaw,pitch:support.pitch,roll:support.roll},{fixedOnly:true});
+    const candidate=getTerrainClearance(state,{x,z,y:support.height,yaw,pitch:support.pitch,roll:support.roll},{fixedOnly:true});
     if(candidate.clearance<-.00025){blocked=true;lowContact=candidate;}
   }
   if(!blocked&&ctx.pushers?.length&&(Math.abs(v)>1e-8||Math.abs(angular)>1e-8)){
@@ -953,7 +987,22 @@ function driveStep(ctx, state, dt, commands) {
       blocked=true;yaw=n(s.yaw);angular=0;
     }
   }
-  if (blocked) { x = oldX; z = oldZ; support = supportAt(state, x, z, yaw, r); if (Math.abs(v) > 0.001) s.status = lowContact?`${lowContact.slot==='lineSensor'?'Датчик линии':lowContact.slot==='driver'?'Радиатор драйвера':'Нижняя деталь'} упирается в рельеф`:'Препятствие'; }
+  if (blocked) {
+    x = oldX; z = oldZ;
+    // The rejected translation and the remaining turn are separate poses.
+    // A turn at the old position must also clear the border/fixed obstacles;
+    // otherwise unequal motors can rotate a stopped chassis through them.
+    // A stationary turn that clears the obstacle, or an unblocked retreat,
+    // remains available through the same ordinary motor commands.
+    support = supportAt(state, x, z, yaw, r);
+    if(robotBlocked(state,x,z,oldY,yaw,r,support,dt)){yaw=oldPose.yaw;angular=0;support=supportAt(state,x,z,yaw,r);}
+    // Blocking translation must not rotate a low component through the same
+    // solid. Turning away is still allowed when the stationary pose is clear.
+    if(lowContact&&getTerrainClearance(state,{x,z,y:support.height,yaw,pitch:support.pitch,roll:support.roll},{fixedOnly:true}).clearance<-.00025){
+      yaw=oldPose.yaw;support={height:oldPose.y,pitch:oldPose.pitch,roll:oldPose.roll,measuredContacts:true};angular=0;
+    }
+    if (Math.abs(v) > 0.001) s.status = lowContact?`${lowContact.slot==='lineSensor'?'Датчик линии':lowContact.slot==='driver'?'Радиатор драйвера':'Нижняя деталь'} упирается в рельеф`:'Препятствие';
+  }
   s.x = x; s.z = z; s.yaw = yaw;
   const traveled = Math.hypot(x - oldX, z - oldZ); s._segment = n(s._segment) + traveled;
   if (automaticTurn) s._turnRemaining = Math.max(0, n(s._turnRemaining) - Math.abs(angular) * dt);
@@ -997,7 +1046,7 @@ export function resetSimulation(state,{preserveObjectPose=false}={}) {
   heldRobots.delete(state);
   // A placed elevated start retains its authored level. Legacy starts without
   // a height keep the lower route below a raised bridge.
-  state.sim.y=n(state.field?.start?.y);state.sim.pitch=0;state.sim.roll=0;
+  state.sim.y=n(state.field?.start?.y);state.sim.pitch=n(state.field?.start?.pitch);state.sim.roll=n(state.field?.start?.roll);
   const start = state.field?.start || { x: -1.45, z: 1.3, yaw: 0 }, f = fieldSize(state), r = robotDims(state);
   const margin = Math.max(r.track / 2 + 0.015, r.depth / 2);
   const x = clamp(n(start.x), -f.width / 2 + margin, f.width / 2 - margin), z = clamp(n(start.z), -f.depth / 2 + margin, f.depth / 2 - margin), yaw = n(start.yaw);

@@ -98,7 +98,7 @@ export function normalizeProgramV14(raw={}) {
   const control=raw.control==='arduino'?'arduino':'simple';
   if(typeof raw.cppCustom==='string'&&raw.cppCustom.length>1000000)throw Error('Прежний C++ превышает 1 000 000 символов; исходный файл не изменён');
   const workspaces={};for(const mode of ['simple','arduino'])if(raw.workspaces?.[mode])workspaces[mode]=validateWorkspace(raw.workspaces[mode],mode);
-  return {...normalizeProgramUiV17(raw),mode:['cpp','python'].includes(raw.mode)?raw.mode:'blocks',control,speed:number(raw.speed,0,100,35),threshold:number(raw.threshold,5,150,20),turn:number(raw.turn,15,180,90),avoid:raw.avoid!==false,pattern:['empty','avoid','straight','square','line','line-analog-one','line-digital'].includes(raw.pattern)?raw.pattern:'empty',cppCustom:typeof raw.cppCustom==='string'?raw.cppCustom:null,workspace:raw.workspace==null?null:validateWorkspace(raw.workspace,control),workspaces};
+  return {...normalizeProgramUiV17(raw),...(/^[a-z][a-z0-9-]{0,79}$/.test(raw.exampleId||'')?{exampleId:raw.exampleId}:{}),mode:['cpp','python'].includes(raw.mode)?raw.mode:'blocks',control,speed:number(raw.speed,0,100,35),threshold:number(raw.threshold,5,150,20),turn:number(raw.turn,15,180,90),avoid:raw.avoid!==false,pattern:['empty','avoid','straight','square','line','line-analog-one','line-digital'].includes(raw.pattern)?raw.pattern:'empty',cppCustom:typeof raw.cppCustom==='string'?raw.cppCustom:null,workspace:raw.workspace==null?null:validateWorkspace(raw.workspace,control),workspaces};
 }
 
 export function templateProgramV14(pattern='avoid',control='simple',settings={}) {

@@ -26,6 +26,7 @@ import {fieldImageKey,fieldImageStatus,fieldImagePixels,ensureFieldImage} from '
 import {createFieldImageSurface} from './field-image-surface-v13.js';
 import {conformFieldDecalV23,decalSurfaceSamplerV23,isDecalSupportV23} from './field-decal-projection-v23.js';
 import {FIELD_IMAGE_SELECTION_V23,fieldImageObjectV23,transformFieldImageV23,imageCornerV23,resizeFieldImageCornerV23} from './field-image-object-v23.js';
+import {fieldOverviewBoundsV24,trackPlacementOutlineV24,lineSelectionOutlineV24} from './field-authoring-v24.js';
 
 import { FIELD_OBJECT_DEFAULTS, FIELD_TILE_SIZE, isTerrainType, fieldObjectDimensions, getTerrainPolyhedron, subdivideFieldLine } from './field-geometry-v8.js';
 
@@ -210,7 +211,7 @@ export function buildFieldObject(def,state=null) {
     conformFieldDecalV23(group,def,state);
   } else if (def.type === 'wall' || def.type === 'block' || def.type === 'brick') {
     const base = OBJECTS[def.type] || {width:.25,height:.065,depth:.12}; group.add(box(number(def.width, base.width), number(def.height, base.height), number(def.depth, base.depth), mat, 0, number(def.height, base.height) / 2, 0));
-    if(def.material==='foam'&&def.suctionSurface==='sealed-top'){const top=new THREE.Mesh(new THREE.PlaneGeometry(def.width*.94,def.depth*.94),material('#d7eeeb',{roughness:.32,metalness:0}));top.rotation.x=-Math.PI/2;top.position.y=def.height+.00015;top.name='sealed-suction-face';top.userData.noFeatureEdges=true;top.userData.noPick=true;group.add(top);}
+    if(def.material==='foam'&&def.suctionSurface==='sealed-top'){const top=new THREE.Mesh(new THREE.PlaneGeometry(def.width*.94,def.depth*.94),material(color,{roughness:.64,metalness:0}));top.rotation.x=-Math.PI/2;top.position.y=def.height+.00015;top.name='sealed-suction-face';top.userData.noFeatureEdges=true;top.userData.noPick=true;group.add(top);}
   } else if(def.type==='book'){
     group.add(createFieldBookModelV20(def,fieldObjectDimensions({...def,scale:1}),mat));
   } else if(def.type==='cup'){
@@ -255,6 +256,23 @@ export function buildFieldObject(def,state=null) {
     const d=fieldObjectDimensions({...def,scale:1});if(!group.getObjectByName('contact-shadow'))group.add(contactShadow(d.width*1.5,d.depth*1.5,.2));
   }
   tag(group, { kind: 'object', id: def.id });addModelEdges(group,{opacity:.68,threshold:26});return group;
+}
+
+/** The catalogue shows a physical-looking square sample. It is never used by
+ * the field renderer or sensors: placed route modules keep transparent gaps. */
+export function buildFieldCatalogObjectV24(def){
+ const group=buildFieldObject(def);
+ // A tilted can has no floor in its isolated card; a floor shadow must not
+ // turn into a vertical translucent sheet when the can tumbles on hover.
+ if(def.type==='can'){const shadow=group.getObjectByName('contact-shadow');if(shadow){shadow.removeFromParent();disposeObject(shadow);}}
+ if(def.type?.startsWith('track-')){
+  const width=number(def.width,.3),depth=number(def.depth,width);
+  const sample=new THREE.Mesh(new THREE.PlaneGeometry(width,depth),new THREE.MeshBasicMaterial({color:def.inverted?'#344252':'#f4f2e9',side:THREE.DoubleSide,toneMapped:false}));
+  sample.rotation.x=-Math.PI/2;sample.position.y=-.00015;sample.name='catalog-track-square';sample.userData.noFeatureEdges=true;sample.userData.previewOnly=true;sample.userData.cpuLayer=-14;sample.renderOrder=-1;group.add(sample);
+  const edge=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([[-width/2,0,-depth/2],[width/2,0,-depth/2],[width/2,0,depth/2],[-width/2,0,depth/2]].map(p=>new THREE.Vector3(...p))),new THREE.LineBasicMaterial({color:'#a8b2c0',toneMapped:false}));
+  edge.name='catalog-track-square-edge';edge.userData.previewOnly=true;edge.userData.cpuLineWidth=1.3;group.add(edge);
+ }
+ return group;
 }
 
 export function defaultLines() {
@@ -352,7 +370,7 @@ function poseObject(group, def, state) {
 export function createView(container, options = {}) {
   let state = options.state, kind = options.kind || 'field', mini = !!options.mini;
   let disposed=false,active=true,visible=true,contextLost=false,needsResize=true,tool='select',preset='perspective',pointer=null,frame=0,dirty=true,needsStateUpdate=true,lastVisualKey='';
-  let robotKey='',objectsKey='',fieldKey='',fieldSizeKey='',linesKey='',robot,objectGroups=new Map(),objectModelKeys=new Map(),lineGroups=new Map(),fieldGroup=null,draftMesh=null,catalogGhost=null,catalogGhostKey='';
+  let robotKey='',objectsKey='',fieldKey='',fieldSizeKey='',linesKey='',robot,objectGroups=new Map(),objectModelKeys=new Map(),lineGroups=new Map(),fieldGroup=null,draftMesh=null,catalogGhost=null,catalogGhostKey='',catalogGuide=null;
   let fieldImageSurface=null,fieldImageGeometryKey='',pendingFieldImage=null;
   let focusKey='',lastPivot=null,panGesture=false,highlightedRoot=null,interactionUntil=0,lastRobotPoseKey='',renderCount=0,poseUpdateCount=0;
   if (!state) throw new Error('Robotics3D requires a shared state');
@@ -505,6 +523,10 @@ export function createView(container, options = {}) {
     if(root&&state.selected?.kind==='image'){
       const image=state.field.image,sample=image.projection==='surface'?decalSurfaceSamplerV23(state.objects,image):()=>0,points=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([sx,sz])=>{const p=imageCornerV23(image,sx,sz);return new THREE.Vector3(p.x-image.x,(sample(p.x,p.z)??0)+.0004,p.z-image.z);});
       selectionHalo.geometry.dispose();selectionHalo.geometry=new THREE.BufferGeometry().setFromPoints(points);selectionHalo.geometry.computeBoundingBox();selectionHalo.position.set(image.x,0,image.z);selectionHalo.rotation.set(0,0,0);selectionHalo.scale.set(1,1,1);selectionContourKey='image';
+    }else if(root&&(state.selected?.kind==='line'||state.selected?.kind==='object'&&state.objects.find(o=>o.id===state.selected.id)?.type?.startsWith('track-'))){
+      const isLine=state.selected.kind==='line',definition=(isLine?state.lines:state.objects).find(item=>item.id===state.selected.id),contourKey=JSON.stringify([state.selected.kind,definition,isLine?linesKey:supportGeometryKey()]);
+      if(contourKey!==selectionContourKey){const points=isLine?lineSelectionOutlineV24(definition,state.objects):trackPlacementOutlineV24(definition,state.objects);selectionHalo.geometry.dispose();selectionHalo.geometry=new THREE.BufferGeometry().setFromPoints(points.map(p=>new THREE.Vector3(...p)));selectionHalo.geometry.computeBoundingBox();selectionContourKey=contourKey;}
+      selectionHalo.position.set(0,0,0);selectionHalo.rotation.set(0,0,0);selectionHalo.scale.set(1,1,1);
     }else if(root){
       const def=state.selected?.kind==='object'?state.objects.find(o=>o.id===state.selected.id)||{}:{},bounds=localBounds(root),footprint=selectionFootprintV17(def,bounds);
       const center=root.localToWorld(new THREE.Vector3(footprint.x,0,footprint.z));
@@ -677,10 +699,7 @@ export function createView(container, options = {}) {
     } else if (name === 'top' || name === 'perspective' || fitAll) {
       // x=0, z>0 gives screen-right +X and screen-up -Z, with no 45-degree azimuth.
       const direction = name === 'top' ? new THREE.Vector3(0, 1, 0.000001) : new THREE.Vector3(3.5, 3.6, 4.8);
-      const {width,depth}=fieldDimensions(state),highest=Math.max(.16,...(state.objects||[]).map(o=>number(o.y)+fieldObjectDimensions(o).height));
-      let bounds=new THREE.Box3(new THREE.Vector3(-width/2-.025,-.025,-depth/2-.025),new THREE.Vector3(width/2+.025,highest+.02,depth/2+.025));
-      if(!fitAll&&selectedRoot()){const selected=solidBounds(selectedRoot());if(!selected.isEmpty())bounds=selected.clone().expandByScalar(.025);}
-      else if(!fitAll&&state.field?.preset==='lab'&&objectGroups.size){const occupied=solidBounds(robot.group);for(const root of objectGroups.values())occupied.union(solidBounds(root));if(!occupied.isEmpty())bounds=occupied.expandByScalar(.14);}
+      const overview=fieldOverviewBoundsV24(state.field,state.objects),bounds=new THREE.Box3(new THREE.Vector3(...overview.min),new THREE.Vector3(...overview.max));
       fitBounds(bounds,direction,1.15);
     } else {
       controls.target.set(0, 0, 0);
@@ -752,12 +771,17 @@ export function createView(container, options = {}) {
   }
   function setCatalogPreview(spec,clientX,clientY){
     if(kind!=='field')return null;
-    if(!spec){if(catalogGhost){scene.remove(catalogGhost);disposeObject(catalogGhost);catalogGhost=null;}catalogGhostKey='';dirty=true;return null;}
-    const point=fieldPoint(clientX,clientY,spec);if(!point){if(catalogGhost)catalogGhost.visible=false;dirty=true;return null;}
-    const key=JSON.stringify([spec.type,spec.variantId,spec.width,spec.height,spec.depth,spec.radius,spec.color,spec.material,spec.inverted,spec.quaternion]);
-    if(!catalogGhost||key!==catalogGhostKey){if(catalogGhost){scene.remove(catalogGhost);disposeObject(catalogGhost);}catalogGhost=buildFieldObject({...spec,id:'__catalog-preview'});catalogGhost.name='catalog-placement-preview';catalogGhost.traverse(node=>{node.raycast=()=>{};node.castShadow=false;if(node.name==='contact-shadow')node.visible=false;if(node.material){for(const mat of Array.isArray(node.material)?node.material:[node.material]){mat.transparent=true;mat.opacity=node.userData.featureEdges?.86:.52;mat.depthWrite=false;}}});scene.add(catalogGhost);catalogGhostKey=key;}
-    const definition={...spec,...point};if(Array.isArray(definition.quaternion))definition.physicsPosition=[point.x,point.y+fieldObjectDimensions(definition).height/2,point.z];else delete definition.physicsPosition;
-    poseObject(catalogGhost,definition,state);catalogGhost.visible=true;dirty=true;return point;
+    if(!spec){for(const item of [catalogGhost,catalogGuide])if(item){scene.remove(item);disposeObject(item);}catalogGhost=catalogGuide=null;catalogGhostKey='';dirty=true;resumeFrame();return null;}
+    const point=fieldPoint(clientX,clientY,spec);if(!point){if(catalogGhost)catalogGhost.visible=false;if(catalogGuide)catalogGuide.visible=false;dirty=true;resumeFrame();return null;}
+    const track=spec.type?.startsWith('track-'),definition={...spec,...point,id:'__catalog-preview'};
+    const key=JSON.stringify([spec.type,spec.variantId,spec.width,spec.height,spec.depth,spec.radius,spec.color,spec.material,spec.inverted,spec.quaternion,track?[point,supportGeometryKey()]:null]);
+    if(!catalogGhost||key!==catalogGhostKey){if(catalogGhost){scene.remove(catalogGhost);disposeObject(catalogGhost);}catalogGhost=buildFieldObject(definition,track?state:null);catalogGhost.name='catalog-placement-preview';catalogGhost.traverse(node=>{node.raycast=()=>{};node.castShadow=false;if(node.name==='contact-shadow')node.visible=false;if(node.material&&node.name!=='track-edit-footprint'){for(const mat of Array.isArray(node.material)?node.material:[node.material]){mat.transparent=true;mat.opacity=node.userData.featureEdges?.86:.62;mat.depthWrite=false;}}});scene.add(catalogGhost);catalogGhostKey=key;}
+    if(track){
+      if(!catalogGuide){catalogGuide=new THREE.LineLoop(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:'#4263df',transparent:true,opacity:.95,depthTest:false,depthWrite:false,toneMapped:false}));catalogGuide.name='track-placement-square';catalogGuide.renderOrder=39;catalogGuide.userData.cpuLineWidth=2;catalogGuide.raycast=()=>{};scene.add(catalogGuide);}
+      catalogGuide.geometry.dispose();catalogGuide.geometry=new THREE.BufferGeometry().setFromPoints(trackPlacementOutlineV24(definition,state.objects).map(p=>new THREE.Vector3(...p)));catalogGuide.geometry.computeBoundingBox();catalogGuide.visible=true;
+    }else if(catalogGuide)catalogGuide.visible=false;
+    if(Array.isArray(definition.quaternion))definition.physicsPosition=[point.x,point.y+fieldObjectDimensions(definition).height/2,point.z];else delete definition.physicsPosition;
+    poseObject(catalogGhost,definition,state);catalogGhost.visible=true;dirty=true;resumeFrame();return point;
   }
   function scaleBar(maxPixels=100){
     const rect=canvas.getBoundingClientRect();if(rect.width<2||rect.height<2)return{pixels:0,meters:0};
@@ -1084,7 +1108,7 @@ export function createView(container, options = {}) {
     setState(next){if(next)state=next;if(!active||!visible||document.hidden){needsStateUpdate=true;dirty=true;return;}const key=visualKey();if(key!==lastVisualKey){lastVisualKey=key;needsStateUpdate=true;dirty=true;}},
     setActive,
     isActive:()=>active&&visible&&!document.hidden,
-    getRenderStats:()=>({renderer:renderer.isSoftwareRenderer?'canvas3d':'webgl2',frames:renderCount,cameraPosition:camera.position.toArray(),cameraTarget:controls.target.toArray(),selectionRadius:selectionHalo.visible?[Math.max(Math.abs(selectionHalo.geometry.boundingBox?.min.x??-1),Math.abs(selectionHalo.geometry.boundingBox?.max.x??1))*selectionHalo.scale.x,Math.max(Math.abs(selectionHalo.geometry.boundingBox?.min.z??-1),Math.abs(selectionHalo.geometry.boundingBox?.max.z??1))*selectionHalo.scale.z]:null,poseUpdates:poseUpdateCount,triangles:renderer.info?.render?.triangles||0,calls:renderer.info?.render?.calls||0}),
+    getRenderStats:()=>({renderer:renderer.isSoftwareRenderer?'canvas3d':'webgl2',frames:renderCount,cameraPosition:camera.position.toArray(),cameraTarget:controls.target.toArray(),camera:{fov:camera.fov,aspect:camera.aspect,near:camera.near,far:camera.far},selectionContour:selectionHalo.visible?Array.from(selectionHalo.geometry.attributes.position.array):null,catalogPreview:{visible:!!catalogGhost?.visible,guide:catalogGuide?.visible?Array.from(catalogGuide.geometry.attributes.position.array):null},selectionRadius:selectionHalo.visible?[Math.max(Math.abs(selectionHalo.geometry.boundingBox?.min.x??-1),Math.abs(selectionHalo.geometry.boundingBox?.max.x??1))*selectionHalo.scale.x,Math.max(Math.abs(selectionHalo.geometry.boundingBox?.min.z??-1),Math.abs(selectionHalo.geometry.boundingBox?.max.z??1))*selectionHalo.scale.z]:null,poseUpdates:poseUpdateCount,triangles:renderer.info?.render?.triangles||0,calls:renderer.info?.render?.calls||0}),
     setCamera,
     getFieldPoint:fieldPoint,
     screenToField(clientX,clientY){return pointerInsideCanvas(clientX,clientY,canvas.getBoundingClientRect())?groundAt({clientX,clientY}):null;},

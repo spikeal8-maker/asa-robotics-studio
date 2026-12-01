@@ -22,13 +22,16 @@ function armProject(kind='parallel',tool='suction',angles){const s=project();s.r
 
 check('drive parameters are finite, bounded, and choose the realistic model by default',()=>{
  assert.equal(normalizeDriveModelV17().mode,'realistic');
+ assert.equal(normalizeDriveModelV17().mismatchPercent,0);
  assert.deepEqual(normalizeDriveModelV17({mode:'ideal',mismatchPercent:100,responseMs:0,deadzonePercent:Infinity,voltage:999}),{mode:'ideal',mismatchPercent:12,responseMs:20,deadzonePercent:7,voltage:12});
 });
-check('equal PWM has repeatable measured drift while the ideal comparison stays straight',()=>{
+check('explicit motor mismatch has repeatable measured drift while default and ideal comparisons stay straight',()=>{
  const commands={...idle,programDrive:{left:.5,right:.5}},real=project(),again=project(),ideal=project();ideal.robot.driveModel={mode:'ideal'};
+ real.robot.driveModel={mismatchPercent:2.4};again.robot.driveModel={mismatchPercent:2.4};
  for(const s of [real,again,ideal]){s.sim.running=true;run(s,3,commands);}
  assert.ok(Math.abs(real.sim.x)>.005&&Math.abs(real.sim.x)<.25);
  near(real.sim.x,again.sim.x);near(real.sim.z,again.sim.z);near(real.sim.yaw,again.sim.yaw);near(ideal.sim.x,0);near(ideal.sim.yaw,0);
+ const standard=project();standard.sim.running=true;run(standard,3,commands);near(standard.sim.x,0);near(standard.sim.yaw,0);
  measurements.driveDrift={seconds:3,duty:.5,realistic:{x:real.sim.x,z:real.sim.z,yaw:real.sim.yaw},ideal:{x:ideal.sim.x,z:ideal.sim.z,yaw:ideal.sim.yaw},repeatable:true};
 });
 check('the fixed drive clock gives equal results at 30 Hz and 120 Hz rendering',()=>{

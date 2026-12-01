@@ -33,7 +33,7 @@ const names=['normalizeRobot','adaptRearSupport','compactRobot','projectData','h
 const handlers=names.map(actualFunction).join('\n');
 
 function fakeElement(id){
- const classes=new Set(),style=new Map();return {id,dataset:{},isConnected:true,innerHTML:'',className:'',style:{setProperty:(k,v)=>style.set(k,v),removeProperty:k=>style.delete(k)},classList:{contains:k=>classes.has(k),add:k=>classes.add(k),remove:k=>classes.delete(k),toggle:(k,value)=>{const v=value??!classes.has(k);v?classes.add(k):classes.delete(k);return v;}},setAttribute(){},insertAdjacentHTML(){},focus(){},select(){},scrollTo(){},closest(){return null;}};
+ const classes=new Set(),style=new Map();return {id,dataset:{},querySelector:()=>null,ownerDocument:{querySelectorAll:()=>[]},isConnected:true,innerHTML:'',className:'',style:{setProperty:(k,v)=>style.set(k,v),removeProperty:k=>style.delete(k)},classList:{contains:k=>classes.has(k),add:k=>classes.add(k),remove:k=>classes.delete(k),toggle:(k,value)=>{const v=value??!classes.has(k);v?classes.add(k):classes.delete(k);return v;}},setAttribute(){},insertAdjacentHTML(){},focus(){},select(){},scrollTo(){},closest(){return null;}};
 }
 function harness(saved={},mobile=false){
  const calls=[],messages=[],storage=new Map(Object.entries(saved)),elements=new Map(),apiRecords=[],media={matches:mobile},document={hidden:false,body:{dataset:{}}};

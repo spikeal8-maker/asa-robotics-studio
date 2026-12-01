@@ -4,7 +4,7 @@
   "failed": 0,
   "checks": [
     "drive parameters are finite, bounded, and choose the realistic model by default",
-    "equal PWM has repeatable measured drift while the ideal comparison stays straight",
+    "explicit motor mismatch has repeatable measured drift while default and ideal comparisons stay straight",
     "the fixed drive clock gives equal results at 30 Hz and 120 Hz rendering",
     "zero-time inspector reads do not brake or reset motor inertia mid-program",
     "motors ramp up, cross zero on reversal and cannot start below the dead zone",
@@ -38,16 +38,16 @@
       "repeatable": true
     },
     "response": {
-      "initial": 0.03374125677335256,
-      "settled": 0.3630464147089376,
-      "reversalFirst": 0.24518670441534704,
+      "initial": 0.03334116281951834,
+      "settled": 0.35874151651080793,
+      "reversalFirst": 0.2422793521890781,
       "stopped": 0
     },
     "load": {
-      "normal": 0.4356110506488924,
-      "lowSupply": 0.24895585669187087,
-      "uphill": 0.34312477821794163,
-      "loaded": 0.2117359220338735
+      "normal": 0.43044570222222556,
+      "lowSupply": 0.2460038109603467,
+      "uphill": 0.33905610495844035,
+      "loaded": 0.2092252194010608
     },
     "reflectance": {
       "white": 1023,
@@ -218,18 +218,18 @@
     ]
   },
   "sourceSha256": {
-    "src/physics.js": "a5a7bb5264a84bf3e77f27d105e007e063a1a9c10ceb276ccd5e39d56a31923a",
-    "src/drive-model-v17.js": "e5fbde0b707f6aa5689c08d1b0757260cc12e336cbc4b42285ef950c8d02905d",
+    "src/physics.js": "d3fdc5654e360c304fe0e9012cd0ecfabe50f78ecc44d7787af4761956272ea3",
+    "src/drive-model-v17.js": "96d816b71ca0caeb4c8d7dee849e8ad0e96228d4dbd27a3f3cc2166d61100d3d",
     "src/manipulator-task-v17.js": "e992dcc89e6218b77e57ccd341a4b1bde08514ca6c25ace768b9ce33de50c183",
-    "src/manipulator-task-runtime-v17.js": "0435e2b1310a04077dc2ffb77fae6f684e7e7c4f957d82d196e7ea664dc4ee9c",
+    "src/manipulator-task-runtime-v17.js": "f8b4d69593e2e63de504df2fb16f0f2891d8f878e9c4cbfbbb0f3fe2c5109a18",
     "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
     "src/manipulator-physics-v16.js": "0576cd03268c3520fea016045a5c69ab3afa1d8c81cb7c11b9563eb95e1de191",
-    "src/program-runtime-v14.js": "cdb52ce25e948af9b122cbcfa695c306d47b50f59a579de9a127351a7b7b0c9a",
+    "src/program-runtime-v14.js": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c",
     "src/field-zones-v17.js": "debbd36f6b3f25a8dd69e824c7606b1eb9b8c85decc92996aaccc298e889c448",
     "src/catalog.js": "1e83bd3cad7ddcafff495243ecc0f920e4b6321674e16bc305d4823f9b2fa9e5",
     "src/line-sensor-v18.js": "1af6218e27d054eb0d0e9b2b895863532859e26097ee990656336f71e847f8de",
     "src/line-sensor-v19.js": "58da2ad35448849b4027db7ce8820f0315828bedb074ccc195516a930332bfc2",
-    "qa/physics-v17.test.mjs": "10c5d0b7707caf0acc8f8bf5ba0444b0f40d11e6358550cb3bc47b18a1cb9362"
+    "qa/physics-v17.test.mjs": "65429d490a83889fb7dc4ebd3660891240e134752c52f5a409a12a1e407eb734"
   },
   "physicalDeviceTest": false,
   "model": "Deterministic educational motor response and normalized optical footprint; finite contact-limited grasp. No claim of measured motor calibration or spectral infrared reflectance."

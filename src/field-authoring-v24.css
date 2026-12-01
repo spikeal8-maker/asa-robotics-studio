@@ -1,0 +1,17 @@
+/* Floating tools belong to the upper-right corner of their own field view. */
+.fu-drawing-panel{top:8px;right:8px;bottom:auto;left:auto;width:auto;max-width:calc(100% - 16px);padding:6px 8px;display:flex;align-items:center;gap:8px;border-radius:9px;box-shadow:0 3px 14px #22304b18}
+.fu-drawing-panel header{display:flex;align-items:center;gap:5px;margin:0;padding:0;border:0}
+.fu-drawing-panel header strong{font-size:11px}
+.fu-drawing-panel header button{width:25px;height:25px;padding:4px;margin:0}
+.fu-drawing-panel .fu-mark-controls{display:flex;align-items:center;gap:5px;margin:0;padding:0}
+.fu-drawing-panel .fu-width-input{display:flex;flex-direction:row-reverse;align-items:center;gap:3px;margin:0}
+.fu-drawing-panel .fu-width-input>span{font-size:10px;white-space:nowrap}
+.fu-drawing-panel .fu-width-input input{width:42px;min-height:25px;height:25px;padding:3px 4px;font-size:11px}
+.fu-drawing-panel .fu-color-select>.fu-control-label{display:none}
+.fu-drawing-panel .fu-color-select{width:30px;min-width:30px;margin:0}
+.fu-drawing-panel .fu-color-input{display:block;width:30px}
+.fu-drawing-panel .fu-swatch-button{display:flex;width:30px;min-width:30px;height:25px;min-height:25px;padding:4px;justify-content:center;gap:2px}
+.fu-drawing-panel .fu-swatch-button>[data-fu-selected-label],.fu-drawing-panel .fu-swatch-button>svg{display:none}
+.fu-drawing-panel p{font-size:10px;margin:0;max-width:150px;line-height:1.3}
+@media(max-width:620px){.fu-drawing-panel{top:6px;right:6px;left:auto;bottom:auto;gap:5px;padding:4px 6px;max-width:calc(100% - 12px)}.fu-drawing-panel header strong{display:none}}
+@media(max-height:650px){.fu-drawing-panel{top:6px;right:6px;bottom:auto;left:auto}}

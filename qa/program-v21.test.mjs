@@ -116,9 +116,9 @@ check('pointer availability safely guards coordinates in all runtimes and both f
   }
 });
 
-check('23 explicit examples normalize and execute in every available family mode and text representation',()=>{
-  assert.equal(PROGRAM_EXAMPLES_V21.length,23);let count=0;
-  for(const robot of [wheel(),...armConfigurations.map(arm)])for(const control of ['simple','arduino'])for(const item of programExamplesV21({robot,control}))for(const mode of ['blocks','cpp','python']){
+check('the 23 legacy examples still normalize and execute in every available family mode and text representation',()=>{
+  assert.equal(PROGRAM_EXAMPLES_V21.filter(item=>!item.id.startsWith('v24-')).length,23);let count=0;
+  for(const robot of [wheel(),...armConfigurations.map(arm)])for(const control of ['simple','arduino'])for(const item of programExamplesV21({robot,control}).filter(item=>!item.id.startsWith('v24-')))for(const mode of ['blocks','cpp','python']){
     const s=state(robot,mode,item.id,control),result=advance(s);assert.equal(result.error,null,[robot.manipulator?.kind||'wheel',control,item.id,mode,result.error].join(' '));count++;
   }
   measurements.exampleExecutionCases=count;

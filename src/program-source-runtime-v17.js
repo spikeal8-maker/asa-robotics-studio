@@ -42,7 +42,7 @@ export function getPreparedSourceProgramV17(state){
  return Object.freeze({language:record.compilation.language,source:record.compilation.source});
 }
 export function resetSourceProgramV17(state){contexts.delete(state);prepared.delete(state);if(state?.sim?.programRuntime?.sourceAuthority==='text')delete state.sim.programRuntime;}
-function initial(compilation,state){return {compilation,source:compilation.source,clock:0,lastSimTime:state.sim?.time||0,runtime:null,left:0,right:0,pins:{},servoAngle:null,armTargets:null,armGripper:null,armTool:null,armToolActive:null,error:null,done:false,trace:[]};}
+function initial(compilation,state){return {compilation,source:compilation.source,clock:0,lastSimTime:state.sim?.time||0,runtime:null,left:0,right:0,pins:{},servoAngle:null,armTargets:null,armGripper:null,armTool:null,armToolActive:null,error:null,diagnostics:[],done:false,trace:[]};}
 function observations(state,ctx){
  const readings=[0,1,2].map(i=>simpleLineReadingV18(state,i)),reflection=readings.map(reading=>reading.reflection);
  return {...programSensorObservationV20(state),isManipulator:!!state.robot?.manipulator,distanceCm:state.circuit?.sensorConnected!==false&&state.robot?.parts?.sensor&&Number.isFinite(state.sim?.distance)?Math.max(0,state.sim.distance*100):999,reflection,line:readings.map(reading=>reading.line),motorTelemetry:state.sim?.motorTelemetry,echoPin:/ping/i.test(state.robot?.parts?.sensor||'')?9:10,servoAngle:ctx.servoAngle??state.robot?.servoAngle??0};
@@ -86,7 +86,7 @@ export function stepSourceProgramV17(state,dt=0){
  let ctx=contexts.get(state);
  if(!ctx||ctx.compilation!==compilation||(state.sim?.time||0)<ctx.lastSimTime){ctx=initial(compilation,state);contexts.set(state,ctx);}
  ctx.lastSimTime=state.sim?.time||0;
- if(!compilation.ok)ctx.error=compilation.error;
+ if(!compilation.ok){ctx.error=compilation.error;ctx.diagnostics=(compilation.diagnostics||[]).map(diagnostic=>({...diagnostic}));}
  if(state.sim?.running&&!ctx.error&&!ctx.done){
   ctx.clock+=clamp(dt,0,.25);
   try{
@@ -96,15 +96,22 @@ export function stepSourceProgramV17(state,dt=0){
    // this fixed simulation horizon, never Date.now()/requestAnimationFrame().
    const result=advanceArduinoRuntime(compilation.code,{},ctx.clock*1000,ctx.runtime||undefined,inputReader(state,observation));
    ctx.runtime=result.state;
-   if(result.diagnostics.length)throw new SyntaxError(sourceDiagnosticV17(compilation,result.diagnostics[0]).message);
+   if(result.diagnostics.length){
+    ctx.diagnostics=result.diagnostics.map(diagnostic=>{
+     const mapped=sourceDiagnosticV17(compilation,diagnostic);
+     if(['statement_budget_exceeded','loop_advance_budget_exceeded'].includes(mapped.code))mapped.message+=' Проверьте условие цикла и добавьте wait(0.02) или delay(20), чтобы дать симуляции продолжить работу.';
+     return mapped;
+    });
+    throw new SyntaxError(ctx.diagnostics[0].message);
+   }
    for(const action of [...result.setupActions,...result.loopActions])applyAction(action,ctx,state);
    if(compilation.finite&&ctx.runtime.phase==='loop'){ctx.done=true;ctx.left=ctx.right=0;}
-  }catch(error){ctx.error=error.message||'Ошибка исполнения текста';ctx.left=ctx.right=0;}
+  }catch(error){ctx.error=error.message||'Ошибка исполнения текста';if(!ctx.diagnostics.length)ctx.diagnostics=[sourceDiagnosticV17(compilation,{code:'runtime_error',severity:'error',message:ctx.error,...(error.line?{line:error.line}:{})})];ctx.left=ctx.right=0;for(const pin of Object.keys(ctx.pins))ctx.pins[pin]=0;ctx.servoAngle=ctx.armTargets=ctx.armGripper=ctx.armTool=ctx.armToolActive=null;}
  }
  const error=ctx.error||null,waiting=Math.max(0,(ctx.runtime?.resumeAtMs||0)/1000-ctx.clock);
  const status=error?'Программа: '+error:ctx.done?'Программа завершена':waiting>1e-6?'Ожидание':'Выполняется '+(compilation.language==='python'?'Python':'C++');
  const serial=(ctx.runtime?.serial?.tx||[]).map(entry=>entry.text).join('').split('\n').filter(Boolean).slice(-40);
- state.sim.programRuntime={activeId:null,status,error,clock:ctx.clock,serial,pins:Object.fromEntries(Object.entries(ctx.pins).map(([p,v])=>[p,Math.round(v*51)])),variables:{...ctx.runtime?.variables,...ctx.runtime?.locals},waiting,done:ctx.done,sourceAuthority:'text',language:compilation.language,sourceFingerprint:programSourceFingerprintV17(compilation.source||''),engine:'ASA Lab bounded Arduino runtime / Studio adapters',trace:ctx.trace.map(x=>({...x,args:[...x.args]}))};
+ state.sim.programRuntime={activeId:null,status,error,diagnostics:ctx.diagnostics.map(diagnostic=>({...diagnostic})),clock:ctx.clock,serial,pins:Object.fromEntries(Object.entries(ctx.pins).map(([p,v])=>[p,Math.round(v*51)])),variables:{...ctx.runtime?.variables,...ctx.runtime?.locals},waiting,done:ctx.done,sourceAuthority:'text',language:compilation.language,sourceFingerprint:programSourceFingerprintV17(compilation.source||''),engine:'ASA Lab bounded Arduino runtime / Studio adapters',trace:ctx.trace.map(x=>({...x,args:[...x.args]}))};
  const active=!!state.sim?.running&&!error;
  return {left:active?ctx.left:0,right:active?ctx.right:0,servoAngle:active?ctx.servoAngle:null,armTargets:active?ctx.armTargets:null,armGripper:active?ctx.armGripper:null,armTool:active?ctx.armTool:null,armToolActive:active?ctx.armToolActive:null,status,error,done:ctx.done};
 }

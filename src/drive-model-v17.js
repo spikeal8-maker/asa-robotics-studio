@@ -6,7 +6,7 @@ const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
 const TAU=Math.PI*2;
 
 export function normalizeDriveModelV17(raw={}){
- return {mode:raw?.mode==='ideal'?'ideal':'realistic',mismatchPercent:clamp(finite(raw?.mismatchPercent,2.4),0,12),responseMs:clamp(finite(raw?.responseMs,85),20,300),deadzonePercent:clamp(finite(raw?.deadzonePercent,7),0,20),voltage:raw?.voltage==null?null:clamp(finite(raw.voltage,6),3,12)};
+ return {mode:raw?.mode==='ideal'?'ideal':'realistic',mismatchPercent:clamp(finite(raw?.mismatchPercent,0),0,12),responseMs:clamp(finite(raw?.responseMs,85),20,300),deadzonePercent:clamp(finite(raw?.deadzonePercent,7),0,20),voltage:raw?.voltage==null?null:clamp(finite(raw.voltage,6),3,12)};
 }
 
 export function resetDriveModelV17(sim){delete sim._motorDynamics;delete sim.motorTelemetry;}

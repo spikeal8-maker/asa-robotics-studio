@@ -50,10 +50,12 @@ check('example descriptions float outside the menu flow and remain near pointer 
 
 check('example tooltip supports keyboard focus, scroll dismissal and Escape focus return',()=>{
  const h=harness();try{
-  h.click('[data-action="examples"]');const choices=[...h.container.querySelectorAll('[data-example]')],detail=h.$('.ps-example-description');assert.equal(detail.hidden,false);assert.equal(h.dom.window.document.activeElement,choices[0]);
+  h.click('[data-action="examples"]');const firstFolder=h.$('[data-example-folder]'),detail=h.$('.ps-example-description');assert.equal(firstFolder.open,false);assert.equal(detail.hidden,true);assert.equal(h.dom.window.document.activeElement,firstFolder.querySelector('summary'));
+  firstFolder.open=true;const secondFolder=firstFolder.querySelector('[data-example-folder]');secondFolder.open=true;h.key(secondFolder.querySelector('summary'),'ArrowDown');
+  const choices=[...secondFolder.querySelectorAll('[data-example]')];assert.equal(h.dom.window.document.activeElement,choices[0]);assert.equal(detail.hidden,false);
   h.key(choices[0],'ArrowDown');assert.equal(detail.textContent,choices[1].dataset.description);assert.equal(detail.hidden,false);
-  h.$('.ps-example-list').dispatchEvent(new h.dom.window.Event('scroll'));assert.equal(detail.hidden,true);h.key(choices[1],'ArrowDown');assert.equal(detail.hidden,false);
-  h.key(choices[2],'Escape');assert.equal(detail.hidden,true);assert.equal(h.$('.ps-examples').hidden,true);assert.equal(h.dom.window.document.activeElement,h.$('[data-action="examples"]'));
+  h.$('.ps-example-list').dispatchEvent(new h.dom.window.Event('scroll'));assert.equal(detail.hidden,true);choices[0].focus();assert.equal(detail.hidden,false);
+  h.key(choices[0],'Escape');assert.equal(detail.hidden,true);assert.equal(h.$('.ps-examples').hidden,true);assert.equal(h.dom.window.document.activeElement,h.$('[data-action="examples"]'));
  }finally{h.close();}
 });
 

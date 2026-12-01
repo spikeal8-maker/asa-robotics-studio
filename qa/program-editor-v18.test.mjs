@@ -23,7 +23,16 @@ function harness(language='python',control='simple',kind='mobile',width=800){
 }
 function changed(source,change){return source.slice(0,change.from)+change.text+source.slice(change.to);}
 function run(s,seconds=.1){s.sim.running=true;let result;for(let i=0;i<Math.ceil(seconds*120);i++){s.sim.time+=1/120;result=stepSourceProgramV17(s,1/120);if(result.error||result.done)break;}return result;}
-function exampleProgram(e,language){return e.placement==='program'?e.example:language==='cpp'?'void setup(){\n'+e.example+'\n}\nvoid loop(){}':'def setup():\n'+e.example.split('\n').map(line=>'    '+line).join('\n')+'\ndef loop():\n    pass';}
+function exampleProgram(e,language){
+  if(e.placement==='program'){
+    // Helper declarations have a real call site, so the reference matrix also
+    // verifies their body and early return rather than only parsing them.
+    const helper=language==='cpp'?/^void (pauseFor|pauseIfPositive)\(/.exec(e.example):/^def (pause_for|pause_if_positive)\(/.exec(e.example);
+    if(helper)return e.example+(language==='cpp'?'\nvoid setup(){'+helper[1]+'(0);'+helper[1]+'(0.02);}\nvoid loop(){}':'\ndef setup():\n    '+helper[1]+'(0)\n    '+helper[1]+'(0.02)\ndef loop():\n    pass');
+    return e.example;
+  }
+  return language==='cpp'?'void setup(){\n'+e.example+'\n}\nvoid loop(){}':'def setup():\n'+e.example.split('\n').map(line=>'    '+line).join('\n')+'\ndef loop():\n    pass';
+}
 
 check('Python tokens preserve Unicode, escaped strings, multiline strings and comment boundaries',()=>{
   const source='def setup():\n    text = "цвет # не комментарий \\""\n    # комментарий\n    value = 3.25e-2\n    note = """строка\nещё строка"""\n    print(value)\n';

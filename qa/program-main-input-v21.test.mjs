@@ -12,16 +12,19 @@ import {getRobotMechanics,getRobotMassProperties} from '../src/robot-model.js';
 import {getStandardCompatibilityIssues} from '../src/compatibility-v8.js';
 import {validateCustomParts,getCustomComponent,customGeometryWarnings} from '../src/custom-parts-v8.js';
 import {readAssemblySettings,migrateStarterLayoutV8} from '../src/layout-settings-v6.js';
-import {createFieldPresetV9,normalizeFieldObject} from '../src/field-catalog-v9.js';
+import {createFieldPresetV9,makeFieldObject,normalizeFieldObject} from '../src/field-catalog-v9.js';
 import {normalizeFieldMark} from '../src/field-annotations-v11.js';
-import {normalizeProgramV14,resetProgramV14} from '../src/program-runtime-v14.js';
+import {normalizeProgramV14,resetProgramV14,generateProgramCodeV14} from '../src/program-runtime-v14.js';
 import {createManipulatorConfig} from '../src/manipulator-v15.js';
 import {resetSimulation,invalidateSimulation} from '../src/physics.js';
 import {LESSON_FIELDS_V22} from '../src/lesson-fields-v22.js';
 import {programExampleWorkspaceV21} from '../src/program-examples-v21.js';
+import {campusLessonDefinitionV24,CAMPUS_STARTS_V24} from '../src/lesson-campus-v24.js';
+import {prepareSourceProgramV17} from '../src/program-source-runtime-v17.js';
+import {programCodeKeyV17,programSourceFingerprintV17} from '../src/program-ui-state-v17.js';
 
 const source=readFileSync('src/main.js','utf8'),checks=[],failures=[],measurements={};
-const files=['src/main.js','src/manipulator-inputs-v20.js','src/project-shortcuts-v17.js','src/layout-settings-v6.js','src/robot-model.js','src/field-catalog-v9.js','src/course-lab-v21.js','src/lesson-fields-v22.js','src/program-examples-v21.js','qa/main-dependencies-v17.mjs','qa/program-main-input-v21.test.mjs'];
+const files=['src/main.js','src/manipulator-inputs-v20.js','src/project-shortcuts-v17.js','src/layout-settings-v6.js','src/robot-model.js','src/field-catalog-v9.js','src/course-lab-v21.js','src/lesson-fields-v22.js','src/program-examples-v21.js','src/program-runtime-v14.js','src/lesson-campus-v24.js','src/program-lessons-v24.js','qa/main-dependencies-v17.mjs','qa/program-main-input-v21.test.mjs'];
 const sha=file=>createHash('sha256').update(readFileSync(file)).digest('hex'),sourceSha256=Object.fromEntries(files.map(file=>[file,sha(file)]));
 const check=(name,fn)=>test(name,()=>{try{fn();checks.push(name);}catch(error){failures.push({name,error:error.message});throw error;}});
 function harness(){
@@ -47,9 +50,9 @@ function productionFunction(name){
 function lifecycleHarness(){
   // Production initial state, migrations, presets and history are evaluated.
   // Only rendering/notifications are boundary doubles; no preset logic is copied.
-  const messages=[],context=vm.createContext({...MAIN_DEPENDENCIES_V17,structuredClone,SLOT_LABELS,defaultRobotParts,kitParts,getComponent,normalizeCatalogRobot,getAssemblyIssues,getRobotMechanics,getRobotMassProperties,getStandardCompatibilityIssues,validateCustomParts,getCustomComponent,customGeometryWarnings,readAssemblySettings,migrateStarterLayoutV8,createFieldPresetV9,normalizeFieldObject,normalizeFieldMark,normalizeProgramV14,resetProgramV14,createManipulatorConfig,invalidateSimulation,
+  const messages=[],context=vm.createContext({...MAIN_DEPENDENCIES_V17,structuredClone,SLOT_LABELS,defaultRobotParts,kitParts,getComponent,normalizeCatalogRobot,getAssemblyIssues,getRobotMechanics,getRobotMassProperties,getStandardCompatibilityIssues,validateCustomParts,getCustomComponent,customGeometryWarnings,readAssemblySettings,migrateStarterLayoutV8,createFieldPresetV9,makeFieldObject,normalizeFieldObject,normalizeFieldMark,normalizeProgramV14,resetProgramV14,createManipulatorConfig,invalidateSimulation,
     ...Object.fromEntries(['refreshViews','renderToolbar','renderInspector','renderWorkspace','updateMetrics','updateHistory','updateSaveStatus'].map(name=>[name,()=>{}])),toast:message=>messages.push(message),window:{matchMedia:()=>({matches:false}),Robotics3D:{resetSimulation}}});
-  const names=['normalizeRobot','adaptRearSupport','compactRobot','projectData','historyData','checkpoint','pause','stop','markDirty','validateProject','loadKit','loadFieldPreset','restoreSnapshot','undo'];
+  const names=['normalizeRobot','adaptRearSupport','compactRobot','projectData','historyData','checkpoint','pause','stop','markDirty','validateProject','loadKit','loadCampusLessonV24','loadFieldPreset','restoreSnapshot','undo'];
   const declarations=source.slice(source.indexOf('const clone='),source.indexOf('function button('));
   vm.runInContext(names.map(productionFunction).join('\n')+'\n'+declarations,context);
   return{messages,get state(){return vm.runInContext('state',context);},get history(){return vm.runInContext('history',context);},call:(name,...args)=>context[name](...args)};
@@ -188,4 +191,22 @@ after(()=>{
   const staleSources=files.filter(file=>sourceSha256[file]!==sha(file));
   writeFileSync('assets/validation/program-main-input-v21.json',JSON.stringify({revision:21,suite:'program-main-input-v21',passed:checks.length,failed:failures.length,checks,failures,measurements,sourceSha256,staleSources,actualMainEventHandlers:true,actualMainPresetMigrationAndUndo:true,actualDomKeyboardEvents:true,actualPairedLessonLoading:true,scope:'Global application keyboard routing, fresh defaults, saved-project layout preservation, explicit guided lab and five paired lesson selections on TT/N20, authored-scene Undo, drivetrain preservation and unchanged owner graphs/drafts on assembly switches; no browser painting or physical-device claim.'},null,2)+'\n');
   assert.deepEqual(staleSources,[],'Source changed during the main-input regression run');
+});
+
+for(const kit of ['user','round'])for(const mode of ['blocks','cpp','python'])check(`actual ${kit} campus selection prepares field, start and editable ${mode}, then Undo restores the whole project`,()=>{
+ for(const id of ['v24-forward-time','v24-straight-sync','v24-line-p','v24-range-stop']){
+  const h=lifecycleHarness();authoredLessonScene(h,kit);const before=plain(h.call('projectData'));
+  h.call('loadFieldPreset',id,{confirmed:true,mode});const definition=campusLessonDefinitionV24(id);
+  assert.equal(h.state.field.preset,'campus-v24');assert.equal(h.state.field.width,10);assert.equal(h.state.program.exampleId,id);assert.equal(h.state.program.mode,mode);assert.equal(h.state.program.control,'simple');
+  assert.equal(h.state.robot.driveModel.mismatchPercent,0);assert.equal(h.state.sim.running,false);assert.deepEqual(plain(h.state.field.start),CAMPUS_STARTS_V24[definition.station]);
+  assert.deepEqual(plain(h.state.program.workspace),plain(normalizeProgramV14({control:'simple',workspace:programExampleWorkspaceV21(id,{robot:h.state.robot,control:'simple'})}).workspace));
+  if(mode!=='blocks'){const compilation=prepareSourceProgramV17(h.state);assert.equal(compilation.ok,true,compilation.error);assert.ok(compilation.source.length>100);const draft=h.state.program.codeDrafts[programCodeKeyV17(h.state.program,h.state.robot)];assert.equal(draft.generatedFrom,programSourceFingerprintV17(generateProgramCodeV14(h.state.program,h.state.robot,mode)));assert.equal(draft.text,generateProgramCodeV14(h.state.program,h.state.robot,mode,{runtimeOnly:true}));}
+  h.call('undo');assert.deepEqual(plain(h.call('projectData')),before);
+ }
+});
+check('both new arm tables create the requested family and switching back to the campus restores wheel operation',()=>{
+ const h=lifecycleHarness();for(const kind of ['articulated','parallel']){
+  h.call('loadFieldPreset','campus-arm-'+kind+'-v24',{confirmed:true,mode:'python'});assert.equal(h.state.robot.manipulator.kind,kind);assert.equal(h.state.field.shape,'circle');assert.equal(h.state.program.mode,'python');assert.equal(prepareSourceProgramV17(h.state).ok,true);
+ }
+ h.call('loadFieldPreset','campus-v24',{confirmed:true,mode:'cpp'});assert.equal(h.state.robot.manipulator,null);assert.equal(h.state.field.width,10);assert.equal(prepareSourceProgramV17(h.state).ok,true);
 });

@@ -1,0 +1,171 @@
+/* Four substantial field previews on a desktop; two on every smaller screen. */
+.fm-dialog.fm-gallery{width:min(1220px,calc(100vw - 48px));height:min(840px,calc(100dvh - 48px))}
+.fm-gallery .fm-field-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.fm-gallery .fm-field-image{height:clamp(160px,17vw,220px);padding:10px}
+.fm-gallery .fm-field-description{padding:12px;gap:7px}
+.fm-gallery .fm-field-description strong{font-size:16px;line-height:1.3}
+.fm-gallery .fm-field-description small{font-size:13px;line-height:1.5}
+.fm-gallery .fm-field-card{border-radius:12px}
+.fm-gallery .fm-field-card>button{touch-action:manipulation}
+.fm-gallery .fm-tabs button{min-height:40px}
+.fm-gallery .fm-entry-tools .icon-button{width:36px;height:36px}
+
+/* The program has its own Undo/Redo beside the language picker. */
+body[data-active-tab="program"] .toolbar .history-actions,
+body[data-active-tab="program"] .toolbar-left>.tool-separator{display:none}
+
+.studio-field-dock-toggle,.studio-program-preview-toggle,.studio-program-preview-close,.studio-program-preview-title{display:none}
+.studio-field-dock-toggle svg,.studio-program-preview-toggle svg,.studio-program-preview-close svg,.studio-program-preview-title svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+@media(max-width:1099px){
+  .fm-dialog.fm-gallery{width:min(920px,calc(100vw - 32px));height:min(840px,calc(100dvh - 32px))}
+  .fm-gallery .fm-field-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .fm-gallery .fm-field-image{height:clamp(160px,29vw,250px)}
+}
+
+@media(max-width:900px){
+  /* Keep the field name and its disclosure together when the component dock folds. */
+  body[data-active-tab="field"] #workspace,
+  body[data-active-tab="field"] #workspace.hide-inspector,
+  body[data-active-tab="field"] #workspace.hide-observer.hide-inspector{
+    grid-template-rows:minmax(0,1fr) calc(var(--mobile-dock-size) + env(safe-area-inset-bottom,0px));
+  }
+  body[data-active-tab="field"] #workspace>.inspector{
+    display:block!important;visibility:visible;overflow:hidden;
+  }
+  body[data-active-tab="field"] #workspace.mobile-field-dock-collapsed{
+    grid-template-rows:minmax(0,1fr) calc(46px + env(safe-area-inset-bottom,0px));
+  }
+  body[data-active-tab="field"] #workspace.mobile-field-dock-collapsed .fu-sidebar{
+    display:flex;flex-direction:column;overflow:hidden;height:46px;min-height:46px;padding:0;
+  }
+  #workspace.mobile-field-dock-collapsed .fu-sidebar>:not(.fu-preset-head){display:none!important}
+  /* The legacy track dock rule hides these controls while the full dock is visible. */
+  body[data-active-tab="field"] #workspace.mobile-field-dock-collapsed .main-panel>.fu-drawing-panel{display:flex}
+  body[data-active-tab="field"] .fu-sidebar-v22>.fu-preset-head{
+    height:46px;min-height:46px;flex-basis:46px;gap:4px;padding:1px 5px;
+  }
+  .fu-preset-head>.studio-field-dock-toggle{
+    display:inline-flex;align-items:center;justify-content:center;flex:none;gap:3px;
+    min-height:44px;min-width:44px;padding:0 6px;border-radius:7px;color:#48628b;font-size:13px;white-space:nowrap;
+  }
+  .studio-field-dock-toggle[aria-expanded="false"] svg{transform:rotate(180deg)}
+  .studio-field-dock-toggle:hover{background:#edf3ff}
+  .fu-sidebar-v22 .fu-field-selector{min-width:0;min-height:42px;flex:1}
+  .fu-sidebar-v22 .fu-current-field{min-width:0}
+  .fu-sidebar-v22 .fu-current-field strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fu-sidebar-v22 .fu-preset-thumb{width:32px;min-width:32px;flex-basis:32px}
+  .fu-sidebar-v22 .fu-file-actions{gap:0;flex:none}
+  .fu-sidebar-v22 .fu-file-actions button{width:30px;min-width:30px;height:40px;min-height:40px}
+  #workspace.mobile-field-dock-collapsed .fu-file-actions{display:none}
+  body[data-active-tab="field"] .toolbar .sim-controls [data-action="toggle-inspector"]{display:none}
+
+  /* One program control row; the editor keeps all remaining height. */
+  body[data-active-tab="program"] .toolbar{
+    display:flex;grid-template-rows:none;height:46px;min-height:46px;
+    padding:2px 5px;gap:4px;overflow:hidden;
+  }
+  body[data-active-tab="program"] .toolbar-left{
+    display:flex;flex:0 0 auto;width:auto;min-height:0;max-height:42px;overflow:visible;
+  }
+  body[data-active-tab="program"] .toolbar .sim-controls{
+    flex:1 1 auto;width:auto;min-width:0;justify-content:flex-end;margin-left:auto;gap:3px;
+  }
+  body[data-active-tab="program"] .toolbar .sim-controls .button,
+  body[data-active-tab="program"] .toolbar .sim-controls .icon-button{
+    height:40px;width:40px;min-width:40px;padding:0;
+  }
+  body[data-active-tab="program"] .toolbar .sim-controls .button>span{display:none}
+  .toolbar-left>.studio-program-preview-toggle{
+    display:inline-flex;align-items:center;justify-content:center;gap:5px;
+    height:42px;min-height:42px;min-width:70px;padding:0 8px;border-radius:7px;
+    color:#3c5784;background:#eef3fb;font-size:14px;
+  }
+  .studio-program-preview-toggle[aria-expanded="true"]{color:#3155bc;background:#e6edff}
+
+  /* Keep progress readable without allowing long result text to cover Run. */
+  body[data-active-tab="program"] .toolbar .course-results-v21{flex:1 1 auto;min-width:0;padding:0 4px;gap:4px;overflow:hidden}
+  body[data-active-tab="program"] .toolbar .course-results-facts{flex:1 1 auto;min-width:0;overflow:hidden;gap:0}
+  body[data-active-tab="program"] .toolbar .course-results-facts [data-course-start],
+  body[data-active-tab="program"] .toolbar .course-results-facts [data-course-finish],
+  body[data-active-tab="program"] .toolbar .course-results-facts [data-course-time]{display:none}
+  body[data-active-tab="program"] .toolbar .course-results-facts [data-course-zones]{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  body[data-active-tab="program"] .toolbar .course-results-outcome{flex:0 1 auto;max-width:50%;overflow:hidden;text-overflow:ellipsis}
+
+  /* The existing observation view becomes a lower drawer, not another scene. */
+  body[data-active-tab="program"] #workspace.program-layout{
+    grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 0;
+    --studio-program-preview-height:clamp(140px,36dvh,300px);
+  }
+  body[data-active-tab="program"] #workspace.program-layout>.main-panel{grid-column:1;grid-row:1}
+  body[data-active-tab="program"] #workspace.program-layout.mobile-program-preview-open{
+    grid-template-rows:minmax(0,1fr) var(--studio-program-preview-height);
+  }
+  body[data-active-tab="program"] #workspace.program-layout.mobile-program-preview-open>.observation{
+    display:flex!important;visibility:visible!important;position:relative;grid-column:1;grid-row:2;
+    width:100%;height:100%;min-height:0;min-width:0;z-index:16;
+    padding:0 0 env(safe-area-inset-bottom,0px);background:#fff;border-top:1px solid #ced9e9;
+    box-shadow:0 -5px 20px #263d5c14;animation:studio-field-drawer-v24 180ms ease-out;
+  }
+  .mobile-program-preview-open .observer-body{min-height:0;height:100%;overflow:hidden}
+  .mobile-program-preview-open .observer-body>.horizontal-resizer,
+  .mobile-program-preview-open .preview-card:not(:first-child){display:none!important}
+  .mobile-program-preview-open .preview-card:first-child{
+    flex:1;min-height:0;height:100%;border:0;border-radius:0;box-shadow:none;
+  }
+  .mobile-program-preview-open .preview-card>header.observation-header-v23{
+    height:42px;min-height:42px;gap:4px;padding:0 6px;
+  }
+  .mobile-program-preview-open .preview-card [data-collapse-preview]{display:none}
+  .mobile-program-preview-open .observation-picker-v23{display:none}
+  .mobile-program-preview-open .studio-program-preview-title{display:flex;align-items:center;gap:5px;color:#48628b;font-size:14px;font-weight:550;white-space:nowrap}
+  .mobile-program-preview-open .observation-header-v23>[data-expand-view]{height:42px;width:40px;min-width:40px}
+  .mobile-program-preview-open .observation-summary-v23{font-size:12px}
+  .mobile-program-preview-open .preview-card .studio-program-preview-close{
+    display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:42px;
+    margin-left:auto;padding:0;color:#48628b;border-radius:7px;
+  }
+  .mobile-program-preview-open .preview-host{min-height:0;flex:1}
+  .mobile-program-preview-open .preview-servo{display:none}
+  .program-layout:not(.mobile-program-preview-open)>.observation{display:none!important}
+
+  /* Existing editor actions stay in one scrollable row, with usable touch targets. */
+  .program-editor-v24>.ps-toolbar{
+    display:flex;flex-wrap:nowrap;height:48px;min-height:48px;padding:2px 5px;gap:3px;
+    overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:thin;
+    touch-action:pan-x;
+  }
+  .program-editor-v24>.ps-toolbar>.ps-toolbar-spacer{display:none}
+  .program-editor-v24>.ps-toolbar .ps-representation{flex:0 0 136px;min-width:136px;width:136px;height:44px;font-size:14px}
+  .program-editor-v24>.ps-toolbar .ps-icon{width:44px;height:44px;min-width:44px;min-height:44px;padding:12px}
+  .program-editor-v24>.ps-toolbar>.ps-block-tools,
+  .program-editor-v24>.ps-toolbar>.ps-source-actions{margin-left:0;gap:1px;flex:none}
+  .program-editor-v24 .ps-examples{top:50px;max-height:calc(100% - 58px)}
+  .program-editor-v24 .ps-help{top:50px;max-height:calc(100% - 56px)}
+}
+
+@media(max-width:540px){
+  .fm-backdrop{padding:8px}
+  .fm-dialog.fm-gallery{width:calc(100vw - 16px);height:calc(100dvh - 16px);max-height:calc(100dvh - 16px)}
+  .fm-gallery .fm-field-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .fm-gallery .fm-gallery-scroll{padding:2px 9px 12px}
+  .fm-gallery .fm-field-image{height:clamp(128px,35vw,176px);padding:7px}
+  .fm-gallery .fm-field-description{padding:9px;gap:5px}
+  .fm-gallery .fm-field-description strong{font-size:14px}
+  .fm-gallery .fm-field-description small{font-size:12px;line-height:1.4}
+  .fm-gallery .fm-tabs{padding:7px 9px;gap:4px}
+  .fm-gallery .fm-tabs button{min-height:40px;padding:0 8px;font-size:13px}
+  .fm-gallery .fm-gallery-footer{padding:8px 9px;gap:5px}
+  .fm-gallery .fm-gallery-footer .button{min-height:40px;font-size:12px}
+  .fm-gallery>header .icon-button{width:40px;height:40px}
+  .fu-sidebar-v22 .fu-file-actions button{width:28px;min-width:28px}
+  .fu-sidebar-v22 .fu-current-field small{font-size:10px}
+}
+
+@media(max-width:900px) and (max-height:520px){
+  body[data-active-tab="program"] #workspace.program-layout{--studio-program-preview-height:clamp(110px,38dvh,190px)}
+  .fm-gallery .fm-field-image{height:clamp(128px,30dvh,160px)}
+}
+
+@keyframes studio-field-drawer-v24{from{transform:translateY(24px);opacity:.75}to{transform:translateY(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){.mobile-program-preview-open>.observation{animation:none!important}}

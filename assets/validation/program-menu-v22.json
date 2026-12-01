@@ -5,7 +5,7 @@
   "failed": 0,
   "checks": [
     {
-      "name": "example menu opens without replacing code, explains focused choices and closes with keyboard focus restored",
+      "name": "example folders navigate only visible choices, explain focused examples and restore focus without replacing code",
       "passed": true
     },
     {
@@ -22,15 +22,19 @@
     }
   ],
   "sourceSha256": {
-    "src/program-editor-v14.js": "5bd63d9a59765335aae059066b0c50847d84d8a28b8952e9c0cbb47075a65d51",
-    "src/program-examples-v21.js": "64893ce3bb05551e460dc83abb5ec0d923c3bc53fa91eea79bcca861777e0bb0",
+    "src/program-editor-v14.js": "a65b047c57fb677fe14fd97cb281715d18b4084bb8d8159e010cab723c8d312b",
+    "src/program-examples-v21.js": "f8501dc0f7073a031c4ac14946d7ec4497c2b9b4a0ff5f1da9930882976a576d",
+    "src/program-example-library-v24.js": "c420add2a6388ed91db80bdb942cd006718a38a4d7442cb94dacd91f5e518502",
+    "src/program-example-library-v24.css": "3cce869db1fbb6a50c02b59664405cf3675d2012487633d63067307b0a310307",
+    "src/lesson-campus-v24.js": "40fc8f6b14f1697af8afb77bdff6cba065ec3d5866c5365dcd156174cd544085",
+    "src/program-lessons-v24.js": "2bfb53a9fd26ad67c59538c69c66eb5e482f224751d450697a2a57ac94e6dcc8",
     "src/lesson-fields-v22.js": "f24d3354c74e695361ade2e76e1a6110fb36a3634eb55c5a85f59cf7c84e439a",
-    "src/program-ui-state-v17.js": "ce7cf318c9a9531a87858bc7ee6cfcd12d2531ce0f73ebd5c98e5adedfbf2771",
-    "src/program-source-runtime-v17.js": "8da381f529fdeb72907aa5776c87c7462cfc5d2644325b169208730708b9239a",
+    "src/program-ui-state-v17.js": "bdc029b202f706250dbc641d8c1fba1009ab2d09873b4197cd4c2e0b700c1be6",
+    "src/program-source-runtime-v17.js": "b2618d0ede89c41076ef9503bbe8b56fe14fffc92fa468871be597707acd1e5b",
     "src/course-results-v21.js": "3f99d77b125d91fdbac3d91e97f54103429f793aac1b8413ba52f361931463d7",
     "src/course-results-v21.css": "5d7e60984d19d1514d8558d3cd3759a8105bfb3fdeb1a14d2664e4c759c7bc0b",
     "src/studio-compact-v22.css": "64042519e751099a89aa2ed750e9af0a8bfea6d53cd4d994f3bb450d98ac040a",
-    "qa/program-menu-v22.test.mjs": "499185f0561c5d844dc8fb988152c01cf9504004fbd6fa3fdcf17f3620185040"
+    "qa/program-menu-v22.test.mjs": "f968da4bf5b4c7c380746a6ed87aa736c0f20c3dbb8305ee3e5b3e64c43a463c"
   },
   "sourceChangedDuringRun": [],
   "scope": "Real DOM menu keyboard/pointer behavior, draft preservation and executable text ramp; observable race-result compact presentation. Pixel geometry is checked separately in the browser."

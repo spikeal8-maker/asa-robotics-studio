@@ -1,0 +1,183 @@
+{
+  "revision": 24,
+  "suite": "source-diagnostics-v24",
+  "passed": 8,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "C++ diagnostics preserve original lines through comments, multiline calls and helper functions",
+      "passed": true
+    },
+    {
+      "name": "Python parser and compiled diagnostics agree on the original line and readable message",
+      "passed": true
+    },
+    {
+      "name": "runtime arithmetic faults stop already moving motors and retain the authored source line",
+      "passed": true
+    },
+    {
+      "name": "infinite no-wait loops fail within the bounded runtime and cannot leave previous motor commands active",
+      "passed": true
+    },
+    {
+      "name": "Arduino faults zero exposed GPIO outputs as well as the motor command",
+      "passed": true
+    },
+    {
+      "name": "every reference snippet compiles and runs with the actual language, robot and installed capability profile",
+      "passed": true
+    },
+    {
+      "name": "unavailable sensor/input APIs and unsupported full-language features fail explicitly before movement",
+      "passed": true
+    },
+    {
+      "name": "existing generated algorithms retain executable meaning after C++ line preservation",
+      "passed": true
+    }
+  ],
+  "metrics": {
+    "diagnosticCases": [
+      {
+        "language": "cpp",
+        "line": 7,
+        "message": "Строка 7: Команда «missingCall» не поддерживается в этом выражении."
+      },
+      {
+        "language": "cpp",
+        "line": 5,
+        "message": "Строка 5: Команда «missingCall» не поддерживается в этом выражении."
+      },
+      {
+        "language": "cpp",
+        "line": 5,
+        "message": "Строка 5: Ошибка синтаксиса в setup(): команда должна заканчиваться точкой с запятой."
+      },
+      {
+        "language": "cpp",
+        "line": 2,
+        "message": "Строка 2: Не закрыта скобка «{»"
+      },
+      {
+        "language": "cpp",
+        "line": 3,
+        "message": "Строка 3: Не закрыта строка"
+      },
+      {
+        "language": "cpp",
+        "line": 4,
+        "message": "Строка 4: Неверный аргумент motors.set: unknown"
+      },
+      {
+        "language": "python",
+        "line": 6,
+        "message": "Строка 6: Команда «missingCall» не поддерживается в этом выражении."
+      },
+      {
+        "language": "python",
+        "line": 4,
+        "message": "Строка 4: Пустое выражение Python"
+      },
+      {
+        "language": "python",
+        "line": 4,
+        "message": "Строка 4: Не закрыта строка"
+      },
+      {
+        "language": "python",
+        "line": 2,
+        "message": "Строка 2: В Studio доступны только math, random и asa_robot"
+      },
+      {
+        "language": "python",
+        "line": 2,
+        "message": "Строка 2: setup() не принимает аргументы"
+      },
+      {
+        "language": "python",
+        "line": 4,
+        "message": "Строка 4: Неожиданный отступ"
+      },
+      {
+        "language": "python",
+        "line": 4,
+        "message": "Строка 4: Поместите начальные команды внутрь setup(); поддерживается один явный вход"
+      },
+      {
+        "language": "cpp",
+        "line": 6,
+        "message": "Строка 6: Деление или остаток от деления на ноль.",
+        "runtime": true
+      },
+      {
+        "language": "python",
+        "line": 6,
+        "message": "Строка 6: Деление или остаток от деления на ноль.",
+        "runtime": true
+      }
+    ],
+    "referenceExecutions": 832,
+    "referenceByProfile": {
+      "user:simple:cpp": 60,
+      "user:simple:python": 51,
+      "user:arduino:cpp": 59,
+      "user:arduino:python": 45,
+      "round:simple:cpp": 60,
+      "round:simple:python": 51,
+      "round:arduino:cpp": 59,
+      "round:arduino:python": 45,
+      "parallel:simple:cpp": 53,
+      "parallel:simple:python": 44,
+      "parallel:arduino:cpp": 59,
+      "parallel:arduino:python": 45,
+      "articulated:simple:cpp": 53,
+      "articulated:simple:python": 44,
+      "articulated:arduino:cpp": 59,
+      "articulated:arduino:python": 45
+    },
+    "budgetStops": [
+      {
+        "language": "cpp",
+        "body": "empty",
+        "milliseconds": 1.4619920000000093,
+        "code": "statement_budget_exceeded",
+        "message": "Программа превысила лимит 512 операций за один проход Arduino. Проверьте условие цикла и добавьте wait(0.02) или delay(20), чтобы дать симуляции продолжить работу."
+      },
+      {
+        "language": "cpp",
+        "body": "assignment",
+        "milliseconds": 1.605688999999984,
+        "code": "statement_budget_exceeded",
+        "message": "Программа превысила лимит 512 операций за один проход Arduino. Проверьте условие цикла и добавьте wait(0.02) или delay(20), чтобы дать симуляции продолжить работу."
+      },
+      {
+        "language": "python",
+        "body": "empty",
+        "milliseconds": 0.9613590000000158,
+        "code": "statement_budget_exceeded",
+        "message": "Программа превысила лимит 512 операций за один проход Arduino. Проверьте условие цикла и добавьте wait(0.02) или delay(20), чтобы дать симуляции продолжить работу."
+      },
+      {
+        "language": "python",
+        "body": "assignment",
+        "milliseconds": 1.0221800000000485,
+        "code": "statement_budget_exceeded",
+        "message": "Программа превысила лимит 512 операций за один проход Arduino. Проверьте условие цикла и добавьте wait(0.02) или delay(20), чтобы дать симуляции продолжить работу."
+      }
+    ],
+    "generatorRuns": 8
+  },
+  "sourceSha256": {
+    "src/program-source-compiler-v17.js": "bdadc29ea0552e5c5eebf498181452dabcc847014c712a40a84c317d635eccda",
+    "src/program-source-runtime-v17.js": "b2618d0ede89c41076ef9503bbe8b56fe14fffc92fa468871be597707acd1e5b",
+    "src/program-ui-state-v17.js": "bdc029b202f706250dbc641d8c1fba1009ab2d09873b4197cd4c2e0b700c1be6",
+    "src/program-code-reference-v17.js": "e1bc21b6b1e465d07b5e12ae1cb9c58d66c216981f2ce5dcfa2c984143c66995",
+    "src/program-runtime-v14.js": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c",
+    "src/manipulator-inputs-v20.js": "9f469f2fd3993558c55ce9b84e01cbb55bf474fea4cd2dfc51a96207bb344be3",
+    "src/asa-runtime-v17/arduino-program-runtime.js": "051ebb2d0f96cb2df88390e1bfcda3fc10cfc527577c125e464a9079fac06b1e",
+    "qa/source-diagnostics-v24.test.mjs": "9110e6b622d7b44d771f4cc802fe522255be45e278fac6e901d9982a938f8f2c"
+  },
+  "sourceChangedDuringRun": [],
+  "scope": "Actual Studio compiler plus frozen ASA bounded runtime. Original line locations are checked for syntax/capability/arithmetic errors. Native statement-budget diagnostics do not expose a line; the UI reports the exact budget fault and a repair hint without inventing a source location. GPIO and motor safety are checked in the runtime adapter; physical mechanics and browser painting are separate."
+}

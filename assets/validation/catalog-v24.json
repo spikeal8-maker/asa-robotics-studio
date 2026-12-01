@@ -1,0 +1,247 @@
+{
+  "revision": 24,
+  "passed": 5,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "all six balls render as readable objects rather than tiny points in the same card",
+      "passed": true
+    },
+    {
+      "name": "black and white track cards keep a visible square under their route and do not clip during inspection",
+      "passed": true
+    },
+    {
+      "name": "hovering a can changes both yaw and tilt, exposes another surface, and stops when suspended",
+      "passed": true
+    },
+    {
+      "name": "the sealed top of every foam cube preserves its own colour instead of acquiring a mint face",
+      "passed": true
+    },
+    {
+      "name": "a tumbling catalogue can cannot rotate a floor-shadow plane into view",
+      "passed": true
+    }
+  ],
+  "measurements": {
+    "balls": [
+      {
+        "id": "ball-pool-50",
+        "diameterMm": 50,
+        "box": {
+          "width": 146,
+          "height": 146,
+          "x0": 55,
+          "y0": 23,
+          "x1": 200,
+          "y1": 168,
+          "canvas": [
+            256,
+            192
+          ]
+        }
+      },
+      {
+        "id": "ball-pool-70",
+        "diameterMm": 70,
+        "box": {
+          "width": 146,
+          "height": 146,
+          "x0": 55,
+          "y0": 23,
+          "x1": 200,
+          "y1": 168,
+          "canvas": [
+            256,
+            192
+          ]
+        }
+      },
+      {
+        "id": "ball-table-tennis",
+        "diameterMm": 40,
+        "box": {
+          "width": 146,
+          "height": 146,
+          "x0": 55,
+          "y0": 23,
+          "x1": 200,
+          "y1": 168,
+          "canvas": [
+            256,
+            192
+          ]
+        }
+      },
+      {
+        "id": "ball-tennis",
+        "diameterMm": 67,
+        "box": {
+          "width": 145,
+          "height": 145,
+          "x0": 55,
+          "y0": 24,
+          "x1": 199,
+          "y1": 168,
+          "canvas": [
+            256,
+            192
+          ]
+        }
+      },
+      {
+        "id": "ball-basketball-7",
+        "diameterMm": 242,
+        "box": {
+          "width": 142,
+          "height": 142,
+          "x0": 57,
+          "y0": 25,
+          "x1": 198,
+          "y1": 166,
+          "canvas": [
+            256,
+            192
+          ]
+        }
+      },
+      {
+        "id": "ball-football-5",
+        "diameterMm": 220,
+        "box": {
+          "width": 143,
+          "height": 144,
+          "x0": 56,
+          "y0": 24,
+          "x1": 198,
+          "y1": 167,
+          "canvas": [
+            256,
+            192
+          ]
+        }
+      }
+    ],
+    "trackCards": [
+      {
+        "id": "tile-straight",
+        "box": {
+          "width": 177,
+          "height": 83,
+          "x0": 38,
+          "y0": 64,
+          "x1": 214,
+          "y1": 146,
+          "canvas": [
+            256,
+            192
+          ]
+        }
+      },
+      {
+        "id": "tile-curve",
+        "box": {
+          "width": 177,
+          "height": 83,
+          "x0": 38,
+          "y0": 64,
+          "x1": 214,
+          "y1": 146,
+          "canvas": [
+            256,
+            192
+          ]
+        }
+      },
+      {
+        "id": "tile-cross",
+        "box": {
+          "width": 177,
+          "height": 83,
+          "x0": 38,
+          "y0": 64,
+          "x1": 214,
+          "y1": 146,
+          "canvas": [
+            256,
+            192
+          ]
+        }
+      },
+      {
+        "id": "tile-edge-corner",
+        "box": {
+          "width": 175,
+          "height": 82,
+          "x0": 38,
+          "y0": 65,
+          "x1": 212,
+          "y1": 146,
+          "canvas": [
+            256,
+            192
+          ]
+        }
+      },
+      {
+        "id": "tile-straight-inverse",
+        "box": {
+          "width": 177,
+          "height": 83,
+          "x0": 38,
+          "y0": 64,
+          "x1": 214,
+          "y1": 146,
+          "canvas": [
+            256,
+            192
+          ]
+        }
+      }
+    ],
+    "can": {
+      "initial": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.07426711806428309,
+        "framingRadius": 0.07426711806428309,
+        "distance": 0.28560404998372524
+      },
+      "rotated": {
+        "rotation": [
+          1.0421822835000005,
+          1.8527685040000013,
+          0.1680459180369631
+        ],
+        "radius": 0.07426711806428309,
+        "framingRadius": 0.07426711806428309,
+        "distance": 0.28560404998372524
+      },
+      "box": {
+        "width": 138,
+        "height": 93,
+        "x0": 52,
+        "y0": 49,
+        "x1": 189,
+        "y1": 141,
+        "canvas": [
+          256,
+          192
+        ]
+      }
+    }
+  },
+  "sourceSha256": {
+    "src/component-preview.js": "9d7488bdbdfd7292b2410a04ebe7736ab4346e920cf011c91495f600ff9e9053",
+    "src/scene.js": "061390fbbf617d3d444505aa7ed5b1167103fda86cc3172eef21699603e87477",
+    "src/field-ui-v9.js": "7d44e3139c2feee3fd1cb9fabcb89f74226a67c0058894de50ce0a02932447c1",
+    "src/field-authoring-v24.js": "d332fdf098ee476957345c4f4c70c7b488f3f1515b3e9b11873bdef226fb04d9",
+    "qa/catalog-v24.test.mjs": "9ae54143630014affc5cf24bb5159dfaa26bf3dc472ecc978bec9c876b2e8ba5"
+  },
+  "staleSources": [],
+  "scope": "Actual software raster previews, small-ball visibility, catalogue square tiles, two-axis can hover motion and bounded suspension. Browser screenshots are separate acceptance."
+}

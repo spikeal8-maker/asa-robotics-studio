@@ -78,7 +78,7 @@ test('diagonal and edge-to-corner tiles use the same geometry in reflectance sam
  state.lines=[{id:'label',text:'Старт',x:0,z:0,fontSize:.08,color:'#252d3d'}];stepSimulation(state,0,idle);assert.ok(Number.isFinite(state.sim.lineReflectance[0]));
 });
 test('the kegelring painted circle does not constrain robot motion before the outer border',()=>{
- const preset=createFieldPresetV9('kegelring'),state=project([],preset.field);state.sim.running=true;run(state,3,{...idle,speed:.7});assert.ok(Math.hypot(state.sim.x,state.sim.z)>.55);assert.ok(Math.hypot(state.sim.x,state.sim.z)<1.4);measurements.kegelringTravel=Math.hypot(state.sim.x,state.sim.z);
+ const preset=createFieldPresetV9('kegelring'),state=project([],preset.field);state.sim.running=true;run(state,3,{...idle,speed:.7});assert.ok(Math.hypot(state.sim.x,state.sim.z)>.55);const clearance=()=>Math.min(state.field.width/2-Math.abs(state.sim.x)-state.robot.bodyWidth/2,state.field.depth/2-Math.abs(state.sim.z)-state.robot.bodyDepth/2);assert.ok(clearance()>=0,'The actual body must stay inside the outer board, independently of default motor mismatch');const atBorder=[state.sim.x,state.sim.z];run(state,7,{...idle,speed:.7});near(state.sim.x,atBorder[0],.001);near(state.sim.z,atBorder[1],.001);assert.ok(clearance()>=0);measurements.kegelringTravel=Math.hypot(state.sim.x,state.sim.z);measurements.kegelringBorderClearance=clearance();
 });
 
 const sources=['src/field-runtime-v9.js','src/field-geometry-v8.js','src/field-properties-v10.js','src/physics.js','src/pusher-experiment-v6.js','src/field-catalog-v9.js','qa/field-physics-v11.test.mjs'];

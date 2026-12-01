@@ -1,0 +1,105 @@
+{
+  "revision": 24,
+  "suite": "program-editor-v24",
+  "passed": 12,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "all four native Scratch hats render a closed exterior and retain a connected inner stack",
+      "passed": true
+    },
+    {
+      "name": "historic external hat chains survive as detached blocks and never start executing",
+      "passed": true
+    },
+    {
+      "name": "font and 12–22px size are persisted, normalized and applied without changing source or simulation",
+      "passed": true
+    },
+    {
+      "name": "the command reference groups every supported entry and defaults to closed native categories",
+      "passed": true
+    },
+    {
+      "name": "typing a font size during execution survives telemetry, resizing, Tab and closing without depending on change",
+      "passed": true
+    },
+    {
+      "name": "click and drag insert real defaults which compile and execute for Python and C++",
+      "passed": true
+    },
+    {
+      "name": "function snippets are added at top level even when the caret is inside a body",
+      "passed": true
+    },
+    {
+      "name": "key-hold snippets command the motors only while the assigned key is held",
+      "passed": true
+    },
+    {
+      "name": "one-press snippets execute once per press, including a long hold and a later second press",
+      "passed": true
+    },
+    {
+      "name": "error diagnostics highlight the authored line and the jump button selects that exact line",
+      "passed": true
+    },
+    {
+      "name": "the closed example tree opens with keyboard focus and paired loading is delegated before fallback generation",
+      "passed": true
+    },
+    {
+      "name": "example drafts stay fresh after loading short C++ code and become stale only after blocks change",
+      "passed": true
+    }
+  ],
+  "metrics": {
+    "nativeHatPaths": {
+      "asa_setup": {
+        "closedPath": " m 0,16.5  h 0  c 25,-22  71,-22  96,0  h 60 a 4 4 0 0,1 4,4  v 4  V 24.5  V 56.5  V 60.5 a 4 4 0 0,1 -4,4  H 64  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,0 -4,4  v 40 a 4 4 0 0,0 4,4  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  H 156 a 4 4 0 0,1 4,4  V 120.5  V 140.5 a 4 4 0 0,1 -4,4  h -152 a 4 4 0 0,1 -4,-4 z\n",
+        "previousNotchedPath": " m 0,16.5  h 0  c 25,-22  71,-22  96,0  h 60 a 4 4 0 0,1 4,4  v 4  V 24.5  V 56.5  V 60.5 a 4 4 0 0,1 -4,4  H 64  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,0 -4,4  v 40 a 4 4 0 0,0 4,4  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  H 156 a 4 4 0 0,1 4,4  V 120.5  V 140.5 a 4 4 0 0,1 -4,4  h -108  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,1 -4,-4 z\n",
+        "innerConnected": true
+      },
+      "asa_loop": {
+        "closedPath": " m 0,16.5  h 0  c 25,-22  71,-22  96,0  h 60 a 4 4 0 0,1 4,4  v 4  V 24.5  V 56.5  V 60.5 a 4 4 0 0,1 -4,4  H 64  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,0 -4,4  v 40 a 4 4 0 0,0 4,4  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  H 156 a 4 4 0 0,1 4,4  V 120.5  V 140.5 a 4 4 0 0,1 -4,4  h -152 a 4 4 0 0,1 -4,-4 z\n",
+        "previousNotchedPath": " m 0,16.5  h 0  c 25,-22  71,-22  96,0  h 60 a 4 4 0 0,1 4,4  v 4  V 24.5  V 56.5  V 60.5 a 4 4 0 0,1 -4,4  H 64  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,0 -4,4  v 40 a 4 4 0 0,0 4,4  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  H 156 a 4 4 0 0,1 4,4  V 120.5  V 140.5 a 4 4 0 0,1 -4,4  h -108  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,1 -4,-4 z\n",
+        "innerConnected": true
+      },
+      "robot_start": {
+        "closedPath": " m 0,16.5  h 0  c 25,-22  71,-22  96,0  h 60 a 4 4 0 0,1 4,4  v 4  V 24.5  V 56.5  V 60.5 a 4 4 0 0,1 -4,4  H 64  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,0 -4,4  v 40 a 4 4 0 0,0 4,4  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  H 156 a 4 4 0 0,1 4,4  V 120.5  V 140.5 a 4 4 0 0,1 -4,4  h -152 a 4 4 0 0,1 -4,-4 z\n",
+        "previousNotchedPath": " m 0,16.5  h 0  c 25,-22  71,-22  96,0  h 60 a 4 4 0 0,1 4,4  v 4  V 24.5  V 56.5  V 60.5 a 4 4 0 0,1 -4,4  H 64  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,0 -4,4  v 40 a 4 4 0 0,0 4,4  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  H 156 a 4 4 0 0,1 4,4  V 120.5  V 140.5 a 4 4 0 0,1 -4,4  h -108  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,1 -4,-4 z\n",
+        "innerConnected": true
+      },
+      "robot_forever": {
+        "closedPath": " m 0,16.5  h 0  c 25,-22  71,-22  96,0  h 60 a 4 4 0 0,1 4,4  v 4  V 24.5  V 56.5  V 60.5 a 4 4 0 0,1 -4,4  H 64  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,0 -4,4  v 40 a 4 4 0 0,0 4,4  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  H 156 a 4 4 0 0,1 4,4  V 120.5  V 140.5 a 4 4 0 0,1 -4,4  h -152 a 4 4 0 0,1 -4,-4 z\n",
+        "previousNotchedPath": " m 0,16.5  h 0  c 25,-22  71,-22  96,0  h 60 a 4 4 0 0,1 4,4  v 4  V 24.5  V 56.5  V 60.5 a 4 4 0 0,1 -4,4  H 64  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,0 -4,4  v 40 a 4 4 0 0,0 4,4  h 8  c 2,0  3,1  4,2  l 4,4  c 1,1  2,2  4,2  h 12  c 2,0  3,-1  4,-2  l 4,-4  c 1,-1  2,-2  4,-2  H 156 a 4 4 0 0,1 4,4  V 120.5  V 140.5 a 4 4 0 0,1 -4,4  h -108  c -2,0  -3,1  -4,2  l -4,4  c -1,1  -2,2  -4,2  h -12  c -2,0  -3,-1  -4,-2  l -4,-4  c -1,-1  -2,-2  -4,-2  h -8 a 4 4 0 0,1 -4,-4 z\n",
+        "innerConnected": true
+      }
+    },
+    "migratedOuterChains": 4,
+    "insertedAndExecuted": 8,
+    "keyRuns": 4
+  },
+  "sourceSha256": {
+    "src/program-editor-v14.js": "a65b047c57fb677fe14fd97cb281715d18b4084bb8d8159e010cab723c8d312b",
+    "src/program-ui-v24.css": "4a7c5c1b98a74c28ccb579089f52959be5897c58b72b05731ee12c206d2289e4",
+    "src/program-ui-state-v17.js": "bdc029b202f706250dbc641d8c1fba1009ab2d09873b4197cd4c2e0b700c1be6",
+    "src/program-code-reference-v17.js": "e1bc21b6b1e465d07b5e12ae1cb9c58d66c216981f2ce5dcfa2c984143c66995",
+    "src/program-text-editor-v18.js": "d5cfce4a5d57899d392b301a3c1ef6a81c984c9e813d0dca9cb78ef1b6b9173a",
+    "src/program-scratch-adapter-v15.js": "54ba0299b76c149ec5e3a51348dbb6c7f7219894e769ed3aab849afa1fb61030",
+    "src/scratch-workspace-v15.js": "3b47b16c0794c90bde8d3b7a8b609d682a77a2ff90af582c8087e55b4bc9786e",
+    "src/program-source-compiler-v17.js": "bdadc29ea0552e5c5eebf498181452dabcc847014c712a40a84c317d635eccda",
+    "src/program-source-runtime-v17.js": "b2618d0ede89c41076ef9503bbe8b56fe14fffc92fa468871be597707acd1e5b",
+    "src/program-example-library-v24.js": "c420add2a6388ed91db80bdb942cd006718a38a4d7442cb94dacd91f5e518502",
+    "src/program-runtime-v14.js": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c",
+    "src/program-examples-v21.js": "5dddf6cb26ec11922e562bd85526c24f60f5459c0372894b8074c35fd9108758",
+    "src/program-lessons-v24.js": "e2ff5e9ee78893e51ff7a469932d7ea11d9cdee6b3bf06cd24f65f987f335a91",
+    "src/lesson-campus-v24.js": "4db086b8f8bbae7b5d55d8b208fe5bf02ef119c57d5eb4a8003d9a00e299428b",
+    "qa/program-editor-v24.test.mjs": "b72e291c1f5bacd76bf03c29387902856c47ade5486cd36a27f01120079161d0"
+  },
+  "sourceChangedDuringRun": [
+    "src/program-lessons-v24.js",
+    "src/lesson-campus-v24.js"
+  ],
+  "scope": "Real Scratch WorkspaceSvg renderer and connections under a JSDOM geometry boundary; real editor DOM events and bounded runtimes. Browser pixels, drag hit-testing, OS font installation, native undo and physical devices require separate browser/device checks."
+}

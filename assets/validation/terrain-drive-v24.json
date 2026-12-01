@@ -1,0 +1,3539 @@
+{
+  "suite": "terrain-drive-v24",
+  "revision": 24,
+  "passed": 19,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "default TT and N20 traverse five metres with equal commands and no artificial lateral drift",
+      "passed": true
+    },
+    {
+      "name": "explicit saved motor mismatch remains a reproducible selectable experiment",
+      "passed": true
+    },
+    {
+      "name": "motor mismatch cannot rotate a stalled chassis through a square border; reverse and turn-away remain available",
+      "passed": true
+    },
+    {
+      "name": "a physically clear stationary turn away from a nearby border is not frozen by the collision guard",
+      "passed": true
+    },
+    {
+      "name": "actual chassis collider corners stay within a circular border during sustained mismatch contact and an inward escape",
+      "passed": true
+    },
+    {
+      "name": "user: 7 degree climb, platform and descent retain contacts or report the real entry limit",
+      "passed": true
+    },
+    {
+      "name": "user: 10 degree climb, platform and descent retain contacts or report the real entry limit",
+      "passed": true
+    },
+    {
+      "name": "user: 15 degree climb, platform and descent retain contacts or report the real entry limit",
+      "passed": true
+    },
+    {
+      "name": "user: 20 degree climb, platform and descent retain contacts or report the real entry limit",
+      "passed": true
+    },
+    {
+      "name": "round: 7 degree climb, platform and descent retain contacts or report the real entry limit",
+      "passed": true
+    },
+    {
+      "name": "round: 10 degree climb, platform and descent retain contacts or report the real entry limit",
+      "passed": true
+    },
+    {
+      "name": "round: 15 degree climb, platform and descent retain contacts or report the real entry limit",
+      "passed": true
+    },
+    {
+      "name": "round: 20 degree climb, platform and descent retain contacts or report the real entry limit",
+      "passed": true
+    },
+    {
+      "name": "compact 30 cm modules retain the previously failing TT 10 degree and both 15 degree descents",
+      "passed": true
+    },
+    {
+      "name": "a sharp hill keeps a real breakover limit distinct from an ordinary platform transition",
+      "passed": true
+    },
+    {
+      "name": "support continuity is invariant when the modular course is rotated in the field",
+      "passed": true
+    },
+    {
+      "name": "landing aligned with a 15 degree support is not classified as an overturned robot",
+      "passed": true
+    },
+    {
+      "name": "contact-local height does not pull a robot onto a raised roof and saved sloped starts remain stable",
+      "passed": true
+    },
+    {
+      "name": "sixty seconds of seam, speed and steering stress bound collider penetration at the floor",
+      "passed": true
+    }
+  ],
+  "failures": [],
+  "measurements": {
+    "straight": [
+      {
+        "id": "user",
+        "direction": 1,
+        "duty": 0.6,
+        "seconds": 13.98333333333318,
+        "metres": 5.000383731273898,
+        "lateralMetres": 0,
+        "yawRadians": 0,
+        "minimumColliderY": 0
+      },
+      {
+        "id": "user",
+        "direction": -1,
+        "duty": 0.6,
+        "seconds": 13.98333333333318,
+        "metres": 5.000383731273898,
+        "lateralMetres": 0,
+        "yawRadians": 0,
+        "minimumColliderY": 0
+      },
+      {
+        "id": "round",
+        "direction": 1,
+        "duty": 0.6,
+        "seconds": 31.616666666665513,
+        "metres": 5.001301219704233,
+        "lateralMetres": 0,
+        "yawRadians": 0,
+        "minimumColliderY": 0
+      },
+      {
+        "id": "round",
+        "direction": -1,
+        "duty": 0.6,
+        "seconds": 31.616666666665513,
+        "metres": 5.001301219704233,
+        "lateralMetres": 0,
+        "yawRadians": 0,
+        "minimumColliderY": 0
+      }
+    ],
+    "abilities": [
+      {
+        "id": "user",
+        "angle": 7,
+        "kind": "modular",
+        "width": 0.6,
+        "depth": 0.6,
+        "plateau": 0.4,
+        "duty": 0.7,
+        "yaw": 0,
+        "height": 0.07367073654174276,
+        "seconds": 5.158333333333379,
+        "completed": true,
+        "minimumColliderY": -0.00023994087656369761,
+        "minimumTerrainClearance": 0.005640986363652377,
+        "peakY": 0.07367073654174276,
+        "maxAbsX": 0,
+        "maxPitch": 0.12217304763960324,
+        "maxRoll": 1.1001872908898642e-16,
+        "maximumVerticalStep": 0.0005166930023556195,
+        "previousY": 0,
+        "airborneSteps": 0,
+        "fallenSteps": 0,
+        "blockedSteps": 0,
+        "lastStatus": "Выполнение программы",
+        "transitions": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "z": 1.0996675055061227,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "time": 0.008333333333333333,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          }
+        ],
+        "end": {
+          "x": 0,
+          "y": 0,
+          "z": -1.0515002449805568,
+          "yaw": 0,
+          "pitch": 0,
+          "roll": 0,
+          "time": 5.158333333333379,
+          "grounded": true,
+          "fallen": false,
+          "status": "Выполнение программы"
+        },
+        "geometricApproachDegrees": 15.803805169958505
+      },
+      {
+        "id": "user",
+        "angle": 10,
+        "kind": "modular",
+        "width": 0.6,
+        "depth": 0.6,
+        "plateau": 0.4,
+        "duty": 0.7,
+        "yaw": 0,
+        "height": 0.10579618842507899,
+        "seconds": 5.241666666666717,
+        "completed": true,
+        "minimumColliderY": -0.0004822258864102466,
+        "minimumTerrainClearance": 0.0037880464576681865,
+        "peakY": 0.10579618842507899,
+        "maxAbsX": 0,
+        "maxPitch": 0.17453292519943314,
+        "maxRoll": 1.091609666756707e-16,
+        "maximumVerticalStep": 0.0007885347767722581,
+        "previousY": 0,
+        "airborneSteps": 0,
+        "fallenSteps": 0,
+        "blockedSteps": 0,
+        "lastStatus": "Выполнение программы",
+        "transitions": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "z": 1.0996675055061227,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "time": 0.008333333333333333,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          }
+        ],
+        "end": {
+          "x": 0,
+          "y": 0,
+          "z": -1.0503532650453975,
+          "yaw": 0,
+          "pitch": 0,
+          "roll": 0,
+          "time": 5.241666666666717,
+          "grounded": true,
+          "fallen": false,
+          "status": "Выполнение программы"
+        },
+        "geometricApproachDegrees": 15.803805169958505
+      },
+      {
+        "id": "user",
+        "angle": 15,
+        "kind": "modular",
+        "width": 0.6,
+        "depth": 0.6,
+        "plateau": 0.4,
+        "duty": 0.7,
+        "yaw": 0,
+        "height": 0.1607695154586736,
+        "seconds": 5.475000000000062,
+        "completed": true,
+        "minimumColliderY": -0.0020026773714058727,
+        "minimumTerrainClearance": 0.0005376769422193485,
+        "peakY": 0.1607695154586736,
+        "maxAbsX": 0,
+        "maxPitch": 0.26179938779914963,
+        "maxRoll": 2.3923868710574897e-16,
+        "maximumVerticalStep": 0.0013145697270509253,
+        "previousY": 0,
+        "airborneSteps": 0,
+        "fallenSteps": 0,
+        "blockedSteps": 0,
+        "lastStatus": "Выполнение программы",
+        "transitions": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "z": 1.0996675055061227,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "time": 0.008333333333333333,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          }
+        ],
+        "end": {
+          "x": 0,
+          "y": 0,
+          "z": -1.0509367134636802,
+          "yaw": 0,
+          "pitch": 0,
+          "roll": 0,
+          "time": 5.475000000000062,
+          "grounded": true,
+          "fallen": false,
+          "status": "Выполнение программы"
+        },
+        "geometricApproachDegrees": 15.803805169958505
+      },
+      {
+        "id": "user",
+        "angle": 20,
+        "kind": "modular",
+        "width": 0.6,
+        "depth": 0.6,
+        "plateau": 0.4,
+        "duty": 0.7,
+        "yaw": 0,
+        "height": 0.2183821405597214,
+        "seconds": 1.4833333333333305,
+        "completed": false,
+        "minimumColliderY": 0,
+        "minimumTerrainClearance": 0.00038919058863425525,
+        "peakY": 0,
+        "maxAbsX": 0,
+        "maxPitch": 0,
+        "maxRoll": 0,
+        "maximumVerticalStep": 0,
+        "previousY": 0,
+        "airborneSteps": 0,
+        "fallenSteps": 0,
+        "blockedSteps": 91,
+        "lastStatus": "Датчик линии упирается в рельеф",
+        "transitions": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "z": 1.0996675055061227,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "time": 0.008333333333333333,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          },
+          {
+            "frame": 87,
+            "x": 0,
+            "y": 0,
+            "z": 0.8230305184195297,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "time": 0.7333333333333332,
+            "grounded": true,
+            "fallen": false,
+            "status": "Датчик линии упирается в рельеф"
+          }
+        ],
+        "end": {
+          "x": 0,
+          "y": 0,
+          "z": 0.8230305184195297,
+          "yaw": 0,
+          "pitch": 0,
+          "roll": 0,
+          "time": 1.4833333333333305,
+          "grounded": true,
+          "fallen": false,
+          "status": "Датчик линии упирается в рельеф"
+        },
+        "geometricApproachDegrees": 15.803805169958505
+      },
+      {
+        "id": "round",
+        "angle": 7,
+        "kind": "modular",
+        "width": 0.6,
+        "depth": 0.6,
+        "plateau": 0.4,
+        "duty": 0.85,
+        "yaw": 0,
+        "height": 0.07367073654174276,
+        "seconds": 9.35000000000011,
+        "completed": true,
+        "minimumColliderY": -0.0001496124785021237,
+        "minimumTerrainClearance": 0.005943719104848947,
+        "peakY": 0.07367073654174276,
+        "maxAbsX": 0,
+        "maxPitch": 0.12217304763960324,
+        "maxRoll": 1.2082758668369383e-16,
+        "maximumVerticalStep": 0.00029905855566696865,
+        "previousY": 0,
+        "airborneSteps": 0,
+        "fallenSteps": 0,
+        "blockedSteps": 0,
+        "lastStatus": "Выполнение программы",
+        "transitions": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "z": 1.09981650210866,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "time": 0.008333333333333333,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          }
+        ],
+        "end": {
+          "x": 0,
+          "y": 0,
+          "z": -1.0511239176653862,
+          "yaw": 0,
+          "pitch": 0,
+          "roll": 0,
+          "time": 9.35000000000011,
+          "grounded": true,
+          "fallen": false,
+          "status": "Выполнение программы"
+        },
+        "geometricApproachDegrees": 16.64705706896938
+      },
+      {
+        "id": "round",
+        "angle": 10,
+        "kind": "modular",
+        "width": 0.6,
+        "depth": 0.6,
+        "plateau": 0.4,
+        "duty": 0.85,
+        "yaw": 0,
+        "height": 0.10579618842507899,
+        "seconds": 9.64166666666676,
+        "completed": true,
+        "minimumColliderY": -0.00030228921921299223,
+        "minimumTerrainClearance": 0.004152680029242939,
+        "peakY": 0.10579618842507899,
+        "maxAbsX": 0,
+        "maxPitch": 0.17453292519943323,
+        "maxRoll": 1.2252793507152096e-16,
+        "maximumVerticalStep": 0.00046297849925129543,
+        "previousY": 0,
+        "airborneSteps": 0,
+        "fallenSteps": 0,
+        "blockedSteps": 0,
+        "lastStatus": "Выполнение программы",
+        "transitions": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "z": 1.09981650210866,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "time": 0.008333333333333333,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          }
+        ],
+        "end": {
+          "x": 0,
+          "y": 0,
+          "z": -1.0516695031573187,
+          "yaw": 0,
+          "pitch": 0,
+          "roll": 0,
+          "time": 9.64166666666676,
+          "grounded": true,
+          "fallen": false,
+          "status": "Выполнение программы"
+        },
+        "geometricApproachDegrees": 16.64705706896938
+      },
+      {
+        "id": "round",
+        "angle": 15,
+        "kind": "modular",
+        "width": 0.6,
+        "depth": 0.6,
+        "plateau": 0.4,
+        "duty": 0.85,
+        "yaw": 0,
+        "height": 0.1607695154586736,
+        "seconds": 10.541666666666709,
+        "completed": true,
+        "minimumColliderY": -0.0013203239843977699,
+        "minimumTerrainClearance": 0.0011831787407535314,
+        "peakY": 0.1607695154586736,
+        "maxAbsX": 0,
+        "maxPitch": 0.2617993877991499,
+        "maxRoll": 2.351739237776761e-16,
+        "maximumVerticalStep": 0.0007635975517992465,
+        "previousY": 0,
+        "airborneSteps": 0,
+        "fallenSteps": 0,
+        "blockedSteps": 0,
+        "lastStatus": "Выполнение программы",
+        "transitions": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "z": 1.09981650210866,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "time": 0.008333333333333333,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          }
+        ],
+        "end": {
+          "x": 0,
+          "y": 0,
+          "z": -1.0511970812270808,
+          "yaw": 0,
+          "pitch": 0,
+          "roll": 0,
+          "time": 10.541666666666709,
+          "grounded": true,
+          "fallen": false,
+          "status": "Выполнение программы"
+        },
+        "geometricApproachDegrees": 16.64705706896938
+      },
+      {
+        "id": "round",
+        "angle": 20,
+        "kind": "modular",
+        "width": 0.6,
+        "depth": 0.6,
+        "plateau": 0.4,
+        "duty": 0.85,
+        "yaw": 0,
+        "height": 0.2183821405597214,
+        "seconds": 2.0333333333333288,
+        "completed": false,
+        "minimumColliderY": 0,
+        "minimumTerrainClearance": 0.00031740485520748846,
+        "peakY": 0,
+        "maxAbsX": 0,
+        "maxPitch": 0,
+        "maxRoll": 0,
+        "maximumVerticalStep": 0,
+        "previousY": 0,
+        "airborneSteps": 0,
+        "fallenSteps": 0,
+        "blockedSteps": 91,
+        "lastStatus": "Датчик линии упирается в рельеф",
+        "transitions": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "z": 1.09981650210866,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "time": 0.008333333333333333,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          },
+          {
+            "frame": 153,
+            "x": 0,
+            "y": 0,
+            "z": 0.8153412703052906,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "time": 1.2833333333333312,
+            "grounded": true,
+            "fallen": false,
+            "status": "Датчик линии упирается в рельеф"
+          }
+        ],
+        "end": {
+          "x": 0,
+          "y": 0,
+          "z": 0.8153412703052906,
+          "yaw": 0,
+          "pitch": 0,
+          "roll": 0,
+          "time": 2.0333333333333288,
+          "grounded": true,
+          "fallen": false,
+          "status": "Датчик линии упирается в рельеф"
+        },
+        "geometricApproachDegrees": 16.64705706896938
+      },
+      {
+        "id": "user",
+        "angle": 10,
+        "kind": "modular",
+        "width": 0.6,
+        "depth": 0.3,
+        "plateau": 0.3,
+        "duty": 0.7,
+        "yaw": 0,
+        "height": 0.05289809421253949,
+        "seconds": 3.52499999999999,
+        "completed": true,
+        "minimumColliderY": -0.00048242657834941804,
+        "minimumTerrainClearance": 0.00378673250598371,
+        "peakY": 0.05289809421253949,
+        "maxAbsX": 0,
+        "maxPitch": 0.1745329251994331,
+        "maxRoll": 5.528699480610822e-17,
+        "maximumVerticalStep": 0.0007877809562699227,
+        "previousY": 0,
+        "airborneSteps": 0,
+        "fallenSteps": 0,
+        "blockedSteps": 0,
+        "lastStatus": "Выполнение программы",
+        "transitions": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "z": 0.7496675055061226,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "time": 0.008333333333333333,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          }
+        ],
+        "end": {
+          "x": 0,
+          "y": 0,
+          "z": -0.7003033729319605,
+          "yaw": 0,
+          "pitch": 0,
+          "roll": 0,
+          "time": 3.52499999999999,
+          "grounded": true,
+          "fallen": false,
+          "status": "Выполнение программы"
+        },
+        "geometricApproachDegrees": 15.803805169958505
+      },
+      {
+        "id": "user",
+        "angle": 15,
+        "kind": "modular",
+        "width": 0.6,
+        "depth": 0.3,
+        "plateau": 0.3,
+        "duty": 0.7,
+        "yaw": 0,
+        "height": 0.0803847577293368,
+        "seconds": 3.633333333333323,
+        "completed": true,
+        "minimumColliderY": -0.0018408121433022145,
+        "minimumTerrainClearance": 0.0006833261364950129,
+        "peakY": 0.0803847577293368,
+        "maxAbsX": 0,
+        "maxPitch": 0.2617993877991496,
+        "maxRoll": 1.1170253567013614e-16,
+        "maximumVerticalStep": 0.0013121441262845049,
+        "previousY": 0,
+        "airborneSteps": 0,
+        "fallenSteps": 0,
+        "blockedSteps": 0,
+        "lastStatus": "Выполнение программы",
+        "transitions": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "z": 0.7496675055061226,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "time": 0.008333333333333333,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          }
+        ],
+        "end": {
+          "x": 0,
+          "y": 0,
+          "z": -0.7019998359348408,
+          "yaw": 0,
+          "pitch": 0,
+          "roll": 0,
+          "time": 3.633333333333323,
+          "grounded": true,
+          "fallen": false,
+          "status": "Выполнение программы"
+        },
+        "geometricApproachDegrees": 15.803805169958505
+      },
+      {
+        "id": "round",
+        "angle": 15,
+        "kind": "modular",
+        "width": 0.6,
+        "depth": 0.3,
+        "plateau": 0.3,
+        "duty": 0.7,
+        "yaw": 0,
+        "height": 0.0803847577293368,
+        "seconds": 9.258333333333448,
+        "completed": true,
+        "minimumColliderY": -0.0013254344892524826,
+        "minimumTerrainClearance": 0.001170110742316292,
+        "peakY": 0.0803847577293368,
+        "maxAbsX": 0,
+        "maxPitch": 0.2617993877991497,
+        "maxRoll": 2.3730839517827985e-16,
+        "maximumVerticalStep": 0.0006564073671936899,
+        "previousY": 0,
+        "airborneSteps": 0,
+        "fallenSteps": 0,
+        "blockedSteps": 0,
+        "lastStatus": "Выполнение программы",
+        "transitions": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "z": 0.7498534186437245,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "time": 0.008333333333333333,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          }
+        ],
+        "end": {
+          "x": 0,
+          "y": 0,
+          "z": -0.700220295764283,
+          "yaw": 0,
+          "pitch": 0,
+          "roll": 0,
+          "time": 9.258333333333448,
+          "grounded": true,
+          "fallen": false,
+          "status": "Выполнение программы"
+        },
+        "geometricApproachDegrees": 16.64705706896938
+      },
+      {
+        "id": "user",
+        "angle": 7,
+        "kind": "hill",
+        "width": 0.6,
+        "depth": 0.3,
+        "plateau": 0.4,
+        "duty": 0.7,
+        "yaw": 0,
+        "height": 0.03683536827087138,
+        "seconds": 2.7916666666666594,
+        "completed": true,
+        "minimumColliderY": -0.00023229727057594296,
+        "minimumTerrainClearance": 0.005711896717962369,
+        "peakY": 0.03496676796034838,
+        "maxAbsX": 0,
+        "maxPitch": 0.12217304763960314,
+        "maxRoll": 0,
+        "maximumVerticalStep": 0.0005161968162114561,
+        "previousY": 0,
+        "airborneSteps": 0,
+        "fallenSteps": 0,
+        "blockedSteps": 0,
+        "lastStatus": "Выполнение программы",
+        "transitions": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "z": 0.5996675055061226,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "time": 0.008333333333333333,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          }
+        ],
+        "end": {
+          "x": 0,
+          "y": 0,
+          "z": -0.5528556121840547,
+          "yaw": 0,
+          "pitch": 0,
+          "roll": 0,
+          "time": 2.7916666666666594,
+          "grounded": true,
+          "fallen": false,
+          "status": "Выполнение программы"
+        },
+        "geometricApproachDegrees": 15.803805169958505
+      },
+      {
+        "id": "user",
+        "angle": 10,
+        "kind": "hill",
+        "width": 0.6,
+        "depth": 0.3,
+        "plateau": 0.4,
+        "duty": 0.7,
+        "yaw": 0,
+        "height": 0.05289809421253949,
+        "seconds": 2.8249999999999926,
+        "completed": true,
+        "minimumColliderY": -0.00046096349022463345,
+        "minimumTerrainClearance": 0.0034782654563829604,
+        "peakY": 0.05028612851758626,
+        "maxAbsX": 0,
+        "maxPitch": 0.174532925199433,
+        "maxRoll": 0,
+        "maximumVerticalStep": 0.0007872932441921957,
+        "previousY": 0,
+        "airborneSteps": 0,
+        "fallenSteps": 0,
+        "blockedSteps": 0,
+        "lastStatus": "Выполнение программы",
+        "transitions": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "z": 0.5996675055061226,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "time": 0.008333333333333333,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          }
+        ],
+        "end": {
+          "x": 0,
+          "y": 0,
+          "z": -0.5520995984171782,
+          "yaw": 0,
+          "pitch": 0,
+          "roll": 0,
+          "time": 2.8249999999999926,
+          "grounded": true,
+          "fallen": false,
+          "status": "Выполнение программы"
+        },
+        "geometricApproachDegrees": 15.803805169958505
+      },
+      {
+        "id": "user",
+        "angle": 15,
+        "kind": "hill",
+        "width": 0.6,
+        "depth": 0.3,
+        "plateau": 0.4,
+        "duty": 0.7,
+        "yaw": 0,
+        "height": 0.0803847577293368,
+        "seconds": 2.6333333333333266,
+        "completed": false,
+        "minimumColliderY": -0.00035391753154415465,
+        "minimumTerrainClearance": -0.0001907362612743324,
+        "peakY": 0.07662620892964582,
+        "maxAbsX": 0,
+        "maxPitch": 0.2617993877991496,
+        "maxRoll": 0,
+        "maximumVerticalStep": 0.0008267734709153751,
+        "previousY": 0.06798137068919209,
+        "airborneSteps": 0,
+        "fallenSteps": 0,
+        "blockedSteps": 91,
+        "lastStatus": "Радиатор драйвера упирается в рельеф",
+        "transitions": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "z": 0.5996675055061226,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "time": 0.008333333333333333,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          },
+          {
+            "frame": 225,
+            "x": 0,
+            "y": 0.06798137068919212,
+            "z": -0.030467778523354635,
+            "yaw": 0,
+            "pitch": 0.032757544615825765,
+            "roll": 0,
+            "time": 1.883333333333329,
+            "grounded": true,
+            "fallen": false,
+            "status": "Радиатор драйвера упирается в рельеф"
+          }
+        ],
+        "end": {
+          "x": 0,
+          "y": 0.06798137068919209,
+          "z": -0.030467778523354635,
+          "yaw": 0,
+          "pitch": 0.032757544615825564,
+          "roll": 0,
+          "time": 2.6333333333333266,
+          "grounded": true,
+          "fallen": false,
+          "status": "Радиатор драйвера упирается в рельеф"
+        },
+        "geometricApproachDegrees": 15.803805169958505
+      },
+      {
+        "id": "user",
+        "angle": 20,
+        "kind": "hill",
+        "width": 0.6,
+        "depth": 0.3,
+        "plateau": 0.4,
+        "duty": 0.7,
+        "yaw": 0,
+        "height": 0.1091910702798607,
+        "seconds": 1.4833333333333305,
+        "completed": false,
+        "minimumColliderY": 0,
+        "minimumTerrainClearance": 0.0003891905886343767,
+        "peakY": 0,
+        "maxAbsX": 0,
+        "maxPitch": 0,
+        "maxRoll": 0,
+        "maximumVerticalStep": 0,
+        "previousY": 0,
+        "airborneSteps": 0,
+        "fallenSteps": 0,
+        "blockedSteps": 91,
+        "lastStatus": "Датчик линии упирается в рельеф",
+        "transitions": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "z": 0.5996675055061226,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "time": 0.008333333333333333,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          },
+          {
+            "frame": 87,
+            "x": 0,
+            "y": 0,
+            "z": 0.32303051841953,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "time": 0.7333333333333332,
+            "grounded": true,
+            "fallen": false,
+            "status": "Датчик линии упирается в рельеф"
+          }
+        ],
+        "end": {
+          "x": 0,
+          "y": 0,
+          "z": 0.32303051841953,
+          "yaw": 0,
+          "pitch": 0,
+          "roll": 0,
+          "time": 1.4833333333333305,
+          "grounded": true,
+          "fallen": false,
+          "status": "Датчик линии упирается в рельеф"
+        },
+        "geometricApproachDegrees": 15.803805169958505
+      },
+      {
+        "id": "round",
+        "angle": 7,
+        "kind": "hill",
+        "width": 0.6,
+        "depth": 0.3,
+        "plateau": 0.4,
+        "duty": 0.7,
+        "yaw": 0,
+        "height": 0.03683536827087138,
+        "seconds": 6.350000000000105,
+        "completed": true,
+        "minimumColliderY": -0.00015557770968162646,
+        "minimumTerrainClearance": 0.005862500495705553,
+        "peakY": 0.03573887532730788,
+        "maxAbsX": 0,
+        "maxPitch": 0.12217304763960318,
+        "maxRoll": 0,
+        "maximumVerticalStep": 0.0002499420092606404,
+        "previousY": 0,
+        "airborneSteps": 0,
+        "fallenSteps": 0,
+        "blockedSteps": 0,
+        "lastStatus": "Выполнение программы",
+        "transitions": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "z": 0.5998534186437244,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "time": 0.008333333333333333,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          }
+        ],
+        "end": {
+          "x": 0,
+          "y": 0,
+          "z": -0.5510469851388615,
+          "yaw": 0,
+          "pitch": 0,
+          "roll": 0,
+          "time": 6.350000000000105,
+          "grounded": true,
+          "fallen": false,
+          "status": "Выполнение программы"
+        },
+        "geometricApproachDegrees": 16.64705706896938
+      },
+      {
+        "id": "round",
+        "angle": 10,
+        "kind": "hill",
+        "width": 0.6,
+        "depth": 0.3,
+        "plateau": 0.4,
+        "duty": 0.7,
+        "yaw": 0,
+        "height": 0.05289809421253949,
+        "seconds": 6.625000000000119,
+        "completed": true,
+        "minimumColliderY": -0.0003096622038520243,
+        "minimumTerrainClearance": 0.0041303752424513614,
+        "peakY": 0.05138507026646976,
+        "maxAbsX": 0,
+        "maxPitch": 0.17453292519943314,
+        "maxRoll": 0,
+        "maximumVerticalStep": 0.00039244214050479856,
+        "previousY": 0,
+        "airborneSteps": 0,
+        "fallenSteps": 0,
+        "blockedSteps": 0,
+        "lastStatus": "Выполнение программы",
+        "transitions": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "z": 0.5998534186437244,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "time": 0.008333333333333333,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          }
+        ],
+        "end": {
+          "x": 0,
+          "y": 0,
+          "z": -0.5500407472926017,
+          "yaw": 0,
+          "pitch": 0,
+          "roll": 0,
+          "time": 6.625000000000119,
+          "grounded": true,
+          "fallen": false,
+          "status": "Выполнение программы"
+        },
+        "geometricApproachDegrees": 16.64705706896938
+      },
+      {
+        "id": "round",
+        "angle": 15,
+        "kind": "hill",
+        "width": 0.6,
+        "depth": 0.3,
+        "plateau": 0.4,
+        "duty": 0.7,
+        "yaw": 0,
+        "height": 0.0803847577293368,
+        "seconds": 7.616666666666835,
+        "completed": true,
+        "minimumColliderY": -0.001528443019775694,
+        "minimumTerrainClearance": 0.001014987911440184,
+        "peakY": 0.07818161167462695,
+        "maxAbsX": 0,
+        "maxPitch": 0.2617993877991496,
+        "maxRoll": 0,
+        "maximumVerticalStep": 0.0006564028223484883,
+        "previousY": 0,
+        "airborneSteps": 0,
+        "fallenSteps": 0,
+        "blockedSteps": 0,
+        "lastStatus": "Выполнение программы",
+        "transitions": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "z": 0.5998534186437244,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "time": 0.008333333333333333,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          }
+        ],
+        "end": {
+          "x": 0,
+          "y": 0,
+          "z": -0.5507619204713304,
+          "yaw": 0,
+          "pitch": 0,
+          "roll": 0,
+          "time": 7.616666666666835,
+          "grounded": true,
+          "fallen": false,
+          "status": "Выполнение программы"
+        },
+        "geometricApproachDegrees": 16.64705706896938
+      },
+      {
+        "id": "round",
+        "angle": 20,
+        "kind": "hill",
+        "width": 0.6,
+        "depth": 0.3,
+        "plateau": 0.4,
+        "duty": 0.7,
+        "yaw": 0,
+        "height": 0.1091910702798607,
+        "seconds": 2.341666666666661,
+        "completed": false,
+        "minimumColliderY": 0,
+        "minimumTerrainClearance": -0.0002283557881459508,
+        "peakY": 0,
+        "maxAbsX": 0,
+        "maxPitch": 0,
+        "maxRoll": 0,
+        "maximumVerticalStep": 0,
+        "previousY": 0,
+        "airborneSteps": 0,
+        "fallenSteps": 0,
+        "blockedSteps": 91,
+        "lastStatus": "Датчик линии упирается в рельеф",
+        "transitions": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "z": 0.5998534186437244,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "time": 0.008333333333333333,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          },
+          {
+            "frame": 190,
+            "x": 0,
+            "y": 0,
+            "z": 0.31384180526125005,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "time": 1.5916666666666635,
+            "grounded": true,
+            "fallen": false,
+            "status": "Датчик линии упирается в рельеф"
+          }
+        ],
+        "end": {
+          "x": 0,
+          "y": 0,
+          "z": 0.31384180526125005,
+          "yaw": 0,
+          "pitch": 0,
+          "roll": 0,
+          "time": 2.341666666666661,
+          "grounded": true,
+          "fallen": false,
+          "status": "Датчик линии упирается в рельеф"
+        },
+        "geometricApproachDegrees": 16.64705706896938
+      },
+      {
+        "id": "user",
+        "angle": 15,
+        "kind": "modular",
+        "width": 0.6,
+        "depth": 0.3,
+        "plateau": 0.4,
+        "duty": 0.85,
+        "yaw": 1.5707963267948966,
+        "height": 0.0803847577293368,
+        "seconds": 3.058333333333325,
+        "completed": true,
+        "minimumColliderY": -0.0016180909900617123,
+        "minimumTerrainClearance": 0.0006592974326956255,
+        "peakY": 0.0803847577293368,
+        "maxAbsX": 0.7995855283005505,
+        "maxPitch": 0.26179938779914946,
+        "maxRoll": 1.1163164020762186e-16,
+        "maximumVerticalStep": 0.001546578912110099,
+        "previousY": 0,
+        "airborneSteps": 0,
+        "fallenSteps": 0,
+        "blockedSteps": 0,
+        "lastStatus": "Выполнение программы",
+        "transitions": [
+          {
+            "frame": 0,
+            "x": 0.7995855283005505,
+            "y": 0,
+            "z": 4.896049289389073e-17,
+            "yaw": 1.5707963267948966,
+            "pitch": 0,
+            "roll": 0,
+            "time": 0.008333333333333333,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          }
+        ],
+        "end": {
+          "x": -0.7517440514038726,
+          "y": 0,
+          "z": -4.6031047316490796e-17,
+          "yaw": 1.5707963267948966,
+          "pitch": 0,
+          "roll": 0,
+          "time": 3.058333333333325,
+          "grounded": true,
+          "fallen": false,
+          "status": "Выполнение программы"
+        },
+        "geometricApproachDegrees": 15.803805169958505
+      },
+      {
+        "id": "user",
+        "angle": 15,
+        "kind": "modular",
+        "width": 0.6,
+        "depth": 0.3,
+        "plateau": 0.4,
+        "duty": 0.85,
+        "yaw": -1.1623892818282235,
+        "height": 0.0803847577293368,
+        "seconds": 3.058333333333325,
+        "completed": true,
+        "minimumColliderY": -0.0016180909900616047,
+        "minimumTerrainClearance": 0.0006592974326956064,
+        "peakY": 0.0803847577293368,
+        "maxAbsX": 0.7338233172278001,
+        "maxPitch": 0.26179938779914946,
+        "maxRoll": 2.1413600088382647e-16,
+        "maximumVerticalStep": 0.0015465789121100809,
+        "previousY": 0,
+        "airborneSteps": 0,
+        "fallenSteps": 0,
+        "blockedSteps": 0,
+        "lastStatus": "Выполнение программы",
+        "transitions": [
+          {
+            "frame": 0,
+            "x": -0.7338233172278001,
+            "y": 0,
+            "z": 0.31755370594666027,
+            "yaw": -1.1623892818282235,
+            "pitch": 0,
+            "roll": 0,
+            "time": 0.008333333333333333,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          }
+        ],
+        "end": {
+          "x": 0.6899165805063201,
+          "y": 0,
+          "z": -0.29855356431229163,
+          "yaw": -1.1623892818282235,
+          "pitch": 0,
+          "roll": 0,
+          "time": 3.058333333333325,
+          "grounded": true,
+          "fallen": false,
+          "status": "Выполнение программы"
+        },
+        "geometricApproachDegrees": 15.803805169958505
+      },
+      {
+        "id": "round",
+        "angle": 15,
+        "kind": "modular",
+        "width": 0.6,
+        "depth": 0.3,
+        "plateau": 0.4,
+        "duty": 0.85,
+        "yaw": 1.5707963267948966,
+        "height": 0.0803847577293368,
+        "seconds": 7.258333333333484,
+        "completed": true,
+        "minimumColliderY": -0.0013470253132891012,
+        "minimumTerrainClearance": 0.0011831787407537118,
+        "peakY": 0.0803847577293368,
+        "maxAbsX": 0.7998165021086602,
+        "maxPitch": 0.2617993877991497,
+        "maxRoll": 2.4260411564562954e-16,
+        "maximumVerticalStep": 0.0007635736285386309,
+        "previousY": 0,
+        "airborneSteps": 0,
+        "fallenSteps": 0,
+        "blockedSteps": 0,
+        "lastStatus": "Выполнение программы",
+        "transitions": [
+          {
+            "frame": 0,
+            "x": 0.7998165021086602,
+            "y": 0,
+            "z": 4.897463596063015e-17,
+            "yaw": 1.5707963267948966,
+            "pitch": 0,
+            "roll": 0,
+            "time": 0.008333333333333333,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          }
+        ],
+        "end": {
+          "x": -0.7515555908187781,
+          "y": 0,
+          "z": -4.601950743387567e-17,
+          "yaw": 1.5707963267948966,
+          "pitch": 0,
+          "roll": 0,
+          "time": 7.258333333333484,
+          "grounded": true,
+          "fallen": false,
+          "status": "Выполнение программы"
+        },
+        "geometricApproachDegrees": 16.64705706896938
+      },
+      {
+        "id": "round",
+        "angle": 15,
+        "kind": "modular",
+        "width": 0.6,
+        "depth": 0.3,
+        "plateau": 0.4,
+        "duty": 0.85,
+        "yaw": -1.1623892818282235,
+        "height": 0.0803847577293368,
+        "seconds": 7.258333333333484,
+        "completed": true,
+        "minimumColliderY": -0.0013470253132888653,
+        "minimumTerrainClearance": 0.0011831787407536373,
+        "peakY": 0.0803847577293368,
+        "maxAbsX": 0.7340352945086045,
+        "maxPitch": 0.26179938779914963,
+        "maxRoll": 2.433753906335674e-16,
+        "maximumVerticalStep": 0.0007635736285386378,
+        "previousY": 0,
+        "airborneSteps": 0,
+        "fallenSteps": 0,
+        "blockedSteps": 0,
+        "lastStatus": "Выполнение программы",
+        "transitions": [
+          {
+            "frame": 0,
+            "x": -0.7340352945086045,
+            "y": 0,
+            "z": 0.3176454367073429,
+            "yaw": -1.1623892818282235,
+            "pitch": 0,
+            "roll": 0,
+            "time": 0.008333333333333333,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          }
+        ],
+        "end": {
+          "x": 0.6897436199325905,
+          "y": 0,
+          "z": -0.2984787175884537,
+          "yaw": -1.1623892818282235,
+          "pitch": 0,
+          "roll": 0,
+          "time": 7.258333333333484,
+          "grounded": true,
+          "fallen": false,
+          "status": "Выполнение программы"
+        },
+        "geometricApproachDegrees": 16.64705706896938
+      }
+    ],
+    "landings": [
+      {
+        "id": "user",
+        "angle": 15,
+        "dropMetres": 0.03,
+        "alignedContactSteps": 85,
+        "minimumColliderY": -0.00040601502969242476,
+        "minimumTerrainClearance": 0.003303931608143369,
+        "peakY": 0.2979491924311227,
+        "maxAbsX": 0.00030634126883385276,
+        "maxPitch": 0.2620882187557577,
+        "maxRoll": 0.0058915671303619846,
+        "maximumVerticalStep": 0.005944460131434792,
+        "previousY": -8.794916595000757e-8,
+        "airborneSteps": 19,
+        "fallenSteps": 0,
+        "blockedSteps": 0,
+        "lastStatus": "Приземление",
+        "transitions": [
+          {
+            "frame": 0,
+            "x": -1.0842021724855044e-19,
+            "y": 0.2972679424311227,
+            "z": -6.938893903907228e-18,
+            "yaw": 0,
+            "pitch": 0.2617993877991492,
+            "roll": 0,
+            "time": 0,
+            "grounded": false,
+            "fallen": false,
+            "status": "Падение"
+          },
+          {
+            "frame": 9,
+            "x": -1.906673046849351e-7,
+            "y": 0.26694561972496444,
+            "z": 0.0014670402656568882,
+            "yaw": -6.519232374887419e-11,
+            "pitch": 0.2618334873781842,
+            "roll": -0.0000036933397497091584,
+            "time": 0,
+            "grounded": true,
+            "fallen": false,
+            "status": "Приземление"
+          },
+          {
+            "frame": 11,
+            "x": -7.614643367844106e-7,
+            "y": 0.2677618356127031,
+            "z": 0.00586307207931238,
+            "yaw": -1.0398344532547974e-9,
+            "pitch": 0.26193557206592777,
+            "roll": -0.000014750377051190688,
+            "time": 0,
+            "grounded": false,
+            "fallen": false,
+            "status": "Падение"
+          },
+          {
+            "frame": 15,
+            "x": -0.0000011021571223633554,
+            "y": 0.2634370820543534,
+            "z": 0.015237450021656305,
+            "yaw": -3.458313894648446e-9,
+            "pitch": 0.26200417859869596,
+            "roll": -0.00002135085487467165,
+            "time": 0,
+            "grounded": true,
+            "fallen": false,
+            "status": "Приземление"
+          },
+          {
+            "frame": 108,
+            "x": -0.00004421830393560959,
+            "y": 0.0096131772046706,
+            "z": 0.9888791539677234,
+            "yaw": -0.0001043985578834155,
+            "pitch": 0.10942620578021281,
+            "roll": -0.0008893014303479009,
+            "time": 0,
+            "grounded": false,
+            "fallen": false,
+            "status": "Падение"
+          },
+          {
+            "frame": 113,
+            "x": 0.00030634126883385276,
+            "y": 0.0014889004192082805,
+            "z": 1.084457683151085,
+            "yaw": -0.00033032928848937575,
+            "pitch": -0.07720859030573171,
+            "roll": 0.0058915671303619846,
+            "time": 0,
+            "grounded": true,
+            "fallen": false,
+            "status": "Приземление"
+          },
+          {
+            "frame": 136,
+            "x": -0.000010982131467977005,
+            "y": 0.0008738332034043741,
+            "z": 1.4717064376794715,
+            "yaw": 0.00014882383193451964,
+            "pitch": 0.00903962709001411,
+            "roll": -0.000180737767515458,
+            "time": 0,
+            "grounded": false,
+            "fallen": false,
+            "status": "Падение"
+          },
+          {
+            "frame": 137,
+            "x": -0.000018555859682796373,
+            "y": 0.0009039166502375975,
+            "z": 1.488528448630614,
+            "yaw": 0.00015250410560572206,
+            "pitch": 0.010358375737419621,
+            "roll": -0.0003264526164554933,
+            "time": 0,
+            "grounded": true,
+            "fallen": false,
+            "status": "Приземление"
+          }
+        ],
+        "end": {
+          "x": -0.000006485455743876045,
+          "y": -8.794916595000757e-8,
+          "z": 3.1516266268471025,
+          "yaw": 0.0006130793528293345,
+          "pitch": 7.250157702330184e-7,
+          "roll": 6.238485873154704e-7,
+          "time": 0,
+          "grounded": true,
+          "fallen": false,
+          "status": "Приземление"
+        }
+      },
+      {
+        "id": "round",
+        "angle": 15,
+        "dropMetres": 0.03,
+        "alignedContactSteps": 85,
+        "minimumColliderY": -0.0002701281156705891,
+        "minimumTerrainClearance": 0.0027333609574271235,
+        "peakY": 0.2979491924311227,
+        "maxAbsX": 0.0021056621814253503,
+        "maxPitch": 0.2620410052066898,
+        "maxRoll": 0.022020389913468434,
+        "maximumVerticalStep": 0.005944460131434792,
+        "previousY": -1.0962269488684617e-7,
+        "airborneSteps": 20,
+        "fallenSteps": 0,
+        "blockedSteps": 0,
+        "lastStatus": "Приземление",
+        "transitions": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0.2972679424311227,
+            "z": 0,
+            "yaw": 0,
+            "pitch": 0.26179938779914885,
+            "roll": 0,
+            "time": 0,
+            "grounded": false,
+            "fallen": false,
+            "status": "Падение"
+          },
+          {
+            "frame": 9,
+            "x": -1.3248848920201488e-7,
+            "y": 0.26694568221666976,
+            "z": 0.0014676303710380208,
+            "yaw": -4.625140718584257e-11,
+            "pitch": 0.26182791331449057,
+            "roll": -0.0000031323015539774905,
+            "time": 0,
+            "grounded": true,
+            "fallen": false,
+            "status": "Приземление"
+          },
+          {
+            "frame": 11,
+            "x": -5.291199396850093e-7,
+            "y": 0.267762086271982,
+            "z": 0.005865429032826074,
+            "yaw": -7.377185935860952e-10,
+            "pitch": 0.2619133108005884,
+            "roll": -0.000012509687359440035,
+            "time": 0,
+            "grounded": false,
+            "fallen": false,
+            "status": "Падение"
+          },
+          {
+            "frame": 15,
+            "x": -7.655643042812107e-7,
+            "y": 0.2634373918803771,
+            "z": 0.015240980997118805,
+            "yaw": -1.6764348512509935e-9,
+            "pitch": 0.26197059575949994,
+            "roll": -0.000018100028859527208,
+            "time": 0,
+            "grounded": true,
+            "fallen": false,
+            "status": "Приземление"
+          },
+          {
+            "frame": 107,
+            "x": 0.00002034568550393081,
+            "y": 0.012552494745542979,
+            "z": 0.9678745197107613,
+            "yaw": 0.0000729035622911448,
+            "pitch": 0.18320206395136385,
+            "roll": 0.0005018428141215547,
+            "time": 0,
+            "grounded": false,
+            "fallen": false,
+            "status": "Падение"
+          },
+          {
+            "frame": 109,
+            "x": 0.00004764380731757785,
+            "y": 0.005265486745742058,
+            "z": 1.0070410076267606,
+            "yaw": 0.00010768798721115905,
+            "pitch": 0.07960895224670482,
+            "roll": 0.0011462654979898514,
+            "time": 0,
+            "grounded": true,
+            "fallen": false,
+            "status": "Приземление"
+          },
+          {
+            "frame": 112,
+            "x": -0.00015234594047935267,
+            "y": 0.0008912430263018564,
+            "z": 1.0657306924975511,
+            "yaw": 0.0002491357100268468,
+            "pitch": -0.07315638696282338,
+            "roll": -0.0035937584571709077,
+            "time": 0,
+            "grounded": false,
+            "fallen": false,
+            "status": "Падение"
+          },
+          {
+            "frame": 113,
+            "x": -0.00008305483635525816,
+            "y": 0.0010982199783862029,
+            "z": 1.0848648272096508,
+            "yaw": 0.0001668273863026496,
+            "pitch": -0.11421695047869515,
+            "roll": -0.0019651240646641785,
+            "time": 0,
+            "grounded": true,
+            "fallen": false,
+            "status": "Приземление"
+          },
+          {
+            "frame": 117,
+            "x": 0.00002464888508799275,
+            "y": 0.0022615263779810144,
+            "z": 1.1497939274696658,
+            "yaw": 0.00039934399249740016,
+            "pitch": -0.16561456760963908,
+            "roll": 0.00024825066119305494,
+            "time": 0,
+            "grounded": false,
+            "fallen": false,
+            "status": "Падение"
+          },
+          {
+            "frame": 119,
+            "x": 0.00010287674313944295,
+            "y": 0.002361072521770445,
+            "z": 1.1544839546101886,
+            "yaw": 0.0017632806759204209,
+            "pitch": 0.036523496562152015,
+            "roll": 0.0013804880083706954,
+            "time": 0,
+            "grounded": true,
+            "fallen": false,
+            "status": "Приземление"
+          },
+          {
+            "frame": 132,
+            "x": 0.0010892086339575626,
+            "y": 0.0042882511438597296,
+            "z": 1.2390478359255792,
+            "yaw": 0.01202415316199614,
+            "pitch": 0.06512539246058259,
+            "roll": 0.020088622681575522,
+            "time": 0,
+            "grounded": false,
+            "fallen": false,
+            "status": "Падение"
+          },
+          {
+            "frame": 133,
+            "x": 0.0012081502572139661,
+            "y": 0.0017698981539547715,
+            "z": 1.2472249047840689,
+            "yaw": 0.012538271149001988,
+            "pitch": 0.026763043035900914,
+            "roll": 0.022020389913468434,
+            "time": 0,
+            "grounded": true,
+            "fallen": false,
+            "status": "Приземление"
+          },
+          {
+            "frame": 159,
+            "x": 0.0008225977198052946,
+            "y": 0.0004609371838918269,
+            "z": 1.4199814479507782,
+            "yaw": 0.0300860771490288,
+            "pitch": -0.05874669518889861,
+            "roll": 0.000002406578058575356,
+            "time": 0,
+            "grounded": false,
+            "fallen": false,
+            "status": "Падение"
+          },
+          {
+            "frame": 160,
+            "x": 0.0008104012409692495,
+            "y": 0.0002927173383036885,
+            "z": 1.4254107329352355,
+            "yaw": 0.03075600903748629,
+            "pitch": -0.034834581456441825,
+            "roll": 0.0000017486912436364108,
+            "time": 0,
+            "grounded": true,
+            "fallen": false,
+            "status": "Приземление"
+          }
+        ],
+        "end": {
+          "x": 0.0021056621814253503,
+          "y": -1.0962269488684617e-7,
+          "z": 1.9191215714067493,
+          "yaw": 0.08111941347223078,
+          "pitch": 5.23668288429546e-7,
+          "roll": 6.000013692444211e-7,
+          "time": 0,
+          "grounded": true,
+          "fallen": false,
+          "status": "Приземление"
+        }
+      }
+    ],
+    "stress": [
+      {
+        "id": "user",
+        "seconds": 60,
+        "stepSeconds": 0.008333333333333333,
+        "width": 0.36,
+        "rampDepth": 0.3,
+        "angle": 15,
+        "steeringDelta": 0.16,
+        "duties": [
+          1,
+          0.75,
+          0.35,
+          0
+        ],
+        "minimumColliderY": -0.004270451940454403,
+        "minimumTerrainClearance": -0.00006122766304103924,
+        "peakY": 0.0803847577293368,
+        "maxAbsX": 1.9790830931118841,
+        "maxPitch": 0.26179938779914946,
+        "maxRoll": 0.2961965564039111,
+        "maximumVerticalStep": 0.02134164946155638,
+        "previousY": 0,
+        "airborneSteps": 11,
+        "fallenSteps": 0,
+        "blockedSteps": 2,
+        "lastStatus": "Выполнение программы",
+        "transitions": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "z": 0.7195035510949784,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "time": 0.008333333333333333,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          },
+          {
+            "frame": 444,
+            "x": -0.13615684651662285,
+            "y": 0.012493209651779132,
+            "z": -0.39181533732746215,
+            "yaw": -1.1332748549565748,
+            "pitch": 0.14326908680705777,
+            "roll": 0.23633699263591693,
+            "time": 3.708333333333323,
+            "grounded": true,
+            "fallen": false,
+            "status": "Радиатор драйвера упирается в рельеф"
+          },
+          {
+            "frame": 445,
+            "x": -0.13986028149040877,
+            "y": 0.01274481141031809,
+            "z": -0.39015056353620325,
+            "yaw": -1.148340359954269,
+            "pitch": 0.1461746624603219,
+            "roll": 0.24129237239562273,
+            "time": 3.716666666666656,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          },
+          {
+            "frame": 446,
+            "x": -0.13986028149040877,
+            "y": 0.012805214509171825,
+            "z": -0.39015056353620325,
+            "yaw": -1.1634062423409592,
+            "pitch": 0.146872712148421,
+            "roll": 0.24248623382108156,
+            "time": 3.7249999999999894,
+            "grounded": true,
+            "fallen": false,
+            "status": "Радиатор драйвера упирается в рельеф"
+          },
+          {
+            "frame": 447,
+            "x": -0.14370524307932783,
+            "y": 0.013045063677586045,
+            "z": -0.3885596182804826,
+            "yaw": -1.1784724668735513,
+            "pitch": 0.14964400063217764,
+            "roll": 0.2472244089310467,
+            "time": 3.7333333333333227,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          },
+          {
+            "frame": 462,
+            "x": -0.20712834338996844,
+            "y": 0.03774016529252084,
+            "z": -0.3704974143862034,
+            "yaw": -1.3874127792451039,
+            "pitch": 0.009491774730087192,
+            "roll": 0.01570233515429995,
+            "time": 3.8583333333333223,
+            "grounded": true,
+            "fallen": false,
+            "status": "Приземление"
+          },
+          {
+            "frame": 464,
+            "x": -0.21552883365521877,
+            "y": 0.037629125955846894,
+            "z": -0.3681501475381746,
+            "yaw": -1.3882867338664486,
+            "pitch": 0.025513174674908587,
+            "roll": 0.046882264327133175,
+            "time": 3.874999999999989,
+            "grounded": false,
+            "fallen": false,
+            "status": "Падение"
+          },
+          {
+            "frame": 473,
+            "x": -0.2540540337847354,
+            "y": 0.008743777769475929,
+            "z": -0.3600901954261028,
+            "yaw": -1.3961296353080583,
+            "pitch": 0.1090191839433618,
+            "roll": 0.13484830322307484,
+            "time": 3.9499999999999886,
+            "grounded": true,
+            "fallen": false,
+            "status": "Приземление"
+          },
+          {
+            "frame": 475,
+            "x": -0.26614856281198274,
+            "y": 0.006676769006620932,
+            "z": -0.36203762503988757,
+            "yaw": -1.4059534690304123,
+            "pitch": 0.07019414538046803,
+            "roll": 0.06843002546605687,
+            "time": 3.9666666666666552,
+            "grounded": false,
+            "fallen": false,
+            "status": "Падение"
+          },
+          {
+            "frame": 477,
+            "x": -0.2784579994868717,
+            "y": 0.0023401406732224544,
+            "z": -0.3639996621107805,
+            "yaw": -1.4131457722980758,
+            "pitch": 0.026802302330595388,
+            "roll": 0.002714326295806925,
+            "time": 3.983333333333322,
+            "grounded": true,
+            "fallen": false,
+            "status": "Приземление"
+          },
+          {
+            "frame": 1104,
+            "x": -1.7722456384611782,
+            "y": 0,
+            "z": -2.1420203540000253,
+            "yaw": 0.16032009422902896,
+            "pitch": 0,
+            "roll": 0,
+            "time": 9.208333333333451,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          }
+        ],
+        "end": {
+          "x": -1.5131883570105704,
+          "y": 0,
+          "z": 0.9182506601125882,
+          "yaw": -0.11719770977127665,
+          "pitch": 0,
+          "roll": 0,
+          "time": 59.999999999997236,
+          "grounded": true,
+          "fallen": false,
+          "status": "Выполнение программы"
+        }
+      },
+      {
+        "id": "round",
+        "seconds": 60,
+        "stepSeconds": 0.008333333333333333,
+        "width": 0.36,
+        "rampDepth": 0.3,
+        "angle": 15,
+        "steeringDelta": 0.16,
+        "duties": [
+          1,
+          0.75,
+          0.35,
+          0
+        ],
+        "minimumColliderY": -0.0008737580182785962,
+        "minimumTerrainClearance": -0.000014245048100089419,
+        "peakY": 0.0803847577293368,
+        "maxAbsX": 0.18483689831143502,
+        "maxPitch": 0.8514568767323815,
+        "maxRoll": 0.1862759207893681,
+        "maximumVerticalStep": 0.002489065363593772,
+        "previousY": 0.04172127156045352,
+        "airborneSteps": 15,
+        "fallenSteps": 0,
+        "blockedSteps": 0,
+        "lastStatus": "Приземление",
+        "transitions": [
+          {
+            "frame": 0,
+            "x": 0,
+            "y": 0,
+            "z": 0.7197795855735958,
+            "yaw": 0,
+            "pitch": 0,
+            "roll": 0,
+            "time": 0.008333333333333333,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          },
+          {
+            "frame": 524,
+            "x": 0.1494349362718415,
+            "y": 0.07213731980639954,
+            "z": -0.1679330983056717,
+            "yaw": -1.1544308933947016,
+            "pitch": -0.12728705859215592,
+            "roll": 0.17538112641324138,
+            "time": 4.375000000000007,
+            "grounded": true,
+            "fallen": false,
+            "status": "Приземление"
+          },
+          {
+            "frame": 541,
+            "x": 0.17169876955658067,
+            "y": 0.06406984104094013,
+            "z": -0.18888521618841866,
+            "yaw": -1.288882058322224,
+            "pitch": -0.29183582343894443,
+            "roll": 0.09045059642707438,
+            "time": 4.516666666666681,
+            "grounded": false,
+            "fallen": false,
+            "status": "Падение"
+          },
+          {
+            "frame": 544,
+            "x": 0.17288180684885424,
+            "y": 0.06384698260910071,
+            "z": -0.19023590072735336,
+            "yaw": -1.337923824912637,
+            "pitch": -0.35835164139789216,
+            "roll": 0.07185739371585466,
+            "time": 4.541666666666682,
+            "grounded": true,
+            "fallen": false,
+            "status": "Приземление"
+          },
+          {
+            "frame": 545,
+            "x": 0.17369749539196136,
+            "y": 0.06321359371365948,
+            "z": -0.19138136905883726,
+            "yaw": -1.3538103144915818,
+            "pitch": -0.37786171747872127,
+            "roll": 0.05800568182282535,
+            "time": 4.550000000000016,
+            "grounded": false,
+            "fallen": false,
+            "status": "Падение"
+          },
+          {
+            "frame": 546,
+            "x": 0.17461317607363597,
+            "y": 0.062299978045039284,
+            "z": -0.1928896745070442,
+            "yaw": -1.3690657300157696,
+            "pitch": -0.39665999735465834,
+            "roll": 0.03940165011841142,
+            "time": 4.55833333333335,
+            "grounded": true,
+            "fallen": false,
+            "status": "Приземление"
+          },
+          {
+            "frame": 548,
+            "x": 0.1766156965282647,
+            "y": 0.05944191192880661,
+            "z": -0.1967322024612384,
+            "yaw": -1.396751824648919,
+            "pitch": -0.4335725761214517,
+            "roll": -0.009186261099383891,
+            "time": 4.575000000000017,
+            "grounded": false,
+            "fallen": false,
+            "status": "Падение"
+          },
+          {
+            "frame": 551,
+            "x": 0.17961786768667123,
+            "y": 0.053347595498863865,
+            "z": -0.20251931823964842,
+            "yaw": -1.436774896581897,
+            "pitch": -0.4962945048811613,
+            "roll": -0.0856672541465007,
+            "time": 4.600000000000018,
+            "grounded": true,
+            "fallen": false,
+            "status": "Приземление"
+          },
+          {
+            "frame": 553,
+            "x": 0.1801110422900979,
+            "y": 0.053292882696631926,
+            "z": -0.20238209514622185,
+            "yaw": -1.4815529268757481,
+            "pitch": -0.5650784578537482,
+            "roll": -0.08075502789457151,
+            "time": 4.616666666666686,
+            "grounded": false,
+            "fallen": false,
+            "status": "Падение"
+          },
+          {
+            "frame": 561,
+            "x": 0.1832257787767103,
+            "y": 0.043141317571854236,
+            "z": -0.20046719593712373,
+            "yaw": -1.6723767726110805,
+            "pitch": -0.8082686939836659,
+            "roll": 0.06579354377820679,
+            "time": 4.683333333333356,
+            "grounded": true,
+            "fallen": false,
+            "status": "Приземление"
+          }
+        ],
+        "end": {
+          "x": 0.18483689831143502,
+          "y": 0.04172127156045352,
+          "z": -0.1991751886537202,
+          "yaw": -1.6267800540713588,
+          "pitch": -0.8353070383707099,
+          "roll": 0.0000010718713993584842,
+          "time": 59.999999999997236,
+          "grounded": true,
+          "fallen": false,
+          "status": "Приземление"
+        }
+      }
+    ],
+    "raisedPassage": [
+      {
+        "id": "user",
+        "lowerFloorY": 0,
+        "slopedBefore": {
+          "x": 0,
+          "y": 0.061058352347441384,
+          "z": -0.22,
+          "yaw": 0,
+          "pitch": -0.22270969628160886,
+          "roll": -5.405368042350039e-17,
+          "time": 0,
+          "grounded": true,
+          "fallen": false,
+          "status": "Готов к запуску"
+        },
+        "slopedAfter": {
+          "x": 0,
+          "y": 0.06105772791155391,
+          "z": -0.22,
+          "yaw": 0,
+          "pitch": -0.22271701341226974,
+          "roll": -5.405359085057126e-17,
+          "time": 0,
+          "grounded": true,
+          "fallen": false,
+          "status": "Готов к запуску"
+        }
+      },
+      {
+        "id": "round",
+        "lowerFloorY": 0,
+        "slopedBefore": {
+          "x": 0,
+          "y": 0.06162831425915821,
+          "z": -0.22,
+          "yaw": 0,
+          "pitch": -0.26179938779914935,
+          "roll": -5.879348094441903e-17,
+          "time": 0,
+          "grounded": true,
+          "fallen": false,
+          "status": "Готов к запуску"
+        },
+        "slopedAfter": {
+          "x": 0,
+          "y": 0.06162831425915821,
+          "z": -0.22,
+          "yaw": 0,
+          "pitch": -0.26179938779914935,
+          "roll": -5.879348094441903e-17,
+          "time": 0,
+          "grounded": true,
+          "fallen": false,
+          "status": "Готов к запуску"
+        }
+      }
+    ],
+    "borders": [
+      {
+        "id": "legacy",
+        "startYaw": 0,
+        "mismatchPercent": 2.4,
+        "fieldWidth": 3,
+        "fieldDepth": 3,
+        "contactSeconds": 30,
+        "reverseSeconds": 2,
+        "turnSeconds": 0.8666666666666667,
+        "forwardSeconds": 0.5,
+        "duties": {
+          "contact": [
+            0.7,
+            0.7
+          ],
+          "reverse": [
+            -0.6,
+            -0.6
+          ],
+          "turn": [
+            -0.45,
+            0.45
+          ],
+          "departure": [
+            0.45,
+            0.45
+          ]
+        },
+        "minimumColliderClearance": 0.00022811151993828993,
+        "maximumStalledYawStep": 0.0006526111891694275,
+        "atThreeSeconds": {
+          "pose": {
+            "x": 0.1473005349392083,
+            "y": 0,
+            "z": -1.3915281145588614,
+            "yaw": -0.22790322799085536,
+            "pitch": 0,
+            "roll": 0,
+            "time": 2.999999999999992,
+            "grounded": true,
+            "fallen": false,
+            "status": "Препятствие"
+          },
+          "bounds": {
+            "minX": 0.038319396189631816,
+            "maxX": 0.2562816736887848,
+            "minZ": -1.499761046504673,
+            "maxZ": -1.2832951826130499,
+            "clearance": 0.00023895349532709886
+          }
+        },
+        "contact": {
+          "pose": {
+            "x": 0.1473005349392083,
+            "y": 0,
+            "z": -1.3915281145588614,
+            "yaw": -0.22790322799085536,
+            "pitch": 0,
+            "roll": 0,
+            "time": 29.999999999998938,
+            "grounded": true,
+            "fallen": false,
+            "status": "Препятствие"
+          },
+          "bounds": {
+            "minX": 0.038319396189631816,
+            "maxX": 0.2562816736887848,
+            "minZ": -1.499761046504673,
+            "maxZ": -1.2832951826130499,
+            "clearance": 0.00023895349532709886
+          }
+        },
+        "reversed": {
+          "pose": {
+            "x": 0.011229799846763483,
+            "y": 0,
+            "z": -0.5793253967743702,
+            "yaw": -0.10445494044012435,
+            "pitch": 0,
+            "roll": 0,
+            "time": 31.999999999998824,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          },
+          "bounds": {
+            "minX": -0.08865806700430953,
+            "maxX": 0.11111766669783649,
+            "minZ": -0.6783229791798837,
+            "maxZ": -0.48032781436885674,
+            "clearance": 0.8216770208201163
+          }
+        },
+        "afterTurn": {
+          "pose": {
+            "x": 0.01591910620027738,
+            "y": 0,
+            "z": -0.5531200118457168,
+            "yaw": 3.0436712775897967,
+            "pitch": 0,
+            "roll": 0,
+            "time": 32.866666666665445,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          },
+          "bounds": {
+            "minX": -0.08344380784933411,
+            "maxX": 0.11528202024988887,
+            "minZ": -0.6515854813265335,
+            "maxZ": -0.4546545423649001,
+            "clearance": 0.8484145186734665
+          }
+        },
+        "departed": {
+          "pose": {
+            "x": 0.030136466996126078,
+            "y": 0,
+            "z": -0.4185212226788089,
+            "yaw": -3.020578417012637,
+            "pitch": 0,
+            "roll": 0,
+            "time": 33.36666666666542,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          },
+          "bounds": {
+            "minX": -0.07106274145274383,
+            "maxX": 0.131335675444996,
+            "minZ": -0.518848463507319,
+            "maxZ": -0.3181939818502989,
+            "clearance": 0.981151536492681
+          }
+        }
+      },
+      {
+        "id": "legacy",
+        "startYaw": 0.7853981633974483,
+        "mismatchPercent": 2.4,
+        "fieldWidth": 3,
+        "fieldDepth": 3,
+        "contactSeconds": 30,
+        "reverseSeconds": 2,
+        "turnSeconds": 0.8666666666666667,
+        "forwardSeconds": 0.5,
+        "duties": {
+          "contact": [
+            0.7,
+            0.7
+          ],
+          "reverse": [
+            -0.6,
+            -0.6
+          ],
+          "turn": [
+            -0.45,
+            0.45
+          ],
+          "departure": [
+            0.45,
+            0.45
+          ]
+        },
+        "minimumColliderClearance": 0.00003943744794443482,
+        "maximumStalledYawStep": 0.000652611189169483,
+        "atThreeSeconds": {
+          "pose": {
+            "x": -0.9450927393180533,
+            "y": 0,
+            "z": -1.190960579365557,
+            "yaw": 0.5568423242174243,
+            "pitch": 0,
+            "roll": 0,
+            "time": 2.999999999999992,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          },
+          "bounds": {
+            "minX": -1.069910943091734,
+            "maxX": -0.8202745355443725,
+            "minZ": -1.3154583631383867,
+            "maxZ": -1.0664627955927275,
+            "clearance": 0.1845416368616133
+          }
+        },
+        "contact": {
+          "pose": {
+            "x": -1.0627890240415563,
+            "y": 0,
+            "z": -1.4072399083569664,
+            "yaw": -0.029855134845850305,
+            "pitch": 0,
+            "roll": 0,
+            "time": 29.999999999998938,
+            "grounded": true,
+            "fallen": false,
+            "status": "Препятствие"
+          },
+          "bounds": {
+            "minX": -1.1564350345735033,
+            "maxX": -0.9691430135096093,
+            "minZ": -1.4999162152202685,
+            "maxZ": -1.3145636014936644,
+            "clearance": 0.00008378477973147724
+          }
+        },
+        "reversed": {
+          "pose": {
+            "x": -1.0366771698318107,
+            "y": 0,
+            "z": -0.5841319744899425,
+            "yaw": 0.09324936186855025,
+            "pitch": 0,
+            "roll": 0,
+            "time": 31.999999999998824,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          },
+          "bounds": {
+            "minX": -1.1356620989474122,
+            "maxX": -0.9376922407162092,
+            "minZ": -0.6822143624576065,
+            "maxZ": -0.4860495865222785,
+            "clearance": 0.3643379010525878
+          }
+        },
+        "afterTurn": {
+          "pose": {
+            "x": -1.0269319786271907,
+            "y": 0,
+            "z": -0.5593581366418953,
+            "yaw": -3.041809727281116,
+            "pitch": 0,
+            "roll": 0,
+            "time": 32.866666666665445,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          },
+          "bounds": {
+            "minX": -1.1264448958703768,
+            "maxX": -0.9274190613840047,
+            "minZ": -0.6579756454971073,
+            "maxZ": -0.46074062778668323,
+            "clearance": 0.3735551041296232
+          }
+        },
+        "departed": {
+          "pose": {
+            "x": -0.9865538284566423,
+            "y": 0,
+            "z": -0.43017387915669864,
+            "yaw": -2.822874114703963,
+            "pitch": 0,
+            "roll": 0,
+            "time": 33.36666666666542,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          },
+          "bounds": {
+            "minX": -1.1011723536010094,
+            "maxX": -0.8719353033122752,
+            "minZ": -0.5441561164520593,
+            "maxZ": -0.316191641861338,
+            "clearance": 0.3988276463989906
+          }
+        }
+      },
+      {
+        "id": "user",
+        "startYaw": 0,
+        "mismatchPercent": 2.4,
+        "fieldWidth": 3,
+        "fieldDepth": 3,
+        "contactSeconds": 30,
+        "reverseSeconds": 2,
+        "turnSeconds": 0.8333333333333334,
+        "forwardSeconds": 0.5,
+        "duties": {
+          "contact": [
+            0.7,
+            0.7
+          ],
+          "reverse": [
+            -0.6,
+            -0.6
+          ],
+          "turn": [
+            -0.45,
+            0.45
+          ],
+          "departure": [
+            0.45,
+            0.45
+          ]
+        },
+        "minimumColliderClearance": 0.00015695466984677608,
+        "maximumStalledYawStep": 0.0006876129428969868,
+        "atThreeSeconds": {
+          "pose": {
+            "x": 0.15094783635443512,
+            "y": 0,
+            "z": -1.2440681112566925,
+            "yaw": -0.24081010352550472,
+            "pitch": 0,
+            "roll": 0,
+            "time": 2.999999999999992,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          },
+          "bounds": {
+            "minX": 0.05518037279258588,
+            "maxX": 0.24671529991628438,
+            "minZ": -1.3588440477732655,
+            "maxZ": -1.1292921747401194,
+            "clearance": 0.1411559522267345
+          }
+        },
+        "contact": {
+          "pose": {
+            "x": 0.18712631947596664,
+            "y": 0,
+            "z": -1.3829093018533114,
+            "yaw": -0.2882553965853933,
+            "pitch": 0,
+            "roll": 0,
+            "time": 29.999999999998938,
+            "grounded": true,
+            "fallen": false,
+            "status": "Препятствие"
+          },
+          "bounds": {
+            "minX": 0.08769836388608387,
+            "maxX": 0.2865542750658494,
+            "minZ": -1.4998358986581275,
+            "maxZ": -1.2659827050484953,
+            "clearance": 0.00016410134187250236
+          }
+        },
+        "reversed": {
+          "pose": {
+            "x": 0.03717355202703452,
+            "y": 0,
+            "z": -0.7221266579064957,
+            "yaw": -0.1584435493064897,
+            "pitch": 0,
+            "roll": 0,
+            "time": 31.999999999998824,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          },
+          "bounds": {
+            "minX": -0.05173236031581518,
+            "maxX": 0.1260794643698842,
+            "minZ": -0.8325586301633675,
+            "maxZ": -0.6116946856496238,
+            "clearance": 0.6674413698366325
+          }
+        },
+        "afterTurn": {
+          "pose": {
+            "x": 0.0399842986776613,
+            "y": 0,
+            "z": -0.7004622260400046,
+            "yaw": 3.0016379883462627,
+            "pitch": 0,
+            "roll": 0,
+            "time": 32.833333333332114,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          },
+          "bounds": {
+            "minX": -0.04729681526041845,
+            "maxX": 0.12726541261574104,
+            "minZ": -0.8098150537422959,
+            "maxZ": -0.5911093983377134,
+            "clearance": 0.6901849462577041
+          }
+        },
+        "departed": {
+          "pose": {
+            "x": 0.048047849384869855,
+            "y": 0,
+            "z": -0.5899258631538213,
+            "yaw": -3.0522264419205825,
+            "pitch": 0,
+            "roll": 0,
+            "time": 33.333333333332085,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          },
+          "bounds": {
+            "minX": -0.034636744440211704,
+            "maxX": 0.13073244320995142,
+            "minZ": -0.6961360577387572,
+            "maxZ": -0.48371566856888554,
+            "clearance": 0.8038639422612428
+          }
+        }
+      },
+      {
+        "id": "user",
+        "startYaw": 0.7853981633974483,
+        "mismatchPercent": 2.4,
+        "fieldWidth": 3,
+        "fieldDepth": 3,
+        "contactSeconds": 30,
+        "reverseSeconds": 2,
+        "turnSeconds": 0.8333333333333334,
+        "forwardSeconds": 0.5,
+        "duties": {
+          "contact": [
+            0.7,
+            0.7
+          ],
+          "reverse": [
+            -0.6,
+            -0.6
+          ],
+          "turn": [
+            -0.45,
+            0.45
+          ],
+          "departure": [
+            0.45,
+            0.45
+          ]
+        },
+        "minimumColliderClearance": 0.000028216027862182358,
+        "maximumStalledYawStep": 0.0006876129428969868,
+        "atThreeSeconds": {
+          "pose": {
+            "x": -0.7729527590358888,
+            "y": 0,
+            "z": -0.9864252364192055,
+            "yaw": 0.5445880598719426,
+            "pitch": 0,
+            "roll": 0,
+            "time": 2.999999999999992,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          },
+          "bounds": {
+            "minX": -0.8881019254476954,
+            "maxX": -0.6578035926240822,
+            "minZ": -1.1103248744110772,
+            "maxZ": -0.8625255984273338,
+            "clearance": 0.3896751255889228
+          }
+        },
+        "contact": {
+          "pose": {
+            "x": -0.9908018854237142,
+            "y": 0,
+            "z": -1.397302528305301,
+            "yaw": -0.03644487687596918,
+            "pitch": 0,
+            "roll": 0,
+            "time": 29.999999999998938,
+            "grounded": true,
+            "fallen": false,
+            "status": "Препятствие"
+          },
+          "bounds": {
+            "minX": -1.0684517717418476,
+            "maxX": -0.9131519991055808,
+            "minZ": -1.499934467510698,
+            "maxZ": -1.2946705890999042,
+            "clearance": 0.00006553248930196709
+          }
+        },
+        "reversed": {
+          "pose": {
+            "x": -0.9716320552117214,
+            "y": 0,
+            "z": -0.7199901538305835,
+            "yaw": 0.09300433091869209,
+            "pitch": 0,
+            "roll": 0,
+            "time": 31.999999999998824,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          },
+          "bounds": {
+            "minX": -1.0546544160101936,
+            "maxX": -0.8886096944132491,
+            "minZ": -0.8264355229432205,
+            "maxZ": -0.6135447847179465,
+            "clearance": 0.4453455839898064
+          }
+        },
+        "afterTurn": {
+          "pose": {
+            "x": -0.9635194446102282,
+            "y": 0,
+            "z": -0.6997063313589589,
+            "yaw": -3.030099438608141,
+            "pitch": 0,
+            "roll": 0,
+            "time": 32.833333333332114,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          },
+          "bounds": {
+            "minX": -1.0482412578219782,
+            "maxX": -0.8787976313984782,
+            "minZ": -0.8073250166396749,
+            "maxZ": -0.5920876460782428,
+            "clearance": 0.4517587421780218
+          }
+        },
+        "departed": {
+          "pose": {
+            "x": -0.9282072936575734,
+            "y": 0,
+            "z": -0.5946522483102235,
+            "yaw": -2.8007785616953993,
+            "pitch": 0,
+            "roll": 0,
+            "time": 33.333333333332085,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          },
+          "bounds": {
+            "minX": -1.0314286688966665,
+            "maxX": -0.8249859184184802,
+            "minZ": -0.7136538783184252,
+            "maxZ": -0.47565061830202165,
+            "clearance": 0.4685713311033335
+          }
+        }
+      },
+      {
+        "id": "round",
+        "startYaw": 0,
+        "mismatchPercent": 2.4,
+        "fieldWidth": 3,
+        "fieldDepth": 3,
+        "contactSeconds": 30,
+        "reverseSeconds": 2,
+        "turnSeconds": 1.675,
+        "forwardSeconds": 0.5,
+        "duties": {
+          "contact": [
+            0.7,
+            0.7
+          ],
+          "reverse": [
+            -0.6,
+            -0.6
+          ],
+          "turn": [
+            -0.45,
+            0.45
+          ],
+          "departure": [
+            0.45,
+            0.45
+          ]
+        },
+        "minimumColliderClearance": 0.000025763723091598578,
+        "maximumStalledYawStep": 0.00033438281548886506,
+        "atThreeSeconds": {
+          "pose": {
+            "x": 0.032615027256833705,
+            "y": 0,
+            "z": -0.5548969138004545,
+            "yaw": -0.1170889090707461,
+            "pitch": 0,
+            "roll": 0,
+            "time": 2.999999999999992,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          },
+          "bounds": {
+            "minX": -0.05618002384371162,
+            "maxX": 0.12141007835737902,
+            "minZ": -0.6436701770355813,
+            "maxZ": -0.4661236505653277,
+            "clearance": 0.8563298229644187
+          }
+        },
+        "contact": {
+          "pose": {
+            "x": 0.2109732105087143,
+            "y": 0,
+            "z": -1.3991161438824276,
+            "yaw": -0.3153779186556215,
+            "pitch": 0,
+            "roll": 0,
+            "time": 29.999999999998938,
+            "grounded": true,
+            "fallen": false,
+            "status": "Препятствие"
+          },
+          "bounds": {
+            "minX": 0.11011252466525998,
+            "maxX": 0.3118338963521686,
+            "minZ": -1.4999609051527731,
+            "maxZ": -1.298271382612082,
+            "clearance": 0.00003909484722686152
+          }
+        },
+        "reversed": {
+          "pose": {
+            "x": 0.12724190642851813,
+            "y": 0,
+            "z": -1.112306419420645,
+            "yaw": -0.252726238052185,
+            "pitch": 0,
+            "roll": 0,
+            "time": 31.999999999998824,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          },
+          "bounds": {
+            "minX": 0.029785816376967353,
+            "maxX": 0.22469799648006888,
+            "minZ": -1.2097446534150558,
+            "maxZ": -1.014868185426234,
+            "clearance": 0.29025534658494423
+          }
+        },
+        "afterTurn": {
+          "pose": {
+            "x": 0.12720912238927123,
+            "y": 0,
+            "z": -1.1025743690291485,
+            "yaw": 2.8997567721985638,
+            "pitch": 0,
+            "roll": 0,
+            "time": 33.67499999999873,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          },
+          "bounds": {
+            "minX": 0.030384244342813643,
+            "maxX": 0.22403400043572883,
+            "minZ": -1.1993810622196759,
+            "maxZ": -1.0057676758386211,
+            "clearance": 0.3006189377803241
+          }
+        },
+        "departed": {
+          "pose": {
+            "x": 0.12049688307274543,
+            "y": 0,
+            "z": -1.0547186787414118,
+            "yaw": 3.0103182318637374,
+            "pitch": 0,
+            "roll": 0,
+            "time": 34.174999999998704,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          },
+          "bounds": {
+            "minX": 0.030716652735692032,
+            "maxX": 0.21027711340979882,
+            "minZ": -1.1444775148673385,
+            "maxZ": -0.9649598426154852,
+            "clearance": 0.3555224851326615
+          }
+        }
+      },
+      {
+        "id": "round",
+        "startYaw": 0.7853981633974483,
+        "mismatchPercent": 2.4,
+        "fieldWidth": 3,
+        "fieldDepth": 3,
+        "contactSeconds": 30,
+        "reverseSeconds": 2,
+        "turnSeconds": 1.675,
+        "forwardSeconds": 0.5,
+        "duties": {
+          "contact": [
+            0.7,
+            0.7
+          ],
+          "reverse": [
+            -0.6,
+            -0.6
+          ],
+          "turn": [
+            -0.45,
+            0.45
+          ],
+          "departure": [
+            0.45,
+            0.45
+          ]
+        },
+        "minimumColliderClearance": 0.000023933753418248216,
+        "maximumStalledYawStep": 0.00033438281548886506,
+        "atThreeSeconds": {
+          "pose": {
+            "x": -0.36930906366589644,
+            "y": 0,
+            "z": -0.41543367754968025,
+            "yaw": 0.6683092543267014,
+            "pitch": 0,
+            "roll": 0,
+            "time": 2.999999999999992,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          },
+          "bounds": {
+            "minX": -0.4816560813208804,
+            "maxX": -0.2569620460109125,
+            "minZ": -0.5277765876412404,
+            "maxZ": -0.30309076745812014,
+            "clearance": 0.9722234123587596
+          }
+        },
+        "contact": {
+          "pose": {
+            "x": -0.9702781322099572,
+            "y": 0,
+            "z": -1.4184541252103327,
+            "yaw": -0.019181814318310526,
+            "pitch": 0,
+            "roll": 0,
+            "time": 29.999999999998938,
+            "grounded": true,
+            "fallen": false,
+            "status": "Препятствие"
+          },
+          "bounds": {
+            "minX": -1.0517973873220632,
+            "maxX": -0.8887588770978512,
+            "minZ": -1.4999489991891324,
+            "maxZ": -1.336959251231533,
+            "clearance": 0.00005100081086761854
+          }
+        },
+        "reversed": {
+          "pose": {
+            "x": -0.9666654788210776,
+            "y": 0,
+            "z": -1.1196938566599326,
+            "yaw": 0.0434115502645522,
+            "pitch": 0,
+            "roll": 0,
+            "time": 31.999999999998824,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          },
+          "bounds": {
+            "minX": -1.0500608606026263,
+            "maxX": -0.8832700970395289,
+            "minZ": -1.2030654782623909,
+            "maxZ": -1.0363222350574743,
+            "clearance": 0.29693452173760915
+          }
+        },
+        "afterTurn": {
+          "pose": {
+            "x": -0.9638567480735495,
+            "y": 0,
+            "z": -1.110375868078496,
+            "yaw": -3.087290746664285,
+            "pitch": 0,
+            "roll": 0,
+            "time": 33.67499999999873,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          },
+          "bounds": {
+            "minX": -1.0480794958016344,
+            "maxX": -0.8796340003454646,
+            "minZ": -1.194575139288751,
+            "maxZ": -1.0261765968682413,
+            "clearance": 0.3054248607112491
+          }
+        },
+        "departed": {
+          "pose": {
+            "x": -0.9563111637214773,
+            "y": 0,
+            "z": -1.0626444800163009,
+            "yaw": -2.9767292869991113,
+            "pitch": 0,
+            "roll": 0,
+            "time": 34.174999999998704,
+            "grounded": true,
+            "fallen": false,
+            "status": "Выполнение программы"
+          },
+          "bounds": {
+            "minX": -1.0483517484970948,
+            "maxX": -0.8642705789458598,
+            "minZ": -1.1546646197085313,
+            "maxZ": -0.9706243403240705,
+            "clearance": 0.3453353802914687
+          }
+        }
+      }
+    ],
+    "clearTurns": [
+      {
+        "id": "user",
+        "mismatchPercent": 2.4,
+        "duties": [
+          0.25,
+          -0.25
+        ],
+        "seconds": 0.25833333333333336,
+        "minimumColliderClearance": 0.0030479169834216613,
+        "before": {
+          "x": 0,
+          "y": 0,
+          "z": -1.3776692994994186,
+          "yaw": 0.35,
+          "pitch": 0,
+          "roll": 0,
+          "time": 0,
+          "grounded": true,
+          "fallen": false,
+          "status": "Готов к запуску"
+        },
+        "after": {
+          "x": -0.00004388324784664184,
+          "y": 0,
+          "z": -1.3779072865047806,
+          "yaw": 0.026406055186040882,
+          "pitch": 0,
+          "roll": 0,
+          "time": 0.2583333333333333,
+          "grounded": true,
+          "fallen": false,
+          "status": "Выполнение программы"
+        },
+        "bounds": {
+          "minX": -0.07684805742380078,
+          "maxX": 0.07662597940795755,
+          "minZ": -1.4798277092649061,
+          "maxZ": -1.275986863744655,
+          "clearance": 0.020172290735093856
+        }
+      },
+      {
+        "id": "round",
+        "mismatchPercent": 2.4,
+        "duties": [
+          0.25,
+          -0.25
+        ],
+        "seconds": 0.4666666666666667,
+        "minimumColliderClearance": 0.0030296184442029084,
+        "before": {
+          "x": 0,
+          "y": 0,
+          "z": -1.3944417159048752,
+          "yaw": 0.35,
+          "pitch": 0,
+          "roll": 0,
+          "time": 0,
+          "grounded": true,
+          "fallen": false,
+          "status": "Готов к запуску"
+        },
+        "after": {
+          "x": -0.00004040484956772066,
+          "y": 0,
+          "z": -1.3946522679305018,
+          "yaw": 0.035249574786191694,
+          "pitch": 0,
+          "roll": 0,
+          "time": 0.4666666666666673,
+          "grounded": true,
+          "fallen": false,
+          "status": "Выполнение программы"
+        },
+        "bounds": {
+          "minX": -0.08280921266647263,
+          "maxX": 0.0827284029673372,
+          "minZ": -1.4773971048187975,
+          "maxZ": -1.311907431042206,
+          "clearance": 0.02260289518120251
+        }
+      }
+    ],
+    "circularBorders": [
+      {
+        "id": "legacy",
+        "startYaw": 0,
+        "mismatchPercent": 2.4,
+        "diameter": 1.2,
+        "contactSeconds": 8,
+        "reverseSeconds": 2,
+        "turnSeconds": 0.016666666666666666,
+        "inwardSeconds": 0.75,
+        "duties": {
+          "contact": 0.6,
+          "reverse": -0.6,
+          "turnMagnitude": 0.45,
+          "inward": 0.35
+        },
+        "minimumColliderClearance": 0.000005283609924799926,
+        "firstBlocked": 1.2333333333333314,
+        "reverseDistance": 0.824038943908305,
+        "inwardProgress": 0.1366517041191761,
+        "contact": {
+          "x": 0.018858383542088908,
+          "y": 0,
+          "z": -0.4993380856959477,
+          "yaw": -0.08207451625453036,
+          "pitch": 0,
+          "roll": 0,
+          "time": 8.000000000000187,
+          "grounded": true,
+          "fallen": false,
+          "status": "Препятствие"
+        },
+        "reversed": {
+          "x": 0.0021032753726750605,
+          "y": 0,
+          "z": 0.3245305005650809,
+          "yaw": 0.041241049635767406,
+          "pitch": 0,
+          "roll": 0,
+          "time": 10.000000000000073,
+          "grounded": true,
+          "fallen": false,
+          "status": "Выполнение программы"
+        },
+        "afterTurn": {
+          "x": 0.002282132801140084,
+          "y": 0,
+          "z": 0.3302218839663262,
+          "yaw": 0.025987879130287193,
+          "pitch": 0,
+          "roll": 0,
+          "time": 10.016666666666739,
+          "grounded": true,
+          "fallen": false,
+          "status": "Выполнение программы"
+        },
+        "departed": {
+          "x": 0.00760364020342467,
+          "y": 0,
+          "z": 0.1934286745042054,
+          "yaw": -0.04947346925331097,
+          "pitch": 0,
+          "roll": 0,
+          "time": 10.766666666666696,
+          "grounded": true,
+          "fallen": false,
+          "status": "Выполнение программы"
+        }
+      },
+      {
+        "id": "legacy",
+        "startYaw": 0.35,
+        "mismatchPercent": 2.4,
+        "diameter": 1.2,
+        "contactSeconds": 8,
+        "reverseSeconds": 2,
+        "turnSeconds": 0.016666666666666666,
+        "inwardSeconds": 0.75,
+        "duties": {
+          "contact": 0.6,
+          "reverse": -0.6,
+          "turnMagnitude": 0.45,
+          "inward": 0.35
+        },
+        "minimumColliderClearance": 0.000005283609924799926,
+        "firstBlocked": 1.2333333333333314,
+        "reverseDistance": 0.8240389439083051,
+        "inwardProgress": 0.1366517041191761,
+        "contact": {
+          "x": -0.15350688385629432,
+          "y": 0,
+          "z": -0.4755310705569555,
+          "yaw": 0.2679254837454691,
+          "pitch": 0,
+          "roll": 0,
+          "time": 8.000000000000187,
+          "grounded": true,
+          "fallen": false,
+          "status": "Препятствие"
+        },
+        "reversed": {
+          "x": 0.11325655658888037,
+          "y": 0,
+          "z": 0.3041338882037731,
+          "yaw": 0.39124104963576645,
+          "pitch": 0,
+          "roll": 0,
+          "time": 10.000000000000073,
+          "grounded": true,
+          "fallen": false,
+          "status": "Выполнение программы"
+        },
+        "afterTurn": {
+          "x": 0.1153761332663458,
+          "y": 0,
+          "z": 0.30941888864918754,
+          "yaw": 0.3759878791302861,
+          "pitch": 0,
+          "roll": 0,
+          "time": 10.016666666666739,
+          "grounded": true,
+          "fallen": false,
+          "status": "Выполнение программы"
+        },
+        "departed": {
+          "x": 0.07346892051191188,
+          "y": 0,
+          "z": 0.179094347157054,
+          "yaw": 0.300526530746688,
+          "pitch": 0,
+          "roll": 0,
+          "time": 10.766666666666696,
+          "grounded": true,
+          "fallen": false,
+          "status": "Выполнение программы"
+        }
+      },
+      {
+        "id": "user",
+        "startYaw": 0,
+        "mismatchPercent": 2.4,
+        "diameter": 1.2,
+        "contactSeconds": 8,
+        "reverseSeconds": 2,
+        "turnSeconds": 0.016666666666666666,
+        "inwardSeconds": 0.75,
+        "duties": {
+          "contact": 0.6,
+          "reverse": -0.6,
+          "turnMagnitude": 0.45,
+          "inward": 0.35
+        },
+        "minimumColliderClearance": 0.00026110224127318116,
+        "firstBlocked": 1.4583333333333306,
+        "reverseDistance": 0.6780394428741722,
+        "inwardProgress": 0.11085205054765038,
+        "contact": {
+          "x": 0.023341017761922142,
+          "y": 0,
+          "z": -0.4914799543911898,
+          "yaw": -0.10010054032052762,
+          "pitch": 0,
+          "roll": 0,
+          "time": 8.000000000000187,
+          "grounded": true,
+          "fallen": false,
+          "status": "Препятствие"
+        },
+        "reversed": {
+          "x": -0.00024057063838100836,
+          "y": 0,
+          "z": 0.1861492914222096,
+          "yaw": 0.029966785583535674,
+          "pitch": 0,
+          "roll": 0,
+          "time": 10.000000000000073,
+          "grounded": true,
+          "fallen": false,
+          "status": "Выполнение программы"
+        },
+        "afterTurn": {
+          "x": -0.00014834059499818327,
+          "y": 0,
+          "z": 0.19083586735550287,
+          "yaw": 0.01399324246439097,
+          "pitch": 0,
+          "roll": 0,
+          "time": 10.016666666666739,
+          "grounded": true,
+          "fallen": false,
+          "status": "Выполнение программы"
+        },
+        "departed": {
+          "x": 0.005849421054512763,
+          "y": 0,
+          "z": 0.07976969629669872,
+          "yaw": -0.06491612856553323,
+          "pitch": 0,
+          "roll": 0,
+          "time": 10.766666666666696,
+          "grounded": true,
+          "fallen": false,
+          "status": "Выполнение программы"
+        }
+      },
+      {
+        "id": "user",
+        "startYaw": 0.35,
+        "mismatchPercent": 2.4,
+        "diameter": 1.2,
+        "contactSeconds": 8,
+        "reverseSeconds": 2,
+        "turnSeconds": 0.016666666666666666,
+        "inwardSeconds": 0.75,
+        "duties": {
+          "contact": 0.6,
+          "reverse": -0.6,
+          "turnMagnitude": 0.45,
+          "inward": 0.35
+        },
+        "minimumColliderClearance": 0.0002611022412732922,
+        "firstBlocked": 1.4583333333333306,
+        "reverseDistance": 0.678039442874172,
+        "inwardProgress": 0.11085205054765034,
+        "contact": {
+          "x": -0.14660148359340838,
+          "y": 0,
+          "z": -0.46968644188089975,
+          "yaw": 0.2498994596794721,
+          "pitch": 0,
+          "roll": 0,
+          "time": 8.000000000000187,
+          "grounded": true,
+          "fallen": false,
+          "status": "Препятствие"
+        },
+        "reversed": {
+          "x": 0.06360419839485429,
+          "y": 0,
+          "z": 0.17494605602233734,
+          "yaw": 0.3799667855835357,
+          "pitch": 0,
+          "roll": 0,
+          "time": 10.000000000000073,
+          "grounded": true,
+          "fallen": false,
+          "status": "Выполнение программы"
+        },
+        "afterTurn": {
+          "x": 0.0652978533929126,
+          "y": 0,
+          "z": 0.1793168720911028,
+          "yaw": 0.363993242464391,
+          "pitch": 0,
+          "roll": 0,
+          "time": 10.016666666666739,
+          "grounded": true,
+          "fallen": false,
+          "status": "Выполнение программы"
+        },
+        "departed": {
+          "x": 0.032847640486089694,
+          "y": 0,
+          "z": 0.07292772235876523,
+          "yaw": 0.2850838714344662,
+          "pitch": 0,
+          "roll": 0,
+          "time": 10.766666666666696,
+          "grounded": true,
+          "fallen": false,
+          "status": "Выполнение программы"
+        }
+      },
+      {
+        "id": "round",
+        "startYaw": 0,
+        "mismatchPercent": 2.4,
+        "diameter": 1.2,
+        "contactSeconds": 8,
+        "reverseSeconds": 2,
+        "turnSeconds": 1.6333333333333333,
+        "inwardSeconds": 0.75,
+        "duties": {
+          "contact": 0.6,
+          "reverse": -0.6,
+          "turnMagnitude": 0.45,
+          "inward": 0.35
+        },
+        "minimumColliderClearance": 0.000002479350916240186,
+        "firstBlocked": 3.3083333333333242,
+        "reverseDistance": 0.2990155888153339,
+        "inwardProgress": 0.054324584318607455,
+        "contact": {
+          "x": 0.027462233363992075,
+          "y": 0,
+          "z": -0.5093847014395246,
+          "yaw": -0.12191478237406461,
+          "pitch": 0,
+          "roll": 0,
+          "time": 8.000000000000187,
+          "grounded": true,
+          "fallen": false,
+          "status": "Препятствие"
+        },
+        "reversed": {
+          "x": 0.00042733798758212043,
+          "y": 0,
+          "z": -0.21159377346056923,
+          "yaw": -0.05919205266091122,
+          "pitch": 0,
+          "roll": 0,
+          "time": 10.000000000000073,
+          "grounded": true,
+          "fallen": false,
+          "status": "Выполнение программы"
+        },
+        "afterTurn": {
+          "x": 0.0002217762791599683,
+          "y": 0,
+          "z": -0.2021760951278162,
+          "yaw": -3.126787256391646,
+          "pitch": 0,
+          "roll": 0,
+          "time": 11.633333333333313,
+          "grounded": true,
+          "fallen": false,
+          "status": "Выполнение программы"
+        },
+        "departed": {
+          "x": -0.005429735685368007,
+          "y": 0,
+          "z": -0.14775189740836858,
+          "yaw": 3.0234467795475264,
+          "pitch": 0,
+          "roll": 0,
+          "time": 12.38333333333327,
+          "grounded": true,
+          "fallen": false,
+          "status": "Выполнение программы"
+        }
+      },
+      {
+        "id": "round",
+        "startYaw": 0.35,
+        "mismatchPercent": 2.4,
+        "diameter": 1.2,
+        "contactSeconds": 8,
+        "reverseSeconds": 2,
+        "turnSeconds": 1.6333333333333333,
+        "inwardSeconds": 0.75,
+        "duties": {
+          "contact": 0.6,
+          "reverse": -0.6,
+          "turnMagnitude": 0.45,
+          "inward": 0.35
+        },
+        "minimumColliderClearance": 0.0000024793509164622307,
+        "firstBlocked": 3.3083333333333242,
+        "reverseDistance": 0.29901558881533363,
+        "inwardProgress": 0.054324584318607594,
+        "contact": {
+          "x": -0.1488696246189818,
+          "y": 0,
+          "z": -0.48791882848254114,
+          "yaw": 0.22808521762593692,
+          "pitch": 0,
+          "roll": 0,
+          "time": 8.000000000000187,
+          "grounded": true,
+          "fallen": false,
+          "status": "Препятствие"
+        },
+        "reversed": {
+          "x": -0.07215361134615669,
+          "y": 0,
+          "z": -0.19891195025625327,
+          "yaw": 0.2908079473390901,
+          "pitch": 0,
+          "roll": 0,
+          "time": 10.000000000000073,
+          "grounded": true,
+          "fallen": false,
+          "status": "Выполнение программы"
+        },
+        "afterTurn": {
+          "x": -0.06911740915423298,
+          "y": 0,
+          "z": -0.18999475355297646,
+          "yaw": -2.7767872563916436,
+          "pitch": 0,
+          "roll": 0,
+          "time": 11.633333333333313,
+          "grounded": true,
+          "fallen": false,
+          "status": "Выполнение программы"
+        },
+        "departed": {
+          "x": -0.05576434720952041,
+          "y": 0,
+          "z": -0.13693225623527186,
+          "yaw": -2.909738527632058,
+          "pitch": 0,
+          "roll": 0,
+          "time": 12.38333333333327,
+          "grounded": true,
+          "fallen": false,
+          "status": "Выполнение программы"
+        }
+      }
+    ],
+    "explicitMismatch": {
+      "mismatchPercent": 2.4,
+      "seconds": 3,
+      "duty": 0.5,
+      "end": {
+        "x": 0.06819784964170095,
+        "y": 0,
+        "z": -0.8395759317943358,
+        "yaw": -0.1616471310089224,
+        "pitch": 0,
+        "roll": 0,
+        "time": 2.999999999999992,
+        "grounded": true,
+        "fallen": false,
+        "status": "Выполнение программы"
+      },
+      "repeatable": true
+    }
+  },
+  "sourceSha256": {
+    "src/physics.js": "d3fdc5654e360c304fe0e9012cd0ecfabe50f78ecc44d7787af4761956272ea3",
+    "src/drive-model-v17.js": "96d816b71ca0caeb4c8d7dee849e8ad0e96228d4dbd27a3f3cc2166d61100d3d",
+    "src/robot-presets-v14.js": "7cc645041e653d6482feb172f7d8729ae085c2422c3458abf244bf6335a59b62",
+    "src/catalog.js": "1e83bd3cad7ddcafff495243ecc0f920e4b6321674e16bc305d4823f9b2fa9e5",
+    "src/robot-model.js": "9a9f02877c15a24eb926ccac291609b2f69aa73c7c4ae73e2980639fbf3b0410",
+    "src/robot-contact-v15.js": "359a45c55f15e2f9fa21b3d06ac6bea6d7c0756b2dfeb106a2caa2443a641a5b",
+    "src/wheel-parts-v21.js": "e170311797198d25f6f1fa7fa624243708c2ccc100af3b5a85d044116b24e357",
+    "assets/wheel-v21/generated.js": "6770d297d4e524894b32e8fab5fe45c070840c105830bc6aa489d8a1728a9bf0",
+    "src/layout-settings-v6.js": "aa8f399013141de203bbe6abdb1f41a7a9a3033673b24d62cc6db98d65101168",
+    "src/round-platform-v8.js": "2e89080c02061d2eae7100b98d492370197478bfe65d74604c6667ee77f2ef90",
+    "src/field-geometry-v8.js": "569beb24b86669fe7ac11c7f2fbb69c405e351e97193f895bdf2081305d87c9e",
+    "src/field-surfaces-v19.js": "4211dff8a2bc61ea337c5a4f4459a2b384c4ffd1f046c5f319b38970ce1b2343",
+    "src/field-runtime-v9.js": "55613741a80d1b408a653b345274b3ca63ea3487216f78960b9fdff26a95c703",
+    "src/field-properties-v10.js": "843654b7a6c7c2998bb524d2078938bc5bc1f1df4be237e76e7c766c658772f0",
+    "qa/terrain-drive-v24.test.mjs": "9d211a263179974d2a3228cf0242f8600d34464f35a32a1faae15d7dd80d26b1"
+  },
+  "sourceChangedDuringRun": [],
+  "physicalDeviceTest": false,
+  "scope": "Actual 120 Hz production physics, TT/N20 default and explicit motor mismatch, five metre straight travel, 7/10/15/20 degree terrain entries and transitions, real collider floor bounds and sustained steering stress; square and circular border contact with TT/N20/legacy robot, reverse escape and physically clear turn-away. No reset, pose clamping or guided path is used while a scenario runs.",
+  "limitations": [
+    "20 degree entry is intentionally blocked by the stock line-sensor geometry.",
+    "TT has a separate breakover limit on a sharp 15 degree ridge.",
+    "Motor torque and contact materials remain documented educational estimates, not calibrated hardware.",
+    "The owner-reported complete fall through the floor was not reproduced; the stress criterion guards finite collider clearance.",
+    "The stress bound allows up to 5 mm of transient numerical collider penetration into the floor; it does not claim zero mesh intersection."
+  ]
+}

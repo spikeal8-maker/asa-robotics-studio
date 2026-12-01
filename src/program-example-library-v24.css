@@ -1,0 +1,19 @@
+.program-editor .ps-example-list{display:block;padding:4px;min-width:250px}
+.ps-example-library-actions{display:flex;align-items:center;gap:3px;padding:0 3px 5px;color:#6b778a;font-size:11px}
+.ps-example-library-actions>span{flex:1}
+.ps-example-library-actions>button{display:grid;place-items:center;width:25px;height:25px;padding:4px;border:0;border-radius:5px;background:transparent;color:#56677e;cursor:pointer}
+.ps-example-library-actions>button:hover,.ps-example-library-actions>button:focus-visible{background:#eaf0fd;color:#435ddd}
+.ps-example-library-actions svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ps-example-folder{margin:0}
+.ps-example-folder>summary{display:flex;align-items:center;gap:5px;min-height:29px;padding:4px 6px;border-radius:5px;list-style:none;cursor:pointer;color:#34445c;font-size:12px;font-weight:600}
+.ps-example-folder>summary::-webkit-details-marker{display:none}
+.ps-example-folder>summary:before{content:'';width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);margin-right:3px;transition:transform .12s}
+.ps-example-folder[open]>summary:before{transform:rotate(45deg)}
+.ps-example-folder>summary>span{flex:1}
+.ps-example-folder>summary>small{font-size:10px;font-weight:400;color:#7e8ba0}
+.ps-example-folder>summary:hover,.ps-example-folder>summary:focus-visible{background:#eef2fc;outline-color:#647aee}
+.ps-example-folder-body{margin-left:8px;padding-left:3px;border-left:1px solid #e7ecf4}
+.program-editor .ps-example-folder-body>[data-example]{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:32px;padding:5px 8px;text-align:left;white-space:normal}
+.ps-example-level{font-size:10px;line-height:1.2;font-weight:400;color:#7b879a}
+.ps-example-folder-body>[data-example]:hover .ps-example-level,.ps-example-folder-body>[data-example]:focus .ps-example-level{color:#5164b1}
+@media (max-width:520px){.program-editor .ps-example-list{min-width:0}.ps-example-folder>summary{min-height:32px}}

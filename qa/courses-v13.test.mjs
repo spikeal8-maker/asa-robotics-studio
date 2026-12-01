@@ -35,9 +35,10 @@ function routePoseDistance(point,marks){let minimum=Infinity;for(const mark of m
 test('catalogue replaces S and exposes all four reference courses without duplicate or raster presets',()=>{
  for(const id of ids){assert.equal(FIELD_PRESETS.filter(p=>p.id===id).length,1);const p=createFieldPresetV9(id);assert.ok(p);assert.equal(p.field.image,undefined);assert.equal(p.field.preset,id);assert.ok(p.field.courseNote.length>70);}
  assert.equal(REFERENCE_COURSE_SPECS['s-line'].scale,'dimensioned-reference');for(const id of ids.slice(1))assert.equal(REFERENCE_COURSE_SPECS[id].scale,'chosen');
- // V22 preserves all 26 earlier fields and adds exactly five paired lessons.
- assert.equal(FIELD_PRESETS.length,31);assert.equal(new Set(FIELD_PRESETS.map(p=>p.id)).size,31);
- assert.equal(FIELD_PRESETS.filter(p=>!p.id.startsWith('lesson-')).length,26);
+ // Preserve the 26 original fields and five v22 lessons, then add six v24 test fields.
+ assert.equal(FIELD_PRESETS.length,37);assert.equal(new Set(FIELD_PRESETS.map(p=>p.id)).size,37);
+ assert.deepEqual(FIELD_PRESETS.filter(p=>p.id.startsWith('campus-')).map(p=>p.id).sort(),['campus-arm-articulated-v24','campus-arm-parallel-v24','campus-levels-v24','campus-maze-v24','campus-objects-v24','campus-v24']);
+ assert.equal(FIELD_PRESETS.filter(p=>!p.id.startsWith('lesson-')&&!p.id.startsWith('campus-')).length,26);
  assert.deepEqual(FIELD_PRESETS.filter(p=>p.id.startsWith('lesson-')).map(p=>p.id).sort(),['lesson-ball-gate','lesson-distance','lesson-push-block','lesson-shuttle','lesson-square']);
  assert.deepEqual(FIELD_PRESETS.filter(p=>p.id.startsWith('arm-')).map(p=>p.id).sort(),['arm-articulated','arm-articulated-draw','arm-articulated-long','arm-articulated-long-draw','arm-articulated-long-sort','arm-articulated-sort','arm-parallel','arm-parallel-draw','arm-parallel-sort']);
  assert.equal(createFieldPresetV9('multilevel').field.preset,'multilevel');

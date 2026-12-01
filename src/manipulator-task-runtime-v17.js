@@ -5,7 +5,15 @@ import {emitFieldExperienceEvent} from './field-experience-v12.js';
 
 const contexts=new WeakMap();
 const number=(value,fallback=0)=>Number.isFinite(Number(value))?Number(value):fallback;
-function taskCount(state){const match=/^arm-(?:articulated(?:-long)?|parallel)(-sort)?$/.exec(state.field?.preset||'');return state.robot?.manipulator&&match?(match[1]?3:2):0;}
+function taskCount(state){
+ if(!state.robot?.manipulator)return 0;
+ const preset=state.field?.preset||'',match=/^arm-(?:articulated(?:-long)?|parallel)(-sort)?$/.exec(preset);if(match)return match[1]?3:2;
+ if(!/^campus-arm-(?:articulated|parallel)-v24$/.test(preset))return 0;
+ // Explicit campus lessons use the same physical capture/release observer.
+ // Their real, paired objects determine the count: joint and drawing lessons
+ // contain no cubes and therefore cannot claim a completed placement task.
+ let count=0;while(count<3&&(state.objects||[]).some(object=>object.id==='arm-cube-'+count&&object.material==='foam')&&(state.objects||[]).some(object=>object.id==='arm-place-'+count&&object.type==='zone'))count++;return count;
+}
 function isTask(state){return taskCount(state)>0;}
 function context(state){let value=contexts.get(state);if(!value){value={held:null,picked:new Set(),released:new Set(),settling:new Map()};contexts.set(state,value);}return value;}
 

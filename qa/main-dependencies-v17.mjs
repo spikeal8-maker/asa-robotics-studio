@@ -1,3 +1,8 @@
+import {studioObserverKindsV24,studioObserverVisibleV24,studioFieldDockCollapsedV24,programPreviewToggleMarkupV24,syncStudioLayoutV24} from '../src/studio-layout-v24.js';
+import {campusDefaultLessonV24,campusLessonDefinitionV24,prepareCampusRobotV24,createCampusLessonSceneV24} from '../src/lesson-campus-v24.js';
+import {programLessonWorkspaceV24} from '../src/program-lessons-v24.js';
+import {generateProgramCodeV14} from '../src/program-runtime-v14.js';
+import {programCodeKeyV17,programSourceFingerprintV17} from '../src/program-ui-state-v17.js';
 import {manipulatorSelectionPresetsV23} from '../src/manipulator-ui-v15.js';
 import {observationHeaderMarkupV23,updateObservationPanelsV23,createObservationPickerV23} from '../src/observation-panels-v23.js';
 import {studioHelpMarkupV23} from '../src/studio-help-v23.js';
@@ -24,7 +29,7 @@ import {prepareSourceProgramV17,stepSourceProgramV17,resetSourceProgramV17} from
 import {normalizeManipulator,MANIPULATOR_PRESETS,setManipulatorTool,setManipulatorToolActive,setManipulatorSensorV20} from '../src/manipulator-v15.js';
 import {applyAuthoredFieldPatchV18,addAuthoredFieldObjectV18,cleanAuthoredFieldObjectV18} from '../src/field-authoring-v18.js';
 
-export const MAIN_DEPENDENCIES_V17=Object.freeze({manipulatorSelectionPresetsV23,
+export const MAIN_DEPENDENCIES_V17=Object.freeze({studioObserverKindsV24,studioObserverVisibleV24,studioFieldDockCollapsedV24,programPreviewToggleMarkupV24,syncStudioLayoutV24,campusDefaultLessonV24,campusLessonDefinitionV24,prepareCampusRobotV24,createCampusLessonSceneV24,programLessonWorkspaceV24,generateProgramCodeV14,programCodeKeyV17,programSourceFingerprintV17,manipulatorSelectionPresetsV23,
  diagnostics:null,observationHeaderMarkupV23,updateObservationPanelsV23,createObservationPickerV23,studioHelpMarkupV23,manipulatorTaskLayoutV19,manipulatorTaskProgramV19,isRobotPoseLockedV19,resetMotorTelemetryV19,SMART_TCRT_AO_V19,
  normalizeDriveModelV17,templateProgramV17,templateProgramV19,templateFoamTaskV17,
  studentProjectTransportV17,sourceExecutionNoticeV17,prepareSourceProgramV17,stepSourceProgramV17,resetSourceProgramV17,

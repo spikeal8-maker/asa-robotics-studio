@@ -12,9 +12,9 @@ export function fieldColorSelect(value,{scope='setting',key='lineColor',label='�
  return fieldSwatchSelectV19(selected,{scope,key,label,disabled,className:'fu-color-select',choices});
 }
 
-export function drawingWidthInput(value,{label='Толщина, мм',scope='setting'}={}){
+export function drawingWidthInput(value,{label='Толщина, мм',scope='setting',noScrub=false}={}){
  const width=Math.max(5,Math.min(80,Math.round(Number(value)*1000)||20));
- return '<label class="fu-width-input"><span>'+esc(label)+'</span><input type="number" '+(scope==='property'?'data-fu-property':'data-fu-setting')+'="lineWidth" aria-label="Толщина линии, мм" min="5" max="80" step="1" value="'+width+'"></label>';
+ return '<label class="fu-width-input" title="Толщина линии, миллиметры"><span>'+esc(label)+'</span><input type="number" '+(noScrub?'data-fu-no-scrub ':'')+(scope==='property'?'data-fu-property':'data-fu-setting')+'="lineWidth" aria-label="Толщина линии, мм" min="5" max="80" step="1" value="'+width+'"></label>';
 }
 
 export function courseLineMarks(lines=[]){

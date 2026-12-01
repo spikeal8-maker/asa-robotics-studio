@@ -1,0 +1,155 @@
+{
+  "revision": 24,
+  "status": "PASS",
+  "reviewer": "/root/release_integrity",
+  "independentFromImplementation": true,
+  "createdAt": "2026-12-01T10:31:54.970Z",
+  "baseCommit": "fb051f03fafd9d3476a187d85e3bdb2a81117fb6",
+  "scope": "Bounded field-authoring and catalog delta review: track preview/placement guides, field overview camera, stroke selection and support movement, fixed foam dimensions, ball framing, can hover, control CSS and related tests. This receipt does not review the complete release or campus integration.",
+  "releaseReviewed": false,
+  "productionFilesEditedByReviewer": [],
+  "receiptPath": "docs/execution/review-field-v24.json",
+  "methods": [
+    "Read source and diffs against base commit",
+    "Read relevant regression-test implementation",
+    "Run independent bounded production scene/model probes without executing report-writing suites",
+    "Compare generated control markup with stylesheet selectors",
+    "Check scoped SHA-256 stability before receipt write"
+  ],
+  "checks": [
+    {
+      "name": "Floating palette wrapper and button remain displayed by the new stylesheet",
+      "passed": true,
+      "method": "Inspect actual generated control markup and specific CSS selectors; no browser computed-style claim."
+    },
+    {
+      "name": "Actual scene selection follows a moved can-bound stroke",
+      "passed": true,
+      "method": "createView plus production line sampler, fakeDom raster harness, no repository test/report mutation",
+      "supportTranslationXMetres": 0.4,
+      "contourCenterXMetres": 0.4000000059604645,
+      "maximumCoordinateErrorMetres": 1.4066696141235013e-8
+    },
+    {
+      "name": "Catalogue can contains no rotating floor-shadow mesh",
+      "passed": true,
+      "method": "Inspect actual production catalog and field model trees",
+      "catalogShadowPresent": false,
+      "fieldShadowPresent": true
+    },
+    {
+      "name": "V24-04 matches the owner-requested stroke contour and whole-stroke editing scope",
+      "passed": true,
+      "method": "Read final requirement after parent confirmed that handles were its earlier interpretation",
+      "requirement": "| V24-04 | Нарисованная полоса выделяется контуром по форме самого штриха, без большого круглого ореола. | Короткие/длинные/кривые линии, перенос, удаление, undo/redo; указатель корректно выбирает нужный штрих. |"
+    }
+  ],
+  "findings": [
+    {
+      "id": "FIELD-V24-R1",
+      "severity": "P2",
+      "status": "closed",
+      "source": "src/field-authoring-v24.css",
+      "problem": "The broad direct-child span rule hid both the caption and the palette wrapper/button in the floating drawing toolbar.",
+      "resolution": "Hide only fu-control-label, keep fu-color-input displayed and compact the actual palette button.",
+      "verification": {
+        "name": "Floating palette wrapper and button remain displayed by the new stylesheet",
+        "passed": true,
+        "method": "Inspect actual generated control markup and specific CSS selectors; no browser computed-style claim."
+      }
+    },
+    {
+      "id": "FIELD-V24-R2",
+      "severity": "P2",
+      "status": "closed",
+      "source": "src/scene.js:updateFieldSelection",
+      "problem": "Line selection cache used decal-only supports and stayed at x=0 after its can/cup support moved.",
+      "before": {
+        "supportTranslationXMetres": 0.4,
+        "actualContourCenterXMetres": 0,
+        "expectedContourCenterXMetres": 0.4,
+        "cachedContourUnchanged": true
+      },
+      "resolution": "Line contour cache now uses linesKey, which includes the actual ink-support dependencies.",
+      "verification": {
+        "name": "Actual scene selection follows a moved can-bound stroke",
+        "passed": true,
+        "method": "createView plus production line sampler, fakeDom raster harness, no repository test/report mutation",
+        "supportTranslationXMetres": 0.4,
+        "contourCenterXMetres": 0.4000000059604645,
+        "maximumCoordinateErrorMetres": 1.4066696141235013e-8
+      },
+      "regressionTest": "qa/field-authoring-v24.test.mjs: a stroke selection follows its movable can support after the real line mesh is rebuilt"
+    },
+    {
+      "id": "FIELD-V24-R3",
+      "severity": "P3",
+      "status": "closed",
+      "source": "src/scene.js:buildFieldCatalogObjectV24",
+      "problem": "Two-axis can preview rotation also tilted its visible ground-shadow plane into the view.",
+      "before": {
+        "shadowWidthMetres": 0.09945,
+        "shadowHeightMetres": 0.09945,
+        "normal": [
+          0.09879987490834528,
+          0.20322183678549427,
+          0.9741352420334795
+        ],
+        "opacity": 0.2
+      },
+      "resolution": "The catalog factory removes and disposes the can floor shadow; the placed field model retains its shadow.",
+      "verification": {
+        "name": "Catalogue can contains no rotating floor-shadow mesh",
+        "passed": true,
+        "method": "Inspect actual production catalog and field model trees",
+        "catalogShadowPresent": false,
+        "fieldShadowPresent": true
+      },
+      "regressionTest": "qa/catalog-v24.test.mjs: a tumbling catalogue can cannot rotate a floor-shadow plane into view"
+    },
+    {
+      "id": "FIELD-V24-R4",
+      "severity": "documentation",
+      "status": "closed",
+      "source": "docs/requirements-v24.md:V24-04",
+      "problem": "The early requirement wording promised line handles that were not implemented.",
+      "resolution": "Parent confirmed the owner requested normal contour/selection/move/delete, not line resize handles, and corrected its own interpretation. Whole-stroke movement and thickness controls remain the agreed behavior.",
+      "verification": {
+        "name": "V24-04 matches the owner-requested stroke contour and whole-stroke editing scope",
+        "passed": true,
+        "method": "Read final requirement after parent confirmed that handles were its earlier interpretation",
+        "requirement": "| V24-04 | Нарисованная полоса выделяется контуром по форме самого штриха, без большого круглого ореола. | Короткие/длинные/кривые линии, перенос, удаление, undo/redo; указатель корректно выбирает нужный штрих. |"
+      }
+    }
+  ],
+  "openFindings": [],
+  "sourceSha256": {
+    "src/field-authoring-v24.js": "d332fdf098ee476957345c4f4c70c7b488f3f1515b3e9b11873bdef226fb04d9",
+    "src/field-authoring-v24.css": "6fcb81f61f295cc1cdeea2659b89c841ca6f123256f9641bfea19e2b2fdcd8e9",
+    "src/scene.js": "061390fbbf617d3d444505aa7ed5b1167103fda86cc3172eef21699603e87477",
+    "src/component-preview.js": "9d7488bdbdfd7292b2410a04ebe7736ab4346e920cf011c91495f600ff9e9053",
+    "src/field-ui-v9.js": "8ab203e251d52346898ea6b6b28343a57ca850a8e28e0efcf8d9cdbfd6bfb2c4",
+    "src/field-properties-v10.js": "843654b7a6c7c2998bb524d2078938bc5bc1f1df4be237e76e7c766c658772f0",
+    "src/field-controls-v14.js": "4a82dfd61688057fa4bd5295bd034b50ea484407fb2610abcb1070ec2056548b",
+    "src/field-inspector-v19.js": "1ffea7f447004a69b5830e1d8b03be49e22e0f3e93c2dcfd3971c48360550a1c",
+    "src/field-inspector-v19.css": "e952656586f1ff3070827987b0ef325ae5007383a38712a3dee784097a133f04",
+    "src/field-surfaces-v19.js": "4211dff8a2bc61ea337c5a4f4459a2b384c4ffd1f046c5f319b38970ce1b2343",
+    "src/field-decal-projection-v23.js": "90f687f6ac34e3814f2b6339808fb875434a9a8e7232489822c9305b39e988fc",
+    "src/field-geometry-v8.js": "569beb24b86669fe7ac11c7f2fbb69c405e351e97193f895bdf2081305d87c9e",
+    "src/field-interaction-v10.js": "534df448ff54f0e875c2660fceefb747f4ba2a71b01ae5d160679f4196740b0f",
+    "qa/field-authoring-v24.test.mjs": "f16680b65f6c41d1d318289ae6be2409680858e49770012cd3a9b578fe15924b",
+    "qa/catalog-v24.test.mjs": "9ae54143630014affc5cf24bb5159dfaa26bf3dc472ecc978bec9c876b2e8ba5",
+    "qa/previews-v14.test.mjs": "0f7da54062e5ba80c25124cedf49e0da6b5ff84564c7dd8d91aec4d1b226dce9",
+    "qa/dom-harness-v16.mjs": "c44acd188a8e5a1c34cacf6edd150f3a5e2cd3d388a801f90bd3dd33c96260cf",
+    "docs/requirements-v24.md": "239322c448c7f1998fcacc4ecf8f914c43b07c577ea59795c58141690ec01cda"
+  },
+  "staleSources": [],
+  "fullGateRun": false,
+  "browserRun": false,
+  "physicalDeviceTest": false,
+  "limitations": [
+    "Browser rendering, actual pointer workflows and the full release gate are separate owner/root verification.",
+    "The palette closure probe inspects actual markup and CSS; it is not a computed-style browser measurement.",
+    "No claim is made about unrelated source files, all lessons, runtime diagnostics, physics, deployment or GitHub state."
+  ]
+}

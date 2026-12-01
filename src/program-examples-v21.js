@@ -1,8 +1,37 @@
 import {templateProgramV19,templateArmProgramV15} from './program-runtime-v14.js';
 import {programSensorCapabilitiesV20} from './manipulator-inputs-v20.js';
 import {LESSON_FIELDS_V22,lessonDefinitionV22,lessonProgramWorkspaceV22} from './lesson-fields-v22.js';
+import {CAMPUS_LESSONS_V24,campusLessonDefinitionV24} from './lesson-campus-v24.js';
+import {programLessonWorkspaceV24} from './program-lessons-v24.js';
 
-const example=(id,title,family,controls=['simple'],requirements=[],minimumLines=0,description='')=>Object.freeze({id,title,family,controls,requirements,minimumLines,description});
+const field=(id,label)=>Object.freeze({id,label});
+const emptyFields=[field('empty','Пустое поле')],lineFields=[field('line','Кольцевая линия')],armFields=[field('arm-articulated','Угловой · кубики'),field('arm-parallel','Параллельный · кубики'),field('arm-articulated-long','Длиннорычажный · кубики')];
+const compatibility={
+ avoid:{fields:[field('garage','Гараж'),field('empty','Пустое поле')],start:'На свободном участке перед стенкой; дальномер направлен вперёд. На пустом поле сначала добавьте препятствие. Это реакция на препятствие, а не готовое решение любого лабиринта.'},
+ line:{fields:lineFields,start:'На линии у стартовой метки, два датчика по её сторонам. Подберите скорость и коэффициент для своей сборки.'},
+ 'line-analog-one':{fields:lineFields,start:'Поставьте левый датчик на правый край линии, нос робота — по направлению трассы.'},
+ 'line-digital':{fields:lineFields,start:'На стартовой метке, линия между двумя датчиками. Проверьте их порог по светлому и тёмному участкам.'},
+ square:{fields:emptyFields,start:'В центре поля, носом к верхнему краю; оставьте не менее 1,5 м свободного места впереди и справа. Время поворота зависит от сборки.'},
+ 'keyboard-drive':{fields:[field('campus-v24','Большой испытательный полигон · 10 × 10'),...emptyFields],start:'Любая свободная отмеченная площадка. Двигайтесь клавишами или экранными стрелками; препятствия остаются физическими.'},
+ 'pointer-drive':{fields:[field('campus-v24','Большой испытательный полигон · 10 × 10'),...emptyFields],start:'Любая свободная площадка; указатель в центре, движение запускается его отклонением.'},
+ 'distance-stop':{fields:[field('lesson-distance','Стоп перед стенкой')],start:'Верните робота на штатный старт поля, дальномер — вперёд к стенке. Этот старый пример сам поле не меняет.'},
+ 'encoder-one-turn':{fields:emptyFields,start:'В центре поля, не менее 50 см свободного места перед роботом.'},
+ 'drive-ramp':{fields:emptyFields,start:'В центре свободного поля, носом к верхнему краю; требуется 1,5 м свободного прямого пути. Здесь разгон моторов, рельеф не нужен.'},
+ 'line-stop':{fields:[field('lab','Полигон')],start:'На штатном старте линии; поперечная чёрная полоса служит сигналом остановки. Два аналоговых датчика установлены по сторонам линии.'},
+ 'led-blink':{fields:emptyFields,start:'Робот неподвижен; переключите управление в Arduino. Положение на поле на мигание D13 не влияет.'},
+ arm:{fields:armFields,start:'Домашняя поза выбранного манипулятора, рядом с кистью свободное место.'},
+ 'arm-wave':{fields:armFields,start:'Домашняя поза; перед запуском освободите область движения плеча и кисти.'},
+ 'arm-grip':{fields:armFields,start:'Домашняя поза с клешнёй. Для опыта с предметом предварительно поместите его между губками.'},
+ 'arm-keyboard':{fields:armFields,start:'Домашняя поза; управление суставами с клавиатуры или экранных стрелок.'},
+ 'arm-pointer':{fields:armFields,start:'Домашняя поза, указатель в центре поля; проверьте свободное пространство вокруг кисти.'},
+ 'arm-distance':{fields:armFields,start:'Неподвижный манипулятор с дальномером на кисти; поставьте предмет перед лучом датчика.'}
+};
+const example=(id,title,family,controls=['simple'],requirements=[],minimumLines=0,description='')=>{
+ const paired=LESSON_FIELDS_V22.find(item=>item.id===id),info=paired?{fields:[field(id,paired.label)],start:'Сначала выберите поле «'+paired.label+'» в галерее и верните робота на штатный старт. Этот пример меняет только программу. После изменения сборки проверьте колёса и датчики.'}:compatibility[id];
+ if(!info)throw Error('Не указано совместимое поле примера: '+id);
+ const compatibleFields=Object.freeze(info.fields),preparation=info.start;
+ return Object.freeze({id,title,family,controls,requirements,minimumLines,compatibleFields,preparation,programDescription:description,description:description+' Совместимые поля: '+compatibleFields.map(item=>'«'+item.label+'»').join(', ')+'. Старт: '+preparation});
+};
 export const PROGRAM_EXAMPLES_V21=Object.freeze([
   example('avoid','Объезд препятствия','mobile',['simple','arduino'],['distance'],0,'Робот реагирует на показание установленного дальномера.'),
   example('line','Линия · два аналоговых датчика','mobile',['simple','arduino'],['line'],2,'Для простого режима нужны два аналоговых датчика AO. В Arduino используются входы выбранной сборки.'),
@@ -23,11 +52,12 @@ export const PROGRAM_EXAMPLES_V21=Object.freeze([
   example('arm-keyboard','Суставы · клавиатура и экранные клавиши','arm',['simple'],['keyboard'],0,'Влево/вправо — J1, вверх/вниз — J2. Диапазоны ограничены рядом с домашней позой.'),
   example('arm-pointer','Суставы · указатель на поле','arm',['simple'],['pointer'],0,'X управляет основанием в пределах ±25°, Y — плечом в пределах 30–40°. Это управление углами, не перемещение кисти в точку поля.'),
   example('arm-distance','Манипулятор · монитор расстояния','arm',['simple'],['distance'],0,'Показание установленного на кисти дальномера выводится в монитор каждые 0,1 с.'),
+  ...CAMPUS_LESSONS_V24,
 ]);
 
 export function programExamplesV21({robot={},control='simple'}={}){
   const family=robot.manipulator?'arm':'mobile',capabilities=programSensorCapabilitiesV20(robot),count=robot.lineSensorCount===undefined?2:Number(robot.lineSensorCount);
-  return PROGRAM_EXAMPLES_V21.filter(item=>item.family===family&&item.controls.includes(control)&&item.requirements.every(key=>capabilities[key])&&count>=item.minimumLines&&(item.id!=='line'||control==='arduino'||capabilities.reflection));
+  return PROGRAM_EXAMPLES_V21.filter(item=>item.family===family&&item.controls.includes(control)&&(item.paired||item.requirements.every(key=>capabilities[key])&&count>=item.minimumLines)&&(item.id!=='line'||control==='arduino'||capabilities.reflection));
 }
 
 /** Every lesson is an ordinary editable block graph. The runtime still reads
@@ -35,6 +65,7 @@ export function programExamplesV21({robot={},control='simple'}={}){
 export function programExampleWorkspaceV21(id,{robot={},control='simple',settings={}}={}){
   const definition=programExamplesV21({robot,control}).find(item=>item.id===id);if(!definition)throw Error('Для этого примера выберите подходящего робота и установите нужные датчики');
   if(lessonDefinitionV22(id))return lessonProgramWorkspaceV22(id,{robot});
+  if(campusLessonDefinitionV24(id))return programLessonWorkspaceV24(id,{robot});
   if(['avoid','line','line-analog-one','line-digital','square'].includes(id))return templateProgramV19(id,control,settings);
   if(id==='arm')return templateArmProgramV15(robot);
   let sequence=0;
@@ -47,7 +78,7 @@ export function programExampleWorkspaceV21(id,{robot={},control='simple',setting
   const stop=()=>node('robot_motor_stop',{},{MOTOR:'ALL'}),both=(speed=30,direction='FORWARD')=>node('robot_motors',{SPEED:n(speed)},{DIRECTION:direction}),turn=direction=>node('robot_turn',{SPEED:n(30)},{DIRECTION:direction});
   const wheels=(left,right)=>node('robot_wheels',{LEFT:left,RIGHT:right}),key=code=>read('robot_key_pressed',{KEY:code}),pointer=()=>read('robot_pointer_available'),joint=(index,angle)=>node('asa_robot_joint_set',{ANGLE:typeof angle==='number'?n(angle):angle},{JOINT:String(index)});
   const grip=percent=>node('asa_robot_gripper',{GRIPPER:n(percent)}),print=value=>node('asa_serial_print',{TEXT:value});
-  const setup=[comment(definition.description)],loop=[];
+  const setup=[comment(definition.programDescription??definition.description)],loop=[];
   if(id==='keyboard-drive'){
     loop.push(branch(key('Space'),[stop()],[branch(key('ArrowUp'),[both(35)],[branch(key('ArrowDown'),[both(35,'BACKWARD')],[branch(key('ArrowLeft'),[turn('LEFT')],[branch(key('ArrowRight'),[turn('RIGHT')],[stop()])])])])]),wait(.02));
   }else if(id==='pointer-drive'){

@@ -50,15 +50,13 @@ checked('cached turntables are byte-identical to checked-in images rendered from
  for(const[path,digest]of Object.entries(proof.sourceSha256))assert.equal(createHash('sha256').update(readFileSync(path)).digest('hex'),digest,path);
  measurements.atlasBytes=proof.models.user.bytes+proof.models.round.bytes;
 });
-checked('ball thumbnails share a physical scale: ping-pong is small, basketball nearly fills the frame',()=>{
- const balls=FIELD_OBJECT_CATALOG.filter(p=>p.type==='ball'),frames=balls.map(p=>previewFramingRadius(p,p.radius*Math.sqrt(3),true));
- assert.equal(new Set(frames).size,1);
- const cameraDistance=frames[0]/Math.sin(16*Math.PI/180)*1.06;
- const projectedDiameterFraction=r=>r/Math.sqrt(cameraDistance*cameraDistance-r*r)/Math.tan(16*Math.PI/180);
- const fills=Object.fromEntries(balls.map(p=>[p.id,projectedDiameterFraction(p.radius)]));
- assert.ok(fills['ball-basketball-7']>.85&&fills['ball-basketball-7']<.95);
- assert.ok(fills['ball-football-5']>.78&&fills['ball-football-5']<fills['ball-basketball-7']);
- assert.ok(fills['ball-table-tennis']<.17);assert.ok(fills['ball-tennis']>fills['ball-table-tennis']*1.6);
+checked('ball thumbnails give every ball enough area to recognize its texture and seam',()=>{
+ const balls=FIELD_OBJECT_CATALOG.filter(p=>p.type==='ball');
+ const fills=Object.fromEntries(balls.map(p=>{
+  const frame=previewFramingRadius(p,p.radius*Math.sqrt(3),true),cameraDistance=frame/Math.sin(16*Math.PI/180)*1.06;
+  return [p.id,p.radius/Math.sqrt(cameraDistance*cameraDistance-p.radius*p.radius)/Math.tan(16*Math.PI/180)];
+ }));
+ for(const [id,fill] of Object.entries(fills))assert.ok(fill>.65&&fill<.9,id+': '+fill);
  near(previewFramingRadius(balls[0],.043,false),.043);
  near(previewFramingRadius({type:'block'},.12,true),.12);
  measurements.ballFrameCoverage=fills;

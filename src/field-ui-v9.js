@@ -1,8 +1,9 @@
 import {zoneInkEnabledV17} from './field-zones-v17.js';
 import {normalizeDriveModelV17} from './drive-model-v17.js';
 import {icon} from './ui-kit.js';
+import {fieldDockToggleMarkupV24} from './studio-layout-v24.js';
 import {createComponentPreview} from './component-preview.js';
-import {buildFieldObject} from './scene.js';
+import {buildFieldObject,buildFieldCatalogObjectV24} from './scene.js';
 import {FIELD_OBJECT_CATALOG,FIELD_CATEGORIES,FIELD_MATERIALS,FIELD_PRESETS,FIELD_LINE_COLORS,fieldPresetPreviewSVG,getFieldVariant,makeFieldObject,fieldObjectName,fieldObjectSize} from './field-catalog-v9.js';
 import {canResizeFieldObject,editableFieldDimensions,applyFieldPropertyPatch,rotateFieldObject,rotateFieldObjectQuarter,FIELD_MATERIAL_PROFILES,FIELD_MASS_LIMIT,fieldDimensionLimit,getFieldObjectExtents,fieldObjectDescription,fieldQuaternion} from './field-properties-v10.js';
 import {terrainSlopeDegrees} from './field-geometry-v8.js';
@@ -67,18 +68,20 @@ export function createFieldUI(callbacks){
  function swatches(value,property=false){return '<div class="fu-line-swatches" role="group" aria-label="Цвет разметки">'+FIELD_LINE_COLORS.map(c=>'<button type="button" data-fu-swatch="'+c.value+'" '+(property?'data-fu-selected-color="true" ':'')+'style="--swatch:'+c.value+'" class="'+(c.value.toLowerCase()===String(value).toLowerCase()?'active':'')+'" title="'+esc(c.label)+'" aria-label="'+esc(c.label)+'" aria-pressed="'+(c.value.toLowerCase()===String(value).toLowerCase())+'"></button>').join('')+'</div>';}
  function presetHTML(){
   const f=state().field,p=FIELD_PRESETS.find(p=>p.id===f.preset),summary=callbacks.getFieldSummary?.()||{};
-  return '<div class="fu-preset-head"><button type="button" class="fu-field-selector" data-fu-action="fields-gallery" aria-label="Выбрать поле" title="Выбрать поле" aria-haspopup="dialog"><span class="fu-preset-thumb" aria-hidden="true">'+(summary.thumbnail||fieldPresetPreviewSVG(p?.id||'empty',{seed:f.seed||1}))+'</span><span class="fu-current-field"><strong>'+esc(summary.name||p?.label||'Моё поле')+'</strong><small>'+esc(summary.dimensions||(f.shape==='circle'?'Ø '+f.width:f.width+' × '+f.depth)+' м')+(summary.dirty?'<i class="fu-unsaved-dot" title="Есть несохранённые изменения" aria-label="Есть несохранённые изменения"></i>':'')+'</small></span>'+icon('field',15)+'</button>'+fileActionsHTML()+'</div>';
+  return '<div class="fu-preset-head"><button type="button" class="fu-field-selector" data-fu-action="fields-gallery" aria-label="Выбрать поле" title="Выбрать поле" aria-haspopup="dialog"><span class="fu-preset-thumb" aria-hidden="true">'+(summary.thumbnail||fieldPresetPreviewSVG(p?.id||'empty',{seed:f.seed||1}))+'</span><span class="fu-current-field"><strong>'+esc(summary.name||p?.label||'Моё поле')+'</strong><small>'+esc(summary.dimensions||(f.shape==='circle'?'Ø '+f.width:f.width+' × '+f.depth)+' м')+(summary.dirty?'<i class="fu-unsaved-dot" title="Есть несохранённые изменения" aria-label="Есть несохранённые изменения"></i>':'')+'</small></span>'+icon('field',15)+'</button>'+fieldDockToggleMarkupV24(state().layout?.mobileFieldDockCollapsed===true)+fileActionsHTML()+'</div>';
  }
  function fileActionsHTML(){return '<div class="fu-file-actions" role="group" aria-label="Сохранение и обмен полями">'+[['field-save','save','Сохранить в мои поля'],['field-export','download','Скачать файл поля'],['field-import','upload','Открыть файл поля']].map(([action,symbol,title])=>'<button type="button" data-fu-action="'+action+'" title="'+title+'" aria-label="'+title+'">'+icon(symbol,14)+'</button>').join('')+'</div>';}
  function trackWidthHTML(){
   const width=Math.max(5,Math.min(80,Math.round(Number(state().field.lineWidth)*1000)||20));
   return '<label class="fu-track-width-v22" title="Толщина трассы и новых линий; стартовые и финишные черты сохраняются"><input type="number" data-fu-setting="courseLineWidth" data-fu-no-scrub aria-label="Толщина трассы и новых линий, мм" min="5" max="80" step="1" value="'+width+'"><span>мм</span></label>';
  }
+ function drawingPanelVisible(){const sidebarVisible=callbacks.isSidebarVisible?.()??state().layout?.inspectorHidden!==true;return ['draw','line','erase'].includes(state().tool)&&!(mode==='tracks'&&sidebar?.isConnected&&sidebarVisible);}
+ function refreshDrawingVisibility(){if(host?.isConnected&&!!host.querySelector('.fu-drawing-panel')!==drawingPanelVisible())renderDrawingPanel();}
  function renderDrawingPanel(){
   if(!host?.isConnected||numberCleanupDepth)return;const tool=state().tool;
-  const previous=host.querySelector('.fu-drawing-panel');removeNumberEditor(previous);previous?.remove();if(!['draw','line','erase'].includes(tool)||(mode==='tracks'&&sidebar?.isConnected&&state().layout?.inspectorHidden!==true))return;
+  const previous=host.querySelector('.fu-drawing-panel');removeNumberEditor(previous);previous?.remove();if(!drawingPanelVisible())return;
   const el=document.createElement('section');el.className='fu-drawing-panel';el.setAttribute('aria-label','Настройки рисования');
-  el.innerHTML='<header>'+icon(tool==='draw'?'pencil':tool==='line'?'line':'eraser',15)+'<strong>'+({draw:'Рисовать',line:'Отрезок',erase:'Ластик'}[tool])+'</strong>'+ib('draw-done','check','Завершить рисование')+'</header>'+(tool==='erase'?'<p>Коснитесь штриха, чтобы удалить его.</p>':'<div class="fu-mark-controls">'+drawingWidthInput(state().field.lineWidth)+fieldColorSelect(state().field.lineColor)+'</div>');
+  el.innerHTML='<header>'+icon(tool==='draw'?'pencil':tool==='line'?'line':'eraser',15)+'<strong>'+({draw:'Рисовать',line:'Отрезок',erase:'Ластик'}[tool])+'</strong>'+ib('draw-done','check','Завершить рисование')+'</header>'+(tool==='erase'?'<p>Коснитесь штриха, чтобы удалить его.</p>':'<div class="fu-mark-controls">'+drawingWidthInput(state().field.lineWidth,{label:'мм',noScrub:true})+fieldColorSelect(state().field.lineColor)+'</div>');
   el.onclick=sidebarClick;el.onchange=sidebarChange;host.appendChild(el);mountNumberEditor(el);
  }
  function settingsHTML(){
@@ -105,7 +108,7 @@ export function createFieldUI(callbacks){
  function mountCards(){
   disposeCards();if(!sidebar)return;
   cards=[...sidebar.querySelectorAll('[data-fu-preview]')].map(el=>({el,spec:getFieldVariant(el.dataset.fuPreview),api:null,inView:false}));
-  const init=c=>{if(!c||c.api||!c.el.isConnected)return;c.api=createComponentPreview(c.el,{component:{...c.spec,variantId:c.spec.id},modelFactory:buildFieldObject,mini:true});};
+  const init=c=>{if(!c||c.api||!c.el.isConnected)return;c.api=createComponentPreview(c.el,{component:{...c.spec,variantId:c.spec.id},modelFactory:buildFieldCatalogObjectV24,mini:true});};
   observer=new IntersectionObserver(entries=>{for(const e of entries){const card=cards.find(c=>c.el===e.target);if(card)card.inView=e.isIntersecting;if(e.isIntersecting)init(card);card?.api?.setActive?.(e.isIntersecting);}},{root:sidebar,rootMargin:'50px'});
   for(const c of cards){observer.observe(c.el);const b=c.el.parentElement;b.addEventListener('pointerenter',()=>{init(c);if(!matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches)return;hover?.api?.setAutoRotate(false);hover=c;c.api.setAutoRotate(true);});b.addEventListener('pointerleave',()=>c.api?.setAutoRotate(false));b.addEventListener('focusin',()=>{init(c);c.api?.setAutoRotate(matchMedia('(prefers-reduced-motion:no-preference)').matches);});b.addEventListener('focusout',()=>c.api?.setAutoRotate(false));}
  }
@@ -302,7 +305,7 @@ export function createFieldUI(callbacks){
  function activateDrag(){
   if(!drag||drag.mode!=='pending')return;drag.mode='drag';suppressPointerClick();hover?.api?.setAutoRotate(false);
   ghost=document.createElement('div');ghost.className='fu-drag-model';ghost.setAttribute('aria-hidden','true');ghost.innerHTML='<div class="fu-drag-model-canvas"></div><span>'+esc(drag.spec.label)+'</span>';document.body.appendChild(ghost);
-  ghostPreview=createComponentPreview(ghost.firstElementChild,{component:previewSpec(drag.spec),modelFactory:fieldDetailModelFactory,mini:true,autoRotate:!matchMedia('(prefers-reduced-motion:reduce)').matches});updateDragPreview();
+  ghostPreview=createComponentPreview(ghost.firstElementChild,{component:previewSpec(drag.spec),modelFactory:drag.spec.type.startsWith('track-')?buildFieldCatalogObjectV24:fieldDetailModelFactory,mini:true,autoRotate:!drag.spec.type.startsWith('track-')&&!matchMedia('(prefers-reduced-motion:reduce)').matches});updateDragPreview();
  }
  function pointerDown(e){
   if(e.target.matches('[data-fu-servo]')){callbacks.onBeginServoEdit?.();return;}
@@ -355,5 +358,5 @@ export function createFieldUI(callbacks){
  }
  document.addEventListener('pointermove',pointerMove,{passive:false});document.addEventListener('pointerup',pointerUp);document.addEventListener('pointercancel',abortPointer);document.addEventListener('lostpointercapture',e=>{if(drag?.capture===e.target)abortPointer(e);});document.addEventListener('keydown',keyDown);window.addEventListener('blur',()=>abortPointer());
  function setActive(active){for(const c of cards)c.api?.setActive?.(active&&c.inView);detail?.setActive?.(active&&!document.hidden);if(!active){hover?.api?.setAutoRotate(false);cancelDrag();}else if(sidebar?.isConnected)renderSidebar();}
- return {render,select,openVariant,close,disposeViews,setActive,refreshPanel:renderPanel,refreshHeader:()=>{const head=sidebar?.querySelector('.fu-preset-head');if(head)head.outerHTML=presetHTML();},refreshSidebar:()=>renderSidebar(true),showImageSettings:()=>{mode='tracks';renderSidebar(true);if(state().field.image)select({kind:'image',id:'field-image'});},updateRuntime,cancelDrag,setMode:value=>{mode=value;renderSidebar(true);},onBeginServoEdit:callbacks.onBeginServoEdit};
+ return {render,select,openVariant,close,disposeViews,setActive,refreshPanel:renderPanel,refreshLayout:refreshDrawingVisibility,refreshHeader:()=>{const head=sidebar?.querySelector('.fu-preset-head');if(head)head.outerHTML=presetHTML();},refreshSidebar:()=>renderSidebar(true),showImageSettings:()=>{mode='tracks';renderSidebar(true);if(state().field.image)select({kind:'image',id:'field-image'});},updateRuntime,cancelDrag,setMode:value=>{mode=value;renderSidebar(true);},onBeginServoEdit:callbacks.onBeginServoEdit};
 }

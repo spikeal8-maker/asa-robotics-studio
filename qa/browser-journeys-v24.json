@@ -1,0 +1,163 @@
+{
+  "revision": 24,
+  "phase": "final-candidate-before-publication",
+  "observedAt": "2026-12-01T12:24:45.756179+00:00",
+  "method": "Actual cloud Chrome UI keyboard/pointer actions, read-only visible DOM and unaltered browser screenshots. Final responsive iframe audit recorded separately.",
+  "physicalDevice": false,
+  "buildSha256": "41ea28455522a2751316c7cddcc7e9c8246aff3b7eb62ce2e263d42978653687",
+  "sourceDigest": "ad6b7e85008fd0e27960903d7d8baf21fa3798bf2355898bdbe54815538d5eb2",
+  "sourceSha256": {
+    "src/main.js": "d502ea3fa7b68c7caea81cd3ed5bf9ebe59a087d242421fc11d5491fc7829dc8",
+    "src/studio-layout-v24.js": "0d0c08b2ac486c6136f87b61528edb05d4d517e5c2ff3df22aa47efe9802d23b",
+    "src/studio-layout-v24.css": "38b9b6a427a6eaa86439aa6a58288390cbf5d81ce6781d9c157c39cc60095d5f",
+    "src/field-ui-v9.js": "7d44e3139c2feee3fd1cb9fabcb89f74226a67c0058894de50ce0a02932447c1",
+    "src/lesson-campus-v24.js": "40fc8f6b14f1697af8afb77bdff6cba065ec3d5866c5365dcd156174cd544085",
+    "src/program-lessons-v24.js": "2bfb53a9fd26ad67c59538c69c66eb5e482f224751d450697a2a57ac94e6dcc8",
+    "src/program-examples-v21.js": "f8501dc0f7073a031c4ac14946d7ec4497c2b9b4a0ff5f1da9930882976a576d",
+    "src/program-editor-v14.js": "a65b047c57fb677fe14fd97cb281715d18b4084bb8d8159e010cab723c8d312b",
+    "src/program-text-editor-v18.js": "d5cfce4a5d57899d392b301a3c1ef6a81c984c9e813d0dca9cb78ef1b6b9173a",
+    "src/scratch-workspace-v15.js": "3b47b16c0794c90bde8d3b7a8b609d682a77a2ff90af582c8087e55b4bc9786e",
+    "src/scratch-tap-insert-v24.js": "07873c17113f4503a2ae46dbe8cf86291fa8a76f659c822decc9f8237ff36f18",
+    "src/program-input-v24.css": "7162ad8f03b2c6275a6c12e5cb1dd377c79f7313b33fed041d153b03f4382442"
+  },
+  "checks": [
+    {
+      "id": "final-gallery-grid",
+      "passed": true,
+      "observed": "Actual Chrome DOM: all37 gallery cards;1280px desktop grid4x279px;390px phone grid2x167.5px. Large SVG previews visible."
+    },
+    {
+      "id": "saved-block-mission-reopen",
+      "passed": true,
+      "observed": "Saved H1 mission through application Save, reloaded final build, opened Program and observed all4 authored stages and v24-campus-mission in native Scratch. Runtime reset to authored start, zones0/3, both motors0."
+    },
+    {
+      "id": "python-mission-library-and-hint",
+      "passed": true,
+      "observed": "Selected Python simple, opened Examples > Poligon > Compound mission > Trial mission. Dirty field confirmation observed and own test scene discarded. Loaded2653characters/64lines, H1 comment and4stages. Hint named both exact compatible fields and explained auto field/start load."
+    },
+    {
+      "id": "final-python-physical-mission",
+      "passed": true,
+      "observed": "Started visible Python with actual UI. Ran through line,10cm/20cm tiers, cube push/backoff and right turn/range stop. Before pressing Stop: zones3/3, finish39.3s, program-stop check, both motors0rpm. Serial printed all4stages,17.49534034729004cm and completion marker. Python empty loop leaves simulation Run active after motors stop; manual Stop was used only after recording this result."
+    },
+    {
+      "id": "final-phone-program-drawer",
+      "passed": true,
+      "observed": "At390x844 opened field drawer with the visible Show field button. Python editor remained above a single field preview; Run controls used one row; no global history row. Field remained visible while mission ran. Screenshot v24-mobile-390.jpg."
+    },
+    {
+      "id": "final-python-save-reopen",
+      "passed": true,
+      "observed": "After final111case audit finished, saved project through actual UI, reloaded final build, opened Program and observed2653character Python draft with v24-campus-mission intact."
+    }
+  ],
+  "unchangedModuleChecksFromEarlierBuilds": [
+    {
+      "id": "scratch-tap-and-native-history",
+      "passed": true,
+      "observedBuildSha256": "7470e5ebab833529114f82ce1d69e6f181634f6e213f48592a4bfefb003f20af",
+      "observed": "Actual Chrome native clicks: main stop blocks2→3; Undo3→2; Redo enabled and2→3. Click numeric45 in flyout opened native input without insertion; type37 and click body inserted block with37. Main/editor JS unchanged in final build; subsequent changes were scoped folded-drawing CSS and legacy test label."
+    },
+    {
+      "id": "text-input-and-drawer-retention",
+      "passed": true,
+      "observed": "Actual Chrome typing print then opening bracket produced print() caret6; native Undo print caret5, Redo print() caret7. Tab and ShiftTab preserved selected text; Ctrl+/ toggled comment while preserving indentation. Opening/closing mobile field retained source and selection0..7. Editor source files unchanged in final build. No physical phone or mobile OS keyboard claim.",
+      "observedBuildPrefix": "307705"
+    },
+    {
+      "id": "blocks-physical-mission",
+      "passed": true,
+      "observedBuildSha256": "7470e5ebab833529114f82ce1d69e6f181634f6e213f48592a4bfefb003f20af",
+      "observed": "Actual Chrome Blocks mission: zones3/3, finish39.1s, automatic stop41.5s, both motors0rpm, serial17.443782909883264cm and all4stages. Physical/lesson/main JS unchanged in final build."
+    }
+  ],
+  "historicalCandidate": {
+    "revision": 24,
+    "phase": "candidate-before-final-boundary-fix",
+    "method": "Observed cloud-browser UI actions, DOM text/styles and screenshots; no private application state mutated through browser evaluation",
+    "physicalDevice": false,
+    "checks": [
+      {
+        "id": "whole-campus-camera",
+        "passed": true,
+        "observed": "Top and perspective show all 10x10m board edges; gallery opens 34 fields."
+      },
+      {
+        "id": "floating-line-panel",
+        "passed": true,
+        "observed": "Desktop top-right; at320x568 panel x155.25,y135,w158.75,h36 inside scene x0,y129,w320,h219; palette and20mm input visible."
+      },
+      {
+        "id": "draw-select-delete",
+        "passed": true,
+        "observed": "Canvas drag created diagonal line, click selected tight blue stroke contour, delete returned field to clean baseline."
+      },
+      {
+        "id": "font-during-run",
+        "passed": true,
+        "observed": "18px persisted through Tab and Consolas selection;16px applied while Python executed; computed textarea font-size and family checked."
+      },
+      {
+        "id": "dirty-field-cancel",
+        "passed": true,
+        "observed": "Choosing a lesson opened save/discard/cancel; cancel preserved original Poligon and blank Python; discard loaded campusC1 and Python."
+      },
+      {
+        "id": "python-range-stop",
+        "passed": true,
+        "observed": "C1 visible Python loaded, finish13.2s, Stop check,14cm,0rpm both motors, printed v24-range-stop; Stop/Pause not used to obtain outcome."
+      },
+      {
+        "id": "cpp-sequence",
+        "passed": true,
+        "observed": "A1 forward-time loaded as editable C++, finish1.4s and Stop check after program commands; Stop/Pause not used to obtain outcome."
+      },
+      {
+        "id": "source-error-line",
+        "passed": true,
+        "observed": "C++missingCall on line4 blocked launch; clicking error selected actual line4 text. Python division by0 on line5 after motors and0.05s wait reported line5, Error state and both motors0rpm."
+      },
+      {
+        "id": "reference-defaults",
+        "passed": true,
+        "observed": "Categories initially collapsed. Clicking wait entry inserted wait(0.02) inside setup, and visible Python started without compilation error."
+      },
+      {
+        "id": "catalog-tile-native-drag",
+        "passed": true,
+        "observed": "Native pointer drag from black straight catalogue tile onto field created selected30x30cm tile with square blue outline, transparent background and inspector dimensions. Undo removed it. Catalogue previews show square bases."
+      },
+      {
+        "id": "snap-state-button",
+        "passed": true,
+        "observed": "Actual toolbar snap click immediately exposed aria-pressed=false; second click restored true."
+      },
+      {
+        "id": "catalog-ball-framing",
+        "passed": true,
+        "observed": "Browser screenshot showed pool, table-tennis, tennis, basketball and football spheres filling their cards with real diameters shown in labels."
+      },
+      {
+        "id": "lesson-folders-and-keyboard-description",
+        "passed": true,
+        "observed": "Line/Conditions folders opened threeB1 variants; ArrowDown moved focus to digital two-sensor lesson and showed a floating tooltip with level, startB1,10x10field and scene-loading explanation."
+      }
+    ],
+    "payloadBinding": "These are observed candidate-stage checks spanning successive rebuilds; exact final HTML and live payload acceptance is recorded separately before release."
+  },
+  "limitations": [
+    "Responsive iframe sizes are not physical phone/tablet hardware.",
+    "Browser native actions used keyboard activation when an iframe control was clipped by the outer test harness scroll.",
+    "Arbitrary custom assemblies need their own calibration and route checks."
+  ],
+  "publicDeployment": "PENDING",
+  "responsiveMatrix": {
+    "path": "qa/responsive-layout-v24.json",
+    "passed": 111,
+    "failed": 0,
+    "viewports": 9
+  },
+  "releaseSourceDigest": "75254a546ce08c04377309760d5fb7e0df0e044042bcf0ec1b4ca8f2ff3a1a11",
+  "releaseBindingNote": "Final QA-only folder-menu test update changed full sourceDigest; all recorded UI input hashes and the exact built HTML bytes remain identical."
+}

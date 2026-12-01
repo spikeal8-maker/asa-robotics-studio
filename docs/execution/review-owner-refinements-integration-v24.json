@@ -1,0 +1,367 @@
+{
+  "revision": 24,
+  "reviewType": "independent-read-only-source-and-DOM-integration",
+  "status": "PASS_WITH_SCOPED_LIMITS",
+  "reviewer": "requirements_recovery",
+  "reviewedAt": "2026-12-01T12:06:16.110865+00:00",
+  "independence": {
+    "reviewedAuthors": [
+      "root: main integration and field UI callbacks",
+      "independent_handoff_review: text editor and native Scratch insertion"
+    ],
+    "reviewerAuthoredFilesExcluded": [
+      "src/studio-layout-v24.js",
+      "src/studio-layout-v24.css",
+      "qa/studio-layout-v24.test.mjs",
+      "assets/validation/studio-layout-v24.json"
+    ],
+    "note": "Layout helpers are dependencies of the integration probes. Their implementation and CSS are not claimed as independently reviewed by their own author. No product code was changed during this review; only this report was written.",
+    "ownerAcceptance": false
+  },
+  "scope": [
+    {
+      "file": "src/main.js",
+      "reviewed": "Independent mobile flags, saved layout normalization/projectData persistence, effective observer kinds/visibility, lazy observer creation, in-place drawer toggles, resize and viewport transitions, field UI visibility callback, toolbar focus restoration. Project-history button ownership relative to native editor history."
+    },
+    {
+      "file": "src/field-ui-v9.js",
+      "reviewed": "Field dock header integration, drawing control visibility and refresh lifecycle, inline catalogue preservation, numeric input identity across visibility sync."
+    },
+    {
+      "file": "src/program-text-editor-v18.js",
+      "reviewed": "Pair/wrap/closer deletion, string/comment/composition boundaries, smart indentation, selected-line indentation/comment operations, native edit transaction boundary, snippet insertion."
+    },
+    {
+      "file": "src/program-editor-v14.js",
+      "reviewed": "Keyboard and beforeinput routing, duplicate input-save suppression, existing code settings popup actions, native text undo/redo boundary, source draft/caret preservation and listener cleanup."
+    },
+    {
+      "file": "src/scratch-workspace-v15.js",
+      "reviewed": "Native insertion hook lifecycle, flyout refresh, narrow-screen reveal, deferred centering cleanup, closed lifecycle outer connectors preserving inner DO connection."
+    },
+    {
+      "file": "src/scratch-tap-insert-v24.js",
+      "reviewed": "Native palette click/keyboard activation, template serialization, argument preservation, selected-chain insertion without replacing following blocks, grouped events/undo, detached expressions, listener cleanup."
+    },
+    {
+      "file": "src/program-input-v24.css",
+      "reviewed": "Existing popup action grid, hidden-state rule, 44px compact action targets, focus visibility and live announcement styling."
+    }
+  ],
+  "sourceSha256": {
+    "src/main.js": "d502ea3fa7b68c7caea81cd3ed5bf9ebe59a087d242421fc11d5491fc7829dc8",
+    "src/field-ui-v9.js": "7d44e3139c2feee3fd1cb9fabcb89f74226a67c0058894de50ce0a02932447c1",
+    "src/program-text-editor-v18.js": "d5cfce4a5d57899d392b301a3c1ef6a81c984c9e813d0dca9cb78ef1b6b9173a",
+    "src/program-editor-v14.js": "a65b047c57fb677fe14fd97cb281715d18b4084bb8d8159e010cab723c8d312b",
+    "src/scratch-workspace-v15.js": "3b47b16c0794c90bde8d3b7a8b609d682a77a2ff90af582c8087e55b4bc9786e",
+    "src/scratch-tap-insert-v24.js": "07873c17113f4503a2ae46dbe8cf86291fa8a76f659c822decc9f8237ff36f18",
+    "src/program-input-v24.css": "7162ad8f03b2c6275a6c12e5cb1dd377c79f7313b33fed041d153b03f4382442"
+  },
+  "finalRecheck": {
+    "startedAt": "2026-12-01T12:06:16.110865+00:00",
+    "finishedAt": "2026-12-01T12:07:09.460616+00:00",
+    "changedSourceFiles": [],
+    "note": "Final source-hash verification after the history-control fix. Only src/main.js changed from the initial reviewed snapshot; the fixed production function was independently executed."
+  },
+  "openHighOrCritical": 0,
+  "openP1P2": 0,
+  "openP3": 0,
+  "findings": [
+    {
+      "id": "V24-INTEGRATION-01",
+      "severity": "P2",
+      "status": "CLOSED_RECHECKED",
+      "source": [
+        "src/field-ui-v9.js: renderDrawingPanel/drawingPanelVisible",
+        "src/main.js: createFieldUI isSidebarVisible callback, syncViewVisibility"
+      ],
+      "problem": "The track-mode floating drawing panel originally tested desktop inspectorHidden only. On phone, collapsing an open track dock hid the inline controls without showing floating controls; the opposite desktop-hidden/mobile-open combination duplicated controls.",
+      "correction": "The owner supplied an effective isSidebarVisible callback. drawingPanelVisible uses that callback, and syncViewVisibility invokes refreshLayout.",
+      "verification": [
+        "Independent read-only actual main + real createFieldUI probe passed both desktop preference combinations.",
+        "Author field-compact-v22 DOM test verifies collapse/reopen and unchanged inline controls/catalogue."
+      ]
+    },
+    {
+      "id": "V24-INTEGRATION-02",
+      "severity": "P2",
+      "status": "CLOSED_RECHECKED",
+      "source": [
+        "src/field-ui-v9.js: refreshDrawingVisibility",
+        "src/main.js: syncViewVisibility/window resize"
+      ],
+      "problem": "The first visibility fix called renderDrawingPanel on every visibility sync, which removed and recreated its numeric input even when visibility was unchanged. A viewport resize from a screen keyboard could therefore destroy a focused unfinished width edit.",
+      "correction": "refreshLayout now calls refreshDrawingVisibility, which rebuilds the panel only if its required presence differs from current presence.",
+      "verification": [
+        "Independent probe focused the real width input, set its value to an unfinished empty string, invoked actual main syncViewVisibility, and verified input identity, activeElement and value were unchanged.",
+        "The author added the same behavioral risk to field-compact-v22."
+      ]
+    },
+    {
+      "id": "V24-INTEGRATION-03",
+      "severity": "P3",
+      "status": "CLOSED_RECHECKED",
+      "source": [
+        "src/main.js: toggleFieldDock",
+        "src/main.js: toggleProgramPreview"
+      ],
+      "problem": "Replacing header/toolbar markup during a disclosure toggle removed the focused button. Field dock header refresh and opening the program preview initially left keyboard focus on the document body.",
+      "correction": "Both toggles restore focus to the new disclosure button after render/markDirty callbacks complete.",
+      "verification": [
+        "Independent actual main handler probe verifies focus after program open and close.",
+        "Independent real field UI integration probe verifies focus on the recreated field disclosure after fold and reopen."
+      ]
+    },
+    {
+      "id": "V24-INTEGRATION-04",
+      "severity": "P2",
+      "status": "CLOSED_RECHECKED",
+      "source": [
+        "src/main.js: updateHistory",
+        "src/main.js: renderToolbar/checkpoint integration with .ps-block-tools"
+      ],
+      "problem": "After removing the redundant global history strip from Program, document-wide updateHistory selectors matched native Scratch Undo/Redo buttons. A project checkpoint set native Redo disabled from the unrelated project future stack, even when Scratch retained its native redo transaction.",
+      "discovery": "The controller observed real browser block counts 2 -> 3 -> 2 after insert/undo with Redo disabled. The reviewer then independently reproduced the selector collision using the actual production updateHistory function.",
+      "beforeFix": {
+        "sourceSha256": "8a31e0c2e6faa2b9e0a495e621bd28b7364a4f8b9d203ad335d0746bfee172f7",
+        "productionFunction": "function updateHistory(){const a=$('[data-action=\"undo\"]'),b=$('[data-action=\"redo\"]');if(a)a.disabled=!history.length;if(b)b.disabled=!future.length;}",
+        "before": {
+          "undo": false,
+          "redo": false
+        },
+        "after": {
+          "undo": false,
+          "redo": true
+        }
+      },
+      "correction": "The owner restricted both selectors to #toolbar .history-actions. Native editor buttons now remain owned by the Scratch editor.",
+      "afterFix": {
+        "sourceSha256": "d502ea3fa7b68c7caea81cd3ed5bf9ebe59a087d242421fc11d5491fc7829dc8",
+        "productionFunction": "function updateHistory(){const a=$('#toolbar .history-actions [data-action=\"undo\"]'),b=$('#toolbar .history-actions [data-action=\"redo\"]');if(a)a.disabled=!history.length;if(b)b.disabled=!future.length;}",
+        "checks": [
+          {
+            "name": "program: actual global history update leaves native history controls untouched in both history directions",
+            "passed": true
+          },
+          {
+            "name": "field: actual global history update leaves native history controls untouched in both history directions",
+            "passed": true
+          }
+        ]
+      },
+      "verification": [
+        "Read-only independent execution of actual updateHistory preserves native Undo/Redo disabled state on Program with no global history controls.",
+        "The same probe preserves native controls while correctly switching global controls for both project undo/redo directions when a global history toolbar exists.",
+        "The owner added an actual-handler regression to studio-layout-v24; the 9/9 author report and all its listed source hashes are fresh."
+      ],
+      "coverageGap": "The earlier standalone Scratch insertion/undo/redo suite did not mount the application's global updateHistory function. Its native engine PASS did not prove cross-component button ownership."
+    }
+  ],
+  "independentRuntimeChecks": {
+    "executedByReviewer": true,
+    "execution": "Read-only Node/JSDOM inline script, no product build, no product or validation report writes.",
+    "checks": [
+      {
+        "name": "actual main preview toggle keeps one renderer, preserves editor/desktop preferences and keyboard focus both ways",
+        "passed": true
+      },
+      {
+        "name": "actual main + real field UI fold cycle follows independent flags, preserves inline DOM and incomplete focused input on visibility sync",
+        "passed": true
+      }
+    ],
+    "productionCodeUsed": [
+      "Actual ensureObserverViews, syncViewVisibility, toggleProgramPreview and toggleFieldDock functions extracted unchanged from src/main.js.",
+      "Real createFieldUI and field preset modules; current layout helpers as a declared dependency."
+    ],
+    "boundaries": [
+      "WebGL view creation uses a recording renderer stub; no pixel, GPU or performance claim.",
+      "renderToolbar uses an HTML-replacement boundary to reproduce button replacement while testing the actual toggle handlers.",
+      "markDirty models its existing fieldManager.onChanged -> refreshHeader side effect."
+    ],
+    "assertions": [
+      "Initially closed program preview creates no renderer; first open creates one field renderer; close pauses it; reopen reuses it.",
+      "Hidden preview receives no new state update during close.",
+      "Textarea node, source and selection survive drawer toggles.",
+      "Saved desktop observer/inspector preferences and preview type array stay unchanged.",
+      "Collapsed/open track dock selects the correct drawing controls with either saved desktop inspector preference.",
+      "Inline track controls/catalogue nodes survive fold/reopen.",
+      "Focused unfinished numeric input survives unchanged visibility sync.",
+      "Disclosure focus is retained after both open/close directions."
+    ],
+    "followUp": {
+      "executedByReviewer": true,
+      "method": "Read-only actual updateHistory function extraction and JSDOM execution before and after the owner fix.",
+      "beforeFixSourceSha256": "8a31e0c2e6faa2b9e0a495e621bd28b7364a4f8b9d203ad335d0746bfee172f7",
+      "afterFixSourceSha256": "d502ea3fa7b68c7caea81cd3ed5bf9ebe59a087d242421fc11d5491fc7829dc8",
+      "checks": [
+        {
+          "name": "program: actual global history update leaves native history controls untouched in both history directions",
+          "passed": true
+        },
+        {
+          "name": "field: actual global history update leaves native history controls untouched in both history directions",
+          "passed": true
+        }
+      ],
+      "boundaries": [
+        "Native Scratch engine serialization was not mocked into this probe; it isolates which component owns button.disabled.",
+        "Real browser redo is separately rerun by the controller and is not claimed as an independently executed browser test here."
+      ]
+    }
+  },
+  "inspectedAuthorEvidence": [
+    {
+      "path": "assets/validation/program-input-v24.json",
+      "sha256": "0237d334cb9f3916abbf1fb592d95f58ebda6db0ed0b066ed84c2b05708a5504",
+      "passed": 8,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "physical and virtual keyboards pair, wrap and remove delimiters without duplicate save transactions",
+          "passed": true
+        },
+        {
+          "name": "comments, strings, paste, IME composition and native undo remain ordinary input",
+          "passed": true
+        },
+        {
+          "name": "screen-keyboard Enter and Backspace retain Python nesting and C++ brace layout",
+          "passed": true
+        },
+        {
+          "name": "indent and outdent preserve single-line selections and roundtrip whole selected lines",
+          "passed": true
+        },
+        {
+          "name": "line comments roundtrip a real executable program with blank lines and preserve its line mapping",
+          "passed": true
+        },
+        {
+          "name": "touch command insertion retains the caret, drafts, and font choice across language switches",
+          "passed": true
+        },
+        {
+          "name": "text undo and redo in the existing popup target the native edit transaction and save once",
+          "passed": true
+        },
+        {
+          "name": "native palette activation preserves fields, chain connectivity and grouped undo/redo",
+          "passed": true
+        }
+      ],
+      "sourceChangedDuringRun": [],
+      "sourceHashMismatchesAtReview": [],
+      "executionOwnership": "Executed by the code author; this reviewer inspected the suite/report and verified all listed source hashes. The suite was not rerun by this reviewer."
+    },
+    {
+      "path": "assets/validation/field-compact-v22.json",
+      "sha256": "15e5b633307905c856e1c3ca72d5e535d4b5e909fcea008e42be6b75795bb7ed",
+      "passed": 6,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "field header keeps gallery and three labelled icon actions in one group without random regeneration",
+          "passed": true
+        },
+        {
+          "name": "one explicit width edit updates the route and future brush while preserving terminal stripes and undo source",
+          "passed": true
+        },
+        {
+          "name": "compact track controls open the named colour palette and keep one tool configuration",
+          "passed": true
+        },
+        {
+          "name": "folding the mobile track dock reveals drawing controls without rebuilding inline controls or changing desktop preferences",
+          "passed": true
+        },
+        {
+          "name": "image card follows Finish in the scrolling catalogue and edits a selected object without replacing the catalogue",
+          "passed": true
+        },
+        {
+          "name": "settings groups retain disclosure state while toggles and image navigation remain distinct",
+          "passed": true
+        }
+      ],
+      "sourceChangedDuringRun": [],
+      "sourceHashMismatchesAtReview": [],
+      "executionOwnership": "Executed by the code author; this reviewer inspected the suite/report and verified all listed source hashes. The suite was not rerun by this reviewer."
+    }
+  ],
+  "editorReviewResult": {
+    "newConfirmedP1P2Findings": 0,
+    "observations": [
+      "Physical-keyboard and beforeinput paths share the same text edit helpers; composing, paste, history and noncancelable inputs remain native.",
+      "applyingTextEdit suppresses the synchronous native input echo; one user edit is saved once.",
+      "Comment and indent actions preserve source text and selections through the existing popup; no new permanent toolbar row is added.",
+      "Text undo/redo targets the focused textarea's native edit stack; controls are disabled when execCommand is absent. JSDOM evidence models this native boundary rather than proving browser undo.",
+      "Palette insertion uses native Scratch serialization, connection checker and event grouping. Numeric field edits remain separate from block clicks; expression insertion does not overwrite an existing selected argument.",
+      "Insertion retains an existing following command, and the author tested one grouped undo/redo for the complete connection change.",
+      "Palette listeners and deferred insertion-centering frame are released during dispose."
+    ]
+  },
+  "scopeLimits": [
+    "This report covers the named owner-refinement integration paths, not the entire 691-file application or the complete main.js/field UI feature set.",
+    "The reviewer did not independently review or approve the layout helper/CSS implementation authored earlier by this same reviewer.",
+    "The reviewer did not perform browser hit-testing, actual mobile virtual keyboard entry, native browser textarea undo, screenshots, WebGL rendering or physical phone tests. Those require separate controller/browser evidence.",
+    "The focused Scratch suite fires native CLICK events at the gesture boundary; it does not prove physical pointer hit-testing.",
+    "Repository-wide gates, final build digest, publishing, owner acceptance, physics, campus lesson acceptance and full responsive layout remain outside this report."
+  ],
+  "evidenceNotUsedAsIndependentProof": [
+    {
+      "path": "assets/validation/studio-layout-v24.json",
+      "reason": "The suite contains layout code/tests originally authored by this reviewer. Root's new history-isolation regression is inspected as author evidence; independent proof comes from the separate actual-handler read-only probe."
+    }
+  ],
+  "releaseDecision": "The bounded source/DOM integration review has no open findings after the history-control follow-up. This is not a publication approval or owner acceptance and does not replace final browser/gate evidence.",
+  "initialReview": {
+    "reviewedAt": "2026-12-01T11:58:22.076636+00:00",
+    "reportSha256": "517b36ff02f526cfb199f0fee45f400bd185a45b923e6f0e2e18f9412611d9ea",
+    "sourceSha256": {
+      "src/main.js": "8a31e0c2e6faa2b9e0a495e621bd28b7364a4f8b9d203ad335d0746bfee172f7",
+      "src/field-ui-v9.js": "7d44e3139c2feee3fd1cb9fabcb89f74226a67c0058894de50ce0a02932447c1",
+      "src/program-text-editor-v18.js": "d5cfce4a5d57899d392b301a3c1ef6a81c984c9e813d0dca9cb78ef1b6b9173a",
+      "src/program-editor-v14.js": "a65b047c57fb677fe14fd97cb281715d18b4084bb8d8159e010cab723c8d312b",
+      "src/scratch-workspace-v15.js": "3b47b16c0794c90bde8d3b7a8b609d682a77a2ff90af582c8087e55b4bc9786e",
+      "src/scratch-tap-insert-v24.js": "07873c17113f4503a2ae46dbe8cf86291fa8a76f659c822decc9f8237ff36f18",
+      "src/program-input-v24.css": "7162ad8f03b2c6275a6c12e5cb1dd377c79f7313b33fed041d153b03f4382442"
+    },
+    "note": "Superseded by the follow-up review below after a controller browser journey exposed a global/native history-control ownership bug.",
+    "finalRecheck": {
+      "startedAt": "2026-12-01T11:56:06.483143+00:00",
+      "finishedAt": "2026-12-01T11:58:22.076636+00:00",
+      "changedSourceFiles": [],
+      "note": "This is the final recheck window after author fixes, not a claim that files were unchanged during the earlier active implementation."
+    }
+  },
+  "followUpReview": {
+    "reviewedAt": "2026-12-01T12:06:16.110865+00:00",
+    "changedSourcesSinceInitialReview": [
+      "src/main.js"
+    ],
+    "authorConfirmation": "The editor author confirmed no editor production files changed after the original editor freeze; only the owner's main.updateHistory fix changed the reviewed source set.",
+    "authorRegressionEvidence": {
+      "path": "assets/validation/studio-layout-v24.json",
+      "sha256": "cca0fa9fe2540da6a89310a44094c9dc4cd4c706a6ceadda1da93831cc32426a",
+      "passed": 9,
+      "failed": 0,
+      "sourceChangedDuringRun": [],
+      "sourceHashMismatchesAtReview": [],
+      "checkNames": [
+        "actual project history never changes native editor Undo or Redo availability",
+        "mobile program chooses one real field without overwriting the saved desktop preview choices",
+        "mobile preview visibility is opt-in and independent of both desktop panel preferences",
+        "component folding belongs only to the phone field tab and preserves the desktop inspector preference",
+        "opening and closing the drawer updates accessible controls without replacing the editor or changing execution",
+        "breakpoint changes restore desktop panel flags and keep one drawer close action after repeated refreshes",
+        "actual main drawer handlers create one lazy field canvas, suspend it while closed and preserve the source editor",
+        "actual main component disclosure suspends catalogue work and reopens it without resetting the field",
+        "the final responsive stylesheet parses as CSS without discarding a rule block"
+      ],
+      "executionOwnership": "Root executed the regression. This reviewer read the added case/report and verified source hashes; the entire layout suite remains excluded from independent layout review."
+    },
+    "browserFollowUp": "Controller browser rerun pending at this report update; no pixel or browser-undo acceptance is asserted here."
+  }
+}

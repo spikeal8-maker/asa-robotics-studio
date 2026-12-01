@@ -4,7 +4,7 @@ import {tokenizeArduinoSource} from './program-arduino-language-v17.js';
 
 const PYTHON_KEYWORDS=new Set(['and','as','break','continue','def','elif','else','for','from','if','import','in','not','or','pass','return','while']);
 const PYTHON_CONSTANTS=new Set(['True','False','None','HIGH','LOW','INPUT','OUTPUT','INPUT_PULLUP','A0','A1','A2','A3','A4','A5']);
-const PYTHON_BUILTINS=new Set(['print','range','int','float','abs','min','max','wait','motors','sensors','robot','pusher','math','random','pinMode','digitalRead','digitalWrite','analogRead','analogWrite','delay','delayMicroseconds','millis','micros','servoWrite','servoRead','distanceCm']);
+const PYTHON_BUILTINS=new Set(['print','range','int','float','abs','min','max','map','constrain','wait','motors','sensors','input','robot','pusher','math','random','pinMode','digitalRead','digitalWrite','analogRead','analogWrite','delay','delayMicroseconds','millis','micros','servoWrite','servoRead','distanceCm','pulseIn','serialAvailable','serialRead']);
 const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
 const indentOf=line=>/^\s*/.exec(line)[0].replace(/\r/g,'');
 const lineStart=(source,at)=>at<=0?0:source.lastIndexOf('\n',at-1)+1;
@@ -48,6 +48,77 @@ function currentIndent(source,at,language){
 }
 function edit(from,to,text,selectionStart=from+text.length,selectionEnd=selectionStart){return {from,to,text,selectionStart,selectionEnd};}
 
+// This scanner is only an editing boundary. It does not accept new language
+// constructs or decide whether a program can execute.
+function editingContext(source,at,language){
+  let kind='code',quote='';
+  for(let i=0;i<at;i++){
+    const c=source[i],next=source[i+1];
+    if(kind==='line'){if(c==='\n')kind='code';continue;}
+    if(kind==='comment'){if(c==='*'&&next==='/'&&i+1<at){kind='code';i++;}continue;}
+    if(kind==='string'){
+      if(c==='\\'){i++;continue;}
+      if(source.slice(i,i+quote.length)===quote&&i+quote.length<=at){i+=quote.length-1;kind='code';quote='';}
+      continue;
+    }
+    if(language==='python'&&c==='#'){kind='line';continue;}
+    if(language!=='python'&&c==='/'&&next==='/'&&i+1<at){kind='line';i++;continue;}
+    if(language!=='python'&&c==='/'&&next==='*'&&i+1<at){kind='comment';i++;continue;}
+    if(c==='"'||c==="'"){
+      quote=language==='python'&&source.slice(i,i+3)===c.repeat(3)&&i+3<=at?c.repeat(3):c;
+      kind='string';i+=quote.length-1;
+    }
+  }
+  return {kind,quote};
+}
+
+/** Pairing works for physical and virtual keyboards. Comments, escaped
+ * quotes and composition remain native text input; a selection is never lost. */
+export function programPairEditV24(source,start,end,key,language){
+  if(!Number.isInteger(start)||!Number.isInteger(end)||start<0||end<start||end>source.length)return null;
+  const pairs={'(':')','[':']','{':'}','"':'"',"'":"'"},context=editingContext(source,start,language);
+  if(key==='Backspace'&&start===end&&start>0){
+    const opening=source[start-1];
+    if(pairs[opening]&&pairs[opening]===source[start]&&editingContext(source,start-1,language).kind==='code')return edit(start-1,start+1,'');
+    if(context.kind!=='code')return null;
+    const from=lineStart(source,start),prefix=source.slice(from,start),unit=programIndentUnitV18(source,language).length;
+    if(/^ +$/.test(prefix)){const count=prefix.length%unit||unit;return edit(start-count,start,'');}
+    return null;
+  }
+  const quote=key==='"'||key==="'";
+  if(start===end&&source[start]===key){
+    const escaped=(/\\+$/.exec(source.slice(0,start))?.[0].length||0)%2===1;
+    if(quote&&context.kind==='string'&&context.quote===key&&!escaped)return edit(start,start,'',start+1);
+    if(!quote&&')]}'.includes(key)&&context.kind==='code')return edit(start,start,'',start+1);
+  }
+  if(context.kind!=='code'||!pairs[key])return null;
+  if(start!==end)return edit(start,end,key+source.slice(start,end)+pairs[key],start+1,end+1);
+  if(quote&&(/[\w\\]/.test(source[start-1]||'')||/[\w]/.test(source[end]||'')))return null;
+  if(source[end]&&!/[\s)\]}:;,]/.test(source[end]))return null;
+  return edit(start,end,key+pairs[key],start+1);
+}
+
+/** Toggle whole selected lines without disturbing their relative indentation. */
+export function programCommentEditV24(source,start,end,language){
+  const first=lineStart(source,start),last=lineEnd(source,end>start&&source[end-1]==='\n'?end-1:end),marker=language==='python'?'#':'//';
+  const lines=source.slice(first,last).split('\n'),nonempty=lines.filter(line=>line.trim());
+  const removing=nonempty.length>0&&nonempty.every(line=>line.trimStart().startsWith(marker));
+  const changes=[];let offset=first;
+  const text=lines.map(line=>{
+    const indent=/^[ \t]*/.exec(line)[0].length;
+    if(!line.trim()&&lines.length>1){offset+=line.length+1;return line;}
+    const remove=removing?marker.length+(line[indent+marker.length]===' '?1:0):0,insert=removing?'':marker+' ';
+    changes.push({at:offset+indent,remove,insert:insert.length});offset+=line.length+1;
+    return line.slice(0,indent)+insert+line.slice(indent+remove);
+  }).join('\n');
+  const moved=position=>{
+    let adjustment=0;
+    for(const change of changes){if(position<change.at)break;adjustment+=change.insert-Math.min(change.remove,position-change.at);}
+    return position+adjustment;
+  };
+  return edit(first,last,text,moved(start),moved(end));
+}
+
 export function programKeyboardEditV18(source,start,end,key,shift,language){
   const unit=programIndentUnitV18(source,language),first=lineStart(source,start),prefix=source.slice(first,start);
   if(key==='Enter'){
@@ -56,8 +127,8 @@ export function programKeyboardEditV18(source,start,end,key,shift,language){
     return edit(start,end,'\n'+inner);
   }
   if(key!=='Tab')return null;
-  const last=lineEnd(source,end>start&&source[end-1]==='\n'?end-1:end),selected=source.slice(first,last),multiple=source.slice(start,end).includes('\n');
-  if(!shift&&!multiple){const width=unit.length-(prefix.length%unit.length);return edit(start,end,' '.repeat(width));}
+  const last=lineEnd(source,end>start&&source[end-1]==='\n'?end-1:end),selected=source.slice(first,last);
+  if(!shift&&start===end){const width=unit.length-(prefix.length%unit.length);return edit(start,end,' '.repeat(width));}
   const lines=selected.split('\n'),adjustments=lines.map(line=>shift?-(line.startsWith('\t')?1:Math.min(unit.length,/^ */.exec(line)[0].length)):unit.length);
   const text=lines.map((line,index)=>shift?line.slice(-adjustments[index]):unit+line).join('\n');
   const movedStart=Math.max(first,start+adjustments[0]);
@@ -70,6 +141,7 @@ export function programKeyboardEditV18(source,start,end,key,shift,language){
 export function applyProgramTextEditV18(area,change){
   if(!change)return false;
   const before=area.value,expected=before.slice(0,change.from)+change.text+before.slice(change.to),doc=area.ownerDocument;
+  if(expected===before){area.focus();area.setSelectionRange(change.selectionStart,change.selectionEnd);return true;}
   area.focus();area.setSelectionRange(change.from,change.to);
   let native=false;
   if(typeof doc.execCommand==='function')try{native=doc.execCommand('insertText',false,change.text)&&area.value===expected;}catch{}
@@ -78,7 +150,11 @@ export function applyProgramTextEditV18(area,change){
   return true;
 }
 
-export function programSnippetEditV18(source,snippet,start,end=start,language='cpp'){
+export function programSnippetEditV18(source,snippet,start,end=start,language='cpp',placement='statement'){
+  if(placement==='program'){
+    const text=(source.trim()?(source.endsWith('\n')?'\n':'\n\n'):'')+String(snippet).replace(/\r\n/g,'\n').trimEnd()+'\n';
+    return edit(source.length,source.length,text);
+  }
   const from=clamp(start,0,source.length),to=clamp(end,from,source.length),first=lineStart(source,from),last=lineEnd(source,to),before=source.slice(first,from),after=source.slice(to,last);
   let indent=currentIndent(source,from,language);
   if(before.trim()&&new RegExp(language==='python'?':\\s*$':'\\{\\s*$').test(codePart(before,language)))indent+=programIndentUnitV18(source,language);

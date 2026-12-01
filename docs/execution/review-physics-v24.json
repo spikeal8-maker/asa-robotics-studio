@@ -1,0 +1,336 @@
+{
+  "revision": 24,
+  "status": "PASS",
+  "reviewer": "/root/requirements",
+  "independentFromImplementation": true,
+  "createdAt": "2026-12-01T11:06:29.427Z",
+  "baseCommit": "fb051f03fafd9d3476a187d85e3bdb2a81117fb6",
+  "scope": "Independent bounded review of the v24 wheel-drive/terrain-support delta and the reopened border-containment fixes. The reviewer authored editor/runtime changes elsewhere, but did not edit these physics or drive-model sources. This receipt does not approve the whole release, campus, UI, deployment or hardware.",
+  "releaseReviewed": false,
+  "productionFilesEditedByReviewer": [],
+  "receiptPath": "docs/execution/review-physics-v24.json",
+  "methods": [
+    "Read production diff for physics.js and drive-model-v17.js against the base commit.",
+    "Inspect supportAt, terrain sampling, low-component clearance, dynamic landing, resetSimulation, and existing fixed-step contracts.",
+    "Read the actual terrain-drive-v24 test implementation and compare every recorded input hash with disk.",
+    "Run a separate inline production-physics probe at 120 Hz on the compact 15-degree modular course, without invoking report-writing suites or editing sources.",
+    "Read the reopened stationary-turn guard and cached circular collider envelope; inspect the separate per-component border assertions rather than reusing the production envelope.",
+    "Repeat the identical independent eight-case border approach/reverse/inward-turn probe after the circular fix, preserving its failing pre-fix output.",
+    "Actually repeat the compact 15-degree clearance cross-check against the final physics SHA; the recorded values match the earlier run."
+  ],
+  "checks": [
+    {
+      "name": "Each wheel/caster uses its previous local contact height when selecting reachable support",
+      "passed": true,
+      "reason": "The same finite height filter still rejects an overhead deck. Infinity remains restricted to explicit editor placement."
+    },
+    {
+      "name": "New candidate clearance uses its actual proposed support height and blocked turns cannot sweep a low component through the same fixed terrain",
+      "passed": true
+    },
+    {
+      "name": "Dynamic landing is measured against the accessible support normal; saved sloped starts retain their authored attitude",
+      "passed": true
+    },
+    {
+      "name": "Default drive mismatch is zero while explicitly saved 2.4 percent remains selectable and reproducible",
+      "passed": true
+    },
+    {
+      "name": "Author evidence matches scoped sources",
+      "passed": true,
+      "evidence": "assets/validation/terrain-drive-v24.json",
+      "authorPassed": 19,
+      "authorFailed": 0,
+      "staleSources": []
+    },
+    {
+      "name": "Independent compact 15-degree clearance cross-check",
+      "passed": true,
+      "probe": {
+        "entrypoints": [
+          "robotPresetConfig",
+          "modularRampCourse",
+          "resetSimulation",
+          "stepSimulation",
+          "getRobotGroundProbes",
+          "terrainHeight",
+          "getTerrainClearance"
+        ],
+        "course": {
+          "widthMetres": 0.6,
+          "rampDepthMetres": 0.3,
+          "heightMetres": 0.0803847577293368,
+          "angleDegrees": 15
+        },
+        "field": {
+          "widthMetres": 5,
+          "depthMetres": 5,
+          "border": false
+        },
+        "start": {
+          "x": 0,
+          "z": 0.72,
+          "yaw": 0
+        },
+        "command": {
+          "left": 0.7,
+          "right": 0.7
+        },
+        "stepSeconds": 0.008333333333333333,
+        "stopWhenZBelow": -0.75,
+        "measurementCadenceSteps": 4,
+        "method": "Transform actual low component probe vertices by each production pose; compare their Y against terrainHeight(x,z,Infinity), then compare that minimum with getTerrainClearance at the same pose. No roof is present in this course, so the unfiltered highest surface is the physical terrain top.",
+        "cases": [
+          {
+            "id": "user",
+            "completed": true,
+            "frames": 442,
+            "unfilteredSupportClearanceMetres": 0.0006515010591536929,
+            "reportedClearanceMetres": 0.0006515010591536929,
+            "limitingSlot": "lineSensor",
+            "limitingFrame": 80,
+            "endZMetres": -0.7535832695660233
+          },
+          {
+            "id": "round",
+            "completed": true,
+            "frames": 1124,
+            "unfilteredSupportClearanceMetres": 0.0011620697855120208,
+            "reportedClearanceMetres": 0.0011620697855120208,
+            "limitingSlot": "lineSensor",
+            "limitingFrame": 944,
+            "endZMetres": -0.7508680749800456
+          }
+        ]
+      },
+      "repeatedAfterBorderFix": true,
+      "checkedPhysicsSha256": "d3fdc5654e360c304fe0e9012cd0ecfabe50f78ecc44d7787af4761956272ea3"
+    },
+    {
+      "name": "A blocked translation cannot retain a stationary turn through the border or fixed obstacle",
+      "passed": true,
+      "reason": "The rejected translation and remaining turn are checked at their actual separate poses. A collision restores the previous yaw; unblocked reverse motion and physically clear turns remain available."
+    },
+    {
+      "name": "Circular containment uses a conservative bound of actual collider primitives",
+      "passed": true,
+      "reason": "The cached local box encloses component boxes, yaw-oriented wheel cylinders and spheres. Checking all eight rigidly transformed vertices against the circular field is sufficient by convexity. Only geometry is cached; predicted support pitch/roll and candidate yaw are recomputed. Legacy dimensions are an explicit fallback."
+    },
+    {
+      "name": "Independent identical border hold, reverse and inward-turn probe",
+      "passed": true,
+      "probe": {
+        "fieldSizeMetres": 1.2,
+        "shapes": [
+          "rectangle",
+          "circle"
+        ],
+        "robots": [
+          "TT user",
+          "N20 round"
+        ],
+        "initialYawRadians": [
+          0,
+          0.35
+        ],
+        "mismatchPercent": 2.4,
+        "physicsStepSeconds": 0.008333333333333333,
+        "approachAndHold": {
+          "seconds": 8,
+          "leftDuty": 0.6,
+          "rightDuty": 0.6
+        },
+        "reverse": {
+          "seconds": 2,
+          "leftDuty": -0.6,
+          "rightDuty": -0.6
+        },
+        "turn": {
+          "leftDuty": "-sign(wrapped target yaw error) × 0.45",
+          "rightDuty": "sign(wrapped target yaw error) × 0.45",
+          "target": "heading to field centre",
+          "maximumSeconds": 5,
+          "toleranceRadians": 0.025
+        },
+        "inward": {
+          "seconds": 0.75,
+          "leftDuty": 0.35,
+          "rightDuty": 0.35
+        },
+        "method": "Independently project every actual box corner, the flat wheel cylinder rectangle and each sphere disk; measure minimum clearance on every step. No centre-only criterion or production aggregate-envelope helper is used.",
+        "cases": [
+          {
+            "id": "user",
+            "shape": "rectangle",
+            "initialYawRadians": 0,
+            "minimumColliderClearanceMetres": 0.00007297085524748947,
+            "reverseTravelMetres": 0.6780394428741722,
+            "turnErrorRadians": -0.004927093022957436,
+            "inwardRadiusReductionMetres": 0.11451086935511694,
+            "contained": true,
+            "reverseFreed": true,
+            "inwardProgress": true
+          },
+          {
+            "id": "user",
+            "shape": "rectangle",
+            "initialYawRadians": 0.35,
+            "minimumColliderClearanceMetres": 0.000007091152299798509,
+            "reverseTravelMetres": 0.6780394428741723,
+            "turnErrorRadians": 0.006580460369803864,
+            "inwardRadiusReductionMetres": 0.11631916630580304,
+            "contained": true,
+            "reverseFreed": true,
+            "inwardProgress": true
+          },
+          {
+            "id": "user",
+            "shape": "circle",
+            "initialYawRadians": 0,
+            "minimumColliderClearanceMetres": 0.00026110224127318116,
+            "reverseTravelMetres": 0.6780394428741722,
+            "turnErrorRadians": -0.015285594976782002,
+            "inwardRadiusReductionMetres": 0.11085205054765038,
+            "contained": true,
+            "reverseFreed": true,
+            "inwardProgress": true
+          },
+          {
+            "id": "user",
+            "shape": "circle",
+            "initialYawRadians": 0.35,
+            "minimumColliderClearanceMetres": 0.0002611022412732922,
+            "reverseTravelMetres": 0.678039442874172,
+            "turnErrorRadians": -0.015285594976781225,
+            "inwardRadiusReductionMetres": 0.11085205054765034,
+            "contained": true,
+            "reverseFreed": true,
+            "inwardProgress": true
+          },
+          {
+            "id": "round",
+            "shape": "rectangle",
+            "initialYawRadians": 0,
+            "minimumColliderClearanceMetres": 0.000028014579468327305,
+            "reverseTravelMetres": 0.2990155888153338,
+            "turnErrorRadians": -0.012441453795926538,
+            "inwardRadiusReductionMetres": 0.054289847170250066,
+            "contained": true,
+            "reverseFreed": true,
+            "inwardProgress": true
+          },
+          {
+            "id": "round",
+            "shape": "rectangle",
+            "initialYawRadians": 0.35,
+            "minimumColliderClearanceMetres": 0.000025909212310604168,
+            "reverseTravelMetres": 0.29812108050038283,
+            "turnErrorRadians": -0.00936655107338691,
+            "inwardRadiusReductionMetres": 0.054196938333077566,
+            "contained": true,
+            "reverseFreed": true,
+            "inwardProgress": true
+          },
+          {
+            "id": "round",
+            "shape": "circle",
+            "initialYawRadians": 0,
+            "minimumColliderClearanceMetres": 0.000002479350916240186,
+            "reverseTravelMetres": 0.2990155888153339,
+            "turnErrorRadians": -0.016825009588339126,
+            "inwardRadiusReductionMetres": 0.054324584318607455,
+            "contained": true,
+            "reverseFreed": true,
+            "inwardProgress": true
+          },
+          {
+            "id": "round",
+            "shape": "circle",
+            "initialYawRadians": 0.35,
+            "minimumColliderClearanceMetres": 0.0000024793509164622307,
+            "reverseTravelMetres": 0.29901558881533363,
+            "turnErrorRadians": -0.016825009588342436,
+            "inwardRadiusReductionMetres": 0.054324584318607594,
+            "contained": true,
+            "reverseFreed": true,
+            "inwardProgress": true
+          }
+        ],
+        "sourceChangedDuringRun": []
+      }
+    }
+  ],
+  "findings": [],
+  "openFindings": [],
+  "sourceSha256": {
+    "src/physics.js": "d3fdc5654e360c304fe0e9012cd0ecfabe50f78ecc44d7787af4761956272ea3",
+    "src/drive-model-v17.js": "96d816b71ca0caeb4c8d7dee849e8ad0e96228d4dbd27a3f3cc2166d61100d3d",
+    "src/robot-presets-v14.js": "7cc645041e653d6482feb172f7d8729ae085c2422c3458abf244bf6335a59b62",
+    "src/catalog.js": "1e83bd3cad7ddcafff495243ecc0f920e4b6321674e16bc305d4823f9b2fa9e5",
+    "src/robot-model.js": "9a9f02877c15a24eb926ccac291609b2f69aa73c7c4ae73e2980639fbf3b0410",
+    "src/robot-contact-v15.js": "359a45c55f15e2f9fa21b3d06ac6bea6d7c0756b2dfeb106a2caa2443a641a5b",
+    "src/wheel-parts-v21.js": "e170311797198d25f6f1fa7fa624243708c2ccc100af3b5a85d044116b24e357",
+    "assets/wheel-v21/generated.js": "6770d297d4e524894b32e8fab5fe45c070840c105830bc6aa489d8a1728a9bf0",
+    "src/layout-settings-v6.js": "aa8f399013141de203bbe6abdb1f41a7a9a3033673b24d62cc6db98d65101168",
+    "src/round-platform-v8.js": "2e89080c02061d2eae7100b98d492370197478bfe65d74604c6667ee77f2ef90",
+    "src/field-geometry-v8.js": "569beb24b86669fe7ac11c7f2fbb69c405e351e97193f895bdf2081305d87c9e",
+    "src/field-surfaces-v19.js": "4211dff8a2bc61ea337c5a4f4459a2b384c4ffd1f046c5f319b38970ce1b2343",
+    "src/field-runtime-v9.js": "55613741a80d1b408a653b345274b3ca63ea3487216f78960b9fdff26a95c703",
+    "src/field-properties-v10.js": "843654b7a6c7c2998bb524d2078938bc5bc1f1df4be237e76e7c766c658772f0",
+    "qa/terrain-drive-v24.test.mjs": "9d211a263179974d2a3228cf0242f8600d34464f35a32a1faae15d7dd80d26b1"
+  },
+  "reviewedEvidenceSha256": {
+    "assets/validation/terrain-drive-v24.json": "f183ee2bcca7cd28b4641caeeebaefd024028c3bd980641e2971cc551c627c6b"
+  },
+  "staleSources": [],
+  "fullGateRun": false,
+  "browserRun": false,
+  "physicalDeviceTest": false,
+  "limitations": [
+    "Stock TT and N20 do not climb the 20-degree entry: their line-sensor geometry blocks before ascent. This is a tested limit, not a passed 20-degree traversal.",
+    "TT has a separate breakover limit at the sharp 15-degree ridge, where its driver heatsink contacts the terrain. Ordinary 15-degree platform transitions are separate passed cases.",
+    "The 60-second steering stress checks finite poses and floor penetration bounds, not continuous traversal or guaranteed recovery. Its N20 endpoint is supported near an edge at approximately -47.86 degrees pitch with Landing status. The owner-reported complete fall through the floor was not reproduced.",
+    "The stress bound permits up to 5 mm of transient numerical collider penetration: recorded minima are TT -4.27045 mm and N20 -0.873758 mm. Contact materials and motor torque are educational estimates; no hardware calibration or physical-device validation is claimed.",
+    "Circular containment deliberately uses a conservative box enclosing the actual collider primitives, so a curved or concave visible part can stop before its exact triangle surface touches the border. The independent escape probe covers flat starts, not every arbitrary imported assembly or airborne border impact."
+  ],
+  "previousReviewedAt": "2026-12-01T10:41:02.013Z",
+  "resolvedFindings": [
+    {
+      "id": "V24-PHYSICS-CIRCULAR-CONTAINMENT",
+      "severity": "P2",
+      "status": "RESOLVED",
+      "classification": "Previously existing circular-boundary approximation, explicitly included in the owner-authorized border reopen.",
+      "beforePhysicsSha256": "c361d6660fc0b1e98f2dcf702de505d4d8aa2b19974240e78402f095183d7d64",
+      "afterPhysicsSha256": "d3fdc5654e360c304fe0e9012cd0ecfabe50f78ecc44d7787af4761956272ea3",
+      "before": [
+        {
+          "id": "user",
+          "minimumColliderClearanceMetres": -0.01746915709925978
+        },
+        {
+          "id": "round",
+          "minimumColliderClearanceMetres": -0.011366835379646112
+        }
+      ],
+      "after": [
+        {
+          "id": "user",
+          "minimumColliderClearanceMetres": 0.0002611022412732922
+        },
+        {
+          "id": "round",
+          "minimumColliderClearanceMetres": 0.0000024793509164622307
+        }
+      ],
+      "note": "The observed violation concerned the physical component collider boxes. A separate check of actual opaque mesh vertices at the final pre-fix hold frame still had positive visual clearances (TT 0.827 mm, N20 7.106 mm); no visible triangle-mesh crossing was claimed for those frames. The identical component-collider test passes after the fix."
+    }
+  ],
+  "independentProbeSha256": {
+    "border-away-v24-probe.mjs": "654312a67524d2788765b6aefd0460a30b21b33afc93ffa8f6cc6c97d65ebeec",
+    "border-away-v24-before-circle.json": "abe8b243c6350335ec7c9d06816337b58460cc5eef398c58c1d0f92f206b5800",
+    "border-away-v24-after-circle.json": "f3eee467a76e77ebd9dc9b09bf697cf03a0ad1cb2dd02bff514ac14ea8ace933",
+    "terrain-clearance-v24-probe.mjs": "592bcee00d69319e8b254813cbf06598e901090bf18a784979321375809afd27",
+    "terrain-clearance-v24-after-border.json": "f471a3a459afbb2848f4cb4352a3a3960b999a5bf443c972adac51890c4f4385"
+  }
+}

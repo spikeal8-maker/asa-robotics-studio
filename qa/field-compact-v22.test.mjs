@@ -22,14 +22,14 @@ after(()=>{
  assert.deepEqual(sourceChangedDuringRun,[],'Sources changed during the UI test');
 });
 
-function fixture(preset='lab'){
+function fixture(preset='lab',extraCallbacks={}){
  const dom=new JSDOM('<div id="app"><aside id="sidebar"></aside><main id="field"></main></div>',{pretendToBeVisual:true,url:'https://studio.invalid/'}),doc=dom.window.document;
  const globals=['window','document','matchMedia','IntersectionObserver','requestAnimationFrame','cancelAnimationFrame'],previous=new Map(globals.map(key=>[key,Object.getOwnPropertyDescriptor(globalThis,key)]));
  Object.assign(globalThis,{window:dom.window,document:doc,matchMedia:()=>({matches:false}),IntersectionObserver:class{observe(){}disconnect(){}},requestAnimationFrame:()=>1,cancelAnimationFrame(){}});
  const state={...createFieldPresetV9(preset),robot:{parts:{},mass:1},sim:{x:0,z:0,yaw:0,time:0,running:false},view:{grid:true,checkpoints:true,checkpointNumbers:true},tool:'select',layout:{inspectorHidden:false}},calls=[],history=[];
  let ui;
  const record=()=>history.push(clone({field:state.field,lines:state.lines,view:state.view}));
- ui=createFieldUI({getState:()=>state,getFieldSummary:()=>({name:'Полигон',dimensions:'2,4 × 2,4 м'}),
+ ui=createFieldUI({...extraCallbacks,getState:()=>state,getFieldSummary:()=>({name:'Полигон',dimensions:'2,4 × 2,4 м'}),
   onOpenFields:()=>calls.push('gallery'),onSaveField:()=>calls.push('save'),onExportField:()=>calls.push('export'),onImportField:()=>calls.push('import'),onPreset:()=>calls.push('preset'),
   onFieldSetting:(key,value)=>{record();if(key==='courseLineWidth'){state.lines=applyCourseWidth(state.lines,value);state.field.lineWidth=Math.max(5,Math.min(80,Number(value)))/1000;}else if(key==='lineWidth')state.field.lineWidth=Number(value)/1000;else if(['grid','checkpoints','checkpointNumbers','rays','lineSensors','trail','sound','finishEffects'].includes(key))state.view[key]=value;else state.field[key]=value;ui.refreshSidebar();},
   onFieldImageAction:action=>calls.push('image-'+action),onFieldImageChange:(key,value)=>{record();state.field.image=patchFieldImage(state.field.image,key,value,state.field);ui.refreshSidebar();},
@@ -71,6 +71,26 @@ test('compact track controls open the named colour palette and keep one tool con
   const selected=choices[2].dataset.fuChoice;choices[2].click();assert.equal(f.state.field.lineColor,selected);assert.equal(f.doc.querySelector('.fu-palette-popup'),null);
   f.doc.querySelector('.fu-track-tools-v22 [data-fu-action="draw"]').click();assert.equal(f.state.tool,'draw');assert.equal(f.doc.querySelector('.fu-drawing-panel'),null);
   f.ui.setMode('objects');assert.ok(f.doc.querySelector('.fu-drawing-panel'));f.doc.querySelector('[data-fu-action="draw-done"]').click();assert.equal(f.state.tool,'select');assert.equal(f.doc.querySelector('.fu-drawing-panel'),null);
+ }finally{f.close();}
+});
+
+test('folding the mobile track dock reveals drawing controls without rebuilding inline controls or changing desktop preferences',()=>{
+ let sidebarVisible=true;const f=fixture('lab',{isSidebarVisible:()=>sidebarVisible});
+ try{
+  f.ui.setMode('tracks');f.state.tool='draw';f.ui.refreshSidebar();
+  const inline=f.doc.querySelector('.fu-track-tools-v22'),catalogue=f.doc.querySelector('.fu-card-grid');
+  assert.equal(f.doc.querySelector('.fu-drawing-panel'),null);
+  sidebarVisible=false;f.state.layout.mobileFieldDockCollapsed=true;f.ui.setActive(false);f.ui.refreshLayout();
+  const widthInput=f.doc.querySelector('.fu-drawing-panel [data-fu-setting="lineWidth"]');assert.ok(widthInput);
+  widthInput.focus();widthInput.value='';f.ui.refreshLayout();
+  assert.equal(f.doc.activeElement,widthInput);assert.equal(widthInput.value,'');
+  assert.equal(f.doc.querySelector('.fu-drawing-panel [data-fu-setting="lineWidth"]'),widthInput,'keyboard viewport resize must retain an unfinished numeric edit');
+  assert.equal(f.doc.querySelector('.fu-track-tools-v22'),inline);assert.equal(f.doc.querySelector('.fu-card-grid'),catalogue);
+  assert.equal(f.state.layout.inspectorHidden,false);
+  sidebarVisible=true;f.state.layout.mobileFieldDockCollapsed=false;f.state.layout.inspectorHidden=true;f.ui.setActive(true);f.ui.refreshLayout();
+  assert.equal(f.doc.querySelector('.fu-drawing-panel'),null,'an open mobile dock wins over the desktop hidden flag');
+  assert.equal(f.doc.querySelector('.fu-track-tools-v22'),inline);assert.equal(f.doc.querySelector('.fu-card-grid'),catalogue);
+  assert.equal(f.state.layout.inspectorHidden,true);assert.equal(f.history.length,0);
  }finally{f.close();}
 });
 
