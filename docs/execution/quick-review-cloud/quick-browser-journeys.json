@@ -1,0 +1,128 @@
+{
+  "htmlSha256": "f0aeac1c946913ce4ab679d31582a1c7301e4ec806b05420caed7bec6ad528b2",
+  "observedAt": "2026-12-01T21:26:42.842Z",
+  "journeys": [
+    {
+      "label": "arm-articulated-sort loaded, no auto-run",
+      "circuit": "Схема манипулятора: Arduino Uno, пять сервоприводов и отдельное питание 5 В",
+      "field": "Угловой · сортировка",
+      "run": "Запуск",
+      "time": "0,0 с"
+    },
+    {
+      "label": "arm-parallel-draw loaded, no auto-run",
+      "field": "Параллельный · рисунок",
+      "run": "Запуск",
+      "time": "0,0 с"
+    },
+    {
+      "label": "Длиннорычажный · сортировка explicit full task",
+      "circuit": "Схема манипулятора: Arduino Uno, пять сервоприводов и отдельное питание 5 В",
+      "field": "Длиннорычажный · сортировка",
+      "run": "Запуск",
+      "time": "0,0 с"
+    },
+    {
+      "label": "Полигон explicit full task",
+      "field": "Полигон",
+      "run": "Запуск",
+      "time": "0,0 с"
+    },
+    {
+      "label": "Мяч на чашке explicit full task",
+      "field": "Мяч на чашке",
+      "run": "Запуск",
+      "time": "0,0 с"
+    },
+    {
+      "label": "field-only Заезд и спуск",
+      "codeUnchanged": true,
+      "pythonEditorVisible": true
+    },
+    {
+      "label": "field-only Стоп перед стенкой",
+      "codeUnchanged": true,
+      "pythonEditorVisible": true
+    },
+    {
+      "label": "field-only Большой испытательный полигон · 10 × 10",
+      "codeUnchanged": true,
+      "pythonEditorVisible": true
+    },
+    {
+      "label": "field-only Угловой · сортировка",
+      "codeUnchanged": true,
+      "pythonEditorVisible": true
+    },
+    {
+      "label": "Undo returns campus after arm field",
+      "field": "Большой испытательный полигон · 10 × 10",
+      "run": "Запуск",
+      "time": "0,0 с"
+    },
+    {
+      "label": "Undo, Save, reload",
+      "codeUnchanged": true
+    },
+    {
+      "label": "Six ball thumbnails at 390×844 after keyboard-induced horizontal scroll",
+      "viewportEmulation": true,
+      "physicalDevice": false,
+      "firstVisible": [
+        "pool50",
+        "pool70",
+        "pingpong40"
+      ],
+      "afterScrollVisible": [
+        "tennis67",
+        "basketball242",
+        "football220"
+      ],
+      "allRendered": true
+    },
+    {
+      "label": "Custom robot after field-only changes, Undo, Save and two reloads",
+      "assemblyTab": "Сборка 19",
+      "rangeRemoveButtons": 0,
+      "keyboardEnabled": false
+    },
+    {
+      "label": "Repaired gallery",
+      "ordinaryFieldButtons": 37,
+      "explicitFullTaskButtons": 36,
+      "emptyHasNoTask": true
+    },
+    {
+      "label": "Actual UI export before/after field→Undo→Save→reload",
+      "circuitUnchanged": true,
+      "robotUnchanged": true,
+      "programUnchanged": true,
+      "fieldUnchanged": true,
+      "exportedThroughUI": true
+    }
+  ],
+  "sourceBaseCommit": "bcc1055de02ba8dd0228c6c10be847c6674d3a0d",
+  "mainAtStart": "a78241b344da053aeee7b893f5c2ac236753a653",
+  "environment": {
+    "runtime": "managed cloud Linux",
+    "browser": "remote cloud Chromium cdp",
+    "phone": "390x844 same-origin iframe viewport emulation; not physical phone",
+    "preview": "http://127.0.0.1:4173/"
+  },
+  "sourceDigest": "8bbc0157af80bc5cad9f050d0aa27a9e762317ea57bcffc9e4580afb8fbdfa1c",
+  "screenshots": {
+    "quick-after-gallery.jpg": "71bfba0035e452902d0917d3da2319ac56152e6427fdacc067c41cc9a5324c35",
+    "quick-code-reopened.jpg": "b1fbdcef340fa6099a0d4548f6cc08b73e559428a2db83c0dd1f53896538c67e",
+    "quick-before-gallery.jpg": "15d64ffe5a83b54416999ecb6142bc8f2839f4167968f6b5f35268d5ed22d772",
+    "quick-balls-phone-end.jpg": "4e4e2d9b45653bb89f933b90819291f7da4de1421bb46800e3fdb04d8d6062fe",
+    "quick-empty-perspective.jpg": "891a76aa807b0496a9c098adfce8207579711f9454632035ef574987c837784a",
+    "quick-arm-sort.jpg": "dc6a5edd649cf8abbbd940ba6a723064a686a64689a9eb28a8dc8ea6b6b30e7b",
+    "quick-balls-phone-start.jpg": "05ea7a3f1c3547824980a54ec8a768969e68b2089ecd1c5c19747978a5bf8bed",
+    "quick-custom-robot-reopened.jpg": "2ba76d34ac1eeefc7e0a57a52bb09692d69706b5074ad0d91f85376f7c1e2844"
+  },
+  "limitations": [
+    "No physical phone or physical robot tested",
+    "No Sites source parity, merge, deployment or owner acceptance",
+    "Student JSON export intentionally omits block graphs; local-save graph preservation is covered by production-handler regression tests"
+  ]
+}

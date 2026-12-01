@@ -56,7 +56,7 @@ const copy=v=>structuredClone(v),near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,`${a} 
 const checks=[];
 const check=(name,run)=>test(name,async()=>{try{await run();checks.push({name,passed:true});}catch(error){checks.push({name,passed:false,error:error.message});throw error;}});
 after(()=>{
- const paths=['src/main.js','src/field-authoring-v18.js','qa/main-dependencies-v17.mjs','src/field-start-v18.js','src/field-ui-v9.js','src/physics.js','src/manipulator-v15.js','src/manipulator-inputs-v20.js','src/field-runtime-v9.js','qa/robot-start-v18.test.mjs'];
+ const paths=['src/main.js','src/field-manager-ui-v12.js','src/field-catalog-v9.js','src/field-authoring-v18.js','qa/main-dependencies-v17.mjs','src/field-start-v18.js','src/field-ui-v9.js','src/physics.js','src/manipulator-v15.js','src/manipulator-inputs-v20.js','src/field-runtime-v9.js','qa/robot-start-v18.test.mjs'];
  writeFileSync('assets/validation/robot-start-v18.json',JSON.stringify({revision:18,suite:'robot-start-and-persistence',passed:checks.filter(c=>c.passed).length,failed:checks.filter(c=>!c.passed).length,scope:'Actual production main handlers, production physics and source executor; real field-panel DOM clicks and actual scene transforms with renderer boundary capture. Browser layout and physical robot are not covered.',checks,sourceSha256:Object.fromEntries(paths.map(path=>[path,createHash('sha256').update(readFileSync(path)).digest('hex')]))},null,2)+'\n');
 });
 
@@ -303,6 +303,21 @@ check('QUICK-A fresh field is empty, longitudinal and starts 100 mm behind the m
  h.call('saveProject');const reopened=mainHarness(Object.fromEntries(h.storage));assert.deepEqual(copy(reopened.state.field.start),start);assert.equal(reopened.state.objects.length,0);
 });
 
+check('QUICK-A importing a historical 5 by 5 metre project preserves authored scene and programs after save and reopen',()=>{
+ const seed=mainHarness(),legacy=copy(seed.call('projectData'));
+ legacy.version=18;legacy.name='Сохранённый проект 5 × 5';
+ legacy.field={...legacy.field,width:5,depth:5,preset:'custom',gridStep:.5,start:{x:-1.4,z:1.7,yaw:.6}};delete legacy.field.gridAlignment;
+ legacy.objects=[makeFieldObject('ball-tennis','legacy-ball',{x:1.8,z:-1.6}),makeFieldObject('zone-checkpoint','legacy-zone',{x:-1.2,z:.8,width:.45,depth:.36})];
+ legacy.lines=[{id:'legacy-line',points:[[-1.8,-1.3],[1.7,-1.3]],width:.025,color:'#252d3d'}];
+ legacy.program=copy(normalizeProgramV14({...legacy.program,mode:'python',codeDrafts:{'mobile:simple:python':{text:'# Старый проект\nfrom asa_robot import *\n\ndef setup():\n    motors.stop()\n\ndef loop():\n    pass\n',generatedFrom:''}}}));
+ legacy.circuit.sensorConnected=false;
+ const imported=seed.call('validateProject',legacy);assert.equal(imported.field.width,5);assert.equal(imported.field.depth,5);assert.equal(imported.field.gridAlignment,undefined);
+ const opened=mainHarness({'asa-robotics-studio-v17':JSON.stringify(legacy)});opened.call('saveProject');
+ const reopened=mainHarness(Object.fromEntries(opened.storage)),saved=copy(reopened.call('projectData'));
+ assert.equal(saved.field.width,5);assert.equal(saved.field.depth,5);assert.equal(saved.field.gridStep,.5);assert.deepEqual(saved.field.start,legacy.field.start);
+ assert.deepEqual(saved.objects,copy(imported.objects));assert.deepEqual(saved.lines,copy(imported.lines));assert.deepEqual(saved.program,legacy.program);assert.equal(saved.circuit.sensorConnected,false);
+});
+
 check('QUICK-A edge-aligned grid renders exactly four by eight cells and custom step is independent of objects',async()=>{
  const THREE=await import('three'),sceneSource=readFileSync('src/scene.js','utf8'),start=sceneSource.indexOf('function rectangleGrid('),end=sceneSource.indexOf('\nfunction simplifyPoints(',start);
  const rectangleGrid=vm.runInNewContext('('+sceneSource.slice(start,end)+')',{THREE}),grid=rectangleGrid(1.2,2.4,.3,undefined,undefined,true);
@@ -344,4 +359,30 @@ check('QUICK-B gallery presets preserve authored robot, wiring, independent grap
   const reopened=mainHarness(Object.fromEntries(h.storage)),saved=copy(reopened.call('projectData'));
   assert.deepEqual(saved.program,before.program);assert.deepEqual(saved.robotProgramBank,before.robotProgramBank);assert.deepEqual(saved.circuit,before.circuit);assert.equal(saved.field.preset,'campus-v24');
  }
+});
+
+check('QUICK-B visible gallery actions load every old arm family and legacy lesson without changing ordinary field selection',async()=>{
+ const dom=new JSDOM('<div id="app"></div>',{url:'https://studio.test',pretendToBeVisual:true});
+ const keys=['document','localStorage','requestAnimationFrame'],previous=new Map(keys.map(k=>[k,Object.getOwnPropertyDescriptor(globalThis,k)]));
+ Object.defineProperties(globalThis,{document:{configurable:true,value:dom.window.document},localStorage:{configurable:true,value:dom.window.localStorage},requestAnimationFrame:{configurable:true,value:fn=>{fn();return 1;}}});
+ let manager;
+ try{
+  for(const id of [...FIELD_PRESETS.filter(p=>p.id.startsWith('arm-')).map(p=>p.id),'lab','pusher','lesson-distance','ramp','line']){
+   const h=mainHarness();h.state.program.mode='python';h.state.program.codeDrafts={'mobile:simple:python':{text:'# Сохранить мой код\n',generatedFrom:''}};
+   manager=createFieldWorkspaceManager({getState:()=>h.state,getAuthoringObjects:()=>h.baseline,onChanged(){},notify:message=>h.messages.push(message),onApplyPreset:(name,options)=>{const result=h.call('loadFieldPreset',name,options);manager.didLoadPreset(name);return result;}});
+   manager.initialize();manager.openGallery('presets');
+   assert.equal(document.querySelectorAll('[data-fm-preset]').length,37);assert.equal(document.querySelectorAll('[data-fm-lesson]').length,36);assert.equal(document.querySelector('[data-fm-lesson="empty"]'),null);
+   const prior=copy(h.state.program),robot=copy(h.call('compactRobot',h.state.robot)),circuit=copy(h.state.circuit);
+   document.querySelector('[data-fm-preset="'+id+'"]').click();await new Promise(setImmediate);
+   if(document.querySelector('[data-fm-action="discard"]')){document.querySelector('[data-fm-action="cancel"]').click();await new Promise(setImmediate);assert.deepEqual(copy(h.state.program),prior);manager.openGallery('presets');document.querySelector('[data-fm-preset="'+id+'"]').click();await new Promise(setImmediate);document.querySelector('[data-fm-action="discard"]').click();await new Promise(setImmediate);}
+   assert.equal(h.state.field.preset,id,JSON.stringify({messages:h.messages,dialog:document.querySelector('.fm-dialog')?.textContent}));assert.deepEqual(copy(h.state.program),prior,id+' field-only program');assert.deepEqual(copy(h.call('compactRobot',h.state.robot)),robot,id+' field-only robot');assert.deepEqual(copy(h.state.circuit),circuit);
+   manager.openGallery('presets');const button=document.querySelector('[data-fm-lesson="'+id+'"]');assert.match(button.textContent,/Загрузить задание целиком/);button.click();await new Promise(setImmediate);
+   if(document.querySelector('[data-fm-action="discard"]')){document.querySelector('[data-fm-action="discard"]').click();await new Promise(setImmediate);}
+   assert.equal(h.state.field.preset,id);assert.equal(h.state.program.mode,'blocks');assert.equal(h.state.sim.running,false);assert.equal(h.state.sim.paused,false);assert.ok(h.state.program.workspace);
+   if(id.startsWith('arm-')){const expected=MAIN_DEPENDENCIES_V17.manipulatorFieldDescriptorV21(id);assert.equal(h.state.robot.manipulator.kind,expected.kind);assert.equal(h.state.robot.manipulator.profile,expected.profile);assert.deepEqual(copy(h.state.robotProgramBank.mobile),prior);}
+   if(id==='lab'){assert.equal(h.state.robot.lineSensorCount,2);assert.equal(h.state.program.control,'simple');}
+   if(id==='pusher'){assert.equal(h.state.robot.servoLevel,'upper');assert.ok(h.state.objects.some(o=>o.type==='cup'));}
+   manager.dispose();manager=null;
+  }
+ }finally{manager?.dispose();dom.window.close();for(const key of keys){const descriptor=previous.get(key);if(descriptor)Object.defineProperty(globalThis,key,descriptor);else delete globalThis[key];}}
 });

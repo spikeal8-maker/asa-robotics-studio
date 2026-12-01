@@ -1,11 +1,12 @@
 {
   "revision": 11,
-  "passed": 10,
+  "passed": 11,
   "failed": 0,
   "checks": [
     "preset catalogue has compact names, coherent goals and no unavailable mini-sumo",
     "every selectable preset resolves and provides an inline preview without network or scripts",
     "seeded polygon is reproducible, actually varies, and objects do not intersect at spawn",
+    "new empty preset is a white 1.2 by 2.4 metre board with 300 mm grid and no lesson content",
     "ramp course has a continuous 3cm deck, correct descent direction, start and finish",
     "S outline is a continuous simple closed circuit fitting its 3.8×2.4m board",
     "kegelring has eight marked cans and a whole metre of free ground outside the ring",
@@ -18,7 +19,7 @@
     "closedSLengthM": 12.90341830194986
   },
   "sourceSha256": {
-    "src/field-catalog-v9.js": "d73d018195af0d651af52c505adf8f1f97462aa9d2746d0fae942364687eec4c",
-    "qa/courses-v11.test.mjs": "25eb8bcadeb0ade364f844e7c1b10b892ee8f3a7e9e232a7743f919a158b8807"
+    "src/field-catalog-v9.js": "86d80780100e815d1d58c0e24185e95b7b1f01784922a7934631551fdcf9ca93",
+    "qa/courses-v11.test.mjs": "5cfcd016fc803810682a23c3beab9cabed7981180207712d982c3a8b7319ed9c"
   }
 }

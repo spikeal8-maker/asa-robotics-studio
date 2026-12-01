@@ -18,8 +18,11 @@ test('every selectable preset resolves and provides an inline preview without ne
  assert.ok(fieldPresetPreviewSVG('custom').startsWith('<svg'));assert.equal(createFieldPresetV9('missing'),null);
 });
 test('seeded polygon is reproducible, actually varies, and objects do not intersect at spawn',()=>{
- const a=createFieldPresetV9('lab',{seed:23}),b=createFieldPresetV9('lab',{seed:23}),c=createFieldPresetV9('lab',{seed:24});assert.deepEqual(a,b);assert.notDeepEqual(a.objects,c.objects);assert.equal(a.field.width,2.4);assert.equal(a.field.depth,2.4);assert.equal(createFieldPresetV9('empty').field.width,5);
+ const a=createFieldPresetV9('lab',{seed:23}),b=createFieldPresetV9('lab',{seed:23}),c=createFieldPresetV9('lab',{seed:24});assert.deepEqual(a,b);assert.notDeepEqual(a.objects,c.objects);assert.equal(a.field.width,2.4);assert.equal(a.field.depth,2.4);
  for(let seed=1;seed<=20;seed++){const p=createFieldPresetV9('lab',{seed}),solids=p.objects.filter(o=>o.type!=='zone');assert.equal(solids.length,11);for(const o of solids){const d=fieldObjectDimensions(o);assert.ok(Math.abs(o.x)+d.width/2<=1.15&&Math.abs(o.z)+d.depth/2<=1.15);}for(let i=0;i<solids.length;i++)for(let j=i+1;j<solids.length;j++)assert.equal(intersects(solids[i],solids[j]),false,`${seed}: ${solids[i].id}/${solids[j].id}`);}
+});
+test('new empty preset is a white 1.2 by 2.4 metre board with 300 mm grid and no lesson content',()=>{
+ const p=createFieldPresetV9('empty');assert.equal(p.field.width,1.2);assert.equal(p.field.depth,2.4);assert.equal(p.field.gridStep,.3);assert.equal(p.field.surface,'white');assert.deepEqual(p.objects,[]);assert.deepEqual(p.lines,[]);
 });
 test('ramp course has a continuous 3cm deck, correct descent direction, start and finish',()=>{
  const p=createFieldPresetV9('ramp'),[up,top,down]=p.objects.filter(o=>['ramp','platform'].includes(o.type));near(up.z-up.depth/2,top.z+top.depth/2);near(top.z-top.depth/2,down.z+down.depth/2);near(down.rotation,Math.PI);assert.equal(up.height,.03);assert.equal(top.height,.03);assert.equal(down.height,.03);assert.ok([up,top,down].every(o=>o.locked));assert.deepEqual(p.objects.filter(o=>o.type==='zone').map(o=>o.zoneType),['start','checkpoint','finish']);
