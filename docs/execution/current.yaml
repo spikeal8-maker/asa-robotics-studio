@@ -13,7 +13,7 @@
       "summary": "Owner authorized separate GitHub checkout, unchanged preflight, scoped development and Draft PR. Main merge and existing Site publication are deferred."
     },
     "requirements": "https://github.com/spikeal8-maker/asa-robotics-studio/issues/3",
-    "checkpoint": "QUICK-A 38c64b9d4ec35a98aa4d01fc69f0eca412c7418e; QUICK-B ab60e65ba173f6915423c659d89877b5385a6644; QUICK-C 23/23 focused tests PASS, all six ball bounds measured on desktop/compact cards. Standalone build and integrity PASS. Draft candidate, never release."
+    "checkpoint": "QUICK-A/B/C implemented, focused tests PASS, local browser smoke PASS. Canonical Linux standalone artifact reproduced and integrity PASS. Draft PR only; CI recheck and independent review pending."
   },
   "program": {
     "controller": "root",
@@ -127,12 +127,14 @@
     "standalone": {
       "status": "PASS",
       "bytes": 11526437,
-      "sha256": "a6f9c71940117b41fc514a2ff10701d58da31b97eae869ccbf5efca6b5546233",
-      "sourceDigest": "a324c332d456beadd5378758a5c47e938b99e6e62e0052cf340511c8ef12719b"
+      "sha256": "aa2eb4087703cae53f78dc3bbe2a80f23c0a1a4bc72b19eb6c74947bfeb334bc",
+      "sourceDigest": "a324c332d456beadd5378758a5c47e938b99e6e62e0052cf340511c8ef12719b",
+      "payloadSha256": "3875aa56d09f53c23ac2d7248665a4bf2c02e1179b2850402c11f8f101a1d623",
+      "reproduction": "Linux Node v24.22.3 isolated Docker build matched GitHub Actions run 46737116862 byte-for-byte; all four HTML copies and integrity PASS. Source unchanged."
     },
-    "candidateCI": "Pending canonical exact-SHA PR run; do not merge",
+    "candidateCI": "Run 46737116862 failed standalone byte equality on Windows-generated HTML; independently reproduced expected Linux HTML and corrected artifact only. New exact-SHA CI required; do not merge.",
     "independentReview": "NOT_RUN; deferred until Sites source access",
-    "browserAcceptance": "NOT_RUN; software raster measurements are not browser screenshots"
+    "browserAcceptance": "Local Chrome smoke PASS (no runtime exceptions), screenshots and report docs/execution/quick01-browser/. Full independent audit and Sites acceptance NOT_RUN."
   },
   "nextAllowedTask": {
     "scope": "studio",

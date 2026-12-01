@@ -1,0 +1,135 @@
+{
+  "candidate": "af2668752f6528fe20e24828d5fd05217782d3cf",
+  "url": "local main.html",
+  "checks": [
+    {
+      "freshProject": "PASS",
+      "width": 1.2,
+      "depth": 2.4,
+      "gridStep": 0.3,
+      "objects": 0,
+      "lines": 0,
+      "start": {
+        "x": 0,
+        "z": 0.9999999985098837,
+        "yaw": 0
+      },
+      "programMode": "blocks"
+    },
+    {
+      "desktopCatalog": [
+        {
+          "id": "ball-pool-50",
+          "rect": {
+            "w": 141.5,
+            "h": 145.890625
+          },
+          "canvas": true
+        },
+        {
+          "id": "ball-pool-70",
+          "rect": {
+            "w": 141.5,
+            "h": 145.890625
+          },
+          "canvas": true
+        },
+        {
+          "id": "ball-table-tennis",
+          "rect": {
+            "w": 141.5,
+            "h": 145.890625
+          },
+          "canvas": true
+        },
+        {
+          "id": "ball-tennis",
+          "rect": {
+            "w": 141.5,
+            "h": 145.890625
+          },
+          "canvas": true
+        },
+        {
+          "id": "ball-basketball-7",
+          "rect": {
+            "w": 141.5,
+            "h": 145.890625
+          },
+          "canvas": true
+        },
+        {
+          "id": "ball-football-5",
+          "rect": {
+            "w": 141.5,
+            "h": 145.890625
+          },
+          "canvas": true
+        }
+      ]
+    },
+    {
+      "mobileCatalog": [
+        {
+          "id": "ball-pool-50",
+          "rect": {
+            "w": 100,
+            "h": 147.625
+          },
+          "canvas": true
+        },
+        {
+          "id": "ball-pool-70",
+          "rect": {
+            "w": 100,
+            "h": 147.625
+          },
+          "canvas": true
+        },
+        {
+          "id": "ball-table-tennis",
+          "rect": {
+            "w": 100,
+            "h": 147.625
+          },
+          "canvas": true
+        },
+        {
+          "id": "ball-tennis",
+          "rect": {
+            "w": 100,
+            "h": 147.625
+          },
+          "canvas": true
+        },
+        {
+          "id": "ball-basketball-7",
+          "rect": {
+            "w": 100,
+            "h": 147.625
+          },
+          "canvas": false
+        },
+        {
+          "id": "ball-football-5",
+          "rect": {
+            "w": 100,
+            "h": 147.625
+          },
+          "canvas": false
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    "desktop-perspective.png",
+    "desktop-top.png",
+    "desktop-balls.png",
+    "mobile-balls.png"
+  ],
+  "runtimeExceptions": [],
+  "status": "PASS",
+  "scope": "Chrome headless, desktop and 390px mobile viewport; fresh project and catalog rendering smoke. Four mobile canvases visible; two off-screen previews lazy-loaded, not checked by this browser pass. All six diameters verified separately by focused raster tests.",
+  "payloadSha256": "3875aa56d09f53c23ac2d7248665a4bf2c02e1179b2850402c11f8f101a1d623",
+  "note": "Browser used Windows build; unpacked JS payload exactly matches canonical Linux build and CI."
+}
