@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "task": "studio-v24-recovery-example-draft-preservation",
+  "status": "PASS",
+  "reviewedAt": "2026-12-01T13:29:29Z",
+  "reviewer": "github_recovery_audit",
+  "independentFromImplementation": true,
+  "productionFilesEditedByReviewer": [],
+  "testFilesEditedByReviewer": [],
+  "baseSourceCommit": "b6bb095c19bd9cc7b2c55ac81292a2ce1804c45e",
+  "scope": [
+    "Actual main.js loadCampusLessonV24 state replacement and transaction order",
+    "Independent language/control drafts and archived C++ preservation",
+    "Active Arduino workspace capture and actual control-mode restoration",
+    "Existing destination robot-program bank and actual loadKit return",
+    "Complete candidate draft-budget validation before state/history changes",
+    "Actual-main integration regression tests and fresh author evidence",
+    "Recovered requirement additions and recovery document"
+  ],
+  "sourceSha256": {
+    "src/main.js": "ffec9db7ef29688c4ddf3cd38df5654726d8cffbf19b9965757954b4397fe918",
+    "qa/program-editor-v24.test.mjs": "cb8539f952004c274c9217fd034e58714566c71338db2823fd8194110dc98183",
+    "docs/requirements-v24.md": "ca2a8d05694368cd89601a21a57d8111982b9daa263c44564318135c303550a0",
+    "docs/execution/recovery-2026-12-01.md": "de5d99a610a2f906e774fb4375b85ee5f78340a18f6fab1a4bfd83b59d5d5ce1"
+  },
+  "reviewedEvidence": {
+    "path": "assets/validation/program-editor-v24.json",
+    "sha256": "6a2c99c5be808ed6b6ba650df4d058a5d483980f667aa3f380eba2f8194a170e",
+    "passed": 20,
+    "failed": 0,
+    "sourceBindings": 30,
+    "staleSourceBindings": [],
+    "sourceChangedDuringRun": [],
+    "authorMetrics": {
+      "representations": [
+        "blocks",
+        "python",
+        "cpp"
+      ],
+      "executedTextRepresentations": [
+        "python",
+        "cpp"
+      ],
+      "familyRoundTrips": 2,
+      "projectRoundTrips": 7,
+      "atomicRejections": [
+        "same-family",
+        "saved-arm-family"
+      ]
+    }
+  },
+  "independentProbe": {
+    "method": "Read-only VM executes actual main.js functions with real program, robot, scene and physics modules; only view/history outputs are stubbed. No production or repository-test edits.",
+    "handlerSha256": "b805a1c549ffaedec1e56dbdf13213523b42813e42d976e9641b91e6df052244",
+    "checks": [
+      {
+        "name": "Blocks lesson preserves every preexisting text draft and archived C++",
+        "passed": true
+      },
+      {
+        "name": "Python lesson replaces only the selected simple Python draft",
+        "passed": true
+      },
+      {
+        "name": "C++ lesson replaces only the selected simple C++ draft",
+        "passed": true
+      },
+      {
+        "name": "Latest active Arduino graph survives and actual switchProgramControlV14 restores it",
+        "passed": true
+      },
+      {
+        "name": "Existing destination family drafts and archived C++ are restored",
+        "passed": true
+      },
+      {
+        "name": "Actual loadKit restores outgoing wheeled program and chosen arm program exactly",
+        "passed": true
+      },
+      {
+        "name": "Same-family 6000000-character valid draft set rejects an added overflowing draft without mutation",
+        "passed": true
+      },
+      {
+        "name": "Destination-bank 6000000-character valid draft set rejects an added overflowing draft without mutation",
+        "passed": true
+      }
+    ],
+    "rejectionProperties": {
+      "completeStateContentUnchanged": true,
+      "robotProgramBankAndSimulationIdentityUnchanged": true,
+      "checkpointCalls": 0,
+      "pauseCalls": 0,
+      "existingProgramRemainsValid": true,
+      "unselectedDraftsTruncated": false
+    }
+  },
+  "resolvedFindings": [
+    {
+      "id": "RECOVERY-DRAFT-01",
+      "severity": "P2",
+      "status": "CLOSED_RECHECKED",
+      "problem": "Campus lesson loading replaced the whole program and erased unrelated language/control drafts, cached Arduino graph and archived C++; destination-family saved programs were ignored.",
+      "resolution": "Restore the appropriate family program, retain independent drafts and archived source, capture the latest active workspace, and replace only the chosen lesson graph and selected text representation."
+    },
+    {
+      "id": "RECOVERY-DRAFT-02",
+      "severity": "P2",
+      "status": "CLOSED_RECHECKED",
+      "problem": "The first preservation patch appended generated selected source after normalization, allowing a valid maximum-size draft set to become invalid and fail project reopening.",
+      "resolution": "Build cloned robot, scene and complete program candidates; validate the generated selected draft within the full program before checkpoint, pause, scene replacement or bank mutation."
+    },
+    {
+      "id": "RECOVERY-DRAFT-03",
+      "severity": "P3",
+      "status": "CLOSED_RECHECKED",
+      "problem": "The initial new cross-family test expected the destination bank font, although the established lesson-loading behavior preserves current editor presentation.",
+      "resolution": "The test now explicitly verifies current presentation preservation and separately checks destination authored programs."
+    }
+  ],
+  "openHighOrCritical": [],
+  "openP1P2": [],
+  "limitations": [
+    "This review approves the bounded source/test change; it does not replace the final canonical gate, exact-commit GitHub CI, browser acceptance or deployment.",
+    "The reviewer ran an independent focused VM probe and verified the author's 20-test evidence; the complete heavy repository suite was not rerun by this reviewer.",
+    "Browser rendering, native input, physical phones and hardware robots are separate checks.",
+    "The live delivery manifest is expected to change during final release; its final CI, deployment and source observations require fresh controller evidence."
+  ],
+  "deliveryRecordFollowup": [
+    "Refresh current.yaml focused evidence from the earlier 18-test/403d69 source record to the final 20-test/ffec9d record.",
+    "Refresh githubMirror.lastObservedAt: the previously copied 12:39 timestamp predates the b013429 commit observed during recovery.",
+    "Keep the cancelled earlier canonical run as exit 130 / NOT_A_PASS; it cannot approve this final source."
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "task": "studio-v24-recovery-example-draft-preservation",
+  "observedAt": "2026-12-01T13:36:40Z",
+  "status": "PASS_FOCUSED_JOURNEY",
+  "method": "Native and documented Playwright UI interaction in managed cloud Chrome at official Sites preview",
+  "url": "http://127.0.0.1:4173/",
+  "title": "ASA Robotics Studio · v24",
+  "sourceSha256": "ffec9db7ef29688c4ddf3cd38df5654726d8cffbf19b9965757954b4397fe918",
+  "htmlSha256": "d68587e5a75a4ee6978ae9c51209f1ca45d526c25b728e5d761eccb507d1b5d3",
+  "checks": [
+    {
+      "name": "Original published loader deletes independent C++ draft after Python A1 selection",
+      "phase": "before-fix",
+      "observed": true
+    },
+    {
+      "name": "Selecting Python A1 preserves ordinary C++ and Arduino C++ exact test drafts",
+      "passed": true
+    },
+    {
+      "name": "Save to browser, reload, return to both C++ modes preserves both exact drafts",
+      "passed": true
+    },
+    {
+      "name": "Native keyboard mode changes render Blocks and Python editors successfully",
+      "passed": true
+    },
+    {
+      "name": "Python A1 physically turns both wheels and then stops them at the finish",
+      "passed": true,
+      "observed": "Both wheel rpm reached 48+, then 0; finish and program-stop indicators checked; monitor printed Программа завершена: v24-forward-time. Manual Stop clicked only after observing program stop."
+    }
+  ],
+  "screenshotObservation": {
+    "dimensions": [
+      1363,
+      936
+    ],
+    "description": "Wide editor, field and 3D robot simultaneously visible; code unclipped and controls available",
+    "savedFile": null
+  },
+  "automationLimitations": [
+    "Some synchronous Playwright calls timed out at 3000ms after applying their action. State was re-read before another action; native keyboard controls completed without the incomplete editor observed after a timed-out automation call.",
+    "Narrow viewport acceptance is recorded separately; no physical phone or hardware robot test."
+  ],
+  "privateData": "Only fabricated QA snippets entered; no user project modified."
+}

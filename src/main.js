@@ -410,16 +410,26 @@ function loadKit(name){constructorUI?.close();checkpoint();pause();
 function loopLine(){const points=[];for(let i=0;i<=120;i++){const a=i/120*Math.PI*2;points.push([.68*Math.sin(a),.68*Math.cos(a)]);}return {id:uid('line'),points,width:.025,color:'#252d3d'};}
 function loadCampusLessonV24(name,mode='blocks'){
  const id=campusDefaultLessonV24(name)||name,definition=campusLessonDefinitionV24(id);if(!definition)return false;
- const previousProgram=clone(state.program),previousFamily=robotProgramFamilyV21(state.robot);
- checkpoint();pause();fieldUI?.close();state.selected=null;state.tool='select';
+ const previousProgram=clone(state.program),previousFamily=robotProgramFamilyV21(state.robot),robot=clone(state.robot);
  const kind=name==='campus-arm-parallel-v24'?'parallel':name==='campus-arm-articulated-v24'?'articulated':undefined;
- if(kind&&state.robot.manipulator?.kind!==kind)delete state.robot.manipulator;
- prepareCampusRobotV24(state.robot,id,{kind});normalizeRobot(state.robot);
- if(previousFamily!==robotProgramFamilyV21(state.robot)){state.robotProgramBank||={};state.robotProgramBank[previousFamily]=previousProgram;}
- const scene=createCampusLessonSceneV24(id,makeFieldObject,{robot:state.robot,preset:name});
- state.field={...defaultField(),...scene.field};state.objects=scene.objects.map(o=>normalizeFieldObject(o,o.id,state.field)).filter(Boolean);state.lines=scene.lines;
- state.program=normalizeProgramV14({...scene.program,mode:['cpp','python'].includes(mode)?mode:'blocks',control:'simple',workspace:programLessonWorkspaceV24(id,{robot:state.robot}),textStartMode:'blank',editorLayout:previousProgram.editorLayout});
- if(state.program.mode!=='blocks'){const text=generateProgramCodeV14(state.program,state.robot,state.program.mode,{runtimeOnly:true});state.program.codeDrafts={...state.program.codeDrafts,[programCodeKeyV17(state.program,state.robot)]:{text,generatedFrom:programSourceFingerprintV17(generateProgramCodeV14(state.program,state.robot,state.program.mode))}};}
+ if(kind&&robot.manipulator?.kind!==kind)delete robot.manipulator;
+ prepareCampusRobotV24(robot,id,{kind});normalizeRobot(robot);
+ const nextFamily=robotProgramFamilyV21(robot),savedProgram=previousFamily===nextFamily?previousProgram:clone(state.robotProgramBank?.[nextFamily]||{});
+ const scene=createCampusLessonSceneV24(id,makeFieldObject,{robot,preset:name}),field={...defaultField(),...scene.field};
+ const objects=scene.objects.map(o=>normalizeFieldObject(o,o.id,field)).filter(Boolean);
+ // A lesson replaces its simple graph and selected language, not the owner's
+ // independent drafts or Arduino graph. The active graph may be newer than its
+ // cached workspace, including when entering a lesson from the field chooser.
+ const workspace=programLessonWorkspaceV24(id,{robot}),workspaces={...savedProgram.workspaces};
+ if(savedProgram.workspace)workspaces[savedProgram.control==='arduino'?'arduino':'simple']=savedProgram.workspace;
+ workspaces.simple=clone(workspace);
+ let program=normalizeProgramV14({...scene.program,mode:['cpp','python'].includes(mode)?mode:'blocks',control:'simple',workspace,workspaces,codeDrafts:savedProgram.codeDrafts,cppCustom:savedProgram.cppCustom,textStartMode:'blank',editorLayout:previousProgram.editorLayout});
+ if(program.mode!=='blocks'){const text=generateProgramCodeV14(program,robot,program.mode,{runtimeOnly:true});program=normalizeProgramV14({...program,codeDrafts:{...program.codeDrafts,[programCodeKeyV17(program,robot)]:{text,generatedFrom:programSourceFingerprintV17(generateProgramCodeV14(program,robot,program.mode))}}});}
+ // Validate the complete candidate before changing the authored scene or its
+ // history. Exceeding the draft budget leaves all existing owner data intact.
+ checkpoint();pause();fieldUI?.close();state.selected=null;state.tool='select';
+ if(previousFamily!==nextFamily){state.robotProgramBank||={};state.robotProgramBank[previousFamily]=previousProgram;}
+ state.robot=robot;state.field=field;state.objects=objects;state.lines=scene.lines;state.program=program;
  state.sim=defaultSim();if(state.robot.manipulator)state.sim.armStartPose=clone(state.robot.manipulator);
  Object.assign(state.circuit,{powered:true,motorLeft:true,motorRight:true,sensorConnected:true,lineSensorConnected:true});state.robot.powerSwitchOn=true;state.robot.accessoryPowerOn=true;
  resetProgramV14(state);resetSourceProgramV17(state);baselineObjects=clone(state.objects);window.Robotics3D.resetSimulation(state,{preserveObjectPose:true});invalidateSimulation(state);

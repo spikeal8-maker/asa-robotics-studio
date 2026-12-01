@@ -4,6 +4,7 @@ import {readFileSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
+import vm from 'node:vm';
 import {build} from 'esbuild';
 import {JSDOM,VirtualConsole} from 'jsdom';
 import {createProgramV14} from '../src/program-editor-v14.js';
@@ -17,9 +18,11 @@ import {installManipulatorInputsV20} from '../src/manipulator-inputs-v20.js';
 import {robotPresetConfig} from '../src/robot-presets-v14.js';
 import {scratchDomHarnessV17} from './scratch-dom-harness-v17.mjs';
 
-const files=['src/program-editor-v14.js','src/program-ui-v24.css','src/program-ui-state-v17.js','src/program-code-reference-v17.js','src/program-text-editor-v18.js','src/program-scratch-adapter-v15.js','src/scratch-workspace-v15.js','src/program-source-compiler-v17.js','src/program-source-runtime-v17.js','src/program-example-library-v24.js','src/program-runtime-v14.js','src/program-examples-v21.js','src/program-lessons-v24.js','src/lesson-campus-v24.js','qa/program-editor-v24.test.mjs'];
+const mainFixtureModules=['robot-presets-v14','catalog','manipulator-v15','drive-model-v17','robot-model','custom-parts-v8','compatibility-v8','manipulator-fields-v21','lesson-campus-v24','program-lessons-v24','field-catalog-v9','program-runtime-v14','program-ui-state-v17','program-source-runtime-v17','motor-telemetry-v19','physics','layout-settings-v6','field-image-v13','field-annotations-v11'];
+const mainFixtureExports=Object.assign({},...await Promise.all(mainFixtureModules.map(name=>import('../src/'+name+'.js'))));
+const files=[...new Set(['src/main.js','src/program-editor-v14.js','src/program-ui-v24.css','src/program-ui-state-v17.js','src/program-code-reference-v17.js','src/program-text-editor-v18.js','src/program-scratch-adapter-v15.js','src/scratch-workspace-v15.js','src/program-source-compiler-v17.js','src/program-source-runtime-v17.js','src/program-example-library-v24.js','src/program-runtime-v14.js','src/program-examples-v21.js','src/program-lessons-v24.js','src/lesson-campus-v24.js',...mainFixtureModules.map(name=>'src/'+name+'.js'),'qa/program-editor-v24.test.mjs'])];
 const sha=file=>createHash('sha256').update(readFileSync(new URL('../'+file,import.meta.url))).digest('hex');
-const sourceSha256=Object.fromEntries(files.map(file=>[file,sha(file)])),checks=[],metrics={nativeHatPaths:{},migratedOuterChains:0,insertedAndExecuted:0,keyRuns:0};
+const sourceSha256=Object.fromEntries(files.map(file=>[file,sha(file)])),checks=[],metrics={nativeHatPaths:{},migratedOuterChains:0,insertedAndExecuted:0,keyRuns:0,campusDraftIsolation:{representations:[],executed:[],familyRoundTrips:0,projectRoundTrips:0,atomicRejections:[]}};
 const check=(name,fn)=>test(name,async()=>{try{await fn();checks.push({name,passed:true});}catch(error){checks.push({name,passed:false,error:error.message});throw error;}});
 const tick=()=>new Promise(resolve=>setTimeout(resolve,0));
 function model(mode='python',control='simple',text='def setup():\n    wait(0.02)\n'){
@@ -35,6 +38,116 @@ function harness({mode='python',control='simple',text,layout,onLoadExample}={}){
  const editor=createProgramV14(container,{state,mountScratch:false,onLoadExample,onChange:patch=>{patches.push(patch);state.program=normalizeProgramV14({...state.program,...patch.program});}});
  const h={dom,container,state,editor,patches,$:selector=>container.querySelector(selector),click(selector){h.$(selector).click();},change(selector,value){h.$(selector).value=value;h.$(selector).dispatchEvent(new dom.window.Event('change',{bubbles:true}));},resize(value){width=value;editor.setState(state);},close(){editor.dispose();dom.window.close();}};return h;
 }
+
+const mainSource=readFileSync(new URL('../src/main.js',import.meta.url),'utf8');
+function actualMainFunction(name){
+ const start=mainSource.indexOf('function '+name+'(');assert.ok(start>=0,'Missing actual main.js function '+name);
+ for(let end=mainSource.indexOf('\n',start);end>=0;end=mainSource.indexOf('\n',end+1)){
+  const candidate=mainSource.slice(start,end);try{new vm.Script('('+candidate+')');return candidate;}catch(error){if(!(error instanceof SyntaxError))throw error;}
+ }
+ throw Error('Cannot extract actual main.js function '+name);
+}
+const plain=value=>value===undefined?undefined:JSON.parse(JSON.stringify(value));
+function ownerWorkspace(id){return {version:1,setup:[{id,type:'asa_wait',fields:{UNIT:'SECONDS'},inputs:{TIME:{type:'asa_number',fields:{VALUE:.02}}},body:[],elseBody:[]}],loop:[]};}
+function ownerProgram(family='mobile',mode='python',control='simple',font='menlo'){
+ const codeDrafts={};
+ for(const savedControl of ['simple','arduino'])for(const language of ['python','cpp']){
+  const marker=family+' '+savedControl+' '+language,text=language==='python'?'# Owner '+marker+'\ndef setup():\n    print("'+marker+'")\n':'// Owner '+marker+'\nvoid setup() {\n  Serial.println("'+marker+'");\n}\n';
+  codeDrafts[family+':'+savedControl+':'+language]={text,generatedFrom:'owner-fingerprint'};
+ }
+ return normalizeProgramV14({mode,control,textStartMode:'blank',cppCustom:'// Owner legacy C++\nvoid setup() { Serial.println("legacy"); }\n',editorLayout:{codeFontSize:20,codeFont:font},workspace:ownerWorkspace('active-'+family+'-'+control),workspaces:{simple:ownerWorkspace('saved-'+family+'-simple'),arduino:ownerWorkspace('saved-'+family+'-arduino')},codeDrafts});
+}
+/** Execute the real application handlers, not a second implementation of their
+ * merge logic. Only view/history notifications are stubbed; scene preparation,
+ * program normalization, generated code, physics reset and project parsing use
+ * their production modules. This boundary does not assert browser hit-testing. */
+function campusLoaderHarness(program=ownerProgram(),bank={}){
+ const noop=()=>{},notifications={checkpoints:0,pauses:0},scope={...mainFixtureExports,structuredClone,clone:structuredClone,normalizeCatalogRobot:mainFixtureExports.normalizeRobot,clamp:(value,min,max)=>Math.min(max,Math.max(min,Number(value)||0)),pause:()=>{notifications.pauses++;},checkpoint:()=>{notifications.checkpoints++;},notifications,fieldUI:null,fieldManager:null,constructorUI:null,renderWorkspace:noop,renderToolbar:noop,renderInspector:noop,refreshViews:noop,markDirty:noop,mainView:null,fieldCamera:'perspective',toast:noop,baselineObjects:[],window:{Robotics3D:{resetSimulation:mainFixtureExports.resetSimulation}}};
+ vm.createContext(scope);
+ const declarations=['const labels=','const previewLabels=','const defaultLayout=','const defaultField=','const defaultSim='].map(prefix=>{const line=mainSource.split('\n').find(candidate=>candidate.startsWith(prefix));assert.ok(line,'Missing actual declaration '+prefix);return line;});
+ vm.runInContext(declarations.concat(['normalizeRobot','adaptRearSupport','compactRobot','projectData','validateProject','loadKit','loadCampusLessonV24'].map(actualMainFunction)).join('\n'),scope);
+ scope.state={name:'Owner draft recovery',tab:'program',robot:robotPresetConfig('user'),program:structuredClone(program),sim:{},circuit:{},view:{},layout:vm.runInContext('defaultLayout()',scope),robotProgramBank:structuredClone(bank)};
+ return scope;
+}
+
+for(const mode of ['blocks','python','cpp'])check('actual campus loader preserves independent drafts when selecting a '+mode+' example',()=>{
+ const h=campusLoaderHarness(ownerProgram('mobile',mode)),before=plain(h.state.program);
+ assert.equal(h.loadCampusLessonV24('v24-forward-time',mode),true);
+ const after=h.state.program,selected=mode==='blocks'?null:programCodeKeyV17(after,h.state.robot);
+ assert.equal(after.mode,mode);assert.equal(after.control,'simple');assert.equal(after.exampleId,'v24-forward-time');
+ assert.notDeepEqual(plain(after.workspace),before.workspace,'the chosen example replaces the active block graph');
+ for(const [key,draft]of Object.entries(before.codeDrafts))if(key!==selected)assert.deepEqual(plain(after.codeDrafts[key]),draft,'unselected draft '+key+' survives example loading');
+ assert.deepEqual(plain(after.workspaces.arduino),before.workspaces.arduino,'inactive Arduino blocks survive');
+ assert.equal(after.cppCustom,before.cppCustom,'legacy authored C++ survives');assert.deepEqual(plain(after.editorLayout),before.editorLayout);
+ if(selected){
+  const generated=generateProgramCodeV14(after,h.state.robot,mode,{runtimeOnly:true});
+  assert.equal(after.codeDrafts[selected].text,generated);assert.notEqual(generated,before.codeDrafts[selected].text);
+  assert.equal(after.codeDrafts[selected].generatedFrom,programSourceFingerprintV17(generateProgramCodeV14(after,h.state.robot,mode)));
+  const compiled=compileSourceProgramV17(generated,mode,{robot:h.state.robot,control:after.control});assert.equal(compiled.ok,true,compiled.error);
+  h.state.sim.running=true;let sawMovement=false,last;
+  for(let index=0;index<500;index++){last=stepSourceProgramV17(h.state,.01);assert.equal(last.error,null,last.error);sawMovement||=last.left>0&&last.right>0;h.state.sim.time+=.01;}
+  assert.ok(sawMovement,'the loaded draft executes motor commands rather than the previous owner source');assert.equal(last.left,0);assert.equal(last.right,0);assert.ok(h.state.sim.programRuntime.serial.includes('Программа завершена: v24-forward-time'));
+  metrics.campusDraftIsolation.executed.push(mode);
+ }
+ const loadedProgram=plain(h.state.program),serialized=JSON.stringify(h.projectData()),restored=h.validateProject(JSON.parse(serialized));
+ assert.deepEqual(plain(restored.program),loadedProgram,'actual project serialization and validation retain every draft and saved graph');
+ metrics.campusDraftIsolation.representations.push(mode);metrics.campusDraftIsolation.projectRoundTrips++;
+});
+
+check('actual campus loader preserves the active Arduino graph before opening a simple field lesson',()=>{
+ const h=campusLoaderHarness(ownerProgram('mobile','python','arduino')),before=plain(h.state.program);
+ assert.notDeepEqual(before.workspace,before.workspaces.arduino,'fixture includes edits newer than the saved Arduino workspace');
+ assert.equal(h.loadCampusLessonV24('campus-v24','blocks'),true);
+ assert.deepEqual(plain(h.state.program.workspaces.arduino),before.workspace,'latest active Arduino edits, not a stale saved graph, are retained');
+ assert.deepEqual(plain(h.state.program.codeDrafts),before.codeDrafts);assert.equal(h.state.program.cppCustom,before.cppCustom);assert.equal(h.state.program.control,'simple');assert.equal(h.state.program.mode,'blocks');
+ const restored=h.validateProject(JSON.parse(JSON.stringify(h.projectData())));assert.deepEqual(plain(restored.program.workspaces.arduino),before.workspace);metrics.campusDraftIsolation.projectRoundTrips++;
+});
+
+check('actual campus loader restores the target robot bank and loadKit returns both families without draft loss',()=>{
+ const outgoing=ownerProgram('mobile','python'),target=ownerProgram('arm-parallel','cpp','arduino','courier'),h=campusLoaderHarness(outgoing,{'arm-parallel':target}),before=plain(h.state);
+ assert.equal(h.loadCampusLessonV24('campus-arm-parallel-v24','blocks'),true);
+ assert.equal(mainFixtureExports.robotProgramFamilyV21(h.state.robot),'arm-parallel');assert.deepEqual(plain(h.state.robotProgramBank.mobile),before.program,'outgoing robot program is banked unchanged');
+ assert.deepEqual(plain(h.state.program.codeDrafts),plain(target.codeDrafts),'the destination bank supplies its own independent drafts');
+ assert.deepEqual(plain(h.state.program.workspaces.arduino),plain(target.workspace),'latest destination Arduino graph is banked before simple example selection');
+ assert.equal(h.state.program.cppCustom,target.cppCustom);
+ // Selecting a paired field preserves current presentation preferences. The
+ // robot bank supplies authored code and graphs, not a surprise font change.
+ assert.deepEqual(plain(h.state.program.editorLayout),before.program.editorLayout);
+ const chosenArmProgram=plain(h.state.program),restored=h.validateProject(JSON.parse(JSON.stringify(h.projectData())));
+ assert.deepEqual(plain(restored.robotProgramBank.mobile),before.program);assert.deepEqual(plain(restored.program),chosenArmProgram);metrics.campusDraftIsolation.projectRoundTrips++;
+ h.loadKit('user');assert.equal(mainFixtureExports.robotProgramFamilyV21(h.state.robot),'mobile');assert.deepEqual(plain(h.state.program),before.program,'return to wheeled robot restores exact prior program');
+ assert.deepEqual(plain(h.state.robotProgramBank['arm-parallel']),chosenArmProgram);
+ h.loadKit('arm-parallel');assert.deepEqual(plain(h.state.program),chosenArmProgram,'return to arm restores its selected lesson and independent drafts');metrics.campusDraftIsolation.familyRoundTrips++;
+});
+
+check('actual campus loader creates an independent program for a robot family with no saved bank',()=>{
+ const outgoing=ownerProgram('mobile','cpp'),h=campusLoaderHarness(outgoing);
+ assert.equal(h.loadCampusLessonV24('campus-arm-parallel-v24','python'),true);
+ assert.deepEqual(plain(h.state.robotProgramBank.mobile),plain(outgoing));assert.deepEqual(Object.keys(h.state.program.codeDrafts),['arm-parallel:simple:python'],'new robot receives only its explicitly selected example source');
+ assert.equal(h.state.program.cppCustom,null);assert.equal(h.state.program.workspaces.arduino,undefined);assert.doesNotMatch(h.state.program.codeDrafts['arm-parallel:simple:python'].text,/Owner mobile/);
+ h.loadKit('user');assert.deepEqual(plain(h.state.program),plain(outgoing));metrics.campusDraftIsolation.familyRoundTrips++;
+});
+
+for(const destination of ['same-family','saved-arm-family'])check('actual campus loader rejects an oversized generated draft atomically for '+destination,()=>{
+ const h=campusLoaderHarness();assert.equal(h.loadCampusLessonV24('v24-reverse-time','blocks'),true);
+ const keys=['mobile:simple:cpp','mobile:arduino:cpp','mobile:arduino:python','arm-parallel:simple:cpp','arm-parallel:arduino:cpp','arm-parallel:arduino:python'],text='x'.repeat(1_000_000),codeDrafts=Object.fromEntries(keys.map(key=>[key,{text,generatedFrom:''}]));
+ const saturated=normalizeProgramV14({...ownerProgram(destination==='same-family'?'mobile':'arm-parallel','blocks'),codeDrafts});
+ assert.equal(Object.values(saturated.codeDrafts).reduce((total,draft)=>total+draft.text.length,0),6_000_000,'the preexisting program is accepted at the documented total limit');
+ const name=destination==='same-family'?'v24-forward-time':'campus-arm-parallel-v24',selected=(destination==='same-family'?'mobile':'arm-parallel')+':simple:python';
+ assert.equal(saturated.codeDrafts[selected],undefined,'new example source must increase the total rather than replace an existing draft');
+ if(destination==='same-family')h.state.program=saturated;else h.state.robotProgramBank['arm-parallel']=saturated;
+ Object.assign(h.state.sim,{running:true,time:9.25,left:.42,right:.39,programRuntime:{clock:9.25,serial:['owner run'],status:'Выполняется'}});
+ Object.assign(h.notifications,{checkpoints:0,pauses:0});
+ const digest=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex'),snapshot=()=>Object.fromEntries(Object.keys(h.state).map(key=>[key,digest(h.state[key])])),before=snapshot(),authoredBefore=digest(h.projectData()),baselineBefore=digest(h.baselineObjects);
+ assert.doesNotThrow(()=>h.validateProject(JSON.parse(JSON.stringify(h.projectData()))),'the owner project can be reopened before the attempted replacement');
+ assert.throws(()=>h.loadCampusLessonV24(name,'python'),/Текст программы превышает допустимый размер/,'the completed candidate including generated source is validated before replacement');
+ assert.deepEqual(h.notifications,{checkpoints:0,pauses:0},'a rejected candidate creates no history entry and does not pause the current run');
+ assert.deepEqual(snapshot(),before,'all current state sections, including scene, robot, program bank and running simulation, remain byte-equivalent');
+ assert.equal(digest(h.projectData()),authoredBefore);assert.equal(digest(h.baselineObjects),baselineBefore,'the authored reset baseline is unchanged');
+ const restored=h.validateProject(JSON.parse(JSON.stringify(h.projectData()))),retained=destination==='same-family'?restored.program:restored.robotProgramBank['arm-parallel'];
+ assert.equal(digest(retained.codeDrafts),digest(saturated.codeDrafts),'reopening retains every original byte; no draft is truncated to make the example fit');
+ metrics.campusDraftIsolation.atomicRejections.push(destination);metrics.campusDraftIsolation.projectRoundTrips++;
+});
 
 check('all four native Scratch hats render a closed exterior and retain a connected inner stack',async()=>{
  const root=path.resolve(new URL('../',import.meta.url).pathname),temporary=mkdtempSync(path.join(tmpdir(),'asa-editor-v24-'));
@@ -198,6 +311,6 @@ check('example drafts stay fresh after loading short C++ code and become stale o
 
 after(()=>{
  const sourceChangedDuringRun=files.filter(file=>sha(file)!==sourceSha256[file]);
- writeFileSync(new URL('../assets/validation/program-editor-v24.json',import.meta.url),JSON.stringify({revision:24,suite:'program-editor-v24',passed:checks.filter(check=>check.passed).length,failed:checks.filter(check=>!check.passed).length,checks,metrics,sourceSha256,sourceChangedDuringRun,scope:'Real Scratch WorkspaceSvg renderer and connections under a JSDOM geometry boundary; real editor DOM events and bounded runtimes. Browser pixels, drag hit-testing, OS font installation, native undo and physical devices require separate browser/device checks.'},null,2)+'\n');
+ writeFileSync(new URL('../assets/validation/program-editor-v24.json',import.meta.url),JSON.stringify({revision:24,suite:'program-editor-v24',passed:checks.filter(check=>check.passed).length,failed:checks.filter(check=>!check.passed).length,checks,metrics,sourceSha256,sourceChangedDuringRun,scope:'Real Scratch WorkspaceSvg renderer and connections under a JSDOM geometry boundary; real editor DOM events and bounded runtimes; actual main.js campus-loader, robot-bank and project handlers with production models and stubbed view/history notifications. Browser pixels, drag hit-testing, OS font installation, native undo and physical devices require separate browser/device checks.'},null,2)+'\n');
  assert.deepEqual(sourceChangedDuringRun,[],'Sources changed during focused verification');
 });
