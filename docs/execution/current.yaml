@@ -5,42 +5,59 @@
     "mode": "direct_main"
   },
   "task": {
-    "id": "studio-v25-quick-01",
+    "id": "studio-issue5",
     "status": "in_progress",
-    "goal": "Issue #3 QUICK-A/B/C: prepare isolated tested candidate only; no main merge or Site deployment.",
+    "goal": "Implement Issue #5 sequentially in existing Studio: S1, S2, S3, S4.1, S4.2, S5, S6, S7; separate dependent GitHub candidate only.",
     "owner_authorization": {
       "source": "Direct owner instruction 2026-12-02 Europe/Moscow; Issue #3 and Issue #5",
       "summary": "Continue existing QUICK Draft PR #4 then sequential Issue #5 slices in cloud only. No user devices, no merge or deploy before required checks and fresh Sites source/parity."
     },
-    "requirements": "https://github.com/spikeal8-maker/asa-robotics-studio/issues/3",
-    "checkpoint": "QUICK review corrections complete in managed cloud checkout: canonical gate PASS, exact standalone build and actual UI journeys PASS, read-only independent review PASS. Saving candidate and awaiting exact-commit GitHub CI."
+    "requirements": "https://github.com/spikeal8-maker/asa-robotics-studio/issues/5",
+    "checkpoint": "S1 verified: exact c3dbda50 build, 135/135 cloud browser checks across 11 viewports, native panel resize/source preservation, focused tests and gate:code PASS. Saving separate dependent candidate, then S2."
   },
   "program": {
     "controller": "root",
+    "sharedFilesEditor": "root",
     "slices": [
       {
-        "id": "QUICK-A",
+        "id": "S1",
         "owner": "root",
-        "status": "completed",
-        "goal": "Empty longitudinal start and grid"
+        "status": "verified"
       },
       {
-        "id": "QUICK-B",
+        "id": "S2",
         "owner": "root",
-        "status": "completed",
-        "goal": "Field selection preserves authored robot, circuit and program"
+        "status": "not_started"
       },
       {
-        "id": "QUICK-C",
+        "id": "S3",
         "owner": "root",
-        "status": "completed",
-        "goal": "Relative ball thumbnail diameters"
+        "status": "not_started"
       },
       {
-        "id": "QUICK-review-corrections",
+        "id": "S4.1",
         "owner": "root",
-        "status": "completed",
-        "goal": "Correct empty-preset test, preserve old 5x5 documents, restore explicit legacy lesson UI and complete cloud journeys."
+        "status": "not_started"
+      },
+      {
+        "id": "S4.2",
+        "owner": "root",
+        "status": "not_started"
+      },
+      {
+        "id": "S5",
+        "owner": "root",
+        "status": "not_started"
+      },
+      {
+        "id": "S6",
+        "owner": "root",
+        "status": "not_started"
+      },
+      {
+        "id": "S7",
+        "owner": "root",
+        "status": "not_started"
       }
     ]
   },
@@ -92,97 +109,145 @@
     }
   },
   "delivery": {
-    "status": "cloud_verified_pending_ci",
     "previousReleaseRecord": "docs/execution/release-recovery-v24-completed.json",
-    "ownerAcceptance": "NOT_RUN",
-    "site": {
-      "status": "BLOCKED",
-      "reason": "No fresh Sites source or publication helper; no deploy authorized."
-    },
-    "focusedTests": {
-      "QUICK_A": "69/70 expanded run, corrected remaining old fixture and reran fields-v12 PASS; all targeted cases pass",
-      "QUICK_B": "83/93 initial run, two Windows harness URL fixes, 37/37 rerun PASS; all targeted cases pass",
-      "QUICK_C": "23/23 PASS",
-      "desktopBallBoundsPx": [
-        92,
-        100,
-        114,
-        118,
-        131,
-        142
-      ],
-      "compactBallBoundsPx": [
-        72,
-        80,
-        90,
-        94,
-        104,
-        112
-      ]
-    },
-    "candidateCI": "Pending exact enclosing commit; previous bcc1055 failed at stale courses-v11 width assertion, now repaired with new and legacy regressions.",
-    "independentReview": {
-      "status": "PASS",
-      "reviewer": "/root/quick_review",
-      "scope": "Read-only final source/tests, exact HTML SHA, screenshots and independently compared UI-exported documents. No separate browser rerun.",
-      "remaining": "Exact new commit CI; Sites source/parity and owner release stages remain separate."
-    },
-    "previousQuickEvidence": {
+    "previousQuickCandidate": {
+      "status": "cloud_verified_ci_success",
+      "previousReleaseRecord": "docs/execution/release-recovery-v24-completed.json",
+      "ownerAcceptance": "NOT_RUN",
+      "site": {
+        "status": "BLOCKED",
+        "reason": "No fresh Sites source or publication helper; no deploy authorized."
+      },
+      "focusedTests": {
+        "QUICK_A": "69/70 expanded run, corrected remaining old fixture and reran fields-v12 PASS; all targeted cases pass",
+        "QUICK_B": "83/93 initial run, two Windows harness URL fixes, 37/37 rerun PASS; all targeted cases pass",
+        "QUICK_C": "23/23 PASS",
+        "desktopBallBoundsPx": [
+          92,
+          100,
+          114,
+          118,
+          131,
+          142
+        ],
+        "compactBallBoundsPx": [
+          72,
+          80,
+          90,
+          94,
+          104,
+          112
+        ]
+      },
+      "candidateCI": {
+        "commit": "9820601a929367229f90591d274787a824cb79e1",
+        "runId": 46750990904,
+        "conclusion": "success"
+      },
+      "independentReview": {
+        "status": "PASS",
+        "reviewer": "/root/quick_review",
+        "scope": "Read-only final source/tests, exact HTML SHA, screenshots and independently compared UI-exported documents. No separate browser rerun.",
+        "remaining": "Sites source/parity and owner release stages remain separate."
+      },
+      "previousQuickEvidence": {
+        "preflight": {
+          "status": "SAFE_TO_START",
+          "head": "a78241b344da053aeee7b893f5c2ac236753a653",
+          "branch": "quick/v25-issue-3",
+          "dirtyPaths": [],
+          "remote": "OBSERVED",
+          "github": "VERIFIED",
+          "runner": "isolated LF checkout on D2-R2",
+          "note": "Windows CRLF checkout rejected; clean LF clone passed without modifying rules."
+        },
+        "standalone": {
+          "status": "PASS",
+          "bytes": 11526437,
+          "sha256": "aa2eb4087703cae53f78dc3bbe2a80f23c0a1a4bc72b19eb6c74947bfeb334bc",
+          "sourceDigest": "a324c332d456beadd5378758a5c47e938b99e6e62e0052cf340511c8ef12719b",
+          "payloadSha256": "3875aa56d09f53c23ac2d7248665a4bf2c02e1179b2850402c11f8f101a1d623",
+          "reproduction": "Linux Node v24.22.3 isolated Docker build matched GitHub Actions run 46737116862 byte-for-byte; all four HTML copies and integrity PASS. Source unchanged."
+        },
+        "browserAcceptance": "Local Chrome smoke PASS (no runtime exceptions), screenshots and report docs/execution/quick01-browser/. Full independent audit and Sites acceptance NOT_RUN."
+      },
       "preflight": {
         "status": "SAFE_TO_START",
-        "head": "a78241b344da053aeee7b893f5c2ac236753a653",
+        "head": "bcc1055de02ba8dd0228c6c10be847c6674d3a0d",
         "branch": "quick/v25-issue-3",
         "dirtyPaths": [],
         "remote": "OBSERVED",
-        "github": "VERIFIED",
-        "runner": "isolated LF checkout on D2-R2",
-        "note": "Windows CRLF checkout rejected; clean LF clone passed without modifying rules."
+        "observedAt": "2026-12-01T21:07:58.690Z",
+        "github": "NOT_RUN locally: no credential; actual exact-HEAD failure read through GitHub connector",
+        "runner": "Managed cloud Linux container 951ce171cc30, Node v24.22.3",
+        "evidence": ".openai/.local/quick-review/preflight.log"
+      },
+      "browserAcceptance": {
+        "status": "PASS",
+        "evidence": "docs/execution/quick-review-cloud/quick-browser-journeys.json",
+        "scope": "Real cloud-browser UI. Explicit historical full tasks; all six ball thumbnails; own Python and custom 19-part robot; field-only, Undo, Save/reload and UI export equality for robot/circuit/program/field. Narrow iframe viewport is not physical phone."
+      },
+      "localGate": {
+        "status": "PASS",
+        "elapsedMs": 1280732,
+        "sourceDigest": "8bbc0157af80bc5cad9f050d0aa27a9e762317ea57bcffc9e4580afb8fbdfa1c",
+        "sourceChangedDuringRun": false,
+        "evidence": "docs/execution/quick-review-cloud/repository-gate.json"
       },
       "standalone": {
         "status": "PASS",
-        "bytes": 11526437,
-        "sha256": "aa2eb4087703cae53f78dc3bbe2a80f23c0a1a4bc72b19eb6c74947bfeb334bc",
-        "sourceDigest": "a324c332d456beadd5378758a5c47e938b99e6e62e0052cf340511c8ef12719b",
-        "payloadSha256": "3875aa56d09f53c23ac2d7248665a4bf2c02e1179b2850402c11f8f101a1d623",
-        "reproduction": "Linux Node v24.22.3 isolated Docker build matched GitHub Actions run 46737116862 byte-for-byte; all four HTML copies and integrity PASS. Source unchanged."
-      },
-      "browserAcceptance": "Local Chrome smoke PASS (no runtime exceptions), screenshots and report docs/execution/quick01-browser/. Full independent audit and Sites acceptance NOT_RUN."
+        "bytes": 11526950,
+        "sha256": "f0aeac1c946913ce4ab679d31582a1c7301e4ec806b05420caed7bec6ad528b2",
+        "sourceDigest": "8bbc0157af80bc5cad9f050d0aa27a9e762317ea57bcffc9e4580afb8fbdfa1c",
+        "runner": "managed cloud Linux Node v24.22.3"
+      }
     },
-    "preflight": {
-      "status": "SAFE_TO_START",
-      "head": "bcc1055de02ba8dd0228c6c10be847c6674d3a0d",
-      "branch": "quick/v25-issue-3",
-      "dirtyPaths": [],
-      "remote": "OBSERVED",
-      "observedAt": "2026-12-01T21:07:58.690Z",
-      "github": "NOT_RUN locally: no credential; actual exact-HEAD failure read through GitHub connector",
-      "runner": "Managed cloud Linux container 951ce171cc30, Node v24.22.3",
-      "evidence": ".openai/.local/quick-review/preflight.log"
+    "status": "in_progress",
+    "ownerAcceptance": "NOT_RUN",
+    "site": {
+      "status": "BLOCKED",
+      "reason": "Fresh existing Sites source/parity required; no merge or publication performed."
     },
-    "browserAcceptance": {
-      "status": "PASS",
-      "evidence": "docs/execution/quick-review-cloud/quick-browser-journeys.json",
-      "scope": "Real cloud-browser UI. Explicit historical full tasks; all six ball thumbnails; own Python and custom 19-part robot; field-only, Undo, Save/reload and UI export equality for robot/circuit/program/field. Narrow iframe viewport is not physical phone."
-    },
-    "localGate": {
-      "status": "PASS",
-      "elapsedMs": 1280732,
-      "sourceDigest": "8bbc0157af80bc5cad9f050d0aa27a9e762317ea57bcffc9e4580afb8fbdfa1c",
-      "sourceChangedDuringRun": false,
-      "evidence": "docs/execution/quick-review-cloud/repository-gate.json"
-    },
-    "standalone": {
-      "status": "PASS",
-      "bytes": 11526950,
-      "sha256": "f0aeac1c946913ce4ab679d31582a1c7301e4ec806b05420caed7bec6ad528b2",
-      "sourceDigest": "8bbc0157af80bc5cad9f050d0aa27a9e762317ea57bcffc9e4580afb8fbdfa1c",
-      "runner": "managed cloud Linux Node v24.22.3"
+    "slices": {
+      "S1": {
+        "status": "verified",
+        "buildSha256": "c3dbda50ea6df21faacf228d7ebeba952773bb29ddbf86d2f14191478d41358b",
+        "sourceDigest": "96b7703cda1409a822126b4e2dc5eb8d4820f04c125c6cf59f4a814eb4a66fbf",
+        "focusedTests": "48/48 PASS; affected layout rerun 15/15 PASS",
+        "gate": "gate:code PASS",
+        "browser": {
+          "passed": 135,
+          "failed": 0,
+          "viewports": 11,
+          "report": "docs/execution/issue5-cloud/s1-layout-final.json",
+          "manual": "docs/execution/issue5-cloud/s1-final-manual.json"
+        },
+        "independentReview": "PASS /root/quick_review",
+        "ci": "Candidate branch CI pending; QUICK exact commit CI success",
+        "limitations": [
+          "Viewport emulation, not physical devices.",
+          "Interrupted monolithic browser run not claimed as PASS; completed bounded runs cover all 135 checks.",
+          "No merge, publication or owner acceptance."
+        ]
+      }
     }
   },
   "nextAllowedTask": {
     "scope": "studio",
-    "task": "Complete and verify the bounded QUICK review correction, preserve Draft PR #4, then continue Issue #5 separately from the verified QUICK commit. Merge/release/deploy remain blocked pending gates, independent review and fresh Sites source/parity.",
+    "task": "S2: verify six ball silhouettes and object/scene quality in cloud UI; preserve current models if compliant. Continue S3 through S7. Keep Draft; no merge/deploy without existing requirements.",
     "entrypoint": "START_HERE_FOR_AI.md",
     "currentState": "docs/execution/current.yaml"
+  },
+  "dependencies": {
+    "QUICK": {
+      "pr": 4,
+      "commit": "9820601a929367229f90591d274787a824cb79e1",
+      "localGate": "PASS",
+      "independentReview": "PASS",
+      "browser": "PASS",
+      "ciRunId": 46750990904,
+      "ciConclusion": "success",
+      "evidence": "docs/execution/quick-review-cloud"
+    }
   }
 }
