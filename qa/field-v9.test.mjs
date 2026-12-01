@@ -96,10 +96,15 @@ test('sensor accounts for can height, horizontal field of view and module pitch'
 test('a small object between regular beam samples is detected by bounded target rays',()=>{
  const s=project([{type:'ball',id:'ball',x:.012,z:-.25,y:.066,radius:.008,mass:.003}]);s.robot.placements.sensor.y=.075;stepSimulation(s,0,command);assert.ok(s.sim.distance<.3);assert.equal(s.sim.sensorRay.hitObjectId,'ball');
 });
-test('white stripe on a black tile reverses actual dark/bright signals',()=>{
- const s=project([{type:'track-straight',id:'tile',x:0,z:0,width:.3,depth:.3,lineWidth:.02,inverted:true}]);stepSimulation(s,0,command);assert.deepEqual(s.sim.lineSignals,[false]);near(s.sim.lineReflectance[0],1);
- s.robot.placements.lineSensor.x=.05;stepSimulation(s,0,command);assert.deepEqual(s.sim.lineSignals,[true]);near(s.sim.lineReflectance[0],0);
- s.objects[0].inverted=false;stepSimulation(s,0,command);assert.deepEqual(s.sim.lineSignals,[false]);
+test('track stripes retain their ink while transparent areas read the underlying field',()=>{
+ const s=project([{type:'track-straight',id:'tile',x:0,z:0,width:.3,depth:.3,lineWidth:.02,lineColor:'#000000',inverted:true}]);s.field.color='#ffffff';
+ const readAt=(x,dark,reflectance)=>{s.robot.placements.lineSensor.x=x;stepSimulation(s,0,command);assert.deepEqual(s.sim.lineSignals,[dark]);near(s.sim.lineReflectance[0],reflectance);};
+ // A white stripe does not create a black square around itself.
+ readAt(0,false,1);readAt(.05,false,1);
+ s.field.color='#000000';readAt(.05,true,0);readAt(0,false,1);
+ // Black ink remains dark on either background; unpainted areas stay transparent.
+ s.objects[0].inverted=false;readAt(0,true,0);
+ s.field.color='#ffffff';readAt(0,true,0);readAt(.05,false,1);
 });
 test('paint colour and circular white boundary affect reflectance without adding collision walls',()=>{
  const s=project([],{field:{shape:'circle',diameter:1,border:false,color:'#000000',lineBoundary:true,boundaryWidth:.02,boundaryColor:'#ffffff',start:{x:0,z:0,yaw:0}}});stepSimulation(s,0,command);assert.deepEqual(s.sim.lineSignals,[true]);

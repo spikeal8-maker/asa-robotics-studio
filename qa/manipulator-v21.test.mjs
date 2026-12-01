@@ -7,7 +7,7 @@ import * as CANNON from 'cannon-es';
 import {robotPresetConfig} from '../src/robot-presets-v14.js';
 import {MANIPULATOR_PRESETS,createManipulatorConfig,normalizeManipulator,getManipulatorDimensionsV21,getManipulatorPose,getManipulatorToolPose,getManipulatorCollisionBoxes,createManipulatorModel} from '../src/manipulator-v15.js';
 import {stepManipulatorPhysics} from '../src/manipulator-physics-v16.js';
-import {manipulatorCardsHTML} from '../src/manipulator-ui-v15.js';
+import {manipulatorCardsHTML,manipulatorSelectionPresetsV23} from '../src/manipulator-ui-v15.js';
 import {solveManipulatorTopPoseV19,manipulatorTaskLayoutV19} from '../src/manipulator-task-v17.js';
 import {updateManipulatorSensorsV20,manipulatorSensorRayV20} from '../src/manipulator-sensors-v20.js';
 import {resetSimulation,stepSimulation,getPhysicsDiagnostics} from '../src/physics.js';
@@ -171,12 +171,12 @@ check('distance and color see the actual own arm, and optical animation reuses o
  measurements.ownOptics={modelBuilds:cache.modelBuilds,poseUpdates:cache.poseUpdates,meshes:cache.meshes.length,uniqueGeometries:geometry.size,actualOwnDistanceCm,actualOwnPart,externalFirstCm:state.sim.manipulatorSensors.distanceCm};dispose(cache.model);
 });
 
-check('the long serial configuration has persistent dimensions, exclusive selection and a larger real reachable workspace',()=>{
+check('the saved long serial configuration retains dimensions, its selector option and a larger real reachable workspace',()=>{
  const preset=MANIPULATOR_PRESETS.find(p=>p.id==='arm-articulated-long');assert.ok(preset);
  const arm=createManipulatorConfig(preset.config);assert.equal(arm.kind,'articulated');assert.equal(arm.profile,'long-reach');assert.equal(arm.angles.length,5);assert.deepEqual(normalizeManipulator(JSON.parse(JSON.stringify(arm))),arm);
  const dims=getManipulatorDimensionsV21(arm),pose=getManipulatorPose({manipulator:arm});near(pose.base.distanceTo(pose.elbow),.180);near(pose.elbow.distanceTo(pose.wrist),.190);assert.deepEqual(dims.base,[.180,.048,.156]);
  const target={x:0,z:-.33,height:.02,tool:'suction'};assert.equal(solveManipulatorTopPoseV19('articulated',target),null);const reachable=solveManipulatorTopPoseV19(arm,target);assert.ok(reachable);const reached=getManipulatorPose({manipulator:{...arm,angles:reachable,tool:'suction'}}).tcp;near(reached.x,target.x);near(reached.y,target.height);near(reached.z,target.z);
- const html=manipulatorCardsHTML({manipulator:arm});assert.equal((html.match(/aria-pressed="true"/g)||[]).length,1);assert.ok(html.includes('kit-arm-articulated-long" aria-pressed="true"'));measurements.longReach={dimensions:dims,target,angles:reachable};
+ const robot={manipulator:arm},html=manipulatorCardsHTML(robot);assert.equal((html.match(/aria-pressed="true"/g)||[]).length,0);assert.equal(html.includes('kit-arm-articulated-long'),false);assert.equal(manipulatorSelectionPresetsV23(robot).filter(p=>p.profile===arm.profile&&p.kind===arm.kind).length,1);measurements.longReach={dimensions:dims,target,angles:reachable};
 });
 
 check('the long serial arm physically completes its larger two-cube transfer task without self-contact',()=>{

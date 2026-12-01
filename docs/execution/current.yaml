@@ -5,67 +5,67 @@
     "mode": "direct_main"
   },
   "task": {
-    "id": "studio-v22-compact-workspace-and-lessons",
-    "status": "completed",
-    "goal": "Вернуть пространство рабочим видам: компактные панели, поле/трасса/примеры, единое вращение правой кнопкой; добавить подходящие учебные поля и программы с проверенным физическим результатом.",
+    "id": "studio-v23-compact-context-and-decals",
+    "status": "in_progress",
+    "goal": "Исправить бирки, мобильные входы, изображение/прозрачные линии, окна наблюдения, выбор роботов и программный интерфейс по замечаниям владельца; сохранить визуальное рабочее пространство.",
     "owner_authorization": {
-      "source": "Прямое сообщение Александра в текущем чате, 1 декабря 2026 МСК",
-      "summary": "Исправить перечисленные проблемы компоновки и управления, убрать случайную расстановку, расширить и полноценно проверить программы с полями. Продолжается ранее разрешённая поставка в GitHub main и прежний публичный Site."
+      "source": "Прямое сообщение Александра, 1 декабря 2026 МСК",
+      "summary": "Внести первоначально перечисленные исправления, тестировать выполнение кода; продолжить ранее разрешённую поставку в GitHub main и существующий публичный Site. Новый конструктор собственных роботов сначала спроектировать отдельным этапом."
     },
-    "requirements": "docs/requirements-v22.md",
-    "checkpoint": "V22 compact UI and paired lessons completed; canonical local gate, independent reviews, exact product GitHub CI, existing public Site deployment and live payload/UI verification passed. Publication receipts and the final README correction preserve all product inputs and HTML. Verify the containing final GitHub commit CI externally after push without recursively recording its own SHA/run."
+    "requirements": "docs/requirements-v23.md",
+    "checkpoint": "All implementation slices and independent review completed. Final canonical local gate PASS740 Node runner tests+11 Python packaging tests; source unchanged during run. Browser45/45 layouts+20/20 result fixtures+11/11 native journeys matches final HTML. Exact source/GitHub commit delivery, CI and publication now pending."
   },
   "program": {
     "controller": "root",
     "slices": [
       {
-        "id": "compact-shell-and-program-menu",
+        "id": "image-and-transparent-surface-decals",
+        "owner": "field_decals_v23",
+        "status": "completed",
+        "goal": "Scrollable upload card, image object gestures, surface adhesion, transparent tracks and coherent optics"
+      },
+      {
+        "id": "compact-inspectors-and-touch-inputs",
+        "owner": "compact_inspectors_v23",
+        "status": "completed",
+        "goal": "Rational compact property labels and phone-only draggable translucent program input palette"
+      },
+      {
+        "id": "program-ui-and-execution",
+        "owner": "program_ui_v23",
+        "status": "completed",
+        "goal": "Floating example tooltip, numbered code, bounded help and actual serial output"
+      },
+      {
+        "id": "observation-help-and-catalog",
         "owner": "root",
         "status": "completed",
-        "goal": "Три реальные строки shell без пустого низа; шапка34px, инструменты одной строкой на desktop, результаты без отдельной строки ожидания; примеры справа и описания по наведению/фокусу."
-      },
-      {
-        "id": "compact-field-sidebar",
-        "owner": "compact_field_v22",
-        "status": "completed",
-        "goal": "Карточка поля и три малых кнопки; без случайной расстановки; одна строка инструментов трассы, единая толщина, нижний блок изображения и компактные настройки."
-      },
-      {
-        "id": "right-button-camera",
-        "owner": "camera_v22",
-        "status": "completed",
-        "goal": "Правая кнопка вращает робот как поле; выбор/перенос левой, масштаб, pan и touch сохраняются."
-      },
-      {
-        "id": "paired-lessons-and-full-programs",
-        "owner": "lessons_v22",
-        "status": "completed",
-        "goal": "Пять новых полей с реальными короткими/длинными программами, препятствиями и толканием предметов; полный результат в физике и text/block runtime."
+        "goal": "Single informative pane headers, transparent pusher overlay, pictorial help, two standard wheel robots and rotating previews"
       },
       {
         "id": "integration-review-publication",
         "owner": "root",
-        "status": "completed",
-        "goal": "Canonical gate, независимое review, final browser QA, exact GitHub CI и публикация прежнего Site."
+        "status": "in_progress",
+        "goal": "Meaningful tests, browser QA, independent review, exact GitHub CI, existing Site publication"
       }
     ]
   },
   "repositories": {
     "source": {
       "kind": "Sites",
-      "baselineCommit": "473cf32437dd1ea9c71468ba3817e8e4da881130",
+      "baselineCommit": "e209517cd0456e144f77d8324b0a55ab3e1c16ba",
       "projectId": "appgprj_6b0aed90b114819194190656ff1f8d00",
-      "lastObservedCommit": "323c47a187f79817abf374b34628dad3f3fb4912",
-      "lastObservedAt": "2026-12-01T00:02:38.959071+00:00",
-      "observationMethod": "Official helper pushed exact clean source; saved archive version and native deployment confirm this product commit."
+      "lastObservedCommit": "e209517cd0456e144f77d8324b0a55ab3e1c16ba",
+      "lastObservedAt": "2026-12-01T06:39:44.864Z",
+      "observationMethod": "Fresh official Sites helper observation immediately before v23 release; credential omitted"
     },
     "githubMirror": {
       "repository": "spikeal8-maker/asa-robotics-studio",
-      "baselineCommit": "6d49eefb79934b370f09052ce9cec9809c300046",
-      "lastObservedCommit": "47c53f0876d945f6c9fb66dd0cce0b259f71c69b",
+      "baselineCommit": "298df7157cad8b6f79bdb5e97a3058e0619dc07b",
+      "lastObservedCommit": "298df7157cad8b6f79bdb5e97a3058e0619dc07b",
       "policy": "Independent history; synchronize exact source blobs and main.html. dist is generated only in the Sites source checkout. Never rebase these histories onto each other.",
-      "observationMethod": "Native GitHub exact path/mode/blob comparison and successful CI for the exact product commit.",
-      "lastObservedAt": "2026-12-01T00:02:06.812Z"
+      "observationMethod": "Fresh native GitHub main read immediately before v23 release; baseline unchanged.",
+      "lastObservedAt": "2026-12-01T06:39:26.046Z"
     },
     "upstreamRules": {
       "repository": "spikeal8-maker/asa-lab",
@@ -79,42 +79,42 @@
     ],
     "last_known": {
       "gate:repository": {
-        "commit": "47c53f0876d945f6c9fb66dd0cce0b259f71c69b",
+        "commit": "298df7157cad8b6f79bdb5e97a3058e0619dc07b",
         "conclusion": "success",
-        "runId": 46540765584
+        "runId": 46544606806
       }
     }
   },
   "delivery": {
-    "status": "completed",
-    "previousReleaseRecord": "docs/execution/release-v21-completed.json",
-    "releaseRecord": "docs/execution/release-v22-completed.json",
-    "localCanonicalGate": "PASS:8 steps,589305ms;680 raw Node runner passes /899 named checks;11 Python checks; software EGL;29 fresh required reports",
-    "independentReview": "PASS:review-v22.json and release-v22-evidence-audit.json",
-    "browser": "PASS:45 viewport/section cases,20 CSS outcome fixtures,9 user journeys and postpublication verification",
-    "githubPush": {
-      "productCommit": "47c53f0876d945f6c9fb66dd0cce0b259f71c69b",
-      "exactSourceParity": true
+    "status": "in_progress",
+    "previousReleaseRecord": "docs/execution/release-v22-completed.json",
+    "localCanonicalGate": {
+      "status": "PASS",
+      "record": "docs/execution/gate-v23-completed.json",
+      "completedAt": "2026-12-01T06:42:00.366Z",
+      "sourceDigest": "e22bb2ccffc1b46e47405d8f1bc0db9f0c0f5cf6847f1706212b1253f224fa3f",
+      "nodeRunnerPassesRaw": 740,
+      "pythonPackagingTestsPassed": 11,
+      "sourceChangedDuringRun": false
     },
-    "ci": {
-      "productCommit": "47c53f0876d945f6c9fb66dd0cce0b259f71c69b",
-      "runId": 46540765584,
-      "conclusion": "success",
-      "containingReceiptCommit": "Verify externally after push; no self-referential receipt commit"
-    },
+    "independentReview": "PASS; docs/execution/review-v23.json; no open P1/P2 in reviewed scope",
+    "browser": "PASS:45/45 viewport/view cases,20/20 result status fixtures,11/11 native browser journeys; tested HTML matches final candidate. Physical phone not tested.",
+    "githubPush": "NOT_RUN for v23",
+    "ci": "NOT_RUN for v23",
     "deployment": {
       "applicationVersion": 22,
-      "siteVersionNumber": 21,
-      "deploymentId": "appgdep_6b0e0e919858819187c13e59676843a8",
-      "status": "succeeded",
-      "url": "https://asa-robotics-studio-a28.spikeal8.chatgpt.site",
+      "status": "previous_release_live",
+      "url": "https://asa-robotics-studio-a28.spikeal8.chatgpt.site/",
       "audience": "public"
     },
-    "ownerAcceptance": "PENDING_USER_REVIEW"
+    "ownerAcceptance": "PENDING_USER_REVIEW",
+    "sourceDigest": "e22bb2ccffc1b46e47405d8f1bc0db9f0c0f5cf6847f1706212b1253f224fa3f",
+    "htmlSha256": "0d254e9f709fa22c03114aa62e3be1081b3b34d688e16de2f3ad1db05bf25f1e",
+    "payloadSha256": "56e86e0c54e70c23ffd3c8bdd105a95be74c1f688a8c3aa14f2a0a12edfd1f5b"
   },
   "nextAllowedTask": {
     "scope": "studio",
-    "task": "Owner review and next bounded iteration from comments on v22; complete external verification of this receipt commit before reporting closure.",
+    "task": "Finish the authorized v23 fixes, verified delivery and publication. Own-robot assembly is a separate design/backlog after initial fixes.",
     "entrypoint": "START_HERE_FOR_AI.md",
     "currentState": "docs/execution/current.yaml",
     "integrationBacklog": "ASA Lab host/server/database remains separately assigned."

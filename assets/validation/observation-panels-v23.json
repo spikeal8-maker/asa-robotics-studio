@@ -1,0 +1,65 @@
+{
+  "revision": 23,
+  "suite": "observation-panels-v23",
+  "passed": 10,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "field pane separates finish registration from actual program stop and never writes state",
+      "passed": true
+    },
+    {
+      "name": "robot shows actual shaft rpm, direction and readings rather than requested drive",
+      "passed": true
+    },
+    {
+      "name": "electronics labels model power as estimate and does not invent unknown arm consumption",
+      "passed": true
+    },
+    {
+      "name": "arm and drawing report real pose, sensors and physical pen strokes",
+      "passed": true
+    },
+    {
+      "name": "program status distinguishes error, pause, waiting and completion with actual serial count",
+      "passed": true
+    },
+    {
+      "name": "collapsed pane icon opens five pictorial choices outside the clipped pane",
+      "passed": true
+    },
+    {
+      "name": "picker keyboard, outside click and dispose close the portal and listeners",
+      "passed": true
+    },
+    {
+      "name": "steady telemetry updates preserve DOM nodes and unsafe errors remain plain text",
+      "passed": true
+    },
+    {
+      "name": "explicit electronics choice survives the automatic pen observer while old layouts retain drawing",
+      "passed": true
+    },
+    {
+      "name": "global help provides labelled action pictures with program-assigned controls and honest estimates",
+      "passed": true
+    }
+  ],
+  "sourceSha256": {
+    "src/observation-panels-v23.js": "95b2119fbcd66cf3140c5259ba5529228c027936d604204ee862a4da602bd197",
+    "src/line-sensor-v18.js": "1af6218e27d054eb0d0e9b2b895863532859e26097ee990656336f71e847f8de",
+    "src/observation-panels-v23.css": "c50e19a4e41e6791e74635f33de236ab7dfc770d8afbf9066f7cea057db322f0",
+    "src/studio-help-v23.js": "14122d099f414734474a3e6e92912706c621a27e08a9eb8d2b4bd2442cb2e97d",
+    "src/main.js": "4abc0f8530b3c40ed3a737772fa4ad3907904d93e723e52b8d5d853ab194b47f",
+    "src/drawing-view-v21.js": "d7e355737bfa95363c6efcf3f4b5698282b64404b55b0a5110255c77cd7485f3",
+    "src/course-results-v21.js": "3f99d77b125d91fdbac3d91e97f54103429f793aac1b8413ba52f361931463d7",
+    "src/field-runtime-v9.js": "55613741a80d1b408a653b345274b3ca63ea3487216f78960b9fdff26a95c703",
+    "src/field-zones-v17.js": "debbd36f6b3f25a8dd69e824c7606b1eb9b8c85decc92996aaccc298e889c448",
+    "src/field-decal-projection-v23.js": "90f687f6ac34e3814f2b6339808fb875434a9a8e7232489822c9305b39e988fc",
+    "src/field-start-v18.js": "bfeeaaa6e0d8b8337735940a769e7cebe2ac11884fb3c159b1a977c9ed72f551",
+    "qa/observation-panels-v23.test.mjs": "4adc34e06282ab5cc785a00c40d226edb6a54698a02d34c436d97d7e5fac1172"
+  },
+  "staleSources": [],
+  "browserLayoutTest": false,
+  "scope": "Read-only status semantics, DOM lifecycle/accessibility, preserved nodes, safe text, pictorial help. Exact browser layout is separate acceptance."
+}

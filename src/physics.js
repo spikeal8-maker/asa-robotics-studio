@@ -18,6 +18,7 @@ import {sweepEditedRobot,editorContactStats} from './robot-editor-contact-v16.js
 import {stepManipulatorPhysics,updateManipulatorAttachment,finishManipulatorTools,clearManipulatorTools} from './manipulator-physics-v16.js';
 import {stepDriveModelV17,resetDriveModelV17} from './drive-model-v17.js';
 import {checkpointInkAt} from './field-zones-v17.js';
+import {decalSurfaceSamplerV23,isDecalSupportV23} from './field-decal-projection-v23.js';
 import {resetManipulatorTaskV17,updateManipulatorTaskV17,invalidateManipulatorTaskCubeV17} from './manipulator-task-runtime-v17.js';
 import {updateManipulatorSensorsV20} from './manipulator-sensors-v20.js';
 import {observeCourseMotionV21,invalidateDisplacedCourseStopV21} from './course-results-v21.js';
@@ -729,7 +730,7 @@ function lineSegments(ctx, state) {
   if(ctx.lineSampleFrame!==undefined&&ctx.lineSampleFrame===ctx.sampleFrame)return ctx.lineSegments;
   ctx.lineSampleFrame=ctx.sampleFrame;
   const trackObjects = (state.objects || []).filter(o => trackTypes.has(o.type));
-  const key = JSON.stringify([state.lines || [], (state.objects||[]).filter(isFieldSupportV19).map(o=>[o.id,o.x,o.z,o.y,o.rotation,o.width,o.depth,o.height,o.quaternion]), trackObjects.map(o => [o.type, o.x, o.z, o.y, o.rotation, o.width, o.depth, o.scale,o.inverted,o.lineColor,o.color,o.lineWidth])]);
+  const key = JSON.stringify([state.lines || [], (state.objects||[]).filter(isFieldSupportV19).map(o=>[o.id,o.x,o.z,o.y,o.rotation,o.width,o.depth,o.height,o.scale,o.quaternion]), trackObjects.map(o => [o.type, o.x, o.z, o.y, o.rotation, o.width, o.depth, o.scale,o.inverted,o.lineColor,o.color,o.lineWidth])]);
   if (key === ctx.lineKey) return ctx.lineSegments;
   const all = [];
   function append(points, width = 0.02, surfaceY=null,reflectance=0,surfaceSample=null) {
@@ -738,11 +739,12 @@ function lineSegments(ctx, state) {
       if (length > 0.0001) all.push({ ax: n(a[0]), az: n(a[1]), bx: n(b[0]), bz: n(b[1]), dx: dx / length, dz: dz / length, length, width, surfaceY,reflectance,surfaceSample });
     }
   }
-  for (const line of state.lines || []) append(inkWorldPointsV19(line,state.objects), n(line.width, 0.02),null,colorReflectance(line.color,0),line.surface?createInkSurfaceSamplerV19(state.objects,line):null);
   for (const o of trackObjects) {
     const paths = tilePaths(o.type, dimensions(o).width,dimensions(o).depth);
-    for (const path of paths) append(path.map(([x, z]) => worldXZ(x, z, o)), n(o.lineWidth, 0.02)*dimensions(o).scale,n(o.y),o.inverted?1:colorReflectance(o.lineColor,0));
+    const sample=decalSurfaceSamplerV23(state.objects,o);
+    for (const path of paths) append(path.map(([x, z]) => worldXZ(x, z, o)), n(o.lineWidth, 0.02)*dimensions(o).scale,null,o.inverted?1:colorReflectance(o.lineColor,0),sample);
   }
+  for (const line of state.lines || []) append(inkWorldPointsV19(line,state.objects), n(line.width, 0.02),null,colorReflectance(line.color,0),line.surface?createInkSurfaceSamplerV19(state.objects,line):null);
   ctx.lineKey = key; ctx.lineSegments = all;
   // A reflectance spot is millimetres wide; scanning every segment of a long
   // S-track for all nine sub-samples wastes most CPU time. Cache a bounded
@@ -757,22 +759,15 @@ function lineSegments(ctx, state) {
  * infrared spectral responses of a pigment or a particular sensor specimen. */
 function opticalSurfaceReflectance(ctx,state,point,surface,ground,object,segments){
   const base=colorReflectance(state.field?.color,1);
-  let reflectance=ground?sampleFieldImageReflectance(state.field,point.x,point.z,base):colorReflectance(object?resolveFieldAppearance(object).color:null,base);
-  for(const o of state.objects||[]){
-    if(!trackTypes.has(o.type)||Math.abs(n(o.y)-surface)>.001)continue;
-    const p=localXZ(point.x,point.z,o),d=dimensions(o);
-    if(Math.abs(p.x)>d.width/2||Math.abs(p.z)>d.depth/2)continue;
-    reflectance=o.inverted?0:colorReflectance(o.color,1);
-  }
+  const material=ground?base:colorReflectance(object?resolveFieldAppearance(object).color:null,base);
+  let reflectance=ground||state.field?.image?.projection==='surface'&&isDecalSupportV23(object)?sampleFieldImageReflectance(state.field,point.x,point.z,material):material;
+  // Ready modules contain only the authored line paint. Their square editing
+  // footprint is transparent and never changes the measured base material.
   const f=fieldSize(state);
   if(ground&&f.circle&&state.field?.lineBoundary!==false){
     const distance=Math.hypot(point.x,point.z),band=clamp(n(state.field?.boundaryWidth,.02),.005,.1);
     if(Math.abs(distance-f.diameter/2)<=band/2)reflectance=colorReflectance(state.field?.boundaryColor,1);
   }
-  // Semantic route zones are invisible to optics unless the author explicitly
-  // enabled their painted outline. The dark guide remains on top of the ink.
-  const checkpoint=checkpointInkAt(state.field,state.objects||[],point.x,point.z,surface);
-  if(checkpoint!==null)reflectance=Math.min(reflectance,checkpoint);
   const paintedSurface=segments.length?ctx.trackSurface(point.x,point.z):0;
   for(const seg of segments){
     const lineSurface=seg.surfaceSample?seg.surfaceSample(point.x,point.z):seg.surfaceY===null?paintedSurface:seg.surfaceY;
@@ -780,6 +775,10 @@ function opticalSurfaceReflectance(ctx,state,point,surface,ground,object,segment
     const t=clamp((point.x-seg.ax)*seg.dx+(point.z-seg.az)*seg.dz,0,seg.length);
     if(Math.hypot(seg.ax+seg.dx*t-point.x,seg.az+seg.dz*t-point.z)<=seg.width/2)reflectance=seg.reflectance;
   }
+  // Only an enabled painted rim enters optics. Its layer is above vector
+  // and ready-piece paint, just like the visible outline; glyphs stay semantic.
+  const checkpoint=checkpointInkAt(state.field,state.objects||[],point.x,point.z,surface);
+  if(checkpoint!==null)reflectance=checkpoint;
   return clamp(reflectance,0,1);
 }
 const opticalFootprint=[[0,0,.4],[1,0,.1],[-1,0,.1],[0,1,.1],[0,-1,.1],[.707,.707,.05],[-.707,.707,.05],[.707,-.707,.05],[-.707,-.707,.05]];

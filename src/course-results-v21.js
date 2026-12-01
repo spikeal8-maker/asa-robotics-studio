@@ -5,7 +5,7 @@ const finishZones=state=>(state.objects||[]).filter(object=>object.type==='zone'
 function appendStop(state,source){
   const sim=state.sim,course=sim.course;if(!course||(!course.motionObserved&&!course.finished))return null;
   const point={x:finite(sim.x),y:finite(sim.y),z:finite(sim.z)};
-  const insideFinish=finishZones(state).some(zone=>fieldZoneContainsPoint(point,zone));
+  const insideFinish=finishZones(state).some(zone=>fieldZoneContainsPoint(point,zone,state.objects));
   const stop={source,insideFinish,finishAccepted:course.finished===true,time:finite(sim.time),...point};
   course.stop=stop;course.moving=false;
   course.events.push({type:'stop',label:source==='program'?'Программная остановка':source==='error'?'Остановка из-за ошибки':'Ручная остановка',time:stop.time,insideFinish,source});
@@ -43,7 +43,7 @@ export function recordCourseStopV21(state,source='manual'){
 export function invalidateDisplacedCourseStopV21(state){
   const course=state.sim?.course,stop=course?.stop;if(!stop)return false;
   const sim=state.sim,displacement=Math.hypot(finite(sim.x)-stop.x,finite(sim.y)-stop.y,finite(sim.z)-stop.z);
-  const inside=finishZones(state).some(zone=>fieldZoneContainsPoint(sim,zone));
+  const inside=finishZones(state).some(zone=>fieldZoneContainsPoint(sim,zone,state.objects));
   if(displacement<=.008&&inside===stop.insideFinish)return false;
   delete course.stop;course.stopLatched=false;course.stationaryFor=0;return true;
 }

@@ -1,0 +1,46 @@
+/* Popovers do not consume the block or text workspace. */
+.program-editor-v23 .ps-example-description{position:absolute;box-sizing:border-box;z-index:18;pointer-events:none;overflow:hidden;margin:0;padding:10px 12px;border:1px solid #dbe4f2;border-radius:9px;background:#fff;box-shadow:0 6px 22px #23395b26;color:#344867;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+.program-editor-v23 .ps-examples{padding:4px;max-height:min(540px,calc(100% - 45px))}
+.program-editor-v23 .ps-example-list button{font-size:13px;padding:7px 10px}
+
+/* One compact language bar and a genuine numbered source view. */
+.program-editor-v23 .ps-learning>header{height:32px;min-height:32px;box-sizing:border-box;padding:2px 6px;gap:6px}
+.program-editor-v23 .ps-learning>header strong{margin-right:0;font-size:12px}
+.program-editor-v23 .ps-learning-count{margin-right:auto;color:#77869b;font-size:11px;white-space:nowrap}
+.program-editor-v23 .ps-learning select{height:26px;padding:2px 5px;font-size:12px}
+/* One scroll viewport gives code and line numbers the same vertical range,
+   including when a long line adds a horizontal scrollbar. */
+.program-editor-v23 .ps-learning-source{display:flex;align-items:flex-start;position:relative;flex:1;min-height:0;min-width:0;overflow:auto;background:#fbfcff}
+.program-editor-v23 .ps-learning-code{flex:1 0 auto;min-width:max-content;min-height:100%;box-sizing:border-box;margin:0;padding:10px 12px;overflow:visible;font:14px/22.4px ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:4;font-variant-ligatures:none}
+.program-editor-v23 .ps-learning-lines{position:sticky;left:0;z-index:1;flex:0 0 2.8rem;width:2.8rem;min-height:100%;box-sizing:border-box;margin:0;padding:10px 8px 10px 0;overflow:visible;white-space:pre;text-align:right;user-select:none;pointer-events:none;font:12px/22.4px ui-monospace,SFMono-Regular,Consolas,monospace;background:#f3f6fa;border-right:1px solid #e4eaf2;color:#74829a}
+
+/* Contextual help is a bounded window with its own scroll area. */
+.program-editor-v23 .ps-help{position:absolute;top:40px;right:6px;bottom:6px;z-index:20;box-sizing:border-box;display:flex;flex-direction:column;width:min(620px,calc(100% - 12px));height:max-content;max-height:calc(100% - 46px);margin:0;padding:0;overflow:hidden;border:1px solid #d9e3f2;border-radius:10px;background:#fff;box-shadow:0 8px 28px #24395829;color:#354966}
+.program-editor-v23 .ps-help>header,.program-editor-v23 .ps-monitor>header{display:flex;align-items:center;justify-content:space-between;gap:6px;height:34px;min-height:34px;padding:3px 7px;box-sizing:border-box;border-bottom:1px solid #e5eaf3;background:#f8faff}
+.program-editor-v23 .ps-help>header>span,.program-editor-v23 .ps-monitor-title{display:flex;align-items:center;gap:7px;min-width:0}
+.program-editor-v23 .ps-help>header strong,.program-editor-v23 .ps-monitor-title strong{font-size:13px;font-weight:600}
+.program-editor-v23 .ps-help svg,.program-editor-v23 .ps-monitor svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.program-editor-v23 .ps-help-content{padding:10px;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.program-editor-v23 .ps-help-mode{margin-bottom:10px;color:#637591;font-size:12px}
+.program-editor-v23 .ps-help-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.program-editor-v23 .ps-help-grid>section{min-width:0;padding:10px;border-radius:8px;background:#f6f8fc}
+.program-editor-v23 .ps-help h3{display:flex;align-items:center;gap:6px;margin:0 0 8px;color:#263e64;font-size:14px;font-weight:650}
+.program-editor-v23 .ps-help p{margin:7px 0;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.program-editor-v23 .ps-help-command{margin-top:9px;min-width:0}
+.program-editor-v23 .ps-help-command>strong{display:block;margin-bottom:4px;font-size:12px;font-weight:600}
+.program-editor-v23 .ps-help code{display:block;margin:4px 0;color:#2e5cad;font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.program-editor-v23 .ps-help-command>p{margin:3px 0;color:#5d6f88;font-size:12px}
+.program-editor-v23 .ps-help .ps-help-note{margin:10px 0 0;color:#6d7d94;font-size:12px}
+.program-editor-v23 .ps-help-reference{display:flex;align-items:center;gap:7px;min-height:30px;margin-top:10px;padding:5px 8px;background:#eef3ff;color:#3155ac;font-size:13px}
+
+/* Serial output is an on-demand overlay, never an empty permanent footer. */
+.program-editor-v23 .ps-monitor{position:absolute;right:6px;bottom:var(--ps-monitor-bottom,6px);z-index:13;display:flex;flex-direction:column;box-sizing:border-box;width:min(460px,calc(100% - 12px));height:170px;max-height:min(40%,max(0px,calc(100% - var(--ps-monitor-bottom,6px) - 40px)));min-height:0;border:1px solid #d8e2f0;border-radius:9px;overflow:hidden;background:#fff;box-shadow:0 5px 20px #263d5e24}
+.program-editor-v23 .ps-monitor>header{height:29px;min-height:29px;padding:1px 5px 1px 8px}
+.program-editor-v23 .ps-monitor-title{margin-right:auto;gap:6px}
+.program-editor-v23 .ps-monitor-title strong{font-size:12px}
+.program-editor-v23 .ps-monitor-count{font-size:11px;color:#78879c}
+.program-editor-v23 .ps-monitor .ps-icon{width:25px;height:25px;padding:4px}
+.program-editor-v23 .ps-monitor-empty{margin:0;padding:9px 11px;color:#71829a;font-size:12px;line-height:1.45}
+.program-editor-v23 .ps-serial{height:auto;min-height:0;flex:1;margin:0;padding:8px 11px;border:0;overflow:auto;overscroll-behavior:contain;background:#fff;color:#2f4564;font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;outline:none}
+.program-editor-v23 .ps-serial:focus-visible{box-shadow:inset 0 0 0 2px #536dfe}
+@container robot-program (max-width:440px){.program-editor-v23 .ps-help-grid{grid-template-columns:minmax(0,1fr)}.program-editor-v23 .ps-help-content{padding:8px}.program-editor-v23 .ps-help-grid>section{padding:9px}.program-editor-v23 .ps-help>header strong{font-size:12px}.program-editor-v23 .ps-learning>header{padding:2px 5px}.program-editor-v23 .ps-learning-code{padding-right:8px;padding-left:8px}.program-editor-v23 .ps-monitor{height:140px}}

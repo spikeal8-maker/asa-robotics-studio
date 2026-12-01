@@ -10,6 +10,7 @@ import { getComponentFabricationFiles, fabricationPurpose } from './fabrication-
 import { getRobotPlacementOptions, getRobotStability, getRobotPusherPose } from './robot-model.js';
 import { ROBOT_PRESETS_V14, robotPresetComponent, chassisPresetId } from './robot-presets-v14.js';
 import { createRobotPresetPreview } from './robot-preset-preview-v14.js';
+import { manipulatorPresetComponentV23, createManipulatorPresetPreviewV23 } from './manipulator-preset-preview-v23.js';
 import { isQtr1aV18 } from './line-sensor-v18.js';
 
 const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
@@ -40,7 +41,7 @@ export function createConstructorUI(callbacks) {
     const retained=[];
     for(const card of cards){
       card.detachHover?.();card.detachHover=null;
-      if(keepRobots&&card.robotPreset){card.api?.setActive(false);retained.push(card);}
+      if(keepRobots&&(card.robotPreset||card.armPreset)){card.api?.setActive(false);retained.push(card);}
       else card.api?.dispose();
     }
     cards=[];activeHover=null;return retained;
@@ -92,17 +93,17 @@ export function createConstructorUI(callbacks) {
   function mountCards(retained=[]){
     if(!sidebar){for(const item of retained)item.api?.dispose();return;}
     const retainedByElement=new Map(retained.map(item=>[item.element,item]));
-    cards=[...sidebar.querySelectorAll('[data-cu-preview],[data-cu-robot-preview]')].map(element=>{
+    cards=[...sidebar.querySelectorAll('[data-cu-preview],[data-cu-robot-preview],[data-cu-arm-preview]')].map(element=>{
       const prior=retainedByElement.get(element);
       if(prior){retainedByElement.delete(element);return prior;}
-      const robotPreset=element.dataset.cuRobotPreview||null;
-      return {element,part:robotPreset?robotPresetComponent(robotPreset):component(element.dataset.cuPreview),robotPreset,api:null};
+      const robotPreset=element.dataset.cuRobotPreview||null,armPreset=element.dataset.cuArmPreview||null;
+      return {element,part:robotPreset?robotPresetComponent(robotPreset):armPreset?manipulatorPresetComponentV23(armPreset):component(element.dataset.cuPreview),robotPreset,armPreset,api:null};
     });
     for(const item of retainedByElement.values())item.api?.dispose();
     const initialize=item=>{
       if(!item||!item.element.isConnected)return;
       if(item.api){item.api.setActive(true);return;}
-      try{item.api=item.robotPreset?createRobotPresetPreview(item.element,{component:item.part}):createComponentPreview(item.element,{component:item.part,mini:true});}
+      try{item.api=item.robotPreset?createRobotPresetPreview(item.element,{component:item.part}):item.armPreset?createManipulatorPresetPreviewV23(item.element,{component:item.part}):createComponentPreview(item.element,{component:item.part,mini:true});}
       catch(e){item.element.innerHTML='<span class="cu-preview-error">Ошибка 3D</span>';console.error(e);}
     };
     cardObserver=new IntersectionObserver(entries=>{
@@ -114,8 +115,8 @@ export function createConstructorUI(callbacks) {
     },{root:sidebar,rootMargin:'0px'});
     for(const item of cards){
       cardObserver.observe(item.element);
-      const card=item.element.closest('[data-cu-component],[data-cu-slot],.cu-ready-robot');if(!card)continue;
-      const begin=()=>{initialize(item);if(!matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches)return;if(activeHover&&activeHover!==item)activeHover.api?.setAutoRotate(false);activeHover=item;item.api?.setAutoRotate(true);};
+      const card=item.element.closest('[data-cu-component],[data-cu-slot],.cu-ready-robot,.arm-ready-card');if(!card)continue;
+      const begin=event=>{initialize(item);if(matchMedia('(prefers-reduced-motion:reduce)').matches||(event.type==='pointerenter'&&(event.pointerType==='touch'||!matchMedia('(hover:hover)').matches)))return;if(activeHover&&activeHover!==item)activeHover.api?.setAutoRotate(false);activeHover=item;item.api?.setAutoRotate(true);};
       const end=()=>{item.api?.setAutoRotate(false);if(activeHover===item)activeHover=null;};
       card.addEventListener('pointerenter',begin);card.addEventListener('pointerleave',end);card.addEventListener('focusin',begin);card.addEventListener('focusout',end);
       item.detachHover=()=>{card.removeEventListener('pointerenter',begin);card.removeEventListener('pointerleave',end);card.removeEventListener('focusin',begin);card.removeEventListener('focusout',end);};
@@ -127,7 +128,7 @@ export function createConstructorUI(callbacks) {
     const key=mode==='assembly'?'assembly':query?'search:'+query:'catalog:'+category,oldList=sidebar.querySelector('.cu-card-grid,.cu-assembly-list');
     const scroll=sidebar.scrollTop,listScroll=key===lastSidebarKey?(oldList?.scrollLeft||0):0,dockScroll=key===lastSidebarKey?(sidebar.querySelector('.cu-sidebar')?.scrollTop||0):0;
     const retained=disposeCards(true);sidebar.innerHTML=sidebarHTML()+(!state().robot.manipulator?callbacks.virtualInputsHTML?.()||'':'');
-    for(const item of retained)sidebar.querySelector('[data-cu-robot-preview="'+item.robotPreset+'"]')?.replaceWith(item.element);
+    for(const item of retained)sidebar.querySelector(item.robotPreset?'[data-cu-robot-preview="'+item.robotPreset+'"]':'[data-cu-arm-preview="'+item.armPreset+'"]')?.replaceWith(item.element);
     mountCards(retained);sidebar.scrollTop=scroll;
     const list=sidebar.querySelector('.cu-card-grid,.cu-assembly-list');if(list)list.scrollLeft=listScroll;
     const dock=sidebar.querySelector('.cu-sidebar');if(dock)dock.scrollTop=dockScroll;

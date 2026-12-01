@@ -44,6 +44,7 @@ function applicationDrive(s){
 }
 function harness(s){
   const dom=new JSDOM('<div id="field"><canvas></canvas></div><textarea></textarea>',{pretendToBeVisual:true}),target=dom.window.document.getElementById('field');let active=true;
+  dom.window.matchMedia=query=>({media:query,matches:true,addEventListener(){},removeEventListener(){}});
   const input=installManipulatorInputsV20({target,getState:()=>s,toField:(x,y)=>({x:x/100,z:y/100}),isActive:()=>active});
   const controls=createStudioInputControlsV21({container:target,input,getState:()=>s,isActive:()=>active});if(controls.element.querySelector('[data-screen-toggle]').getAttribute('aria-expanded')==='false')controls.element.querySelector('[data-screen-toggle]').click();
   function pointer(type,element,x=20,y=30,id=1,pointerType='touch'){const event=new dom.window.MouseEvent(type,{clientX:x,clientY:y,bubbles:true,cancelable:true});Object.defineProperties(event,{pointerId:{value:id},pointerType:{value:pointerType}});element.dispatchEvent(event);return event;}

@@ -124,6 +124,7 @@ export function createComponentPreview(container, { component, interactive = fal
   }
   function setComponent(value) {
     selected = typeof value === 'string' ? getComponent(value) : value;
+    scene.background = new THREE.Color(selected?.type?.startsWith('track-') && selected.inverted ? '#526074' : '#f6f8fc');
     if (model) { pivot.remove(model); disposeModel(model); }
     model = selected ? addModelEdges(modelFactory(selected), { opacity: mini ? .76 : .8 }) : null;
     if (model) {

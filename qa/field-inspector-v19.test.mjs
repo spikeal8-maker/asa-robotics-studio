@@ -189,15 +189,22 @@ test('robot protection updates live: stopped and paused controls edit, running c
  }finally{f.close();}
 });
 
-test('track image upload stays in Tracks and attached scale, translation and arbitrary rotation persist',()=>{
+test('the final Tracks image card opens its object inspector and independent dimensions, translation and rotation survive reopening',()=>{
  const f=fixture();
  try{
-  f.ui.setMode('tracks');assert.ok(f.doc.querySelector('.fu-image-dock-v22 [data-fu-action="image-upload"]'));f.doc.querySelector('[data-fu-action="image-upload"]').click();assert.deepEqual(f.calls,['image-upload']);assert.equal(f.doc.querySelector('[data-fu-mode]').dataset.fuMode,'tracks');assert.equal(f.doc.querySelector('[data-fu-action="image-settings"]'),null);
+  f.ui.setMode('tracks');const imageCard=()=>f.doc.querySelector('.fu-card-grid > .fu-image-card-v23'),upload=imageCard();assert.ok(upload);assert.equal(upload.dataset.fuAction,'image-upload');assert.equal(upload.parentElement.lastElementChild,upload);assert.equal(upload.previousElementSibling.dataset.fuVariant,'zone-finish');assert.equal(f.doc.querySelector('.fu-image-dock-v22'),null);
+  upload.click();assert.deepEqual(f.calls,['image-upload']);assert.equal(f.doc.querySelector('.fu-sidebar').dataset.fuMode,'tracks');assert.equal(f.doc.querySelector('[data-fu-action="image-settings"]'),null);
   const png=readFileSync(new URL('../assets/reference-fields-v13/short-track-reference.png',import.meta.url)),pixelWidth=png.readUInt32BE(16),pixelHeight=png.readUInt32BE(20);
-  f.state.field.image=normalizeFieldImage({version:1,name:'Трасса',dataUrl:'data:image/png;base64,'+png.toString('base64'),pixelWidth,pixelHeight,width:2,depth:2*pixelHeight/pixelWidth,x:0,z:0,rotation:0,opacity:1,sensors:true});f.ui.refreshSidebar();assert.equal(f.doc.querySelector('[data-fu-image="width"]'),null);f.doc.querySelector('.fu-image-dock-v22 [data-fu-action="image-settings"]').click();f.doc.querySelector('[data-fu-action="image-more"]').click();assert.equal(f.doc.querySelector('[data-fu-mode]').dataset.fuMode,'tracks');assert.ok(f.doc.querySelector('[data-fu-image="x"]'));
-  f.doc.querySelector('.fu-image-dock-v22').scrollTop=180;f.change('[data-fu-image="width"]',1.2);assert.equal(f.doc.querySelector('.fu-image-dock-v22').scrollTop,180);near(f.state.field.image.width,1.2);near(f.state.field.image.depth,1.2*pixelHeight/pixelWidth);f.change('[data-fu-image="x"]',18.5);f.change('[data-fu-image="z"]',-12);f.change('[data-fu-image="rotation"]',17.5);
-  near(f.state.field.image.x,.185);near(f.state.field.image.z,-.12);near(f.state.field.image.rotation,17.5*Math.PI/180);const uv=fieldImageUV(f.state.field.image,.185,-.12);near(uv.u,.5);near(uv.v,.5);
+  f.state.field.image=normalizeFieldImage({version:1,name:'Трасса',dataUrl:'data:image/png;base64,'+png.toString('base64'),pixelWidth,pixelHeight,width:2,depth:2*pixelHeight/pixelWidth,x:0,z:0,rotation:0,opacity:1,sensors:true});f.ui.refreshSidebar();assert.equal(f.doc.querySelector('[data-fu-image="width"]'),null);
+  const preview=imageCard();assert.equal(preview.dataset.fuAction,'image-select');assert.equal(preview.parentElement.lastElementChild,preview);assert.equal(preview.querySelector('img').getAttribute('src'),f.state.field.image.dataUrl);preview.click();assert.equal(f.calls.at(-1),'image-select');assert.ok(f.doc.querySelector('#field .fu-detail-panel.is-image'));assert.equal(f.doc.querySelector('#sidebar [data-fu-image]'),null);assert.equal(f.doc.querySelector('[data-fu-image="x"]'),null);
+  f.doc.querySelector('.fu-detail-panel [data-fu-action="image-more"]').click();assert.equal(f.doc.querySelector('.fu-sidebar').dataset.fuMode,'tracks');assert.ok(f.doc.querySelector('.fu-detail-panel [data-fu-image="x"]'));
+  const initialDepth=f.state.field.image.depth;f.doc.querySelector('.fu-card-grid').scrollTop=180;f.change('[data-fu-image="width"]',1.2);assert.equal(f.doc.querySelector('.fu-card-grid').scrollTop,180);near(f.state.field.image.width,1.2);near(f.state.field.image.depth,initialDepth);
+  f.change('[data-fu-image="depth"]',.65);near(f.state.field.image.width,1.2);near(f.state.field.image.depth,.65);f.change('[data-fu-image="x"]',18.5);f.change('[data-fu-image="z"]',-12);f.change('[data-fu-image="rotation"]',17.5);
+  near(f.state.field.image.x,.185);near(f.state.field.image.z,-.12);near(f.state.field.image.rotation,17.5*Math.PI/180);assert.equal(f.state.field.image.projection,'surface');assert.equal(f.history.length,5);const uv=fieldImageUV(f.state.field.image,.185,-.12);near(uv.u,.5);near(uv.v,.5);
   const reopened=parseFieldDocument(JSON.stringify(createFieldDocument(f.state)));assert.deepEqual(reopened.field.image,f.state.field.image);
+  f.doc.querySelector('.fu-detail-panel [data-fu-action="close"]').click();assert.equal(f.doc.querySelector('.fu-detail-panel'),null);f.state.field=clone(reopened.field);f.ui.refreshSidebar();imageCard().click();
+  for(const[key,value]of [['width',1.2],['depth',.65],['rotation',17.5]])near(Number(f.doc.querySelector('.fu-detail-panel [data-fu-image="'+key+'"]').value),value);
+  f.doc.querySelector('.fu-detail-panel [data-fu-action="image-more"]').click();near(Number(f.doc.querySelector('[data-fu-image="x"]').value),18.5);near(Number(f.doc.querySelector('[data-fu-image="z"]').value),-12);assert.equal(f.history.length,5,'reopening the selected image does not record an edit');assert.equal(f.doc.querySelector('.fu-image-dock-v22'),null);
  }finally{f.close();}
 });
 

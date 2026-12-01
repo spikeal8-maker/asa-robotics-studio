@@ -131,7 +131,7 @@ check('physical color reads the decoded field image, its opacity and sensor swit
  }finally{decoder.restore();}
 });
 
-check('physical color reads only enabled zone rims at the hit elevation, with authored lines above them',()=>{
+check('physical color reads enabled zone rims above authored lines at the hit elevation, and disabled rims reveal the line',()=>{
  const state=armState('gripper','parallel',[0,50,20,0]);state.robot.manipulator.sensors={color:true};resetSimulation(state);
  const point=state.sim.manipulatorSensors.rays.color.end,zone={id:'optical-checkpoint',type:'zone',zoneType:'checkpoint',x:point[0]-.1492,z:point[2],y:0,width:.3,depth:.3,color:'#ff0000',inkEnabled:true};state.objects=[zone];stepSimulation(state,0,idle);
  assert.deepEqual(state.sim.manipulatorSensors.color,{r:255,g:0,b:0});
@@ -140,8 +140,9 @@ check('physical color reads only enabled zone rims at the hit elevation, with au
  zone.inkEnabled=true;zone.y=.04;stepSimulation(state,0,idle);assert.deepEqual(state.sim.manipulatorSensors.color,{r:240,g:240,b:240},'paint at another level cannot leak onto the floor');
  zone.y=0;zone.x=point[0];stepSimulation(state,0,idle);assert.deepEqual(state.sim.manipulatorSensors.color,{r:240,g:240,b:240},'the semantic centre and label are not optical ink');
  zone.zoneType='start';zone.z=point[2]+.146;zone.rotation=Math.PI/2;delete zone.inkEnabled;delete zone.color;stepSimulation(state,0,idle);assert.deepEqual(state.sim.manipulatorSensors.color,{r:41,g:155,b:121},'rotated start uses its default enabled rim and colour');
- state.lines=[{id:'guide',width:.02,color:'#222222',points:[[point[0]-.04,point[2]],[point[0]+.04,point[2]]],surface:{kind:'ground'}}];stepSimulation(state,0,idle);assert.deepEqual(state.sim.manipulatorSensors.color,{r:34,g:34,b:34});
- measurements.zoneInkColor={enabledCheckpoint:{r:255,g:0,b:0},disabledOrOtherElevation:{r:240,g:240,b:240},rotatedStart:{r:41,g:155,b:121},overlyingGuide:{r:34,g:34,b:34}};
+ state.lines=[{id:'guide',width:.02,color:'#222222',points:[[point[0]-.04,point[2]],[point[0]+.04,point[2]]],surface:{kind:'ground'}}];stepSimulation(state,0,idle);assert.deepEqual(state.sim.manipulatorSensors.color,{r:41,g:155,b:121},'the enabled zone rim is the top paint layer');
+ zone.inkEnabled=false;stepSimulation(state,0,idle);assert.deepEqual(state.sim.manipulatorSensors.color,{r:34,g:34,b:34},'disabling zone ink reveals the actual authored guide');
+ measurements.zoneInkColor={enabledCheckpoint:{r:255,g:0,b:0},disabledOrOtherElevation:{r:240,g:240,b:240},rotatedStart:{r:41,g:155,b:121},zoneAboveGuide:{r:41,g:155,b:121},guideWithDisabledZone:{r:34,g:34,b:34}};
 });
 
 check('physical color reads the circular boundary colour, its width and switch before overlying ink',()=>{

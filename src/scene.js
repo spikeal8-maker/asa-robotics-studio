@@ -24,6 +24,8 @@ import {ZONE_COLORS_V17} from './field-zones-v17.js';
 import {createFieldZoneDecal,createFieldStartMarker,createFieldFeedback,updateFieldZonePresentationV17} from './field-feedback-v12.js';
 import {fieldImageKey,fieldImageStatus,fieldImagePixels,ensureFieldImage} from './field-image-v13.js';
 import {createFieldImageSurface} from './field-image-surface-v13.js';
+import {conformFieldDecalV23,decalSurfaceSamplerV23,isDecalSupportV23} from './field-decal-projection-v23.js';
+import {FIELD_IMAGE_SELECTION_V23,fieldImageObjectV23,transformFieldImageV23,imageCornerV23,resizeFieldImageCornerV23} from './field-image-object-v23.js';
 
 import { FIELD_OBJECT_DEFAULTS, FIELD_TILE_SIZE, isTerrainType, fieldObjectDimensions, getTerrainPolyhedron, subdivideFieldLine } from './field-geometry-v8.js';
 
@@ -193,15 +195,19 @@ function makeTerrain(def) {
 
 const fieldSurfaceMaterial=fieldSurfaceMaterialV11;
 
-export function buildFieldObject(def) {
-  if(def.type==='zone')return tag(createFieldZoneDecal(def),{kind:'object',id:def.id});
+export function buildFieldObject(def,state=null) {
+  if(def.type==='zone')return tag(conformFieldDecalV23(createFieldZoneDecal(def,state),def,state),{kind:'object',id:def.id});
   const group = new THREE.Group();
   const color = def.type.startsWith('track-')&&def.inverted?'#27323d':resolveFieldAppearance(def).color;
-  const mat = fieldSurfaceMaterial({...def,color});
+  const mat = def.type.startsWith('track-')?null:fieldSurfaceMaterial({...def,color});
   if (def.type.startsWith('track-')) {
-    const size=number(def.width,.3); const tile=box(size,.002,number(def.depth,size),mat,0,.001,0); tile.userData.cpuLayer=-14; group.add(tile);
-    for(const points of tilePaths(def.type,size,number(def.depth,size)))group.add(lineRibbon({points,width:number(def.lineWidth,.02),color:def.inverted?'#ffffff':def.lineColor||'#25303a'},.004));
-    const edgeGeo=new THREE.EdgesGeometry(new THREE.BoxGeometry(size,.002,number(def.depth,size)));const edge=new THREE.LineSegments(edgeGeo,new THREE.LineBasicMaterial({color:'#cfd6df'}));edge.position.y=.0015;edge.userData.cpuLayer=-13;group.add(edge);
+    const size=number(def.width,.3),depth=number(def.depth,size);
+    // A route module is a square editing footprint, not an opaque floor tile.
+    // The invisible hit plane lets its empty corners remain easy to select.
+    const footprint=new THREE.Mesh(new THREE.PlaneGeometry(size,depth),new THREE.MeshBasicMaterial({transparent:true,opacity:0,colorWrite:false,depthWrite:false,side:THREE.DoubleSide}));
+    footprint.rotation.x=-Math.PI/2;footprint.position.y=.00001;footprint.name='track-edit-footprint';footprint.userData.noFeatureEdges=true;group.add(footprint);
+    for(const points of tilePaths(def.type,size,depth))group.add(lineRibbon({points,width:number(def.lineWidth,.02),color:def.inverted?'#ffffff':def.lineColor||'#25303a'},.00001));
+    conformFieldDecalV23(group,def,state);
   } else if (def.type === 'wall' || def.type === 'block' || def.type === 'brick') {
     const base = OBJECTS[def.type] || {width:.25,height:.065,depth:.12}; group.add(box(number(def.width, base.width), number(def.height, base.height), number(def.depth, base.depth), mat, 0, number(def.height, base.height) / 2, 0));
     if(def.material==='foam'&&def.suctionSurface==='sealed-top'){const top=new THREE.Mesh(new THREE.PlaneGeometry(def.width*.94,def.depth*.94),material('#d7eeeb',{roughness:.32,metalness:0}));top.rotation.x=-Math.PI/2;top.position.y=def.height+.00015;top.name='sealed-suction-face';top.userData.noFeatureEdges=true;top.userData.noPick=true;group.add(top);}
@@ -276,7 +282,7 @@ function lineRibbon(def, y = .006, terrainState=null) {
   // Ink shares the solid floor's depth and is composited before checkpoint
   // labels. It must not become a raised occluder for those floor annotations.
   const mesh=new THREE.Mesh(geo,fieldInkDepthV16(new THREE.MeshBasicMaterial({color:def.color||'#29343d',side:THREE.DoubleSide,toneMapped:false})));
-  mesh.userData.cpuLayer=-12;mesh.renderOrder=2;
+  mesh.userData.cpuLayer=-12;mesh.userData.noFeatureEdges=true;mesh.renderOrder=def.id?3:2;
   if(def.id)mesh.userData.selection={kind:'line',id:def.id};
   return mesh;
 }
@@ -421,10 +427,16 @@ export function createView(container, options = {}) {
   let selectionContourKey='';
   const fieldGizmo=new THREE.Group();fieldGizmo.visible=false;fieldGizmo.name='field-transform-gizmo';scene.add(fieldGizmo);
   const gizmoHandles=[];
+  const supportGeometryKey=()=>JSON.stringify((state.objects||[]).filter(isDecalSupportV23).map(o=>[o.id,o.type,o.x,o.y,o.z,o.width,o.depth,o.height,o.rotation,o.scale,o.quaternion]));
   if(kind==='field'&&!mini){
     for(const [key,axis,sign] of [['width','x',-1],['width','x',1],['depth','z',-1],['depth','z',1],['height','y',1]]){
       const mesh=new THREE.Mesh(new THREE.SphereGeometry(1,12,8),new THREE.MeshBasicMaterial({color:'#ffffff',depthTest:false,depthWrite:false,toneMapped:false}));
       mesh.userData.fieldHandle={mode:'resize',key,axis,sign};mesh.renderOrder=42;
+      const rim=new THREE.Mesh(new THREE.SphereGeometry(1.20,12,8),new THREE.MeshBasicMaterial({color:'#4f68df',depthTest:false,depthWrite:false,side:THREE.BackSide,toneMapped:false}));rim.raycast=()=>{};rim.renderOrder=41;mesh.add(rim);fieldGizmo.add(mesh);gizmoHandles.push(mesh);
+    }
+    for(const signX of [-1,1])for(const signZ of [-1,1]){
+      const mesh=new THREE.Mesh(new THREE.SphereGeometry(1,12,8),new THREE.MeshBasicMaterial({color:'#ffffff',depthTest:false,depthWrite:false,toneMapped:false}));
+      mesh.userData.fieldHandle={mode:'image-resize',signX,signZ};mesh.renderOrder=42;
       const rim=new THREE.Mesh(new THREE.SphereGeometry(1.20,12,8),new THREE.MeshBasicMaterial({color:'#4f68df',depthTest:false,depthWrite:false,side:THREE.BackSide,toneMapped:false}));rim.raycast=()=>{};rim.renderOrder=41;mesh.add(rim);fieldGizmo.add(mesh);gizmoHandles.push(mesh);
     }
     for(const [axis,color] of [['x','#ce626a'],['y','#62a383'],['z','#668bd8']]){
@@ -441,8 +453,8 @@ export function createView(container, options = {}) {
     root?.traverse(node=>{if(!node.isMesh||node.name==='contact-shadow'||node.userData.noPick||node.material?.isShadowMaterial)return;let visible=true;for(let p=node;p;p=p.parent)if(!p.visible){visible=false;break;}if(!visible)return;if(!node.geometry.boundingBox)node.geometry.computeBoundingBox();if(node.geometry.boundingBox)bounds.union(node.geometry.boundingBox.clone().applyMatrix4(node.matrixWorld));});
     return bounds;
   }
-  function selectedRoot(){return state.selected?.kind==='object'?objectGroups.get(state.selected.id):state.selected?.kind==='robot'?robot?.group:state.selected?.kind==='line'?lineGroups.get(state.selected.id):null;}
-  function currentPivot(){const root=selectedRoot();return selectionPivot(state,state.selected,state.selected?.kind==='line'&&root?solidBounds(root):null);}
+  function selectedRoot(){return state.selected?.kind==='object'?objectGroups.get(state.selected.id):state.selected?.kind==='robot'?robot?.group:state.selected?.kind==='line'?lineGroups.get(state.selected.id):state.selected?.kind==='image'?fieldImageSurface:null;}
+  function currentPivot(){if(state.selected?.kind==='image'&&state.field.image)return fieldImageObjectV23(state.field.image,state.objects);const root=selectedRoot();return selectionPivot(state,state.selected,state.selected?.kind==='line'&&root?solidBounds(root):null);}
   function localBounds(root){
     const key=root===robot?.group?JSON.stringify([state.robot.placements,state.robot.explode,state.robot.customRevision]):'';const cached=localFootprints.get(root);if(cached?.key===key)return cached.bounds;
     root.updateWorldMatrix(true,true);const inverse=root.matrixWorld.clone().invert(),bounds=new THREE.Box3();root.traverse(node=>{if(!node.isMesh||node.userData.noPick||node.name==='contact-shadow')return;if(!node.geometry.boundingBox)node.geometry.computeBoundingBox();if(node.geometry.boundingBox)bounds.union(node.geometry.boundingBox.clone().applyMatrix4(inverse.clone().multiply(node.matrixWorld)));});localFootprints.set(root,{key,bounds});return bounds;
@@ -471,7 +483,7 @@ export function createView(container, options = {}) {
     if(next.settled){focusTransition=false;focusGoal=null;focusAttached=!!state.selected;lastPivot=new THREE.Vector3(goal.x,goal.y,goal.z);}
   }
   function highlightRoot(root,selected){
-    if(!root)return;const touched=new Set();
+    if(!root||root===fieldImageSurface||root.name==='field-image-surface')return;const touched=new Set();
     root.traverse(node=>{
       if(node.userData.featureEdges&&node.material){node.material.color.set(selected?'#3f5ed1':'#17212e');node.material.opacity=selected?.9:.68;}
       if(!node.isMesh||node.userData.noPick||node.name==='contact-shadow')return;
@@ -490,7 +502,10 @@ export function createView(container, options = {}) {
     if(key!==focusKey){focusKey=key;lastPivot=pv;focusAttached=false;focusTransition=false;focusGoal=null;}
     else if(lastPivot){if(focusAttached&&!pointer&&!panGesture){const delta=pv.clone().sub(lastPivot);camera.position.add(delta);controls.target.add(delta);}lastPivot.copy(pv);}
     selectionHelper.visible=false;selectionHalo.visible=!!root;
-    if(root){
+    if(root&&state.selected?.kind==='image'){
+      const image=state.field.image,sample=image.projection==='surface'?decalSurfaceSamplerV23(state.objects,image):()=>0,points=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([sx,sz])=>{const p=imageCornerV23(image,sx,sz);return new THREE.Vector3(p.x-image.x,(sample(p.x,p.z)??0)+.0004,p.z-image.z);});
+      selectionHalo.geometry.dispose();selectionHalo.geometry=new THREE.BufferGeometry().setFromPoints(points);selectionHalo.geometry.computeBoundingBox();selectionHalo.position.set(image.x,0,image.z);selectionHalo.rotation.set(0,0,0);selectionHalo.scale.set(1,1,1);selectionContourKey='image';
+    }else if(root){
       const def=state.selected?.kind==='object'?state.objects.find(o=>o.id===state.selected.id)||{}:{},bounds=localBounds(root),footprint=selectionFootprintV17(def,bounds);
       const center=root.localToWorld(new THREE.Vector3(footprint.x,0,footprint.z));
       const yaw=state.selected?.kind==='robot'?number(state.sim.yaw):number(def.rotation);
@@ -504,14 +519,22 @@ export function createView(container, options = {}) {
         selectionHalo.rotation.y=def.type==='zone'||['ball','can','cup'].includes(def.type)?yaw:0;selectionHalo.scale.set(1,1,1);
       }else{selectionHalo.position.set(center.x,Math.max(.0004,number(root.position.y)+.0004),center.z);selectionHalo.rotation.y=yaw;selectionHalo.scale.set(footprint.rx,1,footprint.rz);}
     }
-    const object=state.selected?.kind==='object'?state.objects.find(o=>o.id===state.selected.id):null;
+    const isImage=state.selected?.kind==='image',object=isImage?fieldImageObjectV23(state.field.image,state.objects):state.selected?.kind==='object'?state.objects.find(o=>o.id===state.selected.id):null;
     fieldGizmo.visible=!!object&&!object.editLocked&&!mini&&['select','move','rotate'].includes(tool)&&!state.sim.running;
     if(!fieldGizmo.visible)return;
+    if(isImage){
+      const image=state.field.image,center=new THREE.Vector3(object.x,object.y+.0005,object.z),distance=camera.position.distanceTo(center),radius=clamp(10*Math.tan(camera.fov*Math.PI/360)*distance/Math.max(100,canvas.clientHeight),.0025,.018),sample=image.projection==='surface'?decalSurfaceSamplerV23(state.objects,image):()=>0;
+      for(const handle of gizmoHandles){const data=handle.userData.fieldHandle;handle.visible=data.mode==='image-resize'?tool!=='rotate':data.mode==='rotate'&&data.axis==='y'&&tool==='rotate';if(!handle.visible)continue;
+        if(data.mode==='image-resize'){const p=imageCornerV23(image,data.signX,data.signZ);handle.position.set(p.x,(sample(p.x,p.z)??object.y)+.0005,p.z);handle.scale.setScalar(radius);}
+        else{handle.position.copy(center);handle.scale.setScalar(Math.max(image.width,image.depth)*.6+radius);}
+      }
+      return;
+    }
     const ext=getFieldObjectExtents(object),center=new THREE.Vector3(number(object.x),Array.isArray(object.physicsPosition)?number(object.physicsPosition[1]):number(object.y)+number(object.height,number(object.radius)*2)/2,number(object.z));
     const q=Array.isArray(object.quaternion)?new THREE.Quaternion().fromArray(object.quaternion):new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),number(object.rotation));
     const axes={x:new THREE.Vector3(1,0,0).applyQuaternion(q),y:new THREE.Vector3(0,1,0).applyQuaternion(q),z:new THREE.Vector3(0,0,1).applyQuaternion(q)};
     const d=fieldObjectDimensions({...object,scale:1}),distance=camera.position.distanceTo(center),pixel=2*Math.tan(camera.fov*Math.PI/360)*distance/Math.max(100,canvas.clientHeight),radius=clamp(pixel*5,.0025,.018),ringRadius=Math.max(ext.x,ext.y,ext.z,.025)*1.33+radius;
-    for(const handle of gizmoHandles){const data=handle.userData.fieldHandle;handle.visible=data.mode==='rotate'?tool==='rotate'&&(!['zone'].includes(object.type)&&!object.type.startsWith('track-')||data.axis==='y'):tool!=='rotate'&&canResizeFieldObject(object)&&editableFieldDimensions(object).includes(data.key);if(!handle.visible)continue;
+    for(const handle of gizmoHandles){const data=handle.userData.fieldHandle;handle.visible=data.mode==='image-resize'?false:data.mode==='rotate'?tool==='rotate'&&(!['zone'].includes(object.type)&&!object.type.startsWith('track-')||data.axis==='y'):tool!=='rotate'&&canResizeFieldObject(object)&&editableFieldDimensions(object).includes(data.key);if(!handle.visible)continue;
       if(data.mode==='resize'){handle.position.copy(center).addScaledVector(axes[data.axis],data.sign*(d[data.key]/2+radius*1.7));handle.scale.setScalar(radius);handle.userData.worldAxis=axes[data.axis].clone();}
       else{handle.position.copy(center);handle.scale.setScalar(ringRadius);}
     }
@@ -530,10 +553,14 @@ export function createView(container, options = {}) {
     const image=state.field?.image,pixels=fieldImagePixels(image),status=fieldImageStatus(image).status;
     // Data URL is immutable and cached by the image module. Geometry keys only
     // contain its short decoded identity and the physical placement numbers.
-    const key=pixels?JSON.stringify([pixels.key,state.field.width,state.field.depth,state.field.shape,state.field.diameter,image.width,image.depth,image.x,image.z,image.rotation]):'';
+    const key=pixels?JSON.stringify([pixels.key,state.field.width,state.field.depth,state.field.shape,state.field.diameter,image.width,image.depth,image.x,image.z,image.rotation,image.projection,image.projection==='surface'?supportGeometryKey():null]):'';
     if(key!==fieldImageGeometryKey){
+      // Transform drags replace only a few clipped triangles. Reuse the GPU
+      // texture while its decoded bytes are the same, including over relief.
+      const previousTexture=key&&fieldImageSurface?.material.map?.image.data===pixels?.data?fieldImageSurface.material.map:null;
+      if(previousTexture)fieldImageSurface.material.map=null;
       if(fieldImageSurface){scene.remove(fieldImageSurface);disposeObject(fieldImageSurface);fieldImageSurface=null;}
-      fieldImageGeometryKey=key;if(key){fieldImageSurface=createFieldImageSurface(state.field);if(fieldImageSurface)scene.add(fieldImageSurface);}
+      fieldImageGeometryKey=key;if(key){fieldImageSurface=createFieldImageSurface(state.field,state.objects,previousTexture);if(fieldImageSurface)scene.add(fieldImageSurface);else previousTexture?.dispose();}
     }
     if(fieldImageSurface){fieldImageSurface.material.opacity=image.opacity;fieldImageSurface.visible=image.opacity>0;}
     if(image&&(status==='idle'||status==='loading')&&pendingFieldImage!==image.dataUrl){
@@ -559,12 +586,13 @@ export function createView(container, options = {}) {
       const nextSizeKey=JSON.stringify(fieldDimensions(state));if(fieldSizeKey&&fieldSizeKey!==nextSizeKey)requestAnimationFrame(()=>{if(!disposed)setCamera(preset==='top'?'top':'perspective',true);});fieldSizeKey=nextSizeKey;
       const nextLinesKey=JSON.stringify([state.lines||[],(state.objects||[]).filter(isFieldSupportV19).map(o=>[o.id,o.type,o.x,o.z,o.y,o.rotation,o.width,o.depth,o.height,o.scale,o.physicsPosition,o.quaternion])]);
       if(nextLinesKey!==linesKey){for(const line of lineGroups.values()){scene.remove(line);disposeObject(line);}lineGroups=new Map();for(const def of state.lines||[]){const mesh=buildFieldAnnotation(def,state);lineGroups.set(def.id,mesh);scene.add(mesh);}linesKey=nextLinesKey;}
-      const modelKey=o=>JSON.stringify([o.type,o.width,o.height,o.depth,o.radius,o.color,o.material,o.lineWidth,o.lineColor,o.locked,o.inverted,o.variantId,o.zoneType,o.sequence,o.direction,o.bookTitle,o.surfacePattern,o.suctionSurface,o.inkEnabled]);
+      const supportKey=supportGeometryKey();
+      const modelKey=o=>JSON.stringify([o.type==='zone'||o.type.startsWith('track-')?[o.x,o.y,o.z,o.rotation,o.scale,supportKey,o.type==='zone'?linesKey:null]:null,o.type,o.width,o.height,o.depth,o.radius,o.color,o.material,o.lineWidth,o.lineColor,o.locked,o.inverted,o.variantId,o.zoneType,o.sequence,o.direction,o.bookTitle,o.surfacePattern,o.suctionSurface,o.inkEnabled]);
       const nextKey=JSON.stringify((state.objects||[]).map(o=>[o.id,modelKey(o)]));
       if (nextKey !== objectsKey) {
         const ids=new Set((state.objects||[]).map(o=>o.id));
         for(const [id,group] of objectGroups)if(!ids.has(id)){scene.remove(group);disposeObject(group);objectGroups.delete(id);objectModelKeys.delete(id);}
-        for(const def of state.objects||[]){const key=modelKey(def);if(objectModelKeys.get(def.id)===key)continue;const previous=objectGroups.get(def.id);if(previous){scene.remove(previous);disposeObject(previous);}const group=buildFieldObject(def);objectGroups.set(def.id,group);objectModelKeys.set(def.id,key);scene.add(group);}
+        for(const def of state.objects||[]){const key=modelKey(def);if(objectModelKeys.get(def.id)===key)continue;const previous=objectGroups.get(def.id);if(previous){scene.remove(previous);disposeObject(previous);}const group=buildFieldObject(def,state);objectGroups.set(def.id,group);objectModelKeys.set(def.id,key);scene.add(group);}
         objectsKey=nextKey;
       }
     }
@@ -756,15 +784,20 @@ export function createView(container, options = {}) {
   }
   function cast(event){
     scene.updateMatrixWorld(true);setRay(event);
+    const imageHit=kind==='field'&&fieldImageSurface?.visible?raycaster.intersectObject(fieldImageSurface,false)[0]:null;
     for(const hit of raycaster.intersectObjects(kind==='robot'?[robot.group]:[...objectGroups.values(),robot.group,...lineGroups.values()],true)){
       let selection=null,visible=true;
       for(let object=hit.object;object;object=object.parent){
         if(!object.visible){visible=false;break;}
         selection||=object.userData.selection;
       }
-      if(visible&&selection&&hit.object.name!=='contact-shadow'&&!hit.object.userData.noPick)return {...hit,selection:kind==='field'&&selection.kind==='part'?{kind:'robot',id:'robot'}:selection};
+      if(visible&&selection&&hit.object.name!=='contact-shadow'&&!hit.object.userData.noPick){
+        const support=selection.kind==='object'?state.objects.find(object=>object.id===selection.id):null;
+        if(imageHit&&state.selected?.kind==='image'&&imageHit.distance<=hit.distance+.001&&isDecalSupportV23(support))return {...imageHit,selection:FIELD_IMAGE_SELECTION_V23};
+        return {...hit,selection:kind==='field'&&selection.kind==='part'?{kind:'robot',id:'robot'}:selection};
+      }
     }
-    return null;
+    return imageHit?{...imageHit,selection:FIELD_IMAGE_SELECTION_V23}:null;
   }
   function snapped(point,object=null,event={}){
     const {width,depth}=fieldDimensions(state),ext=object?getFieldObjectExtents(object):null,marginX=Math.min(width/2,ext?ext.x:.12),marginZ=Math.min(depth/2,ext?ext.z:.12);
@@ -808,11 +841,16 @@ export function createView(container, options = {}) {
     scene.updateMatrixWorld(true);setRay(event);
     const hit=raycaster.intersectObjects(gizmoHandles.filter(h=>h.visible),false)[0];if(hit)return hit;
     const rect=canvas.getBoundingClientRect(),reach=event.pointerType==='touch'?18:10;let closest=null,best=reach;
-    for(const handle of gizmoHandles){if(!handle.visible||handle.userData.fieldHandle.mode!=='resize')continue;const world=handle.getWorldPosition(new THREE.Vector3()),screen=world.clone().project(camera),dx=event.clientX-(rect.left+(screen.x+1)*rect.width/2),dy=event.clientY-(rect.top+(1-screen.y)*rect.height/2),distance=Math.hypot(dx,dy);if(screen.z>=-1&&screen.z<=1&&distance<best){closest={object:handle,point:world};best=distance;}}
+    for(const handle of gizmoHandles){if(!handle.visible||!['resize','image-resize'].includes(handle.userData.fieldHandle.mode))continue;const world=handle.getWorldPosition(new THREE.Vector3()),screen=world.clone().project(camera),dx=event.clientX-(rect.left+(screen.x+1)*rect.width/2),dy=event.clientY-(rect.top+(1-screen.y)*rect.height/2),distance=Math.hypot(dx,dy);if(screen.z>=-1&&screen.z<=1&&distance<best){closest={object:handle,point:world};best=distance;}}
     return closest;
   }
   function objectQuaternion(object){return Array.isArray(object.quaternion)?new THREE.Quaternion().fromArray(object.quaternion):new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),number(object.rotation));}
   function beginHandle(event,hit){
+    if(state.selected?.kind==='image'&&state.field.image){
+      const data=hit.object.userData.fieldHandle,center=currentPivot(),pivot=new THREE.Vector3(center.x,center.y,center.z),axis=new THREE.Vector3(0,1,0),plane=new THREE.Plane().setFromNormalAndCoplanarPoint(axis,data.mode==='image-resize'?hit.object.getWorldPosition(new THREE.Vector3()):pivot);setRay(event);const point=raycaster.ray.intersectPlane(plane,new THREE.Vector3());if(!point)return false;
+      pointer={id:event.pointerId,startX:event.clientX,startY:event.clientY,selection:FIELD_IMAGE_SELECTION_V23,moved:false,blocked:true,image:true,initialImage:state.field.image,gizmo:{...data,axisVector:axis,center:pivot,plane,startPoint:point.clone()}};
+      capture(event);return true;
+    }
     const object=state.objects.find(o=>o.id===state.selected?.id);if(!object||object.editLocked)return false;
     const handle=hit.object,data=handle.userData.fieldHandle,center=currentPivot(),axis=data.mode==='resize'?handle.userData.worldAxis.clone():new THREE.Vector3(data.axis==='x'?1:0,data.axis==='y'?1:0,data.axis==='z'?1:0);
     const pivot=new THREE.Vector3(center.x,center.y,center.z);setRay(event);
@@ -824,6 +862,11 @@ export function createView(container, options = {}) {
   function moveHandle(event){
     const data=pointer.gizmo,initial=pointer.initialObject;
     if(!pointer.moved)return;
+    if(pointer.image){
+      beginEdit();setRay(event);const point=raycaster.ray.intersectPlane(data.plane,new THREE.Vector3());if(!point)return;
+      state.field.image=data.mode==='image-resize'?resizeFieldImageCornerV23(pointer.initialImage,{x:point.x-data.startPoint.x+imageCornerV23(pointer.initialImage,data.signX,data.signZ).x,z:point.z-data.startPoint.z+imageCornerV23(pointer.initialImage,data.signX,data.signZ).z},data.signX,data.signZ,{snap:state.field?.snapEnabled!==false&&!event.altKey,step:number(state.field?.snapStep,.01),aspect:event.shiftKey}):transformFieldImageV23(pointer.initialImage,{rotation:pointer.initialImage.rotation+rotationDragAngle(data.startPoint,point,data.center,data.axisVector,{snap:!event.altKey,step:event.shiftKey?Math.PI/2:Math.PI/12})});
+      updateStructures();updatePoses();dirty=true;canvas.style.cursor='grabbing';if(event.pointerType!=='touch')event.stopPropagation();return;
+    }
     beginEdit();if(!pointer.dragStarted){beginObjectDrag(state,pointer.object.id);pointer.dragStarted=true;}
     setRay(event);let next;
     if(data.mode==='resize'){
@@ -840,6 +883,7 @@ export function createView(container, options = {}) {
     }
     Object.assign(pointer.object,next);placeFieldObject(state,pointer.object,next.x,next.z,{preserveBottom:true});objectsKey='';needsStateUpdate=true;updateStructures();needsStateUpdate=false;updatePoses();dirty=true;canvas.style.cursor='grabbing';if(event.pointerType!=='touch')event.stopPropagation();
   }
+  function commitImage(pointerState){if(pointerState.image)options.onImageMove?.(state.field.image);}
   function commitLine(pointerState){if(pointerState.line){const line=pointerState.line;options.onLineMove?.(line.id,typeof line.text==='string'?{x:line.x,z:line.z,rotation:number(line.rotation)}:{points:line.points,surface:line.surface});}}
   function commitObject(pointerState){
     const obj=pointerState.object;if(!obj)return;
@@ -856,7 +900,7 @@ export function createView(container, options = {}) {
       activeTouches.add(event.pointerId);
       if(activeTouches.size>1){
         if(pointer?.dragStarted){if(pointer.robot){const target=endRobotDrag(state);if(target)options.onStartChange?.(target,{preserveSim:true});}else endObjectDrag(state,pointer.object.id);}
-        if(pointer?.edited){if(pointer.part)partMove('end',event,pointer.lastPosition);else{commitObject(pointer);commitLine(pointer);options.onEditEnd?.({kind:pointer.mode||pointer.selection?.kind,id:pointer.selection?.id,...(pointer.robot?{preservePhysics:true}:{})});}}
+        if(pointer?.edited){if(pointer.part)partMove('end',event,pointer.lastPosition);else{commitObject(pointer);commitLine(pointer);commitImage(pointer);options.onEditEnd?.({kind:pointer.mode||pointer.selection?.kind,id:pointer.selection?.id,...(pointer.robot?{preservePhysics:true}:{})});}}
         removeDraft();pointer=null;controls.enabled=true;controls.enableRotate=true;controls.enablePan=true;retargetFieldCamera();return;
       }
     }
@@ -880,14 +924,15 @@ export function createView(container, options = {}) {
         if(pointer.blocked)capture(event);
       }return;
     }
-    const selection=hit.selection,isObject=kind==='field'&&selection.kind==='object',isRobot=kind==='field'&&selection.kind==='robot',isLine=kind==='field'&&selection.kind==='line';
+    const selection=hit.selection,isObject=kind==='field'&&selection.kind==='object',isRobot=kind==='field'&&selection.kind==='robot',isLine=kind==='field'&&selection.kind==='line',isImage=kind==='field'&&selection.kind==='image';
     if(kind==='robot'&&!mini&&tool==='move-part'&&selection.kind==='part'&&number(state.robot.explode)<.01){
       const node=robot.parts.get(selection.id),placement=node?.userData.placement;
       if(placement?.movable){const plane=new THREE.Plane(new THREE.Vector3(0,1,0),-node.position.y),ground=partPlaneAt(event,plane);if(!ground)return;
         pointer={id:event.pointerId,startX:event.clientX,startY:event.clientY,selection,moved:false,blocked:true,part:true,placement:{...placement},plane,ground,x:number(placement.x,node.position.x),z:number(placement.z,node.position.z)};capture(event);return;}
     }
-    pointer={id:event.pointerId,startX:event.clientX,startY:event.clientY,selection,moved:false,blocked:isObject||isRobot||isLine,robot:isRobot};
+    pointer={id:event.pointerId,startX:event.clientX,startY:event.clientY,selection,moved:false,blocked:isObject||isRobot||isLine||isImage,robot:isRobot,image:isImage};
     if(isObject){const obj=state.objects.find(o=>o.id===selection.id);if(obj){pointer.object=obj;pointer.initialObject=structuredClone(obj);pointer.x=number(obj.x);pointer.z=number(obj.z);pointer.rotation=number(obj.rotation);pointer.startQuaternion=objectQuaternion(obj);pointer.locked=!!obj.editLocked;pointer.blocked=!obj.editLocked;pointer.plane=new THREE.Plane(new THREE.Vector3(0,1,0),-hit.point.y);pointer.ground=partPlaneAt(event,pointer.plane)?.clone();}}
+    else if(isImage){const image=state.field.image;pointer.initialImage=image;pointer.x=image.x;pointer.z=image.z;pointer.rotation=image.rotation;pointer.plane=new THREE.Plane(new THREE.Vector3(0,1,0),-hit.point.y);pointer.ground=partPlaneAt(event,pointer.plane)?.clone();}
     else if(isLine){const line=state.lines?.find(l=>l.id===selection.id);if(line){if(line.surface?.kind==='object'){line.points=inkWorldPointsV19(line,state.objects);const support=state.objects.find(o=>o.id===line.surface.objectId);if(support)line.surface=objectInkSurfaceV19(support);}const bounds=fieldLineBounds(line);pointer.line=line;pointer.initialLine=structuredClone(line);pointer.x=bounds.x;pointer.z=bounds.z;pointer.locked=!!line.editLocked;pointer.blocked=!pointer.locked;pointer.plane=new THREE.Plane(new THREE.Vector3(0,1,0),-hit.point.y);pointer.ground=partPlaneAt(event,pointer.plane)?.clone();}}
     else if(isRobot){pointer.locked=isRobotPoseLockedV19(state);pointer.blocked=!pointer.locked;pointer.x=number(state.sim.x);pointer.z=number(state.sim.z);pointer.rotation=number(state.sim.yaw);pointer.plane=new THREE.Plane(new THREE.Vector3(0,1,0),-hit.point.y);pointer.ground=partPlaneAt(event,pointer.plane)?.clone();}
     if(pointer.blocked)capture(event);else if(kind==='field'&&event.pointerType==='touch'){options.onSelect?.(selection);pointer.selected=true;retargetFieldCamera();}
@@ -917,7 +962,12 @@ export function createView(container, options = {}) {
     if(!pointer.blocked||!pointer.moved||!pointer.ground)return;
     if(pointer.locked||!canBeginFieldEdit({object:pointer.object,tool,button:0,touchCount:activeTouches.size}))return;
     if(!pointer.selected){options.onSelect?.(pointer.selection);pointer.selected=true;}
-    beginEdit();if(pointer.line){
+    beginEdit();if(pointer.image){
+      const p=partPlaneAt(event,pointer.plane);if(!p)return;
+      if(tool==='rotate'){let angle=dx*.012;if(!event.altKey)angle=Math.round(angle/(Math.PI/12))*(Math.PI/12);state.field.image=transformFieldImageV23(pointer.initialImage,{rotation:pointer.rotation+angle});}
+      else{const target=softSnapFieldPoint({x:pointer.x+p.x-pointer.ground.x,z:pointer.z+p.z-pointer.ground.z},{gridStep:number(state.field?.gridStep,.3),distance:number(state.field?.snapDistance,.015),enabled:state.field?.snapEnabled!==false,altKey:event.altKey});state.field.image=transformFieldImageV23(pointer.initialImage,{x:target.x,z:target.z});}
+      updateStructures();updatePoses();dirty=true;canvas.style.cursor='grabbing';if(event.pointerType!=='touch')event.stopPropagation();return;
+    }if(pointer.line){
       const p=partPlaneAt(event,pointer.plane);if(!p)return;
       if(tool==='rotate'){let angle=dx*.012;if(!event.altKey)angle=Math.round(angle/(Math.PI/12))*(Math.PI/12);Object.assign(pointer.line,rotatedFieldLine(pointer.initialLine,angle));}
       else{const target=softSnapFieldPoint({x:pointer.x+p.x-pointer.ground.x,z:pointer.z+p.z-pointer.ground.z},{gridStep:number(state.field?.gridStep,.3),distance:number(state.field?.snapDistance,.015),enabled:state.field?.snapEnabled!==false,altKey:event.altKey}),b=fieldLineBounds(pointer.initialLine),f=fieldDimensions(state);Object.assign(pointer.line,translatedFieldLine(pointer.initialLine,clamp(target.x-pointer.x,-f.width/2-b.minX,f.width/2-b.maxX),clamp(target.z-pointer.z,-f.depth/2-b.minZ,f.depth/2-b.maxZ)));}
@@ -933,6 +983,7 @@ export function createView(container, options = {}) {
       if(pointer.robot)placeRobotOnSurface(state,position.x,position.z,state.sim.yaw,{drag:true});
       else placeFieldObject(state,pointer.object,position.x,position.z);
     }
+    if(pointer.object&&(pointer.object.type==='zone'||pointer.object.type.startsWith('track-')))updateStructures();
     updatePoses();dirty=true;canvas.style.cursor='grabbing';if(event.pointerType!=='touch')event.stopPropagation();
   }
   function pointerUp(event){
@@ -947,7 +998,7 @@ export function createView(container, options = {}) {
       // Keep edits already made, but never turn an interrupted gesture into a
       // click, a new line, or a new start position.
       if(saved.part&&saved.edited)partMove('end',event,saved.lastPosition);
-      else if(saved.edited){if(releasedRobotPose)options.onStartChange?.(releasedRobotPose,{preserveSim:true});commitObject(saved);commitLine(saved);}
+      else if(saved.edited){if(releasedRobotPose)options.onStartChange?.(releasedRobotPose,{preserveSim:true});commitObject(saved);commitLine(saved);commitImage(saved);}
       removeDraft();
     }else if(saved.measure){
       if(!saved.moved&&event.type!=='pointercancel')ruler?.addPoint(saved.point,saved.surface);
@@ -967,6 +1018,7 @@ export function createView(container, options = {}) {
       removeDraft();
     }else if(saved.moved&&saved.blocked){
       if(saved.robot)options.onStartChange?.(releasedRobotPose||{x:state.sim.x,y:state.sim.y,z:state.sim.z,yaw:state.sim.yaw,pitch:state.sim.pitch,roll:state.sim.roll},{preserveSim:!!releasedRobotPose});
+      else if(saved.image){commitImage(saved);if(!saved.selected)options.onSelect?.(saved.selection);}
       else if(saved.line){commitLine(saved);if(!saved.selected)options.onSelect?.(saved.selection);}
       else if(saved.object){commitObject(saved);if(!saved.selected)options.onSelect?.(saved.selection);}
     }else if(!saved.moved&&!saved.selected)options.onSelect?.(saved.selection);

@@ -57,7 +57,7 @@
       "passed": true
     },
     {
-      "name": "track image upload stays in Tracks and attached scale, translation and arbitrary rotation persist",
+      "name": "the final Tracks image card opens its object inspector and independent dimensions, translation and rotation survive reopening",
       "passed": true
     },
     {
@@ -66,21 +66,21 @@
     }
   ],
   "sourceSha256": {
-    "src/field-ui-v9.js": "151f25b487e23e2a2d9fc5ebfd85af15fd25ceef4bb6e59e97abb88ccbe5a798",
+    "src/field-ui-v9.js": "057256690607d479a1c8de2b00dbec8b5419e2ac427734a3ddfb802a649138ae",
     "src/field-inspector-v19.js": "1ffea7f447004a69b5830e1d8b03be49e22e0f3e93c2dcfd3971c48360550a1c",
     "src/field-inspector-v19.css": "e952656586f1ff3070827987b0ef325ae5007383a38712a3dee784097a133f04",
     "src/field-controls-v14.js": "733ef30df323955db6586df2a0af4424218cc9ab504b85ae5c234e9be272cc4a",
     "src/field-manager-ui-v12.js": "564b87d2f50a40ec52ccfa460a02c295c118b80a6aa84cdbf27cf185a6a5b173",
-    "src/field-image-controls-v13.js": "b0d262f51cd97383ee57525834782f5596468120c3264e02b9d21f059575eba9",
+    "src/field-image-controls-v13.js": "8454d781ea742195e49207ebce15b2d5c471ed4627676bff1dd85f73a1fc0cc7",
     "src/field-properties-v10.js": "5d9cb2f465863edd2ec39994d9b57166c0a72338508b7294e8b3323a62a5b26e",
     "src/field-geometry-v8.js": "569beb24b86669fe7ac11c7f2fbb69c405e351e97193f895bdf2081305d87c9e",
     "src/field-catalog-v9.js": "4d0bd2c5d5b205951e0120de73749354a095057092bd76b46924d1c7e32098ac",
-    "src/field-zones-v17.js": "850b9bf98091cca5ddea5a553ec28872313e9c70170ecdf4437b3bf9f9ce9422",
-    "src/field-runtime-v9.js": "0b4313647f4b365f4bcfa08a497064c7043d6184600185aaa82199087b57eb94",
-    "src/field-library-v12.js": "c977c0f943e830ddf71a213af64b9edc66059b2628ce42721fbe070f10e799c3",
-    "src/field-image-v13.js": "667cac7d719a0efcac2179b2818d823cef687b11ebabf723b42abd5bbde9a6aa",
+    "src/field-zones-v17.js": "debbd36f6b3f25a8dd69e824c7606b1eb9b8c85decc92996aaccc298e889c448",
+    "src/field-runtime-v9.js": "55613741a80d1b408a653b345274b3ca63ea3487216f78960b9fdff26a95c703",
+    "src/field-library-v12.js": "0799d160078314281bd35e1871ecd55a1516cf6ed74038e59dc02275dfc360ac",
+    "src/field-image-v13.js": "cca15f4369753690495667dc1f39cc798cbb4769bd9b9f2f0c8f3f59d954614d",
     "src/field-lock-v19.js": "ece5996de99ba003d12a1143ff34a96681c06dbf854bff9220244ca2d064081a",
-    "qa/field-inspector-v19.test.mjs": "a6a6fe18e3f892f6c22653a20e8a4f3d94db0b755ba5b2169378b87fbea3aeb2"
+    "qa/field-inspector-v19.test.mjs": "914f6e10235e6b92ee1413b053530613f323573cdfb2af24d919e2ba504f58f7"
   },
   "staleSources": [],
   "scope": "Actual field UI DOM events with production geometry, material, zone ink, course trigger, image transform and portable field schema. Pointer scrub/dial transactions, keyboard selection, cancellation and actual gallery metadata. Application callbacks are a state/history boundary; main.js integration and browser layout are separate checks.",

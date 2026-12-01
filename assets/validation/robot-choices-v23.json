@@ -1,0 +1,95 @@
+{
+  "revision": 23,
+  "suite": "robot-choices-v23",
+  "passed": 7,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "ready choices contain TT, N20 and exactly two standard arms while all legacy configurations still load",
+      "passed": true
+    },
+    {
+      "name": "miniatures retain the real joints, gripper and dimensions of both standard manipulators",
+      "passed": true
+    },
+    {
+      "name": "actual CPU-rendered arm frames change perspective on hover without any idle render loop",
+      "passed": true
+    },
+    {
+      "name": "keyboard focus animates arms even without hover capability and each visible card yields to the next",
+      "passed": true
+    },
+    {
+      "name": "clipping, hidden documents, reduced motion and disposal suspend actual arm preview work",
+      "passed": true
+    },
+    {
+      "name": "sidebar refresh reuses ready arm canvases and never changes a loaded legacy or custom robot",
+      "passed": true
+    },
+    {
+      "name": "standalone preview calls preserve reduced-motion preference and idempotent disposal",
+      "passed": true
+    }
+  ],
+  "measurements": {
+    "models": {
+      "arm-articulated": {
+        "meshes": 133,
+        "triangles": 13416,
+        "dimensionsMetres": [
+          0.15399999792873859,
+          0.22602555227978022,
+          0.30746932175029873
+        ]
+      },
+      "arm-parallel": {
+        "meshes": 142,
+        "triangles": 15988,
+        "dimensionsMetres": [
+          0.16699999877810479,
+          0.23374189682820223,
+          0.30456763384999536
+        ]
+      }
+    },
+    "raster": {
+      "arm-articulated": {
+        "width": 252,
+        "height": 144,
+        "changedPixels": 5772,
+        "initialSha256": "78c539fddbb7dff8acfd89c321e7680772a3ee1eebb83a0ef63d7aa24036fd18",
+        "rotatedSha256": "fa28479cbbbf1ef560cffd9cac8b559a8ca1f72c1093251946937e4c8d541ab4",
+        "sampleFrames": 16,
+        "meanFrameMs": 7.443563000000012,
+        "maxFrameMs": 17.12074199999995
+      },
+      "arm-parallel": {
+        "width": 252,
+        "height": 144,
+        "changedPixels": 6057,
+        "initialSha256": "0eb5ea1e765cedf04f9c821ef9c6cc5a6cececa2f25f746d8d23dab8ebe0eecf",
+        "rotatedSha256": "0cda78aa1a58c49c55661f313d61abe1bc5b15b7b30c177117410a8267bc681c",
+        "sampleFrames": 16,
+        "meanFrameMs": 7.7990730000000354,
+        "maxFrameMs": 10.72698000000014
+      }
+    }
+  },
+  "sourceSha256": {
+    "src/constructor-ui.js": "4f68b5fc322becc6319cf47076f4368ec22a4d90ebc0c1c9bcfd3645554fc84e",
+    "src/manipulator-ui-v15.js": "a733c2a3fe5be676b5d58f1db7051bef3f0076ecc7837b1999b5df954387d879",
+    "src/manipulator-preset-preview-v23.js": "2e42166dfa186105f07f5d21a8ebb407b6877e893255ac51979ff3faf04b50d8",
+    "src/robot-choices-v23.css": "a7b5d917b456af3bc49c0471f77cc39e8f353f34e4d9bd762e9d2266d71491ec",
+    "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
+    "src/component-preview.js": "7e964568a2c0913186ecc2c9a420914a22617892f9fa41d510f5120761c8fde6",
+    "src/canvas-renderer.js": "a0b7877e0a56eb828a8a749e18dd9da95a29ca450e45a5434d039b24a047c1af",
+    "src/robot-presets-v14.js": "7cc645041e653d6482feb172f7d8729ae085c2422c3458abf244bf6335a59b62",
+    "src/robot-preset-preview-v14.js": "6ff3db607cc31e5466b08c947c288cf006d4e6086730c1e918c793825eaaabe2",
+    "qa/robot-choices-v23.test.mjs": "51d1c1c037fa522cfe71e3ab4f96f868f361baf1906fda83846d6bfbd9b024c3"
+  },
+  "sourceChangedDuringRun": [],
+  "verification": "JSDOM UI events and actual CPU depth-buffer rasterization; no browser WebGL, physical phone or hardware test.",
+  "physicalDeviceTest": false
+}

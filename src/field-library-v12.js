@@ -5,6 +5,7 @@ import {checkpointLabelOffsetV17} from './field-zones-v17.js';
 import {FIELD_OBJECT_CATALOG,FIELD_MATERIALS,getFieldVariant,normalizeFieldObject} from './field-catalog-v9.js';
 import {resolveFieldAppearance} from './field-palette-v12.js';
 import {normalizeFieldImage} from './field-image-v13.js';
+import {isDecalSupportV23} from './field-decal-projection-v23.js';
 
 /** Field files contain an authored arena, never a robot, program, account or simulation. */
 export const FIELD_DOCUMENT_FORMAT='ASA-Robotics-Field';
@@ -175,18 +176,19 @@ export function fieldDocumentPreviewSVG(source,{label}={}){
  const d=createFieldDocument(source),f=d.field,scale=Math.min(148/f.width,88/f.depth),x=v=>fixed(80+v*scale),z=v=>fixed(50+v*scale),title=label||d.name;
  const rect=(cx,cz,w,depth,fill,stroke='#7b8b9c',rotation=0,extra='')=>'<rect x="'+fixed(x(cx)-w*scale/2)+'" y="'+fixed(z(cz)-depth*scale/2)+'" width="'+fixed(Math.max(.25,w*scale))+'" height="'+fixed(Math.max(.25,depth*scale))+'" fill="'+esc(fill)+'" stroke="'+esc(stroke)+'" stroke-width=".55" transform="rotate('+fixed(-rotation*180/Math.PI)+' '+x(cx)+' '+z(cz)+')" '+extra+'/>';
  let body=f.shape==='circle'?'<circle cx="80" cy="50" r="'+fixed(f.diameter*scale/2)+'" fill="'+esc(f.color)+'" stroke="#bbc8d6" stroke-width=".8"/>':rect(0,0,f.width,f.depth,f.color,'#bbc8d6');
+ let imageMarkup='';
  if(f.image){
   const img=f.image,clip=f.shape==='circle'?'<circle cx="80" cy="50" r="'+fixed(f.diameter*scale/2)+'"/>':'<rect x="'+x(-f.width/2)+'" y="'+z(-f.depth/2)+'" width="'+fixed(f.width*scale)+'" height="'+fixed(f.depth*scale)+'"/>';
   // Each preview owns its SVG viewport; local clipping keeps a displaced skin on the field.
   const clipId='fi-'+Math.abs(Array.from(clip).reduce((h,c)=>(Math.imul(h,31)+c.charCodeAt(0))|0,0)).toString(36);
-  body+='<defs><clipPath id="'+clipId+'">'+clip+'</clipPath></defs><g clip-path="url(#'+clipId+')"><image x="'+x(img.x-img.width/2)+'" y="'+z(img.z-img.depth/2)+'" width="'+fixed(img.width*scale)+'" height="'+fixed(img.depth*scale)+'" href="'+esc(img.dataUrl)+'" opacity="'+img.opacity+'" preserveAspectRatio="none" transform="rotate('+fixed(-img.rotation*180/Math.PI)+' '+x(img.x)+' '+z(img.z)+')"/></g>';
+  body+='<defs><clipPath id="'+clipId+'">'+clip+'</clipPath></defs>';imageMarkup='<g clip-path="url(#'+clipId+')"><image x="'+x(img.x-img.width/2)+'" y="'+z(img.z-img.depth/2)+'" width="'+fixed(img.width*scale)+'" height="'+fixed(img.depth*scale)+'" href="'+esc(img.dataUrl)+'" opacity="'+img.opacity+'" preserveAspectRatio="none" transform="rotate('+fixed(-img.rotation*180/Math.PI)+' '+x(img.x)+' '+z(img.z)+')"/></g>';body+=imageMarkup;
  }
  if(d.view.grid){const step=f.gridStep||.3;for(let gx=(Math.ceil(-f.width/2/step-.5)+.5)*step;gx<f.width/2-1e-7;gx+=step){if(f.shape==='circle'){const half=Math.sqrt(Math.max(0,(f.diameter/2)**2-gx**2));body+='<path d="M'+x(gx)+' '+z(-half)+'V'+z(half)+'" stroke="#8f9ca9" stroke-opacity=".17" stroke-width=".35"/>';}else body+='<path d="M'+x(gx)+' '+z(-f.depth/2)+'V'+z(f.depth/2)+'" stroke="#8f9ca9" stroke-opacity=".17" stroke-width=".35"/>';}
   for(let gz=(Math.ceil(-f.depth/2/step-.5)+.5)*step;gz<f.depth/2-1e-7;gz+=step){const half=f.shape==='circle'?Math.sqrt(Math.max(0,(f.diameter/2)**2-gz**2)):f.width/2;body+='<path d="M'+x(-half)+' '+z(gz)+'H'+x(half)+'" stroke="#8f9ca9" stroke-opacity=".17" stroke-width=".35"/>';}}
- const zoneLabels=[];
+ const zoneLabels=[],zoneOutlines=[];
  if(d.view.checkpoints!==false)for(const o of d.objects.filter(o=>o.type==='zone')){
   const terminal=o.zoneType==='start'||o.zoneType==='finish';
-  body+=terminal?rect(o.x,o.z,o.width,o.depth,'none',o.color,o.rotation||0,'rx="'+fixed(Math.min(o.width,o.depth)*.22*scale)+'"'):('<ellipse cx="'+x(o.x)+'" cy="'+z(o.z)+'" rx="'+fixed(o.width*scale/2)+'" ry="'+fixed(o.depth*scale/2)+'" fill="none" stroke="'+esc(o.color)+'" stroke-width=".6"/>');
+  zoneOutlines.push(terminal?rect(o.x,o.z,o.width,o.depth,'none',o.color,o.rotation||0,'rx="'+fixed(Math.min(o.width,o.depth)*.22*scale)+'"'):('<ellipse cx="'+x(o.x)+'" cy="'+z(o.z)+'" rx="'+fixed(o.width*scale/2)+'" ry="'+fixed(o.depth*scale/2)+'" fill="none" stroke="'+esc(o.color)+'" stroke-width=".6"/>'));
   if(d.view.checkpointNumbers===false)continue;
   const offset=checkpointLabelOffsetV17(o,d.lines),angle=o.rotation||0,lx=o.x+Math.cos(angle)*offset.x+Math.sin(angle)*offset.z,lz=o.z-Math.sin(angle)*offset.x+Math.cos(angle)*offset.z,glyph=o.zoneType==='start'?'СТАРТ':o.zoneType==='finish'?'ФИНИШ':o.sequence;
   zoneLabels.push('<text x="'+x(lx)+'" y="'+z(lz)+'" dominant-baseline="middle" text-anchor="middle" fill="'+esc(o.color)+'" font-family="Arial,sans-serif" font-size="'+(terminal?'2.8':'3.2')+'" font-weight="600">'+esc(glyph)+'</text>');
@@ -197,23 +199,25 @@ export function fieldDocumentPreviewSVG(source,{label}={}){
   return '<polyline data-mark-id="'+esc(mark.id)+'" points="'+points.map(p=>x(p[0])+','+z(p[1])).join(' ')+'" fill="none" stroke="'+esc(mark.color)+'" stroke-width="'+fixed(Math.max(.45,mark.width*scale))+'" stroke-linecap="round" stroke-linejoin="round"/>';
  };
  for(const mark of d.lines)if(mark.surface?.kind!=='object')body+=markSVG(mark);
- body+=zoneLabels.join('');
  for(const o of d.objects.filter(o=>o.type!=='zone').sort((a,b)=>a.y-b.y)){
   const paint=resolveFieldAppearance(o).color;let w=o.width||o.radius*2,depth=o.depth||o.radius*2;
   if(o.quaternion&&o.type!=='ball'){
    const [qx,qy,qz,qw]=o.quaternion,h=o.height||0,r00=1-2*(qy*qy+qz*qz),r01=2*(qx*qy-qz*qw),r02=2*(qx*qz+qy*qw),r20=2*(qx*qz-qy*qw),r21=2*(qy*qz+qx*qw),r22=1-2*(qx*qx+qy*qy);w=Math.abs(r00)*w+Math.abs(r01)*h+Math.abs(r02)*depth;depth=Math.abs(r20)*(o.width||o.radius*2)+Math.abs(r21)*h+Math.abs(r22)*(o.depth||o.radius*2);
   }
   if(o.radius&&!o.quaternion||o.type==='ball'){body+='<circle cx="'+x(o.x)+'" cy="'+z(o.z)+'" r="'+fixed(Math.max(.8,o.radius*scale))+'" fill="'+esc(paint)+'" stroke="#586b7c" stroke-width=".5"/>';if(o.type==='can')body+='<ellipse cx="'+x(o.x)+'" cy="'+z(o.z)+'" rx="'+fixed(Math.max(.5,o.radius*scale*.6))+'" ry="'+fixed(Math.max(.25,o.radius*scale*.25))+'" fill="#eef2f3"/>';continue;}
-  const rotation=o.quaternion?0:o.rotation||0;body+=rect(o.x,o.z,w,depth,paint,'#687d90',rotation);
+  const rotation=o.quaternion?0:o.rotation||0;
+  if(o.type.startsWith('track-')){const p=tilePreviewPath(o.type,w,depth,scale);body+='<g data-decal-id="'+esc(o.id)+'" transform="translate('+x(o.x)+' '+z(o.z)+') rotate('+fixed(-rotation*180/Math.PI)+')"><path d="'+p+'" fill="none" stroke="'+esc(o.inverted?'#ffffff':o.lineColor||'#252d3d')+'" stroke-width="'+fixed(Math.max(.65,(o.lineWidth||.02)*scale))+'"/></g>';continue;}
+  body+=rect(o.x,o.z,w,depth,paint,'#687d90',rotation);
   if(o.type==='ramp'||o.type==='hill')body+='<g transform="translate('+x(o.x)+' '+z(o.z)+') rotate('+fixed(-rotation*180/Math.PI)+')"><path d="M0 '+fixed(depth*scale*.34)+'V'+fixed(-depth*scale*.34)+'m-2 2 2-2 2 2" fill="none" stroke="#506b83" stroke-width=".8"/></g>';
   if(o.type==='arch')body+='<path d="M'+x(o.x-w*.32)+' '+z(o.z-depth*.38)+'H'+x(o.x+w*.32)+'M'+x(o.x-w*.32)+' '+z(o.z+depth*.38)+'H'+x(o.x+w*.32)+'" stroke="#fff" stroke-width=".7" stroke-dasharray="1.5 1.5" transform="rotate('+fixed(-rotation*180/Math.PI)+' '+x(o.x)+' '+z(o.z)+')"/>';
-  if(o.type.startsWith('track-')){const p=tilePreviewPath(o.type,w,depth,scale);body+='<g transform="translate('+x(o.x)+' '+z(o.z)+') rotate('+fixed(-rotation*180/Math.PI)+')"><path d="'+p+'" fill="none" stroke="'+esc(o.lineColor||'#252d3d')+'" stroke-width="'+fixed(Math.max(.65,(o.lineWidth||.02)*scale))+'"/></g>';}
+  if(f.image?.projection==='surface'&&isDecalSupportV23(o)){const clipId='image-surface-'+d.objects.indexOf(o);body+='<defs><clipPath id="'+clipId+'">'+rect(o.x,o.z,w,depth,'#fff','none',rotation)+'</clipPath></defs><g clip-path="url(#'+clipId+')">'+imageMarkup+'</g>';}
   const attached=d.lines.filter(mark=>mark.surface?.kind==='object'&&mark.surface.objectId===o.id);
   if(attached.length){
    const signature=[o.id,o.x,o.z,w,depth,rotation,f.width,f.depth].join(':'),clipId='ink-'+Math.abs(Array.from(signature).reduce((h,c)=>(Math.imul(h,31)+c.charCodeAt(0))|0,0)).toString(36);
    body+='<defs><clipPath id="'+clipId+'">'+rect(o.x,o.z,w,depth,'#fff','none',rotation)+'</clipPath></defs><g data-surface-id="'+esc(o.id)+'" clip-path="url(#'+clipId+')">'+attached.map(markSVG).join('')+'</g>';
   }
  }
+ body+=zoneOutlines.join('')+zoneLabels.join('');
  body+='<g transform="translate('+x(f.start.x)+' '+z(f.start.z)+') rotate('+fixed(-f.start.yaw*180/Math.PI)+')"><rect x="-3.1" y="-3.9" width="6.2" height="7.8" rx="1.5" fill="#5265d7" stroke="#fff" stroke-width=".65"/><path d="M-1.7-.5L0-2.5 1.7-.5" fill="none" stroke="#fff" stroke-width="1"/></g>';
  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" role="img" aria-label="'+esc(title)+'"><title>'+esc(title)+'</title>'+body+'</svg>';
 }

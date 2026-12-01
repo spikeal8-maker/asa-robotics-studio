@@ -1,4 +1,4 @@
-import {MANIPULATOR_PRESETS,MANIPULATOR_LIMITS,MANIPULATOR_TOOLS,normalizeManipulator,manipulatorPreviewSVG,getManipulatorPose,getManipulatorToolPose,manipulatorJointLabels} from './manipulator-v15.js';
+import {MANIPULATOR_PRESETS,MANIPULATOR_LIMITS,MANIPULATOR_TOOLS,normalizeManipulator,getManipulatorPose,getManipulatorToolPose,manipulatorJointLabels} from './manipulator-v15.js';
 
 const toolIcons={
  gripper:'<path d="M7 3h10v5H7zM5 9h14M6 10v8h3m9-8v8h-3M9 18v3m6-3v3"/>',
@@ -8,9 +8,18 @@ const toolIcons={
 const icon=kind=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${toolIcons[kind]}</svg>`;
 const jointDescriptions=kind=>['Поворот всей руки вокруг вертикальной оси','Подъём основного звена',kind==='parallel'?'Поворот второго звена относительно вертикального рычага':'Поворот предплечья относительно плеча',kind==='parallel'?'Вращение инструмента вокруг вертикальной оси; наклон сохраняется':'Наклон кисти относительно предплечья','Независимое вращение инструмента вокруг его собственной оси'];
 
+export const MANIPULATOR_READY_PRESETS_V23=Object.freeze(MANIPULATOR_PRESETS.filter(p=>p.profile==='standard'));
+
+/** The larger v21 arm remains a valid saved assembly. Only a loaded assembly
+ * adds its legacy option to the selector; it is not a third new ready robot. */
+export function manipulatorSelectionPresetsV23(robot){
+ const arm=normalizeManipulator(robot?.manipulator);
+ return MANIPULATOR_PRESETS.filter(p=>p.profile==='standard'||(arm?.kind===p.kind&&arm?.profile===p.profile));
+}
+
 export function manipulatorCardsHTML(robot){
- const arm=normalizeManipulator(robot.manipulator),selected=p=>arm?.kind===p.kind&&arm?.profile===p.profile;
- return `<div class="arm-ready-cards" role="group" aria-label="Стационарные манипуляторы">${MANIPULATOR_PRESETS.map(p=>`<button type="button" class="arm-ready-card${selected(p)?' selected':''}" data-cu-action="kit-${p.id}" aria-pressed="${selected(p)}" title="${p.label} · ${p.description}">${manipulatorPreviewSVG(p.kind)}<strong>${p.label}</strong><small>${p.description}</small></button>`).join('')}</div>`;
+ const arm=normalizeManipulator(robot?.manipulator),selected=p=>arm?.kind===p.kind&&arm?.profile===p.profile;
+ return `<div class="arm-ready-cards" role="group" aria-label="Стационарные манипуляторы">${MANIPULATOR_READY_PRESETS_V23.map(p=>`<button type="button" class="arm-ready-card${selected(p)?' selected':''}" data-cu-action="kit-${p.id}" aria-pressed="${selected(p)}" title="${p.label} · ${p.description}" aria-label="Загрузить манипулятор: ${p.label}"><span class="arm-ready-preview" data-cu-arm-preview="${p.id}" aria-hidden="true"></span><strong>${p.label}</strong><small>${p.description}</small></button>`).join('')}</div>`;
 }
 export function manipulatorControlsHTML(robot){
  const a=normalizeManipulator(robot.manipulator);if(!a)return '';

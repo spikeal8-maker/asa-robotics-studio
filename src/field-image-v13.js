@@ -1,7 +1,7 @@
 /** Local raster field surfaces. This module has no renderer or network loader;
  * the same decoded pixels serve the floor image and the reflectance sensors. */
 export const FIELD_IMAGE_LIMITS=Object.freeze({fileBytes:8*1024*1024,decodedPixels:16_000_000,maxSide:2048,dataUrlBytes:Math.floor(1.2*1024*1024),minimumMetres:.05,maximumMetres:12});
-const keys=new Set(['version','name','dataUrl','pixelWidth','pixelHeight','width','depth','x','z','rotation','opacity','sensors']);
+const keys=new Set(['version','name','dataUrl','pixelWidth','pixelHeight','width','depth','x','z','rotation','opacity','sensors','projection']);
 const MIME=new Set(['image/png','image/jpeg','image/webp']);
 const validated=new WeakMap(),sourceMemo=new Map(),decoded=new Map();
 const MAX_SOURCE_MEMO=8,MAX_DECODED=4,MAX_PIXEL_BYTES=32*1024*1024;
@@ -126,15 +126,16 @@ export function normalizeFieldImage(raw){
  const info=sourceInfo(raw.dataUrl);
  if(raw.pixelWidth!==info.width||raw.pixelHeight!==info.height)fail('Размеры пикселей не совпадают с заголовком изображения.');
  if(typeof raw.sensors!=='boolean')fail('Параметр считывания покрытия датчиками должен быть true или false.');
+ if(raw.projection!==undefined&&!['ground','surface'].includes(raw.projection))fail('Неизвестная поверхность изображения.');
  const result=Object.freeze({version:1,name:raw.name.trim(),dataUrl:raw.dataUrl,pixelWidth:info.width,pixelHeight:info.height,
-  width:number(raw.width,.05,12,'Ширина покрытия, м'),depth:number(raw.depth,.05,12,'Длина покрытия, м'),x:number(raw.x,-12,12,'Смещение X, м'),z:number(raw.z,-12,12,'Смещение Z, м'),rotation:number(raw.rotation,-Math.PI*8,Math.PI*8,'Поворот покрытия, рад'),opacity:number(raw.opacity,0,1,'Непрозрачность'),sensors:raw.sensors});
+  width:number(raw.width,.05,12,'Ширина покрытия, м'),depth:number(raw.depth,.05,12,'Длина покрытия, м'),x:number(raw.x,-12,12,'Смещение X, м'),z:number(raw.z,-12,12,'Смещение Z, м'),rotation:number(raw.rotation,-Math.PI*8,Math.PI*8,'Поворот покрытия, рад'),opacity:number(raw.opacity,0,1,'Непрозрачность'),sensors:raw.sensors,...(raw.projection!==undefined?{projection:raw.projection}:{})});
  validated.set(result,info);return result;
 }
 
 export function fieldImageKey(image){
  if(!image)return 'no-field-image';
  const record=normalizeFieldImage(image),info=validated.get(record);
- return [info.key,record.width,record.depth,record.x,record.z,record.rotation,record.opacity,record.sensors?1:0].join(':');
+ return [info.key,record.width,record.depth,record.x,record.z,record.rotation,record.opacity,record.sensors?1:0,record.projection||'ground'].join(':');
 }
 export function fieldImageStatus(image){
  if(!image)return {status:'empty',error:null};
@@ -240,7 +241,7 @@ export async function prepareFieldImageFile(file,field={}){
   if(!dataUrl)fail('Не удалось уменьшить изображение до 1,2 МиБ. Выберите более простой или меньший рисунок.');
   const safeName=String(file.name||'Покрытие поля').replace(/[\u0000-\u001f\u007f]/g,'').trim().slice(0,80)||'Покрытие поля';
   const normalizedFit=Math.min(size.width/pixelWidth,size.depth/pixelHeight);
-  const record=normalizeFieldImage({version:1,name:safeName,dataUrl,pixelWidth,pixelHeight,width:pixelWidth*normalizedFit,depth:pixelHeight*normalizedFit,x:0,z:0,rotation:0,opacity:1,sensors:true});
+  const record=normalizeFieldImage({version:1,name:safeName,dataUrl,pixelWidth,pixelHeight,width:pixelWidth*normalizedFit,depth:pixelHeight*normalizedFit,x:0,z:0,rotation:0,opacity:1,sensors:true,projection:'surface'});
   // The encoded image may be WebP. Decode the saved bytes, rather than reuse
   // source pixels, so rendering and sensing agree after a save/load round trip.
   await ensureFieldImage(record);return record;

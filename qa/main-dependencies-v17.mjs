@@ -1,3 +1,6 @@
+import {manipulatorSelectionPresetsV23} from '../src/manipulator-ui-v15.js';
+import {observationHeaderMarkupV23,updateObservationPanelsV23,createObservationPickerV23} from '../src/observation-panels-v23.js';
+import {studioHelpMarkupV23} from '../src/studio-help-v23.js';
 import {manipulatorTaskLayoutV19,manipulatorTaskProgramV19} from '../src/manipulator-task-v17.js';
 import {isRobotPoseLockedV19} from '../src/field-lock-v19.js';
 import {resetMotorTelemetryV19} from '../src/motor-telemetry-v19.js';
@@ -21,8 +24,8 @@ import {prepareSourceProgramV17,stepSourceProgramV17,resetSourceProgramV17} from
 import {normalizeManipulator,MANIPULATOR_PRESETS,setManipulatorTool,setManipulatorToolActive,setManipulatorSensorV20} from '../src/manipulator-v15.js';
 import {applyAuthoredFieldPatchV18,addAuthoredFieldObjectV18,cleanAuthoredFieldObjectV18} from '../src/field-authoring-v18.js';
 
-export const MAIN_DEPENDENCIES_V17=Object.freeze({
- diagnostics:null,manipulatorTaskLayoutV19,manipulatorTaskProgramV19,isRobotPoseLockedV19,resetMotorTelemetryV19,SMART_TCRT_AO_V19,
+export const MAIN_DEPENDENCIES_V17=Object.freeze({manipulatorSelectionPresetsV23,
+ diagnostics:null,observationHeaderMarkupV23,updateObservationPanelsV23,createObservationPickerV23,studioHelpMarkupV23,manipulatorTaskLayoutV19,manipulatorTaskProgramV19,isRobotPoseLockedV19,resetMotorTelemetryV19,SMART_TCRT_AO_V19,
  normalizeDriveModelV17,templateProgramV17,templateProgramV19,templateFoamTaskV17,
  studentProjectTransportV17,sourceExecutionNoticeV17,prepareSourceProgramV17,stepSourceProgramV17,resetSourceProgramV17,
  normalizeManipulator,MANIPULATOR_PRESETS,setManipulatorTool,setManipulatorToolActive,setManipulatorSensorV20,installManipulatorInputsV20,clearManipulatorInputsV20,

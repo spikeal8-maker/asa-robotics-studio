@@ -139,17 +139,17 @@ test('reflectance samples the actual RGBA pixels with alpha, opacity, bilinear m
  }finally{mock.restore();}
 });
 
-test('surface geometry is clipped to rectangular or circular floor, never becomes terrain, and is not selectable',async()=>{
+test('surface geometry is clipped to rectangular or circular floor, never becomes terrain, and exposes a selectable decal',async()=>{
  const mock=mockCanvasDecoder(),image={...solid(77,88,99),width:2,depth:2,x:.2,rotation:.35};
  try{
   await ensureFieldImage(image);
   for(const field of [{width:.9,depth:.7,image},{shape:'circle',diameter:.8,image}]){
-   const mesh=createFieldImageSurface(field),positions=mesh.geometry.attributes.position,uv=mesh.geometry.attributes.uv;assert.ok(mesh.isMesh);assert.equal(mesh.material.depthWrite,false);assert.equal(mesh.material.depthTest,true);assert.equal(mesh.userData.noPick,true);assert.equal(mesh.material.map.image.data,fieldImagePixels(image).data,'placement uses the shared decoded raster');
+   const mesh=createFieldImageSurface(field),positions=mesh.geometry.attributes.position,uv=mesh.geometry.attributes.uv;assert.ok(mesh.isMesh);assert.equal(mesh.material.depthWrite,false);assert.equal(mesh.material.depthTest,true);assert.deepEqual(mesh.userData.selection,{kind:'image',id:'field-image'});assert.notEqual(mesh.userData.noPick,true);assert.equal(mesh.material.map.image.data,fieldImagePixels(image).data,'placement uses the shared decoded raster');
    for(let i=0;i<positions.count;i++){
     near(positions.getY(i),.000008,1e-10);assert.ok(uv.getX(i)>=0&&uv.getX(i)<=1&&uv.getY(i)>=0&&uv.getY(i)<=1);
     if(field.shape==='circle')assert.ok(Math.hypot(positions.getX(i),positions.getZ(i))<=.400001);else{assert.ok(Math.abs(positions.getX(i))<=.450001);assert.ok(Math.abs(positions.getZ(i))<=.350001);}
    }
-   mesh.updateMatrixWorld();assert.equal(new THREE.Raycaster(new THREE.Vector3(0,1,0),new THREE.Vector3(0,-1,0)).intersectObject(mesh).length,0);
+   mesh.updateMatrixWorld();assert.ok(new THREE.Raycaster(new THREE.Vector3(0,1,0),new THREE.Vector3(0,-1,0)).intersectObject(mesh).length>0);
   }
   assert.equal(createFieldImageSurface({width:1,depth:1,image:{...image,x:8}}),null);assert.equal(createFieldImageSurface({width:1,depth:1}),null);
  }finally{mock.restore();}

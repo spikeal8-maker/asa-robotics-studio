@@ -58,7 +58,7 @@ function roundedZoneShape(width,depth,radius){
   shape.lineTo(x+r,z+depth);shape.quadraticCurveTo(x,z+depth,x,z+depth-r);
   shape.lineTo(x,z+r);shape.quadraticCurveTo(x,z,x+r,z);return shape;
 }
-export function createFieldZoneDecal(def={}) {
+export function createFieldZoneDecal(def={},state=null) {
   const {width,depth,terminal,radius,rim}=zoneShapeV17(def),color=def.color||ZONE_COLORS_V17[def.zoneType]||ZONE_COLORS_V17.checkpoint;
   const group=new THREE.Group();group.name='field-zone-decal';
   const shape=terminal?roundedZoneShape(width,depth,radius):null;
@@ -74,7 +74,7 @@ export function createFieldZoneDecal(def={}) {
     outline.userData.cpuLineGeometry=cpuLineGeometry;outline.userData.cpuLinePlanar=true;outline.userData.cpuLineWidth=1.1;outline.userData.cpuDepthBias=0;outline.userData.cpuDepthTolerance=.0000002;rimGeometry.addEventListener('dispose',()=>cpuLineGeometry.dispose());
   }
   group.userData.zoneSurface=patch;group.userData.zoneOutline=outline;
-  const text=def.zoneType==='start'?'СТАРТ':def.zoneType==='finish'?'ФИНИШ':String(clamp(Math.round(finite(def.sequence,1)),1,999)),offset=checkpointLabelOffsetV17(def);
+  const text=def.zoneType==='start'?'СТАРТ':def.zoneType==='finish'?'ФИНИШ':String(clamp(Math.round(finite(def.sequence,1)),1,999)),offset=checkpointLabelOffsetV17(def,state?.lines);
   const label=new THREE.Mesh(new THREE.PlaneGeometry(1,1),fieldInkDepthV16(new THREE.MeshBasicMaterial({map:checkpointNumberTexture(text),color,side:THREE.DoubleSide,toneMapped:false}),4));
   label.name='zone-sequence-number';label.userData.checkpointText=text;label.userData.cpuLayer=-11;label.userData.noFeatureEdges=true;label.rotation.x=-Math.PI/2;label.position.set(offset.x,DECAL_HEIGHT,offset.z);label.scale.setScalar(offset.size);label.renderOrder=5;group.add(label);group.userData.zoneLabel=label;
   if(def.direction!==null&&def.direction!==undefined&&def.direction!==''){
@@ -82,12 +82,14 @@ export function createFieldZoneDecal(def={}) {
     const arrow=flatLines([[0,y,.6*extent],[0,y,-extent],[-extent*.4,y,-extent*.5],[0,y,-extent],[0,y,-extent],[extent*.4,y,-extent*.5]],color,.6);
     const angle=finite(def.direction)-finite(def.rotation);arrow.rotation.y=angle;arrow.position.set(Math.sin(angle)*depth*.29,0,Math.cos(angle)*depth*.29);arrow.name='zone-direction';group.add(arrow);
   }
+  if(state)group.userData.projectedLayout=true;
   return group;
 }
 export function updateFieldZonePresentationV17(group,def,state,lineVersion=''){
   group.visible=state.view?.checkpoints!==false;
   const label=group.userData.zoneLabel;if(!label)return;
   label.visible=state.view?.checkpointNumbers!==false;
+  if(group.userData.projectedLayout)return;
   const key=[lineVersion,def.x,def.z,def.rotation,def.width,def.depth,def.scale,def.zoneType].join('|');
   if(group.userData.labelLayoutKey!==key){const offset=checkpointLabelOffsetV17(def,state.lines);label.position.x=offset.x;label.position.z=offset.z;label.scale.setScalar(offset.size);group.userData.labelLayoutKey=key;}
 }

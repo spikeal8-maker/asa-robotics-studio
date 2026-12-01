@@ -1,3 +1,4 @@
+import {decalSurfaceSamplerV23,isDecalSupportV23} from './field-decal-projection-v23.js';
 import {zoneShapeV17,zoneDistanceV17,zoneScaleV17} from './field-zones-v17.js';
 import { fieldObjectDimensions, fieldLocalPoint, terrainSurfaceAt } from './field-geometry-v8.js';
 import {fieldSupportSurfaceAt,getFieldObjectExtents,fieldQuaternion,rotateFieldVector} from './field-properties-v10.js';
@@ -71,7 +72,9 @@ function placementSupport(objects,object,x,z,referenceY=Infinity){
  }return bottom;
 }
 export function seatedObjectPosition(state,object,x,z,{preserveElevation=false,preserveBottom=false}={}) {
- const objects=state.objects||[],d=fieldObjectDimensions(object),extent=getFieldObjectExtents(object),existingBottom=Math.max(0,n(object.y)+d.height/2-extent.y);
+ const objects=state.objects||[];
+ if(object.type==='zone'||object.type?.startsWith('track-')){const y=preserveBottom?n(object.y):supportHeightForObject(objects.filter(isDecalSupportV23),x,z,object.id,preserveElevation?n(object.y):Infinity);return {x,y,z};}
+ const d=fieldObjectDimensions(object),extent=getFieldObjectExtents(object),existingBottom=Math.max(0,n(object.y)+d.height/2-extent.y);
  let bottom=preserveBottom?existingBottom:placementSupport(objects,object,x,z,preserveElevation?existingBottom+d.height:Infinity);
  if(preserveElevation)bottom=Math.max(bottom,existingBottom);
  const centerY=bottom+extent.y,p={x,y:centerY-d.height/2,z};
@@ -90,7 +93,12 @@ export function pointerInsideCanvas(clientX,clientY,rect){
   return Number.isFinite(clientX)&&Number.isFinite(clientY)&&rect?.width>0&&rect?.height>0&&clientX>=rect.left&&clientX<rect.left+rect.width&&clientY>=rect.top&&clientY<rect.top+rect.height;
 }
 
-export function fieldZoneSegmentEntry(from,to,zone){
+export function fieldZoneSegmentEntry(from,to,zone,objects=null){
+  if(objects&&Number.isFinite(from.y)&&Number.isFinite(to.y)){
+    const t=fieldZoneSegmentEntry({x:from.x,z:from.z},{x:to.x,z:to.z},zone);if(t===null)return null;
+    const x=from.x+(to.x-from.x)*t,z=from.z+(to.z-from.z)*t,y=from.y+(to.y-from.y)*t,height=decalSurfaceSamplerV23(objects,zone)(x,z);
+    return height!==null&&Math.abs(y-height)<=.04?t:null;
+  }
   // A crossing in plan is not a crossing on another floor. Legacy callers
   // without an altitude keep their original planar interpretation.
   if(Number.isFinite(from.y)&&Number.isFinite(to.y)&&Math.min(Math.abs(from.y-n(zone.y)),Math.abs(to.y-n(zone.y)))>.04&&((from.y-n(zone.y))*(to.y-n(zone.y))>0))return null;
@@ -105,12 +113,12 @@ export function fieldZoneSegmentEntry(from,to,zone){
 }
 /** Checkpoints are circles (legacy unequal axes remain ellipses);
  * start and finish use the same rounded rectangle for visuals and triggers. */
-export function fieldZoneContainsPoint(point,zone){if(Number.isFinite(point.y)&&Math.abs(point.y-n(zone.y))>.04)return false;if(zone.zoneType==='start'||zone.zoneType==='finish')return zoneDistanceV17(zone,point.x,point.z)<=1e-10;const p=fieldLocalPoint(point.x,point.z,zone),d=fieldObjectDimensions(zone);return (p.x/(d.width/2))**2+(p.z/(d.depth/2))**2<=1+1e-10;}
+export function fieldZoneContainsPoint(point,zone,objects=null){const height=objects?decalSurfaceSamplerV23(objects,zone)(point.x,point.z):n(zone.y);if(Number.isFinite(point.y)&&(height===null||Math.abs(point.y-height)>.04))return false;if(zone.zoneType==='start'||zone.zoneType==='finish')return zoneDistanceV17(zone,point.x,point.z)<=1e-10;const p=fieldLocalPoint(point.x,point.z,zone),d=fieldObjectDimensions(zone);return (p.x/(d.width/2))**2+(p.z/(d.depth/2))**2<=1+1e-10;}
 const inZone=fieldZoneContainsPoint;
 export function resetCourse(state){
   const zones=(state.objects||[]).filter(isFieldZone),position={x:n(state.sim?.x),y:n(state.sim?.y),z:n(state.sim?.z)};
-  const start=zones.find(z=>z.zoneType==='start'&&inZone(position,z));
-  state.sim.course={passed:[],events:[],started:!!start||!zones.some(z=>z.zoneType==='start'),startTime:0,finished:false,elapsed:0,inside:zones.filter(z=>inZone(position,z)).map(z=>z.id),next:null};
+  const start=zones.find(z=>z.zoneType==='start'&&inZone(position,z,state.objects));
+  state.sim.course={passed:[],events:[],started:!!start||!zones.some(z=>z.zoneType==='start'),startTime:0,finished:false,elapsed:0,inside:zones.filter(z=>inZone(position,z,state.objects)).map(z=>z.id),next:null};
   if(start)state.sim.course.events.push({id:start.id,label:start.label||'Старт',type:'start',time:0,directionAccepted:true});
   return state.sim.course;
 }
@@ -120,7 +128,7 @@ export function updateCourse(state,from,to,dt=0){
   const explicitFinish=zones.some(zone=>zone.zoneType==='finish');
   const inside=new Set(course.inside||[]),dx=to.x-from.x,dz=to.z-from.z,moved=Math.hypot(dx,dz)>1e-8,time=n(sim.time)+Math.max(0,dt);
   if(!moved){if(course.started&&!course.finished)course.elapsed=Math.max(0,time-course.startTime);return course;}
-  const yaw=Math.atan2(-dx,-dz),crossed=zones.map(zone=>({zone,t:inside.has(zone.id)?null:fieldZoneSegmentEntry(from,to,zone)})).filter(x=>x.t!==null).sort((a,b)=>a.t-b.t);
+  const yaw=Math.atan2(-dx,-dz),crossed=zones.map(zone=>({zone,t:inside.has(zone.id)?null:fieldZoneSegmentEntry(from,to,zone,state.objects)})).filter(x=>x.t!==null).sort((a,b)=>a.t-b.t);
   const append=e=>{course.events.push(e);if(course.events.length>100)course.events.splice(0,course.events.length-100);};
   for(const {zone,t} of crossed){
     const type=zone.zoneType||'checkpoint',eventTime=time-dt+dt*t;
@@ -145,7 +153,7 @@ export function updateCourse(state,from,to,dt=0){
       else append({id:zone.id,label:zone.label||'Финиш',type:'rejected',reason:'checkpoints',time:eventTime,directionAccepted:true});
     }
   }
-  course.inside=zones.filter(z=>inZone(to,z)).map(z=>z.id);
+  course.inside=zones.filter(z=>inZone(to,z,state.objects)).map(z=>z.id);
   course.next=checkpointZones.find(z=>!course.passed.includes(z.id))?.id||null;
   if(course.started&&!course.finished)course.elapsed=Math.max(0,time-course.startTime);
   return course;

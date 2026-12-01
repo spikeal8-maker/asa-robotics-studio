@@ -91,12 +91,12 @@ check('focused disclosure and action controls keep native Space Enter and arrows
   }finally{h.dispose();}
 });
 
-check('explicit project shortcuts and unmodified legacy controls retain their assigned actions',()=>{
+check('project shortcuts run actions while keys never directly drive motors without an input module',()=>{
   const h=harness();try{
     for(const modifier of ['ctrlKey','metaKey'])for(const [code,key,action]of [['KeyZ','z','undo'],['KeyC','c','copySelected'],['KeyV','v','pasteSelection'],['KeyD','d','duplicateSelected'],['KeyS','s','saveProject']]){
       const before=h.calls.length,event=h.key('keydown',code,key,{[modifier]:true});assert.equal(event.defaultPrevented,true);assert.deepEqual(h.calls.slice(before),[action]);assert.equal(h.context.manual.forward,0);assert.equal(h.context.manual.turn,0);
     }
-    h.state.robot.inputs.keyboard=false;h.key('keydown','ArrowUp','ArrowUp');assert.equal(h.context.manual.forward,1);h.key('keyup','ArrowUp','ArrowUp');assert.equal(h.context.manual.forward,0);
+    h.state.robot.inputs.keyboard=false;for(const [code,key]of [['ArrowUp','ArrowUp'],['KeyW','w'],['KeyA','a']]){h.key('keydown',code,key);assert.equal(h.context.manual.forward,0);assert.equal(h.context.manual.turn,0);assert.deepEqual(manipulatorInputSnapshotV20(h.state).keys,[]);h.key('keyup',code,key);}
     h.state.sim.running=false;const before=h.calls.length;h.key('keydown','Space',' ');assert.deepEqual(h.calls.slice(before),['play']);
   }finally{h.dispose();}
 });

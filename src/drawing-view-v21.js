@@ -17,7 +17,7 @@ export function drawingFrameV21(bounds,aspect=1){
 
 export function drawingPreviewKindsV21(state){
   const pen=state.robot?.manipulator?.tool==='pen';
-  return (state.layout?.previews?.[state.tab]||['field']).slice(0,2).map(kind=>pen&&kind==='electronics'?'drawing':kind);
+  return (state.layout?.previews?.[state.tab]||['field']).slice(0,2).map((kind,index)=>pen&&kind==='electronics'&&!state.layout?.previewExplicit?.[state.tab]?.[index]?'drawing':kind);
 }
 
 export function createDrawingViewV21(container,{state}={}){

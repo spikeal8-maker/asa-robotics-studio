@@ -74,17 +74,19 @@ test('compact track controls open the named colour palette and keep one tool con
  }finally{f.close();}
 });
 
-test('lower image tile uploads and only the attached preview exposes editable image transforms',()=>{
+test('image card follows Finish in the scrolling catalogue and edits a selected object without replacing the catalogue',()=>{
  const f=fixture();try{
-  f.ui.setMode('tracks');const dock=f.doc.querySelector('.fu-image-dock-v22');assert.equal(dock.previousElementSibling.className,'fu-card-grid');assert.equal(f.doc.querySelectorAll('[data-fu-action="image-upload"]').length,1);assert.equal(f.doc.querySelector('[data-fu-action="image-settings"]'),null);
-  dock.querySelector('[data-fu-action="image-upload"]').click();assert.deepEqual(f.calls,['image-upload']);f.state.field.image=attachedImage();f.ui.refreshSidebar();assert.equal(f.doc.querySelector('[data-fu-image="width"]'),null);
-  const ratio=f.state.field.image.pixelWidth/f.state.field.image.pixelHeight;f.doc.querySelector('.fu-image-preview-v22').click();assert.ok(f.doc.querySelector('[data-fu-image="width"]'));assert.equal(f.doc.querySelector('[data-fu-image="x"]'),null);
-  f.change('[data-fu-image="width"]',1.2);assert.equal(f.state.field.image.width,1.2);assert.ok(Math.abs(f.state.field.image.depth-1.2/ratio)<1e-8);f.change('[data-fu-image="rotation"]',23.5);f.doc.querySelector('[data-fu-action="image-more"]').click();
+  f.ui.setMode('tracks');const grid=f.doc.querySelector('.fu-card-grid'),upload=grid.lastElementChild;
+  assert.equal(upload.dataset.fuAction,'image-upload');assert.equal(upload.previousElementSibling.dataset.fuVariant,'zone-finish');assert.equal(f.doc.querySelector('.fu-image-dock-v22'),null);
+  upload.click();assert.deepEqual(f.calls,['image-upload']);f.state.field.image=attachedImage();f.ui.refreshSidebar();assert.equal(f.doc.querySelector('[data-fu-image="width"]'),null);
+  const depth=f.state.field.image.depth;f.doc.querySelector('.fu-image-preview-v22').click();assert.equal(f.calls.at(-1),'image-select');assert.ok(f.doc.querySelector('.fu-detail-panel.is-image'));assert.equal(f.doc.querySelector('[data-fu-image="x"]'),null);
+  f.change('[data-fu-image="width"]',1.2);assert.equal(f.state.field.image.width,1.2);assert.equal(f.state.field.image.depth,depth);f.change('[data-fu-image="rotation"]',23.5);f.doc.querySelector('[data-fu-action="image-more"]').click();
   f.change('[data-fu-image="x"]',17);f.change('[data-fu-image="z"]',-12);f.change('[data-fu-image="opacity"]',75);f.change('[data-fu-image="sensors"]',false);
-  assert.equal(f.state.field.image.x,.17);assert.equal(f.state.field.image.z,-.12);assert.equal(f.state.field.image.opacity,.75);assert.equal(f.state.field.image.sensors,false);assert.ok(Math.abs(f.state.field.image.rotation-23.5*Math.PI/180)<1e-8);
+  assert.equal(f.state.field.image.x,.17);assert.equal(f.state.field.image.z,-.12);assert.equal(f.state.field.image.opacity,.75);assert.equal(f.state.field.image.sensors,false);assert.ok(Math.abs(f.state.field.image.rotation-23.5*Math.PI/180)<1e-8);assert.equal(f.state.field.image.projection,'surface');
   const reopened=parseFieldDocument(JSON.stringify(createFieldDocument(f.state)));assert.deepEqual(reopened.field.image,f.state.field.image);
-  f.doc.querySelector('.fu-image-preview-v22').click();assert.equal(f.doc.querySelector('[data-fu-image="width"]'),null);assert.ok(f.doc.querySelector('.fu-card-grid'));
-  f.ui.showImageSettings();assert.ok(f.doc.querySelector('[data-fu-image="x"]'));f.ui.setMode('objects');assert.equal(f.doc.querySelector('.fu-sidebar').hasAttribute('data-image-open'),false);assert.ok(f.doc.querySelector('.fu-card-grid'));f.ui.setMode('tracks');assert.equal(f.doc.querySelector('.fu-sidebar').dataset.imageOpen,'true');f.doc.querySelector('[data-fu-action="image-remove"]').click();assert.equal(f.calls.at(-1),'image-remove');
+  assert.ok(f.doc.querySelector('.fu-card-grid [data-fu-variant="zone-finish"]'));assert.equal(f.doc.querySelector('.fu-sidebar').hasAttribute('data-image-open'),false);
+  f.doc.querySelector('.fu-detail-panel [data-fu-action="close"]').click();assert.equal(f.doc.querySelector('.fu-detail-panel'),null);f.ui.showImageSettings();assert.ok(f.doc.querySelector('[data-fu-image="width"]'));
+  f.doc.querySelector('[data-fu-action="image-remove"]').click();assert.equal(f.calls.at(-1),'image-remove');
  }finally{f.close();}
 });
 
@@ -93,6 +95,6 @@ test('settings groups retain disclosure state while toggles and image navigation
   f.ui.setMode('settings');assert.equal(f.doc.querySelector('[data-fu-action="image-upload"]'),null);assert.equal(f.doc.querySelector('[data-fu-settings-group="grid"]').open,true);assert.equal(f.doc.querySelector('[data-fu-settings-group="display"]').open,false);
   f.doc.querySelector('[data-fu-settings-group="display"] summary').click();assert.equal(f.doc.querySelector('[data-fu-settings-group="display"]').open,true);f.change('[data-fu-setting="checkpoints"]',false);assert.equal(f.state.view.checkpoints,false);assert.equal(f.doc.querySelector('[data-fu-settings-group="display"]').open,true);
   f.doc.querySelector('[data-fu-settings-group="grid"] summary').click();f.ui.refreshSidebar();assert.equal(f.doc.querySelector('[data-fu-settings-group="grid"]').open,false);
-  f.ui.showImageSettings();assert.equal(f.doc.querySelector('.fu-sidebar').dataset.fuMode,'tracks');assert.ok(f.doc.querySelector('.fu-image-dock-v22 [data-fu-action="image-upload"]'));
+  f.ui.showImageSettings();assert.equal(f.doc.querySelector('.fu-sidebar').dataset.fuMode,'tracks');assert.ok(f.doc.querySelector('.fu-card-grid [data-fu-action="image-upload"]'));
  }finally{f.close();}
 });

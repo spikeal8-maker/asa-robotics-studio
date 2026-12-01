@@ -11,7 +11,7 @@ export function resolveRobotStartV18(state){
  const authored=state.field?.start||{},zones=(state.objects||[]).filter(object=>object.type==='zone'&&object.zoneType==='start');
  const activeId=state.sim?.course?.events?.find(event=>event.type==='start')?.id;
  const selected=state.selected?.kind==='object'?state.selected.id:null;
- const zone=zones.find(object=>object.id===selected)||zones.find(object=>object.id===activeId)||zones.find(object=>fieldZoneContainsPoint(authored,object))||zones[0];
+ const zone=zones.find(object=>object.id===selected)||zones.find(object=>object.id===activeId)||zones.find(object=>fieldZoneContainsPoint(authored,object,state.objects))||zones[0];
  if(!zone)return {x:number(authored.x),z:number(authored.z),yaw:heading(number(authored.yaw)),...(Number.isFinite(authored.y)?{y:authored.y}:{}),zoneId:null};
  return {x:number(zone.x),z:number(zone.z),yaw:heading(number(zone.direction,number(zone.rotation,number(authored.yaw)))),zoneId:zone.id};
 }

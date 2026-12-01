@@ -1,0 +1,112 @@
+{
+  "revision": 23,
+  "journeys": [
+    {
+      "case": "native image corner drag",
+      "width": "2.09",
+      "depth": "1.44",
+      "passed": true
+    },
+    {
+      "case": "image rotation",
+      "angle": "90",
+      "passed": true
+    },
+    {
+      "case": "native Delete after scene selection",
+      "passed": true,
+      "imageCardRemoved": true,
+      "uploadCardRestored": true
+    },
+    {
+      "case": "native numeric dimensions and rotation exported",
+      "passed": true,
+      "width": 1.2,
+      "depth": 0.7,
+      "rotation": 0.5235987755982988
+    },
+    {
+      "case": "download then reopen real field file",
+      "passed": true,
+      "inputs": [
+        {
+          "key": "width",
+          "value": "1.2"
+        },
+        {
+          "key": "depth",
+          "value": "0.7"
+        },
+        {
+          "key": "rotation",
+          "value": "30"
+        }
+      ]
+    },
+    {
+      "case": "example tooltip overlays editor beside menu",
+      "passed": true
+    },
+    {
+      "case": "learning source common scroll and pinned numbers",
+      "passed": true,
+      "scrollTop": 659,
+      "maxTop": 659,
+      "lineHeight": 22.4,
+      "numberTopEqualsCodeTop": true
+    },
+    {
+      "case": "Python actual execution opens serial monitor with 23",
+      "passed": true
+    },
+    {
+      "case": "six illustrated help cards in bounded modal",
+      "passed": true
+    },
+    {
+      "case": "two standard arms and changing focused 3D preview",
+      "passed": true,
+      "cards": 2
+    },
+    {
+      "case": "compact podium inspector",
+      "passed": true,
+      "height": 259.1875,
+      "width": 306,
+      "materialWidth": 86.28125
+    }
+  ],
+  "physicalTouchDeviceTest": false,
+  "applicationConsoleErrors": [],
+  "observedExtensionErrors": "Chrome extension metadata messages; excluded from application errors.",
+  "passed": 11,
+  "failed": 0,
+  "automationAttempts": [
+    {
+      "case": "Delete image",
+      "uploadCard": 0
+    },
+    {
+      "case": "undo image deletion",
+      "selectedCard": 1
+    },
+    {
+      "case": "image numeric transforms exported through UI",
+      "width": 2.4,
+      "depth": 1.5,
+      "rotation": 0,
+      "projection": "surface"
+    }
+  ],
+  "automationBoundary": "Unfocused synthetic numeric fill and Delete from a toolbar focus were not accepted as user-journey evidence. Native click/focus/type/change and native scene-selection/Delete were then verified successfully.",
+  "builtHtmlSha256": "0d254e9f709fa22c03114aa62e3be1081b3b34d688e16de2f3ad1db05bf25f1e",
+  "browserLayoutReport": "qa/responsive-layout-v23.json",
+  "measurement": {
+    "desktopHeaderCssPx": 34,
+    "desktopToolbarCssPx": 36,
+    "observationHeaderCssPx": 32,
+    "collapsedObservationCssPx": 34,
+    "workspaceBottomGapCssPx": 0
+  },
+  "scope": "Browser UI, actual code output, download and file chooser; no physical touch-device or robot claim."
+}

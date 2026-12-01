@@ -1,3 +1,4 @@
+import {decalSurfaceSamplerV23} from './field-decal-projection-v23.js';
 // The same two-dimensional shape is used for drawing and optional optical ink.
 const finite=(v,f=0)=>Number.isFinite(Number(v))?Number(v):f;
 export const ZONE_COLORS_V17=Object.freeze({start:'#299b79',checkpoint:'#6485d9',finish:'#ce635f'});
@@ -18,7 +19,8 @@ export function zoneInkEnabledV17(zone){return zone.inkEnabled===true||(zone.ink
 export function checkpointInkAt(field,objects,x,z,surfaceY=0){
   let result=null;
   for(const zone of objects||[]){
-    if(zone.type!=='zone'||!zoneInkEnabledV17(zone)||Math.abs(finite(zone.y)-surfaceY)>.002)continue;
+    if(zone.type!=='zone'||!zoneInkEnabledV17(zone))continue;
+    const height=decalSurfaceSamplerV23(objects,zone)(x,z);if(height===null||Math.abs(height-surfaceY)>.002)continue;
     const distance=zoneDistanceV17(zone,x,z),{rim}=zoneShapeV17(zone);
     if(distance>0||distance < -rim*zoneScaleV17(zone))continue;
     const color=/^#[0-9a-f]{6}$/i.test(zone.color||'')?zone.color:ZONE_COLORS_V17[zone.zoneType]||ZONE_COLORS_V17.checkpoint;

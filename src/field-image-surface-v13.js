@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import {normalizeFieldImage,fieldImagePixels,fieldImageUV} from './field-image-v13.js';
 import {fieldInkDepthV16} from './field-decals-v16.js';
+import {decalSurfaceLayersV23,projectDecalGeometryV23} from './field-decal-projection-v23.js';
 
 // A floor covering is ink, never a support surface. Keep it below checkpoint
 // ink and vector markings, and preserve the depth of the actual solid floor.
@@ -22,7 +23,7 @@ function clippedPolygon(polygon,boundary){
 
 /** The original decoded raster is shared; changing its placement only rebuilds
  * a small clipped polygon. No full-field bitmap is generated on every edit. */
-export function createFieldImageSurface(field){
+export function createFieldImageSurface(field,objects=[],sharedTexture=null){
  const image=normalizeFieldImage(field?.image),pixels=fieldImagePixels(image);if(!image||!pixels)return null;
  const circle=field.shape==='circle',width=Number(circle?field.diameter||field.width:field.width)||2.4,depth=circle?width:Number(field.depth)||2.4;
  const c=Math.cos(image.rotation),s=Math.sin(image.rotation);
@@ -34,10 +35,11 @@ export function createFieldImageSurface(field){
   const coords=fieldImageUV(image,point[0],point[1]);
   positions.push(point[0],FLOOR_IMAGE_Y,point[1]);uv.push(coords.u,coords.v);
  }
- const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));geometry.computeVertexNormals();
- const texture=new THREE.DataTexture(pixels.data,pixels.width,pixels.height,THREE.RGBAFormat,THREE.UnsignedByteType);
- texture.flipY=false;texture.colorSpace=THREE.SRGBColorSpace;texture.magFilter=THREE.LinearFilter;texture.minFilter=THREE.LinearMipmapLinearFilter;texture.generateMipmaps=true;texture.anisotropy=8;texture.userData.fieldImage=true;texture.needsUpdate=true;
+ let geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));geometry.computeVertexNormals();
+ if(image.projection==='surface'){const original=geometry;geometry=projectDecalGeometryV23(original,new THREE.Matrix4(),decalSurfaceLayersV23(objects,image,field),{offset:FLOOR_IMAGE_Y});original.dispose();}
+ const texture=sharedTexture||new THREE.DataTexture(pixels.data,pixels.width,pixels.height,THREE.RGBAFormat,THREE.UnsignedByteType);
+ texture.flipY=false;texture.colorSpace=THREE.SRGBColorSpace;texture.magFilter=THREE.LinearFilter;texture.minFilter=THREE.LinearMipmapLinearFilter;texture.generateMipmaps=true;texture.anisotropy=8;texture.userData.fieldImage=true;if(!sharedTexture)texture.needsUpdate=true;
  const material=fieldInkDepthV16(new THREE.MeshBasicMaterial({map:texture,color:'#ffffff',opacity:image.opacity,side:THREE.DoubleSide,toneMapped:false}),0);
- const mesh=new THREE.Mesh(geometry,material);mesh.name='field-image-surface';mesh.userData.noFeatureEdges=true;mesh.userData.noPick=true;mesh.userData.cpuLayer=-18;mesh.raycast=()=>{};mesh.castShadow=false;mesh.receiveShadow=false;
+ const mesh=new THREE.Mesh(geometry,material);mesh.name='field-image-surface';mesh.userData.noFeatureEdges=true;mesh.userData.selection={kind:'image',id:'field-image'};mesh.userData.cpuLayer=-18;mesh.renderOrder=0;mesh.castShadow=false;mesh.receiveShadow=false;
  return mesh;
 }

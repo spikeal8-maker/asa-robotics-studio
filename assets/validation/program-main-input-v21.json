@@ -7,7 +7,7 @@
     "actual page handling ignores modified motion and Space without engaging legacy manual drive",
     "ordinary program controls still reach inputs while native text editing stays untouched",
     "focused disclosure and action controls keep native Space Enter and arrows without triggering scene commands",
-    "explicit project shortcuts and unmodified legacy controls retain their assigned actions",
+    "project shortcuts run actions while keys never directly drive motors without an input module",
     "fresh startup uses terrain AO geometry while importing saved explicit layouts preserves them",
     "explicit lab selection prepares supported TT and N20 sensors and Undo restores the authored layout",
     "lab selection preserves a custom builder layout and placement",
@@ -238,7 +238,7 @@
     ]
   },
   "sourceSha256": {
-    "src/main.js": "e38799f3a47cd0fdc7620c11377be72093505aacfcd2a3ccc9ea8534dbdf36d4",
+    "src/main.js": "4abc0f8530b3c40ed3a737772fa4ad3907904d93e723e52b8d5d853ab194b47f",
     "src/manipulator-inputs-v20.js": "9f469f2fd3993558c55ce9b84e01cbb55bf474fea4cd2dfc51a96207bb344be3",
     "src/project-shortcuts-v17.js": "52d3ce0be6b2fdabc11274d2a15d25b5e2ddefc1f8aa899f2e6b502c27375639",
     "src/layout-settings-v6.js": "aa8f399013141de203bbe6abdb1f41a7a9a3033673b24d62cc6db98d65101168",
@@ -247,8 +247,8 @@
     "src/course-lab-v21.js": "7fc1c1cc513de003f700b61b59796ac0a414ab2005ec3c7ce0a2a49439fcda9e",
     "src/lesson-fields-v22.js": "f24d3354c74e695361ade2e76e1a6110fb36a3634eb55c5a85f59cf7c84e439a",
     "src/program-examples-v21.js": "64893ce3bb05551e460dc83abb5ec0d923c3bc53fa91eea79bcca861777e0bb0",
-    "qa/main-dependencies-v17.mjs": "262d5fff7274e004e6e39b83b906ca93bd23ce9d297f5a6962dafec4ec8f4dc5",
-    "qa/program-main-input-v21.test.mjs": "dce8c0112ef95a11363ba2927d49fa98bf23a8f956a3a3eb2b4d3aab1f90fa18"
+    "qa/main-dependencies-v17.mjs": "5cb6e91f1ea4556a8351a074e57960351ab7cb9764f36a33d5d71274332c9a29",
+    "qa/program-main-input-v21.test.mjs": "09805df3cb0f24cf378492afe105341884e630d489dd0483d91878b405691007"
   },
   "staleSources": [],
   "actualMainEventHandlers": true,

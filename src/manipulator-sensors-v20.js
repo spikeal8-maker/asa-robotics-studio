@@ -7,6 +7,7 @@ import {fieldImagePixels,fieldImageUV} from './field-image-v13.js';
 import {inkWorldPointsV19,createInkSurfaceSamplerV19} from './field-surfaces-v19.js';
 import {fieldObjectDimensions} from './field-geometry-v8.js';
 import {fieldBounds} from './field-runtime-v9.js';
+import {decalSurfaceSamplerV23,isDecalSupportV23} from './field-decal-projection-v23.js';
 import {zoneDistanceV17,zoneShapeV17,zoneScaleV17,zoneInkEnabledV17,ZONE_COLORS_V17} from './field-zones-v17.js';
 
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
@@ -73,13 +74,15 @@ function imageColor(field,x,z,base) {
 export function manipulatorSurfaceColorV20(ctx,state,hit,{tilePaths}={}) {
   const point=hit.hitPointWorld,ground=hit.body===ctx.groundBody;
   const object=state.objects?.find(item=>item.id===hit.body?.fieldObject?.id)||hit.body?.fieldObject;
-  let color=ground?imageColor(state.field,point.x,point.z,rgb(state.field?.color||'#ffffff')):rgb(object?resolveFieldAppearance(object).color:'#e7edf2');
-  if(Math.abs(hit.hitNormalWorld.y)<.85)return color;
+  const base=ground?rgb(state.field?.color||'#ffffff'):rgb(object?resolveFieldAppearance(object).color:'#e7edf2');
+  let color=base;
+  if(hit.hitNormalWorld.y<.15)return color;
+  if(ground||state.field?.image?.projection==='surface'&&isDecalSupportV23(object))color=imageColor(state.field,point.x,point.z,base);
   if(tilePaths)for(const tile of state.objects||[]){
-    if(!tile.type?.startsWith('track-')||Math.abs((tile.y||0)-point.y)>.001)continue;
+    if(!tile.type?.startsWith('track-'))continue;
+    const height=decalSurfaceSamplerV23(state.objects,tile)(point.x,point.z);if(height===null||Math.abs(height-point.y)>.001)continue;
     const d=fieldObjectDimensions(tile),c=Math.cos(tile.rotation||0),s=Math.sin(tile.rotation||0),dx=point.x-(tile.x||0),dz=point.z-(tile.z||0),x=c*dx-s*dz,z=s*dx+c*dz;
     if(Math.abs(x)>d.width/2||Math.abs(z)>d.depth/2)continue;
-    color=rgb(tile.inverted?'#000000':tile.color||'#ffffff');
     if(tilePaths(tile.type,d.width,d.depth).some(path=>pointOnStroke(x,z,path,(tile.lineWidth||.02)*(d.scale||1))))color=rgb(tile.inverted?'#ffffff':tile.lineColor||'#000000');
   }
   const bounds=fieldBounds(state.field);
@@ -87,17 +90,18 @@ export function manipulatorSurfaceColorV20(ctx,state,hit,{tilePaths}={}) {
     const band=clamp(Number.isFinite(+state.field?.boundaryWidth)?+state.field.boundaryWidth:.02,.005,.1);
     if(Math.abs(Math.hypot(point.x,point.z)-bounds.diameter/2)<=band/2)color=rgb(state.field?.boundaryColor||'#ffffff');
   }
-  // Route labels and centres are semantic overlays. Only the same enabled
-  // rim used by the mobile optics is paint, on its actual support elevation.
-  for(const zone of state.objects||[]){
-    if(zone.type!=='zone'||!zoneInkEnabledV17(zone)||Math.abs((Number(zone.y)||0)-point.y)>.002)continue;
-    const distance=zoneDistanceV17(zone,point.x,point.z),{rim}=zoneShapeV17(zone);
-    if(distance>0||distance< -rim*zoneScaleV17(zone))continue;
-    color=rgb(/^#[0-9a-f]{6}$/i.test(zone.color||'')?zone.color:ZONE_COLORS_V17[zone.zoneType]||ZONE_COLORS_V17.checkpoint);
-  }
   for(const line of state.lines||[]){
     const height=createInkSurfaceSamplerV19(state.objects,line)(point.x,point.z);
     if(height!==null&&Math.abs(height-point.y)<.001&&pointOnStroke(point.x,point.z,inkWorldPointsV19(line,state.objects),line.width||.02))color=rgb(line.color||'#000000');
+  }
+  // Route labels and centres are semantic overlays. Only the same enabled
+  // rim used by the mobile optics is paint, on its actual support elevation.
+  for(const zone of state.objects||[]){
+    if(zone.type!=='zone'||!zoneInkEnabledV17(zone))continue;
+    const height=decalSurfaceSamplerV23(state.objects,zone)(point.x,point.z);if(height===null||Math.abs(height-point.y)>.002)continue;
+    const distance=zoneDistanceV17(zone,point.x,point.z),{rim}=zoneShapeV17(zone);
+    if(distance>0||distance< -rim*zoneScaleV17(zone))continue;
+    color=rgb(/^#[0-9a-f]{6}$/i.test(zone.color||'')?zone.color:ZONE_COLORS_V17[zone.zoneType]||ZONE_COLORS_V17.checkpoint);
   }
   for(const stroke of state.sim?.penStrokes||[]){
     if(!stroke.points?.length||Math.abs(stroke.points[0][1]-point.y)>.002)continue;
