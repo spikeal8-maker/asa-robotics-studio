@@ -6,14 +6,14 @@
   },
   "task": {
     "id": "studio-v24-recovery-example-draft-preservation",
-    "status": "ready_for_review",
+    "status": "completed",
     "goal": "Восстановить требования двух прерванных чатов и исправить подтверждённую потерю независимых языковых черновиков и Arduino-графа при выборе учебных примеров v24; проверить и поставить в GitHub main и существующий Site.",
     "owner_authorization": {
-      "source": "Прямое поручение Александра в чате восстановления 1 декабря 2026 МСК",
+      "source": "Latest direct owner recovery request, including https://chatgpt.com/c/6b0ec838-3594-83ea-9dea-ba253638bb3a",
       "summary": "Проанализировать два предыдущих чата, не потерять задания, продолжить полную доработку. Ранее разрешённые GitHub main и существующий публичный Site сохраняют аудиторию. Область — самостоятельная Studio."
     },
     "requirements": "docs/requirements-v24.md",
-    "checkpoint": "Final source and 20-test actual-loader suite independently reviewed PASS; browser preserved C++ and Arduino drafts through lesson selection, save and reload. Final canonical repository gate and exact release delivery pending."
+    "checkpoint": "Recovered implementation e8741d21 is in GitHub main. Local canonical PASS and GitHub CI 46661822398 PASS share all 697 inputs; public Site implementation version25 deployed successfully. Exact C++/Arduino save/reload and111/111 responsive checks passed. The receipt-only followup preserves these facts without changing application inputs."
   },
   "program": {
     "controller": "root",
@@ -39,7 +39,7 @@
       {
         "id": "independent-review-and-release",
         "owner": "root",
-        "status": "in_progress",
+        "status": "completed",
         "goal": "Независимое review, canonical gate, браузер, точные GitHub main/CI и публикация существующего сайта."
       }
     ]
@@ -49,17 +49,17 @@
       "kind": "Sites",
       "baselineCommit": "b6bb095c19bd9cc7b2c55ac81292a2ce1804c45e",
       "projectId": "appgprj_6b0aed90b114819194190656ff1f8d00",
-      "lastObservedCommit": "b6bb095c19bd9cc7b2c55ac81292a2ce1804c45e",
-      "lastObservedAt": "2026-12-01T13:20:19.221Z",
-      "observationMethod": "Official authenticated Sites helper opening; clean tree and FETCH_HEAD match. Local non-secret origin/tracking established from that exact observation for recovery tooling."
+      "lastObservedCommit": "9ad87e6227a264ddc6a24baa1c8c09a6fd440b8b",
+      "lastObservedAt": "2026-12-01T14:24:25.265562+00:00",
+      "observationMethod": "Official Sites helper push/package and successful public deployment of the exact source commit."
     },
     "githubMirror": {
       "repository": "spikeal8-maker/asa-robotics-studio",
       "baselineCommit": "b01342941aec3d30585884f94079f47814a071c6",
-      "lastObservedCommit": "b01342941aec3d30585884f94079f47814a071c6",
+      "lastObservedCommit": "e8741d21a2a11ec55dfb6da2cc36941242b7747f",
       "policy": "Independent history; synchronize exact source blobs and main.html. dist is generated only in the Sites source checkout. Never rebase these histories onto each other.",
-      "observationMethod": "GitHub app GET git/ref/heads/main; verified b01342941aec3d30585884f94079f47814a071c6 immediately before final gate.",
-      "lastObservedAt": "2026-12-01T13:37:07Z"
+      "observationMethod": "Verified GitHub main baseline, then successful non-forced expected-SHA fast-forward to the CI-verified checkpoint. Final metadata-only commit is identified by the enclosing history.",
+      "lastObservedAt": "2026-12-01T14:27:49.005Z"
     },
     "upstreamRules": {
       "repository": "spikeal8-maker/asa-lab",
@@ -73,14 +73,14 @@
     ],
     "last_known": {
       "gate:repository": {
-        "commit": "72ed73e9bc58eb54e31fd2e99b3921a223b455db",
+        "commit": "e8741d21a2a11ec55dfb6da2cc36941242b7747f",
         "conclusion": "success",
-        "runId": 46647794943
+        "runId": 46661822398
       }
     }
   },
   "delivery": {
-    "status": "in_progress",
+    "status": "completed",
     "previousReleaseRecord": "docs/execution/release-v24-completed.json",
     "ownerAcceptance": "PENDING_USER_REVIEW",
     "recovery": {
@@ -88,7 +88,12 @@
       "sourceHead": "b6bb095c19bd9cc7b2c55ac81292a2ce1804c45e",
       "githubHead": "b01342941aec3d30585884f94079f47814a071c6",
       "dirtyAtStart": false,
-      "confirmedDefect": "loadCampusLessonV24 replaced state.program and erased unrelated language drafts, legacy C++ and Arduino workspaces; cross-family target bank ignored."
+      "confirmedDefect": "loadCampusLessonV24 replaced state.program and erased unrelated language drafts, legacy C++ and Arduino workspaces; cross-family target bank ignored.",
+      "resumedFromConversation": "6b0ec838-3594-83ea-9dea-ba253638bb3a",
+      "checkpointCommit": "e8741d21a2a11ec55dfb6da2cc36941242b7747f",
+      "checkpointBranch": "recovery/drafts-2026-12-01",
+      "classification": "Known owner-authorized prior work: one production loader, regression tests, recovery requirements and evidence. Preserved before continuation; no unknown changes or remote divergence.",
+      "priorFinalGate": "INCOMPLETE: 2026-12-01T13-37-33-958Z-repository-19 has no result.json, source inputs unchanged, no PASS claimed."
     },
     "focused": {
       "status": "PASS",
@@ -102,7 +107,8 @@
       "sourceChangedDuringRun": false,
       "sourceSha256": "ffec9db7ef29688c4ddf3cd38df5654726d8cffbf19b9965757954b4397fe918",
       "evidence": "assets/validation/program-editor-v24.json",
-      "testSha256": "cb8539f952004c274c9217fd034e58714566c71338db2823fd8194110dc98183"
+      "testSha256": "cb8539f952004c274c9217fd034e58714566c71338db2823fd8194110dc98183",
+      "evidenceSha256": "6a2c99c5be808ed6b6ba650df4d058a5d483980f667aa3f380eba2f8194a170e"
     },
     "interruptedGate": {
       "reason": "Controller cancelled the running full gate to address an independently reproduced P2 draft-budget issue before freezing a new candidate.",
@@ -116,15 +122,91 @@
       "reviewedAt": "2026-12-01T13:29:29Z"
     },
     "browser": {
-      "status": "PASS_FOCUSED_JOURNEY",
+      "status": "PASS",
       "evidence": "docs/execution/browser-recovery-v24-drafts.json",
       "physicalPhone": "NOT_RUN",
-      "narrowViewport": "PENDING"
+      "narrowViewport": "PASS",
+      "responsive": {
+        "report": "qa/responsive-layout-v24.json",
+        "passed": 111,
+        "failed": 0,
+        "viewports": 9
+      },
+      "screenshot": "qa/v24-mobile-390.jpg",
+      "live": {
+        "url": "https://asa-robotics-studio-a28.spikeal8.chatgpt.site/",
+        "title": "ASA Robotics Studio · v24",
+        "fieldCards": 37,
+        "desktopColumns": 4,
+        "screenshot": "qa/v24-live-field.jpg",
+        "observation": "Published page opened successfully; actual field chooser rendered 37 cards in four desktop columns."
+      }
+    },
+    "localCanonical": {
+      "status": "PASS",
+      "record": "docs/execution/canonical-local-recovery-v24.json",
+      "sourceDigest": "3c6e981669948fd5e0b3ae1f11bf0454253df3b17085b5e7f7595f1d4d8f2585",
+      "sourceChangedDuringRun": false,
+      "nodePassed": 1084,
+      "pythonPassed": 11,
+      "lessonExecutions": 246,
+      "elapsedMs": 1163178
+    },
+    "sourceParity": {
+      "checkpointCommit": "e8741d21a2a11ec55dfb6da2cc36941242b7747f",
+      "sourceInputs": 697,
+      "matched": 697,
+      "standaloneHtmlMatched": true,
+      "independentReviewer": "recover_requirements",
+      "reviewedProductionDiff": "No new defect found; previously reviewed source hashes unchanged."
+    },
+    "releaseRecord": "docs/execution/release-recovery-v24-completed.json",
+    "canonicalCI": {
+      "status": "PASS",
+      "conclusion": "success",
+      "runId": 46661822398,
+      "jobId": 142693156447,
+      "headSha": "e8741d21a2a11ec55dfb6da2cc36941242b7747f",
+      "checkedCommit": "bee0dceca0bdbdd0f8dd3ad5808ee64c4cd3217d",
+      "checkedTree": "91114d27d6f455ac447ba6be15be6aec84c1e53d",
+      "checkpointTree": "91114d27d6f455ac447ba6be15be6aec84c1e53d",
+      "treesIdentical": true,
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/actions/runs/46661822398",
+      "record": "docs/execution/canonical-ci-recovery-v24.json",
+      "artifactId": 15499075267,
+      "artifactSha256": "aa8673363170c1d75ce0fd6ebd94b2ebf80b1b97ec0fc4f4799150487d1ec14d",
+      "rawResultSha256": "26b862f3cd7d7d57288273ab32f45fa9c68383fcc5038c72f40636e362483298",
+      "note": "PR run checks its merge ref. GitHub verified that merge-ref tree equals the checkpoint tree exactly. The raw result retains NOT_YET_KNOWN for the running job; success was subsequently observed from GitHub."
+    },
+    "implementationPublication": {
+      "id": "appgdep_6b0ed88a5b348191a2b3ef0a1410e9d7",
+      "project_id": "appgprj_6b0aed90b114819194190656ff1f8d00",
+      "title": "ASA Robotics Studio",
+      "version_id": "appgprj_6b0aed90b114819194190656ff1f8d00~appgver_008aee79f6648191b1d00be3b010b570",
+      "type": "publish",
+      "status": "succeeded",
+      "url": "https://asa-robotics-studio-a28.spikeal8.chatgpt.site",
+      "has_mcp": false,
+      "screenshot_asset_pointer": null,
+      "provider_deployment_id": "release---6b0af26858608191babd684a61d44a08",
+      "failure_message": null,
+      "env_set_revision": 0,
+      "updated_at": "2026-12-01T14:24:25.265562+00:00",
+      "siteVersionNumber": 25,
+      "sourceCommit": "9ad87e6227a264ddc6a24baa1c8c09a6fd440b8b",
+      "archiveSha256": "967e17b6c11b458bcba813011aa1500cdb7a8b0d0ea94ad6ad330ba80bd27e85",
+      "audience": "public"
+    },
+    "receiptOnlyFollowup": {
+      "purpose": "Persist completed publication, CI and continuation state in both source histories.",
+      "productionInputs": "Unchanged 697 source inputs and unchanged standalone HTML. Only execution records, validation outputs and screenshots are updated.",
+      "commitBinding": "The enclosing Git commit identifies this receipt-only followup; a commit cannot contain its own SHA.",
+      "ciScope": "The successful canonical run above proves the implementation tree. Automatically triggered runs on later receipt-only commits are separate; no unobserved conclusion is claimed."
     }
   },
   "nextAllowedTask": {
     "scope": "studio",
-    "task": "Complete the confirmed draft-preservation repair and verified delivery. Preserve recovered requirements and earlier release history.",
+    "task": "Owner review of the published recovery fix and the next explicitly requested bounded change. Completed release record: docs/execution/release-recovery-v24-completed.json. Do not restart the completed recovery.",
     "entrypoint": "START_HERE_FOR_AI.md",
     "currentState": "docs/execution/current.yaml",
     "integrationBacklog": "ASA Lab host/server/database and arbitrary custom robot builder remain separate tasks."

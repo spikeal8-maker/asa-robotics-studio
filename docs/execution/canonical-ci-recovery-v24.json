@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "runId": "2026-12-01T13-57-48-410Z-repository-2792",
+  "gate": "repository",
+  "status": "PASS",
+  "startedAt": "2026-12-01T13:57:48.410Z",
+  "completedAt": "2026-12-01T14:22:07.546Z",
+  "elapsedMs": 1459136,
+  "taskId": "studio-v24-recovery-example-draft-preservation",
+  "commit": "bee0dceca0bdbdd0f8dd3ad5808ee64c4cd3217d",
+  "branch": null,
+  "workingTreeDirty": false,
+  "sourceDigest": "3c6e981669948fd5e0b3ae1f11bf0454253df3b17085b5e7f7595f1d4d8f2585",
+  "finalSourceDigest": "3c6e981669948fd5e0b3ae1f11bf0454253df3b17085b5e7f7595f1d4d8f2585",
+  "sourceChangedDuringRun": false,
+  "stateSha256": "ac570d650f7b603bbfedae48aaeac8110ebd4be1f0bd46c7dc8217c75d1110be",
+  "cache": {
+    "used": false,
+    "nxSkipNxCache": "true",
+    "note": "Every listed command executed in this run; dependency download cache is not test-result evidence."
+  },
+  "steps": [
+    {
+      "id": "policy-state-provenance",
+      "gate": "governance",
+      "command": [
+        "node",
+        "scripts/validate-governance.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "elapsedMs": 696,
+      "stdoutBytes": 622,
+      "stderrBytes": 0
+    },
+    {
+      "id": "governance-regressions",
+      "gate": "governance",
+      "command": [
+        "node",
+        "--test",
+        "qa/governance-v17.test.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "elapsedMs": 783,
+      "stdoutBytes": 2384,
+      "stderrBytes": 0
+    },
+    {
+      "id": "whitespace-javascript-syntax",
+      "gate": "code",
+      "command": [
+        "node",
+        "scripts/check-code.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "elapsedMs": 7959,
+      "stdoutBytes": 175,
+      "stderrBytes": 0
+    },
+    {
+      "id": "standalone-provenance-regressions",
+      "gate": "code",
+      "command": [
+        "node",
+        "--test",
+        "qa/standalone-v17.test.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "elapsedMs": 144,
+      "stdoutBytes": 468,
+      "stderrBytes": 0
+    },
+    {
+      "id": "standalone-build",
+      "gate": "code",
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "elapsedMs": 3685,
+      "stdoutBytes": 190,
+      "stderrBytes": 0
+    },
+    {
+      "id": "standalone-integrity",
+      "gate": "code",
+      "command": [
+        "node",
+        "scripts/check-standalone.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "elapsedMs": 531,
+      "stdoutBytes": 381,
+      "stderrBytes": 0
+    },
+    {
+      "id": "all-executable-tests",
+      "gate": "simulation",
+      "command": [
+        "npm",
+        "test"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "elapsedMs": 1444480,
+      "stdoutBytes": 160813,
+      "stderrBytes": 110
+    },
+    {
+      "id": "current-source-evidence",
+      "gate": "repository",
+      "command": [
+        "node",
+        "scripts/check-evidence.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "elapsedMs": 302,
+      "stdoutBytes": 8714,
+      "stderrBytes": 0
+    }
+  ],
+  "error": null,
+  "notRunByThisGate": [
+    "browser WebGL journey",
+    "physical robot",
+    "physical phone",
+    "electrical hardware calibration"
+  ],
+  "notApplicable": [
+    "ASA Lab PostgreSQL/RLS gates",
+    "ASA Lab Docker update/backup/restore",
+    "Nx cache accounting"
+  ],
+  "gitHubRun": {
+    "id": "46661822398",
+    "attempt": "1",
+    "sha": "bee0dceca0bdbdd0f8dd3ad5808ee64c4cd3217d",
+    "conclusion": "NOT_YET_KNOWN"
+  },
+  "logs": {
+    "events": "events.jsonl",
+    "output": "output.log",
+    "source": "source-manifest.json"
+  }
+}

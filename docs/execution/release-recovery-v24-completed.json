@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "task": "studio-v24-recovery-example-draft-preservation",
+  "status": "completed",
+  "recordedAt": "2026-12-01T14:27:49.005Z",
+  "recoveredFrom": [
+    "https://chatgpt.com/c/6b0ec838-3594-83ea-9dea-ba253638bb3a",
+    "https://chatgpt.com/c/6b0eab82-40ec-83ea-a083-78022164420f",
+    "https://chatgpt.com/c/6b0e77dc-d220-83e9-b112-2a1d29037d54"
+  ],
+  "historyScope": "Provided conversation excerpt, Personal Context summary, preserved working copy, repository requirements and independently verified remote state; complete verbatim transcripts were not recovered.",
+  "implementation": {
+    "siteSourceCommit": "9ad87e6227a264ddc6a24baa1c8c09a6fd440b8b",
+    "githubCommit": "e8741d21a2a11ec55dfb6da2cc36941242b7747f",
+    "sourceDigest": "3c6e981669948fd5e0b3ae1f11bf0454253df3b17085b5e7f7595f1d4d8f2585",
+    "sourceInputs": 697,
+    "htmlSha256": "d68587e5a75a4ee6978ae9c51209f1ca45d526c25b728e5d761eccb507d1b5d3"
+  },
+  "requirements": {
+    "v21": 25,
+    "v22": 15,
+    "v23": 22,
+    "v24": 30,
+    "recovery": 4,
+    "totalRecorded": 96,
+    "guide": "docs/execution/recovery-2026-12-01.md",
+    "lessons": "docs/lessons-v24.md",
+    "fields": 37,
+    "programs": 61,
+    "newPrograms": 38
+  },
+  "fixes": [
+    "Preserve unselected language and control drafts when loading a lesson.",
+    "Retain the latest authored Arduino workspace and legacy C++.",
+    "Restore the destination robot-family program bank and retain the outgoing program.",
+    "Validate the entire candidate before scene/history mutation; reject an overflowing draft set atomically."
+  ],
+  "localCanonical": {
+    "status": "PASS",
+    "nodePassed": 1084,
+    "pythonPassed": 11,
+    "lessonExecutions": 246,
+    "stepsPassed": 8,
+    "sourceChangedDuringRun": false,
+    "record": "docs/execution/canonical-local-recovery-v24.json"
+  },
+  "canonicalCI": {
+    "status": "PASS",
+    "conclusion": "success",
+    "runId": 46661822398,
+    "jobId": 142693156447,
+    "headSha": "e8741d21a2a11ec55dfb6da2cc36941242b7747f",
+    "checkedCommit": "bee0dceca0bdbdd0f8dd3ad5808ee64c4cd3217d",
+    "checkedTree": "91114d27d6f455ac447ba6be15be6aec84c1e53d",
+    "checkpointTree": "91114d27d6f455ac447ba6be15be6aec84c1e53d",
+    "treesIdentical": true,
+    "url": "https://github.com/spikeal8-maker/asa-robotics-studio/actions/runs/46661822398",
+    "record": "docs/execution/canonical-ci-recovery-v24.json",
+    "artifactId": 15499075267,
+    "artifactSha256": "aa8673363170c1d75ce0fd6ebd94b2ebf80b1b97ec0fc4f4799150487d1ec14d",
+    "rawResultSha256": "26b862f3cd7d7d57288273ab32f45fa9c68383fcc5038c72f40636e362483298",
+    "note": "PR run checks its merge ref. GitHub verified that merge-ref tree equals the checkpoint tree exactly. The raw result retains NOT_YET_KNOWN for the running job; success was subsequently observed from GitHub."
+  },
+  "independentReview": {
+    "status": "PASS",
+    "record": "docs/execution/review-recovery-v24-drafts.json",
+    "openP1P2": 0,
+    "followup": "Independent read-only parity audit matched all 697 input blobs, standalone HTML and unchanged reviewed source hashes; fresh 20-check evidence is included."
+  },
+  "browser": {
+    "status": "PASS",
+    "checks": 111,
+    "viewports": 9,
+    "report": "qa/responsive-layout-v24.json",
+    "draftSaveReload": "Both ordinary C++ (104 characters) and Arduino C++ (94 characters) exact fabricated QA drafts survived Python A1 selection, Save and reload.",
+    "record": "docs/execution/browser-recovery-v24-drafts.json",
+    "physicalPhone": "NOT_RUN",
+    "live": {
+      "url": "https://asa-robotics-studio-a28.spikeal8.chatgpt.site/",
+      "title": "ASA Robotics Studio · v24",
+      "fieldCards": 37,
+      "desktopColumns": 4,
+      "screenshot": "qa/v24-live-field.jpg",
+      "observation": "Published page opened successfully; actual field chooser rendered 37 cards in four desktop columns."
+    }
+  },
+  "implementationPublication": {
+    "id": "appgdep_6b0ed88a5b348191a2b3ef0a1410e9d7",
+    "project_id": "appgprj_6b0aed90b114819194190656ff1f8d00",
+    "title": "ASA Robotics Studio",
+    "version_id": "appgprj_6b0aed90b114819194190656ff1f8d00~appgver_008aee79f6648191b1d00be3b010b570",
+    "type": "publish",
+    "status": "succeeded",
+    "url": "https://asa-robotics-studio-a28.spikeal8.chatgpt.site",
+    "has_mcp": false,
+    "screenshot_asset_pointer": null,
+    "provider_deployment_id": "release---6b0af26858608191babd684a61d44a08",
+    "failure_message": null,
+    "env_set_revision": 0,
+    "updated_at": "2026-12-01T14:24:25.265562+00:00",
+    "siteVersionNumber": 25,
+    "sourceCommit": "9ad87e6227a264ddc6a24baa1c8c09a6fd440b8b",
+    "archiveSha256": "967e17b6c11b458bcba813011aa1500cdb7a8b0d0ea94ad6ad330ba80bd27e85",
+    "audience": "public"
+  },
+  "receiptOnlyFollowup": {
+    "purpose": "Persist completed publication, CI and continuation state in both source histories.",
+    "productionInputs": "Unchanged 697 source inputs and unchanged standalone HTML. Only execution records, validation outputs and screenshots are updated.",
+    "commitBinding": "The enclosing Git commit identifies this receipt-only followup; a commit cannot contain its own SHA.",
+    "ciScope": "The successful canonical run above proves the implementation tree. Automatically triggered runs on later receipt-only commits are separate; no unobserved conclusion is claimed."
+  },
+  "ownerAcceptance": "PENDING_USER_REVIEW",
+  "databaseActions": "NONE",
+  "nextAgent": {
+    "entrypoint": "START_HERE_FOR_AI.md",
+    "state": "docs/execution/current.yaml",
+    "requirements": "docs/execution/recovery-2026-12-01.md",
+    "instructions": "Verify current remote heads and source digest first. This recovery and delivery are complete; continue with the next owner-requested bounded change. Preserve a GitHub checkpoint before expensive new investigations."
+  },
+  "remainingScope": [
+    {
+      "task": "Arbitrary custom robot builder",
+      "status": "DESIGN_ONLY",
+      "document": "docs/custom-robot-builder-plan-v23.md"
+    },
+    {
+      "task": "ASA Lab canonical electronics solver, Worker clocks, Project Core and server lifecycle integration",
+      "status": "SEPARATE_NOT_IMPLEMENTED"
+    },
+    {
+      "task": "Physical phone/tablet and real robot validation",
+      "status": "NOT_RUN"
+    }
+  ]
+}

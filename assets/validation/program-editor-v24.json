@@ -1,9 +1,41 @@
 {
   "revision": 24,
   "suite": "program-editor-v24",
-  "passed": 12,
+  "passed": 20,
   "failed": 0,
   "checks": [
+    {
+      "name": "actual campus loader preserves independent drafts when selecting a blocks example",
+      "passed": true
+    },
+    {
+      "name": "actual campus loader preserves independent drafts when selecting a python example",
+      "passed": true
+    },
+    {
+      "name": "actual campus loader preserves independent drafts when selecting a cpp example",
+      "passed": true
+    },
+    {
+      "name": "actual campus loader preserves the active Arduino graph before opening a simple field lesson",
+      "passed": true
+    },
+    {
+      "name": "actual campus loader restores the target robot bank and loadKit returns both families without draft loss",
+      "passed": true
+    },
+    {
+      "name": "actual campus loader creates an independent program for a robot family with no saved bank",
+      "passed": true
+    },
+    {
+      "name": "actual campus loader rejects an oversized generated draft atomically for same-family",
+      "passed": true
+    },
+    {
+      "name": "actual campus loader rejects an oversized generated draft atomically for saved-arm-family",
+      "passed": true
+    },
     {
       "name": "all four native Scratch hats render a closed exterior and retain a connected inner stack",
       "passed": true
@@ -78,9 +110,27 @@
     },
     "migratedOuterChains": 4,
     "insertedAndExecuted": 8,
-    "keyRuns": 4
+    "keyRuns": 4,
+    "campusDraftIsolation": {
+      "representations": [
+        "blocks",
+        "python",
+        "cpp"
+      ],
+      "executed": [
+        "python",
+        "cpp"
+      ],
+      "familyRoundTrips": 2,
+      "projectRoundTrips": 7,
+      "atomicRejections": [
+        "same-family",
+        "saved-arm-family"
+      ]
+    }
   },
   "sourceSha256": {
+    "src/main.js": "ffec9db7ef29688c4ddf3cd38df5654726d8cffbf19b9965757954b4397fe918",
     "src/program-editor-v14.js": "a65b047c57fb677fe14fd97cb281715d18b4084bb8d8159e010cab723c8d312b",
     "src/program-ui-v24.css": "4a7c5c1b98a74c28ccb579089f52959be5897c58b72b05731ee12c206d2289e4",
     "src/program-ui-state-v17.js": "bdc029b202f706250dbc641d8c1fba1009ab2d09873b4197cd4c2e0b700c1be6",
@@ -95,8 +145,22 @@
     "src/program-examples-v21.js": "f8501dc0f7073a031c4ac14946d7ec4497c2b9b4a0ff5f1da9930882976a576d",
     "src/program-lessons-v24.js": "2bfb53a9fd26ad67c59538c69c66eb5e482f224751d450697a2a57ac94e6dcc8",
     "src/lesson-campus-v24.js": "40fc8f6b14f1697af8afb77bdff6cba065ec3d5866c5365dcd156174cd544085",
-    "qa/program-editor-v24.test.mjs": "b72e291c1f5bacd76bf03c29387902856c47ade5486cd36a27f01120079161d0"
+    "src/robot-presets-v14.js": "7cc645041e653d6482feb172f7d8729ae085c2422c3458abf244bf6335a59b62",
+    "src/catalog.js": "1e83bd3cad7ddcafff495243ecc0f920e4b6321674e16bc305d4823f9b2fa9e5",
+    "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
+    "src/drive-model-v17.js": "96d816b71ca0caeb4c8d7dee849e8ad0e96228d4dbd27a3f3cc2166d61100d3d",
+    "src/robot-model.js": "9a9f02877c15a24eb926ccac291609b2f69aa73c7c4ae73e2980639fbf3b0410",
+    "src/custom-parts-v8.js": "4021becd350b2368d8d94dd3b9a7e956751cdb6bb724394ace023d96bfc31be5",
+    "src/compatibility-v8.js": "a5c5f44363aeebbe18df57898bafb0a77bc7a5bc8c6f037328edbda377960ac5",
+    "src/manipulator-fields-v21.js": "deaf2f856f4a90ad3b889b45a31d6a9867a080b6a102cafbe85c809ce4b60743",
+    "src/field-catalog-v9.js": "d73d018195af0d651af52c505adf8f1f97462aa9d2746d0fae942364687eec4c",
+    "src/motor-telemetry-v19.js": "361c36f7211ca3b4f723f16c92113f43566204456b5e9bad20ebf09fad9aaf17",
+    "src/physics.js": "d3fdc5654e360c304fe0e9012cd0ecfabe50f78ecc44d7787af4761956272ea3",
+    "src/layout-settings-v6.js": "aa8f399013141de203bbe6abdb1f41a7a9a3033673b24d62cc6db98d65101168",
+    "src/field-image-v13.js": "cca15f4369753690495667dc1f39cc798cbb4769bd9b9f2f0c8f3f59d954614d",
+    "src/field-annotations-v11.js": "223ae875ade0d6b5be6e2fb806845789e8a33489ea311924e89a7b77ffe3eb33",
+    "qa/program-editor-v24.test.mjs": "cb8539f952004c274c9217fd034e58714566c71338db2823fd8194110dc98183"
   },
   "sourceChangedDuringRun": [],
-  "scope": "Real Scratch WorkspaceSvg renderer and connections under a JSDOM geometry boundary; real editor DOM events and bounded runtimes. Browser pixels, drag hit-testing, OS font installation, native undo and physical devices require separate browser/device checks."
+  "scope": "Real Scratch WorkspaceSvg renderer and connections under a JSDOM geometry boundary; real editor DOM events and bounded runtimes; actual main.js campus-loader, robot-bank and project handlers with production models and stubbed view/history notifications. Browser pixels, drag hit-testing, OS font installation, native undo and physical devices require separate browser/device checks."
 }

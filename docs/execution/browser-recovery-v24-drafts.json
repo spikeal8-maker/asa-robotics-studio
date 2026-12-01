@@ -44,5 +44,44 @@
     "Some synchronous Playwright calls timed out at 3000ms after applying their action. State was re-read before another action; native keyboard controls completed without the incomplete editor observed after a timed-out automation call.",
     "Narrow viewport acceptance is recorded separately; no physical phone or hardware robot test."
   ],
-  "privateData": "Only fabricated QA snippets entered; no user project modified."
+  "privateData": "Only fabricated QA snippets entered; no user project modified.",
+  "resumedVerification": {
+    "recordedAt": "2026-12-01T14:10:30.879849+00:00",
+    "status": "PASS",
+    "method": "Reloaded current official Sites preview, then native UI selection and read-only textarea comparison; fabricated existing QA drafts only.",
+    "checks": [
+      {
+        "name": "Python A1 selection preserves complete ordinary C++ draft",
+        "passed": true,
+        "characters": 104
+      },
+      {
+        "name": "Python A1 selection preserves complete Arduino C++ draft",
+        "passed": true,
+        "characters": 94
+      },
+      {
+        "name": "Save and page reload preserve both exact drafts",
+        "passed": true
+      }
+    ],
+    "layout": {
+      "status": "PASS",
+      "passed": 111,
+      "failed": 0,
+      "viewports": 9,
+      "report": "qa/responsive-layout-v24.json",
+      "htmlSha256": "d68587e5a75a4ee6978ae9c51209f1ca45d526c25b728e5d761eccb507d1b5d3"
+    },
+    "screenshot": {
+      "path": "qa/v24-mobile-390.jpg",
+      "sha256": "f1c94a85e4ea0f38daccb5d986e480f11a106ba0a5c8349296ba8bcaebf5cf5c",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "physicalPhone": false
+    },
+    "automationNote": "A synchronous automation call timed out before this verification. Page was reloaded and the full successful journey used native selection; no timeout result was counted as PASS."
+  }
 }
