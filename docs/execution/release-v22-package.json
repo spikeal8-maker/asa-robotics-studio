@@ -1,0 +1,116 @@
+{
+  "revision": 22,
+  "commit": "323c47a187f79817abf374b34628dad3f3fb4912",
+  "checks": 166,
+  "checkScope": "v17 field aggregate and required revision-specific suites; full historical gate is recorded separately",
+  "suites": [
+    {
+      "name": "field-ui",
+      "passed": 15,
+      "failed": 0
+    },
+    {
+      "name": "program-ui",
+      "passed": 18,
+      "failed": 0
+    },
+    {
+      "name": "physics",
+      "passed": 16,
+      "failed": 0
+    },
+    {
+      "name": "line-follow",
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "name": "render-quality",
+      "passed": 12,
+      "failed": 0
+    },
+    {
+      "name": "editor-recovery",
+      "passed": 17,
+      "failed": 0
+    },
+    {
+      "name": "text-runtime",
+      "passed": 29,
+      "failed": 0
+    },
+    {
+      "name": "diagnostics",
+      "passed": 10,
+      "failed": 0
+    },
+    {
+      "name": "compact-field-authoring",
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "name": "paired-lessons-v22",
+      "passed": 36,
+      "failed": 0
+    },
+    {
+      "name": "program-menu-v22",
+      "passed": 4,
+      "failed": 0
+    }
+  ],
+  "browserCases": 45,
+  "physicalDeviceTest": false,
+  "foamCatalog": {
+    "passed": true,
+    "variants": [
+      {
+        "id": "foam-20",
+        "type": "block",
+        "material": "foam",
+        "dimensionsMetres": {
+          "width": 0.02,
+          "depth": 0.02,
+          "height": 0.02
+        },
+        "sealedTop": true
+      },
+      {
+        "id": "foam-50",
+        "type": "block",
+        "material": "foam",
+        "dimensionsMetres": {
+          "width": 0.05,
+          "depth": 0.05,
+          "height": 0.05
+        },
+        "sealedTop": true
+      }
+    ],
+    "method": "Node import of the actual FIELD_OBJECT_CATALOG from the exact clean source commit",
+    "commit": "323c47a187f79817abf374b34628dad3f3fb4912",
+    "sourceDigest": "ddbb2755a557a2ad232800347d4daf376b39800eb806efb9bc04a88689d27f18",
+    "sourceSha256": {
+      "src/field-catalog-v9.js": "4d0bd2c5d5b205951e0120de73749354a095057092bd76b46924d1c7e32098ac"
+    }
+  },
+  "gpu": {
+    "api": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
+    "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "browserWebGL": false
+  },
+  "method": "Exact committed main.html and git archive of the same clean commit; no rebuild",
+  "files": [
+    {
+      "name": "ASA-Robotics-Studio-v22.html",
+      "bytes": 11434543,
+      "sha256": "c7ec50434b621badf384b861f3bdbc78947e426f05162a5401cc2f0daeb1ae12"
+    },
+    {
+      "name": "ASA-Robotics-Studio-v22-source.zip",
+      "bytes": 70823430,
+      "sha256": "06eae7f24e8a9e457b743b67822108d3cac13ed65bd496518c920c58a2b3bcbf"
+    }
+  ]
+}

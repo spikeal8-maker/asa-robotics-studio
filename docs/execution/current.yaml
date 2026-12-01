@@ -6,14 +6,14 @@
   },
   "task": {
     "id": "studio-v22-compact-workspace-and-lessons",
-    "status": "in_progress",
+    "status": "completed",
     "goal": "Вернуть пространство рабочим видам: компактные панели, поле/трасса/примеры, единое вращение правой кнопкой; добавить подходящие учебные поля и программы с проверенным физическим результатом.",
     "owner_authorization": {
       "source": "Прямое сообщение Александра в текущем чате, 1 декабря 2026 МСК",
       "summary": "Исправить перечисленные проблемы компоновки и управления, убрать случайную расстановку, расширить и полноценно проверить программы с полями. Продолжается ранее разрешённая поставка в GitHub main и прежний публичный Site."
     },
     "requirements": "docs/requirements-v22.md",
-    "checkpoint": "Canonical repository PASS on frozen source digest ddbb2755a557a2ad232800347d4daf376b39800eb806efb9bc04a88689d27f18;8 steps,589305ms. Browser45/45,20/20 status fixtures,9 journeys and independent review PASS. Preparing exact source/GitHub mirror and publication."
+    "checkpoint": "V22 compact UI and paired lessons completed; canonical local gate, independent reviews, exact product GitHub CI, existing public Site deployment and live payload/UI verification passed. This single receipt-only update preserves the product source and HTML. Verify the containing final GitHub commit CI externally after push without recursively recording its own SHA/run."
   },
   "program": {
     "controller": "root",
@@ -45,7 +45,7 @@
       {
         "id": "integration-review-publication",
         "owner": "root",
-        "status": "in_progress",
+        "status": "completed",
         "goal": "Canonical gate, независимое review, final browser QA, exact GitHub CI и публикация прежнего Site."
       }
     ]
@@ -55,17 +55,17 @@
       "kind": "Sites",
       "baselineCommit": "473cf32437dd1ea9c71468ba3817e8e4da881130",
       "projectId": "appgprj_6b0aed90b114819194190656ff1f8d00",
-      "lastObservedCommit": "1a6e1414278adc65d44cbce1527b8af494aea5f7",
-      "lastObservedAt": "2026-11-30T23:48:14.057Z",
-      "observationMethod": "Fresh official authenticated Sites source helper open immediately before release; existing changes preserved and remote HEAD unchanged."
+      "lastObservedCommit": "323c47a187f79817abf374b34628dad3f3fb4912",
+      "lastObservedAt": "2026-12-01T00:02:38.959071+00:00",
+      "observationMethod": "Official helper pushed exact clean source; saved archive version and native deployment confirm this product commit."
     },
     "githubMirror": {
       "repository": "spikeal8-maker/asa-robotics-studio",
       "baselineCommit": "6d49eefb79934b370f09052ce9cec9809c300046",
-      "lastObservedCommit": "1b15f870ecbdc1e1f7526b2926755102a9122529",
+      "lastObservedCommit": "47c53f0876d945f6c9fb66dd0cce0b259f71c69b",
       "policy": "Independent history; synchronize exact source blobs and main.html. dist is generated only in the Sites source checkout. Never rebase these histories onto each other.",
-      "observationMethod": "Native GitHub ref read; previous turn externally verified exact-SHA CI46528181555 success.",
-      "lastObservedAt": "2026-11-30T22:53:10Z"
+      "observationMethod": "Native GitHub exact path/mode/blob comparison and successful CI for the exact product commit.",
+      "lastObservedAt": "2026-12-01T00:02:06.812Z"
     },
     "upstreamRules": {
       "repository": "spikeal8-maker/asa-lab",
@@ -79,26 +79,42 @@
     ],
     "last_known": {
       "gate:repository": {
-        "commit": "1b15f870ecbdc1e1f7526b2926755102a9122529",
+        "commit": "47c53f0876d945f6c9fb66dd0cce0b259f71c69b",
         "conclusion": "success",
-        "runId": 46528181555
+        "runId": 46540765584
       }
     }
   },
   "delivery": {
-    "status": "in_progress",
+    "status": "completed",
     "previousReleaseRecord": "docs/execution/release-v21-completed.json",
-    "localFocused": "PASS: complete npm test, canonical code/governance/build/evidence;30 new full physical runs,36 lesson checks. Exact totals recorded after log accounting.",
-    "canonicalGate": "PASS: docs/execution/gate-v22-completed.json; all8 steps,589305ms, no source mutation,29 fresh required reports.",
-    "independentReview": "PASS: docs/execution/review-v22.json; no open blockers; final product SHA bindings verified.",
-    "browser": "PASS:45 final viewport cases,20 CSS outcome fixtures,9 user journeys including TT blocks push and N20 Python ball completion; qa/responsive-layout-v22.json.",
-    "githubPush": "NOT_RUN v22",
-    "deployment": "Published v21 remains current until verified v22 candidate",
+    "releaseRecord": "docs/execution/release-v22-completed.json",
+    "localCanonicalGate": "PASS:8 steps,589305ms;680 raw Node runner passes /899 named checks;11 Python checks; software EGL;29 fresh required reports",
+    "independentReview": "PASS:review-v22.json and release-v22-evidence-audit.json",
+    "browser": "PASS:45 viewport/section cases,20 CSS outcome fixtures,9 user journeys and postpublication verification",
+    "githubPush": {
+      "productCommit": "47c53f0876d945f6c9fb66dd0cce0b259f71c69b",
+      "exactSourceParity": true
+    },
+    "ci": {
+      "productCommit": "47c53f0876d945f6c9fb66dd0cce0b259f71c69b",
+      "runId": 46540765584,
+      "conclusion": "success",
+      "containingReceiptCommit": "Verify externally after push; no self-referential receipt commit"
+    },
+    "deployment": {
+      "applicationVersion": 22,
+      "siteVersionNumber": 21,
+      "deploymentId": "appgdep_6b0e0e919858819187c13e59676843a8",
+      "status": "succeeded",
+      "url": "https://asa-robotics-studio-a28.spikeal8.chatgpt.site",
+      "audience": "public"
+    },
     "ownerAcceptance": "PENDING_USER_REVIEW"
   },
   "nextAllowedTask": {
     "scope": "studio",
-    "task": "Complete the authorized v22 bounded slices, verify, review and publish. Preserve concurrent work and ASA Lab boundary.",
+    "task": "Owner review and next bounded iteration from comments on v22; complete external verification of this receipt commit before reporting closure.",
     "entrypoint": "START_HERE_FOR_AI.md",
     "currentState": "docs/execution/current.yaml",
     "integrationBacklog": "ASA Lab host/server/database remains separately assigned."

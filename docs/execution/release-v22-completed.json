@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "task": {
+    "id": "studio-v22-compact-workspace-and-lessons",
+    "status": "completed",
+    "goal": "Вернуть пространство рабочим видам: компактные панели, поле/трасса/примеры, единое вращение правой кнопкой; добавить подходящие учебные поля и программы с проверенным физическим результатом.",
+    "owner_authorization": {
+      "source": "Прямое сообщение Александра в текущем чате, 1 декабря 2026 МСК",
+      "summary": "Исправить перечисленные проблемы компоновки и управления, убрать случайную расстановку, расширить и полноценно проверить программы с полями. Продолжается ранее разрешённая поставка в GitHub main и прежний публичный Site."
+    },
+    "requirements": "docs/requirements-v22.md",
+    "checkpoint": "V22 compact UI and paired lessons completed; canonical local gate, independent reviews, exact product GitHub CI, existing public Site deployment and live payload/UI verification passed. This single receipt-only update preserves the product source and HTML. Verify the containing final GitHub commit CI externally after push without recursively recording its own SHA/run."
+  },
+  "publishedRelease": {
+    "applicationVersion": 22,
+    "sitesSavedVersionNumber": 21,
+    "sitesSavedVersionId": "appgprj_6b0aed90b114819194190656ff1f8d00~appgver_d9556199a644819193e2db2e627a2f05",
+    "sitesSourceCommit": "323c47a187f79817abf374b34628dad3f3fb4912",
+    "githubCommit": "47c53f0876d945f6c9fb66dd0cce0b259f71c69b",
+    "githubRunId": 46540765584,
+    "githubRunUrl": "https://github.com/spikeal8-maker/asa-robotics-studio/actions/runs/46540765584",
+    "githubCIConclusion": "success",
+    "deploymentId": "appgdep_6b0e0e919858819187c13e59676843a8",
+    "deploymentStatus": "succeeded",
+    "publicUrl": "https://asa-robotics-studio-a28.spikeal8.chatgpt.site",
+    "audience": "public",
+    "deployedAt": "2026-12-01T00:02:38.959071+00:00",
+    "sourceDigest": "ddbb2755a557a2ad232800347d4daf376b39800eb806efb9bc04a88689d27f18",
+    "htmlSha256": "c7ec50434b621badf384b861f3bdbc78947e426f05162a5401cc2f0daeb1ae12",
+    "htmlBytes": 11434543,
+    "payloadSha256": "7093d50594aab726427c2c09176abdd384293002a43917f77ce6cedf0177a7c7",
+    "manifestInputFiles": 657,
+    "mirroredReleaseFiles": 938,
+    "sourceBlobMismatches": 0,
+    "sourceDistHtmlCopiesEqual": true,
+    "sitesLocalArchiveSha256": "42db73ceff580ea8962fb7340663d0fef04b9cfe7dcfbc97a989ba3ff6346e16",
+    "sitesArchiveStorageContentHash": "sha256:9a0ea168e9f965b68c1a5341171031bbab5bfef91cb6a200a6829480c636a6a5",
+    "note": "Site saved-version numbering and app revision are independent. Storage content hash and local archive hash identify separate packaging layers."
+  },
+  "localFullGate": {
+    "status": "PASS",
+    "record": "docs/execution/gate-v22-completed.json",
+    "sourceDigest": "ddbb2755a557a2ad232800347d4daf376b39800eb806efb9bc04a88689d27f18",
+    "completedAt": "2026-11-30T23:46:24.893Z",
+    "elapsedMs": 589305,
+    "nodeRunnerPassesRaw": 680,
+    "nodeNamedChecksPassed": 899,
+    "nodeTestCasesPassed": 662,
+    "legacyNamedChecksPassed": 237,
+    "legacyHarnessFiles": 18,
+    "pythonPackagingTestsPassed": 11,
+    "sourceChangedDuringRun": false,
+    "cacheUsed": false,
+    "countMethod": "Raw runner count680 replaces18 legacy file wrappers with237 named checks to yield899; never add aggregate reports again. Compare680, not899, with v21 raw617."
+  },
+  "product": {
+    "examples": 23,
+    "fields": 31,
+    "newPairedLessons": 5,
+    "fullNewLessonPhysicsRuns": 30,
+    "representations": [
+      "blocks",
+      "Python",
+      "C++"
+    ],
+    "robots": [
+      "TT",
+      "N20"
+    ]
+  },
+  "browser": {
+    "status": "PASS",
+    "report": "qa/responsive-layout-v22.json",
+    "cases": 45,
+    "cssOutcomeFixtures": 20,
+    "journeys": 9,
+    "physicalDeviceTest": false
+  },
+  "independentReview": {
+    "status": "PASS",
+    "records": [
+      "docs/execution/review-v22.json",
+      "docs/execution/release-v22-evidence-audit.json"
+    ]
+  },
+  "liveVerification": {
+    "status": "PASS",
+    "record": "docs/execution/release-v22-live.json",
+    "payloadSha256": "7093d50594aab726427c2c09176abdd384293002a43917f77ce6cedf0177a7c7"
+  },
+  "receipt": {
+    "kind": "POST_PUBLICATION_RECORD",
+    "changedScope": "Execution records, README/validation status, generated governance evidence and live-site screenshot",
+    "applicationSourceChanged": false,
+    "htmlChanged": false,
+    "containingCommitCI": "Observe the containing GitHub receipt commit externally after push; do not predict or recursively commit its own CI result."
+  },
+  "ownerAcceptance": "PENDING_USER_REVIEW",
+  "databaseActions": "NONE",
+  "asaLabDeployment": "OUT_OF_SCOPE"
+}
