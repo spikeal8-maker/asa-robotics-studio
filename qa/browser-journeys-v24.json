@@ -1,6 +1,6 @@
 {
   "revision": 24,
-  "phase": "final-candidate-before-publication",
+  "phase": "released-implementation-with-live-verification",
   "observedAt": "2026-12-01T12:24:45.756179+00:00",
   "method": "Actual cloud Chrome UI keyboard/pointer actions, read-only visible DOM and unaltered browser screenshots. Final responsive iframe audit recorded separately.",
   "physicalDevice": false,
@@ -50,6 +50,32 @@
       "id": "final-python-save-reopen",
       "passed": true,
       "observed": "After final111case audit finished, saved project through actual UI, reloaded final build, opened Program and observed2653character Python draft with v24-campus-mission intact."
+    },
+    {
+      "id": "published-page-gallery-and-payload",
+      "passed": true,
+      "observed": {
+        "status": "PASS",
+        "observedAt": "2026-12-01T13:04:57.025275+00:00",
+        "url": "https://asa-robotics-studio-a28.spikeal8.chatgpt.site/",
+        "title": "ASA Robotics Studio · v24",
+        "method": "Actual public Chrome page; opened field chooser using visible UI, inspected rendered DOM and saved unaltered browser screenshot.",
+        "viewport": {
+          "width": 1363,
+          "height": 936
+        },
+        "fieldCards": 37,
+        "gridTemplateColumns": "279px 279px 279px 279px",
+        "payloadSha256": "113cbd420da151f59d797b96ad21d0f5657708173ddba569d6cc30292910cf73",
+        "screenshot": "qa/v24-live-field.jpg",
+        "screenshotSha256": "3416eb8c58d16d4e53d6660d5387b028ee40891a57edb65f089471b5e011457c",
+        "binding": "Rendered DOM payload marker matches the frozen implementation archive; exact HTML hash is verified in the saved local deployment archive and source tree. No successful raw production HTTP-body hash claim.",
+        "directExecutorHttpFetch": {
+          "status": "UNAVAILABLE",
+          "httpStatus": 403,
+          "note": "Executor request only. Public browser page loaded normally; no browser bot-block inference."
+        }
+      }
     }
   ],
   "unchangedModuleChecksFromEarlierBuilds": [
@@ -151,7 +177,43 @@
     "Browser native actions used keyboard activation when an iframe control was clipped by the outer test harness scroll.",
     "Arbitrary custom assemblies need their own calibration and route checks."
   ],
-  "publicDeployment": "PENDING",
+  "publicDeployment": {
+    "verifiedImplementationPublication": {
+      "applicationVersion": 24,
+      "sourceCommit": "c229cd9c262e44771f9d06542043290d08e57ac6",
+      "siteVersionNumber": 23,
+      "versionId": "appgprj_6b0aed90b114819194190656ff1f8d00~appgver_103e6cb76cec819184a6e99084391cb8",
+      "deploymentId": "appgdep_6b0ec44b35f88191866404cb61ababde",
+      "status": "succeeded",
+      "url": "https://asa-robotics-studio-a28.spikeal8.chatgpt.site/",
+      "audience": "public",
+      "publishedAt": "2026-12-01T12:58:01.372442+00:00",
+      "archiveSha256": "ace184dfe2bd19f8a07dee78de173ed512ac83ac008689e259d68f5b76f57b13",
+      "recordScope": "First successful implementation publication, observed before the later receipt-only source commit. Subsequent publication of these receipts does not change the application HTML."
+    },
+    "live": {
+      "status": "PASS",
+      "observedAt": "2026-12-01T13:04:57.025275+00:00",
+      "url": "https://asa-robotics-studio-a28.spikeal8.chatgpt.site/",
+      "title": "ASA Robotics Studio · v24",
+      "method": "Actual public Chrome page; opened field chooser using visible UI, inspected rendered DOM and saved unaltered browser screenshot.",
+      "viewport": {
+        "width": 1363,
+        "height": 936
+      },
+      "fieldCards": 37,
+      "gridTemplateColumns": "279px 279px 279px 279px",
+      "payloadSha256": "113cbd420da151f59d797b96ad21d0f5657708173ddba569d6cc30292910cf73",
+      "screenshot": "qa/v24-live-field.jpg",
+      "screenshotSha256": "3416eb8c58d16d4e53d6660d5387b028ee40891a57edb65f089471b5e011457c",
+      "binding": "Rendered DOM payload marker matches the frozen implementation archive; exact HTML hash is verified in the saved local deployment archive and source tree. No successful raw production HTTP-body hash claim.",
+      "directExecutorHttpFetch": {
+        "status": "UNAVAILABLE",
+        "httpStatus": 403,
+        "note": "Executor request only. Public browser page loaded normally; no browser bot-block inference."
+      }
+    }
+  },
   "responsiveMatrix": {
     "path": "qa/responsive-layout-v24.json",
     "passed": 111,

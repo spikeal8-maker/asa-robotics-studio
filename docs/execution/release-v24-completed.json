@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "task": "studio-v24-field-campus-and-program-library",
+  "status": "completed",
+  "completedAt": "2026-12-01T13:04:57.025275+00:00",
+  "ownerAuthorization": "Latest direct owner refinements plus persistent authorization for GitHub main and existing public Site publication.",
+  "source": {
+    "projectId": "appgprj_6b0aed90b114819194190656ff1f8d00",
+    "implementationCommit": "c229cd9c262e44771f9d06542043290d08e57ac6",
+    "sourceDigest": "75254a546ce08c04377309760d5fb7e0df0e044042bcf0ec1b4ca8f2ff3a1a11",
+    "sourceCount": 697,
+    "htmlSha256": "41ea28455522a2751316c7cddcc7e9c8246aff3b7eb62ce2e263d42978653687",
+    "payloadSha256": "113cbd420da151f59d797b96ad21d0f5657708173ddba569d6cc30292910cf73",
+    "htmlBytes": 11524841
+  },
+  "github": {
+    "repository": "spikeal8-maker/asa-robotics-studio",
+    "testedImplementationCommit": "72ed73e9bc58eb54e31fd2e99b3921a223b455db",
+    "testedImplementationTree": "7b04e80ad6acb566ef785d140eadd8dbd319afc6",
+    "parity": "All 697 source input blobs and main.html match Sites implementation; dist is Sites-only. Independent histories retained."
+  },
+  "canonicalCI": {
+    "status": "PASS",
+    "conclusion": "success",
+    "headSha": "72ed73e9bc58eb54e31fd2e99b3921a223b455db",
+    "runId": 46647794943,
+    "jobId": 142643562482,
+    "url": "https://github.com/spikeal8-maker/asa-robotics-studio/actions/runs/46647794943",
+    "record": "docs/execution/canonical-ci-v24.json",
+    "passedSteps": 8,
+    "sourceChangedDuringRun": false,
+    "sourceDigest": "75254a546ce08c04377309760d5fb7e0df0e044042bcf0ec1b4ca8f2ff3a1a11",
+    "artifactId": 15488014746,
+    "artifactSha256": "40529cc34c1af96ca8b165cf09aabe36443aece643d5743e60ff1b6c01867bef",
+    "rawRecordNote": "The raw gate JSON is preserved exactly; its gitHubRun.conclusion was NOT_YET_KNOWN while the job itself ran. Final Actions API job/run conclusion was subsequently observed as success."
+  },
+  "localVerification": {
+    "v23": {
+      "passed": 60,
+      "failed": 0
+    },
+    "v24": {
+      "passed": 328,
+      "failed": 0,
+      "physicalSimulationExecutions": 246,
+      "languageEquivalenceGroups": 82
+    },
+    "correctedLegacyMenu": {
+      "passed": 4,
+      "failed": 0
+    },
+    "canonicalLocalAttempts": "Earlier full local attempts failed stale legacy test expectations. Corrected focused tests and remaining suites passed; exact final full canonical PASS is the GitHub run cited above."
+  },
+  "independentReview": {
+    "status": "PASS_WITH_SCOPED_LIMITS",
+    "records": [
+      "docs/execution/review-owner-refinements-integration-v24.json",
+      "docs/execution/review-fields-lessons-final-v24.json"
+    ],
+    "ownAuthoredModulesExcluded": true,
+    "finalTestOnlyDelta": {
+      "reviewer": "requirements_recovery",
+      "status": "PASS",
+      "scope": "Final qa/program-menu-v22.test.mjs-only delta; production inputs unchanged.",
+      "testSha256": "f968da4bf5b4c7c380746a6ed87aa736c0f20c3dbb8305ee3e5b3e64c43a463c",
+      "evidenceSha256": "0f1d61e5c9c74919e216ca807d0a1aea9c86dfb1be72eb674d04ca082e987cd4",
+      "findings": [
+        "Initial focus now targets visible collapsed folder summary, not a hidden example.",
+        "Selection, tooltip, no program mutation, ArrowDown/End and Escape focus restoration retained.",
+        "Added ArrowUp/Home, roving tabindex, two folder levels, aria-describedby, Expand/Collapse All and visible-only traversal.",
+        "Actual C++/Python execution, independent drafts, four speeds and zero motors remain checked."
+      ],
+      "verification": "Author focused run 4/4 PASS; independent review verified all 13 bound source hashes. Reviewer did not rerun the heavy suite."
+    }
+  },
+  "browser": {
+    "status": "PASS",
+    "layoutCases": 111,
+    "viewports": 9,
+    "layoutReport": "qa/responsive-layout-v24.json",
+    "journeys": "qa/browser-journeys-v24.json",
+    "physicalPhone": "NOT_RUN",
+    "physicalTablet": "NOT_RUN",
+    "live": {
+      "status": "PASS",
+      "observedAt": "2026-12-01T13:04:57.025275+00:00",
+      "url": "https://asa-robotics-studio-a28.spikeal8.chatgpt.site/",
+      "title": "ASA Robotics Studio · v24",
+      "method": "Actual public Chrome page; opened field chooser using visible UI, inspected rendered DOM and saved unaltered browser screenshot.",
+      "viewport": {
+        "width": 1363,
+        "height": 936
+      },
+      "fieldCards": 37,
+      "gridTemplateColumns": "279px 279px 279px 279px",
+      "payloadSha256": "113cbd420da151f59d797b96ad21d0f5657708173ddba569d6cc30292910cf73",
+      "screenshot": "qa/v24-live-field.jpg",
+      "screenshotSha256": "3416eb8c58d16d4e53d6660d5387b028ee40891a57edb65f089471b5e011457c",
+      "binding": "Rendered DOM payload marker matches the frozen implementation archive; exact HTML hash is verified in the saved local deployment archive and source tree. No successful raw production HTTP-body hash claim.",
+      "directExecutorHttpFetch": {
+        "status": "UNAVAILABLE",
+        "httpStatus": 403,
+        "note": "Executor request only. Public browser page loaded normally; no browser bot-block inference."
+      }
+    }
+  },
+  "verifiedImplementationPublication": {
+    "applicationVersion": 24,
+    "sourceCommit": "c229cd9c262e44771f9d06542043290d08e57ac6",
+    "siteVersionNumber": 23,
+    "versionId": "appgprj_6b0aed90b114819194190656ff1f8d00~appgver_103e6cb76cec819184a6e99084391cb8",
+    "deploymentId": "appgdep_6b0ec44b35f88191866404cb61ababde",
+    "status": "succeeded",
+    "url": "https://asa-robotics-studio-a28.spikeal8.chatgpt.site/",
+    "audience": "public",
+    "publishedAt": "2026-12-01T12:58:01.372442+00:00",
+    "archiveSha256": "ace184dfe2bd19f8a07dee78de173ed512ac83ac008689e259d68f5b76f57b13",
+    "recordScope": "First successful implementation publication, observed before the later receipt-only source commit. Subsequent publication of these receipts does not change the application HTML."
+  },
+  "receiptOnlyFollowup": {
+    "purpose": "Persist completed CI/publication/live observations and continuation state in both repositories and the final source ZIP.",
+    "productionInputs": "No production, QA executable, build configuration or standalone HTML change. The same 697-input sourceDigest is required after this metadata-only commit.",
+    "commitBinding": "The commit carrying this record is identified by git history and final tool receipts; it cannot contain its own commit SHA.",
+    "ciScope": "Canonical PASS belongs to testedImplementationCommit. An automatic CI run on a later receipt-only commit is a separate run; no conclusion is claimed here for it."
+  },
+  "ownerAcceptance": "PENDING_USER_REVIEW",
+  "serverAndDatabaseActions": "NONE; ASA Lab administration is outside this release.",
+  "nextAllowedTask": "Owner review of v24 and the next bounded change; arbitrary custom robot builder and server integration remain separate tasks.",
+  "limits": [
+    "Browser responsive viewports are not physical phone/tablet devices; no physical robot or electrical hardware acceptance.",
+    "Educational C++ and Python subsets; each language preserves an independent draft. Select the example again after changing language or robot.",
+    "Campus H1 has sequential 10/20 cm tiers, not an underpass beneath the terraces. Other fields are separate scenarios.",
+    "Reference TT/N20 assemblies pass tested 7/10/15 degree ramps; the 20 degree contact obstruction is an expected negative case, not a claimed pass.",
+    "Custom robot assemblies need their own sensor placement, wheel calibration and route validation."
+  ]
+}

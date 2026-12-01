@@ -1,12 +1,12 @@
 {
   "version": 24,
-  "generatedAt": "2026-12-01T10:45:04.029Z",
+  "generatedAt": "2026-12-01T12:37:30.207Z",
   "sourceSha256": {
-    "src/lesson-campus-v24.js": "e4c0bcfa7da94f11bd80be87d885459a854334dd04267acbe89e0344b5f4a605",
-    "src/program-lessons-v24.js": "180c61fab1fd16c463abf0aca65aef1b027c73b5b10a9deade9343ef05578700",
+    "src/lesson-campus-v24.js": "40fc8f6b14f1697af8afb77bdff6cba065ec3d5866c5365dcd156174cd544085",
+    "src/program-lessons-v24.js": "2bfb53a9fd26ad67c59538c69c66eb5e482f224751d450697a2a57ac94e6dcc8",
     "src/program-example-library-v24.js": "c420add2a6388ed91db80bdb942cd006718a38a4d7442cb94dacd91f5e518502",
     "src/program-example-library-v24.css": "3cce869db1fbb6a50c02b59664405cf3675d2012487633d63067307b0a310307",
-    "src/program-examples-v21.js": "65b7aa2fe3fdd39c5788c481560d5a5c926e1c8a2716364db5f836e39bbd242c",
+    "src/program-examples-v21.js": "f8501dc0f7073a031c4ac14946d7ec4497c2b9b4a0ff5f1da9930882976a576d",
     "src/field-catalog-v9.js": "d73d018195af0d651af52c505adf8f1f97462aa9d2746d0fae942364687eec4c",
     "src/field-library-v12.js": "0799d160078314281bd35e1871ecd55a1516cf6ed74038e59dc02275dfc360ac",
     "src/field-properties-v10.js": "843654b7a6c7c2998bb524d2078938bc5bc1f1df4be237e76e7c766c658772f0",
@@ -19,7 +19,7 @@
     "src/robot-contact-v15.js": "359a45c55f15e2f9fa21b3d06ac6bea6d7c0756b2dfeb106a2caa2443a641a5b",
     "src/drive-model-v17.js": "96d816b71ca0caeb4c8d7dee849e8ad0e96228d4dbd27a3f3cc2166d61100d3d",
     "src/catalog.js": "1e83bd3cad7ddcafff495243ecc0f920e4b6321674e16bc305d4823f9b2fa9e5",
-    "src/physics.js": "0d92ef9ef2e486d48c4c7b9c6245809ea7876d810f6d2bd6b1e53ad86cf5b299",
+    "src/physics.js": "d3fdc5654e360c304fe0e9012cd0ecfabe50f78ecc44d7787af4761956272ea3",
     "src/program-runtime-v14.js": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c",
     "src/program-simple-v16.js": "11725522c435b252a8631013623d990986c7c00f7b2a705e5ebb35d97cda8927",
     "src/program-ui-state-v17.js": "bdc029b202f706250dbc641d8c1fba1009ab2d09873b4197cd4c2e0b700c1be6",
@@ -33,13 +33,13 @@
     "src/manipulator-task-runtime-v17.js": "f8b4d69593e2e63de504df2fb16f0f2891d8f878e9c4cbfbbb0f3fe2c5109a18",
     "src/motor-telemetry-v19.js": "361c36f7211ca3b4f723f16c92113f43566204456b5e9bad20ebf09fad9aaf17",
     "src/course-results-v21.js": "3f99d77b125d91fdbac3d91e97f54103429f793aac1b8413ba52f361931463d7",
-    "qa/lessons-v24.test.mjs": "d0e0a5f527d2f809f356fce24832117a95121895de15d6a5094473df7148d663"
+    "qa/lessons-v24.test.mjs": "af6d13ff7b1f2f8d26cb8036e99212a801fb22a26041d4472b9a4589639d43fe"
   },
   "productionDriverSha256": "1bd85ac91fa5dd2fa694252b1c03ed9d4039a23ac9894166db071270b9bdba95",
   "passed": true,
   "matrixComplete": true,
   "allChecksExecuted": true,
-  "scope": "32 new paired examples, 26 wheel lessons × TT/N20 and 6 arm lessons × articulated/parallel/long-reach, each in Blocks/C++/Python; complete field and real fixed-step physics",
+  "scope": "38 new paired examples, 32 wheel lessons × TT/N20 and 6 arm lessons × articulated/parallel/long-reach, each in Blocks/C++/Python; complete field and real fixed-step physics",
   "limits": {
     "physicalHardwareTested": false,
     "emptyTextLoopRemainsActive": true,
@@ -48,11 +48,11 @@
   },
   "checks": [
     {
-      "name": "32 distinct paired lessons preserve all 23 previous programs and roundtrip editable graphs",
+      "name": "38 distinct paired lessons preserve all 23 previous programs and roundtrip editable graphs",
       "passed": true
     },
     {
-      "name": "all new presets and 32 selected scenes survive strict file schema roundtrip",
+      "name": "all new presets and 38 selected scenes survive strict file schema roundtrip",
       "passed": true
     },
     {
@@ -76,10 +76,6 @@
       "passed": true
     },
     {
-      "name": "v24-forward-time / round / blocks",
-      "passed": true
-    },
-    {
       "name": "v24-forward-time / user / python",
       "passed": true
     },
@@ -88,11 +84,7 @@
       "passed": true
     },
     {
-      "name": "v24-forward-time / round / python",
-      "passed": true
-    },
-    {
-      "name": "v24-reverse-time / user / blocks",
+      "name": "v24-forward-time / round / blocks",
       "passed": true
     },
     {
@@ -100,15 +92,23 @@
       "passed": true
     },
     {
+      "name": "v24-reverse-time / user / blocks",
+      "passed": true
+    },
+    {
       "name": "v24-forward-time / round / cpp",
       "passed": true
     },
     {
-      "name": "v24-reverse-time / round / blocks",
+      "name": "v24-forward-time / round / python",
       "passed": true
     },
     {
       "name": "v24-reverse-time / user / python",
+      "passed": true
+    },
+    {
+      "name": "v24-reverse-time / round / blocks",
       "passed": true
     },
     {
@@ -124,15 +124,15 @@
       "passed": true
     },
     {
-      "name": "v24-pivot-time / round / blocks",
-      "passed": true
-    },
-    {
       "name": "v24-pivot-time / user / cpp",
       "passed": true
     },
     {
       "name": "v24-pivot-time / user / python",
+      "passed": true
+    },
+    {
+      "name": "v24-pivot-time / round / blocks",
       "passed": true
     },
     {
@@ -224,11 +224,11 @@
       "passed": true
     },
     {
-      "name": "v24-straight-encoder / round / blocks",
+      "name": "v24-straight-encoder / user / python",
       "passed": true
     },
     {
-      "name": "v24-straight-encoder / user / python",
+      "name": "v24-straight-encoder / round / blocks",
       "passed": true
     },
     {
@@ -284,11 +284,11 @@
       "passed": true
     },
     {
-      "name": "v24-line-digital / user / blocks",
+      "name": "v24-line-single / round / python",
       "passed": true
     },
     {
-      "name": "v24-line-single / round / python",
+      "name": "v24-line-digital / user / blocks",
       "passed": true
     },
     {
@@ -320,11 +320,11 @@
       "passed": true
     },
     {
-      "name": "v24-line-threshold / round / blocks",
+      "name": "v24-line-threshold / user / python",
       "passed": true
     },
     {
-      "name": "v24-line-threshold / user / python",
+      "name": "v24-line-threshold / round / blocks",
       "passed": true
     },
     {
@@ -392,11 +392,11 @@
       "passed": true
     },
     {
-      "name": "v24-line-stripe / round / blocks",
+      "name": "v24-line-stripe / user / python",
       "passed": true
     },
     {
-      "name": "v24-line-stripe / user / python",
+      "name": "v24-line-stripe / round / blocks",
       "passed": true
     },
     {
@@ -440,11 +440,11 @@
       "passed": true
     },
     {
-      "name": "v24-range-slow / round / blocks",
+      "name": "v24-range-slow / user / python",
       "passed": true
     },
     {
-      "name": "v24-range-slow / user / python",
+      "name": "v24-range-slow / round / blocks",
       "passed": true
     },
     {
@@ -464,19 +464,19 @@
       "passed": true
     },
     {
-      "name": "v24-wall-if / round / blocks",
-      "passed": true
-    },
-    {
       "name": "v24-wall-if / user / python",
       "passed": true
     },
     {
-      "name": "v24-wall-if / round / python",
+      "name": "v24-wall-if / round / blocks",
       "passed": true
     },
     {
       "name": "v24-wall-if / round / cpp",
+      "passed": true
+    },
+    {
+      "name": "v24-wall-if / round / python",
       "passed": true
     },
     {
@@ -488,11 +488,11 @@
       "passed": true
     },
     {
-      "name": "v24-wall-p / round / blocks",
+      "name": "v24-wall-p / user / python",
       "passed": true
     },
     {
-      "name": "v24-wall-p / user / python",
+      "name": "v24-wall-p / round / blocks",
       "passed": true
     },
     {
@@ -524,15 +524,15 @@
       "passed": true
     },
     {
-      "name": "v24-push-cube / user / cpp",
-      "passed": true
-    },
-    {
       "name": "v24-obstacle-bypass / round / cpp",
       "passed": true
     },
     {
       "name": "v24-obstacle-bypass / round / python",
+      "passed": true
+    },
+    {
+      "name": "v24-push-cube / user / cpp",
       "passed": true
     },
     {
@@ -560,11 +560,11 @@
       "passed": true
     },
     {
-      "name": "v24-ball-gate / user / python",
+      "name": "v24-ball-gate / round / blocks",
       "passed": true
     },
     {
-      "name": "v24-ball-gate / round / blocks",
+      "name": "v24-ball-gate / user / python",
       "passed": true
     },
     {
@@ -596,7 +596,143 @@
       "passed": true
     },
     {
+      "name": "v24-ball-tennis / user / blocks",
+      "passed": true
+    },
+    {
       "name": "v24-push-can / round / python",
+      "passed": true
+    },
+    {
+      "name": "v24-ball-tennis / user / cpp",
+      "passed": true
+    },
+    {
+      "name": "v24-ball-tennis / user / python",
+      "passed": true
+    },
+    {
+      "name": "v24-ball-tennis / round / blocks",
+      "passed": true
+    },
+    {
+      "name": "v24-ball-tennis / round / cpp",
+      "passed": true
+    },
+    {
+      "name": "v24-ball-tennis / round / python",
+      "passed": true
+    },
+    {
+      "name": "v24-ball-football / user / blocks",
+      "passed": true
+    },
+    {
+      "name": "v24-ball-football / user / cpp",
+      "passed": true
+    },
+    {
+      "name": "v24-ball-football / user / python",
+      "passed": true
+    },
+    {
+      "name": "v24-ball-football / round / blocks",
+      "passed": true
+    },
+    {
+      "name": "v24-ball-football / round / cpp",
+      "passed": true
+    },
+    {
+      "name": "v24-ball-football / round / python",
+      "passed": true
+    },
+    {
+      "name": "v24-maze-range / user / blocks",
+      "passed": true
+    },
+    {
+      "name": "v24-maze-range / round / blocks",
+      "passed": true
+    },
+    {
+      "name": "v24-maze-range / user / cpp",
+      "passed": true
+    },
+    {
+      "name": "v24-maze-range / user / python",
+      "passed": true
+    },
+    {
+      "name": "v24-levels-encoder / user / blocks",
+      "passed": true
+    },
+    {
+      "name": "v24-levels-encoder / user / cpp",
+      "passed": true
+    },
+    {
+      "name": "v24-maze-range / round / cpp",
+      "passed": true
+    },
+    {
+      "name": "v24-maze-range / round / python",
+      "passed": true
+    },
+    {
+      "name": "v24-levels-encoder / user / python",
+      "passed": true
+    },
+    {
+      "name": "v24-levels-encoder / round / blocks",
+      "passed": true
+    },
+    {
+      "name": "v24-levels-encoder / round / cpp",
+      "passed": true
+    },
+    {
+      "name": "v24-levels-encoder / round / python",
+      "passed": true
+    },
+    {
+      "name": "v24-levels-line / user / blocks",
+      "passed": true
+    },
+    {
+      "name": "v24-levels-line / user / cpp",
+      "passed": true
+    },
+    {
+      "name": "v24-levels-line / user / python",
+      "passed": true
+    },
+    {
+      "name": "v24-levels-line / round / blocks",
+      "passed": true
+    },
+    {
+      "name": "v24-levels-line / round / cpp",
+      "passed": true
+    },
+    {
+      "name": "v24-levels-line / round / python",
+      "passed": true
+    },
+    {
+      "name": "v24-campus-mission / user / blocks",
+      "passed": true
+    },
+    {
+      "name": "v24-campus-mission / user / cpp",
+      "passed": true
+    },
+    {
+      "name": "v24-campus-mission / user / python",
+      "passed": true
+    },
+    {
+      "name": "v24-campus-mission / round / blocks",
       "passed": true
     },
     {
@@ -624,7 +760,15 @@
       "passed": true
     },
     {
+      "name": "v24-campus-mission / round / cpp",
+      "passed": true
+    },
+    {
       "name": "v24-slope-7 / round / python",
+      "passed": true
+    },
+    {
+      "name": "v24-campus-mission / round / python",
       "passed": true
     },
     {
@@ -640,11 +784,11 @@
       "passed": true
     },
     {
-      "name": "v24-slope-10 / round / cpp",
+      "name": "v24-slope-15 / user / blocks",
       "passed": true
     },
     {
-      "name": "v24-slope-15 / user / blocks",
+      "name": "v24-slope-10 / round / cpp",
       "passed": true
     },
     {
@@ -688,11 +832,11 @@
       "passed": true
     },
     {
-      "name": "v24-slope-20 / round / blocks",
+      "name": "v24-arm-joints / articulated / cpp",
       "passed": true
     },
     {
-      "name": "v24-arm-joints / articulated / cpp",
+      "name": "v24-slope-20 / round / blocks",
       "passed": true
     },
     {
@@ -708,10 +852,6 @@
       "passed": true
     },
     {
-      "name": "v24-slope-20 / round / python",
-      "passed": true
-    },
-    {
       "name": "v24-arm-joints / parallel / cpp",
       "passed": true
     },
@@ -721,6 +861,10 @@
     },
     {
       "name": "v24-arm-joints / arm-articulated-long / blocks",
+      "passed": true
+    },
+    {
+      "name": "v24-slope-20 / round / python",
       "passed": true
     },
     {
@@ -872,11 +1016,11 @@
       "passed": true
     },
     {
-      "name": "v24-arm-sort / arm-articulated-long / cpp",
+      "name": "v24-arm-draw / articulated / cpp",
       "passed": true
     },
     {
-      "name": "v24-arm-draw / articulated / cpp",
+      "name": "v24-arm-sort / arm-articulated-long / cpp",
       "passed": true
     },
     {
@@ -1401,6 +1545,138 @@
         ],
         "level": 4,
         "station": "E3"
+      },
+      {
+        "id": "v24-ball-tennis",
+        "kind": "user",
+        "nodes": 53,
+        "category": [
+          "Предметы",
+          "Разные мячи"
+        ],
+        "level": 3,
+        "station": "E2"
+      },
+      {
+        "id": "v24-ball-tennis",
+        "kind": "round",
+        "nodes": 53,
+        "category": [
+          "Предметы",
+          "Разные мячи"
+        ],
+        "level": 3,
+        "station": "E2"
+      },
+      {
+        "id": "v24-ball-football",
+        "kind": "user",
+        "nodes": 53,
+        "category": [
+          "Предметы",
+          "Разные мячи"
+        ],
+        "level": 4,
+        "station": "E2"
+      },
+      {
+        "id": "v24-ball-football",
+        "kind": "round",
+        "nodes": 53,
+        "category": [
+          "Предметы",
+          "Разные мячи"
+        ],
+        "level": 4,
+        "station": "E2"
+      },
+      {
+        "id": "v24-maze-range",
+        "kind": "user",
+        "nodes": 121,
+        "category": [
+          "Лабиринт",
+          "Условия и энкодеры"
+        ],
+        "level": 4,
+        "station": "G1"
+      },
+      {
+        "id": "v24-maze-range",
+        "kind": "round",
+        "nodes": 121,
+        "category": [
+          "Лабиринт",
+          "Условия и энкодеры"
+        ],
+        "level": 4,
+        "station": "G1"
+      },
+      {
+        "id": "v24-levels-encoder",
+        "kind": "user",
+        "nodes": 25,
+        "category": [
+          "Рельеф",
+          "Многоуровневый маршрут"
+        ],
+        "level": 2,
+        "station": "H1"
+      },
+      {
+        "id": "v24-levels-encoder",
+        "kind": "round",
+        "nodes": 25,
+        "category": [
+          "Рельеф",
+          "Многоуровневый маршрут"
+        ],
+        "level": 2,
+        "station": "H1"
+      },
+      {
+        "id": "v24-levels-line",
+        "kind": "user",
+        "nodes": 75,
+        "category": [
+          "Рельеф",
+          "Многоуровневый маршрут"
+        ],
+        "level": 5,
+        "station": "H1"
+      },
+      {
+        "id": "v24-levels-line",
+        "kind": "round",
+        "nodes": 75,
+        "category": [
+          "Рельеф",
+          "Многоуровневый маршрут"
+        ],
+        "level": 5,
+        "station": "H1"
+      },
+      {
+        "id": "v24-campus-mission",
+        "kind": "user",
+        "nodes": 175,
+        "category": [
+          "Полигон",
+          "Составная миссия"
+        ],
+        "level": 5,
+        "station": "H1"
+      },
+      {
+        "id": "v24-campus-mission",
+        "kind": "round",
+        "nodes": 175,
+        "category": [
+          "Полигон",
+          "Составная миссия"
+        ],
+        "level": 5,
+        "station": "H1"
       },
       {
         "id": "v24-slope-7",
@@ -3926,6 +4202,372 @@
         "drawPoints": 0
       },
       {
+        "id": "v24-ball-football",
+        "kind": "chassis-round-160",
+        "mode": "blocks",
+        "completeAt": 14.44999999999982,
+        "stoppedAfter": 0.5000000000000007,
+        "interpreterDone": true,
+        "travel": 0.7965803415171022,
+        "pose": [
+          -0.10000000000000009,
+          0,
+          -0.21901667071143543,
+          0
+        ],
+        "range": 0.0723140867074233,
+        "minHeight": 0,
+        "maxHeight": 0,
+        "finish": true,
+        "finishTime": 8.723457651015579,
+        "travelAtFinish": 0.5300787263983638,
+        "stop": {
+          "source": "program",
+          "insideFinish": true,
+          "finishAccepted": true,
+          "time": 14.44999999999982,
+          "x": -0.10000000000000009,
+          "y": 0,
+          "z": -0.21901667071143543
+        },
+        "passed": [],
+        "held": [],
+        "placements": [],
+        "gripCycles": 0,
+        "contacts": [
+          "campus-ball"
+        ],
+        "traceSamples": 60,
+        "traceSha256": "627f8c01b175b6565d0fa1ca4ffa6667bc861357e22cad948212606ad68f6b4e",
+        "sourceSha256": null,
+        "payloads": [
+          {
+            "id": "campus-cube",
+            "x": -1.050010094751497,
+            "y": -0.0000019904270122730883,
+            "z": 0.15001488662144413
+          },
+          {
+            "id": "campus-ball",
+            "x": -0.10000000000000009,
+            "y": -0.0000024346224772042735,
+            "z": -0.46495179396761965
+          },
+          {
+            "id": "campus-can",
+            "x": 0.857797287903602,
+            "y": 2.960592321785138e-7,
+            "z": 0.14429634420195614
+          }
+        ],
+        "drawPoints": 0
+      },
+      {
+        "id": "v24-ball-football",
+        "kind": "chassis-round-160",
+        "mode": "cpp",
+        "completeAt": 14.44999999999982,
+        "stoppedAfter": 0.5000000000000007,
+        "interpreterDone": false,
+        "travel": 0.7961744460748175,
+        "pose": [
+          -0.10000000000000009,
+          0,
+          -0.2186108664554237,
+          0
+        ],
+        "range": 0.07235700032834437,
+        "minHeight": 0,
+        "maxHeight": 0,
+        "finish": true,
+        "finishTime": 8.723457651015579,
+        "travelAtFinish": 0.5300787263983638,
+        "stop": {
+          "source": "program",
+          "insideFinish": true,
+          "finishAccepted": true,
+          "time": 14.04166666666651,
+          "x": -0.10000000000000009,
+          "y": 0,
+          "z": -0.2186108664554237
+        },
+        "passed": [],
+        "held": [],
+        "placements": [],
+        "gripCycles": 0,
+        "contacts": [
+          "campus-ball"
+        ],
+        "traceSamples": 60,
+        "traceSha256": "5829fd7f1fb296c6db226943139789bc309af6bb9881591a7530add8a70944e8",
+        "sourceSha256": "eb450498fd01aeab706cfe91d4d01d0841b51146e9c64f66c0877fbeb5583d23",
+        "payloads": [
+          {
+            "id": "campus-cube",
+            "x": -1.050010094751497,
+            "y": -0.0000019904270122730883,
+            "z": 0.15001488662144413
+          },
+          {
+            "id": "campus-ball",
+            "x": -0.10000000000000009,
+            "y": -0.0000024346220349469316,
+            "z": -0.4645915676251205
+          },
+          {
+            "id": "campus-can",
+            "x": 0.857797287903602,
+            "y": 2.960592321785138e-7,
+            "z": 0.14429634420195614
+          }
+        ],
+        "drawPoints": 0
+      },
+      {
+        "id": "v24-ball-football",
+        "kind": "chassis-round-160",
+        "mode": "python",
+        "completeAt": 14.44999999999982,
+        "stoppedAfter": 0.5000000000000007,
+        "interpreterDone": false,
+        "travel": 0.7961744460748175,
+        "pose": [
+          -0.10000000000000009,
+          0,
+          -0.2186108664554237,
+          0
+        ],
+        "range": 0.07235700032834437,
+        "minHeight": 0,
+        "maxHeight": 0,
+        "finish": true,
+        "finishTime": 8.723457651015579,
+        "travelAtFinish": 0.5300787263983638,
+        "stop": {
+          "source": "program",
+          "insideFinish": true,
+          "finishAccepted": true,
+          "time": 14.04166666666651,
+          "x": -0.10000000000000009,
+          "y": 0,
+          "z": -0.2186108664554237
+        },
+        "passed": [],
+        "held": [],
+        "placements": [],
+        "gripCycles": 0,
+        "contacts": [
+          "campus-ball"
+        ],
+        "traceSamples": 60,
+        "traceSha256": "5829fd7f1fb296c6db226943139789bc309af6bb9881591a7530add8a70944e8",
+        "sourceSha256": "ac314d133e889651238cac865b9fa471cfc73f6d573f681d1cd7e539ee369f1a",
+        "payloads": [
+          {
+            "id": "campus-cube",
+            "x": -1.050010094751497,
+            "y": -0.0000019904270122730883,
+            "z": 0.15001488662144413
+          },
+          {
+            "id": "campus-ball",
+            "x": -0.10000000000000009,
+            "y": -0.0000024346220349469316,
+            "z": -0.4645915676251205
+          },
+          {
+            "id": "campus-can",
+            "x": 0.857797287903602,
+            "y": 2.960592321785138e-7,
+            "z": 0.14429634420195614
+          }
+        ],
+        "drawPoints": 0
+      },
+      {
+        "id": "v24-ball-football",
+        "kind": "chassis-user-platform-wide",
+        "mode": "blocks",
+        "completeAt": 11.649999999999979,
+        "stoppedAfter": 0.5000000000000007,
+        "interpreterDone": true,
+        "travel": 0.7984792892796475,
+        "pose": [
+          -0.10000000000000009,
+          0,
+          -0.2198377741780544,
+          0
+        ],
+        "range": 0.06933675532404598,
+        "minHeight": 0,
+        "maxHeight": 0,
+        "finish": true,
+        "finishTime": 6.807672499452541,
+        "travelAtFinish": 0.530038146575282,
+        "stop": {
+          "source": "program",
+          "insideFinish": true,
+          "finishAccepted": true,
+          "time": 11.649999999999979,
+          "x": -0.10000000000000009,
+          "y": 0,
+          "z": -0.2198377741780544
+        },
+        "passed": [],
+        "held": [],
+        "placements": [],
+        "gripCycles": 0,
+        "contacts": [
+          "campus-ball"
+        ],
+        "traceSamples": 49,
+        "traceSha256": "de12428afeaef404b1109faddd73600be3a545faaaa5531707b8acbb353738f3",
+        "sourceSha256": null,
+        "payloads": [
+          {
+            "id": "campus-cube",
+            "x": -1.050010094751497,
+            "y": -0.0000019904270122730883,
+            "z": 0.15001488662144413
+          },
+          {
+            "id": "campus-ball",
+            "x": -0.10000000000000009,
+            "y": -0.00000243462814397688,
+            "z": -0.4902727630296057
+          },
+          {
+            "id": "campus-can",
+            "x": 0.8563005042145853,
+            "y": -0.000009438512018365708,
+            "z": 0.14530027937628778
+          }
+        ],
+        "drawPoints": 0
+      },
+      {
+        "id": "v24-ball-football",
+        "kind": "chassis-user-platform-wide",
+        "mode": "cpp",
+        "completeAt": 11.649999999999979,
+        "stoppedAfter": 0.5000000000000007,
+        "interpreterDone": false,
+        "travel": 0.7978493574206469,
+        "pose": [
+          -0.10000000000000009,
+          0,
+          -0.2204677060370553,
+          0
+        ],
+        "range": 0.06870823966445591,
+        "minHeight": 0,
+        "maxHeight": 0,
+        "finish": true,
+        "finishTime": 6.807672499452541,
+        "travelAtFinish": 0.530038146575282,
+        "stop": {
+          "source": "program",
+          "insideFinish": true,
+          "finishAccepted": true,
+          "time": 11.241666666666669,
+          "x": -0.10000000000000009,
+          "y": 0,
+          "z": -0.2204677060370553
+        },
+        "passed": [],
+        "held": [],
+        "placements": [],
+        "gripCycles": 0,
+        "contacts": [
+          "campus-ball"
+        ],
+        "traceSamples": 49,
+        "traceSha256": "794dd3c6533fc3d18bd6b5f4d177370353630c867310a9487ba895434d7e292f",
+        "sourceSha256": "49db3eda81405bd3e78273fde20f966f3ed918bb56f805604d592dddb4e062c4",
+        "payloads": [
+          {
+            "id": "campus-cube",
+            "x": -1.050010094751497,
+            "y": -0.0000019904270122730883,
+            "z": 0.15001488662144413
+          },
+          {
+            "id": "campus-ball",
+            "x": -0.10000000000000009,
+            "y": -0.00000243462814397688,
+            "z": -0.4902727630296057
+          },
+          {
+            "id": "campus-can",
+            "x": 0.8563005042145853,
+            "y": -0.000009438512018365708,
+            "z": 0.14530027937628778
+          }
+        ],
+        "drawPoints": 0
+      },
+      {
+        "id": "v24-ball-football",
+        "kind": "chassis-user-platform-wide",
+        "mode": "python",
+        "completeAt": 11.649999999999979,
+        "stoppedAfter": 0.5000000000000007,
+        "interpreterDone": false,
+        "travel": 0.7978493574206469,
+        "pose": [
+          -0.10000000000000009,
+          0,
+          -0.2204677060370553,
+          0
+        ],
+        "range": 0.06870823966445591,
+        "minHeight": 0,
+        "maxHeight": 0,
+        "finish": true,
+        "finishTime": 6.807672499452541,
+        "travelAtFinish": 0.530038146575282,
+        "stop": {
+          "source": "program",
+          "insideFinish": true,
+          "finishAccepted": true,
+          "time": 11.241666666666669,
+          "x": -0.10000000000000009,
+          "y": 0,
+          "z": -0.2204677060370553
+        },
+        "passed": [],
+        "held": [],
+        "placements": [],
+        "gripCycles": 0,
+        "contacts": [
+          "campus-ball"
+        ],
+        "traceSamples": 49,
+        "traceSha256": "794dd3c6533fc3d18bd6b5f4d177370353630c867310a9487ba895434d7e292f",
+        "sourceSha256": "95905fdb5d735b7fa239e9b09d5a0f73eeff0d3d0dcf95517d0990f1d039ba77",
+        "payloads": [
+          {
+            "id": "campus-cube",
+            "x": -1.050010094751497,
+            "y": -0.0000019904270122730883,
+            "z": 0.15001488662144413
+          },
+          {
+            "id": "campus-ball",
+            "x": -0.10000000000000009,
+            "y": -0.00000243462814397688,
+            "z": -0.4902727630296057
+          },
+          {
+            "id": "campus-can",
+            "x": 0.8563005042145853,
+            "y": -0.000009438512018365708,
+            "z": 0.14530027937628778
+          }
+        ],
+        "drawPoints": 0
+      },
+      {
         "id": "v24-ball-gate",
         "kind": "chassis-round-160",
         "mode": "blocks",
@@ -4298,6 +4940,780 @@
         "drawPoints": 0
       },
       {
+        "id": "v24-ball-tennis",
+        "kind": "chassis-round-160",
+        "mode": "blocks",
+        "completeAt": 10.133333333333399,
+        "stoppedAfter": 0.5000000000000007,
+        "interpreterDone": true,
+        "travel": 0.7981907423092028,
+        "pose": [
+          -0.10000000000000009,
+          0,
+          -0.22063552991601093,
+          0
+        ],
+        "range": 0.06720552430287378,
+        "minHeight": 0,
+        "maxHeight": 0,
+        "finish": true,
+        "finishTime": 5.926334740330443,
+        "travelAtFinish": 0.53061718410363,
+        "stop": {
+          "source": "program",
+          "insideFinish": true,
+          "finishAccepted": true,
+          "time": 10.133333333333399,
+          "x": -0.10000000000000009,
+          "y": 0,
+          "z": -0.22063552991601093
+        },
+        "passed": [],
+        "held": [],
+        "placements": [],
+        "gripCycles": 0,
+        "contacts": [
+          "campus-ball"
+        ],
+        "traceSamples": 43,
+        "traceSha256": "2049176676470ad468090464c90f1bce693c28075cb6508d3d3ab008ea00a9aa",
+        "sourceSha256": null,
+        "payloads": [
+          {
+            "id": "campus-cube",
+            "x": -1.050010094751497,
+            "y": -0.0000019904270122730883,
+            "z": 0.15001488662144413
+          },
+          {
+            "id": "campus-ball",
+            "x": -0.10000000000000009,
+            "y": -0.0000020694361032788655,
+            "z": -0.3977370773528387
+          },
+          {
+            "id": "campus-can",
+            "x": 0.8555030915330598,
+            "y": -0.0000026670698685532512,
+            "z": 0.1458145916925496
+          }
+        ],
+        "drawPoints": 0
+      },
+      {
+        "id": "v24-ball-tennis",
+        "kind": "chassis-round-160",
+        "mode": "cpp",
+        "completeAt": 10.141666666666731,
+        "stoppedAfter": 0.5000000000000007,
+        "interpreterDone": false,
+        "travel": 0.7981907423092028,
+        "pose": [
+          -0.10000000000000009,
+          0,
+          -0.22063552991601093,
+          0
+        ],
+        "range": 0.06720552430287378,
+        "minHeight": 0,
+        "maxHeight": 0,
+        "finish": true,
+        "finishTime": 5.926334740330443,
+        "travelAtFinish": 0.53061718410363,
+        "stop": {
+          "source": "program",
+          "insideFinish": true,
+          "finishAccepted": true,
+          "time": 9.733333333333421,
+          "x": -0.10000000000000009,
+          "y": 0,
+          "z": -0.22063552991601093
+        },
+        "passed": [],
+        "held": [],
+        "placements": [],
+        "gripCycles": 0,
+        "contacts": [
+          "campus-ball"
+        ],
+        "traceSamples": 43,
+        "traceSha256": "b6883636f646486540b31032ef31387bae3c6e7e3c598518432c3a93479cd85a",
+        "sourceSha256": "23673b1e73d88dad08cf53e7c311f454a33d13f3fa7a21c0efa7555befb49fea",
+        "payloads": [
+          {
+            "id": "campus-cube",
+            "x": -1.050010094751497,
+            "y": -0.0000019904270122730883,
+            "z": 0.15001488662144413
+          },
+          {
+            "id": "campus-ball",
+            "x": -0.10000000000000009,
+            "y": -0.0000020694361032788655,
+            "z": -0.3977370773528387
+          },
+          {
+            "id": "campus-can",
+            "x": 0.8555068863900048,
+            "y": -0.0000019273020940915875,
+            "z": 0.14580863687507073
+          }
+        ],
+        "drawPoints": 0
+      },
+      {
+        "id": "v24-ball-tennis",
+        "kind": "chassis-round-160",
+        "mode": "python",
+        "completeAt": 10.141666666666731,
+        "stoppedAfter": 0.5000000000000007,
+        "interpreterDone": false,
+        "travel": 0.7981907423092028,
+        "pose": [
+          -0.10000000000000009,
+          0,
+          -0.22063552991601093,
+          0
+        ],
+        "range": 0.06720552430287378,
+        "minHeight": 0,
+        "maxHeight": 0,
+        "finish": true,
+        "finishTime": 5.926334740330443,
+        "travelAtFinish": 0.53061718410363,
+        "stop": {
+          "source": "program",
+          "insideFinish": true,
+          "finishAccepted": true,
+          "time": 9.733333333333421,
+          "x": -0.10000000000000009,
+          "y": 0,
+          "z": -0.22063552991601093
+        },
+        "passed": [],
+        "held": [],
+        "placements": [],
+        "gripCycles": 0,
+        "contacts": [
+          "campus-ball"
+        ],
+        "traceSamples": 43,
+        "traceSha256": "b6883636f646486540b31032ef31387bae3c6e7e3c598518432c3a93479cd85a",
+        "sourceSha256": "3618559aed0eb46a740e75af51008acc2b7c3eeb9b7f948994c737efcc8116d8",
+        "payloads": [
+          {
+            "id": "campus-cube",
+            "x": -1.050010094751497,
+            "y": -0.0000019904270122730883,
+            "z": 0.15001488662144413
+          },
+          {
+            "id": "campus-ball",
+            "x": -0.10000000000000009,
+            "y": -0.0000020694361032788655,
+            "z": -0.3977370773528387
+          },
+          {
+            "id": "campus-can",
+            "x": 0.8555068863900048,
+            "y": -0.0000019273020940915875,
+            "z": 0.14580863687507073
+          }
+        ],
+        "drawPoints": 0
+      },
+      {
+        "id": "v24-ball-tennis",
+        "kind": "chassis-user-platform-wide",
+        "mode": "blocks",
+        "completeAt": 8.958333333333465,
+        "stoppedAfter": 0.5000000000000007,
+        "interpreterDone": true,
+        "travel": 0.7980893140393482,
+        "pose": [
+          -0.10000000000000009,
+          0,
+          -0.22106713726076288,
+          0
+        ],
+        "range": 0.9874328627392371,
+        "minHeight": 0,
+        "maxHeight": 0,
+        "finish": true,
+        "finishTime": 5.059074548553198,
+        "travelAtFinish": 0.5307896856625524,
+        "stop": {
+          "source": "program",
+          "insideFinish": true,
+          "finishAccepted": true,
+          "time": 8.958333333333465,
+          "x": -0.10000000000000009,
+          "y": 0,
+          "z": -0.22106713726076288
+        },
+        "passed": [],
+        "held": [],
+        "placements": [],
+        "gripCycles": 0,
+        "contacts": [
+          "campus-ball"
+        ],
+        "traceSamples": 38,
+        "traceSha256": "4c41a5d83601e6e5ddd10fb5f2f180b1553ef46f5a15351ba58adfd2548d491a",
+        "sourceSha256": null,
+        "payloads": [
+          {
+            "id": "campus-cube",
+            "x": -1.050010094751497,
+            "y": -0.0000019904270122730883,
+            "z": 0.15001488662144413
+          },
+          {
+            "id": "campus-ball",
+            "x": -0.10000000000000009,
+            "y": -0.00000206943727661113,
+            "z": -0.41667444825911737
+          },
+          {
+            "id": "campus-can",
+            "x": 0.8548783307459616,
+            "y": -0.0000054767444694764356,
+            "z": 0.14625328543592767
+          }
+        ],
+        "drawPoints": 0
+      },
+      {
+        "id": "v24-ball-tennis",
+        "kind": "chassis-user-platform-wide",
+        "mode": "cpp",
+        "completeAt": 8.966666666666798,
+        "stoppedAfter": 0.5000000000000007,
+        "interpreterDone": false,
+        "travel": 0.7980893140393482,
+        "pose": [
+          -0.10000000000000009,
+          0,
+          -0.22106713726076288,
+          0
+        ],
+        "range": 0.9874328627392371,
+        "minHeight": 0,
+        "maxHeight": 0,
+        "finish": true,
+        "finishTime": 5.059074548553198,
+        "travelAtFinish": 0.5307896856625524,
+        "stop": {
+          "source": "program",
+          "insideFinish": true,
+          "finishAccepted": true,
+          "time": 8.558333333333488,
+          "x": -0.10000000000000009,
+          "y": 0,
+          "z": -0.22106713726076288
+        },
+        "passed": [],
+        "held": [],
+        "placements": [],
+        "gripCycles": 0,
+        "contacts": [
+          "campus-ball"
+        ],
+        "traceSamples": 38,
+        "traceSha256": "e979abe91106fdaa28cae376678340fbcdd5a5f472c28948ee2786d5dcf7822d",
+        "sourceSha256": "41f01e60de627267206be5acccb00124dab460deb60f20f0af20556439edb1b0",
+        "payloads": [
+          {
+            "id": "campus-cube",
+            "x": -1.050010094751497,
+            "y": -0.0000019904270122730883,
+            "z": 0.15001488662144413
+          },
+          {
+            "id": "campus-ball",
+            "x": -0.10000000000000009,
+            "y": -0.00000206943727661113,
+            "z": -0.41667444825911737
+          },
+          {
+            "id": "campus-can",
+            "x": 0.8548859742576506,
+            "y": -0.000004352801848482579,
+            "z": 0.146251489889827
+          }
+        ],
+        "drawPoints": 0
+      },
+      {
+        "id": "v24-ball-tennis",
+        "kind": "chassis-user-platform-wide",
+        "mode": "python",
+        "completeAt": 8.966666666666798,
+        "stoppedAfter": 0.5000000000000007,
+        "interpreterDone": false,
+        "travel": 0.7980893140393482,
+        "pose": [
+          -0.10000000000000009,
+          0,
+          -0.22106713726076288,
+          0
+        ],
+        "range": 0.9874328627392371,
+        "minHeight": 0,
+        "maxHeight": 0,
+        "finish": true,
+        "finishTime": 5.059074548553198,
+        "travelAtFinish": 0.5307896856625524,
+        "stop": {
+          "source": "program",
+          "insideFinish": true,
+          "finishAccepted": true,
+          "time": 8.558333333333488,
+          "x": -0.10000000000000009,
+          "y": 0,
+          "z": -0.22106713726076288
+        },
+        "passed": [],
+        "held": [],
+        "placements": [],
+        "gripCycles": 0,
+        "contacts": [
+          "campus-ball"
+        ],
+        "traceSamples": 38,
+        "traceSha256": "e979abe91106fdaa28cae376678340fbcdd5a5f472c28948ee2786d5dcf7822d",
+        "sourceSha256": "417e0f9300ae54d8c80f843fa706b41a78c38d03a876ac6975462e9b098e41da",
+        "payloads": [
+          {
+            "id": "campus-cube",
+            "x": -1.050010094751497,
+            "y": -0.0000019904270122730883,
+            "z": 0.15001488662144413
+          },
+          {
+            "id": "campus-ball",
+            "x": -0.10000000000000009,
+            "y": -0.00000206943727661113,
+            "z": -0.41667444825911737
+          },
+          {
+            "id": "campus-can",
+            "x": 0.8548859742576506,
+            "y": -0.000004352801848482579,
+            "z": 0.146251489889827
+          }
+        ],
+        "drawPoints": 0
+      },
+      {
+        "id": "v24-campus-mission",
+        "kind": "chassis-round-160",
+        "mode": "blocks",
+        "completeAt": 53.13333333333096,
+        "stoppedAfter": 0.5000000000000007,
+        "interpreterDone": true,
+        "travel": 8.043368539324996,
+        "pose": [
+          -0.46398698610542877,
+          0,
+          -3.5632027010469227,
+          -1.5905022871670198
+        ],
+        "range": 0.17403582333348036,
+        "minHeight": 0,
+        "maxHeight": 0.2,
+        "finish": true,
+        "finishTime": 50.18524297100811,
+        "travelAtFinish": 7.83791952034543,
+        "stop": {
+          "source": "program",
+          "insideFinish": true,
+          "finishAccepted": true,
+          "time": 53.13333333333096,
+          "x": -0.46398698610542877,
+          "y": 0,
+          "z": -3.5632027010469227
+        },
+        "passed": [
+          "campus-level-checkpoint-0",
+          "campus-level-checkpoint-1",
+          "campus-level-checkpoint-2"
+        ],
+        "held": [],
+        "placements": [],
+        "gripCycles": 0,
+        "contacts": [
+          "campus-ball",
+          "campus-sample-can-500-full",
+          "campus-can",
+          "campus-level-cargo"
+        ],
+        "traceSamples": 215,
+        "traceSha256": "fe687c0ed420542ef36dcaa20b32e09ac27d57de1fa59c8b3219701017d3377c",
+        "sourceSha256": null,
+        "payloads": [
+          {
+            "id": "campus-cube",
+            "x": 2.0999899052485054,
+            "y": -0.0000019904270122730883,
+            "z": 3.7000148866214433
+          },
+          {
+            "id": "campus-ball",
+            "x": 3.05,
+            "y": -0.0000020213501261967526,
+            "z": 3.7
+          },
+          {
+            "id": "campus-can",
+            "x": 4.027728752739968,
+            "y": -4.0893792531415674e-7,
+            "z": 3.682056871309989
+          }
+        ],
+        "drawPoints": 0
+      },
+      {
+        "id": "v24-campus-mission",
+        "kind": "chassis-round-160",
+        "mode": "cpp",
+        "completeAt": 53.08333333333096,
+        "stoppedAfter": 0.5000000000000007,
+        "interpreterDone": false,
+        "travel": 8.039065206766253,
+        "pose": [
+          -0.4608157441464977,
+          0,
+          -3.560268647519551,
+          -1.5962395358473715
+        ],
+        "range": 0.1708961402853195,
+        "minHeight": 0,
+        "maxHeight": 0.2,
+        "finish": true,
+        "finishTime": 50.09288724829295,
+        "travelAtFinish": 7.830482008003648,
+        "stop": {
+          "source": "program",
+          "insideFinish": true,
+          "finishAccepted": true,
+          "time": 52.69166666666432,
+          "x": -0.4608157441464977,
+          "y": 0,
+          "z": -3.560268647519551
+        },
+        "passed": [
+          "campus-level-checkpoint-0",
+          "campus-level-checkpoint-1",
+          "campus-level-checkpoint-2"
+        ],
+        "held": [],
+        "placements": [],
+        "gripCycles": 0,
+        "contacts": [
+          "campus-ball",
+          "campus-sample-can-500-full",
+          "campus-can",
+          "campus-level-cargo"
+        ],
+        "traceSamples": 215,
+        "traceSha256": "1bc35c30c84322195b1cd27d016fe9a524b554296077190d956b782d470ce2a5",
+        "sourceSha256": "fb9958b228d03c86b480331670bef2fb42363052b1042fd3837b6b8293fce038",
+        "payloads": [
+          {
+            "id": "campus-cube",
+            "x": 2.0999899052485054,
+            "y": -0.0000019904270122730883,
+            "z": 3.7000148866214433
+          },
+          {
+            "id": "campus-ball",
+            "x": 3.05,
+            "y": -0.0000020213501261967526,
+            "z": 3.7
+          },
+          {
+            "id": "campus-can",
+            "x": 4.027708818034499,
+            "y": -0.0000031376416122011475,
+            "z": 3.6820748970881327
+          }
+        ],
+        "drawPoints": 0
+      },
+      {
+        "id": "v24-campus-mission",
+        "kind": "chassis-round-160",
+        "mode": "python",
+        "completeAt": 53.08333333333096,
+        "stoppedAfter": 0.5000000000000007,
+        "interpreterDone": false,
+        "travel": 8.039065206766253,
+        "pose": [
+          -0.4608157441464977,
+          0,
+          -3.560268647519551,
+          -1.5962395358473715
+        ],
+        "range": 0.1708961402853195,
+        "minHeight": 0,
+        "maxHeight": 0.2,
+        "finish": true,
+        "finishTime": 50.09288724829295,
+        "travelAtFinish": 7.830482008003648,
+        "stop": {
+          "source": "program",
+          "insideFinish": true,
+          "finishAccepted": true,
+          "time": 52.69166666666432,
+          "x": -0.4608157441464977,
+          "y": 0,
+          "z": -3.560268647519551
+        },
+        "passed": [
+          "campus-level-checkpoint-0",
+          "campus-level-checkpoint-1",
+          "campus-level-checkpoint-2"
+        ],
+        "held": [],
+        "placements": [],
+        "gripCycles": 0,
+        "contacts": [
+          "campus-ball",
+          "campus-sample-can-500-full",
+          "campus-can",
+          "campus-level-cargo"
+        ],
+        "traceSamples": 215,
+        "traceSha256": "1bc35c30c84322195b1cd27d016fe9a524b554296077190d956b782d470ce2a5",
+        "sourceSha256": "1e788fed7226b5f282ed85b1557c4f62eba78c15cc549585cb8cbcd9ef20f7ff",
+        "payloads": [
+          {
+            "id": "campus-cube",
+            "x": 2.0999899052485054,
+            "y": -0.0000019904270122730883,
+            "z": 3.7000148866214433
+          },
+          {
+            "id": "campus-ball",
+            "x": 3.05,
+            "y": -0.0000020213501261967526,
+            "z": 3.7
+          },
+          {
+            "id": "campus-can",
+            "x": 4.027708818034499,
+            "y": -0.0000031376416122011475,
+            "z": 3.6820748970881327
+          }
+        ],
+        "drawPoints": 0
+      },
+      {
+        "id": "v24-campus-mission",
+        "kind": "chassis-user-platform-wide",
+        "mode": "blocks",
+        "completeAt": 41.59999999999828,
+        "stoppedAfter": 0.5000000000000007,
+        "interpreterDone": true,
+        "travel": 8.025635433667716,
+        "pose": [
+          -0.47841140572351354,
+          0,
+          -3.5723709383830364,
+          -1.5848931963483275
+        ],
+        "range": 0.17443782909883015,
+        "minHeight": 0,
+        "maxHeight": 0.2,
+        "finish": true,
+        "finishTime": 39.11639523631332,
+        "travelAtFinish": 7.834057916495224,
+        "stop": {
+          "source": "program",
+          "insideFinish": true,
+          "finishAccepted": true,
+          "time": 41.59999999999828,
+          "x": -0.47841140572351354,
+          "y": 0,
+          "z": -3.5723709383830364
+        },
+        "passed": [
+          "campus-level-checkpoint-0",
+          "campus-level-checkpoint-1",
+          "campus-level-checkpoint-2"
+        ],
+        "held": [],
+        "placements": [],
+        "gripCycles": 0,
+        "contacts": [
+          "campus-ball",
+          "campus-sample-can-500-full",
+          "campus-can",
+          "campus-level-cargo"
+        ],
+        "traceSamples": 169,
+        "traceSha256": "7451a3510af9062d559040ed5eb520c28e2c5df6fdf6f18db134d9a3d5fbb815",
+        "sourceSha256": null,
+        "payloads": [
+          {
+            "id": "campus-cube",
+            "x": 2.0999899052485054,
+            "y": -0.0000019904270122730883,
+            "z": 3.7000148866214433
+          },
+          {
+            "id": "campus-ball",
+            "x": 3.05,
+            "y": -0.0000020213501261967526,
+            "z": 3.7
+          },
+          {
+            "id": "campus-can",
+            "x": 4.0220531069734315,
+            "y": 0.0000017062808876019964,
+            "z": 3.685951826565494
+          }
+        ],
+        "drawPoints": 0
+      },
+      {
+        "id": "v24-campus-mission",
+        "kind": "chassis-user-platform-wide",
+        "mode": "cpp",
+        "completeAt": 41.8833333333316,
+        "stoppedAfter": 0.5000000000000007,
+        "interpreterDone": false,
+        "travel": 8.056154594197727,
+        "pose": [
+          -0.47299230760864697,
+          0,
+          -3.5793024075499282,
+          -1.5598971114020113
+        ],
+        "range": 0.16900778069234468,
+        "minHeight": 0,
+        "maxHeight": 0.2,
+        "finish": true,
+        "finishTime": 39.342639639035,
+        "travelAtFinish": 7.859951960253813,
+        "stop": {
+          "source": "program",
+          "insideFinish": true,
+          "finishAccepted": true,
+          "time": 41.491666666664955,
+          "x": -0.47299230760864697,
+          "y": 0,
+          "z": -3.5793024075499282
+        },
+        "passed": [
+          "campus-level-checkpoint-0",
+          "campus-level-checkpoint-1",
+          "campus-level-checkpoint-2"
+        ],
+        "held": [],
+        "placements": [],
+        "gripCycles": 0,
+        "contacts": [
+          "campus-ball",
+          "campus-sample-can-500-full",
+          "campus-can",
+          "campus-level-cargo"
+        ],
+        "traceSamples": 170,
+        "traceSha256": "8bd24caa961d898e42186e746060485ca864ca6e28b4b47cabdb82da2eab3c63",
+        "sourceSha256": "d15f7fe537aa79bdfadd1442bb9d07d19ce14cdbfa1851dffe867a386b2ee432",
+        "payloads": [
+          {
+            "id": "campus-cube",
+            "x": 2.0999899052485054,
+            "y": -0.0000019904270122730883,
+            "z": 3.7000148866214433
+          },
+          {
+            "id": "campus-ball",
+            "x": 3.05,
+            "y": -0.0000020213501261967526,
+            "z": 3.7
+          },
+          {
+            "id": "campus-can",
+            "x": 4.022168815977147,
+            "y": -0.000005028350761666911,
+            "z": 3.685853852620182
+          }
+        ],
+        "drawPoints": 0
+      },
+      {
+        "id": "v24-campus-mission",
+        "kind": "chassis-user-platform-wide",
+        "mode": "python",
+        "completeAt": 41.8833333333316,
+        "stoppedAfter": 0.5000000000000007,
+        "interpreterDone": false,
+        "travel": 8.056154594197727,
+        "pose": [
+          -0.47299230760864697,
+          0,
+          -3.5793024075499282,
+          -1.5598971114020113
+        ],
+        "range": 0.16900778069234468,
+        "minHeight": 0,
+        "maxHeight": 0.2,
+        "finish": true,
+        "finishTime": 39.342639639035,
+        "travelAtFinish": 7.859951960253813,
+        "stop": {
+          "source": "program",
+          "insideFinish": true,
+          "finishAccepted": true,
+          "time": 41.491666666664955,
+          "x": -0.47299230760864697,
+          "y": 0,
+          "z": -3.5793024075499282
+        },
+        "passed": [
+          "campus-level-checkpoint-0",
+          "campus-level-checkpoint-1",
+          "campus-level-checkpoint-2"
+        ],
+        "held": [],
+        "placements": [],
+        "gripCycles": 0,
+        "contacts": [
+          "campus-ball",
+          "campus-sample-can-500-full",
+          "campus-can",
+          "campus-level-cargo"
+        ],
+        "traceSamples": 170,
+        "traceSha256": "8bd24caa961d898e42186e746060485ca864ca6e28b4b47cabdb82da2eab3c63",
+        "sourceSha256": "16f8f05b557f9267b4aff7672d56c550ec9e0f87f634389eae2ef625a52844fe",
+        "payloads": [
+          {
+            "id": "campus-cube",
+            "x": 2.0999899052485054,
+            "y": -0.0000019904270122730883,
+            "z": 3.7000148866214433
+          },
+          {
+            "id": "campus-ball",
+            "x": 3.05,
+            "y": -0.0000020213501261967526,
+            "z": 3.7
+          },
+          {
+            "id": "campus-can",
+            "x": 4.022168815977147,
+            "y": -0.000005028350761666911,
+            "z": 3.685853852620182
+          }
+        ],
+        "drawPoints": 0
+      },
+      {
         "id": "v24-forward-time",
         "kind": "chassis-round-160",
         "mode": "blocks",
@@ -4311,7 +5727,7 @@
           3.500606153672751,
           0
         ],
-        "range": 4,
+        "range": 2.815526859011088,
         "minHeight": 0,
         "maxHeight": 0,
         "finish": true,
@@ -4335,7 +5751,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 15,
-        "traceSha256": "ac0e787a14ef79464d8031b01b4810d101a612548d61f361482af402240dbe5f",
+        "traceSha256": "4237dda0bcc2dfe874aac682fe153f00c31496e4676deb43e03ab051a54742c9",
         "sourceSha256": null,
         "payloads": [
           {
@@ -4373,7 +5789,7 @@
           3.500593725009245,
           0
         ],
-        "range": 4,
+        "range": 2.815526859011088,
         "minHeight": 0,
         "maxHeight": 0,
         "finish": true,
@@ -4397,7 +5813,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 15,
-        "traceSha256": "7456a52b98d16a7fc028ca55eb90b39ea126c355ddcd1d88b55a9cfef43f4da3",
+        "traceSha256": "16f42c0e26c016f950304102f1c42c04f7b5cb43995794a36fc2a1c59083e079",
         "sourceSha256": "c1a24df13255a5b10087a890f0468fb9a488fa5f027ac181ff8f7484a04d74d7",
         "payloads": [
           {
@@ -4435,7 +5851,7 @@
           3.500593725009245,
           0
         ],
-        "range": 4,
+        "range": 2.815526859011088,
         "minHeight": 0,
         "maxHeight": 0,
         "finish": true,
@@ -4459,7 +5875,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 15,
-        "traceSha256": "7456a52b98d16a7fc028ca55eb90b39ea126c355ddcd1d88b55a9cfef43f4da3",
+        "traceSha256": "16f42c0e26c016f950304102f1c42c04f7b5cb43995794a36fc2a1c59083e079",
         "sourceSha256": "c011081770070d3a6674700ba12a24c3bbf4cfcef4ad1dbe8ab709dc21d18788",
         "payloads": [
           {
@@ -4497,7 +5913,7 @@
           3.5012249155580193,
           0
         ],
-        "range": 4,
+        "range": 2.815526859011088,
         "minHeight": 0,
         "maxHeight": 0,
         "finish": true,
@@ -4521,7 +5937,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 15,
-        "traceSha256": "bc1f4f51cdd680b7c571bf7497b05fc3e3bae9625edd12787dc443196def9857",
+        "traceSha256": "4820d2ba10c4e187bcb371b8d40f6e52bbe854d4c801e2440f02f8289fe2571a",
         "sourceSha256": null,
         "payloads": [
           {
@@ -4559,7 +5975,7 @@
           3.501212370519188,
           0
         ],
-        "range": 4,
+        "range": 2.815526859011088,
         "minHeight": 0,
         "maxHeight": 0,
         "finish": true,
@@ -4583,7 +5999,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 15,
-        "traceSha256": "f667341cc44c0d4a50d301e4b5aa109465dc8d48de6571bb692dc6c8d15911e4",
+        "traceSha256": "442f2f0e2da7285dd63ff3977b73fc678f572565aae4f39257a21aa153a92d30",
         "sourceSha256": "d8cb61239511550fe2212354f020ea1dbdceb851743e15689ef8617912fb1ae3",
         "payloads": [
           {
@@ -4621,7 +6037,7 @@
           3.501212370519188,
           0
         ],
-        "range": 4,
+        "range": 2.815526859011088,
         "minHeight": 0,
         "maxHeight": 0,
         "finish": true,
@@ -4645,7 +6061,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 15,
-        "traceSha256": "f667341cc44c0d4a50d301e4b5aa109465dc8d48de6571bb692dc6c8d15911e4",
+        "traceSha256": "442f2f0e2da7285dd63ff3977b73fc678f572565aae4f39257a21aa153a92d30",
         "sourceSha256": "4b3e1e04118fbb97313fd1bfa554bf5fdec54bd04a6c4b4fa50eda4652de6812",
         "payloads": [
           {
@@ -4667,6 +6083,534 @@
             "z": 3.698532484451931
           }
         ],
+        "drawPoints": 0
+      },
+      {
+        "id": "v24-levels-encoder",
+        "kind": "chassis-round-160",
+        "mode": "blocks",
+        "completeAt": 29.524999999998965,
+        "stoppedAfter": 0.5000000000000007,
+        "interpreterDone": true,
+        "travel": 6.710590529990671,
+        "pose": [
+          0,
+          0,
+          -2.7105905299906228,
+          0
+        ],
+        "range": 0.28689464294297995,
+        "minHeight": 0,
+        "maxHeight": 0.2,
+        "finish": true,
+        "finishTime": 28.393774184432996,
+        "travelAtFinish": 6.551483799364364,
+        "stop": {
+          "source": "program",
+          "insideFinish": true,
+          "finishAccepted": true,
+          "time": 29.524999999998965,
+          "x": 0,
+          "y": 0,
+          "z": -2.7105905299906228
+        },
+        "passed": [
+          "campus-level-checkpoint-0",
+          "campus-level-checkpoint-1",
+          "campus-level-checkpoint-2"
+        ],
+        "held": [],
+        "placements": [],
+        "gripCycles": 0,
+        "contacts": [],
+        "traceSamples": 121,
+        "traceSha256": "98590ad56aef0b38851b273650cbced9b4edd09846c90321405f11b44b264274",
+        "sourceSha256": null,
+        "payloads": [],
+        "drawPoints": 0
+      },
+      {
+        "id": "v24-levels-encoder",
+        "kind": "chassis-round-160",
+        "mode": "cpp",
+        "completeAt": 29.533333333332298,
+        "stoppedAfter": 0.5000000000000007,
+        "interpreterDone": false,
+        "travel": 6.710590529990671,
+        "pose": [
+          0,
+          0,
+          -2.7105905299906228,
+          0
+        ],
+        "range": 0.28689464294297995,
+        "minHeight": 0,
+        "maxHeight": 0.2,
+        "finish": true,
+        "finishTime": 28.393774184432996,
+        "travelAtFinish": 6.551483799364364,
+        "stop": {
+          "source": "program",
+          "insideFinish": true,
+          "finishAccepted": true,
+          "time": 29.4833333333323,
+          "x": 0,
+          "y": 0,
+          "z": -2.7105905299906228
+        },
+        "passed": [
+          "campus-level-checkpoint-0",
+          "campus-level-checkpoint-1",
+          "campus-level-checkpoint-2"
+        ],
+        "held": [],
+        "placements": [],
+        "gripCycles": 0,
+        "contacts": [],
+        "traceSamples": 121,
+        "traceSha256": "707cff3b62060b9966c4331b433fb7fd859e2ba8bba10d4a9e57c3becaf055ce",
+        "sourceSha256": "9dd431b7df0910944a6b350702b61f75b4760d3527bf0cd7f10f5f5cbee131c8",
+        "payloads": [],
+        "drawPoints": 0
+      },
+      {
+        "id": "v24-levels-encoder",
+        "kind": "chassis-round-160",
+        "mode": "python",
+        "completeAt": 29.533333333332298,
+        "stoppedAfter": 0.5000000000000007,
+        "interpreterDone": false,
+        "travel": 6.710590529990671,
+        "pose": [
+          0,
+          0,
+          -2.7105905299906228,
+          0
+        ],
+        "range": 0.28689464294297995,
+        "minHeight": 0,
+        "maxHeight": 0.2,
+        "finish": true,
+        "finishTime": 28.393774184432996,
+        "travelAtFinish": 6.551483799364364,
+        "stop": {
+          "source": "program",
+          "insideFinish": true,
+          "finishAccepted": true,
+          "time": 29.4833333333323,
+          "x": 0,
+          "y": 0,
+          "z": -2.7105905299906228
+        },
+        "passed": [
+          "campus-level-checkpoint-0",
+          "campus-level-checkpoint-1",
+          "campus-level-checkpoint-2"
+        ],
+        "held": [],
+        "placements": [],
+        "gripCycles": 0,
+        "contacts": [],
+        "traceSamples": 121,
+        "traceSha256": "707cff3b62060b9966c4331b433fb7fd859e2ba8bba10d4a9e57c3becaf055ce",
+        "sourceSha256": "f3dfba0fb4ccb2d305e30a8bd77c67b088e6d73a949df230d92552c19675f33b",
+        "payloads": [],
+        "drawPoints": 0
+      },
+      {
+        "id": "v24-levels-encoder",
+        "kind": "chassis-user-platform-wide",
+        "mode": "blocks",
+        "completeAt": 16.449999999999708,
+        "stoppedAfter": 0.5000000000000007,
+        "interpreterDone": true,
+        "travel": 6.72069327894348,
+        "pose": [
+          0,
+          0,
+          -2.7206932789434735,
+          0
+        ],
+        "range": 1.587806721056527,
+        "minHeight": 0,
+        "maxHeight": 0.2,
+        "finish": true,
+        "finishTime": 15.59668593996191,
+        "travelAtFinish": 6.551442305483107,
+        "stop": {
+          "source": "program",
+          "insideFinish": true,
+          "finishAccepted": true,
+          "time": 16.449999999999708,
+          "x": 0,
+          "y": 0,
+          "z": -2.7206932789434735
+        },
+        "passed": [
+          "campus-level-checkpoint-0",
+          "campus-level-checkpoint-1",
+          "campus-level-checkpoint-2"
+        ],
+        "held": [],
+        "placements": [],
+        "gripCycles": 0,
+        "contacts": [],
+        "traceSamples": 68,
+        "traceSha256": "630de3c73b43e236b724b805462fbcc2b7523c4d437f55b725f9684ccd754b9c",
+        "sourceSha256": null,
+        "payloads": [],
+        "drawPoints": 0
+      },
+      {
+        "id": "v24-levels-encoder",
+        "kind": "chassis-user-platform-wide",
+        "mode": "cpp",
+        "completeAt": 16.466666666666374,
+        "stoppedAfter": 0.5000000000000007,
+        "interpreterDone": false,
+        "travel": 6.7242715522425645,
+        "pose": [
+          0,
+          0,
+          -2.7242715522425582,
+          0
+        ],
+        "range": 1.5842284477574422,
+        "minHeight": 0,
+        "maxHeight": 0.2,
+        "finish": true,
+        "finishTime": 15.59668593996191,
+        "travelAtFinish": 6.551442305483107,
+        "stop": {
+          "source": "program",
+          "insideFinish": true,
+          "finishAccepted": true,
+          "time": 16.441666666666375,
+          "x": 0,
+          "y": 0,
+          "z": -2.7242715522425582
+        },
+        "passed": [
+          "campus-level-checkpoint-0",
+          "campus-level-checkpoint-1",
+          "campus-level-checkpoint-2"
+        ],
+        "held": [],
+        "placements": [],
+        "gripCycles": 0,
+        "contacts": [],
+        "traceSamples": 68,
+        "traceSha256": "a5422d15ade1ff9bf57ee208e14b3563215fbfa9cfa9e3fc4de24bacbade135c",
+        "sourceSha256": "dcac29780bbc64c209774e708b0d8c607b748fabf10f2f2e498a6edb23afaf70",
+        "payloads": [],
+        "drawPoints": 0
+      },
+      {
+        "id": "v24-levels-encoder",
+        "kind": "chassis-user-platform-wide",
+        "mode": "python",
+        "completeAt": 16.466666666666374,
+        "stoppedAfter": 0.5000000000000007,
+        "interpreterDone": false,
+        "travel": 6.7242715522425645,
+        "pose": [
+          0,
+          0,
+          -2.7242715522425582,
+          0
+        ],
+        "range": 1.5842284477574422,
+        "minHeight": 0,
+        "maxHeight": 0.2,
+        "finish": true,
+        "finishTime": 15.59668593996191,
+        "travelAtFinish": 6.551442305483107,
+        "stop": {
+          "source": "program",
+          "insideFinish": true,
+          "finishAccepted": true,
+          "time": 16.441666666666375,
+          "x": 0,
+          "y": 0,
+          "z": -2.7242715522425582
+        },
+        "passed": [
+          "campus-level-checkpoint-0",
+          "campus-level-checkpoint-1",
+          "campus-level-checkpoint-2"
+        ],
+        "held": [],
+        "placements": [],
+        "gripCycles": 0,
+        "contacts": [],
+        "traceSamples": 68,
+        "traceSha256": "a5422d15ade1ff9bf57ee208e14b3563215fbfa9cfa9e3fc4de24bacbade135c",
+        "sourceSha256": "c3ee72b0e77727de89ac963383f7043b40ef37c3c742ff5b96ea7fa8a806f829",
+        "payloads": [],
+        "drawPoints": 0
+      },
+      {
+        "id": "v24-levels-line",
+        "kind": "chassis-round-160",
+        "mode": "blocks",
+        "completeAt": 35.49999999999863,
+        "stoppedAfter": 0.5000000000000007,
+        "interpreterDone": true,
+        "travel": 6.713697276127378,
+        "pose": [
+          0.0002519536864264139,
+          0,
+          -2.6983489735583643,
+          0.0062684633467112024
+        ],
+        "range": 0.29914240024155403,
+        "minHeight": 0,
+        "maxHeight": 0.2,
+        "finish": true,
+        "finishTime": 34.620116488319496,
+        "travelAtFinish": 6.566509297813316,
+        "stop": {
+          "source": "program",
+          "insideFinish": true,
+          "finishAccepted": true,
+          "time": 35.49999999999863,
+          "x": 0.0002519536864264139,
+          "y": 0,
+          "z": -2.6983489735583643
+        },
+        "passed": [
+          "campus-level-checkpoint-0",
+          "campus-level-checkpoint-1",
+          "campus-level-checkpoint-2"
+        ],
+        "held": [],
+        "placements": [],
+        "gripCycles": 0,
+        "contacts": [],
+        "traceSamples": 144,
+        "traceSha256": "ef3eb07d83ca239fa249511d1a43877a70e7b932f7857a4853bda641caaca98d",
+        "sourceSha256": null,
+        "payloads": [],
+        "drawPoints": 0
+      },
+      {
+        "id": "v24-levels-line",
+        "kind": "chassis-round-160",
+        "mode": "cpp",
+        "completeAt": 35.49999999999863,
+        "stoppedAfter": 0.5000000000000007,
+        "interpreterDone": false,
+        "travel": 6.711737760659837,
+        "pose": [
+          -0.0009138558149406523,
+          0,
+          -2.696200728309218,
+          -0.0023532391200249254
+        ],
+        "range": 0.3012854934303487,
+        "minHeight": 0,
+        "maxHeight": 0.2,
+        "finish": true,
+        "finishTime": 34.62089165636376,
+        "travelAtFinish": 6.566515798995704,
+        "stop": {
+          "source": "program",
+          "insideFinish": true,
+          "finishAccepted": true,
+          "time": 35.64999999999862,
+          "x": -0.0009138558149406523,
+          "y": 0,
+          "z": -2.696200728309218
+        },
+        "passed": [
+          "campus-level-checkpoint-0",
+          "campus-level-checkpoint-1",
+          "campus-level-checkpoint-2"
+        ],
+        "held": [],
+        "placements": [],
+        "gripCycles": 0,
+        "contacts": [],
+        "traceSamples": 144,
+        "traceSha256": "c71862e94058ba9b5b978d3d2b65ea58c7a56a4bb5d74daf999032d6a227386b",
+        "sourceSha256": "f4e854ed0f37955f9323d36e838aef5706e07d728909c085a9f1790f8c2b2606",
+        "payloads": [],
+        "drawPoints": 0
+      },
+      {
+        "id": "v24-levels-line",
+        "kind": "chassis-round-160",
+        "mode": "python",
+        "completeAt": 35.49999999999863,
+        "stoppedAfter": 0.5000000000000007,
+        "interpreterDone": false,
+        "travel": 6.711737760659837,
+        "pose": [
+          -0.0009138558149406523,
+          0,
+          -2.696200728309218,
+          -0.0023532391200249254
+        ],
+        "range": 0.3012854934303487,
+        "minHeight": 0,
+        "maxHeight": 0.2,
+        "finish": true,
+        "finishTime": 34.62089165636376,
+        "travelAtFinish": 6.566515798995704,
+        "stop": {
+          "source": "program",
+          "insideFinish": true,
+          "finishAccepted": true,
+          "time": 35.64999999999862,
+          "x": -0.0009138558149406523,
+          "y": 0,
+          "z": -2.696200728309218
+        },
+        "passed": [
+          "campus-level-checkpoint-0",
+          "campus-level-checkpoint-1",
+          "campus-level-checkpoint-2"
+        ],
+        "held": [],
+        "placements": [],
+        "gripCycles": 0,
+        "contacts": [],
+        "traceSamples": 144,
+        "traceSha256": "c71862e94058ba9b5b978d3d2b65ea58c7a56a4bb5d74daf999032d6a227386b",
+        "sourceSha256": "0ede33655b56b98e731366363097cbe0a92cf8731623d08cb862431fb7222a56",
+        "payloads": [],
+        "drawPoints": 0
+      },
+      {
+        "id": "v24-levels-line",
+        "kind": "chassis-user-platform-wide",
+        "mode": "blocks",
+        "completeAt": 24.67499999999924,
+        "stoppedAfter": 0.5000000000000007,
+        "interpreterDone": true,
+        "travel": 6.721655903493489,
+        "pose": [
+          0.0014755577971433437,
+          0,
+          -2.7047034222422934,
+          -0.005702435329202188
+        ],
+        "range": 1.6038241417621564,
+        "minHeight": 0,
+        "maxHeight": 0.2,
+        "finish": true,
+        "finishTime": 24.058843570849415,
+        "travelAtFinish": 6.570352271912546,
+        "stop": {
+          "source": "program",
+          "insideFinish": true,
+          "finishAccepted": true,
+          "time": 24.67499999999924,
+          "x": 0.0014755577971433437,
+          "y": 0,
+          "z": -2.7047034222422934
+        },
+        "passed": [
+          "campus-level-checkpoint-0",
+          "campus-level-checkpoint-1",
+          "campus-level-checkpoint-2"
+        ],
+        "held": [],
+        "placements": [],
+        "gripCycles": 0,
+        "contacts": [],
+        "traceSamples": 101,
+        "traceSha256": "b5f0e90730249a369ff18d221eb2f04410ce8fb5a2331be0c713a73e2bc51ce7",
+        "sourceSha256": null,
+        "payloads": [],
+        "drawPoints": 0
+      },
+      {
+        "id": "v24-levels-line",
+        "kind": "chassis-user-platform-wide",
+        "mode": "cpp",
+        "completeAt": 24.683333333332573,
+        "stoppedAfter": 0.5000000000000007,
+        "interpreterDone": false,
+        "travel": 6.721694391251229,
+        "pose": [
+          -0.0018500145692434773,
+          0,
+          -2.704848495851812,
+          0.019293649469343872
+        ],
+        "range": 1.6037710509331056,
+        "minHeight": 0,
+        "maxHeight": 0.2,
+        "finish": true,
+        "finishTime": 24.058515241726177,
+        "travelAtFinish": 6.5703619536262705,
+        "stop": {
+          "source": "program",
+          "insideFinish": true,
+          "finishAccepted": true,
+          "time": 24.858333333332563,
+          "x": -0.0018500145692434773,
+          "y": 0,
+          "z": -2.704848495851812
+        },
+        "passed": [
+          "campus-level-checkpoint-0",
+          "campus-level-checkpoint-1",
+          "campus-level-checkpoint-2"
+        ],
+        "held": [],
+        "placements": [],
+        "gripCycles": 0,
+        "contacts": [],
+        "traceSamples": 101,
+        "traceSha256": "f2a55f8af463d5569b2fc131921e77cdd4be623bc2390f39bd151da4ed77dd59",
+        "sourceSha256": "8cf0dd19d79896e34b753d9a23ea36acc70c0679e80ef29ef1854d44b2a9b548",
+        "payloads": [],
+        "drawPoints": 0
+      },
+      {
+        "id": "v24-levels-line",
+        "kind": "chassis-user-platform-wide",
+        "mode": "python",
+        "completeAt": 24.683333333332573,
+        "stoppedAfter": 0.5000000000000007,
+        "interpreterDone": false,
+        "travel": 6.721694391251229,
+        "pose": [
+          -0.0018500145692434773,
+          0,
+          -2.704848495851812,
+          0.019293649469343872
+        ],
+        "range": 1.6037710509331056,
+        "minHeight": 0,
+        "maxHeight": 0.2,
+        "finish": true,
+        "finishTime": 24.058515241726177,
+        "travelAtFinish": 6.5703619536262705,
+        "stop": {
+          "source": "program",
+          "insideFinish": true,
+          "finishAccepted": true,
+          "time": 24.858333333332563,
+          "x": -0.0018500145692434773,
+          "y": 0,
+          "z": -2.704848495851812
+        },
+        "passed": [
+          "campus-level-checkpoint-0",
+          "campus-level-checkpoint-1",
+          "campus-level-checkpoint-2"
+        ],
+        "held": [],
+        "placements": [],
+        "gripCycles": 0,
+        "contacts": [],
+        "traceSamples": 101,
+        "traceSha256": "f2a55f8af463d5569b2fc131921e77cdd4be623bc2390f39bd151da4ed77dd59",
+        "sourceSha256": "14aef4f437765331d521a15c837e352d538136d0fa272edf195b2471faa6b586",
+        "payloads": [],
         "drawPoints": 0
       },
       {
@@ -4708,7 +6652,7 @@
           "campus-can"
         ],
         "traceSamples": 113,
-        "traceSha256": "e66ecfea2fab471f5b10a3e76735ea4c9ddd2307c198957ef5c9046d222dddb8",
+        "traceSha256": "75ac08998227b1fd0b8882e99a0c83212f03edbb5f6dff34e83f1b5b4f8257e9",
         "sourceSha256": null,
         "payloads": [
           {
@@ -4771,7 +6715,7 @@
           "campus-can"
         ],
         "traceSamples": 113,
-        "traceSha256": "45c8f44d03714dd89b6ceb4a2e38f5ef5141910898ca611462f94cc90eef54c5",
+        "traceSha256": "8c823dd30ed16a24992aa4d92d795b4701c56c286e2d58634233948fe901e213",
         "sourceSha256": "9f0e5a79def695e08759d4dcbc16de4a06a0910224810f492ef8b9dd9df08169",
         "payloads": [
           {
@@ -4834,7 +6778,7 @@
           "campus-can"
         ],
         "traceSamples": 113,
-        "traceSha256": "45c8f44d03714dd89b6ceb4a2e38f5ef5141910898ca611462f94cc90eef54c5",
+        "traceSha256": "8c823dd30ed16a24992aa4d92d795b4701c56c286e2d58634233948fe901e213",
         "sourceSha256": "561d5c0fd7337f43046c9bf01474922e6fc684761ac96d9c123a93d2975fa7a4",
         "payloads": [
           {
@@ -4897,7 +6841,7 @@
           "campus-can"
         ],
         "traceSamples": 112,
-        "traceSha256": "0c9f3c333574295fa07be3156a3eda7bd51df0e7d5ef5bb55a383a0f18da2ae7",
+        "traceSha256": "aa4883f27faac3a02c0fa324f5a0fe173d3c0b04f4f0fe894b8ae5995f0afbaa",
         "sourceSha256": null,
         "payloads": [
           {
@@ -4960,7 +6904,7 @@
           "campus-can"
         ],
         "traceSamples": 112,
-        "traceSha256": "b8cf2109f6c1ab2627c868698678165685cb88ad6797c442ffd3c83209df388a",
+        "traceSha256": "8948fec8044083870b33b851e20c3f43fb067de9508d92aad6f9b4fb094d2432",
         "sourceSha256": "83d0148d2f213dcbf33d73b12b860a1c1a9507dfda722ae5797f20edf7bbe9da",
         "payloads": [
           {
@@ -5023,7 +6967,7 @@
           "campus-can"
         ],
         "traceSamples": 112,
-        "traceSha256": "b8cf2109f6c1ab2627c868698678165685cb88ad6797c442ffd3c83209df388a",
+        "traceSha256": "8948fec8044083870b33b851e20c3f43fb067de9508d92aad6f9b4fb094d2432",
         "sourceSha256": "5a6cbdaf3ef02cf1dcb046c1173f78f8f5345144c5be64d06a2abff932994148",
         "payloads": [
           {
@@ -5086,7 +7030,7 @@
           "campus-can"
         ],
         "traceSamples": 113,
-        "traceSha256": "5bf39808fc837d0fba039855c608bb65fcd8ba75777901d612300edfd2022289",
+        "traceSha256": "b43debb89be869b6876433cf2410e820455cbe40440a8f7dd6b8fdcb069fdfcb",
         "sourceSha256": null,
         "payloads": [
           {
@@ -5149,7 +7093,7 @@
           "campus-can"
         ],
         "traceSamples": 113,
-        "traceSha256": "420a5b5feb4884234b0eb106471a598bd44d59cd4261ad1257dbd11371e2b035",
+        "traceSha256": "5c38f2acf44dcbc0fb7ae0bed5743e57272c87208ff930e86c8e9112f65ba899",
         "sourceSha256": "c4dc77532234b1317553514fa9fda0920f52c779ee53e8507dbf9db30f7b2051",
         "payloads": [
           {
@@ -5212,7 +7156,7 @@
           "campus-can"
         ],
         "traceSamples": 113,
-        "traceSha256": "420a5b5feb4884234b0eb106471a598bd44d59cd4261ad1257dbd11371e2b035",
+        "traceSha256": "5c38f2acf44dcbc0fb7ae0bed5743e57272c87208ff930e86c8e9112f65ba899",
         "sourceSha256": "9a8e7346fd1353cc7400951d50e0b6963f245292f55a7c97e3a250067e20c5c3",
         "payloads": [
           {
@@ -5275,7 +7219,7 @@
           "campus-can"
         ],
         "traceSamples": 112,
-        "traceSha256": "bbc07c0d6f5034491881c8b0c103d57877d6e1a1b3cfaecf65a9472e0196a7ac",
+        "traceSha256": "72b35709a702c8ed09a665c833918a66f7da4da049a600a43d84892c23da8032",
         "sourceSha256": null,
         "payloads": [
           {
@@ -5338,7 +7282,7 @@
           "campus-can"
         ],
         "traceSamples": 112,
-        "traceSha256": "afb3bba545abae0397cd9e880526409ca33f353b4a0cd884a65a0fb165a314ce",
+        "traceSha256": "3ea8a160744c6306f9bb3b1f8480d29373617edd5e01647a778bb00cfad1f03e",
         "sourceSha256": "9075faa6bf23f6a1521ad47058cf5f58aaec4f339a69f438605280eded368ea1",
         "payloads": [
           {
@@ -5401,7 +7345,7 @@
           "campus-can"
         ],
         "traceSamples": 112,
-        "traceSha256": "afb3bba545abae0397cd9e880526409ca33f353b4a0cd884a65a0fb165a314ce",
+        "traceSha256": "3ea8a160744c6306f9bb3b1f8480d29373617edd5e01647a778bb00cfad1f03e",
         "sourceSha256": "62779480d715437efc3dcdbb84d1957df1c04c7a4d18f196cbceefe5d58e0c6c",
         "payloads": [
           {
@@ -5464,7 +7408,7 @@
           "campus-can"
         ],
         "traceSamples": 113,
-        "traceSha256": "a724b20c05b17b73d2b790d01d667ec86107bf750ca6bd10a15df6809ef25925",
+        "traceSha256": "4b0c625273b3502d52e7b0e989d999d26cfa54bce2a52037b7e332b14dc6eb44",
         "sourceSha256": null,
         "payloads": [
           {
@@ -5527,7 +7471,7 @@
           "campus-can"
         ],
         "traceSamples": 113,
-        "traceSha256": "d955b53c63dc28876d1e74d236f983cc1a661519ef0413cd9a44d4cee5bcaf39",
+        "traceSha256": "85ee6a35312a861b536f2a25e311f90cdadcc638dd13dd4573a66ccd964b0979",
         "sourceSha256": "31200bdad5d5d257db9a49273a322e109b7d9c25ce54ccb993ccc89c6aa853c3",
         "payloads": [
           {
@@ -5590,7 +7534,7 @@
           "campus-can"
         ],
         "traceSamples": 113,
-        "traceSha256": "d955b53c63dc28876d1e74d236f983cc1a661519ef0413cd9a44d4cee5bcaf39",
+        "traceSha256": "85ee6a35312a861b536f2a25e311f90cdadcc638dd13dd4573a66ccd964b0979",
         "sourceSha256": "98ce8772fca798fdf7a436af1904fed0e5bfb598ab61094fe5be130129c60419",
         "payloads": [
           {
@@ -5653,7 +7597,7 @@
           "campus-can"
         ],
         "traceSamples": 112,
-        "traceSha256": "16b36b7fcb6cfc0f68649ac890d95b97a472f9e2802459356d7326d2578db9cb",
+        "traceSha256": "b14ffde9cf0595094b55a3d03f94957594b620488737a144e0df4b57895dfaf5",
         "sourceSha256": null,
         "payloads": [
           {
@@ -5716,7 +7660,7 @@
           "campus-can"
         ],
         "traceSamples": 112,
-        "traceSha256": "2030fbd5e39664d67dfa0c612798df2091652d48ff9001e760898baac50b2cf4",
+        "traceSha256": "37d772af77b4cc11b5916ac2a359ae45d370970b7c3fb46477ec6f416fd9a3ae",
         "sourceSha256": "4ac02631e979349e6a19312934a25d63c3012f225619c93fb92f20d8d7ecc971",
         "payloads": [
           {
@@ -5779,7 +7723,7 @@
           "campus-can"
         ],
         "traceSamples": 112,
-        "traceSha256": "2030fbd5e39664d67dfa0c612798df2091652d48ff9001e760898baac50b2cf4",
+        "traceSha256": "37d772af77b4cc11b5916ac2a359ae45d370970b7c3fb46477ec6f416fd9a3ae",
         "sourceSha256": "ad180bfbb49e7d9d2f8322d6d9b74be7e5e950de3d8c444e7dbcb2e0c970334d",
         "payloads": [
           {
@@ -5842,7 +7786,7 @@
           "campus-can"
         ],
         "traceSamples": 116,
-        "traceSha256": "2463c0d345251a6e77bea796bc4e67d63b9e149f93a38edd4d7684c7a87a4390",
+        "traceSha256": "315680fb80a78142c620b066a7ade35017a8ac84455bba98ac74cee69eb11085",
         "sourceSha256": null,
         "payloads": [
           {
@@ -5905,7 +7849,7 @@
           "campus-can"
         ],
         "traceSamples": 116,
-        "traceSha256": "b146e32bc9da78104e85fa50d852a0d0cfb7d0ca03363c85f35bc7a2319b838a",
+        "traceSha256": "e1128372c6e95ee97f9ca891dc051a8404791a756bff1c733fbb824ed73ab816",
         "sourceSha256": "c9d253b0d3bb6be8e4b87e6aaa329c56c119ec76a0c5492a943faded29c2d0a9",
         "payloads": [
           {
@@ -5968,7 +7912,7 @@
           "campus-can"
         ],
         "traceSamples": 116,
-        "traceSha256": "b146e32bc9da78104e85fa50d852a0d0cfb7d0ca03363c85f35bc7a2319b838a",
+        "traceSha256": "e1128372c6e95ee97f9ca891dc051a8404791a756bff1c733fbb824ed73ab816",
         "sourceSha256": "da26abb1628ce47d36fdb382a9b431e33419b06d9db39f33867473c0d484db47",
         "payloads": [
           {
@@ -6030,7 +7974,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 100,
-        "traceSha256": "4bd3c68c1d03f636fffd92a30f08a7d7dddee62ceb3cf8f586cc45184297d530",
+        "traceSha256": "a4bdf8b9fe3b8458da9bb030c9821c41c9abadf964f59d502a578e20e9094ab6",
         "sourceSha256": null,
         "payloads": [
           {
@@ -6092,7 +8036,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 100,
-        "traceSha256": "497b6f0c03ce097bb2fcd7251d23e86d756f5702fcc519824bd67b7d2e4af58c",
+        "traceSha256": "508c867a72ee1e896afd925802db6a9dc45cb17440652745e65e89db7b598bb3",
         "sourceSha256": "d63d232bd5252f0d4bb8576aff414b9557846beedfbdd5d4d6730bcf3abb70b6",
         "payloads": [
           {
@@ -6154,7 +8098,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 100,
-        "traceSha256": "497b6f0c03ce097bb2fcd7251d23e86d756f5702fcc519824bd67b7d2e4af58c",
+        "traceSha256": "508c867a72ee1e896afd925802db6a9dc45cb17440652745e65e89db7b598bb3",
         "sourceSha256": "040a75e7b2578c8f7100d2de3304bb0ce4985ed1e26bf46fbe9a2f37e9579d6d",
         "payloads": [
           {
@@ -6217,7 +8161,7 @@
           "campus-can"
         ],
         "traceSamples": 116,
-        "traceSha256": "16ba200bc27e4a29f5e773118a53e64c1c0b738e468072b270065f6f1cee0d88",
+        "traceSha256": "939ac8f98b67fd4ddea25541b458d1990988c26d9eac38d88d0494ed63d4c465",
         "sourceSha256": null,
         "payloads": [
           {
@@ -6280,7 +8224,7 @@
           "campus-can"
         ],
         "traceSamples": 116,
-        "traceSha256": "9786daed83fd5d3b94f77db9d3e09c6020ed3a58e7abdf15810d6bc4a2e6746e",
+        "traceSha256": "299802a6d01591c434d57be26263cad992742a806efef02415989dd2edfd30e3",
         "sourceSha256": "8b3f4de07418c5efdabca9cec799489910704808ae73525a04b28966f4b7b7dc",
         "payloads": [
           {
@@ -6343,7 +8287,7 @@
           "campus-can"
         ],
         "traceSamples": 116,
-        "traceSha256": "9786daed83fd5d3b94f77db9d3e09c6020ed3a58e7abdf15810d6bc4a2e6746e",
+        "traceSha256": "299802a6d01591c434d57be26263cad992742a806efef02415989dd2edfd30e3",
         "sourceSha256": "f2da744165662123a8f3146e5c27e7a9d7668b61419b264791be1d3fa0d4a0e8",
         "payloads": [
           {
@@ -6406,7 +8350,7 @@
           "campus-can"
         ],
         "traceSamples": 115,
-        "traceSha256": "ab82bde12c04f6b9c54d5ca5393bcbd21a86d6095bfabeeceddab8061eb57342",
+        "traceSha256": "6375f69c7b879879305195dc31704f100bf7ab84f4a4b1a4b4ff342a3c272ec9",
         "sourceSha256": null,
         "payloads": [
           {
@@ -6469,7 +8413,7 @@
           "campus-can"
         ],
         "traceSamples": 115,
-        "traceSha256": "f10000f5d492373fe3835eb803b22eea38df81ccd21e133156a74ea6afb60387",
+        "traceSha256": "4b6b643f66879405e7e50d1ab93e8ac6340b505cde4c0df745fb156f674127db",
         "sourceSha256": "5bd669735137938e7ce786a23447c408246b63e23b5779a56f90877cafc6d302",
         "payloads": [
           {
@@ -6532,7 +8476,7 @@
           "campus-can"
         ],
         "traceSamples": 115,
-        "traceSha256": "f10000f5d492373fe3835eb803b22eea38df81ccd21e133156a74ea6afb60387",
+        "traceSha256": "4b6b643f66879405e7e50d1ab93e8ac6340b505cde4c0df745fb156f674127db",
         "sourceSha256": "b8951b1710887778f0dca598190c41df4a4acbf9738167e5f67a9c820a923cca",
         "payloads": [
           {
@@ -6595,7 +8539,7 @@
           "campus-can"
         ],
         "traceSamples": 113,
-        "traceSha256": "e66ecfea2fab471f5b10a3e76735ea4c9ddd2307c198957ef5c9046d222dddb8",
+        "traceSha256": "75ac08998227b1fd0b8882e99a0c83212f03edbb5f6dff34e83f1b5b4f8257e9",
         "sourceSha256": null,
         "payloads": [
           {
@@ -6658,7 +8602,7 @@
           "campus-can"
         ],
         "traceSamples": 113,
-        "traceSha256": "45c8f44d03714dd89b6ceb4a2e38f5ef5141910898ca611462f94cc90eef54c5",
+        "traceSha256": "8c823dd30ed16a24992aa4d92d795b4701c56c286e2d58634233948fe901e213",
         "sourceSha256": "526db5fb0f05c58a073f4be6758229b618dca4b7d4856c98654dab346b1e5992",
         "payloads": [
           {
@@ -6721,7 +8665,7 @@
           "campus-can"
         ],
         "traceSamples": 113,
-        "traceSha256": "45c8f44d03714dd89b6ceb4a2e38f5ef5141910898ca611462f94cc90eef54c5",
+        "traceSha256": "8c823dd30ed16a24992aa4d92d795b4701c56c286e2d58634233948fe901e213",
         "sourceSha256": "71cfb662fd10ca2eee22a0c52301c594606274fccafa9272dcfccc7c439548e0",
         "payloads": [
           {
@@ -6784,7 +8728,7 @@
           "campus-can"
         ],
         "traceSamples": 112,
-        "traceSha256": "0c9f3c333574295fa07be3156a3eda7bd51df0e7d5ef5bb55a383a0f18da2ae7",
+        "traceSha256": "aa4883f27faac3a02c0fa324f5a0fe173d3c0b04f4f0fe894b8ae5995f0afbaa",
         "sourceSha256": null,
         "payloads": [
           {
@@ -6847,7 +8791,7 @@
           "campus-can"
         ],
         "traceSamples": 112,
-        "traceSha256": "b8cf2109f6c1ab2627c868698678165685cb88ad6797c442ffd3c83209df388a",
+        "traceSha256": "8948fec8044083870b33b851e20c3f43fb067de9508d92aad6f9b4fb094d2432",
         "sourceSha256": "aae9237d75be9910522765ff92b7d69f8543686694c045ad2d7dc11296abb6e4",
         "payloads": [
           {
@@ -6910,7 +8854,7 @@
           "campus-can"
         ],
         "traceSamples": 112,
-        "traceSha256": "b8cf2109f6c1ab2627c868698678165685cb88ad6797c442ffd3c83209df388a",
+        "traceSha256": "8948fec8044083870b33b851e20c3f43fb067de9508d92aad6f9b4fb094d2432",
         "sourceSha256": "da4235f4afb84963cd7a2faf473ad4691ca7e719edbfce06c86c8e8894d186f5",
         "payloads": [
           {
@@ -6932,6 +8876,264 @@
             "z": 3.6902860850212664
           }
         ],
+        "drawPoints": 0
+      },
+      {
+        "id": "v24-maze-range",
+        "kind": "chassis-round-160",
+        "mode": "blocks",
+        "completeAt": 36.974999999998545,
+        "stoppedAfter": 0.5000000000000007,
+        "interpreterDone": true,
+        "travel": 3.6315123138591074,
+        "pose": [
+          0.8830231473059126,
+          0,
+          -0.9836994784758084,
+          -0.013098363591117294
+        ],
+        "range": 0.23882765685014487,
+        "minHeight": 0,
+        "maxHeight": 0,
+        "finish": true,
+        "finishTime": 32.8216587229631,
+        "travelAtFinish": 3.2031436938095603,
+        "stop": {
+          "source": "program",
+          "insideFinish": true,
+          "finishAccepted": true,
+          "time": 36.974999999998545,
+          "x": 0.8830231473059126,
+          "y": 0,
+          "z": -0.9836994784758084
+        },
+        "passed": [
+          "campus-maze-checkpoint-0",
+          "campus-maze-checkpoint-1"
+        ],
+        "held": [],
+        "placements": [],
+        "gripCycles": 0,
+        "contacts": [],
+        "traceSamples": 150,
+        "traceSha256": "f556554954bfef1e38489344a0a662bbd30f9d6056ec7decef11d0aa58cc30ce",
+        "sourceSha256": null,
+        "payloads": [],
+        "drawPoints": 0
+      },
+      {
+        "id": "v24-maze-range",
+        "kind": "chassis-round-160",
+        "mode": "cpp",
+        "completeAt": 36.92499999999855,
+        "stoppedAfter": 0.5000000000000007,
+        "interpreterDone": false,
+        "travel": 3.6278521277123175,
+        "pose": [
+          0.8867022283102568,
+          0,
+          -0.97998548990713,
+          -0.015982039215544516
+        ],
+        "range": 0.24255538438852328,
+        "minHeight": 0,
+        "maxHeight": 0,
+        "finish": true,
+        "finishTime": 32.79698862245463,
+        "travelAtFinish": 3.203143693953026,
+        "stop": {
+          "source": "program",
+          "insideFinish": true,
+          "finishAccepted": true,
+          "time": 37.033333333331875,
+          "x": 0.8867022283102568,
+          "y": 0,
+          "z": -0.97998548990713
+        },
+        "passed": [
+          "campus-maze-checkpoint-0",
+          "campus-maze-checkpoint-1"
+        ],
+        "held": [],
+        "placements": [],
+        "gripCycles": 0,
+        "contacts": [],
+        "traceSamples": 150,
+        "traceSha256": "7b1c3431fc74f9bdd6b970e1a50bb6dd220df17489969baddd7b7f394429b0b6",
+        "sourceSha256": "eb3137137258141cdc4793152daf0af887c9580e1cfc65faf4bf7dbf578d064f",
+        "payloads": [],
+        "drawPoints": 0
+      },
+      {
+        "id": "v24-maze-range",
+        "kind": "chassis-round-160",
+        "mode": "python",
+        "completeAt": 36.92499999999855,
+        "stoppedAfter": 0.5000000000000007,
+        "interpreterDone": false,
+        "travel": 3.6278521277123175,
+        "pose": [
+          0.8867022283102568,
+          0,
+          -0.97998548990713,
+          -0.015982039215544516
+        ],
+        "range": 0.24255538438852328,
+        "minHeight": 0,
+        "maxHeight": 0,
+        "finish": true,
+        "finishTime": 32.79698862245463,
+        "travelAtFinish": 3.203143693953026,
+        "stop": {
+          "source": "program",
+          "insideFinish": true,
+          "finishAccepted": true,
+          "time": 37.033333333331875,
+          "x": 0.8867022283102568,
+          "y": 0,
+          "z": -0.97998548990713
+        },
+        "passed": [
+          "campus-maze-checkpoint-0",
+          "campus-maze-checkpoint-1"
+        ],
+        "held": [],
+        "placements": [],
+        "gripCycles": 0,
+        "contacts": [],
+        "traceSamples": 150,
+        "traceSha256": "7b1c3431fc74f9bdd6b970e1a50bb6dd220df17489969baddd7b7f394429b0b6",
+        "sourceSha256": "4fe0c35dd54918c61d69604bf7da92b55c767bd6a81a757cf0bff84f884f51b6",
+        "payloads": [],
+        "drawPoints": 0
+      },
+      {
+        "id": "v24-maze-range",
+        "kind": "chassis-user-platform-wide",
+        "mode": "blocks",
+        "completeAt": 39.249999999998415,
+        "stoppedAfter": 0.5000000000000007,
+        "interpreterDone": true,
+        "travel": 3.570947439000577,
+        "pose": [
+          0.861766280076485,
+          0,
+          -0.9720435315923048,
+          -0.010112733063745976
+        ],
+        "range": 0.2364732387450544,
+        "minHeight": 0,
+        "maxHeight": 0,
+        "finish": true,
+        "finishTime": 35.23462431508874,
+        "travelAtFinish": 3.15466406203887,
+        "stop": {
+          "source": "program",
+          "insideFinish": true,
+          "finishAccepted": true,
+          "time": 39.249999999998415,
+          "x": 0.861766280076485,
+          "y": 0,
+          "z": -0.9720435315923048
+        },
+        "passed": [
+          "campus-maze-checkpoint-0",
+          "campus-maze-checkpoint-1"
+        ],
+        "held": [],
+        "placements": [],
+        "gripCycles": 0,
+        "contacts": [],
+        "traceSamples": 159,
+        "traceSha256": "8b46f9d1f4d125f6e331dff69dcd7f378ab39de63a1b8563d6aee77f2411fb2a",
+        "sourceSha256": null,
+        "payloads": [],
+        "drawPoints": 0
+      },
+      {
+        "id": "v24-maze-range",
+        "kind": "chassis-user-platform-wide",
+        "mode": "cpp",
+        "completeAt": 39.18333333333175,
+        "stoppedAfter": 0.5000000000000007,
+        "interpreterDone": false,
+        "travel": 3.5672557367645017,
+        "pose": [
+          0.8613167456862633,
+          0,
+          -0.9692844152053054,
+          -0.010509643152560566
+        ],
+        "range": 0.23923384983325302,
+        "minHeight": 0,
+        "maxHeight": 0,
+        "finish": true,
+        "finishTime": 35.18453959431688,
+        "travelAtFinish": 3.153739322975741,
+        "stop": {
+          "source": "program",
+          "insideFinish": true,
+          "finishAccepted": true,
+          "time": 39.29166666666508,
+          "x": 0.8613167456862633,
+          "y": 0,
+          "z": -0.9692844152053054
+        },
+        "passed": [
+          "campus-maze-checkpoint-0",
+          "campus-maze-checkpoint-1"
+        ],
+        "held": [],
+        "placements": [],
+        "gripCycles": 0,
+        "contacts": [],
+        "traceSamples": 159,
+        "traceSha256": "f2eff941b8793b13ad9eba5e3b86eeeedde3902dcf281a005c2d7c1e7d36b75a",
+        "sourceSha256": "6271d8a2d18f42c453a2395f9da05fb27dca167a88745b6ba7bdeee180d375e1",
+        "payloads": [],
+        "drawPoints": 0
+      },
+      {
+        "id": "v24-maze-range",
+        "kind": "chassis-user-platform-wide",
+        "mode": "python",
+        "completeAt": 39.18333333333175,
+        "stoppedAfter": 0.5000000000000007,
+        "interpreterDone": false,
+        "travel": 3.5672557367645017,
+        "pose": [
+          0.8613167456862633,
+          0,
+          -0.9692844152053054,
+          -0.010509643152560566
+        ],
+        "range": 0.23923384983325302,
+        "minHeight": 0,
+        "maxHeight": 0,
+        "finish": true,
+        "finishTime": 35.18453959431688,
+        "travelAtFinish": 3.153739322975741,
+        "stop": {
+          "source": "program",
+          "insideFinish": true,
+          "finishAccepted": true,
+          "time": 39.29166666666508,
+          "x": 0.8613167456862633,
+          "y": 0,
+          "z": -0.9692844152053054
+        },
+        "passed": [
+          "campus-maze-checkpoint-0",
+          "campus-maze-checkpoint-1"
+        ],
+        "held": [],
+        "placements": [],
+        "gripCycles": 0,
+        "contacts": [],
+        "traceSamples": 159,
+        "traceSha256": "f2eff941b8793b13ad9eba5e3b86eeeedde3902dcf281a005c2d7c1e7d36b75a",
+        "sourceSha256": "d730681ab9ff1e2c9aa7e63754701fbfbccce0b6d88ff845481e5b091678871e",
+        "payloads": [],
         "drawPoints": 0
       },
       {
@@ -6973,7 +9175,7 @@
           "campus-can"
         ],
         "traceSamples": 110,
-        "traceSha256": "453317910374301d7070d3fde972177070d18e0fd98ffa7e0a68f65a7c23d579",
+        "traceSha256": "99a655f72876a8e2f11cfe7e4e55c1ce4a0565b34d074c130aa3ac02a1b30818",
         "sourceSha256": null,
         "payloads": [
           {
@@ -7036,7 +9238,7 @@
           "campus-can"
         ],
         "traceSamples": 110,
-        "traceSha256": "e01ed2d48dbb627cd9160632548bd04e60a003b7b3345fb5a53782785b67b6b6",
+        "traceSha256": "5a13042afd3e4448e10a90dc185c2cb4a068421dcb5614bb306071161b9a13f1",
         "sourceSha256": "4c099c144868cd36d459f2ee63d5abfec4e6d5910dd5c91ddfd04e53c05a466b",
         "payloads": [
           {
@@ -7099,7 +9301,7 @@
           "campus-can"
         ],
         "traceSamples": 110,
-        "traceSha256": "e01ed2d48dbb627cd9160632548bd04e60a003b7b3345fb5a53782785b67b6b6",
+        "traceSha256": "5a13042afd3e4448e10a90dc185c2cb4a068421dcb5614bb306071161b9a13f1",
         "sourceSha256": "cf53d972097bfd9ea5fd3e2e5ebd31b4eeb762a2676118bab70b495b1997ab96",
         "payloads": [
           {
@@ -7162,7 +9364,7 @@
           "campus-can"
         ],
         "traceSamples": 132,
-        "traceSha256": "f7c5d3d9a46375ce8fd560ae3ee604019fb485c92408849aeda0a75eaf826431",
+        "traceSha256": "1a7a84be8ea4236de7183ed98a3e7d5e72190af722787273f358177d315ec55d",
         "sourceSha256": null,
         "payloads": [
           {
@@ -7225,7 +9427,7 @@
           "campus-can"
         ],
         "traceSamples": 132,
-        "traceSha256": "b1a7476180d817de98387fd48ee3229c6ea23d2f325b4320d69263a70823fbee",
+        "traceSha256": "6b6054577db971633d1a909966643dc8837d2945f806f900d467921a5d092283",
         "sourceSha256": "0a63e33aae40fc558a2759901e54e34e80c743a5278193bab15bc9dfbf4ebe8c",
         "payloads": [
           {
@@ -7288,7 +9490,7 @@
           "campus-can"
         ],
         "traceSamples": 132,
-        "traceSha256": "b1a7476180d817de98387fd48ee3229c6ea23d2f325b4320d69263a70823fbee",
+        "traceSha256": "6b6054577db971633d1a909966643dc8837d2945f806f900d467921a5d092283",
         "sourceSha256": "47d6b597a04ab994062e11b2597b1168c9e2698ab0a695bb1fc7ab5122b2c8d1",
         "payloads": [
           {
@@ -7350,7 +9552,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 17,
-        "traceSha256": "b25280cce9fc2b7668f0d6594ad0840f4f2976ff1efd6e7a19f060d42421862a",
+        "traceSha256": "e2c10fe11770b09b98c71e29f1bcae7c73baa4dea952599aaadc1e0bbd58b69a",
         "sourceSha256": null,
         "payloads": [
           {
@@ -7412,7 +9614,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 17,
-        "traceSha256": "872689cd457403d7dc2bea0cd207aa2942b06598c10c180229aba02cc61a09be",
+        "traceSha256": "1af0e7b7641201b183f6993e1d92a9a967debe9040b2b633e935ed1a57d72362",
         "sourceSha256": "6dd2023843de341a60922894b6637dd5ad22190594e96887c334356e58573dbd",
         "payloads": [
           {
@@ -7474,7 +9676,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 17,
-        "traceSha256": "872689cd457403d7dc2bea0cd207aa2942b06598c10c180229aba02cc61a09be",
+        "traceSha256": "1af0e7b7641201b183f6993e1d92a9a967debe9040b2b633e935ed1a57d72362",
         "sourceSha256": "c17f5aa9e342b1183a2adf3d0ae07587697b4322accfccb6768258fe0599eccf",
         "payloads": [
           {
@@ -7536,7 +9738,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 23,
-        "traceSha256": "bc39b4eae795afbd26e4a78fe8042937ba789f68e6ecbf386263da226d907eda",
+        "traceSha256": "9d6da9072cd308ffed83b37ff9c7edf1fb857b91abb14e6413dbfa68978daa06",
         "sourceSha256": null,
         "payloads": [
           {
@@ -7598,7 +9800,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 23,
-        "traceSha256": "4c64ad1f7bccf2cadd4f56a2d0754520c16b2709e8075dd4e922ac092cfea9d7",
+        "traceSha256": "eab5446bde1f60e35bd66e8d088a5e2c4291e586ab8490fd3efd29e4fb47607e",
         "sourceSha256": "9ea9ee553d2da7473af8736c670ed5b7f2ef786e44328c263e5545f91a692b09",
         "payloads": [
           {
@@ -7660,7 +9862,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 23,
-        "traceSha256": "4c64ad1f7bccf2cadd4f56a2d0754520c16b2709e8075dd4e922ac092cfea9d7",
+        "traceSha256": "eab5446bde1f60e35bd66e8d088a5e2c4291e586ab8490fd3efd29e4fb47607e",
         "sourceSha256": "ab7fd814ea4eb5997c13947dec6f4e72cda0ef5dc00a58317ef38b3f90760413",
         "payloads": [
           {
@@ -7722,7 +9924,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 14,
-        "traceSha256": "81776097720f0d20efbb5498c4c4e6618f24c324f7199821b569ebad02b99380",
+        "traceSha256": "1a79b4631a82150796931d47d4dcf5305c96c2e5abe8873017125ff5fb003f4a",
         "sourceSha256": null,
         "payloads": [
           {
@@ -7784,7 +9986,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 14,
-        "traceSha256": "a30c7fe0bdc440e174f0ed81243eba2e54334a7b43210940046c991f9147598d",
+        "traceSha256": "990ae392d1d1dc7de16542170633ff3e44504113ed53824f20aceb68e3b2f715",
         "sourceSha256": "86d615af15a330594c4ae3a6e00cecbb6a624fa3ce0a60de5ebf68308d42dc9d",
         "payloads": [
           {
@@ -7846,7 +10048,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 14,
-        "traceSha256": "a30c7fe0bdc440e174f0ed81243eba2e54334a7b43210940046c991f9147598d",
+        "traceSha256": "990ae392d1d1dc7de16542170633ff3e44504113ed53824f20aceb68e3b2f715",
         "sourceSha256": "a7bbe797672168e10b74dc7a2ae404287c2e2141582aecdfdcdae4aaf5ce937a",
         "payloads": [
           {
@@ -7908,7 +10110,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 14,
-        "traceSha256": "76ce4d2944cb4f6fdc44fcd75a117c08f30a9265984e1a2065212a2cf3ca4399",
+        "traceSha256": "0f9e43de4eceeafe43c04bcf4d3d0887caa5ff191a764ff9b755db7126b4ec21",
         "sourceSha256": null,
         "payloads": [
           {
@@ -7970,7 +10172,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 14,
-        "traceSha256": "ca6a3a6557085cdfe408cc4e021f73fd2dd9226f48b40921971582a206fb8df9",
+        "traceSha256": "f601ad67eea686f69f07ca6fbf044aaa8736d2906e1af477c1fe7bceb85fd4d2",
         "sourceSha256": "8478d4d851adefdb71f0a94d1441d4d69a6b2454a1f5387e5139e85b43d29619",
         "payloads": [
           {
@@ -8032,7 +10234,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 14,
-        "traceSha256": "ca6a3a6557085cdfe408cc4e021f73fd2dd9226f48b40921971582a206fb8df9",
+        "traceSha256": "f601ad67eea686f69f07ca6fbf044aaa8736d2906e1af477c1fe7bceb85fd4d2",
         "sourceSha256": "55bfabbe475dbb2518e9a5228ab0dbd74156440f378fbd1bb4ae0254368ce302",
         "payloads": [
           {
@@ -9570,7 +11772,7 @@
           4.399325659375907,
           0
         ],
-        "range": 4,
+        "range": 2.815526859011088,
         "minHeight": 0,
         "maxHeight": 0,
         "finish": true,
@@ -9594,7 +11796,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 13,
-        "traceSha256": "4462351b9f3f817b592c017b21837f6a0825c5ab6fc356858f287e4031bf0c77",
+        "traceSha256": "cb0459c3d7a424fd5535002f39b38b444117d855257634e582ac4aa1cca5dfcb",
         "sourceSha256": null,
         "payloads": [
           {
@@ -9632,7 +11834,7 @@
           4.399338088039412,
           0
         ],
-        "range": 4,
+        "range": 2.815526859011088,
         "minHeight": 0,
         "maxHeight": 0,
         "finish": true,
@@ -9656,7 +11858,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 13,
-        "traceSha256": "690c8b802b1553f4c16f1d89b5b0ed2ba790150da5888630c88e2673fdde9ec3",
+        "traceSha256": "c124e6a57dc9a579c5c19fbf1234ee82142c5ed6a3fead8dc01b32359611cc8f",
         "sourceSha256": "3cfa8207c607b4d5d2fdd29b9f7364852d060bb321e0c926e336aec8fbe4d787",
         "payloads": [
           {
@@ -9694,7 +11896,7 @@
           4.399338088039412,
           0
         ],
-        "range": 4,
+        "range": 2.815526859011088,
         "minHeight": 0,
         "maxHeight": 0,
         "finish": true,
@@ -9718,7 +11920,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 13,
-        "traceSha256": "690c8b802b1553f4c16f1d89b5b0ed2ba790150da5888630c88e2673fdde9ec3",
+        "traceSha256": "c124e6a57dc9a579c5c19fbf1234ee82142c5ed6a3fead8dc01b32359611cc8f",
         "sourceSha256": "c6cd6d27f3ddbed7a88dd77f9e2220b717a63b5440b6a60307ad4ff7d20120b1",
         "payloads": [
           {
@@ -9756,7 +11958,7 @@
           4.398828970748462,
           0
         ],
-        "range": 4,
+        "range": 2.815526859011088,
         "minHeight": 0,
         "maxHeight": 0,
         "finish": true,
@@ -9780,7 +11982,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 13,
-        "traceSha256": "df69da9c8974e33b558a740273170b7a6131537af59bc5feaabf4207ece52587",
+        "traceSha256": "b9e66ba220f05665c4f5e8981bc906accc28868cd5d87475551d1d5769504ad2",
         "sourceSha256": null,
         "payloads": [
           {
@@ -9818,7 +12020,7 @@
           4.398841515787293,
           0
         ],
-        "range": 4,
+        "range": 2.815526859011088,
         "minHeight": 0,
         "maxHeight": 0,
         "finish": true,
@@ -9842,7 +12044,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 13,
-        "traceSha256": "4690d6106f5b5f090772092967be377fc9a058a2c2cb82217d154ffb6f6b0084",
+        "traceSha256": "f5ef8a1d394249b33c08cd8f3d5cb1170f67d4ae2f1e74a386a1df074178c4b0",
         "sourceSha256": "5c408f9447ced038252e3b4dfbcb6c86c5157089757bb462663df6ccc0cc4d6d",
         "payloads": [
           {
@@ -9880,7 +12082,7 @@
           4.398841515787293,
           0
         ],
-        "range": 4,
+        "range": 2.815526859011088,
         "minHeight": 0,
         "maxHeight": 0,
         "finish": true,
@@ -9904,7 +12106,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 13,
-        "traceSha256": "4690d6106f5b5f090772092967be377fc9a058a2c2cb82217d154ffb6f6b0084",
+        "traceSha256": "f5ef8a1d394249b33c08cd8f3d5cb1170f67d4ae2f1e74a386a1df074178c4b0",
         "sourceSha256": "c6c39ff1c783cd2b876c4a518dc1de7340e20bf136805ae216e8a39ed79e2562",
         "payloads": [
           {
@@ -11076,7 +13278,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 53,
-        "traceSha256": "7736902c6d9aea4746d5142d87f2cb207e6317d0bcf0072047bfd8e1ca8f79ef",
+        "traceSha256": "72ab9d885f92ee1e0b23a0bb946a5a86f5c67cbffcbddc1e745ace1d7ddf4651",
         "sourceSha256": null,
         "payloads": [
           {
@@ -11138,7 +13340,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 53,
-        "traceSha256": "7c2a9552dbad4383cc68cdabd7ccd457d10a4f3eddf0f22b8443509c4519988f",
+        "traceSha256": "1d28046ee470f3799716201029109a405a8b39a54753c56d27668ee1c100c89b",
         "sourceSha256": "ccc5c51f4360ed95fa13667a696c6930ae20483d262463af2985d0c77ad376ac",
         "payloads": [
           {
@@ -11200,7 +13402,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 53,
-        "traceSha256": "7c2a9552dbad4383cc68cdabd7ccd457d10a4f3eddf0f22b8443509c4519988f",
+        "traceSha256": "1d28046ee470f3799716201029109a405a8b39a54753c56d27668ee1c100c89b",
         "sourceSha256": "98d8a7bbf9a286caf84e65d0e272dad2f8b15b6ed832b380d7c0e09bb98c639b",
         "payloads": [
           {
@@ -11262,7 +13464,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 31,
-        "traceSha256": "26d3b3c2a07038b9162803f77da6a0efcead204e32611ccdb068610eba518600",
+        "traceSha256": "39b992a70a6f5ac74098dce818ca4a7663a20ed73309ef94363a9e2af70d923e",
         "sourceSha256": null,
         "payloads": [
           {
@@ -11324,7 +13526,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 31,
-        "traceSha256": "19ebcf894d273c79f5ffaa49012de8047ae5bf2de411db360d744ebdb2f480bd",
+        "traceSha256": "0cf48dbd50cb66b0986e76315fe5c6b9f3137d27c1a240ad7506b0e4a07b2dec",
         "sourceSha256": "5008ff198944329630b010d0a924f924a939cdd601d7a89313d1ae1d3113347a",
         "payloads": [
           {
@@ -11386,7 +13588,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 31,
-        "traceSha256": "19ebcf894d273c79f5ffaa49012de8047ae5bf2de411db360d744ebdb2f480bd",
+        "traceSha256": "0cf48dbd50cb66b0986e76315fe5c6b9f3137d27c1a240ad7506b0e4a07b2dec",
         "sourceSha256": "45b753a2f22324f762a9aa10d6eb6f15196b619988e709169c3c59b8fbe7ead2",
         "payloads": [
           {
@@ -11424,7 +13626,7 @@
           3.7531509417396918,
           -0.12344803623446776
         ],
-        "range": 4,
+        "range": 1.0012685183042855,
         "minHeight": 0,
         "maxHeight": 0,
         "finish": true,
@@ -11452,7 +13654,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 105,
-        "traceSha256": "e54ebc1b5ae1d0ed08661b4466c51323a7e844aa58a234365b88ae9879d93469",
+        "traceSha256": "895199276d6aa6c8961bf9a4979b143b94c476402ba48c36547bdba94d975b49",
         "sourceSha256": null,
         "payloads": [
           {
@@ -11490,7 +13692,7 @@
           3.7531923319388003,
           -0.12357226515982578
         ],
-        "range": 4,
+        "range": 1.0013101765734274,
         "minHeight": 0,
         "maxHeight": 0,
         "finish": true,
@@ -11518,7 +13720,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 105,
-        "traceSha256": "64445e067e1205edc28cdd85940af2b8130e9c3c21bc7037a251a2acba7a3bf0",
+        "traceSha256": "85746442348d75a608739ed11d62fb84d73d31f05229d77269fc20fd21b8c8bc",
         "sourceSha256": "820ef65b9d5130ec1ba8a1a2f27e3cb1e4b5548cbb6dc251cb2c935cb52923b1",
         "payloads": [
           {
@@ -11556,7 +13758,7 @@
           3.7531923319388003,
           -0.12357226515982578
         ],
-        "range": 4,
+        "range": 1.0013101765734274,
         "minHeight": 0,
         "maxHeight": 0,
         "finish": true,
@@ -11584,7 +13786,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 105,
-        "traceSha256": "64445e067e1205edc28cdd85940af2b8130e9c3c21bc7037a251a2acba7a3bf0",
+        "traceSha256": "85746442348d75a608739ed11d62fb84d73d31f05229d77269fc20fd21b8c8bc",
         "sourceSha256": "3e6dcb5ccc70983b3c8c63376b3640dbb9d259c685e774a27ddc44366b94d29a",
         "payloads": [
           {
@@ -11622,7 +13824,7 @@
           3.7834529374361447,
           -0.05071597097030308
         ],
-        "range": 4,
+        "range": 1.0183799980778976,
         "minHeight": 0,
         "maxHeight": 0,
         "finish": true,
@@ -11651,7 +13853,7 @@
           "campus-can"
         ],
         "traceSamples": 127,
-        "traceSha256": "49cea455d3d93c5c046e0ab1a3d3783fc5210a0e5e96f63ec4db705a61e9a484",
+        "traceSha256": "e4288670f831baa080d213614152b11f428da6004a3b5c5f2f8613cc6420f58b",
         "sourceSha256": null,
         "payloads": [
           {
@@ -11689,7 +13891,7 @@
           3.784930016737996,
           -0.0528964993456679
         ],
-        "range": 4,
+        "range": 1.0199846432422637,
         "minHeight": 0,
         "maxHeight": 0,
         "finish": true,
@@ -11718,7 +13920,7 @@
           "campus-can"
         ],
         "traceSamples": 127,
-        "traceSha256": "b9fd95cc9a9f3e230b5bfc9225504f663709b1d987bbedea2d5203e90ae12d2e",
+        "traceSha256": "e16a8ac9a39928b2178b82c837fc50dd8292e5e538db35073e9295925e317da5",
         "sourceSha256": "e1012d75b6b00abbefba93af8192e9dc39d2f827870e85f0bd019ad65aac25b0",
         "payloads": [
           {
@@ -11756,7 +13958,7 @@
           3.784930016737996,
           -0.0528964993456679
         ],
-        "range": 4,
+        "range": 1.0199846432422637,
         "minHeight": 0,
         "maxHeight": 0,
         "finish": true,
@@ -11785,7 +13987,7 @@
           "campus-can"
         ],
         "traceSamples": 127,
-        "traceSha256": "b9fd95cc9a9f3e230b5bfc9225504f663709b1d987bbedea2d5203e90ae12d2e",
+        "traceSha256": "e16a8ac9a39928b2178b82c837fc50dd8292e5e538db35073e9295925e317da5",
         "sourceSha256": "380d9473f3889540c213bf0d38ab211a89d2a67eb4a8e7b9a4cf7b00928f502a",
         "payloads": [
           {
@@ -11823,7 +14025,7 @@
           3.816747833959336,
           0.028082388599257154
         ],
-        "range": 4,
+        "range": 1.0646981848418884,
         "minHeight": 0,
         "maxHeight": 0,
         "finish": true,
@@ -11851,7 +14053,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 95,
-        "traceSha256": "f672e52ea01326fb5421ed5ba2f3d18e2ee4bb7525198b78c3731bc3da77fcfc",
+        "traceSha256": "744da7a64aeef7d2b28ddd65bf2e1960519a2bdbd36f4229cc788dc06842da4b",
         "sourceSha256": null,
         "payloads": [
           {
@@ -11889,7 +14091,7 @@
           3.816747834719909,
           0.027864695078431548
         ],
-        "range": 4,
+        "range": 1.064691228211812,
         "minHeight": 0,
         "maxHeight": 0,
         "finish": true,
@@ -11917,7 +14119,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 95,
-        "traceSha256": "c88f76b1f0c306b0073db31fe298bd41df46053173b6c74e0229f45381dc5a39",
+        "traceSha256": "42cf295c3a85ff73e809d71ef5cd665b26dc84121bc686bd69b72e3eed9d0be2",
         "sourceSha256": "980eeadc46d515df24bd2866b4f47504c2aea78a038ec70479feb86d2889b9d3",
         "payloads": [
           {
@@ -11955,7 +14157,7 @@
           3.816747834719909,
           0.027864695078431548
         ],
-        "range": 4,
+        "range": 1.064691228211812,
         "minHeight": 0,
         "maxHeight": 0,
         "finish": true,
@@ -11983,7 +14185,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 95,
-        "traceSha256": "c88f76b1f0c306b0073db31fe298bd41df46053173b6c74e0229f45381dc5a39",
+        "traceSha256": "42cf295c3a85ff73e809d71ef5cd665b26dc84121bc686bd69b72e3eed9d0be2",
         "sourceSha256": "651783b6b3a05f081232e521dfb68f373de44699bcad2a6136f70fd2476ed104",
         "payloads": [
           {
@@ -12021,7 +14223,7 @@
           3.782881472784285,
           -0.028690545558312824
         ],
-        "range": 4,
+        "range": 1.0168376041054155,
         "minHeight": 0,
         "maxHeight": 0,
         "finish": true,
@@ -12049,7 +14251,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 92,
-        "traceSha256": "149b9aba4d6c920bfaca4f1b364cca500d06f6f6d6106e41f70331d8b17a5a1f",
+        "traceSha256": "a7dc5744423b27e0d9f532393ea4dad2b17564ef6c9f952d77652455bf641063",
         "sourceSha256": null,
         "payloads": [
           {
@@ -12087,7 +14289,7 @@
           3.782881473292339,
           -0.02889073204571213
         ],
-        "range": 4,
+        "range": 1.0168439942979768,
         "minHeight": 0,
         "maxHeight": 0,
         "finish": true,
@@ -12115,7 +14317,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 92,
-        "traceSha256": "f36af9188fdffb0eaac039a87dc4590eed6a1bcf922251669a26e571b61ac278",
+        "traceSha256": "c709c79833d1e76200b990631761a3fc9de9e89834496ef5832fe3504bda352e",
         "sourceSha256": "dab897def4cff3e2733609558cfd09255480d407dc0c86e4f90d90928b69565e",
         "payloads": [
           {
@@ -12153,7 +14355,7 @@
           3.782881473292339,
           -0.02889073204571213
         ],
-        "range": 4,
+        "range": 1.0168439942979768,
         "minHeight": 0,
         "maxHeight": 0,
         "finish": true,
@@ -12181,7 +14383,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 92,
-        "traceSha256": "f36af9188fdffb0eaac039a87dc4590eed6a1bcf922251669a26e571b61ac278",
+        "traceSha256": "c709c79833d1e76200b990631761a3fc9de9e89834496ef5832fe3504bda352e",
         "sourceSha256": "6ffd8f0bb3f0edf8b209ea9a275a5050cf124a1d8b1035a84d2cbc84393bd96e",
         "payloads": [
           {
@@ -12244,7 +14446,7 @@
           "campus-can"
         ],
         "traceSamples": 119,
-        "traceSha256": "fe8ed880a6cc0f82fa1fbfe624754c628748720f1bfe3a15378a52a7743501a8",
+        "traceSha256": "c8d9470783a758b02281adb5cab85f55b4ba4638a4f9b6b762f3fa2b5d446186",
         "sourceSha256": null,
         "payloads": [
           {
@@ -12307,7 +14509,7 @@
           "campus-can"
         ],
         "traceSamples": 119,
-        "traceSha256": "a1b41969f000f9092bac22d0d5d79f70123868d8b5aa116fd2cc6da65f292bb9",
+        "traceSha256": "c53fc109c4a7c324e12c591203989dca05f1f5851149431c840b5be62261c0f7",
         "sourceSha256": "4b988799206c41436416a11677a4c76fd04bb65dc0797c14d34eaff6ef62edfc",
         "payloads": [
           {
@@ -12370,7 +14572,7 @@
           "campus-can"
         ],
         "traceSamples": 119,
-        "traceSha256": "a1b41969f000f9092bac22d0d5d79f70123868d8b5aa116fd2cc6da65f292bb9",
+        "traceSha256": "c53fc109c4a7c324e12c591203989dca05f1f5851149431c840b5be62261c0f7",
         "sourceSha256": "2ce0ba55d5603ff2912bbb33c84b2e7756af66533bbda2c11942b24b6ab403d8",
         "payloads": [
           {
@@ -12433,7 +14635,7 @@
           "campus-can"
         ],
         "traceSamples": 114,
-        "traceSha256": "ff20ed177fc4cae7c0c67ecee03b0c1fffea27b07ff6797bea7cc3f888a7e015",
+        "traceSha256": "7d0a1edf7fe6a2cb5a0fbc61b200b54753075456982c715161904c13f8f4f0e6",
         "sourceSha256": null,
         "payloads": [
           {
@@ -12496,7 +14698,7 @@
           "campus-can"
         ],
         "traceSamples": 114,
-        "traceSha256": "29e03e9fb0bf8e2f20ffdb9ffb7467b5c3eae455634293fcab6502d07f097e4b",
+        "traceSha256": "261b6d23574f2344f5f532564379e85dca41acbe4fad30dbaf4dd68f6932486f",
         "sourceSha256": "d4078afb3aa9d633a3fb052cfaf96f9ad5fe8637839b1bb954799338ba87dca7",
         "payloads": [
           {
@@ -12559,7 +14761,7 @@
           "campus-can"
         ],
         "traceSamples": 114,
-        "traceSha256": "29e03e9fb0bf8e2f20ffdb9ffb7467b5c3eae455634293fcab6502d07f097e4b",
+        "traceSha256": "261b6d23574f2344f5f532564379e85dca41acbe4fad30dbaf4dd68f6932486f",
         "sourceSha256": "5c4a0905db6cb63af8cca488a13c7e2122c0471148c68a07f72c7a063fe09302",
         "payloads": [
           {
@@ -12622,7 +14824,7 @@
           "campus-can"
         ],
         "traceSamples": 119,
-        "traceSha256": "fe8ed880a6cc0f82fa1fbfe624754c628748720f1bfe3a15378a52a7743501a8",
+        "traceSha256": "c8d9470783a758b02281adb5cab85f55b4ba4638a4f9b6b762f3fa2b5d446186",
         "sourceSha256": null,
         "payloads": [
           {
@@ -12685,7 +14887,7 @@
           "campus-can"
         ],
         "traceSamples": 119,
-        "traceSha256": "a1b41969f000f9092bac22d0d5d79f70123868d8b5aa116fd2cc6da65f292bb9",
+        "traceSha256": "c53fc109c4a7c324e12c591203989dca05f1f5851149431c840b5be62261c0f7",
         "sourceSha256": "15e5f22a039733a8bf3e5754227734355155a6652c87414822f761b0cbe9d2bd",
         "payloads": [
           {
@@ -12748,7 +14950,7 @@
           "campus-can"
         ],
         "traceSamples": 119,
-        "traceSha256": "a1b41969f000f9092bac22d0d5d79f70123868d8b5aa116fd2cc6da65f292bb9",
+        "traceSha256": "c53fc109c4a7c324e12c591203989dca05f1f5851149431c840b5be62261c0f7",
         "sourceSha256": "5ca05a284c05b104b6eddfc2241c8626547e30dedc0eac54ccd8a480e0991f27",
         "payloads": [
           {
@@ -12811,7 +15013,7 @@
           "campus-can"
         ],
         "traceSamples": 114,
-        "traceSha256": "ff20ed177fc4cae7c0c67ecee03b0c1fffea27b07ff6797bea7cc3f888a7e015",
+        "traceSha256": "7d0a1edf7fe6a2cb5a0fbc61b200b54753075456982c715161904c13f8f4f0e6",
         "sourceSha256": null,
         "payloads": [
           {
@@ -12874,7 +15076,7 @@
           "campus-can"
         ],
         "traceSamples": 114,
-        "traceSha256": "29e03e9fb0bf8e2f20ffdb9ffb7467b5c3eae455634293fcab6502d07f097e4b",
+        "traceSha256": "261b6d23574f2344f5f532564379e85dca41acbe4fad30dbaf4dd68f6932486f",
         "sourceSha256": "ce8eb40250602bf2180935cefcd3bc8277ef596884fbd2997b3e36df2fda4e11",
         "payloads": [
           {
@@ -12937,7 +15139,7 @@
           "campus-can"
         ],
         "traceSamples": 114,
-        "traceSha256": "29e03e9fb0bf8e2f20ffdb9ffb7467b5c3eae455634293fcab6502d07f097e4b",
+        "traceSha256": "261b6d23574f2344f5f532564379e85dca41acbe4fad30dbaf4dd68f6932486f",
         "sourceSha256": "db90c997c3798103ec59a30fa262acc8f3223fabc219c8ee1c834ea08e940155",
         "payloads": [
           {
@@ -12999,7 +15201,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 93,
-        "traceSha256": "6b4b5410eb5fd5601919b320eb3bb607d278443e6db0ef5ede625e796ab257ad",
+        "traceSha256": "085613b2b2fdc0dcdd40f3e2a2abc103f18768670f145cc4aa5ddc8161f8c623",
         "sourceSha256": null,
         "payloads": [
           {
@@ -13061,7 +15263,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 93,
-        "traceSha256": "b83ac1b967e08cc5192ab487466c792b9e10c5c9127a5827607ad9ebd852639d",
+        "traceSha256": "f6c745d86fcf202bbda35280e098d0c15777730892a5e22cee3dcc915afe8793",
         "sourceSha256": "98db11f115f973dc91f1db02ed7170ea3e62c3486f1defc97d2862152c794c62",
         "payloads": [
           {
@@ -13123,7 +15325,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 93,
-        "traceSha256": "b83ac1b967e08cc5192ab487466c792b9e10c5c9127a5827607ad9ebd852639d",
+        "traceSha256": "f6c745d86fcf202bbda35280e098d0c15777730892a5e22cee3dcc915afe8793",
         "sourceSha256": "841b557ca83eb81b27ca6c946a15899d488a947584983407513d98a865482f3e",
         "payloads": [
           {
@@ -13185,7 +15387,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 89,
-        "traceSha256": "27f5e86a71e2d6a84853740e3f6f7c827da3355b1c27ee8f12c71484257b1384",
+        "traceSha256": "faf43da699c2abcb7e6f7ecabeb9e947740ad3bc990f2714167c89fe4c5dc7ea",
         "sourceSha256": null,
         "payloads": [
           {
@@ -13247,7 +15449,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 89,
-        "traceSha256": "f80ecae37e0c5551200101c8639f92f1da9877940cd83da699de6fea2699dc79",
+        "traceSha256": "fd4d296bf4ace18d2458cdbff7a737ecff33a701d1df83e0922d2fea30c09fda",
         "sourceSha256": "a87eb77c45684ee06da3ffd35d03e0ed862cf6e36d025575727f9836e2582d70",
         "payloads": [
           {
@@ -13309,7 +15511,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 89,
-        "traceSha256": "f80ecae37e0c5551200101c8639f92f1da9877940cd83da699de6fea2699dc79",
+        "traceSha256": "fd4d296bf4ace18d2458cdbff7a737ecff33a701d1df83e0922d2fea30c09fda",
         "sourceSha256": "2d21fdfe0986261d42c006dfe80c9be5c75152f1a2175eeef653f50971fdfae6",
         "payloads": [
           {
@@ -13340,27 +15542,27 @@
         "completeAt": 22.59999999999936,
         "stoppedAfter": 0.5000000000000007,
         "interpreterDone": true,
-        "travel": 2.805569782778175,
+        "travel": 2.8055697827781785,
         "pose": [
-          -1.9077644889569265,
+          -1.9078522937215026,
           0,
-          -4.152224776107717,
-          -0.04210249088214419
+          -4.152228396647934,
+          -0.04198759455113431
         ],
-        "range": 0.2602703588390285,
+        "range": 0.2603643908233792,
         "minHeight": 0,
         "maxHeight": 0,
         "finish": true,
-        "finishTime": 20.339594819052035,
-        "travelAtFinish": 2.5533121269196077,
+        "finishTime": 20.33958613139516,
+        "travelAtFinish": 2.553312126919595,
         "stop": {
           "source": "program",
           "insideFinish": true,
           "finishAccepted": true,
           "time": 22.59999999999936,
-          "x": -1.9077644889569265,
+          "x": -1.9078522937215026,
           "y": 0,
-          "z": -4.152224776107717
+          "z": -4.152228396647934
         },
         "passed": [],
         "held": [],
@@ -13371,7 +15573,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 93,
-        "traceSha256": "c104f53094d6bf388734aeec370d6ac2c745303666023979ef0f39e0f05d8c48",
+        "traceSha256": "238735ef778cb9f6a4491cada4f783bea1e73653e807064d5276f00c4f494bd8",
         "sourceSha256": null,
         "payloads": [
           {
@@ -13402,27 +15604,27 @@
         "completeAt": 22.59999999999936,
         "stoppedAfter": 0.5000000000000007,
         "interpreterDone": false,
-        "travel": 2.8045282459545717,
+        "travel": 2.8045282459545593,
         "pose": [
-          -1.9077004546056544,
+          -1.9077907631974957,
           0,
-          -4.1511586804926415,
-          -0.04252093546358142
+          -4.151162706924961,
+          -0.042400966380181516
         ],
-        "range": 0.26018389977235695,
+        "range": 0.26028069769189144,
         "minHeight": 0,
         "maxHeight": 0,
         "finish": true,
-        "finishTime": 20.33975855761238,
-        "travelAtFinish": 2.5533121269195966,
+        "finishTime": 20.33974742886553,
+        "travelAtFinish": 2.553312126919589,
         "stop": {
           "source": "program",
           "insideFinish": true,
           "finishAccepted": true,
           "time": 22.71666666666602,
-          "x": -1.9077004546056544,
+          "x": -1.9077907631974957,
           "y": 0,
-          "z": -4.1511586804926415
+          "z": -4.151162706924961
         },
         "passed": [],
         "held": [],
@@ -13433,7 +15635,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 93,
-        "traceSha256": "15b06f06a6aceb948c1f2fa011a64d25b985f732e932bed75d29a2dce29a1b3a",
+        "traceSha256": "07fbb9f39c9611e1d68ae7783743f6e83e28c88ce9e466289180a976004569bc",
         "sourceSha256": "5a22ad0da970deb59ff7d0de7326ccefbad086ed4b7d85a0bee14ebf388f34aa",
         "payloads": [
           {
@@ -13464,27 +15666,27 @@
         "completeAt": 22.59999999999936,
         "stoppedAfter": 0.5000000000000007,
         "interpreterDone": false,
-        "travel": 2.8045282459545717,
+        "travel": 2.8045282459545593,
         "pose": [
-          -1.9077004546056544,
+          -1.9077907631974957,
           0,
-          -4.1511586804926415,
-          -0.04252093546358142
+          -4.151162706924961,
+          -0.042400966380181516
         ],
-        "range": 0.26018389977235695,
+        "range": 0.26028069769189144,
         "minHeight": 0,
         "maxHeight": 0,
         "finish": true,
-        "finishTime": 20.33975855761238,
-        "travelAtFinish": 2.5533121269195966,
+        "finishTime": 20.33974742886553,
+        "travelAtFinish": 2.553312126919589,
         "stop": {
           "source": "program",
           "insideFinish": true,
           "finishAccepted": true,
           "time": 22.71666666666602,
-          "x": -1.9077004546056544,
+          "x": -1.9077907631974957,
           "y": 0,
-          "z": -4.1511586804926415
+          "z": -4.151162706924961
         },
         "passed": [],
         "held": [],
@@ -13495,7 +15697,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 93,
-        "traceSha256": "15b06f06a6aceb948c1f2fa011a64d25b985f732e932bed75d29a2dce29a1b3a",
+        "traceSha256": "07fbb9f39c9611e1d68ae7783743f6e83e28c88ce9e466289180a976004569bc",
         "sourceSha256": "96054460d1ebebe8807c5fbd09b5f6518c4d798684cb0750b4385ea8859c6dc3",
         "payloads": [
           {
@@ -13526,27 +15728,27 @@
         "completeAt": 21.55833333333275,
         "stoppedAfter": 0.5000000000000007,
         "interpreterDone": true,
-        "travel": 2.80512561570713,
+        "travel": 2.805125615707143,
         "pose": [
-          -1.9044718121318331,
+          -1.9046043440439973,
           0,
-          -4.15204633041225,
-          -0.01650720208472487
+          -4.1520529844046115,
+          -0.016555865456078938
         ],
-        "range": 0.25820468340372665,
+        "range": 0.2583336068698374,
         "minHeight": 0,
         "maxHeight": 0,
         "finish": true,
-        "finishTime": 19.39383815488862,
-        "travelAtFinish": 2.5537771009658137,
+        "finishTime": 19.393796110853604,
+        "travelAtFinish": 2.5537771009658217,
         "stop": {
           "source": "program",
           "insideFinish": true,
           "finishAccepted": true,
           "time": 21.55833333333275,
-          "x": -1.9044718121318331,
+          "x": -1.9046043440439973,
           "y": 0,
-          "z": -4.15204633041225
+          "z": -4.1520529844046115
         },
         "passed": [],
         "held": [],
@@ -13557,7 +15759,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 89,
-        "traceSha256": "1320225e00e19328f3c36a45eda2ee2a020f025008b33e6be5cfa25cb51af522",
+        "traceSha256": "af8c5c05d9ab89867f555339113bed2970439d1264eac2f3cb5ce5408a4e92f8",
         "sourceSha256": null,
         "payloads": [
           {
@@ -13588,27 +15790,27 @@
         "completeAt": 21.566666666666084,
         "stoppedAfter": 0.5000000000000007,
         "interpreterDone": false,
-        "travel": 2.80513444795987,
+        "travel": 2.805134447959888,
         "pose": [
-          -1.9043335008028377,
+          -1.9044711199558246,
           0,
-          -4.152030550564303,
-          -0.016570480223558115
+          -4.152037910857196,
+          -0.016616094532215665
         ],
-        "range": 0.25806163743933425,
+        "range": 0.2581958768653438,
         "minHeight": 0,
         "maxHeight": 0,
         "finish": true,
-        "finishTime": 19.3940108147532,
-        "travelAtFinish": 2.5537771009658075,
+        "finishTime": 19.393964075699962,
+        "travelAtFinish": 2.553777100965827,
         "stop": {
           "source": "program",
           "insideFinish": true,
           "finishAccepted": true,
           "time": 21.683333333332744,
-          "x": -1.9043335008028377,
+          "x": -1.9044711199558246,
           "y": 0,
-          "z": -4.152030550564303
+          "z": -4.152037910857196
         },
         "passed": [],
         "held": [],
@@ -13619,7 +15821,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 89,
-        "traceSha256": "03cab79d3e89e541d0b204103659084c820b43eb65e6a1387b7d60a9ff7581fa",
+        "traceSha256": "0c18debfc4d05bbff1f14dfdbd9a674bf49abd508932ab75110955ac4948d989",
         "sourceSha256": "0978493cc05a85143942d57bf96d39efadebc6f85dbc2da0e7e8fbe13725ea23",
         "payloads": [
           {
@@ -13650,27 +15852,27 @@
         "completeAt": 21.566666666666084,
         "stoppedAfter": 0.5000000000000007,
         "interpreterDone": false,
-        "travel": 2.80513444795987,
+        "travel": 2.805134447959888,
         "pose": [
-          -1.9043335008028377,
+          -1.9044711199558246,
           0,
-          -4.152030550564303,
-          -0.016570480223558115
+          -4.152037910857196,
+          -0.016616094532215665
         ],
-        "range": 0.25806163743933425,
+        "range": 0.2581958768653438,
         "minHeight": 0,
         "maxHeight": 0,
         "finish": true,
-        "finishTime": 19.3940108147532,
-        "travelAtFinish": 2.5537771009658075,
+        "finishTime": 19.393964075699962,
+        "travelAtFinish": 2.553777100965827,
         "stop": {
           "source": "program",
           "insideFinish": true,
           "finishAccepted": true,
           "time": 21.683333333332744,
-          "x": -1.9043335008028377,
+          "x": -1.9044711199558246,
           "y": 0,
-          "z": -4.152030550564303
+          "z": -4.152037910857196
         },
         "passed": [],
         "held": [],
@@ -13681,7 +15883,7 @@
           "campus-sample-can-500-full"
         ],
         "traceSamples": 89,
-        "traceSha256": "03cab79d3e89e541d0b204103659084c820b43eb65e6a1387b7d60a9ff7581fa",
+        "traceSha256": "0c18debfc4d05bbff1f14dfdbd9a674bf49abd508932ab75110955ac4948d989",
         "sourceSha256": "ab0b3a19038ba3b3af1469d6422e9e3ff060587f70b26b778eaeae0cfdf03af5",
         "payloads": [
           {
@@ -13941,6 +16143,66 @@
       },
       {
         "id": "v24-push-can",
+        "kind": "chassis-round-160",
+        "modes": 3
+      },
+      {
+        "id": "v24-ball-tennis",
+        "kind": "chassis-user-platform-wide",
+        "modes": 3
+      },
+      {
+        "id": "v24-ball-tennis",
+        "kind": "chassis-round-160",
+        "modes": 3
+      },
+      {
+        "id": "v24-ball-football",
+        "kind": "chassis-user-platform-wide",
+        "modes": 3
+      },
+      {
+        "id": "v24-ball-football",
+        "kind": "chassis-round-160",
+        "modes": 3
+      },
+      {
+        "id": "v24-maze-range",
+        "kind": "chassis-user-platform-wide",
+        "modes": 3
+      },
+      {
+        "id": "v24-maze-range",
+        "kind": "chassis-round-160",
+        "modes": 3
+      },
+      {
+        "id": "v24-levels-encoder",
+        "kind": "chassis-user-platform-wide",
+        "modes": 3
+      },
+      {
+        "id": "v24-levels-encoder",
+        "kind": "chassis-round-160",
+        "modes": 3
+      },
+      {
+        "id": "v24-levels-line",
+        "kind": "chassis-user-platform-wide",
+        "modes": 3
+      },
+      {
+        "id": "v24-levels-line",
+        "kind": "chassis-round-160",
+        "modes": 3
+      },
+      {
+        "id": "v24-campus-mission",
+        "kind": "chassis-user-platform-wide",
+        "modes": 3
+      },
+      {
+        "id": "v24-campus-mission",
         "kind": "chassis-round-160",
         "modes": 3
       },

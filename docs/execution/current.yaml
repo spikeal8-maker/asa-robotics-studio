@@ -6,14 +6,14 @@
   },
   "task": {
     "id": "studio-v24-field-campus-and-program-library",
-    "status": "in_progress",
+    "status": "completed",
     "goal": "Завершить найденную v24 с уточнениями владельца: 4/2 крупные карточки полей, содержательный испытательный полигон и связанные программы от простых к сложным, названия совместимых полей в подсказках, удобный текстовый и блочный ввод, сворачиваемые мобильные панели без лишних полос; проверить и опубликовать.",
     "owner_authorization": {
       "source": "Прямые новые замечания Александра, 1 декабря 2026 МСК",
       "summary": "Последнее прямое сообщение Александра подтверждает продолжение: продумать и реализовать полигоны и программные задания, desktop/tablet/phone UX, расширить рабочую v24; прежнее поручение сохранять GitHub main и публиковать существующий Site действует."
     },
     "requirements": "docs/requirements-v24.md",
-    "checkpoint": "Production frozen;37fields/61examples/38pairedlessons; final111/111actualbrowserlayoutsPASS, Blocks andPython H1 mission completed and saved code restored. Full legacy local gate reachedv22; oldflatmenu focus assertion corrected to newfoldedfolder contract4/4PASS. v23PASS60/60. Full v24physical246matrix in progress. Exact-source canonical GitHub gate is the remaining publication condition."
+    "checkpoint": "v24 implementation published and verified in public Chrome. Exact production source passed canonical GitHub CI 46647794943 at72ed73e. Completed receipts are a metadata-only follow-up; production digest and HTML remain unchanged."
   },
   "program": {
     "controller": "root",
@@ -21,25 +21,25 @@
       {
         "id": "campus-compatible-fields-and-integrated-lessons",
         "owner": "github_audit",
-        "status": "ready_for_review",
+        "status": "completed",
         "goal": "Meaningful campus/test fields, staged physical interactions, simple-to-advanced programs and explicit compatible field hints in all examples"
       },
       {
         "id": "responsive-gallery-and-mobile-drawers",
         "owner": "requirements_recovery",
-        "status": "ready_for_review",
+        "status": "completed",
         "goal": "Four desktop/two tablet-phone cards, larger previews, field/catalog drawers and compact program toolbar"
       },
       {
         "id": "text-and-block-authoring",
         "owner": "independent_handoff_review",
-        "status": "ready_for_review",
+        "status": "completed",
         "goal": "Useful text editing operations and native touch/click block insertion with undo"
       },
       {
         "id": "integration-and-release",
         "owner": "root",
-        "status": "in_progress",
+        "status": "completed",
         "goal": "Shared main hooks, AO diagnostic regression, freeze, canonical gate, independent review, browser acceptance, GitHub and existing Site publication"
       }
     ]
@@ -49,17 +49,17 @@
       "kind": "Sites",
       "baselineCommit": "fb051f03fafd9d3476a187d85e3bdb2a81117fb6",
       "projectId": "appgprj_6b0aed90b114819194190656ff1f8d00",
-      "lastObservedCommit": "fb051f03fafd9d3476a187d85e3bdb2a81117fb6",
-      "lastObservedAt": "2026-12-01T11:42:29.841061+00:00",
-      "observationMethod": "Official Sites helper opening on this recovered checkout; returned same HEAD; credential omitted."
+      "lastObservedCommit": "c229cd9c262e44771f9d06542043290d08e57ac6",
+      "lastObservedAt": "2026-12-01T13:04:57.025275+00:00",
+      "observationMethod": "Official Sites helper opening after successful implementation publication; returned exact c229cd9 HEAD. Credential omitted."
     },
     "githubMirror": {
       "repository": "spikeal8-maker/asa-robotics-studio",
       "baselineCommit": "f75ed63bbbbafea7a9c83136dfbdeda1e5f53c03",
-      "lastObservedCommit": "f75ed63bbbbafea7a9c83136dfbdeda1e5f53c03",
+      "lastObservedCommit": "72ed73e9bc58eb54e31fd2e99b3921a223b455db",
       "policy": "Independent history; synchronize exact source blobs and main.html. dist is generated only in the Sites source checkout. Never rebase these histories onto each other.",
-      "observationMethod": "Native GitHub latest main commit lookup returned f75ed63; known prior CI remains historical v23 evidence.",
-      "lastObservedAt": "2026-12-01T11:42:29.841061+00:00"
+      "observationMethod": "Native atomic Git ref update with expected previous main; fresh fetch and canonical Actions run observed.",
+      "lastObservedAt": "2026-12-01T12:39:36.994921+00:00"
     },
     "upstreamRules": {
       "repository": "spikeal8-maker/asa-lab",
@@ -73,20 +73,20 @@
     ],
     "last_known": {
       "gate:repository": {
-        "commit": "f75ed63bbbbafea7a9c83136dfbdeda1e5f53c03",
+        "commit": "72ed73e9bc58eb54e31fd2e99b3921a223b455db",
         "conclusion": "success",
-        "runId": 46603248245
+        "runId": 46647794943
       }
     }
   },
   "delivery": {
-    "status": "in_progress",
+    "status": "completed",
     "previousReleaseRecord": "docs/execution/release-v23-completed.json",
     "localCanonicalGate": {
-      "status": "FAIL_REMEDIATED_PENDING_FULL_CANONICAL_CI",
+      "status": "EARLIER_LOCAL_FAILURE_REMEDIATED_FINAL_CANONICAL_CI_PASS",
       "runId": "2026-12-01T12-18-10-460Z-repository-18",
       "reason": "Only qa/program-menu-v22 flat-menu focus expectation failed; updated test validates visible collapsed folders, tooltip, selection and keyboard focus;4/4focusedPASS. Prior gate label expectation also corrected. Production unchanged by this final test fix.",
-      "remainingLocalVerification": "Full test:v24 running; test:v23 60/60PASS",
+      "remainingLocalVerification": "COMPLETED: v23 60/60, v24 328/328, 246 physical simulation runs, 82 language equivalence groups; corrected menu4/4. Final full GitHub canonical run46647794943 PASS.",
       "sourceDigest": "75254a546ce08c04377309760d5fb7e0df0e044042bcf0ec1b4ca8f2ff3a1a11"
     },
     "independentReview": {
@@ -95,7 +95,21 @@
         "docs/execution/review-fields-lessons-final-v24.json",
         "docs/execution/review-owner-refinements-integration-v24.json"
       ],
-      "ownAuthoredModulesExcluded": true
+      "ownAuthoredModulesExcluded": true,
+      "finalTestOnlyDelta": {
+        "reviewer": "requirements_recovery",
+        "status": "PASS",
+        "scope": "Final qa/program-menu-v22.test.mjs-only delta; production inputs unchanged.",
+        "testSha256": "f968da4bf5b4c7c380746a6ed87aa736c0f20c3dbb8305ee3e5b3e64c43a463c",
+        "evidenceSha256": "0f1d61e5c9c74919e216ca807d0a1aea9c86dfb1be72eb674d04ca082e987cd4",
+        "findings": [
+          "Initial focus now targets visible collapsed folder summary, not a hidden example.",
+          "Selection, tooltip, no program mutation, ArrowDown/End and Escape focus restoration retained.",
+          "Added ArrowUp/Home, roving tabindex, two folder levels, aria-describedby, Expand/Collapse All and visible-only traversal.",
+          "Actual C++/Python execution, independent drafts, four speeds and zero motors remain checked."
+        ],
+        "verification": "Author focused run 4/4 PASS; independent review verified all 13 bound source hashes. Reviewer did not rerun the heavy suite."
+      }
     },
     "browser": {
       "status": "PASS",
@@ -106,19 +120,76 @@
       "journeys": "qa/browser-journeys-v24.json",
       "physicalPhone": "NOT_RUN"
     },
-    "githubPush": "CANDIDATE_PENDING_NATIVE_GIT_UPDATE",
-    "ci": "PENDING_EXACT_CANDIDATE",
-    "deployment": "Public v23 unchanged while canonical candidate verification runs",
+    "githubPush": {
+      "status": "PUSHED_AND_CANONICAL_CI_VERIFIED",
+      "commit": "72ed73e9bc58eb54e31fd2e99b3921a223b455db",
+      "baseline": "f75ed63bbbbafea7a9c83136dfbdeda1e5f53c03",
+      "force": false
+    },
+    "ci": {
+      "status": "PASS",
+      "runId": 46647794943,
+      "headSha": "72ed73e9bc58eb54e31fd2e99b3921a223b455db",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/actions/runs/46647794943",
+      "conclusion": "success",
+      "record": "docs/execution/canonical-ci-v24.json",
+      "scope": "Tested implementation commit; later receipt-only commit does not change any of the697sourceinputs or HTML."
+    },
+    "deployment": {
+      "status": "succeeded",
+      "verifiedImplementationPublication": {
+        "applicationVersion": 24,
+        "sourceCommit": "c229cd9c262e44771f9d06542043290d08e57ac6",
+        "siteVersionNumber": 23,
+        "versionId": "appgprj_6b0aed90b114819194190656ff1f8d00~appgver_103e6cb76cec819184a6e99084391cb8",
+        "deploymentId": "appgdep_6b0ec44b35f88191866404cb61ababde",
+        "status": "succeeded",
+        "url": "https://asa-robotics-studio-a28.spikeal8.chatgpt.site/",
+        "audience": "public",
+        "publishedAt": "2026-12-01T12:58:01.372442+00:00",
+        "archiveSha256": "ace184dfe2bd19f8a07dee78de173ed512ac83ac008689e259d68f5b76f57b13",
+        "recordScope": "First successful implementation publication, observed before the later receipt-only source commit. Subsequent publication of these receipts does not change the application HTML."
+      },
+      "live": {
+        "status": "PASS",
+        "observedAt": "2026-12-01T13:04:57.025275+00:00",
+        "url": "https://asa-robotics-studio-a28.spikeal8.chatgpt.site/",
+        "title": "ASA Robotics Studio · v24",
+        "method": "Actual public Chrome page; opened field chooser using visible UI, inspected rendered DOM and saved unaltered browser screenshot.",
+        "viewport": {
+          "width": 1363,
+          "height": 936
+        },
+        "fieldCards": 37,
+        "gridTemplateColumns": "279px 279px 279px 279px",
+        "payloadSha256": "113cbd420da151f59d797b96ad21d0f5657708173ddba569d6cc30292910cf73",
+        "screenshot": "qa/v24-live-field.jpg",
+        "screenshotSha256": "3416eb8c58d16d4e53d6660d5387b028ee40891a57edb65f089471b5e011457c",
+        "binding": "Rendered DOM payload marker matches the frozen implementation archive; exact HTML hash is verified in the saved local deployment archive and source tree. No successful raw production HTTP-body hash claim.",
+        "directExecutorHttpFetch": {
+          "status": "UNAVAILABLE",
+          "httpStatus": 403,
+          "note": "Executor request only. Public browser page loaded normally; no browser bot-block inference."
+        }
+      }
+    },
     "ownerAcceptance": "PENDING_USER_REVIEW",
     "build": {
       "htmlSha256": "41ea28455522a2751316c7cddcc7e9c8246aff3b7eb62ce2e263d42978653687",
       "sourceDigest": "75254a546ce08c04377309760d5fb7e0df0e044042bcf0ec1b4ca8f2ff3a1a11",
       "sourceCount": 697
+    },
+    "releaseRecord": "docs/execution/release-v24-completed.json",
+    "receiptOnlyFollowup": {
+      "purpose": "Persist completed CI/publication/live observations and continuation state in both repositories and the final source ZIP.",
+      "productionInputs": "No production, QA executable, build configuration or standalone HTML change. The same 697-input sourceDigest is required after this metadata-only commit.",
+      "commitBinding": "The commit carrying this record is identified by git history and final tool receipts; it cannot contain its own commit SHA.",
+      "ciScope": "Canonical PASS belongs to testedImplementationCommit. An automatic CI run on a later receipt-only commit is a separate run; no conclusion is claimed here for it."
     }
   },
   "nextAllowedTask": {
     "scope": "studio",
-    "task": "Finish exact-source verification, publish the existing Site, and record the actual release receipts.",
+    "task": "Owner review of the published v24 and the next explicitly requested bounded change. Completed release receipts: docs/execution/release-v24-completed.json.",
     "entrypoint": "START_HERE_FOR_AI.md",
     "currentState": "docs/execution/current.yaml",
     "integrationBacklog": "ASA Lab host/server/database and arbitrary custom robot builder remain separate tasks."
