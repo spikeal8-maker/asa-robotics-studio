@@ -281,7 +281,7 @@ check('v20 Space belongs to the keyboard sensor only while an eligible field vie
 check('v19 arm task selection preserves the entire previous family program before applying preset settings',()=>{
  for(const field of ['arm-articulated-sort','arm-parallel-draw']){
   const h=mainHarness();h.state.program=normalizeProgramV14({...h.state.program,control:'simple',mode:'python',speed:73,pattern:'line',workspace:templateProgramV14('straight','simple',{speed:37}),codeDrafts:{'mobile:simple:python':{text:'from asa_robot import *\n\ndef setup():\n    motors.set(\"all\", \"forward\", 37)\n\ndef loop():\n    pass\n',generatedFrom:'edited-test'}}});
-  const prior=copy(h.state.program);h.call('loadFieldPreset',field,{confirmed:true});assert.deepEqual(copy(h.state.robotProgramBank.mobile),prior);
+  const prior=copy(h.state.program);h.call('loadFieldPreset',field,{confirmed:true,intent:'lesson'});assert.deepEqual(copy(h.state.robotProgramBank.mobile),prior);
   h.call('loadKit','user');assert.deepEqual(copy(h.state.program),prior);h.call('saveProject');const reopened=mainHarness(Object.fromEntries(h.storage));assert.deepEqual(copy(reopened.state.program),prior);
  }
 });
@@ -317,4 +317,31 @@ check('QUICK-A edge-aligned grid renders exactly four by eight cells and custom 
  const doc=createFieldDocument(copy(h.state));assert.equal(doc.field.gridAlignment,'edge');near(parseFieldDocument(JSON.stringify(doc)).field.gridStep,.17);
  h.call('saveProject');const reopened=mainHarness(Object.fromEntries(h.storage));near(reopened.state.field.gridStep,.17);assert.equal(reopened.state.field.gridAlignment,'edge');
  h.call('changeFieldSetting','gridStepCm',1);near(h.state.field.gridStep,.05);h.call('changeFieldSetting','gridStepCm',999);near(h.state.field.gridStep,1);
+});
+
+check('QUICK-B gallery presets preserve authored robot, wiring, independent graphs and language drafts, including Undo and reload',()=>{
+ for(const kit of ['user','arm-parallel']){
+  const h=mainHarness();h.call('loadKit',kit);
+  const family=kit==='user'?'mobile':'arm-parallel';
+  const simple=templateProgramV14('straight','simple',{speed:27}),arduino=templateProgramV14('straight','arduino',{speed:43});
+  const codeDrafts={};for(const control of ['simple','arduino'])for(const mode of ['cpp','python'])codeDrafts[family+':'+control+':'+mode]={text:'// authored '+control+' '+mode,generatedFrom:''};
+  h.state.program=normalizeProgramV14({...h.state.program,mode:'cpp',control:'arduino',workspace:arduino,workspaces:{simple,arduino},codeDrafts,cppCustom:'// retained legacy source',pattern:'empty'});
+  h.state.robot.parts.sensor=null;h.state.circuit.sensorConnected=false;h.state.circuit.lineSensorConnected=false;h.state.circuit.motorLeft=false;
+  h.state.robot.color='#658391';h.state.robotProgramBank={...h.state.robotProgramBank,[kit==='user'?'arm-parallel':'mobile']:normalizeProgramV14({mode:'python',control:'simple',workspace:simple})};
+  const authored=()=>{const {robot,circuit,program,robotProgramBank}=h.call('projectData');return copy({robot,circuit,program,robotProgramBank});};
+  const before=authored(),original=copy(h.call('projectData'));
+  for(const name of ['ramp','lesson-distance','campus-v24','arm-articulated-sort','campus-arm-parallel-v24','pusher','empty']){
+   assert.equal(h.call('loadFieldPreset',name,{confirmed:true}),true,name);
+   assert.deepEqual(authored(),before,name+' must preserve all non-field authoring');
+   assert.equal(h.state.field.preset,name);assert.equal(h.state.sim.running,false);
+   if(name==='campus-v24'){near(h.state.field.width,10);near(h.state.field.depth,10);}
+   if(name==='lesson-distance'&&kit==='user')assert.match(h.messages.at(-1),/датчики/);
+   if(name==='arm-articulated-sort')assert.match(h.messages.at(-1),/совместимый манипулятор/);
+  }
+  for(let i=0;i<7;i++)h.call('undo');
+  assert.deepEqual(copy(h.call('projectData')),original);
+  h.call('loadFieldPreset','campus-v24',{confirmed:true});h.call('saveProject');
+  const reopened=mainHarness(Object.fromEntries(h.storage)),saved=copy(reopened.call('projectData'));
+  assert.deepEqual(saved.program,before.program);assert.deepEqual(saved.robotProgramBank,before.robotProgramBank);assert.deepEqual(saved.circuit,before.circuit);assert.equal(saved.field.preset,'campus-v24');
+ }
 });

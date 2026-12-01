@@ -1,3 +1,4 @@
+import {fileURLToPath,pathToFileURL} from 'node:url';
 import test,{after} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs';
@@ -150,11 +151,11 @@ for(const destination of ['same-family','saved-arm-family'])check('actual campus
 });
 
 check('all four native Scratch hats render a closed exterior and retain a connected inner stack',async()=>{
- const root=path.resolve(new URL('../',import.meta.url).pathname),temporary=mkdtempSync(path.join(tmpdir(),'asa-editor-v24-'));
+ const root=path.resolve(fileURLToPath(new URL('../',import.meta.url))),temporary=mkdtempSync(path.join(tmpdir(),'asa-editor-v24-'));
  const h=scratchDomHarnessV17('',{width:900,height:600});let engine;
  try{
   await build({stdin:{contents:"export {createScratchWorkspaceV15} from './src/scratch-workspace-v15.js';export * as ScratchBlocks from 'scratch-blocks';",resolveDir:root},bundle:true,platform:'node',format:'esm',outfile:path.join(temporary,'native.mjs')});
-  const {createScratchWorkspaceV15,ScratchBlocks:S}=await import(path.join(temporary,'native.mjs'));
+  const {createScratchWorkspaceV15,ScratchBlocks:S}=await import(pathToFileURL(path.join(temporary,'native.mjs')).href);
   S.utils.xml.injectDependencies({document:h.document,DOMParser:h.window.DOMParser,XMLSerializer:h.window.XMLSerializer});
   h.container.innerHTML='<div class="ps-scratch"></div>';engine=createScratchWorkspaceV15(h.container.firstChild,{control:'simple',robot:robotPresetConfig('user')});
   await h.frames();

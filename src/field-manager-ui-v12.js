@@ -85,9 +85,9 @@ export function createFieldWorkspaceManager(callbacks){
  }
  async function replaceSafely(apply){
   if(busy)return false;busy=true;
-  try{const choice=await confirmReplacement();if(choice==='cancel')return false;if(choice==='save'&&!await saveCurrent({quiet:true}))return false;close();await apply();return true;}catch(error){notify(error.message||'Не удалось открыть поле');return false;}finally{busy=false;}
+  try{const choice=await confirmReplacement();if(choice==='cancel')return false;if(choice==='save'&&!await saveCurrent({quiet:true}))return false;close();return (await apply())!==false;}catch(error){notify(error.message||'Не удалось открыть поле');return false;}finally{busy=false;}
  }
- function requestPreset(id,options={}){return replaceSafely(()=>callbacks.onApplyPreset(id,{...options,confirmed:true}));}
+ function requestPreset(id,options={}){return replaceSafely(()=>callbacks.onApplyPreset(id,{intent:'field',...options,confirmed:true}));}
  function requestDocument(doc,{id=null,name=doc.name}={}){return replaceSafely(async()=>{await callbacks.onPrepareDocument?.(doc);callbacks.onApplyDocument(doc);loaded({id,name});notify('Поле «'+name+'» открыто');});}
  function reloadCurrent(){
   if(currentId){const result=library.get(currentId);if(!result.ok||!result.entry){notify(errorText(result.error));return;}return requestDocument(result.entry.document,{id:result.entry.id,name:result.entry.name});}

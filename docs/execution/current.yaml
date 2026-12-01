@@ -13,7 +13,7 @@
       "summary": "Owner authorized separate GitHub checkout, unchanged preflight, scoped development and Draft PR. Main merge and existing Site publication are deferred."
     },
     "requirements": "https://github.com/spikeal8-maker/asa-robotics-studio/issues/3",
-    "checkpoint": "QUICK-A: 69/70 first focused run; remaining legacy fixture corrected without weakening assertions, focused fields-v12 rerun PASS. QUICK-A checkpoint before QUICK-B."
+    "checkpoint": "QUICK-A GitHub checkpoint 38c64b9d4ec35a98aa4d01fc69f0eca412c7418e. QUICK-B: 83/93 initial Windows run (10 test-harness path/import failures); fixed only URL/path portability, both affected suites rerun 37/37 PASS. New field-only preservation/Undo/reload test PASS. Explicit lesson path preserved. Preparing QUICK-C."
   },
   "program": {
     "controller": "root",
@@ -27,13 +27,13 @@
       {
         "id": "QUICK-B",
         "owner": "root",
-        "status": "in_progress",
+        "status": "completed",
         "goal": "Field selection preserves authored robot, circuit and program"
       },
       {
         "id": "QUICK-C",
         "owner": "root",
-        "status": "pending",
+        "status": "in_progress",
         "goal": "Relative ball thumbnail diameters"
       }
     ]

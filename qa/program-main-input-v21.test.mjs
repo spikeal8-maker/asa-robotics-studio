@@ -52,7 +52,7 @@ function lifecycleHarness(){
   // Only rendering/notifications are boundary doubles; no preset logic is copied.
   const messages=[],context=vm.createContext({...MAIN_DEPENDENCIES_V17,structuredClone,SLOT_LABELS,defaultRobotParts,kitParts,getComponent,normalizeCatalogRobot,getAssemblyIssues,getRobotMechanics,getRobotMassProperties,getStandardCompatibilityIssues,validateCustomParts,getCustomComponent,customGeometryWarnings,readAssemblySettings,migrateStarterLayoutV8,createFieldPresetV9,makeFieldObject,normalizeFieldObject,normalizeFieldMark,normalizeProgramV14,resetProgramV14,createManipulatorConfig,invalidateSimulation,
     ...Object.fromEntries(['refreshViews','renderToolbar','renderInspector','renderWorkspace','updateMetrics','updateHistory','updateSaveStatus'].map(name=>[name,()=>{}])),toast:message=>messages.push(message),window:{matchMedia:()=>({matches:false}),Robotics3D:{resetSimulation}}});
-  const names=['normalizeRobot','adaptRearSupport','compactRobot','projectData','historyData','checkpoint','pause','stop','markDirty','validateProject','loadKit','loadCampusLessonV24','loadFieldPreset','restoreSnapshot','undo'];
+  const names=['normalizeRobot','adaptRearSupport','compactRobot','projectData','historyData','checkpoint','pause','stop','markDirty','validateProject','loadKit','loadCampusLessonV24','applyFieldDocument','loadFieldPreset','restoreSnapshot','undo'];
   const declarations=source.slice(source.indexOf('const clone='),source.indexOf('function button('));
   vm.runInContext(names.map(productionFunction).join('\n')+'\n'+declarations,context);
   return{messages,get state(){return vm.runInContext('state',context);},get history(){return vm.runInContext('history',context);},call:(name,...args)=>context[name](...args)};
@@ -118,7 +118,7 @@ check('explicit lab selection prepares supported TT and N20 sensors and Undo res
   for(const chassis of ['chassis-user-platform','chassis-user-platform-wide','chassis-round-160']){
     const h=lifecycleHarness();h.call('loadKit',chassis==='chassis-round-160'?'round':'user');
     Object.assign(h.state.robot,{lineSensorLayout:'front',roundLineLayout:'front',lineSensorCount:3,placements:{lineSensor:legacyPlacement()}});h.state.robot.parts.chassis=chassis;h.state.robot.parts.lineSensor='lineSensor-qtr';h.state.program.control='arduino';
-    const before=plain(h.call('compactRobot',h.state.robot));h.call('loadFieldPreset','lab',{confirmed:true});
+    const before=plain(h.call('compactRobot',h.state.robot));h.call('loadFieldPreset','lab',{confirmed:true,intent:'lesson'});
     assert.equal(h.state.robot.parts.lineSensor,'lineSensor-tcrt5000-analog');assert.equal(h.state.robot.lineSensorCount,2);assert.equal(h.state.robot.lineSensorLayout,'terrain');assert.equal(h.state.robot.roundLineLayout,'terrain');assert.equal(h.state.robot.placements.lineSensor,undefined);assert.equal(h.state.program.control,'simple');assert.equal(h.state.program.speed,chassis==='chassis-round-160'?45:30);assert.ok(h.state.program.workspace.setup.length>0);
     assert.match(h.messages.at(-1),/два аналоговых датчика/);assert.equal(h.history.at(-1).robot.parts.lineSensor,'lineSensor-qtr');
     measurements.labPrepared.push({chassis,speed:h.state.program.speed,lineSensor:h.state.robot.parts.lineSensor,count:h.state.robot.lineSensorCount,terrain:true,explicitPlacementRemoved:true});
@@ -128,7 +128,7 @@ check('explicit lab selection prepares supported TT and N20 sensors and Undo res
 
 check('lab selection preserves a custom builder layout and placement',()=>{
   const h=lifecycleHarness();h.state.robot.builderMode='custom';h.state.robot.lineSensorLayout='front';h.state.robot.roundLineLayout='wide';h.state.robot.placements={lineSensor:legacyPlacement()};
-  h.call('loadFieldPreset','lab',{confirmed:true});assert.equal(h.state.robot.builderMode,'custom');assert.equal(h.state.robot.lineSensorLayout,'front');assert.equal(h.state.robot.roundLineLayout,'wide');assert.deepEqual(plain(h.state.robot.placements.lineSensor),legacyPlacement());
+  h.call('loadFieldPreset','lab',{confirmed:true,intent:'lesson'});assert.equal(h.state.robot.builderMode,'custom');assert.equal(h.state.robot.lineSensorLayout,'front');assert.equal(h.state.robot.roundLineLayout,'wide');assert.deepEqual(plain(h.state.robot.placements.lineSensor),legacyPlacement());
 });
 
 function authoredLessonScene(h,kit){
@@ -149,7 +149,7 @@ function authoredLessonScene(h,kit){
 for(const kit of ['user','round'])for(const {id} of LESSON_FIELDS_V22)check(`actual ${kit} loadFieldPreset ${id} prepares its graph, preserves drivetrain and undoes the entire authored scene`,()=>{
   const h=lifecycleHarness();authoredLessonScene(h,kit);
   const before=plain(h.call('projectData')),beforePose=plain(h.call('historyData').robotPose),expected=createFieldPresetV9(id);
-  h.call('loadFieldPreset',id,{confirmed:true});
+  h.call('loadFieldPreset',id,{confirmed:true,intent:'lesson'});
   assert.equal(h.state.field.preset,id);assert.equal(h.state.program.exampleId,id);assert.equal(h.state.program.control,'simple');assert.equal(h.state.program.mode,'blocks');assert.equal(h.state.program.pattern,'empty');
   for(const [key,value] of Object.entries(expected.field))assert.deepEqual(plain(h.state.field[key]),plain(value),'field '+key);
   assert.deepEqual(plain(h.call('projectData').objects),plain(expected.objects.map(object=>normalizeFieldObject(object,object.id,h.state.field))));
@@ -169,7 +169,7 @@ for(const kit of ['user','round'])for(const {id} of LESSON_FIELDS_V22)check(`act
 check('actual distance lesson selection keeps an already installed range sensor on both assemblies',()=>{
   for(const kit of ['user','round']){
     const h=lifecycleHarness();h.call('loadKit',kit);h.state.robot.parts.sensor='sensor-ping3';
-    h.call('loadFieldPreset','lesson-distance',{confirmed:true});assert.equal(h.state.robot.parts.sensor,'sensor-ping3');assert.equal(h.state.circuit.sensorConnected,true);
+    h.call('loadFieldPreset','lesson-distance',{confirmed:true,intent:'lesson'});assert.equal(h.state.robot.parts.sensor,'sensor-ping3');assert.equal(h.state.circuit.sensorConnected,true);
     assert.deepEqual(plain(h.state.program.workspace),plain(programExampleWorkspaceV21('lesson-distance',{robot:h.state.robot,control:'simple'})));
   }
 });
@@ -177,7 +177,7 @@ check('actual distance lesson selection keeps an already installed range sensor 
 check('actual loadKit preserves every authored lesson graph and text draft when TT and N20 are exchanged',()=>{
   measurements.lessonKitChanges=[];
   for(const kit of ['user','round'])for(const {id} of LESSON_FIELDS_V22){
-    const h=lifecycleHarness();h.call('loadKit',kit);h.call('loadFieldPreset',id,{confirmed:true});
+    const h=lifecycleHarness();h.call('loadKit',kit);h.call('loadFieldPreset',id,{confirmed:true,intent:'lesson'});
     h.state.program.workspace.setup.unshift({id:'owner-edited-'+id,type:'asa_comment',fields:{TEXT:'Автор изменил этот урок; сохранить без регенерации'},inputs:{},body:[],elseBody:[]});
     h.state.program.codeDrafts['mobile:simple:python']={text:'print("Мой сохранённый черновик")\n',generatedFrom:''};
     const graph=h.state.program.workspace,before=plain(h.state.program),next=kit==='user'?'round':'user';
@@ -196,7 +196,7 @@ after(()=>{
 for(const kit of ['user','round'])for(const mode of ['blocks','cpp','python'])check(`actual ${kit} campus selection prepares field, start and editable ${mode}, then Undo restores the whole project`,()=>{
  for(const id of ['v24-forward-time','v24-straight-sync','v24-line-p','v24-range-stop']){
   const h=lifecycleHarness();authoredLessonScene(h,kit);const before=plain(h.call('projectData'));
-  h.call('loadFieldPreset',id,{confirmed:true,mode});const definition=campusLessonDefinitionV24(id);
+  h.call('loadFieldPreset',id,{confirmed:true,intent:'lesson',mode});const definition=campusLessonDefinitionV24(id);
   assert.equal(h.state.field.preset,'campus-v24');assert.equal(h.state.field.width,10);assert.equal(h.state.program.exampleId,id);assert.equal(h.state.program.mode,mode);assert.equal(h.state.program.control,'simple');
   assert.equal(h.state.robot.driveModel.mismatchPercent,0);assert.equal(h.state.sim.running,false);assert.deepEqual(plain(h.state.field.start),CAMPUS_STARTS_V24[definition.station]);
   assert.deepEqual(plain(h.state.program.workspace),plain(normalizeProgramV14({control:'simple',workspace:programExampleWorkspaceV21(id,{robot:h.state.robot,control:'simple'})}).workspace));
@@ -206,7 +206,7 @@ for(const kit of ['user','round'])for(const mode of ['blocks','cpp','python'])ch
 });
 check('both new arm tables create the requested family and switching back to the campus restores wheel operation',()=>{
  const h=lifecycleHarness();for(const kind of ['articulated','parallel']){
-  h.call('loadFieldPreset','campus-arm-'+kind+'-v24',{confirmed:true,mode:'python'});assert.equal(h.state.robot.manipulator.kind,kind);assert.equal(h.state.field.shape,'circle');assert.equal(h.state.program.mode,'python');assert.equal(prepareSourceProgramV17(h.state).ok,true);
+  h.call('loadFieldPreset','campus-arm-'+kind+'-v24',{confirmed:true,intent:'lesson',mode:'python'});assert.equal(h.state.robot.manipulator.kind,kind);assert.equal(h.state.field.shape,'circle');assert.equal(h.state.program.mode,'python');assert.equal(prepareSourceProgramV17(h.state).ok,true);
  }
- h.call('loadFieldPreset','campus-v24',{confirmed:true,mode:'cpp'});assert.equal(h.state.robot.manipulator,null);assert.equal(h.state.field.width,10);assert.equal(prepareSourceProgramV17(h.state).ok,true);
+ h.call('loadFieldPreset','campus-v24',{confirmed:true,intent:'lesson',mode:'cpp'});assert.equal(h.state.robot.manipulator,null);assert.equal(h.state.field.width,10);assert.equal(prepareSourceProgramV17(h.state).ok,true);
 });

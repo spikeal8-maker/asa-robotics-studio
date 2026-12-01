@@ -1,7 +1,7 @@
 {
   "revision": 18,
   "suite": "robot-start-and-persistence",
-  "passed": 26,
+  "passed": 27,
   "failed": 0,
   "scope": "Actual production main handlers, production physics and source executor; real field-panel DOM clicks and actual scene transforms with renderer boundary capture. Browser layout and physical robot are not covered.",
   "checks": [
@@ -108,10 +108,14 @@
     {
       "name": "QUICK-A edge-aligned grid renders exactly four by eight cells and custom step is independent of objects",
       "passed": true
+    },
+    {
+      "name": "QUICK-B gallery presets preserve authored robot, wiring, independent graphs and language drafts, including Undo and reload",
+      "passed": true
     }
   ],
   "sourceSha256": {
-    "src/main.js": "b2b910757627eec087b3a8ce10606827a451db73d14e12d06db422c73e04c6f6",
+    "src/main.js": "5682acca9fb269b36c3a8cb0e0929e27f6578216433ab1b6e520fb964d983b5b",
     "src/field-authoring-v18.js": "bb47e308ad8e667ce851486686a187301254644cce46d7af9cd7b93e86b0ee33",
     "qa/main-dependencies-v17.mjs": "3d9560279cb3a98544dbd3c5c560ea48e2e8de95cda84147ad60037af3c3a0a3",
     "src/field-start-v18.js": "bfeeaaa6e0d8b8337735940a769e7cebe2ac11884fb3c159b1a977c9ed72f551",
@@ -120,6 +124,6 @@
     "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
     "src/manipulator-inputs-v20.js": "9f469f2fd3993558c55ce9b84e01cbb55bf474fea4cd2dfc51a96207bb344be3",
     "src/field-runtime-v9.js": "55613741a80d1b408a653b345274b3ca63ea3487216f78960b9fdff26a95c703",
-    "qa/robot-start-v18.test.mjs": "7558cbce51b1c48b8baf7740af37a3d2605f98b1973130056f146ee8d7cb1be9"
+    "qa/robot-start-v18.test.mjs": "68af729a49d9822e00c45b8f63217827e0d22972be06871d84a5ab35e2d1f9d5"
   }
 }

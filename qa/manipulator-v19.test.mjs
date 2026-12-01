@@ -1,3 +1,4 @@
+import {fileURLToPath,pathToFileURL} from 'node:url';
 import nodeTest,{after} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdtempSync,rmSync} from 'node:fs';
@@ -27,7 +28,7 @@ import {resetSimulation,stepSimulation,invalidateSimulation,getPhysicsDiagnostic
 
 const checks=[],measurements={programs:[],nativeEditors:[],tasks:[],drawing:[]};
 const taskArms=['articulated','parallel','arm-articulated-long'];
-const root=path.resolve(new URL('../',import.meta.url).pathname),temporary=mkdtempSync(path.join(os.tmpdir(),'asa-arm-editor-v21-'));
+const root=path.resolve(fileURLToPath(new URL('../',import.meta.url))),temporary=mkdtempSync(path.join(os.tmpdir(),'asa-arm-editor-v21-'));
 let nativePromise;
 const test=(name,run)=>nodeTest(name,async()=>{try{await run();checks.push({name,passed:true});}catch(error){checks.push({name,passed:false,error:error.message});throw error;}});
 const near=(a,b,tolerance=1e-7)=>assert.ok(Math.abs(a-b)<=tolerance,`${a} != ${b}`);
@@ -55,7 +56,7 @@ function application(kind='articulated'){
  vm.runInContext(defaults+'\n'+['normalizeRobot','adaptRearSupport','compactRobot','projectData','validateProject','pause','stop','play','reset','programDriveStep','editManipulatorControlV18','loadFieldPreset'].map(actualFunction).join('\n'),context);
  return context;
 }
-function taskApplication(kind,task){const app=application(kind);app.loadFieldPreset((kind.startsWith('arm-')?kind:'arm-'+kind)+(task==='transfer'?'':'-'+task),{confirmed:true});return app;}
+function taskApplication(kind,task){const app=application(kind);app.loadFieldPreset((kind.startsWith('arm-')?kind:'arm-'+kind)+(task==='transfer'?'':'-'+task),{confirmed:true,intent:'lesson'});return app;}
 function executeTask(app,{beforeStep=()=>{},afterStep=()=>{},maxSteps=7200}={}){
  app.play();assert.equal(app.state.sim.running,true);
  for(let step=0;step<maxSteps&&app.state.sim.running;step++){
@@ -70,7 +71,7 @@ const semanticGraph=workspace=>JSON.parse(JSON.stringify({setup:workspace.setup,
  return value;
 }));
 async function openTaskInNativeEditor(app,label){
- if(!nativePromise)nativePromise=(async()=>{const outfile=path.join(temporary,'native.mjs');await build({stdin:{contents:"import * as S from 'scratch-blocks';export {S};export {createProgramV14} from './src/program-editor-v14.js';",resolveDir:root},bundle:true,platform:'node',format:'esm',outfile});return import(outfile);})();
+ if(!nativePromise)nativePromise=(async()=>{const outfile=path.join(temporary,'native.mjs');await build({stdin:{contents:"import * as S from 'scratch-blocks';export {S};export {createProgramV14} from './src/program-editor-v14.js';",resolveDir:root},bundle:true,platform:'node',format:'esm',outfile});return import(pathToFileURL(outfile).href);})();
  const native=await nativePromise,h=scratchDomHarnessV17('',{width:1100,height:650});
  native.S.utils.xml.injectDependencies({document:h.document,DOMParser:h.window.DOMParser,XMLSerializer:h.window.XMLSerializer});
  const expected=semanticGraph(app.state.program.workspace),editor=native.createProgramV14(h.container,{state:app.state,onChange:patch=>{app.state.program=normalizeProgramV14({...app.state.program,...patch.program});}});
