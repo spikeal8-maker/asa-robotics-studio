@@ -8,11 +8,16 @@ import { addModelEdges, updateModelEdges } from './model-edges.js';
 let activeAutoPreview = null;
 const fieldPreviewCategories = new Set(['balls', 'props', 'structures', 'books', 'tracks', 'zones']);
 
-/** Small balls need enough pixels to show their surface and seams. Their
- * physical diameters remain on the cards. Foam cubes retain a shared scale
- * to make the 20 / 30 / 50 mm progression apparent. */
+/** Miniature balls use a compressed diameter scale: smaller balls remain
+ * readable without all six sizes appearing identical. Physical geometry and
+ * full-size inspection are unchanged. Foam cubes retain their shared scale. */
 export function previewFramingRadius(component, geometryRadius, mini = false) {
-  if (mini && component?.type === 'ball') return Math.max(.024,geometryRadius*.72);
+  if (mini && component?.type === 'ball') {
+    const r=Number(component.radius);
+    if(!Number.isFinite(r)||r<=0)return Math.max(.024,geometryRadius*.72);
+    const scale=r<=.035?.63+.18*THREE.MathUtils.clamp((r-.02)/.015,0,1):r<=.11?.81+.10*THREE.MathUtils.clamp((r-.035)/.075,0,1):.91+.09*THREE.MathUtils.clamp((r-.11)/.011,0,1);
+    return Math.max(.024,geometryRadius*.72/scale);
+  }
   if (mini && component?.type === 'block' && component?.material === 'foam' && /^foam-(20|30|50)$/.test(component.variantId || component.id || '')) return Math.max(.044, geometryRadius);
   if (mini && component?.type === 'robot-preset') return .185;
   return Math.max(.002, geometryRadius);

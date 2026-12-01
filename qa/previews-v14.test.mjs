@@ -56,7 +56,8 @@ checked('ball thumbnails give every ball enough area to recognize its texture an
   const frame=previewFramingRadius(p,p.radius*Math.sqrt(3),true),cameraDistance=frame/Math.sin(16*Math.PI/180)*1.06;
   return [p.id,p.radius/Math.sqrt(cameraDistance*cameraDistance-p.radius*p.radius)/Math.tan(16*Math.PI/180)];
  }));
- for(const [id,fill] of Object.entries(fills))assert.ok(fill>.65&&fill<.9,id+': '+fill);
+ for(const [id,fill] of Object.entries(fills))assert.ok(fill>.42&&fill<.9,id+': '+fill);
+ const ordered=balls.slice().sort((a,b)=>a.radius-b.radius);for(let i=1;i<ordered.length;i++)assert.ok(fills[ordered[i].id]>fills[ordered[i-1].id],ordered[i].id+' must be visibly larger');
  near(previewFramingRadius(balls[0],.043,false),.043);
  near(previewFramingRadius({type:'block'},.12,true),.12);
  measurements.ballFrameCoverage=fills;

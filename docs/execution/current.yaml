@@ -6,14 +6,14 @@
   },
   "task": {
     "id": "studio-v25-quick-01",
-    "status": "in_progress",
+    "status": "ready_for_review",
     "goal": "Issue #3 QUICK-A/B/C: prepare isolated tested candidate only; no main merge or Site deployment.",
     "owner_authorization": {
       "source": "https://github.com/spikeal8-maker/asa-robotics-studio/issues/3#issuecomment-7323750724",
       "summary": "Owner authorized separate GitHub checkout, unchanged preflight, scoped development and Draft PR. Main merge and existing Site publication are deferred."
     },
     "requirements": "https://github.com/spikeal8-maker/asa-robotics-studio/issues/3",
-    "checkpoint": "QUICK-A GitHub checkpoint 38c64b9d4ec35a98aa4d01fc69f0eca412c7418e. QUICK-B: 83/93 initial Windows run (10 test-harness path/import failures); fixed only URL/path portability, both affected suites rerun 37/37 PASS. New field-only preservation/Undo/reload test PASS. Explicit lesson path preserved. Preparing QUICK-C."
+    "checkpoint": "QUICK-A 38c64b9d4ec35a98aa4d01fc69f0eca412c7418e; QUICK-B ab60e65ba173f6915423c659d89877b5385a6644; QUICK-C 23/23 focused tests PASS, all six ball bounds measured on desktop/compact cards. Standalone build and integrity PASS. Draft candidate, never release."
   },
   "program": {
     "controller": "root",
@@ -33,7 +33,7 @@
       {
         "id": "QUICK-C",
         "owner": "root",
-        "status": "in_progress",
+        "status": "completed",
         "goal": "Relative ball thumbnail diameters"
       }
     ]
@@ -86,7 +86,7 @@
     }
   },
   "delivery": {
-    "status": "in_progress",
+    "status": "ready_for_review",
     "previousReleaseRecord": "docs/execution/release-recovery-v24-completed.json",
     "ownerAcceptance": "NOT_RUN",
     "preflight": {
@@ -102,11 +102,41 @@
     "site": {
       "status": "BLOCKED",
       "reason": "No fresh Sites source or publication helper; no deploy authorized."
-    }
+    },
+    "focusedTests": {
+      "QUICK_A": "69/70 expanded run, corrected remaining old fixture and reran fields-v12 PASS; all targeted cases pass",
+      "QUICK_B": "83/93 initial run, two Windows harness URL fixes, 37/37 rerun PASS; all targeted cases pass",
+      "QUICK_C": "23/23 PASS",
+      "desktopBallBoundsPx": [
+        92,
+        100,
+        114,
+        118,
+        131,
+        142
+      ],
+      "compactBallBoundsPx": [
+        72,
+        80,
+        90,
+        94,
+        104,
+        112
+      ]
+    },
+    "standalone": {
+      "status": "PASS",
+      "bytes": 11526437,
+      "sha256": "a6f9c71940117b41fc514a2ff10701d58da31b97eae869ccbf5efca6b5546233",
+      "sourceDigest": "a324c332d456beadd5378758a5c47e938b99e6e62e0052cf340511c8ef12719b"
+    },
+    "candidateCI": "Pending canonical exact-SHA PR run; do not merge",
+    "independentReview": "NOT_RUN; deferred until Sites source access",
+    "browserAcceptance": "NOT_RUN; software raster measurements are not browser screenshots"
   },
   "nextAllowedTask": {
     "scope": "studio",
-    "task": "Finish QUICK-A focused gate, then QUICK-B and QUICK-C, build and preserve Draft PR. No main merge or publication.",
+    "task": "Review Draft PR, run exact-candidate canonical gate and browser acceptance, restore access to Sites and independently verify source/parity before any merge or publication.",
     "entrypoint": "START_HERE_FOR_AI.md",
     "currentState": "docs/execution/current.yaml"
   }

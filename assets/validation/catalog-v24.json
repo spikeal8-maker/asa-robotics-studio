@@ -4,7 +4,7 @@
   "failed": 0,
   "checks": [
     {
-      "name": "all six balls render as readable objects rather than tiny points in the same card",
+      "name": "all six balls have ordered, readable, unclipped and centered diameters on desktop and compact cards",
       "passed": true
     },
     {
@@ -27,47 +27,31 @@
   "measurements": {
     "balls": [
       {
-        "id": "ball-pool-50",
-        "diameterMm": 50,
-        "box": {
-          "width": 146,
-          "height": 146,
-          "x0": 55,
-          "y0": 23,
-          "x1": 200,
-          "y1": 168,
-          "canvas": [
-            256,
-            192
-          ]
-        }
-      },
-      {
-        "id": "ball-pool-70",
-        "diameterMm": 70,
-        "box": {
-          "width": 146,
-          "height": 146,
-          "x0": 55,
-          "y0": 23,
-          "x1": 200,
-          "y1": 168,
-          "canvas": [
-            256,
-            192
-          ]
-        }
-      },
-      {
         "id": "ball-table-tennis",
         "diameterMm": 40,
         "box": {
-          "width": 146,
-          "height": 146,
-          "x0": 55,
-          "y0": 23,
-          "x1": 200,
-          "y1": 168,
+          "width": 92,
+          "height": 92,
+          "x0": 82,
+          "y0": 50,
+          "x1": 173,
+          "y1": 141,
+          "canvas": [
+            256,
+            192
+          ]
+        }
+      },
+      {
+        "id": "ball-pool-50",
+        "diameterMm": 50,
+        "box": {
+          "width": 100,
+          "height": 100,
+          "x0": 78,
+          "y0": 46,
+          "x1": 177,
+          "y1": 145,
           "canvas": [
             256,
             192
@@ -78,12 +62,44 @@
         "id": "ball-tennis",
         "diameterMm": 67,
         "box": {
-          "width": 145,
-          "height": 145,
-          "x0": 55,
-          "y0": 24,
-          "x1": 199,
-          "y1": 168,
+          "width": 114,
+          "height": 114,
+          "x0": 71,
+          "y0": 39,
+          "x1": 184,
+          "y1": 152,
+          "canvas": [
+            256,
+            192
+          ]
+        }
+      },
+      {
+        "id": "ball-pool-70",
+        "diameterMm": 70,
+        "box": {
+          "width": 118,
+          "height": 118,
+          "x0": 69,
+          "y0": 37,
+          "x1": 186,
+          "y1": 154,
+          "canvas": [
+            256,
+            192
+          ]
+        }
+      },
+      {
+        "id": "ball-football-5",
+        "diameterMm": 220,
+        "box": {
+          "width": 131,
+          "height": 131,
+          "x0": 62,
+          "y0": 31,
+          "x1": 192,
+          "y1": 161,
           "canvas": [
             256,
             192
@@ -105,20 +121,102 @@
             192
           ]
         }
+      }
+    ],
+    "compactBalls": [
+      {
+        "id": "ball-table-tennis",
+        "diameterMm": 40,
+        "box": {
+          "width": 72,
+          "height": 72,
+          "x0": 56,
+          "y0": 40,
+          "x1": 127,
+          "y1": 111,
+          "canvas": [
+            184,
+            152
+          ]
+        }
+      },
+      {
+        "id": "ball-pool-50",
+        "diameterMm": 50,
+        "box": {
+          "width": 80,
+          "height": 80,
+          "x0": 52,
+          "y0": 36,
+          "x1": 131,
+          "y1": 115,
+          "canvas": [
+            184,
+            152
+          ]
+        }
+      },
+      {
+        "id": "ball-tennis",
+        "diameterMm": 67,
+        "box": {
+          "width": 90,
+          "height": 90,
+          "x0": 47,
+          "y0": 31,
+          "x1": 136,
+          "y1": 120,
+          "canvas": [
+            184,
+            152
+          ]
+        }
+      },
+      {
+        "id": "ball-pool-70",
+        "diameterMm": 70,
+        "box": {
+          "width": 94,
+          "height": 94,
+          "x0": 45,
+          "y0": 29,
+          "x1": 138,
+          "y1": 122,
+          "canvas": [
+            184,
+            152
+          ]
+        }
       },
       {
         "id": "ball-football-5",
         "diameterMm": 220,
         "box": {
-          "width": 143,
-          "height": 144,
-          "x0": 56,
+          "width": 103,
+          "height": 104,
+          "x0": 40,
           "y0": 24,
-          "x1": 198,
-          "y1": 167,
+          "x1": 142,
+          "y1": 127,
           "canvas": [
-            256,
-            192
+            184,
+            152
+          ]
+        }
+      },
+      {
+        "id": "ball-basketball-7",
+        "diameterMm": 242,
+        "box": {
+          "width": 112,
+          "height": 112,
+          "x0": 36,
+          "y0": 20,
+          "x1": 147,
+          "y1": 131,
+          "canvas": [
+            184,
+            152
           ]
         }
       }
@@ -213,9 +311,9 @@
       },
       "rotated": {
         "rotation": [
-          1.0714008001500002,
-          1.9047125336000013,
-          0.17012756576275573
+          0.9953854650000004,
+          1.7695741600000012,
+          0.16431391683964044
         ],
         "radius": 0.07426711806428309,
         "framingRadius": 0.07426711806428309,
@@ -225,9 +323,9 @@
         "width": 138,
         "height": 92,
         "x0": 52,
-        "y0": 51,
+        "y0": 47,
         "x1": 189,
-        "y1": 142,
+        "y1": 138,
         "canvas": [
           256,
           192
@@ -236,11 +334,11 @@
     }
   },
   "sourceSha256": {
-    "src/component-preview.js": "9d7488bdbdfd7292b2410a04ebe7736ab4346e920cf011c91495f600ff9e9053",
-    "src/scene.js": "061390fbbf617d3d444505aa7ed5b1167103fda86cc3172eef21699603e87477",
-    "src/field-ui-v9.js": "7d44e3139c2feee3fd1cb9fabcb89f74226a67c0058894de50ce0a02932447c1",
+    "src/component-preview.js": "0ff6d1d1683dae7b0721c0bbbc1212c79f722f578402ff296d4a21909cc2f950",
+    "src/scene.js": "8bf4b4b03ec2963b577cfa1547eb53d05985e586175c86943844eac137901a10",
+    "src/field-ui-v9.js": "e5ba3607e996eb7e3b53e303b9bab2a82f33ab214e2ed4cc377c1b8270dd9f8c",
     "src/field-authoring-v24.js": "d332fdf098ee476957345c4f4c70c7b488f3f1515b3e9b11873bdef226fb04d9",
-    "qa/catalog-v24.test.mjs": "9ae54143630014affc5cf24bb5159dfaa26bf3dc472ecc978bec9c876b2e8ba5"
+    "qa/catalog-v24.test.mjs": "aa122f626333884e33c5c449ce6456525c5cc756f20f04a7d31a072a2c5589a5"
   },
   "staleSources": [],
   "scope": "Actual software raster previews, small-ball visibility, catalogue square tiles, two-axis can hover motion and bounded suspension. Browser screenshots are separate acceptance."
