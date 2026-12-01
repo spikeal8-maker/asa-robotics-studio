@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-01T07:53:03Z",
+  "status": "PASS",
+  "url": "https://asa-robotics-studio-a28.spikeal8.chatgpt.site/",
+  "title": "ASA Robotics Studio · v23",
+  "sourceCommit": "876ec64e652668b96b532a8849aad009fcd1c8e1",
+  "githubProductCommit": "61b61892b8ce588693464b3fe96ad572cac069ef",
+  "deploymentId": "appgdep_6b0e7c032dd08191b5d1845b296ccbf0",
+  "payload": {
+    "encodedLength": 11150880,
+    "encodedSha256": "39c2748323070164eea3492c69f67359a8c8b4f4007b8aaec4a506c2737f4751",
+    "decodedSha256": "56e86e0c54e70c23ffd3c8bdd105a95be74c1f688a8c3aa14f2a0a12edfd1f5b",
+    "bootstrapSha256": "5e02becbed92fd0395dbdf5529d940083cb148073e83f668b1cdfcbc27b4bdb9",
+    "matchesVerifiedBuild": true,
+    "method": "Read actual live DOM script contents in bounded chunks; hash decoded gzip content and compare with exact built candidate."
+  },
+  "layout": {
+    "viewport": {
+      "width": 1363,
+      "height": 936
+    },
+    "headerHeight": 34,
+    "toolbarHeight": 36,
+    "workspaceHeight": 866,
+    "bottomGap": 0
+  },
+  "physicalScenario": {
+    "scenario": "Стоп перед стенкой",
+    "result": "Старт ✓\nЗоны 0/0\nФиниш ✓\n6,2 с\nСтоп ✓",
+    "telemetry": [
+      {
+        "label": "Показатели: Электроника",
+        "text": "Пит. ✓≈0,0 ВтЛ1497° П1462°",
+        "title": "Питание модели включено · Оценка потребления двух двигателей по учебной DC-модели. Потребление контроллера и разряд аккумулятора сюда не входят. · Углы левого и правого выходных валов модели"
+      },
+      {
+        "label": "Показатели: Робот",
+        "text": "Л·0П·015 см",
+        "title": "Левое колесо: 0 об/мин; угол 1497°; направление по фактическому валу модели · Правое колесо: 0 об/мин; угол 1462°; направление по фактическому валу модели · Дальномер: 15 см; отражение: 0,98 / 0,98"
+      }
+    ],
+    "usedPauseOrStopButton": false
+  },
+  "screenshots": [
+    "qa/v23-live-field.jpg",
+    "docs/execution/release-v23-live-stop.jpg"
+  ],
+  "limits": [
+    "Physical phone and physical robot not tested.",
+    "A successful virtual run does not replace owner acceptance."
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "task": "studio-v23-compact-context-and-decals",
+  "status": "completed",
+  "completedAt": "2026-12-01T07:53:03Z",
+  "ownerAuthorization": "Owner requested the listed corrections, GitHub main delivery and the existing public Site; custom robot assembly planned separately.",
+  "source": {
+    "projectId": "appgprj_6b0aed90b114819194190656ff1f8d00",
+    "productCommit": "876ec64e652668b96b532a8849aad009fcd1c8e1",
+    "sourceDigest": "e22bb2ccffc1b46e47405d8f1bc0db9f0c0f5cf6847f1706212b1253f224fa3f",
+    "htmlSha256": "0d254e9f709fa22c03114aa62e3be1081b3b34d688e16de2f3ad1db05bf25f1e",
+    "payloadSha256": "56e86e0c54e70c23ffd3c8bdd105a95be74c1f688a8c3aa14f2a0a12edfd1f5b",
+    "htmlBytes": 11467945
+  },
+  "github": {
+    "repository": "spikeal8-maker/asa-robotics-studio",
+    "productCommit": "61b61892b8ce588693464b3fe96ad572cac069ef",
+    "productTree": "955f98ede78f021ec350d096115866627246a682",
+    "sourceFilesMatched": 984,
+    "differences": 0,
+    "record": "docs/execution/release-v23-parity.json",
+    "receiptCommit": "Final documentation/evidence-only commit checked externally after push."
+  },
+  "localGate": {
+    "status": "PASS",
+    "record": "docs/execution/gate-v23-completed.json",
+    "nodeRunnerPassed": 740,
+    "newV23Checks": 60,
+    "pythonPackagingPassed": 11,
+    "softwareEGL": "PASS",
+    "sourceChangedDuringRun": false
+  },
+  "review": {
+    "status": "PASS",
+    "records": [
+      "docs/execution/review-v23.json",
+      "docs/execution/release-v23-recovery.json"
+    ],
+    "openP1P2": 0
+  },
+  "browser": {
+    "status": "PASS",
+    "layoutCases": 45,
+    "resultFixtures": 20,
+    "originalNativeJourneys": 11,
+    "resumeChecks": "Compact chrome, collapsed field metrics, view selector, 63 numbered code lines, floating example tooltip, bounded help, pictorial help and actual Python monitor output.",
+    "liveRecord": "docs/execution/release-v23-live.json"
+  },
+  "ci": {
+    "productCommit": "61b61892b8ce588693464b3fe96ad572cac069ef",
+    "runId": 46600336031,
+    "url": "https://github.com/spikeal8-maker/asa-robotics-studio/actions/runs/46600336031",
+    "conclusion": "success",
+    "record": "docs/execution/release-v23-ci.json"
+  },
+  "deployment": {
+    "applicationVersion": 23,
+    "siteVersionNumber": 22,
+    "versionId": "appgprj_6b0aed90b114819194190656ff1f8d00~appgver_47142dd54020819184fb8962019b39b4",
+    "deploymentId": "appgdep_6b0e7c032dd08191b5d1845b296ccbf0",
+    "status": "succeeded",
+    "url": "https://asa-robotics-studio-a28.spikeal8.chatgpt.site/",
+    "audience": "public",
+    "publishedAt": "2026-12-01T07:49:38.559908+00:00"
+  },
+  "databaseActions": "NOT_APPLICABLE; none performed",
+  "ownerAcceptance": "PENDING_USER_REVIEW",
+  "nextAllowedTask": "Owner review of v23 and the next bounded iteration; custom robot builder remains a separate planned phase.",
+  "limits": [
+    "Virtual simulation and browser checks; no physical phone/robot tests.",
+    "Educational C++/Python subset.",
+    "Planar/sloped decal surfaces; no wrapping around curved bodies.",
+    "Power is an educational DC motor estimate, excludes controller demand and battery depletion.",
+    "ASA Lab integration is separately assigned."
+  ]
+}

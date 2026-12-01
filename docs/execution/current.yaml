@@ -6,14 +6,14 @@
   },
   "task": {
     "id": "studio-v23-compact-context-and-decals",
-    "status": "in_progress",
+    "status": "completed",
     "goal": "Исправить бирки, мобильные входы, изображение/прозрачные линии, окна наблюдения, выбор роботов и программный интерфейс по замечаниям владельца; сохранить визуальное рабочее пространство.",
     "owner_authorization": {
       "source": "Прямое сообщение Александра, 1 декабря 2026 МСК",
       "summary": "Внести первоначально перечисленные исправления, тестировать выполнение кода; продолжить ранее разрешённую поставку в GitHub main и существующий публичный Site. Новый конструктор собственных роботов сначала спроектировать отдельным этапом."
     },
     "requirements": "docs/requirements-v23.md",
-    "checkpoint": "All implementation slices and independent review completed. Final canonical local gate PASS740 Node runner tests+11 Python packaging tests; source unchanged during run. Browser45/45 layouts+20/20 result fixtures+11/11 native journeys matches final HTML. Exact source/GitHub commit delivery, CI and publication now pending."
+    "checkpoint": "V23 restored and completed: exact source/GitHub parity, product GitHub CI success, existing public Site published, actual live payload matched and wall-stop run finished at 6.2s without manual Stop/Pause. The containing final documentation/evidence commit is verified externally after push without a recursive self-SHA."
   },
   "program": {
     "controller": "root",
@@ -45,7 +45,7 @@
       {
         "id": "integration-review-publication",
         "owner": "root",
-        "status": "in_progress",
+        "status": "completed",
         "goal": "Meaningful tests, browser QA, independent review, exact GitHub CI, existing Site publication"
       }
     ]
@@ -55,17 +55,17 @@
       "kind": "Sites",
       "baselineCommit": "e209517cd0456e144f77d8324b0a55ab3e1c16ba",
       "projectId": "appgprj_6b0aed90b114819194190656ff1f8d00",
-      "lastObservedCommit": "e209517cd0456e144f77d8324b0a55ab3e1c16ba",
-      "lastObservedAt": "2026-12-01T06:39:44.864Z",
-      "observationMethod": "Fresh official Sites helper observation immediately before v23 release; credential omitted"
+      "lastObservedCommit": "876ec64e652668b96b532a8849aad009fcd1c8e1",
+      "lastObservedAt": "2026-12-01T07:53:03Z",
+      "observationMethod": "Fresh official Sites helper opening before final receipt; deployed product commit verified; credentials omitted."
     },
     "githubMirror": {
       "repository": "spikeal8-maker/asa-robotics-studio",
       "baselineCommit": "298df7157cad8b6f79bdb5e97a3058e0619dc07b",
-      "lastObservedCommit": "298df7157cad8b6f79bdb5e97a3058e0619dc07b",
+      "lastObservedCommit": "61b61892b8ce588693464b3fe96ad572cac069ef",
       "policy": "Independent history; synchronize exact source blobs and main.html. dist is generated only in the Sites source checkout. Never rebase these histories onto each other.",
-      "observationMethod": "Fresh native GitHub main read immediately before v23 release; baseline unchanged.",
-      "lastObservedAt": "2026-12-01T06:39:26.046Z"
+      "observationMethod": "Native GitHub exact 984-file path/mode/blob comparison and successful CI on the exact product commit.",
+      "lastObservedAt": "2026-12-01T07:53:03Z"
     },
     "upstreamRules": {
       "repository": "spikeal8-maker/asa-lab",
@@ -79,14 +79,14 @@
     ],
     "last_known": {
       "gate:repository": {
-        "commit": "298df7157cad8b6f79bdb5e97a3058e0619dc07b",
+        "commit": "61b61892b8ce588693464b3fe96ad572cac069ef",
         "conclusion": "success",
-        "runId": 46544606806
+        "runId": 46600336031
       }
     }
   },
   "delivery": {
-    "status": "in_progress",
+    "status": "completed",
     "previousReleaseRecord": "docs/execution/release-v22-completed.json",
     "localCanonicalGate": {
       "status": "PASS",
@@ -97,24 +97,38 @@
       "pythonPackagingTestsPassed": 11,
       "sourceChangedDuringRun": false
     },
-    "independentReview": "PASS; docs/execution/review-v23.json; no open P1/P2 in reviewed scope",
-    "browser": "PASS:45/45 viewport/view cases,20/20 result status fixtures,11/11 native browser journeys; tested HTML matches final candidate. Physical phone not tested.",
-    "githubPush": "NOT_RUN for v23",
-    "ci": "NOT_RUN for v23",
+    "independentReview": "PASS: review-v23.json plus independent restored-source audits in release-v23-recovery.json; no open P1/P2",
+    "browser": "PASS:45 layouts,20 result fixtures,11 original native journeys; additional resumed UI/Python checks and live wall-stop run; actual live payload matches final candidate.",
+    "githubPush": {
+      "productCommit": "61b61892b8ce588693464b3fe96ad572cac069ef",
+      "exactSourceParity": true,
+      "sourceFilesMatched": 984
+    },
+    "ci": {
+      "productCommit": "61b61892b8ce588693464b3fe96ad572cac069ef",
+      "runId": 46600336031,
+      "conclusion": "success",
+      "containingReceiptCommit": "Verify externally after push; no self-referential receipt SHA/run."
+    },
     "deployment": {
-      "applicationVersion": 22,
-      "status": "previous_release_live",
+      "applicationVersion": 23,
+      "siteVersionNumber": 22,
+      "versionId": "appgprj_6b0aed90b114819194190656ff1f8d00~appgver_47142dd54020819184fb8962019b39b4",
+      "deploymentId": "appgdep_6b0e7c032dd08191b5d1845b296ccbf0",
+      "status": "succeeded",
       "url": "https://asa-robotics-studio-a28.spikeal8.chatgpt.site/",
-      "audience": "public"
+      "audience": "public",
+      "publishedAt": "2026-12-01T07:49:38.559908+00:00"
     },
     "ownerAcceptance": "PENDING_USER_REVIEW",
     "sourceDigest": "e22bb2ccffc1b46e47405d8f1bc0db9f0c0f5cf6847f1706212b1253f224fa3f",
     "htmlSha256": "0d254e9f709fa22c03114aa62e3be1081b3b34d688e16de2f3ad1db05bf25f1e",
-    "payloadSha256": "56e86e0c54e70c23ffd3c8bdd105a95be74c1f688a8c3aa14f2a0a12edfd1f5b"
+    "payloadSha256": "56e86e0c54e70c23ffd3c8bdd105a95be74c1f688a8c3aa14f2a0a12edfd1f5b",
+    "releaseRecord": "docs/execution/release-v23-completed.json"
   },
   "nextAllowedTask": {
     "scope": "studio",
-    "task": "Finish the authorized v23 fixes, verified delivery and publication. Own-robot assembly is a separate design/backlog after initial fixes.",
+    "task": "Owner review of published v23 and next bounded iteration; custom robot builder remains a separately planned phase. Confirm current remote HEAD and its CI before the next implementation.",
     "entrypoint": "START_HERE_FOR_AI.md",
     "currentState": "docs/execution/current.yaml",
     "integrationBacklog": "ASA Lab host/server/database remains separately assigned."

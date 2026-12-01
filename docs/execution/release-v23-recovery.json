@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-01T07:53:03Z",
+  "status": "PASS",
+  "reason": "Resume the interrupted v23 release; original source changes were already complete and committed to the Sites source repository.",
+  "sourceCommit": "876ec64e652668b96b532a8849aad009fcd1c8e1",
+  "sourceDigest": "e22bb2ccffc1b46e47405d8f1bc0db9f0c0f5cf6847f1706212b1253f224fa3f",
+  "preflight": "SAFE_TO_START with a fresh official Sites helper receipt; clean tree and matching remote.",
+  "independentAudits": [
+    {
+      "reviewer": "requirements",
+      "mode": "read-only code/requirements/evidence comparison",
+      "openP1P2": 0,
+      "result": "PASS",
+      "note": "v22 already had two wheel presets; its extra large card was the articulated-long arm. Two standard arms now shown while existing large projects remain loadable."
+    },
+    {
+      "reviewer": "release_integrity",
+      "mode": "read-only restoration and package audit",
+      "result": "PASS",
+      "inputFilesMatched": 675,
+      "requiredReportsCurrent": 34,
+      "sourceZipFilesMatched": 987,
+      "htmlCopiesMatched": 5
+    }
+  ],
+  "preview": {
+    "url": "http://127.0.0.1:4173/",
+    "viewport": {
+      "width": 1363,
+      "height": 936
+    },
+    "headerHeight": 34,
+    "toolbarHeight": 36,
+    "workspaceHeight": 866,
+    "bottomGap": 0,
+    "desktopInputPanelVisible": false,
+    "collapsedFieldStatus": [
+      "З 0/4",
+      "Ф —",
+      "Стоп —"
+    ],
+    "code": {
+      "language": "Python",
+      "lineNumbers": 63,
+      "sourceLines": 63
+    },
+    "exampleTooltip": {
+      "position": "absolute",
+      "width": 300,
+      "height": 59.6875,
+      "left": 731,
+      "top": 165.1875
+    },
+    "help": {
+      "position": "absolute",
+      "width": 620,
+      "height": 808,
+      "left": 728,
+      "top": 117
+    },
+    "generalHelpCards": 6,
+    "serialExecution": {
+      "language": "Python",
+      "program": "from asa_robot import motors\n\nmotors.stop(\"all\")\nprint(23)\n",
+      "output": "23",
+      "monitorOpenedAutomatically": true,
+      "applicationErrorsInViewedLog": 0,
+      "extensionTransportErrorsExcluded": true,
+      "unsavedTestDiscardedByReload": true
+    }
+  },
+  "productSourcesChangedDuringRecovery": false
+}
