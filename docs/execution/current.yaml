@@ -13,7 +13,7 @@
       "summary": "Continue existing QUICK Draft PR #4 then sequential Issue #5 slices in cloud only. No user devices, no merge or deploy before required checks and fresh Sites source/parity."
     },
     "requirements": "https://github.com/spikeal8-maker/asa-robotics-studio/issues/5",
-    "checkpoint": "S1 verified: exact c3dbda50 build, 135/135 cloud browser checks across 11 viewports, native panel resize/source preservation, focused tests and gate:code PASS. Saving separate dependent candidate, then S2."
+    "checkpoint": "S1 checkpoint and state repair saved in PR #6; S2 source unchanged and 37 focused checks passed. Cloud UI visually verified six balls and book, rotation/place/undo/redo/save/reopen. Continue S3; final aggregate browser acceptance remains required."
   },
   "program": {
     "controller": "root",
@@ -22,13 +22,13 @@
       {
         "id": "S1",
         "owner": "root",
-        "status": "ready_for_review",
+        "status": "completed",
         "goal": "Закрепить компактную компоновку и доступность действий; проверить сохранение состояния при смене панелей."
       },
       {
         "id": "S2",
         "owner": "root",
-        "status": "pending",
+        "status": "completed",
         "goal": "Проверить и исправить визуал предметов и preview без изменения физических свойств."
       },
       {
@@ -214,7 +214,13 @@
     "ownerAcceptance": "NOT_RUN",
     "site": {
       "status": "BLOCKED",
-      "reason": "Fresh existing Sites source/parity required; no merge or publication performed."
+      "reason": "Fresh existing Sites source/parity required; no merge or publication performed.",
+      "freshSource": {
+        "commit": "88f8e09387c47dcf3e53ecaa87979a5702029d2a",
+        "workingTree": "clean",
+        "method": "official Sites helper opened existing source",
+        "parity": "PENDING candidate comparison"
+      }
     },
     "slices": {
       "S1": {
@@ -237,6 +243,35 @@
           "Interrupted monolithic browser run not claimed as PASS; completed bounded runs cover all 135 checks.",
           "No merge, publication or owner acceptance."
         ]
+      },
+      "S2": {
+        "status": "verified",
+        "implementation": "Existing visual implementation preserved; no source changes needed.",
+        "focusedTests": "37/37 PASS: catalog-render-v20, catalog-v24, previews-v14, rendering-v15, basketball-v16, drawing-v21",
+        "sourceCommit": "6cf972e38dc4e44e5d5d4d7c59190febbe0e8708",
+        "browser": {
+          "viewport": [
+            1363,
+            936
+          ],
+          "dpr": 1,
+          "previewRenderer": "CanvasSceneRenderer depth-buffer",
+          "actions": [
+            "six ball previews visible together",
+            "book cover/spine/page block inspected",
+            "book Y rotation before placement",
+            "place book",
+            "Undo/Redo",
+            "Save and reload retains scene"
+          ],
+          "screenshots": [
+            "docs/execution/issue5-cloud/s2-balls-desktop.jpg"
+          ],
+          "limitations": [
+            "Pointer drag attempted; displacement not yet independently measured, repeat in final journeys.",
+            "Narrow viewport and final aggregate build verification pending."
+          ]
+        }
       }
     },
     "stateRepair": {
@@ -248,7 +283,7 @@
   },
   "nextAllowedTask": {
     "scope": "studio",
-    "task": "S2: verify six ball silhouettes and object/scene quality in cloud UI; preserve current models if compliant. Continue S3 through S7. Keep Draft; no merge/deploy without existing requirements.",
+    "task": "S3 editor and fail-closed text-buffer preservation, then S4.1/S4.2/S5/S6/S7. Existing release conditions remain.",
     "entrypoint": "START_HERE_FOR_AI.md",
     "currentState": "docs/execution/current.yaml"
   },

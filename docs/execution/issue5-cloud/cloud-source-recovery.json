@@ -1,0 +1,33 @@
+{
+  "checked_at": "2026-12-02",
+  "task": "Studio prior cloud source recovery",
+  "scope": [
+    "Read-only search of available cloud working files",
+    "Title and full extracted-content search of prior attachments"
+  ],
+  "result": "No prior Studio source code or Git working copy found in inspected cloud scratch; no code archive returned by targeted Library search.",
+  "not_claimed": "This does not prove permanent loss or absence in inaccessible or uninspected environments.",
+  "history_identifiers": [
+    "feature/issue-5-studio-ux",
+    "cf2bbfe",
+    "99c0fe2"
+  ],
+  "evidence": [
+    {
+      "source_name": "Вставленный Markdown (2)(2).md",
+      "source_size_bytes": 19896,
+      "total_lines": 267,
+      "has_more": false,
+      "classification": "EXTRACTED_CHAT_TEXT_NOT_SOURCE_CODE"
+    },
+    {
+      "source_name": "Вставленный текст(20261201-223851).txt",
+      "source_size_bytes": 31566,
+      "total_lines": 403,
+      "has_more": false,
+      "classification": "EXTRACTED_CHAT_TEXT_NOT_SOURCE_CODE"
+    }
+  ],
+  "source_code_recovered": false,
+  "recommendation": "Continue from freshly verified GitHub branch issue5/studio-ui-programs. Prior journal can guide regression checks but is not evidence that implementation is saved or complete."
+}
