@@ -5,6 +5,7 @@ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const vec=v=>new CANNON.Vec3(v.x,v.y,v.z);
 const quat=q=>new CANNON.Quaternion(q.x,q.y,q.z,q.w);
 const identity=new CANNON.Quaternion();
+const manipulatorPowered=(state,commands={})=>commands.powered!==false&&state.circuit?.powered!==false&&state.robot?.powerSwitchOn!==false;
 function rootPose(state){const q=new CANNON.Quaternion();q.setFromEuler(state.sim.pitch||0,state.sim.yaw||0,state.sim.roll||0,'YXZ');return {q,p:new CANNON.Vec3(state.sim.x||0,state.sim.y||0,state.sim.z||0)};}
 function worldTool(state){const local=getManipulatorToolPose(state.robot);if(!local)return null;const root=rootPose(state),point=v=>root.q.vmult(vec(v)).vadd(root.p);return {...local,tcp:point(local.tcp),gripCenter:point(local.gripCenter),axis:root.q.vmult(vec(local.axis)),rotation:root.q.mult(quat(local.rotation))};}
 function worldSpecs(state){const root=rootPose(state);return getManipulatorCollisionBoxes(state.robot).map(spec=>({...spec,position:root.q.vmult(new CANNON.Vec3(...spec.center)).vadd(root.p),q:root.q.mult(new CANNON.Quaternion(...spec.quaternion))}));}
@@ -106,8 +107,8 @@ function fixedContacts(ctx,state){
 /** Joint motions use the same boxes as the visible mechanism. Kinematic
  * bodies cannot be stopped by Cannon's static contacts, so reject increasing
  * penetration before assigning their target velocities. */
-export function stepManipulatorPhysics(ctx,state,dt){
- const arm=state.robot.manipulator;if(!arm)return;
+export function stepManipulatorPhysics(ctx,state,dt,commands={}){
+ const arm=state.robot.manipulator;if(!arm||!manipulatorPowered(state,commands))return;
  const hold=ctx.manipulatorAttachment,stillHolding=hold?.kind==='gripper'&&arm.targetGripper<=hold.gripPosition+.04;
  if(arm.angles.every((a,i)=>Math.abs(a-arm.targets[i])<1e-8)&&(Math.abs(arm.gripper-arm.targetGripper)<1e-8||stillHolding)){state.sim.armBlocked=false;return;}
  const old={angles:[...arm.angles],gripper:arm.gripper};stepManipulator(state,dt);
@@ -202,9 +203,16 @@ function attach(ctx,state,tool,body,gripPosition){
  if(tool.kind==='gripper')state.robot.manipulator.gripper=gripPosition;
  status(state,tool,'holding','Удерживается: '+(body.fieldObject?.name||body.fieldObject?.type||'предмет'),body,body);
 }
-export function updateManipulatorAttachment(ctx,state){
+export function updateManipulatorAttachment(ctx,state,commands={}){
  if(!state.robot.manipulator)return;
  const tool=worldTool(state),held=ctx.manipulatorAttachment;
+ if(!manipulatorPowered(state,commands)){
+  // Frozen gripper jaws keep their existing mechanical hold. A vacuum cup
+  // needs power; releasing its constraint lets the unchanged world settle it.
+  if(held?.kind==='suction')release(ctx,state,tool,'power-off','Питание приводов отключено');
+  else{held?.body.wakeUp();status(state,tool,'power-off','Питание приводов отключено',held?.body||null);}
+  return;
+ }
  if(held){
   // Cannon does not wake a sleeping dynamic body merely because a linked
   // kinematic tool starts moving. Keep the constrained payload awake, otherwise
@@ -227,9 +235,10 @@ export function updateManipulatorAttachment(ctx,state){
  if(tool.kind==='suction'){const seal=suctionSeal(ctx,tool,candidate);if(!seal.ok){status(state,tool,'unsealed',seal.message,null,body);return;}}
  attach(ctx,state,tool,body,candidate.gripPosition);
 }
-export function finishManipulatorTools(ctx,state){
+export function finishManipulatorTools(ctx,state,commands={}){
  if(!state.robot.manipulator)return;
  const tool=worldTool(state);if(tool.kind!=='pen'){ctx.activePenStroke=null;return;}
+ if(!manipulatorPowered(state,commands)){ctx.activePenStroke=null;status(state,tool,'power-off','Питание приводов отключено');return;}
  if(!tool.active){ctx.activePenStroke=null;status(state,tool,'idle','Ручка поднята');return;}
  const contact=contactAtTip(ctx,tool);if(!contact){ctx.activePenStroke=null;status(state,tool,'waiting','Коснитесь поверхности кончиком ручки');return;}
  if(contact.body.type!==CANNON.Body.STATIC||contact.normal.y<.85){ctx.activePenStroke=null;status(state,tool,'blocked','Для рисования закрепите горизонтальную поверхность',null,contact.body);return;}

@@ -1,0 +1,139 @@
+Browser tab: 9, Title: "Studio cloud QA", URL: "http://127.0.0.1:4173/__qa-issue5.html".
+1 AXWebArea Studio cloud QA, URL: 127.0.0.1:4173/__qa-issue5.html
+	2 container
+		3 text Экран 
+		4 pop up button (collapsed, settable) Экран, Value: 1280×720, ID: size, Secondary Actions: Expand
+			5 menu
+				6 (selected) 1280×720
+				7 1363×936
+				8 390×844
+				9 320×568
+				10 768×1024
+				11 1024×768
+				12 1920×1080
+		13 text Сборка 
+		14 pop up button (collapsed, settable) Сборка, Value: Текущий кандидат, ID: build, Secondary Actions: Expand
+			15 menu
+				16 Baseline S1
+				17 (selected) Текущий кандидат
+		18 text Сценарий 
+		19 text field (settable) Сценарий, Value: empty-idle-open, ID: label
+		20 button Замер 3 секунды, ID: sample
+		21 button Очистить тестовый профиль, ID: fresh
+		22 checkbox Ошибка записи: выкл., Value: 0, ID: storage-failure
+		23 text Готово
+	24 container Description: Проверяемая Studio, ID: app
+		25 AXWebArea ASA Robotics Studio · v24, URL: 127.0.0.1:4173/
+			28 container app
+				29 container
+					30 text ASA LAB
+					31 container Разделы лаборатории
+						32 button Поле
+						33 button Робот
+						34 button Электроника
+						35 button Программа
+					36 button Как пользоваться
+					37 button Сохранить
+					38 button Файл и настройки
+				39 container toolbar
+					163 toolbar Инструменты рабочего пространства
+						164 button Показать или скрыть связанные виды
+						165 button (disabled) Отменить (Ctrl+Z)
+						166 button (disabled) Вернуть (Ctrl+Shift+Z)
+						167 text Готовая схема
+						168 button Вся схема
+					169 button Стоп
+					170 checkbox Description: Пауза, Value: 0
+					171 button Сброс
+					172 button Показать или скрыть компоненты
+				63 container workspace
+					74 container Description: Связанные виды, ID: studio-observer-v24
+						75 container
+							76 pop up button (collapsed) Description: Содержимое окна: Поле, Help: Поле · выбрать содержимое, Secondary Actions: Expand
+							77 container Description: Показатели: Поле, Help: Предметов на поле: 0 · Состояние опыта · Время симуляции
+								222 container Предметов на поле: 0
+								223 container Состояние опыта
+								224 container Время симуляции
+							84 button Сделать главным
+							85 button (expanded) Description: Свернуть окно, Secondary Actions: Collapse
+							86 image Интерактивное 3D-поле. Левая кнопка выбирает и переносит предмет; правая вращает вокруг выбранного предмета, средняя перемещает камеру. Колесо приближает к выбранному предмету. На телефоне один палец переносит предмет или вращает фон, два пальца меняют масштаб и перемещают камеру.
+						87 splitter Description: Высота окон, Value: 50, ID: preview-resizer
+						88 container
+							89 pop up button (collapsed) Description: Содержимое окна: Робот, Help: Робот · выбрать содержимое, Secondary Actions: Expand
+							90 container Description: Показатели: Робот, Help: Левое колесо: 0 об/мин; угол 0°; направление по фактическому валу модели · Правое колесо: 0 об/мин; угол 0°; направление по фактическому валу модели · Дальномер: —; отражение:
+								91 container Левое колесо: 0 об/мин; угол 0°; направление по фактическому валу модели
+									92 text Л·0
+								93 container Правое колесо: 0 об/мин; угол 0°; направление по фактическому валу модели
+									94 text П·0
+								95 container Description: Дальномер: —; отражение: , Help: Дальномер: —; отражение:
+									96 text —
+							97 button Сделать главным
+							98 button (expanded) Description: Свернуть окно, Secondary Actions: Collapse
+							99 image Интерактивная 3D-модель робота. Левая кнопка выбирает деталь и переносит её в режиме перемещения; правая вращает модель, средняя или Shift с правой перемещает камеру. Колесо меняет масштаб. На телефоне один палец вращает модель, два пальца меняют масштаб и перемещают камеру.
+							100 text Толкатель
+							101 slider (settable, integer) Description: Угол толкателя, Value: 0
+							102 container Фактический угол толкателя
+								225 text 0°
+					104 splitter Description: Ширина наблюдения, Value: 50, ID: observer-resizer
+					105 container Электроника
+						106 container main-host
+							107 container Стандартная схема: Arduino Uno, L298N, моторы, дальномер и датчики линии
+							226 text Схема работает
+							109 container
+								227 text Упрощённый режим · схема фиксирована
+								111 button Показать схему целиком
+							112 button (collapsed) Подключения, Secondary Actions: Expand
+								113 text Подключения
+						114 container
+							115 button Отдалить схему
+							116 button Приблизить схему
+					117 splitter Description: Ширина компонентов, Value: 50, ID: inspector-resizer
+					118 container Description: Компоненты и свойства, ID: inspector
+						179 container
+							180 heading Схема робота, Value: 2
+								181 text Схема робота
+							182 button Открыть конструктор
+						183 text Колёса и датчики доступны через простые блоки. Готовая схема работает автоматически.
+						184 container
+							185 heading Подключения Arduino, Value: 3
+								186 text Подключения Arduino
+							187 definition list
+								188 container Скорость колёс · PWM
+									189 text Скорость колёс · PWM
+								190 text D5 · D6
+								191 container Направление слева
+									192 text Направление слева
+								193 text D4 · D7
+								194 container Направление справа
+									195 text Направление справа
+								196 text D8 · D12
+								197 container Дальномер
+									198 text Дальномер
+								199 text TRIG D9 · ECHO D10
+								200 container Датчики линии
+									201 text Датчики линии
+								202 text A0 · A1
+								203 container Сервопривод
+									204 text Сервопривод
+								205 text D3
+						206 container
+							207 heading Установленные модули, Value: 3
+								208 text Установленные модули
+							209 content list
+								210 container
+									211 text Контроллер Контроллер Arduino Uno R3
+								212 container
+									213 text Драйвер моторов Драйвер моторов L298N
+								214 container
+									215 text Питание 7,4 В · батарейный отсек 2 × 18650
+								216 container
+									217 text Дальномер Дальномер HC-SR04 · 4 контакта
+								218 container
+									219 text Датчик линии TCRT5000 · аналоговый AO
+							220 button Открыть программу
+						221 text Питание 7,4 В: согласуйте питание моторов и контроллера. Электрические пределы не рассчитываются.
+			162 text (opacity: 0) Проект сохранён в этом браузере
+	26 button (collapsed) Результаты измерений, Secondary Actions: Expand
+		27 text Результаты измерений
+
+The focused UI element is 25 AXWebArea ASA Robotics Studio · v24, URL: 127.0.0.1:4173/

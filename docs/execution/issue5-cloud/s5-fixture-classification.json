@@ -1,0 +1,9 @@
+{
+  "category": "B obsolete historical fixture",
+  "baseline": "720bdb2e14a7642891722824a0ce450fca8ca3ab",
+  "test": "qa/actuators-v7.test.mjs",
+  "reviewer": "/root/reviewer",
+  "cause": "Historical digital optical coordinate assertions inherited new analog defaultRobotParts. Same failure independently reproduced on exact parent physics.",
+  "fix": "Explicit historical lineSensor-tcrt5000 in only narrow/wide and inset fixtures; all original expected coordinates/assertions retained. No physical source changes.",
+  "review": "Candidate 9/9 PASS independently executed in memory. Root integrated rerun separately recorded."
+}

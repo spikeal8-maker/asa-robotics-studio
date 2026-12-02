@@ -1,0 +1,38 @@
+{
+  "stage": "S5 and final S4.2 import journey",
+  "observedAt": "2026-12-02T10:35:35.346Z",
+  "buildSha256": "8e49c05e7c836c1c2dbb04093a4cc75a37f03cbe1a08cf14fd6a12c32d9afe2f",
+  "sourceDigest": "967faeb3b5a926dfb7aa1968d27c114915b54923358c3a825bbd764ac7a953c1",
+  "method": "Actual file chooser through product Open action; imported fixture is a test-only project serialized by actual application projectData in Node. No hidden browser application function calls.",
+  "checks": {
+    "cancelRetains": true,
+    "failedSaveRetains": true,
+    "saveBeforeReplaceReopened": true,
+    "wiresSurviveLifecycle": true,
+    "wiresSurviveReopen": true,
+    "independentCppReopened": true,
+    "independentPythonReopened": true,
+    "motorAnglesStayZeroAndRangeDisconnected": true
+  },
+  "renderedWires": [
+    "D5",
+    "D6",
+    "D4",
+    "D7",
+    "D8",
+    "D12",
+    "battery-vin",
+    "battery-gnd",
+    "arduino-vin",
+    "arduino-gnd",
+    "logic-5v",
+    "servo-signal",
+    "servo-power",
+    "servo-ground"
+  ],
+  "fixture": "s5-import-disconnected.json",
+  "screenshots": [
+    "s5-import-disconnected-running.jpg"
+  ],
+  "sourceMutationNote": "Subsequent change to historical v7 digital-sensor QA fixture does not change application sources; exact final repository build still required."
+}

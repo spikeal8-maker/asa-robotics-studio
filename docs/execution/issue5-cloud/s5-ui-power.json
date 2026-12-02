@@ -1,0 +1,34 @@
+{
+  "stage": "S5",
+  "observedAt": "2026-12-02T10:31:58.259Z",
+  "method": "actual cloud CUA product UI at 1280x720 DPR1",
+  "checks": {
+    "mainOffRun": true,
+    "mainOffPauseResume": true,
+    "mainOffStopRun": true,
+    "mainOffCardAndObservationAgree": true,
+    "mainOffWheelShaftAnglesStayZero": true,
+    "auxOffRun": true,
+    "auxOffPauseResume": true,
+    "auxOffStopRun": true,
+    "auxOffCardAndSchematicAgree": true,
+    "mainOnWithAuxOffWheelsRotate": true
+  },
+  "observations": {
+    "main": "KCD11 off, program running 34.3s, card Питание выключено; Питание модели отключено; Л0° П0°",
+    "aux": "Main on, KCD1 off, card Сервопривод выключен; schematic servo readout Пит. — / Питание сервопривода отключено; wheel angles increased to 6658°"
+  },
+  "visibleProgram": "// S5_VISIBLE_Питание\nvoid setup() { Serial.println(\"S5_VISIBLE_Питание\"); }\nvoid loop() { motors.wheels(30, 30); pusher.angle(90); }\n",
+  "evidence": [
+    "s5-main-off-running.jpg",
+    "s5-main-off-running-ax.txt",
+    "s5-aux-off-running.jpg",
+    "s5-aux-off-running-ax.txt"
+  ],
+  "pending": [
+    "Actual file import and reopen with false connections."
+  ],
+  "toolLimitations": [
+    "Cloud download event timed out twice although the export menu action completed; export content not claimed inspected."
+  ]
+}

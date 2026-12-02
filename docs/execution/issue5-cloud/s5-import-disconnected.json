@@ -1,0 +1,195 @@
+{
+  "format": "ASA-Robotics-Studio",
+  "version": 19,
+  "name": "S5 импорт отключённых соединений",
+  "tab": "field",
+  "robot": {
+    "inputs": {
+      "keyboard": true,
+      "pointer": true
+    },
+    "driveModel": {
+      "mode": "realistic",
+      "mismatchPercent": 0,
+      "responseMs": 85,
+      "deadzonePercent": 7,
+      "voltage": null
+    },
+    "manipulator": null,
+    "builderMode": "standard",
+    "customParts": [],
+    "customBaseId": null,
+    "customRevision": 0,
+    "parts": {
+      "chassis": "chassis-user-platform-wide",
+      "controller": "controller-uno",
+      "driver": "driver-l298n",
+      "motorLeft": "motor-tt",
+      "motorRight": "motor-tt",
+      "wheelLeft": "wheel-tt65",
+      "wheelRight": "wheel-tt65",
+      "battery": "battery-2x18650",
+      "caster": "caster-swivel-21",
+      "sensor": "sensor-hcsr04",
+      "lineSensor": "lineSensor-tcrt5000-analog",
+      "topPlate": "topPlate-user-wide-copy",
+      "motorMounts": "mount-user-tt",
+      "standoffs": "standoffs-hex-30",
+      "casterRiser": "caster-riser-user",
+      "fasteners": "fasteners-m3-kit",
+      "servo": "servo-sg90",
+      "auxServo": null,
+      "powerSwitch": "power-switch",
+      "auxSwitch": "power-switch-kcd1",
+      "breadboard": "breadboard-mini170"
+    },
+    "color": "#4263ed",
+    "explode": 0,
+    "placements": {},
+    "lineSensorCount": 2,
+    "snapMounts": true,
+    "servoAngle": 0,
+    "servoLevel": "lower",
+    "lineSensorLayout": "terrain",
+    "rangeMount": "bracket",
+    "roundRangeMount": "under",
+    "roundLineLayout": "terrain",
+    "powerSwitchOn": true,
+    "accessoryPowerOn": false
+  },
+  "robotProgramBank": {},
+  "field": {
+    "width": 3,
+    "depth": 3,
+    "tileSize": 0.3,
+    "gridStep": 0.3,
+    "snapStep": 0.01,
+    "snapDistance": 0.015,
+    "snapEnabled": true,
+    "surface": "white",
+    "robotEditLocked": true,
+    "border": false,
+    "shape": "rectangle",
+    "color": "#ffffff",
+    "checkpointOrder": true,
+    "stopAtFinish": false,
+    "lineWidth": 0.02,
+    "lineColor": "#252d3d",
+    "start": {
+      "x": 0,
+      "z": 0,
+      "yaw": 0
+    },
+    "preset": "empty",
+    "seed": 1,
+    "presetSeed": 1,
+    "gridAlignment": "edge"
+  },
+  "lines": [],
+  "objects": [],
+  "circuit": {
+    "powered": true,
+    "motorLeft": false,
+    "motorRight": false,
+    "sensorConnected": false,
+    "lineSensorConnected": false
+  },
+  "program": {
+    "editorLayout": {
+      "categoryWidth": 64,
+      "paletteWidth": 260,
+      "paletteScale": 1,
+      "referenceWidth": 250,
+      "sound": false,
+      "learning": false,
+      "learningLanguage": "python",
+      "codeFontSize": 14,
+      "codeFont": "system",
+      "referenceExpanded": []
+    },
+    "codeDrafts": {
+      "mobile:simple:cpp": {
+        "text": "// S5_IMPORT_Соединения\nvoid setup() { Serial.println(\"S5_IMPORT_Соединения\"); }\nvoid loop() { motors.wheels(30, 30); pusher.angle(90); }\n",
+        "origin": "custom"
+      },
+      "mobile:simple:python": {
+        "text": "# IMPORT_PY_Снегирь\ndef setup():\n    print(\"IMPORT_PY_Снегирь\")\n",
+        "origin": "custom"
+      }
+    },
+    "textStartMode": "legacy-generated",
+    "mode": "cpp",
+    "control": "simple",
+    "speed": 35,
+    "threshold": 20,
+    "turn": 90,
+    "avoid": true,
+    "pattern": "empty",
+    "cppCustom": null,
+    "workspace": {
+      "version": 1,
+      "setup": [],
+      "loop": [
+        {
+          "type": "asa_wait",
+          "fields": {
+            "UNIT": "SECONDS"
+          },
+          "inputs": {
+            "TIME": {
+              "type": "asa_number",
+              "fields": {
+                "VALUE": 30
+              },
+              "inputs": {}
+            }
+          },
+          "id": "bmx5zlyjo1",
+          "body": [],
+          "elseBody": []
+        }
+      ]
+    },
+    "workspaces": {}
+  },
+  "view": {
+    "grid": true,
+    "checkpoints": true,
+    "checkpointNumbers": true,
+    "rays": false,
+    "lineSensors": false,
+    "trail": true,
+    "sound": false,
+    "finishEffects": true
+  },
+  "layout": {
+    "observerWidth": 264,
+    "inspectorWidth": 304,
+    "programObserverWidth": 0,
+    "programSecondaryAuto": true,
+    "previewExplicit": {},
+    "ratio": 1.55,
+    "observerHidden": false,
+    "inspectorHidden": false,
+    "mobileFieldDockCollapsed": false,
+    "mobileProgramPreviewOpen": false,
+    "previews": {
+      "field": [
+        "electronics",
+        "robot"
+      ],
+      "robot": [
+        "field",
+        "electronics"
+      ],
+      "electronics": [
+        "field",
+        "robot"
+      ],
+      "program": [
+        "field",
+        "robot"
+      ]
+    }
+  }
+}

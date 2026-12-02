@@ -921,7 +921,7 @@ function followLine(ctx, state, commands, baseSpeed,dt=FIXED_DT) {
 
 function driveStep(ctx, state, dt, commands) {
   ctx.dynamicDrive=null;
-  if(state.robot.manipulator){state.sim.left=0;state.sim.right=0;state.sim.speed=0;state.sim.status=state.sim.armBlocked?'Предел движения манипулятора':'Манипулятор';return;}
+  if(state.robot.manipulator){state.sim.left=0;state.sim.right=0;state.sim.speed=0;state.sim.status=commands.powered===false||state.circuit?.powered===false||state.robot.powerSwitchOn===false?'Питание отключено':state.sim.armBlocked?'Предел движения манипулятора':'Манипулятор';return;}
   const s = state.sim, r = robotDims(state), ready = getReadiness(state), powered = commands.powered !== false && state.robot.powerSwitchOn !== false;
   let speed = clamp(n(commands.speed, 0.6), -1, 1), turn = clamp(n(commands.turn), -1, 1), automaticTurn = false;
   const requestedSpeed = Math.abs(speed);
@@ -1094,13 +1094,13 @@ export function stepSimulation(state, dt, commands = {}) {
     ctx.editorAccumulator=n(ctx.editorAccumulator)+clamp(n(dt),0,.25);
     let editorSteps=0;while(ctx.editorAccumulator+1e-10>=FIXED_DT&&editorSteps++<30){
       stepFieldExperience(state,FIXED_DT,{running:false});
-      stepManipulatorPhysics(ctx,state,FIXED_DT);
+      stepManipulatorPhysics(ctx,state,FIXED_DT,commands);
       stepServo(ctx,state,FIXED_DT,commands);
-      preparePassiveRobot(ctx,state,FIXED_DT);updateManipulatorAttachment(ctx,state);positionPusherBodies(ctx,state,FIXED_DT);
+      preparePassiveRobot(ctx,state,FIXED_DT);updateManipulatorAttachment(ctx,state,commands);positionPusherBodies(ctx,state,FIXED_DT);
       stepPhysicsWorld(ctx,state,FIXED_DT);finishDynamicRobot(ctx,state,FIXED_DT);
       if(!state.robot.manipulator)invalidateDisplacedCourseStopV21(state);
       if(!ctx.robotDynamic)positionRobotBody(ctx,sim);positionPusherBodies(ctx,state,0);
-      finishManipulatorTools(ctx,state);
+      finishManipulatorTools(ctx,state,commands);
       emitSlidingContacts(ctx,state);ctx.lastRobotPose=robotPose(sim);ctx.editorAccumulator-=FIXED_DT;
     }
     writeProps(ctx,state);sim.distance=senseDistance(ctx,state,commands);sampleLineSensors(ctx,state,commands);updateManipulatorSensorsV20(ctx,state,{tilePaths});return sim;
@@ -1135,16 +1135,16 @@ export function stepSimulation(state, dt, commands = {}) {
         positionPusherBodies(ctx,state,0);ctx.accumulator=0;break;
       }
     }
-    stepManipulatorPhysics(ctx,state,FIXED_DT);
+    stepManipulatorPhysics(ctx,state,FIXED_DT,commands);
     driveStep(ctx, state, FIXED_DT, commands);
     stepServo(ctx,state,FIXED_DT,commands);
-    updateManipulatorAttachment(ctx,state);positionPusherBodies(ctx,state,FIXED_DT);
+    updateManipulatorAttachment(ctx,state,commands);positionPusherBodies(ctx,state,FIXED_DT);
     stepPhysicsWorld(ctx,state,FIXED_DT);
     finishDynamicRobot(ctx,state,FIXED_DT);
     finalizeMotorTelemetryV19(state.robot,sim,FIXED_DT);
     emitSlidingContacts(ctx,state);
     positionPusherBodies(ctx,state,0);
-    finishManipulatorTools(ctx,state);
+    finishManipulatorTools(ctx,state,commands);
     updateManipulatorTaskV17(state,FIXED_DT,{bodyFor:id=>ctx.props.get(id)?.body,editedIds:heldProps.get(state)});
     if(!ctx.robotDynamic){positionRobotBody(ctx, sim);ctx.robotBody.velocity.set(0, 0, 0); ctx.robotBody.angularVelocity.set(0, 0, 0);}
     const alreadyFinished=sim.course?.finished===true;

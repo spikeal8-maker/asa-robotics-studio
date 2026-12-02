@@ -48,7 +48,7 @@ for(const variant of [
   {base:'chassis-user-platform',top:'topPlate-user-copy',narrowX:-.0165,wideX:-.0565},
   {base:'chassis-user-platform-wide',top:'topPlate-user-wide-copy',narrowX:-.0215,wideX:-.0615}
 ])test(`${variant.base}: line reading follows narrow and wide optical positions`,()=>{
-  const s=project({parts:{...defaultRobotParts(),chassis:variant.base,topPlate:variant.top},lineSensorCount:2,lineSensorLayout:'narrow'});
+  const s=project({parts:{...defaultRobotParts(),chassis:variant.base,topPlate:variant.top,lineSensor:'lineSensor-tcrt5000'},lineSensorCount:2,lineSensorLayout:'narrow'});
   s.lines=[{points:[[variant.narrowX,-.13],[variant.narrowX,-.06]],width:.006}];stepSimulation(s,0,idle);
   assert.deepEqual(s.sim.lineSignals,[true,false]);
   s.robot.lineSensorLayout='wide';stepSimulation(s,0,idle);assert.deepEqual(s.sim.lineSignals,[false,false]);
@@ -65,7 +65,7 @@ test('range ray follows actual capsule faces above and below the upper plate',()
   }
 });
 test('v7 inset pair reads two independent tracks at the real optical centres',()=>{
-  const s=project({lineSensorCount:2,lineSensorLayout:'inset'});
+  const s=project({parts:{...defaultRobotParts(),lineSensor:'lineSensor-tcrt5000'},lineSensorCount:2,lineSensorLayout:'inset'});
   const optics=getRobotLineSensorPoints(s.robot);
   assert.ok(Math.abs(optics[0].x+.0215)<1e-8);
   assert.ok(Math.abs(optics[0].z+.0195)<1e-8);

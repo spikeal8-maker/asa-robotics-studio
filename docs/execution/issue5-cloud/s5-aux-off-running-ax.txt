@@ -1,0 +1,223 @@
+Browser tab: 9, Title: "Studio cloud QA", URL: "http://127.0.0.1:4173/__qa-issue5.html".
+1 AXWebArea Studio cloud QA, URL: 127.0.0.1:4173/__qa-issue5.html
+	2 container
+		3 text Экран 
+		4 pop up button (collapsed, settable) Экран, Value: 1280×720, ID: size, Secondary Actions: Expand
+			5 menu
+				6 (selected) 1280×720
+				7 1363×936
+				8 390×844
+				9 320×568
+				10 768×1024
+				11 1024×768
+				12 1920×1080
+		13 text Сборка 
+		14 pop up button (collapsed, settable) Сборка, Value: Текущий кандидат, ID: build, Secondary Actions: Expand
+			15 menu
+				16 Baseline S1
+				17 (selected) Текущий кандидат
+		18 text Сценарий 
+		19 text field (settable) Сценарий, Value: empty-idle-open, ID: label
+		20 button Замер 3 секунды, ID: sample
+		21 button Очистить тестовый профиль, ID: fresh
+		22 checkbox Ошибка записи: выкл., Value: 0, ID: storage-failure
+		23 text Готово
+	24 container Description: Проверяемая Studio, ID: app
+		28 AXWebArea ASA Robotics Studio · v24, URL: 127.0.0.1:4173/
+			29 container app
+				30 container
+					31 text ASA LAB
+					32 container Разделы лаборатории
+						33 button Поле
+						34 button Робот
+						35 button Электроника
+						36 button Программа
+					37 button Как пользоваться
+					38 button Сохранить
+					39 button Файл и настройки
+				40 container toolbar
+					398 toolbar Инструменты рабочего пространства
+						399 button Показать или скрыть связанные виды
+						400 button Отменить (Ctrl+Z)
+						401 button (disabled) Вернуть (Ctrl+Shift+Z)
+						402 pop up button (collapsed, settable) Description: Модель робота, Value: Авторская · TT, Secondary Actions: Expand
+							403 menu
+								404 (selected) Авторская · TT
+								405 Круглая · N20
+								406 Манипулятор · угловой
+								407 Манипулятор · плоскопараллельный
+								408 Своя сборка
+						409 button Выбрать деталь
+						410 button Переместить деталь
+						411 button Вращать камеру
+						412 button 3D, Help: Перспектива
+						413 button Вид сверху
+						414 button Вид спереди
+						415 button Показать сборку целиком
+						416 button Линейка
+						417 button Разнести сборку
+						418 button Показать центр масс
+					419 button Стоп
+					420 checkbox Description: Пауза, Value: 0
+					421 button Сброс
+					422 button Показать или скрыть компоненты
+				51 container workspace
+					77 container Description: Связанные виды, ID: studio-observer-v24
+						78 container
+							79 pop up button (collapsed) Description: Содержимое окна: Поле, Help: Поле · выбрать содержимое, Secondary Actions: Expand
+							80 container Description: Показатели: Поле, Help: Предметов на поле: 0 · Состояние опыта · Время симуляции
+								423 container Предметов на поле: 0
+								424 container Состояние опыта
+								425 container Время симуляции
+							87 button Сделать главным
+							88 button (expanded) Description: Свернуть окно, Secondary Actions: Collapse
+							89 image Интерактивное 3D-поле. Левая кнопка выбирает и переносит предмет; правая вращает вокруг выбранного предмета, средняя перемещает камеру. Колесо приближает к выбранному предмету. На телефоне один палец переносит предмет или вращает фон, два пальца меняют масштаб и перемещают камеру.
+						90 splitter Description: Высота окон, Value: 50, ID: preview-resizer
+						91 container
+							92 pop up button (collapsed) Description: Содержимое окна: Электроника, Help: Электроника · выбрать содержимое, Secondary Actions: Expand
+							93 container Description: Показатели: Электроника, Help: Питание модели включено · Оценка потребления двух двигателей по учебной DC-модели. Потребление контроллера и разряд аккумулятора сюда не входят. · Углы левого и правого выходных валов модели
+								426 container Питание модели включено
+								427 container Оценка потребления двух двигателей по учебной DC-модели. Потребление контроллера и разряд аккумулятора сюда не входят.
+								428 container Углы левого и правого выходных валов модели
+							100 button Сделать главным
+							101 button (expanded) Description: Свернуть окно, Secondary Actions: Collapse
+							102 container Стандартная схема: Arduino Uno, L298N, моторы, дальномер и датчики линии
+					103 splitter Description: Ширина наблюдения, Value: 50, ID: observer-resizer
+					104 container Робот
+						105 image Интерактивная 3D-модель робота. Левая кнопка выбирает деталь и переносит её в режиме перемещения; правая вращает модель, средняя или Shift с правой перемещает камеру. Колесо меняет масштаб. На телефоне один палец вращает модель, два пальца меняют масштаб и перемещают камеру.
+						269 container Действия с компонентом
+							270 container
+								271 text Выключатель · KCD1, большой
+								272 button Информация о детали
+								273 button Свернуть панель детали
+								274 button Увеличить просмотр
+								275 button Закрыть панель детали
+							276 container 3D-просмотр детали
+								277 image Выключатель · KCD1, большой — настоящая 3D-геометрия. Потяните для вращения, прокрутите для масштаба.
+							278 text 15 × 21 × 24,4 мм
+							279 checkbox Сервопривод выключен, Value: 0
+							280 button Положение
+							281 container
+								282 button Установлено · заменить
+								283 button Снять выбранную деталь
+					121 splitter Description: Ширина компонентов, Value: 50, ID: inspector-resizer
+					122 container Description: Компоненты и свойства, ID: inspector
+						284 container
+							285 heading Компоненты, Value: 2
+								286 text Компоненты
+							287 button Найти деталь
+							288 button Новая сборка
+						289 container Готовые роботы
+							290 checkbox Description: Загрузить готового робота: Авторский, Help: Авторский · TT · колёса 65 мм, Value: 1
+								291 text Авторский
+								292 text TT · колёса 65 мм
+							293 checkbox Description: Загрузить готового робота: Компактный, Help: Компактный · N20 · колёса 42 мм, Value: 0
+								294 text Компактный
+								295 text N20 · колёса 42 мм
+						296 container Стационарные манипуляторы
+							297 checkbox Description: Загрузить манипулятор: Угловой, Help: Угловой · 5 осей · звенья 135 / 147 мм, Value: 0
+								298 text Угловой
+								299 text 5 осей · звенья 135 / 147 мм
+							300 checkbox Description: Загрузить манипулятор: Плоскопараллельный, Help: Плоскопараллельный · 4 оси · параллелограмм, Value: 0
+								301 text Плоскопараллельный
+								302 text 4 оси · параллелограмм
+						303 tab group Компоненты
+							304 tab (selectable, settable, boolean) Каталог, Value: 0
+							305 tab (selected, settable, boolean) Сборка 20, Value: 1
+						306 button Основание Основание 148 мм · авторское, Help: Основание 148 мм · авторское
+							307 text Основание
+							308 text Основание 148 мм · авторское
+						309 button Description: Снять: Основание, Help: Снять основание
+						310 button Контроллер Контроллер Arduino Uno R3, Help: Контроллер Arduino Uno R3
+							311 text Контроллер
+							312 text Контроллер Arduino Uno R3
+						313 button Description: Снять: Контроллер, Help: Снять контроллер
+						314 button Драйвер моторов Драйвер моторов L298N, Help: Драйвер моторов L298N
+							315 text Драйвер моторов
+							316 text Драйвер моторов L298N
+						317 button Description: Снять: Драйвер моторов, Help: Снять драйвер моторов
+						318 button Левый мотор 1:48 · мотор-редуктор TT, Help: 1:48 · мотор-редуктор TT
+							319 text Левый мотор
+							320 text 1:48 · мотор-редуктор TT
+						321 button Description: Снять: Левый мотор, Help: Снять левый мотор
+						322 button Правый мотор 1:48 · мотор-редуктор TT, Help: 1:48 · мотор-редуктор TT
+							323 text Правый мотор
+							324 text 1:48 · мотор-редуктор TT
+						325 button Description: Снять: Правый мотор, Help: Снять правый мотор
+						326 button Левое колесо Колесо 65 × 26 мм · TT, Help: Колесо 65 × 26 мм · TT
+							327 text Левое колесо
+							328 text Колесо 65 × 26 мм · TT
+						329 button Description: Снять: Левое колесо, Help: Снять левое колесо
+						330 button Правое колесо Колесо 65 × 26 мм · TT, Help: Колесо 65 × 26 мм · TT
+							331 text Правое колесо
+							332 text Колесо 65 × 26 мм · TT
+						333 button Description: Снять: Правое колесо, Help: Снять правое колесо
+						334 button Питание 7,4 В · батарейный отсек 2 × 18650, Help: 7,4 В · батарейный отсек 2 × 18650
+							335 text Питание
+							336 text 7,4 В · батарейный отсек 2 × 18650
+						337 button Description: Снять: Питание, Help: Снять питание
+						338 button Задняя опора Колесо опорное · 21 мм, Help: Колесо опорное · 21 мм
+							339 text Задняя опора
+							340 text Колесо опорное · 21 мм
+						341 button Description: Снять: Задняя опора, Help: Снять задняя опора
+						342 button Дальномер Дальномер HC-SR04 · 4 контакта, Help: Дальномер HC-SR04 · 4 контакта
+							343 text Дальномер
+							344 text Дальномер HC-SR04 · 4 контакта
+						345 button Description: Снять: Дальномер, Help: Снять дальномер
+						346 button Датчик линии TCRT5000 · аналоговый AO, Help: TCRT5000 · аналоговый AO
+							347 text Датчик линии
+							348 text TCRT5000 · аналоговый AO
+						349 button Description: Снять: Датчик линии, Help: Снять датчик линии
+						350 button Верхний ярус Верхний ярус 148 мм · копия основания, Help: Верхний ярус 148 мм · копия основания
+							351 text Верхний ярус
+							352 text Верхний ярус 148 мм · копия основания
+						353 button Description: Снять: Верхний ярус, Help: Снять верхний ярус
+						354 button Крепления моторов Кронштейны моторов TT, Help: Кронштейны моторов TT
+							355 text Крепления моторов
+							356 text Кронштейны моторов TT
+						357 button Description: Снять: Крепления моторов, Help: Снять крепления моторов
+						358 button Межъярусные стойки Стойки шестигранные M3 × 30, Help: Стойки шестигранные M3 × 30
+							359 text Межъярусные стойки
+							360 text Стойки шестигранные M3 × 30
+						361 button Description: Снять: Межъярусные стойки, Help: Снять межъярусные стойки
+						362 button Стойка задней опоры Стойка заднего колеса · 10 мм, Help: Стойка заднего колеса · 10 мм
+							363 text Стойка задней опоры
+							364 text Стойка заднего колеса · 10 мм
+						365 button Description: Снять: Стойка задней опоры, Help: Снять стойка задней опоры
+						366 button Крепёж M3 Винты и гайки M3 · комплект, Help: Винты и гайки M3 · комплект
+							367 text Крепёж M3
+							368 text Винты и гайки M3 · комплект
+						369 button Description: Снять: Крепёж M3, Help: Снять крепёж m3
+						370 button Сервопривод толкателя Сервопривод SG90 · 9 г, Help: Сервопривод SG90 · 9 г
+							371 text Сервопривод толкателя
+							372 text Сервопривод SG90 · 9 г
+						373 button Description: Снять: Сервопривод толкателя, Help: Снять сервопривод толкателя
+						374 button Общее питание Выключатель питания · KCD11, Help: Выключатель питания · KCD11
+							375 text Общее питание
+							376 text Выключатель питания · KCD11
+						377 button Description: Снять: Общее питание, Help: Снять общее питание
+						378 button Питание сервопривода Выключатель · KCD1, большой, Help: Выключатель · KCD1, большой
+							379 text Питание сервопривода
+							380 text Выключатель · KCD1, большой
+						381 button Description: Снять: Питание сервопривода, Help: Снять питание сервопривода
+						382 button Макетная плата Макетная плата · 170 контактов, Help: Макетная плата · 170 контактов
+							383 text Макетная плата
+							384 text Макетная плата · 170 контактов
+						385 button Description: Снять: Макетная плата, Help: Снять макетная плата
+						386 text Питание 7,4 В: согласуйте питание моторов и контроллера. Электрические пределы не рассчитываются.
+						387 container
+							388 text Разнести сборку 0%
+							389 slider (settable, integer) Description: Разнести сборку, Value: 0
+							390 button (collapsed) Баланс, Secondary Actions: Expand
+								391 text Баланс
+						392 container
+							393 heading Виртуальные датчики, Value: 3
+								394 text Виртуальные датчики
+							395 checkbox (settable, integer) Description: Клавиатура и экранные клавиши, Value: 1
+							396 checkbox (settable, integer) Description: Указатель на поле, Value: 1
+							397 text Программа получает только включённые входы. Экранные клавиши доступны на поле, в том числе на телефоне.
+			237 text (opacity: 0) Проект сохранён в этом браузере
+	26 button (collapsed) Результаты измерений, Secondary Actions: Expand
+		27 text Результаты измерений
+
+The focused UI element is 28 AXWebArea ASA Robotics Studio · v24, URL: 127.0.0.1:4173/

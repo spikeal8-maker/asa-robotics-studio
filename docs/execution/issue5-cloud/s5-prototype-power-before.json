@@ -1,0 +1,153 @@
+{
+  "variant": "before",
+  "passed": 7,
+  "failed": 13,
+  "checks": [
+    {
+      "name": "Run, Pause/Resume and Stop/Run preserve all five connections and both installed switches across visible sources and robot families",
+      "passed": false,
+      "error": "mobile/simple/blocks/play\n+ actual - expected\n\n  {\n+   accessoryPowerOn: true,\n-   accessoryPowerOn: false,\n    circuit: {\n+     lineSensorConnected: true,\n+     motorLeft: true,\n+     motorRight: true,\n+     powered: true,\n+     sensorConnected: true\n-     lineSensorConnected: false,\n-     motorLeft: false,\n-     motorRight: false,\n-     powered: false,\n-     sensorConnected: false\n    },\n+   powerSwitchOn: true\n-   powerSwitchOn: false\n  }\n",
+      "stack": "AssertionError [ERR_ASSERTION]: mobile/simple/blocks/play\n+ actual - expected\n\n  {\n+   accessoryPowerOn: true,\n-   accessoryPowerOn: false,\n    circuit: {\n+     lineSensorConnected: true,\n+     motorLeft: true,\n+     motorRight: true,\n+     powered: true,\n+     sensorConnected: true\n-     lineSensorConnected: false,\n-     motorLeft: false,\n-     motorRight: false,\n-     powered: false,\n-     sensorConnected: false\n    },\n+   powerSwitchOn: true\n-   powerSwitchOn: false\n  }\n\n    at file:///workspace/scratch/1433fe7b14d1/studio/.openai/.local/s5/power.test.mjs:77:93\n    at check (file:///workspace/scratch/1433fe7b14d1/studio/.openai/.local/s5/power.test.mjs:69:42)\n    at file:///workspace/scratch/1433fe7b14d1/studio/.openai/.local/s5/power.test.mjs:71:7"
+    },
+    {
+      "name": "each imported false connection and installed switch survives actual project validation, Run, save and reopen",
+      "passed": false,
+      "error": "powered Run\n+ actual - expected\n\n  {\n    accessoryPowerOn: true,\n    circuit: {\n      lineSensorConnected: true,\n      motorLeft: true,\n      motorRight: true,\n+     powered: true,\n-     powered: false,\n      sensorConnected: true\n    },\n    powerSwitchOn: true\n  }\n",
+      "stack": "AssertionError [ERR_ASSERTION]: powered Run\n+ actual - expected\n\n  {\n    accessoryPowerOn: true,\n    circuit: {\n      lineSensorConnected: true,\n      motorLeft: true,\n      motorRight: true,\n+     powered: true,\n-     powered: false,\n      sensorConnected: true\n    },\n    powerSwitchOn: true\n  }\n\n    at file:///workspace/scratch/1433fe7b14d1/studio/.openai/.local/s5/power.test.mjs:89:27\n    at check (file:///workspace/scratch/1433fe7b14d1/studio/.openai/.local/s5/power.test.mjs:69:42)\n    at file:///workspace/scratch/1433fe7b14d1/studio/.openai/.local/s5/power.test.mjs:83:7"
+    },
+    {
+      "name": "actual wheel physics respects main supply, individual motor links and auxiliary-only servo power",
+      "passed": false,
+      "error": "12.132570924632875 != 0",
+      "stack": "AssertionError [ERR_ASSERTION]: 12.132570924632875 != 0\n    at near (file:///workspace/scratch/1433fe7b14d1/studio/.openai/.local/s5/power.test.mjs:37:41)\n    at file:///workspace/scratch/1433fe7b14d1/studio/.openai/.local/s5/power.test.mjs:103:69\n    at check (file:///workspace/scratch/1433fe7b14d1/studio/.openai/.local/s5/power.test.mjs:69:42)\n    at file:///workspace/scratch/1433fe7b14d1/studio/.openai/.local/s5/power.test.mjs:95:7"
+    },
+    {
+      "name": "SG90 already uses main and auxiliary gates while direct paused actuation resumes from its held physical angle",
+      "passed": true
+    },
+    {
+      "name": "all arm variants honor main, circuit and caller power in running and paused physics without stopping passive bodies",
+      "passed": false,
+      "error": "articulated/switch/false\n+ actual - expected\n\n  [\n+   30,\n-   0,\n    35,\n    70,\n    0,\n    0\n  ]\n",
+      "stack": "AssertionError [ERR_ASSERTION]: articulated/switch/false\n+ actual - expected\n\n  [\n+   30,\n-   0,\n    35,\n    70,\n    0,\n    0\n  ]\n\n    at file:///workspace/scratch/1433fe7b14d1/studio/.openai/.local/s5/power.test.mjs:125:30\n    at check (file:///workspace/scratch/1433fe7b14d1/studio/.openai/.local/s5/power.test.mjs:69:42)\n    at file:///workspace/scratch/1433fe7b14d1/studio/.openai/.local/s5/power.test.mjs:118:7"
+    },
+    {
+      "name": "the separate auxiliary switch does not invent an arm supply connection absent from the existing fixed diagram",
+      "passed": true
+    },
+    {
+      "name": "program dispatch cannot mutate unpowered arm actuator requests or SG90, in Blocks, Python and C++",
+      "passed": false,
+      "error": "blocks/null\n\n125 !== 0\n",
+      "stack": "AssertionError [ERR_ASSERTION]: blocks/null\n\n125 !== 0\n\n    at file:///workspace/scratch/1433fe7b14d1/studio/.openai/.local/s5/power.test.mjs:144:100\n    at check (file:///workspace/scratch/1433fe7b14d1/studio/.openai/.local/s5/power.test.mjs:69:42)\n    at file:///workspace/scratch/1433fe7b14d1/studio/.openai/.local/s5/power.test.mjs:138:7"
+    },
+    {
+      "name": "visible Python and C++ execute their own drive and servo commands while the independent Blocks graph stays unchanged",
+      "passed": true
+    },
+    {
+      "name": "a malformed visible source fails closed without running the independent moving graph or altering switch flags",
+      "passed": true
+    },
+    {
+      "name": "an actual Blocks runtime error safely stops motor commands and keeps power choices",
+      "passed": false,
+      "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   accessoryPowerOn: true,\n-   accessoryPowerOn: false,\n    circuit: {\n      lineSensorConnected: true,\n      motorLeft: true,\n      motorRight: true,\n      powered: true,\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   accessoryPowerOn: true,\n-   accessoryPowerOn: false,\n    circuit: {\n      lineSensorConnected: true,\n      motorLeft: true,\n      motorRight: true,\n      powered: true,\n\n    at file:///workspace/scratch/1433fe7b14d1/studio/.openai/.local/s5/power.test.mjs:169:219\n    at check (file:///workspace/scratch/1433fe7b14d1/studio/.openai/.local/s5/power.test.mjs:69:42)\n    at file:///workspace/scratch/1433fe7b14d1/studio/.openai/.local/s5/power.test.mjs:167:7"
+    },
+    {
+      "name": "a finish records the crossing while the visible program continues and later performs its own stop",
+      "passed": true
+    },
+    {
+      "name": "unpowered suction cannot create a contact constraint",
+      "passed": false,
+      "error": "Expected values to be strictly equal:\n\n1 !== 0\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n    at file:///workspace/scratch/1433fe7b14d1/studio/.openai/.local/s5/power.test.mjs:189:10\n    at check (file:///workspace/scratch/1433fe7b14d1/studio/.openai/.local/s5/power.test.mjs:69:42)\n    at file:///workspace/scratch/1433fe7b14d1/studio/.openai/.local/s5/power.test.mjs:186:7"
+    },
+    {
+      "name": "cutting vacuum power releases a real raised cube into unchanged passive physics and holds the arm pose",
+      "passed": false,
+      "error": "Expected values to be strictly equal:\n\n1 !== 0\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n    at file:///workspace/scratch/1433fe7b14d1/studio/.openai/.local/s5/power.test.mjs:196:48\n    at check (file:///workspace/scratch/1433fe7b14d1/studio/.openai/.local/s5/power.test.mjs:69:42)\n    at file:///workspace/scratch/1433fe7b14d1/studio/.openai/.local/s5/power.test.mjs:192:7"
+    },
+    {
+      "name": "a powered-off gripper keeps its frozen physical jaw hold until power permits an actual opening",
+      "passed": false,
+      "error": "Expected values to be strictly equal:\n\n0 !== 1\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n\n    at file:///workspace/scratch/1433fe7b14d1/studio/.openai/.local/s5/power.test.mjs:204:111\n    at check (file:///workspace/scratch/1433fe7b14d1/studio/.openai/.local/s5/power.test.mjs:69:42)\n    at file:///workspace/scratch/1433fe7b14d1/studio/.openai/.local/s5/power.test.mjs:200:7"
+    },
+    {
+      "name": "power-off prevents new pen strokes without deleting existing physical ink",
+      "passed": false,
+      "error": "Expected values to be strictly equal:\n\n1 !== 0\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n    at file:///workspace/scratch/1433fe7b14d1/studio/.openai/.local/s5/power.test.mjs:210:159\n    at check (file:///workspace/scratch/1433fe7b14d1/studio/.openai/.local/s5/power.test.mjs:69:42)\n    at file:///workspace/scratch/1433fe7b14d1/studio/.openai/.local/s5/power.test.mjs:208:7"
+    },
+    {
+      "name": "existing absent-switch migration remains a bypass instead of inventing an inaccessible off control",
+      "passed": true
+    },
+    {
+      "name": "the real switch card, circuit, observation and 3D rocker agree after switch clicks and Run transitions",
+      "passed": false,
+      "error": "powerSwitch/play\n+ actual - expected\n... Skipped lines\n\n  {\n    accessoryPowerOn: true,\n    circuit: {\n      lineSensorConnected: true,\n      motorLeft: true,\n...\n    },\n+   powerSwitchOn: true\n-   powerSwitchOn: false\n  }\n",
+      "stack": "AssertionError [ERR_ASSERTION]: powerSwitch/play\n+ actual - expected\n... Skipped lines\n\n  {\n    accessoryPowerOn: true,\n    circuit: {\n      lineSensorConnected: true,\n      motorLeft: true,\n...\n    },\n+   powerSwitchOn: true\n-   powerSwitchOn: false\n  }\n\n    at file:///workspace/scratch/1433fe7b14d1/studio/.openai/.local/s5/power.test.mjs:235:95\n    at check (file:///workspace/scratch/1433fe7b14d1/studio/.openai/.local/s5/power.test.mjs:69:42)\n    at file:///workspace/scratch/1433fe7b14d1/studio/.openai/.local/s5/power.test.mjs:227:7"
+    },
+    {
+      "name": "the fixed diagram removes all explicitly disconnected imported motor and sensor links and restores them on reconnection",
+      "passed": false,
+      "error": "motorLeft disconnected",
+      "stack": "AssertionError [ERR_ASSERTION]: motorLeft disconnected\n    at file:///workspace/scratch/1433fe7b14d1/studio/.openai/.local/s5/power.test.mjs:250:56\n    at check (file:///workspace/scratch/1433fe7b14d1/studio/.openai/.local/s5/power.test.mjs:69:42)\n    at file:///workspace/scratch/1433fe7b14d1/studio/.openai/.local/s5/power.test.mjs:244:7"
+    },
+    {
+      "name": "an unpowered arm observation reports actual stopped supply rather than pending-target motion or energized vacuum",
+      "passed": false,
+      "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'Движение'\n- 'Пит. —'\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'Движение'\n- 'Пит. —'\n\n    at file:///workspace/scratch/1433fe7b14d1/studio/.openai/.local/s5/power.test.mjs:258:56\n    at check (file:///workspace/scratch/1433fe7b14d1/studio/.openai/.local/s5/power.test.mjs:69:42)\n    at file:///workspace/scratch/1433fe7b14d1/studio/.openai/.local/s5/power.test.mjs:256:7"
+    },
+    {
+      "name": "power transitions do not change authored masses, mechanism dimensions, field geometry or contact parameters",
+      "passed": true
+    }
+  ],
+  "measurements": {
+    "lifecycleCases": [],
+    "importCases": [],
+    "powerCases": [],
+    "armCases": [],
+    "toolCases": [],
+    "sourceCases": [
+      {
+        "finishTime": 0.5891791161204778,
+        "stopTime": 3.9999999999999885,
+        "stopSource": "program"
+      }
+    ],
+    "domCases": []
+  },
+  "sourceSha256": {
+    "src/main.js": "4cea9d2aa149c3b7754e607df87e514002ce4eb082fe0b3a98c36a58d7b142ae",
+    "src/physics.js": "d3fdc5654e360c304fe0e9012cd0ecfabe50f78ecc44d7787af4761956272ea3",
+    "src/manipulator-physics-v16.js": "0576cd03268c3520fea016045a5c69ab3afa1d8c81cb7c11b9563eb95e1de191",
+    "src/electronics-view-v14.js": "fe90869a4a07490d37763b34b3d2d5eea669e28c2d9f62902ef501b192a4fb1d",
+    "src/observation-panels-v23.js": "95b2119fbcd66cf3140c5259ba5529228c027936d604204ee862a4da602bd197"
+  },
+  "dependencySha256": {
+    "src/catalog.js": "1e83bd3cad7ddcafff495243ecc0f920e4b6321674e16bc305d4823f9b2fa9e5",
+    "src/robot-model.js": "9a9f02877c15a24eb926ccac291609b2f69aa73c7c4ae73e2980639fbf3b0410",
+    "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
+    "src/field-properties-v10.js": "843654b7a6c7c2998bb524d2078938bc5bc1f1df4be237e76e7c766c658772f0",
+    "src/drive-model-v17.js": "96d816b71ca0caeb4c8d7dee849e8ad0e96228d4dbd27a3f3cc2166d61100d3d",
+    "src/line-sensor-v18.js": "1af6218e27d054eb0d0e9b2b895863532859e26097ee990656336f71e847f8de",
+    "src/line-sensor-v19.js": "58da2ad35448849b4027db7ce8820f0315828bedb074ccc195516a930332bfc2",
+    "src/program-runtime-v14.js": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c",
+    "src/program-source-runtime-v17.js": "b2618d0ede89c41076ef9503bbe8b56fe14fffc92fa468871be597707acd1e5b",
+    "src/program-source-compiler-v17.js": "bdadc29ea0552e5c5eebf498181452dabcc847014c712a40a84c317d635eccda",
+    "src/layout-settings-v6.js": "aa8f399013141de203bbe6abdb1f41a7a9a3033673b24d62cc6db98d65101168",
+    "src/constructor-ui.js": "4f68b5fc322becc6319cf47076f4368ec22a4d90ebc0c1c9bcfd3645554fc84e",
+    "src/manipulator-task-v17.js": "e992dcc89e6218b77e57ccd341a4b1bde08514ca6c25ace768b9ce33de50c183",
+    "qa/main-dependencies-v17.mjs": "eb378530e516aeca862c724327aefe1fab74fad7960782fead37b2bcdb01779c"
+  },
+  "testSha256": "22fc63c5bf7fa964bc97e9da737743fa7775a2ccd49c364c212f098eef0a389d",
+  "scope": "Isolated prototype. Actual main functions extracted without rewriting; real production block/source runtimes, migrations, CANNON physics, optical sampling and DOM controls. Only browser rendering/notification boundaries are doubled. No product src or qa file was modified. Live cloud UI, browser layout and graphics hardware remain controller checks."
+}

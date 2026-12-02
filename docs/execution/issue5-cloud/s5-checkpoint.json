@@ -1,0 +1,56 @@
+{
+  "slice": "S5",
+  "status": "implemented_scoped_verified",
+  "parent": "720bdb2e14a7642891722824a0ce450fca8ca3ab",
+  "sourceSha256": {
+    "src/main.js": "3d2ea74604258b577e0c0942edc81c2662d5ff6c448aec5a77be5c9d8acb4a5f",
+    "src/physics.js": "29c0daec1c63ca1542d82e7356316bc35d60c020d373e5990dae6596b0935059",
+    "src/manipulator-physics-v16.js": "f72c0feab962f235d2350c675be3e3dcf92b6b3e4902c7f1300077bedfdd316d",
+    "src/electronics-view-v14.js": "16c33b540bb8a369ec32d768579ac13044e08142ad0bf7daa74c92da23473bf8",
+    "src/observation-panels-v23.js": "919c4102a487c6560c297c1116524a8a379fcda631e4b92f0ca8c386d7b3f0ac"
+  },
+  "sourceDigest": "b684010cd57624289f7a86fa1f4a832247fb3c3530d7349e353953f6d1069857",
+  "htmlSha256": "8e49c05e7c836c1c2dbb04093a4cc75a37f03cbe1a08cf14fd6a12c32d9afe2f",
+  "implementation": [
+    "Run never enables switches or five logical connection flags",
+    "unpowered arm and servo do not receive actuator requests",
+    "physical adapter gates powered joints/tools while passive contacts continue",
+    "fixed circuit hides explicitly disconnected motor/range/line wires and shows servo power",
+    "observations distinguish an unpowered arm from pending target motion"
+  ],
+  "boundary": "Existing fixed logical circuit, not an electrical solver. Main supply powers arm; auxiliary supply remains the existing SG90 branch. Physical geometry, masses, contacts, dt and sensors unchanged. Existing missing-switch bypass migration retained.",
+  "tests": {
+    "power": {
+      "before": {
+        "passed": 7,
+        "failed": 13
+      },
+      "after": {
+        "passed": 20,
+        "failed": 0
+      },
+      "actualIntegrated": "assets/validation/power-v25.json",
+      "lifecycleCases": 24,
+      "importCases": 7,
+      "wheelPowerCases": 6,
+      "armCases": 18
+    },
+    "adjacent": "Actual manipulator v16/v19, editor v11 and observation v23 PASS. Legacy actuator fixture independently failed before S5; explicit historical digital optics restored and 9/9 rerun PASS. Modern analog sensors7/7 PASS.",
+    "fixtureFollowup": "s5-fixture-classification.json"
+  },
+  "review": {
+    "status": "PASS",
+    "reviewer": "/root/reviewer",
+    "scope": "Read-only integration review; exact main two-function reverse substitution restores parent byte-for-byte; other four modules match reviewed prototype; S4.2 protected files unchanged."
+  },
+  "browser": {
+    "power": "s5-ui-power.json",
+    "import": "s5-ui-import.json",
+    "scope": "Real switches main/aux, Run/Pause/Resume/Stop/Run; actual import Cancel/Save/quota failure/retry; reload proves outgoing Save happened before replacement; imported disconnections survive lifecycle, save/reopen, independent Python and C++."
+  },
+  "gate": "gate:code PASS; identical four HTML copies",
+  "limitations": [
+    "Cloud download event did not arrive twice; no downloaded export content claimed.",
+    "Exact final repository gate/CI and Sites parity/publication pending."
+  ]
+}

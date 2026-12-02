@@ -1,0 +1,490 @@
+{
+  "revision": 25,
+  "suite": "power",
+  "passed": 20,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "Run, Pause/Resume and Stop/Run preserve all five connections and both installed switches across visible sources and robot families",
+      "passed": true
+    },
+    {
+      "name": "each imported false connection and installed switch survives actual project validation, Run, save and reopen",
+      "passed": true
+    },
+    {
+      "name": "actual wheel physics respects main supply, individual motor links and auxiliary-only servo power",
+      "passed": true
+    },
+    {
+      "name": "SG90 already uses main and auxiliary gates while direct paused actuation resumes from its held physical angle",
+      "passed": true
+    },
+    {
+      "name": "all arm variants honor main, circuit and caller power in running and paused physics without stopping passive bodies",
+      "passed": true
+    },
+    {
+      "name": "the separate auxiliary switch does not invent an arm supply connection absent from the existing fixed diagram",
+      "passed": true
+    },
+    {
+      "name": "program dispatch cannot mutate unpowered arm actuator requests or SG90, in Blocks, Python and C++",
+      "passed": true
+    },
+    {
+      "name": "visible Python and C++ execute their own drive and servo commands while the independent Blocks graph stays unchanged",
+      "passed": true
+    },
+    {
+      "name": "a malformed visible source fails closed without running the independent moving graph or altering switch flags",
+      "passed": true
+    },
+    {
+      "name": "an actual Blocks runtime error safely stops motor commands and keeps power choices",
+      "passed": true
+    },
+    {
+      "name": "a finish records the crossing while the visible program continues and later performs its own stop",
+      "passed": true
+    },
+    {
+      "name": "unpowered suction cannot create a contact constraint",
+      "passed": true
+    },
+    {
+      "name": "cutting vacuum power releases a real raised cube into unchanged passive physics and holds the arm pose",
+      "passed": true
+    },
+    {
+      "name": "a powered-off gripper keeps its frozen physical jaw hold until power permits an actual opening",
+      "passed": true
+    },
+    {
+      "name": "power-off prevents new pen strokes without deleting existing physical ink",
+      "passed": true
+    },
+    {
+      "name": "existing absent-switch migration remains a bypass instead of inventing an inaccessible off control",
+      "passed": true
+    },
+    {
+      "name": "the real switch card, circuit, observation and 3D rocker agree after switch clicks and Run transitions",
+      "passed": true
+    },
+    {
+      "name": "the fixed diagram removes all explicitly disconnected imported motor and sensor links and restores them on reconnection",
+      "passed": true
+    },
+    {
+      "name": "an unpowered arm observation reports actual stopped supply rather than pending-target motion or energized vacuum",
+      "passed": true
+    },
+    {
+      "name": "power transitions do not change authored masses, mechanism dimensions, field geometry or contact parameters",
+      "passed": true
+    }
+  ],
+  "measurements": {
+    "lifecycleCases": [
+      {
+        "arm": "mobile",
+        "control": "simple",
+        "mode": "blocks",
+        "actions": 5
+      },
+      {
+        "arm": "mobile",
+        "control": "simple",
+        "mode": "python",
+        "actions": 5
+      },
+      {
+        "arm": "mobile",
+        "control": "simple",
+        "mode": "cpp",
+        "actions": 5
+      },
+      {
+        "arm": "mobile",
+        "control": "arduino",
+        "mode": "blocks",
+        "actions": 5
+      },
+      {
+        "arm": "mobile",
+        "control": "arduino",
+        "mode": "python",
+        "actions": 5
+      },
+      {
+        "arm": "mobile",
+        "control": "arduino",
+        "mode": "cpp",
+        "actions": 5
+      },
+      {
+        "arm": "articulated",
+        "control": "simple",
+        "mode": "blocks",
+        "actions": 5
+      },
+      {
+        "arm": "articulated",
+        "control": "simple",
+        "mode": "python",
+        "actions": 5
+      },
+      {
+        "arm": "articulated",
+        "control": "simple",
+        "mode": "cpp",
+        "actions": 5
+      },
+      {
+        "arm": "articulated",
+        "control": "arduino",
+        "mode": "blocks",
+        "actions": 5
+      },
+      {
+        "arm": "articulated",
+        "control": "arduino",
+        "mode": "python",
+        "actions": 5
+      },
+      {
+        "arm": "articulated",
+        "control": "arduino",
+        "mode": "cpp",
+        "actions": 5
+      },
+      {
+        "arm": "parallel",
+        "control": "simple",
+        "mode": "blocks",
+        "actions": 5
+      },
+      {
+        "arm": "parallel",
+        "control": "simple",
+        "mode": "python",
+        "actions": 5
+      },
+      {
+        "arm": "parallel",
+        "control": "simple",
+        "mode": "cpp",
+        "actions": 5
+      },
+      {
+        "arm": "parallel",
+        "control": "arduino",
+        "mode": "blocks",
+        "actions": 5
+      },
+      {
+        "arm": "parallel",
+        "control": "arduino",
+        "mode": "python",
+        "actions": 5
+      },
+      {
+        "arm": "parallel",
+        "control": "arduino",
+        "mode": "cpp",
+        "actions": 5
+      },
+      {
+        "arm": "arm-articulated-long",
+        "control": "simple",
+        "mode": "blocks",
+        "actions": 5
+      },
+      {
+        "arm": "arm-articulated-long",
+        "control": "simple",
+        "mode": "python",
+        "actions": 5
+      },
+      {
+        "arm": "arm-articulated-long",
+        "control": "simple",
+        "mode": "cpp",
+        "actions": 5
+      },
+      {
+        "arm": "arm-articulated-long",
+        "control": "arduino",
+        "mode": "blocks",
+        "actions": 5
+      },
+      {
+        "arm": "arm-articulated-long",
+        "control": "arduino",
+        "mode": "python",
+        "actions": 5
+      },
+      {
+        "arm": "arm-articulated-long",
+        "control": "arduino",
+        "mode": "cpp",
+        "actions": 5
+      }
+    ],
+    "importCases": [
+      "powered",
+      "motorLeft",
+      "motorRight",
+      "sensorConnected",
+      "lineSensorConnected",
+      "powerSwitchOn",
+      "accessoryPowerOn"
+    ],
+    "powerCases": [
+      {
+        "disabled": "powered",
+        "left": 0,
+        "right": 0,
+        "servo": 0
+      },
+      {
+        "disabled": "powerSwitchOn",
+        "left": 0,
+        "right": 0,
+        "servo": 0
+      },
+      {
+        "disabled": "motorLeft",
+        "left": 0,
+        "right": 12.132570924632875,
+        "servo": 90
+      },
+      {
+        "disabled": "motorRight",
+        "left": 12.132570924632875,
+        "right": 0,
+        "servo": 90
+      },
+      {
+        "disabled": "bothMotors",
+        "left": 0,
+        "right": 0,
+        "servo": 90
+      },
+      {
+        "disabled": "accessoryPowerOn",
+        "left": 12.132570924632875,
+        "right": 12.132570924632875,
+        "servo": 0
+      }
+    ],
+    "armCases": [
+      {
+        "arm": "articulated",
+        "gate": "switch",
+        "running": false,
+        "settledY": -0.0000020127964328493786,
+        "resumedJoint": 12
+      },
+      {
+        "arm": "articulated",
+        "gate": "switch",
+        "running": true,
+        "settledY": -0.0000020127964328493786,
+        "resumedJoint": 12
+      },
+      {
+        "arm": "articulated",
+        "gate": "circuit",
+        "running": false,
+        "settledY": -0.0000020127964328493786,
+        "resumedJoint": 12
+      },
+      {
+        "arm": "articulated",
+        "gate": "circuit",
+        "running": true,
+        "settledY": -0.0000020127964328493786,
+        "resumedJoint": 12
+      },
+      {
+        "arm": "articulated",
+        "gate": "commands",
+        "running": false,
+        "settledY": -0.0000020127964328493786,
+        "resumedJoint": 12
+      },
+      {
+        "arm": "articulated",
+        "gate": "commands",
+        "running": true,
+        "settledY": -0.0000020127964328493786,
+        "resumedJoint": 12
+      },
+      {
+        "arm": "parallel",
+        "gate": "switch",
+        "running": false,
+        "settledY": -0.0000020127964328493786,
+        "resumedJoint": 12
+      },
+      {
+        "arm": "parallel",
+        "gate": "switch",
+        "running": true,
+        "settledY": -0.0000020127964328493786,
+        "resumedJoint": 12
+      },
+      {
+        "arm": "parallel",
+        "gate": "circuit",
+        "running": false,
+        "settledY": -0.0000020127964328493786,
+        "resumedJoint": 12
+      },
+      {
+        "arm": "parallel",
+        "gate": "circuit",
+        "running": true,
+        "settledY": -0.0000020127964328493786,
+        "resumedJoint": 12
+      },
+      {
+        "arm": "parallel",
+        "gate": "commands",
+        "running": false,
+        "settledY": -0.0000020127964328493786,
+        "resumedJoint": 12
+      },
+      {
+        "arm": "parallel",
+        "gate": "commands",
+        "running": true,
+        "settledY": -0.0000020127964328493786,
+        "resumedJoint": 12
+      },
+      {
+        "arm": "arm-articulated-long",
+        "gate": "switch",
+        "running": false,
+        "settledY": -0.0000020127964328493786,
+        "resumedJoint": 12
+      },
+      {
+        "arm": "arm-articulated-long",
+        "gate": "switch",
+        "running": true,
+        "settledY": -0.0000020127964328493786,
+        "resumedJoint": 12
+      },
+      {
+        "arm": "arm-articulated-long",
+        "gate": "circuit",
+        "running": false,
+        "settledY": -0.0000020127964328493786,
+        "resumedJoint": 12
+      },
+      {
+        "arm": "arm-articulated-long",
+        "gate": "circuit",
+        "running": true,
+        "settledY": -0.0000020127964328493786,
+        "resumedJoint": 12
+      },
+      {
+        "arm": "arm-articulated-long",
+        "gate": "commands",
+        "running": false,
+        "settledY": -0.0000020127964328493786,
+        "resumedJoint": 12
+      },
+      {
+        "arm": "arm-articulated-long",
+        "gate": "commands",
+        "running": true,
+        "settledY": -0.0000020127964328493786,
+        "resumedJoint": 12
+      }
+    ],
+    "toolCases": [
+      {
+        "tool": "suction",
+        "heightBefore": 0.05999740402522795,
+        "heightAfter": -0.0000019899362508589424
+      },
+      {
+        "tool": "pen",
+        "strokes": 1,
+        "points": 7,
+        "tcpY": 0.000999999999999987
+      }
+    ],
+    "sourceCases": [
+      {
+        "mode": "blocks",
+        "arm": "mobile",
+        "gate": "main"
+      },
+      {
+        "mode": "blocks",
+        "arm": "articulated",
+        "gate": "main"
+      },
+      {
+        "mode": "python",
+        "arm": "mobile",
+        "gate": "main"
+      },
+      {
+        "mode": "python",
+        "arm": "articulated",
+        "gate": "main"
+      },
+      {
+        "mode": "cpp",
+        "arm": "mobile",
+        "gate": "main"
+      },
+      {
+        "mode": "cpp",
+        "arm": "articulated",
+        "gate": "main"
+      },
+      {
+        "finishTime": 0.5891791161204778,
+        "stopTime": 3.9999999999999885,
+        "stopSource": "program"
+      }
+    ],
+    "domCases": [
+      "powerSwitch",
+      "auxSwitch"
+    ]
+  },
+  "sourceSha256": {
+    "src/main.js": "3d2ea74604258b577e0c0942edc81c2662d5ff6c448aec5a77be5c9d8acb4a5f",
+    "src/physics.js": "29c0daec1c63ca1542d82e7356316bc35d60c020d373e5990dae6596b0935059",
+    "src/manipulator-physics-v16.js": "f72c0feab962f235d2350c675be3e3dcf92b6b3e4902c7f1300077bedfdd316d",
+    "src/electronics-view-v14.js": "16c33b540bb8a369ec32d768579ac13044e08142ad0bf7daa74c92da23473bf8",
+    "src/observation-panels-v23.js": "919c4102a487c6560c297c1116524a8a379fcda631e4b92f0ca8c386d7b3f0ac"
+  },
+  "dependencySha256": {
+    "src/catalog.js": "1e83bd3cad7ddcafff495243ecc0f920e4b6321674e16bc305d4823f9b2fa9e5",
+    "src/robot-model.js": "9a9f02877c15a24eb926ccac291609b2f69aa73c7c4ae73e2980639fbf3b0410",
+    "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
+    "src/field-properties-v10.js": "843654b7a6c7c2998bb524d2078938bc5bc1f1df4be237e76e7c766c658772f0",
+    "src/drive-model-v17.js": "96d816b71ca0caeb4c8d7dee849e8ad0e96228d4dbd27a3f3cc2166d61100d3d",
+    "src/line-sensor-v18.js": "1af6218e27d054eb0d0e9b2b895863532859e26097ee990656336f71e847f8de",
+    "src/line-sensor-v19.js": "58da2ad35448849b4027db7ce8820f0315828bedb074ccc195516a930332bfc2",
+    "src/program-runtime-v14.js": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c",
+    "src/program-source-runtime-v17.js": "b2618d0ede89c41076ef9503bbe8b56fe14fffc92fa468871be597707acd1e5b",
+    "src/program-source-compiler-v17.js": "bdadc29ea0552e5c5eebf498181452dabcc847014c712a40a84c317d635eccda",
+    "src/layout-settings-v6.js": "aa8f399013141de203bbe6abdb1f41a7a9a3033673b24d62cc6db98d65101168",
+    "src/constructor-ui.js": "4f68b5fc322becc6319cf47076f4368ec22a4d90ebc0c1c9bcfd3645554fc84e",
+    "src/manipulator-task-v17.js": "e992dcc89e6218b77e57ccd341a4b1bde08514ca6c25ace768b9ce33de50c183",
+    "qa/main-dependencies-v17.mjs": "eb378530e516aeca862c724327aefe1fab74fad7960782fead37b2bcdb01779c"
+  },
+  "testSha256": "2f7a1816e982230f786d7409392e5b09f0015b7c2cfaaa6893a05026513bf9d1",
+  "scope": "Actual main functions extracted without rewriting; real production block/source runtimes, migrations, CANNON physics, optical sampling and DOM controls. Only browser rendering/notification boundaries are doubled. Live cloud UI, browser layout and graphics hardware are separate checks."
+}

@@ -13,7 +13,7 @@
       "summary": "Continue existing QUICK Draft PR #4 then sequential Issue #5 slices in cloud only. No user devices, no merge or deploy before required checks and fresh Sites source/parity."
     },
     "requirements": "https://github.com/spikeal8-maker/asa-robotics-studio/issues/5",
-    "checkpoint": "S4.2 implemented, reviewed and scoped verified at 8dd3b36775b3c7019e7eda1b52f1501e5cf9e877. Next S5 power, S6 measured performance, S7 final binding and full release checks."
+    "checkpoint": "S5 power implemented and scoped verified in this checkpoint; real cloud UI import and source-save-before-replace verified. Continue S6 measured performance and pending legacy QA extraction repairs, then S7/final gates/Sites parity."
   },
   "program": {
     "controller": "root",
@@ -52,13 +52,13 @@
       {
         "id": "S5",
         "owner": "root",
-        "status": "in_progress",
+        "status": "completed",
         "goal": "Сохранить пользовательские выключатели и логические соединения при запуске и безопасном исполнении."
       },
       {
         "id": "S6",
         "owner": "root",
-        "status": "pending",
+        "status": "in_progress",
         "goal": "Измерить отзывчивость одинаковых сцен и исправить подтверждённые лишние пересборки и скрытую отрисовку."
       },
       {
@@ -343,13 +343,37 @@
         "focusedTests": "52/52 PASS including 4 actual import-handler scenarios; adjacent 56/56 PASS",
         "browser": "docs/execution/issue5-cloud/s4.2-ui-final.json",
         "review": "scoped PASS /root/reviewer",
-        "ci": "pending exact commit run",
+        "ci": {
+          "commit": "720bdb2e14a7642891722824a0ce450fca8ca3ab",
+          "runId": 46861005095,
+          "conclusion": "failure",
+          "cause": "Two legacy source-text extraction harnesses require adaptation to guarded export block and loadKit(empty). Behavioral replacement/import suites pass; targeted repairs prepared separately."
+        },
         "limits": [
           "Whole browser import and full-task transitions are included in final integrated acceptance; actual import-handler tests pass.",
           "Performance cost of saved-state dirty comparison is being measured in S6.",
           "Exact final CI, repository gate, Sites parity, main and publication remain pending."
         ],
         "commit": "8dd3b36775b3c7019e7eda1b52f1501e5cf9e877"
+      },
+      "S5": {
+        "status": "verified",
+        "commitBinding": "Exact enclosing checkpoint, recorded by following recovery commit",
+        "buildSha256": "8e49c05e7c836c1c2dbb04093a4cc75a37f03cbe1a08cf14fd6a12c32d9afe2f",
+        "sourceDigest": "b684010cd57624289f7a86fa1f4a832247fb3c3530d7349e353953f6d1069857",
+        "evidence": "docs/execution/issue5-cloud/s5-checkpoint.json",
+        "gate": "gate:code PASS; identical four HTML copies",
+        "focusedTests": "20/20 power; all adjacent tests pass after scoped historical fixture repair",
+        "review": "scoped PASS /root/reviewer",
+        "browser": [
+          "docs/execution/issue5-cloud/s5-ui-power.json",
+          "docs/execution/issue5-cloud/s5-ui-import.json"
+        ],
+        "ci": "pending exact commit run",
+        "limits": [
+          "Cloud download event did not arrive twice; no downloaded export content claimed.",
+          "Exact final repository gate/CI and Sites parity/publication pending."
+        ]
       }
     },
     "stateRepair": {
