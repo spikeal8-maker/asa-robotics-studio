@@ -1,0 +1,18 @@
+{
+  "reviewer": "/root/reviewer",
+  "capturedAt": "2026-12-02T10:42:38.179607+00:00",
+  "verdict": "PASS",
+  "scope": "Integrated S6 current-production QA; source+test read-only review",
+  "sourceSha256": {
+    "src/main.js": "97b726a02c694402e3f64fa1cfd1c60f26cbb6fb934fc66bc3942e0f888461d9",
+    "src/project-saved-state-v25.js": "a22d8165ff94ff6cfa8de01b4a1f12d7296f95b8041e75994dac3a243b059e12"
+  },
+  "checks": [
+    "Harness imports current production modules; no temporary snapshot dependency.",
+    "All twelve previously reviewed scenarios and assertions retained.",
+    "Dynamic scene getter detects replacement of authored scene arrays.",
+    "23 report source bindings independently verified.",
+    "Replacing only current play/programDriveStep with pre-S5 versions yields exact isolated reviewed S6 main 290ec913; both actual current functions equal S5 prototype."
+  ],
+  "reviewerRerun": "NOT_RUN: scope/hash review sufficient; author ran 33 tests."
+}

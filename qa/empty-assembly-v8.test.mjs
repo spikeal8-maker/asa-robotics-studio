@@ -1,5 +1,6 @@
 import {MAIN_DEPENDENCIES_V17} from './main-dependencies-v17.mjs';
 import {normalizeManipulator} from '../src/manipulator-v15.js';
+import {normalizeProgramV14,resetProgramV14} from '../src/program-runtime-v14.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
@@ -10,9 +11,22 @@ import { makeCustomPrimitive, customGeometryWarnings } from '../src/custom-parts
 
 // Run the actual UI action and normalizer; stub only its DOM/rendering boundaries.
 const source = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
-const action = source.match(/'empty-assembly':(\(\)=>\{[\s\S]*?\}),help:/)?.[1];
-const normalizer = source.match(/function normalizeRobot\(robot\)\{[\s\S]*?\n\}/)?.[0];
-assert.ok(action && normalizer, 'Actual empty-assembly action and normalizer must be found');
+const action = source.match(/'empty-assembly':([\s\S]*?),help:/)?.[1];
+assert.ok(action, 'Actual empty-assembly action must be found');
+new vm.Script('(' + action + ')');
+function actualFunction(name) {
+  const start = source.indexOf('function ' + name + '(');
+  assert.ok(start >= 0, 'Production handler exists: ' + name);
+  let end = source.indexOf('\n', start);
+  while (end >= 0) {
+    const text = source.slice(start, end);
+    try { new vm.Script('(' + text + ')'); return text; }
+    catch (error) { if (!(error instanceof SyntaxError)) throw error; }
+    end = source.indexOf('\n', end + 1);
+  }
+  throw new Error('Cannot parse production handler: ' + name);
+}
+const handlers = ['normalizeRobot', 'adaptRearSupport', 'loadKit'].map(actualFunction).join('\n');
 const checks = [];
 for (const initialMode of ['custom', 'standard']) {
   const custom = makeCustomPrimitive('box', 'custom-reset-fixture');
@@ -22,7 +36,10 @@ for (const initialMode of ['custom', 'standard']) {
   };
   const calls = [], snapshots = [];
   const context = {...MAIN_DEPENDENCIES_V17,
-    state: { robot, selected: { kind: 'part', id: custom.id } }, SLOT_LABELS,
+    state: { tab: 'robot', robot, selected: { kind: 'part', id: custom.id },
+      program: normalizeProgramV14({mode: 'blocks', control: 'simple', pattern: 'empty', workspace: {version: 1, setup: [], loop: []}}),
+      sim: {running: false, paused: false, time: 0}, layout: {programSecondaryAuto: false} }, SLOT_LABELS,
+    clone: structuredClone, resetProgramV14,
     normalizeManipulator, normalizeCatalogRobot, getRobotMechanics, getRobotMassProperties,
     getAssemblyIssues, getStandardCompatibilityIssues, customGeometryWarnings,
     constructorUI: { close: () => calls.push('close') },
@@ -32,7 +49,7 @@ for (const initialMode of ['custom', 'standard']) {
     markDirty: () => calls.push('dirty'), mainView: { fit: () => calls.push('fit') }, toast: () => {},
     robotPane: 'assembly', partCategory: 'power', selectedCatalogId: custom.id, selectedSlot: custom.id,
   };
-  vm.runInNewContext(normalizer + '\n(' + action + ')()', context);
+  vm.runInNewContext(handlers + '\n(' + action + ')()', context);
   assert.equal(robot.builderMode, 'standard');
   assert.equal(robot.customParts.length, 0);
   assert.equal(robot.customBaseId, null);
@@ -43,6 +60,8 @@ for (const initialMode of ['custom', 'standard']) {
   assert.equal(robot.driveReady, false);
   assert.equal(context.state.selected, null);
   assert.equal(context.selectedSlot, null);
+  assert.equal(context.robotPane, 'catalog', 'Empty assembly returns to the component catalogue');
+  assert.equal(context.partCategory, 'chassis', 'The next empty-assembly choice is its chassis');
   assert.equal(context.selectedCatalogId, 'chassis-user-platform-wide');
   assert.equal(snapshots.length, 1);
   assert.equal(snapshots[0].customParts[0].id, custom.id, 'Undo snapshot preserves the previous custom model');

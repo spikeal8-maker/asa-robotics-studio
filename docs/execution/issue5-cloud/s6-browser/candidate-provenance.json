@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-02T11:21:46.851537+00:00",
+  "status": "BROWSER_HTML_AND_RUNTIME_PROVENANCE_PASS",
+  "rawSha256": "e613e9ac89f25ef19274d0895c05b9565c63b38f5685d74c022ce5f19bca351e",
+  "windows": 24,
+  "disk": {
+    "sha256": "8ad907cf54970f3a51bf614c8d6766543c04a78525c4066841230bbbf023ef72",
+    "bytes": 11557645,
+    "copies": [
+      "main.html",
+      "dist/index.html",
+      "dist/ASA-Robotics-Studio.html",
+      "dist/ASA-Robotics-Studio-v24.html"
+    ],
+    "allCopiesByteIdentical": true
+  },
+  "http": {
+    "sha256": "bf9626146d06aa1642435e964e08da0b4f738a40c1d9ba17cd38f4cd2c24cb99",
+    "bytes": 11558857,
+    "matchesEveryRawWindow": true
+  },
+  "injection": {
+    "suffixFile": "candidate-live-server-suffix.txt",
+    "suffixBytes": 1228,
+    "suffixSha256": "0c3f0d2ef9db6c6e9578eab3ec38d159d9e4fc17b8de8cd20ea2cc38aa703359",
+    "addedBytes": 1212,
+    "addedSha256": "10f71928360f098be7a178d9117d21708aa415bc3f341fa70008ab52117b5fac",
+    "method": "Unchanged disk prefix before final </body> plus exact observed live-server suffix including original closing tags"
+  },
+  "applicationPayload": {
+    "bytes": 33968485,
+    "sha256": "d3471d94e7df3bc26ad26bd47ede405b776fd09cc1e4377e4f9d2e4dc97c5383",
+    "checksumValid": true,
+    "unchangedByLiveServer": true
+  },
+  "source": {
+    "mainSha256": "dbd4d30395fd49fe58a5df457a80f66e35870b20945f9877dafc86ce0e664d1d",
+    "browserBuildSourceDigest": "f583ea60f4e98a5568fe7d68752b44aca91ee6dd2183882ebbf74d8bfc3c9f18",
+    "currentSourceDigest": "52a1d4917e25226b941cc457744abb81dc76376747f43a347690c8196d35d2b5",
+    "currentSourceFileCount": 710,
+    "fullManifestChanges": [
+      {
+        "path": "qa/editor-recovery-v17.test.mjs",
+        "browserBuild": "244b09dfb472c8f14114e8214569ddbdadc2bc9ecf0cac7baa47d9b6b5fbd38a",
+        "current": "578706aa31ee76fa397283ce7789806e0bc6eec79d296549749abbb1249f8c48"
+      }
+    ],
+    "runtimeInputChanges": [],
+    "currentBuildMatchesCompleteCurrentManifest": true,
+    "sourceStableDuringObservation": true
+  },
+  "buildEvidenceSnapshot": {
+    "file": "candidate-current-build-record.json",
+    "sha256": "89a85189e96e853b9db7cd63e688393dc73f109cc330ccafd3e4c82a6b7f3768"
+  },
+  "oldSourceManifestSha256": "f926f1dd6b673cfc145ec1bd90478114d4f715e2d4998207bb66058c16d977b9",
+  "verificationScriptSha256": "fd731c816982f00ce6862ea25e85c3d754d4211c915efd1c62a453a10438c4b8",
+  "localEnclosingCommit": "bf66729c3af550c104e8d802f1d3a70f010861f7",
+  "finalCandidateCommit": null,
+  "finalCi": null,
+  "limits": [
+    "Local enclosing Git HEAD does not identify modified working-tree source; controller binds final committed candidate separately.",
+    "Source digest can change for QA-only edits while the exact HTML and all runtime inputs remain identical.",
+    "This verifies browser/build provenance; it does not rerun or grant repository gate, CI, user acceptance or publication."
+  ]
+}

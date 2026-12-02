@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-02T11:18:38.358587+00:00",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "compare.py",
+    "--candidate",
+    "candidate-final.json"
+  ],
+  "exitCode": 0,
+  "stdout": "{\"status\": \"DESCRIPTIVE_PAIRED_COMPARISON\", \"pairs\": 24, \"output\": \"/workspace/scratch/1433fe7b14d1/studio/docs/execution/issue5-cloud/s6-browser/paired-comparison.json\", \"candidateRead\": true}\n",
+  "stderr": "",
+  "status": "DESCRIPTIVE_PAIRED_COMPARISON",
+  "pairedCount": 24,
+  "blockedPairs": 0,
+  "sourceFilesSha256": {
+    "compare.py": "d687583b2cbe9c00fd6e7691e973ba08f782fce93e3f463af8beacafc9fd84b0",
+    "baseline-selection.json": "194c2d143c573788ae262a21b7a1f7678e81247d51ab505e85b6097b6102b660",
+    "s6-baseline-final.json": "84751c49c605fa7ead4c3735d7f54e519862d5d680dc8b835d5561665aa639c4",
+    "candidate-final.json": "e613e9ac89f25ef19274d0895c05b9565c63b38f5685d74c022ce5f19bca351e",
+    "paired-comparison.json": "b434d1cc3d3e4a4c74c2232746898f1338ceaae05633832ff0fb76ab1e6b65bf",
+    "paired-comparison.md": "e4fe75922b82454836a7e854f5067cadee103af58618c59608db5cb78480650a"
+  },
+  "scope": "Actual real-UI raw observations compared using reviewed analysis; no new browser execution or product changes by this agent."
+}

@@ -36,14 +36,16 @@ const declarations = source.slice(source.indexOf('const clone='), source.indexOf
 assert.ok(declarations.includes('let state=') && declarations.includes("tab:'field'"));
 const restoreSaved = source.split('\n').find(line => line.startsWith('try{const raw=localStorage.getItem(STORE)'));
 assert.ok(restoreSaved, 'Actual browser-storage restore statement exists');
-const exportStart = source.indexOf(',export:()=>downloadBlob(');
+const exportStart = source.indexOf(',export:');
 const exportEnd = source.indexOf(',import:', exportStart);
 assert.ok(exportStart >= 0 && exportEnd > exportStart, 'Actual JSON download action exists');
 const exportAction = source.slice(exportStart + ',export:'.length, exportEnd);
+new vm.Script('(' + exportAction + ')');
 const names = [
   'normalizeRobot', 'adaptRearSupport', 'compactRobot', 'projectData', 'historyData',
   'checkpoint', 'pause', 'stop', 'togglePause', 'editStart', 'editEnd', 'markDirty',
-  'saveProject', 'validateProject', 'editFieldObject', 'quarterTurnFieldObject',
+  'saveProject', 'validateProject', 'flushProjectEditorsV25', 'updateProjectDirtyV25',
+  'editFieldObject', 'quarterTurnFieldObject',
   'protectedFieldResize', 'changeFieldSetting', 'editRobotFieldPose',
   'deleteSelected', 'duplicateSelected', 'play', 'reset', 'programDriveStep',
 ];
@@ -335,6 +337,40 @@ await check('the actual JSON download action exports the current project with po
   for (const key of ['quaternion', 'editLocked', 'locked', 'color', 'material', 'massMode', 'mass', 'infillPercent']) assert.deepEqual(copy(reopened[key]), copy(original[key]), 'reopened ' + key);
 });
 
+await check('the actual JSON export guard rejects false or throwing hidden editor flush without downloading or changing the project', () => {
+  for (const rejection of ['false', 'throw']) {
+    const h = harness();
+    h.state.program.codeDrafts = {'mobile:simple:python': {text: '# независимый сохранённый исходник\nrobot.stop()\n', generatedFrom: ''}};
+    const before = copy(h.call('projectData')), storageBefore = [...h.storage];
+    let flushes = 0;
+    h.context.pendingViews = [{kind: 'program', active: false, api: {flush() {
+      flushes++;
+      if (rejection === 'throw') throw new Error('Rejected pending source');
+      return false;
+    }}}];
+    h.run('views=pendingViews;(' + exportAction + ')()');
+    assert.equal(flushes, 1, 'Export must flush hidden editors through the actual includeHidden guard');
+    assert.equal(h.downloads.length, 0, 'Rejected input must not export an older accepted project');
+    assert.deepEqual(copy(h.call('projectData')), before);
+    assert.deepEqual([...h.storage], storageBefore);
+    assert.ok(h.messages.some(message => message.includes('программа не принята')));
+  }
+});
+
+await check('the actual JSON export includes source accepted by its editor flush before serialization', async () => {
+  const h = harness(), accepted = '# текущий буфер\nrobot.stop()\n';
+  h.state.program.mode = 'python';
+  h.context.pendingViews = [{kind: 'program', active: false, api: {flush() {
+    h.state.program.codeDrafts = {'mobile:simple:python': {text: accepted, generatedFrom: ''}};
+    return true;
+  }}}];
+  h.run('views=pendingViews;(' + exportAction + ')()');
+  assert.equal(h.downloads.length, 1);
+  const exported = JSON.parse(await h.downloads[0].blob.text());
+  assert.equal(exported.program.codeDrafts['mobile:simple:python'].text, accepted);
+  assert.equal(h.state.program.codeDrafts['mobile:simple:python'].text, accepted);
+});
+
 await check('saving during a run exports authored object poses rather than transient simulated movement', () => {
   const h = harness(); h.setObjects([makeFieldObject('ball-pool-50', 'ball', {x: .3, z: .2, editLocked: true})]);
   h.call('play'); h.state.objects[0].x = 1.2; h.state.objects[0].z = -.7;
@@ -348,6 +384,7 @@ const tracked = [
   'src/field-runtime-v9.js', 'src/field-geometry-v8.js', 'src/physics.js',
   'src/catalog.js', 'src/robot-model.js', 'src/layout-settings-v6.js',
   'src/compatibility-v8.js', 'src/custom-parts-v8.js', 'qa/editor-v10.test.mjs',
+  'src/project-shortcuts-v17.js', 'src/project-saved-state-v25.js', 'qa/main-dependencies-v17.mjs',
 ];
 const sourceSha256 = Object.fromEntries(tracked.map(path => [path, createHash('sha256').update(readFileSync(new URL('../' + path, import.meta.url))).digest('hex')]));
 const report = {

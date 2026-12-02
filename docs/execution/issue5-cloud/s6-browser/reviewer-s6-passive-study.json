@@ -1,0 +1,4420 @@
+{
+  "schemaVersion": 1,
+  "kind": "Independent S6 passive-physics / visual-key / RAF-lifecycle review",
+  "reviewer": "/root/reviewer",
+  "requestedBy": "/root",
+  "recordedAt": "2026-12-02T11:03:20.896361+00:00",
+  "status": "SCOPED_FINDINGS_VERIFIED_FINAL_PERFORMANCE_COMPARISON_PENDING",
+  "scope": "Read-only inspection of existing raw cloud-browser baseline plus short source-bound Node reproduction. Only this review document is written outside the product checkout. No browser actions, product changes, gates, physics parameter changes or benchmark acceptance are performed by the reviewer.",
+  "sourceCheckout": "/workspace/scratch/1433fe7b14d1/studio",
+  "enclosingGitHead": "bf66729c3af550c104e8d802f1d3a70f010861f7",
+  "sourceBinding": {
+    "src/main.js": "dbd4d30395fd49fe58a5df457a80f66e35870b20945f9877dafc86ce0e664d1d",
+    "src/catalog.js": "1e83bd3cad7ddcafff495243ecc0f920e4b6321674e16bc305d4823f9b2fa9e5",
+    "src/robot-model.js": "9a9f02877c15a24eb926ccac291609b2f69aa73c7c4ae73e2980639fbf3b0410",
+    "src/compatibility-v8.js": "a5c5f44363aeebbe18df57898bafb0a77bc7a5bc8c6f037328edbda377960ac5",
+    "src/custom-parts-v8.js": "4021becd350b2368d8d94dd3b9a7e956751cdb6bb724394ace023d96bfc31be5",
+    "src/layout-settings-v6.js": "aa8f399013141de203bbe6abdb1f41a7a9a3033673b24d62cc6db98d65101168",
+    "src/field-catalog-v9.js": "86d80780100e815d1d58c0e24185e95b7b1f01784922a7934631551fdcf9ca93",
+    "src/program-runtime-v14.js": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c",
+    "src/program-ui-state-v17.js": "bdc029b202f706250dbc641d8c1fba1009ab2d09873b4197cd4c2e0b700c1be6",
+    "src/program-source-runtime-v17.js": "b2618d0ede89c41076ef9503bbe8b56fe14fffc92fa468871be597707acd1e5b",
+    "src/drive-model-v17.js": "96d816b71ca0caeb4c8d7dee849e8ad0e96228d4dbd27a3f3cc2166d61100d3d",
+    "src/motor-telemetry-v19.js": "361c36f7211ca3b4f723f16c92113f43566204456b5e9bad20ebf09fad9aaf17",
+    "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
+    "src/manipulator-inputs-v20.js": "9f469f2fd3993558c55ce9b84e01cbb55bf474fea4cd2dfc51a96207bb344be3",
+    "src/line-sensor-v19.js": "58da2ad35448849b4027db7ce8820f0315828bedb074ccc195516a930332bfc2",
+    "src/physics.js": "29c0daec1c63ca1542d82e7356316bc35d60c020d373e5990dae6596b0935059",
+    "src/field-properties-v10.js": "843654b7a6c7c2998bb524d2078938bc5bc1f1df4be237e76e7c766c658772f0",
+    "src/field-authoring-v18.js": "bb47e308ad8e667ce851486686a187301254644cce46d7af9cd7b93e86b0ee33",
+    "src/field-lock-v19.js": "ece5996de99ba003d12a1143ff34a96681c06dbf854bff9220244ca2d064081a",
+    "src/project-saved-state-v25.js": "a22d8165ff94ff6cfa8de01b4a1f12d7296f95b8041e75994dac3a243b059e12",
+    "src/field-manager-ui-v12.js": "f5e74c16935f57b86c0bc3e828197cf2492725fe7f9c4d48803f051e445534fd",
+    "qa/project-dirty-harness-v25.mjs": "e3cf477fe6dc91cd071613ae051031139789f7fe0599e200efb5e422560c1130",
+    "qa/project-dirty-performance-v25.test.mjs": "059c8d76441e0c11f1e9f4cbea72e8fe90be10157fa386dfaadebc4160b718f2",
+    "src/scene.js": "8bf4b4b03ec2963b577cfa1547eb53d05985e586175c86943844eac137901a10",
+    "src/canvas-renderer.js": "a0b7877e0a56eb828a8a749e18dd9da95a29ca450e45a5434d039b24a047c1af",
+    "src/field-surfaces-v19.js": "4211dff8a2bc61ea337c5a4f4459a2b384c4ffd1f046c5f319b38970ce1b2343",
+    "src/field-decal-projection-v23.js": "90f687f6ac34e3814f2b6339808fb875434a9a8e7232489822c9305b39e988fc"
+  },
+  "sourceChangedDuringNodeProtocol": [],
+  "unchangedFromS1": {
+    "src/scene.js": {
+      "sameAsS1": true,
+      "s1Sha256": "8bf4b4b03ec2963b577cfa1547eb53d05985e586175c86943844eac137901a10"
+    },
+    "src/canvas-renderer.js": {
+      "sameAsS1": true,
+      "s1Sha256": "a0b7877e0a56eb828a8a749e18dd9da95a29ca450e45a5434d039b24a047c1af"
+    },
+    "src/field-surfaces-v19.js": {
+      "sameAsS1": true,
+      "s1Sha256": "4211dff8a2bc61ea337c5a4f4459a2b384c4ffd1f046c5f319b38970ce1b2343"
+    },
+    "src/field-decal-projection-v23.js": {
+      "sameAsS1": true,
+      "s1Sha256": "90f687f6ac34e3814f2b6339808fb875434a9a8e7232489822c9305b39e988fc"
+    }
+  },
+  "rawBaseline": {
+    "path": "/workspace/shared/s6-baseline-partial.json",
+    "sha256AtRead": "6773a8b6e83d1ce3925740df9685da47f3cf660c8fc910702443ca84e39bda57",
+    "windowCountAtRead": 26,
+    "note": "The controller is appending later windows. This receipt embeds the relevant observations and per-window canonical hashes; the whole-file hash identifies this read only.",
+    "priorReviewed23WindowSnapshotSha256": "b6292568ac20616148717cbcab16afd745ade15d5b27cf460659f4d956c89954",
+    "selectedWindows": [
+      {
+        "rawIndex": 11,
+        "rawWindowJsonSha256": "21a4ccd454f9b93d87791af85ef63826310f1e3f21d7d7cca7f923809ab30b33",
+        "metadata": {
+          "build": "Baseline S1",
+          "sourcePath": "/__qa-baseline.html",
+          "originalHtmlSha256": "b16f69f337957149bb20305a8daac0040bbeafc569e73101cbb9c2157825e28f",
+          "originalHtmlBytes": 11528657,
+          "probeSha256": "d0c2417b7b3ca28fbb98a8a61253530140c86a958b2f1cde8c1d046d97af9eef",
+          "config": {
+            "webglDrawCalls": false
+          },
+          "fixtureLabel": "lab-5x5-original-17objects-6lines",
+          "fixtureIdentity": "operator label; not an exported-document hash",
+          "scenario": "idle-open",
+          "requestedWindowMs": 10000,
+          "parentViewport": [
+            1363,
+            936
+          ],
+          "noApplicationApiCalled": true
+        },
+        "elapsedWallMs": 10000.300000000745,
+        "environmentBefore": {
+          "viewport": [
+            1280,
+            720
+          ],
+          "dpr": 1,
+          "documentVisibility": "visible",
+          "documentHidden": false,
+          "hasFocus": false,
+          "activeTab": "field",
+          "canvases": [
+            {
+              "id": 295,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                262,
+                213
+              ],
+              "cssSize": [
+                262,
+                213.484375
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 296,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                680,
+                638
+              ],
+              "cssSize": [
+                680,
+                638
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 347,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 349,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 351,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 353,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 355,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 357,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 359,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 361,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            }
+          ],
+          "domCanvasCount": 10,
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+          "clock": "iframe performance.now(); native RAF timestamps kept separately"
+        },
+        "environmentAfter": {
+          "viewport": [
+            1280,
+            720
+          ],
+          "dpr": 1,
+          "documentVisibility": "visible",
+          "documentHidden": false,
+          "hasFocus": false,
+          "activeTab": "field",
+          "canvases": [
+            {
+              "id": 295,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                262,
+                213
+              ],
+              "cssSize": [
+                262,
+                213.484375
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 296,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                680,
+                638
+              ],
+              "cssSize": [
+                680,
+                638
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 347,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 349,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 351,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 353,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 355,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 357,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 359,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 361,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            }
+          ],
+          "domCanvasCount": 10,
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+          "clock": "iframe performance.now(); native RAF timestamps kept separately"
+        },
+        "scheduling": {
+          "scheduled": 723,
+          "cancelled": 0,
+          "pendingAtStart": 3,
+          "pendingAtEnd": 3,
+          "callbacksWhileDocumentHidden": 0
+        },
+        "rafCallbacksCpu": {
+          "count": 723,
+          "totalMs": 8510.000000029802,
+          "meanMs": 11.770401106541913,
+          "minMs": 0,
+          "maxMs": 148.89999999850988,
+          "p50Ms": 0.20000000298023224,
+          "p95Ms": 62.80000000074506,
+          "quantilesComplete": true
+        },
+        "interiorRafFrameBatchesCpu": {
+          "count": 239,
+          "totalMs": 8440.000000029802,
+          "meanMs": 35.31380753150545,
+          "minMs": 1.0999999977648258,
+          "maxMs": 152.5,
+          "p50Ms": 4.899999998509884,
+          "p95Ms": 83,
+          "quantilesComplete": true
+        },
+        "rafSchedulingIntervals": {
+          "count": 240,
+          "totalMs": 9997.799999999988,
+          "meanMs": 41.65749999999995,
+          "minMs": 16.599999999976717,
+          "maxMs": 149.89999999990687,
+          "p50Ms": 33.300000000046566,
+          "p95Ms": 83.30000000004657,
+          "quantilesComplete": true
+        },
+        "callbackGroups": [
+          {
+            "id": 3,
+            "name": "YK",
+            "cpu": {
+              "count": 241,
+              "totalMs": 809.4999999776483,
+              "meanMs": 3.3589211617329804,
+              "minMs": 1.0999999977648258,
+              "maxMs": 10.599999997764826,
+              "p50Ms": 3.099999997764826,
+              "p95Ms": 6.400000002235174,
+              "quantilesComplete": true
+            },
+            "withCanvasPresentationCpu": {
+              "count": 0,
+              "totalMs": 0,
+              "meanMs": null,
+              "minMs": null,
+              "maxMs": null,
+              "p50Ms": null,
+              "p95Ms": null,
+              "quantilesComplete": true
+            },
+            "withoutCanvasPresentationCpu": {
+              "count": 241,
+              "totalMs": 809.4999999776483,
+              "meanMs": 3.3589211617329804,
+              "minMs": 1.0999999977648258,
+              "maxMs": 10.599999997764826,
+              "p50Ms": 3.099999997764826,
+              "p95Ms": 6.400000002235174,
+              "quantilesComplete": true
+            },
+            "presentationCalls": 0,
+            "webglDrawCalls": 0,
+            "threw": 0,
+            "canvasIds": []
+          },
+          {
+            "id": 232,
+            "name": "n3",
+            "cpu": {
+              "count": 241,
+              "totalMs": 16.400000046938658,
+              "meanMs": 0.06804979272588654,
+              "minMs": 0,
+              "maxMs": 0.30000000074505806,
+              "p50Ms": 0.09999999776482582,
+              "p95Ms": 0.19999999925494194,
+              "quantilesComplete": true
+            },
+            "withCanvasPresentationCpu": {
+              "count": 0,
+              "totalMs": 0,
+              "meanMs": null,
+              "minMs": null,
+              "maxMs": null,
+              "p50Ms": null,
+              "p95Ms": null,
+              "quantilesComplete": true
+            },
+            "withoutCanvasPresentationCpu": {
+              "count": 241,
+              "totalMs": 16.400000046938658,
+              "meanMs": 0.06804979272588654,
+              "minMs": 0,
+              "maxMs": 0.30000000074505806,
+              "p50Ms": 0.09999999776482582,
+              "p95Ms": 0.19999999925494194,
+              "quantilesComplete": true
+            },
+            "presentationCalls": 0,
+            "webglDrawCalls": 0,
+            "threw": 0,
+            "canvasIds": []
+          },
+          {
+            "id": 233,
+            "name": "n3",
+            "cpu": {
+              "count": 241,
+              "totalMs": 7684.100000005215,
+              "meanMs": 31.88423236516687,
+              "minMs": 0,
+              "maxMs": 148.89999999850988,
+              "p50Ms": 0.10000000149011612,
+              "p95Ms": 74.10000000149012,
+              "quantilesComplete": true
+            },
+            "withCanvasPresentationCpu": {
+              "count": 117,
+              "totalMs": 7682.80000000447,
+              "meanMs": 65.66495726499548,
+              "minMs": 58.69999999925494,
+              "maxMs": 148.89999999850988,
+              "p50Ms": 61.80000000074506,
+              "p95Ms": 99.80000000074506,
+              "quantilesComplete": true
+            },
+            "withoutCanvasPresentationCpu": {
+              "count": 124,
+              "totalMs": 1.300000000745058,
+              "meanMs": 0.010483870973750468,
+              "minMs": 0,
+              "maxMs": 0.10000000149011612,
+              "p50Ms": 0,
+              "p95Ms": 0.10000000149011612,
+              "quantilesComplete": true
+            },
+            "presentationCalls": 819,
+            "webglDrawCalls": 0,
+            "threw": 0,
+            "canvasIds": [
+              0,
+              296
+            ]
+          }
+        ],
+        "callbackGroupCount": 3,
+        "callbackGroupListComplete": true,
+        "canvasCalls": [
+          {
+            "canvasId": 0,
+            "kind": "2d-presentation-call",
+            "method": "drawImage",
+            "cpu": {
+              "count": 702,
+              "totalMs": 67.60000005736947,
+              "meanMs": 0.09629629637801919,
+              "minMs": 0,
+              "maxMs": 1.8999999985098839,
+              "p50Ms": 0.10000000149011612,
+              "p95Ms": 0.20000000298023224,
+              "quantilesComplete": true
+            },
+            "threw": 0,
+            "callsOutsideRaf": 0
+          },
+          {
+            "canvasId": 296,
+            "kind": "2d-presentation-call",
+            "method": "putImageData",
+            "cpu": {
+              "count": 117,
+              "totalMs": 25.30000002682209,
+              "meanMs": 0.21623931646856487,
+              "minMs": 0.09999999776482582,
+              "maxMs": 2.600000001490116,
+              "p50Ms": 0.19999999925494194,
+              "p95Ms": 0.30000000074505806,
+              "quantilesComplete": true
+            },
+            "threw": 0,
+            "callsOutsideRaf": 0
+          }
+        ],
+        "trustedDomEventCounts": {},
+        "completeness": {
+          "unstoredFrameCallbacks": 0,
+          "droppedPerformanceEntries": 0,
+          "storedFrameStatisticsCoverWholeWindow": true,
+          "eventBoundaryMayBeIncomplete": true,
+          "pureRendererRenderTiming": "NOT_MEASURED",
+          "gpuCompletionTiming": "NOT_MEASURED"
+        }
+      },
+      {
+        "rawIndex": 13,
+        "rawWindowJsonSha256": "88cea50f9a10d823cbd77a13235b27b17a971081c7a34ba0ee6c438f6776e72a",
+        "metadata": {
+          "build": "Baseline S1",
+          "sourcePath": "/__qa-baseline.html",
+          "originalHtmlSha256": "b16f69f337957149bb20305a8daac0040bbeafc569e73101cbb9c2157825e28f",
+          "originalHtmlBytes": 11528657,
+          "probeSha256": "d0c2417b7b3ca28fbb98a8a61253530140c86a958b2f1cde8c1d046d97af9eef",
+          "config": {
+            "webglDrawCalls": false
+          },
+          "fixtureLabel": "lab-5x5-original-17objects-6lines",
+          "fixtureIdentity": "operator label; not an exported-document hash",
+          "scenario": "idle-related-views-closed",
+          "requestedWindowMs": 10000,
+          "parentViewport": [
+            1363,
+            936
+          ],
+          "noApplicationApiCalled": true
+        },
+        "elapsedWallMs": 10058.60000000149,
+        "environmentBefore": {
+          "viewport": [
+            1280,
+            720
+          ],
+          "dpr": 1,
+          "documentVisibility": "visible",
+          "documentHidden": false,
+          "hasFocus": false,
+          "activeTab": "field",
+          "canvases": [
+            {
+              "id": 295,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                262,
+                213
+              ],
+              "cssSize": [
+                0,
+                213.484375
+              ],
+              "visibleByDom": false,
+              "intersectsViewport": true
+            },
+            {
+              "id": 296,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                951,
+                638
+              ],
+              "cssSize": [
+                951,
+                638
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            }
+          ],
+          "domCanvasCount": 10,
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+          "clock": "iframe performance.now(); native RAF timestamps kept separately"
+        },
+        "environmentAfter": {
+          "viewport": [
+            1280,
+            720
+          ],
+          "dpr": 1,
+          "documentVisibility": "visible",
+          "documentHidden": false,
+          "hasFocus": false,
+          "activeTab": "field",
+          "canvases": [
+            {
+              "id": 295,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                262,
+                213
+              ],
+              "cssSize": [
+                0,
+                213.484375
+              ],
+              "visibleByDom": false,
+              "intersectsViewport": true
+            },
+            {
+              "id": 296,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                951,
+                638
+              ],
+              "cssSize": [
+                951,
+                638
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            }
+          ],
+          "domCanvasCount": 10,
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+          "clock": "iframe performance.now(); native RAF timestamps kept separately"
+        },
+        "scheduling": {
+          "scheduled": 558,
+          "cancelled": 0,
+          "pendingAtStart": 2,
+          "pendingAtEnd": 2,
+          "callbacksWhileDocumentHidden": 0
+        },
+        "rafCallbacksCpu": {
+          "count": 558,
+          "totalMs": 8428.999999996275,
+          "meanMs": 15.105734767018413,
+          "minMs": 0,
+          "maxMs": 165.69999999925494,
+          "p50Ms": 2.399999998509884,
+          "p95Ms": 63.899999998509884,
+          "quantilesComplete": true
+        },
+        "interiorRafFrameBatchesCpu": {
+          "count": 277,
+          "totalMs": 8361.79999999702,
+          "meanMs": 30.187003610097545,
+          "minMs": 1.0999999977648258,
+          "maxMs": 178.69999999925494,
+          "p50Ms": 3,
+          "p95Ms": 73.29999999701977,
+          "quantilesComplete": true
+        },
+        "rafSchedulingIntervals": {
+          "count": 278,
+          "totalMs": 10031.099999999977,
+          "meanMs": 36.08309352517977,
+          "minMs": 16.599999999976717,
+          "maxMs": 183.39999999990687,
+          "p50Ms": 16.70000000006985,
+          "p95Ms": 83.29999999993015,
+          "quantilesComplete": true
+        },
+        "callbackGroups": [
+          {
+            "id": 3,
+            "name": "YK",
+            "cpu": {
+              "count": 279,
+              "totalMs": 804.2999999932945,
+              "meanMs": 2.882795698900697,
+              "minMs": 1.0999999977648258,
+              "maxMs": 73.89999999850988,
+              "p50Ms": 2.400000002235174,
+              "p95Ms": 5.399999998509884,
+              "quantilesComplete": true
+            },
+            "withCanvasPresentationCpu": {
+              "count": 0,
+              "totalMs": 0,
+              "meanMs": null,
+              "minMs": null,
+              "maxMs": null,
+              "p50Ms": null,
+              "p95Ms": null,
+              "quantilesComplete": true
+            },
+            "withoutCanvasPresentationCpu": {
+              "count": 279,
+              "totalMs": 804.2999999932945,
+              "meanMs": 2.882795698900697,
+              "minMs": 1.0999999977648258,
+              "maxMs": 73.89999999850988,
+              "p50Ms": 2.400000002235174,
+              "p95Ms": 5.399999998509884,
+              "quantilesComplete": true
+            },
+            "presentationCalls": 0,
+            "webglDrawCalls": 0,
+            "threw": 0,
+            "canvasIds": []
+          },
+          {
+            "id": 233,
+            "name": "n3",
+            "cpu": {
+              "count": 279,
+              "totalMs": 7624.70000000298,
+              "meanMs": 27.32867383513613,
+              "minMs": 0,
+              "maxMs": 165.69999999925494,
+              "p50Ms": 0.10000000149011612,
+              "p95Ms": 70.80000000074506,
+              "quantilesComplete": true
+            },
+            "withCanvasPresentationCpu": {
+              "count": 117,
+              "totalMs": 7619.79999999702,
+              "meanMs": 65.12649572647025,
+              "minMs": 57.899999998509884,
+              "maxMs": 165.69999999925494,
+              "p50Ms": 60.899999998509884,
+              "p95Ms": 96.5,
+              "quantilesComplete": true
+            },
+            "withoutCanvasPresentationCpu": {
+              "count": 162,
+              "totalMs": 4.9000000059604645,
+              "meanMs": 0.030246913617039906,
+              "minMs": 0,
+              "maxMs": 0.30000000074505806,
+              "p50Ms": 0,
+              "p95Ms": 0.10000000149011612,
+              "quantilesComplete": true
+            },
+            "presentationCalls": 819,
+            "webglDrawCalls": 0,
+            "threw": 0,
+            "canvasIds": [
+              0,
+              296
+            ]
+          }
+        ],
+        "callbackGroupCount": 2,
+        "callbackGroupListComplete": true,
+        "canvasCalls": [
+          {
+            "canvasId": 0,
+            "kind": "2d-presentation-call",
+            "method": "drawImage",
+            "cpu": {
+              "count": 702,
+              "totalMs": 76.00000005587935,
+              "meanMs": 0.10826210834170848,
+              "minMs": 0,
+              "maxMs": 1.1000000014901161,
+              "p50Ms": 0.10000000149011612,
+              "p95Ms": 0.30000000074505806,
+              "quantilesComplete": true
+            },
+            "threw": 0,
+            "callsOutsideRaf": 0
+          },
+          {
+            "canvasId": 296,
+            "kind": "2d-presentation-call",
+            "method": "putImageData",
+            "cpu": {
+              "count": 117,
+              "totalMs": 31.700000010430813,
+              "meanMs": 0.27094017102932316,
+              "minMs": 0.19999999925494194,
+              "maxMs": 0.6000000014901161,
+              "p50Ms": 0.30000000074505806,
+              "p95Ms": 0.3999999985098839,
+              "quantilesComplete": true
+            },
+            "threw": 0,
+            "callsOutsideRaf": 0
+          }
+        ],
+        "trustedDomEventCounts": {},
+        "completeness": {
+          "unstoredFrameCallbacks": 0,
+          "droppedPerformanceEntries": 0,
+          "storedFrameStatisticsCoverWholeWindow": true,
+          "eventBoundaryMayBeIncomplete": true,
+          "pureRendererRenderTiming": "NOT_MEASURED",
+          "gpuCompletionTiming": "NOT_MEASURED"
+        }
+      },
+      {
+        "rawIndex": 18,
+        "rawWindowJsonSha256": "805d7afa2484e9521ba7bce2cfdd4d942309f7f8351ee8dffb011cf104a7ea39",
+        "metadata": {
+          "build": "Baseline S1",
+          "sourcePath": "/__qa-baseline.html",
+          "originalHtmlSha256": "b16f69f337957149bb20305a8daac0040bbeafc569e73101cbb9c2157825e28f",
+          "originalHtmlBytes": 11528657,
+          "probeSha256": "d0c2417b7b3ca28fbb98a8a61253530140c86a958b2f1cde8c1d046d97af9eef",
+          "config": {
+            "webglDrawCalls": false
+          },
+          "fixtureLabel": "lab-5x5-original-17objects-6lines",
+          "fixtureIdentity": "operator label; not an exported-document hash",
+          "scenario": "tabs-8-transitions",
+          "requestedWindowMs": 30000,
+          "parentViewport": [
+            1363,
+            936
+          ],
+          "noApplicationApiCalled": true
+        },
+        "elapsedWallMs": 30054.20000000298,
+        "environmentBefore": {
+          "viewport": [
+            1280,
+            720
+          ],
+          "dpr": 1,
+          "documentVisibility": "visible",
+          "documentHidden": false,
+          "hasFocus": false,
+          "activeTab": "field",
+          "canvases": [
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                262,
+                213
+              ],
+              "cssSize": [
+                262,
+                213.484375
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                680,
+                638
+              ],
+              "cssSize": [
+                680,
+                638
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            }
+          ],
+          "domCanvasCount": 10,
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+          "clock": "iframe performance.now(); native RAF timestamps kept separately"
+        },
+        "environmentAfter": {
+          "viewport": [
+            1280,
+            720
+          ],
+          "dpr": 1,
+          "documentVisibility": "visible",
+          "documentHidden": false,
+          "hasFocus": true,
+          "activeTab": "field",
+          "canvases": [
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                262,
+                213
+              ],
+              "cssSize": [
+                262,
+                213.484375
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                680,
+                638
+              ],
+              "cssSize": [
+                680,
+                638
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            }
+          ],
+          "domCanvasCount": 10,
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+          "clock": "iframe performance.now(); native RAF timestamps kept separately"
+        },
+        "scheduling": {
+          "scheduled": 1196,
+          "cancelled": 40,
+          "pendingAtStart": 3,
+          "pendingAtEnd": 3,
+          "callbacksWhileDocumentHidden": 0
+        },
+        "rafCallbacksCpu": {
+          "count": 1180,
+          "totalMs": 15943.999999981374,
+          "meanMs": 13.511864406763875,
+          "minMs": 0,
+          "maxMs": 253.30000000074506,
+          "p50Ms": 1.6000000014901161,
+          "p95Ms": 62.900000002235174,
+          "quantilesComplete": true
+        },
+        "interiorRafFrameBatchesCpu": {
+          "count": 370,
+          "totalMs": 15874.899999983609,
+          "meanMs": 42.90513513509084,
+          "minMs": 1.1000000014901161,
+          "maxMs": 358.70000000298023,
+          "p50Ms": 6.199999999254942,
+          "p95Ms": 149.40000000596046,
+          "quantilesComplete": true
+        },
+        "rafSchedulingIntervals": {
+          "count": 371,
+          "totalMs": 30043.400000000023,
+          "meanMs": 80.9795148247979,
+          "minMs": 16.5,
+          "maxMs": 1966.2999999999302,
+          "p50Ms": 33.40000000002328,
+          "p95Ms": 150,
+          "quantilesComplete": true
+        },
+        "callbackGroups": [
+          {
+            "id": 327,
+            "name": "n3",
+            "cpu": {
+              "count": 317,
+              "totalMs": 9471.499999988824,
+              "meanMs": 29.878548895863798,
+              "minMs": 0,
+              "maxMs": 169,
+              "p50Ms": 0,
+              "p95Ms": 66,
+              "quantilesComplete": true
+            },
+            "withCanvasPresentationCpu": {
+              "count": 144,
+              "totalMs": 9470.49999999255,
+              "meanMs": 65.76736111105937,
+              "minMs": 58.19999999925494,
+              "maxMs": 169,
+              "p50Ms": 60.899999998509884,
+              "p95Ms": 83.69999999925494,
+              "quantilesComplete": true
+            },
+            "withoutCanvasPresentationCpu": {
+              "count": 173,
+              "totalMs": 0.9999999962747097,
+              "meanMs": 0.005780346799275779,
+              "minMs": 0,
+              "maxMs": 0.10000000149011612,
+              "p50Ms": 0,
+              "p95Ms": 0.09999999776482582,
+              "quantilesComplete": true
+            },
+            "presentationCalls": 1021,
+            "webglDrawCalls": 0,
+            "threw": 0,
+            "canvasIds": [
+              0
+            ]
+          },
+          {
+            "id": 3,
+            "name": "YK",
+            "cpu": {
+              "count": 372,
+              "totalMs": 1507.099999975413,
+              "meanMs": 4.051344085955412,
+              "minMs": 1.1000000014901161,
+              "maxMs": 65.60000000149012,
+              "p50Ms": 3.199999999254942,
+              "p95Ms": 10.300000000745058,
+              "quantilesComplete": true
+            },
+            "withCanvasPresentationCpu": {
+              "count": 0,
+              "totalMs": 0,
+              "meanMs": null,
+              "minMs": null,
+              "maxMs": null,
+              "p50Ms": null,
+              "p95Ms": null,
+              "quantilesComplete": true
+            },
+            "withoutCanvasPresentationCpu": {
+              "count": 372,
+              "totalMs": 1507.099999975413,
+              "meanMs": 4.051344085955412,
+              "minMs": 1.1000000014901161,
+              "maxMs": 65.60000000149012,
+              "p50Ms": 3.199999999254942,
+              "p95Ms": 10.300000000745058,
+              "quantilesComplete": true
+            },
+            "presentationCalls": 0,
+            "webglDrawCalls": 0,
+            "threw": 0,
+            "canvasIds": []
+          },
+          {
+            "id": 283,
+            "name": "n3",
+            "cpu": {
+              "count": 8,
+              "totalMs": 591,
+              "meanMs": 73.875,
+              "minMs": 0,
+              "maxMs": 218.69999999925494,
+              "p50Ms": 0.10000000149011612,
+              "p95Ms": 218.69999999925494,
+              "quantilesComplete": true
+            },
+            "withCanvasPresentationCpu": {
+              "count": 3,
+              "totalMs": 590.7999999970198,
+              "meanMs": 196.9333333323399,
+              "minMs": 163.89999999850988,
+              "maxMs": 218.69999999925494,
+              "p50Ms": 208.19999999925494,
+              "p95Ms": 218.69999999925494,
+              "quantilesComplete": true
+            },
+            "withoutCanvasPresentationCpu": {
+              "count": 5,
+              "totalMs": 0.20000000298023224,
+              "meanMs": 0.04000000059604645,
+              "minMs": 0,
+              "maxMs": 0.10000000149011612,
+              "p50Ms": 0,
+              "p95Ms": 0.10000000149011612,
+              "quantilesComplete": true
+            },
+            "presentationCalls": 3,
+            "webglDrawCalls": 0,
+            "threw": 0,
+            "canvasIds": [
+              0
+            ]
+          },
+          {
+            "id": 311,
+            "name": "n3",
+            "cpu": {
+              "count": 7,
+              "totalMs": 588.4000000022352,
+              "meanMs": 84.05714285746217,
+              "minMs": 0,
+              "maxMs": 253.30000000074506,
+              "p50Ms": 0.10000000149011612,
+              "p95Ms": 253.30000000074506,
+              "quantilesComplete": true
+            },
+            "withCanvasPresentationCpu": {
+              "count": 3,
+              "totalMs": 588.3000000007451,
+              "meanMs": 196.10000000024834,
+              "minMs": 165.69999999925494,
+              "maxMs": 253.30000000074506,
+              "p50Ms": 169.30000000074506,
+              "p95Ms": 253.30000000074506,
+              "quantilesComplete": true
+            },
+            "withoutCanvasPresentationCpu": {
+              "count": 4,
+              "totalMs": 0.10000000149011612,
+              "meanMs": 0.02500000037252903,
+              "minMs": 0,
+              "maxMs": 0.10000000149011612,
+              "p50Ms": 0,
+              "p95Ms": 0.10000000149011612,
+              "quantilesComplete": true
+            },
+            "presentationCalls": 3,
+            "webglDrawCalls": 0,
+            "threw": 0,
+            "canvasIds": [
+              0
+            ]
+          },
+          {
+            "id": 271,
+            "name": "n3",
+            "cpu": {
+              "count": 12,
+              "totalMs": 501.9000000022352,
+              "meanMs": 41.825000000186265,
+              "minMs": 0,
+              "maxMs": 115.60000000149012,
+              "p50Ms": 59.099999997764826,
+              "p95Ms": 115.60000000149012,
+              "quantilesComplete": true
+            },
+            "withCanvasPresentationCpu": {
+              "count": 7,
+              "totalMs": 501.9000000022352,
+              "meanMs": 71.7000000003193,
+              "minMs": 59.099999997764826,
+              "maxMs": 115.60000000149012,
+              "p50Ms": 65.80000000074506,
+              "p95Ms": 115.60000000149012,
+              "quantilesComplete": true
+            },
+            "withoutCanvasPresentationCpu": {
+              "count": 5,
+              "totalMs": 0,
+              "meanMs": 0,
+              "minMs": 0,
+              "maxMs": 0,
+              "p50Ms": 0,
+              "p95Ms": 0,
+              "quantilesComplete": true
+            },
+            "presentationCalls": 49,
+            "webglDrawCalls": 0,
+            "threw": 0,
+            "canvasIds": [
+              0
+            ]
+          },
+          {
+            "id": 299,
+            "name": "n3",
+            "cpu": {
+              "count": 7,
+              "totalMs": 416.80000000074506,
+              "meanMs": 59.54285714296358,
+              "minMs": 0,
+              "maxMs": 101.09999999776483,
+              "p50Ms": 60.80000000074506,
+              "p95Ms": 101.09999999776483,
+              "quantilesComplete": true
+            },
+            "withCanvasPresentationCpu": {
+              "count": 6,
+              "totalMs": 416.80000000074506,
+              "meanMs": 69.46666666679084,
+              "minMs": 58.69999999925494,
+              "maxMs": 101.09999999776483,
+              "p50Ms": 60.80000000074506,
+              "p95Ms": 101.09999999776483,
+              "quantilesComplete": true
+            },
+            "withoutCanvasPresentationCpu": {
+              "count": 1,
+              "totalMs": 0,
+              "meanMs": 0,
+              "minMs": 0,
+              "maxMs": 0,
+              "p50Ms": 0,
+              "p95Ms": 0,
+              "quantilesComplete": true
+            },
+            "presentationCalls": 55,
+            "webglDrawCalls": 0,
+            "threw": 0,
+            "canvasIds": [
+              0
+            ]
+          },
+          {
+            "id": 310,
+            "name": "n3",
+            "cpu": {
+              "count": 7,
+              "totalMs": 401.6000000014901,
+              "meanMs": 57.371428571641445,
+              "minMs": 0,
+              "maxMs": 160.39999999850988,
+              "p50Ms": 47.80000000074506,
+              "p95Ms": 160.39999999850988,
+              "quantilesComplete": true
+            },
+            "withCanvasPresentationCpu": {
+              "count": 5,
+              "totalMs": 401.6000000014901,
+              "meanMs": 80.32000000029802,
+              "minMs": 43.80000000074506,
+              "maxMs": 160.39999999850988,
+              "p50Ms": 50.30000000074506,
+              "p95Ms": 160.39999999850988,
+              "quantilesComplete": true
+            },
+            "withoutCanvasPresentationCpu": {
+              "count": 2,
+              "totalMs": 0,
+              "meanMs": 0,
+              "minMs": 0,
+              "maxMs": 0,
+              "p50Ms": 0,
+              "p95Ms": 0,
+              "quantilesComplete": true
+            },
+            "presentationCalls": 48,
+            "webglDrawCalls": 0,
+            "threw": 0,
+            "canvasIds": [
+              0
+            ]
+          },
+          {
+            "id": 290,
+            "name": "n3",
+            "cpu": {
+              "count": 5,
+              "totalMs": 363.79999999701977,
+              "meanMs": 72.75999999940396,
+              "minMs": 0.09999999776482582,
+              "maxMs": 166.29999999701977,
+              "p50Ms": 49.899999998509884,
+              "p95Ms": 166.29999999701977,
+              "quantilesComplete": true
+            },
+            "withCanvasPresentationCpu": {
+              "count": 4,
+              "totalMs": 363.69999999925494,
+              "meanMs": 90.92499999981374,
+              "minMs": 46.80000000074506,
+              "maxMs": 166.29999999701977,
+              "p50Ms": 49.899999998509884,
+              "p95Ms": 166.29999999701977,
+              "quantilesComplete": true
+            },
+            "withoutCanvasPresentationCpu": {
+              "count": 1,
+              "totalMs": 0.09999999776482582,
+              "meanMs": 0.09999999776482582,
+              "minMs": 0.09999999776482582,
+              "maxMs": 0.09999999776482582,
+              "p50Ms": 0.09999999776482582,
+              "p95Ms": 0.09999999776482582,
+              "quantilesComplete": true
+            },
+            "presentationCalls": 41,
+            "webglDrawCalls": 0,
+            "threw": 0,
+            "canvasIds": [
+              0
+            ]
+          }
+        ],
+        "callbackGroupCount": 59,
+        "callbackGroupListComplete": false,
+        "canvasCalls": [
+          {
+            "canvasId": 0,
+            "kind": "2d-presentation-call",
+            "method": "drawImage",
+            "cpu": {
+              "count": 1214,
+              "totalMs": 198.20000002160668,
+              "meanMs": 0.16326194400461835,
+              "minMs": 0,
+              "maxMs": 21.800000000745058,
+              "p50Ms": 0.10000000149011612,
+              "p95Ms": 0.30000000074505806,
+              "quantilesComplete": true
+            },
+            "threw": 0,
+            "callsOutsideRaf": 0
+          },
+          {
+            "canvasId": 0,
+            "kind": "2d-presentation-call",
+            "method": "putImageData",
+            "cpu": {
+              "count": 254,
+              "totalMs": 47.49999998882413,
+              "meanMs": 0.18700787397174853,
+              "minMs": 0,
+              "maxMs": 4.599999997764826,
+              "p50Ms": 0.19999999925494194,
+              "p95Ms": 0.30000000074505806,
+              "quantilesComplete": true
+            },
+            "threw": 0,
+            "callsOutsideRaf": 0
+          }
+        ],
+        "trustedDomEventCounts": {
+          "pointermove": 8,
+          "pointerdown": 8,
+          "pointerup": 8
+        },
+        "completeness": {
+          "unstoredFrameCallbacks": 0,
+          "droppedPerformanceEntries": 0,
+          "storedFrameStatisticsCoverWholeWindow": true,
+          "eventBoundaryMayBeIncomplete": true,
+          "pureRendererRenderTiming": "NOT_MEASURED",
+          "gpuCompletionTiming": "NOT_MEASURED"
+        }
+      },
+      {
+        "rawIndex": 19,
+        "rawWindowJsonSha256": "8da893f0605a98c64676ca08968a4a29d708bc9ee5ca6324e9a095cb4fce1b12",
+        "metadata": {
+          "build": "Baseline S1",
+          "sourcePath": "/__qa-baseline.html",
+          "originalHtmlSha256": "b16f69f337957149bb20305a8daac0040bbeafc569e73101cbb9c2157825e28f",
+          "originalHtmlBytes": 11528657,
+          "probeSha256": "d0c2417b7b3ca28fbb98a8a61253530140c86a958b2f1cde8c1d046d97af9eef",
+          "config": {
+            "webglDrawCalls": false
+          },
+          "fixtureLabel": "lab-5x5-original-17objects-6lines",
+          "fixtureIdentity": "operator label; not an exported-document hash",
+          "scenario": "idle-after-tabs",
+          "requestedWindowMs": 10000,
+          "parentViewport": [
+            1363,
+            936
+          ],
+          "noApplicationApiCalled": true
+        },
+        "elapsedWallMs": 10079.60000000149,
+        "environmentBefore": {
+          "viewport": [
+            1280,
+            720
+          ],
+          "dpr": 1,
+          "documentVisibility": "visible",
+          "documentHidden": false,
+          "hasFocus": false,
+          "activeTab": "field",
+          "canvases": [
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                262,
+                213
+              ],
+              "cssSize": [
+                262,
+                213.484375
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                680,
+                638
+              ],
+              "cssSize": [
+                680,
+                638
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            }
+          ],
+          "domCanvasCount": 10,
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+          "clock": "iframe performance.now(); native RAF timestamps kept separately"
+        },
+        "environmentAfter": {
+          "viewport": [
+            1280,
+            720
+          ],
+          "dpr": 1,
+          "documentVisibility": "visible",
+          "documentHidden": false,
+          "hasFocus": false,
+          "activeTab": "field",
+          "canvases": [
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                262,
+                213
+              ],
+              "cssSize": [
+                262,
+                213.484375
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                680,
+                638
+              ],
+              "cssSize": [
+                680,
+                638
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            }
+          ],
+          "domCanvasCount": 10,
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+          "clock": "iframe performance.now(); native RAF timestamps kept separately"
+        },
+        "scheduling": {
+          "scheduled": 903,
+          "cancelled": 0,
+          "pendingAtStart": 3,
+          "pendingAtEnd": 3,
+          "callbacksWhileDocumentHidden": 0
+        },
+        "rafCallbacksCpu": {
+          "count": 903,
+          "totalMs": 8310,
+          "meanMs": 9.20265780730897,
+          "minMs": 0,
+          "maxMs": 167.80000000074506,
+          "p50Ms": 0.19999999925494194,
+          "p95Ms": 60.100000001490116,
+          "quantilesComplete": true
+        },
+        "interiorRafFrameBatchesCpu": {
+          "count": 299,
+          "totalMs": 8172.400000002235,
+          "meanMs": 27.332441471579383,
+          "minMs": 0.8999999985098839,
+          "maxMs": 172.09999999776483,
+          "p50Ms": 3.100000001490116,
+          "p95Ms": 66.89999999850988,
+          "quantilesComplete": true
+        },
+        "rafSchedulingIntervals": {
+          "count": 300,
+          "totalMs": 9981,
+          "meanMs": 33.27,
+          "minMs": 16.599999999976717,
+          "maxMs": 166.5,
+          "p50Ms": 16.70000000006985,
+          "p95Ms": 66.69999999995343,
+          "quantilesComplete": true
+        },
+        "callbackGroups": [
+          {
+            "id": 3,
+            "name": "YK",
+            "cpu": {
+              "count": 301,
+              "totalMs": 848.8999999798834,
+              "meanMs": 2.8202657806640645,
+              "minMs": 0.8999999985098839,
+              "maxMs": 17.199999999254942,
+              "p50Ms": 2.899999998509884,
+              "p95Ms": 4.5,
+              "quantilesComplete": true
+            },
+            "withCanvasPresentationCpu": {
+              "count": 0,
+              "totalMs": 0,
+              "meanMs": null,
+              "minMs": null,
+              "maxMs": null,
+              "p50Ms": null,
+              "p95Ms": null,
+              "quantilesComplete": true
+            },
+            "withoutCanvasPresentationCpu": {
+              "count": 301,
+              "totalMs": 848.8999999798834,
+              "meanMs": 2.8202657806640645,
+              "minMs": 0.8999999985098839,
+              "maxMs": 17.199999999254942,
+              "p50Ms": 2.899999998509884,
+              "p95Ms": 4.5,
+              "quantilesComplete": true
+            },
+            "presentationCalls": 0,
+            "webglDrawCalls": 0,
+            "threw": 0,
+            "canvasIds": []
+          },
+          {
+            "id": 326,
+            "name": "n3",
+            "cpu": {
+              "count": 301,
+              "totalMs": 19.300000000745058,
+              "meanMs": 0.06411960133137894,
+              "minMs": 0,
+              "maxMs": 0.30000000074505806,
+              "p50Ms": 0.09999999776482582,
+              "p95Ms": 0.19999999925494194,
+              "quantilesComplete": true
+            },
+            "withCanvasPresentationCpu": {
+              "count": 0,
+              "totalMs": 0,
+              "meanMs": null,
+              "minMs": null,
+              "maxMs": null,
+              "p50Ms": null,
+              "p95Ms": null,
+              "quantilesComplete": true
+            },
+            "withoutCanvasPresentationCpu": {
+              "count": 301,
+              "totalMs": 19.300000000745058,
+              "meanMs": 0.06411960133137894,
+              "minMs": 0,
+              "maxMs": 0.30000000074505806,
+              "p50Ms": 0.09999999776482582,
+              "p95Ms": 0.19999999925494194,
+              "quantilesComplete": true
+            },
+            "presentationCalls": 0,
+            "webglDrawCalls": 0,
+            "threw": 0,
+            "canvasIds": []
+          },
+          {
+            "id": 327,
+            "name": "n3",
+            "cpu": {
+              "count": 301,
+              "totalMs": 7441.8000000193715,
+              "meanMs": 24.723588039931467,
+              "minMs": 0,
+              "maxMs": 167.80000000074506,
+              "p50Ms": 0,
+              "p95Ms": 63.30000000074506,
+              "quantilesComplete": true
+            },
+            "withCanvasPresentationCpu": {
+              "count": 118,
+              "totalMs": 7440.100000016391,
+              "meanMs": 63.05169491539315,
+              "minMs": 57.599999997764826,
+              "maxMs": 167.80000000074506,
+              "p50Ms": 59.400000002235174,
+              "p95Ms": 72.5,
+              "quantilesComplete": true
+            },
+            "withoutCanvasPresentationCpu": {
+              "count": 183,
+              "totalMs": 1.7000000029802322,
+              "meanMs": 0.00928961750262422,
+              "minMs": 0,
+              "maxMs": 0.10000000149011612,
+              "p50Ms": 0,
+              "p95Ms": 0.10000000149011612,
+              "quantilesComplete": true
+            },
+            "presentationCalls": 826,
+            "webglDrawCalls": 0,
+            "threw": 0,
+            "canvasIds": [
+              0
+            ]
+          }
+        ],
+        "callbackGroupCount": 3,
+        "callbackGroupListComplete": true,
+        "canvasCalls": [
+          {
+            "canvasId": 0,
+            "kind": "2d-presentation-call",
+            "method": "drawImage",
+            "cpu": {
+              "count": 708,
+              "totalMs": 92.79999995976686,
+              "meanMs": 0.13107344627085715,
+              "minMs": 0,
+              "maxMs": 11.199999999254942,
+              "p50Ms": 0.10000000149011612,
+              "p95Ms": 0.30000000074505806,
+              "quantilesComplete": true
+            },
+            "threw": 0,
+            "callsOutsideRaf": 0
+          },
+          {
+            "canvasId": 0,
+            "kind": "2d-presentation-call",
+            "method": "putImageData",
+            "cpu": {
+              "count": 118,
+              "totalMs": 21.700000025331974,
+              "meanMs": 0.1838983052994235,
+              "minMs": 0,
+              "maxMs": 0.8000000007450581,
+              "p50Ms": 0.19999999925494194,
+              "p95Ms": 0.30000000074505806,
+              "quantilesComplete": true
+            },
+            "threw": 0,
+            "callsOutsideRaf": 0
+          }
+        ],
+        "trustedDomEventCounts": {},
+        "completeness": {
+          "unstoredFrameCallbacks": 0,
+          "droppedPerformanceEntries": 0,
+          "storedFrameStatisticsCoverWholeWindow": true,
+          "eventBoundaryMayBeIncomplete": true,
+          "pureRendererRenderTiming": "NOT_MEASURED",
+          "gpuCompletionTiming": "NOT_MEASURED"
+        }
+      },
+      {
+        "rawIndex": 21,
+        "rawWindowJsonSha256": "560d309830f28eddb914fece7efa62b1f75b9da7f59a224569db7168578327d3",
+        "metadata": {
+          "build": "Baseline S1",
+          "sourcePath": "/__qa-baseline.html",
+          "originalHtmlSha256": "b16f69f337957149bb20305a8daac0040bbeafc569e73101cbb9c2157825e28f",
+          "originalHtmlBytes": 11528657,
+          "probeSha256": "d0c2417b7b3ca28fbb98a8a61253530140c86a958b2f1cde8c1d046d97af9eef",
+          "config": {
+            "webglDrawCalls": false
+          },
+          "fixtureLabel": "campus-v24-10x10-original-58objects-95lines",
+          "fixtureIdentity": "operator label; not an exported-document hash",
+          "scenario": "idle-open",
+          "requestedWindowMs": 10000,
+          "parentViewport": [
+            1363,
+            936
+          ],
+          "noApplicationApiCalled": true
+        },
+        "elapsedWallMs": 10189.599999997765,
+        "environmentBefore": {
+          "viewport": [
+            1280,
+            720
+          ],
+          "dpr": 1,
+          "documentVisibility": "visible",
+          "documentHidden": false,
+          "hasFocus": false,
+          "activeTab": "field",
+          "canvases": [
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                262,
+                213
+              ],
+              "cssSize": [
+                262,
+                213.484375
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                680,
+                638
+              ],
+              "cssSize": [
+                680,
+                638
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            }
+          ],
+          "domCanvasCount": 10,
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+          "clock": "iframe performance.now(); native RAF timestamps kept separately"
+        },
+        "environmentAfter": {
+          "viewport": [
+            1280,
+            720
+          ],
+          "dpr": 1,
+          "documentVisibility": "visible",
+          "documentHidden": false,
+          "hasFocus": false,
+          "activeTab": "field",
+          "canvases": [
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                262,
+                213
+              ],
+              "cssSize": [
+                262,
+                213.484375
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                680,
+                638
+              ],
+              "cssSize": [
+                680,
+                638
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            }
+          ],
+          "domCanvasCount": 10,
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+          "clock": "iframe performance.now(); native RAF timestamps kept separately"
+        },
+        "scheduling": {
+          "scheduled": 147,
+          "cancelled": 0,
+          "pendingAtStart": 3,
+          "pendingAtEnd": 3,
+          "callbacksWhileDocumentHidden": 0
+        },
+        "rafCallbacksCpu": {
+          "count": 147,
+          "totalMs": 9880.30000000447,
+          "meanMs": 67.21292517009844,
+          "minMs": 0,
+          "maxMs": 314.19999999925494,
+          "p50Ms": 13.700000002980232,
+          "p95Ms": 237.5,
+          "quantilesComplete": true
+        },
+        "interiorRafFrameBatchesCpu": {
+          "count": 47,
+          "totalMs": 9393.90000000596,
+          "meanMs": 199.87021276608428,
+          "minMs": 171.40000000223517,
+          "maxMs": 327.19999999925494,
+          "p50Ms": 183.89999999850988,
+          "p95Ms": 278.5,
+          "quantilesComplete": true
+        },
+        "rafSchedulingIntervals": {
+          "count": 48,
+          "totalMs": 9981.199999999953,
+          "meanMs": 207.9416666666657,
+          "minMs": 166.60000000009313,
+          "maxMs": 350,
+          "p50Ms": 183.30000000004657,
+          "p95Ms": 299.9000000000233,
+          "quantilesComplete": true
+        },
+        "callbackGroups": [
+          {
+            "id": 3,
+            "name": "YK",
+            "cpu": {
+              "count": 49,
+              "totalMs": 706.7999999858439,
+              "meanMs": 14.424489795629468,
+              "minMs": 11.899999998509884,
+              "maxMs": 19.299999997019768,
+              "p50Ms": 13.700000002980232,
+              "p95Ms": 17.900000002235174,
+              "quantilesComplete": true
+            },
+            "withCanvasPresentationCpu": {
+              "count": 0,
+              "totalMs": 0,
+              "meanMs": null,
+              "minMs": null,
+              "maxMs": null,
+              "p50Ms": null,
+              "p95Ms": null,
+              "quantilesComplete": true
+            },
+            "withoutCanvasPresentationCpu": {
+              "count": 49,
+              "totalMs": 706.7999999858439,
+              "meanMs": 14.424489795629468,
+              "minMs": 11.899999998509884,
+              "maxMs": 19.299999997019768,
+              "p50Ms": 13.700000002980232,
+              "p95Ms": 17.900000002235174,
+              "quantilesComplete": true
+            },
+            "presentationCalls": 0,
+            "webglDrawCalls": 0,
+            "threw": 0,
+            "canvasIds": []
+          },
+          {
+            "id": 358,
+            "name": "n3",
+            "cpu": {
+              "count": 49,
+              "totalMs": 5.900000020861626,
+              "meanMs": 0.12040816369105359,
+              "minMs": 0,
+              "maxMs": 0.4000000022351742,
+              "p50Ms": 0.10000000149011612,
+              "p95Ms": 0.20000000298023224,
+              "quantilesComplete": true
+            },
+            "withCanvasPresentationCpu": {
+              "count": 0,
+              "totalMs": 0,
+              "meanMs": null,
+              "minMs": null,
+              "maxMs": null,
+              "p50Ms": null,
+              "p95Ms": null,
+              "quantilesComplete": true
+            },
+            "withoutCanvasPresentationCpu": {
+              "count": 49,
+              "totalMs": 5.900000020861626,
+              "meanMs": 0.12040816369105359,
+              "minMs": 0,
+              "maxMs": 0.4000000022351742,
+              "p50Ms": 0.10000000149011612,
+              "p95Ms": 0.20000000298023224,
+              "quantilesComplete": true
+            },
+            "presentationCalls": 0,
+            "webglDrawCalls": 0,
+            "threw": 0,
+            "canvasIds": []
+          },
+          {
+            "id": 359,
+            "name": "n3",
+            "cpu": {
+              "count": 49,
+              "totalMs": 9167.599999997765,
+              "meanMs": 187.09387755097478,
+              "minMs": 157.10000000149012,
+              "maxMs": 314.19999999925494,
+              "p50Ms": 168.30000000074506,
+              "p95Ms": 280.20000000298023,
+              "quantilesComplete": true
+            },
+            "withCanvasPresentationCpu": {
+              "count": 49,
+              "totalMs": 9167.599999997765,
+              "meanMs": 187.09387755097478,
+              "minMs": 157.10000000149012,
+              "maxMs": 314.19999999925494,
+              "p50Ms": 168.30000000074506,
+              "p95Ms": 280.20000000298023,
+              "quantilesComplete": true
+            },
+            "withoutCanvasPresentationCpu": {
+              "count": 0,
+              "totalMs": 0,
+              "meanMs": null,
+              "minMs": null,
+              "maxMs": null,
+              "p50Ms": null,
+              "p95Ms": null,
+              "quantilesComplete": true
+            },
+            "presentationCalls": 2107,
+            "webglDrawCalls": 0,
+            "threw": 0,
+            "canvasIds": [
+              0
+            ]
+          }
+        ],
+        "callbackGroupCount": 3,
+        "callbackGroupListComplete": true,
+        "canvasCalls": [
+          {
+            "canvasId": 0,
+            "kind": "2d-presentation-call",
+            "method": "drawImage",
+            "cpu": {
+              "count": 2058,
+              "totalMs": 417.0000000707805,
+              "meanMs": 0.20262390673993222,
+              "minMs": 0,
+              "maxMs": 2.900000002235174,
+              "p50Ms": 0.10000000149011612,
+              "p95Ms": 0.5,
+              "quantilesComplete": true
+            },
+            "threw": 0,
+            "callsOutsideRaf": 0
+          },
+          {
+            "canvasId": 0,
+            "kind": "2d-presentation-call",
+            "method": "putImageData",
+            "cpu": {
+              "count": 49,
+              "totalMs": 9.599999994039536,
+              "meanMs": 0.19591836722529665,
+              "minMs": 0.09999999776482582,
+              "maxMs": 0.30000000074505806,
+              "p50Ms": 0.19999999925494194,
+              "p95Ms": 0.30000000074505806,
+              "quantilesComplete": true
+            },
+            "threw": 0,
+            "callsOutsideRaf": 0
+          }
+        ],
+        "trustedDomEventCounts": {},
+        "completeness": {
+          "unstoredFrameCallbacks": 0,
+          "droppedPerformanceEntries": 0,
+          "storedFrameStatisticsCoverWholeWindow": true,
+          "eventBoundaryMayBeIncomplete": true,
+          "pureRendererRenderTiming": "NOT_MEASURED",
+          "gpuCompletionTiming": "NOT_MEASURED"
+        }
+      },
+      {
+        "rawIndex": 22,
+        "rawWindowJsonSha256": "0efee9858ea6e023c13fb0a4d41f06a131936644a1db38ea9b2700ec2fb9c840",
+        "metadata": {
+          "build": "Baseline S1",
+          "sourcePath": "/__qa-baseline.html",
+          "originalHtmlSha256": "b16f69f337957149bb20305a8daac0040bbeafc569e73101cbb9c2157825e28f",
+          "originalHtmlBytes": 11528657,
+          "probeSha256": "d0c2417b7b3ca28fbb98a8a61253530140c86a958b2f1cde8c1d046d97af9eef",
+          "config": {
+            "webglDrawCalls": false
+          },
+          "fixtureLabel": "campus-v24-10x10-original-58objects-95lines",
+          "fixtureIdentity": "operator label; not an exported-document hash",
+          "scenario": "camera-rotate-4-drags-open",
+          "requestedWindowMs": 10000,
+          "parentViewport": [
+            1363,
+            936
+          ],
+          "noApplicationApiCalled": true
+        },
+        "elapsedWallMs": 10242.300000000745,
+        "environmentBefore": {
+          "viewport": [
+            1280,
+            720
+          ],
+          "dpr": 1,
+          "documentVisibility": "visible",
+          "documentHidden": false,
+          "hasFocus": false,
+          "activeTab": "field",
+          "canvases": [
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                262,
+                213
+              ],
+              "cssSize": [
+                262,
+                213.484375
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                680,
+                638
+              ],
+              "cssSize": [
+                680,
+                638
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            }
+          ],
+          "domCanvasCount": 10,
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+          "clock": "iframe performance.now(); native RAF timestamps kept separately"
+        },
+        "environmentAfter": {
+          "viewport": [
+            1280,
+            720
+          ],
+          "dpr": 1,
+          "documentVisibility": "visible",
+          "documentHidden": false,
+          "hasFocus": true,
+          "activeTab": "field",
+          "canvases": [
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                262,
+                213
+              ],
+              "cssSize": [
+                262,
+                213.484375
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                680,
+                638
+              ],
+              "cssSize": [
+                680,
+                638
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            },
+            {
+              "id": 0,
+              "contextTypes": [
+                "2d"
+              ],
+              "renderer": null,
+              "pixelSize": [
+                280,
+                192
+              ],
+              "cssSize": [
+                139.5,
+                96
+              ],
+              "visibleByDom": true,
+              "intersectsViewport": true
+            }
+          ],
+          "domCanvasCount": 10,
+          "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+          "clock": "iframe performance.now(); native RAF timestamps kept separately"
+        },
+        "scheduling": {
+          "scheduled": 144,
+          "cancelled": 0,
+          "pendingAtStart": 3,
+          "pendingAtEnd": 3,
+          "callbacksWhileDocumentHidden": 0
+        },
+        "rafCallbacksCpu": {
+          "count": 144,
+          "totalMs": 9744.99999999255,
+          "meanMs": 67.67361111105937,
+          "minMs": 0,
+          "maxMs": 314.4000000022352,
+          "p50Ms": 14.099999997764826,
+          "p95Ms": 204.90000000223517,
+          "quantilesComplete": true
+        },
+        "interiorRafFrameBatchesCpu": {
+          "count": 46,
+          "totalMs": 9369.89999999106,
+          "meanMs": 203.6934782606752,
+          "minMs": 176.90000000223517,
+          "maxMs": 331,
+          "p50Ms": 188.29999999701977,
+          "p95Ms": 266.5,
+          "quantilesComplete": true
+        },
+        "rafSchedulingIntervals": {
+          "count": 47,
+          "totalMs": 10064.400000000023,
+          "meanMs": 214.13617021276644,
+          "minMs": 183.19999999995343,
+          "maxMs": 349.89999999990687,
+          "p50Ms": 199.90000000002328,
+          "p95Ms": 299.9000000000233,
+          "quantilesComplete": true
+        },
+        "callbackGroups": [
+          {
+            "id": 3,
+            "name": "YK",
+            "cpu": {
+              "count": 48,
+              "totalMs": 830.1000000163913,
+              "meanMs": 17.293750000341486,
+              "minMs": 12.200000002980232,
+              "maxMs": 78.60000000149012,
+              "p50Ms": 14.099999997764826,
+              "p95Ms": 30.400000002235174,
+              "quantilesComplete": true
+            },
+            "withCanvasPresentationCpu": {
+              "count": 0,
+              "totalMs": 0,
+              "meanMs": null,
+              "minMs": null,
+              "maxMs": null,
+              "p50Ms": null,
+              "p95Ms": null,
+              "quantilesComplete": true
+            },
+            "withoutCanvasPresentationCpu": {
+              "count": 48,
+              "totalMs": 830.1000000163913,
+              "meanMs": 17.293750000341486,
+              "minMs": 12.200000002980232,
+              "maxMs": 78.60000000149012,
+              "p50Ms": 14.099999997764826,
+              "p95Ms": 30.400000002235174,
+              "quantilesComplete": true
+            },
+            "presentationCalls": 0,
+            "webglDrawCalls": 0,
+            "threw": 0,
+            "canvasIds": []
+          },
+          {
+            "id": 358,
+            "name": "n3",
+            "cpu": {
+              "count": 48,
+              "totalMs": 7.199999995529652,
+              "meanMs": 0.14999999990686774,
+              "minMs": 0,
+              "maxMs": 0.8999999985098839,
+              "p50Ms": 0.10000000149011612,
+              "p95Ms": 0.20000000298023224,
+              "quantilesComplete": true
+            },
+            "withCanvasPresentationCpu": {
+              "count": 0,
+              "totalMs": 0,
+              "meanMs": null,
+              "minMs": null,
+              "maxMs": null,
+              "p50Ms": null,
+              "p95Ms": null,
+              "quantilesComplete": true
+            },
+            "withoutCanvasPresentationCpu": {
+              "count": 48,
+              "totalMs": 7.199999995529652,
+              "meanMs": 0.14999999990686774,
+              "minMs": 0,
+              "maxMs": 0.8999999985098839,
+              "p50Ms": 0.10000000149011612,
+              "p95Ms": 0.20000000298023224,
+              "quantilesComplete": true
+            },
+            "presentationCalls": 0,
+            "webglDrawCalls": 0,
+            "threw": 0,
+            "canvasIds": []
+          },
+          {
+            "id": 359,
+            "name": "n3",
+            "cpu": {
+              "count": 48,
+              "totalMs": 8907.699999980628,
+              "meanMs": 185.57708333292976,
+              "minMs": 162.79999999701977,
+              "maxMs": 314.4000000022352,
+              "p50Ms": 173.40000000223517,
+              "p95Ms": 240.89999999850988,
+              "quantilesComplete": true
+            },
+            "withCanvasPresentationCpu": {
+              "count": 48,
+              "totalMs": 8907.699999980628,
+              "meanMs": 185.57708333292976,
+              "minMs": 162.79999999701977,
+              "maxMs": 314.4000000022352,
+              "p50Ms": 173.40000000223517,
+              "p95Ms": 240.89999999850988,
+              "quantilesComplete": true
+            },
+            "withoutCanvasPresentationCpu": {
+              "count": 0,
+              "totalMs": 0,
+              "meanMs": null,
+              "minMs": null,
+              "maxMs": null,
+              "p50Ms": null,
+              "p95Ms": null,
+              "quantilesComplete": true
+            },
+            "presentationCalls": 2061,
+            "webglDrawCalls": 0,
+            "threw": 0,
+            "canvasIds": [
+              0
+            ]
+          }
+        ],
+        "callbackGroupCount": 3,
+        "callbackGroupListComplete": true,
+        "canvasCalls": [
+          {
+            "canvasId": 0,
+            "kind": "2d-presentation-call",
+            "method": "drawImage",
+            "cpu": {
+              "count": 2013,
+              "totalMs": 351.5999998599291,
+              "meanMs": 0.1746646795131292,
+              "minMs": 0,
+              "maxMs": 5.399999998509884,
+              "p50Ms": 0.10000000149011612,
+              "p95Ms": 0.4000000022351742,
+              "quantilesComplete": true
+            },
+            "threw": 0,
+            "callsOutsideRaf": 0
+          },
+          {
+            "canvasId": 0,
+            "kind": "2d-presentation-call",
+            "method": "putImageData",
+            "cpu": {
+              "count": 48,
+              "totalMs": 9.700000006705523,
+              "meanMs": 0.20208333347303173,
+              "minMs": 0.09999999776482582,
+              "maxMs": 0.8000000007450581,
+              "p50Ms": 0.19999999925494194,
+              "p95Ms": 0.30000000074505806,
+              "quantilesComplete": true
+            },
+            "threw": 0,
+            "callsOutsideRaf": 0
+          }
+        ],
+        "trustedDomEventCounts": {
+          "pointermove": 26,
+          "pointerdown": 3,
+          "pointerup": 2
+        },
+        "completeness": {
+          "unstoredFrameCallbacks": 0,
+          "droppedPerformanceEntries": 0,
+          "storedFrameStatisticsCoverWholeWindow": true,
+          "eventBoundaryMayBeIncomplete": true,
+          "pureRendererRenderTiming": "NOT_MEASURED",
+          "gpuCompletionTiming": "NOT_MEASURED"
+        }
+      }
+    ]
+  },
+  "nodeReproduction": {
+    "command": [
+      "node",
+      "--input-type=module"
+    ],
+    "cwd": "/workspace/scratch/1433fe7b14d1/studio",
+    "stdinSource": "import {makeDirtyHarness,dependencies,actual,sourceFiles} from './qa/project-dirty-harness-v25.mjs';\nimport {readFileSync} from 'node:fs';\nimport {createHash} from 'node:crypto';\nimport vm from 'node:vm';\nconst sha=bytes=>createHash('sha256').update(bytes).digest('hex');\nconst scene=readFileSync('./src/scene.js','utf8');\nconst boundFiles=[...new Set([...sourceFiles,'src/scene.js','src/canvas-renderer.js','src/field-surfaces-v19.js','src/field-decal-projection-v23.js'])];\nconst sourceSha256=Object.fromEntries(boundFiles.map(path=>[path,sha(readFileSync(path))]));\nconst results=[];\nfunction differences(a,b,path='',out=[]){if(Object.is(a,b))return out;if(!a||!b||typeof a!=='object'||typeof b!=='object'){out.push([path,a,b]);return out;}for(const k of new Set([...Object.keys(a),...Object.keys(b)]))differences(a[k],b[k],path+'/'+k,out);return out;}\nfor(const name of ['empty','lab','campus-v24']){\n const fixturePath='/workspace/shared/s6-'+name+'.json',fixtureBytes=readFileSync(fixturePath),fixture=JSON.parse(fixtureBytes);\n const h=makeDirtyHarness(name,1024),state=h.state;\n Object.assign(state,fixture); state.sim.running=false;state.sim.paused=false;dependencies.resetSimulation(state);\n const key=vm.runInNewContext('('+actual(scene,'visualKey')+')',{state,kind:'field',fieldImageKey:()=>null,fieldImageStatus:()=>({status:'none'})});\n let changes=0,previous=key(),examples=[];const changedObjects=new Map(),begin=performance.now();\n for(let i=0;i<240;i++){\n  dependencies.stepSimulation(state,1/60,{sensorConnected:true,motorConnected:true,powered:true});\n  if(i%5===4){\n   const current=key();\n   if(current!==previous){\n    changes++;const diff=differences(JSON.parse(previous),JSON.parse(current));\n    for(const [path] of diff){const match=path.match(/^\\/3\\/3\\/(\\d+)\\//);if(match){const object=state.objects[Number(match[1])];changedObjects.set(object.id,{index:Number(match[1]),id:object.id,type:object.type,variantId:object.variantId});}}\n    if(i>180&&examples.length<2)examples.push({frameIndex:i,physicalTimeSeconds:(i+1)/60,changes:diff.slice(0,12)});\n   }\n   previous=current;\n  }\n }\n results.push({fixture:name,fixturePath,fixtureSha256:sha(fixtureBytes),fieldDimensions:[fixture.field.width,fixture.field.depth],objects:fixture.objects.length,lines:fixture.lines.length,physicalSteps:240,dtSeconds:1/60,sampleEverySteps:5,totalSamples:48,changedVisualKeySamples:changes,tailExamples:examples,changedObjects:[...changedObjects.values()],runningAtEnd:state.sim.running,view:state.view,diagnosticExecutionWallMs:performance.now()-begin});\n}\nconst changedSourceFiles=boundFiles.filter(path=>sha(readFileSync(path))!==sourceSha256[path]);\nconsole.log(JSON.stringify({node:process.version,v8:process.versions.v8,platform:process.platform,arch:process.arch,sourceSha256,changedSourceFiles,results}));",
+    "stdinSha256": "54b2d9b4491cfd50d454966559a0a05934619531c8bf2702482120bd0db8577c",
+    "exitCode": 0,
+    "stderr": "",
+    "method": "Actual current main-derived state via makeDirtyHarness, actual serialized UI fixtures assigned into that state, actual resetSimulation/stepSimulation and verbatim extracted production visualKey. No application/browser APIs invoked. No image fixture is present; image key/status helpers are constant stubs solely to allow the closure to execute. Node elapsed times are diagnostic run duration, not browser performance.",
+    "result": {
+      "node": "v24.22.3",
+      "v8": "13.6.233.17-node.63",
+      "platform": "linux",
+      "arch": "x64",
+      "results": [
+        {
+          "fixture": "empty",
+          "fixturePath": "/workspace/shared/s6-empty.json",
+          "fixtureSha256": "d9f98ae0d50eb152e6473c97f34cbbf7ad77537e4872e2ed34ae808de4153109",
+          "fieldDimensions": [
+            1.2,
+            2.4
+          ],
+          "objects": 0,
+          "lines": 0,
+          "physicalSteps": 240,
+          "dtSeconds": 0.016666666666666666,
+          "sampleEverySteps": 5,
+          "totalSamples": 48,
+          "changedVisualKeySamples": 1,
+          "tailExamples": [],
+          "changedObjects": [],
+          "runningAtEnd": false,
+          "view": {
+            "grid": true,
+            "checkpoints": true,
+            "checkpointNumbers": true,
+            "rays": false,
+            "lineSensors": false,
+            "trail": true,
+            "sound": false,
+            "finishEffects": true
+          },
+          "diagnosticExecutionWallMs": 44.309514000000036
+        },
+        {
+          "fixture": "lab",
+          "fixturePath": "/workspace/shared/s6-lab.json",
+          "fixtureSha256": "afb71a808cd697d81a2ce30f28563fac9dc784623ff11580706d393356a69ea9",
+          "fieldDimensions": [
+            5,
+            5
+          ],
+          "objects": 17,
+          "lines": 6,
+          "physicalSteps": 240,
+          "dtSeconds": 0.016666666666666666,
+          "sampleEverySteps": 5,
+          "totalSamples": 48,
+          "changedVisualKeySamples": 48,
+          "tailExamples": [
+            {
+              "frameIndex": 184,
+              "physicalTimeSeconds": 3.0833333333333335,
+              "changes": [
+                [
+                  "/3/3/5/10",
+                  -0.30830497233625015,
+                  -0.30825544253684745
+                ],
+                [
+                  "/3/3/5/11",
+                  1.7770183553394991e-06,
+                  3.0975776876829286e-07
+                ],
+                [
+                  "/3/3/5/12",
+                  0.36383916190383603,
+                  0.3638026938430158
+                ],
+                [
+                  "/3/3/5/14/0",
+                  -0.30830497233625015,
+                  -0.30825544253684745
+                ],
+                [
+                  "/3/3/5/14/1",
+                  0.05760177701835534,
+                  0.05760030975776877
+                ],
+                [
+                  "/3/3/5/14/2",
+                  0.36383916190383603,
+                  0.3638026938430158
+                ],
+                [
+                  "/3/3/5/15/0",
+                  -5.1088329908915056e-05,
+                  1.9598255290289865e-05
+                ],
+                [
+                  "/3/3/5/15/1",
+                  -0.012130381211560744,
+                  -0.012426967652236194
+                ],
+                [
+                  "/3/3/5/15/2",
+                  -1.429454853002306e-05,
+                  -1.0817147116889717e-05
+                ],
+                [
+                  "/3/3/5/15/3",
+                  0.999926422811854,
+                  0.9999227820056248
+                ],
+                [
+                  "/3/3/10/10",
+                  0.43541001140974867,
+                  0.43557643343216057
+                ],
+                [
+                  "/3/3/10/11",
+                  -1.1086545194702313e-05,
+                  -2.1068981237160056e-06
+                ]
+              ]
+            },
+            {
+              "frameIndex": 189,
+              "physicalTimeSeconds": 3.1666666666666665,
+              "changes": [
+                [
+                  "/3/3/5/10",
+                  -0.30825544253684745,
+                  -0.3082508431455568
+                ],
+                [
+                  "/3/3/5/11",
+                  3.0975776876829286e-07,
+                  -7.046742786648297e-07
+                ],
+                [
+                  "/3/3/5/12",
+                  0.3638026938430158,
+                  0.3637687001933448
+                ],
+                [
+                  "/3/3/5/14/0",
+                  -0.30825544253684745,
+                  -0.3082508431455568
+                ],
+                [
+                  "/3/3/5/14/1",
+                  0.05760030975776877,
+                  0.057599295325721334
+                ],
+                [
+                  "/3/3/5/14/2",
+                  0.3638026938430158,
+                  0.3637687001933448
+                ],
+                [
+                  "/3/3/5/15/0",
+                  1.9598255290289865e-05,
+                  4.211191697730605e-05
+                ],
+                [
+                  "/3/3/5/15/1",
+                  -0.012426967652236194,
+                  -0.012544310584322768
+                ],
+                [
+                  "/3/3/5/15/2",
+                  -1.0817147116889717e-05,
+                  -1.3019915611816704e-05
+                ],
+                [
+                  "/3/3/5/15/3",
+                  0.9999227820056248,
+                  0.9999213160689356
+                ],
+                [
+                  "/3/3/10/10",
+                  0.43557643343216057,
+                  0.43565336378468306
+                ],
+                [
+                  "/3/3/10/11",
+                  -2.1068981237160056e-06,
+                  -8.12347778270106e-06
+                ]
+              ]
+            }
+          ],
+          "changedObjects": [
+            {
+              "index": 4,
+              "id": "lab-prop-0",
+              "type": "ball",
+              "variantId": "ball-pool-70"
+            },
+            {
+              "index": 5,
+              "id": "lab-prop-1",
+              "type": "can",
+              "variantId": "can-330-empty"
+            },
+            {
+              "index": 6,
+              "id": "lab-prop-2",
+              "type": "block",
+              "variantId": "block-wood"
+            },
+            {
+              "index": 8,
+              "id": "lab-prop-4",
+              "type": "book",
+              "variantId": "book-pocket"
+            },
+            {
+              "index": 9,
+              "id": "lab-prop-5",
+              "type": "ball",
+              "variantId": "ball-tennis"
+            },
+            {
+              "index": 10,
+              "id": "lab-prop-6",
+              "type": "can",
+              "variantId": "can-500-empty"
+            }
+          ],
+          "runningAtEnd": false,
+          "view": {
+            "grid": true,
+            "checkpoints": true,
+            "checkpointNumbers": true,
+            "rays": false,
+            "lineSensors": false,
+            "trail": true,
+            "sound": false,
+            "finishEffects": true
+          },
+          "diagnosticExecutionWallMs": 318.315554
+        },
+        {
+          "fixture": "campus-v24",
+          "fixturePath": "/workspace/shared/s6-campus-v24.json",
+          "fixtureSha256": "ba36de2adf67e77ef833c88b9c2e52b9aaa5c3c38289db2bf6885a5c81b41fab",
+          "fieldDimensions": [
+            10,
+            10
+          ],
+          "objects": 58,
+          "lines": 95,
+          "physicalSteps": 240,
+          "dtSeconds": 0.016666666666666666,
+          "sampleEverySteps": 5,
+          "totalSamples": 48,
+          "changedVisualKeySamples": 48,
+          "tailExamples": [
+            {
+              "frameIndex": 184,
+              "physicalTimeSeconds": 3.0833333333333335,
+              "changes": [
+                [
+                  "/3/3/6/10",
+                  4.001588976856239,
+                  4.001638506655642
+                ],
+                [
+                  "/3/3/6/11",
+                  1.7770183553394991e-06,
+                  3.0975776876829286e-07
+                ],
+                [
+                  "/3/3/6/12",
+                  3.69871708031185,
+                  3.6986806122510294
+                ],
+                [
+                  "/3/3/6/14/0",
+                  4.001588976856239,
+                  4.001638506655642
+                ],
+                [
+                  "/3/3/6/14/1",
+                  0.05760177701835534,
+                  0.05760030975776877
+                ],
+                [
+                  "/3/3/6/14/2",
+                  3.69871708031185,
+                  3.6986806122510294
+                ],
+                [
+                  "/3/3/6/15/0",
+                  -5.108832990892853e-05,
+                  1.95982552902778e-05
+                ],
+                [
+                  "/3/3/6/15/1",
+                  -0.012130381211560739,
+                  -0.012426967652236188
+                ],
+                [
+                  "/3/3/6/15/2",
+                  -1.4294548530024094e-05,
+                  -1.0817147116883171e-05
+                ],
+                [
+                  "/3/3/6/15/3",
+                  0.999926422811854,
+                  0.9999227820056248
+                ],
+                [
+                  "/3/3/39/10",
+                  4.62116075082463,
+                  4.62119670946579
+                ],
+                [
+                  "/3/3/39/11",
+                  -5.085551873097727e-06,
+                  7.289644962868436e-07
+                ]
+              ]
+            },
+            {
+              "frameIndex": 189,
+              "physicalTimeSeconds": 3.1666666666666665,
+              "changes": [
+                [
+                  "/3/3/6/10",
+                  4.001638506655642,
+                  4.001643106046932
+                ],
+                [
+                  "/3/3/6/11",
+                  3.0975776876829286e-07,
+                  -7.046742786648297e-07
+                ],
+                [
+                  "/3/3/6/12",
+                  3.6986806122510294,
+                  3.6986466186013582
+                ],
+                [
+                  "/3/3/6/14/0",
+                  4.001638506655642,
+                  4.001643106046932
+                ],
+                [
+                  "/3/3/6/14/1",
+                  0.05760030975776877,
+                  0.057599295325721334
+                ],
+                [
+                  "/3/3/6/14/2",
+                  3.6986806122510294,
+                  3.6986466186013582
+                ],
+                [
+                  "/3/3/6/15/0",
+                  1.95982552902778e-05,
+                  4.2111916977294644e-05
+                ],
+                [
+                  "/3/3/6/15/1",
+                  -0.012426967652236188,
+                  -0.012544310584322762
+                ],
+                [
+                  "/3/3/6/15/2",
+                  -1.0817147116883171e-05,
+                  -1.3019915611819424e-05
+                ],
+                [
+                  "/3/3/6/15/3",
+                  0.9999227820056248,
+                  0.9999213160689356
+                ],
+                [
+                  "/3/3/39/10",
+                  4.62119670946579,
+                  4.621215409469324
+                ],
+                [
+                  "/3/3/39/11",
+                  7.289644962868436e-07,
+                  -6.493669101118038e-07
+                ]
+              ]
+            }
+          ],
+          "changedObjects": [
+            {
+              "index": 3,
+              "id": "campus-cube",
+              "type": "block",
+              "variantId": "foam-50"
+            },
+            {
+              "index": 4,
+              "id": "campus-ball",
+              "type": "ball",
+              "variantId": "ball-pool-70"
+            },
+            {
+              "index": 6,
+              "id": "campus-can",
+              "type": "can",
+              "variantId": "can-330-empty"
+            },
+            {
+              "index": 32,
+              "id": "campus-level-cargo",
+              "type": "block",
+              "variantId": "foam-50"
+            },
+            {
+              "index": 34,
+              "id": "campus-sample-ball-pool-50",
+              "type": "ball",
+              "variantId": "ball-pool-50"
+            },
+            {
+              "index": 35,
+              "id": "campus-sample-ball-table-tennis",
+              "type": "ball",
+              "variantId": "ball-table-tennis"
+            },
+            {
+              "index": 36,
+              "id": "campus-sample-ball-tennis",
+              "type": "ball",
+              "variantId": "ball-tennis"
+            },
+            {
+              "index": 37,
+              "id": "campus-sample-ball-basketball-7",
+              "type": "ball",
+              "variantId": "ball-basketball-7"
+            },
+            {
+              "index": 38,
+              "id": "campus-sample-ball-football-5",
+              "type": "ball",
+              "variantId": "ball-football-5"
+            },
+            {
+              "index": 39,
+              "id": "campus-sample-can-330-full",
+              "type": "can",
+              "variantId": "can-330-full"
+            },
+            {
+              "index": 40,
+              "id": "campus-sample-can-500-empty",
+              "type": "can",
+              "variantId": "can-500-empty"
+            },
+            {
+              "index": 41,
+              "id": "campus-sample-can-500-full",
+              "type": "can",
+              "variantId": "can-500-full"
+            },
+            {
+              "index": 42,
+              "id": "campus-sample-foam-20",
+              "type": "block",
+              "variantId": "foam-20"
+            },
+            {
+              "index": 43,
+              "id": "campus-sample-foam-30",
+              "type": "block",
+              "variantId": "foam-30"
+            },
+            {
+              "index": 44,
+              "id": "campus-sample-block-wood",
+              "type": "block",
+              "variantId": "block-wood"
+            },
+            {
+              "index": 45,
+              "id": "campus-sample-cup-inverted",
+              "type": "cup",
+              "variantId": "cup-inverted"
+            },
+            {
+              "index": 48,
+              "id": "campus-sample-book-a4",
+              "type": "book",
+              "variantId": "book-a4"
+            },
+            {
+              "index": 49,
+              "id": "campus-sample-book-pocket",
+              "type": "book",
+              "variantId": "book-pocket"
+            },
+            {
+              "index": 50,
+              "id": "campus-sample-book-ozhegov",
+              "type": "book",
+              "variantId": "book-ozhegov"
+            },
+            {
+              "index": 51,
+              "id": "campus-sample-book-a5",
+              "type": "book",
+              "variantId": "book-a5"
+            },
+            {
+              "index": 52,
+              "id": "campus-sample-brick-solid",
+              "type": "brick",
+              "variantId": "brick-solid"
+            }
+          ],
+          "runningAtEnd": false,
+          "view": {
+            "grid": true,
+            "checkpoints": true,
+            "checkpointNumbers": true,
+            "rays": false,
+            "lineSensors": false,
+            "trail": true,
+            "sound": false,
+            "finishEffects": true
+          },
+          "diagnosticExecutionWallMs": 861.5114349999999
+        }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "conclusion": "No observed increase of active RAF loops or DOM canvases after the Lab tab sequence.",
+      "evidence": "Lab raw11 and raw19 each pending3→3, 3 callback groups, 10 DOM canvases. Frame CPU mean35.314→27.332ms; aggregate RAF CPU8510→8310ms over10000.3→10079.6ms. The 59 group identities in the intervening raw18 are accumulated across created/disposed views, not 59 concurrently active loops.",
+      "scopeLimit": "This is bounded observation of these windows, not a proof of absence of every possible leak."
+    },
+    {
+      "id": "F2",
+      "conclusion": "Passive physical object motion is sufficient to keep the exact field visual key changing while the program is stopped.",
+      "evidence": "Short Node reproduction: empty1/48 changed keys, Lab48/48, Campus48/48; later differences include positions/quaternions of lab-prop-1,lab-prop-6,campus-can,campus-sample-can-330-full. source main.frame calls stepSimulation even when stopped, refreshViews after>80ms, and scene.visualKey includes exact object poses. Browser Lab heavy view presents117/118 times per10s, consistent with that refresh cadence.",
+      "scopeLimit": "The causal source/protocol reproduction does not inspect hidden browser model state. It establishes a reproducible cause consistent with the raw observations; it is not a direct renderer/GPU profiler."
+    },
+    {
+      "id": "F3",
+      "conclusion": "The cited moving cans do not themselves invalidate the static line/support structure keys.",
+      "evidence": "can is excluded from isFieldSupportV19 and isDecalSupportV23; the ordinary can modelKey excludes pose. scene/canvas-renderer/support modules remain byte-identical to S1.",
+      "scopeLimit": "No claim that all scene traversal/rasterization work is optimal."
+    },
+    {
+      "id": "F4",
+      "conclusion": "Late canvasID0 is the probe lifetime identity cap, not evidence of an offscreen canvas or stopped painting.",
+      "evidence": "installStudioS6Passive maxIdentities=512; canvasRecord assigns subsequent canvases id0 and aggregates metadata. Lab raw19 still records708 drawImage+118 putImageData calls, both id0.",
+      "scopeLimit": "Individual canvas attribution is unavailable after saturation; aggregate native call counts and timing remain measurable. A fresh iframe resets this cap; no need to rerun unrelated windows."
+    },
+    {
+      "id": "F5",
+      "conclusion": "Campus raw22 does not contain four completed drags.",
+      "evidence": "Trusted events:3pointerdown,2pointerup in10.2423s.",
+      "scopeLimit": "Retain as incomplete historical observation; controller planned a separate30s repeat."
+    }
+  ],
+  "probeBinding": {
+    "path": "/workspace/scratch/1433fe7b14d1/s6-passive-qa/install-passive.mjs",
+    "fileSha256": "c794001b3043a2f99e15741ebf8def59868d2fd4b5fd1508c9cf26955038d450",
+    "recordedFunctionSha256": "d0c2417b7b3ca28fbb98a8a61253530140c86a958b2f1cde8c1d046d97af9eef",
+    "lifetimeCanvasIdentityLimit": 512
+  },
+  "interpretationLimits": [
+    "RAF scheduling intervals are cadence; per-frame grouped callback CPU is separate. Mean per callback is not mean CPU per frame.",
+    "A heavy callback with canvas presentation calls includes scene/update/rasterization/native dispatch/probe overhead. It is not pure renderer time or GPU completion.",
+    "The cloud Canvas2D fallback does not establish performance of the owner GPU. Renderer null in passive metadata is not a WebGL renderer identification. Ordinary DOM data-renderer=canvas3d can identify the selected product fallback.",
+    "Closing related views also changes main canvas width680→951 pixels; total CPU delta cannot be attributed solely to hidden-view work.",
+    "Node uses current source with hashes, while the browser raw windows are S1; common scene/render modules are byte-identical and current passive physics is a separately bound reproduction.",
+    "Do not alter fixed timestep, contact quality, sensor frequency, object mass or passive dynamics merely to lower the measured cost.",
+    "This receipt does not declare final S6 before/after comparison, final UI acceptance, CI, merge, publication or owner acceptance."
+  ],
+  "productModified": false,
+  "gatesModified": false,
+  "reviewDocumentOnly": true
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-02T11:27:02.867324+00:00",
+  "reviewer": "/root/reviewer",
+  "status": "SCOPED_PASS",
+  "scope": "Final actual24-window comparison, interpretation and exact browser/build/source provenance",
+  "reviewedSha256": {
+    "candidate-final.json": "e613e9ac89f25ef19274d0895c05b9565c63b38f5685d74c022ce5f19bca351e",
+    "s6-baseline-final.json": "84751c49c605fa7ead4c3735d7f54e519862d5d680dc8b835d5561665aa639c4",
+    "baseline-selection.json": "194c2d143c573788ae262a21b7a1f7678e81247d51ab505e85b6097b6102b660",
+    "compare.py": "d687583b2cbe9c00fd6e7691e973ba08f782fce93e3f463af8beacafc9fd84b0",
+    "paired-comparison.json": "b434d1cc3d3e4a4c74c2232746898f1338ceaae05633832ff0fb76ab1e6b65bf",
+    "paired-comparison.md": "e4fe75922b82454836a7e854f5067cadee103af58618c59608db5cb78480650a",
+    "final-interpretation.md": "dcdc7cf5c438b3ea03bec53cb15c2fd3ae7de4791c7b434c4739af489dffc8ca",
+    "candidate-provenance.json": "b05b7ea588aacfe8a547e5b8ef7cdfdf1df78771f67e7929ad64e8d24f9de731",
+    "verify_candidate_provenance.py": "fd731c816982f00ce6862ea25e85c3d754d4211c915efd1c62a453a10438c4b8",
+    "candidate-browser-source-manifest.json": "f926f1dd6b673cfc145ec1bd90478114d4f715e2d4998207bb66058c16d977b9",
+    "candidate-current-source-manifest.json": "a00dd7af52dc6f83c15ae4e0f97c2ab0f89f6149900bb3d931467cfa6da49ea1",
+    "candidate-current-build-record.json": "89a85189e96e853b9db7cd63e688393dc73f109cc330ccafd3e4c82a6b7f3768"
+  },
+  "independentChecks": [
+    "Exact in-memory recomputation of24 paired results,0 blocked,matching b434d1cc report",
+    "Every raw candidate window has HTTP bf962614 and probe d0c2417b; paired geometry matches",
+    "All observed slowdowns retained; single-window/shared-cloud/fresh-iframe and thresholded Event Timing limits stated accurately",
+    "Provenance script independently executed in memory with only its3 output-write lines removed",
+    "Current full digest52a1d491; only qa/editor-recovery-v17.test.mjs differs from historical f583 manifest; runtime-input changes0",
+    "All4HTML,application payload checksum and24 reconstructed HTTP hashes match"
+  ],
+  "findings": {
+    "remainingP1": 0,
+    "remainingP2": 0
+  },
+  "limits": [
+    "Correctness of measurement,interpretation and provenance only",
+    "No overall browser speedup established",
+    "No broad UI acceptance,statistical significance,owner hardware performance,release or owner acceptance granted"
+  ],
+  "reviewerEditedFiles": false
+}

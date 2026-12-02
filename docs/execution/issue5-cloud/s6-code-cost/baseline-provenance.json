@@ -1,0 +1,65 @@
+{
+  "checkedAt": "2026-12-02T10:51:25.847802+00:00",
+  "scope": "Read-only Git blob/disk/payload/receipt provenance; no build or dist edits",
+  "baselineCommit": "2e16bcdfb4271b42759a0fe4a7bb07d0d851ec16",
+  "disk": {
+    "path": "dist/__qa-baseline.html",
+    "bytes": 11527445,
+    "sha256": "c3dbda50ea6df21faacf228d7ebeba952773bb29ddbf86d2f14191478d41358b",
+    "exactGitMainHtml": true
+  },
+  "savedStandaloneManifest": {
+    "path": "assets/validation/standalone-v17.json",
+    "commit": "2e16bcdfb4271b42759a0fe4a7bb07d0d851ec16",
+    "sourceDigest": "96b7703cda1409a822126b4e2dc5eb8d4820f04c125c6cf59f4a814eb4a66fbf",
+    "htmlSha256": "c3dbda50ea6df21faacf228d7ebeba952773bb29ddbf86d2f14191478d41358b",
+    "htmlBytes": 11527445,
+    "payloadSha256": "e36dc90e0cd7b6a4bfea2733fde4195adf528149e494e6b30ad19965327e8097",
+    "recordedPass": true
+  },
+  "payload": {
+    "gzipBytes": 8391458,
+    "gzipSha256": "8daa9ab26eab4a234b59f5f981fbc589735b5b7e1f80e0f67f8cac1487f72c8f",
+    "uncompressedBytes": 33813157,
+    "uncompressedSha256": "e36dc90e0cd7b6a4bfea2733fde4195adf528149e494e6b30ad19965327e8097",
+    "matchesSavedManifest": true
+  },
+  "browserReceipt": {
+    "path": "/workspace/shared/s6-baseline-partial.json",
+    "sha256": "85db690a762ad27873bc43a84d0af9a453216a18288ab617be1c38da6ed7ac39",
+    "originalHtmlBytes": 11528657,
+    "originalHtmlSha256": "b16f69f337957149bb20305a8daac0040bbeafc569e73101cbb9c2157825e28f",
+    "sourcePath": "/__qa-baseline.html",
+    "probeSha256": "d0c2417b7b3ca28fbb98a8a61253530140c86a958b2f1cde8c1d046d97af9eef"
+  },
+  "comparison": {
+    "diskVersusHttpSizeDifference": 1212,
+    "measurementPoints": "Disk SHA hashes saved standalone bytes. Probe originalHtmlSha256 hashes fetch response arrayBuffer before adding base/probe into iframe.srcdoc.",
+    "status": "VERIFIED_EXACT_RECONSTRUCTION",
+    "observedSuffix": {
+      "source": "/workspace/shared/s6-live-server-suffix.txt",
+      "evidence": "observed-live-server-suffix.txt",
+      "origin": "Controller read exact iframe.srcdoc suffix beginning with <!-- Code injected by live-server --> through original final HTML tail.",
+      "bytes": 1228,
+      "sha256": "0c3f0d2ef9db6c6e9578eab3ec38d159d9e4fc17b8de8cd20ea2cc38aa703359"
+    },
+    "injection": {
+      "marker": "<!-- Code injected by live-server -->",
+      "position": "Immediately before original </body>",
+      "bytes": 1212,
+      "sha256": "10f71928360f098be7a178d9117d21708aa415bc3f341fa70008ab52117b5fac",
+      "behavior": "Live-reload WebSocket and CSS refresh script supplied by the preview server; no application payload changes."
+    },
+    "reconstruction": {
+      "method": "Take unchanged disk bytes before the final </body>, then append exact observed suffix including original closing tags.",
+      "bytes": 11528657,
+      "sha256": "b16f69f337957149bb20305a8daac0040bbeafc569e73101cbb9c2157825e28f",
+      "matchesBrowserReceipt": true,
+      "diskPayloadUnchanged": true
+    },
+    "conclusion": "The different HTML hash is fully explained by the observed 1212-byte live-server injection. It is not a different Studio S1 source or application bundle."
+  },
+  "distChanged": false,
+  "productSourceChanged": false,
+  "gitChanged": false
+}

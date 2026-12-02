@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "slice": "S6",
+  "status": "scoped_verified",
+  "parentCommit": "bf66729c3af550c104e8d802f1d3a70f010861f7",
+  "implementation": "Cache canonical saved/current non-program comparison for accepted code-only editor changes; retain fresh complete comparison on transitions, pause and other state changes. Restore empty-kit catalog selection. Repair three historical harnesses without dropping preservation assertions.",
+  "buildSha256": "8ad907cf54970f3a51bf614c8d6766543c04a78525c4066841230bbbf023ef72",
+  "sourceDigest": "52a1d4917e25226b941cc457744abb81dc76376747f43a347690c8196d35d2b5",
+  "browser": "docs/execution/issue5-cloud/s6-browser/final-interpretation.md",
+  "cpu": "docs/execution/issue5-cloud/s6-code-cost/RUN-REPRODUCTION.RU.md",
+  "review": "PASS /root/reviewer scoped product/harness/numeric/provenance; reviewer did not edit code",
+  "performanceConclusion": "Actual accepted-code callback cost/allocation reduced. 24 matched cloud browser windows do NOT demonstrate general renderer/UI speedup. Single-window software Canvas fallback and session history confounds retained.",
+  "repositoryGate": {
+    "status": "FAIL",
+    "evidence": "docs/execution/issue5-cloud/s6-repository-gate-result.json",
+    "cause": "12 failures in legacy qa/program-main-input-v21.test.mjs authored-scene harness; source changed during run false. Separate repair underway, not claimed PASS."
+  },
+  "next": "Finish the concrete v21 harness repair, final integrated UI/responsive acceptance, S7 final binding, full repository gate/exact CI, Sites source parity and authorized release."
+}

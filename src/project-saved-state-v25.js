@@ -61,11 +61,24 @@ export function changedProjectSlicesV25(current,saved,scope={all:true}){
 /** The baseline advances only after the host confirms durable storage. A flush
  * accepts an editor buffer into memory; it never advances this baseline. */
 export function createSavedProjectGuardV25({snapshot,flush=()=>true,save,choose,onError=()=>{},context=()=>''}){
- let saved=clone(snapshot()),busy=false;
+ let saved=clone(snapshot()),busy=false,otherDirty=false;
+ const otherValues=project=>{const {tab,program,...values}=project;return values;};
+ const programValue=(value,present=true)=>stableProjectValueV25({present,value});
+ let savedProgram=programValue(saved.program,Object.hasOwn(saved,'program')),savedOthers=stableProjectValueV25(otherValues(saved));
+ function cacheSaved(){savedProgram=programValue(saved.program,Object.hasOwn(saved,'program'));savedOthers=stableProjectValueV25(otherValues(saved));otherDirty=null;}
+ function compareAll(current){
+  otherDirty=stableProjectValueV25(otherValues(current))!==savedOthers;
+  return otherDirty||programValue(current.program,Object.hasOwn(current,'program'))!==savedProgram?['Весь проект']:[];
+ }
  return {
   saved:()=>clone(saved),
-  markSaved(project=snapshot()){saved=clone(project);},
-  changed(scope){return changedProjectSlicesV25(snapshot(),saved,scope);},
+  markSaved(project=snapshot()){saved=clone(project);cacheSaved();},
+  changed(scope={all:true}){const current=snapshot();return scope.all?compareAll(current):changedProjectSlicesV25(current,saved,scope);},
+  // Only the host's accepted program-only patch can use this observation.
+  // Other authored edits must use changed({all:true}); async boundaries and
+  // field metadata/runtime changes explicitly invalidate the cached remainder.
+  changedProgram(program){return otherDirty===null?compareAll(snapshot()):otherDirty||programValue(program)!==savedProgram?['Весь проект']:[];},
+  invalidateComparison(){otherDirty=null;},
   async run(scope,apply){
    if(busy)return false;
    busy=true;
@@ -80,13 +93,13 @@ export function createSavedProjectGuardV25({snapshot,flush=()=>true,save,choose,
      // decision if the host changed the source or replaced the project meanwhile.
      if(context()!==key||stableProjectValueV25(snapshot())!==stableProjectValueV25(before)){onError(Error('Проект изменился во время выбора. Повторите действие для текущего проекта.'));return false;}
      if(choice==='save'){
-      const persisted=clone(before);if(await save(clone(persisted))!==true)return false;saved=persisted;
+      const persisted=clone(before);if(await save(clone(persisted))!==true)return false;saved=persisted;cacheSaved();
       if(context()!==key||stableProjectValueV25(snapshot())!==stableProjectValueV25(before)){onError(Error('Во время сохранения появились новые изменения. Они остаются открытыми; переход отменён.'));return false;}
      }
     }
     if(context()!==key)return false;
     return (await apply({choice,saved:clone(saved)}))!==false;
-   }catch(error){onError(error);return false;}finally{busy=false;}
+   }catch(error){onError(error);return false;}finally{busy=false;otherDirty=null;}
   },
  };
 }

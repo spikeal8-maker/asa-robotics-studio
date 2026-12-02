@@ -1,0 +1,188 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> asa-robotics-studio@24.0.0 test:v17
+> node --test --test-concurrency=1 qa/field-ui-v17.test.mjs qa/program-ui-v17.test.mjs qa/physics-v17.test.mjs qa/line-follow-v17.test.mjs qa/render-quality-v17.test.mjs qa/editor-recovery-v17.test.mjs qa/text-runtime-v17.test.mjs qa/diagnostics-v17.test.mjs && node qa/render-benchmark-v17.mjs && node qa/collect-field-v17.mjs
+
+✔ bounded ring keeps chronological recent events and reports losses without any timer recording (5.775203ms)
+✔ exports contain only approved metadata and no project, student source, error text, stack, storage or URL data (0.905975ms)
+✔ export snapshots are detached and cannot mutate retained events or build identity (38.995106ms)
+✔ malformed values, non-finite clocks and hostile getters never create invalid JSON or leak arbitrary strings (1.363971ms)
+✔ error classifier uses a closed vocabulary instead of retaining caller messages (0.631912ms)
+✔ real window error/rejection listeners attach once, detach, and stop after disposal (8.909134ms)
+✔ production pagehide teardown keeps back-forward cache history and releases a closed page (16.912662ms)
+✔ actual menu exports JSON on click and exposes the fixed source/license link (20.529203ms)
+✔ production lifecycle records start, pause, resume, stop and reset while successful steps stay quiet (6.197516ms)
+✔ production compile/runtime/storage failures record normalized codes without student text (24.926636ms)
+✔ rejected editor buffers block actual Save, Play, tab changes and workspace destruction (18.671585ms)
+✔ actual Save reports failure without clearing dirty state and succeeds only after storage accepts it (222.656779ms)
+✔ Ctrl/Cmd+S inside the real source editor saves the complete project and prevents browser Save As (255.553033ms)
+✔ physical Ctrl/Cmd+S saves Russian-layout source and ignores composition and Alt (200.806797ms)
+✔ project Save flushes an uncommitted editor value before serializing local storage (211.163088ms)
+✔ capture Save crosses a Blockly input stopPropagation boundary and retains block workspaces (124.579063ms)
+✔ Save ignores hidden views and rejects a conflicting visible buffer without overwriting a newer draft (78.860055ms)
+✔ native unfinished numeric field commits through the production Scratch save without closing a different workspace (100.667653ms)
+✔ Save shortcut teardown and unrelated editor shortcuts preserve their event behavior (5.885466ms)
+✔ student file roundtrip retains both languages for all robot families while excluding every bank graph (2.527176ms)
+✔ actual Arduino VM ADC reads KY-033 DO voltage rather than a fabricated continuous AO signal (4.556978ms)
+✔ fixed-wiring input disconnection, pull-up, Uno aliases and legacy AO have explicit distinct semantics (1.344672ms)
+✔ installed AO reflection stays continuous while digital-only DO rejects the reflection command (1.161673ms)
+✔ actual text patch validation rejects an oversized draft set before changing execution or accepted state (11.603416ms)
+✔ actual Play and physics dispatch execute the visible text with no hidden block workspace (44.653838ms)
+✔ actual source pause/resume preserves time, while a text edit starts the newly visible program (28.014499ms)
+✔ switching source to blocks resets execution authority and uses the current authored block graph (11.776921ms)
+✔ actual Play refuses invalid source before starting any otherwise valid block program (4.622154ms)
+✔ native representation selection atomically changes control/language and clears paused execution and stale arm resume targets (271.890477ms)
+✔ live arm tool feedback and editor recreation keep the running source stable while edits still restart actual execution (258.808552ms)
+✔ a new camera target causes no instant jump and converges at the same rate at 30 and 120 Hz (1.934111ms)
+✔ the real view and OrbitControls preserve the eye on selection and right press, then smoothly aim before orbiting (210.291358ms)
+✔ the real view follows a continuously moving robot during focus convergence and after attachment without a selection jump (185.11192ms)
+✔ legacy zones without a colour keep one shared visual and optical colour through real scene updates (36.760782ms)
+✔ selection size fits a small sphere and is invariant under object yaw (0.491905ms)
+✔ legacy scaled objects keep a world-sized selection ring and a local-space center (0.297288ms)
+✔ checkpoint number stays inside the circle and clears a central black strip (0.309616ms)
+✔ Russian terminal labels are centered, with a rounded rectangle and an open thick rim (44.279306ms)
+✔ rounded terminal trigger agrees with corners and swept crossings, including rotated zones (23.71492ms)
+✔ scaled terminal geometry, optical rim and swept trigger use the same world dimensions (11.139131ms)
+✔ hiding checkpoint numbers and zones preserves ordered route completion (1.650103ms)
+✔ optical terminal ink is independent of the overlay visibility and excludes text and circle helpers (0.184792ms)
+✔ new field controls and very light foam survive a field-file round trip without dimensional drift (9.359347ms)
+✔ blue trajectory and contrast pass share one bounded reusable buffer (1.500773ms)
+✔ the actual CPU trace keeps a blue center above the black route rather than being painted over by its white halo (6.211456ms)
+✔ the default lab field completes from its actual analog blocks and realistic motors (17275.637148ms)
+✔ the default short-track field completes from its actual analog blocks and realistic motors (14011.72684ms)
+✔ the compact N20 assembly follows a circle using its own analog probes and drive characteristics (3743.197932ms)
+✔ drive parameters are finite, bounded, and choose the realistic model by default (1.910216ms)
+✔ explicit motor mismatch has repeatable measured drift while default and ideal comparisons stay straight (848.888082ms)
+✔ the fixed drive clock gives equal results at 30 Hz and 120 Hz rendering (250.258909ms)
+✔ zero-time inspector reads do not brake or reset motor inertia mid-program (112.128258ms)
+✔ motors ramp up, cross zero on reversal and cannot start below the dead zone (81.851915ms)
+✔ lower motor supply, uphill load and payload reduce the same command response (4.484911ms)
+✔ each reflectance sensor reports a numeric brightness for white, grey and coloured surfaces (4.27401ms)
+✔ a finite optical spot returns partial edge brightness, not a Boolean point hit (4.747739ms)
+✔ unreadable or disconnected sensors do not masquerade as black paint (117.934117ms)
+✔ the visible simple line program executes actual analog tests, braking and reverse pivots (12.71246ms)
+✔ colored start ink changes reflection, while hidden overlays and text do not change optics (6.360226ms)
+✔ the 16 mm suction cup seals, raises and releases both foam cube sizes with their real small masses (379.439576ms)
+✔ unsealed foam and a cup overhanging an edge cannot be vacuum picked (11.195134ms)
+✔ coordinated articulated axes preserve a level wrist and respect every speed limit (7.130892ms)
+✔ manipulator targets reject unearned, editor-only, airborne and overhanging placements (15.502423ms)
+✔ both complete block tasks pick, pause, carry and place both cubes at their targets without teleportation (3675.121971ms)
+✔ category and flyout layout respects narrow screens and preserves independent scales (1.972027ms)
+✔ student editor exposes no block file import/export and no redundant count/header (247.068495ms)
+✔ student native clipboard shortcuts and duplicate menu are blocked only for that workspace (1.232256ms)
+✔ project file transport removes active, alternate and robot-bank block solutions without mutating autosave (3.409276ms)
+✔ editable Python and C++ drafts survive mode switches without changing executable blocks (290.692717ms)
+✔ one compact native selector visits all six representations and restores distinct graphs and source drafts (517.990545ms)
+✔ selecting language and control flushes a pending text value before one atomic representation patch (184.001006ms)
+✔ a representation change cannot silently discard a source value that exceeds the documented draft limit (96.481734ms)
+✔ changed blocks preserve a text draft and expose regeneration without a service strip (187.018223ms)
+✔ native pointer and keyboard resize handles persist category, palette and command pane widths (118.349572ms)
+✔ rendered native Scratch flyout honors palette controls and persisted layout inside an isolated host (1927.029693ms)
+✔ actual ASA command snippets insert at cursor and completion inserts into editable C++ (118.326889ms)
+✔ ASA insertion and pointer-drop helpers keep whole lines and Unicode text (0.314354ms)
+✔ installed AO reflection and logical line reporters use native numeric and boolean slots (3.185686ms)
+✔ C++ numeric reflection helper compiles and preserves the documented phototransistor polarity (143.450765ms)
+✔ code reference contains real ASA Arduino examples and actual generated high-level arm names (0.583891ms)
+✔ code draft normalization bounds payloads and rejects unbounded documents (0.567797ms)
+✔ 1000 unchanged telemetry updates do not rebuild the resized editor or text DOM (82.862777ms)
+✔ smooth cup-sized tubes keep only real end boundaries, while boxes and cylinder rims keep creases (12.212553ms)
+✔ safe reduction preserves a thin plate plane and separates opposite faces (17.881432ms)
+✔ observer reduces tiny stock fasteners without closing edited bores or changing field CAD (9.325598ms)
+✔ yellow wheel keeps its five open windows and no triangulation crosses the spoke interiors (172.012281ms)
+✔ robot view stays below 30% of the source CAD and preserves dimensions and wheel motion (2429.040901ms)
+✔ world-space lighting is reused across static camera frames, then invalidated by a real mesh rotation (7.103973ms)
+✔ CPU line preparation uses only the active drawRange, and conservative hidden-edge culling preserves every pixel (899.97595ms)
+✔ manipulator base inlays and open link plates stay separated inside the physical envelope (48.503634ms)
+✔ 16 mm suction seal and visible bellows fit a 20 mm cube without changing TCP height (7.709946ms)
+✔ tennis has one flat continuous white seam between two felt panels, not a sinusoidal rope (26.081074ms)
+✔ foam has deterministic bounded pores and retains its material colour (12.299452ms)
+✔ actual raster shows the tennis seam from three orientations, the smooth cup handle and the arm at bounded resolution (202.256593ms)
+✔ ASA Lab sources match upstream Git blobs and the reproducible JavaScript port (117.068128ms)
+✔ all generated mobile examples execute C++ and Python with the same timed drive transitions as blocks (306.220452ms)
+✔ both manipulator families run the complete foam command sequence in both languages and controls (666.529787ms)
+✔ fifth-joint foam commands remain simple-only and edited Arduino text fails without moving the arm (2.864353ms)
+✔ edited source is authoritative even when the hidden blocks command another direction (2.523671ms)
+✔ workspace-null execution uses the displayed lesson source and keeps new arms empty (7.43393ms)
+✔ dead unsupported source rejects before any actuator action and never falls back to blocks (1.171097ms)
+✔ source compiler rejects arbitrary imports, host access, unsupported libraries and excessive nesting (5.318251ms)
+✔ edited generated C++ hardware helpers fail closed while whitespace and comments remain editable (6.751033ms)
+✔ runaway loops are bounded by the ASA interpreter and stop actuators (2.008581ms)
+✔ pause, resume, reset, source edits and simulation rewinds preserve the intended execution state (12.268327ms)
+✔ installed DO reads digital levels and only zero or 1023 through ADC in edited source (1.496837ms)
+✔ installed AO supplies continuous reflection through the actual edited text runtime (0.832447ms)
+✔ DO plus analog reflection rejects before preceding actuator commands can execute (0.674895ms)
+✔ edited Python executes variables, precedence, strings, descending range and numeric helpers (2.029703ms)
+✔ Python numeric helper functions and generated shared variables execute across simulation waits (2.61809ms)
+✔ invalid arithmetic and range arguments stop the text program with a visible error (1.523626ms)
+✔ text servo read-after-write and arm tool commands share the actual host actuator contract (1.087984ms)
+✔ two simultaneous text sessions remain isolated and deterministic (5.528671ms)
+✔ an explicitly empty Arduino loop remains idle and keeps the last motor command (1.7839ms)
+✔ C++ casts use ASA AVR conversions and Python min/max evaluate one expression once (1.084118ms)
+✔ Python range retains the last assigned value and body assignment cannot alter its iterator (1.875145ms)
+✔ Python logical operators keep numeric operands and short circuit without AVR int16 literal overflow (0.638171ms)
+✔ Python rejects keyword bindings and fractional or inverted random bounds (1.051199ms)
+✔ an unchanged generated manipulator draft restarts after its own tool switch (14.605744ms)
+✔ prepared source getter is read-only, survives tool feedback and rejects stale editor identities (4.480506ms)
+✔ Python quoted Unicode strings share dictionary keys and runtime diagnostics name the original source line (1.259687ms)
+✔ unconnected sound and raw circuit ultrasonic commands reject before movement (0.321293ms)
+✔ source-driven physics picks and places both cubes for both arms, languages and controls after real tool feedback (15642.154013ms)
+ℹ tests 123
+ℹ suites 0
+ℹ pass 123
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 75803.464306
+{
+  "measurements": [
+    {
+      "variant": "v16",
+      "frames": 60,
+      "medianMs": 22.209622500000023,
+      "p95Ms": 36.67938299999969,
+      "meanMs": 25.800726366666677,
+      "minMs": 19.87161500000002,
+      "maxMs": 134.24567700000034,
+      "lineSegments": 16937,
+      "lineCandidates": null,
+      "lineCulled": null,
+      "detail": {
+        "mode": "observer",
+        "tolerance": 0.004,
+        "triangles": 23819,
+        "meshes": 146,
+        "sourceTriangles": 253285,
+        "sourceMeshes": 703
+      }
+    },
+    {
+      "variant": "v17",
+      "frames": 60,
+      "medianMs": 24.394728500000156,
+      "p95Ms": 34.22080899999946,
+      "meanMs": 27.022060683333294,
+      "minMs": 22.56476500000008,
+      "maxMs": 87.72464499999933,
+      "lineSegments": 14117,
+      "lineCandidates": 37056,
+      "lineCulled": 22939,
+      "detail": {
+        "mode": "observer",
+        "tolerance": 0.002,
+        "triangles": 54695,
+        "meshes": 146,
+        "sourceTriangles": 253285,
+        "sourceMeshes": 703
+      }
+    }
+  ],
+  "gates": {
+    "medianRatioMaximum": 1.2,
+    "p95RatioMaximum": 1.5,
+    "medianRatio": 1.0983855533789524,
+    "p95Ratio": 0.9329712280056552,
+    "passed": true
+  }
+}
+{"revision":17,"passed":124,"failed":0,"suites":[{"name":"field-ui","passed":15},{"name":"program-ui","passed":18},{"name":"physics","passed":16},{"name":"line-follow","passed":4},{"name":"render-quality","passed":12},{"name":"editor-recovery","passed":20},{"name":"text-runtime","passed":29},{"name":"diagnostics","passed":10}]}

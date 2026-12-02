@@ -1,0 +1,787 @@
+{
+  "schemaVersion": 1,
+  "kind": "controller-preregistered-s6-window-selection",
+  "baselineFile": "s6-baseline-final.json",
+  "baselineSha256": "84751c49c605fa7ead4c3735d7f54e519862d5d680dc8b835d5561665aa639c4",
+  "rawWindowCount": 32,
+  "indexBasis": "zero-based raw array indices",
+  "excluded": [
+    {
+      "index": 4,
+      "reason": "Only Run and Pause were completed; Resume and Stop were absent.",
+      "rawMetadata": {
+        "build": "Baseline S1",
+        "sourcePath": "/__qa-baseline.html",
+        "originalHtmlSha256": "b16f69f337957149bb20305a8daac0040bbeafc569e73101cbb9c2157825e28f",
+        "originalHtmlBytes": 11528657,
+        "probeSha256": "d0c2417b7b3ca28fbb98a8a61253530140c86a958b2f1cde8c1d046d97af9eef",
+        "config": {
+          "webglDrawCalls": false
+        },
+        "fixtureLabel": "empty-1.2x2.4-original-0objects",
+        "fixtureIdentity": "operator label; not an exported-document hash",
+        "scenario": "run-pause-resume-stop-open",
+        "requestedWindowMs": 10000,
+        "parentViewport": [
+          1363,
+          936
+        ],
+        "noApplicationApiCalled": true
+      }
+    },
+    {
+      "index": 6,
+      "reason": "Six instead of eight section transitions; interrupted kernel required reset.",
+      "rawMetadata": {
+        "build": "Baseline S1",
+        "sourcePath": "/__qa-baseline.html",
+        "originalHtmlSha256": "b16f69f337957149bb20305a8daac0040bbeafc569e73101cbb9c2157825e28f",
+        "originalHtmlBytes": 11528657,
+        "probeSha256": "d0c2417b7b3ca28fbb98a8a61253530140c86a958b2f1cde8c1d046d97af9eef",
+        "config": {
+          "webglDrawCalls": false
+        },
+        "fixtureLabel": "empty-1.2x2.4-original-0objects",
+        "fixtureIdentity": "operator label; not an exported-document hash",
+        "scenario": "tabs-3cycles",
+        "requestedWindowMs": 10000,
+        "parentViewport": [
+          1363,
+          936
+        ],
+        "noApplicationApiCalled": true
+      }
+    },
+    {
+      "index": 9,
+      "reason": "Pointer drag missed the empty-field book; no confirmed object displacement.",
+      "rawMetadata": {
+        "build": "Baseline S1",
+        "sourcePath": "/__qa-baseline.html",
+        "originalHtmlSha256": "b16f69f337957149bb20305a8daac0040bbeafc569e73101cbb9c2157825e28f",
+        "originalHtmlBytes": 11528657,
+        "probeSha256": "d0c2417b7b3ca28fbb98a8a61253530140c86a958b2f1cde8c1d046d97af9eef",
+        "config": {
+          "webglDrawCalls": false
+        },
+        "fixtureLabel": "empty-1.2x2.4-plus-one-QA-book",
+        "fixtureIdentity": "operator label; not an exported-document hash",
+        "scenario": "object-drag-book-100px",
+        "requestedWindowMs": 10000,
+        "parentViewport": [
+          1363,
+          936
+        ],
+        "noApplicationApiCalled": true
+      }
+    },
+    {
+      "index": 14,
+      "reason": "Lab typing was interrupted by the 3-second tool-protocol deadline.",
+      "rawMetadata": {
+        "build": "Baseline S1",
+        "sourcePath": "/__qa-baseline.html",
+        "originalHtmlSha256": "b16f69f337957149bb20305a8daac0040bbeafc569e73101cbb9c2157825e28f",
+        "originalHtmlBytes": 11528657,
+        "probeSha256": "d0c2417b7b3ca28fbb98a8a61253530140c86a958b2f1cde8c1d046d97af9eef",
+        "config": {
+          "webglDrawCalls": false
+        },
+        "fixtureLabel": "lab-5x5-original-17objects-6lines",
+        "fixtureIdentity": "operator label; not an exported-document hash",
+        "scenario": "code-typing-49chars-open",
+        "requestedWindowMs": 10000,
+        "parentViewport": [
+          1363,
+          936
+        ],
+        "noApplicationApiCalled": true
+      }
+    },
+    {
+      "index": 15,
+      "reason": "Lab typing retry was interrupted by the 3-second tool-protocol deadline.",
+      "rawMetadata": {
+        "build": "Baseline S1",
+        "sourcePath": "/__qa-baseline.html",
+        "originalHtmlSha256": "b16f69f337957149bb20305a8daac0040bbeafc569e73101cbb9c2157825e28f",
+        "originalHtmlBytes": 11528657,
+        "probeSha256": "d0c2417b7b3ca28fbb98a8a61253530140c86a958b2f1cde8c1d046d97af9eef",
+        "config": {
+          "webglDrawCalls": false
+        },
+        "fixtureLabel": "lab-5x5-original-17objects-6lines",
+        "fixtureIdentity": "operator label; not an exported-document hash",
+        "scenario": "code-typing-control-string-complete",
+        "requestedWindowMs": 10000,
+        "parentViewport": [
+          1363,
+          936
+        ],
+        "noApplicationApiCalled": true
+      }
+    },
+    {
+      "index": 22,
+      "reason": "Campus camera input recorded three pointerdowns and two pointerups instead of four completed drags.",
+      "rawMetadata": {
+        "build": "Baseline S1",
+        "sourcePath": "/__qa-baseline.html",
+        "originalHtmlSha256": "b16f69f337957149bb20305a8daac0040bbeafc569e73101cbb9c2157825e28f",
+        "originalHtmlBytes": 11528657,
+        "probeSha256": "d0c2417b7b3ca28fbb98a8a61253530140c86a958b2f1cde8c1d046d97af9eef",
+        "config": {
+          "webglDrawCalls": false
+        },
+        "fixtureLabel": "campus-v24-10x10-original-58objects-95lines",
+        "fixtureIdentity": "operator label; not an exported-document hash",
+        "scenario": "camera-rotate-4-drags-open",
+        "requestedWindowMs": 10000,
+        "parentViewport": [
+          1363,
+          936
+        ],
+        "noApplicationApiCalled": true
+      }
+    },
+    {
+      "index": 25,
+      "reason": "Campus typing was interrupted by the tool-protocol deadline.",
+      "rawMetadata": {
+        "build": "Baseline S1",
+        "sourcePath": "/__qa-baseline.html",
+        "originalHtmlSha256": "b16f69f337957149bb20305a8daac0040bbeafc569e73101cbb9c2157825e28f",
+        "originalHtmlBytes": 11528657,
+        "probeSha256": "d0c2417b7b3ca28fbb98a8a61253530140c86a958b2f1cde8c1d046d97af9eef",
+        "config": {
+          "webglDrawCalls": false
+        },
+        "fixtureLabel": "campus-v24-10x10-original-58objects-95lines",
+        "fixtureIdentity": "operator label; not an exported-document hash",
+        "scenario": "code-typing-control-string-chunks8-20s",
+        "requestedWindowMs": 20000,
+        "parentViewport": [
+          1363,
+          936
+        ],
+        "noApplicationApiCalled": true
+      }
+    },
+    {
+      "index": 30,
+      "reason": "Pointer drag missed the campus book; confirmed displacement was absent.",
+      "rawMetadata": {
+        "build": "Baseline S1",
+        "sourcePath": "/__qa-baseline.html",
+        "originalHtmlSha256": "b16f69f337957149bb20305a8daac0040bbeafc569e73101cbb9c2157825e28f",
+        "originalHtmlBytes": 11528657,
+        "probeSha256": "d0c2417b7b3ca28fbb98a8a61253530140c86a958b2f1cde8c1d046d97af9eef",
+        "config": {
+          "webglDrawCalls": false
+        },
+        "fixtureLabel": "campus-v24-10x10-plus-one-QA-book",
+        "fixtureIdentity": "operator label; not an exported-document hash",
+        "scenario": "object-drag-book-100px-confirmed",
+        "requestedWindowMs": 10000,
+        "parentViewport": [
+          1363,
+          936
+        ],
+        "noApplicationApiCalled": true
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "pairKey": "empty.idle-open",
+      "field": "empty",
+      "action": "idle-open",
+      "baselineIndex": 0,
+      "match": {
+        "fixtureLabel": "empty-1.2x2.4-original-0objects",
+        "scenario": "idle-open",
+        "requestedWindowMs": 10000
+      },
+      "operation": {
+        "trustedEventCounts": {},
+        "idleEventPolicy": {
+          "mode": "reject-any-recorded-trusted-event",
+          "pointerMove": "Rejected too: hover may create measurable work.",
+          "recordedProbeEvents": [
+            "pointerdown",
+            "pointermove",
+            "pointerup",
+            "wheel",
+            "keydown",
+            "beforeinput",
+            "input"
+          ]
+        }
+      }
+    },
+    {
+      "pairKey": "empty.camera",
+      "field": "empty",
+      "action": "camera",
+      "baselineIndex": 1,
+      "match": {
+        "fixtureLabel": "empty-1.2x2.4-original-0objects",
+        "scenario": "camera-rotate-4-drags-open",
+        "requestedWindowMs": 10000
+      },
+      "operation": {
+        "trustedEventCounts": {
+          "pointerdown": 4,
+          "pointerup": 4
+        },
+        "drags": 4,
+        "offsetFrom": [
+          620,
+          348
+        ],
+        "offsetTo": [
+          720,
+          378
+        ],
+        "sequence": "forward, reverse, forward, reverse",
+        "coordinateSource": "Controller-recorded cloud CUA offsets; not inferred from timing JSON."
+      }
+    },
+    {
+      "pairKey": "empty.idle-closed",
+      "field": "empty",
+      "action": "idle-closed",
+      "baselineIndex": 2,
+      "match": {
+        "fixtureLabel": "empty-1.2x2.4-original-0objects",
+        "scenario": "idle-related-views-closed",
+        "requestedWindowMs": 10000
+      },
+      "operation": {
+        "trustedEventCounts": {},
+        "idleEventPolicy": {
+          "mode": "reject-any-recorded-trusted-event",
+          "pointerMove": "Rejected too: hover may create measurable work.",
+          "recordedProbeEvents": [
+            "pointerdown",
+            "pointermove",
+            "pointerup",
+            "wheel",
+            "keydown",
+            "beforeinput",
+            "input"
+          ]
+        }
+      }
+    },
+    {
+      "pairKey": "empty.typing",
+      "field": "empty",
+      "action": "typing",
+      "baselineIndex": 3,
+      "match": {
+        "fixtureLabel": "empty-1.2x2.4-original-0objects",
+        "scenario": "code-typing-49chars-open",
+        "requestedWindowMs": 10000
+      },
+      "operation": {
+        "trustedEventCounts": {
+          "input": 58,
+          "beforeinput": 57
+        },
+        "text": "\n// S6_Ввод_АБВГДЕЖЗ_0123456789_abcdefghijklmnopqrstuvwxyz",
+        "unicodeCodepointsIncludingLeadingLF": 58,
+        "unicodeCodepointsExcludingLeadingLF": 57,
+        "operatorMethod": "One continuous typing sequence; historical scenario label 49chars is incorrect."
+      }
+    },
+    {
+      "pairKey": "empty.run-pause-resume-stop",
+      "field": "empty",
+      "action": "run-pause-resume-stop",
+      "baselineIndex": 5,
+      "match": {
+        "fixtureLabel": "empty-1.2x2.4-original-0objects",
+        "scenario": "run-pause-resume-stop-open-complete",
+        "requestedWindowMs": 10000
+      },
+      "operation": {
+        "trustedEventCounts": {
+          "pointerdown": 4,
+          "pointerup": 4
+        }
+      }
+    },
+    {
+      "pairKey": "empty.tabs",
+      "field": "empty",
+      "action": "tabs",
+      "baselineIndex": 7,
+      "match": {
+        "fixtureLabel": "empty-1.2x2.4-original-0objects",
+        "scenario": "tabs-8-transitions",
+        "requestedWindowMs": 30000
+      },
+      "operation": {
+        "trustedEventCounts": {
+          "pointerdown": 8,
+          "pointerup": 8
+        },
+        "transitions": 8
+      }
+    },
+    {
+      "pairKey": "empty.idle-after-tabs",
+      "field": "empty",
+      "action": "idle-after-tabs",
+      "baselineIndex": 8,
+      "match": {
+        "fixtureLabel": "empty-1.2x2.4-original-0objects",
+        "scenario": "idle-after-tabs",
+        "requestedWindowMs": 10000
+      },
+      "operation": {
+        "trustedEventCounts": {},
+        "idleEventPolicy": {
+          "mode": "reject-any-recorded-trusted-event",
+          "pointerMove": "Rejected too: hover may create measurable work.",
+          "recordedProbeEvents": [
+            "pointerdown",
+            "pointermove",
+            "pointerup",
+            "wheel",
+            "keydown",
+            "beforeinput",
+            "input"
+          ]
+        }
+      }
+    },
+    {
+      "pairKey": "empty.object-drag",
+      "field": "empty",
+      "action": "object-drag",
+      "baselineIndex": 10,
+      "match": {
+        "fixtureLabel": "empty-1.2x2.4-plus-one-QA-book",
+        "scenario": "object-drag-book-100px-confirmed",
+        "requestedWindowMs": 10000
+      },
+      "operation": {
+        "trustedEventCounts": {
+          "pointerdown": 1,
+          "pointerup": 1
+        },
+        "horizontalScreenPixels": 100,
+        "camera": "perspective",
+        "confirmationScreenshots": [
+          "s6-baseline-empty-drag-before.png",
+          "s6-baseline-empty-drag-after.png",
+          "s6-baseline-empty-drag-confirmed.png"
+        ]
+      }
+    },
+    {
+      "pairKey": "lab.idle-open",
+      "field": "lab",
+      "action": "idle-open",
+      "baselineIndex": 11,
+      "match": {
+        "fixtureLabel": "lab-5x5-original-17objects-6lines",
+        "scenario": "idle-open",
+        "requestedWindowMs": 10000
+      },
+      "operation": {
+        "trustedEventCounts": {},
+        "idleEventPolicy": {
+          "mode": "reject-any-recorded-trusted-event",
+          "pointerMove": "Rejected too: hover may create measurable work.",
+          "recordedProbeEvents": [
+            "pointerdown",
+            "pointermove",
+            "pointerup",
+            "wheel",
+            "keydown",
+            "beforeinput",
+            "input"
+          ]
+        }
+      }
+    },
+    {
+      "pairKey": "lab.camera",
+      "field": "lab",
+      "action": "camera",
+      "baselineIndex": 12,
+      "match": {
+        "fixtureLabel": "lab-5x5-original-17objects-6lines",
+        "scenario": "camera-rotate-4-drags-open",
+        "requestedWindowMs": 10000
+      },
+      "operation": {
+        "trustedEventCounts": {
+          "pointerdown": 4,
+          "pointerup": 4
+        },
+        "drags": 4,
+        "offsetFrom": [
+          620,
+          348
+        ],
+        "offsetTo": [
+          720,
+          378
+        ],
+        "sequence": "forward, reverse, forward, reverse",
+        "coordinateSource": "Controller-recorded cloud CUA offsets; not inferred from timing JSON."
+      }
+    },
+    {
+      "pairKey": "lab.idle-closed",
+      "field": "lab",
+      "action": "idle-closed",
+      "baselineIndex": 13,
+      "match": {
+        "fixtureLabel": "lab-5x5-original-17objects-6lines",
+        "scenario": "idle-related-views-closed",
+        "requestedWindowMs": 10000
+      },
+      "operation": {
+        "trustedEventCounts": {},
+        "idleEventPolicy": {
+          "mode": "reject-any-recorded-trusted-event",
+          "pointerMove": "Rejected too: hover may create measurable work.",
+          "recordedProbeEvents": [
+            "pointerdown",
+            "pointermove",
+            "pointerup",
+            "wheel",
+            "keydown",
+            "beforeinput",
+            "input"
+          ]
+        }
+      }
+    },
+    {
+      "pairKey": "lab.typing",
+      "field": "lab",
+      "action": "typing",
+      "baselineIndex": 16,
+      "match": {
+        "fixtureLabel": "lab-5x5-original-17objects-6lines",
+        "scenario": "code-typing-control-string-chunks8",
+        "requestedWindowMs": 10000
+      },
+      "operation": {
+        "trustedEventCounts": {
+          "input": 58,
+          "beforeinput": 57
+        },
+        "text": "\n// S6_Ввод_АБВГДЕЖЗ_0123456789_abcdefghijklmnopqrstuvwxyz",
+        "unicodeCodepointsIncludingLeadingLF": 58,
+        "unicodeCodepointsExcludingLeadingLF": 57,
+        "operatorMethod": "Same text entered in eight UI chunks."
+      }
+    },
+    {
+      "pairKey": "lab.run-pause-resume-stop",
+      "field": "lab",
+      "action": "run-pause-resume-stop",
+      "baselineIndex": 17,
+      "match": {
+        "fixtureLabel": "lab-5x5-original-17objects-6lines",
+        "scenario": "run-pause-resume-stop-open-complete",
+        "requestedWindowMs": 10000
+      },
+      "operation": {
+        "trustedEventCounts": {
+          "pointerdown": 4,
+          "pointerup": 4
+        }
+      }
+    },
+    {
+      "pairKey": "lab.tabs",
+      "field": "lab",
+      "action": "tabs",
+      "baselineIndex": 18,
+      "match": {
+        "fixtureLabel": "lab-5x5-original-17objects-6lines",
+        "scenario": "tabs-8-transitions",
+        "requestedWindowMs": 30000
+      },
+      "operation": {
+        "trustedEventCounts": {
+          "pointerdown": 8,
+          "pointerup": 8
+        },
+        "transitions": 8
+      }
+    },
+    {
+      "pairKey": "lab.idle-after-tabs",
+      "field": "lab",
+      "action": "idle-after-tabs",
+      "baselineIndex": 19,
+      "match": {
+        "fixtureLabel": "lab-5x5-original-17objects-6lines",
+        "scenario": "idle-after-tabs",
+        "requestedWindowMs": 10000
+      },
+      "operation": {
+        "trustedEventCounts": {},
+        "idleEventPolicy": {
+          "mode": "reject-any-recorded-trusted-event",
+          "pointerMove": "Rejected too: hover may create measurable work.",
+          "recordedProbeEvents": [
+            "pointerdown",
+            "pointermove",
+            "pointerup",
+            "wheel",
+            "keydown",
+            "beforeinput",
+            "input"
+          ]
+        }
+      }
+    },
+    {
+      "pairKey": "lab.object-drag",
+      "field": "lab",
+      "action": "object-drag",
+      "baselineIndex": 20,
+      "match": {
+        "fixtureLabel": "lab-5x5-plus-one-QA-book",
+        "scenario": "object-drag-book-100px-confirmed",
+        "requestedWindowMs": 10000
+      },
+      "operation": {
+        "trustedEventCounts": {
+          "pointerdown": 1,
+          "pointerup": 1
+        },
+        "horizontalScreenPixels": 100,
+        "camera": "top",
+        "confirmationScreenshots": [
+          "s6-baseline-lab-drag.png"
+        ]
+      }
+    },
+    {
+      "pairKey": "campus.idle-open",
+      "field": "campus",
+      "action": "idle-open",
+      "baselineIndex": 21,
+      "match": {
+        "fixtureLabel": "campus-v24-10x10-original-58objects-95lines",
+        "scenario": "idle-open",
+        "requestedWindowMs": 10000
+      },
+      "operation": {
+        "trustedEventCounts": {},
+        "idleEventPolicy": {
+          "mode": "reject-any-recorded-trusted-event",
+          "pointerMove": "Rejected too: hover may create measurable work.",
+          "recordedProbeEvents": [
+            "pointerdown",
+            "pointermove",
+            "pointerup",
+            "wheel",
+            "keydown",
+            "beforeinput",
+            "input"
+          ]
+        }
+      }
+    },
+    {
+      "pairKey": "campus.camera",
+      "field": "campus",
+      "action": "camera",
+      "baselineIndex": 23,
+      "match": {
+        "fixtureLabel": "campus-v24-10x10-original-58objects-95lines",
+        "scenario": "camera-rotate-4-drags-open-30s",
+        "requestedWindowMs": 30000
+      },
+      "operation": {
+        "trustedEventCounts": {
+          "pointerdown": 4,
+          "pointerup": 4
+        },
+        "drags": 4,
+        "offsetFrom": [
+          620,
+          348
+        ],
+        "offsetTo": [
+          720,
+          378
+        ],
+        "sequence": "forward, reverse, forward, reverse",
+        "coordinateSource": "Controller-recorded cloud CUA offsets; not inferred from timing JSON."
+      }
+    },
+    {
+      "pairKey": "campus.idle-closed",
+      "field": "campus",
+      "action": "idle-closed",
+      "baselineIndex": 24,
+      "match": {
+        "fixtureLabel": "campus-v24-10x10-original-58objects-95lines",
+        "scenario": "idle-related-views-closed",
+        "requestedWindowMs": 10000
+      },
+      "operation": {
+        "trustedEventCounts": {},
+        "idleEventPolicy": {
+          "mode": "reject-any-recorded-trusted-event",
+          "pointerMove": "Rejected too: hover may create measurable work.",
+          "recordedProbeEvents": [
+            "pointerdown",
+            "pointermove",
+            "pointerup",
+            "wheel",
+            "keydown",
+            "beforeinput",
+            "input"
+          ]
+        }
+      }
+    },
+    {
+      "pairKey": "campus.typing",
+      "field": "campus",
+      "action": "typing",
+      "baselineIndex": 26,
+      "match": {
+        "fixtureLabel": "campus-v24-10x10-original-58objects-95lines",
+        "scenario": "code-typing-11chars-individual-20s",
+        "requestedWindowMs": 20000
+      },
+      "operation": {
+        "trustedEventCounts": {
+          "input": 11,
+          "beforeinput": 10
+        },
+        "text": "\n//S6_12345",
+        "unicodeCodepointsIncludingLeadingLF": 11,
+        "unicodeCodepointsExcludingLeadingLF": 10,
+        "operatorMethod": "Eleven characters entered individually."
+      }
+    },
+    {
+      "pairKey": "campus.run-pause-resume-stop",
+      "field": "campus",
+      "action": "run-pause-resume-stop",
+      "baselineIndex": 27,
+      "match": {
+        "fixtureLabel": "campus-v24-10x10-original-58objects-95lines",
+        "scenario": "run-pause-resume-stop-open-complete",
+        "requestedWindowMs": 10000
+      },
+      "operation": {
+        "trustedEventCounts": {
+          "pointerdown": 4,
+          "pointerup": 4
+        }
+      }
+    },
+    {
+      "pairKey": "campus.tabs",
+      "field": "campus",
+      "action": "tabs",
+      "baselineIndex": 28,
+      "match": {
+        "fixtureLabel": "campus-v24-10x10-original-58objects-95lines",
+        "scenario": "tabs-8-transitions",
+        "requestedWindowMs": 30000
+      },
+      "operation": {
+        "trustedEventCounts": {
+          "pointerdown": 8,
+          "pointerup": 8
+        },
+        "transitions": 8
+      }
+    },
+    {
+      "pairKey": "campus.idle-after-tabs",
+      "field": "campus",
+      "action": "idle-after-tabs",
+      "baselineIndex": 29,
+      "match": {
+        "fixtureLabel": "campus-v24-10x10-original-58objects-95lines",
+        "scenario": "idle-after-tabs",
+        "requestedWindowMs": 10000
+      },
+      "operation": {
+        "trustedEventCounts": {},
+        "idleEventPolicy": {
+          "mode": "reject-any-recorded-trusted-event",
+          "pointerMove": "Rejected too: hover may create measurable work.",
+          "recordedProbeEvents": [
+            "pointerdown",
+            "pointermove",
+            "pointerup",
+            "wheel",
+            "keydown",
+            "beforeinput",
+            "input"
+          ]
+        }
+      }
+    },
+    {
+      "pairKey": "campus.object-drag",
+      "field": "campus",
+      "action": "object-drag",
+      "baselineIndex": 31,
+      "match": {
+        "fixtureLabel": "campus-v24-10x10-plus-one-QA-book",
+        "scenario": "object-drag-book-100px-top-zoom1",
+        "requestedWindowMs": 10000
+      },
+      "operation": {
+        "trustedEventCounts": {
+          "pointerdown": 1,
+          "pointerup": 1
+        },
+        "horizontalScreenPixels": 100,
+        "camera": "top plus one PageUp zoom",
+        "confirmationScreenshots": [
+          "s6-baseline-campus-drag-confirmed.png"
+        ]
+      }
+    }
+  ],
+  "candidateState": "NOT_SUPPLIED",
+  "candidateAutomaticPairing": "Exact fixtureLabel/scenario/requestedWindowMs. Any retries, renamed labels or extra windows require an explicit candidate-selection file; never choose the fastest sample.",
+  "selectionAuthority": "Controller /root task assignment; exclusions classify incomplete real UI operations, not performance outliers.",
+  "environment": {
+    "browser": "Chrome 156 on cloud Linux",
+    "productViewport": [
+      1280,
+      720
+    ],
+    "dpr": 1,
+    "rendererObservation": "Canvas3D software scene renderer; actual observed DOM contexts in raw windows are 2d. No owner GPU or GPU completion measurement.",
+    "parentViewport": [
+      1363,
+      936
+    ]
+  },
+  "limitations": [
+    "One usable window per field/action; descriptive comparison, no statistical significance or repeatability claim.",
+    "Different actions and fields have different 10/20/30-second requested windows; compare only the preregistered corresponding pair.",
+    "Canvas/callback IDs are iframe-local; canvas identity capacity is 512 and later canvases share ID 0. ID growth or group count cannot establish live-resource growth or leaks.",
+    "Closing related views changes the main-canvas width: open versus closed is a UI-state comparison with geometry recorded, not a pure hidden-renderer isolation experiment.",
+    "Event Timing is thresholded at 16 ms, quantized, possibly boundary-incomplete and may contain several events from one interaction; reported percentiles apply only to captured entries.",
+    "Callback spans are inclusive synchronous performance.now elapsed times including update/render/probe; not an isolated renderer cost or CPU utilization measurement.",
+    "Do not add callback CPU, native canvas-call CPU, long-task and long-animation-frame totals because they overlap.",
+    "Browser RAF cadence is scheduling, not completed GPU-frame throughput. Pure renderer and GPU completion timing remain NOT_MEASURED.",
+    "Operator labels identify fixture intent; paired metadata does not prove equal exported project bytes. Actual source/fixture/provenance receipts remain separate.",
+    "Reviewer micro-drift study is separately preserved; timing differences alone are not a leak finding."
+  ]
+}

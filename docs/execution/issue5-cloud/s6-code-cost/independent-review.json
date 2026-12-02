@@ -1,0 +1,24 @@
+{
+  "reviewer": "/root/reviewer",
+  "capturedAt": "2026-12-02T10:38:15.591923+00:00",
+  "verdict": "PASS",
+  "scope": "Read-only isolated S6 cache prototype; not integrated S5+S6 or final browser acceptance",
+  "sourceSha256": {
+    "src/main.js": "290ec913ea7f31b7395954e25a200806e55bc740d7dd98204cb54f7fc77c77cb",
+    "src/project-saved-state-v25.js": "a22d8165ff94ff6cfa8de01b4a1f12d7296f95b8041e75994dac3a243b059e12"
+  },
+  "independentTests": {
+    "passed": 12,
+    "failed": 0,
+    "method": "Actual optimization-regression.mjs imported read-only with report writer removed; product and reports not changed"
+  },
+  "findings": [
+    "Canonical baseline advances only after successful save.",
+    "guard.run remains authoritative fresh complete snapshots and does not rely on cached remainder.",
+    "Obsolete asynchronous decisions fail closed.",
+    "finally/save/pause/field-metadata invalidation is correct.",
+    "Running Blocks layout fast path uses full comparison.",
+    "Program-only fast path keeps normalizeProgramUi and independent workspace identities."
+  ],
+  "integration": "Apply only four main hunks plus guard over S5; do not copy old full main."
+}

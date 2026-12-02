@@ -1,0 +1,28 @@
+✔ rejected editor buffers block actual Save, Play, tab changes and workspace destruction (22.490977ms)
+✔ actual Save reports failure without clearing dirty state and succeeds only after storage accepts it (318.004306ms)
+✔ Ctrl/Cmd+S inside the real source editor saves the complete project and prevents browser Save As (454.958502ms)
+✔ physical Ctrl/Cmd+S saves Russian-layout source and ignores composition and Alt (194.354521ms)
+✔ project Save flushes an uncommitted editor value before serializing local storage (113.528849ms)
+✔ capture Save crosses a Blockly input stopPropagation boundary and retains block workspaces (84.477912ms)
+✔ Save ignores hidden views and rejects a conflicting visible buffer without overwriting a newer draft (88.630292ms)
+✔ native unfinished numeric field commits through the production Scratch save without closing a different workspace (102.738602ms)
+✔ Save shortcut teardown and unrelated editor shortcuts preserve their event behavior (5.856504ms)
+✔ student file roundtrip retains both languages for all robot families while excluding every bank graph (2.522418ms)
+✔ actual Arduino VM ADC reads KY-033 DO voltage rather than a fabricated continuous AO signal (4.386037ms)
+✔ fixed-wiring input disconnection, pull-up, Uno aliases and legacy AO have explicit distinct semantics (1.536535ms)
+✔ installed AO reflection stays continuous while digital-only DO rejects the reflection command (1.283001ms)
+✔ actual text patch validation rejects an oversized draft set before changing execution or accepted state (12.248758ms)
+✔ actual Play and physics dispatch execute the visible text with no hidden block workspace (44.444061ms)
+✔ actual source pause/resume preserves time, while a text edit starts the newly visible program (20.939681ms)
+✔ switching source to blocks resets execution authority and uses the current authored block graph (17.877256ms)
+✔ actual Play refuses invalid source before starting any otherwise valid block program (6.078782ms)
+✔ native representation selection atomically changes control/language and clears paused execution and stale arm resume targets (297.532115ms)
+✔ live arm tool feedback and editor recreation keep the running source stable while edits still restart actual execution (248.930504ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3524.027252

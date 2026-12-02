@@ -1,0 +1,2757 @@
+{
+  "suite": "s6-code-cost",
+  "capturedAt": "2026-12-02T10:34:08.880Z",
+  "environment": {
+    "node": "v24.22.3",
+    "v8": "13.6.233.17-node.63",
+    "platform": "linux",
+    "arch": "x64",
+    "cpuModel": "AMD EPYC 9V74 80-Core Processor",
+    "logicalCpuCount": 9,
+    "osRelease": "6.18.64",
+    "memoryGiB": 9.733627319335938,
+    "cgroupCpuMax": null,
+    "cgroupMemoryMax": null,
+    "renderer": "none; host handler microbenchmark",
+    "viewport": null,
+    "dpr": null
+  },
+  "baselineCommit": "2e16bcdfb4271b42759a0fe4a7bb07d0d851ec16",
+  "currentCheckoutHead": "56dddf282b74449ec2478cfe548398703eb8812c",
+  "currentBinding": "Exact isolated working-source snapshot; parent will bind this SHA set to its checkpoint",
+  "methodology": {
+    "scope": "Actual extracted main mergePatch codeDraft fast path. Real version-matched normalizers and source/block resets; current actual projectData/compactRobot/updateProjectDirty/createSavedProjectGuard. Simulation idle. No rendering, DOM editor layout, highlighting, canvas, RAF, browser paint or sensor work is included.",
+    "input": "One active mobile/simple/Python draft. Preallocated fixed-size synthetic Cyrillic source strings, final 8 characters edited; patch construction excluded. Short 1024 and long100000 UTF16 code units. No compilation or external fonts.",
+    "timing": {
+      "warmup": 100,
+      "blocks": 5,
+      "samplesPerBlock": 200,
+      "totalSamplesPerRow": 1000,
+      "clock": "performance.now wall time per host callback; block process CPU separately recorded",
+      "order": "Scene and version order reversed on alternating rounds; explicit GC only before each block, outside samples. Ordinary GC may occur inside samples."
+    },
+    "allocation": {
+      "events": 600,
+      "samplingInterval": 32768,
+      "method": "V8 HeapProfiler sampling in a separate pass, with minor/major-collected allocations retained in the sample. sampledBytes/input is an estimate, not exact allocated bytes. Net retained heap is noisy and does not establish a leak."
+    },
+    "attribution": "Separate 50-input run with wrappers calling exact real functions; nested time is inclusive. A separate single-input pass estimates copied content by JSON size, not physical heap bytes; that JSON sizing is excluded from attribution timing. Diagnostic counters are excluded from timing/allocation runs.",
+    "limits": "Shared managed cloud CPU; no hard real-time guarantee, hardware GPU or browser response claim. Baseline S1 host fast path has no host normalizeProgramUi call; current validation is kept and timed. The5x5 condition uses native lab content expanded through actual changeFieldSetting(size,5); the source catalogue lab itself is2.4x2.4. All paths use the same scene blobs and sources are isolated against concurrent root edits."
+  },
+  "rows": [
+    {
+      "variant": "baseline",
+      "fieldId": "empty",
+      "presetNativeSize": [
+        1.2,
+        2.4
+      ],
+      "preparation": "Unchanged native preset",
+      "width": 1.2,
+      "depth": 2.4,
+      "objects": 0,
+      "lines": 0,
+      "points": 0,
+      "sceneJsonBytes": 337,
+      "textUtf16Units": 1024,
+      "textUtf8Bytes": 1837,
+      "sceneSha256": "aa53635bf22693a6c0d01eeee3f3566cef8b0f9bd75588285571b800e1bb6fd8",
+      "timing": {
+        "samples": 1000,
+        "p50Ms": 0.0013419999995676335,
+        "p95Ms": 0.0016630000009172363,
+        "p99Ms": 0.006358999999065418,
+        "meanMs": 0.0016918820000273627,
+        "maxMs": 0.06321300000126939
+      },
+      "timingBlocks": [
+        {
+          "round": 0,
+          "wallMs": 0.5096519999997327,
+          "cpuUserMs": 0.836,
+          "cpuSystemMs": 0.383,
+          "events": 200
+        },
+        {
+          "round": 1,
+          "wallMs": 0.3278630000004341,
+          "cpuUserMs": 0.33,
+          "cpuSystemMs": 0,
+          "events": 200
+        },
+        {
+          "round": 2,
+          "wallMs": 0.38510800000040035,
+          "cpuUserMs": 0.387,
+          "cpuSystemMs": 0,
+          "events": 200
+        },
+        {
+          "round": 3,
+          "wallMs": 0.40575800000078743,
+          "cpuUserMs": 0.31,
+          "cpuSystemMs": 0.099,
+          "events": 200
+        },
+        {
+          "round": 4,
+          "wallMs": 0.30432899999868823,
+          "cpuUserMs": 0.234,
+          "cpuSystemMs": 0.074,
+          "events": 200
+        }
+      ],
+      "allocation": {
+        "events": 600,
+        "samplingInterval": 32768,
+        "samples": 2,
+        "sampledBytes": 65632,
+        "sampledBytesPerInput": 109.38666666666667,
+        "heapBeforeBytes": 266414440,
+        "heapBeforeStopBytes": 266642656,
+        "heapAfterGcBytes": 266433328,
+        "netRetainedHeapDeltaBytes": 18888,
+        "topAllocationSites": [
+          {
+            "function": "keys",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 65576
+          }
+        ]
+      },
+      "diagnostic": {
+        "events": 50,
+        "normalizerCalls": 0,
+        "normalizerMs": 0,
+        "dirtyCalls": 0,
+        "dirtyMs": 0,
+        "projectDataCalls": 0,
+        "projectDataMs": 0,
+        "cloneCalls": 0,
+        "cloneMs": 0,
+        "clonedJsonBytes": 0,
+        "saveIndicatorCalls": 50,
+        "renderCalls": 0
+      },
+      "copyVolume": {
+        "events": 1,
+        "clonedJsonBytes": 0,
+        "cloneCalls": 0
+      }
+    },
+    {
+      "variant": "current",
+      "fieldId": "empty",
+      "presetNativeSize": [
+        1.2,
+        2.4
+      ],
+      "preparation": "Unchanged native preset",
+      "width": 1.2,
+      "depth": 2.4,
+      "objects": 0,
+      "lines": 0,
+      "points": 0,
+      "sceneJsonBytes": 337,
+      "textUtf16Units": 1024,
+      "textUtf8Bytes": 1837,
+      "sceneSha256": "aa53635bf22693a6c0d01eeee3f3566cef8b0f9bd75588285571b800e1bb6fd8",
+      "timing": {
+        "samples": 1000,
+        "p50Ms": 0.09433899999930873,
+        "p95Ms": 0.19152199999916775,
+        "p99Ms": 0.36062199999832956,
+        "meanMs": 0.11251947300005304,
+        "maxMs": 1.3281580000002577
+      },
+      "timingBlocks": [
+        {
+          "round": 0,
+          "wallMs": 20.017812999999478,
+          "cpuUserMs": 30.053,
+          "cpuSystemMs": 0,
+          "events": 200
+        },
+        {
+          "round": 1,
+          "wallMs": 23.395182000000204,
+          "cpuUserMs": 34.876,
+          "cpuSystemMs": 0,
+          "events": 200
+        },
+        {
+          "round": 2,
+          "wallMs": 28.651991999999154,
+          "cpuUserMs": 41.66,
+          "cpuSystemMs": 0,
+          "events": 200
+        },
+        {
+          "round": 3,
+          "wallMs": 20.63923900000009,
+          "cpuUserMs": 28.228,
+          "cpuSystemMs": 2.671,
+          "events": 200
+        },
+        {
+          "round": 4,
+          "wallMs": 20.205588999997417,
+          "cpuUserMs": 30.098,
+          "cpuSystemMs": 0,
+          "events": 200
+        }
+      ],
+      "allocation": {
+        "events": 600,
+        "samplingInterval": 32768,
+        "samples": 2719,
+        "sampledBytes": 92365488,
+        "sampledBytesPerInput": 153942.48,
+        "heapBeforeBytes": 266917216,
+        "heapBeforeStopBytes": 294256072,
+        "heapAfterGcBytes": 267061928,
+        "netRetainedHeapDeltaBytes": 144712,
+        "topAllocationSites": [
+          {
+            "function": "(anonymous)",
+            "url": "current/src/project-saved-state-v25.js",
+            "line": 10,
+            "sampledBytes": 13114880
+          },
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 9459384
+          },
+          {
+            "function": "changedProjectSlicesV25",
+            "url": "current/src/project-saved-state-v25.js",
+            "line": 41,
+            "sampledBytes": 9010448
+          },
+          {
+            "function": "(anonymous)",
+            "url": "current/src/project-saved-state-v25.js",
+            "line": 10,
+            "sampledBytes": 8196224
+          },
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 6299368
+          },
+          {
+            "function": "sort",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 5787416
+          },
+          {
+            "function": "sort",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 5748976
+          },
+          {
+            "function": "structuredClone",
+            "url": "node:internal/worker/js_transferable",
+            "line": 113,
+            "sampledBytes": 4455680
+          },
+          {
+            "function": "(anonymous)",
+            "url": "current/src/project-saved-state-v25.js",
+            "line": 10,
+            "sampledBytes": 3443280
+          },
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 2495776
+          },
+          {
+            "function": "(anonymous)",
+            "url": "current/src/project-saved-state-v25.js",
+            "line": 10,
+            "sampledBytes": 2493296
+          },
+          {
+            "function": "structuredClone",
+            "url": "node:internal/worker/js_transferable",
+            "line": 113,
+            "sampledBytes": 2133200
+          }
+        ]
+      },
+      "diagnostic": {
+        "events": 50,
+        "normalizerCalls": 50,
+        "normalizerMs": 0.0715549999695213,
+        "dirtyCalls": 50,
+        "dirtyMs": 5.529169999987062,
+        "projectDataCalls": 50,
+        "projectDataMs": 1.5770469999952184,
+        "cloneCalls": 600,
+        "cloneMs": 1.2793630000160192,
+        "clonedJsonBytes": 0,
+        "saveIndicatorCalls": 50,
+        "renderCalls": 0
+      },
+      "copyVolume": {
+        "events": 1,
+        "clonedJsonBytes": 3941,
+        "cloneCalls": 12
+      }
+    },
+    {
+      "variant": "optimized",
+      "fieldId": "empty",
+      "presetNativeSize": [
+        1.2,
+        2.4
+      ],
+      "preparation": "Unchanged native preset",
+      "width": 1.2,
+      "depth": 2.4,
+      "objects": 0,
+      "lines": 0,
+      "points": 0,
+      "sceneJsonBytes": 337,
+      "textUtf16Units": 1024,
+      "textUtf8Bytes": 1837,
+      "sceneSha256": "aa53635bf22693a6c0d01eeee3f3566cef8b0f9bd75588285571b800e1bb6fd8",
+      "timing": {
+        "samples": 1000,
+        "p50Ms": 0.012809000000743254,
+        "p95Ms": 0.015282999998817104,
+        "p99Ms": 0.059698000000025786,
+        "meanMs": 0.014219374999954197,
+        "maxMs": 0.1484889999992447
+      },
+      "timingBlocks": [
+        {
+          "round": 0,
+          "wallMs": 2.941957000000002,
+          "cpuUserMs": 10.377,
+          "cpuSystemMs": 0,
+          "events": 200
+        },
+        {
+          "round": 1,
+          "wallMs": 2.881518000000142,
+          "cpuUserMs": 11.15,
+          "cpuSystemMs": 0,
+          "events": 200
+        },
+        {
+          "round": 2,
+          "wallMs": 2.970919999999751,
+          "cpuUserMs": 11.184,
+          "cpuSystemMs": 0,
+          "events": 200
+        },
+        {
+          "round": 3,
+          "wallMs": 2.8111549999994168,
+          "cpuUserMs": 8.484,
+          "cpuSystemMs": 1.418,
+          "events": 200
+        },
+        {
+          "round": 4,
+          "wallMs": 2.738717000000179,
+          "cpuUserMs": 9.128,
+          "cpuSystemMs": 0,
+          "events": 200
+        }
+      ],
+      "allocation": {
+        "events": 600,
+        "samplingInterval": 32768,
+        "samples": 481,
+        "sampledBytes": 16188592,
+        "sampledBytesPerInput": 26980.986666666668,
+        "heapBeforeBytes": 267222440,
+        "heapBeforeStopBytes": 283853976,
+        "heapAfterGcBytes": 266998632,
+        "netRetainedHeapDeltaBytes": -223808,
+        "topAllocationSites": [
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 1857960
+          },
+          {
+            "function": "changedProgram",
+            "url": "optimized/src/project-saved-state-v25.js",
+            "line": 80,
+            "sampledBytes": 1851520
+          },
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 1818968
+          },
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 1251616
+          },
+          {
+            "function": "stableProjectValueV25",
+            "url": "optimized/src/project-saved-state-v25.js",
+            "line": 6,
+            "sampledBytes": 1180824
+          },
+          {
+            "function": "(anonymous)",
+            "url": "optimized/src/project-saved-state-v25.js",
+            "line": 10,
+            "sampledBytes": 950752
+          },
+          {
+            "function": "sort",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 892744
+          },
+          {
+            "function": "stableProjectValueV25",
+            "url": "optimized/src/project-saved-state-v25.js",
+            "line": 6,
+            "sampledBytes": 852576
+          },
+          {
+            "function": "sort",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 695392
+          },
+          {
+            "function": "stableProjectValueV25",
+            "url": "optimized/src/project-saved-state-v25.js",
+            "line": 6,
+            "sampledBytes": 590216
+          },
+          {
+            "function": "(anonymous)",
+            "url": "optimized/src/project-saved-state-v25.js",
+            "line": 10,
+            "sampledBytes": 590144
+          },
+          {
+            "function": "sort",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 494760
+          }
+        ]
+      },
+      "diagnostic": {
+        "events": 50,
+        "normalizerCalls": 50,
+        "normalizerMs": 0.04227299999911338,
+        "dirtyCalls": 50,
+        "dirtyMs": 0.6884959999879356,
+        "projectDataCalls": 0,
+        "projectDataMs": 0,
+        "cloneCalls": 0,
+        "cloneMs": 0,
+        "clonedJsonBytes": 0,
+        "saveIndicatorCalls": 50,
+        "renderCalls": 0
+      },
+      "copyVolume": {
+        "events": 1,
+        "clonedJsonBytes": 0,
+        "cloneCalls": 0
+      }
+    },
+    {
+      "variant": "baseline",
+      "fieldId": "empty",
+      "presetNativeSize": [
+        1.2,
+        2.4
+      ],
+      "preparation": "Unchanged native preset",
+      "width": 1.2,
+      "depth": 2.4,
+      "objects": 0,
+      "lines": 0,
+      "points": 0,
+      "sceneJsonBytes": 337,
+      "textUtf16Units": 100000,
+      "textUtf8Bytes": 179995,
+      "sceneSha256": "aa53635bf22693a6c0d01eeee3f3566cef8b0f9bd75588285571b800e1bb6fd8",
+      "timing": {
+        "samples": 1000,
+        "p50Ms": 0.0013519999993150122,
+        "p95Ms": 0.0016329999998561107,
+        "p99Ms": 0.0030750000005355105,
+        "meanMs": 0.001539042999977937,
+        "maxMs": 0.029112999999597378
+      },
+      "timingBlocks": [
+        {
+          "round": 0,
+          "wallMs": 0.38190300000042043,
+          "cpuUserMs": 0.387,
+          "cpuSystemMs": 0,
+          "events": 200
+        },
+        {
+          "round": 1,
+          "wallMs": 0.307502999999997,
+          "cpuUserMs": 0.23,
+          "cpuSystemMs": 0.081,
+          "events": 200
+        },
+        {
+          "round": 2,
+          "wallMs": 0.3285940000005212,
+          "cpuUserMs": 0.248,
+          "cpuSystemMs": 0.083,
+          "events": 200
+        },
+        {
+          "round": 3,
+          "wallMs": 0.30366700000013225,
+          "cpuUserMs": 0.233,
+          "cpuSystemMs": 0.074,
+          "events": 200
+        },
+        {
+          "round": 4,
+          "wallMs": 0.30624100000204635,
+          "cpuUserMs": 0.234,
+          "cpuSystemMs": 0.073,
+          "events": 200
+        }
+      ],
+      "allocation": {
+        "events": 600,
+        "samplingInterval": 32768,
+        "samples": 1,
+        "sampledBytes": 32816,
+        "sampledBytesPerInput": 54.693333333333335,
+        "heapBeforeBytes": 267008616,
+        "heapBeforeStopBytes": 267233448,
+        "heapAfterGcBytes": 266967760,
+        "netRetainedHeapDeltaBytes": -40856,
+        "topAllocationSites": [
+          {
+            "function": "keys",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 32816
+          }
+        ]
+      },
+      "diagnostic": {
+        "events": 50,
+        "normalizerCalls": 0,
+        "normalizerMs": 0,
+        "dirtyCalls": 0,
+        "dirtyMs": 0,
+        "projectDataCalls": 0,
+        "projectDataMs": 0,
+        "cloneCalls": 0,
+        "cloneMs": 0,
+        "clonedJsonBytes": 0,
+        "saveIndicatorCalls": 50,
+        "renderCalls": 0
+      },
+      "copyVolume": {
+        "events": 1,
+        "clonedJsonBytes": 0,
+        "cloneCalls": 0
+      }
+    },
+    {
+      "variant": "current",
+      "fieldId": "empty",
+      "presetNativeSize": [
+        1.2,
+        2.4
+      ],
+      "preparation": "Unchanged native preset",
+      "width": 1.2,
+      "depth": 2.4,
+      "objects": 0,
+      "lines": 0,
+      "points": 0,
+      "sceneJsonBytes": 337,
+      "textUtf16Units": 100000,
+      "textUtf8Bytes": 179995,
+      "sceneSha256": "aa53635bf22693a6c0d01eeee3f3566cef8b0f9bd75588285571b800e1bb6fd8",
+      "timing": {
+        "samples": 1000,
+        "p50Ms": 1.2172339999997348,
+        "p95Ms": 1.961131999999452,
+        "p99Ms": 5.484896000001754,
+        "meanMs": 1.4180094209999878,
+        "maxMs": 8.484377999999197
+      },
+      "timingBlocks": [
+        {
+          "round": 0,
+          "wallMs": 317.45892300000014,
+          "cpuUserMs": 184.966,
+          "cpuSystemMs": 150.369,
+          "events": 200
+        },
+        {
+          "round": 1,
+          "wallMs": 268.9687610000001,
+          "cpuUserMs": 145.933,
+          "cpuSystemMs": 134.484,
+          "events": 200
+        },
+        {
+          "round": 2,
+          "wallMs": 277.6247320000002,
+          "cpuUserMs": 153.205,
+          "cpuSystemMs": 137.272,
+          "events": 200
+        },
+        {
+          "round": 3,
+          "wallMs": 274.74815900000067,
+          "cpuUserMs": 134.134,
+          "cpuSystemMs": 148.776,
+          "events": 200
+        },
+        {
+          "round": 4,
+          "wallMs": 279.93064199999935,
+          "cpuUserMs": 148.824,
+          "cpuSystemMs": 139.111,
+          "events": 200
+        }
+      ],
+      "allocation": {
+        "events": 600,
+        "samplingInterval": 32768,
+        "samples": 8625,
+        "sampledBytes": 1447354008,
+        "sampledBytesPerInput": 2412256.68,
+        "heapBeforeBytes": 267240888,
+        "heapBeforeStopBytes": 320419152,
+        "heapAfterGcBytes": 267654112,
+        "netRetainedHeapDeltaBytes": 413224,
+        "topAllocationSites": [
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 256288064
+          },
+          {
+            "function": "different",
+            "url": "current/src/project-saved-state-v25.js",
+            "line": 42,
+            "sampledBytes": 256156800
+          },
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 227893304
+          },
+          {
+            "function": "(anonymous)",
+            "url": "current/src/project-saved-state-v25.js",
+            "line": 10,
+            "sampledBytes": 224777112
+          },
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 224662248
+          },
+          {
+            "function": "structuredClone",
+            "url": "node:internal/worker/js_transferable",
+            "line": 113,
+            "sampledBytes": 104447816
+          },
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 25794104
+          },
+          {
+            "function": "stableProjectValueV25",
+            "url": "current/src/project-saved-state-v25.js",
+            "line": 6,
+            "sampledBytes": 25410752
+          },
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 25384784
+          },
+          {
+            "function": "structuredClone",
+            "url": "node:internal/worker/js_transferable",
+            "line": 113,
+            "sampledBytes": 20454728
+          },
+          {
+            "function": "(anonymous)",
+            "url": "current/src/project-saved-state-v25.js",
+            "line": 10,
+            "sampledBytes": 15147248
+          },
+          {
+            "function": "(anonymous)",
+            "url": "current/src/project-saved-state-v25.js",
+            "line": 10,
+            "sampledBytes": 9081448
+          }
+        ]
+      },
+      "diagnostic": {
+        "events": 50,
+        "normalizerCalls": 50,
+        "normalizerMs": 0.25397599999632803,
+        "dirtyCalls": 50,
+        "dirtyMs": 70.96913199999835,
+        "projectDataCalls": 50,
+        "projectDataMs": 10.332773000009183,
+        "cloneCalls": 600,
+        "cloneMs": 9.891577000020334,
+        "clonedJsonBytes": 0,
+        "saveIndicatorCalls": 50,
+        "renderCalls": 0
+      },
+      "copyVolume": {
+        "events": 1,
+        "clonedJsonBytes": 186057,
+        "cloneCalls": 12
+      }
+    },
+    {
+      "variant": "optimized",
+      "fieldId": "empty",
+      "presetNativeSize": [
+        1.2,
+        2.4
+      ],
+      "preparation": "Unchanged native preset",
+      "width": 1.2,
+      "depth": 2.4,
+      "objects": 0,
+      "lines": 0,
+      "points": 0,
+      "sceneJsonBytes": 337,
+      "textUtf16Units": 100000,
+      "textUtf8Bytes": 179995,
+      "sceneSha256": "aa53635bf22693a6c0d01eeee3f3566cef8b0f9bd75588285571b800e1bb6fd8",
+      "timing": {
+        "samples": 1000,
+        "p50Ms": 0.5177330000005895,
+        "p95Ms": 0.814169999999649,
+        "p99Ms": 4.6865989999987505,
+        "meanMs": 0.6574208269999936,
+        "maxMs": 14.751613000000361
+      },
+      "timingBlocks": [
+        {
+          "round": 0,
+          "wallMs": 123.8499899999997,
+          "cpuUserMs": 56.914,
+          "cpuSystemMs": 75.872,
+          "events": 200
+        },
+        {
+          "round": 1,
+          "wallMs": 131.4991140000002,
+          "cpuUserMs": 86.653,
+          "cpuSystemMs": 53.28,
+          "events": 200
+        },
+        {
+          "round": 2,
+          "wallMs": 116.32024099999944,
+          "cpuUserMs": 62.872,
+          "cpuSystemMs": 62.608,
+          "events": 200
+        },
+        {
+          "round": 3,
+          "wallMs": 120.74779200000012,
+          "cpuUserMs": 74.867,
+          "cpuSystemMs": 51.927,
+          "events": 200
+        },
+        {
+          "round": 4,
+          "wallMs": 165.57410000000164,
+          "cpuUserMs": 104.221,
+          "cpuSystemMs": 94.289,
+          "events": 200
+        }
+      ],
+      "allocation": {
+        "events": 600,
+        "samplingInterval": 32768,
+        "samples": 3243,
+        "sampledBytes": 632866312,
+        "sampledBytesPerInput": 1054777.1866666668,
+        "heapBeforeBytes": 278338272,
+        "heapBeforeStopBytes": 303490032,
+        "heapAfterGcBytes": 277606816,
+        "netRetainedHeapDeltaBytes": -731456,
+        "topAllocationSites": [
+          {
+            "function": "changedProgram",
+            "url": "optimized/src/project-saved-state-v25.js",
+            "line": 80,
+            "sampledBytes": 125703416
+          },
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 125038720
+          },
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 124415880
+          },
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 124218984
+          },
+          {
+            "function": "stableProjectValueV25",
+            "url": "optimized/src/project-saved-state-v25.js",
+            "line": 6,
+            "sampledBytes": 124043104
+          },
+          {
+            "function": "sort",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 991680
+          },
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 835968
+          },
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 832288
+          },
+          {
+            "function": "(anonymous)",
+            "url": "optimized/src/project-saved-state-v25.js",
+            "line": 10,
+            "sampledBytes": 832064
+          },
+          {
+            "function": "stableProjectValueV25",
+            "url": "optimized/src/project-saved-state-v25.js",
+            "line": 6,
+            "sampledBytes": 786944
+          },
+          {
+            "function": "(anonymous)",
+            "url": "optimized/src/project-saved-state-v25.js",
+            "line": 10,
+            "sampledBytes": 688488
+          },
+          {
+            "function": "(anonymous)",
+            "url": "optimized/src/project-saved-state-v25.js",
+            "line": 10,
+            "sampledBytes": 688456
+          }
+        ]
+      },
+      "diagnostic": {
+        "events": 50,
+        "normalizerCalls": 50,
+        "normalizerMs": 0.1585270000177843,
+        "dirtyCalls": 50,
+        "dirtyMs": 30.13766300000134,
+        "projectDataCalls": 0,
+        "projectDataMs": 0,
+        "cloneCalls": 0,
+        "cloneMs": 0,
+        "clonedJsonBytes": 0,
+        "saveIndicatorCalls": 50,
+        "renderCalls": 0
+      },
+      "copyVolume": {
+        "events": 1,
+        "clonedJsonBytes": 0,
+        "cloneCalls": 0
+      }
+    },
+    {
+      "variant": "baseline",
+      "fieldId": "lab",
+      "presetNativeSize": [
+        2.4,
+        2.4
+      ],
+      "preparation": "Actual main changeFieldSetting(\"size\",5) before sampling; native lab preset is2.4x2.4",
+      "width": 5,
+      "depth": 5,
+      "objects": 17,
+      "lines": 6,
+      "points": 380,
+      "sceneJsonBytes": 23572,
+      "textUtf16Units": 1024,
+      "textUtf8Bytes": 1837,
+      "sceneSha256": "254b6e282eb8f1dd6ec14a856df54dfe45250cd7be8c3fad76c374a1fbe26c8d",
+      "timing": {
+        "samples": 1000,
+        "p50Ms": 0.0013020000005781185,
+        "p95Ms": 0.002193999999690277,
+        "p99Ms": 0.0025340000001961016,
+        "meanMs": 0.0016143099999799233,
+        "maxMs": 0.03258800000003248
+      },
+      "timingBlocks": [
+        {
+          "round": 0,
+          "wallMs": 0.49487000000044645,
+          "cpuUserMs": 0.505,
+          "cpuSystemMs": 0,
+          "events": 200
+        },
+        {
+          "round": 1,
+          "wallMs": 0.2904980000002979,
+          "cpuUserMs": 0.218,
+          "cpuSystemMs": 0.076,
+          "events": 200
+        },
+        {
+          "round": 2,
+          "wallMs": 0.3294350000014674,
+          "cpuUserMs": 0.332,
+          "cpuSystemMs": 0,
+          "events": 200
+        },
+        {
+          "round": 3,
+          "wallMs": 0.31226000000060594,
+          "cpuUserMs": 0.315,
+          "cpuSystemMs": 0,
+          "events": 200
+        },
+        {
+          "round": 4,
+          "wallMs": 0.2974880000001576,
+          "cpuUserMs": 0.226,
+          "cpuSystemMs": 0.073,
+          "events": 200
+        }
+      ],
+      "allocation": {
+        "events": 600,
+        "samplingInterval": 32768,
+        "samples": 11,
+        "sampledBytes": 360944,
+        "sampledBytesPerInput": 601.5733333333334,
+        "heapBeforeBytes": 278045064,
+        "heapBeforeStopBytes": 278291840,
+        "heapAfterGcBytes": 277860664,
+        "netRetainedHeapDeltaBytes": -184400,
+        "topAllocationSites": [
+          {
+            "function": "keys",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 295176
+          },
+          {
+            "function": "mergePatch",
+            "url": "evalmachine.<anonymous>",
+            "line": 15,
+            "sampledBytes": 32816
+          },
+          {
+            "function": "(anonymous)",
+            "url": "evalmachine.<anonymous>",
+            "line": 18,
+            "sampledBytes": 32784
+          }
+        ]
+      },
+      "diagnostic": {
+        "events": 50,
+        "normalizerCalls": 0,
+        "normalizerMs": 0,
+        "dirtyCalls": 0,
+        "dirtyMs": 0,
+        "projectDataCalls": 0,
+        "projectDataMs": 0,
+        "cloneCalls": 0,
+        "cloneMs": 0,
+        "clonedJsonBytes": 0,
+        "saveIndicatorCalls": 50,
+        "renderCalls": 0
+      },
+      "copyVolume": {
+        "events": 1,
+        "clonedJsonBytes": 0,
+        "cloneCalls": 0
+      }
+    },
+    {
+      "variant": "current",
+      "fieldId": "lab",
+      "presetNativeSize": [
+        2.4,
+        2.4
+      ],
+      "preparation": "Actual main changeFieldSetting(\"size\",5) before sampling; native lab preset is2.4x2.4",
+      "width": 5,
+      "depth": 5,
+      "objects": 17,
+      "lines": 6,
+      "points": 380,
+      "sceneJsonBytes": 23572,
+      "textUtf16Units": 1024,
+      "textUtf8Bytes": 1837,
+      "sceneSha256": "254b6e282eb8f1dd6ec14a856df54dfe45250cd7be8c3fad76c374a1fbe26c8d",
+      "timing": {
+        "samples": 1000,
+        "p50Ms": 0.7285439999996015,
+        "p95Ms": 0.9511929999998756,
+        "p99Ms": 1.4146560000008321,
+        "meanMs": 0.7648360009999952,
+        "maxMs": 3.4161170000006678
+      },
+      "timingBlocks": [
+        {
+          "round": 0,
+          "wallMs": 161.60599000000002,
+          "cpuUserMs": 173.058,
+          "cpuSystemMs": 0,
+          "events": 200
+        },
+        {
+          "round": 1,
+          "wallMs": 149.16872000000149,
+          "cpuUserMs": 158.372,
+          "cpuSystemMs": 1.8,
+          "events": 200
+        },
+        {
+          "round": 2,
+          "wallMs": 153.04554499999904,
+          "cpuUserMs": 161.952,
+          "cpuSystemMs": 0.323,
+          "events": 200
+        },
+        {
+          "round": 3,
+          "wallMs": 152.8067370000008,
+          "cpuUserMs": 162.549,
+          "cpuSystemMs": 0,
+          "events": 200
+        },
+        {
+          "round": 4,
+          "wallMs": 148.6029950000011,
+          "cpuUserMs": 157.291,
+          "cpuSystemMs": 1.312,
+          "events": 200
+        }
+      ],
+      "allocation": {
+        "events": 600,
+        "samplingInterval": 32768,
+        "samples": 17895,
+        "sampledBytes": 630063664,
+        "sampledBytesPerInput": 1050106.1066666667,
+        "heapBeforeBytes": 267101608,
+        "heapBeforeStopBytes": 277666128,
+        "heapAfterGcBytes": 268105008,
+        "netRetainedHeapDeltaBytes": 1003400,
+        "topAllocationSites": [
+          {
+            "function": "(anonymous)",
+            "url": "current/src/project-saved-state-v25.js",
+            "line": 10,
+            "sampledBytes": 90875592
+          },
+          {
+            "function": "stableProjectValueV25",
+            "url": "current/src/project-saved-state-v25.js",
+            "line": 6,
+            "sampledBytes": 73897256
+          },
+          {
+            "function": "stableProjectValueV25",
+            "url": "current/src/project-saved-state-v25.js",
+            "line": 6,
+            "sampledBytes": 64164096
+          },
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 62978864
+          },
+          {
+            "function": "different",
+            "url": "current/src/project-saved-state-v25.js",
+            "line": 42,
+            "sampledBytes": 60636088
+          },
+          {
+            "function": "structuredClone",
+            "url": "node:internal/worker/js_transferable",
+            "line": 113,
+            "sampledBytes": 48263168
+          },
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 43313800
+          },
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 42374704
+          },
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 35347576
+          },
+          {
+            "function": "sort",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 24718736
+          },
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 17666480
+          },
+          {
+            "function": "(anonymous)",
+            "url": "current/src/project-saved-state-v25.js",
+            "line": 10,
+            "sampledBytes": 14526408
+          }
+        ]
+      },
+      "diagnostic": {
+        "events": 50,
+        "normalizerCalls": 50,
+        "normalizerMs": 0.08586199999263044,
+        "dirtyCalls": 50,
+        "dirtyMs": 38.23241000001144,
+        "projectDataCalls": 50,
+        "projectDataMs": 7.423713000003772,
+        "cloneCalls": 600,
+        "cloneMs": 7.059419000004709,
+        "clonedJsonBytes": 0,
+        "saveIndicatorCalls": 50,
+        "renderCalls": 0
+      },
+      "copyVolume": {
+        "events": 1,
+        "clonedJsonBytes": 26819,
+        "cloneCalls": 12
+      }
+    },
+    {
+      "variant": "optimized",
+      "fieldId": "lab",
+      "presetNativeSize": [
+        2.4,
+        2.4
+      ],
+      "preparation": "Actual main changeFieldSetting(\"size\",5) before sampling; native lab preset is2.4x2.4",
+      "width": 5,
+      "depth": 5,
+      "objects": 17,
+      "lines": 6,
+      "points": 380,
+      "sceneJsonBytes": 23572,
+      "textUtf16Units": 1024,
+      "textUtf8Bytes": 1837,
+      "sceneSha256": "254b6e282eb8f1dd6ec14a856df54dfe45250cd7be8c3fad76c374a1fbe26c8d",
+      "timing": {
+        "samples": 1000,
+        "p50Ms": 0.01272900000003574,
+        "p95Ms": 0.0213819999999032,
+        "p99Ms": 0.05949800000053074,
+        "meanMs": 0.015739507000059348,
+        "maxMs": 0.7806209999998828
+      },
+      "timingBlocks": [
+        {
+          "round": 0,
+          "wallMs": 3.95880600000055,
+          "cpuUserMs": 11.89,
+          "cpuSystemMs": 0,
+          "events": 200
+        },
+        {
+          "round": 1,
+          "wallMs": 2.8476080000000366,
+          "cpuUserMs": 9.922,
+          "cpuSystemMs": 0,
+          "events": 200
+        },
+        {
+          "round": 2,
+          "wallMs": 2.796693000000232,
+          "cpuUserMs": 8.659,
+          "cpuSystemMs": 1.241,
+          "events": 200
+        },
+        {
+          "round": 3,
+          "wallMs": 3.5149619999992865,
+          "cpuUserMs": 11.454,
+          "cpuSystemMs": 0,
+          "events": 200
+        },
+        {
+          "round": 4,
+          "wallMs": 2.777924999998504,
+          "cpuUserMs": 7.536,
+          "cpuSystemMs": 2.388,
+          "events": 200
+        }
+      ],
+      "allocation": {
+        "events": 600,
+        "samplingInterval": 32768,
+        "samples": 502,
+        "sampledBytes": 16890768,
+        "sampledBytesPerInput": 28151.28,
+        "heapBeforeBytes": 268477216,
+        "heapBeforeStopBytes": 285122536,
+        "heapAfterGcBytes": 267487448,
+        "netRetainedHeapDeltaBytes": -989768,
+        "topAllocationSites": [
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 2129576
+          },
+          {
+            "function": "changedProgram",
+            "url": "optimized/src/project-saved-state-v25.js",
+            "line": 80,
+            "sampledBytes": 1857960
+          },
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 1540528
+          },
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 1051008
+          },
+          {
+            "function": "stableProjectValueV25",
+            "url": "optimized/src/project-saved-state-v25.js",
+            "line": 6,
+            "sampledBytes": 983752
+          },
+          {
+            "function": "sort",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 826672
+          },
+          {
+            "function": "sort",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 826592
+          },
+          {
+            "function": "stableProjectValueV25",
+            "url": "optimized/src/project-saved-state-v25.js",
+            "line": 6,
+            "sampledBytes": 709008
+          },
+          {
+            "function": "sort",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 693704
+          },
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 639016
+          },
+          {
+            "function": "mergePatch",
+            "url": "evalmachine.<anonymous>",
+            "line": 15,
+            "sampledBytes": 524952
+          },
+          {
+            "function": "sort",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 496944
+          }
+        ]
+      },
+      "diagnostic": {
+        "events": 50,
+        "normalizerCalls": 50,
+        "normalizerMs": 0.02958599999692524,
+        "dirtyCalls": 50,
+        "dirtyMs": 0.6027429999921878,
+        "projectDataCalls": 0,
+        "projectDataMs": 0,
+        "cloneCalls": 0,
+        "cloneMs": 0,
+        "clonedJsonBytes": 0,
+        "saveIndicatorCalls": 50,
+        "renderCalls": 0
+      },
+      "copyVolume": {
+        "events": 1,
+        "clonedJsonBytes": 0,
+        "cloneCalls": 0
+      }
+    },
+    {
+      "variant": "baseline",
+      "fieldId": "lab",
+      "presetNativeSize": [
+        2.4,
+        2.4
+      ],
+      "preparation": "Actual main changeFieldSetting(\"size\",5) before sampling; native lab preset is2.4x2.4",
+      "width": 5,
+      "depth": 5,
+      "objects": 17,
+      "lines": 6,
+      "points": 380,
+      "sceneJsonBytes": 23572,
+      "textUtf16Units": 100000,
+      "textUtf8Bytes": 179995,
+      "sceneSha256": "254b6e282eb8f1dd6ec14a856df54dfe45250cd7be8c3fad76c374a1fbe26c8d",
+      "timing": {
+        "samples": 1000,
+        "p50Ms": 0.0013120000003254972,
+        "p95Ms": 0.0022140000000945292,
+        "p99Ms": 0.003004000000146334,
+        "meanMs": 0.0017046249999320936,
+        "maxMs": 0.04633800000010524
+      },
+      "timingBlocks": [
+        {
+          "round": 0,
+          "wallMs": 0.49216599999999744,
+          "cpuUserMs": 0.495,
+          "cpuSystemMs": 0,
+          "events": 200
+        },
+        {
+          "round": 1,
+          "wallMs": 0.37262899999950605,
+          "cpuUserMs": 0.375,
+          "cpuSystemMs": 0,
+          "events": 200
+        },
+        {
+          "round": 2,
+          "wallMs": 0.33526399999936984,
+          "cpuUserMs": 0.254,
+          "cpuSystemMs": 0.084,
+          "events": 200
+        },
+        {
+          "round": 3,
+          "wallMs": 0.31546499999967637,
+          "cpuUserMs": 0.241,
+          "cpuSystemMs": 0.077,
+          "events": 200
+        },
+        {
+          "round": 4,
+          "wallMs": 0.31380300000091665,
+          "cpuUserMs": 0.316,
+          "cpuSystemMs": 0,
+          "events": 200
+        }
+      ],
+      "allocation": {
+        "events": 600,
+        "samplingInterval": 32768,
+        "samples": 5,
+        "sampledBytes": 164064,
+        "sampledBytesPerInput": 273.44,
+        "heapBeforeBytes": 267710456,
+        "heapBeforeStopBytes": 267933608,
+        "heapAfterGcBytes": 267641432,
+        "netRetainedHeapDeltaBytes": -69024,
+        "topAllocationSites": [
+          {
+            "function": "keys",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 98392
+          },
+          {
+            "function": "mergePatch",
+            "url": "evalmachine.<anonymous>",
+            "line": 15,
+            "sampledBytes": 65616
+          }
+        ]
+      },
+      "diagnostic": {
+        "events": 50,
+        "normalizerCalls": 0,
+        "normalizerMs": 0,
+        "dirtyCalls": 0,
+        "dirtyMs": 0,
+        "projectDataCalls": 0,
+        "projectDataMs": 0,
+        "cloneCalls": 0,
+        "cloneMs": 0,
+        "clonedJsonBytes": 0,
+        "saveIndicatorCalls": 50,
+        "renderCalls": 0
+      },
+      "copyVolume": {
+        "events": 1,
+        "clonedJsonBytes": 0,
+        "cloneCalls": 0
+      }
+    },
+    {
+      "variant": "current",
+      "fieldId": "lab",
+      "presetNativeSize": [
+        2.4,
+        2.4
+      ],
+      "preparation": "Actual main changeFieldSetting(\"size\",5) before sampling; native lab preset is2.4x2.4",
+      "width": 5,
+      "depth": 5,
+      "objects": 17,
+      "lines": 6,
+      "points": 380,
+      "sceneJsonBytes": 23572,
+      "textUtf16Units": 100000,
+      "textUtf8Bytes": 179995,
+      "sceneSha256": "254b6e282eb8f1dd6ec14a856df54dfe45250cd7be8c3fad76c374a1fbe26c8d",
+      "timing": {
+        "samples": 1000,
+        "p50Ms": 1.902644999999211,
+        "p95Ms": 2.83657200000016,
+        "p99Ms": 6.176895999999033,
+        "meanMs": 2.1078915789999626,
+        "maxMs": 7.27103999999963
+      },
+      "timingBlocks": [
+        {
+          "round": 0,
+          "wallMs": 445.57472700000017,
+          "cpuUserMs": 295.056,
+          "cpuSystemMs": 159.634,
+          "events": 200
+        },
+        {
+          "round": 1,
+          "wallMs": 409.8060970000006,
+          "cpuUserMs": 262.565,
+          "cpuSystemMs": 158.471,
+          "events": 200
+        },
+        {
+          "round": 2,
+          "wallMs": 417.3714309999996,
+          "cpuUserMs": 270.447,
+          "cpuSystemMs": 158.406,
+          "events": 200
+        },
+        {
+          "round": 3,
+          "wallMs": 422.4678160000003,
+          "cpuUserMs": 284.395,
+          "cpuSystemMs": 148.074,
+          "events": 200
+        },
+        {
+          "round": 4,
+          "wallMs": 413.51264199999787,
+          "cpuUserMs": 270.618,
+          "cpuSystemMs": 153.324,
+          "events": 200
+        }
+      ],
+      "allocation": {
+        "events": 600,
+        "samplingInterval": 32768,
+        "samples": 22329,
+        "sampledBytes": 2008702136,
+        "sampledBytesPerInput": 3347836.8933333335,
+        "heapBeforeBytes": 268194472,
+        "heapBeforeStopBytes": 292245720,
+        "heapAfterGcBytes": 269413368,
+        "netRetainedHeapDeltaBytes": 1218896,
+        "topAllocationSites": [
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 307852224
+          },
+          {
+            "function": "different",
+            "url": "current/src/project-saved-state-v25.js",
+            "line": 42,
+            "sampledBytes": 307622400
+          },
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 282653600
+          },
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 242523672
+          },
+          {
+            "function": "(anonymous)",
+            "url": "current/src/project-saved-state-v25.js",
+            "line": 10,
+            "sampledBytes": 242108024
+          },
+          {
+            "function": "structuredClone",
+            "url": "node:internal/worker/js_transferable",
+            "line": 113,
+            "sampledBytes": 167825544
+          },
+          {
+            "function": "(anonymous)",
+            "url": "current/src/project-saved-state-v25.js",
+            "line": 10,
+            "sampledBytes": 91085624
+          },
+          {
+            "function": "stableProjectValueV25",
+            "url": "current/src/project-saved-state-v25.js",
+            "line": 6,
+            "sampledBytes": 70520560
+          },
+          {
+            "function": "stableProjectValueV25",
+            "url": "current/src/project-saved-state-v25.js",
+            "line": 6,
+            "sampledBytes": 65803664
+          },
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 47751632
+          },
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 35708376
+          },
+          {
+            "function": "sort",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 24388176
+          }
+        ]
+      },
+      "diagnostic": {
+        "events": 50,
+        "normalizerCalls": 50,
+        "normalizerMs": 0.3110390000001644,
+        "dirtyCalls": 50,
+        "dirtyMs": 136.46057299998574,
+        "projectDataCalls": 50,
+        "projectDataMs": 19.63981300000887,
+        "cloneCalls": 600,
+        "cloneMs": 18.946248000025662,
+        "clonedJsonBytes": 0,
+        "saveIndicatorCalls": 50,
+        "renderCalls": 0
+      },
+      "copyVolume": {
+        "events": 1,
+        "clonedJsonBytes": 208935,
+        "cloneCalls": 12
+      }
+    },
+    {
+      "variant": "optimized",
+      "fieldId": "lab",
+      "presetNativeSize": [
+        2.4,
+        2.4
+      ],
+      "preparation": "Actual main changeFieldSetting(\"size\",5) before sampling; native lab preset is2.4x2.4",
+      "width": 5,
+      "depth": 5,
+      "objects": 17,
+      "lines": 6,
+      "points": 380,
+      "sceneJsonBytes": 23572,
+      "textUtf16Units": 100000,
+      "textUtf8Bytes": 179995,
+      "sceneSha256": "254b6e282eb8f1dd6ec14a856df54dfe45250cd7be8c3fad76c374a1fbe26c8d",
+      "timing": {
+        "samples": 1000,
+        "p50Ms": 0.518724999999904,
+        "p95Ms": 0.7827940000006492,
+        "p99Ms": 4.609104999999545,
+        "meanMs": 0.6393333510000321,
+        "maxMs": 6.6610299999993
+      },
+      "timingBlocks": [
+        {
+          "round": 0,
+          "wallMs": 136.68760199999997,
+          "cpuUserMs": 49.893,
+          "cpuSystemMs": 94.678,
+          "events": 200
+        },
+        {
+          "round": 1,
+          "wallMs": 125.79023699999925,
+          "cpuUserMs": 69.707,
+          "cpuSystemMs": 63.587,
+          "events": 200
+        },
+        {
+          "round": 2,
+          "wallMs": 113.35189399999945,
+          "cpuUserMs": 41.472,
+          "cpuSystemMs": 77.415,
+          "events": 200
+        },
+        {
+          "round": 3,
+          "wallMs": 146.55005300000084,
+          "cpuUserMs": 47.389,
+          "cpuSystemMs": 105.938,
+          "events": 200
+        },
+        {
+          "round": 4,
+          "wallMs": 117.40631199999916,
+          "cpuUserMs": 66.523,
+          "cpuSystemMs": 57.402,
+          "events": 200
+        }
+      ],
+      "allocation": {
+        "events": 600,
+        "samplingInterval": 32768,
+        "samples": 3253,
+        "sampledBytes": 632836416,
+        "sampledBytesPerInput": 1054727.36,
+        "heapBeforeBytes": 280322104,
+        "heapBeforeStopBytes": 305449392,
+        "heapAfterGcBytes": 279220544,
+        "netRetainedHeapDeltaBytes": -1101560,
+        "topAllocationSites": [
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 250257768
+          },
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 125412400
+          },
+          {
+            "function": "changedProgram",
+            "url": "optimized/src/project-saved-state-v25.js",
+            "line": 80,
+            "sampledBytes": 125219752
+          },
+          {
+            "function": "stableProjectValueV25",
+            "url": "optimized/src/project-saved-state-v25.js",
+            "line": 6,
+            "sampledBytes": 124875160
+          },
+          {
+            "function": "stableProjectValueV25",
+            "url": "optimized/src/project-saved-state-v25.js",
+            "line": 6,
+            "sampledBytes": 2327936
+          },
+          {
+            "function": "sort",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 1652312
+          },
+          {
+            "function": "sort",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 1355880
+          },
+          {
+            "function": "(anonymous)",
+            "url": "optimized/src/project-saved-state-v25.js",
+            "line": 10,
+            "sampledBytes": 917928
+          },
+          {
+            "function": "stableProjectValueV25",
+            "url": "optimized/src/project-saved-state-v25.js",
+            "line": 6,
+            "sampledBytes": 557416
+          },
+          {
+            "function": "normalizeProgramUiV17",
+            "url": "optimized/src/program-ui-state-v17.js",
+            "line": 13,
+            "sampledBytes": 459464
+          },
+          {
+            "function": "mergePatch",
+            "url": "evalmachine.<anonymous>",
+            "line": 15,
+            "sampledBytes": 262512
+          },
+          {
+            "function": "keys",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 196976
+          }
+        ]
+      },
+      "diagnostic": {
+        "events": 50,
+        "normalizerCalls": 50,
+        "normalizerMs": 0.10916199999701348,
+        "dirtyCalls": 50,
+        "dirtyMs": 29.52600799998254,
+        "projectDataCalls": 0,
+        "projectDataMs": 0,
+        "cloneCalls": 0,
+        "cloneMs": 0,
+        "clonedJsonBytes": 0,
+        "saveIndicatorCalls": 50,
+        "renderCalls": 0
+      },
+      "copyVolume": {
+        "events": 1,
+        "clonedJsonBytes": 0,
+        "cloneCalls": 0
+      }
+    },
+    {
+      "variant": "baseline",
+      "fieldId": "campus-v24",
+      "presetNativeSize": [
+        10,
+        10
+      ],
+      "preparation": "Unchanged native preset",
+      "width": 10,
+      "depth": 10,
+      "objects": 58,
+      "lines": 95,
+      "points": 907,
+      "sceneJsonBytes": 70207,
+      "textUtf16Units": 1024,
+      "textUtf8Bytes": 1837,
+      "sceneSha256": "747966c657bdbf47d2ec6fb369c74654959ffb4c722424173007032910414bc7",
+      "timing": {
+        "samples": 1000,
+        "p50Ms": 0.0013620000008813804,
+        "p95Ms": 0.0025740000000951113,
+        "p99Ms": 0.0030450000003838795,
+        "meanMs": 0.0018113110000485904,
+        "maxMs": 0.033038999999916996
+      },
+      "timingBlocks": [
+        {
+          "round": 0,
+          "wallMs": 0.4149120000001858,
+          "cpuUserMs": 1.098,
+          "cpuSystemMs": 0,
+          "events": 200
+        },
+        {
+          "round": 1,
+          "wallMs": 0.5861740000000282,
+          "cpuUserMs": 0.59,
+          "cpuSystemMs": 0,
+          "events": 200
+        },
+        {
+          "round": 2,
+          "wallMs": 0.33530400000017835,
+          "cpuUserMs": 0.252,
+          "cpuSystemMs": 0.086,
+          "events": 200
+        },
+        {
+          "round": 3,
+          "wallMs": 0.3010739999990619,
+          "cpuUserMs": 0.233,
+          "cpuSystemMs": 0.072,
+          "events": 200
+        },
+        {
+          "round": 4,
+          "wallMs": 0.29904099999839673,
+          "cpuUserMs": 0.229,
+          "cpuSystemMs": 0.074,
+          "events": 200
+        }
+      ],
+      "allocation": {
+        "events": 600,
+        "samplingInterval": 32768,
+        "samples": 6,
+        "sampledBytes": 196896,
+        "sampledBytesPerInput": 328.16,
+        "heapBeforeBytes": 279857392,
+        "heapBeforeStopBytes": 280080544,
+        "heapAfterGcBytes": 279666992,
+        "netRetainedHeapDeltaBytes": -190400,
+        "topAllocationSites": [
+          {
+            "function": "keys",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 163968
+          },
+          {
+            "function": "mergePatch",
+            "url": "evalmachine.<anonymous>",
+            "line": 15,
+            "sampledBytes": 32816
+          }
+        ]
+      },
+      "diagnostic": {
+        "events": 50,
+        "normalizerCalls": 0,
+        "normalizerMs": 0,
+        "dirtyCalls": 0,
+        "dirtyMs": 0,
+        "projectDataCalls": 0,
+        "projectDataMs": 0,
+        "cloneCalls": 0,
+        "cloneMs": 0,
+        "clonedJsonBytes": 0,
+        "saveIndicatorCalls": 50,
+        "renderCalls": 0
+      },
+      "copyVolume": {
+        "events": 1,
+        "clonedJsonBytes": 0,
+        "cloneCalls": 0
+      }
+    },
+    {
+      "variant": "current",
+      "fieldId": "campus-v24",
+      "presetNativeSize": [
+        10,
+        10
+      ],
+      "preparation": "Unchanged native preset",
+      "width": 10,
+      "depth": 10,
+      "objects": 58,
+      "lines": 95,
+      "points": 907,
+      "sceneJsonBytes": 70207,
+      "textUtf16Units": 1024,
+      "textUtf8Bytes": 1837,
+      "sceneSha256": "747966c657bdbf47d2ec6fb369c74654959ffb4c722424173007032910414bc7",
+      "timing": {
+        "samples": 1000,
+        "p50Ms": 2.573534000000109,
+        "p95Ms": 4.1372190000001865,
+        "p99Ms": 6.584677999999258,
+        "meanMs": 2.861939948000004,
+        "maxMs": 39.99399900000026
+      },
+      "timingBlocks": [
+        {
+          "round": 0,
+          "wallMs": 597.1585150000001,
+          "cpuUserMs": 577.69,
+          "cpuSystemMs": 27.316,
+          "events": 200
+        },
+        {
+          "round": 1,
+          "wallMs": 602.9730500000005,
+          "cpuUserMs": 529.808,
+          "cpuSystemMs": 75.713,
+          "events": 200
+        },
+        {
+          "round": 2,
+          "wallMs": 519.1088180000006,
+          "cpuUserMs": 503.418,
+          "cpuSystemMs": 26.763,
+          "events": 200
+        },
+        {
+          "round": 3,
+          "wallMs": 616.9042740000004,
+          "cpuUserMs": 570.349,
+          "cpuSystemMs": 49.976,
+          "events": 200
+        },
+        {
+          "round": 4,
+          "wallMs": 527.0769099999998,
+          "cpuUserMs": 489.827,
+          "cpuSystemMs": 47.328,
+          "events": 200
+        }
+      ],
+      "allocation": {
+        "events": 600,
+        "samplingInterval": 32768,
+        "samples": 52286,
+        "sampledBytes": 2038641008,
+        "sampledBytesPerInput": 3397735.013333333,
+        "heapBeforeBytes": 269142448,
+        "heapBeforeStopBytes": 275370216,
+        "heapAfterGcBytes": 272082000,
+        "netRetainedHeapDeltaBytes": 2939552,
+        "topAllocationSites": [
+          {
+            "function": "(anonymous)",
+            "url": "current/src/project-saved-state-v25.js",
+            "line": 10,
+            "sampledBytes": 409873232
+          },
+          {
+            "function": "stableProjectValueV25",
+            "url": "current/src/project-saved-state-v25.js",
+            "line": 6,
+            "sampledBytes": 180251512
+          },
+          {
+            "function": "sort",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 167846568
+          },
+          {
+            "function": "different",
+            "url": "current/src/project-saved-state-v25.js",
+            "line": 42,
+            "sampledBytes": 166720288
+          },
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 166468952
+          },
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 160002896
+          },
+          {
+            "function": "stableProjectValueV25",
+            "url": "current/src/project-saved-state-v25.js",
+            "line": 6,
+            "sampledBytes": 152555488
+          },
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 141515728
+          },
+          {
+            "function": "structuredClone",
+            "url": "node:internal/worker/js_transferable",
+            "line": 113,
+            "sampledBytes": 122572080
+          },
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 81246672
+          },
+          {
+            "function": "stableProjectValueV25",
+            "url": "current/src/project-saved-state-v25.js",
+            "line": 6,
+            "sampledBytes": 56762568
+          },
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 44347280
+          }
+        ]
+      },
+      "diagnostic": {
+        "events": 50,
+        "normalizerCalls": 50,
+        "normalizerMs": 0.19805099998848164,
+        "dirtyCalls": 50,
+        "dirtyMs": 133.95103600000948,
+        "projectDataCalls": 50,
+        "projectDataMs": 23.823839000004227,
+        "cloneCalls": 600,
+        "cloneMs": 23.35249700005079,
+        "clonedJsonBytes": 0,
+        "saveIndicatorCalls": 50,
+        "renderCalls": 0
+      },
+      "copyVolume": {
+        "events": 1,
+        "clonedJsonBytes": 73811,
+        "cloneCalls": 12
+      }
+    },
+    {
+      "variant": "optimized",
+      "fieldId": "campus-v24",
+      "presetNativeSize": [
+        10,
+        10
+      ],
+      "preparation": "Unchanged native preset",
+      "width": 10,
+      "depth": 10,
+      "objects": 58,
+      "lines": 95,
+      "points": 907,
+      "sceneJsonBytes": 70207,
+      "textUtf16Units": 1024,
+      "textUtf8Bytes": 1837,
+      "sceneSha256": "747966c657bdbf47d2ec6fb369c74654959ffb4c722424173007032910414bc7",
+      "timing": {
+        "samples": 1000,
+        "p50Ms": 0.012608999997610226,
+        "p95Ms": 0.020991000000321947,
+        "p99Ms": 0.08132999999907042,
+        "meanMs": 0.016417201999977805,
+        "maxMs": 1.4714789999998175
+      },
+      "timingBlocks": [
+        {
+          "round": 0,
+          "wallMs": 3.5056779999995342,
+          "cpuUserMs": 7.599,
+          "cpuSystemMs": 2.966,
+          "events": 200
+        },
+        {
+          "round": 1,
+          "wallMs": 3.056615999999849,
+          "cpuUserMs": 11.5,
+          "cpuSystemMs": 0,
+          "events": 200
+        },
+        {
+          "round": 2,
+          "wallMs": 4.371005000000878,
+          "cpuUserMs": 11.708,
+          "cpuSystemMs": 0,
+          "events": 200
+        },
+        {
+          "round": 3,
+          "wallMs": 2.871584000000439,
+          "cpuUserMs": 3.895,
+          "cpuSystemMs": 1.254,
+          "events": 200
+        },
+        {
+          "round": 4,
+          "wallMs": 2.7567439999984344,
+          "cpuUserMs": 10.222,
+          "cpuSystemMs": 0.697,
+          "events": 200
+        }
+      ],
+      "allocation": {
+        "events": 600,
+        "samplingInterval": 32768,
+        "samples": 470,
+        "sampledBytes": 15826448,
+        "sampledBytesPerInput": 26377.413333333334,
+        "heapBeforeBytes": 272603928,
+        "heapBeforeStopBytes": 289169760,
+        "heapAfterGcBytes": 269683232,
+        "netRetainedHeapDeltaBytes": -2920696,
+        "topAllocationSites": [
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 3436544
+          },
+          {
+            "function": "stableProjectValueV25",
+            "url": "optimized/src/project-saved-state-v25.js",
+            "line": 6,
+            "sampledBytes": 2196840
+          },
+          {
+            "function": "changedProgram",
+            "url": "optimized/src/project-saved-state-v25.js",
+            "line": 80,
+            "sampledBytes": 1753152
+          },
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 1680888
+          },
+          {
+            "function": "sort",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 1521520
+          },
+          {
+            "function": "stableProjectValueV25",
+            "url": "optimized/src/project-saved-state-v25.js",
+            "line": 6,
+            "sampledBytes": 1285264
+          },
+          {
+            "function": "sort",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 1024536
+          },
+          {
+            "function": "(anonymous)",
+            "url": "optimized/src/project-saved-state-v25.js",
+            "line": 10,
+            "sampledBytes": 655696
+          },
+          {
+            "function": "stableProjectValueV25",
+            "url": "optimized/src/project-saved-state-v25.js",
+            "line": 6,
+            "sampledBytes": 590280
+          },
+          {
+            "function": "normalizeProgramUiV17",
+            "url": "optimized/src/program-ui-state-v17.js",
+            "line": 13,
+            "sampledBytes": 459648
+          },
+          {
+            "function": "mergePatch",
+            "url": "evalmachine.<anonymous>",
+            "line": 15,
+            "sampledBytes": 328112
+          },
+          {
+            "function": "keys",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 164096
+          }
+        ]
+      },
+      "diagnostic": {
+        "events": 50,
+        "normalizerCalls": 50,
+        "normalizerMs": 0.03127899999526562,
+        "dirtyCalls": 50,
+        "dirtyMs": 0.6046770000029937,
+        "projectDataCalls": 0,
+        "projectDataMs": 0,
+        "cloneCalls": 0,
+        "cloneMs": 0,
+        "clonedJsonBytes": 0,
+        "saveIndicatorCalls": 50,
+        "renderCalls": 0
+      },
+      "copyVolume": {
+        "events": 1,
+        "clonedJsonBytes": 0,
+        "cloneCalls": 0
+      }
+    },
+    {
+      "variant": "baseline",
+      "fieldId": "campus-v24",
+      "presetNativeSize": [
+        10,
+        10
+      ],
+      "preparation": "Unchanged native preset",
+      "width": 10,
+      "depth": 10,
+      "objects": 58,
+      "lines": 95,
+      "points": 907,
+      "sceneJsonBytes": 70207,
+      "textUtf16Units": 100000,
+      "textUtf8Bytes": 179995,
+      "sceneSha256": "747966c657bdbf47d2ec6fb369c74654959ffb4c722424173007032910414bc7",
+      "timing": {
+        "samples": 1000,
+        "p50Ms": 0.0014220000011846423,
+        "p95Ms": 0.0023230000006151386,
+        "p99Ms": 0.0026939999997921404,
+        "meanMs": 0.001838491000011345,
+        "maxMs": 0.026379000000815722
+      },
+      "timingBlocks": [
+        {
+          "round": 0,
+          "wallMs": 0.5167920000003505,
+          "cpuUserMs": 0.374,
+          "cpuSystemMs": 0.145,
+          "events": 200
+        },
+        {
+          "round": 1,
+          "wallMs": 0.3281439999991562,
+          "cpuUserMs": 0.241,
+          "cpuSystemMs": 0.09,
+          "events": 200
+        },
+        {
+          "round": 2,
+          "wallMs": 0.3540819999998348,
+          "cpuUserMs": 0.27,
+          "cpuSystemMs": 0.088,
+          "events": 200
+        },
+        {
+          "round": 3,
+          "wallMs": 0.4884300000012445,
+          "cpuUserMs": 0.371,
+          "cpuSystemMs": 0.12,
+          "events": 200
+        },
+        {
+          "round": 4,
+          "wallMs": 0.29838999999992666,
+          "cpuUserMs": 0.301,
+          "cpuSystemMs": 0,
+          "events": 200
+        }
+      ],
+      "allocation": {
+        "events": 600,
+        "samplingInterval": 32768,
+        "samples": 10,
+        "sampledBytes": 328080,
+        "sampledBytesPerInput": 546.8,
+        "heapBeforeBytes": 269991944,
+        "heapBeforeStopBytes": 270215096,
+        "heapAfterGcBytes": 269922488,
+        "netRetainedHeapDeltaBytes": -69456,
+        "topAllocationSites": [
+          {
+            "function": "mergePatch",
+            "url": "evalmachine.<anonymous>",
+            "line": 15,
+            "sampledBytes": 164008
+          },
+          {
+            "function": "keys",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 98392
+          },
+          {
+            "function": "(anonymous)",
+            "url": "evalmachine.<anonymous>",
+            "line": 18,
+            "sampledBytes": 65568
+          }
+        ]
+      },
+      "diagnostic": {
+        "events": 50,
+        "normalizerCalls": 0,
+        "normalizerMs": 0,
+        "dirtyCalls": 0,
+        "dirtyMs": 0,
+        "projectDataCalls": 0,
+        "projectDataMs": 0,
+        "cloneCalls": 0,
+        "cloneMs": 0,
+        "clonedJsonBytes": 0,
+        "saveIndicatorCalls": 50,
+        "renderCalls": 0
+      },
+      "copyVolume": {
+        "events": 1,
+        "clonedJsonBytes": 0,
+        "cloneCalls": 0
+      }
+    },
+    {
+      "variant": "current",
+      "fieldId": "campus-v24",
+      "presetNativeSize": [
+        10,
+        10
+      ],
+      "preparation": "Unchanged native preset",
+      "width": 10,
+      "depth": 10,
+      "objects": 58,
+      "lines": 95,
+      "points": 907,
+      "sceneJsonBytes": 70207,
+      "textUtf16Units": 100000,
+      "textUtf8Bytes": 179995,
+      "sceneSha256": "747966c657bdbf47d2ec6fb369c74654959ffb4c722424173007032910414bc7",
+      "timing": {
+        "samples": 1000,
+        "p50Ms": 3.6596950000002835,
+        "p95Ms": 7.609618999998929,
+        "p99Ms": 10.061684000000241,
+        "meanMs": 4.144782909999986,
+        "maxMs": 35.46523200000047
+      },
+      "timingBlocks": [
+        {
+          "round": 0,
+          "wallMs": 849.7600320000001,
+          "cpuUserMs": 660.64,
+          "cpuSystemMs": 189.392,
+          "events": 200
+        },
+        {
+          "round": 1,
+          "wallMs": 805.6706249999997,
+          "cpuUserMs": 623.032,
+          "cpuSystemMs": 183.195,
+          "events": 200
+        },
+        {
+          "round": 2,
+          "wallMs": 867.6661629999999,
+          "cpuUserMs": 679.156,
+          "cpuSystemMs": 194.931,
+          "events": 200
+        },
+        {
+          "round": 3,
+          "wallMs": 812.4166580000001,
+          "cpuUserMs": 669.068,
+          "cpuSystemMs": 156.098,
+          "events": 200
+        },
+        {
+          "round": 4,
+          "wallMs": 811.3045980000024,
+          "cpuUserMs": 647.761,
+          "cpuSystemMs": 169.714,
+          "events": 200
+        }
+      ],
+      "allocation": {
+        "events": 600,
+        "samplingInterval": 32768,
+        "samples": 56498,
+        "sampledBytes": 3407252272,
+        "sampledBytesPerInput": 5678753.786666667,
+        "heapBeforeBytes": 269602664,
+        "heapBeforeStopBytes": 391918280,
+        "heapAfterGcBytes": 272697904,
+        "netRetainedHeapDeltaBytes": 3095240,
+        "topAllocationSites": [
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 413268832
+          },
+          {
+            "function": "different",
+            "url": "current/src/project-saved-state-v25.js",
+            "line": 42,
+            "sampledBytes": 413212800
+          },
+          {
+            "function": "(anonymous)",
+            "url": "current/src/project-saved-state-v25.js",
+            "line": 10,
+            "sampledBytes": 412854048
+          },
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 411634816
+          },
+          {
+            "function": "(anonymous)",
+            "url": "current/src/project-saved-state-v25.js",
+            "line": 10,
+            "sampledBytes": 248107720
+          },
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 247758248
+          },
+          {
+            "function": "structuredClone",
+            "url": "node:internal/worker/js_transferable",
+            "line": 113,
+            "sampledBytes": 222380672
+          },
+          {
+            "function": "stableProjectValueV25",
+            "url": "current/src/project-saved-state-v25.js",
+            "line": 6,
+            "sampledBytes": 178809168
+          },
+          {
+            "function": "sort",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 170600360
+          },
+          {
+            "function": "stableProjectValueV25",
+            "url": "current/src/project-saved-state-v25.js",
+            "line": 6,
+            "sampledBytes": 152588000
+          },
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 144275584
+          },
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 78328720
+          }
+        ]
+      },
+      "diagnostic": {
+        "events": 50,
+        "normalizerCalls": 50,
+        "normalizerMs": 1.029859000005672,
+        "dirtyCalls": 50,
+        "dirtyMs": 269.9745579999799,
+        "projectDataCalls": 50,
+        "projectDataMs": 44.308021999982884,
+        "cloneCalls": 600,
+        "cloneMs": 42.47529500002565,
+        "clonedJsonBytes": 0,
+        "saveIndicatorCalls": 50,
+        "renderCalls": 0
+      },
+      "copyVolume": {
+        "events": 1,
+        "clonedJsonBytes": 255927,
+        "cloneCalls": 12
+      }
+    },
+    {
+      "variant": "optimized",
+      "fieldId": "campus-v24",
+      "presetNativeSize": [
+        10,
+        10
+      ],
+      "preparation": "Unchanged native preset",
+      "width": 10,
+      "depth": 10,
+      "objects": 58,
+      "lines": 95,
+      "points": 907,
+      "sceneJsonBytes": 70207,
+      "textUtf16Units": 100000,
+      "textUtf8Bytes": 179995,
+      "sceneSha256": "747966c657bdbf47d2ec6fb369c74654959ffb4c722424173007032910414bc7",
+      "timing": {
+        "samples": 1000,
+        "p50Ms": 0.5243729999992865,
+        "p95Ms": 0.8831120000004375,
+        "p99Ms": 4.657767000000604,
+        "meanMs": 0.6444228909999702,
+        "maxMs": 6.324553999998898
+      },
+      "timingBlocks": [
+        {
+          "round": 0,
+          "wallMs": 143.93922399999974,
+          "cpuUserMs": 72.647,
+          "cpuSystemMs": 79.255,
+          "events": 200
+        },
+        {
+          "round": 1,
+          "wallMs": 128.41742900000008,
+          "cpuUserMs": 61.765,
+          "cpuSystemMs": 66.564,
+          "events": 200
+        },
+        {
+          "round": 2,
+          "wallMs": 120.99729999999909,
+          "cpuUserMs": 37.053,
+          "cpuSystemMs": 92.937,
+          "events": 200
+        },
+        {
+          "round": 3,
+          "wallMs": 131.82821800000056,
+          "cpuUserMs": 55.526,
+          "cpuSystemMs": 87.081,
+          "events": 200
+        },
+        {
+          "round": 4,
+          "wallMs": 119.7586999999985,
+          "cpuUserMs": 70.45,
+          "cpuSystemMs": 57.938,
+          "events": 200
+        }
+      ],
+      "allocation": {
+        "events": 600,
+        "samplingInterval": 32768,
+        "samples": 3258,
+        "sampledBytes": 633521640,
+        "sampledBytesPerInput": 1055869.4,
+        "heapBeforeBytes": 283758528,
+        "heapBeforeStopBytes": 308887752,
+        "heapAfterGcBytes": 280700008,
+        "netRetainedHeapDeltaBytes": -3058520,
+        "topAllocationSites": [
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 250610160
+          },
+          {
+            "function": "join",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 125346824
+          },
+          {
+            "function": "changedProgram",
+            "url": "optimized/src/project-saved-state-v25.js",
+            "line": 80,
+            "sampledBytes": 125219752
+          },
+          {
+            "function": "stableProjectValueV25",
+            "url": "optimized/src/project-saved-state-v25.js",
+            "line": 6,
+            "sampledBytes": 125083176
+          },
+          {
+            "function": "stableProjectValueV25",
+            "url": "optimized/src/project-saved-state-v25.js",
+            "line": 6,
+            "sampledBytes": 2688624
+          },
+          {
+            "function": "sort",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 1785016
+          },
+          {
+            "function": "(anonymous)",
+            "url": "optimized/src/project-saved-state-v25.js",
+            "line": 10,
+            "sampledBytes": 983496
+          },
+          {
+            "function": "sort",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 858304
+          },
+          {
+            "function": "stableProjectValueV25",
+            "url": "optimized/src/project-saved-state-v25.js",
+            "line": 6,
+            "sampledBytes": 459008
+          },
+          {
+            "function": "mergePatch",
+            "url": "evalmachine.<anonymous>",
+            "line": 15,
+            "sampledBytes": 393632
+          },
+          {
+            "function": "normalizeProgramUiV17",
+            "url": "optimized/src/program-ui-state-v17.js",
+            "line": 13,
+            "sampledBytes": 361080
+          },
+          {
+            "function": "keys",
+            "url": null,
+            "line": 0,
+            "sampledBytes": 196992
+          }
+        ]
+      },
+      "diagnostic": {
+        "events": 50,
+        "normalizerCalls": 50,
+        "normalizerMs": 0.10848000000260072,
+        "dirtyCalls": 50,
+        "dirtyMs": 34.648184999976365,
+        "projectDataCalls": 0,
+        "projectDataMs": 0,
+        "cloneCalls": 0,
+        "cloneMs": 0,
+        "clonedJsonBytes": 0,
+        "saveIndicatorCalls": 50,
+        "renderCalls": 0
+      },
+      "copyVolume": {
+        "events": 1,
+        "clonedJsonBytes": 0,
+        "cloneCalls": 0
+      }
+    }
+  ],
+  "sourceSha256": {
+    "baseline": {
+      "src/main.js": "5682acca9fb269b36c3a8cb0e0929e27f6578216433ab1b6e520fb964d983b5b",
+      "src/catalog.js": "1e83bd3cad7ddcafff495243ecc0f920e4b6321674e16bc305d4823f9b2fa9e5",
+      "src/robot-model.js": "9a9f02877c15a24eb926ccac291609b2f69aa73c7c4ae73e2980639fbf3b0410",
+      "src/compatibility-v8.js": "a5c5f44363aeebbe18df57898bafb0a77bc7a5bc8c6f037328edbda377960ac5",
+      "src/custom-parts-v8.js": "4021becd350b2368d8d94dd3b9a7e956751cdb6bb724394ace023d96bfc31be5",
+      "src/layout-settings-v6.js": "aa8f399013141de203bbe6abdb1f41a7a9a3033673b24d62cc6db98d65101168",
+      "src/field-catalog-v9.js": "86d80780100e815d1d58c0e24185e95b7b1f01784922a7934631551fdcf9ca93",
+      "src/program-runtime-v14.js": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c",
+      "src/program-ui-state-v17.js": "bdc029b202f706250dbc641d8c1fba1009ab2d09873b4197cd4c2e0b700c1be6",
+      "src/program-source-runtime-v17.js": "b2618d0ede89c41076ef9503bbe8b56fe14fffc92fa468871be597707acd1e5b",
+      "src/drive-model-v17.js": "96d816b71ca0caeb4c8d7dee849e8ad0e96228d4dbd27a3f3cc2166d61100d3d",
+      "src/motor-telemetry-v19.js": "361c36f7211ca3b4f723f16c92113f43566204456b5e9bad20ebf09fad9aaf17",
+      "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
+      "src/manipulator-inputs-v20.js": "9f469f2fd3993558c55ce9b84e01cbb55bf474fea4cd2dfc51a96207bb344be3",
+      "src/line-sensor-v19.js": "58da2ad35448849b4027db7ce8820f0315828bedb074ccc195516a930332bfc2",
+      "src/physics.js": "d3fdc5654e360c304fe0e9012cd0ecfabe50f78ecc44d7787af4761956272ea3",
+      "src/field-properties-v10.js": "843654b7a6c7c2998bb524d2078938bc5bc1f1df4be237e76e7c766c658772f0",
+      "src/field-authoring-v18.js": "bb47e308ad8e667ce851486686a187301254644cce46d7af9cd7b93e86b0ee33",
+      "src/field-lock-v19.js": "ece5996de99ba003d12a1143ff34a96681c06dbf854bff9220244ca2d064081a"
+    },
+    "current": {
+      "src/main.js": "01f1db644e3d1666b8d86e75406c709c13354e9aca1d3cd6a3f4635bfc119190",
+      "src/catalog.js": "1e83bd3cad7ddcafff495243ecc0f920e4b6321674e16bc305d4823f9b2fa9e5",
+      "src/robot-model.js": "9a9f02877c15a24eb926ccac291609b2f69aa73c7c4ae73e2980639fbf3b0410",
+      "src/compatibility-v8.js": "a5c5f44363aeebbe18df57898bafb0a77bc7a5bc8c6f037328edbda377960ac5",
+      "src/custom-parts-v8.js": "4021becd350b2368d8d94dd3b9a7e956751cdb6bb724394ace023d96bfc31be5",
+      "src/layout-settings-v6.js": "aa8f399013141de203bbe6abdb1f41a7a9a3033673b24d62cc6db98d65101168",
+      "src/field-catalog-v9.js": "86d80780100e815d1d58c0e24185e95b7b1f01784922a7934631551fdcf9ca93",
+      "src/program-runtime-v14.js": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c",
+      "src/program-ui-state-v17.js": "bdc029b202f706250dbc641d8c1fba1009ab2d09873b4197cd4c2e0b700c1be6",
+      "src/program-source-runtime-v17.js": "b2618d0ede89c41076ef9503bbe8b56fe14fffc92fa468871be597707acd1e5b",
+      "src/drive-model-v17.js": "96d816b71ca0caeb4c8d7dee849e8ad0e96228d4dbd27a3f3cc2166d61100d3d",
+      "src/motor-telemetry-v19.js": "361c36f7211ca3b4f723f16c92113f43566204456b5e9bad20ebf09fad9aaf17",
+      "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
+      "src/manipulator-inputs-v20.js": "9f469f2fd3993558c55ce9b84e01cbb55bf474fea4cd2dfc51a96207bb344be3",
+      "src/line-sensor-v19.js": "58da2ad35448849b4027db7ce8820f0315828bedb074ccc195516a930332bfc2",
+      "src/physics.js": "d3fdc5654e360c304fe0e9012cd0ecfabe50f78ecc44d7787af4761956272ea3",
+      "src/field-properties-v10.js": "843654b7a6c7c2998bb524d2078938bc5bc1f1df4be237e76e7c766c658772f0",
+      "src/field-authoring-v18.js": "bb47e308ad8e667ce851486686a187301254644cce46d7af9cd7b93e86b0ee33",
+      "src/field-lock-v19.js": "ece5996de99ba003d12a1143ff34a96681c06dbf854bff9220244ca2d064081a",
+      "src/project-saved-state-v25.js": "bf256d8cb931f56f1e86cb33b458880386e6c81456debdc66eb651c2e0767665"
+    },
+    "optimized": {
+      "src/main.js": "290ec913ea7f31b7395954e25a200806e55bc740d7dd98204cb54f7fc77c77cb",
+      "src/catalog.js": "1e83bd3cad7ddcafff495243ecc0f920e4b6321674e16bc305d4823f9b2fa9e5",
+      "src/robot-model.js": "9a9f02877c15a24eb926ccac291609b2f69aa73c7c4ae73e2980639fbf3b0410",
+      "src/compatibility-v8.js": "a5c5f44363aeebbe18df57898bafb0a77bc7a5bc8c6f037328edbda377960ac5",
+      "src/custom-parts-v8.js": "4021becd350b2368d8d94dd3b9a7e956751cdb6bb724394ace023d96bfc31be5",
+      "src/layout-settings-v6.js": "aa8f399013141de203bbe6abdb1f41a7a9a3033673b24d62cc6db98d65101168",
+      "src/field-catalog-v9.js": "86d80780100e815d1d58c0e24185e95b7b1f01784922a7934631551fdcf9ca93",
+      "src/program-runtime-v14.js": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c",
+      "src/program-ui-state-v17.js": "bdc029b202f706250dbc641d8c1fba1009ab2d09873b4197cd4c2e0b700c1be6",
+      "src/program-source-runtime-v17.js": "b2618d0ede89c41076ef9503bbe8b56fe14fffc92fa468871be597707acd1e5b",
+      "src/drive-model-v17.js": "96d816b71ca0caeb4c8d7dee849e8ad0e96228d4dbd27a3f3cc2166d61100d3d",
+      "src/motor-telemetry-v19.js": "361c36f7211ca3b4f723f16c92113f43566204456b5e9bad20ebf09fad9aaf17",
+      "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
+      "src/manipulator-inputs-v20.js": "9f469f2fd3993558c55ce9b84e01cbb55bf474fea4cd2dfc51a96207bb344be3",
+      "src/line-sensor-v19.js": "58da2ad35448849b4027db7ce8820f0315828bedb074ccc195516a930332bfc2",
+      "src/physics.js": "d3fdc5654e360c304fe0e9012cd0ecfabe50f78ecc44d7787af4761956272ea3",
+      "src/field-properties-v10.js": "843654b7a6c7c2998bb524d2078938bc5bc1f1df4be237e76e7c766c658772f0",
+      "src/field-authoring-v18.js": "bb47e308ad8e667ce851486686a187301254644cce46d7af9cd7b93e86b0ee33",
+      "src/field-lock-v19.js": "ece5996de99ba003d12a1143ff34a96681c06dbf854bff9220244ca2d064081a",
+      "src/project-saved-state-v25.js": "a22d8165ff94ff6cfa8de01b4a1f12d7296f95b8041e75994dac3a243b059e12"
+    }
+  },
+  "harnessSha256": "4c240223ffe94a3bfb93379e9ad85473644271bcdaf1bb22bf4d96681eb09d56"
+}

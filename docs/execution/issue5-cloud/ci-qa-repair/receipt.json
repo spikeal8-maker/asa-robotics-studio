@@ -1,0 +1,97 @@
+{
+  "kind": "Scoped CI QA repair implemented and verified; no build/Git/ref/gates/publication",
+  "at": "2026-12-02T10:51:13.098140+00:00",
+  "sourceHeadAtStart": "bf66729c3af550c104e8d802f1d3a70f010861f7",
+  "incomingMainSha256": "97b726a02c694402e3f64fa1cfd1c60f26cbb6fb934fc66bc3942e0f888461d9",
+  "mainSha256": "dbd4d30395fd49fe58a5df457a80f66e35870b20945f9877dafc86ce0e664d1d",
+  "sourceChange": "Only loadKit empty resets robotPane/catalog, partCategory/chassis and selectedCatalogId/chassis-user-platform-wide",
+  "qaFiles": [
+    "qa/editor-v10.test.mjs",
+    "qa/empty-assembly-v8.test.mjs"
+  ],
+  "focused": {
+    "exitCode": 0,
+    "runnerTests": 35,
+    "passed": 35,
+    "failed": 0,
+    "elapsedMs": 4840,
+    "internalEditorScenarios": 22,
+    "internalEmptyAssemblyCases": 2,
+    "dirtyPerformanceTests": 12,
+    "savedStateTests": 21
+  },
+  "syntax": "node --check src/main.js PASS",
+  "generatedReports": [
+    {
+      "path": "assets/validation/editor-v10.json",
+      "passed": 22,
+      "failed": 0,
+      "sourceCount": 17,
+      "sourceMismatches": [],
+      "sha256": "0776b23673f2cfe4cfb4bb58feac67ef96c6e9d9a0e488fee159a6aacc8c2ba6"
+    },
+    {
+      "path": "assets/validation/project-dirty-performance-v25.json",
+      "passed": 12,
+      "failed": 0,
+      "sourceCount": 23,
+      "sourceMismatches": [],
+      "sha256": "e8675f8b10cb2ce2b2f5e85ca39d43d25c0e07acd4eae93c0ad1717d01ecc2b9"
+    },
+    {
+      "path": "assets/validation/project-saved-state-v25.json",
+      "passed": 21,
+      "failed": 0,
+      "sourceCount": 3,
+      "sourceMismatches": [],
+      "sha256": "ca154b9b6a75e092ef35b714b7e47fbeece7587e79c97cbe9eaa998fa8bc3023"
+    }
+  ],
+  "htmlPreserved": [
+    {
+      "path": "main.html",
+      "sha256": "8e49c05e7c836c1c2dbb04093a4cc75a37f03cbe1a08cf14fd6a12c32d9afe2f",
+      "unchanged": true
+    },
+    {
+      "path": "dist/index.html",
+      "sha256": "8e49c05e7c836c1c2dbb04093a4cc75a37f03cbe1a08cf14fd6a12c32d9afe2f",
+      "unchanged": true
+    },
+    {
+      "path": "dist/ASA-Robotics-Studio.html",
+      "sha256": "8e49c05e7c836c1c2dbb04093a4cc75a37f03cbe1a08cf14fd6a12c32d9afe2f",
+      "unchanged": true
+    },
+    {
+      "path": "dist/ASA-Robotics-Studio-v24.html",
+      "sha256": "8e49c05e7c836c1c2dbb04093a4cc75a37f03cbe1a08cf14fd6a12c32d9afe2f",
+      "unchanged": true
+    }
+  ],
+  "independentReview": {
+    "status": "PASS",
+    "reviewer": "/root/reviewer",
+    "mainSha256": "dbd4d30395fd49fe58a5df457a80f66e35870b20945f9877dafc86ce0e664d1d",
+    "scope": "Single empty-selection conditional plus two actual-handler QA repairs; read-only source review",
+    "independentVerification": [
+      "Single conditional inverse exactly restores incoming main97b726a0 bytes",
+      "Two QA files equal reviewed candidate",
+      "Actual empty handler custom/standard 2/2 PASS without report writers",
+      "43 fresh report source bindings match"
+    ],
+    "unchanged": "Guard, power and cache source paths preserved; reset selection occurs before render",
+    "reviewerWroteSourceOrReports": false
+  },
+  "status": {
+    "implemented": true,
+    "focusedVerified": true,
+    "committed": false,
+    "pushed": false,
+    "exactFinalCI": "PENDING root",
+    "merged": false,
+    "deployed": false,
+    "ownerAccepted": "NOT_RUN"
+  },
+  "handoff": "Return shared main.js ownership to root. Root performs final build, repository gate, GitHub save/CI and Sites stages."
+}

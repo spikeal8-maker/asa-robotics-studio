@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "task": "studio-issue5",
+  "slice": "bounded legacy v17 QA harness repair",
+  "status": "SCOPED_PASS_FINAL_GATE_PENDING",
+  "completedAt": "2026-12-02T11:14:20.432313+00:00",
+  "observedHead": "bf66729c3af550c104e8d802f1d3a70f010861f7",
+  "sourceFailure": {
+    "runId": "2026-12-02T11-02-24-304Z-repository-17",
+    "gate": "repository",
+    "status": "FAIL",
+    "startedAt": "2026-12-02T11:02:24.304Z",
+    "completedAt": "2026-12-02T11:06:28.817Z",
+    "elapsedMs": 244513,
+    "commit": "bf66729c3af550c104e8d802f1d3a70f010861f7",
+    "branch": "issue5/studio-ui-programs",
+    "workingTreeDirty": true,
+    "sourceDigest": "f583ea60f4e98a5568fe7d68752b44aca91ee6dd2183882ebbf74d8bfc3c9f18",
+    "finalSourceDigest": "f583ea60f4e98a5568fe7d68752b44aca91ee6dd2183882ebbf74d8bfc3c9f18",
+    "sourceChangedDuringRun": false,
+    "scope": "Full gate stopped at v17; two earlier proof FAIL lines were intentional governance regression child fixtures, governance16/16 PASS.",
+    "v17": {
+      "tests": 123,
+      "passed": 120,
+      "failed": 3
+    }
+  },
+  "classification": {
+    "type": "B",
+    "scope": "legacy QA harness dependency boundary after S4.2/S6 host changes",
+    "productDefectFound": false,
+    "cause": "Missing extracted updateProjectDirtyV25; arm clock failure was editor flush fail-closed after the same missing helper, not confirmed power-off failure."
+  },
+  "before": {
+    "command": "node --test qa/editor-recovery-v17.test.mjs",
+    "passed": 17,
+    "failed": 3,
+    "log": "before.log",
+    "sourceSha256": "244b09dfb472c8f14114e8214569ddbdadc2bc9ecf0cac7baa47d9b6b5fbd38a"
+  },
+  "counterfactual": {
+    "change": "Only add actual updateProjectDirtyV25 to extracted function list; original fixtures and assertions",
+    "command": "node --test qa/editor-recovery-v17.test.mjs",
+    "passed": 20,
+    "failed": 0,
+    "log": "helper-only.log",
+    "independentReviewerRepeatedThreePriorFailures": "PASS"
+  },
+  "after": {
+    "command": "node --test qa/editor-recovery-v17.test.mjs",
+    "passed": 20,
+    "failed": 0,
+    "sourceSha256": "578706aa31ee76fa397283ce7789806e0bc6eec79d296549749abbb1249f8c48",
+    "sourceBindingCount": 21,
+    "staleSourceBindings": [],
+    "report": "assets/validation/editor-recovery-v17.json",
+    "reportSha256": "22c8870b656b510698756174012ff30dca01a4d61bbfe790a86f2462cd8017c1",
+    "log": "after.log"
+  },
+  "profile": {
+    "command": "npm run test:v17",
+    "exitCode": 0,
+    "nodeTests": 123,
+    "nodePassed": 123,
+    "nodeFailed": 0,
+    "nodeDurationMs": 75803.464306,
+    "renderBenchmark": "PASS; existing command continuation, not a browser/GPU measurement",
+    "collector": {
+      "revision": 17,
+      "passed": 124,
+      "failed": 0,
+      "suites": [
+        {
+          "name": "field-ui",
+          "passed": 15
+        },
+        {
+          "name": "program-ui",
+          "passed": 18
+        },
+        {
+          "name": "physics",
+          "passed": 16
+        },
+        {
+          "name": "line-follow",
+          "passed": 4
+        },
+        {
+          "name": "render-quality",
+          "passed": 12
+        },
+        {
+          "name": "editor-recovery",
+          "passed": 20
+        },
+        {
+          "name": "text-runtime",
+          "passed": 29
+        },
+        {
+          "name": "diagnostics",
+          "passed": 10
+        }
+      ]
+    },
+    "log": "v17-profile.log",
+    "runsAfterFinalHarnessEdit": 1
+  },
+  "productIdentity": {
+    "fileCount": 184,
+    "changedPaths": [],
+    "manifest": "before-product-manifest.json",
+    "mainSha256": "dbd4d30395fd49fe58a5df457a80f66e35870b20945f9877dafc86ce0e664d1d",
+    "htmlSha256": "8ad907cf54970f3a51bf614c8d6766543c04a78525c4066841230bbbf023ef72",
+    "allFourHtmlIdentical": true,
+    "buildRun": false
+  },
+  "s7": {
+    "scope": "One existing S7 QA source binding only; no catalog/resource/UI/final binding changes",
+    "sourceCount": 245,
+    "drift": [],
+    "beforeEntry": {
+      "sha256": "244b09dfb472c8f14114e8214569ddbdadc2bc9ecf0cac7baa47d9b6b5fbd38a",
+      "bytes": 30242,
+      "gitBlob": "ebcc3966b43f42356abc325345b4ce6375309b56",
+      "blobAtObservedCommit": "ebcc3966b43f42356abc325345b4ce6375309b56",
+      "matchesObservedCommit": true
+    },
+    "afterEntry": {
+      "sha256": "578706aa31ee76fa397283ce7789806e0bc6eec79d296549749abbb1249f8c48",
+      "bytes": 32196,
+      "gitBlob": "95ba730ae46ef1debe1e6e00c8fa366a2de38af8",
+      "blobAtObservedCommit": "ebcc3966b43f42356abc325345b4ce6375309b56",
+      "matchesObservedCommit": false
+    },
+    "changedTopLevelKeys": [
+      "sourceResources"
+    ],
+    "changedSourcePaths": [
+      "qa/editor-recovery-v17.test.mjs"
+    ],
+    "before": {
+      "docs/execution/issue5-cloud/control-scenes-v25.json": "7afdfb34b097ed5d5b0f7bff8682e5a68118a0adbea072754a6b670aaac45ede",
+      "docs/execution/issue5-cloud/studio-preservation-map-v25.md": "f885193337e1e7e4d58243cc9358a8fbc971461d39329e5306f956dfc1db21ae"
+    },
+    "after": {
+      "docs/execution/issue5-cloud/control-scenes-v25.json": "b635e4d2c4be05a230dcc9cc08f10b87553977120bd73467bfd0acf5978006ca",
+      "docs/execution/issue5-cloud/studio-preservation-map-v25.md": "c2c1317c5d18dcfa3c1b02b87a4b2a293e804d1fc5866934a8207f5bea251c24"
+    },
+    "finalCandidateCommit": null,
+    "finalSourceDigest": null,
+    "finalCi": null
+  },
+  "review": {
+    "status": "PASS",
+    "reviewer": "/root/reviewer",
+    "mode": "read-only independent source/diff/hash inspection and in-memory counterfactual execution",
+    "qaSha256": "578706aa31ee76fa397283ce7789806e0bc6eec79d296549749abbb1249f8c48",
+    "s7MetadataOnly": "PASS"
+  },
+  "changedAuthoredQa": [
+    "qa/editor-recovery-v17.test.mjs"
+  ],
+  "offCases": "qa/power-v25.test.mjs retained unchanged; not rerun by this slice",
+  "finalCandidateCommit": null,
+  "finalSourceDigest": null,
+  "CI": "NOT_RUN",
+  "GitMutation": "NOT_RUN",
+  "publication": "NOT_RUN",
+  "ownerAcceptance": "NOT_RUN",
+  "nextAllowedAction": "Controller final repository gate, then exact candidate commit/CI and remaining acceptance stages; no product repair required by this failure.",
+  "evidenceSha256": {
+    "README.RU.md": "6c16811e238d325c661fb6286d639ea2ace333ffda91aa079dc7657da3c51e03",
+    "after.log": "8ddbcd982b9b4dc18b99cbb5afcae7094edde7d9a0a0a6500b0467af0f794e31",
+    "before-product-manifest.json": "a8a4fd9194b54419c9a17b7fb4d37766ec9cf6c01ccd18af145db0f56ccf0027",
+    "before.log": "62c6ed1b1bcde5a1d718efb1ce8618106d2ef45dd59eb7a449863b4eb88d683d",
+    "editor-recovery-v17.before.mjs": "244b09dfb472c8f14114e8214569ddbdadc2bc9ecf0cac7baa47d9b6b5fbd38a",
+    "editor-recovery-v17.full-gate-failure.json": "1fb9e52783e883b7636b6896c3ee0c81b427142d9f2cde458bb7788c7d8e3b1e",
+    "full-gate-failure-summary.json": "95ab5e52db55b17b4d153de42bb1ab2766b0378ec8e090d07b1bed36b4f2f82c",
+    "helper-only.log": "3076fed11350a889b5fb850e42b971ded7cb7a1c9b84f7af3bcda09c361acab4",
+    "preflight.log": "d581b20952c13f60433f02274b63db43b6db8a036d7ee0e3609e74cb735adaed",
+    "qa-repair.patch": "ed5ff4b0739ad1e0a6e6e554f0d4d0445db30a7b81f90f7a8394e6aad7919b27",
+    "s7-source-binding.json": "581343e891aa632939d2bc5a43823c1c05fcb4b58654406cda05d7e1340cb30f",
+    "v17-profile.log": "587af15ea3a9598a81d4c1c7ddc9baa4688b6668eb44100cb6c53fb34c4b7131"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "suite": "s6-dirty-cache-regression",
+  "passed": 12,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "actual program-only main path validates every patch but performs no full project snapshot during ordinary input and exact revert",
+      "passed": true
+    },
+    {
+      "name": "actual full markDirty refreshes every non-program category and a source revert cannot hide unrelated work",
+      "passed": true
+    },
+    {
+      "name": "returning a non-program edit to the durable baseline clears its cached result without losing an edited source",
+      "passed": true
+    },
+    {
+      "name": "actual pause invalidates a remainder changed by runtime servo requests before the next editor patch",
+      "passed": true
+    },
+    {
+      "name": "layout edits during an active Blocks program keep a full comparison because live actuator requests can change robot data",
+      "passed": true
+    },
+    {
+      "name": "actual field-manager metadata callback invalidates the remainder even when loaded metadata changes after apply",
+      "passed": true
+    },
+    {
+      "name": "baseline replacement invalidates the selective observation and never assumes that caller state matches an explicit saved document",
+      "passed": true
+    },
+    {
+      "name": "full comparison keeps the previous canonical semantics across fields, source banks, key order and tab-only changes",
+      "passed": true
+    },
+    {
+      "name": "Cancel and failed Save preserve the saved cache and require a fresh decision on retry",
+      "passed": true
+    },
+    {
+      "name": "transition guards inspect fresh complete state even when a caller changed a field without invalidating the UI observation",
+      "passed": true
+    },
+    {
+      "name": "an obsolete decision or new edit during asynchronous Save still cancels transition and invalidates the observation",
+      "passed": true
+    },
+    {
+      "name": "independent source guard decisions remain precise after the UI cache has seen only another source edit",
+      "passed": true
+    }
+  ],
+  "scope": "Isolated optimized main functions and real guard/field manager. Counters prove known program-only input avoids full project snapshots; real full markDirty, pause and field metadata hooks invalidate/recompute non-program state. Saved transitions remain authoritative full snapshots. No product files changed.",
+  "sourceSha256": {
+    "src/main.js": "290ec913ea7f31b7395954e25a200806e55bc740d7dd98204cb54f7fc77c77cb",
+    "src/project-saved-state-v25.js": "a22d8165ff94ff6cfa8de01b4a1f12d7296f95b8041e75994dac3a243b059e12",
+    "src/field-manager-ui-v12.js": "f5e74c16935f57b86c0bc3e828197cf2492725fe7f9c4d48803f051e445534fd"
+  },
+  "harnessSha256": "f815c74aed534766de0256ef91529bba234002acf33a953dc1b152cc1a939da1",
+  "testSha256": "38e94e59ef091f8f72d0bf9fb1fc40642f63c612e26555777cd1a98e452af94d"
+}

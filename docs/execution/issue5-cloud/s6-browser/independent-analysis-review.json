@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/reviewer",
+  "status": "SCOPED_PASS",
+  "reviewedScriptSha256": "d687583b2cbe9c00fd6e7691e973ba08f782fce93e3f463af8beacafc9fd84b0",
+  "reviewedPreparationReceiptSha256": "3d8731d07e4c1f673e5a79b154f4c7c65dfe55a35a47d3bd9bce729ab515aab4",
+  "scope": "Read-only analysis implementation, 14 deterministic tests, frozen baseline selection, baseline-only output and16 artifact hashes; final candidate data comparison was not supplied at review.",
+  "findingClosed": "P2 idle event contamination: every idle needs explicit quiet-window policy; all recorded trusted positive events including pointermove block numeric comparison.",
+  "independentChecks": [
+    "14/14 tests independently PASS",
+    "16 receipt artifact hashes match",
+    "baseline summary exactly recomputed for24 pairs with no candidate",
+    "contaminated-idle reproduction BLOCKED and changes=null",
+    "pairing/exclusions/null/nearest-rank/unpooled quantiles/CPU versus RAF/threshold EventTiming/cap and geometry read"
+  ],
+  "notCovered": [
+    "Final paired-candidate output",
+    "Product CI",
+    "Browser user acceptance",
+    "Publication"
+  ],
+  "reviewerEditedFiles": false
+}

@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-02T11:11:36.684920+00:00",
+  "status": "PASS",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "test_compare.py"
+  ],
+  "passed": 14,
+  "failed": 0,
+  "exitCode": 0,
+  "stdout": "",
+  "stderr": "test_baseline_only_does_not_invent_candidate (__main__.AnalysisTests.test_baseline_only_does_not_invent_candidate) ... ok\ntest_canvas_ids_are_not_cross_build_identity (__main__.AnalysisTests.test_canvas_ids_are_not_cross_build_identity) ... ok\ntest_empty_event_sample_is_distinct_from_no_dom_inputs (__main__.AnalysisTests.test_empty_event_sample_is_distinct_from_no_dom_inputs) ... ok\ntest_exact_auto_pairing_in_memory_and_immutable_raw (__main__.AnalysisTests.test_exact_auto_pairing_in_memory_and_immutable_raw) ... ok\ntest_exact_frozen_selection_and_byte_hash (__main__.AnalysisTests.test_exact_frozen_selection_and_byte_hash) ... ok\ntest_explicit_retry_exclusion_requires_hash_and_nonempty_reason (__main__.AnalysisTests.test_explicit_retry_exclusion_requires_hash_and_nonempty_reason) ... ok\ntest_extra_or_duplicate_windows_need_explicit_classification (__main__.AnalysisTests.test_extra_or_duplicate_windows_need_explicit_classification) ... ok\ntest_historical_typing_label_is_not_character_count (__main__.AnalysisTests.test_historical_typing_label_is_not_character_count) ... ok\ntest_idle_actions_and_hover_block_numeric_comparison (__main__.AnalysisTests.test_idle_actions_and_hover_block_numeric_comparison) ... ok\ntest_idle_policy_must_be_explicit_and_counts_nonnegative_integers (__main__.AnalysisTests.test_idle_policy_must_be_explicit_and_counts_nonnegative_integers) ... ok\ntest_incomplete_operation_blocks_numeric_comparison (__main__.AnalysisTests.test_incomplete_operation_blocks_numeric_comparison) ... ok\ntest_pool_native_totals_without_inventing_quantiles (__main__.AnalysisTests.test_pool_native_totals_without_inventing_quantiles) ... ok\ntest_probe_mismatch_blocks_pair_but_geometry_is_reported_as_confound (__main__.AnalysisTests.test_probe_mismatch_blocks_pair_but_geometry_is_reported_as_confound) ... ok\ntest_unknowns_and_zero_baseline_never_become_zero_latency (__main__.AnalysisTests.test_unknowns_and_zero_baseline_never_become_zero_latency) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.134s\n\nOK\n",
+  "baselineCommand": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "compare.py"
+    ],
+    "exitCode": 0,
+    "stdout": "{\"status\": \"BASELINE_ONLY_CANDIDATE_NOT_SUPPLIED\", \"pairs\": 24, \"output\": \"/workspace/scratch/1433fe7b14d1/studio/docs/execution/issue5-cloud/s6-browser/baseline-summary.json\", \"candidateRead\": false}\n",
+    "stderr": ""
+  },
+  "testFilesSha256": {
+    "compare.py": "d687583b2cbe9c00fd6e7691e973ba08f782fce93e3f463af8beacafc9fd84b0",
+    "test_compare.py": "89b8c2d0f0e70c660b5da35787ad90e929fc69db4e64f1459ad1611789786f89",
+    "baseline-selection.json": "194c2d143c573788ae262a21b7a1f7678e81247d51ab505e85b6097b6102b660"
+  },
+  "rawCopies": [
+    {
+      "path": "s6-baseline-final.json",
+      "sha256": "84751c49c605fa7ead4c3735d7f54e519862d5d680dc8b835d5561665aa639c4",
+      "bytes": 1466092,
+      "recordedHashMatches": true,
+      "sourceBytesEqual": true
+    },
+    {
+      "path": "s6-baseline-campus-drag-confirmed.png",
+      "sha256": "e53a2f5f7080a65f9400c1580d95400a8c02a0b7a54543c9aee1c40c3fea15c9",
+      "bytes": 162534,
+      "recordedHashMatches": true,
+      "sourceBytesEqual": true
+    },
+    {
+      "path": "s6-baseline-campus-drag.png",
+      "sha256": "4c0a132d13abfd8a5b551ee92d0c4ba81e5ebd5701f06e0ee9fdd12ca3cfe245",
+      "bytes": 151329,
+      "recordedHashMatches": true,
+      "sourceBytesEqual": true
+    },
+    {
+      "path": "s6-baseline-empty-drag-after.png",
+      "sha256": "2519a76cb16baf76531a713a8ecfec4e70a3d8b8c6b3c0f0ce182ba8a4db63e6",
+      "bytes": 123140,
+      "recordedHashMatches": true,
+      "sourceBytesEqual": true
+    },
+    {
+      "path": "s6-baseline-empty-drag-before.png",
+      "sha256": "ca01af365fa52799cbf4ad69fce432fed141165d7eb3bf19f33d5738d50a052b",
+      "bytes": 122739,
+      "recordedHashMatches": true,
+      "sourceBytesEqual": true
+    },
+    {
+      "path": "s6-baseline-empty-drag-confirmed.png",
+      "sha256": "c081c124d96a4a283f2004b50dad344f4bfc5556fbb79536eb857af59da10385",
+      "bytes": 124193,
+      "recordedHashMatches": true,
+      "sourceBytesEqual": true
+    },
+    {
+      "path": "s6-baseline-lab-drag.png",
+      "sha256": "eea9a0f809ef39d5e813c8a63e7c41a678d2bcfbc04f44dda5d45464b4f769ca",
+      "bytes": 128957,
+      "recordedHashMatches": true,
+      "sourceBytesEqual": true
+    },
+    {
+      "path": "reviewer-s6-passive-study.json",
+      "sha256": "bc5bf189ccfaf15aff32e078dcb601c35cf865abaad484fa0ffb58b0fea43220",
+      "bytes": 133260,
+      "recordedHashMatches": true,
+      "sourceBytesEqual": true
+    }
+  ],
+  "baselineOnlyOutput": {
+    "status": "BASELINE_ONLY_CANDIDATE_NOT_SUPPLIED",
+    "selectedPairs": 24,
+    "noCandidateOrChanges": true,
+    "provenanceHashesMatch": true
+  },
+  "candidateFileExists": false,
+  "applicationTestsOrBrowserRunClaimed": false
+}

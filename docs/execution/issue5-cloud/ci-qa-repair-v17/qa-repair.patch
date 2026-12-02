@@ -1,0 +1,66 @@
+diff --git a/qa/editor-recovery-v17.test.mjs b/qa/editor-recovery-v17.test.mjs
+index ebcc396..95ba730 100644
+--- a/qa/editor-recovery-v17.test.mjs
++++ b/qa/editor-recovery-v17.test.mjs
+@@ -14,6 +14,11 @@ import {resetMotorTelemetryV19} from '../src/motor-telemetry-v19.js';
+ import {programCodeKeyV17,programSourceFingerprintV17} from '../src/program-ui-state-v17.js';
+ import {createManipulatorConfig,setManipulatorTool,setManipulatorToolActive,MANIPULATOR_LIMITS} from '../src/manipulator-v15.js';
+ import {studentProjectTransportV17} from '../src/program-student-policy-v17.js';
++import {defaultRobotParts,normalizeRobot as normalizeCatalogRobot,getAssemblyIssues} from '../src/catalog.js';
++import {getRobotMechanics,getRobotMassProperties} from '../src/robot-model.js';
++import {getStandardCompatibilityIssues} from '../src/compatibility-v8.js';
++import {customGeometryWarnings} from '../src/custom-parts-v8.js';
++import {readAssemblySettings} from '../src/layout-settings-v6.js';
+ import {MAIN_DEPENDENCIES_V17} from './main-dependencies-v17.mjs';
+ 
+ const checks=[],failures=[];
+@@ -28,7 +33,7 @@ function productionFunction(name){
+   throw Error('Cannot extract production function '+name);
+ }
+ function makeState(mode='cpp',control='simple'){
+-  return {program:normalizeProgramV14({mode,control,workspace:templateProgramV17('straight',control,{speed:28})}),robot:{parts:{lineSensor:'lineSensor-tcrt5000',sensor:'sensor-hcsr04'},lineSensorCount:2},sim:{running:false,time:0},circuit:{}};
++  return {program:normalizeProgramV14({mode,control,workspace:templateProgramV17('straight',control,{speed:28})}),robot:normalizeCatalogRobot({parts:{...defaultRobotParts(),lineSensor:'lineSensor-tcrt5000'},lineSensorCount:2,powerSwitchOn:true,accessoryPowerOn:true}),sim:{running:false,time:0},circuit:{powered:true,motorLeft:true,motorRight:true,sensorConnected:true,lineSensorConnected:true}};
+ }
+ function saveHarness(){
+   const dom=new JSDOM('<div id="editor"></div><div class="blocklyWidgetDiv"><input></div>',{url:'https://studio.invalid/'}),state=makeState(),messages=[];
+@@ -195,10 +200,16 @@ check('installed AO reflection stays continuous while digital-only DO rejects th
+   assert.deepEqual(digital.sim.programRuntime.serial,[],'DO cannot fabricate a continuous reflection report');
+ });
+ function executionHarness(language='cpp'){
+-  const state=makeState(language),calls=[],messages=[];state.field={};state.view={};state.layout={programSecondaryAuto:false};state.tab='program';state.sim.left=state.sim.right=0;
++  const state=makeState(language),calls=[],messages=[];state.name='Проверка редактора';state.robotProgramBank={};state.field={};state.lines=[];state.objects=[];state.view={};state.layout={programSecondaryAuto:false};state.tab='program';state.sim.left=state.sim.right=0;
+   const noop=name=>(()=>calls.push(name)),context=vm.createContext({...MAIN_DEPENDENCIES_V17,diagnostics:null,state,views:[],manual:{forward:0,turn:0},pressed:new Set(),dirty:false,clone:structuredClone,clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),prepareSourceProgramV17,stepSourceProgramV17,resetSourceProgramV17,stepProgramV14,resetProgramV14,normalizeProgramV14,templateProgramV17,templateProgramV19,templateArmProgramV15,resetMotorTelemetryV19,setManipulatorTool,setManipulatorToolActive,MANIPULATOR_LIMITS,
+-    normalizeRobot:noop('normalizeRobot'),getAssemblyIssues:()=>[],fieldAudio:null,fieldImageStatus:()=>({status:'ready'}),toast:text=>messages.push(text),...Object.fromEntries(['renderToolbar','updateMetrics','refreshViews','renderInspector','markDirty','updateSaveStatus','checkpoint'].map(name=>[name,noop(name)]))});
+-  vm.runInContext(['pause','stop','play','programDriveStep','commands','mergePatch'].map(productionFunction).join('\n'),context);
++    normalizeCatalogRobot,getAssemblyIssues,getRobotMechanics,getRobotMassProperties,getStandardCompatibilityIssues,customGeometryWarnings,readAssemblySettings,baselineObjects:state.objects,fieldManager:null,fieldAudio:null,fieldImageStatus:()=>({status:'ready'}),toast:text=>messages.push(text),...Object.fromEntries(['renderToolbar','updateMetrics','refreshViews','renderInspector','updateSaveStatus','checkpoint'].map(name=>[name,noop(name)]))});
++  // The actual save baseline and dirty helpers are dependencies of mergePatch.
++  // UI render notifications remain boundary observations; robot normalization,
++  // assembly validation and saved-source comparison execute production code.
++  vm.runInContext(['normalizeRobot','compactRobot','projectData','markDirty','updateProjectDirtyV25','pause','stop','play','programDriveStep','commands','mergePatch'].map(productionFunction).join('\n'),context);
++  context.normalizeRobot(state.robot);const normalize=context.normalizeRobot;
++  context.normalizeRobot=robot=>{calls.push('normalizeRobot');return normalize(robot);};
++  context.savedProjectGuardV25=context.createSavedProjectGuardV25({snapshot:context.projectData,save:()=>{throw Error('No save transition in execution harness');},choose:()=>{throw Error('No replacement transition in execution harness');}});
+   const draft=speed=>{const text=generateProgramCodeV14({...state.program,workspace:templateProgramV17('straight','simple',{speed})},state.robot,language);return {[programCodeKeyV17(state.program,state.robot)]:{text,generatedFrom:'edited-source'}};};
+   return {state,context,calls,messages,draft,step(dt=.01){const output=context.programDriveStep(dt);state.sim.time+=dt;return output;}};
+ }
+@@ -215,9 +226,10 @@ check('actual Play and physics dispatch execute the visible text with no hidden
+   }
+ });
+ check('actual source pause/resume preserves time, while a text edit starts the newly visible program',()=>{
+-  const h=executionHarness();h.state.program.codeDrafts=h.draft(43);h.context.play();h.step(.01);h.step(.01);const clock=h.state.sim.programRuntime.clock;
++  const h=executionHarness();h.state.program.codeDrafts=h.draft(43);h.context.savedProjectGuardV25.markSaved();const saved=h.context.savedProjectGuardV25.saved();h.context.play();h.step(.01);h.step(.01);const clock=h.state.sim.programRuntime.clock;
+   h.context.pause();assert.equal(h.state.sim.paused,true);h.context.play();h.step(.01);assert.ok(h.state.sim.programRuntime.clock>clock);
+   h.calls.length=0;h.context.mergePatch({program:{codeDrafts:h.draft(61)}});assert.equal(h.state.sim.running,false);assert.equal(h.state.sim.paused,false);assert.equal(h.calls.includes('refreshViews'),false);assert.equal(h.calls.includes('normalizeRobot'),false);
++  assert.equal(h.context.dirty,true);assert.deepEqual(h.context.savedProjectGuardV25.saved(),saved,'accepting editor text must not advance the durable save baseline');
+   h.context.play();const result=h.step(.01);assert.equal(result.left,.61);assert.equal(result.right,.61);assert.equal(h.state.sim.programRuntime.clock,.01);
+ });
+ check('switching source to blocks resets execution authority and uses the current authored block graph',()=>{
+@@ -256,7 +268,7 @@ check('live arm tool feedback and editor recreation keep the running source stab
+  }finally{editor.dispose();dom.window.close();}
+ });
+ after(()=>{
+-  const files=['src/main.js','src/motor-telemetry-v19.js','src/program-editor-v14.js','src/program-student-policy-v17.js','src/program-runtime-v14.js','src/program-source-runtime-v17.js','src/program-source-compiler-v17.js','src/manipulator-v15.js','src/manipulator-inputs-v20.js','src/project-shortcuts-v17.js','src/scratch-workspace-v15.js','src/program-scratch-adapter-v15.js','qa/main-dependencies-v17.mjs','qa/editor-recovery-v17.test.mjs'];
++  const files=['src/main.js','src/motor-telemetry-v19.js','src/program-editor-v14.js','src/program-student-policy-v17.js','src/program-runtime-v14.js','src/program-source-runtime-v17.js','src/program-source-compiler-v17.js','src/manipulator-v15.js','src/manipulator-inputs-v20.js','src/project-shortcuts-v17.js','src/scratch-workspace-v15.js','src/program-scratch-adapter-v15.js','src/project-saved-state-v25.js','src/catalog.js','src/robot-model.js','src/compatibility-v8.js','src/custom-parts-v8.js','src/layout-settings-v6.js','src/drive-model-v17.js','qa/main-dependencies-v17.mjs','qa/editor-recovery-v17.test.mjs'];
+   const sourceSha256=Object.fromEntries(files.map(file=>[file,crypto.createHash('sha256').update(fs.readFileSync(new URL('../'+file,import.meta.url))).digest('hex')]));
+   fs.writeFileSync(new URL('../assets/validation/editor-recovery-v17.json',import.meta.url),JSON.stringify({revision:17,suite:'editor-recovery',passed:checks.length,failed:failures.length,checks,failures,sourceSha256,actualProductionSave:true,DOMKeyboardEvents:true,nativeNumericFieldInputAndDisposal:true,nativeFieldGeometryBoundaryDouble:true,blockVMExecuted:true,browserSaveAsDialog:false,physicalArduino:false},null,2)+'\n');
+ });

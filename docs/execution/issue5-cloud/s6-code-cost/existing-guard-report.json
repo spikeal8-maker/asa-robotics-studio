@@ -1,0 +1,97 @@
+{
+  "suite": "project-saved-state-v25",
+  "passed": 21,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "memory acceptance remains unsaved until durable save, and exact revert becomes clean",
+      "passed": true
+    },
+    {
+      "name": "discard restores only one language/control/family and preserves all unrelated working data",
+      "passed": true
+    },
+    {
+      "name": "discarding an initially absent draft restores absence without erasing any other source",
+      "passed": true
+    },
+    {
+      "name": "Blocks discard restores the active graph and its cached control without changing the alternate graph or text",
+      "passed": true
+    },
+    {
+      "name": "source lookup follows family banks regardless of the visible robot",
+      "passed": true
+    },
+    {
+      "name": "full task scope protects every replaced scene part and its selected bank but not unrelated drafts",
+      "passed": true
+    },
+    {
+      "name": "failed save false prevents transition and preserves the successful baseline",
+      "passed": true
+    },
+    {
+      "name": "failed save throw prevents transition and preserves the successful baseline",
+      "passed": true
+    },
+    {
+      "name": "Save waits for success before applying and advances the baseline to the saved working project",
+      "passed": true
+    },
+    {
+      "name": "Cancel, rejected flush and overlapping requests never apply a transition",
+      "passed": true
+    },
+    {
+      "name": "an obsolete decision cannot overwrite edits made while its dialog was pending",
+      "passed": true
+    },
+    {
+      "name": "a throwing editor flush is reported and fails closed before any dialog or transition",
+      "passed": true
+    },
+    {
+      "name": "async save records exactly the persisted snapshot and cancels transition when newer work arrives",
+      "passed": true
+    },
+    {
+      "name": "discard restores the actual saved legacy template graph with stable IDs instead of an empty workspace",
+      "passed": true
+    },
+    {
+      "name": "real legacy control roundtrip has no source edits and Discard preserves both implicit templates",
+      "passed": true
+    },
+    {
+      "name": "real confirmation buttons resolve cancel and restore focus/inert without touching project data",
+      "passed": true
+    },
+    {
+      "name": "real confirmation buttons resolve discard and restore focus/inert without touching project data",
+      "passed": true
+    },
+    {
+      "name": "real confirmation buttons resolve save and restore focus/inert without touching project data",
+      "passed": true
+    },
+    {
+      "name": "a nested field gallery is suspended while the project decision is open and restored on Cancel",
+      "passed": true
+    },
+    {
+      "name": "Escape with the real field gallery closes only the new decision and never strands an inert application",
+      "passed": true
+    },
+    {
+      "name": "confirmation Escape cancels and Tab stays inside the three real actions",
+      "passed": true
+    }
+  ],
+  "scope": "Pure saved baseline and scope contracts plus real DOM confirmation actions. Host and browser journeys are separate.",
+  "sourceSha256": {
+    ".openai/.local/s6-code-cost/optimized/src/project-saved-state-v25.js": "a22d8165ff94ff6cfa8de01b4a1f12d7296f95b8041e75994dac3a243b059e12",
+    ".openai/.local/s6-code-cost/optimized/src/project-confirmation-v25.js": "4dd34ca5a828683040a55b23b6316df4393ed50796f5b5db3ab9066deab6734d",
+    ".openai/.local/s6-code-cost/existing-guard.test.mjs": "7c4b9ed8da7e3cbd38895c384287f98a108a643d53f8f9f1b2da9c2d0b469a2e"
+  }
+}

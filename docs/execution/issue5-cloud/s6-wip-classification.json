@@ -1,0 +1,48 @@
+{
+  "mode": "RECOVERY_REQUIRED",
+  "git": {
+    "head": "bf66729c3af550c104e8d802f1d3a70f010861f7",
+    "branch": "issue5/studio-ui-programs",
+    "originMain": "a78241b344da053aeee7b893f5c2ac236753a653",
+    "divergence": {
+      "localOnly": 15,
+      "remoteOnly": 0
+    },
+    "dirtyPaths": [
+      {
+        "status": "??",
+        "path": "dist/ASA-Robotics-Studio-v24.html"
+      },
+      {
+        "status": "??",
+        "path": "dist/ASA-Robotics-Studio.html"
+      },
+      {
+        "status": "??",
+        "path": "dist/index.html"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/control-scenes-v25.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/studio-preservation-map-v25.md"
+      }
+    ]
+  },
+  "remote": {
+    "status": "OBSERVED",
+    "head": "a78241b344da053aeee7b893f5c2ac236753a653",
+    "observedAt": "2026-12-02T10:38:16.971Z"
+  },
+  "blockers": [],
+  "reasons": [
+    "Existing changes must be classified and preserved before a new bounded slice"
+  ],
+  "classification": {
+    "dist": "generated distributed HTML retained; never source merged",
+    "S7 two documents": "reviewed draft retained unchanged outside this slice"
+  },
+  "sourceChanges": "Applied reviewed four main hunks and saved-state guard only; no physics/render/input validation removal"
+}

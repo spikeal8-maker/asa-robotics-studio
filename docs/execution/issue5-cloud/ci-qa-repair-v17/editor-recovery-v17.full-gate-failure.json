@@ -1,0 +1,62 @@
+{
+  "revision": 17,
+  "suite": "editor-recovery",
+  "passed": 17,
+  "failed": 3,
+  "checks": [
+    "rejected editor buffers block actual Save, Play, tab changes and workspace destruction",
+    "actual Save reports failure without clearing dirty state and succeeds only after storage accepts it",
+    "Ctrl/Cmd+S inside the real source editor saves the complete project and prevents browser Save As",
+    "physical Ctrl/Cmd+S saves Russian-layout source and ignores composition and Alt",
+    "project Save flushes an uncommitted editor value before serializing local storage",
+    "capture Save crosses a Blockly input stopPropagation boundary and retains block workspaces",
+    "Save ignores hidden views and rejects a conflicting visible buffer without overwriting a newer draft",
+    "native unfinished numeric field commits through the production Scratch save without closing a different workspace",
+    "Save shortcut teardown and unrelated editor shortcuts preserve their event behavior",
+    "student file roundtrip retains both languages for all robot families while excluding every bank graph",
+    "actual Arduino VM ADC reads KY-033 DO voltage rather than a fabricated continuous AO signal",
+    "fixed-wiring input disconnection, pull-up, Uno aliases and legacy AO have explicit distinct semantics",
+    "installed AO reflection stays continuous while digital-only DO rejects the reflection command",
+    "actual text patch validation rejects an oversized draft set before changing execution or accepted state",
+    "actual Play and physics dispatch execute the visible text with no hidden block workspace",
+    "actual Play refuses invalid source before starting any otherwise valid block program",
+    "native representation selection atomically changes control/language and clears paused execution and stale arm resume targets"
+  ],
+  "failures": [
+    {
+      "name": "actual source pause/resume preserves time, while a text edit starts the newly visible program",
+      "error": "updateProjectDirtyV25 is not defined"
+    },
+    {
+      "name": "switching source to blocks resets execution authority and uses the current authored block graph",
+      "error": "updateProjectDirtyV25 is not defined"
+    },
+    {
+      "name": "live arm tool feedback and editor recreation keep the running source stable while edits still restart actual execution",
+      "error": "Expected values to be strictly equal:\n\n0 !== 0.01\n"
+    }
+  ],
+  "sourceSha256": {
+    "src/main.js": "dbd4d30395fd49fe58a5df457a80f66e35870b20945f9877dafc86ce0e664d1d",
+    "src/motor-telemetry-v19.js": "361c36f7211ca3b4f723f16c92113f43566204456b5e9bad20ebf09fad9aaf17",
+    "src/program-editor-v14.js": "6399b806984ef03cd8070811aa9372c9bdd889e4e521025cd36895857b58baa8",
+    "src/program-student-policy-v17.js": "8319b5c6ee8278ec5285e1e497067607228a5f323f5623c2fe2188f44de380ac",
+    "src/program-runtime-v14.js": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c",
+    "src/program-source-runtime-v17.js": "b2618d0ede89c41076ef9503bbe8b56fe14fffc92fa468871be597707acd1e5b",
+    "src/program-source-compiler-v17.js": "bdadc29ea0552e5c5eebf498181452dabcc847014c712a40a84c317d635eccda",
+    "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
+    "src/manipulator-inputs-v20.js": "9f469f2fd3993558c55ce9b84e01cbb55bf474fea4cd2dfc51a96207bb344be3",
+    "src/project-shortcuts-v17.js": "639c473f72e7e8113d3ca954317023d6f51f9aa01b37d3f8e4aa69538d751c4b",
+    "src/scratch-workspace-v15.js": "3b47b16c0794c90bde8d3b7a8b609d682a77a2ff90af582c8087e55b4bc9786e",
+    "src/program-scratch-adapter-v15.js": "54ba0299b76c149ec5e3a51348dbb6c7f7219894e769ed3aab849afa1fb61030",
+    "qa/main-dependencies-v17.mjs": "eb378530e516aeca862c724327aefe1fab74fad7960782fead37b2bcdb01779c",
+    "qa/editor-recovery-v17.test.mjs": "244b09dfb472c8f14114e8214569ddbdadc2bc9ecf0cac7baa47d9b6b5fbd38a"
+  },
+  "actualProductionSave": true,
+  "DOMKeyboardEvents": true,
+  "nativeNumericFieldInputAndDisposal": true,
+  "nativeFieldGeometryBoundaryDouble": true,
+  "blockVMExecuted": true,
+  "browserSaveAsDialog": false,
+  "physicalArduino": false
+}

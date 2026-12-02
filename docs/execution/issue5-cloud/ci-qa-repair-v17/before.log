@@ -1,0 +1,78 @@
+✔ rejected editor buffers block actual Save, Play, tab changes and workspace destruction (10.618774ms)
+✔ actual Save reports failure without clearing dirty state and succeeds only after storage accepts it (371.967069ms)
+✔ Ctrl/Cmd+S inside the real source editor saves the complete project and prevents browser Save As (430.074523ms)
+✔ physical Ctrl/Cmd+S saves Russian-layout source and ignores composition and Alt (191.815752ms)
+✔ project Save flushes an uncommitted editor value before serializing local storage (108.737295ms)
+✔ capture Save crosses a Blockly input stopPropagation boundary and retains block workspaces (87.474699ms)
+✔ Save ignores hidden views and rejects a conflicting visible buffer without overwriting a newer draft (82.895218ms)
+✔ native unfinished numeric field commits through the production Scratch save without closing a different workspace (127.000539ms)
+✔ Save shortcut teardown and unrelated editor shortcuts preserve their event behavior (6.595773ms)
+✔ student file roundtrip retains both languages for all robot families while excluding every bank graph (2.125443ms)
+✔ actual Arduino VM ADC reads KY-033 DO voltage rather than a fabricated continuous AO signal (3.992466ms)
+✔ fixed-wiring input disconnection, pull-up, Uno aliases and legacy AO have explicit distinct semantics (1.466542ms)
+✔ installed AO reflection stays continuous while digital-only DO rejects the reflection command (0.626674ms)
+✔ actual text patch validation rejects an oversized draft set before changing execution or accepted state (3.487842ms)
+✔ actual Play and physics dispatch execute the visible text with no hidden block workspace (37.969656ms)
+✖ actual source pause/resume preserves time, while a text edit starts the newly visible program (9.491943ms)
+✖ switching source to blocks resets execution authority and uses the current authored block graph (5.995909ms)
+✔ actual Play refuses invalid source before starting any otherwise valid block program (3.306916ms)
+✔ native representation selection atomically changes control/language and clears paused execution and stale arm resume targets (301.397196ms)
+✖ live arm tool feedback and editor recreation keep the running source stable while edits still restart actual execution (283.603439ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 17
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3714.707091
+
+✖ failing tests:
+
+test at qa/editor-recovery-v17.test.mjs:20:24
+✖ actual source pause/resume preserves time, while a text edit starts the newly visible program (9.491943ms)
+  ReferenceError [Error]: updateProjectDirtyV25 is not defined
+      at Object.mergePatch (evalmachine.<anonymous>:14:46)
+      at file:///workspace/scratch/1433fe7b14d1/studio/qa/editor-recovery-v17.test.mjs:220:30
+      at TestContext.<anonymous> (file:///workspace/scratch/1433fe7b14d1/studio/qa/editor-recovery-v17.test.mjs:20:54)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at qa/editor-recovery-v17.test.mjs:20:24
+✖ switching source to blocks resets execution authority and uses the current authored block graph (5.995909ms)
+  ReferenceError [Error]: updateProjectDirtyV25 is not defined
+      at Object.mergePatch (evalmachine.<anonymous>:14:46)
+      at file:///workspace/scratch/1433fe7b14d1/studio/qa/editor-recovery-v17.test.mjs:225:13
+      at TestContext.<anonymous> (file:///workspace/scratch/1433fe7b14d1/studio/qa/editor-recovery-v17.test.mjs:20:54)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at qa/editor-recovery-v17.test.mjs:20:24
+✖ live arm tool feedback and editor recreation keep the running source stable while edits still restart actual execution (283.603439ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 0.01
+  
+      at file:///workspace/scratch/1433fe7b14d1/studio/qa/editor-recovery-v17.test.mjs:255:61
+      at TestContext.<anonymous> (file:///workspace/scratch/1433fe7b14d1/studio/qa/editor-recovery-v17.test.mjs:20:54)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 0.01,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

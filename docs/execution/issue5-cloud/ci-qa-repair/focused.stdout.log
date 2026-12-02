@@ -1,0 +1,88 @@
+{
+  "suite": "editor",
+  "passed": 22,
+  "failed": 0,
+  "checks": [
+    "fresh startup opens the empty field with the actual default ready robot",
+    "saved projects last viewed in Robot reopen on Field without losing editor properties",
+    "v9 storage fallback and direct JSON validation also reopen a saved Robot tab on Field",
+    "the running play action becomes Stop and preserves current pose and elapsed time",
+    "v17 Run executes edited source and rejects unsupported text without falling back to the saved graph",
+    "Pause and Continue retain the same pose, course state and simulation time",
+    "locking or unlocking editing while running preserves physics and does not pause or invalidate it",
+    "a locked object rejects transform and delete before an undo snapshot or simulation change",
+    "physical mobility changes independently of the editor lock",
+    "quarter-turn handler preserves custom colour and manual mass through normalization and real placement",
+    "replacing the 330 ml can with the 500 ml variant adopts its real dimensions and mass",
+    "variant replacement cannot bypass the editor lock even when a full catalogue object contains editLocked=false",
+    "shrinking the field rejects moving a protected object and succeeds after explicitly unlocking it",
+    "shrinking the field protects the locked robot start during a run independently of prop locks",
+    "changing to a round field checks the protected object footprint rather than only its centre",
+    "robot pose editing starts from the live simulation pose, not the old start marker",
+    "robot lock blocks both direct pose edits and sidebar start coordinates without disturbing a run",
+    "duplicating a rotated locked object keeps its orientation and physics while unlocking only the new copy",
+    "the actual JSON download action exports the current project with pose and editor/physical properties intact",
+    "the actual JSON export guard rejects false or throwing hidden editor flush without downloading or changing the project",
+    "the actual JSON export includes source accepted by its editor flush before serialization",
+    "saving during a run exports authored object poses rather than transient simulated movement"
+  ],
+  "failures": [],
+  "measurements": {
+    "canReplacement": {
+      "fromHeight": 0.1152,
+      "toHeight": 0.168,
+      "toRadius": 0.0331,
+      "mass": 0.517
+    }
+  }
+}
+✔ qa/editor-v10.test.mjs (1471.284217ms)
+{
+  "passed": 2,
+  "checks": [
+    "custom assembly clears catalog and imported parts, preserves undo, refreshes mode and cache",
+    "standard assembly clears catalog and imported parts, preserves undo, refreshes mode and cache"
+  ]
+}
+✔ qa/empty-assembly-v8.test.mjs (570.92397ms)
+✔ actual program-only main path validates every patch but performs no full project snapshot during ordinary input and exact revert (370.435236ms)
+✔ actual full markDirty refreshes every non-program category and a source revert cannot hide unrelated work (116.995765ms)
+✔ returning a non-program edit to the durable baseline clears its cached result without losing an edited source (128.527986ms)
+✔ actual pause invalidates a remainder changed by runtime servo requests before the next editor patch (6.106863ms)
+✔ layout edits during an active Blocks program keep a full comparison because live actuator requests can change robot data (6.092712ms)
+✔ actual field-manager metadata callback invalidates the remainder even when loaded metadata changes after apply (6.656773ms)
+✔ baseline replacement invalidates the selective observation and never assumes that caller state matches an explicit saved document (1.087924ms)
+✔ full comparison keeps the previous canonical semantics across fields, source banks, key order and tab-only changes (0.934418ms)
+✔ Cancel and failed Save preserve the saved cache and require a fresh decision on retry (0.898134ms)
+✔ transition guards inspect fresh complete state even when a caller changed a field without invalidating the UI observation (0.353662ms)
+✔ an obsolete decision or new edit during asynchronous Save still cancels transition and invalidates the observation (0.770165ms)
+✔ independent source guard decisions remain precise after the UI cache has seen only another source edit (0.451596ms)
+✔ memory acceptance remains unsaved until durable save, and exact revert becomes clean (17.286213ms)
+✔ discard restores only one language/control/family and preserves all unrelated working data (1.591376ms)
+✔ discarding an initially absent draft restores absence without erasing any other source (1.041585ms)
+✔ Blocks discard restores the active graph and its cached control without changing the alternate graph or text (1.459641ms)
+✔ source lookup follows family banks regardless of the visible robot (0.696287ms)
+✔ full task scope protects every replaced scene part and its selected bank but not unrelated drafts (2.766218ms)
+✔ failed save false prevents transition and preserves the successful baseline (4.571409ms)
+✔ failed save throw prevents transition and preserves the successful baseline (4.478322ms)
+✔ Save waits for success before applying and advances the baseline to the saved working project (6.845331ms)
+✔ Cancel, rejected flush and overlapping requests never apply a transition (4.226431ms)
+✔ an obsolete decision cannot overwrite edits made while its dialog was pending (2.553033ms)
+✔ a throwing editor flush is reported and fails closed before any dialog or transition (1.222322ms)
+✔ async save records exactly the persisted snapshot and cancels transition when newer work arrives (5.345791ms)
+✔ discard restores the actual saved legacy template graph with stable IDs instead of an empty workspace (2.529119ms)
+✔ real legacy control roundtrip has no source edits and Discard preserves both implicit templates (15.120671ms)
+✔ real confirmation buttons resolve cancel and restore focus/inert without touching project data (74.507719ms)
+✔ real confirmation buttons resolve discard and restore focus/inert without touching project data (29.672373ms)
+✔ real confirmation buttons resolve save and restore focus/inert without touching project data (20.796043ms)
+✔ a nested field gallery is suspended while the project decision is open and restored on Cancel (7.368492ms)
+✔ Escape with the real field gallery closes only the new decision and never strands an inert application (285.190493ms)
+✔ confirmation Escape cancels and Tab stays inside the three real actions (5.368695ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4741.491003
