@@ -13,7 +13,7 @@
       "summary": "Continue existing QUICK Draft PR #4 then sequential Issue #5 slices in cloud only. No user devices, no merge or deploy before required checks and fresh Sites source/parity."
     },
     "requirements": "https://github.com/spikeal8-maker/asa-robotics-studio/issues/5",
-    "checkpoint": "S5 power implemented, reviewed and scoped verified at 7fc2a22c12d9f70f991077789d40b78f3309a87f. Continue S6 measured performance and pending legacy QA extraction repairs, then S7/final gates/Sites parity."
+    "checkpoint": "S6 product and measured evidence saved at ffd05d4ecfae164d2e3b2941fda8f3dc0f29bea4; this recovery records exact raw suffix bytes and restores the checkpoint. Final v21 historical harness repair, integrated UI/S7, full gate, exact CI and Sites release remain."
   },
   "program": {
     "controller": "root",
@@ -58,13 +58,13 @@
       {
         "id": "S6",
         "owner": "root",
-        "status": "in_progress",
+        "status": "completed",
         "goal": "Измерить отзывчивость одинаковых сцен и исправить подтверждённые лишние пересборки и скрытую отрисовку."
       },
       {
         "id": "S7",
         "owner": "root",
-        "status": "pending",
+        "status": "in_progress",
         "goal": "Зафиксировать карту сохраняемых модулей, ресурсов и контрольных сцен для будущего переноса."
       }
     ]
@@ -368,12 +368,31 @@
           "docs/execution/issue5-cloud/s5-ui-power.json",
           "docs/execution/issue5-cloud/s5-ui-import.json"
         ],
-        "ci": "pending exact commit run",
+        "ci": {
+          "commit": "bf66729c3af550c104e8d802f1d3a70f010861f7",
+          "runId": 46863113590,
+          "conclusion": "failure",
+          "cause": "Historical QA extraction failures repaired in S6; final candidate CI pending."
+        },
         "limits": [
           "Cloud download event did not arrive twice; no downloaded export content claimed.",
           "Exact final repository gate/CI and Sites parity/publication pending."
         ],
         "commit": "7fc2a22c12d9f70f991077789d40b78f3309a87f"
+      },
+      "S6": {
+        "status": "verified",
+        "commit": "ffd05d4ecfae164d2e3b2941fda8f3dc0f29bea4",
+        "buildSha256": "8ad907cf54970f3a51bf614c8d6766543c04a78525c4066841230bbbf023ef72",
+        "sourceDigest": "52a1d4917e25226b941cc457744abb81dc76376747f43a347690c8196d35d2b5",
+        "evidence": "docs/execution/issue5-cloud/s6-checkpoint.json",
+        "browser": "docs/execution/issue5-cloud/s6-browser/final-interpretation.md",
+        "review": "scoped PASS /root/reviewer; 24 matched browser pairs, 0 protocol blockers",
+        "limits": [
+          "No general browser rendering speedup demonstrated; shared cloud Canvas fallback, single-window/session-history limitations retained.",
+          "Exact final gate/CI/Sites source parity/main/publication/owner acceptance pending."
+        ],
+        "repositoryGate": "FAIL: 12 legacy v21 authored-scene harness cases; separate repair prepared. No product failure established."
       }
     },
     "stateRepair": {
@@ -385,7 +404,7 @@
   },
   "nextAllowedTask": {
     "scope": "studio",
-    "task": "S4.1 explicit program/whole-task actions, then S4.2 saved-baseline guards, S5 power, S6 measured performance and S7 preservation map.",
+    "task": "Finish concrete v21 historical harness repair, final integrated UI/responsive acceptance and S7; run required full repository gate and exact CI; verify existing Sites source/build parity and complete authorized release.",
     "entrypoint": "START_HERE_FOR_AI.md",
     "currentState": "docs/execution/current.yaml"
   },
