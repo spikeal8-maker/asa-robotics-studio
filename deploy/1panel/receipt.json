@@ -19,13 +19,14 @@
     "isolatedSmoke": "PASS"
   },
   "deployment": {
-    "compose": "NOT_CREATED_BLOCKED",
+    "compose": "RUNNING_HEALTHY_VIA_AUTHORIZED_MCP_ROOT_EXECUTOR",
     "website": {
       "id": 16,
-      "status": "CREATED_PROXY_UPSTREAM_UNAVAILABLE",
-      "protocol": "HTTP",
-      "localHttp": 502,
-      "upstream": "http://127.0.0.1:18240"
+      "status": "RUNNING_LOCAL_HTTPS_200",
+      "protocol": "HTTPS",
+      "localHttp": 301,
+      "upstream": "http://127.0.0.1:18240",
+      "localHttps": 200
     },
     "dns": {
       "status": "PASS",
@@ -38,10 +39,10 @@
       "certificateId": 15,
       "issue": "PASS_READY",
       "expiresAt": "2027-03-02T08:34:12Z",
-      "bound": false,
-      "autoRenew": false,
-      "redirect": "NOT_RUN",
-      "externalAcceptance": "NOT_RUN"
+      "bound": true,
+      "autoRenew": true,
+      "redirect": "PASS_301",
+      "externalAcceptance": "NOT_CONFIRMED"
     },
     "browser": "NOT_RUN",
     "load": {
@@ -76,6 +77,30 @@
       "asaLab": 200,
       "publikator": 200
     },
-    "externalCheck": "NOT_CONFIRMED"
+    "externalCheck": "NOT_CONFIRMED_WEB_TOOL_INACCESSIBLE",
+    "panelComposeRegistration": "NOT_COMPLETED_NATIVE_API_UNAVAILABLE",
+    "network": {
+      "name": "asa-robotics-studio_default",
+      "subnet": "10.245.240.0/28",
+      "reason": "DEFAULT_DOCKER_ADDRESS_POOLS_EXHAUSTED",
+      "overlapCheck": "PASS"
+    },
+    "container": {
+      "name": "asa-robotics-studio-studio-1",
+      "health": "healthy",
+      "restart": "unless-stopped",
+      "port": "127.0.0.1:18240:8080"
+    },
+    "serverAcceptance": {
+      "healthz": "ok",
+      "upstreamHtmlSha256": "d68587e5a75a4ee6978ae9c51209f1ca45d526c25b728e5d761eccb507d1b5d3",
+      "httpsHtmlSha256": "d68587e5a75a4ee6978ae9c51209f1ca45d526c25b728e5d761eccb507d1b5d3",
+      "http2": 200,
+      "redirectHttp": 301,
+      "verifiedTls": true,
+      "gzip": true,
+      "cacheControl": "no-cache, must-revalidate",
+      "operationId": "1f616867b6df43868eead876f293d663"
+    }
   }
 }
