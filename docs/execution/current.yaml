@@ -13,7 +13,7 @@
       "summary": "Continue existing QUICK Draft PR #4 then sequential Issue #5 slices in cloud only. No user devices, no merge or deploy before required checks and fresh Sites source/parity."
     },
     "requirements": "https://github.com/spikeal8-maker/asa-robotics-studio/issues/5",
-    "checkpoint": "S5 power implemented and scoped verified in this checkpoint; real cloud UI import and source-save-before-replace verified. Continue S6 measured performance and pending legacy QA extraction repairs, then S7/final gates/Sites parity."
+    "checkpoint": "S5 power implemented, reviewed and scoped verified at 7fc2a22c12d9f70f991077789d40b78f3309a87f. Continue S6 measured performance and pending legacy QA extraction repairs, then S7/final gates/Sites parity."
   },
   "program": {
     "controller": "root",
@@ -358,7 +358,6 @@
       },
       "S5": {
         "status": "verified",
-        "commitBinding": "Exact enclosing checkpoint, recorded by following recovery commit",
         "buildSha256": "8e49c05e7c836c1c2dbb04093a4cc75a37f03cbe1a08cf14fd6a12c32d9afe2f",
         "sourceDigest": "b684010cd57624289f7a86fa1f4a832247fb3c3530d7349e353953f6d1069857",
         "evidence": "docs/execution/issue5-cloud/s5-checkpoint.json",
@@ -373,7 +372,8 @@
         "limits": [
           "Cloud download event did not arrive twice; no downloaded export content claimed.",
           "Exact final repository gate/CI and Sites parity/publication pending."
-        ]
+        ],
+        "commit": "7fc2a22c12d9f70f991077789d40b78f3309a87f"
       }
     },
     "stateRepair": {
