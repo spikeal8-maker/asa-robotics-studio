@@ -20,14 +20,62 @@
   },
   "deployment": {
     "compose": "NOT_CREATED_BLOCKED",
-    "website": "CREATED_PROXY_UPSTREAM_UNAVAILABLE",
-    "dns": "NXDOMAIN",
-    "tls": "NOT_RUN",
+    "website": {
+      "id": 16,
+      "status": "CREATED_PROXY_UPSTREAM_UNAVAILABLE",
+      "protocol": "HTTP",
+      "localHttp": 502,
+      "upstream": "http://127.0.0.1:18240"
+    },
+    "dns": {
+      "status": "PASS",
+      "type": "A",
+      "host": "robot.asa-lab.ru",
+      "answer": "94.29.44.211",
+      "ttl": 3600
+    },
+    "tls": {
+      "certificateId": 15,
+      "issue": "PASS_READY",
+      "expiresAt": "2027-03-02T08:34:12Z",
+      "bound": false,
+      "autoRenew": false,
+      "redirect": "NOT_RUN",
+      "externalAcceptance": "NOT_RUN"
+    },
     "browser": "NOT_RUN",
-    "load": "NOT_RUN",
+    "load": {
+      "scope": "ISOLATED_CONTAINER_LOOPBACK_ONLY",
+      "status": "PASS",
+      "groups": [
+        {
+          "concurrent": 1,
+          "success": 1,
+          "elapsedSeconds": 0.01,
+          "memoryPeakBytes": 7499776
+        },
+        {
+          "concurrent": 3,
+          "success": 3,
+          "elapsedSeconds": 0,
+          "memoryPeakBytes": 9334784
+        },
+        {
+          "concurrent": 5,
+          "success": 5,
+          "elapsedSeconds": 0.01,
+          "memoryPeakBytes": 9695232
+        }
+      ],
+      "bytesPerResponse": 8386482,
+      "external": "NOT_RUN",
+      "browserFirstOpen": "NOT_RUN",
+      "cpuThrottling": 0
+    },
     "neighborHttp": {
       "asaLab": 200,
       "publikator": 200
-    }
+    },
+    "externalCheck": "NOT_CONFIRMED"
   }
 }
