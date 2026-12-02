@@ -1,0 +1,194 @@
+Browser tab: 9, Title: "Studio cloud QA", URL: "http://127.0.0.1:4173/__qa-guard.html".
+1 AXWebArea Studio cloud QA, URL: 127.0.0.1:4173/__qa-guard.html
+	2 container
+		3 text Экран 
+		4 pop up button (collapsed, settable) Экран, Value: 1280×720, ID: size, Secondary Actions: Expand
+			5 menu
+				6 (selected) 1280×720
+				7 1363×936
+				8 390×844
+				9 320×568
+				10 768×1024
+				11 1024×768
+				12 1920×1080
+		13 text Сборка 
+		14 pop up button (collapsed, settable) Сборка, Value: Текущий кандидат, ID: build, Secondary Actions: Expand
+			15 menu
+				16 Baseline S1
+				17 (selected) Текущий кандидат
+		18 text Сценарий 
+		19 text field (settable) Сценарий, Value: empty-idle-open, ID: label
+		20 button Замер 3 секунды, ID: sample
+		21 button Очистить тестовый профиль, ID: fresh
+		22 checkbox Ошибка записи: выкл., Value: 0, ID: storage-failure
+		23 text Готово
+	24 container Description: Проверяемая Studio, ID: app
+		25 AXWebArea ASA Robotics Studio · v24, URL: 127.0.0.1:4173/
+			201 container app
+				202 container
+					203 text ASA LAB
+					204 container Разделы лаборатории
+						205 button Поле
+						206 button Робот
+						207 button Электроника
+						208 button Программа
+					209 button Как пользоваться
+					210 button Сохранить
+					211 button Файл и настройки
+				212 container toolbar
+					414 toolbar Инструменты рабочего пространства
+						415 button Показать или скрыть связанные виды
+						416 button Отменить (Ctrl+Z)
+						417 button (disabled) Вернуть (Ctrl+Shift+Z)
+						418 checkbox Description: Перенос предметов, Value: 1
+						419 checkbox Description: Вращение камеры, Help: Вращать камеру · правая кнопка мыши, Value: 0
+						420 button Повернуть предмет
+						421 button Рисовать линию
+						422 button Прямой отрезок
+						423 button Стереть линию
+						424 button Поставить робота
+						425 button Дублировать выбранное (Ctrl+D)
+						426 button (disabled) Вставить из буфера (Ctrl+V)
+						427 button Удалить выбранное
+						428 checkbox Description: Мягкая привязка · Alt временно отключает, Value: 1
+						429 button Перспектива поля
+						430 button Вид поля сверху
+						431 button Следовать за роботом
+						432 button Показать поле целиком
+					433 button Запуск
+					434 checkbox (disabled) Description: Пауза, Value: 0
+					435 button Сброс
+					436 button Показать или скрыть компоненты
+				236 container workspace
+					237 container Description: Связанные виды, ID: studio-observer-v24
+						238 container
+							239 pop up button (collapsed) Description: Содержимое окна: Электроника, Help: Электроника · выбрать содержимое, Secondary Actions: Expand
+							240 container Description: Показатели: Электроника, Help: Питание модели включено · Электрическое потребление этой сборки не рассчитывается · Углы сервоприводов показаны на схеме
+								241 container Питание модели включено
+									242 text Пит. ✓
+								243 container Электрическое потребление этой сборки не рассчитывается
+									244 text — Вт
+								245 container Углы сервоприводов показаны на схеме
+									246 text Серво
+							247 button Сделать главным
+							248 button (expanded) Description: Свернуть окно, Secondary Actions: Collapse
+							249 container Схема манипулятора: Arduino Uno, пять сервоприводов и отдельное питание 5 В
+						250 splitter Description: Высота окон, Value: 50, ID: preview-resizer
+						251 container
+							252 pop up button (collapsed) Description: Содержимое окна: Робот, Help: Робот · выбрать содержимое, Secondary Actions: Expand
+							253 container Description: Показатели: Робот, Help: Углы суставов: 0° · 35° · 70° · 0° · 0° · Присоска выключена · Показания установленных датчиков пока отсутствуют
+								254 container Углы суставов: 0° · 35° · 70° · 0° · 0°
+									255 text Поза
+								256 container Присоска выключена
+									257 text Вакуум
+								258 container Показания установленных датчиков пока отсутствуют
+									259 text —
+							260 button Сделать главным
+							261 button (expanded) Description: Свернуть окно, Secondary Actions: Collapse
+							262 image Интерактивная 3D-модель робота. Левая кнопка выбирает деталь и переносит её в режиме перемещения; правая вращает модель, средняя или Shift с правой перемещает камеру. Колесо меняет масштаб. На телефоне один палец вращает модель, два пальца меняют масштаб и перемещают камеру.
+					263 splitter Description: Ширина наблюдения, Value: 50, ID: observer-resizer
+					264 container Поле
+						265 image Интерактивное 3D-поле. Левая кнопка выбирает и переносит предмет; правая вращает вокруг выбранного предмета, средняя перемещает камеру. Колесо приближает к выбранному предмету. На телефоне один палец переносит предмет или вращает фон, два пальца меняют масштаб и перемещают камеру.
+						266 container Масштаб поля
+							437 text 20 см
+						413 container Свойства предмета
+							438 container
+								439 text final-reference-short-track.png
+								440 button Положение и прозрачность
+								441 button Удалить изображение (Delete)
+								442 button Закрыть свойства изображения
+							443 container
+								444 text Ширина, м
+								445 button Description: Изменить перетаскиванием: Ширина, м, Help: Потяните влево или вправо · Shift — точнее · Alt — быстрее
+								446 stepper (settable, float) Description: Ширина, м, Value: 0.8999999761581421, Details: 0.9
+							447 container
+								448 text Длина, м
+								449 button Description: Изменить перетаскиванием: Длина, м, Help: Потяните влево или вправо · Shift — точнее · Alt — быстрее
+								450 stepper (settable, float) Description: Длина, м, Value: 0.6000000238418579, Details: 0.6
+							451 container
+								452 text Угол, °
+								453 button Description: Изменить перетаскиванием: Угол, °, Help: Потяните влево или вправо · Shift — точнее · Alt — быстрее
+								454 stepper (settable, integer) Description: Угол, °, Value: 0
+							455 container
+								456 button Вписать в поле с исходными пропорциями
+								457 button Повернуть на 90°
+								458 button Заменить изображение
+					268 splitter Description: Ширина компонентов, Value: 50, ID: inspector-resizer
+					269 container Description: Компоненты и свойства, ID: inspector
+						459 pop up button Выбрать поле
+							460 text Пустое поле
+							461 text 1,2 × 2,4 м
+							462 container Есть несохранённые изменения
+						463 container Сохранение и обмен полями
+							464 button Сохранить в мои поля
+							465 button Скачать файл поля
+							466 button Открыть файл поля
+						467 tab group Редактор поля
+							468 tab (selectable, settable, boolean) Предметы, Value: 0
+							469 tab (selected, settable, boolean) Трасса, Value: 1
+							470 tab (selectable, settable, boolean) Поле, Value: 0
+						471 container Инструменты трассы
+							472 button Рисовать от руки
+							473 button Прямой отрезок
+							474 button Стереть штрих
+							475 button Добавить надпись
+							476 container Толщина трассы и новых линий; стартовые и финишные черты сохраняются
+								477 stepper (settable, integer) Description: Толщина трассы и новых линий, мм, Value: 20
+								478 text мм
+							479 pop up button (collapsed) Description: Палитра: Цвет, Help: Выбрать по цветному образцу, Secondary Actions: Expand
+							480 button Найти предмет
+						481 container Каталог предметов поля
+							482 button Description: Рассмотреть: Прямая · чёрная, Help: Прямая · чёрная
+								483 text Прямая · чёрная
+								484 text 300 × 300 мм
+							485 button Description: Рассмотреть: Прямая · белая, Help: Прямая · белая
+								486 text Прямая · белая
+								487 text 300 × 300 мм
+							488 button Description: Рассмотреть: Поворот 90° · чёрная, Help: Поворот 90° · чёрная
+								489 text Поворот 90° · чёрная
+								490 text 300 × 300 мм
+							491 button Description: Рассмотреть: Поворот 90° · белая, Help: Поворот 90° · белая
+								492 text Поворот 90° · белая
+								493 text 300 × 300 мм
+							494 button Description: Рассмотреть: Перекрёсток · чёрная, Help: Перекрёсток · чёрная
+								495 text Перекрёсток · чёрная
+								496 text 300 × 300 мм
+							497 button Description: Рассмотреть: Перекрёсток · белая, Help: Перекрёсток · белая
+								498 text Перекрёсток · белая
+								499 text 300 × 300 мм
+							500 button Description: Рассмотреть: Т-развилка · чёрная, Help: Т-развилка · чёрная
+								501 text Т-развилка · чёрная
+								502 text 300 × 300 мм
+							503 button Description: Рассмотреть: Т-развилка · белая, Help: Т-развилка · белая
+								504 text Т-развилка · белая
+								505 text 300 × 300 мм
+							506 button Description: Рассмотреть: Диагональ · чёрная, Help: Диагональ · чёрная
+								507 text Диагональ · чёрная
+								508 text 300 × 300 мм
+							509 button Description: Рассмотреть: Диагональ · белая, Help: Диагональ · белая
+								510 text Диагональ · белая
+								511 text 300 × 300 мм
+							512 button Description: Рассмотреть: Край — угол · чёрная, Help: Край — угол · чёрная
+								513 text Край — угол · чёрная
+								514 text 300 × 300 мм
+							515 button Description: Рассмотреть: Край — угол · белая, Help: Край — угол · белая
+								516 text Край — угол · белая
+								517 text 300 × 300 мм
+							518 button Description: Рассмотреть: Старт, Help: Старт
+								519 text Старт
+								520 text 300 × 300 мм
+							521 button Description: Рассмотреть: Контрольная зона, Help: Контрольная зона
+								522 text Контрольная зона
+								523 text 300 × 300 мм
+							524 button Description: Рассмотреть: Финиш, Help: Финиш
+								525 text Финиш
+								526 text 300 × 300 мм
+							527 button Description: Выбрать изображение трассы, Help: final-reference-short-track.png · потяните изображение или его углы на поле
+								528 image Изображение трассы
+								529 text final-reference-short-track.png
+								530 text 0.9 × 0.601 м
+			388 text (opacity: 0) Изображение добавлено. Перенесите его или измените размер за углы.
+	199 button (collapsed) Результаты измерений, Secondary Actions: Expand
+		200 text Результаты измерений
+
+The focused UI element is 25 AXWebArea ASA Robotics Studio · v24, URL: 127.0.0.1:4173/

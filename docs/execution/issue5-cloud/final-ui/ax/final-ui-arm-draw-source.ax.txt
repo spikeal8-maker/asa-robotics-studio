@@ -1,0 +1,594 @@
+Browser tab: 9, Title: "Studio S6 · пассивный CPU / RAF замер", URL: "http://127.0.0.1:4173/__qa-passive.html".
+1 AXWebArea Studio S6 · пассивный CPU / RAF замер, URL: 127.0.0.1:4173/__qa-passive.html
+	2 container
+		3 text Сборка
+		4 pop up button (collapsed, settable) Сборка, Value: Текущий кандидат, ID: build, Secondary Actions: Expand
+			5 menu
+				6 Baseline S1
+				7 (selected) Текущий кандидат
+		8 text Viewport
+		9 pop up button (collapsed, settable) Viewport, Value: 1280×720, ID: size, Secondary Actions: Expand
+			10 menu
+				11 (selected) 1280×720
+				12 1363×936
+				13 390×844
+				14 320×568
+				15 768×1024
+				16 1920×1080
+		17 text Контрольная сцена
+		18 text field (settable) Контрольная сцена, Value: empty-seed1-TT-default, ID: fixture
+		19 text Действие / виды
+		20 text field (settable) Действие / виды, Value: idle-open, ID: scenario
+		21 text Секунды
+		22 pop up button (collapsed, settable) Секунды, Value: 10, ID: seconds, Secondary Actions: Expand
+			23 menu
+				24 5
+				25 (selected) 10
+				26 20
+				27 30
+		28 checkbox (settable, integer) Description: Счётчик WebGL calls, Value: 0, ID: webgl
+		29 button Загрузить выбранную сборку, ID: load
+		30 button Начать замер, ID: start
+		31 button (disabled) Завершить, ID: stop
+		32 button (disabled) Скачать результаты JSON, ID: download
+	108 text Загружено: Текущий кандидат. Подготовьте сцену через UI и дождитесь завершения загрузки.
+	34 container Description: Studio: реальные пользовательские действия, ID: app
+		109 AXWebArea ASA Robotics Studio · v24, URL: about:srcdoc
+			110 container app
+				111 container
+					112 text ASA LAB
+					113 container Разделы лаборатории
+						114 button Поле
+						115 button Робот
+						116 button Электроника
+						117 button Программа
+					118 button Как пользоваться
+					119 button Сохранить
+					120 button Файл и настройки
+				121 container toolbar
+					279 toolbar Инструменты рабочего пространства
+						280 button Показать или скрыть связанные виды
+					281 button Стоп
+					282 checkbox Description: Пауза, Value: 0
+					283 button Сброс
+				145 container workspace
+					284 container Description: Связанные виды, ID: studio-observer-v24
+						285 container
+							286 pop up button (collapsed) Description: Содержимое окна: Поле, Help: Поле · выбрать содержимое, Secondary Actions: Expand
+							287 container Description: Показатели: Поле, Help: Предметов на поле: 0 · Состояние опыта · Время симуляции
+								288 container Предметов на поле: 0
+								289 container Состояние опыта
+								290 container Время симуляции
+							291 button Сделать главным
+							292 button (expanded) Description: Свернуть окно, Secondary Actions: Collapse
+							293 image Интерактивное 3D-поле. Левая кнопка выбирает и переносит предмет; правая вращает вокруг выбранного предмета, средняя перемещает камеру. Колесо приближает к выбранному предмету. На телефоне один палец переносит предмет или вращает фон, два пальца меняют масштаб и перемещают камеру.
+						294 splitter Description: Высота окон, Value: 50, ID: preview-resizer
+						295 container
+							296 pop up button (collapsed) Description: Содержимое окна: Робот, Help: Робот · выбрать содержимое, Secondary Actions: Expand
+							297 container Description: Показатели: Робот, Help: Углы суставов: 10° · 44° · 76° · 30° · 0° · Рисование физическим пером · Показания установленных датчиков пока отсутствуют
+								298 container Углы суставов: 10° · 44° · 76° · 30° · 0°
+								299 container Рисование физическим пером
+								300 container Показания установленных датчиков пока отсутствуют
+							301 button Сделать главным
+							302 button (expanded) Description: Свернуть окно, Secondary Actions: Collapse
+							303 image Интерактивная 3D-модель робота. Левая кнопка выбирает деталь и переносит её в режиме перемещения; правая вращает модель, средняя или Shift с правой перемещает камеру. Колесо меняет масштаб. На телефоне один палец вращает модель, два пальца меняют масштаб и перемещают камеру.
+					304 splitter Description: Ширина наблюдения, Value: 50, ID: observer-resizer
+					305 container Программа
+						306 container main-host
+							307 container
+								308 pop up button (collapsed, settable) Description: Язык и управление, Help: Язык и управление: Блоки · простое, Value: Блоки · простое, Secondary Actions: Expand
+									309 menu
+										310 container Простое управление
+											311 (selected) Блоки · простое
+											312 Python · простое
+											313 C++ · простое
+										314 container Arduino
+											315 Блоки · Arduino
+											316 Python · Arduino
+											317 C++ · Arduino
+								318 button Отменить действие
+								319 button Вернуть действие
+								320 checkbox Description: Блоки и код рядом, Value: 0
+								321 button (collapsed) Description: Вид кода, Secondary Actions: Expand
+								322 pop up button (collapsed) Description: Примеры программ, Secondary Actions: Expand
+								323 checkbox Description: Монитор порта, Value: 0
+								324 button (collapsed) Description: Справка к программе, Secondary Actions: Expand
+							325 container
+								326 container Категории блоков
+									327 button (expanded) Description: Открыть или скрыть набор блоков, Secondary Actions: Collapse
+									328 checkbox Description: Суставы, Value: 1
+									329 checkbox Description: Управление, Value: 0
+									330 checkbox Description: Операторы, Value: 0
+									331 checkbox Description: Переменные, Value: 0
+									332 checkbox Description: Комментарии, Value: 0
+								333 splitter Description: Ширина категорий, Value: 64
+								334 container Рабочая область Scratch
+									335 container
+										336 image
+											337 container Description: undefined, ID: F[v*hZ=kgn)53]T#Am/R
+												338 text 10.397334
+												339 text 35.387007
+												340 text 67.210168
+												341 text 12.597175
+												342 text 0
+												343 text 2.5
+												344 text 44.125767
+												345 text 75.606709
+												346 text 29.732477
+												347 text 1.5
+												348 text 0.15
+												349 text 6.974011
+												350 text 43.363662
+												351 text 76.927684
+												352 text 30.291346
+												353 text 0.25
+												354 text 3.499969
+												355 text 42.907088
+												356 text 77.71684
+												357 text 30.623928
+												358 text 0.25
+												359 text 0
+												360 text 42.754986
+												361 text 77.97936
+												362 text 30.734346
+												363 text 0.25
+												364 text -3.499969
+												365 text 42.907088
+												366 text 77.71684
+												367 text 30.623928
+												368 text 0.25
+												369 text -6.974011
+												370 text 43.363662
+												371 text 76.927684
+												372 text 30.291346
+												373 text 0.25
+												374 text -10.397334
+												375 text 44.125767
+												376 text 75.606709
+												377 text 29.732477
+												378 text 0.25
+												379 text -9.803126
+												380 text 49.409071
+												381 text 66.330041
+												382 text 25.739112
+												383 text 0.25
+												384 text -9.272602
+												385 text 55.340478
+												386 text 55.698862
+												387 text 21.03934
+												388 text 0.25
+												389 text -6.064452
+												390 text 57.397377
+												391 text 51.966088
+												392 text 19.363465
+												393 text 0.25
+												394 text -2.969881
+												395 text 60.008765
+												396 text 47.196552
+												397 text 17.205317
+												398 text 0.25
+												399 text 0
+												400 text 63.324388
+												401 text 41.095456
+												402 text 14.419844
+												403 text 0.25
+												404 text 2.969881
+												405 text 60.008765
+												406 text 47.196552
+												407 text 17.205317
+												408 text 0.25
+												409 text 6.064452
+												410 text 57.397377
+												411 text 51.966088
+												412 text 19.363465
+												413 text 0.25
+												414 text 9.272602
+												415 text 55.340478
+												416 text 55.698862
+												417 text 21.03934
+												418 text 0.25
+												419 text 9.803126
+												420 text 49.409071
+												421 text 66.330041
+												422 text 25.739112
+												423 text 0.25
+												424 text 10.397334
+												425 text 44.125767
+												426 text 75.606709
+												427 text 29.732477
+												428 text 0.25
+												429 text 0.1
+												430 text 35.387007
+												431 text 67.210168
+												432 text 12.597175
+												433 text 1.5
+												434 text ожидать
+												435 text с
+												436 text сустав
+												437 text 4 · наклон кисти
+												438 text : угол
+												439 text °
+												440 text сустав
+												441 text 3 · локоть
+												442 text : угол
+												443 text °
+												444 text сустав
+												445 text 2 · плечо
+												446 text : угол
+												447 text °
+												448 text ожидать
+												449 text с
+												450 text инструмент
+												451 text выключить
+												452 text ожидать
+												453 text с
+												454 text сустав
+												455 text 4 · наклон кисти
+												456 text : угол
+												457 text °
+												458 text сустав
+												459 text 3 · локоть
+												460 text : угол
+												461 text °
+												462 text сустав
+												463 text 2 · плечо
+												464 text : угол
+												465 text °
+												466 text сустав
+												467 text 1 · основание
+												468 text : угол
+												469 text °
+												470 text ожидать
+												471 text с
+												472 text сустав
+												473 text 4 · наклон кисти
+												474 text : угол
+												475 text °
+												476 text сустав
+												477 text 3 · локоть
+												478 text : угол
+												479 text °
+												480 text сустав
+												481 text 2 · плечо
+												482 text : угол
+												483 text °
+												484 text сустав
+												485 text 1 · основание
+												486 text : угол
+												487 text °
+												488 text ожидать
+												489 text с
+												490 text сустав
+												491 text 4 · наклон кисти
+												492 text : угол
+												493 text °
+												494 text сустав
+												495 text 3 · локоть
+												496 text : угол
+												497 text °
+												498 text сустав
+												499 text 2 · плечо
+												500 text : угол
+												501 text °
+												502 text сустав
+												503 text 1 · основание
+												504 text : угол
+												505 text °
+												506 text ожидать
+												507 text с
+												508 text сустав
+												509 text 4 · наклон кисти
+												510 text : угол
+												511 text °
+												512 text сустав
+												513 text 3 · локоть
+												514 text : угол
+												515 text °
+												516 text сустав
+												517 text 2 · плечо
+												518 text : угол
+												519 text °
+												520 text сустав
+												521 text 1 · основание
+												522 text : угол
+												523 text °
+												524 text ожидать
+												525 text с
+												526 text сустав
+												527 text 4 · наклон кисти
+												528 text : угол
+												529 text °
+												530 text сустав
+												531 text 3 · локоть
+												532 text : угол
+												533 text °
+												534 text сустав
+												535 text 2 · плечо
+												536 text : угол
+												537 text °
+												538 text сустав
+												539 text 1 · основание
+												540 text : угол
+												541 text °
+												542 text ожидать
+												543 text с
+												544 text сустав
+												545 text 4 · наклон кисти
+												546 text : угол
+												547 text °
+												548 text сустав
+												549 text 3 · локоть
+												550 text : угол
+												551 text °
+												552 text сустав
+												553 text 2 · плечо
+												554 text : угол
+												555 text °
+												556 text сустав
+												557 text 1 · основание
+												558 text : угол
+												559 text °
+												560 text ожидать
+												561 text с
+												562 text сустав
+												563 text 4 · наклон кисти
+												564 text : угол
+												565 text °
+												566 text сустав
+												567 text 3 · локоть
+												568 text : угол
+												569 text °
+												570 text сустав
+												571 text 2 · плечо
+												572 text : угол
+												573 text °
+												574 text сустав
+												575 text 1 · основание
+												576 text : угол
+												577 text °
+												578 text ожидать
+												579 text с
+												580 text сустав
+												581 text 4 · наклон кисти
+												582 text : угол
+												583 text °
+												584 text сустав
+												585 text 3 · локоть
+												586 text : угол
+												587 text °
+												588 text сустав
+												589 text 2 · плечо
+												590 text : угол
+												591 text °
+												592 text сустав
+												593 text 1 · основание
+												594 text : угол
+												595 text °
+												596 text ожидать
+												597 text с
+												598 text сустав
+												599 text 4 · наклон кисти
+												600 text : угол
+												601 text °
+												602 text сустав
+												603 text 3 · локоть
+												604 text : угол
+												605 text °
+												606 text сустав
+												607 text 2 · плечо
+												608 text : угол
+												609 text °
+												610 text сустав
+												611 text 1 · основание
+												612 text : угол
+												613 text °
+												614 text ожидать
+												615 text с
+												616 text сустав
+												617 text 4 · наклон кисти
+												618 text : угол
+												619 text °
+												620 text сустав
+												621 text 3 · локоть
+												622 text : угол
+												623 text °
+												624 text сустав
+												625 text 2 · плечо
+												626 text : угол
+												627 text °
+												628 text сустав
+												629 text 1 · основание
+												630 text : угол
+												631 text °
+												632 text ожидать
+												633 text с
+												634 text сустав
+												635 text 4 · наклон кисти
+												636 text : угол
+												637 text °
+												638 text сустав
+												639 text 3 · локоть
+												640 text : угол
+												641 text °
+												642 text сустав
+												643 text 2 · плечо
+												644 text : угол
+												645 text °
+												646 text сустав
+												647 text 1 · основание
+												648 text : угол
+												649 text °
+												650 text ожидать
+												651 text с
+												652 text сустав
+												653 text 4 · наклон кисти
+												654 text : угол
+												655 text °
+												656 text сустав
+												657 text 3 · локоть
+												658 text : угол
+												659 text °
+												660 text сустав
+												661 text 2 · плечо
+												662 text : угол
+												663 text °
+												664 text сустав
+												665 text 1 · основание
+												666 text : угол
+												667 text °
+												668 text ожидать
+												669 text с
+												670 text сустав
+												671 text 4 · наклон кисти
+												672 text : угол
+												673 text °
+												674 text сустав
+												675 text 3 · локоть
+												676 text : угол
+												677 text °
+												678 text сустав
+												679 text 2 · плечо
+												680 text : угол
+												681 text °
+												682 text сустав
+												683 text 1 · основание
+												684 text : угол
+												685 text °
+												686 text ожидать
+												687 text с
+												688 text сустав
+												689 text 4 · наклон кисти
+												690 text : угол
+												691 text °
+												692 text сустав
+												693 text 3 · локоть
+												694 text : угол
+												695 text °
+												696 text сустав
+												697 text 2 · плечо
+												698 text : угол
+												699 text °
+												700 text сустав
+												701 text 1 · основание
+												702 text : угол
+												703 text °
+												704 text ожидать
+												705 text с
+												706 text сустав
+												707 text 4 · наклон кисти
+												708 text : угол
+												709 text °
+												710 text сустав
+												711 text 3 · локоть
+												712 text : угол
+												713 text °
+												714 text сустав
+												715 text 2 · плечо
+												716 text : угол
+												717 text °
+												718 text сустав
+												719 text 1 · основание
+												720 text : угол
+												721 text °
+												722 text ожидать
+												723 text с
+												724 text сустав
+												725 text 4 · наклон кисти
+												726 text : угол
+												727 text °
+												728 text сустав
+												729 text 3 · локоть
+												730 text : угол
+												731 text °
+												732 text сустав
+												733 text 2 · плечо
+												734 text : угол
+												735 text °
+												736 text сустав
+												737 text 1 · основание
+												738 text : угол
+												739 text °
+												740 text ожидать
+												741 text с
+												742 text инструмент
+												743 text включить
+												744 text ожидать
+												745 text с
+												746 text сустав
+												747 text 4 · наклон кисти
+												748 text : угол
+												749 text °
+												750 text сустав
+												751 text 3 · локоть
+												752 text : угол
+												753 text °
+												754 text сустав
+												755 text 2 · плечо
+												756 text : угол
+												757 text °
+												758 text ожидать
+												759 text с
+												760 text сустав
+												761 text 5 · вращение кисти
+												762 text : угол
+												763 text °
+												764 text сустав
+												765 text 4 · наклон кисти
+												766 text : угол
+												767 text °
+												768 text сустав
+												769 text 3 · локоть
+												770 text : угол
+												771 text °
+												772 text сустав
+												773 text 2 · плечо
+												774 text : угол
+												775 text °
+												776 text сустав
+												777 text 1 · основание
+												778 text : угол
+												779 text °
+												780 text инструмент
+												781 text выключить
+												782 text инструмент
+												783 text перо
+												784 text замечание
+												785 text Обведите серый контур ручкой. Сначала подведите …
+												786 text в начале
+												787 text повторять всегда
+										788 image
+										789 image
+										790 image
+										791 image
+											792 container kK$4j3[A`~gS3A;Sqd+=
+												793 button Добавить блок: раскрыть захват на 100 %
+													794 text 100
+													795 text раскрыть захват на
+													796 text %
+												797 button Добавить блок: инструмент захват
+													798 text инструмент
+													799 text захват
+												800 button Добавить блок: инструмент включить
+													801 text инструмент
+													802 text включить
+												803 button Добавить блок: сустав 1 · основание : угол 35 °
+													804 text 35
+													805 text сустав
+													806 text 1 · основание
+													807 text : угол
+													808 text °
+										809 image
+										810 image
+								811 splitter Description: Ширина набора блоков, Value: 100
+								812 container Размер блоков в наборе
+									813 button Уменьшить блоки в наборе
+									814 button 100%, Help: Исходный размер блоков
+									815 button Увеличить блоки в наборе
+									816 checkbox Description: Звук соединения блоков, Value: 0
+			278 text (opacity: 0) Обведите серый контур ручкой. Сначала подведите кончик к полю, включите рисование, затем поднимите ручку. След появляется только при реальном касании.
+	104 button (collapsed) Числа и границы измерения, Secondary Actions: Expand
+		105 text Числа и границы измерения
+	106 button (collapsed) Порядок, Secondary Actions: Expand
+		107 text Порядок
+
+The focused UI element is 117 button Программа

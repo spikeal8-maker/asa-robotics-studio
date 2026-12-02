@@ -1,0 +1,53 @@
+{
+  "revision": 24,
+  "scope": "Responsive presentation state, accessible disclosures and actual main visibility/toggle handlers with a recording canvas boundary; CSS parsing only, no browser geometry claim",
+  "passed": 9,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "actual project history never changes native editor Undo or Redo availability",
+      "passed": true
+    },
+    {
+      "name": "mobile program chooses one real field without overwriting the saved desktop preview choices",
+      "passed": true
+    },
+    {
+      "name": "mobile preview visibility is opt-in and independent of both desktop panel preferences",
+      "passed": true
+    },
+    {
+      "name": "component folding belongs only to the phone field tab and preserves the desktop inspector preference",
+      "passed": true
+    },
+    {
+      "name": "opening and closing the drawer updates accessible controls without replacing the editor or changing execution",
+      "passed": true
+    },
+    {
+      "name": "breakpoint changes restore desktop panel flags and keep one drawer close action after repeated refreshes",
+      "passed": true
+    },
+    {
+      "name": "actual main drawer handlers create one lazy field canvas, suspend it while closed and preserve the source editor",
+      "passed": true
+    },
+    {
+      "name": "actual main component disclosure suspends catalogue work and reopens it without resetting the field",
+      "passed": true
+    },
+    {
+      "name": "the final responsive stylesheet parses as CSS without discarding a rule block",
+      "passed": true
+    }
+  ],
+  "sourceSha256": {
+    "src/studio-layout-v24.js": "0d0c08b2ac486c6136f87b61528edb05d4d517e5c2ff3df22aa47efe9802d23b",
+    "src/studio-layout-v24.css": "8149a60da81c13685775a04972f2708e6fe53259c32c0939dca01cccfea5294c",
+    "src/main.js": "dbd4d30395fd49fe58a5df457a80f66e35870b20945f9877dafc86ce0e664d1d",
+    "qa/studio-layout-v24.test.mjs": "2dbf6edad75b66c890cfa1314c69a1d5842c717562d8e864cd1115015cc43fe6"
+  },
+  "sourceChangedDuringRun": [],
+  "browserLayout": "NOT_RUN_BY_THIS_TEST",
+  "physicalPhone": "NOT_RUN"
+}

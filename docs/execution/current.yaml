@@ -7,13 +7,13 @@
   "task": {
     "id": "studio-issue5",
     "status": "in_progress",
-    "goal": "Implement Issue #5 sequentially in existing Studio: S1, S2, S3, S4.1, S4.2, S5, S6, S7; separate dependent GitHub candidate only.",
+    "goal": "Complete existing Studio Issues #3/#5 sequential slices, preserve QUICK scope, verify the integrated candidate and finish the authorized existing-site release after all gates and source parity.",
     "owner_authorization": {
       "source": "Direct owner instruction 2026-12-02 Europe/Moscow; Issue #3 and Issue #5",
       "summary": "Continue existing QUICK Draft PR #4 then sequential Issue #5 slices in cloud only. No user devices, no merge or deploy before required checks and fresh Sites source/parity."
     },
     "requirements": "https://github.com/spikeal8-maker/asa-robotics-studio/issues/5",
-    "checkpoint": "S6 saved at ffd05d4ecfae164d2e3b2941fda8f3dc0f29bea4 (exact evidence recovery 0a63ec73d31918e466a8c4f16a16430c69bbc360). Final legacy v21 harness repair saved at b6ca5f99b2f4700b8123bbf211c7d32653106a21:27/27 scoped PASS and independent review PASS, product unchanged. Full repository gate rerun in progress; final UI/S7/Sites parity follow."
+    "checkpoint": "Implementation source snapshot 5a9f22aebb917eceff6c454fc4ab648a164566bb is frozen. S1–S6 saved; final real-UI/11 responsive cases and S7 preservation evidence are prepared for this checkpoint. The full local repository run completed all executable tests PASS but its final evidence step rejected governance/current.yaml after a concurrent checkpoint change; exact FAIL retained. Refresh only affected governance/evidence after state freeze; exact immutable-candidate CI and Sites parity/release remain required. Exact implementation CI 46872953103 on 5a9f22a completed SUCCESS; canonical full gate passed there. Local current-state governance/evidence refresh also PASS."
   },
   "program": {
     "controller": "root",
@@ -64,7 +64,7 @@
       {
         "id": "S7",
         "owner": "root",
-        "status": "in_progress",
+        "status": "ready_for_review",
         "goal": "Зафиксировать карту сохраняемых модулей, ресурсов и контрольных сцен для будущего переноса."
       }
     ]
@@ -74,17 +74,17 @@
       "kind": "Sites",
       "baselineCommit": "b6bb095c19bd9cc7b2c55ac81292a2ce1804c45e",
       "projectId": "appgprj_6b0aed90b114819194190656ff1f8d00",
-      "lastObservedCommit": "9ad87e6227a264ddc6a24baa1c8c09a6fd440b8b",
-      "lastObservedAt": "2026-12-01T14:24:25.265562+00:00",
-      "observationMethod": "Official Sites helper push/package and successful public deployment of the exact source commit."
+      "lastObservedCommit": "88f8e09387c47dcf3e53ecaa87979a5702029d2a",
+      "lastObservedAt": "2026-12-02T11:50:50Z",
+      "observationMethod": "Fresh official Sites helper opening without source argument, authenticated ls-remote/fetch, FETCH_HEAD and clean HEAD verified. External receipt and canonical SAFE_TO_START preflight saved in sites-final-parity; candidate synchronization still pending."
     },
     "githubMirror": {
       "repository": "spikeal8-maker/asa-robotics-studio",
       "baselineCommit": "b01342941aec3d30585884f94079f47814a071c6",
-      "lastObservedCommit": "e8741d21a2a11ec55dfb6da2cc36941242b7747f",
+      "lastObservedCommit": "a78241b344da053aeee7b893f5c2ac236753a653",
       "policy": "Independent history; synchronize exact source blobs and main.html. dist is generated only in the Sites source checkout. Never rebase these histories onto each other.",
-      "observationMethod": "Verified GitHub main baseline, then successful non-forced expected-SHA fast-forward to the CI-verified checkpoint. Final metadata-only commit is identified by the enclosing history.",
-      "lastObservedAt": "2026-12-01T14:27:49.005Z"
+      "observationMethod": "Fresh origin/main observed by canonical cloud preflight; candidate branch HEAD 5a9f22aebb917eceff6c454fc4ab648a164566bb contains main and QUICK.",
+      "lastObservedAt": "2026-12-02T12:03:31.283Z"
     },
     "upstreamRules": {
       "repository": "spikeal8-maker/asa-lab",
@@ -110,9 +110,9 @@
     ],
     "last_known": {
       "gate:repository": {
-        "commit": "a78241b344da053aeee7b893f5c2ac236753a653",
+        "commit": "5a9f22aebb917eceff6c454fc4ab648a164566bb",
         "conclusion": "success",
-        "runId": 46668050898
+        "runId": 46872953103
       }
     }
   },
@@ -219,7 +219,9 @@
         "commit": "88f8e09387c47dcf3e53ecaa87979a5702029d2a",
         "workingTree": "clean",
         "method": "official Sites helper opened existing source",
-        "parity": "PENDING candidate comparison"
+        "parity": "PENDING exact clean candidate sync/build and independent review",
+        "observedAt": "2026-12-02T11:50:50Z",
+        "preflight": "SAFE_TO_START / EXTERNAL_RECEIPT / exit0 before sync"
       }
     },
     "slices": {
@@ -407,12 +409,47 @@
       "tests": "27/27 PASS",
       "review": "PASS /root/reviewer",
       "productChanged": false,
-      "finalRepositoryGate": "IN_PROGRESS"
+      "finalRepositoryGate": "All executable tests PASS; final evidence FAIL from concurrent current.yaml checkpoint; exact failure archived."
+    },
+    "finalVerification": {
+      "implementationCommit": "5a9f22aebb917eceff6c454fc4ab648a164566bb",
+      "sourceDigest": "522784856a801d849c6ed95d033961ab6e7f9f0f1dfc5f203c78af6f899a3af2",
+      "buildSha256": "8ad907cf54970f3a51bf614c8d6766543c04a78525c4066841230bbbf023ef72",
+      "mainSourceSha256": "dbd4d30395fd49fe58a5df457a80f66e35870b20945f9877dafc86ce0e664d1d",
+      "candidateCommit": "Enclosing evidence checkpoint; exact SHA is identified by GitHub history and subsequent release receipt, never fabricated inside its own commit.",
+      "localRepository": {
+        "status": "FAIL",
+        "runId": "2026-12-02T11-36-06-224Z-repository-17",
+        "allExecutableTests": "PASS",
+        "sourceChangedDuringRun": false,
+        "cause": "Only final evidence step: governance-v17.json bound to launch current.yaml; controller checkpoint advanced during run. No executable test failure.",
+        "evidence": "docs/execution/issue5-cloud/final-gates/"
+      },
+      "browser": "docs/execution/issue5-cloud/final-ui/",
+      "responsive": "docs/execution/issue5-cloud/final-responsive/",
+      "performance": "docs/execution/issue5-cloud/s6-browser/final-interpretation.md",
+      "preservationMap": "docs/execution/issue5-cloud/control-scenes-v25.json",
+      "exactCandidateCI": "PENDING; immutable GitHub workflow gate:repository required before integration/release",
+      "mainIntegration": "NOT_RUN",
+      "publication": "NOT_RUN",
+      "ownerAcceptance": "NOT_RUN",
+      "limits": [
+        "Cloud Canvas fallback and iframe viewports; no physical phone, GPU of owner, electrical hardware or ASA Lab integration claim.",
+        "Historical scoped S3/S5 UI remains explicitly tied to its source; final tests and runtime-change bridge are separate.",
+        "No general browser rendering speedup established; CPU input-path optimization and matched 24 browser pairs reported separately."
+      ],
+      "implementationCI": {
+        "commit": "5a9f22aebb917eceff6c454fc4ab648a164566bb",
+        "runId": 46872953103,
+        "conclusion": "success",
+        "url": "https://github.com/spikeal8-maker/asa-robotics-studio/actions/runs/46872953103",
+        "scope": "Full canonical gate:repository on exact immutable implementation snapshot; upcoming evidence/release checkpoint remains separately checked."
+      }
     }
   },
   "nextAllowedTask": {
     "scope": "studio",
-    "task": "Finish concrete v21 historical harness repair, final integrated UI/responsive acceptance and S7; run required full repository gate and exact CI; verify existing Sites source/build parity and complete authorized release.",
+    "task": "Save reviewed final evidence/S7 and regenerate current-state governance/evidence; synchronize the clean candidate to existing Sites through exact blobs, obtain independent source/build parity review, then complete exact-SHA CI, authorized main integration and public release. Preserve active blocker until its facts are satisfied.",
     "entrypoint": "START_HERE_FOR_AI.md",
     "currentState": "docs/execution/current.yaml"
   },

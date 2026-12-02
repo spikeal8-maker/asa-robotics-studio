@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "kind": "Read-only existing Sites final delivery preparation",
+  "recordedAtUtc": "2026-12-02T11:45:00.013040+00:00",
+  "taskOwner": "asa_lab_status",
+  "controller": "root",
+  "allowedWrites": [
+    "docs/execution/issue5-cloud/sites-final-preparation/"
+  ],
+  "status": "PREPARED_READ_ONLY; final sync/CI/parity/release remain controller actions",
+  "projectId": "appgprj_6b0aed90b114819194190656ff1f8d00",
+  "audience": "public",
+  "liveUrl": "https://asa-robotics-studio-a28.spikeal8.chatgpt.site",
+  "observedSourceCandidate": {
+    "commit": "5a9f22aebb917eceff6c454fc4ab648a164566bb",
+    "digest": "522784856a801d849c6ed95d033961ab6e7f9f0f1dfc5f203c78af6f899a3af2",
+    "inputCount": 710,
+    "mainHtmlSha256": "8ad907cf54970f3a51bf614c8d6766543c04a78525c4066841230bbbf023ef72",
+    "mainSourceSha256": "dbd4d30395fd49fe58a5df457a80f66e35870b20945f9877dafc86ce0e664d1d"
+  },
+  "existingSites": {
+    "localCommit": "88f8e09387c47dcf3e53ecaa87979a5702029d2a",
+    "localStatus": "clean",
+    "savedVersion": 26,
+    "publishedDeployment": "appgdep_6b0eda73bc4481919ee3c1b973df8edd",
+    "publishedDeploymentStatus": "succeeded",
+    "sourceDigest": "3c6e981669948fd5e0b3ae1f11bf0454253df3b17085b5e7f7595f1d4d8f2585",
+    "mainHtmlSha256": "d68587e5a75a4ee6978ae9c51209f1ca45d526c25b728e5d761eccb507d1b5d3",
+    "remoteFreshness": "Controller-owned official helper observation still required; saved version/local HEAD are not a fresh remote proof"
+  },
+  "credentialContext": {
+    "controllerFreshCredential": "SUCCESS reported by controller",
+    "subagentDeliveryError": "Historical subagent-only403; not an unresolved global blocker",
+    "credentialsSaved": false
+  },
+  "plan": {
+    "file": "plan-5a9f22a-readonly.json",
+    "externalOriginal": "/workspace/scratch/1433fe7b14d1/sites-final-preparation/plan-5a9f22a-readonly.json",
+    "sha256": "9cf1b81a533e4e6514a20575104a4fb64bd675ead5025123f30e9a02db5d66c9",
+    "materialSha256": "06d2ca89b6da945785bbfc3e60835c15574ee70dd36de34857232d305eb9c2cb",
+    "readyForBlobSync": false,
+    "trackedBlobs": 1252,
+    "differingWrites": 332,
+    "blockers": [
+      "GitHub checkout has unclassified tracked/untracked changes outside generated dist"
+    ],
+    "meaning": "Known working validation/docs/UI preparation is preserved; regenerate after clean final checkpoint. Never edit the ready flag."
+  },
+  "preflight": {
+    "file": "preflight.json",
+    "exitCode": 2,
+    "mode": "RECOVERY_REQUIRED",
+    "notClaimed": "SAFE_TO_START",
+    "dirtyClassification": "wip-classification.json"
+  },
+  "remainingFactsToEstablish": [
+    "Fresh controller official source remote observation and consistent applicable preflight/tracking facts",
+    "Clean final source checkpoint and new exact-SHA ready blob plan",
+    "Final browser journeys and packaging-compatible responsive report",
+    "Final required gate, exact GitHub CI and independent source/build parity review",
+    "Actual blocker resolution backed by evidence, final main/source commit, public publication and live verification"
+  ],
+  "operations": {
+    "productSourceWrites": false,
+    "sitesCheckoutWrites": false,
+    "gitMutations": false,
+    "syncApply": false,
+    "sourceHelperOpening": false,
+    "blockerEdited": false,
+    "publish": false,
+    "audienceChanged": false
+  },
+  "selfChecks": {
+    "jsonFilesParse": true,
+    "planChecksum": true,
+    "planPinnedFacts": true,
+    "sitesHeadUnchanged": true,
+    "sitesClean": true,
+    "runtimeHashesUnchanged": true,
+    "dirtyPathsClassified": 82,
+    "unknownDirtyPaths": 0,
+    "nativeIdentityAndAudience": true,
+    "meaning": "Only preparation integrity, not repository gate, release approval or final source parity"
+  },
+  "finalLocalHeadObservation": "5a9f22aebb917eceff6c454fc4ab648a164566bb",
+  "rulesReadSha256": {
+    "AGENTS.md": "e3848a2ff00de1b5e5c131392305574b7d1a9e79aca0a2cae6144910ff1738d9",
+    "START_HERE_FOR_AI.md": "22ea56c257ce668c8196f5b461bdbc3ab7384c572924cce142cf3cba899e751a",
+    "docs/execution/current.yaml": "b4fcddffeac2a1017d372fa40513e7d3b95d8d90b60d6960f14289f71668784a",
+    "docs/delivery/AGENT_CHANGE_WORKFLOW.md": "c4efad7f11a7406a9f6ee9ff547f2184001a02b18a9014908beeae63e956b5e3",
+    "docs/delivery/gates.json": "ccb7191ab551154a401a211c29590fc13438636d7bbe4a3a39609ca63512215e",
+    "scripts/workflow-lib.mjs": "d9904577d6a0cbd3fd97136e019b3c6db71ba8e6ad147a4736eb786490a274e3",
+    "qa/package-v17.py": "1b8b4d72eb2efdf31cc2cfc9285a146bb8d38cb3fbbbca74e75ecbe6e76a3992",
+    "qa/package-v24.py": "d1e6fb35761ef1f1ed1a9657ff98dcb813b67fb486d709504f34e06520360893"
+  },
+  "tooling": {
+    "blobSync": {
+      "path": "/workspace/scratch/1433fe7b14d1/sites-parity-candidate/blob-sync.py",
+      "sha256": "6be691dc9b0ce196bba27fea5704236dc1de6acf71b4c1ebaba5029c589bf74c"
+    },
+    "officialSourceHelper": {
+      "path": "/home/agent/.codex/plugins/cache/openai-curated-remote/sites/1.1.7/scripts/site-workflow.mjs",
+      "sha256": "238009e7c0ec0aed0a7d5c8096af5cf0f4e8ada4f6c13cd025caa1c80c4f615d"
+    },
+    "priorBlobSyncReview": "Scoped PASS; 7 fixture tests previously passed. No new apply or heavy tests performed."
+  },
+  "artifacts": {
+    "admission-checklist.md": {
+      "bytes": 17757,
+      "sha256": "bb46bcccfa8c4a64251c8551e46fa2fb539e673a2f3821e0ca8a390fd8fc19ce"
+    },
+    "connector-observation.json": {
+      "bytes": 2897,
+      "sha256": "79c762fe6768f3af14cdb66794fe0bfa038e299c9613ab9f5399f6d021746df8"
+    },
+    "local-observation.json": {
+      "bytes": 2059,
+      "sha256": "f3d4b9002c2be72a377f61346663125ce453a238a4db80e8bd50566ad229c54e"
+    },
+    "plan-5a9f22a-command.json": {
+      "bytes": 1551,
+      "sha256": "6cbca669f44679c7e3a46a719c07f74ac5619d8a613df937846d1f36eb8e2d45"
+    },
+    "plan-5a9f22a-readonly.json": {
+      "bytes": 824671,
+      "sha256": "9cf1b81a533e4e6514a20575104a4fb64bd675ead5025123f30e9a02db5d66c9"
+    },
+    "plan-command.json": {
+      "bytes": 972,
+      "sha256": "74810e52df0486af18e65121dc745801396fc6f226cfb0470586b549336e33a9"
+    },
+    "preflight-command.json": {
+      "bytes": 834,
+      "sha256": "83fa29614a114e22fdcdec5d0f4b842146cf6f0200e3ead1cbc60f31c31c982e"
+    },
+    "preflight.json": {
+      "bytes": 30807,
+      "sha256": "f4734bfeca36416db72ac83db1c1de7de9e599b685699d5080ac9e55a99a4763"
+    },
+    "wip-classification.json": {
+      "bytes": 23176,
+      "sha256": "1f7339500ad3d3f18e3bfc9c22f123c70e4e7f4deb327554ce761044cbad6876"
+    }
+  },
+  "artifactManifestExcludes": "receipt.json to avoid a self-referential hash"
+}

@@ -1,0 +1,209 @@
+Browser tab: 9, Title: "Studio S6 · пассивный CPU / RAF замер", URL: "http://127.0.0.1:4173/__qa-passive.html".
+1 AXWebArea Studio S6 · пассивный CPU / RAF замер, URL: 127.0.0.1:4173/__qa-passive.html
+	2 container
+		3 text Сборка
+		4 pop up button (collapsed, settable) Сборка, Value: Текущий кандидат, ID: build, Secondary Actions: Expand
+			5 menu
+				6 Baseline S1
+				7 (selected) Текущий кандидат
+		8 text Viewport
+		9 pop up button (collapsed, settable) Viewport, Value: 1280×720, ID: size, Secondary Actions: Expand
+			10 menu
+				11 (selected) 1280×720
+				12 1363×936
+				13 390×844
+				14 320×568
+				15 768×1024
+				16 1920×1080
+		17 text Контрольная сцена
+		18 text field (settable) Контрольная сцена, Value: empty-seed1-TT-default, ID: fixture
+		19 text Действие / виды
+		20 text field (settable) Действие / виды, Value: idle-open, ID: scenario
+		21 text Секунды
+		22 pop up button (collapsed, settable) Секунды, Value: 10, ID: seconds, Secondary Actions: Expand
+			23 menu
+				24 5
+				25 (selected) 10
+				26 20
+				27 30
+		28 checkbox (settable, integer) Description: Счётчик WebGL calls, Value: 0, ID: webgl
+		29 button Загрузить выбранную сборку, ID: load
+		30 button Начать замер, ID: start
+		31 button (disabled) Завершить, ID: stop
+		32 button (disabled) Скачать результаты JSON, ID: download
+	108 text Загружено: Текущий кандидат. Подготовьте сцену через UI и дождитесь завершения загрузки.
+	34 container Description: Studio: реальные пользовательские действия, ID: app
+		109 AXWebArea ASA Robotics Studio · v24, URL: about:srcdoc
+			110 container app
+				111 container
+					112 text ASA LAB
+					113 container Разделы лаборатории
+						114 button Поле
+						115 button Робот
+						116 button Электроника
+						117 button Программа
+					118 button Как пользоваться
+					119 button Сохранить
+					120 button Файл и настройки
+				121 container toolbar
+					279 toolbar Инструменты рабочего пространства
+						280 button
+						281 button
+						282 checkbox 1
+						283 checkbox 0
+						284 button
+						285 button
+						286 button
+						287 button
+						288 button
+						289 button
+						290 button
+						291 checkbox 1
+						292 button
+						293 button
+						294 button
+						295 button
+					296 button Запуск
+					297 checkbox (disabled) Description: Пауза, Value: 0
+					298 button Сброс
+					299 button Показать или скрыть компоненты
+				145 container workspace
+					300 container Description: Связанные виды, ID: studio-observer-v24
+						301 container
+							302 pop up button (collapsed) Description: Содержимое окна: Рисунок, Help: Рисунок · выбрать содержимое, Secondary Actions: Expand
+							303 container Description: Показатели: Рисунок, Help: Реальных штрихов пера: 1 · Точек фактического следа: 139
+								304 container Реальных штрихов пера: 1
+									305 text 1 штр.
+								306 container Точек фактического следа: 139
+									307 text 139 точ.
+							308 button Сделать главным
+							309 button (expanded) Description: Свернуть окно, Secondary Actions: Collapse
+							310 container
+								311 image Рисунок, оставленный пером манипулятора
+								312 text Ширина 10 см
+								313 button Показать рисунок целиком
+						314 splitter Description: Высота окон, Value: 50, ID: preview-resizer
+						315 container
+							316 pop up button (collapsed) Description: Содержимое окна: Робот, Help: Робот · выбрать содержимое, Secondary Actions: Expand
+							317 container Description: Показатели: Робот, Help: Углы суставов: 10° · 35° · 67° · 13° · 0° · Рисование физическим пером · Показания установленных датчиков пока отсутствуют
+								318 container Углы суставов: 10° · 35° · 67° · 13° · 0°
+									319 text Поза
+								320 container Рисование физическим пером
+									321 text Перо
+								322 container Показания установленных датчиков пока отсутствуют
+									323 text —
+							324 button Сделать главным
+							325 button (expanded) Description: Свернуть окно, Secondary Actions: Collapse
+							326 image Интерактивная 3D-модель робота. Левая кнопка выбирает деталь и переносит её в режиме перемещения; правая вращает модель, средняя или Shift с правой перемещает камеру. Колесо меняет масштаб. На телефоне один палец вращает модель, два пальца меняют масштаб и перемещают камеру.
+					327 splitter Description: Ширина наблюдения, Value: 50, ID: observer-resizer
+					328 container Поле
+						329 image Интерактивное 3D-поле. Левая кнопка выбирает и переносит предмет; правая вращает вокруг выбранного предмета, средняя перемещает камеру. Колесо приближает к выбранному предмету. На телефоне один палец переносит предмет или вращает фон, два пальца меняют масштаб и перемещают камеру.
+						330 container Масштаб поля
+							331 text 20 см
+					332 splitter Description: Ширина компонентов, Value: 50, ID: inspector-resizer
+					333 container Description: Компоненты и свойства, ID: inspector
+						334 pop up button Выбрать поле
+							335 text Угловой · рисунок
+							336 text Ø 1,2 м
+						337 container Сохранение и обмен полями
+							338 button Сохранить в мои поля
+							339 button Скачать файл поля
+							340 button Открыть файл поля
+						341 tab group Редактор поля
+							342 tab (selected, settable, boolean) Предметы, Value: 1
+							343 tab (selectable, settable, boolean) Трасса, Value: 0
+							344 tab (selectable, settable, boolean) Поле, Value: 0
+						345 pop up button (collapsed, settable) Description: Категория предметов, Value: Все предметы, Secondary Actions: Expand
+							346 menu
+								347 (selected) Все предметы
+								348 Мячи
+								349 Предметы
+								350 Рельеф и стены
+								351 Книги
+						352 button Найти предмет
+						353 container Каталог предметов поля
+							354 button Description: Рассмотреть: Мяч для бассейна · 50 мм, Help: Мяч для бассейна · 50 мм
+								355 text Мяч для бассейна · 50 мм
+								356 text Ø 50 мм
+							357 button Description: Рассмотреть: Мяч для бассейна · 70 мм, Help: Мяч для бассейна · 70 мм
+								358 text Мяч для бассейна · 70 мм
+								359 text Ø 70 мм
+							360 button Description: Рассмотреть: Настольный теннис · 40 мм, Help: Настольный теннис · 40 мм
+								361 text Настольный теннис · 40 мм
+								362 text Ø 40 мм
+							363 button Description: Рассмотреть: Теннисный мяч · 67 мм, Help: Теннисный мяч · 67 мм
+								364 text Теннисный мяч · 67 мм
+								365 text Ø 67 мм
+							366 button Description: Рассмотреть: Баскетбольный мяч · № 7, Help: Баскетбольный мяч · № 7
+								367 text Баскетбольный мяч · № 7
+								368 text Ø 242 мм
+							369 button Description: Рассмотреть: Футбольный мяч · № 5, Help: Футбольный мяч · № 5
+								370 text Футбольный мяч · № 5
+								371 text Ø 220 мм
+							372 button Description: Рассмотреть: Банка 330 мл · пустая, Help: Банка 330 мл · пустая
+								373 text Банка 330 мл · пустая
+								374 text Ø 66,3 мм · 115,2 мм
+							375 button Description: Рассмотреть: Банка 330 мл · полная, Help: Банка 330 мл · полная
+								376 text Банка 330 мл · полная
+								377 text Ø 66,3 мм · 115,2 мм
+							378 button Description: Рассмотреть: Банка 500 мл · пустая, Help: Банка 500 мл · пустая
+								379 text Банка 500 мл · пустая
+								380 text Ø 66,2 мм · 168 мм
+							381 button Description: Рассмотреть: Банка 500 мл · полная, Help: Банка 500 мл · полная
+								382 text Банка 500 мл · полная
+								383 text Ø 66,2 мм · 168 мм
+							384 button Description: Рассмотреть: Лёгкий кубик · 2 см, Help: Лёгкий кубик · 2 см
+								385 text Лёгкий кубик · 2 см
+								386 text 20 × 20 × 20 мм
+							387 button Description: Рассмотреть: Лёгкий кубик · 3 см, Help: Лёгкий кубик · 3 см
+								388 text Лёгкий кубик · 3 см
+								389 text 30 × 30 × 30 мм
+							390 button Description: Рассмотреть: Лёгкий кубик · 5 см, Help: Лёгкий кубик · 5 см
+								391 text Лёгкий кубик · 5 см
+								392 text 50 × 50 × 50 мм
+							393 button Description: Рассмотреть: Деревянный брусок, Help: Деревянный брусок
+								394 text Деревянный брусок
+								395 text 120 × 60 × 120 мм
+							396 button Description: Рассмотреть: Стенка · доска, Help: Стенка · доска
+								397 text Стенка · доска
+								398 text 300 × 18 × 120 мм
+							399 button Description: Рассмотреть: Кофейная чашка · вверх дном, Help: Кофейная чашка · вверх дном
+								400 text Кофейная чашка · вверх дном
+								401 text 102 × 72 × 55 мм
+							402 button Description: Рассмотреть: Подиум · 30 × 30 см, Help: Подиум · 30 × 30 см
+								403 text Подиум · 30 × 30 см
+								404 text 300 × 300 × 30 мм
+							405 button Description: Рассмотреть: Коробка · 10 × 10 см, Help: Коробка · 10 × 10 см
+								406 text Коробка · 10 × 10 см
+								407 text 100 × 100 × 60 мм
+							408 button Description: Рассмотреть: Заезд / съезд · 30 см, Help: Заезд / съезд · 30 см
+								409 text Заезд / съезд · 30 см
+								410 text 300 × 300 × 30 мм
+							411 button Description: Рассмотреть: Подъём и спуск · 30 см, Help: Подъём и спуск · 30 см
+								412 text Подъём и спуск · 30 см
+								413 text 300 × 300 × 20 мм
+							414 button Description: Рассмотреть: Арка · въезд в гараж, Help: Арка · въезд в гараж
+								415 text Арка · въезд в гараж
+								416 text 300 × 120 × 200 мм
+							417 button Description: Рассмотреть: Альбом · A4, Help: Альбом · A4
+								418 text Альбом · A4
+								419 text 210 × 297 × 12 мм
+							420 button Description: Рассмотреть: Карманная книга, Help: Карманная книга
+								421 text Карманная книга
+								422 text 105 × 165 × 26 мм
+							423 button Description: Рассмотреть: Словарь Ожегова, Help: Словарь Ожегова
+								424 text Словарь Ожегова
+								425 text 130 × 205 × 60 мм
+							426 button Description: Рассмотреть: Учебник · A5, Help: Учебник · A5
+								427 text Учебник · A5
+								428 text 148 × 210 × 18 мм
+							429 button Description: Рассмотреть: Керамический кирпич, Help: Керамический кирпич
+								430 text Керамический кирпич
+								431 text 250 × 120 × 65 мм
+			278 text (opacity: 0) Обведите серый контур ручкой. Сначала подведите кончик к полю, включите рисование, затем поднимите ручку. След появляется только при реальном касании.
+	104 button (collapsed) Числа и границы измерения, Secondary Actions: Expand
+		105 text Числа и границы измерения
+	106 button (collapsed) Порядок, Secondary Actions: Expand
+		107 text Порядок
+
+The focused UI element is 114 button Поле

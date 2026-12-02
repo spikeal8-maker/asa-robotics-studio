@@ -1,0 +1,1187 @@
+{
+  "revision": 21,
+  "suite": "manipulator-mechanics",
+  "passed": 11,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "a folded serial wrist stops at its own link contact and can retract; actual meshes stay separate",
+      "passed": true
+    },
+    {
+      "name": "adjacent motor housings, bored forks and separate parallel rod planes have no actual surface crossings in working poses",
+      "passed": true
+    },
+    {
+      "name": "the joint collision path stops at static sphere, box and convex fixtures and can retract",
+      "passed": true
+    },
+    {
+      "name": "actual simulation stops the forearm at a locked cup handle made of static spheres",
+      "passed": true
+    },
+    {
+      "name": "all three wrists turn through both ±90 degree limits freely and while holding a real sphere",
+      "passed": true
+    },
+    {
+      "name": "parallel: 20–60 mm balls approach, grip, lift, travel and release without entering actual arm solids",
+      "passed": true
+    },
+    {
+      "name": "articulated: 20–60 mm balls approach, grip, lift, travel and release without entering actual arm solids",
+      "passed": true
+    },
+    {
+      "name": "arm-articulated-long: 20–60 mm balls approach, grip, lift, travel and release without entering actual arm solids",
+      "passed": true
+    },
+    {
+      "name": "distance and color see the actual own arm, and optical animation reuses one bounded model",
+      "passed": true
+    },
+    {
+      "name": "the saved long serial configuration retains dimensions, its selector option and a larger real reachable workspace",
+      "passed": true
+    },
+    {
+      "name": "the long serial arm physically completes its larger two-cube transfer task without self-contact",
+      "passed": true
+    }
+  ],
+  "measurements": {
+    "sphereClearance": [
+      {
+        "preset": "parallel",
+        "diameterMm": 20,
+        "minimumActualGapMm": 37.002022443566716,
+        "nearestPart": "arm-tool",
+        "capturedOffsetMm": [
+          -6.754440781496295e-16,
+          -6.004501026870151,
+          2.7755575615628914e-14
+        ],
+        "liftMm": 64.99950182772568,
+        "releasedBottomMm": -0.0020226097047285063
+      },
+      {
+        "preset": "parallel",
+        "diameterMm": 30,
+        "minimumActualGapMm": 27.00202244356672,
+        "nearestPart": "arm-tool",
+        "capturedOffsetMm": [
+          -1.4855206959032252e-15,
+          -1.0045031898347854,
+          2.7755575615628914e-14
+        ],
+        "liftMm": 64.99950399068504,
+        "releasedBottomMm": -0.002022609704749323
+      },
+      {
+        "preset": "parallel",
+        "diameterMm": 40,
+        "minimumActualGapMm": 21.00202244356675,
+        "nearestPart": "arm-tool",
+        "capturedOffsetMm": [
+          -1.7915800259241247e-15,
+          -0.0045033056844702435,
+          -2.7755575615628914e-14
+        ],
+        "liftMm": 64.99950410653436,
+        "releasedBottomMm": -0.0020226097047458536
+      },
+      {
+        "preset": "parallel",
+        "diameterMm": 50,
+        "minimumActualGapMm": 16.00202244356678,
+        "nearestPart": "arm-tool",
+        "capturedOffsetMm": [
+          -1.8569527548495455e-15,
+          -0.004503310524123227,
+          2.7755575615628914e-14
+        ],
+        "liftMm": 64.99950411137392,
+        "releasedBottomMm": -0.0020226097047458536
+      },
+      {
+        "preset": "parallel",
+        "diameterMm": 60,
+        "minimumActualGapMm": 11.002022443566787,
+        "nearestPart": "arm-tool",
+        "capturedOffsetMm": [
+          -1.866492602270287e-15,
+          -0.004503310780445968,
+          2.7755575615628914e-14
+        ],
+        "liftMm": 64.99950411163022,
+        "releasedBottomMm": -0.0020226097047458536
+      },
+      {
+        "preset": "articulated",
+        "diameterMm": 20,
+        "minimumActualGapMm": 37.002022443566716,
+        "nearestPart": "arm-tool",
+        "capturedOffsetMm": [
+          -6.754440781496295e-16,
+          -6.004501026870151,
+          2.7755575615628914e-14
+        ],
+        "liftMm": 64.99950182772568,
+        "releasedBottomMm": -0.0020226097047285063
+      },
+      {
+        "preset": "articulated",
+        "diameterMm": 30,
+        "minimumActualGapMm": 27.00202244356672,
+        "nearestPart": "arm-tool",
+        "capturedOffsetMm": [
+          -1.4855206959032252e-15,
+          -1.0045031898347854,
+          2.7755575615628914e-14
+        ],
+        "liftMm": 64.99950399068504,
+        "releasedBottomMm": -0.002022609704749323
+      },
+      {
+        "preset": "articulated",
+        "diameterMm": 40,
+        "minimumActualGapMm": 21.00202244356681,
+        "nearestPart": "arm-tool",
+        "capturedOffsetMm": [
+          -1.7915800259241295e-15,
+          -0.004503305684525755,
+          5.5512151165989404e-14
+        ],
+        "liftMm": 64.9995041065343,
+        "releasedBottomMm": -0.0020226097047458536
+      },
+      {
+        "preset": "articulated",
+        "diameterMm": 50,
+        "minimumActualGapMm": 16.00202244356678,
+        "nearestPart": "arm-tool",
+        "capturedOffsetMm": [
+          -1.8569527548495455e-15,
+          -0.004503310524123227,
+          2.7755325631677365e-14
+        ],
+        "liftMm": 64.9995041113739,
+        "releasedBottomMm": -0.0020226097047458536
+      },
+      {
+        "preset": "articulated",
+        "diameterMm": 60,
+        "minimumActualGapMm": 11.002022443566787,
+        "nearestPart": "arm-tool",
+        "capturedOffsetMm": [
+          -1.866492602270287e-15,
+          -0.004503310780445968,
+          2.775532563166314e-14
+        ],
+        "liftMm": 64.99950411163022,
+        "releasedBottomMm": -0.0020226097047458536
+      },
+      {
+        "preset": "arm-articulated-long",
+        "diameterMm": 20,
+        "minimumActualGapMm": 36.917875268141074,
+        "nearestPart": "arm-tool",
+        "capturedOffsetMm": [
+          -6.754440781496285e-16,
+          -6.004501026870151,
+          -3.3331676457083186e-16
+        ],
+        "liftMm": 64.99950182773055,
+        "releasedBottomMm": -0.0020226097047285063
+      },
+      {
+        "preset": "arm-articulated-long",
+        "diameterMm": 30,
+        "minimumActualGapMm": 26.91787527009025,
+        "nearestPart": "arm-tool",
+        "capturedOffsetMm": [
+          -1.4855206959032238e-15,
+          -1.0045031898347854,
+          -5.576112848319966e-17
+        ],
+        "liftMm": 64.99950399068533,
+        "releasedBottomMm": -0.002022609704742384
+      },
+      {
+        "preset": "arm-articulated-long",
+        "diameterMm": 40,
+        "minimumActualGapMm": 20.91323947144522,
+        "nearestPart": "arm-tool",
+        "capturedOffsetMm": [
+          -1.7915800259241216e-15,
+          -0.004503305684414732,
+          -5.551115123125783e-14
+        ],
+        "liftMm": 64.99950410653454,
+        "releasedBottomMm": -0.0020226097047458536
+      },
+      {
+        "preset": "arm-articulated-long",
+        "diameterMm": 50,
+        "minimumActualGapMm": 15.907611519704025,
+        "nearestPart": "arm-tool",
+        "capturedOffsetMm": [
+          -1.856952754849543e-15,
+          -0.004503310524095472,
+          2.499839515443787e-19
+        ],
+        "liftMm": 64.99950411137395,
+        "releasedBottomMm": -0.0020226097047458536
+      },
+      {
+        "preset": "arm-articulated-long",
+        "diameterMm": 60,
+        "minimumActualGapMm": 10.960992755839921,
+        "nearestPart": "arm-tool",
+        "capturedOffsetMm": [
+          -1.8664926022702884e-15,
+          -0.004503310780445968,
+          5.551090124729205e-14
+        ],
+        "liftMm": 64.99950411506411,
+        "releasedBottomMm": -0.002022609704756262
+      }
+    ],
+    "selfContact": {
+      "stoppedAngles": [
+        0,
+        35,
+        70,
+        -22.8955078125,
+        0
+      ],
+      "retreatedAngles": [
+        0,
+        35,
+        70,
+        20,
+        0
+      ],
+      "actualUnsafeIntersection": true,
+      "actualStoppedIntersection": false
+    },
+    "adjacentGeometry": [
+      {
+        "preset": "parallel",
+        "poses": [
+          {
+            "name": "home",
+            "angles": [
+              0,
+              35,
+              20,
+              0
+            ],
+            "tool": "gripper"
+          },
+          {
+            "name": "yaw90",
+            "angles": [
+              90,
+              35,
+              20,
+              0
+            ],
+            "tool": "gripper"
+          },
+          {
+            "name": "wrist-20",
+            "angles": [
+              0,
+              35,
+              20,
+              -20
+            ],
+            "tool": "gripper"
+          },
+          {
+            "name": "wrist20",
+            "angles": [
+              0,
+              35,
+              20,
+              20
+            ],
+            "tool": "gripper"
+          },
+          {
+            "name": "transfer0approach",
+            "angles": [
+              -29.999999999999993,
+              49.87535629803409,
+              -1.1689549838484499,
+              0
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "transfer0pickup",
+            "angles": [
+              -29.999999999999993,
+              56.10823939506281,
+              20.001042898815466,
+              0
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "transfer0release",
+            "angles": [
+              59.99999999999999,
+              56.10823939506281,
+              20.001042898815466,
+              0
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "transfer1approach",
+            "angles": [
+              29.999999999999993,
+              36.91104121419605,
+              -4.705174984468733,
+              0
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "transfer1pickup",
+            "angles": [
+              29.999999999999993,
+              40.86604947878065,
+              18.684555919041433,
+              0
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "transfer1release",
+            "angles": [
+              -59.99999999999999,
+              40.86604947878067,
+              18.68455591904142,
+              0
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "sort0approach",
+            "angles": [
+              -65,
+              40.69467625949689,
+              -1.0304773844082662,
+              0
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "sort0pickup",
+            "angles": [
+              -65,
+              45.65105079996031,
+              19.623664359700772,
+              0
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "sort0release",
+            "angles": [
+              35,
+              45.65105079996034,
+              19.623664359700747,
+              35
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "sort1approach",
+            "angles": [
+              -44.99999999999999,
+              41.20743264310788,
+              6.470031572040163,
+              0
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "sort1pickup",
+            "angles": [
+              -44.99999999999999,
+              49.237965389766885,
+              25.439090027999427,
+              0
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "sort1release",
+            "angles": [
+              70,
+              49.237965389766885,
+              25.439090027999427,
+              -30
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "sort2approach",
+            "angles": [
+              -25.000000000000004,
+              40.780840214374315,
+              2.816744544565454,
+              0
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "sort2pickup",
+            "angles": [
+              -25.000000000000004,
+              47.34299052993969,
+              22.593952205549414,
+              0
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "sort2release",
+            "angles": [
+              52,
+              47.342990529939705,
+              22.593952205549414,
+              45
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "drawing0",
+            "angles": [
+              10.39733352243635,
+              44.12576739083469,
+              29.732476534239527,
+              0
+            ],
+            "tool": "pen"
+          },
+          {
+            "name": "drawing8",
+            "angles": [
+              -9.272601777200302,
+              55.34047811905358,
+              21.039340302548027,
+              0
+            ],
+            "tool": "pen"
+          },
+          {
+            "name": "drawing16",
+            "angles": [
+              10.39733352243635,
+              44.12576739083469,
+              29.732476534239527,
+              0
+            ],
+            "tool": "pen"
+          }
+        ],
+        "actualSurfaceComparisons": 572,
+        "crossings": 0
+      },
+      {
+        "preset": "articulated",
+        "poses": [
+          {
+            "name": "home",
+            "angles": [
+              0,
+              35,
+              70,
+              0,
+              0
+            ],
+            "tool": "gripper"
+          },
+          {
+            "name": "yaw90",
+            "angles": [
+              90,
+              35,
+              70,
+              0,
+              0
+            ],
+            "tool": "gripper"
+          },
+          {
+            "name": "wrist-20",
+            "angles": [
+              0,
+              35,
+              70,
+              -20,
+              0
+            ],
+            "tool": "gripper"
+          },
+          {
+            "name": "wrist20",
+            "angles": [
+              0,
+              35,
+              70,
+              20,
+              0
+            ],
+            "tool": "gripper"
+          },
+          {
+            "name": "transfer0approach",
+            "angles": [
+              -29.999999999999993,
+              28.26857210653418,
+              73.06936833768412,
+              11.337940444218306,
+              0
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "transfer0pickup",
+            "angles": [
+              -29.999999999999993,
+              38.90319850298725,
+              84.09501421391323,
+              32.998212716900476,
+              0
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "transfer0release",
+            "angles": [
+              59.99999999999999,
+              38.903198502987266,
+              84.09501421391322,
+              32.998212716900476,
+              0
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "transfer1approach",
+            "angles": [
+              29.999999999999993,
+              49.405980106889636,
+              27.958422959001588,
+              -12.635596934108776,
+              0
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "transfer1pickup",
+            "angles": [
+              29.999999999999993,
+              49.48627974146494,
+              53.36666087662079,
+              12.852940618085727,
+              0
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "transfer1release",
+            "angles": [
+              -59.99999999999999,
+              49.48627974146494,
+              53.36666087662079,
+              12.852940618085727,
+              0
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "sort0approach",
+            "angles": [
+              -65,
+              40.69467625949689,
+              48.27484635609484,
+              -1.0304773844082662,
+              0
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "sort0pickup",
+            "angles": [
+              -65,
+              45.65105079996031,
+              63.972613559740466,
+              19.623664359700772,
+              0
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "sort0release",
+            "angles": [
+              35,
+              45.65105079996034,
+              63.97261355974042,
+              19.623664359700747,
+              35
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "sort1approach",
+            "angles": [
+              -44.99999999999999,
+              41.20743264310788,
+              55.26259892893229,
+              6.470031572040163,
+              0
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "sort1pickup",
+            "angles": [
+              -44.99999999999999,
+              49.237965389766885,
+              66.20112463823253,
+              25.439090027999427,
+              0
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "sort1release",
+            "angles": [
+              70,
+              49.237965389766885,
+              66.20112463823253,
+              25.439090027999427,
+              -30
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "sort2approach",
+            "angles": [
+              -25.000000000000004,
+              40.780840214374315,
+              52.03590433019114,
+              2.816744544565454,
+              0
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "sort2pickup",
+            "angles": [
+              -25.000000000000004,
+              47.34299052993969,
+              65.25096167560972,
+              22.593952205549414,
+              0
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "sort2release",
+            "angles": [
+              52,
+              47.342990529939705,
+              65.2509616756097,
+              22.593952205549414,
+              45
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "drawing0",
+            "angles": [
+              10.39733352243635,
+              44.12576739083469,
+              75.60670914340484,
+              29.732476534239527,
+              0
+            ],
+            "tool": "pen"
+          },
+          {
+            "name": "drawing8",
+            "angles": [
+              -9.272601777200302,
+              55.34047811905358,
+              55.698862183494434,
+              21.039340302548027,
+              0
+            ],
+            "tool": "pen"
+          },
+          {
+            "name": "drawing16",
+            "angles": [
+              10.39733352243635,
+              44.12576739083469,
+              75.60670914340484,
+              29.732476534239527,
+              0
+            ],
+            "tool": "pen"
+          }
+        ],
+        "actualSurfaceComparisons": 352,
+        "crossings": 0
+      },
+      {
+        "preset": "arm-articulated-long",
+        "poses": [
+          {
+            "name": "home",
+            "angles": [
+              0,
+              35,
+              70,
+              0,
+              0
+            ],
+            "tool": "gripper"
+          },
+          {
+            "name": "yaw90",
+            "angles": [
+              90,
+              35,
+              70,
+              0,
+              0
+            ],
+            "tool": "gripper"
+          },
+          {
+            "name": "wrist-20",
+            "angles": [
+              0,
+              35,
+              70,
+              -20,
+              0
+            ],
+            "tool": "gripper"
+          },
+          {
+            "name": "wrist20",
+            "angles": [
+              0,
+              35,
+              70,
+              20,
+              0
+            ],
+            "tool": "gripper"
+          },
+          {
+            "name": "transfer0approach",
+            "angles": [
+              -29.999999999999993,
+              39.013056786759925,
+              72.55995810529647,
+              21.573014892056396,
+              0
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "transfer0pickup",
+            "angles": [
+              -29.999999999999993,
+              49.38767901744019,
+              76.79500926995708,
+              36.18268828739727,
+              0
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "transfer0release",
+            "angles": [
+              59.99999999999999,
+              49.387679017440206,
+              76.79500926995705,
+              36.18268828739724,
+              0
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "transfer1approach",
+            "angles": [
+              29.999999999999993,
+              46.886287858838216,
+              50.07286647736655,
+              6.95915433620477,
+              0
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "transfer1pickup",
+            "angles": [
+              29.999999999999993,
+              53.329633253987296,
+              59.101192579135315,
+              22.430825833122608,
+              0
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "transfer1release",
+            "angles": [
+              -59.99999999999999,
+              53.32963325398732,
+              59.10119257913527,
+              22.430825833122594,
+              0
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "sort0approach",
+            "angles": [
+              -65,
+              45.91967384574874,
+              56.30136814207847,
+              12.221041987827217,
+              0
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "sort0pickup",
+            "angles": [
+              -65,
+              53.15836572542438,
+              62.720387264021895,
+              25.878752989446284,
+              0
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "sort0release",
+            "angles": [
+              35,
+              53.15836572542438,
+              62.720387264021895,
+              25.878752989446284,
+              35
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "sort1approach",
+            "angles": [
+              -45,
+              47.8238631998505,
+              59.27187653979061,
+              17.09573973964112,
+              0
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "sort1pickup",
+            "angles": [
+              -45,
+              56.49424280277107,
+              63.28445246236229,
+              29.778695265133365,
+              0
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "sort1release",
+            "angles": [
+              70,
+              56.49424280277104,
+              63.284452462362324,
+              29.778695265133365,
+              -30
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "sort2approach",
+            "angles": [
+              -25.000000000000004,
+              46.80216135349098,
+              57.89768892133292,
+              14.6998502748239,
+              0
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "sort2pickup",
+            "angles": [
+              -25.000000000000004,
+              54.77466156694295,
+              63.09674447951314,
+              27.871406046456105,
+              0
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "sort2release",
+            "angles": [
+              52.00000000000001,
+              54.77466156694295,
+              63.09674447951314,
+              27.871406046456105,
+              45
+            ],
+            "tool": "suction"
+          },
+          {
+            "name": "drawing0",
+            "angles": [
+              10.397333522436352,
+              49.09156275148843,
+              77.73062095147408,
+              36.82218370296251,
+              0
+            ],
+            "tool": "pen"
+          },
+          {
+            "name": "drawing11",
+            "angles": [
+              -6.856355975674746,
+              60.470545131079724,
+              56.00896387322472,
+              26.479509004304436,
+              0
+            ],
+            "tool": "pen"
+          },
+          {
+            "name": "drawing21",
+            "angles": [
+              10.397333522436352,
+              49.09156275148843,
+              77.73062095147408,
+              36.82218370296251,
+              0
+            ],
+            "tool": "pen"
+          }
+        ],
+        "actualSurfaceComparisons": 352,
+        "crossings": 0
+      }
+    ],
+    "fixedContacts": [
+      {
+        "kind": "sphere",
+        "center": [
+          -0.1075512187353557,
+          0.18622158442686934,
+          -0.11228417526558981
+        ],
+        "stoppedAngle": 24.6201171875,
+        "blockedSteps": 191,
+        "retreatedAngle": 0
+      },
+      {
+        "kind": "box",
+        "center": [
+          -0.1075512187353557,
+          0.18622158442686934,
+          -0.11228417526558981
+        ],
+        "stoppedAngle": 23.150390625,
+        "blockedSteps": 194,
+        "retreatedAngle": 0
+      },
+      {
+        "kind": "convex",
+        "center": [
+          -0.1075512187353557,
+          0.18622158442686934,
+          -0.11228417526558981
+        ],
+        "stoppedAngle": 24.640625,
+        "blockedSteps": 191,
+        "retreatedAngle": 0
+      }
+    ],
+    "lockedCupHandle": {
+      "staticType": 2,
+      "handleSpheres": 21,
+      "stoppedAngle": 27.150390625,
+      "blockedSteps": 186,
+      "stoppedActualGapMm": -0.004381033575454399,
+      "unsafeActualGapMm": -3.226291876763846,
+      "retractedAngle": 0
+    },
+    "rollClearance": [
+      {
+        "preset": "parallel",
+        "held": false,
+        "joint": 4,
+        "reached": [
+          45,
+          -45,
+          90,
+          -90,
+          0
+        ],
+        "blockedSteps": 0,
+        "minimumActualSphereGapMm": null
+      },
+      {
+        "preset": "parallel",
+        "held": true,
+        "joint": 4,
+        "reached": [
+          45,
+          -45,
+          90,
+          -90,
+          0
+        ],
+        "blockedSteps": 0,
+        "minimumActualSphereGapMm": 21.00297697910079
+      },
+      {
+        "preset": "articulated",
+        "held": false,
+        "joint": 5,
+        "reached": [
+          45,
+          -45,
+          90,
+          -90,
+          0
+        ],
+        "blockedSteps": 0,
+        "minimumActualSphereGapMm": null
+      },
+      {
+        "preset": "articulated",
+        "held": true,
+        "joint": 5,
+        "reached": [
+          45,
+          -45,
+          90,
+          -90,
+          0
+        ],
+        "blockedSteps": 0,
+        "minimumActualSphereGapMm": 20.991685463361293
+      },
+      {
+        "preset": "arm-articulated-long",
+        "held": false,
+        "joint": 5,
+        "reached": [
+          45,
+          -45,
+          90,
+          -90,
+          0
+        ],
+        "blockedSteps": 0,
+        "minimumActualSphereGapMm": null
+      },
+      {
+        "preset": "arm-articulated-long",
+        "held": true,
+        "joint": 5,
+        "reached": [
+          45,
+          -45,
+          90,
+          -90,
+          0
+        ],
+        "blockedSteps": 0,
+        "minimumActualSphereGapMm": 20.9916854633613
+      }
+    ],
+    "ownOptics": {
+      "modelBuilds": 1,
+      "poseUpdates": 31,
+      "meshes": 145,
+      "uniqueGeometries": 79,
+      "actualOwnDistanceCm": 6.83,
+      "actualOwnPart": "arm-elbow",
+      "externalFirstCm": 2.2
+    },
+    "longReach": {
+      "dimensions": {
+        "base": [
+          0.18,
+          0.048,
+          0.156
+        ],
+        "shoulderHeight": 0.105,
+        "upperLength": 0.18,
+        "foreLength": 0.19,
+        "parallelSeparation": 0.03,
+        "wristExtension": 0.024
+      },
+      "target": {
+        "x": 0,
+        "z": -0.33,
+        "height": 0.02,
+        "tool": "suction"
+      },
+      "angles": [
+        0,
+        61.46118082396343,
+        53.77137356095021,
+        25.232554384913634,
+        0
+      ]
+    },
+    "longTransfer": {
+      "completed": [
+        "arm-cube-0",
+        "arm-cube-1"
+      ],
+      "blocked": 0,
+      "seconds": 23.699999999999296
+    }
+  },
+  "sourceSha256": {
+    "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
+    "src/manipulator-physics-v16.js": "f72c0feab962f235d2350c675be3e3dcf92b6b3e4902c7f1300077bedfdd316d",
+    "src/manipulator-ui-v15.js": "a733c2a3fe5be676b5d58f1db7051bef3f0076ecc7837b1999b5df954387d879",
+    "src/manipulator-sensors-v20.js": "2f678d8ef8b2a13a4ae688fc00303f11351db3b2d456d4d7d8ec8c7f4b0f57d3",
+    "src/manipulator-sensor-contract-v20.js": "ae7dd6dff4107f6208859dd4b66e7898691ddc1976933df9894614abc4795056",
+    "src/manipulator-task-v17.js": "e992dcc89e6218b77e57ccd341a4b1bde08514ca6c25ace768b9ce33de50c183",
+    "src/manipulator-task-runtime-v17.js": "f8b4d69593e2e63de504df2fb16f0f2891d8f878e9c4cbfbbb0f3fe2c5109a18",
+    "src/physics.js": "29c0daec1c63ca1542d82e7356316bc35d60c020d373e5990dae6596b0935059",
+    "src/field-properties-v10.js": "843654b7a6c7c2998bb524d2078938bc5bc1f1df4be237e76e7c766c658772f0",
+    "src/field-geometry-v8.js": "569beb24b86669fe7ac11c7f2fbb69c405e351e97193f895bdf2081305d87c9e",
+    "src/field-runtime-v9.js": "55613741a80d1b408a653b345274b3ca63ea3487216f78960b9fdff26a95c703",
+    "qa/manipulator-v21.test.mjs": "15ba3529bdfd20a3d1aa33a6e2cd4a3b0ba6647e696d2d7274511a3768a262ac"
+  },
+  "staleSources": [],
+  "scope": "Actual visible triangle clearance through physical approach/grip/lift/travel, geometric self-contact and retraction, true own-arm optical occlusion with bounded cached meshes, persistent long-link geometry and rigid two-cube transfer. Contact envelopes approximate curved solids; no hardware or manufacturing certification.",
+  "physicalDeviceTest": false
+}

@@ -1,0 +1,346 @@
+{
+  "format": "ASA-Robotics-Studio",
+  "version": 19,
+  "name": "FINAL UI · Манипулятор · угловой",
+  "tab": "field",
+  "robot": {
+    "inputs": {
+      "keyboard": true,
+      "pointer": true
+    },
+    "driveModel": {
+      "mode": "realistic",
+      "mismatchPercent": 0,
+      "responseMs": 85,
+      "deadzonePercent": 7,
+      "voltage": null
+    },
+    "manipulator": {
+      "kind": "articulated",
+      "profile": "standard",
+      "angles": [
+        0,
+        35,
+        70,
+        0,
+        0
+      ],
+      "targets": [
+        0,
+        35,
+        70,
+        0,
+        0
+      ],
+      "gripper": 0.65,
+      "targetGripper": 0.65,
+      "speed": 60,
+      "tool": "gripper",
+      "toolActive": false,
+      "sensors": {
+        "distance": false,
+        "color": false,
+        "keyboard": false,
+        "pointer": false
+      }
+    },
+    "builderMode": "standard",
+    "customParts": [],
+    "customBaseId": null,
+    "customRevision": 0,
+    "parts": {
+      "chassis": "chassis-user-platform-wide",
+      "controller": "controller-uno",
+      "driver": "driver-l298n",
+      "motorLeft": "motor-tt",
+      "motorRight": "motor-tt",
+      "wheelLeft": "wheel-tt65",
+      "wheelRight": "wheel-tt65",
+      "battery": "battery-2x18650",
+      "caster": "caster-swivel-21",
+      "sensor": "sensor-hcsr04",
+      "lineSensor": "lineSensor-tcrt5000-analog",
+      "topPlate": "topPlate-user-wide-copy",
+      "motorMounts": "mount-user-tt",
+      "standoffs": "standoffs-hex-30",
+      "casterRiser": "caster-riser-user",
+      "fasteners": "fasteners-m3-kit",
+      "servo": "servo-sg90",
+      "auxServo": null,
+      "powerSwitch": "power-switch",
+      "auxSwitch": "power-switch-kcd1",
+      "breadboard": "breadboard-mini170"
+    },
+    "color": "#4263ed",
+    "explode": 0,
+    "placements": {},
+    "lineSensorCount": 2,
+    "snapMounts": true,
+    "servoAngle": 0,
+    "servoLevel": "lower",
+    "lineSensorLayout": "terrain",
+    "rangeMount": "bracket",
+    "roundRangeMount": "under",
+    "roundLineLayout": "terrain",
+    "powerSwitchOn": true,
+    "accessoryPowerOn": true
+  },
+  "robotProgramBank": {
+    "mobile": {
+      "mode": "python",
+      "control": "simple",
+      "pattern": "empty",
+      "speed": 35,
+      "threshold": 20,
+      "turn": 90,
+      "avoid": false,
+      "workspace": null,
+      "workspaces": {},
+      "cppCustom": null,
+      "codeDrafts": {
+        "mobile:simple:python": {
+          "text": "# FINAL_UI|mobile|simple|python|SAVED\n# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import (motors, sensors, wait, millis, pusher)\n_vars = defaultdict(float)\n\ndef setup():\n  wait(1.11)\n\ndef loop():\n  pass\n\nsetup()\nwhile True:\n  loop()\n",
+          "generatedFrom": "final-ui-independent-saved-source"
+        },
+        "mobile:simple:cpp": {
+          "text": "// FINAL_UI|mobile|simple|cpp|SAVED\n// ASA Robotics Studio · Arduino Uno R3 / L298N\n#include <Servo.h>\nServo robotServo;\nvoid servoWrite(int pin, int angle) { if (!robotServo.attached()) robotServo.attach(pin); robotServo.write(constrain(angle, 0, 180)); }\n// Простое управление: направление и скорость каждого мотора.\nenum class Motor { Left, Right, All };\nenum class Direction { Forward, Backward };\nenum class LineSensor { Left, Right, Third };\nclass AsaMotors {\n  int left_ = 0, right_ = 0;\n  void apply();\npublic:\n  void begin();\n  void set(Motor motor, Direction direction, int speed);\n  void stop(Motor motor = Motor::All);\n  void wheels(int left, int right);\n\n};\nclass AsaSensors {\npublic:\n  void begin();\n  float distanceCm();\n  bool line(LineSensor sensor);\n  int reflection(LineSensor sensor);\n};\nAsaMotors motors;\nAsaSensors sensors;\nvoid wait(float seconds);\nclass AsaPusher { public: void angle(int degrees); };\nAsaPusher pusher;\n\n// Алгоритм из блоков.\nvoid setup() {\n  Serial.begin(9600);\n  motors.begin(); sensors.begin();\n  wait(1.11);\n}\nvoid loop() {\n}\n\n// Реализация простого API для Arduino Uno + L298N.\n// Левый мотор: ENA D5, IN1 D4, IN2 D7. Правый: ENB D6, IN3 D8, IN4 D12.\n// Дальномер HC-SR04: TRIG D9, ECHO D10; датчики линии A0/A1/A2.\n// Порог цифрового выхода датчика линии и направление моторов проверьте на своей сборке.\nvoid AsaMotors::begin() {\n  const byte pins[] = {4, 5, 6, 7, 8, 12};\n  for (byte pin : pins) pinMode(pin, OUTPUT);\n  stop();\n}\nvoid AsaMotors::apply() {\n  digitalWrite(4, left_ > 0); digitalWrite(7, left_ < 0);\n  digitalWrite(8, right_ > 0); digitalWrite(12, right_ < 0);\n  analogWrite(5, abs(left_) * 255L / 100);\n  analogWrite(6, abs(right_) * 255L / 100);\n}\nvoid AsaMotors::set(Motor motor, Direction direction, int speed) {\n  int command = constrain(speed, 0, 100) * (direction == Direction::Backward ? -1 : 1);\n  if (motor != Motor::Right) left_ = command;\n  if (motor != Motor::Left) right_ = command;\n  apply();\n}\nvoid AsaMotors::stop(Motor motor) {\n  if (motor != Motor::Right) left_ = 0;\n  if (motor != Motor::Left) right_ = 0;\n  apply();\n}\nvoid AsaMotors::wheels(int left, int right) {\n  left_ = constrain(left, -100, 100);\n  right_ = constrain(right, -100, 100);\n  apply();\n}\n\nvoid AsaSensors::begin() {\n  pinMode(9, OUTPUT);\n  pinMode(10, INPUT);\n  pinMode(A0, INPUT); pinMode(A1, INPUT); pinMode(A2, INPUT);\n}\nfloat AsaSensors::distanceCm() {\n  digitalWrite(9, LOW); delayMicroseconds(2);\n  digitalWrite(9, HIGH); delayMicroseconds(10); digitalWrite(9, LOW);\n  unsigned long pulse = pulseIn(10, HIGH, 30000);\n  return pulse ? pulse / 58.0f : 999.0f;\n}\nbool AsaSensors::line(LineSensor sensor) {\n  const byte pins[] = {A0, A1, A2};\n  // Учебный порог АЦП; для реальной поверхности требуется калибровка.\n  return analogRead(pins[(int)sensor]) >= 512;\n}\n// Для reflection нужен аналоговый выход AO отражательного датчика.\n// Трёхконтактный KY-033 с DO даёт только пороговый сигнал для line().\n// Полярность: освещённая поверхность даёт меньшее напряжение фототранзистора;\n// инвертируем АЦП: 0 — чёрная, 1023 — белая. Калибруйте на своей поверхности.\nint AsaSensors::reflection(LineSensor sensor) {\n  const byte pins[] = {A0, A1, A2};\n  return 1023 - constrain(analogRead(pins[(int)sensor]), 0, 1023);\n}\nvoid wait(float seconds) { delay((unsigned long)(constrain(seconds, 0.0f, 600.0f) * 1000.0f)); }\nvoid AsaPusher::angle(int degrees) { servoWrite(3, constrain(degrees, 0, 180)); }\n",
+          "generatedFrom": "final-ui-independent-saved-source"
+        },
+        "mobile:arduino:python": {
+          "text": "# FINAL_UI|mobile|arduino|python|SAVED\n# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import (pinMode, digitalWrite, analogWrite, digitalRead, analogRead, servoWrite, distanceCm, delay, delayMicroseconds, millis, INPUT, OUTPUT, INPUT_PULLUP, HIGH, LOW, A0, A1, A2, A3, A4, A5)\n_vars = defaultdict(float)\n\ndef setup():\n  delay((2.11) * 1000)\n\ndef loop():\n  pass\n\nsetup()\nwhile True:\n  loop()\n",
+          "generatedFrom": "final-ui-independent-saved-source"
+        },
+        "mobile:arduino:cpp": {
+          "text": "// FINAL_UI|mobile|arduino|cpp|SAVED\n// ASA Robotics Studio · Arduino Uno R3 / L298N\n// ENA D5, ENB D6, IN1 D4, IN2 D7, IN3 D8, IN4 D12.\n// Дальномер HC-SR04: TRIG D9, ECHO D10; линия A0/A1; сервопривод D3.\n// Время движения и пороги необходимо калибровать на реальном роботе.\n\nvoid wheels(int left, int right) {\n  digitalWrite(4, left >= 0); digitalWrite(7, left < 0);\n  digitalWrite(8, right >= 0); digitalWrite(12, right < 0);\n  analogWrite(5, constrain(abs(left), 0, 100) * 255L / 100);\n  analogWrite(6, constrain(abs(right), 0, 100) * 255L / 100);\n}\nfloat distanceCm() {\n  digitalWrite(9, LOW); delayMicroseconds(2);\n  digitalWrite(9, HIGH); delayMicroseconds(10); digitalWrite(9, LOW);\n  unsigned long duration = pulseIn(10, HIGH, 30000);\n  return duration ? duration / 58.0f : 999.0f;\n}\nvoid setup() {\n  Serial.begin(9600);\n  delay((2.11) * 1000);\n}\nvoid loop() {\n}\n",
+          "generatedFrom": "final-ui-independent-saved-source"
+        }
+      },
+      "textStartMode": "blank"
+    },
+    "arm-articulated-long": {
+      "mode": "python",
+      "control": "simple",
+      "pattern": "empty",
+      "speed": 35,
+      "threshold": 20,
+      "turn": 90,
+      "avoid": false,
+      "workspace": null,
+      "workspaces": {},
+      "cppCustom": null,
+      "codeDrafts": {
+        "arm-articulated-long:simple:python": {
+          "text": "# FINAL_UI|arm-articulated-long|simple|python|SAVED\n# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import (motors, sensors, wait, millis, robot)\n_vars = defaultdict(float)\n\ndef setup():\n  wait(1.44)\n\ndef loop():\n  pass\n\nsetup()\nwhile True:\n  loop()\n",
+          "generatedFrom": "final-ui-independent-saved-source"
+        },
+        "arm-articulated-long:simple:cpp": {
+          "text": "// FINAL_UI|arm-articulated-long|simple|cpp|SAVED\n// ASA Robotics Studio · Arduino Uno R3 / учебный манипулятор\n// 4 Servo: D3, D5, D6, D9; захват D10. Это пример калибровки, не прошивка Dobot.\n// Проверьте нулевые положения, механические пределы и отдельное питание сервоприводов.\n#include <Servo.h>\nServo armJoints[4];\nServo gripperServo;\nconst byte armPins[4] = {3, 5, 6, 9};\nconst int armOffsets[4] = {90, 0, 90, 90};\nconst int armMinimum[4] = {-90, 0, -60, -90};\nconst int armMaximum[4] = {90, 85, 85, 90};\nvoid armJoint(int index, int angle) {\n  if (index < 1 || index > 4) return;\n  int i = index - 1;\n  if (!armJoints[i].attached()) armJoints[i].attach(armPins[i]);\n  armJoints[i].write(constrain(constrain(angle, armMinimum[i], armMaximum[i]) + armOffsets[i], 0, 180));\n}\nvoid armGripper(int percent) {\n  if (!gripperServo.attached()) gripperServo.attach(10);\n  gripperServo.write(20 + constrain(percent, 0, 100) * 80 / 100);\n}\nvoid wait(float seconds) { delay((unsigned long)(constrain(seconds, 0.0f, 600.0f) * 1000.0f)); }\nenum class ArmTool { Gripper, Suction, Pen };\nArmTool activeTool = ArmTool::Gripper;\n// Учебная оснастка: драйвер насоса D11, сервоподъём пера D10 (углы 30/80).\n// Установите выбранный инструмент вручную и откалибруйте углы перед загрузкой.\nvoid armToolActive(bool active) {\n  if (activeTool == ArmTool::Gripper) armGripper(active ? 0 : 100);\n  else if (activeTool == ArmTool::Suction) { pinMode(11, OUTPUT); digitalWrite(11, active ? HIGH : LOW); }\n  else { if (!gripperServo.attached()) gripperServo.attach(10); gripperServo.write(active ? 30 : 80); }\n}\nvoid armTool(ArmTool tool) { armToolActive(false); activeTool = tool; armToolActive(false); }\nvoid setup() {\n  Serial.begin(9600);\n  wait(1.44);\n}\nvoid loop() {\n}\n",
+          "generatedFrom": "final-ui-independent-saved-source"
+        },
+        "arm-articulated-long:arduino:python": {
+          "text": "# FINAL_UI|arm-articulated-long|arduino|python|SAVED\n# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import (pinMode, digitalWrite, analogWrite, digitalRead, analogRead, servoWrite, distanceCm, delay, delayMicroseconds, millis, INPUT, OUTPUT, INPUT_PULLUP, HIGH, LOW, A0, A1, A2, A3, A4, A5, robot)\n_vars = defaultdict(float)\n\ndef setup():\n  delay((2.44) * 1000)\n\ndef loop():\n  pass\n\nsetup()\nwhile True:\n  loop()\n",
+          "generatedFrom": "final-ui-independent-saved-source"
+        },
+        "arm-articulated-long:arduino:cpp": {
+          "text": "// FINAL_UI|arm-articulated-long|arduino|cpp|SAVED\n// ASA Robotics Studio · Arduino Uno R3 / учебный манипулятор\n// 4 Servo: D3, D5, D6, D9; захват D10. Это пример калибровки, не прошивка Dobot.\n// Проверьте нулевые положения, механические пределы и отдельное питание сервоприводов.\n#include <Servo.h>\nServo armJoints[4];\nServo gripperServo;\nconst byte armPins[4] = {3, 5, 6, 9};\nconst int armOffsets[4] = {90, 0, 90, 90};\nconst int armMinimum[4] = {-90, 0, -60, -90};\nconst int armMaximum[4] = {90, 85, 85, 90};\nvoid armJoint(int index, int angle) {\n  if (index < 1 || index > 4) return;\n  int i = index - 1;\n  if (!armJoints[i].attached()) armJoints[i].attach(armPins[i]);\n  armJoints[i].write(constrain(constrain(angle, armMinimum[i], armMaximum[i]) + armOffsets[i], 0, 180));\n}\nvoid armGripper(int percent) {\n  if (!gripperServo.attached()) gripperServo.attach(10);\n  gripperServo.write(20 + constrain(percent, 0, 100) * 80 / 100);\n}\nenum class ArmTool { Gripper, Suction, Pen };\nArmTool activeTool = ArmTool::Gripper;\n// Учебная оснастка: драйвер насоса D11, сервоподъём пера D10 (углы 30/80).\n// Установите выбранный инструмент вручную и откалибруйте углы перед загрузкой.\nvoid armToolActive(bool active) {\n  if (activeTool == ArmTool::Gripper) armGripper(active ? 0 : 100);\n  else if (activeTool == ArmTool::Suction) { pinMode(11, OUTPUT); digitalWrite(11, active ? HIGH : LOW); }\n  else { if (!gripperServo.attached()) gripperServo.attach(10); gripperServo.write(active ? 30 : 80); }\n}\nvoid armTool(ArmTool tool) { armToolActive(false); activeTool = tool; armToolActive(false); }\nvoid setup() {\n  Serial.begin(9600);\n  delay((2.44) * 1000);\n}\nvoid loop() {\n}\n",
+          "generatedFrom": "final-ui-independent-saved-source"
+        }
+      },
+      "textStartMode": "blank"
+    },
+    "arm-parallel": {
+      "mode": "python",
+      "control": "simple",
+      "pattern": "empty",
+      "speed": 35,
+      "threshold": 20,
+      "turn": 90,
+      "avoid": false,
+      "workspace": null,
+      "workspaces": {},
+      "cppCustom": null,
+      "codeDrafts": {
+        "arm-parallel:simple:python": {
+          "text": "# FINAL_UI|arm-parallel|simple|python|SAVED\n# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import (motors, sensors, wait, millis, robot)\n_vars = defaultdict(float)\n\ndef setup():\n  wait(1.33)\n\ndef loop():\n  pass\n\nsetup()\nwhile True:\n  loop()\n",
+          "generatedFrom": "final-ui-independent-saved-source"
+        },
+        "arm-parallel:simple:cpp": {
+          "text": "// FINAL_UI|arm-parallel|simple|cpp|SAVED\n// ASA Robotics Studio · Arduino Uno R3 / учебный манипулятор\n// 4 Servo: D3, D5, D6, D9; захват D10. Это пример калибровки, не прошивка Dobot.\n// Проверьте нулевые положения, механические пределы и отдельное питание сервоприводов.\n#include <Servo.h>\nServo armJoints[4];\nServo gripperServo;\nconst byte armPins[4] = {3, 5, 6, 9};\nconst int armOffsets[4] = {90, 0, 90, 90};\nconst int armMinimum[4] = {-90, 0, -60, -90};\nconst int armMaximum[4] = {90, 85, 85, 90};\nvoid armJoint(int index, int angle) {\n  if (index < 1 || index > 4) return;\n  int i = index - 1;\n  if (!armJoints[i].attached()) armJoints[i].attach(armPins[i]);\n  armJoints[i].write(constrain(constrain(angle, armMinimum[i], armMaximum[i]) + armOffsets[i], 0, 180));\n}\nvoid armGripper(int percent) {\n  if (!gripperServo.attached()) gripperServo.attach(10);\n  gripperServo.write(20 + constrain(percent, 0, 100) * 80 / 100);\n}\nvoid wait(float seconds) { delay((unsigned long)(constrain(seconds, 0.0f, 600.0f) * 1000.0f)); }\nenum class ArmTool { Gripper, Suction, Pen };\nArmTool activeTool = ArmTool::Gripper;\n// Учебная оснастка: драйвер насоса D11, сервоподъём пера D10 (углы 30/80).\n// Установите выбранный инструмент вручную и откалибруйте углы перед загрузкой.\nvoid armToolActive(bool active) {\n  if (activeTool == ArmTool::Gripper) armGripper(active ? 0 : 100);\n  else if (activeTool == ArmTool::Suction) { pinMode(11, OUTPUT); digitalWrite(11, active ? HIGH : LOW); }\n  else { if (!gripperServo.attached()) gripperServo.attach(10); gripperServo.write(active ? 30 : 80); }\n}\nvoid armTool(ArmTool tool) { armToolActive(false); activeTool = tool; armToolActive(false); }\nvoid setup() {\n  Serial.begin(9600);\n  wait(1.33);\n}\nvoid loop() {\n}\n",
+          "generatedFrom": "final-ui-independent-saved-source"
+        },
+        "arm-parallel:arduino:python": {
+          "text": "# FINAL_UI|arm-parallel|arduino|python|SAVED\n# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import (pinMode, digitalWrite, analogWrite, digitalRead, analogRead, servoWrite, distanceCm, delay, delayMicroseconds, millis, INPUT, OUTPUT, INPUT_PULLUP, HIGH, LOW, A0, A1, A2, A3, A4, A5, robot)\n_vars = defaultdict(float)\n\ndef setup():\n  delay((2.33) * 1000)\n\ndef loop():\n  pass\n\nsetup()\nwhile True:\n  loop()\n",
+          "generatedFrom": "final-ui-independent-saved-source"
+        },
+        "arm-parallel:arduino:cpp": {
+          "text": "// FINAL_UI|arm-parallel|arduino|cpp|SAVED\n// ASA Robotics Studio · Arduino Uno R3 / учебный манипулятор\n// 4 Servo: D3, D5, D6, D9; захват D10. Это пример калибровки, не прошивка Dobot.\n// Проверьте нулевые положения, механические пределы и отдельное питание сервоприводов.\n#include <Servo.h>\nServo armJoints[4];\nServo gripperServo;\nconst byte armPins[4] = {3, 5, 6, 9};\nconst int armOffsets[4] = {90, 0, 90, 90};\nconst int armMinimum[4] = {-90, 0, -60, -90};\nconst int armMaximum[4] = {90, 85, 85, 90};\nvoid armJoint(int index, int angle) {\n  if (index < 1 || index > 4) return;\n  int i = index - 1;\n  if (!armJoints[i].attached()) armJoints[i].attach(armPins[i]);\n  armJoints[i].write(constrain(constrain(angle, armMinimum[i], armMaximum[i]) + armOffsets[i], 0, 180));\n}\nvoid armGripper(int percent) {\n  if (!gripperServo.attached()) gripperServo.attach(10);\n  gripperServo.write(20 + constrain(percent, 0, 100) * 80 / 100);\n}\nenum class ArmTool { Gripper, Suction, Pen };\nArmTool activeTool = ArmTool::Gripper;\n// Учебная оснастка: драйвер насоса D11, сервоподъём пера D10 (углы 30/80).\n// Установите выбранный инструмент вручную и откалибруйте углы перед загрузкой.\nvoid armToolActive(bool active) {\n  if (activeTool == ArmTool::Gripper) armGripper(active ? 0 : 100);\n  else if (activeTool == ArmTool::Suction) { pinMode(11, OUTPUT); digitalWrite(11, active ? HIGH : LOW); }\n  else { if (!gripperServo.attached()) gripperServo.attach(10); gripperServo.write(active ? 30 : 80); }\n}\nvoid armTool(ArmTool tool) { armToolActive(false); activeTool = tool; armToolActive(false); }\nvoid setup() {\n  Serial.begin(9600);\n  delay((2.33) * 1000);\n}\nvoid loop() {\n}\n",
+          "generatedFrom": "final-ui-independent-saved-source"
+        }
+      },
+      "textStartMode": "blank"
+    }
+  },
+  "field": {
+    "width": 1.2,
+    "depth": 2.4,
+    "tileSize": 0.3,
+    "gridStep": 0.3,
+    "snapStep": 0.01,
+    "snapDistance": 0.015,
+    "snapEnabled": true,
+    "surface": "white",
+    "robotEditLocked": true,
+    "border": true,
+    "shape": "rectangle",
+    "color": "#ffffff",
+    "checkpointOrder": true,
+    "stopAtFinish": false,
+    "lineWidth": 0.02,
+    "lineColor": "#252d3d",
+    "start": {
+      "x": 0,
+      "z": 0.9999999985098837,
+      "yaw": 0
+    },
+    "preset": "empty",
+    "seed": 1,
+    "presetSeed": 1,
+    "gridAlignment": "edge"
+  },
+  "lines": [],
+  "objects": [
+    {
+      "type": "book",
+      "category": "books",
+      "label": "Учебник · A5",
+      "width": 0.148,
+      "depth": 0.21,
+      "height": 0.018,
+      "mass": 0.35000000000000003,
+      "color": "#79a2a0",
+      "material": "paper",
+      "locked": false,
+      "massEstimated": true,
+      "bookTitle": "УЧЕБНИК",
+      "note": "Условный размерный образец. Измерьте свою книгу и измените габариты.",
+      "variantId": "book-a5",
+      "id": "final-ui-book",
+      "x": 0.25,
+      "z": 0.2,
+      "y": 0,
+      "rotation": 0,
+      "editLocked": false,
+      "massMode": "auto",
+      "infillPercent": 20,
+      "shellThickness": 0.002,
+      "referenceMass": 0.35,
+      "referenceMaterial": "paper"
+    },
+    {
+      "type": "block",
+      "category": "props",
+      "label": "Лёгкий кубик · 3 см",
+      "width": 0.03,
+      "depth": 0.03,
+      "height": 0.03,
+      "mass": 0.000945,
+      "color": "#8cbcd9",
+      "material": "foam",
+      "locked": false,
+      "suctionSurface": "sealed-top",
+      "massEstimated": true,
+      "note": "Учебная модель лёгкого вспененного полимера. Реальный материал образца не установлен; плотность 35 кг/м³ и масса — оценки, их можно изменить. Верхняя грань имеет условное герметичное покрытие для присоски; для пористого образца используйте клешню.",
+      "variantId": "foam-30",
+      "id": "final-ui-cube",
+      "x": -0.25,
+      "z": 0.25,
+      "y": 0,
+      "rotation": 0,
+      "editLocked": false,
+      "massMode": "auto",
+      "infillPercent": 20,
+      "shellThickness": 0.002,
+      "referenceMass": 0.0009449999999999999,
+      "referenceMaterial": "foam"
+    }
+  ],
+  "circuit": {
+    "powered": true,
+    "motorLeft": true,
+    "motorRight": true,
+    "sensorConnected": true,
+    "lineSensorConnected": true
+  },
+  "program": {
+    "mode": "python",
+    "control": "simple",
+    "pattern": "empty",
+    "speed": 35,
+    "threshold": 20,
+    "turn": 90,
+    "avoid": false,
+    "workspace": null,
+    "workspaces": {},
+    "cppCustom": null,
+    "codeDrafts": {
+      "arm-articulated:simple:python": {
+        "text": "# FINAL_UI|arm-articulated|simple|python|SAVED\n# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import (motors, sensors, wait, millis, robot)\n_vars = defaultdict(float)\n\ndef setup():\n  wait(1.22)\n\ndef loop():\n  pass\n\nsetup()\nwhile True:\n  loop()\n",
+        "generatedFrom": "final-ui-independent-saved-source"
+      },
+      "arm-articulated:simple:cpp": {
+        "text": "// FINAL_UI|arm-articulated|simple|cpp|SAVED\n// ASA Robotics Studio · Arduino Uno R3 / учебный манипулятор\n// 4 Servo: D3, D5, D6, D9; захват D10. Это пример калибровки, не прошивка Dobot.\n// Проверьте нулевые положения, механические пределы и отдельное питание сервоприводов.\n#include <Servo.h>\nServo armJoints[4];\nServo gripperServo;\nconst byte armPins[4] = {3, 5, 6, 9};\nconst int armOffsets[4] = {90, 0, 90, 90};\nconst int armMinimum[4] = {-90, 0, -60, -90};\nconst int armMaximum[4] = {90, 85, 85, 90};\nvoid armJoint(int index, int angle) {\n  if (index < 1 || index > 4) return;\n  int i = index - 1;\n  if (!armJoints[i].attached()) armJoints[i].attach(armPins[i]);\n  armJoints[i].write(constrain(constrain(angle, armMinimum[i], armMaximum[i]) + armOffsets[i], 0, 180));\n}\nvoid armGripper(int percent) {\n  if (!gripperServo.attached()) gripperServo.attach(10);\n  gripperServo.write(20 + constrain(percent, 0, 100) * 80 / 100);\n}\nvoid wait(float seconds) { delay((unsigned long)(constrain(seconds, 0.0f, 600.0f) * 1000.0f)); }\nenum class ArmTool { Gripper, Suction, Pen };\nArmTool activeTool = ArmTool::Gripper;\n// Учебная оснастка: драйвер насоса D11, сервоподъём пера D10 (углы 30/80).\n// Установите выбранный инструмент вручную и откалибруйте углы перед загрузкой.\nvoid armToolActive(bool active) {\n  if (activeTool == ArmTool::Gripper) armGripper(active ? 0 : 100);\n  else if (activeTool == ArmTool::Suction) { pinMode(11, OUTPUT); digitalWrite(11, active ? HIGH : LOW); }\n  else { if (!gripperServo.attached()) gripperServo.attach(10); gripperServo.write(active ? 30 : 80); }\n}\nvoid armTool(ArmTool tool) { armToolActive(false); activeTool = tool; armToolActive(false); }\nvoid setup() {\n  Serial.begin(9600);\n  wait(1.22);\n}\nvoid loop() {\n}\n",
+        "generatedFrom": "final-ui-independent-saved-source"
+      },
+      "arm-articulated:arduino:python": {
+        "text": "# FINAL_UI|arm-articulated|arduino|python|SAVED\n# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import (pinMode, digitalWrite, analogWrite, digitalRead, analogRead, servoWrite, distanceCm, delay, delayMicroseconds, millis, INPUT, OUTPUT, INPUT_PULLUP, HIGH, LOW, A0, A1, A2, A3, A4, A5, robot)\n_vars = defaultdict(float)\n\ndef setup():\n  delay((2.22) * 1000)\n\ndef loop():\n  pass\n\nsetup()\nwhile True:\n  loop()\n",
+        "generatedFrom": "final-ui-independent-saved-source"
+      },
+      "arm-articulated:arduino:cpp": {
+        "text": "// FINAL_UI|arm-articulated|arduino|cpp|SAVED\n// ASA Robotics Studio · Arduino Uno R3 / учебный манипулятор\n// 4 Servo: D3, D5, D6, D9; захват D10. Это пример калибровки, не прошивка Dobot.\n// Проверьте нулевые положения, механические пределы и отдельное питание сервоприводов.\n#include <Servo.h>\nServo armJoints[4];\nServo gripperServo;\nconst byte armPins[4] = {3, 5, 6, 9};\nconst int armOffsets[4] = {90, 0, 90, 90};\nconst int armMinimum[4] = {-90, 0, -60, -90};\nconst int armMaximum[4] = {90, 85, 85, 90};\nvoid armJoint(int index, int angle) {\n  if (index < 1 || index > 4) return;\n  int i = index - 1;\n  if (!armJoints[i].attached()) armJoints[i].attach(armPins[i]);\n  armJoints[i].write(constrain(constrain(angle, armMinimum[i], armMaximum[i]) + armOffsets[i], 0, 180));\n}\nvoid armGripper(int percent) {\n  if (!gripperServo.attached()) gripperServo.attach(10);\n  gripperServo.write(20 + constrain(percent, 0, 100) * 80 / 100);\n}\nenum class ArmTool { Gripper, Suction, Pen };\nArmTool activeTool = ArmTool::Gripper;\n// Учебная оснастка: драйвер насоса D11, сервоподъём пера D10 (углы 30/80).\n// Установите выбранный инструмент вручную и откалибруйте углы перед загрузкой.\nvoid armToolActive(bool active) {\n  if (activeTool == ArmTool::Gripper) armGripper(active ? 0 : 100);\n  else if (activeTool == ArmTool::Suction) { pinMode(11, OUTPUT); digitalWrite(11, active ? HIGH : LOW); }\n  else { if (!gripperServo.attached()) gripperServo.attach(10); gripperServo.write(active ? 30 : 80); }\n}\nvoid armTool(ArmTool tool) { armToolActive(false); activeTool = tool; armToolActive(false); }\nvoid setup() {\n  Serial.begin(9600);\n  delay((2.22) * 1000);\n}\nvoid loop() {\n}\n",
+        "generatedFrom": "final-ui-independent-saved-source"
+      }
+    },
+    "textStartMode": "blank"
+  },
+  "view": {
+    "grid": true,
+    "checkpoints": true,
+    "checkpointNumbers": true,
+    "rays": false,
+    "lineSensors": false,
+    "trail": true,
+    "sound": false,
+    "finishEffects": true
+  },
+  "layout": {
+    "observerWidth": 264,
+    "inspectorWidth": 304,
+    "programObserverWidth": 0,
+    "programSecondaryAuto": true,
+    "previewExplicit": {},
+    "ratio": 1.55,
+    "observerHidden": false,
+    "inspectorHidden": false,
+    "mobileFieldDockCollapsed": false,
+    "mobileProgramPreviewOpen": false,
+    "previews": {
+      "field": [
+        "electronics",
+        "robot"
+      ],
+      "robot": [
+        "field",
+        "electronics"
+      ],
+      "electronics": [
+        "field",
+        "robot"
+      ],
+      "program": [
+        "field",
+        "robot"
+      ]
+    }
+  },
+  "studentBlockProgramsExcluded": true
+}

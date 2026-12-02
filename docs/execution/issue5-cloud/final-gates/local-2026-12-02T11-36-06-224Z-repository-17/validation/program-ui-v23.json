@@ -1,0 +1,88 @@
+{
+  "revision": 23,
+  "suite": "program-ui-v23",
+  "passed": 14,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "example descriptions float outside the menu flow and remain near pointer inside a narrow editor",
+      "passed": true
+    },
+    {
+      "name": "example tooltip supports keyboard focus, scroll dismissal and Escape focus return",
+      "passed": true
+    },
+    {
+      "name": "resizing example tooltip from an 80 px editor to 150 px measures its expanded height before placement",
+      "passed": true
+    },
+    {
+      "name": "learning pane shows highlighted numbered code, preserves draft ownership and keeps its gutter aligned",
+      "passed": true
+    },
+    {
+      "name": "long generated source and its line numbers share one scroll range even with horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "help is a bounded dialog and closes without changing program or source",
+      "passed": true
+    },
+    {
+      "name": "help reflects installed sensors, control mode and active text language",
+      "passed": true
+    },
+    {
+      "name": "Arduino help includes installed line inputs plus PWM and direction commands in C++ and Python",
+      "passed": true
+    },
+    {
+      "name": "help opens the command reference explicitly and leaves the source draft intact",
+      "passed": true
+    },
+    {
+      "name": "an empty monitor is hidden by default and opens as a named overlay on demand",
+      "passed": true
+    },
+    {
+      "name": "real output opens the monitor, respects manual close, and reopens on a new execution without clearing runtime history",
+      "passed": true
+    },
+    {
+      "name": "short and near-limit long visible programs execute for both kits in blocks, C++ and Python",
+      "passed": true
+    },
+    {
+      "name": "the program assigns arbitrary keyboard inputs to motors across both kits and all representations",
+      "passed": true
+    },
+    {
+      "name": "unchanged telemetry does not rebuild the new idle chrome and disposal removes floating controls",
+      "passed": true
+    }
+  ],
+  "metrics": {
+    "shortAndLongRuntimeRuns": 12,
+    "keyMappingRuntimeRuns": 12
+  },
+  "sourceSha256": {
+    "src/robot-presets-v14.js": "7cc645041e653d6482feb172f7d8729ae085c2422c3458abf244bf6335a59b62",
+    "src/program-examples-v21.js": "715f6d442ded9a8193bf75acb951c32969976ae7e7f7ae785fea9a1ee2c299a1",
+    "src/program-source-actions-v25.js": "6daada92816915cede274a67b647f77434172bc9ac4d50916a806d0f06851436",
+    "src/program-example-details-v25.js": "1b4cf01fff470aab071eb97a5f77888b58adce50841c9591a70dd7ace83d43b7",
+    "src/program-editor-v14.js": "6399b806984ef03cd8070811aa9372c9bdd889e4e521025cd36895857b58baa8",
+    "src/program-ui-v23.css": "1bb5637a5193e76f77969ae51f43e8f5256df4f79dfd4fefe1878e167b4b2f04",
+    "src/program-learning-v19.js": "e293ed99f7cd89218a5a0b79f14ae3f611a70d6a2adb41283b41659b6ff9f58c",
+    "src/program-runtime-v14.js": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c",
+    "src/program-code-reference-v17.js": "e1bc21b6b1e465d07b5e12ae1cb9c58d66c216981f2ce5dcfa2c984143c66995",
+    "src/program-text-editor-v18.js": "d5cfce4a5d57899d392b301a3c1ef6a81c984c9e813d0dca9cb78ef1b6b9173a",
+    "src/program-ui-state-v17.js": "bdc029b202f706250dbc641d8c1fba1009ab2d09873b4197cd4c2e0b700c1be6",
+    "src/program-source-runtime-v17.js": "b2618d0ede89c41076ef9503bbe8b56fe14fffc92fa468871be597707acd1e5b",
+    "src/program-source-compiler-v17.js": "bdadc29ea0552e5c5eebf498181452dabcc847014c712a40a84c317d635eccda",
+    "src/program-source-bridge-v17.js": "8c3141c7135e430c2794536e15b69c7843e08e4330db984a034280a109925f6f",
+    "src/manipulator-inputs-v20.js": "9f469f2fd3993558c55ce9b84e01cbb55bf474fea4cd2dfc51a96207bb344be3",
+    "qa/program-ui-v23.test.mjs": "b84b8dfe7deacbdc092cc7f594b295c545ceaaa8231c20e98aed7bdf53ae0cb3"
+  },
+  "sourceChangedDuringRun": [],
+  "scope": "Real editor DOM events, actual block/text runtimes, visible source authority and program-defined key mappings; pixel layout and actual pointer painting are separately checked in the browser. No physical robot/device claims."
+}

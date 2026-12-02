@@ -1,0 +1,133 @@
+Browser tab: 9, Title: "Studio S6 · пассивный CPU / RAF замер", URL: "http://127.0.0.1:4173/__qa-passive.html".
+1 AXWebArea Studio S6 · пассивный CPU / RAF замер, URL: 127.0.0.1:4173/__qa-passive.html
+	2 container
+		3 text Сборка
+		4 pop up button (collapsed, settable) Сборка, Value: Текущий кандидат, ID: build, Secondary Actions: Expand
+			5 menu
+				6 Baseline S1
+				7 (selected) Текущий кандидат
+		8 text Viewport
+		9 pop up button (collapsed, settable) Viewport, Value: 1280×720, ID: size, Secondary Actions: Expand
+			10 menu
+				11 (selected) 1280×720
+				12 1363×936
+				13 390×844
+				14 320×568
+				15 768×1024
+				16 1920×1080
+		17 text Контрольная сцена
+		18 text field (settable) Контрольная сцена, Value: empty-seed1-TT-default, ID: fixture
+		19 text Действие / виды
+		20 text field (settable) Действие / виды, Value: idle-open, ID: scenario
+		21 text Секунды
+		22 pop up button (collapsed, settable) Секунды, Value: 10, ID: seconds, Secondary Actions: Expand
+			23 menu
+				24 5
+				25 (selected) 10
+				26 20
+				27 30
+		28 checkbox (settable, integer) Description: Счётчик WebGL calls, Value: 0, ID: webgl
+		29 button Загрузить выбранную сборку, ID: load
+		30 button Начать замер, ID: start
+		31 button (disabled) Завершить, ID: stop
+		32 button (disabled) Скачать результаты JSON, ID: download
+	40 text Загружено: Текущий кандидат. Подготовьте сцену через UI и дождитесь завершения загрузки.
+	34 container Description: Studio: реальные пользовательские действия, ID: app
+		41 AXWebArea ASA Robotics Studio · v24, URL: about:srcdoc
+			42 container app
+				43 container
+					73 text ASA LAB
+					74 container Разделы лаборатории
+						75 button Поле
+						76 button Робот
+						77 button Электроника
+						78 button Программа
+					48 button Как пользоваться
+					49 button Сохранить
+					50 button Файл и настройки
+				51 container toolbar
+					79 toolbar Инструменты рабочего пространства
+						80 button Показать или скрыть связанные виды
+					81 button Запуск
+					82 checkbox (disabled) Description: Пауза, Value: 0
+					83 button Сброс
+				72 container workspace
+					84 container Description: Связанные виды, ID: studio-observer-v24
+						85 container
+							86 pop up button (collapsed) Description: Содержимое окна: Поле, Help: Поле · выбрать содержимое, Secondary Actions: Expand
+							87 container Description: Показатели: Поле, Help: Предметов на поле: 2 · Состояние опыта · Время симуляции
+								88 container Предметов на поле: 2
+									89 text 2 предм.
+								90 container Состояние опыта
+									91 text Готово
+								92 container Время симуляции
+									93 text 0,0 с
+							94 button Сделать главным
+							95 button (expanded) Description: Свернуть окно, Secondary Actions: Collapse
+							96 image Интерактивное 3D-поле. Левая кнопка выбирает и переносит предмет; правая вращает вокруг выбранного предмета, средняя перемещает камеру. Колесо приближает к выбранному предмету. На телефоне один палец переносит предмет или вращает фон, два пальца меняют масштаб и перемещают камеру.
+						97 splitter Description: Высота окон, Value: 50, ID: preview-resizer
+						98 container
+							99 pop up button (collapsed) Description: Содержимое окна: Электроника, Help: Электроника · выбрать содержимое, Secondary Actions: Expand
+							100 container Description: Показатели: Электроника, Help: Питание модели отключено · Оценка потребления двух двигателей по учебной DC-модели. Потребление контроллера и разряд аккумулятора сюда не входят. · Углы левого и правого выходных валов модели
+								101 container Питание модели отключено
+									102 text Пит. —
+								103 container Оценка потребления двух двигателей по учебной DC-модели. Потребление контроллера и разряд аккумулятора сюда не входят.
+									104 text ≈0,0 Вт
+								105 container Углы левого и правого выходных валов модели
+									106 text Л0° П0°
+							107 button Сделать главным
+							108 button (expanded) Description: Свернуть окно, Secondary Actions: Collapse
+							109 container Стандартная схема: Arduino Uno, L298N, моторы, дальномер и датчики линии
+					110 splitter Description: Ширина наблюдения, Value: 50, ID: observer-resizer
+					111 container Программа
+						112 container main-host
+							113 container
+								114 pop up button (collapsed, settable) Description: Язык и управление, Help: Язык и управление: C++ · Arduino, Value: C++ · Arduino, Secondary Actions: Expand
+									115 menu
+										116 container Простое управление
+											117 Блоки · простое
+											118 Python · простое
+											119 C++ · простое
+										120 container Arduino
+											121 Блоки · Arduino
+											122 Python · Arduino
+											123 (selected) C++ · Arduino
+								124 button (collapsed) Description: Справочник команд, Secondary Actions: Expand
+								125 button Description: Заменить черновик кодом из блоков, Help: Заменить черновик кодом текущих блоков
+								126 button Копировать код
+								127 button Скачать код
+								128 button (collapsed) Description: Вид кода, Secondary Actions: Expand
+								129 pop up button (collapsed) Description: Примеры программ, Secondary Actions: Expand
+								130 checkbox Description: Монитор порта, Value: 0
+								131 button (collapsed) Description: Справка к программе, Secondary Actions: Expand
+							132 text entry area (settable) Description: Код C++, Value: // FINAL_UI|mobile|arduino|cpp|SAVED
+// ASA Robotics Studio · Arduino Uno R3 / L298N
+// ENA D5, ENB D6, IN1 D4, IN2 D7, IN3 D8, IN4 D12.
+// Дальномер HC-SR04: TRIG D9, ECHO D10; линия A0/A1; сервопривод D3.
+// Время движения и пороги необходимо калибровать на реальном роботе.
+
+void wheels(int left, int right) {
+  digitalWrite(4, left >= 0); digitalWrite(7, left < 0);
+  digitalWrite(8, right >= 0); digitalWrite(12, right < 0);
+  analogWrite(5, constrain(abs(left), 0, 100) * 255L / 100);
+  analogWrite(6, constrain(abs(right), 0, 100) * 255L / 100);
+}
+float distanceCm() {
+  digitalWrite(9, LOW); delayMicroseconds(2);
+  digitalWrite(9, HIGH); delayMicroseconds(10); digitalWrite(9, LOW);
+  unsigned long duration = pulseIn(10, HIGH, 30000);
+  return duration ? duration / 58.0f : 999.0f;
+}
+void setup() {
+  Serial.begin(9600);
+  delay((2.11) * 1000);
+}
+void loop() {
+}
+
+	36 button (collapsed) Числа и границы измерения, Secondary Actions: Expand
+		37 text Числа и границы измерения
+	38 button (collapsed) Порядок, Secondary Actions: Expand
+		39 text Порядок
+
+The focused UI element is 78 button Программа

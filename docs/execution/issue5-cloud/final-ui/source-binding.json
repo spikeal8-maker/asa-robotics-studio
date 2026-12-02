@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUtc": "2026-12-02T12:03:28.021734+00:00",
+  "sourceObservedCommit": "5a9f22aebb917eceff6c454fc4ab648a164566bb",
+  "canonicalSourceDigest": "522784856a801d849c6ed95d033961ab6e7f9f0f1dfc5f203c78af6f899a3af2",
+  "canonicalSourceInputs": 710,
+  "mainSourceSha256": "dbd4d30395fd49fe58a5df457a80f66e35870b20945f9877dafc86ce0e664d1d",
+  "diskHtml": {
+    "path": "main.html",
+    "sha256": "8ad907cf54970f3a51bf614c8d6766543c04a78525c4066841230bbbf023ef72",
+    "bytes": 11557645
+  },
+  "servedHtml": {
+    "sha256": "bf9626146d06aa1642435e964e08da0b4f738a40c1d9ba17cd38f4cd2c24cb99",
+    "bytes": 11558857,
+    "observedBy": "Controller root; same iframe candidate as referenced S6 browser evidence",
+    "reconstructedFromExactDiskAndSuffix": true
+  },
+  "payloadSha256": "d3471d94e7df3bc26ad26bd47ede405b776fd09cc1e4377e4f9d2e4dc97c5383",
+  "fullSourceAndHtmlBinding": {
+    "file": "docs/execution/issue5-cloud/final-responsive/source-binding.json",
+    "sha256": "76cbd20aed8cfebd8e96df3dfc0aae6678d0884c7fa2235641325c43ae39ab3d"
+  },
+  "currentBuildEvidence": {
+    "file": "assets/validation/standalone-v17.json",
+    "sha256": "e071d094da5a8f0f7f200bf98792944abef3ed8eea3728ff74eed06590cf10e8"
+  },
+  "historicalBoundaries": {
+    "file": "docs/execution/issue5-cloud/final-ui/historical-evidence.json",
+    "sha256": "4cd6d9435ba229222132348071b7c6cd6f2b4b8241b2091d26ba77d2dcfe50da"
+  },
+  "qaGuard": {
+    "file": "docs/execution/issue5-cloud/final-ui/guard-qa-page.html",
+    "sha256": "14352954f3d6bd053a7160cd6215826ea656ffc605b9f7785103b37afa916d12",
+    "bytes": 4109,
+    "mechanism": "Visible QA button temporarily wraps iframe Storage.prototype.setItem and throws QuotaExceededError only for asa-robotics-studio-v17. Controller then uses actual product Save in the full-task dialog. Disabling restores the native method.",
+    "notARealQuotaIncident": true,
+    "productSourceChanged": false,
+    "measurementButtonUsed": false,
+    "measurementStatement": "A legacy RAF sample button exists in this QA page but was not used for these journeys; no new performance data are claimed.",
+    "freshStartup": "Visible QA Clear test profile button clears only the disposable cloud QA project keys before ordinary Studio initialization. No in-product New menu is claimed."
+  },
+  "imageInput": {
+    "file": "assets/reference-fields-v13/short-track-reference.png",
+    "sha256": "0571e2b226850037f9f1bd5884c4fa22e62eb39a820a3d01005be6e9bc99bac7",
+    "method": "Actual native file chooser; existing versioned raster, not an internal application API."
+  },
+  "capture": {
+    "owner": "root via cloud CUA",
+    "method": "cloud browser visible UI + read-only DOM; imported public fixture through actual file chooser",
+    "newStartupMethod": "Clear this isolated QA test profile using explicit harness button; ordinary Studio first initialization, not an in-app new-project menu",
+    "perStepCaptureTimes": "Not included in supplied raw datasets; assembly time is not a fabricated capture time."
+  },
+  "finalDeliveryCommit": null,
+  "finalCi": "PENDING controller binding",
+  "publication": "NOT_PERFORMED by this task",
+  "physicalTouchDevice": false,
+  "gpuMeasurement": false
+}

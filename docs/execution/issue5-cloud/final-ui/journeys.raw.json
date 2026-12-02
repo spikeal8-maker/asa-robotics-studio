@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "buildSha256": "8ad907cf54970f3a51bf614c8d6766543c04a78525c4066841230bbbf023ef72",
+  "method": "cloud browser visible UI + read-only DOM; imported public fixture through actual file chooser",
+  "steps": [
+    {
+      "case": "language-switch-cancel",
+      "dialog": "Сохранить изменения перед переходом?\n\nИзменения после последнего сохранения проекта затрагивают:\n\nPython · простое управление · mobile\n\n«Сохранить» сохранит проект в этом браузере. «Не сохранять» отменит только перечисленные изменения. Остальная работа останется.\n\nОтмена\nНе сохранять\nСохранить"
+    },
+    {
+      "case": "cancel-preserved-python",
+      "value": "# FINAL_UI|mobile|simple|python|SAVED\n# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import (motors, sensors, wait, millis, pusher)\n_vars = defaultdict(float)\n\ndef setup():\n  wait(1.11)\n\ndef loop():\n  pass\n\nsetup()\nwhile True:\n  loop()\n\n# FINAL_UNSAVED_PY_Ласточка\n"
+    },
+    {
+      "case": "fulltask-description-readonly",
+      "pythonUnchanged": true,
+      "incompatibleOpenDisabled": true
+    },
+    {
+      "case": "fulltask-protected-scope-observed",
+      "dialog": "Сохранить изменения перед переходом?\n\nИзменения после последнего сохранения проекта затрагивают:\n\nСборка робота и положения выключателей\n\n«Сохранить» сохранит проект в этом браузере. «Не сохранять» отменит только перечисленные изменения. Остальная работа останется.\n\nОтмена\nНе сохранять\nСохранить"
+    },
+    {
+      "case": "fulltask-cancel-source",
+      "value": "# FINAL_UI|mobile|simple|python|SAVED\n# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import (motors, sensors, wait, millis, pusher)\n_vars = defaultdict(float)\n\ndef setup():\n  wait(1.11)\n\ndef loop():\n  pass\n\nsetup()\nwhile True:\n  loop()\n\n# FINAL_UNSAVED_PY_Ласточка\n"
+    },
+    {
+      "case": "field-size-explicit",
+      "width": "2.4"
+    },
+    {
+      "case": "fulltask-samefamily-protected-scope",
+      "dialog": "Сохранить изменения перед переходом?\n\nИзменения после последнего сохранения проекта затрагивают:\n\nПоле, предметы, разметка и старт\nСборка робота и положения выключателей\nPython · простое управление · mobile\n\n«Сохранить» сохранит проект в этом браузере. «Не сохранять» отменит только перечисленные изменения. Остальная работа останется.\n\nОтмена\nНе сохранять\nСохранить"
+    },
+    {
+      "case": "fulltask-cancel-field-power",
+      "width": "2.4",
+      "powerOffVisible": 1
+    },
+    {
+      "case": "fulltask-save-then-replace",
+      "source": "# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import (motors, sensors, wait, millis, pusher)\n_vars = defaultdict(float)\n\ndef setup():\n  # Левый виртуальный энкодер ограничивает движение одним оборотом. Последняя команда останавливает оба мотора.\n  _vars[\"initial_turns\"] = sensors.motor_turns(\"left\")\n  while ((sensors.motor_turns(\"left\") - _vars[\"initial_turns\"]) < 1):\n    motors.set(\"all\", \"forward\", 30)\n    wait(0.01)\n  motors.stop(\"all\")\n\ndef loop():\n  pass\n\nsetup()\nwhile True:\n  loop()\n"
+    },
+    {
+      "case": "reload-after-save-before-task-save",
+      "python": "# FINAL_UI|mobile|simple|python|SAVED\n# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import (motors, sensors, wait, millis, pusher)\n_vars = defaultdict(float)\n\ndef setup():\n  wait(1.11)\n\ndef loop():\n  pass\n\nsetup()\nwhile True:\n  loop()\n\n# FINAL_UNSAVED_PY_Ласточка\n"
+    },
+    {
+      "case": "mobile-arduino-python-visible",
+      "marker": "FINAL_UI|mobile|arduino|python|SAVED",
+      "power": "Питание модели отключено"
+    },
+    {
+      "case": "arduino-cpp-invalid-run",
+      "error": "Строка 3: Не удалось разобрать команду. Проверьте синтаксис и точку с запятой.",
+      "runRemains": "Запуск",
+      "powerOff": true
+    },
+    {
+      "case": "discard-only-arduino-cpp",
+      "dialogListed": "C++ · Arduino · mobile",
+      "pythonRetained": "FINAL_UNSAVED_PY_Ласточка"
+    },
+    {
+      "case": "family-transition-protects-outgoing",
+      "listed": "Python · простое управление · arm-articulated"
+    },
+    {
+      "case": "arm-return-after-discard",
+      "savedMarker": true,
+      "discardedUnsavedAbsent": true
+    },
+    {
+      "case": "arm-simple-blocks",
+      "method": "visible palette number edited to1.22 then actual pointer click body; native Undo/Redo and project Save",
+      "expectedWait": 1.22
+    },
+    {
+      "case": "arm-arduino-blocks",
+      "method": "visible palette number2.22 + pointer body; project Save",
+      "expectedWait": 2.22
+    }
+  ],
+  "narrowPointerBlock": {
+    "viewport": [
+      390,
+      844
+    ],
+    "input": "mouse pointer on block body",
+    "added": "повторить 10 раз",
+    "addedToast": true,
+    "undo": true,
+    "claim": "Pointer-accessible add and Undo at narrow width; no physical touch device claim"
+  },
+  "fieldOnlyRegression": {
+    "field": "Большой испытательный полигон · 10 × 10",
+    "program": "Один оборот колёс",
+    "before": "# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import (motors, sensors, wait, millis, pusher)\n_vars = defaultdict(float)\n\ndef setup():\n  # Левый виртуальный энкодер ограничивает движение одним оборотом. Последняя команда останавливает оба мотора.\n  _vars[\"initial_turns\"] = sensors.motor_turns(\"left\")\n  while ((sensors.motor_turns(\"left\") - _vars[\"initial_turns\"]) < 1):\n    motors.set(\"all\", \"forward\", 30)\n    wait(0.01)\n  motors.stop(\"all\")\n\ndef loop():\n  pass\n\nsetup()\nwhile True:\n  loop()\n",
+    "after": "# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import (motors, sensors, wait, millis, pusher)\n_vars = defaultdict(float)\n\ndef setup():\n  # Левый виртуальный энкодер ограничивает движение одним оборотом. Последняя команда останавливает оба мотора.\n  _vars[\"initial_turns\"] = sensors.motor_turns(\"left\")\n  while ((sensors.motor_turns(\"left\") - _vars[\"initial_turns\"]) < 1):\n    motors.set(\"all\", \"forward\", 30)\n    wait(0.01)\n  motors.stop(\"all\")\n\ndef loop():\n  pass\n\nsetup()\nwhile True:\n  loop()\n",
+    "equal": true,
+    "runNotInvoked": true
+  },
+  "fullTaskDiscard": {
+    "changedScopes": [
+      "field",
+      "robot",
+      "mobile/simple/python"
+    ],
+    "marker": "FINAL_FULLTASK_DISCARD_Зяблик",
+    "dialogListsAllThree": true,
+    "after": {
+      "markerAbsent": true,
+      "zeroObjects": true,
+      "hasOneTurn": true,
+      "notRunning": true
+    },
+    "reopenSavedBaseline": {
+      "campus": true,
+      "sourceEqualBefore": true,
+      "discardedMarkerAbsent": true
+    }
+  },
+  "armDrawing": {
+    "articulated": {
+      "strokes": 1,
+      "points": 139,
+      "programStopped": true,
+      "evidence": "final-ui-arm-draw-ink.ax.txt"
+    },
+    "parallel": {
+      "strokesMatched": "1",
+      "pointsMatched": "124",
+      "programStopped": true,
+      "evidence": "final-ui-parallel-draw-ink.ax.txt"
+    },
+    "method": "Actual field gallery full-task actions, then Run; no internal app calls"
+  },
+  "longBank": [
+    {
+      "mode": "Python · простое",
+      "marker": "\t\t\t\t\t\t\t494 text entry area (settable) Description: Код Python, Value: # FINAL_UI|arm-articulated-long|simple|python|SAVED"
+    },
+    {
+      "mode": "C++ · простое",
+      "marker": "\t\t\t\t\t\t\t494 text entry area (settable) Description: Код C++, Value: // FINAL_UI|arm-articulated-long|simple|cpp|SAVED"
+    },
+    {
+      "mode": "Python · Arduino",
+      "marker": "\t\t\t\t\t\t\t548 text entry area (settable) Description: Код Python, Value: # FINAL_UI|arm-articulated-long|arduino|python|SAVED"
+    },
+    {
+      "mode": "C++ · Arduino",
+      "marker": "\t\t\t\t\t\t\t548 text entry area (settable) Description: Код C++, Value: // FINAL_UI|arm-articulated-long|arduino|cpp|SAVED"
+    }
+  ],
+  "longTransfer": {
+    "fullTask": "Длиннорычажный · кубики",
+    "resultCompleted": true,
+    "programStopped": true,
+    "elapsedDisplay": "23,4 с",
+    "method": "Actual gallery full task, Blocks simple, Run; real result indicators"
+  },
+  "narrowResults": {
+    "rect": {
+      "bottom": 124,
+      "height": 26,
+      "left": 9,
+      "right": 239.921875,
+      "top": 98,
+      "width": 230.921875,
+      "x": 9,
+      "y": 98
+    },
+    "text": "ЗаданиеПредметы 2/2Готово ✓23,4 с",
+    "viewport": {
+      "height": 844,
+      "width": 390
+    }
+  },
+  "mobileBankRoundTrip": {
+    "steps": [
+      "arm-articulated",
+      "Круглая · N20",
+      "Авторская · TT"
+    ],
+    "sourceMarker": "FINAL_UI|mobile|simple|python|SAVED",
+    "savedAdditionalMarker": "FINAL_UNSAVED_PY_Ласточка",
+    "evidence": [
+      "final-ui-n20-mobile-bank.ax.txt",
+      "final-ui-tt-mobile-bank.ax.txt"
+    ]
+  },
+  "visuals": {
+    "sixBalls": "all six visible through native horizontal catalog scroll; full thumbnails fit; partial neighboring cards clipped at catalog boundary",
+    "book": "cover, spine, pages visible in narrow catalog and large preview; 14.8×21×1.8 cm,350g shown",
+    "inputDevice": "cloud mouse and keyboard; not physical touch",
+    "screens": [
+      "final-narrow-balls.png",
+      "final-narrow-balls-large.png",
+      "final-narrow-book-preview.png"
+    ]
+  },
+  "rasterAndSaveFailure": {
+    "inputFile": "assets/reference-fields-v13/short-track-reference.png",
+    "inputSha256": "0571e2b226850037f9f1bd5884c4fa22e62eb39a820a3d01005be6e9bc99bac7",
+    "method": "Native file chooser, native keyboard editing with Tab commit, pointer line stroke, full task dialog Save under explicit QA storage-failure switch, then successful Save and reload",
+    "transform": {
+      "widthM": 0.9,
+      "lengthM": 1.1,
+      "angleDeg": 17
+    },
+    "saveFailureMessage": true,
+    "fieldNotReplaced": true,
+    "sourceRetained": true,
+    "reopenedSource": true,
+    "reopenedTransformAx": "final-ui-image-reopened.ax.txt",
+    "lineEvidence": "final-image-edited.png and final-image-reopened.png; pointer stroke, visual confirmation, no hidden stroke-count claim",
+    "automationNote": "Playwright fill on numeric controls did not commit; actual native keyboard typing plus Tab committed all values; no product defect inferred from fill"
+  }
+}

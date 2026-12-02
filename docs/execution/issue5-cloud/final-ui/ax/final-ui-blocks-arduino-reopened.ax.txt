@@ -1,0 +1,103 @@
+Browser tab: 9, Title: "Studio S6 · пассивный CPU / RAF замер", URL: "http://127.0.0.1:4173/__qa-passive.html".
+1 AXWebArea Studio S6 · пассивный CPU / RAF замер, URL: 127.0.0.1:4173/__qa-passive.html
+	2 container
+		3 text Сборка
+		4 pop up button (collapsed, settable) Сборка, Value: Текущий кандидат, ID: build, Secondary Actions: Expand
+			5 menu
+				6 Baseline S1
+				7 (selected) Текущий кандидат
+		8 text Viewport
+		9 pop up button (collapsed, settable) Viewport, Value: 390×844, ID: size, Secondary Actions: Expand
+			10 menu
+				11 1280×720
+				12 1363×936
+				13 (selected) 390×844
+				14 320×568
+				15 768×1024
+				16 1920×1080
+		17 text Контрольная сцена
+		18 text field (settable) Контрольная сцена, Value: empty-seed1-TT-default, ID: fixture
+		19 text Действие / виды
+		20 text field (settable) Действие / виды, Value: idle-open, ID: scenario
+		21 text Секунды
+		22 pop up button (collapsed, settable) Секунды, Value: 10, ID: seconds, Secondary Actions: Expand
+			23 menu
+				24 5
+				25 (selected) 10
+				26 20
+				27 30
+		28 checkbox (settable, integer) Description: Счётчик WebGL calls, Value: 0, ID: webgl
+		29 button Загрузить выбранную сборку, ID: load
+		30 button Начать замер, ID: start
+		31 button (disabled) Завершить, ID: stop
+		32 button (disabled) Скачать результаты JSON, ID: download
+	33 text Загружено: Текущий кандидат. Подготовьте сцену через UI и дождитесь завершения загрузки.
+	34 container Description: Studio: реальные пользовательские действия, ID: app
+		35 AXWebArea ASA Robotics Studio · v24, URL: about:srcdoc
+			36 container app
+				37 container
+					108 text ASA LAB
+					109 container Разделы лаборатории
+						110 button Поле
+						111 button Робот
+						112 button Электроника
+						113 button Программа
+					42 button Сохранить
+					43 button Файл и настройки
+				44 container toolbar
+					114 toolbar Инструменты рабочего пространства
+						115 button (collapsed) Description: Показать поле, Secondary Actions: Expand
+					116 button Запуск
+					117 checkbox (disabled) Description: Пауза, Value: 0
+					118 button Сброс
+				119 container Программа
+					120 container main-host
+						121 container
+							122 pop up button (collapsed, settable) Description: Язык и управление, Help: Язык и управление: Блоки · Arduino, Value: Блоки · Arduino, Secondary Actions: Expand
+								123 menu
+									124 container Простое управление
+										125 Блоки · простое
+										126 Python · простое
+										127 C++ · простое
+									128 container Arduino
+										129 (selected) Блоки · Arduino
+										130 Python · Arduino
+										131 C++ · Arduino
+							132 button Отменить действие
+							133 button Вернуть действие
+							134 button (collapsed) Description: Вид кода, Secondary Actions: Expand
+							135 pop up button (collapsed) Description: Примеры программ, Secondary Actions: Expand
+							136 checkbox Description: Монитор порта, Value: 0
+							137 button (collapsed) Description: Справка к программе, Secondary Actions: Expand
+						138 container
+							139 container Категории блоков
+								140 button (collapsed) Description: Открыть или скрыть набор блоков, Secondary Actions: Expand
+								141 checkbox Description: Начало, Value: 1
+								142 checkbox Description: Суставы, Value: 0
+								143 checkbox Description: Выводы, Value: 0
+								144 checkbox Description: Входы, Value: 0
+								145 checkbox Description: Управление, Value: 0
+								146 checkbox Description: Операторы, Value: 0
+								147 checkbox Description: Переменные, Value: 0
+								148 checkbox Description: Комментарии, Value: 0
+							149 splitter Description: Ширина категорий, Value: 56
+							150 container Рабочая область Scratch
+								151 container
+									152 image
+										153 container Description: undefined, ID: ~T(YI3^Bek{J_CMiv.TP
+											154 text 2.22
+											155 text ожидать
+											156 text с
+											157 text в начале
+											158 text долгое время
+									159 image
+									160 image
+									161 image
+									162 image
+									163 image
+	104 button (collapsed) Числа и границы измерения, Secondary Actions: Expand
+		105 text Числа и границы измерения
+	106 button (collapsed) Порядок, Secondary Actions: Expand
+		107 text Порядок
+
+The focused UI element is 113 button Программа

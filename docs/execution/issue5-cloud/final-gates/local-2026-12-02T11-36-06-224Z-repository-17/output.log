@@ -1,0 +1,2759 @@
+
+[governance/policy-state-provenance] node scripts/validate-governance.mjs
+{
+  "status": "PASS",
+  "scope": "local-governance",
+  "task": "studio-issue5",
+  "upstreamSources": 13,
+  "surfaces": 7,
+  "canonicalCommands": 10,
+  "github": {
+    "status": "NOT_RUN",
+    "reason": "No GitHub credential; local governance only"
+  }
+}
+
+[governance/governance-regressions] node --test qa/governance-v17.test.mjs
+
+[proof/failure] node -e process.stdout.write(process.env.GH_TOKEN.slice(0,15)); setTimeout(()=>{console.log(process.env.GH_TOKEN.slice(15)); console.error('intentional stderr'); process.exit(7)},10)
+✔ canonical state rejects a legacy blocker and preserves action/scope semantics (2.442531ms)
+✔ source digest ignores generated files but detects source, test and dependency edits (28.660257ms)
+✔ repository paths reject traversal and external symlink evidence (32.489291ms)
+✔ Git snapshot retains spaces and exact dirty path status without mutation (36.127775ms)
+✔ offline recovery cannot claim SAFE_TO_START and CLI returns exit 2 (146.439744ms)
+✔ remote receipt verifies independent checksum, checkout, origin and freshness (29.498954ms)
+✔ live local-bare origin yields SAFE_TO_START; dirty state and stale tracking are rejected (90.505868ms)
+✔ context selects exact programming invariants and rejects unmapped paths (0.738738ms)
+✔ same gate expansion retains real ordered commands and refuses a cycle (0.439158ms)
+✔ stale or escaping source-bound reports cannot be accepted (17.206754ms)
+[REDACTED]
+intentional stderr
+
+proof: FAIL
+Evidence: /tmp/asa-governance-test-xwZBRh/.openai/.local/gates/2026-12-02T11-36-07-345Z-proof-47
+
+[proof/mutation] node -e require('node:fs').writeFileSync('src/main.js','changed during verification\n')
+✔ actual failed child command preserves full evidence and masks secrets across chunks (139.272629ms)
+
+proof: FAIL (source changed during verification)
+Evidence: /tmp/asa-governance-test-I3vbOD/.openai/.local/gates/2026-12-02T11-36-07-487Z-proof-47
+
+[proof/executes] node -e console.log('proof executed')
+✔ a command returning zero is not a PASS if source changes while it runs (124.899857ms)
+proof executed
+
+proof: PASS
+Evidence: /tmp/asa-governance-test-mlrgby/.openai/.local/gates/2026-12-02T11-36-07-616Z-proof-47
+✔ a successful fresh execution records exact inputs and never invents a CI conclusion (97.704204ms)
+✔ remote governance fails without CI credentials and rejects stale recorded SHA/conclusion (34.765687ms)
+✔ upstream blobs, canonical scripts, surface docs and real CI entrypoint agree (3.784268ms)
+✔ log redaction removes credential URLs and known environment values (0.127387ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 911.693431
+
+[code/whitespace-javascript-syntax] node scripts/check-code.mjs
+{"status":"PASS","whitespace":"git diff --check","parsedJavaScriptFiles":317,"typecheck":"NOT_APPLICABLE: JavaScript project; this is a syntax check, not a TypeScript check"}
+
+[code/standalone-provenance-regressions] node --test qa/standalone-v17.test.mjs
+✔ source-bound output passes, but the same HTML cannot follow a changed input (3.958515ms)
+✔ an added build input cannot escape a previously complete manifest (2.382992ms)
+✔ changed HTML and payload are rejected even when source hashes remain fresh (4.91137ms)
+✔ CI rejects a fresh rebuilt output when the committed HTML is stale (22.279632ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 110.747611
+
+[code/standalone-build] npm run build
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> asa-robotics-studio@24.0.0 build
+> node build.mjs
+
+{"built":true,"bytes":11557645,"scriptBytes":33968485,"packedBytes":8412905,"standalone":true,"compression":"gzip","fallback":"fflate"}
+
+[code/standalone-integrity] node scripts/check-standalone.mjs
+{"status":"PASS","bytes":11557645,"sha256":"8ad907cf54970f3a51bf614c8d6766543c04a78525c4066841230bbbf023ef72","identicalCopies":["main.html","dist/index.html","dist/ASA-Robotics-Studio.html","dist/ASA-Robotics-Studio-v24.html"],"externalScripts":false,"sourceDigest":"522784856a801d849c6ed95d033961ab6e7f9f0f1dfc5f203c78af6f899a3af2","sourceCount":710,"committedArtifact":"CHECKED_BY_CI"}
+
+[simulation/all-executable-tests] npm test
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> asa-robotics-studio@24.0.0 test
+> node --test --test-concurrency=1 qa/field-world-v14.test.mjs qa/previews-v14.test.mjs qa/program-v14.test.mjs qa/controls-v14.test.mjs qa/courses-v13.test.mjs qa/field-image-v13.test.mjs qa/editor-images-v13.test.mjs qa/image-sensors-v13.test.mjs qa/reference-drive-v13.test.mjs qa/fields-v12.test.mjs qa/physics-v12.test.mjs qa/render-v12.test.mjs qa/editor-v12.test.mjs qa/audio-v12.test.mjs qa/scene-v11.test.mjs qa/courses-v11.test.mjs qa/field-physics-v11.test.mjs qa/editor-v11.test.mjs qa/field-interaction-v10.test.mjs qa/field-properties-v10.test.mjs qa/editor-v10.test.mjs qa/project-v9.test.mjs qa/field-v9.test.mjs qa/pusher-v9.test.mjs qa/field-v8.test.mjs qa/physics-v2.test.mjs qa/round-v9.test.mjs qa/mechanics-v8.test.mjs qa/custom-parts-v8.test.mjs qa/empty-assembly-v8.test.mjs && node --test --test-concurrency=1 qa/physics-v15.test.mjs qa/rendering-v15.test.mjs qa/program-scratch-v15.test.mjs qa/manipulator-v15.test.mjs qa/electronics-v15.test.mjs && node qa/collect-field-v10.mjs && node qa/collect-field-v11.mjs && node qa/collect-field-v12.mjs && node qa/collect-field-v13.mjs && node qa/collect-field-v14.mjs && node qa/collect-field-v15.mjs && node --test --test-concurrency=1 qa/physics-v16.test.mjs qa/rendering-v16.test.mjs qa/program-simple-v16.test.mjs qa/manipulator-v16.test.mjs qa/basketball-v16.test.mjs && python qa/gpu-depth-v16.py && python qa/package-v16.test.py && node qa/collect-field-v16.mjs && node --test --test-concurrency=1 qa/field-ui-v17.test.mjs qa/program-ui-v17.test.mjs qa/physics-v17.test.mjs qa/line-follow-v17.test.mjs qa/render-quality-v17.test.mjs qa/editor-recovery-v17.test.mjs qa/text-runtime-v17.test.mjs qa/diagnostics-v17.test.mjs && node qa/render-benchmark-v17.mjs && node qa/collect-field-v17.mjs && npm run test:v18 && npm run test:v19 && npm run test:v20 && npm run test:v21 && npm run test:v22 && npm run test:v23 && npm run test:v24 && npm run test:v25
+
+✔ sound off allocates no AudioContext, oscillator, buffer or gain despite a running robot and events (1.772823ms)
+✔ gesture enabling creates one graph and actual wheel duty controls motor frequency and loudness (0.801662ms)
+✔ new impact, sliding and finish events create distinct sounds once; bounded queues and repeated frames do not replay them (1.160211ms)
+✔ switching sound off mutes master and cancels already scheduled finish notes and contacts (0.546786ms)
+✔ hidden pages and explicit suspend silence every voice and consume background events without a burst on return (1.078229ms)
+✔ reset rewinds time and event ids, stops old voices, and permits fresh events even at the same zero time (0.646523ms)
+✔ dispose disconnects all active nodes, closes once, is idempotent and never recreates audio (0.59018ms)
+✔ partial audio graph failures close and disconnect the incomplete context; a later user attempt can recover (0.457855ms)
+✔ blocked autoplay consumes silent events, and a later unlock plays only subsequent contacts (0.317718ms)
+✔ unsupported WebAudio reports once, invalid telemetry stays finite, and contact bursts have bounded active voices (2.443012ms)
+✔ whole-route width changes preserve geometry, start bars, pin marks and original data (5.814931ms)
+✔ actual whole-route width handler pauses, records undo and survives field export (9.983968ms)
+✔ actual command integration does not overwrite manual servo position after pause or stop (2.703074ms)
+✔ download current field produces portable JSON of authored positions without robot or program (58.805105ms)
+✔ download a saved gallery card exports that field without loading or altering the current field (36.469881ms)
+✔ current and saved-field gallery exports are distinct and share the portable file format (28.802378ms)
+✔ round checkpoints remain round after a saved-field exchange (3.464107ms)
+{
+  "revision": 11,
+  "passed": 11,
+  "failed": 0,
+  "checks": [
+    "preset catalogue has compact names, coherent goals and no unavailable mini-sumo",
+    "every selectable preset resolves and provides an inline preview without network or scripts",
+    "seeded polygon is reproducible, actually varies, and objects do not intersect at spawn",
+    "new empty preset is a white 1.2 by 2.4 metre board with 300 mm grid and no lesson content",
+    "ramp course has a continuous 3cm deck, correct descent direction, start and finish",
+    "S outline is a continuous simple closed circuit fitting its 3.8×2.4m board",
+    "kegelring has eight marked cans and a whole metre of free ground outside the ring",
+    "garage uses one long arch and one rear wall, without stacked extra roofs",
+    "random maze has an exact connected passage graph and a valid entrance-to-exit route",
+    "sports balls keep regulation nominal dimensions and mass after save normalization",
+    "track catalogue includes normal and inverse diagonal/edge-corner pieces and six fixed ink colours"
+  ],
+  "measurements": {
+    "closedSLengthM": 12.90341830194986
+  },
+  "sourceSha256": {
+    "src/field-catalog-v9.js": "86d80780100e815d1d58c0e24185e95b7b1f01784922a7934631551fdcf9ca93",
+    "qa/courses-v11.test.mjs": "5cfcd016fc803810682a23c3beab9cabed7981180207712d982c3a8b7319ed9c"
+  }
+}
+✔ qa/courses-v11.test.mjs (674.26178ms)
+{
+  "revision": 13,
+  "passed": 10,
+  "failed": 0,
+  "checks": [
+    "catalogue replaces S and exposes all four reference courses without duplicate or raster presets",
+    "all marks are bounded finite editable geometry inside the portable field point budgets",
+    "S retains the dimensioned board, 50mm ink, 325mm centreline margins and both measured circular radii",
+    "S is one simple closed symmetric circuit rather than an open S or intersecting ribbon",
+    "short-track preserves a single central crossing, two lobes and the transverse start marker",
+    "modular course has 30cm cells, continuous real ramp surfaces and an arch on the final leg",
+    "Hello Robot reconstruction has one connected branch graph, four cycles and the five expected junctions",
+    "spawns are on the route, register exactly one start and never begin in a checkpoint or finish",
+    "mathematical route traversal accepts the ordered checkpoints and finish for all single-route courses",
+    "every course survives strict file roundtrip and both preview paths use its actual vector coordinates"
+  ],
+  "measurements": {
+    "s-line": {
+      "marks": 1,
+      "points": [
+        1083
+      ],
+      "routeLengthM": 12.90341830194986,
+      "minimumMeasuredRadiusM": 0.29999999999981886,
+      "maximumHeadingChangeRad": 0.03995356995356931,
+      "portableBytes": 45914
+    },
+    "short-track": {
+      "marks": 2,
+      "points": [
+        1179,
+        2
+      ],
+      "routeLengthM": 14.076683318650762,
+      "centralCrossing": [
+        -0.0144,
+        0.4752
+      ],
+      "startBarCrossings": 2,
+      "portableBytes": 56515
+    },
+    "modular-course": {
+      "marks": 1,
+      "points": [
+        704
+      ],
+      "routeLengthM": 8.35215920492151,
+      "defaultRiseM": 0.012,
+      "rampGrade": 0.04,
+      "minimumMeasuredRadiusM": 0.29999999999983284,
+      "curvatureRuns": 4,
+      "portableBytes": 28409
+    },
+    "line-network": {
+      "marks": 5,
+      "points": [
+        540,
+        383,
+        35,
+        2,
+        2
+      ],
+      "routeLengthM": 11.24897275202551,
+      "independentCycles": 4,
+      "junctionDegrees": [
+        [
+          -1.03,
+          0.21,
+          4
+        ],
+        [
+          0.21,
+          0.21,
+          4
+        ],
+        [
+          0.21,
+          -0.2,
+          4
+        ],
+        [
+          -0.21,
+          -0.61,
+          3
+        ],
+        [
+          1.03,
+          0.21,
+          3
+        ]
+      ],
+      "portableBytes": 34775
+    }
+  },
+  "sourceSha256": {
+    "src/reference-courses-v13.js": "ddbe62c68e4981ad5c92d050e3845bb021b1befead5cd5c6f830651b9334acb4",
+    "src/field-catalog-v9.js": "86d80780100e815d1d58c0e24185e95b7b1f01784922a7934631551fdcf9ca93",
+    "src/lesson-fields-v22.js": "f24d3354c74e695361ade2e76e1a6110fb36a3634eb55c5a85f59cf7c84e439a",
+    "src/field-library-v12.js": "f03721a4f8bd87d84dd040e1c67afe402b07d7b1166ae7bee24c5905de62c061",
+    "src/field-runtime-v9.js": "55613741a80d1b408a653b345274b3ca63ea3487216f78960b9fdff26a95c703",
+    "src/field-geometry-v8.js": "569beb24b86669fe7ac11c7f2fbb69c405e351e97193f895bdf2081305d87c9e",
+    "qa/courses-v13.test.mjs": "e5a3827a6e65a9ab86743f9a4ce519326e035656583c81ad3dbf9952cd490710"
+  }
+}
+✔ qa/courses-v13.test.mjs (822.22302ms)
+{"passed":8,"checks":["OBJ imports every triangle in selected millimetres, centred in XZ and seated at Y=0","centimetres and metres convert explicitly and oversized/invalid files are rejected","binary STL export uses millimetres and reimport preserves all mesh vertices","JSON preserves binary geometry, rotations, mass and explicit placement overrides","cylinders remain circular, duplicate IDs and malformed or excessive parts fail","own model transforms and manually entered mass use the same origin","below-floor geometry produces an error while a correctly seated part does not","drag metadata is present immediately and stays synchronized with pose overrides"]}
+✔ qa/custom-parts-v8.test.mjs (99.397828ms)
+{
+  "revision": 13,
+  "suite": "editor-images",
+  "passed": 14,
+  "failed": 0,
+  "checks": [
+    "portable field roundtrip retains embedded pixels, physical scale, transform and sensing without robot or program",
+    "image validation is enforced at the field-file boundary and cannot carry external or SVG URLs",
+    "own field image survives storage and actual JSON16 reload with an unchanged authored fingerprint",
+    "project12 migration preserves explicit sensor-overlay preferences while current saves use version16",
+    "gallery thumbnail embeds the same bitmap under vectors and clips rotated offsets to the actual field",
+    "independent object dimensions preserve the other axis; rotated contain-fit restores the source aspect",
+    "compact image controls expose metre dimensions and no bitmap bytes in frequent state keys",
+    "actual image edit is undoable and preserves the robot, objects, lines, program and circuit",
+    "transformed surface image deletion, undo and redo preserve bytes and every independent transform",
+    "invalid image commit and failed image-file preparation leave the current scene and history intact",
+    "a late bitmap decode cannot overwrite a different field selected during upload",
+    "actual image import commits only after preparation succeeds and is a normal undo step",
+    "start waits for readable pixels and an explicit Stop cancels the pending start",
+    "prepared pixel data resumes the requested start once, without requiring a second click"
+  ],
+  "failures": [],
+  "scope": "Production field files, library, image controls and actual extracted main handlers. Browser decoding/DOM are boundary doubles here; image pixels and physics have separate tests.",
+  "sourceSha256": {
+    "qa/main-dependencies-v17.mjs": "eb378530e516aeca862c724327aefe1fab74fad7960782fead37b2bcdb01779c",
+    "src/robot-presets-v14.js": "7cc645041e653d6482feb172f7d8729ae085c2422c3458abf244bf6335a59b62",
+    "src/program-examples-v21.js": "715f6d442ded9a8193bf75acb951c32969976ae7e7f7ae785fea9a1ee2c299a1",
+    "src/program-source-actions-v25.js": "6daada92816915cede274a67b647f77434172bc9ac4d50916a806d0f06851436",
+    "src/program-example-details-v25.js": "1b4cf01fff470aab071eb97a5f77888b58adce50841c9591a70dd7ace83d43b7",
+    "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
+    "src/program-runtime-v14.js": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c",
+    "src/main.js": "dbd4d30395fd49fe58a5df457a80f66e35870b20945f9877dafc86ce0e664d1d",
+    "src/index.html": "4fd89fe7c4073690b288e9c67654f9507a51eee48f991575f5bb98d2bb1b244a",
+    "src/field-ui-v9.js": "5524ee0bb329ba485f82ec237fa46285b9f97a8efd0a6197eba3c122f0a06cee",
+    "src/field-v13.css": "26088053e5608efabaf473e8770d7242b78bb4eef86b3831a7634605a9abb2dc",
+    "src/field-image-controls-v13.js": "8454d781ea742195e49207ebce15b2d5c471ed4627676bff1dd85f73a1fc0cc7",
+    "src/field-image-v13.js": "cca15f4369753690495667dc1f39cc798cbb4769bd9b9f2f0c8f3f59d954614d",
+    "src/field-library-v12.js": "f03721a4f8bd87d84dd040e1c67afe402b07d7b1166ae7bee24c5905de62c061",
+    "src/field-manager-ui-v12.js": "f5e74c16935f57b86c0bc3e828197cf2492725fe7f9c4d48803f051e445534fd",
+    "src/field-catalog-v9.js": "86d80780100e815d1d58c0e24185e95b7b1f01784922a7934631551fdcf9ca93",
+    "qa/editor-images-v13.test.mjs": "f7cb1530fb9f6f9baae68ba4c33915e4d7a45f5e6409484336c71da5b28f905d"
+  }
+}
+✔ qa/editor-images-v13.test.mjs (1165.895945ms)
+{
+  "suite": "editor",
+  "passed": 22,
+  "failed": 0,
+  "checks": [
+    "fresh startup opens the empty field with the actual default ready robot",
+    "saved projects last viewed in Robot reopen on Field without losing editor properties",
+    "v9 storage fallback and direct JSON validation also reopen a saved Robot tab on Field",
+    "the running play action becomes Stop and preserves current pose and elapsed time",
+    "v17 Run executes edited source and rejects unsupported text without falling back to the saved graph",
+    "Pause and Continue retain the same pose, course state and simulation time",
+    "locking or unlocking editing while running preserves physics and does not pause or invalidate it",
+    "a locked object rejects transform and delete before an undo snapshot or simulation change",
+    "physical mobility changes independently of the editor lock",
+    "quarter-turn handler preserves custom colour and manual mass through normalization and real placement",
+    "replacing the 330 ml can with the 500 ml variant adopts its real dimensions and mass",
+    "variant replacement cannot bypass the editor lock even when a full catalogue object contains editLocked=false",
+    "shrinking the field rejects moving a protected object and succeeds after explicitly unlocking it",
+    "shrinking the field protects the locked robot start during a run independently of prop locks",
+    "changing to a round field checks the protected object footprint rather than only its centre",
+    "robot pose editing starts from the live simulation pose, not the old start marker",
+    "robot lock blocks both direct pose edits and sidebar start coordinates without disturbing a run",
+    "duplicating a rotated locked object keeps its orientation and physics while unlocking only the new copy",
+    "the actual JSON download action exports the current project with pose and editor/physical properties intact",
+    "the actual JSON export guard rejects false or throwing hidden editor flush without downloading or changing the project",
+    "the actual JSON export includes source accepted by its editor flush before serialization",
+    "saving during a run exports authored object poses rather than transient simulated movement"
+  ],
+  "failures": [],
+  "measurements": {
+    "canReplacement": {
+      "fromHeight": 0.1152,
+      "toHeight": 0.168,
+      "toRadius": 0.0331,
+      "mass": 0.517
+    }
+  }
+}
+✔ qa/editor-v10.test.mjs (1148.338153ms)
+{
+  "suite": "editor",
+  "passed": 12,
+  "failed": 0,
+  "checks": [
+    "Copy snapshots without changing the field; Paste creates independent unlocked copies and undo entries",
+    "Duplicate uses the current selection immediately and does not replace the copied snapshot",
+    "clipboard insertion translates a whole stroke without distorting it at a field boundary",
+    "text and strokes retain independent editable properties through save, JSON validation and reopen",
+    "text editing clamps readable sizes and rejects invalid colour or unknown property without history pollution",
+    "Run preserves disabled power, motors and sensors across Stop/Run",
+    "Run preserves a disconnected line sensor and still rejects a robot missing its battery",
+    "the actual sidebar size handler preserves adjacent ramp bottoms and lets a moved object return to the floor",
+    "hidden observation views suspend and recreate correctly while main-view cameras survive tab and preset changes",
+    "collapsed previews, phone layout and hidden browser documents suspend only the relevant rendering work",
+    "the pusher preset installs the upper servo layout and a real cup while retaining an undoable previous robot",
+    "Paste and Duplicate respect the same field object and marking limits before changing history"
+  ],
+  "failures": [],
+  "measurements": {
+    "clipboard": {
+      "firstX": -0.25,
+      "secondX": -0.10000000000000003
+    },
+    "viewLifecycle": {
+      "disposed": 3,
+      "recreated": 2,
+      "preservedCameras": [
+        "top",
+        "front",
+        "follow"
+      ]
+    }
+  }
+}
+✔ qa/editor-v11.test.mjs (1369.177528ms)
+{
+  "revision": 12,
+  "suite": "editor",
+  "passed": 17,
+  "failed": 0,
+  "scope": "Actual extracted main.js functions plus the actual imported field manager with a minimal DOM event boundary. Production field storage, parsing, fingerprinting, normalizers and physics reset execute. Separate browser/render/physical driving checks remain necessary.",
+  "checks": [
+    "actual startup uses two empty program hats and quiet view defaults",
+    "field-only application keeps robot, program and circuit, replaces only the arena and is undoable",
+    "actual current project save/reopen retains every view toggle, stop-at-finish and local field association",
+    "legacy JSON1–11 migration disables old distance overlays and supplies new view defaults",
+    "v17 text drafts and splitter edits avoid scene rebuilds, normalization and global undo while block edits retain the real transaction",
+    "v17 local project save preserves editable text, native block work and robot-family program banks",
+    "field snapshots use authored baseline during run, pause and stop while explicit edits update that baseline",
+    "project save during a running experiment uses baseline and never mutates the live object",
+    "actual field settings update all view flags without pausing or resetting the experiment",
+    "actual manager cancel, Escape and discard guard prevent accidental replacement without saving",
+    "actual manager Save-and-open persists the edited field before switching and supports clean reload",
+    "actual manager quota failure keeps dialog and working field, with a readable error and safe cancellation",
+    "manager snapshots remain clean under simulated movement and field-only export keeps authored geometry",
+    "own-field association stays clean through actual project JSON validation and browser reload",
+    "reloadCurrent restores the saved own field after the dirty guard, never its builtin ancestor",
+    "annotation migration preserves thin ring markers and typed metadata without accepting malformed flags",
+    "manager displays actual saved thumbnails and human-readable storage failures"
+  ],
+  "failures": [],
+  "measurements": {
+    "builtinGallery": {
+      "cards": 37,
+      "thumbnails": 37,
+      "lessonIds": [
+        "lesson-ball-gate",
+        "lesson-distance",
+        "lesson-push-block",
+        "lesson-shuttle",
+        "lesson-square"
+      ],
+      "campusIds": [
+        "campus-v24",
+        "campus-objects-v24",
+        "campus-maze-v24",
+        "campus-levels-v24",
+        "campus-arm-articulated-v24",
+        "campus-arm-parallel-v24"
+      ]
+    }
+  },
+  "sourceSha256": {
+    "src/robot-presets-v14.js": "7cc645041e653d6482feb172f7d8729ae085c2422c3458abf244bf6335a59b62",
+    "src/program-examples-v21.js": "715f6d442ded9a8193bf75acb951c32969976ae7e7f7ae785fea9a1ee2c299a1",
+    "src/program-source-actions-v25.js": "6daada92816915cede274a67b647f77434172bc9ac4d50916a806d0f06851436",
+    "src/program-example-details-v25.js": "1b4cf01fff470aab071eb97a5f77888b58adce50841c9591a70dd7ace83d43b7",
+    "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
+    "src/program-runtime-v14.js": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c",
+    "src/main.js": "dbd4d30395fd49fe58a5df457a80f66e35870b20945f9877dafc86ce0e664d1d",
+    "src/field-manager-ui-v12.js": "f5e74c16935f57b86c0bc3e828197cf2492725fe7f9c4d48803f051e445534fd",
+    "src/field-library-v12.js": "f03721a4f8bd87d84dd040e1c67afe402b07d7b1166ae7bee24c5905de62c061",
+    "src/field-catalog-v9.js": "86d80780100e815d1d58c0e24185e95b7b1f01784922a7934631551fdcf9ca93",
+    "src/lesson-fields-v22.js": "f24d3354c74e695361ade2e76e1a6110fb36a3634eb55c5a85f59cf7c84e439a",
+    "src/field-annotations-v11.js": "223ae875ade0d6b5be6e2fb806845789e8a33489ea311924e89a7b77ffe3eb33",
+    "src/field-palette-v12.js": "b6eec2d417d928859ca22213c7d1e9aef5e821b2a24554e27a2ac884572750c7",
+    "qa/main-dependencies-v17.mjs": "eb378530e516aeca862c724327aefe1fab74fad7960782fead37b2bcdb01779c",
+    "qa/editor-v12.test.mjs": "9132c235b98051379802d3fcb0297e84325c584980f5545eb723bb717535f4a9"
+  }
+}
+✔ qa/editor-v12.test.mjs (3548.93535ms)
+{
+  "passed": 2,
+  "checks": [
+    "custom assembly clears catalog and imported parts, preserves undo, refreshes mode and cache",
+    "standard assembly clears catalog and imported parts, preserves undo, refreshes mode and cache"
+  ]
+}
+✔ qa/empty-assembly-v8.test.mjs (695.417187ms)
+✔ strict image records accept real PNG bytes and canonicalise without mutating the input (3.292033ms)
+✔ external URLs, SVG, spoofed types, truncated bytes and corrupt PNG chunks are rejected before decoding (1.233549ms)
+✔ real static JPEG and WebP headers are recognised, and dimensions must match their bytes (1.409287ms)
+✔ animated PNG and WebP are refused because a field covering must have one stable sensor image (0.531053ms)
+✔ pixel cache shares an in-flight decode, exposes loading/ready, and closes the bitmap (1.924647ms)
+✔ a decoder failure stays an explicit error and synchronous sensing does not silently decode or fabricate pixels (0.730016ms)
+✔ upload validates type, source size and aspect before a browser decode, leaving the caller field unchanged (1.068876ms)
+✔ upload resizes, preserves aspect, fits the current field and returns decoded pixels of the final saved bytes (278.146363ms)
+✔ failed output compression is a clear failure with no partly prepared covering (1043.326708ms)
+✔ short image keys remain stable for copied payloads and distinguish placement without including image bytes (0.786189ms)
+✔ normalised scene image keys retain their validated header when a larger gallery passes through the bounded cache (0.809023ms)
+✔ world coordinates respect image top, rotation, translation, edges and outside samples (2.006203ms)
+✔ reflectance samples the actual RGBA pixels with alpha, opacity, bilinear mixing and the physical field boundary (0.785689ms)
+✔ surface geometry is clipped to rectangular or circular floor, never becomes terrain, and exposes a selectable decal (6.530903ms)
+✔ CPU renderer displays all uploaded quadrants in their sensor coordinates, including a rotated transparent pixel (45.049951ms)
+✔ semi-transparent field image has no doubled triangle seam, and clipping leaves the surrounding floor untouched (18.315169ms)
+✔ image ink stays beneath a low robot body, a real ramp and vector annotation instead of covering them (9.229737ms)
+✔ field mouse buttons keep selection, pan and orbit independent (0.944583ms)
+✔ camera pivot is actual selected bounds, robot, or exact field centre (0.862231ms)
+✔ axis projection uses a stable closest point and rejects parallel rays (0.194917ms)
+✔ sizing accepts up to five metres with one-centimetre snap and positive dimensions (0.219484ms)
+✔ rotation is signed around the requested world axis and supports quarter-turn snap (0.310117ms)
+✔ editor lock blocks transforms independently of physical mobility (0.154758ms)
+✔ clicks do not create edits; threshold and cancellation close one transaction (0.227706ms)
+✔ adding a second finger ends an edit without starting another one (0.154428ms)
+✔ all visible field solids receive crease edges; curved surfaces are not a triangle wireframe (63.022791ms)
+✔ cup render has the same real recess and overall size as the shared descriptor (12.574535ms)
+✔ arch has a continuous passage, with no invisible wall in its opening (8.345773ms)
+✔ detail preview follows book quarter turns around its centre, independently of field placement (15.961688ms)
+✔ detail preview applies legacy yaw and scale while catalog geometry stays canonical (13.649741ms)
+{
+  "revision": 11,
+  "passed": 10,
+  "checks": [
+    "adjacent 30 cm modules and tiny overlaps remain on the floor during placement",
+    "height or rotation edits preserve the existing bottom; dragging away from a support lowers it",
+    "released unsupported props fall and an off-centre real overlap tips instead of hovering",
+    "long-idle servo bodies wake contacts and push a ball in pause on both author-robot levels",
+    "upper servo sweeps the ball out of the physical cup recess after a long pause",
+    "paused cup contacts and servo timing remain identical at 120, 30, 15, 10 and 4 rendered frames per second",
+    "surface rolling losses distinguish felt from smooth plastic while mass alone does not",
+    "rolling resistance is not applied to airborne balls",
+    "diagonal and edge-to-corner tiles use the same geometry in reflectance sampling",
+    "the kegelring painted circle does not constrain robot motion before the outer border"
+  ],
+  "measurements": {
+    "overhang": {
+      "maximumQuaternionTilt": 0.2036654491848325,
+      "finalBottom": -0.0000026020441807189654
+    },
+    "longIdlePusher": {
+      "lower": 0.2740106848237916,
+      "upper": 0.2731033945542353
+    },
+    "cupPusher": {
+      "displacement": 0.47803804502211067,
+      "ballBottom": -0.0000019806074398436013,
+      "targetAngle": 110
+    },
+    "pausedFrameRates": [
+      {
+        "fps": 120,
+        "angle": 110,
+        "position": [
+          -0.47777110908276393,
+          -0.0000019806074398436013,
+          -0.16932309658103728
+        ]
+      },
+      {
+        "fps": 30,
+        "angle": 110,
+        "position": [
+          -0.47777110908276393,
+          -0.0000019806074398436013,
+          -0.16932309658103728
+        ]
+      },
+      {
+        "fps": 15,
+        "angle": 110,
+        "position": [
+          -0.47777110908276393,
+          -0.0000019806074398436013,
+          -0.16932309658103728
+        ]
+      },
+      {
+        "fps": 10,
+        "angle": 110,
+        "position": [
+          -0.47777110908276393,
+          -0.0000019806074398436013,
+          -0.16932309658103728
+        ]
+      },
+      {
+        "fps": 4,
+        "angle": 110,
+        "position": [
+          -0.47777110908276393,
+          -0.0000019806074398436013,
+          -0.16932309658103728
+        ]
+      }
+    ],
+    "rolling": {
+      "plastic": {
+        "x": 0.27122332585307696,
+        "vx": 0.1509114614004242,
+        "y": -0.000002069434845632101
+      },
+      "felt": {
+        "x": 0.12082636170964962,
+        "vx": 0,
+        "y": -0.0000020694351120648102
+      },
+      "heavyPlastic": {
+        "x": 0.2712234656948394,
+        "vx": 0.15091147297440866,
+        "y": -0.0000025818727878504366
+      }
+    },
+    "kegelringTravel": 1.4062355804829945,
+    "kegelringBorderClearance": 0.0037644195170055406
+  },
+  "physicalDeviceTest": false,
+  "scope": "Browser-local Cannon rigid bodies, contact/placement regressions, paused servo, materials, line reflectance. No hardware calibration.",
+  "sourceSha256": {
+    "src/field-runtime-v9.js": "55613741a80d1b408a653b345274b3ca63ea3487216f78960b9fdff26a95c703",
+    "src/field-geometry-v8.js": "569beb24b86669fe7ac11c7f2fbb69c405e351e97193f895bdf2081305d87c9e",
+    "src/field-properties-v10.js": "843654b7a6c7c2998bb524d2078938bc5bc1f1df4be237e76e7c766c658772f0",
+    "src/physics.js": "29c0daec1c63ca1542d82e7356316bc35d60c020d373e5990dae6596b0935059",
+    "src/pusher-experiment-v6.js": "162689a7fcb366eb9c93b1bf545b0320af88d256f089873404381ed70f3647b5",
+    "src/field-catalog-v9.js": "86d80780100e815d1d58c0e24185e95b7b1f01784922a7934631551fdcf9ca93",
+    "qa/field-physics-v11.test.mjs": "70750c754ef1b7f2f2e39e745675ed181ad78427896385f2a7c20df4c4f79615"
+  }
+}
+✔ qa/field-physics-v11.test.mjs (2964.762643ms)
+{
+  "revision": 10,
+  "passed": 13,
+  "checks": [
+    "physical variants keep fixed dimensions while primitive edits accept metre-sized structures",
+    "material edits change actual estimated mass and colour; printed PLA respects shell and infill",
+    "applying a complete transform twice keeps custom colour and manual mass",
+    "an explicit catalogue variant replacement adopts physical dimensions without bypassing edit lock",
+    "editor locking prevents transforms and variant replacement independently from physical mobility",
+    "a book rotated onto its edge seats by rotated geometry and survives JSON and reset",
+    "rotating and moving fixed terrain keeps the same physical roof and live support sampler",
+    "a taller default block is detected by the actual author range sensor",
+    "actual author drive pushes movable blocks and books while a fixed wall stays put",
+    "editor lock does not change a moving prop physical trajectory",
+    "a movable ramp is pushed from its high end without a stale terrain sampler holding the robot",
+    "inverted cup has a real recessed foot and supports a ball through its compound collider",
+    "new default teaching field includes visible line/start/checkpoint and fixed assembled relief"
+  ],
+  "measurements": {
+    "printedMass": {
+      "infill10": 0.23041382400000027,
+      "infill100": 1.0713599999999999
+    },
+    "authorBlockRange": 0.3785,
+    "push": {
+      "block-wood": {
+        "propZ": -0.25443254541950155,
+        "robotZ": -0.12412237437390036
+      },
+      "book-ozhegov": {
+        "propZ": -0.3263180746015077,
+        "robotZ": -0.12412237437390036
+      },
+      "ramp": {
+        "propZ": -0.42057687776137276,
+        "robotZ": -0.18618356156085375
+      }
+    },
+    "cupBall": {
+      "x": 0.585,
+      "y": 0.051997981612238085,
+      "z": 0
+    }
+  },
+  "physicalDeviceTest": false,
+  "driveModel": "ideal",
+  "sourceSha256": {
+    "src/field-catalog-v9.js": "86d80780100e815d1d58c0e24185e95b7b1f01784922a7934631551fdcf9ca93",
+    "src/field-properties-v10.js": "843654b7a6c7c2998bb524d2078938bc5bc1f1df4be237e76e7c766c658772f0",
+    "src/field-runtime-v9.js": "55613741a80d1b408a653b345274b3ca63ea3487216f78960b9fdff26a95c703",
+    "src/field-geometry-v8.js": "569beb24b86669fe7ac11c7f2fbb69c405e351e97193f895bdf2081305d87c9e",
+    "src/physics.js": "29c0daec1c63ca1542d82e7356316bc35d60c020d373e5990dae6596b0935059",
+    "qa/field-properties-v10.test.mjs": "767e0148e1ae402f6242e2a5d54c319f1cf257ba6562d4b3e17d059d1eb153be"
+  }
+}
+✔ qa/field-properties-v10.test.mjs (3213.285567ms)
+{
+  "passed": 16,
+  "checks": [
+    "three real terrain types default to one 30 cm module with conservative heights",
+    "each shared polyhedron is closed, outward facing, and matches analytic sections",
+    "compiled sampler and exact sections agree under scaling, rotation and elevation",
+    "climb, podium and descent have continuous joins and no scaled oversized defaults",
+    "author standard with two front sensors crosses the modular path without penetration or launch",
+    "reverse traversal and a 90 degree rotated course remain traversable",
+    "double-slope hill stays continuous and returns the robot to the floor",
+    "vertical podium side is a collision rather than an elevator",
+    "raised bridge admits passage below but low ceiling collides with the full assembly",
+    "painted paths tessellate to 1cm and sample the actual upper terrain",
+    "ground paint stays under a raised bridge; only an explicitly raised tile is read on its roof",
+    "ball and can spawn on solid pedestals and remain stable rather than flying out",
+    "ball rolls down either face of a physical double-slope module",
+    "fixed integration agrees at 30, 60 and 144 rendered frames per second",
+    "two forward binary sensors follow a curved line using only if/else motor controls",
+    "actual round robot crosses the same modular route with its own contact geometry"
+  ],
+  "measurements": {
+    "authorCourse": {
+      "endZ": -1.398361363118326,
+      "endY": 0,
+      "minimumClearance": 0.004424493048829755,
+      "peak": 0.03,
+      "largestVerticalStep": 0.0003743731245527907,
+      "grounded": true
+    },
+    "authorHill": {
+      "endZ": -1.398361363118326,
+      "endY": 0,
+      "minimumClearance": 0.0026328574821537654,
+      "peak": 0.018013709057545364,
+      "largestVerticalStep": 0.000499164166070383,
+      "grounded": true
+    },
+    "binaryLine": {
+      "endZ": -0.6001068175875106,
+      "maximumCentreError": 0.00854902565772702,
+      "leftCorrections": 36,
+      "rightCorrections": 17
+    },
+    "roundCourse": {
+      "endZ": -0.8239865962564245,
+      "endY": 0,
+      "minimumClearance": 0.006647126766566403,
+      "peak": 0.03,
+      "largestVerticalStep": 0.00016933184402849466,
+      "grounded": true
+    }
+  },
+  "physicalDeviceTest": false,
+  "driveModel": "ideal",
+  "roundRouteIncluded": true,
+  "method": "Terrain, clearance and contact qualification uses the original symmetric ideal drive. Current realistic motor response and analog block following are tested separately in v17. No physical robot or phone performance test."
+}
+✔ qa/field-v8.test.mjs (11609.45849ms)
+{
+  "revision": 9,
+  "passed": 24,
+  "checks": [
+    "repeated ramp placement excludes the moving surface and never accumulates height",
+    "bottom-origin prop placement lands on an external pedestal without counting itself",
+    "pointer projection uses a fixed drag plane for mouse and touch, rejecting a horizon ray",
+    "a catalog pointer released over side or bottom panels is outside the canvas",
+    "physics settles a released ball during pause without moving the robot or advancing run time",
+    "held props follow placement while editor gravity is active and settle after release",
+    "balls and cans remain dynamic; block and book locking changes actual physical behaviour",
+    "stacked book and empty can settle stably rather than repeatedly respawning at a raised height",
+    "fallen can survives JSON normalization, reset with preserved pose, and colour or mass edits",
+    "locking a fallen rectangular prop keeps its physical and visual orientation",
+    "material presets change rigid-body bounce instead of only changing the label",
+    "3D range sensor misses a low ball above its vertical field and detects it when lowered",
+    "sensor accounts for can height, horizontal field of view and module pitch",
+    "a small object between regular beam samples is detected by bounded target rays",
+    "track stripes retain their ink while transparent areas read the underlying field",
+    "paint colour and circular white boundary affect reflectance without adding collision walls",
+    "circular arena is one metre, borderless, and lets a robot push a can outside",
+    "checkpoint zones have no collider and swept entry catches a whole zone between frames",
+    "checkpoint direction and required order reject invalid entries without recording a pass",
+    "finish records elapsed time once after required checkpoints, and reset clears the course",
+    "route clock keeps running when the powered robot waits or stops at an obstacle",
+    "actual default author robot completes the closed S circuit, all four checkpoints and finish",
+    "beverage can shoulders, lid, rims and pull tab fit their declared 330 ml or 500 ml size",
+    "field preview uses the actual object geometry, actual sizes and independent resources"
+  ],
+  "measurements": {
+    "materialBounce": {
+      "paper": 0.008223865500632421,
+      "rubber": 0.20244507858487976
+    },
+    "ballDetection": {
+      "high": 4,
+      "low": 0.22544959572736412
+    },
+    "authorSLine": {
+      "elapsed": 119.01186602656394,
+      "events": [
+        {
+          "id": "s-start",
+          "type": "start",
+          "time": 0
+        },
+        {
+          "id": "s-cp1",
+          "type": "checkpoint",
+          "time": 23.767898108383683
+        },
+        {
+          "id": "s-cp2",
+          "type": "checkpoint",
+          "time": 48.31714142961317
+        },
+        {
+          "id": "s-cp3",
+          "type": "checkpoint",
+          "time": 72.97037098100886
+        },
+        {
+          "id": "s-cp4",
+          "type": "checkpoint",
+          "time": 97.46441148179684
+        },
+        {
+          "id": "s-finish",
+          "type": "finish",
+          "time": 119.01186602656394
+        }
+      ]
+    }
+  },
+  "sourceSha256": {
+    "src/physics.js": "29c0daec1c63ca1542d82e7356316bc35d60c020d373e5990dae6596b0935059",
+    "src/scene.js": "8bf4b4b03ec2963b577cfa1547eb53d05985e586175c86943844eac137901a10",
+    "src/field-runtime-v9.js": "55613741a80d1b408a653b345274b3ca63ea3487216f78960b9fdff26a95c703",
+    "src/field-geometry-v8.js": "569beb24b86669fe7ac11c7f2fbb69c405e351e97193f895bdf2081305d87c9e",
+    "src/field-catalog-v9.js": "86d80780100e815d1d58c0e24185e95b7b1f01784922a7934631551fdcf9ca93",
+    "src/catalog.js": "1e83bd3cad7ddcafff495243ecc0f920e4b6321674e16bc305d4823f9b2fa9e5",
+    "src/robot-model.js": "9a9f02877c15a24eb926ccac291609b2f69aa73c7c4ae73e2980639fbf3b0410"
+  },
+  "scope": "Digital tests of field runtime and mathematical pointer projection; no browser gesture or physical echo experiment.",
+  "physicalDeviceTest": false
+}
+✔ qa/field-v9.test.mjs (7412.787622ms)
+✔ route checkpoints are circular in renderer, hit tests and high-speed segment crossings (8.498217ms)
+✔ short-track requires eight checkpoints then a return across the start stripe (27.721995ms)
+✔ five named mazes have distinct reproducible bent paths, dead ends and connected passage graphs (30.839862ms)
+✔ maze walls occupy visible grid lines and are movable via soft segment snapping (3.835714ms)
+✔ all presets including five mazes survive the portable field file contract (94.451192ms)
+✔ low coffee cup has a connected curved handle, a real recessed bottom and consistent declared bounds (16.28162ms)
+✔ the standard upper pusher knocks a resting ball off the low coffee cup without moving the fixed cup or robot (672.510669ms)
+✔ explicit program wheel outputs override templates and work with speed zero (187.634199ms)
+✔ program wheel commands retain power and connection constraints and manual override (58.532894ms)
+✔ real block waits, turns, servo motion and live sensors use the same 120 Hz path at 0.01 s and 0.2 s frames (420.154478ms)
+✔ program completion and a runtime pin error stop inside a coarse frame without residual drive or accumulated time (11.724083ms)
+{
+  "revision": 12,
+  "passed": 13,
+  "failed": 0,
+  "checks": [
+    "every builtin field roundtrips as an independent field document with its actual geometry",
+    "field-only snapshots strip robot, circuit, code, account, layout and simulation without mutating source",
+    "older normalized items without variant IDs and zero-mass virtual marks remain saveable",
+    "authored tilted book, text, tile inversion, material, heights and both lock meanings survive export",
+    "fingerprints ignore names/runtime and respect baseline objects while detecting every authored edit",
+    "imports reject incompatible formats, missing required fields and unknown objects rather than loading a fragment",
+    "finite dimensions, poses and line bounds are strict with no NaN fallback or silent clipping",
+    "missing IDs receive stable values; duplicated IDs, oversized arrays and point budgets are rejected",
+    "library create/update/duplicate/delete persists independent deep copies in browser storage",
+    "quota, blocked storage, corrupt data, missing items and library limits are explicit non-destructive errors",
+    "actual thumbnail reflects placement, rotation, text and all geometry; strings cannot create SVG markup",
+    "actual thumbnails share the renderer material palette, including older dark cans and stale wood colours",
+    "default course has four ordered checkpoints, supported hill ink, a stop stripe and reproducible variations"
+  ],
+  "measurements": {
+    "builtinFields": {
+      "total": 37,
+      "circularArmTables": 11,
+      "lessonIds": [
+        "lesson-ball-gate",
+        "lesson-distance",
+        "lesson-push-block",
+        "lesson-shuttle",
+        "lesson-square"
+      ],
+      "previewPairs": 37,
+      "legacyFinishCannotStop": true
+    },
+    "defaultPreviewBytes": 11812,
+    "defaultRouteLengthM": 6.113191712544131,
+    "minimumRouteToNonSupportSolidClearanceM": 0.2029479807347525
+  },
+  "sourceSha256": {
+    "src/field-library-v12.js": "f03721a4f8bd87d84dd040e1c67afe402b07d7b1166ae7bee24c5905de62c061",
+    "src/field-catalog-v9.js": "86d80780100e815d1d58c0e24185e95b7b1f01784922a7934631551fdcf9ca93",
+    "src/lesson-fields-v22.js": "f24d3354c74e695361ade2e76e1a6110fb36a3634eb55c5a85f59cf7c84e439a",
+    "src/field-palette-v12.js": "b6eec2d417d928859ca22213c7d1e9aef5e821b2a24554e27a2ac884572750c7",
+    "src/course-lab-v21.js": "7fc1c1cc513de003f700b61b59796ac0a414ab2005ec3c7ce0a2a49439fcda9e",
+    "src/manipulator-fields-v21.js": "deaf2f856f4a90ad3b889b45a31d6a9867a080b6a102cafbe85c809ce4b60743",
+    "src/field-surfaces-v19.js": "4211dff8a2bc61ea337c5a4f4459a2b384c4ffd1f046c5f319b38970ce1b2343",
+    "qa/fields-v12.test.mjs": "e2cf58f2b9ac9f4a0b1ac4a036e577f27fb757823381ae7496d7d85bba62ce65"
+  }
+}
+✔ qa/fields-v12.test.mjs (892.375943ms)
+✔ actual author and round probes read different PNG pixels without any vector lines (412.760513ms)
+✔ PNG sensor sampling follows translated, rotated and resized metre coordinates (5.168628ms)
+✔ opacity and transparent PNG pixels mix with the actual floor reflectance (2.34037ms)
+✔ disabled, outside-image and outside-circle pixels leave the underlying floor reading (2.694232ms)
+✔ an undecoded image safely falls back and the image follower cannot drive before readiness (23.449838ms)
+✔ books block both the raster floor and vector paint on that floor (3.589131ms)
+✔ raised terrain occludes the raster while vector lines remain painted on that terrain (3.294587ms)
+✔ checkpoint and start areas add no optical collider and do not paint a second surface (1.273938ms)
+✔ actual 15 mm sensor range still applies to image readings (3.780092ms)
+✔ new vector marks and white erasure over a raster change the very same sensor readings (18.001276ms)
+✔ two real standard robots follow a PNG stripe using no hidden vector guide (243.275737ms)
+✔ the raster controller turns toward the dark probe and never selects a distant route (28.602995ms)
+✔ both standard robots follow a curved PNG using only optical feedback (1898.402819ms)
+✔ loss of the observed raster line allows only a bounded local sweep and then stops (28.398032ms)
+✔ one probe or disconnected probes do not silently enter a two-probe raster algorithm (3.446531ms)
+✔ physics frames neither decode the PNG again nor serialize its data URL (8.035836ms)
+{
+  "passed": 11,
+  "checks": [
+    "Both identical wide plates use actual shared mounting holes, front supports at X±40 mm and standard 30 mm standoffs.",
+    "All imported L298N solids point downward, retain 12.4 mm clearance, and four flush screws enter real plate holes.",
+    "Prepared 18650 and 3/4/6/8-AA holders rest directly on the lower plate, hit their actual mounting holes and keep the estimated COM within all three contact edges.",
+    "The main breadboard uses its own adhesive underside directly on the plate; no tray or invented screws.",
+    "Both Uno USB orientations use four real mounting holes; the board has separate short screws into threaded spacers.",
+    "Smart AO modules use real front/inset plate anchors with an external clip and 10 mm optical clearance; legacy spacer utility retains its documented KY-033 heights.",
+    "Both range sensors fit a single direct L-holder; its inverted use clears the lower deck and the SG90 ears touch the chosen plate underside.",
+    "The single printed pusher matches its collider on either level and reaches 47.35 mm beyond the actual front plate edge.",
+    "Actual front-sensor vertices constrain approach to about 10 degrees, above the 5.71-degree 30 mm/300 mm ramp. Static mass/contact APIs remain finite with incomplete assemblies.",
+    "Exploded views keep both servo-level assemblies above the ground.",
+    "Fresh actual-mesh Boolean report covers the wide author assembly, every approved battery, both sensors, both levels, front counts 1/2/3, discrete poses and continuous 180-degree arm sweeps. Source hashes match this test run."
+  ],
+  "summary": {
+    "clearance": {
+      "minimumY": 0.008600000149756665,
+      "frontApproachDegrees": 10.161223372067893,
+      "bySlot": {
+        "chassis": {
+          "minimumY": 0.043000000000000003,
+          "frontApproachDegrees": 26.593248205520894
+        },
+        "driver": {
+          "minimumY": 0.012399999135732656,
+          "frontApproachDegrees": 90
+        },
+        "lineSensor": {
+          "minimumY": 0.008600000149756665,
+          "frontApproachDegrees": 10.161223372067893
+        },
+        "servo": {
+          "minimumY": 0.024599999999999997,
+          "frontApproachDegrees": 20.68770220798943
+        },
+        "motorLeft": {
+          "minimumY": 0.0213,
+          "frontApproachDegrees": 61.92751092764501
+        },
+        "motorRight": {
+          "minimumY": 0.02130000079870224,
+          "frontApproachDegrees": 61.92751082247427
+        },
+        "motorMounts": {
+          "minimumY": 0.02,
+          "frontApproachDegrees": 90
+        },
+        "sensor": {
+          "minimumY": 0.07400000011175871,
+          "frontApproachDegrees": 49.25930373271495
+        },
+        "wheelLeft": {
+          "minimumY": 0.029999999810010197,
+          "frontApproachDegrees": 57.76104557800187
+        },
+        "wheelRight": {
+          "minimumY": 0.029999999810010197,
+          "frontApproachDegrees": 57.76104557800187
+        }
+      },
+      "units": {
+        "length": "m",
+        "angle": "degrees"
+      },
+      "method": "actual low mesh vertices relative to drive-wheel ground-contact line"
+    },
+    "stability": {
+      "mass": 0.603972028614565,
+      "center": {
+        "x": 0.000268638268517469,
+        "y": 0.05162504943017174,
+        "z": 0.009894603566657063
+      },
+      "margin": 0.024000309186657062,
+      "criticalSlope": {
+        "front": 24.933555637102334,
+        "rear": 56.218123614888626,
+        "left": 42.96480074094644,
+        "right": 42.64382826727
+      }
+    }
+  }
+}
+✔ qa/mechanics-v8.test.mjs (3863.957944ms)
+✔ a fixed thin wall stalls the actual servo on both levels without moving the robot (1713.912916ms)
+✔ swept collision respects a rotated five-millimetre wall and frame rate (231.35724ms)
+✔ an unlocked wall receives the real arm impulse and tips after a long idle (423.541084ms)
+✔ an unobstructed powered servo reaches its target and the unpowered servo stays still (186.030673ms)
+✔ the pusher is constrained by the actual field border, not only named props (101.651136ms)
+✔ a trace follows actual running motion and records one stop during a pause (31.73442ms)
+✔ disabled trace stops sampling and re-enabling never bridges the unrecorded interval (15.805609ms)
+✔ route points, stopped markers and event notifications stay bounded and reset together (2.856751ms)
+✔ contact sound events have per-pair and global throttles rather than frame-rate spam (0.804506ms)
+✔ checkpoint-only courses finish on the last accepted entry, never on initial placement (2.003604ms)
+✔ an explicit finish waits for checkpoint order and produces one completion (0.562009ms)
+✔ finish records the result and keeps driving for both values of the legacy stopAtFinish flag (55.131751ms)
+✔ line sensor light descriptors reflect actual probes and disappear when disabled or disconnected (1.391461ms)
+✔ thin walls join flush at 0, 45 and 90 degrees using their actual oriented faces (1.109055ms)
+✔ an object face closer than the grid wins, while free placement and Alt remain exact (0.439558ms)
+{
+  "passed": 14,
+  "checks": [
+    "robot climbs incline and falls from high edge under gravity",
+    "ball drops, rebounds and settles",
+    "ball rolls downhill on physical ramp",
+    "wall blocks robot while arch opening remains traversable",
+    "vertical ramp back is an obstacle, not a teleport",
+    "field bounds follow edited dimensions",
+    "missing wheel disables drive",
+    "fixed steps produce the same path at different frame rates",
+    "kinematic robot pushes a dynamic sphere",
+    "line scenario follows drawn track and needs a line sensor",
+    "line follower takes the shared quarter-turn tile",
+    "zero program speed also prevents automatic turning",
+    "distance ray follows the installed module position and rotation",
+    "one to three line modules sample their own positions and optical offset"
+  ]
+}
+✔ qa/physics-v2.test.mjs (2101.657507ms)
+✔ two ready cards represent complete compatible real assemblies, while chassis are single parts (255.68353ms)
+✔ ready preset creation never shares mutable placements or part choices (0.480808ms)
+✔ cached turntables are byte-identical to checked-in images rendered from the actual model sources (33.530238ms)
+✔ ball thumbnails give every ball enough area to recognize its texture and seam (0.497723ms)
+✔ only one visible hovered robot turntable animates; leaving, hiding and disposal cancel all work (0.959454ms)
+✔ real 3D card activation never overrides clipping or continuously resets and redraws the camera (9.318195ms)
+✔ constructor exposes two ready robots ahead of separate chassis cards and selects through explicit kit actions (2.260522ms)
+✔ legacy field scenarios remain explicitly outside the block executor (1.948382ms)
+✔ simple wheel blocks drive independent signed wheels (0.863703ms)
+✔ Arduino pin outputs map to the same differential drivetrain (0.769123ms)
+✔ missing pinMode fails closed with stopped motors and a readable error (0.538865ms)
+✔ invalid PWM pin fails closed (0.505245ms)
+✔ wait uses simulation time and pause preserves its remaining duration (0.443404ms)
+✔ distance conditions select the configured branch from live sensor values (0.65168ms)
+✔ two line sensors are read independently in the Arduino template (1.089967ms)
+✔ servo blocks expose a target without mutating authored robot placement (0.295235ms)
+✔ empty loop finishes at zero speed (0.226584ms)
+✔ no-wait forever loop is bounded per frame and serial log is bounded (2.009192ms)
+✔ new workspace reference, reset, and time rollback restart execution (0.396294ms)
+✔ workspace import preserves separate modes and refuses unsupported blocks (1.814715ms)
+✔ oversized workspaces are refused before execution (0.685861ms)
+✔ all original ASA Lab SVG are byte exact against acquired source manifest (1.122495ms)
+✔ definitions use actual ASA Lab IDs, colours, messages and input names (0.098274ms)
+✔ circuit wires terminate at asset pin coordinates, no zero endpoints (32.965836ms)
+✔ block lookup finds nested sequence for reorder/delete without changing other trees (0.226745ms)
+✔ numeric block edit survives normalization, execution, code views and mode roundtrip (2.202146ms)
+✔ unconnected INPUT_PULLUP reads HIGH while INPUT reads LOW (0.513256ms)
+✔ program clocks accept 200 ms frames and paused servo does not override manual preview (0.255036ms)
+✔ Arduino rejects high-level wheel bypass and simple mode rejects raw pin reporters (0.27805ms)
+✔ legacy user C++ remains byte-exact through import, block edits, templates and mode changes (0.940727ms)
+✔ C++ generated templates compile with Arduino stubs; Python parses for both modes (838.636948ms)
+✔ catalogue variants keep their real dimensions, mass, polarity and identity through JSON (5.785509ms)
+✔ edited checkpoint direction, tolerance and order survive project interchange (0.247254ms)
+✔ invalid rotations cannot poison a reopened scene with NaN geometry (0.294024ms)
+✔ round range and line mounting choices persist independently of author mounting (0.439348ms)
+✔ round battery choices are the two rear mounts; wrong holders and unfinished pusher are blocked (0.964622ms)
+✔ preset courses keep real props, an open marked ring and ordered invisible checkpoints (3.73776ms)
+{
+  "revision": 9,
+  "passed": 10,
+  "checks": [
+    "lower: fixed wooden support and actual 50 mm ball survive project normalization",
+    "lower: ball initially clears actual installed robot triangles",
+    "lower: paused servo removes the ball while drive and pedestal remain stationary",
+    "lower: running servo removes the ball while drive and pedestal remain stationary",
+    "lower: unpowered servo leaves the real ball and fixed support in place",
+    "upper: fixed wooden support and actual 50 mm ball survive project normalization",
+    "upper: ball initially clears actual installed robot triangles",
+    "upper: paused servo removes the ball while drive and pedestal remain stationary",
+    "upper: running servo removes the ball while drive and pedestal remain stationary",
+    "upper: unpowered servo leaves the real ball and fixed support in place"
+  ],
+  "measurements": {
+    "lower": {
+      "initialMeshClearance": 0.017305110495987826,
+      "pedestalHeight": 0.032999999999999995,
+      "ballDiameter": 0.05,
+      "pausedDisplacement": 0.2740106848237916,
+      "runningDisplacement": 0.2740106848237916
+    },
+    "upper": {
+      "initialMeshClearance": 0.017305110495987833,
+      "pedestalHeight": 0.067,
+      "ballDiameter": 0.05,
+      "pausedDisplacement": 0.2731033945542353,
+      "runningDisplacement": 0.2731033945542353
+    }
+  },
+  "sourceSha256": {
+    "src/pusher-experiment-v6.js": "162689a7fcb366eb9c93b1bf545b0320af88d256f089873404381ed70f3647b5",
+    "src/physics.js": "29c0daec1c63ca1542d82e7356316bc35d60c020d373e5990dae6596b0935059",
+    "src/robot-model.js": "9a9f02877c15a24eb926ccac291609b2f69aa73c7c4ae73e2980639fbf3b0410",
+    "src/field-catalog-v9.js": "86d80780100e815d1d58c0e24185e95b7b1f01784922a7934631551fdcf9ca93",
+    "qa/pusher-v9.test.mjs": "be5a77cdac934591c63edfb074dfebdfe68d39879d9ab8346576a8fd7de12884"
+  },
+  "scope": "Two-level author chassis, triangle clearance and Cannon simulation in pause/run modes; no physical robot test.",
+  "physicalDeviceTest": false
+}
+✔ qa/pusher-v9.test.mjs (3166.201037ms)
+✔ the default robot completes the dimensioned S, four checkpoints and one finish (6584.898593ms)
+✔ the round robot completes the dimensioned S, four checkpoints and one finish (12426.681114ms)
+✔ the default robot completes the modular route, ramp, turns, arch and finish (9545.243615ms)
+✔ the round robot completes the modular route, ramp, turns, arch and finish (20929.52579ms)
+✔ saved legacy colours cannot override the chosen physical material (67.652021ms)
+✔ all four old dark cans become readable painted aluminium with light metal lids (123.631914ms)
+✔ surface grain is low contrast, repeatable and scaled in metres (56.457768ms)
+✔ there is one start marker and the fallback has no raised square (0.85495ms)
+✔ CPU depth buffer keeps a ground zone below a low body while its exposed fill remains visible (17.915862ms)
+✔ trace follows recorded 3D terrain positions, reuses buffers, stops collecting visual work when hidden, and resets (2.982546ms)
+✔ trace and stop markers render on the field without painting through the robot (6.482026ms)
+✔ line sensor footprints use actual sampled endpoints and distinguish dark line, light floor and unreadable height (1.242621ms)
+✔ finish feedback stays at the completed zone, fades while paused, does not replay, and resets cleanly (0.993725ms)
+✔ trace geometry stays bounded even if an imported or old runtime trace exceeds its contract (1.828315ms)
+✔ active round fabrication files are the exact checked STL / DXF / SVG bytes (16.141375ms)
+✔ the chassis closes the saddle directly and all three rolling contacts meet the ground (1.045121ms)
+✔ all six declared Uno poses match actual manufactured bores; arbitrary edits remain disclosed (1.461935ms)
+✔ round accepts the two compact power options and matches longitudinal 18650 mounting axes (12.046379ms)
+✔ front / wide / near line layouts have drilled holes for every supported count (1.21435ms)
+✔ range upper and underside placements expose real acoustic height and a through-wire window (1.729069ms)
+✔ the reserved SG90 body window does not masquerade as a completed servo mount (0.177381ms)
+✔ N20 uses untouched manufacturer triangles; both gearbox axial stops use measured shoulders (57.353939ms)
+✔ N20 reference mass centres track actual motor boxes under manual translations and yaw (752.528213ms)
+✔ placement is free outside the 15 mm attraction neighbourhood (1.503728ms)
+✔ nearby grid intersections and cell centres attract; Alt and toggle release them (0.281615ms)
+✔ edge attraction applies only where object footprints genuinely face each other (0.588789ms)
+✔ whole stroke translation preserves every segment and the original source (1.486603ms)
+✔ text labels have selectable dimensions and move without a physical collider (3.165108ms)
+✔ each material has a real deterministic texture and a distinct surface pattern (124.777651ms)
+✔ arch is one continuous solid with a clear opening and exact overall dimensions (16.493912ms)
+✔ tennis ball has felt texture and one curved seam, basketball has actual groove geometry (86.321942ms)
+✔ football has the 12 pentagons and 20 hexagons of a sewn 32-panel ball (23.018915ms)
+✔ software texture shading preserves visible dark-material detail in linear light (0.367613ms)
+ℹ tests 175
+ℹ suites 0
+ℹ pass 175
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 113296.595696
+✔ robot routes avoid every SVG body and keep the six L298N control pin mappings exact (50.219195ms)
+✔ routing supports three line sensors, PING and all supported battery holder proportions (73.908026ms)
+✔ both stationary arms expose four joint servo signals and a separate gripper, with no wheel circuitry (18.850017ms)
+✔ SVG wires sit below component art, with explicit terminal marks above and no false crossover dots (21.955275ms)
+✔ articulated: links keep their actual lengths across a joint sweep (1.9465ms)
+✔ articulated: every joint and gripper move at bounded rates (12.962275ms)
+✔ articulated: rendered link solids match the collision boxes after movement (38.515516ms)
+✔ articulated: serialization keeps current and target poses separately (0.867098ms)
+✔ parallel: links keep their actual lengths across a joint sweep (0.297549ms)
+✔ parallel: every joint and gripper move at bounded rates (6.655284ms)
+✔ parallel: rendered link solids match the collision boxes after movement (11.710548ms)
+✔ parallel: serialization keeps current and target poses separately (0.176931ms)
+✔ parallel wrist stays vertical while shoulder/elbow move; J4 rotates only yaw (0.357077ms)
+✔ moving below the mounting plane stops at last valid pose (3.219157ms)
+✔ joint limits and malformed imported configuration are bounded (0.21002ms)
+✔ switching and reloading an arm clears old resume/start poses before play and reset (34.829632ms)
+✔ program banks preserve mobile and both arms independently and update only an automatic secondary preview (8.116519ms)
+✔ pause holds all joints and gripper, play resumes targets, and stop freezes running or manual motion (3.141863ms)
+{
+  "revision": 15,
+  "passed": 14,
+  "failed": 0,
+  "checks": [
+    "robot collider keeps real wheel axes, rear support and separate upper components",
+    "servo case collider follows its real upper or lower mounting deck independently from the arm",
+    "both standards remain on a 30 cm podium during pause, release and reset",
+    "placed ramp starts preserve support and can drive down to the field",
+    "raised support placement is explicit; the lower passage remains available",
+    "portable field export and import preserve an elevated start and its inclination",
+    "removing a support in pause produces gradual gravity and a solid landing",
+    "real robots drive off an unguarded 30 cm ledge, fall and can overturn",
+    "dragging either robot sideways pushes differently sized balls and a can without launching the can",
+    "a rolling ball can return and collide with a stationary robot side",
+    "a quick drag reaches the pointer immediately through contacts without delaying a program",
+    "a can dropped on the upper assembly hits real components instead of passing through the robot",
+    "stationary articulated and parallel arms move joints in pause and run without driving the base",
+    "ground ink does not rise onto a ramp placed on an arch roof"
+  ],
+  "failures": [],
+  "measurements": {
+    "podium": {
+      "author": {
+        "height": 0.3,
+        "clearance": 0.008600000149756648
+      },
+      "round": {
+        "height": 0.3,
+        "clearance": 0.008600000149756648
+      }
+    },
+    "rampStarts": {
+      "author": {
+        "initialHeight": 0.015,
+        "endZ": 1.4703503018920134,
+        "minimumClearance": 0.006505592963291319
+      },
+      "round": {
+        "initialHeight": 0.015,
+        "endZ": 0.8464311229151292,
+        "minimumClearance": 0.006663339606119449
+      }
+    },
+    "passiveDrop": {
+      "maximumVerticalStep": 0.019275028082837084,
+      "minimumColliderClearance": -0.00190394072353587,
+      "finalClearance": -1.734723475976807e-18,
+      "height": 0
+    },
+    "ledge": {
+      "author": {
+        "endZ": -0.3390603150859343,
+        "endY": 0.10412388169212929,
+        "maximumTilt": 3.141591676562784,
+        "minimumColliderClearance": -0.0012152472278425669,
+        "fallen": true
+      },
+      "round": {
+        "endZ": -0.26593941358446543,
+        "endY": 0.08560485664726972,
+        "maximumTilt": 3.141592448956482,
+        "minimumColliderClearance": -0.0008929187839297279,
+        "fallen": true
+      }
+    },
+    "sidePush": [
+      {
+        "kind": "author",
+        "type": "ball",
+        "radius": 0.02,
+        "displacement": 0.40020508847469827,
+        "peakBottom": 0
+      },
+      {
+        "kind": "author",
+        "type": "ball",
+        "radius": 0.0335,
+        "displacement": 0.40190886182842045,
+        "peakBottom": 0
+      },
+      {
+        "kind": "author",
+        "type": "ball",
+        "radius": 0.11,
+        "displacement": 0.43376672965681184,
+        "peakBottom": 0
+      },
+      {
+        "kind": "author",
+        "type": "can",
+        "radius": 0.033,
+        "displacement": 0.2416093640732213,
+        "peakBottom": 0.004135381158195693
+      },
+      {
+        "kind": "round",
+        "type": "ball",
+        "radius": 0.02,
+        "displacement": 0.21568099830280324,
+        "peakBottom": 0
+      },
+      {
+        "kind": "round",
+        "type": "ball",
+        "radius": 0.0335,
+        "displacement": 0.32983106728171907,
+        "peakBottom": 0
+      },
+      {
+        "kind": "round",
+        "type": "ball",
+        "radius": 0.11,
+        "displacement": 0.40599292330833947,
+        "peakBottom": 0
+      },
+      {
+        "kind": "round",
+        "type": "can",
+        "radius": 0.033,
+        "displacement": 0.2722230742748205,
+        "peakBottom": 0.00874413773945406
+      }
+    ],
+    "returnBall": {
+      "closestX": 0.1089275012286091,
+      "endX": 0.16004514303539896
+    },
+    "fallingCan": {
+      "minimumBottom": 0.09885091924685185,
+      "finalBottom": 0.09995240545536135,
+      "rebound": true
+    },
+    "manipulators": {
+      "articulated": {
+        "angles": [
+          40,
+          35,
+          70,
+          0,
+          0
+        ],
+        "base": {
+          "x": 0.2,
+          "y": 0,
+          "z": 0.1,
+          "yaw": 0.3
+        }
+      },
+      "parallel": {
+        "angles": [
+          40,
+          35,
+          20,
+          0
+        ],
+        "base": {
+          "x": 0.2,
+          "y": 0,
+          "z": 0.1,
+          "yaw": 0.3
+        }
+      }
+    }
+  },
+  "sourceSha256": {
+    "src/physics.js": "29c0daec1c63ca1542d82e7356316bc35d60c020d373e5990dae6596b0935059",
+    "src/robot-contact-v15.js": "359a45c55f15e2f9fa21b3d06ac6bea6d7c0756b2dfeb106a2caa2443a641a5b",
+    "src/track-surface-v15.js": "38899a345d230057a1c3fac2f8737d0e820113ca154be7c09908248b50bfef89",
+    "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
+    "src/field-library-v12.js": "f03721a4f8bd87d84dd040e1c67afe402b07d7b1166ae7bee24c5905de62c061",
+    "qa/physics-v15.test.mjs": "2895cee757fbb8dd2307b88c1e86f709c7589b6fbe0d9bf2fe513ec86f0e1053"
+  },
+  "physicalDeviceTest": false,
+  "model": "Measured primitive compound contacts, fixed 120 Hz drive/support integration, rigid-body falling; no motor torque or electrical certification"
+}
+✔ qa/physics-v15.test.mjs (4636.437388ms)
+✔ the renderer engine is exact pinned Scratch Blocks 2.1.19 used by ASA Lab (1.377614ms)
+✔ all 63 unmodified ASA block IDs instantiate in the native workspace (29.00871ms)
+✔ native statements connect, reconnect and detach with Scratch connections (2.38511ms)
+✔ ASA native Number/Boolean adapter accepts Arduino 0/1 without accepting text in numeric slots (1.195264ms)
+✔ v14 wheel and Arduino templates roundtrip through native serialization and execute identically (98.659251ms)
+✔ native punctuation IDs, detached blocks, positions and independent modes survive saves (9.163333ms)
+✔ native variable names and shadows become live executable expressions (3.085513ms)
+✔ while and for use live variables and remain bounded per simulation step (0.612774ms)
+✔ unavailable peripheral modules stop with an explicit message, not simulated success (0.496193ms)
+✔ arm commands expose bounded targets, preserve authored joints and pause cleanly (0.477975ms)
+✔ operators, variables, loops and arms produce valid C++ and Python code (85.599508ms)
+✔ native source provenance hashes match every unchanged acquired file (1.948136ms)
+✔ field resize preserves the completed image until a new frame, and recovers from a zero-sized pane (87.331133ms)
+✔ interactive component preview resumes after collapse without exposing a cleared backing store (10.973905ms)
+✔ a fast robot drag immediately follows its cursor and preserves swept contacts (938.661867ms)
+✔ software renderer rejects non-finite and zero dimensions without destroying its previous frame (4.762669ms)
+✔ checkpoint digits are actual visible transparent glyphs and remain behind a robot (41.896681ms)
+✔ ground tape follows a ground ramp but never jumps onto a ramp raised over an arch (9.62229ms)
+✔ field CAD reduction keeps bounds and actuators, with substantially fewer triangles and draw objects (2081.20102ms)
+✔ basketball channels are wider dark geometry that stays visible in a small real render (105.927083ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11663.676272
+{"revision":10,"passed":48,"failed":0,"suites":[{"name":"interaction","passed":13},{"name":"properties","passed":13},{"name":"editor","passed":22}]}
+{"revision":11,"passed":43,"failed":0,"suites":[{"name":"scene","passed":10},{"name":"courses","passed":11},{"name":"physics","passed":10},{"name":"editor","passed":12}]}
+{"revision":12,"passed":65,"failed":0,"suites":[{"name":"fields","passed":13},{"name":"physics","passed":15},{"name":"render","passed":10},{"name":"editor","passed":17},{"name":"audio","passed":10}]}
+{"revision":13,"passed":61,"failed":0,"suites":[{"name":"courses","passed":10},{"name":"field-image","passed":17},{"name":"editor-images","passed":14},{"name":"image-sensors","passed":16},{"name":"reference-drive","passed":4}]}
+{"revision":14,"passed":49,"failed":0,"suites":[{"name":"field-world","passed":11},{"name":"previews","passed":7},{"name":"program","passed":24},{"name":"controls","passed":7}]}
+{"revision":15,"passed":52,"failed":0,"suites":[{"name":"physics","passed":14},{"name":"rendering","passed":8},{"name":"program-scratch","passed":12},{"name":"manipulator","passed":14},{"name":"electronics","passed":4}]}
+✔ basketball keeps the specified physical radius and mass with only a 25 micrometre channel overlay (1.548352ms)
+✔ two great circles and one closed baseball channel divide the sphere into eight panels (3.98829ms)
+✔ all four bowed segments meet without the old narrow sinusoidal wedge or a tangent kink (0.214436ms)
+✔ surface channels stay wide and dark in the CPU renderer without unsupported vertex colours (0.206254ms)
+✔ full-sphere orange grain is baked at bounded resolution and remains deterministic (60.296938ms)
+✔ actual Canvas rendering shows readable channels from three orientations and a visible orange shell (390.51962ms)
+✔ serial wrist pitch is relative to the forearm, with coaxial shoulder/elbow/wrist bearings (9.301694ms)
+✔ both parallel stages are closed four-bar linkages with fixed equal rods and vertical couplers (15.727368ms)
+✔ articulated/gripper: real visible solids follow contact frames, TCP, and the geometry budget (33.728723ms)
+✔ articulated/suction: real visible solids follow contact frames, TCP, and the geometry budget (11.894015ms)
+✔ articulated/pen: real visible solids follow contact frames, TCP, and the geometry budget (10.942674ms)
+✔ parallel/gripper: real visible solids follow contact frames, TCP, and the geometry budget (9.497563ms)
+✔ parallel/suction: real visible solids follow contact frames, TCP, and the geometry budget (9.140877ms)
+✔ parallel/pen: real visible solids follow contact frames, TCP, and the geometry budget (7.900147ms)
+✔ normalization preserves tool state; invalid tools cannot enable an invented device (1.188593ms)
+✔ actual main control bridge preserves the last fractional gripper command after tool selection or activation (6.008819ms)
+✔ gripper contacts have the same gap as their visible fingers and closing/release intent (0.431026ms)
+✔ tool changes remove stale collision/visual parts and repeated animation reuses bounded geometry (37.823114ms)
+✔ pen can reach the contact band without its tip crossing the mounting plane (12.082363ms)
+✔ controls expose all three functional tools without losing joint / hold bindings (0.776885ms)
+✔ real CPU raster distinguishes both mechanisms and all three tools with readable non-black housings (151.730973ms)
+{
+  "revision": 16,
+  "passed": 20,
+  "failed": 0,
+  "checks": [
+    "the editor reaches every pointer target in the same call with no queued frames",
+    "immediate pointer placement preserves real ramp and high podium support for both standards",
+    "metre-scale cursor jumps sweep small balls, tennis balls and cans with bounded velocity",
+    "the swept prop stops before an intervening fixed wall without penetration ejection",
+    "a fast editor placement that pinches a can against a wall lets it slide sideways without launching it",
+    "editor contact culling respects height and does not hit a ball above the robot",
+    "a program starts at the released pointer position and consumes the full next second",
+    "unchanged geometry and sensor mounts reuse one profile while direct configuration edits invalidate it",
+    "paused range and line sensor caches still react immediately to authored scene edits",
+    "a closed gripper captures a nearby light object, raises it and releases it to gravity",
+    "a gripper never captures at a distance or ignores its stated load limit",
+    "suction attaches only at a touching surface and releases a real dynamic body",
+    "suction refuses remote, fixed and overweight objects",
+    "the moving manipulator stops at a fixed obstacle instead of passing through it",
+    "a pen draws only at physical contact, changes the stroke version and clears on reset",
+    "the pen rejects movable writing surfaces so its marks cannot be left floating in space",
+    "pen to suction to pen preserves distinct stroke IDs and both rendered strokes",
+    "a continuously drawn stroke keeps rendering new points after its 4096-point limit",
+    "programmatic tool switches rebuild the collision shapes in the same control step",
+    "cached physics retains fixed control timing and records a repeatable local performance sample"
+  ],
+  "failures": [],
+  "measurements": {
+    "pointer": {
+      "deferredFrames": 0,
+      "samples": [
+        {
+          "x": 0.6,
+          "z": 0,
+          "immediateX": 0.6,
+          "immediateZ": 0,
+          "pointerCallMs": 2.2259930000000168
+        },
+        {
+          "x": -0.7,
+          "z": 0.31,
+          "immediateX": -0.7,
+          "immediateZ": 0.31,
+          "pointerCallMs": 1.2295939999999064
+        },
+        {
+          "x": 1.9,
+          "z": -1.4,
+          "immediateX": 1.9,
+          "immediateZ": -1.4,
+          "pointerCallMs": 1.2794969999999921
+        },
+        {
+          "x": 1.9001,
+          "z": -1.4002,
+          "immediateX": 1.9001,
+          "immediateZ": -1.4002,
+          "pointerCallMs": 1.183324999999968
+        },
+        {
+          "x": 0,
+          "z": 0,
+          "immediateX": 0,
+          "immediateZ": 0,
+          "pointerCallMs": 1.0547460000000228
+        }
+      ]
+    },
+    "support": [
+      {
+        "kind": "author",
+        "podiumHeight": 0.3,
+        "rampHeight": 0.015,
+        "rampPitch": -0.09966865249116205
+      },
+      {
+        "kind": "round",
+        "podiumHeight": 0.3,
+        "rampHeight": 0.015,
+        "rampPitch": -0.09966865249116207
+      }
+    ],
+    "sweeps": [
+      {
+        "type": "ball",
+        "radius": 0.02,
+        "endX": 1.5620102967069156,
+        "peakBottom": 0,
+        "maximumSpeed": 0.20444030823857953,
+        "queries": 6
+      },
+      {
+        "type": "ball",
+        "radius": 0.0335,
+        "endX": 1.7381832975156974,
+        "peakBottom": 0,
+        "maximumSpeed": 0.5099214098423691,
+        "queries": 6
+      },
+      {
+        "type": "can",
+        "radius": 0.033,
+        "endX": 1.511165374277627,
+        "peakBottom": 0.0069427794742087864,
+        "maximumSpeed": 0.31101167464566654,
+        "queries": 3
+      }
+    ],
+    "wallSweep": {
+      "canX": 0.6020003063464473,
+      "peakBottom": 0.00004279505390845928,
+      "maximumSpeed": 0.024514219052820006
+    },
+    "pinchedCan": {
+      "x": 0.6020003125830806,
+      "z": 0.13317331423773135,
+      "peakBottom": 0.0000490237485279571,
+      "maximumSpeed": 0.02346764980035827
+    },
+    "programStart": {
+      "calls": 120,
+      "time": 0.9999999999999989,
+      "first": {
+        "x": 0.6,
+        "z": 0.1
+      }
+    },
+    "profileBuilds": 3,
+    "gripper": {
+      "low": 0.01930578852062274,
+      "high": 0.08239444330596025,
+      "releasedBottom": -0.0000020225901694245763
+    },
+    "suction": {
+      "low": 0.035307905034069664,
+      "high": 0.09839395246504512,
+      "releasedBottom": -0.0000019986431234603197
+    },
+    "armCollision": {
+      "blockedAngle": 11.013671875,
+      "retractedAngle": 0
+    },
+    "pen": {
+      "points": 30,
+      "version": 33,
+      "surfaceHeight": 0.0363085649101406
+    },
+    "penToolSwitch": {
+      "ids": [
+        "pen-1",
+        "pen-2"
+      ],
+      "visibleStrokes": 2,
+      "retainedFirstMesh": true
+    },
+    "penCapacity": {
+      "physicalSteps": 4251,
+      "retainedPoints": 4096,
+      "revision": 4406,
+      "renderedLastPoint": [
+        -0.039284081090778675,
+        0.036808564910140604,
+        -0.21195793420264203
+      ],
+      "meshUpdated": true
+    },
+    "performance": [
+      {
+        "running": false,
+        "steps": 1200,
+        "milliseconds": 323.26074099999914,
+        "profileBuilds": 1
+      },
+      {
+        "running": true,
+        "steps": 1200,
+        "milliseconds": 369.6745350000001,
+        "profileBuilds": 1
+      }
+    ]
+  },
+  "sourceSha256": {
+    "src/physics.js": "29c0daec1c63ca1542d82e7356316bc35d60c020d373e5990dae6596b0935059",
+    "src/robot-contact-v15.js": "359a45c55f15e2f9fa21b3d06ac6bea6d7c0756b2dfeb106a2caa2443a641a5b",
+    "src/robot-editor-contact-v16.js": "ba494f5fb1623f68a7b875e140ab6f0d522bdc6aec62ecb3dc416dcf0fa37a63",
+    "src/manipulator-physics-v16.js": "f72c0feab962f235d2350c675be3e3dcf92b6b3e4902c7f1300077bedfdd316d",
+    "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
+    "src/pen-strokes-v16.js": "dcf9fb9a042fef7ad43b74df2944090aeb9f8e838a3969c404b0e7ff15415b0e",
+    "src/field-decals-v16.js": "83d76918a03e8903810288936269d7d9114af52bbdd9e10305958e9801a8bc7d",
+    "qa/physics-v16.test.mjs": "774b5316c674367ee475b8abd3739b9e1cafef3cfc9230dc6010189a75c51e4b",
+    "qa/physics-v15.test.mjs": "2895cee757fbb8dd2307b88c1e86f709c7589b6fbe0d9bf2fe513ec86f0e1053"
+  },
+  "physicalDeviceTest": false,
+  "model": "Immediate geometric editor sweeps with bounded impulses; fixed 120 Hz rigid contacts; contact-limited finite-force teaching gripper/suction and static-surface pen"
+}
+✔ qa/physics-v16.test.mjs (5937.090527ms)
+✔ simple palette includes lifecycle, motors, sensors, operators and variables without pin IO (1.928313ms)
+✔ blank native workspace accepts both lifecycle hats and connected individual motors (13.061169ms)
+✔ individual stop preserves the other motor until an explicit all-stop (0.500468ms)
+✔ variable expressions, direction and speed clamping execute in the simple runtime (0.301315ms)
+✔ simple distance and line reporters use live connected sensors (0.641285ms)
+✔ simple import rejects raw pin or peripheral blocks even when detached from hats (0.636118ms)
+✔ new simple templates use individual motors and retain existing scenario commands (4.684186ms)
+✔ native simple lifecycle migration retains IDs, coordinates, connections and old documents (3.360896ms)
+✔ separate banks preserve native positions, variables and prior C++ over repeated mode switches (14.247049ms)
+✔ editor compact language/control selector restores each real program bank in one change (333.936348ms)
+✔ unchanged telemetry updates do not rebuild palette, code, counts or mode DOM (90.187053ms)
+✔ generated simple C++ has complete helpers and drives actual stubbed Arduino outputs (190.360192ms)
+✔ simple Python uses only high-level motors/sensors API and every new template parses (151.937992ms)
+✔ tool selection resets activation, grip activation maps to closure and pause emits no tool change (0.921549ms)
+✔ tool blocks survive native serialization and generate compilable teaching C++/Python (108.738773ms)
+✔ checkpoint labels use Russian words or sequence numbers in the actual ring colour (12.304201ms)
+✔ actual CPU far rings stay continuous, the field grid stays below ink, and low bodies remain opaque (143.82143ms)
+✔ saved field previews use the same Russian start and finish names (8.989817ms)
+✔ interactive WebGL observer views no longer inherit the 75 ms throttle (0.160226ms)
+✔ real camera changes redraw the robot without recalculating stationary CAD placements (1988.039197ms)
+✔ pen ink preserves measured contact heights rather than projecting a tool from the air (2.173283ms)
+✔ pen history reuses completed buffers and clears after simulation reset (1.056196ms)
+ℹ tests 44
+ℹ suites 0
+ℹ pass 44
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12575.727532
+{
+  "passed": true,
+  "api": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "depthBits": 24,
+  "cases": [
+    {
+      "view": "top",
+      "inkPixels": 7408,
+      "missingBefore": 0,
+      "missingAfter": 0,
+      "bodyPixels": 3136,
+      "bodyPixelsChangedByDecals": 0
+    },
+    {
+      "view": "oblique",
+      "inkPixels": 2370,
+      "missingBefore": 139,
+      "missingAfter": 0,
+      "bodyPixels": 1073,
+      "bodyPixelsChangedByDecals": 0
+    },
+    {
+      "view": "low",
+      "inkPixels": 996,
+      "missingBefore": 120,
+      "missingAfter": 0,
+      "bodyPixels": 611,
+      "bodyPixelsChangedByDecals": 0
+    },
+    {
+      "view": "far",
+      "inkPixels": 625,
+      "missingBefore": 35,
+      "missingAfter": 0,
+      "bodyPixels": 305,
+      "bodyPixelsChangedByDecals": 0
+    }
+  ],
+  "browserWebGL": false,
+  "note": "Native EGL/GLES rasterization of production geometry and depth settings; not a hardware-browser benchmark.",
+  "sourceHashes": {
+    "src/field-decals-v16.js": "83d76918a03e8903810288936269d7d9114af52bbdd9e10305958e9801a8bc7d",
+    "src/scene.js": "8bf4b4b03ec2963b577cfa1547eb53d05985e586175c86943844eac137901a10",
+    "src/field-feedback-v12.js": "e87ccd5cec15e64262c2871eb571bfdd7b965d6391deb14cdbef5731f9bb9a26",
+    "src/field-image-surface-v13.js": "1d9f8c52b3754909c16da36feb1ba5f1d5b8795b4a6e327f0f0b1d3786dda46d",
+    "qa/export-ground-gpu-v16.mjs": "56efa5118b0c3d89368654724b2a5a109d2bf8b7432cbd6483fb2e0941b14722",
+    "qa/gpu-depth-v16.py": "b7b24dff764c9ea66903cd27d7102cf4876bad7fc71b29a2aa5ea58a10d31106"
+  }
+}
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 0.000s
+
+OK
+{"revision":16,"passed":63,"failed":0,"suites":[{"name":"physics","passed":20},{"name":"rendering","passed":7},{"name":"program-simple","passed":15},{"name":"manipulator","passed":15},{"name":"basketball","passed":6}]}
+✔ bounded ring keeps chronological recent events and reports losses without any timer recording (5.223842ms)
+✔ exports contain only approved metadata and no project, student source, error text, stack, storage or URL data (0.814631ms)
+✔ export snapshots are detached and cannot mutate retained events or build identity (39.028736ms)
+✔ malformed values, non-finite clocks and hostile getters never create invalid JSON or leak arbitrary strings (1.043869ms)
+✔ error classifier uses a closed vocabulary instead of retaining caller messages (0.540276ms)
+✔ real window error/rejection listeners attach once, detach, and stop after disposal (12.067583ms)
+✔ production pagehide teardown keeps back-forward cache history and releases a closed page (21.911447ms)
+✔ actual menu exports JSON on click and exposes the fixed source/license link (72.920989ms)
+✔ production lifecycle records start, pause, resume, stop and reset while successful steps stay quiet (73.189184ms)
+✔ production compile/runtime/storage failures record normalized codes without student text (37.911413ms)
+✔ rejected editor buffers block actual Save, Play, tab changes and workspace destruction (18.052598ms)
+✔ actual Save reports failure without clearing dirty state and succeeds only after storage accepts it (212.667108ms)
+✔ Ctrl/Cmd+S inside the real source editor saves the complete project and prevents browser Save As (288.289912ms)
+✔ physical Ctrl/Cmd+S saves Russian-layout source and ignores composition and Alt (147.503198ms)
+✔ project Save flushes an uncommitted editor value before serializing local storage (82.027796ms)
+✔ capture Save crosses a Blockly input stopPropagation boundary and retains block workspaces (71.158781ms)
+✔ Save ignores hidden views and rejects a conflicting visible buffer without overwriting a newer draft (70.299784ms)
+✔ native unfinished numeric field commits through the production Scratch save without closing a different workspace (79.756588ms)
+✔ Save shortcut teardown and unrelated editor shortcuts preserve their event behavior (5.068804ms)
+✔ student file roundtrip retains both languages for all robot families while excluding every bank graph (2.321994ms)
+✔ actual Arduino VM ADC reads KY-033 DO voltage rather than a fabricated continuous AO signal (4.070942ms)
+✔ fixed-wiring input disconnection, pull-up, Uno aliases and legacy AO have explicit distinct semantics (1.387646ms)
+✔ installed AO reflection stays continuous while digital-only DO rejects the reflection command (1.076397ms)
+✔ actual text patch validation rejects an oversized draft set before changing execution or accepted state (10.281809ms)
+✔ actual Play and physics dispatch execute the visible text with no hidden block workspace (37.45746ms)
+✔ actual source pause/resume preserves time, while a text edit starts the newly visible program (22.763715ms)
+✔ switching source to blocks resets execution authority and uses the current authored block graph (10.524157ms)
+✔ actual Play refuses invalid source before starting any otherwise valid block program (4.748482ms)
+✔ native representation selection atomically changes control/language and clears paused execution and stale arm resume targets (330.168429ms)
+✔ live arm tool feedback and editor recreation keep the running source stable while edits still restart actual execution (226.48986ms)
+✔ a new camera target causes no instant jump and converges at the same rate at 30 and 120 Hz (1.767597ms)
+✔ the real view and OrbitControls preserve the eye on selection and right press, then smoothly aim before orbiting (158.631571ms)
+✔ the real view follows a continuously moving robot during focus convergence and after attachment without a selection jump (173.201875ms)
+✔ legacy zones without a colour keep one shared visual and optical colour through real scene updates (28.521352ms)
+✔ selection size fits a small sphere and is invariant under object yaw (0.465095ms)
+✔ legacy scaled objects keep a world-sized selection ring and a local-space center (0.277278ms)
+✔ checkpoint number stays inside the circle and clears a central black strip (0.302997ms)
+✔ Russian terminal labels are centered, with a rounded rectangle and an open thick rim (2.52376ms)
+✔ rounded terminal trigger agrees with corners and swept crossings, including rotated zones (0.577511ms)
+✔ scaled terminal geometry, optical rim and swept trigger use the same world dimensions (5.537143ms)
+✔ hiding checkpoint numbers and zones preserves ordered route completion (1.135794ms)
+✔ optical terminal ink is independent of the overlay visibility and excludes text and circle helpers (0.166615ms)
+✔ new field controls and very light foam survive a field-file round trip without dimensional drift (6.778521ms)
+✔ blue trajectory and contrast pass share one bounded reusable buffer (1.319746ms)
+✔ the actual CPU trace keeps a blue center above the black route rather than being painted over by its white halo (5.781993ms)
+✔ the default lab field completes from its actual analog blocks and realistic motors (16711.373464ms)
+✔ the default short-track field completes from its actual analog blocks and realistic motors (13611.62559ms)
+✔ the compact N20 assembly follows a circle using its own analog probes and drive characteristics (3873.946512ms)
+✔ drive parameters are finite, bounded, and choose the realistic model by default (1.523586ms)
+✔ explicit motor mismatch has repeatable measured drift while default and ideal comparisons stay straight (830.526685ms)
+✔ the fixed drive clock gives equal results at 30 Hz and 120 Hz rendering (227.400906ms)
+✔ zero-time inspector reads do not brake or reset motor inertia mid-program (131.574898ms)
+✔ motors ramp up, cross zero on reversal and cannot start below the dead zone (95.265477ms)
+✔ lower motor supply, uphill load and payload reduce the same command response (4.96613ms)
+✔ each reflectance sensor reports a numeric brightness for white, grey and coloured surfaces (4.865713ms)
+✔ a finite optical spot returns partial edge brightness, not a Boolean point hit (4.706788ms)
+✔ unreadable or disconnected sensors do not masquerade as black paint (101.150653ms)
+✔ the visible simple line program executes actual analog tests, braking and reverse pivots (13.659716ms)
+✔ colored start ink changes reflection, while hidden overlays and text do not change optics (3.63623ms)
+✔ the 16 mm suction cup seals, raises and releases both foam cube sizes with their real small masses (295.155132ms)
+✔ unsealed foam and a cup overhanging an edge cannot be vacuum picked (11.037391ms)
+✔ coordinated articulated axes preserve a level wrist and respect every speed limit (6.426023ms)
+✔ manipulator targets reject unearned, editor-only, airborne and overhanging placements (12.856293ms)
+✔ both complete block tasks pick, pause, carry and place both cubes at their targets without teleportation (3572.413232ms)
+✔ category and flyout layout respects narrow screens and preserves independent scales (2.487497ms)
+✔ student editor exposes no block file import/export and no redundant count/header (303.832539ms)
+✔ student native clipboard shortcuts and duplicate menu are blocked only for that workspace (1.759133ms)
+✔ project file transport removes active, alternate and robot-bank block solutions without mutating autosave (4.480705ms)
+✔ editable Python and C++ drafts survive mode switches without changing executable blocks (431.083153ms)
+✔ one compact native selector visits all six representations and restores distinct graphs and source drafts (510.905636ms)
+✔ selecting language and control flushes a pending text value before one atomic representation patch (213.304776ms)
+✔ a representation change cannot silently discard a source value that exceeds the documented draft limit (117.327132ms)
+✔ changed blocks preserve a text draft and expose regeneration without a service strip (251.692722ms)
+✔ native pointer and keyboard resize handles persist category, palette and command pane widths (126.369582ms)
+✔ rendered native Scratch flyout honors palette controls and persisted layout inside an isolated host (1972.77219ms)
+✔ actual ASA command snippets insert at cursor and completion inserts into editable C++ (148.086547ms)
+✔ ASA insertion and pointer-drop helpers keep whole lines and Unicode text (0.757847ms)
+✔ installed AO reflection and logical line reporters use native numeric and boolean slots (4.654452ms)
+✔ C++ numeric reflection helper compiles and preserves the documented phototransistor polarity (174.207249ms)
+✔ code reference contains real ASA Arduino examples and actual generated high-level arm names (0.706021ms)
+✔ code draft normalization bounds payloads and rejects unbounded documents (0.707773ms)
+✔ 1000 unchanged telemetry updates do not rebuild the resized editor or text DOM (111.535073ms)
+✔ smooth cup-sized tubes keep only real end boundaries, while boxes and cylinder rims keep creases (12.201547ms)
+✔ safe reduction preserves a thin plate plane and separates opposite faces (21.100533ms)
+✔ observer reduces tiny stock fasteners without closing edited bores or changing field CAD (9.248754ms)
+✔ yellow wheel keeps its five open windows and no triangulation crosses the spoke interiors (178.535206ms)
+✔ robot view stays below 30% of the source CAD and preserves dimensions and wheel motion (2457.719126ms)
+✔ world-space lighting is reused across static camera frames, then invalidated by a real mesh rotation (6.39009ms)
+✔ CPU line preparation uses only the active drawRange, and conservative hidden-edge culling preserves every pixel (727.886949ms)
+✔ manipulator base inlays and open link plates stay separated inside the physical envelope (51.620981ms)
+✔ 16 mm suction seal and visible bellows fit a 20 mm cube without changing TCP height (8.14687ms)
+✔ tennis has one flat continuous white seam between two felt panels, not a sinusoidal rope (20.98784ms)
+✔ foam has deterministic bounded pores and retains its material colour (11.087425ms)
+✔ actual raster shows the tennis seam from three orientations, the smooth cup handle and the arm at bounded resolution (206.930322ms)
+✔ ASA Lab sources match upstream Git blobs and the reproducible JavaScript port (118.964221ms)
+✔ all generated mobile examples execute C++ and Python with the same timed drive transitions as blocks (324.447178ms)
+✔ both manipulator families run the complete foam command sequence in both languages and controls (557.172236ms)
+✔ fifth-joint foam commands remain simple-only and edited Arduino text fails without moving the arm (3.049746ms)
+✔ edited source is authoritative even when the hidden blocks command another direction (2.634493ms)
+✔ workspace-null execution uses the displayed lesson source and keeps new arms empty (8.685685ms)
+✔ dead unsupported source rejects before any actuator action and never falls back to blocks (1.298143ms)
+✔ source compiler rejects arbitrary imports, host access, unsupported libraries and excessive nesting (5.855342ms)
+✔ edited generated C++ hardware helpers fail closed while whitespace and comments remain editable (7.198392ms)
+✔ runaway loops are bounded by the ASA interpreter and stop actuators (2.001611ms)
+✔ pause, resume, reset, source edits and simulation rewinds preserve the intended execution state (1.463808ms)
+✔ installed DO reads digital levels and only zero or 1023 through ADC in edited source (1.338994ms)
+✔ installed AO supplies continuous reflection through the actual edited text runtime (0.836323ms)
+✔ DO plus analog reflection rejects before preceding actuator commands can execute (0.783656ms)
+✔ edited Python executes variables, precedence, strings, descending range and numeric helpers (2.08206ms)
+✔ Python numeric helper functions and generated shared variables execute across simulation waits (2.461589ms)
+✔ invalid arithmetic and range arguments stop the text program with a visible error (1.504528ms)
+✔ text servo read-after-write and arm tool commands share the actual host actuator contract (1.07173ms)
+✔ two simultaneous text sessions remain isolated and deterministic (5.201368ms)
+✔ an explicitly empty Arduino loop remains idle and keeps the last motor command (1.752834ms)
+✔ C++ casts use ASA AVR conversions and Python min/max evaluate one expression once (1.027135ms)
+✔ Python range retains the last assigned value and body assignment cannot alter its iterator (1.873051ms)
+✔ Python logical operators keep numeric operands and short circuit without AVR int16 literal overflow (0.623349ms)
+✔ Python rejects keyword bindings and fractional or inverted random bounds (1.048836ms)
+✔ an unchanged generated manipulator draft restarts after its own tool switch (20.502776ms)
+✔ prepared source getter is read-only, survives tool feedback and rejects stale editor identities (4.208044ms)
+✔ Python quoted Unicode strings share dictionary keys and runtime diagnostics name the original source line (1.280167ms)
+✔ unconnected sound and raw circuit ultrasonic commands reject before movement (0.313972ms)
+✔ source-driven physics picks and places both cubes for both arms, languages and controls after real tool feedback (16232.032752ms)
+ℹ tests 123
+ℹ suites 0
+ℹ pass 123
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 74380.41877
+{
+  "measurements": [
+    {
+      "variant": "v16",
+      "frames": 60,
+      "medianMs": 20.904027000000497,
+      "p95Ms": 34.38141499999983,
+      "meanMs": 23.286355033333354,
+      "minMs": 19.735803999999916,
+      "maxMs": 80.31423900000027,
+      "lineSegments": 16937,
+      "lineCandidates": null,
+      "lineCulled": null,
+      "detail": {
+        "mode": "observer",
+        "tolerance": 0.004,
+        "triangles": 23819,
+        "meshes": 146,
+        "sourceTriangles": 253285,
+        "sourceMeshes": 703
+      }
+    },
+    {
+      "variant": "v17",
+      "frames": 60,
+      "medianMs": 23.236250000000155,
+      "p95Ms": 24.59371599999986,
+      "meanMs": 23.687052433333353,
+      "minMs": 22.07437200000004,
+      "maxMs": 43.46102999999994,
+      "lineSegments": 14117,
+      "lineCandidates": 37056,
+      "lineCulled": 22939,
+      "detail": {
+        "mode": "observer",
+        "tolerance": 0.002,
+        "triangles": 54695,
+        "meshes": 146,
+        "sourceTriangles": 253285,
+        "sourceMeshes": 703
+      }
+    }
+  ],
+  "gates": {
+    "medianRatioMaximum": 1.2,
+    "p95RatioMaximum": 1.5,
+    "medianRatio": 1.1115681203434917,
+    "p95Ratio": 0.7153200646337557,
+    "passed": true
+  }
+}
+{"revision":17,"passed":124,"failed":0,"suites":[{"name":"field-ui","passed":15},{"name":"program-ui","passed":18},{"name":"physics","passed":16},{"name":"line-follow","passed":4},{"name":"render-quality","passed":12},{"name":"editor-recovery","passed":20},{"name":"text-runtime","passed":29},{"name":"diagnostics","passed":10}]}
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> asa-robotics-studio@24.0.0 test:v18
+> node --test --test-concurrency=1 qa/program-editor-v18.test.mjs qa/robot-start-v18.test.mjs qa/analog-sensor-v18.test.mjs
+
+✔ QTR-1A is separate AO hardware; the existing KY-033 project remains DO (15.881793ms)
+✔ constructor card labels QTR clearance honestly and preserves existing KY layouts (172.501406ms)
+✔ original QTR geometry has manufacturer dimensions and a real #2 hole, not M3 (6.954662ms)
+✔ every standard layout keeps 3–6 mm optical clearance and its own M3 to #2 holder (271.173234ms)
+✔ the visible schematic routes three labelled AO outputs to A0/A1/A2 and preserves KY DO (410.5545ms)
+✔ real optical samples produce continuous inverse AO, finite partial edges, and digital threshold only (27.787184ms)
+✔ blocks and edited C++/Python execute actual optical ADC or reflection in both control modes (88.069743ms)
+✔ AO values control real source motor commands rather than returning a canned Boolean (21.461097ms)
+✔ raw ADC stays finite across unavailable inputs while absent simple sensors fail closed (237.201904ms)
+✔ edited source uses the same 511/512 digital boundary without claiming a physical input threshold (16.64587ms)
+✔ A0–A2 and Uno numeric aliases respect the installed count; KY-033 stays digital (2.106516ms)
+✔ sensor changes invalidate prepared generated source while retaining an explicit saved draft (24.352771ms)
+✔ generated QTR C++ compiles and executes its ADC helpers with an actual C++ compiler (105.263389ms)
+✔ Python tokens preserve Unicode, escaped strings, multiline strings and comment boundaries (1.760936ms)
+✔ both actual source editors render escaped colored tokens and line numbers (310.722226ms)
+✔ Enter creates Python block indentation and ignores punctuation in strings and comments (122.57477ms)
+✔ C++ Enter opens a brace pair and keeps the caret in the indented body (169.217089ms)
+✔ Tab and Shift+Tab indent selected lines without swallowing the following line (0.61696ms)
+✔ edit transactions use native insertText and never assign the complete textarea value (5.133438ms)
+✔ Ctrl/Cmd+Z, composition and ordinary navigation stay native (67.164233ms)
+✔ reference insertion preserves a nested Python body and its executable meaning (92.844601ms)
+✔ multiline snippets inserted on empty and populated lines retain every existing statement (4.926612ms)
+✔ snippet drag targets use the rendered line height, padding and scroll position (0.309746ms)
+✔ completions are language-aware, ignore strings/comments and insert an expression at its cursor (0.82752ms)
+✔ moving the caret by mouse after a completion never replaces intervening program lines (228.414297ms)
+✔ stale completion clicks reject changed source, moved caret and forward or backward selections (156.323661ms)
+✔ completion navigation keeps selection shortcuts native and dismisses obsolete ranges (148.6165ms)
+✔ setup and loop completions replace only the declared name and produce executable programs (626.360102ms)
+✔ declaration and call completions preserve existing arguments, bodies and the rest of an identifier (466.971126ms)
+✔ custom helper declarations stay untouched and completions in their bodies execute through calls (201.006493ms)
+✔ unconnected upstream modules are absent from the actual Arduino completion UI (108.367065ms)
+✔ all visible examples compile and execute for both languages, controls and robot families (1532.359091ms)
+✔ selected C++/Python source in both control modes drives exact independent wheel commands (278.129137ms)
+✔ service strips remain hidden for drafts and legacy text while runtime errors stay visible (75.908684ms)
+✔ the 320-pixel editor constrains suggestions inside its width and keeps help on demand (72.946377ms)
+✔ start resolver chooses the active zone and uses absolute direction, never rotation plus direction (2.580283ms)
+✔ ordinary Run keeps the user placement; return to start stops running and paused experiments and resets execution (400.915182ms)
+✔ undo and redo restore both authored launch and actual rendered robot transforms (800.835137ms)
+✔ return to start without a zone uses saved placement and respects the robot edit lock (27.790189ms)
+✔ start placement and reload preserve actual platform support and an equivalent bounded heading (66.49047ms)
+✔ save, validation and reload retain authored objects while running, paused, stopped and reset (255.432958ms)
+✔ history around a running return-to-start never promotes runtime objects into saved authoring data (24.612604ms)
+✔ inspector edits preserve the edited and unrelated objects authored poses after a paused experiment (54.976356ms)
+✔ add, delete, duplicate and paste change only their explicit object identities through save, history and reset (153.119518ms)
+✔ real main scene callbacks author only the dragged object delta and preserve distinct visible history poses (35.801132ms)
+✔ line and unrelated editing transactions never capture runtime field props (36.075132ms)
+✔ field resize clamps authored and live placements independently and protects authored locked poses (51.658074ms)
+✔ legacy inspector colour and width handlers also preserve the authored arena (23.359456ms)
+✔ arm save uses authored angles and targets for running, pause, stop and reset without moving the live arm (234.763788ms)
+✔ explicit manual arm controls update authored joints, gripper and speed without stale resume targets (26.236237ms)
+✔ return-to-start persists and a repeated edited C++ run still executes the selected source (76.473406ms)
+✔ actual compact robot panel places the two buttons together, dispatches return and protects only during a running program (114.534838ms)
+✔ v19 new document has empty hats and a running-only lock; saved old programs are preserved (48.436895ms)
+✔ v19 live object property gesture creates one undo entry and one authored delta (27.831399ms)
+✔ v19 copied surface ink cannot create a dangling support after its platform is deleted (43.41321ms)
+✔ v19 authored shell thickness survives a manual inspector edit, save and reload (43.577912ms)
+✔ v20 installed arm sensors and authored pose survive reload and Reset before first Run (83.6121ms)
+✔ v20 Space belongs to the keyboard sensor only while an eligible field view is active (36.431858ms)
+✔ v19 arm task selection preserves the entire previous family program before applying preset settings (115.86058ms)
+✔ QUICK-A fresh field is empty, longitudinal and starts 100 mm behind the measured robot envelope (141.28089ms)
+✔ QUICK-A importing a historical 5 by 5 metre project preserves authored scene and programs after save and reopen (71.548436ms)
+✔ QUICK-A edge-aligned grid renders exactly four by eight cells and custom step is independent of objects (51.99532ms)
+✔ QUICK-B gallery presets preserve authored robot, wiring, independent graphs and language drafts, including Undo and reload (645.826008ms)
+✔ QUICK-B visible gallery actions load every old arm family and legacy lesson without changing ordinary field selection (6214.91006ms)
+ℹ tests 64
+ℹ suites 0
+ℹ pass 64
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18861.246148
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> asa-robotics-studio@24.0.0 test:v19
+> node --test --test-concurrency=1 qa/field-inspector-v19.test.mjs qa/terrain-v19.test.mjs qa/program-learning-v19.test.mjs qa/robot-sensors-v19.test.mjs qa/motor-telemetry-v19.test.mjs qa/manipulator-v19.test.mjs && node qa/collect-v19.mjs
+
+✔ terminal cards show the final 30 cm default and exact custom zone sizes survive export (135.957349ms)
+✔ a zone optical checkbox changes real rim reflectance independently of hidden-course triggers (87.27448ms)
+✔ whole colour selectors display samples and labels with keyboard selection (59.542729ms)
+✔ material swatches change the model and expose real hollow-wall mass controls (57.455642ms)
+✔ numeric drag updates real ramp geometry and slope live while recording only one undo snapshot (36.571274ms)
+✔ cancelled scrub restores the actual model; modifier precision, bounds and click-only actions are stable (29.042214ms)
+✔ text and stroke numeric scrub commits model units without duplicate checkpoints (24.819879ms)
+✔ interrupted scrub cleanup is reentrant-safe during refresh and installs one new transaction listener (41.522894ms)
+✔ interrupted scrub cleanup is reentrant-safe during select and installs one new transaction listener (27.956894ms)
+✔ arbitrary typed rotation composes with legacy 90 degrees and keeps physical contact (31.78671ms)
+✔ the circular dial previews from the original pose, supports keyboard and cancels without accumulated error (27.348697ms)
+✔ dial apply preserves a chosen axis and zone exact rotation remains editable and serializable (48.402766ms)
+✔ robot protection updates live: stopped and paused controls edit, running controls reject changes (23.959ms)
+✔ the final Tracks image card opens its object inspector and independent dimensions, translation and rotation survive reopening (154.926334ms)
+✔ every preset and saved field card displays actual dimensions, and dirty header keeps size metadata (552.860039ms)
+✔ old four-value serial poses append neutral J5 while parallel imports remain four axes (3.047393ms)
+✔ serial J5 rotates the real output flange about the tilted tool axis without changing TCP or J4 housing (39.877837ms)
+✔ real control DOM shows and updates J5, retains focused input, and binds manual J5 to main (184.821075ms)
+✔ actual main saves authored J5 through manual preview, program execution, pause, stop, reset and import (273.48263ms)
+✔ all task poses have exact vertical tool solutions and unreachable requests fail explicitly (10.604353ms)
+✔ all nine fields load and roundtrip finite programs with the right arm, tool and unchanged 256-node budget (213.113313ms)
+✔ articulated/transfer: native editor roundtrip, actual main and VM grasp, lift, rotate, release and settle every cube (4839.392518ms)
+✔ articulated/sort: native editor roundtrip, actual main and VM grasp, lift, rotate, release and settle every cube (4033.068779ms)
+✔ parallel/transfer: native editor roundtrip, actual main and VM grasp, lift, rotate, release and settle every cube (2477.061162ms)
+✔ parallel/sort: native editor roundtrip, actual main and VM grasp, lift, rotate, release and settle every cube (3588.111358ms)
+✔ arm-articulated-long/transfer: native editor roundtrip, actual main and VM grasp, lift, rotate, release and settle every cube (2452.588055ms)
+✔ arm-articulated-long/sort: native editor roundtrip, actual main and VM grasp, lift, rotate, release and settle every cube (3711.173747ms)
+✔ a real suction constraint transmits pure serial J5 rotation to its raised cube (330.807304ms)
+✔ articulated/draw: native editor roundtrip and physical pen write one continuous contour, then lift without a fabricated score (1624.188912ms)
+✔ parallel/draw: native editor roundtrip and physical pen write one continuous contour, then lift without a fabricated score (1377.983339ms)
+✔ arm-articulated-long/draw: native editor roundtrip and physical pen write one continuous contour, then lift without a fabricated score (1751.403278ms)
+✔ editor placement and a removed cube cannot complete sorting; drawing without activation produces no ink (811.572679ms)
+✔ both motor reporters are finite before the first simulation step (12.499807ms)
+✔ signed shaft angle, revolutions and 20-slot count agree without double integration (0.521088ms)
+✔ power responds to an explicit load and to PWM, and is zero without power (0.464044ms)
+✔ DC response under a real external force slows and consumes more estimated power (8.949153ms)
+✔ production fixed-step physics reports the actual wheel angle for both default robots (431.453159ms)
+✔ new projects expose exactly two empty hats and cannot start an example implicitly (3.249761ms)
+✔ actual native Scratch marks detached stacks inactive, preserves them and executes only after connection (987.592061ms)
+✔ combined motors and pivot commands execute with matching C++ and Python meanings (38.154859ms)
+✔ motor reporters read the host values in blocks and in the actual ASA text interpreter (4.24579ms)
+✔ unavailable or invalid motor telemetry stops execution instead of manufacturing zero (4.336192ms)
+✔ virtual encoder and power API stay outside the Arduino profile (2.112224ms)
+✔ lesson templates respond to sensor observations and their generated programs really execute (33.18953ms)
+✔ learning pane switches derived Python/C++ without modifying editable source drafts (170.675278ms)
+✔ articulated fifth joint has real bounded runtime targets and parallel arms reject it (13.09814ms)
+✔ native joint selectors offer five articulated axes and four parallel axes (315.64598ms)
+✔ new analog AO board uses the same real input polarity in blocks and generated hardware helpers (2.302294ms)
+✔ generated two-motor and pivot hardware helpers compile and drive actual stubbed pins (143.081327ms)
+✔ new TT/N20 presets bring AO optics closer to the wheels, while saved KY-033 remains digital (16.270647ms)
+✔ visible Smart AO reference has the specified envelope and two optical windows (10.618104ms)
+✔ TT disks rotate with the wheels and N20 readers watch existing wheel apertures from fixed mounts (227.385313ms)
+✔ production optics and analog pin retain dark/bright polarity for Smart AO (122.11268ms)
+✔ existing circuit maps a Smart AO signal to A0 without relabelling it as digital KY-033 (17.426511ms)
+✔ surface anchors, shell material and large objects survive strict field/project mark transport (3.786512ms)
+✔ attached ink keeps its source frame when its support moves and the field shrinks (1.819322ms)
+✔ metre-sized structures preserve the contact plane, precise angles and their estimated mass (2.345979ms)
+✔ PVC and cardboard have adjustable closed walls; solid materials use their entire volume (1.515644ms)
+✔ a bridge, a box on its roof and a rotated arch keep separate upper and lower support levels (605.777307ms)
+✔ object ink follows upper and stacked surfaces, then moves with its bound support (1.783539ms)
+✔ saved field bindings and shell thickness survive round trip while invalid anchors and dangling supports are rejected (28.117873ms)
+✔ actual optical rays read paint only on the physical surface and use the rendered material colour (8.848265ms)
+✔ visible selection uses object contours and 30 cm start/finish use rounded rectangles (0.819719ms)
+✔ checkpoint visibility, optical ink and physical floor are independent (1.044149ms)
+✔ a real top-view drawing gesture selects the highest stacked mesh and emits a saved binding (62.451589ms)
+✔ native tennis geometry has a joined two-panel seam and a bounded felt nap (20.665807ms)
+✔ the complete three-level course runs on both robots from the same saved sensor blocks (109479.176223ms)
+ℹ tests 67
+ℹ suites 0
+ℹ pass 67
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 147944.135045
+{"revision":19,"passed":68,"failed":0,"suites":[{"name":"field-inspector","passed":15},{"name":"terrain","passed":12},{"name":"program-learning","passed":12},{"name":"robot-sensors","passed":7},{"name":"motor-telemetry","passed":5},{"name":"manipulator","passed":17}]}
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> asa-robotics-studio@24.0.0 test:v20
+> node --test --test-concurrency=1 qa/catalog-render-v20.test.mjs qa/program-feedback-v20.test.mjs qa/robot-feedback-v20.test.mjs
+
+✔ subpixel surface grain is minified instead of turning into moving black and white pixels (11.00317ms)
+✔ catalogue balls receive a bounded supersampled image even on a 1x display and stop when hidden (253.852892ms)
+✔ basketball channels remain continuous over the differently triangulated shell (221.748754ms)
+✔ book fore edges are a continuous paper block without five raised dark ribs (23.966181ms)
+✔ the 3 cm foam cube sits between the 2 and 5 cm cubes with its own colour and exact physical mass (2.484663ms)
+✔ foam miniatures preserve the visible 2, 3 and 5 cm size progression in their actual raster images (42.19263ms)
+✔ closer field miniatures remain inside their cards in every standard orientation (425.180204ms)
+✔ pointer sensors project continuously to the floor without editor grid snapping or prop support height (66.641704ms)
+✔ new C++ and Python editors begin empty for both modes and do not secretly run blocks (1094.074819ms)
+✔ explicit code generation fills a new editor and preserves its text after block edits and reload (253.230846ms)
+✔ legacy source fallback and saved drafts, including deliberately empty drafts, remain intact (507.439742ms)
+✔ installed capabilities select only actual sensor commands and both reference languages (1.022056ms)
+✔ live native palette changes with installed sensors while saved block positions stay editable (459.743918ms)
+✔ new native Scratch programs open at the upper-left without centering their hats (293.456586ms)
+✔ distance and RGB execute through blocks, generated C++ and generated Python with live observations (10.712843ms)
+✔ no-hit distance is the explicit sensor range, color no-hit and nonfinite data fail closed (3.839831ms)
+✔ removed sensors preserve saved code and blocks but reject execution (2.045476ms)
+✔ real keyboard and pointer events reach all three runtimes without logging text or mouse buttons (14.642726ms)
+✔ editor focus, modifiers, blur, reset and disposal clear ephemeral keyboard input (5.102602ms)
+✔ pointer needs a real field observation and deactivated sensors cannot revive stale samples (3.539528ms)
+✔ new sensor and input command references compile and execute in both text languages (34.796417ms)
+✔ new empty text policy survives permitted student file transport without injecting a lesson (0.4547ms)
+✔ inactive scene listeners cannot erase active preview keyboard and pointer readings (3.37829ms)
+✔ inactive pointerleave and disposal cannot erase input owned by another scene (2.779707ms)
+✔ input ownership transfers across active views and expires when its view becomes hidden (3.01889ms)
+✔ saved wheel and line sensor reporters fail explicitly on a manipulator in all runtimes (3.154191ms)
+✔ virtual arm distance never exposes or executes unwired Arduino pulse and ultrasonic APIs (7.211181ms)
+✔ terrain optical modules are nearer the wheel axes and explicit saved layouts remain unchanged (17.225914ms)
+✔ stationary inboard N20 readers see five real rotating CAD apertures and telemetry counts those five (480.690558ms)
+✔ optional sensor solids follow the real wrist frames within the existing manipulator geometry budget (63.692526ms)
+✔ wrist rays report nearest external targets and preserve honest no-hit values in an unobstructed pose (13.17312ms)
+✔ production sensor ticks read material and surface-bound paint before the program step (49.142667ms)
+✔ physical color reads the decoded field image, its opacity and sensor switch, then actual pen ink (22.257752ms)
+✔ physical color reads enabled zone rims above authored lines at the hit elevation, and disabled rims reveal the line (20.059602ms)
+✔ physical color reads the circular boundary colour, its width and switch before overlying ink (36.395996ms)
+✔ real 3, 4 and 5 cm spheres close into the gripper, lift, travel and return to gravity on release (979.450384ms)
+✔ off-equator capture requires both real spherical pad contacts; distant, oversized and heavy balls are rejected (214.390577ms)
+✔ the first physical pen touch renders a round dot at the elevated TCP contact and raised pen stops drawing (88.093429ms)
+✔ pen turns and endpoints remain visibly joined at the stored world elevation (0.739991ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8510.234656
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> asa-robotics-studio@24.0.0 test:v21
+> node --test --test-concurrency=1 qa/course-v21.test.mjs qa/drawing-v21.test.mjs qa/wheel-v21.test.mjs qa/manipulator-v21.test.mjs qa/program-v21.test.mjs qa/program-lab-round-v21.test.mjs qa/program-main-input-v21.test.mjs qa/performance-v21.test.mjs
+
+✔ legacy automatic-finish flags never stop the real drive or freeze the simulation clock (460.578208ms)
+✔ results distinguish program, manual and paused stops, and keep finish timing independent (2.997689ms)
+✔ initial idle, a stalled powered wheel and a manual command cannot count as a program stop (2.327431ms)
+✔ resuming a drive invalidates its old stop even when the robot subsequently stalls (2.442241ms)
+✔ passive falling after program completion invalidates the current stop and preserves its history (442.031156ms)
+✔ lab route reaches each actual ramp surface, keeps a physical stop stripe and mirrored finish (3.614739ms)
+✔ all nine arm worktables are circular, larger, rimmed and preserve their authored round trip (14.11679ms)
+✔ toolbar result DOM updates only when visible information changes (52.466687ms)
+✔ drawing frame uses actual world ink, including a first contact dot and elevated strokes (0.98361ms)
+✔ pen tool automatically substitutes drawing while preserving authored observer choices (0.693272ms)
+✔ catalogue camera fits only visible solids; ground shadows no longer shrink the object (1.969082ms)
+✔ a folded serial wrist stops at its own link contact and can retract; actual meshes stay separate (984.291941ms)
+✔ adjacent motor housings, bored forks and separate parallel rod planes have no actual surface crossings in working poses (4213.192743ms)
+✔ the joint collision path stops at static sphere, box and convex fixtures and can retract (1757.857321ms)
+✔ actual simulation stops the forearm at a locked cup handle made of static spheres (812.29187ms)
+✔ all three wrists turn through both ±90 degree limits freely and while holding a real sphere (6313.614044ms)
+✔ parallel: 20–60 mm balls approach, grip, lift, travel and release without entering actual arm solids (1952.431142ms)
+✔ articulated: 20–60 mm balls approach, grip, lift, travel and release without entering actual arm solids (1868.200293ms)
+✔ arm-articulated-long: 20–60 mm balls approach, grip, lift, travel and release without entering actual arm solids (1855.549217ms)
+✔ distance and color see the actual own arm, and optical animation reuses one bounded model (32.863878ms)
+✔ the saved long serial configuration retains dimensions, its selector option and a larger real reachable workspace (1.715178ms)
+✔ the long serial arm physically completes its larger two-cube transfer task without self-contact (1548.641951ms)
+✔ deduplicated first-tick optics preserve the entire trajectory with 25 percent fewer samples at 60 Hz (1007.640283ms)
+✔ standard round N20 completes the new lab and stops through its own two real AO observations (18265.70432ms)
+✔ actual page handling ignores modified motion and Space without engaging legacy manual drive (65.156212ms)
+✔ ordinary program controls still reach inputs while native text editing stays untouched (102.967653ms)
+✔ focused disclosure and action controls keep native Space Enter and arrows without triggering scene commands (256.013819ms)
+✔ project shortcuts run actions while keys never directly drive motors without an input module (11.40931ms)
+✔ fresh startup uses terrain AO geometry while importing saved explicit layouts preserves them (363.033996ms)
+✔ explicit lab selection prepares supported TT and N20 sensors and Undo restores the authored layout (497.324244ms)
+✔ full lab task refuses an unsupported historical standard assembly without losing its authored scene or layout (26.433388ms)
+✔ lab selection preserves a custom builder layout and placement (109.148033ms)
+✔ actual user loadFieldPreset lesson-distance prepares its graph, preserves drivetrain and undoes the entire authored scene (231.210675ms)
+✔ actual user loadFieldPreset lesson-push-block prepares its graph, preserves drivetrain and undoes the entire authored scene (46.223002ms)
+✔ actual user loadFieldPreset lesson-ball-gate prepares its graph, preserves drivetrain and undoes the entire authored scene (37.366355ms)
+✔ actual user loadFieldPreset lesson-shuttle prepares its graph, preserves drivetrain and undoes the entire authored scene (41.069604ms)
+✔ actual user loadFieldPreset lesson-square prepares its graph, preserves drivetrain and undoes the entire authored scene (30.375199ms)
+✔ actual round loadFieldPreset lesson-distance prepares its graph, preserves drivetrain and undoes the entire authored scene (224.655827ms)
+✔ actual round loadFieldPreset lesson-push-block prepares its graph, preserves drivetrain and undoes the entire authored scene (23.324715ms)
+✔ actual round loadFieldPreset lesson-ball-gate prepares its graph, preserves drivetrain and undoes the entire authored scene (24.212213ms)
+✔ actual round loadFieldPreset lesson-shuttle prepares its graph, preserves drivetrain and undoes the entire authored scene (24.934088ms)
+✔ actual round loadFieldPreset lesson-square prepares its graph, preserves drivetrain and undoes the entire authored scene (25.595883ms)
+✔ actual distance lesson selection keeps an already installed range sensor on both assemblies (195.021891ms)
+✔ actual loadKit preserves every authored lesson graph and text draft when TT and N20 are exchanged (375.408967ms)
+✔ actual user campus selection prepares field, start and editable blocks, then Undo restores the whole project (315.044198ms)
+✔ actual user campus selection prepares field, start and editable cpp, then Undo restores the whole project (171.148988ms)
+✔ actual user campus selection prepares field, start and editable python, then Undo restores the whole project (144.684764ms)
+✔ actual round campus selection prepares field, start and editable blocks, then Undo restores the whole project (289.930706ms)
+✔ actual round campus selection prepares field, start and editable cpp, then Undo restores the whole project (119.43437ms)
+✔ actual round campus selection prepares field, start and editable python, then Undo restores the whole project (114.335233ms)
+✔ both new arm tables create the requested family and switching back to the campus restores wheel operation (138.02041ms)
+✔ wheel and both arm families expose installed keyboard and pointer in blocks and both text languages (2.935868ms)
+✔ AO reflection is hidden and rejected for digital DO while logical line remains valid for both (614.637986ms)
+✔ physical keys reach wheel and arm programs while text focus and modifiers release them (65.805507ms)
+✔ screen keys support independent owners, release, cancel, lost capture, pause and inactive views (25.218767ms)
+✔ unchanged screen-control refreshes do not rewrite the DOM or release a held key (24.197681ms)
+✔ explicit phone pointer mode owns field gestures and clears coordinates on release or cancel (24.921889ms)
+✔ pointer availability safely guards coordinates in all runtimes and both families (236.435353ms)
+✔ the 23 legacy examples still normalize and execute in every available family mode and text representation (140.68359ms)
+✔ distance encoder and speed lessons stop from their own observations and commands (47.606639ms)
+✔ new editors stay empty through example description and explicit program opening preserves Blocks and the other language (1338.573838ms)
+✔ long reach and standard manipulators keep distinct source drafts in student file transport (0.878245ms)
+✔ line-stop ignores initial black and brief noise, then latches an observed transverse stripe (47.684436ms)
+✔ screen keyboard examples cause real wheel travel and zero drive after release in all runtimes (517.191692ms)
+✔ new wave examples move both actual manipulators in blocks C++ and Python (6729.979675ms)
+✔ keyboard and pointer lessons move actual manipulator joints inside their advertised limits (2400.309202ms)
+✔ actual lab optics carry the robot over the podium and stop at the stripe in blocks C++ and Python (62686.979423ms)
+✔ new terrain assemblies use measured optical points and retain explicitly saved layouts (504.702398ms)
+✔ line PCBs and clips clear actual motor triangles, and the two N20 PCBs do not intersect (339.035814ms)
+✔ new holes are real plate voids and previous line mounts retain material and holes (298.018568ms)
+✔ TT rotors are on the inner second shaft and pass through real slots through a full revolution (547.622281ms)
+✔ stationary optical beams see 20 TT slots and the five existing N20 hub apertures; telemetry agrees (577.508349ms)
+✔ new presets climb steeper ramps in production physics while explicit previous layouts stop at entry (2373.447109ms)
+✔ CAD downloads match rendered bounds, have new bores, and preserve source files (99.982734ms)
+✔ all three plates are closed oriented surfaces in actual scene Float32 and downloaded STL coordinates (690.342124ms)
+ℹ tests 75
+ℹ suites 0
+ℹ pass 75
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 132263.174497
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> asa-robotics-studio@24.0.0 test:v22
+> node --test --test-concurrency=1 qa/field-compact-v22.test.mjs qa/robot-camera-v22.test.mjs qa/program-menu-v22.test.mjs qa/lessons-v22.test.mjs
+
+✔ field header keeps gallery and three labelled icon actions in one group without random regeneration (111.676814ms)
+✔ one explicit width edit updates the route and future brush while preserving terminal stripes and undo source (69.437336ms)
+✔ compact track controls open the named colour palette and keep one tool configuration (68.251306ms)
+✔ folding the mobile track dock reveals drawing controls without rebuilding inline controls or changing desktop preferences (31.349686ms)
+✔ image card follows Finish in the scrolling catalogue and edits a selected object without replacing the catalogue (580.666493ms)
+✔ settings groups retain disclosure state while toggles and image navigation remain distinct (50.092518ms)
+✔ five explicit paired lessons preserve the original 18 examples and use visible bounded graphs (20.408856ms)
+✔ lesson preparation preserves mechanics and installed settings, adding only a missing requested range input (1.320136ms)
+✔ all five authored fields survive file round-trip and leave local graphs intact without hidden runtime state (16.17831ms)
+✔ user, blocks, lesson-distance: full production physics reaches the final command and verifies its physical outcome (998.671551ms)
+✔ user, blocks, lesson-push-block: full production physics reaches the final command and verifies its physical outcome (1067.094209ms)
+✔ user, blocks, lesson-ball-gate: full production physics reaches the final command and verifies its physical outcome (1190.366028ms)
+✔ user, blocks, lesson-shuttle: full production physics reaches the final command and verifies its physical outcome (7845.046448ms)
+✔ user, blocks, lesson-square: full production physics reaches the final command and verifies its physical outcome (1580.185538ms)
+✔ user, python, lesson-distance: full production physics reaches the final command and verifies its physical outcome (1020.795996ms)
+✔ user, python, lesson-push-block: full production physics reaches the final command and verifies its physical outcome (906.961338ms)
+✔ user, python, lesson-ball-gate: full production physics reaches the final command and verifies its physical outcome (1041.782128ms)
+✔ user, python, lesson-shuttle: full production physics reaches the final command and verifies its physical outcome (8033.519731ms)
+✔ user, python, lesson-square: full production physics reaches the final command and verifies its physical outcome (2130.422863ms)
+✔ user, cpp, lesson-distance: full production physics reaches the final command and verifies its physical outcome (748.305406ms)
+✔ user, cpp, lesson-push-block: full production physics reaches the final command and verifies its physical outcome (783.432526ms)
+✔ user, cpp, lesson-ball-gate: full production physics reaches the final command and verifies its physical outcome (1076.130042ms)
+✔ user, cpp, lesson-shuttle: full production physics reaches the final command and verifies its physical outcome (9289.876345ms)
+✔ user, cpp, lesson-square: full production physics reaches the final command and verifies its physical outcome (2394.714167ms)
+✔ round, blocks, lesson-distance: full production physics reaches the final command and verifies its physical outcome (1676.881649ms)
+✔ round, blocks, lesson-push-block: full production physics reaches the final command and verifies its physical outcome (579.116881ms)
+✔ round, blocks, lesson-ball-gate: full production physics reaches the final command and verifies its physical outcome (932.656704ms)
+✔ round, blocks, lesson-shuttle: full production physics reaches the final command and verifies its physical outcome (7845.736319ms)
+✔ round, blocks, lesson-square: full production physics reaches the final command and verifies its physical outcome (1503.004338ms)
+✔ round, python, lesson-distance: full production physics reaches the final command and verifies its physical outcome (1422.283097ms)
+✔ round, python, lesson-push-block: full production physics reaches the final command and verifies its physical outcome (812.492055ms)
+✔ round, python, lesson-ball-gate: full production physics reaches the final command and verifies its physical outcome (1198.455593ms)
+✔ round, python, lesson-shuttle: full production physics reaches the final command and verifies its physical outcome (9033.556341ms)
+✔ round, python, lesson-square: full production physics reaches the final command and verifies its physical outcome (2399.742414ms)
+✔ round, cpp, lesson-distance: full production physics reaches the final command and verifies its physical outcome (1427.637112ms)
+✔ round, cpp, lesson-push-block: full production physics reaches the final command and verifies its physical outcome (757.821175ms)
+✔ round, cpp, lesson-ball-gate: full production physics reaches the final command and verifies its physical outcome (1060.232825ms)
+✔ round, cpp, lesson-shuttle: full production physics reaches the final command and verifies its physical outcome (9065.615644ms)
+✔ round, cpp, lesson-square: full production physics reaches the final command and verifies its physical outcome (2411.565807ms)
+✔ lesson-push-block: an idle robot cannot move the lesson payload to its target (494.203864ms)
+✔ lesson-ball-gate: an idle robot cannot move the lesson payload to its target (557.556045ms)
+✔ Python and C++ execute the same complete routes and contacts as the visible block programs (1.349449ms)
+✔ example folders navigate only visible choices, explain focused examples and restore focus without replacing code (276.314852ms)
+✔ hover descriptions and outside dismissal are scoped to the editor and removed on disposal (49.770694ms)
+✔ description is read-only and explicit program opening generates executable text without replacing Blocks or the other language (344.351518ms)
+✔ compact result exposes distinct stopped outcomes without idle prose or motor writes (8.730591ms)
+✔ right drag orbits the actual robot view without panning its target or changing the assembly (1497.85731ms)
+✔ left selection and actual part dragging preserve the robot camera (1666.466558ms)
+✔ middle drag and Shift-right drag pan, while the mouse wheel still zooms (1684.377774ms)
+✔ touch orbit and two-finger dolly remain available, and camera-only mode permits left orbit (1635.112999ms)
+✔ disposing the robot view removes its gesture listeners (1177.596373ms)
+ℹ tests 51
+ℹ suites 0
+ℹ pass 51
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 96193.678248
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> asa-robotics-studio@24.0.0 test:v23
+> node --test --test-concurrency=1 qa/input-inspector-v23.test.mjs qa/program-ui-v23.test.mjs qa/field-decals-v23.test.mjs qa/robot-choices-v23.test.mjs qa/observation-panels-v23.test.mjs
+
+✔ image object transforms preserve source bytes, independent dimensions, legacy defaults and strict file round trips (8.2487ms)
+✔ all four rotated corner handles retain the opposite corner; Shift keeps the current aspect ratio (4.481828ms)
+✔ transparent route modules paint only their lines in geometry, CPU pixels, mobile optics and gallery previews (47.263537ms)
+✔ image and route geometry follow exact ramp and platform faces without spanning an artificial diagonal across steps (8.318453ms)
+✔ opaque and transparent image pixels read from the actual raised surface; legacy floor images remain occluded (136.949776ms)
+✔ overlapping coplanar supports composite image opacity and PNG alpha once, matching a single support and optical sampling (109.477455ms)
+✔ start, finish and checkpoint labels remain above opaque imagery and track ink while disabled semantic ink stays invisible to sensors (30.865348ms)
+✔ opted-in zone rim is the final sensor paint above vector and ready lines, while its label adds no signal (2.326189ms)
+✔ a sloped finish uses surface altitude for a crossing and records the result without stopping the VM (1.283612ms)
+✔ real scene clicks and moves select the image, produce one undo transaction, preserve camera/bytes and round trip through a field file (146.666992ms)
+✔ real corner drag resizes independently, a second finger ends one edit, and right drag only orbits (31.115412ms)
+✔ actual image rotation and pointer cancellation commit once and leave an undoable image transform (15.903385ms)
+✔ desktop has no overlay and keeps physical keyboard and pointer inputs through refresh (109.555711ms)
+✔ touch palette starts as one icon, never appears in mini windows, and hides outside phone width (104.839097ms)
+✔ moving the palette clamps it to the field, cancels cleanly and never mutates robot commands (45.086248ms)
+✔ new and resized inspector cards displace the touch palette without covering them (25.094355ms)
+✔ held touch keys release on cancel, lost capture, collapse, blur, resize and inactive view (30.325507ms)
+✔ screen inputs have independent ownership and unchanged frame refresh does not rewrite their DOM (24.04623ms)
+✔ explicit pointer input owns only the canvas gesture and leaves inspector buttons usable (25.492793ms)
+✔ additional key selector changes program input without changing any motor state itself (79.913331ms)
+✔ pause, removed capability, hidden document and disposal release only the touch palette ownership (14.608867ms)
+✔ user blocks: code remapping makes A drive the real robot and an unmapped arrow do nothing (827.403231ms)
+✔ user cpp: code remapping makes A drive the real robot and an unmapped arrow do nothing (277.372302ms)
+✔ user python: code remapping makes A drive the real robot and an unmapped arrow do nothing (278.374239ms)
+✔ round blocks: code remapping makes A drive the real robot and an unmapped arrow do nothing (288.110192ms)
+✔ round cpp: code remapping makes A drive the real robot and an unmapped arrow do nothing (136.466934ms)
+✔ round python: code remapping makes A drive the real robot and an unmapped arrow do nothing (133.563334ms)
+✔ compact inspector keeps material beside dimensions and slope beside rotation while height edits reach geometry (157.712365ms)
+✔ compact directed checkpoint retains functional course, tolerance and optical controls in horizontal groups (70.092123ms)
+✔ field pane separates finish registration from actual program stop and never writes state (1.954982ms)
+✔ robot shows actual shaft rpm, direction and readings rather than requested drive (0.449513ms)
+✔ electronics labels model power as estimate and does not invent unknown arm consumption (0.430365ms)
+✔ arm and drawing report real pose, sensors and physical pen strokes (0.279131ms)
+✔ program status distinguishes error, pause, waiting and completion with actual serial count (0.192384ms)
+✔ collapsed pane icon opens five pictorial choices outside the clipped pane (59.412508ms)
+✔ picker keyboard, outside click and dispose close the portal and listeners (20.189324ms)
+✔ steady telemetry updates preserve DOM nodes and unsafe errors remain plain text (26.518955ms)
+✔ explicit electronics choice survives the automatic pen observer while old layouts retain drawing (0.310928ms)
+✔ global help provides labelled action pictures with program-assigned controls and honest estimates (13.149535ms)
+✔ example descriptions float outside the menu flow and remain near pointer inside a narrow editor (215.952425ms)
+✔ example tooltip supports keyboard focus, scroll dismissal and Escape focus return (73.98353ms)
+✔ resizing example tooltip from an 80 px editor to 150 px measures its expanded height before placement (52.456533ms)
+✔ learning pane shows highlighted numbered code, preserves draft ownership and keeps its gutter aligned (123.462297ms)
+✔ long generated source and its line numbers share one scroll range even with horizontal overflow (91.847025ms)
+✔ help is a bounded dialog and closes without changing program or source (73.971792ms)
+✔ help reflects installed sensors, control mode and active text language (125.144533ms)
+✔ Arduino help includes installed line inputs plus PWM and direction commands in C++ and Python (586.276094ms)
+✔ help opens the command reference explicitly and leaves the source draft intact (155.887895ms)
+✔ an empty monitor is hidden by default and opens as a named overlay on demand (51.629664ms)
+✔ real output opens the monitor, respects manual close, and reopens on a new execution without clearing runtime history (223.765684ms)
+✔ short and near-limit long visible programs execute for both kits in blocks, C++ and Python (1350.003791ms)
+✔ the program assigns arbitrary keyboard inputs to motors across both kits and all representations (648.55221ms)
+✔ unchanged telemetry does not rebuild the new idle chrome and disposal removes floating controls (78.467781ms)
+✔ ready choices contain TT, N20 and exactly two standard arms while all legacy configurations still load (61.954405ms)
+✔ miniatures retain the real joints, gripper and dimensions of both standard manipulators (80.380861ms)
+✔ actual CPU-rendered arm frames change perspective on hover without any idle render loop (404.737629ms)
+✔ keyboard focus animates arms even without hover capability and each visible card yields to the next (393.610875ms)
+✔ clipping, hidden documents, reduced motion and disposal suspend actual arm preview work (76.249329ms)
+✔ sidebar refresh reuses ready arm canvases and never changes a loaded legacy or custom robot (132.926405ms)
+✔ standalone preview calls preserve reduced-motion preference and idempotent disposal (71.557512ms)
+ℹ tests 60
+ℹ suites 0
+ℹ pass 60
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13942.421686
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> asa-robotics-studio@24.0.0 test:v24
+> node --test --test-concurrency=1 qa/field-authoring-v24.test.mjs qa/field-toolbar-v24.test.mjs qa/catalog-v24.test.mjs qa/terrain-drive-v24.test.mjs qa/lessons-v24.test.mjs qa/program-editor-v24.test.mjs qa/source-diagnostics-v24.test.mjs qa/program-input-v24.test.mjs qa/studio-layout-v24.test.mjs
+
+✔ all six balls have ordered, readable, unclipped and centered diameters on desktop and compact cards (441.790658ms)
+✔ black and white track cards keep a visible square under their route and do not clip during inspection (32.728781ms)
+✔ hovering a can changes both yaw and tilt, exposes another surface, and stops when suspended (133.017692ms)
+✔ the sealed top of every foam cube preserves its own colour instead of acquiring a mint face (17.069745ms)
+✔ a tumbling catalogue can cannot rotate a floor-shadow plane into view (12.875732ms)
+✔ both named field views keep every board corner visible with robot, prop and line selected (200.495221ms)
+✔ a ready track has a visible square sample only in the catalogue; field corners remain optically transparent (1.325635ms)
+✔ the actual catalogue drag exposes a square guide before dropping, aligns to the snap point, and cancels cleanly (18.67377ms)
+✔ selected freehand and straight strokes use their actual narrow path, not an enclosing circle (44.007407ms)
+✔ the placement rectangle and stroke outline follow an inclined support without creating objects (1.7637ms)
+✔ standard foam cubes reject all size edits while preserving existing saved geometry and rotation (2.141026ms)
+✔ a stroke selection follows its movable can support after the real line mesh is rebuilt (59.827391ms)
+✔ actual selection, move and rotation buttons edit the picked object and preserve one undo transaction per gesture (2388.892904ms)
+✔ actual freehand and segment buttons draw editable geometry; eraser and delete restore exactly through toolbar undo/redo (2043.49825ms)
+✔ real keyboard copy and toolbar paste/duplicate/delete preserve clipboard snapshots and undoable field content (1735.238438ms)
+✔ place-robot button sets actual launch position and direction while the running-program robot lock prevents movement (1694.21133ms)
+✔ snap toolbar button controls actual object placement and Alt temporarily bypasses snapping (1359.230841ms)
+✔ all four camera buttons frame or follow the real scene without changing authored content; camera tool orbits with left drag (1605.805446ms)
+✔ 38 distinct paired lessons preserve all 23 previous programs and roundtrip editable graphs (1334.398037ms)
+✔ all new presets and 38 selected scenes survive strict file schema roundtrip (303.554602ms)
+✔ campus solids do not penetrate each other and ramps meet at matching endpoints (3.562842ms)
+✔ explicit lesson preparation calibrates only motor mismatch and shows the required sensors (8.391101ms)
+✔ example folders are closed by default, expandable and retain accessible descriptions (106.572213ms)
+✔ negative controls cannot manufacture movement, line arrival or a manipulator placement (3471.282859ms)
+▶ 246 complete physical executions: every new example × all stock assemblies × blocks/C++/Python
+  ✔ v24-forward-time / user / blocks (3032.216964ms)
+  ✔ v24-forward-time / user / cpp (3065.687718ms)
+  ✔ v24-forward-time / user / python (3080.436582ms)
+  ✔ v24-forward-time / round / blocks (2993.526715ms)
+  ✔ v24-forward-time / round / cpp (2429.763596ms)
+  ✔ v24-forward-time / round / python (2373.829273ms)
+  ✔ v24-reverse-time / user / blocks (2250.406656ms)
+  ✔ v24-reverse-time / user / cpp (2398.065538ms)
+  ✔ v24-reverse-time / user / python (2687.399999ms)
+  ✔ v24-reverse-time / round / blocks (2270.90549ms)
+  ✔ v24-reverse-time / round / cpp (2215.317186ms)
+  ✔ v24-reverse-time / round / python (2190.455232ms)
+  ✔ v24-pivot-time / user / blocks (3145.801812ms)
+  ✔ v24-pivot-time / user / cpp (3340.438283ms)
+  ✔ v24-pivot-time / user / python (3322.142019ms)
+  ✔ v24-pivot-time / round / blocks (2857.435497ms)
+  ✔ v24-pivot-time / round / cpp (3721.972154ms)
+  ✔ v24-pivot-time / round / python (3527.564954ms)
+  ✔ v24-pivot-encoder / user / blocks (4583.980037ms)
+  ✔ v24-pivot-encoder / user / cpp (5060.936212ms)
+  ✔ v24-pivot-encoder / user / python (4862.200994ms)
+  ✔ v24-pivot-encoder / round / blocks (3458.065464ms)
+  ✔ v24-pivot-encoder / round / cpp (3588.030105ms)
+  ✔ v24-pivot-encoder / round / python (3218.000374ms)
+  ✔ v24-square-sequence / user / blocks (11403.967257ms)
+  ✔ v24-square-sequence / user / cpp (11565.417893ms)
+  ✔ v24-square-sequence / user / python (11466.21551ms)
+  ✔ v24-square-sequence / round / blocks (10446.571505ms)
+  ✔ v24-square-sequence / round / cpp (11484.127592ms)
+  ✔ v24-square-sequence / round / python (11611.320493ms)
+  ✔ v24-square-loop / user / blocks (15878.480216ms)
+  ✔ v24-square-loop / user / cpp (16393.198613ms)
+  ✔ v24-square-loop / user / python (17534.270584ms)
+  ✔ v24-square-loop / round / blocks (11808.187811ms)
+  ✔ v24-square-loop / round / cpp (14987.656389ms)
+  ✔ v24-square-loop / round / python (15163.231846ms)
+  ✔ v24-straight-encoder / user / blocks (14172.235908ms)
+  ✔ v24-straight-encoder / user / cpp (13570.866256ms)
+  ✔ v24-straight-encoder / user / python (12814.426239ms)
+  ✔ v24-straight-encoder / round / blocks (11244.670813ms)
+  ✔ v24-straight-encoder / round / cpp (13503.040505ms)
+  ✔ v24-straight-encoder / round / python (14220.229046ms)
+  ✔ v24-straight-sync / user / blocks (13559.44724ms)
+  ✔ v24-straight-sync / user / cpp (14562.317012ms)
+  ✔ v24-straight-sync / user / python (15379.545836ms)
+  ✔ v24-straight-sync / round / blocks (12276.97876ms)
+  ✔ v24-straight-sync / round / cpp (13014.155312ms)
+  ✔ v24-straight-sync / round / python (12919.874281ms)
+  ✔ v24-line-single / user / blocks (10463.462803ms)
+  ✔ v24-line-single / user / cpp (10789.476957ms)
+  ✔ v24-line-single / user / python (10552.407656ms)
+  ✔ v24-line-single / round / blocks (11051.952425ms)
+  ✔ v24-line-single / round / cpp (12179.022451ms)
+  ✔ v24-line-single / round / python (12495.507399ms)
+  ✔ v24-line-digital / user / blocks (14656.666824ms)
+  ✔ v24-line-digital / user / cpp (14984.125556ms)
+  ✔ v24-line-digital / user / python (14352.926441ms)
+  ✔ v24-line-digital / round / blocks (12255.499837ms)
+  ✔ v24-line-digital / round / cpp (11947.54726ms)
+  ✔ v24-line-digital / round / python (12067.816052ms)
+  ✔ v24-line-threshold / user / blocks (11498.206696ms)
+  ✔ v24-line-threshold / user / cpp (12317.672853ms)
+  ✔ v24-line-threshold / user / python (13129.839259ms)
+  ✔ v24-line-threshold / round / blocks (11439.112422ms)
+  ✔ v24-line-threshold / round / cpp (13262.952016ms)
+  ✔ v24-line-threshold / round / python (13694.225919ms)
+  ✔ v24-line-p / user / blocks (13381.363805ms)
+  ✔ v24-line-p / user / cpp (13908.120284ms)
+  ✔ v24-line-p / user / python (13861.639502ms)
+  ✔ v24-line-p / round / blocks (11131.691657ms)
+  ✔ v24-line-p / round / cpp (12598.30479ms)
+  ✔ v24-line-p / round / python (12599.514095ms)
+  ✔ v24-line-pd / user / blocks (13868.162603ms)
+  ✔ v24-line-pd / user / cpp (14469.608653ms)
+  ✔ v24-line-pd / user / python (13715.46437ms)
+  ✔ v24-line-pd / round / blocks (11956.008492ms)
+  ✔ v24-line-pd / round / cpp (12217.664329ms)
+  ✔ v24-line-pd / round / python (11766.583558ms)
+  ✔ v24-line-stripe / user / blocks (12323.141748ms)
+  ✔ v24-line-stripe / user / cpp (12910.967062ms)
+  ✔ v24-line-stripe / user / python (14092.04353ms)
+  ✔ v24-line-stripe / round / blocks (12034.751229ms)
+  ✔ v24-line-stripe / round / cpp (12972.440257ms)
+  ✔ v24-line-stripe / round / python (12685.449418ms)
+  ✔ v24-range-stop / user / blocks (7185.78892ms)
+  ✔ v24-range-stop / user / cpp (7478.218491ms)
+  ✔ v24-range-stop / user / python (7486.896544ms)
+  ✔ v24-range-stop / round / blocks (6696.889085ms)
+  ✔ v24-range-stop / round / cpp (7029.677749ms)
+  ✔ v24-range-stop / round / python (6915.660329ms)
+  ✔ v24-range-slow / user / blocks (6379.066481ms)
+  ✔ v24-range-slow / user / cpp (6911.309181ms)
+  ✔ v24-range-slow / user / python (7335.938709ms)
+  ✔ v24-range-slow / round / blocks (6740.483211ms)
+  ✔ v24-range-slow / round / cpp (8200.970127ms)
+  ✔ v24-range-slow / round / python (8595.945621ms)
+  ✔ v24-wall-if / user / blocks (11898.885885ms)
+  ✔ v24-wall-if / user / cpp (12936.498996ms)
+  ✔ v24-wall-if / user / python (11331.63849ms)
+  ✔ v24-wall-if / round / blocks (10110.785757ms)
+  ✔ v24-wall-if / round / cpp (10473.317104ms)
+  ✔ v24-wall-if / round / python (10709.587876ms)
+  ✔ v24-wall-p / user / blocks (10705.282605ms)
+  ✔ v24-wall-p / user / cpp (10799.490591ms)
+  ✔ v24-wall-p / user / python (11211.534954ms)
+  ✔ v24-wall-p / round / blocks (11974.980662ms)
+  ✔ v24-wall-p / round / cpp (12333.928846ms)
+  ✔ v24-wall-p / round / python (12688.352242ms)
+  ✔ v24-obstacle-bypass / user / blocks (12557.867123ms)
+  ✔ v24-obstacle-bypass / user / cpp (12382.717937ms)
+  ✔ v24-obstacle-bypass / user / python (11944.549019ms)
+  ✔ v24-obstacle-bypass / round / blocks (9173.130943ms)
+  ✔ v24-obstacle-bypass / round / cpp (9158.893627ms)
+  ✔ v24-obstacle-bypass / round / python (9191.036404ms)
+  ✔ v24-push-cube / user / blocks (4284.566607ms)
+  ✔ v24-push-cube / user / cpp (4224.506253ms)
+  ✔ v24-push-cube / user / python (4505.734132ms)
+  ✔ v24-push-cube / round / blocks (4332.891222ms)
+  ✔ v24-push-cube / round / cpp (4826.268139ms)
+  ✔ v24-push-cube / round / python (5406.56869ms)
+  ✔ v24-ball-gate / user / blocks (5994.005618ms)
+  ✔ v24-ball-gate / user / cpp (6775.027569ms)
+  ✔ v24-ball-gate / user / python (7332.455629ms)
+  ✔ v24-ball-gate / round / blocks (6995.392989ms)
+  ✔ v24-ball-gate / round / cpp (7179.036652ms)
+  ✔ v24-ball-gate / round / python (7049.157386ms)
+  ✔ v24-push-can / user / blocks (6235.006703ms)
+  ✔ v24-push-can / user / cpp (6064.21434ms)
+  ✔ v24-push-can / user / python (5933.605033ms)
+  ✔ v24-push-can / round / blocks (5304.438635ms)
+  ✔ v24-push-can / round / cpp (5453.27781ms)
+  ✔ v24-push-can / round / python (6052.582971ms)
+  ✔ v24-ball-tennis / user / blocks (2708.723963ms)
+  ✔ v24-ball-tennis / user / cpp (3367.291116ms)
+  ✔ v24-ball-tennis / user / python (3487.524679ms)
+  ✔ v24-ball-tennis / round / blocks (2967.12143ms)
+  ✔ v24-ball-tennis / round / cpp (3003.164133ms)
+  ✔ v24-ball-tennis / round / python (3010.258423ms)
+  ✔ v24-ball-football / user / blocks (3156.067154ms)
+  ✔ v24-ball-football / user / cpp (3770.335563ms)
+  ✔ v24-ball-football / user / python (4444.808951ms)
+  ✔ v24-ball-football / round / blocks (4127.951909ms)
+  ✔ v24-ball-football / round / cpp (4476.294063ms)
+  ✔ v24-ball-football / round / python (4848.473188ms)
+  ✔ v24-maze-range / user / blocks (10203.844209ms)
+  ✔ v24-maze-range / user / cpp (11219.1459ms)
+  ✔ v24-maze-range / user / python (11367.727578ms)
+  ✔ v24-maze-range / round / blocks (7822.583879ms)
+  ✔ v24-maze-range / round / cpp (9084.897905ms)
+  ✔ v24-maze-range / round / python (8675.540688ms)
+  ✔ v24-levels-encoder / user / blocks (4410.297428ms)
+  ✔ v24-levels-encoder / user / cpp (4553.193247ms)
+  ✔ v24-levels-encoder / user / python (4750.505046ms)
+  ✔ v24-levels-encoder / round / blocks (6017.855353ms)
+  ✔ v24-levels-encoder / round / cpp (6516.181176ms)
+  ✔ v24-levels-encoder / round / python (7211.998965ms)
+  ✔ v24-levels-line / user / blocks (5816.076044ms)
+  ✔ v24-levels-line / user / cpp (5797.441452ms)
+  ✔ v24-levels-line / user / python (5512.320659ms)
+  ✔ v24-levels-line / round / blocks (5590.418866ms)
+  ✔ v24-levels-line / round / cpp (6130.74184ms)
+  ✔ v24-levels-line / round / python (6306.050736ms)
+  ✔ v24-campus-mission / user / blocks (19082.06631ms)
+  ✔ v24-campus-mission / user / cpp (21349.643209ms)
+  ✔ v24-campus-mission / user / python (21128.266803ms)
+  ✔ v24-campus-mission / round / blocks (25387.546232ms)
+  ✔ v24-campus-mission / round / cpp (26827.181737ms)
+  ✔ v24-campus-mission / round / python (26656.445127ms)
+  ✔ v24-slope-7 / user / blocks (5556.445134ms)
+  ✔ v24-slope-7 / user / cpp (5678.88763ms)
+  ✔ v24-slope-7 / user / python (5421.589472ms)
+  ✔ v24-slope-7 / round / blocks (6403.356721ms)
+  ✔ v24-slope-7 / round / cpp (6561.867652ms)
+  ✔ v24-slope-7 / round / python (6307.506364ms)
+  ✔ v24-slope-10 / user / blocks (3988.532383ms)
+  ✔ v24-slope-10 / user / cpp (4483.012523ms)
+  ✔ v24-slope-10 / user / python (4317.206912ms)
+  ✔ v24-slope-10 / round / blocks (5932.437722ms)
+  ✔ v24-slope-10 / round / cpp (6168.901622ms)
+  ✔ v24-slope-10 / round / python (6111.627591ms)
+  ✔ v24-slope-15 / user / blocks (4476.451569ms)
+  ✔ v24-slope-15 / user / cpp (4908.362397ms)
+  ✔ v24-slope-15 / user / python (5157.911039ms)
+  ✔ v24-slope-15 / round / blocks (7061.450886ms)
+  ✔ v24-slope-15 / round / cpp (7622.317438ms)
+  ✔ v24-slope-15 / round / python (8342.739247ms)
+  ✔ v24-slope-20 / user / blocks (5969.339754ms)
+  ✔ v24-slope-20 / user / cpp (6722.409659ms)
+  ✔ v24-slope-20 / user / python (7098.760581ms)
+  ✔ v24-slope-20 / round / blocks (8135.527027ms)
+  ✔ v24-slope-20 / round / cpp (8534.315136ms)
+  ✔ v24-slope-20 / round / python (7670.829451ms)
+  ✔ v24-arm-joints / articulated / blocks (1647.076015ms)
+  ✔ v24-arm-joints / articulated / cpp (2083.488013ms)
+  ✔ v24-arm-joints / articulated / python (1455.698203ms)
+  ✔ v24-arm-joints / parallel / blocks (1418.702481ms)
+  ✔ v24-arm-joints / parallel / cpp (1522.749653ms)
+  ✔ v24-arm-joints / parallel / python (1327.976425ms)
+  ✔ v24-arm-joints / arm-articulated-long / blocks (1179.393414ms)
+  ✔ v24-arm-joints / arm-articulated-long / cpp (1234.93022ms)
+  ✔ v24-arm-joints / arm-articulated-long / python (1368.344374ms)
+  ✔ v24-arm-grip / articulated / blocks (1295.375112ms)
+  ✔ v24-arm-grip / articulated / cpp (1410.3967ms)
+  ✔ v24-arm-grip / articulated / python (1377.12345ms)
+  ✔ v24-arm-grip / parallel / blocks (1342.173815ms)
+  ✔ v24-arm-grip / parallel / cpp (1723.822904ms)
+  ✔ v24-arm-grip / parallel / python (1646.777948ms)
+  ✔ v24-arm-grip / arm-articulated-long / blocks (1699.515818ms)
+  ✔ v24-arm-grip / arm-articulated-long / cpp (1698.953249ms)
+  ✔ v24-arm-grip / arm-articulated-long / python (1621.878191ms)
+  ✔ v24-arm-one / articulated / blocks (2433.039106ms)
+  ✔ v24-arm-one / articulated / cpp (2568.010401ms)
+  ✔ v24-arm-one / articulated / python (2573.976596ms)
+  ✔ v24-arm-one / parallel / blocks (2396.258239ms)
+  ✔ v24-arm-one / parallel / cpp (2729.46172ms)
+  ✔ v24-arm-one / parallel / python (2558.244225ms)
+  ✔ v24-arm-one / arm-articulated-long / blocks (2480.512838ms)
+  ✔ v24-arm-one / arm-articulated-long / cpp (3064.691488ms)
+  ✔ v24-arm-one / arm-articulated-long / python (2825.81287ms)
+  ✔ v24-arm-two / articulated / blocks (4083.578004ms)
+  ✔ v24-arm-two / articulated / cpp (4147.776759ms)
+  ✔ v24-arm-two / articulated / python (3904.144174ms)
+  ✔ v24-arm-two / parallel / blocks (3607.556684ms)
+  ✔ v24-arm-two / parallel / cpp (3587.607263ms)
+  ✔ v24-arm-two / parallel / python (3594.672568ms)
+  ✔ v24-arm-two / arm-articulated-long / blocks (3223.885115ms)
+  ✔ v24-arm-two / arm-articulated-long / cpp (3234.438444ms)
+  ✔ v24-arm-two / arm-articulated-long / python (3576.285298ms)
+  ✔ v24-arm-sort / articulated / blocks (4893.623219ms)
+  ✔ v24-arm-sort / articulated / cpp (4771.680833ms)
+  ✔ v24-arm-sort / articulated / python (5157.296955ms)
+  ✔ v24-arm-sort / parallel / blocks (5132.200912ms)
+  ✔ v24-arm-sort / parallel / cpp (5827.876752ms)
+  ✔ v24-arm-sort / parallel / python (5464.236216ms)
+  ✔ v24-arm-sort / arm-articulated-long / blocks (4802.96308ms)
+  ✔ v24-arm-sort / arm-articulated-long / cpp (5631.323224ms)
+  ✔ v24-arm-sort / arm-articulated-long / python (6167.449034ms)
+  ✔ v24-arm-draw / articulated / blocks (2141.00444ms)
+  ✔ v24-arm-draw / articulated / cpp (2412.791093ms)
+  ✔ v24-arm-draw / articulated / python (2671.316296ms)
+  ✔ v24-arm-draw / parallel / blocks (1965.292803ms)
+  ✔ v24-arm-draw / parallel / cpp (2194.390221ms)
+  ✔ v24-arm-draw / parallel / python (1965.254083ms)
+  ✔ v24-arm-draw / arm-articulated-long / blocks (1967.683718ms)
+  ✔ v24-arm-draw / arm-articulated-long / cpp (2140.927092ms)
+  ✔ v24-arm-draw / arm-articulated-long / python (1884.816408ms)
+✔ 246 complete physical executions: every new example × all stock assemblies × blocks/C++/Python (464422.556897ms)
+✔ all three representations reach equivalent physical outcomes (9.852123ms)
+✔ actual campus loader preserves independent drafts when selecting a blocks example (376.543819ms)
+✔ actual campus loader preserves independent drafts when selecting a python example (66.207664ms)
+✔ actual campus loader preserves independent drafts when selecting a cpp example (54.264188ms)
+✔ actual campus loader preserves the active Arduino graph before opening a simple field lesson (32.752789ms)
+✔ actual campus loader restores the target robot bank and loadKit returns both families without draft loss (25.212635ms)
+✔ actual campus loader creates an independent program for a robot family with no saved bank (18.837278ms)
+✔ actual campus loader rejects an oversized generated draft atomically for same-family (268.502679ms)
+✔ actual campus loader rejects an oversized generated draft atomically for saved-arm-family (230.24046ms)
+✔ actual full-task action covers every catalog example and selected source while preserving the other family banks (5844.009678ms)
+✔ all nine historical arm field tasks preserve the target bank and load the selected source without replacing other graphs (521.612855ms)
+✔ actual full-task repairs missing mandatory mobile parts before accepting the prepared assembly (635.70922ms)
+✔ actual full-task rejects incompatible assembly atomically before pausing or checkpointing (452.710829ms)
+✔ legacy full-task overflow and unsupported selections leave the complete running project and history untouched (414.428107ms)
+✔ all four native Scratch hats render a closed exterior and retain a connected inner stack (1351.412741ms)
+✔ historic external hat chains survive as detached blocks and never start executing (3.612264ms)
+✔ rejected aggregate draft budget keeps the visible source, selection and failed flush through view changes (147.650718ms)
+✔ project view recreation and language round trips retain only the matching source selection and scroll (183.058842ms)
+✔ host false rejection preserves the pending text and retries flush after recovery (86.939505ms)
+✔ host throw rejection preserves the pending text and retries flush after recovery (75.675811ms)
+✔ regenerate never replaces a pending visible source when the host false rejects it (45.801154ms)
+✔ regenerate never replaces a pending visible source when the host throw rejects it (53.045443ms)
+✔ rejected native block commits keep their retry signature and do not claim a successful flush (2.646531ms)
+✔ hidden rejected source survives semantic normalization and blocks disposal until the buffer is accepted (65.351493ms)
+✔ pending native graph in a hidden editor blocks disposal even after another view selects text (1.306626ms)
+✔ font and 12–22px size are persisted, normalized and applied without changing source or simulation (152.553886ms)
+✔ the command reference groups every supported entry and defaults to closed native categories (624.867951ms)
+✔ typing a font size during execution survives telemetry, resizing, Tab and closing without depending on change (209.43328ms)
+✔ click and drag insert real defaults which compile and execute for Python and C++ (804.04811ms)
+✔ function snippets are added at top level even when the caret is inside a body (181.829381ms)
+✔ key-hold snippets command the motors only while the assigned key is held (163.716991ms)
+✔ one-press snippets execute once per press, including a long hold and a later second press (112.882909ms)
+✔ error diagnostics highlight the authored line and the jump button selects that exact line (83.66609ms)
+✔ the closed example tree opens with keyboard focus and delegates only an explicit full-task action (114.636522ms)
+✔ text examples keep independent Blocks and their own source when blocks or presentation change (227.032894ms)
+✔ physical and virtual keyboards pair, wrap and remove delimiters without duplicate save transactions (394.13759ms)
+✔ comments, strings, paste, IME composition and native undo remain ordinary input (258.776005ms)
+✔ screen-keyboard Enter and Backspace retain Python nesting and C++ brace layout (127.766187ms)
+✔ indent and outdent preserve single-line selections and roundtrip whole selected lines (518.057958ms)
+✔ line comments roundtrip a real executable program with blank lines and preserve its line mapping (215.942045ms)
+✔ touch command insertion retains the caret, drafts, and font choice across language switches (295.055124ms)
+✔ text undo and redo in the existing popup target the native edit transaction and save once (90.554595ms)
+✔ native palette activation preserves fields, chain connectivity and grouped undo/redo (2802.821362ms)
+✔ C++ diagnostics preserve original lines through comments, multiline calls and helper functions (53.784422ms)
+✔ Python parser and compiled diagnostics agree on the original line and readable message (6.500533ms)
+✔ runtime arithmetic faults stop already moving motors and retain the authored source line (7.005757ms)
+✔ infinite no-wait loops fail within the bounded runtime and cannot leave previous motor commands active (9.017592ms)
+✔ Arduino faults zero exposed GPIO outputs as well as the motor command (7.281344ms)
+✔ every reference snippet compiles and runs with the actual language, robot and installed capability profile (1514.094232ms)
+✔ unavailable sensor/input APIs and unsupported full-language features fail explicitly before movement (2.58483ms)
+✔ existing generated algorithms retain executable meaning after C++ line preservation (13.923915ms)
+✔ actual project history never changes native editor Undo or Redo availability (65.57977ms)
+✔ mobile program chooses one real field without overwriting the saved desktop preview choices (0.907778ms)
+✔ mobile preview visibility is opt-in and independent of both desktop panel preferences (0.19646ms)
+✔ component folding belongs only to the phone field tab and preserves the desktop inspector preference (20.210833ms)
+✔ opening and closing the drawer updates accessible controls without replacing the editor or changing execution (13.418229ms)
+✔ breakpoint changes restore desktop panel flags and keep one drawer close action after repeated refreshes (17.296968ms)
+✔ actual main drawer handlers create one lazy field canvas, suspend it while closed and preserve the source editor (27.096131ms)
+✔ actual main component disclosure suspends catalogue work and reopens it without resetting the field (11.646137ms)
+✔ the final responsive stylesheet parses as CSS without discarding a rule block (9.006126ms)
+✔ default TT and N20 traverse five metres with equal commands and no artificial lateral drift (4001.719087ms)
+✔ explicit saved motor mismatch remains a reproducible selectable experiment (433.532984ms)
+✔ motor mismatch cannot rotate a stalled chassis through a square border; reverse and turn-away remain available (5500.403401ms)
+✔ a physically clear stationary turn away from a nearby border is not frozen by the collision guard (33.067975ms)
+✔ actual chassis collider corners stay within a circular border during sustained mismatch contact and an inward escape (2098.598797ms)
+✔ user: 7 degree climb, platform and descent retain contacts or report the real entry limit (813.728398ms)
+✔ user: 10 degree climb, platform and descent retain contacts or report the real entry limit (708.495112ms)
+✔ user: 15 degree climb, platform and descent retain contacts or report the real entry limit (594.040441ms)
+✔ user: 20 degree climb, platform and descent retain contacts or report the real entry limit (162.534651ms)
+✔ round: 7 degree climb, platform and descent retain contacts or report the real entry limit (1213.80413ms)
+✔ round: 10 degree climb, platform and descent retain contacts or report the real entry limit (823.824571ms)
+✔ round: 15 degree climb, platform and descent retain contacts or report the real entry limit (1054.248991ms)
+✔ round: 20 degree climb, platform and descent retain contacts or report the real entry limit (164.267473ms)
+✔ compact 30 cm modules retain the previously failing TT 10 degree and both 15 degree descents (1829.04316ms)
+✔ a sharp hill keeps a real breakover limit distinct from an ordinary platform transition (2852.835932ms)
+✔ support continuity is invariant when the modular course is rotated in the field (2589.231781ms)
+✔ landing aligned with a 15 degree support is not classified as an overturned robot (559.691957ms)
+✔ contact-local height does not pull a robot onto a raised roof and saved sloped starts remain stable (448.614769ms)
+✔ sixty seconds of seam, speed and steering stress bound collider penetration at the floor (7194.728897ms)
+ℹ tests 350
+ℹ suites 0
+ℹ pass 350
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 543638.588602
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> asa-robotics-studio@24.0.0 test:v25
+> node --test --test-concurrency=1 qa/program-example-details-v25.test.mjs qa/program-source-actions-v25.test.mjs qa/program-action-ui-v25.test.mjs qa/project-saved-state-v25.test.mjs qa/project-transitions-v25.test.mjs qa/field-transitions-v25.test.mjs qa/power-v25.test.mjs qa/project-dirty-performance-v25.test.mjs
+
+✔ delayed saved-field preparation is cancelled by Escape without late application (124.448285ms)
+✔ delayed saved-field preparation is cancelled by close-button without late application (54.306606ms)
+✔ delayed saved-field preparation is cancelled by close-method without late application (21.337675ms)
+✔ delayed saved-field preparation is cancelled by dispose without late application (20.407785ms)
+✔ a competing saved-field click cannot bypass the pending preparation or apply after the accepted request (26.329163ms)
+✔ a preset request cannot overtake the saved-field preparation (32.293886ms)
+✔ closing and reopening the gallery invalidates the old preparation without closing or replacing the newer gallery (57.270204ms)
+✔ accepted preparation reaches the real save guard and Cancel preserves the same gallery, source and field (24.206063ms)
+✔ failed durable Save keeps the prepared gallery and exact working field, then a later successful Save precedes application (44.834702ms)
+✔ Discard applies only the selected prepared field and leaves unrelated program content unchanged (38.972952ms)
+✔ preparation rejection leaves the gallery reusable and never enters the guard or applies the document (34.644491ms)
+✔ legacy callbacks without a host guard preserve confirmed field and explicit full-task payloads (31.908307ms)
+✔ legacy dirty-field Cancel and Discard retain their existing decision and application behavior (20.868933ms)
+✔ legacy Save stores the edited original field before loading the requested document (29.214506ms)
+✔ legacy field-library storage failure keeps the name dialog, working field and source intact until cancellation (30.097007ms)
+✔ explicit false from a synchronous apply callback is not reported as a successful document load (61.672775ms)
+PASS Run, Pause/Resume and Stop/Run preserve all five connections and both installed switches across visible sources and robot families
+PASS each imported false connection and installed switch survives actual project validation, Run, save and reopen
+PASS actual wheel physics respects main supply, individual motor links and auxiliary-only servo power
+PASS SG90 already uses main and auxiliary gates while direct paused actuation resumes from its held physical angle
+PASS all arm variants honor main, circuit and caller power in running and paused physics without stopping passive bodies
+PASS the separate auxiliary switch does not invent an arm supply connection absent from the existing fixed diagram
+PASS program dispatch cannot mutate unpowered arm actuator requests or SG90, in Blocks, Python and C++
+PASS visible Python and C++ execute their own drive and servo commands while the independent Blocks graph stays unchanged
+PASS a malformed visible source fails closed without running the independent moving graph or altering switch flags
+PASS an actual Blocks runtime error safely stops motor commands and keeps power choices
+PASS a finish records the crossing while the visible program continues and later performs its own stop
+PASS unpowered suction cannot create a contact constraint
+PASS cutting vacuum power releases a real raised cube into unchanged passive physics and holds the arm pose
+PASS a powered-off gripper keeps its frozen physical jaw hold until power permits an actual opening
+PASS power-off prevents new pen strokes without deleting existing physical ink
+PASS existing absent-switch migration remains a bypass instead of inventing an inaccessible off control
+PASS the real switch card, circuit, observation and 3D rocker agree after switch clicks and Run transitions
+PASS the fixed diagram removes all explicitly disconnected imported motor and sensor links and restores them on reconnection
+PASS an unpowered arm observation reports actual stopped supply rather than pending-target motion or energized vacuum
+PASS power transitions do not change authored masses, mechanism dimensions, field geometry or contact parameters
+{
+  "suite": "power",
+  "passed": 20,
+  "failed": 0,
+  "measurements": {
+    "lifecycleCases": 24,
+    "importCases": 7,
+    "powerCases": 6,
+    "armCases": 18,
+    "toolCases": 2,
+    "sourceCases": 7,
+    "domCases": 2
+  }
+}
+✔ qa/power-v25.test.mjs (5926.178273ms)
+✔ all 61 existing example IDs remain reachable and opening their menu or description changes no project state (230.449215ms)
+✔ real Open program button changes only the active python source (141.835168ms)
+✔ real Open program button changes only the active cpp source (81.553328ms)
+✔ real Blocks action preserves all independent text drafts and the other control graph (181.467399ms)
+✔ incompatible example explains the required family and does not silently change the robot or mode (120.643711ms)
+✔ only the explicit full task button delegates preparation and a cancelled full task keeps the description (70.473474ms)
+✔ opening a program waits for the host transition decision and keeps all data on cancellation (85.55657ms)
+✔ an open description refreshes compatibility and stopping rules after the visible representation selector changes (178.757385ms)
+✔ opening examples closes the description so controls never remain underneath it (77.069578ms)
+✔ opening code-settings closes the description so controls never remain underneath it (105.582059ms)
+✔ opening help closes the description so controls never remain underneath it (111.083879ms)
+✔ full task completion tolerates replacement of the editor by the host (69.788895ms)
+✔ full-task summary names the actual loader target for all examples, current families and control choices without changing context (11444.975852ms)
+✔ full-task summary resolves arm-grip concretely, distinguishes source labels and predicts stock fallback without mutations (354.585839ms)
+✔ every retained example explains the task, preparation, algorithm, result and stopping without promising an implicit full load (0.857704ms)
+✔ the real library markup exposes all detailed descriptions and unchanged program ids (102.823723ms)
+✔ all actual robot/control combinations receive read-only compatibility and keep every teaching graph unchanged (71.471377ms)
+✔ every example rejects the wrong family and reports a required control without switching either (12.512575ms)
+✔ missing sensors and disabled human input fail compatibility for historical and paired lessons (15.651062ms)
+✔ line compatibility respects AO/DO, required counts and the chosen control (1.616123ms)
+✔ motor examples require actual wheel-drive parts while the LED example remains available without them (47.469285ms)
+✔ a current gripper is required only when the arm program does not explicitly select its tool (2.539444ms)
+✔ wall lessons require a right-facing range sensor and only report the required correction (0.901719ms)
+✔ stopping instructions distinguish continuous, finite, timed and stress programs in their real control modes (1.076537ms)
+✔ all nine historical manipulator field tasks retain their own geometry, graphs and truthful descriptions without catalog duplicates (5.050384ms)
+✔ opening simple python replaces exactly one text source and preserves both block graphs (17.426669ms)
+✔ opening simple cpp replaces exactly one text source and preserves both block graphs (1.97399ms)
+✔ opening arduino python replaces exactly one text source and preserves both block graphs (1.93382ms)
+✔ opening arduino cpp replaces exactly one text source and preserves both block graphs (1.574ms)
+✔ opening Blocks replaces only the selected control graph and keeps every text source (0.883121ms)
+✔ explicit full task can select simple text without replacing either saved control graph (0.809533ms)
+✔ a new family receives an empty independent Blocks source when its full task opens text (0.530372ms)
+✔ opening python preserves the executable legacy Blocks template instead of replacing it with empty containers (1.30271ms)
+✔ opening cpp preserves the executable legacy Blocks template instead of replacing it with empty containers (1.053072ms)
+✔ aggregate budget refusal is atomic and never truncates independent drafts (7.317577ms)
+✔ actual program-only main path validates every patch but performs no full project snapshot during ordinary input and exact revert (199.447077ms)
+✔ actual full markDirty refreshes every non-program category and a source revert cannot hide unrelated work (124.014912ms)
+✔ returning a non-program edit to the durable baseline clears its cached result without losing an edited source (133.999775ms)
+✔ actual pause invalidates a remainder changed by runtime servo requests before the next editor patch (8.234459ms)
+✔ layout edits during an active Blocks program keep a full comparison because live actuator requests can change robot data (6.163025ms)
+✔ actual field-manager metadata callback invalidates the remainder even when loaded metadata changes after apply (6.801737ms)
+✔ baseline replacement invalidates the selective observation and never assumes that caller state matches an explicit saved document (1.031881ms)
+✔ full comparison keeps the previous canonical semantics across fields, source banks, key order and tab-only changes (0.934438ms)
+✔ Cancel and failed Save preserve the saved cache and require a fresh decision on retry (0.957682ms)
+✔ transition guards inspect fresh complete state even when a caller changed a field without invalidating the UI observation (0.391617ms)
+✔ an obsolete decision or new edit during asynchronous Save still cancels transition and invalidates the observation (0.659922ms)
+✔ independent source guard decisions remain precise after the UI cache has seen only another source edit (0.417956ms)
+✔ memory acceptance remains unsaved until durable save, and exact revert becomes clean (17.646753ms)
+✔ discard restores only one language/control/family and preserves all unrelated working data (1.678785ms)
+✔ discarding an initially absent draft restores absence without erasing any other source (1.042116ms)
+✔ Blocks discard restores the active graph and its cached control without changing the alternate graph or text (1.357952ms)
+✔ source lookup follows family banks regardless of the visible robot (0.706311ms)
+✔ full task scope protects every replaced scene part and its selected bank but not unrelated drafts (2.972512ms)
+✔ failed save false prevents transition and preserves the successful baseline (4.833967ms)
+✔ failed save throw prevents transition and preserves the successful baseline (6.610575ms)
+✔ Save waits for success before applying and advances the baseline to the saved working project (20.498297ms)
+✔ Cancel, rejected flush and overlapping requests never apply a transition (8.740434ms)
+✔ an obsolete decision cannot overwrite edits made while its dialog was pending (3.280957ms)
+✔ a throwing editor flush is reported and fails closed before any dialog or transition (1.432331ms)
+✔ async save records exactly the persisted snapshot and cancels transition when newer work arrives (13.252285ms)
+✔ discard restores the actual saved legacy template graph with stable IDs instead of an empty workspace (5.519827ms)
+✔ real legacy control roundtrip has no source edits and Discard preserves both implicit templates (24.198941ms)
+✔ real confirmation buttons resolve cancel and restore focus/inert without touching project data (67.199479ms)
+✔ real confirmation buttons resolve discard and restore focus/inert without touching project data (9.91777ms)
+✔ real confirmation buttons resolve save and restore focus/inert without touching project data (7.301904ms)
+✔ a nested field gallery is suspended while the project decision is open and restored on Cancel (6.522074ms)
+✔ Escape with the real field gallery closes only the new decision and never strands an inert application (298.76985ms)
+✔ confirmation Escape cancels and Tab stays inside the three real actions (5.666593ms)
+✔ actual host + editor: Cancel retains visible text/selection; Save persists first; Discard restores only the leaving draft (522.415805ms)
+✔ actual host storage error refuses language transition, keeps the source and still asks on retry (111.253252ms)
+✔ actual source replacement waits for a decision, then global Undo and Redo restore both exact sources (294.019041ms)
+✔ actual regenerate button uses the same durable baseline and cannot replace text after Cancel or failed Save (123.056583ms)
+✔ actual family change protects assembly and leaving source; Discard keeps all other languages and family banks (153.221072ms)
+✔ real field gallery protects only the field and retains its context on Cancel; normal 10m choice preserves every program source (461.591351ms)
+✔ full task protects every replaced part and selected source; failure and cancellation preserve complete authoring state (142.976591ms)
+✔ hidden editor rejection stops full task before preparation and no accepted source or history is lost (53.305966ms)
+✔ source Undo and Redo preserve later changes to another language, scene and the current visible source (208.217631ms)
+✔ historical whole-project Undo requires a decision before it could overwrite later text and Cancel keeps the history entry (242.649171ms)
+✔ Undo of an independent Python replacement preserves running Blocks graph identity and simulation state (108.331535ms)
+✔ actual import input Cancel preserves the full working project, visible text and selection (90.85791ms)
+✔ actual import input Save persists the exact outgoing project before replacing it with independent incoming sources and bank (115.659068ms)
+✔ actual import input Discard replaces the requested complete project without writing over the last durable save (124.514518ms)
+✔ actual import input failed Save keeps the full current project and retries from the last successful baseline (121.441733ms)
+ℹ tests 100
+ℹ suites 0
+ℹ pass 100
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 30438.910311
+
+[repository/current-source-evidence] node scripts/check-evidence.mjs
+gate:evidence FAIL: Stale evidence: assets/validation/governance-v17.json → docs/execution/current.yaml
+
+repository: FAIL
+Evidence: /workspace/scratch/1433fe7b14d1/studio/.openai/.local/gates/2026-12-02T11-36-06-224Z-repository-17

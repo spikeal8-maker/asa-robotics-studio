@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 1,
+  "method": "Read-only official GitHub connector. Exact run resource head_sha binds each run; commit workflow wrapper is PR-only/first-page, supplemented by direct run metadata. Empty legacy combined statuses are not a successful check.",
+  "observations": [
+    {
+      "observedAt": "2026-12-02T11:47:55.114Z",
+      "runs": [
+        {
+          "endpoint": "https://api.github.com/repos/spikeal8-maker/asa-robotics-studio/actions/runs/46872953103",
+          "run": {
+            "id": 46872953103,
+            "name": "ASA Robotics Studio Gates",
+            "head_branch": "issue5/studio-ui-programs",
+            "head_sha": "5a9f22aebb917eceff6c454fc4ab648a164566bb",
+            "path": ".github/workflows/studio-gates.yml",
+            "run_number": 37,
+            "event": "pull_request",
+            "status": "in_progress",
+            "conclusion": null,
+            "workflow_id": 435017812,
+            "check_suite_id": 126761595128,
+            "html_url": "https://github.com/spikeal8-maker/asa-robotics-studio/actions/runs/46872953103",
+            "created_at": "2026-12-02T11:36:57Z",
+            "updated_at": "2026-12-02T11:37:03Z",
+            "run_attempt": 1,
+            "run_started_at": "2026-12-02T11:36:57Z"
+          },
+          "headCommit": {
+            "id": "5a9f22aebb917eceff6c454fc4ab648a164566bb",
+            "tree": "b7c8ad9f942cb5761af6cb30c64ead3144fcfce4"
+          },
+          "earlierJobObservation": {
+            "notAtomicWithRunResponse": true,
+            "jobs": [
+              {
+                "id": 143431661861,
+                "name": "Governance, source, simulation and evidence",
+                "status": "in_progress",
+                "conclusion": null,
+                "run_id": 46872953103,
+                "logs_url": null,
+                "steps": [
+                  {
+                    "name": "Set up job",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 1
+                  },
+                  {
+                    "name": "Run actions/checkout@v4",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 2
+                  },
+                  {
+                    "name": "Run actions/setup-node@v4",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3
+                  },
+                  {
+                    "name": "Run actions/setup-python@v5",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 4
+                  },
+                  {
+                    "name": "Install exact JavaScript dependencies",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 5
+                  },
+                  {
+                    "name": "Install CPU and software EGL verification dependencies",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 6
+                  },
+                  {
+                    "name": "Run the same canonical gate as local development",
+                    "status": "in_progress",
+                    "conclusion": null,
+                    "number": 7
+                  },
+                  {
+                    "name": "Preserve exact-run evidence even after a failure",
+                    "status": "pending",
+                    "conclusion": null,
+                    "number": 8
+                  },
+                  {
+                    "name": "Post Run actions/setup-python@v5",
+                    "status": "pending",
+                    "conclusion": null,
+                    "number": 14
+                  },
+                  {
+                    "name": "Post Run actions/setup-node@v4",
+                    "status": "pending",
+                    "conclusion": null,
+                    "number": 15
+                  },
+                  {
+                    "name": "Post Run actions/checkout@v4",
+                    "status": "pending",
+                    "conclusion": null,
+                    "number": 16
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "endpoint": "https://api.github.com/repos/spikeal8-maker/asa-robotics-studio/actions/runs/46872887131",
+          "run": {
+            "id": 46872887131,
+            "name": "ASA Robotics Studio Gates",
+            "head_branch": "issue5/studio-ui-programs",
+            "head_sha": "b6ca5f99b2f4700b8123bbf211c7d32653106a21",
+            "path": ".github/workflows/studio-gates.yml",
+            "run_number": 36,
+            "event": "pull_request",
+            "status": "completed",
+            "conclusion": "cancelled",
+            "workflow_id": 435017812,
+            "check_suite_id": 126761421078,
+            "html_url": "https://github.com/spikeal8-maker/asa-robotics-studio/actions/runs/46872887131",
+            "created_at": "2026-12-02T11:36:33Z",
+            "updated_at": "2026-12-02T11:37:00Z",
+            "run_attempt": 1,
+            "run_started_at": "2026-12-02T11:36:33Z"
+          },
+          "headCommit": {
+            "id": "b6ca5f99b2f4700b8123bbf211c7d32653106a21",
+            "tree": "33b84e45a1102e023c355ee79dc47131089a12e3"
+          },
+          "earlierJobObservation": {
+            "notAtomicWithRunResponse": true,
+            "jobs": [
+              {
+                "id": 143431585970,
+                "name": "Governance, source, simulation and evidence",
+                "status": "completed",
+                "conclusion": "cancelled",
+                "run_id": 46872887131,
+                "logs_url": null,
+                "steps": [
+                  {
+                    "name": "Set up job",
+                    "status": "completed",
+                    "conclusion": "cancelled",
+                    "number": 1
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "observedAt": "2026-12-02T11:58:34.506Z",
+      "runs": [
+        {
+          "endpoint": "https://api.github.com/repos/spikeal8-maker/asa-robotics-studio/actions/runs/46872953103",
+          "run": {
+            "id": 46872953103,
+            "name": "ASA Robotics Studio Gates",
+            "head_branch": "issue5/studio-ui-programs",
+            "head_sha": "5a9f22aebb917eceff6c454fc4ab648a164566bb",
+            "path": ".github/workflows/studio-gates.yml",
+            "run_number": 37,
+            "event": "pull_request",
+            "status": "in_progress",
+            "conclusion": null,
+            "workflow_id": 435017812,
+            "check_suite_id": 126761595128,
+            "html_url": "https://github.com/spikeal8-maker/asa-robotics-studio/actions/runs/46872953103",
+            "created_at": "2026-12-02T11:36:57Z",
+            "updated_at": "2026-12-02T11:37:03Z",
+            "run_attempt": 1,
+            "run_started_at": "2026-12-02T11:36:57Z"
+          },
+          "headCommit": {
+            "id": "5a9f22aebb917eceff6c454fc4ab648a164566bb",
+            "tree": "b7c8ad9f942cb5761af6cb30c64ead3144fcfce4"
+          },
+          "jobs": [
+            {
+              "id": 143431661861,
+              "name": "Governance, source, simulation and evidence",
+              "status": "in_progress",
+              "conclusion": null,
+              "run_id": 46872953103,
+              "logs_url": null,
+              "steps": [
+                {
+                  "name": "Set up job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 1
+                },
+                {
+                  "name": "Run actions/checkout@v4",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 2
+                },
+                {
+                  "name": "Run actions/setup-node@v4",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3
+                },
+                {
+                  "name": "Run actions/setup-python@v5",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 4
+                },
+                {
+                  "name": "Install exact JavaScript dependencies",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 5
+                },
+                {
+                  "name": "Install CPU and software EGL verification dependencies",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 6
+                },
+                {
+                  "name": "Run the same canonical gate as local development",
+                  "status": "in_progress",
+                  "conclusion": null,
+                  "number": 7
+                },
+                {
+                  "name": "Preserve exact-run evidence even after a failure",
+                  "status": "pending",
+                  "conclusion": null,
+                  "number": 8
+                },
+                {
+                  "name": "Post Run actions/setup-python@v5",
+                  "status": "pending",
+                  "conclusion": null,
+                  "number": 14
+                },
+                {
+                  "name": "Post Run actions/setup-node@v4",
+                  "status": "pending",
+                  "conclusion": null,
+                  "number": 15
+                },
+                {
+                  "name": "Post Run actions/checkout@v4",
+                  "status": "pending",
+                  "conclusion": null,
+                  "number": 16
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

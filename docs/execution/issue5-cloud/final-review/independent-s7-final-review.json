@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/reviewer",
+  "reviewedAtUtc": "2026-12-02T12:13:16.080517+00:00",
+  "verdict": "S7_FINAL_DOCUMENTARY_BINDING_PASS_DELIVERY_STAGES_PENDING",
+  "scope": "Only the two frozen S7 documents and their source/resource/evidence/claim bindings. Existing source and substantive UI reviews retained; no new product acceptance run.",
+  "bindings": {
+    "docs/execution/issue5-cloud/control-scenes-v25.json": {
+      "sha256": "49b735286464216d6cb7ab272ecaa3b848c583cc0ca50078f2382e6cf0279209",
+      "bytes": 463940
+    },
+    "docs/execution/issue5-cloud/studio-preservation-map-v25.md": {
+      "sha256": "424a4013342ceb9eca3dc9313567e758d653311d738db3958aecfa7a1564ef00",
+      "bytes": 27999
+    }
+  },
+  "codeSnapshotCommit": "5a9f22aebb917eceff6c454fc4ab648a164566bb",
+  "canonicalSourceDigest": "522784856a801d849c6ed95d033961ab6e7f9f0f1dfc5f203c78af6f899a3af2",
+  "htmlSha256": "8ad907cf54970f3a51bf614c8d6766543c04a78525c4066841230bbbf023ef72",
+  "checks": {
+    "sourcesMatchedCurrentBytesGitBlobAndExactGit5a9": 246,
+    "resourceFilesMatchedBytesSha256": 317,
+    "resourceSetsMatchedSortedPathDigests": 13,
+    "evidenceFilesMatchedSha256": 27,
+    "sceneJsonPointersResolved": 121,
+    "sceneCodeAndHtmlBindingsMatched": 19,
+    "catalogCountsRetained": {
+      "fields": 37,
+      "programs": 61,
+      "objectVariants": 41,
+      "primaryWheeledRobots": 2,
+      "preservedManipulatorConfigurations": 3
+    },
+    "powerFunctionsByteEqualSinceS5": [
+      "play",
+      "programDriveStep",
+      "stop",
+      "togglePause"
+    ],
+    "powerFunctionRecordedHashesMatch": true,
+    "pauseOnlyChange": "savedProjectGuardV25?.invalidateComparison();",
+    "powerModulesEqualSinceS5": 4,
+    "codeCiReceiptMatchesSeparateRootObservation": true,
+    "codeCiRun": 46872953103,
+    "codeCiConclusion": "success",
+    "originalPreflightHistoricalObservationsRetained": true,
+    "currentDocumentReviewStatusPendingUntilThisVerdict": true
+  },
+  "claimBoundaries": [
+    "Code snapshot 5a9 and its successful complete CI are separate from upcoming enclosing documentation/release commit and CI.",
+    "Local full run remains FAIL for stale governance state, while all executable tests passed; the later focused state refresh is a separate observation.",
+    "16 visible text contexts and two manually saved/reopened Blocks graphs are explicit; eight manual graph roundtrips and physical touch are not claimed.",
+    "Book image/pose evidence is separated from controller actions and exact90-degree entry;100CSSpx pointer displacement is not a world-coordinate delta.",
+    "S3 detailed editor UI and S5 power/import UI keep historical hashes and scoped retained status; current final UI is not backdated onto them.",
+    "24 browser measurement pairs are reported with no general acceleration or owner-GPU claim.",
+    "Fresh existing-Sites opening/preflight does not assert candidate parity, publication, main integration or owner acceptance.",
+    "No removal of D01/D02 and no ASA Lab spatial/electrical/server/database admission."
+  ],
+  "openFindings": [],
+  "reviewerActions": {
+    "sourceWrites": false,
+    "reviewedDocumentWrites": false,
+    "productTests": false,
+    "browser": false,
+    "build": false,
+    "gitMutation": false,
+    "sitesMutation": false
+  },
+  "nextStage": "Controller may save the reviewed evidence checkpoint; actual Sites source/build parity and exact release-checkpoint CI remain separate."
+}

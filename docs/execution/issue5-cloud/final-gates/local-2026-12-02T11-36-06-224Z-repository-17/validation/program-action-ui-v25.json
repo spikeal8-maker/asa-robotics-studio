@@ -1,0 +1,64 @@
+{
+  "suite": "program-action-ui-v25",
+  "passed": 12,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "all 61 existing example IDs remain reachable and opening their menu or description changes no project state",
+      "passed": true
+    },
+    {
+      "name": "real Open program button changes only the active python source",
+      "passed": true
+    },
+    {
+      "name": "real Open program button changes only the active cpp source",
+      "passed": true
+    },
+    {
+      "name": "real Blocks action preserves all independent text drafts and the other control graph",
+      "passed": true
+    },
+    {
+      "name": "incompatible example explains the required family and does not silently change the robot or mode",
+      "passed": true
+    },
+    {
+      "name": "only the explicit full task button delegates preparation and a cancelled full task keeps the description",
+      "passed": true
+    },
+    {
+      "name": "opening a program waits for the host transition decision and keeps all data on cancellation",
+      "passed": true
+    },
+    {
+      "name": "an open description refreshes compatibility and stopping rules after the visible representation selector changes",
+      "passed": true
+    },
+    {
+      "name": "opening examples closes the description so controls never remain underneath it",
+      "passed": true
+    },
+    {
+      "name": "opening code-settings closes the description so controls never remain underneath it",
+      "passed": true
+    },
+    {
+      "name": "opening help closes the description so controls never remain underneath it",
+      "passed": true
+    },
+    {
+      "name": "full task completion tolerates replacement of the editor by the host",
+      "passed": true
+    }
+  ],
+  "scope": "Real editor DOM click handlers and program normalization; final real-browser journeys remain separate.",
+  "sourceSha256": {
+    "src/program-editor-v14.js": "6399b806984ef03cd8070811aa9372c9bdd889e4e521025cd36895857b58baa8",
+    "src/program-example-details-v25.js": "1b4cf01fff470aab071eb97a5f77888b58adce50841c9591a70dd7ace83d43b7",
+    "src/program-examples-v21.js": "715f6d442ded9a8193bf75acb951c32969976ae7e7f7ae785fea9a1ee2c299a1",
+    "src/program-source-actions-v25.js": "6daada92816915cede274a67b647f77434172bc9ac4d50916a806d0f06851436",
+    "src/program-example-library-v24.css": "416d3c3a07390c27e99b3dfc02953a7ece3db20ffd617575b55185eb20f9af00",
+    "qa/program-action-ui-v25.test.mjs": "34202c79e58578a047df96ceb5f3c94c472c9523f836f463c7ef8b394fcb560b"
+  }
+}

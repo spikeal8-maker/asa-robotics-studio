@@ -1,0 +1,133 @@
+Browser tab: 9, Title: "Studio S6 · пассивный CPU / RAF замер", URL: "http://127.0.0.1:4173/__qa-passive.html".
+1 AXWebArea Studio S6 · пассивный CPU / RAF замер, URL: 127.0.0.1:4173/__qa-passive.html
+	2 container
+		3 text Сборка
+		4 pop up button (collapsed, settable) Сборка, Value: Текущий кандидат, ID: build, Secondary Actions: Expand
+			5 menu
+				6 Baseline S1
+				7 (selected) Текущий кандидат
+		8 text Viewport
+		9 pop up button (collapsed, settable) Viewport, Value: 1280×720, ID: size, Secondary Actions: Expand
+			10 menu
+				11 (selected) 1280×720
+				12 1363×936
+				13 390×844
+				14 320×568
+				15 768×1024
+				16 1920×1080
+		17 text Контрольная сцена
+		18 text field (settable) Контрольная сцена, Value: empty-seed1-TT-default, ID: fixture
+		19 text Действие / виды
+		20 text field (settable) Действие / виды, Value: idle-open, ID: scenario
+		21 text Секунды
+		22 pop up button (collapsed, settable) Секунды, Value: 10, ID: seconds, Secondary Actions: Expand
+			23 menu
+				24 5
+				25 (selected) 10
+				26 20
+				27 30
+		28 checkbox (settable, integer) Description: Счётчик WebGL calls, Value: 0, ID: webgl
+		29 button Загрузить выбранную сборку, ID: load
+		30 button Начать замер, ID: start
+		31 button (disabled) Завершить, ID: stop
+		32 button (disabled) Скачать результаты JSON, ID: download
+	33 text Загружено: Текущий кандидат. Подготовьте сцену через UI и дождитесь завершения загрузки.
+	34 container Description: Studio: реальные пользовательские действия, ID: app
+		35 AXWebArea ASA Robotics Studio · v24, URL: about:srcdoc
+			108 container app
+				109 container
+					110 text ASA LAB
+					111 container Разделы лаборатории
+						112 button Поле
+						113 button Робот
+						114 button Электроника
+						115 button Программа
+					116 button Как пользоваться
+					117 button Сохранить
+					118 button Файл и настройки
+				119 container toolbar
+					120 toolbar Инструменты рабочего пространства
+						121 button Показать или скрыть связанные виды
+					122 button Запуск
+					123 checkbox (disabled) Description: Пауза, Value: 0
+					124 button Сброс
+				125 container workspace
+					126 container Description: Связанные виды, ID: studio-observer-v24
+						127 container
+							128 pop up button (collapsed) Description: Содержимое окна: Поле, Help: Поле · выбрать содержимое, Secondary Actions: Expand
+							129 container Description: Показатели: Поле, Help: Предметов на поле: 0 · Состояние опыта · Время симуляции
+								130 container Предметов на поле: 0
+									131 text 0 предм.
+								132 container Состояние опыта
+									133 text Готово
+								134 container Время симуляции
+									135 text 0,0 с
+							136 button Сделать главным
+							137 button (expanded) Description: Свернуть окно, Secondary Actions: Collapse
+							138 image Интерактивное 3D-поле. Левая кнопка выбирает и переносит предмет; правая вращает вокруг выбранного предмета, средняя перемещает камеру. Колесо приближает к выбранному предмету. На телефоне один палец переносит предмет или вращает фон, два пальца меняют масштаб и перемещают камеру.
+						139 splitter Description: Высота окон, Value: 50, ID: preview-resizer
+						140 container
+							141 pop up button (collapsed) Description: Содержимое окна: Робот, Help: Робот · выбрать содержимое, Secondary Actions: Expand
+							142 container Description: Показатели: Робот, Help: Левое колесо: 0 об/мин; угол 0°; направление по фактическому валу модели · Правое колесо: 0 об/мин; угол 0°; направление по фактическому валу модели · Дальномер: 211 см; отражение: 1,00 / 1,00
+								143 container Левое колесо: 0 об/мин; угол 0°; направление по фактическому валу модели
+								144 container Правое колесо: 0 об/мин; угол 0°; направление по фактическому валу модели
+								145 container Дальномер: 211 см; отражение: 1,00 / 1,00
+							146 button Сделать главным
+							147 button (expanded) Description: Свернуть окно, Secondary Actions: Collapse
+							148 image Интерактивная 3D-модель робота. Левая кнопка выбирает деталь и переносит её в режиме перемещения; правая вращает модель, средняя или Shift с правой перемещает камеру. Колесо меняет масштаб. На телефоне один палец вращает модель, два пальца меняют масштаб и перемещают камеру.
+							149 text Толкатель
+							150 slider (settable, integer) Description: Угол толкателя, Value: 0
+							151 container Фактический угол толкателя
+								152 text 0°
+					153 splitter Description: Ширина наблюдения, Value: 50, ID: observer-resizer
+					154 container Программа
+						155 container main-host
+							156 container
+								157 pop up button (collapsed, settable) Description: Язык и управление, Help: Язык и управление: Python · простое, Value: Python · простое, Secondary Actions: Expand
+									158 menu
+										159 container Простое управление
+											160 Блоки · простое
+											161 (selected) Python · простое
+											162 C++ · простое
+										163 container Arduino
+											164 Блоки · Arduino
+											165 Python · Arduino
+											166 C++ · Arduino
+								167 button (collapsed) Description: Справочник команд, Secondary Actions: Expand
+								168 button Description: Заменить черновик кодом из блоков, Help: Заменить черновик кодом текущих блоков
+								169 button Копировать код
+								170 button Скачать код
+								171 button (collapsed) Description: Вид кода, Secondary Actions: Expand
+								172 pop up button (collapsed) Description: Примеры программ, Secondary Actions: Expand
+								173 checkbox Description: Монитор порта, Value: 0
+								174 button (collapsed) Description: Справка к программе, Secondary Actions: Expand
+							175 text entry area (settable) Description: Код Python, Value: # ASA Robotics Studio — Python, виртуальный API симулятора.
+# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.
+import math
+import random
+from collections import defaultdict
+from asa_robot import (motors, sensors, wait, millis, pusher)
+_vars = defaultdict(float)
+
+def setup():
+  # Левый виртуальный энкодер ограничивает движение одним оборотом. Последняя команда останавливает оба мотора.
+  _vars["initial_turns"] = sensors.motor_turns("left")
+  while ((sensors.motor_turns("left") - _vars["initial_turns"]) < 1):
+    motors.set("all", "forward", 30)
+    wait(0.01)
+  motors.stop("all")
+
+def loop():
+  pass
+
+setup()
+while True:
+  loop()
+
+			176 text (opacity: 0) Задание «Один оборот колёс» загружено. Запуск — отдельным действием.
+	104 button (collapsed) Числа и границы измерения, Secondary Actions: Expand
+		105 text Числа и границы измерения
+	106 button (collapsed) Порядок, Secondary Actions: Expand
+		107 text Порядок
+
+The focused UI element is 35 AXWebArea ASA Robotics Studio · v24, URL: about:srcdoc

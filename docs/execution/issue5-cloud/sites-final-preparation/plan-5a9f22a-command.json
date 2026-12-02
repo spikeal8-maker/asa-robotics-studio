@@ -1,0 +1,40 @@
+{
+  "observedAt": "2026-12-02T11:38:02.439997+00:00",
+  "command": [
+    "python",
+    "-B",
+    "/workspace/scratch/1433fe7b14d1/sites-parity-candidate/blob-sync.py",
+    "--plan",
+    "--github-root",
+    "/workspace/scratch/1433fe7b14d1/studio",
+    "--sites-root",
+    "/workspace/scratch/1433fe7b14d1/sites-source/.sites-checkout",
+    "--github-sha",
+    "5a9f22aebb917eceff6c454fc4ab648a164566bb",
+    "--sites-sha",
+    "88f8e09387c47dcf3e53ecaa87979a5702029d2a",
+    "--out",
+    "/workspace/scratch/1433fe7b14d1/sites-final-preparation/plan-5a9f22a-readonly.json"
+  ],
+  "exitCode": 2,
+  "stdout": "{\"receipt\": \"/workspace/scratch/1433fe7b14d1/sites-final-preparation/plan-5a9f22a-readonly.json\", \"sha256\": \"9cf1b81a533e4e6514a20575104a4fb64bd675ead5025123f30e9a02db5d66c9\", \"readyForBlobSync\": false, \"sourceFiles\": 1252, \"sourceInputs\": 710, \"writeCount\": 332, \"blockers\": [\"GitHub checkout has unclassified tracked/untracked changes outside generated dist\"]}\n",
+  "stderr": "",
+  "realApply": "NOT_RUN",
+  "note": "Controller-pinned runtime/source freeze5a9f22a; documentation followups and official source remote refresh remain separate.",
+  "planSha256": "9cf1b81a533e4e6514a20575104a4fb64bd675ead5025123f30e9a02db5d66c9",
+  "planKeys": [
+    "schemaVersion",
+    "kind",
+    "observedAt",
+    "readyForBlobSync",
+    "releaseAuthorizedByThisScript",
+    "remoteFreshness",
+    "sourceStatus",
+    "targetStatus",
+    "material",
+    "materialSha256",
+    "generatedDist",
+    "preserved",
+    "notPerformed"
+  ]
+}

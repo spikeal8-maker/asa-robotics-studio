@@ -1,0 +1,262 @@
+{
+  "revision": 18,
+  "suite": "analog-sensor",
+  "passed": 13,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "QTR-1A is separate AO hardware; the existing KY-033 project remains DO",
+      "passed": true
+    },
+    {
+      "name": "constructor card labels QTR clearance honestly and preserves existing KY layouts",
+      "passed": true
+    },
+    {
+      "name": "original QTR geometry has manufacturer dimensions and a real #2 hole, not M3",
+      "passed": true
+    },
+    {
+      "name": "every standard layout keeps 3–6 mm optical clearance and its own M3 to #2 holder",
+      "passed": true
+    },
+    {
+      "name": "the visible schematic routes three labelled AO outputs to A0/A1/A2 and preserves KY DO",
+      "passed": true
+    },
+    {
+      "name": "real optical samples produce continuous inverse AO, finite partial edges, and digital threshold only",
+      "passed": true
+    },
+    {
+      "name": "blocks and edited C++/Python execute actual optical ADC or reflection in both control modes",
+      "passed": true
+    },
+    {
+      "name": "AO values control real source motor commands rather than returning a canned Boolean",
+      "passed": true
+    },
+    {
+      "name": "raw ADC stays finite across unavailable inputs while absent simple sensors fail closed",
+      "passed": true
+    },
+    {
+      "name": "edited source uses the same 511/512 digital boundary without claiming a physical input threshold",
+      "passed": true
+    },
+    {
+      "name": "A0–A2 and Uno numeric aliases respect the installed count; KY-033 stays digital",
+      "passed": true
+    },
+    {
+      "name": "sensor changes invalidate prepared generated source while retaining an explicit saved draft",
+      "passed": true
+    },
+    {
+      "name": "generated QTR C++ compiles and executes its ADC helpers with an actual C++ compiler",
+      "passed": true
+    }
+  ],
+  "measurements": {
+    "languageMatrix": [
+      {
+        "mode": "blocks",
+        "control": "simple",
+        "color": "#202020",
+        "value": 128
+      },
+      {
+        "mode": "blocks",
+        "control": "simple",
+        "color": "#808080",
+        "value": 514
+      },
+      {
+        "mode": "blocks",
+        "control": "simple",
+        "color": "#eeeeee",
+        "value": 955
+      },
+      {
+        "mode": "blocks",
+        "control": "arduino",
+        "color": "#202020",
+        "value": 895
+      },
+      {
+        "mode": "blocks",
+        "control": "arduino",
+        "color": "#808080",
+        "value": 509
+      },
+      {
+        "mode": "blocks",
+        "control": "arduino",
+        "color": "#eeeeee",
+        "value": 68
+      },
+      {
+        "mode": "cpp",
+        "control": "simple",
+        "color": "#202020",
+        "value": 128
+      },
+      {
+        "mode": "cpp",
+        "control": "simple",
+        "color": "#808080",
+        "value": 514
+      },
+      {
+        "mode": "cpp",
+        "control": "simple",
+        "color": "#eeeeee",
+        "value": 955
+      },
+      {
+        "mode": "cpp",
+        "control": "arduino",
+        "color": "#202020",
+        "value": 895
+      },
+      {
+        "mode": "cpp",
+        "control": "arduino",
+        "color": "#808080",
+        "value": 509
+      },
+      {
+        "mode": "cpp",
+        "control": "arduino",
+        "color": "#eeeeee",
+        "value": 68
+      },
+      {
+        "mode": "python",
+        "control": "simple",
+        "color": "#202020",
+        "value": 128
+      },
+      {
+        "mode": "python",
+        "control": "simple",
+        "color": "#808080",
+        "value": 514
+      },
+      {
+        "mode": "python",
+        "control": "simple",
+        "color": "#eeeeee",
+        "value": 955
+      },
+      {
+        "mode": "python",
+        "control": "arduino",
+        "color": "#202020",
+        "value": 895
+      },
+      {
+        "mode": "python",
+        "control": "arduino",
+        "color": "#808080",
+        "value": 509
+      },
+      {
+        "mode": "python",
+        "control": "arduino",
+        "color": "#eeeeee",
+        "value": 68
+      }
+    ],
+    "constructorLabels": {
+      "qtr": "3–6 mm",
+      "kyAuthor": "10 mm",
+      "kyRound": "12 mm",
+      "layoutSelectionPreserved": true,
+      "domOnly": true
+    },
+    "optics": {
+      "samples": [
+        {
+          "color": "#000000",
+          "adc": 1023,
+          "reflection": 0
+        },
+        {
+          "color": "#202020",
+          "adc": 895,
+          "reflection": 128
+        },
+        {
+          "color": "#606060",
+          "adc": 638,
+          "reflection": 385
+        },
+        {
+          "color": "#808080",
+          "adc": 509,
+          "reflection": 514
+        },
+        {
+          "color": "#b0b0b0",
+          "adc": 317,
+          "reflection": 706
+        },
+        {
+          "color": "#ffffff",
+          "adc": 0,
+          "reflection": 1023
+        }
+      ],
+      "edge": [
+        1023,
+        1023,
+        818,
+        818,
+        205,
+        0,
+        0
+      ]
+    },
+    "sensorSwitch": {
+      "logicalDo": "0",
+      "logicalAo": "1",
+      "continuousAo": "256",
+      "savedReflectionRejectedWithDo": true,
+      "savedTextRestoredWithAo": true
+    },
+    "nativeCpp": {
+      "compiled": true,
+      "executed": true,
+      "adcSamples": [
+        200,
+        511,
+        512,
+        800
+      ],
+      "physicalBoard": false
+    }
+  },
+  "sourceSha256": {
+    "src/line-sensor-v18.js": "1af6218e27d054eb0d0e9b2b895863532859e26097ee990656336f71e847f8de",
+    "src/catalog.js": "1e83bd3cad7ddcafff495243ecc0f920e4b6321674e16bc305d4823f9b2fa9e5",
+    "src/compatibility-v8.js": "a5c5f44363aeebbe18df57898bafb0a77bc7a5bc8c6f037328edbda377960ac5",
+    "src/assembly-layout-v6.js": "6aeab429fe3307d788115d5280b84ed9a14d6ca499fe58f0423abc590995ed01",
+    "src/robot-model.js": "9a9f02877c15a24eb926ccac291609b2f69aa73c7c4ae73e2980639fbf3b0410",
+    "src/physics.js": "29c0daec1c63ca1542d82e7356316bc35d60c020d373e5990dae6596b0935059",
+    "src/electronics-view-v14.js": "16c33b540bb8a369ec32d768579ac13044e08142ad0bf7daa74c92da23473bf8",
+    "src/program-runtime-v14.js": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c",
+    "src/program-source-runtime-v17.js": "b2618d0ede89c41076ef9503bbe8b56fe14fffc92fa468871be597707acd1e5b",
+    "src/program-source-compiler-v17.js": "bdadc29ea0552e5c5eebf498181452dabcc847014c712a40a84c317d635eccda",
+    "src/program-source-bridge-v17.js": "8c3141c7135e430c2794536e15b69c7843e08e4330db984a034280a109925f6f",
+    "src/manipulator-inputs-v20.js": "9f469f2fd3993558c55ce9b84e01cbb55bf474fea4cd2dfc51a96207bb344be3",
+    "src/program-simple-code-v16.js": "452594bf44ce9123608c4f6693c208747113c1f2f85379a4661f09d4fc9c9c5a",
+    "src/constructor-ui.js": "4f68b5fc322becc6319cf47076f4368ec22a4d90ebc0c1c9bcfd3645554fc84e",
+    "qa/analog-sensor-v18.test.mjs": "172c2f529e610388f5e528380013da46b412e5c8a5b1d32ce112339d5b2e8daa"
+  },
+  "sourceAuthority": "optical scene samples and actual bounded source execution",
+  "manufacturerCalibration": false,
+  "physicalDeviceTest": false,
+  "holderManufactureTest": false,
+  "asaHostIntegration": false
+}

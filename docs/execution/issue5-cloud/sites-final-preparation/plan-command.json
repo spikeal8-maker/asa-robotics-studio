@@ -1,0 +1,24 @@
+{
+  "observedAt": "2026-12-02T11:36:57.107309+00:00",
+  "command": [
+    "python",
+    "-B",
+    "/workspace/scratch/1433fe7b14d1/sites-parity-candidate/blob-sync.py",
+    "--plan",
+    "--github-root",
+    "/workspace/scratch/1433fe7b14d1/studio",
+    "--sites-root",
+    "/workspace/scratch/1433fe7b14d1/sites-source/.sites-checkout",
+    "--github-sha",
+    "0a63ec73d31918e466a8c4f16a16430c69bbc360",
+    "--sites-sha",
+    "88f8e09387c47dcf3e53ecaa87979a5702029d2a",
+    "--out",
+    "/workspace/scratch/1433fe7b14d1/sites-final-preparation/plan-at-observation.json"
+  ],
+  "exitCode": 2,
+  "stdout": "{\"status\": \"BLOCKED\", \"error\": \"HEAD changed: /workspace/scratch/1433fe7b14d1/studio expected 0a63ec73d31918e466a8c4f16a16430c69bbc360, got b6ca5f99b2f4700b8123bbf211c7d32653106a21\"}\n",
+  "stderr": "",
+  "realApply": "NOT_RUN",
+  "note": "Observed S6 checkpoint only; QA/final UI/source freeze are still in progress. This plan is not release admission."
+}

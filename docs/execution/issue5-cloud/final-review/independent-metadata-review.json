@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/reviewer",
+  "reviewedAtUtc": "2026-12-02T12:09:22.105076+00:00",
+  "verdict": "SCOPED_METADATA_AND_EVIDENCE_PACKAGING_PASS_DELIVERY_STAGES_PENDING",
+  "scope": "Read-only review of recovery-state changes versus 5a9, immutable local-gate archive, and derived final UI packet. Prior substantive source/UI reviews remain separate.",
+  "sourceCommit": "5a9f22aebb917eceff6c454fc4ab648a164566bb",
+  "sourceDigest": "522784856a801d849c6ed95d033961ab6e7f9f0f1dfc5f203c78af6f899a3af2",
+  "htmlSha256": "8ad907cf54970f3a51bf614c8d6766543c04a78525c4066841230bbbf023ef72",
+  "bindings": {
+    "docs/execution/current.yaml": {
+      "sha256": "d3ab6aba657aa9f32a0c707e417bbe81debbaf5a93ff810111d8f11debe6ccbd",
+      "bytes": 23990
+    },
+    "docs/execution/issue5-cloud/final-checkpoint/implementation-ci.json": {
+      "sha256": "59dd1879e5749ffee6f63a6de6f25f64fc4027780ab58a2f8123fcb3c6d08d22",
+      "bytes": 442
+    },
+    "docs/execution/issue5-cloud/final-checkpoint/focused-results.json": {
+      "sha256": "b79d97e5520654db245a8e8cc89dc392c1bb92057364bf85e299f52f92e010a6",
+      "bytes": 553
+    },
+    "docs/execution/issue5-cloud/sites-final-parity/official-opening-remote-receipt.json": {
+      "sha256": "830ba255ad6ce52faac48f4646b77b5b008a60b2f14eb62e677544197f195980",
+      "bytes": 548
+    },
+    "docs/execution/issue5-cloud/sites-final-parity/preflight-before-sync.json": {
+      "sha256": "fce53b0d61c870fbdf3413e8d1351a204b8389ba2037d0dc7b3ffbab618fe0f6",
+      "bytes": 21241
+    },
+    "docs/execution/issue5-cloud/final-gates/package-manifest.json": {
+      "sha256": "38f65f354ea45603dc40fd46e2aa831592d02250dfc0229bc872ab2e121528a3",
+      "bytes": 11917
+    },
+    "docs/execution/issue5-cloud/final-gates/local-gate-binding.json": {
+      "sha256": "38c869d100e24ecaad7848cb68328cd01d895b6482fc08f81576d7005b5b5d34",
+      "bytes": 63887
+    },
+    "docs/execution/issue5-cloud/final-gates/capture-final-gate.mjs": {
+      "sha256": "8249cd1dfc54dfe6a269fda4608fed5f32411c8f3332834a69ea902400a65a49",
+      "bytes": 11500
+    },
+    "docs/execution/issue5-cloud/final-ui/manifest.json": {
+      "sha256": "6e653bc26ab9df8287e379afe8bb4c82e224d98bef8db6f4399ebeb7dc66ed77",
+      "bytes": 20367
+    },
+    "docs/execution/issue5-cloud/final-ui/book-journey.json": {
+      "sha256": "1b7b1c8fe5210cdf1907dfb0ce63d7d410ea59418e4e0c0a12e57f03b3fe06c4",
+      "bytes": 4780
+    },
+    "docs/execution/issue5-cloud/final-ui/program-bank-markers.json": {
+      "sha256": "adfeabc405bae15af4a307faa4ddeb64f40527ddf38fa6649bb5d7038f50035a",
+      "bytes": 8093
+    },
+    "docs/execution/issue5-cloud/final-ui/source-binding.json": {
+      "sha256": "c8cd37f90904b036337fa0b4c272599327a0aa7c232830096a68b297df0dde4a",
+      "bytes": 3225
+    },
+    "docs/execution/issue5-cloud/final-ui/historical-evidence.json": {
+      "sha256": "4cd6d9435ba229222132348071b7c6cd6f2b4b8241b2091d26ba77d2dcfe50da",
+      "bytes": 5823
+    },
+    "docs/execution/issue5-cloud/final-ui/verify_evidence.py": {
+      "sha256": "6d15219de74bfdbc5d368165d25baa71100cb0da19e8c0663c329fb0be9cf207",
+      "bytes": 7142
+    }
+  },
+  "executionState": {
+    "status": "PASS",
+    "unchanged": [
+      "development_policy",
+      "blocking deploy/merge/release requirement",
+      "dependencies",
+      "AGENTS.md",
+      "START_HERE_FOR_AI.md",
+      "docs/delivery/gates.json"
+    ],
+    "S7": "ready_for_review only",
+    "governance": "16/16, source binding equals exact current.yaml SHA above; all source bindings fresh",
+    "focusedEvidence": "Separate current-state governance/evidence PASS logs read; historical full FAIL is not rewritten",
+    "implementationCi": "Root direct GitHub workflow receipt records completed/success on 5a9 for run46872953103; reviewer verified receipt and metadata consistency, did not make another network query",
+    "sites": "Fresh helper receipt/preflight records clean88f8 and SAFE_TO_START before synchronization; actual candidate parity remains PENDING"
+  },
+  "gateArchive": {
+    "status": "PASS_AS_IMMUTABLE_ARCHIVE",
+    "archiveFilesChecked": 60,
+    "rawFilesComparedToOriginalBytes": 4,
+    "requiredReceiptBindingsChecked": 51,
+    "freshArchivedReceipts": 50,
+    "onlyStaleSource": "governance-v17.json -> docs/execution/current.yaml",
+    "canonicalGitBlobsHashed": 710,
+    "codeAndCandidateBlobsIdentical": true,
+    "launchCommit": "0a63ec73d31918e466a8c4f16a16430c69bbc360",
+    "launchWorkingTreeDirty": true,
+    "launchCanonicalDifference": [
+      "qa/program-main-input-v21.test.mjs"
+    ],
+    "launchNormalizedStateSha256": "ce927939be91410eabf3509c6afd4b253603bb883e4b41f907e465f9ce0f2c61",
+    "candidateNormalizedStateSha256": "88859be4e943989e619888afc5837a41ed937261786a7c715410acb1596e5bf4",
+    "localRepositoryStatus": "FAIL",
+    "allExecutableTestsStatus": "PASS",
+    "v21ToV25Passed": [
+      75,
+      51,
+      60,
+      350,
+      100
+    ],
+    "archivedCi": "Historical IN_PROGRESS/CANCELLED retained; later root SUCCESS is a separate observation",
+    "writerExecuted": false
+  },
+  "derivedUiPacket": {
+    "status": "PASS",
+    "totalFilesIncludingManifest": 93,
+    "totalBytesIncludingManifest": 1735733,
+    "artifactBindingsChecked": 92,
+    "rawCopiesComparedToOriginals": 80,
+    "bookChecksWithOriginQualifications": 8,
+    "visibleProgramContexts": 16,
+    "emptyStartupTextSources": 4,
+    "historicalReportsByteEqualGit5a9": 4,
+    "historicalRuntimeChangedPaths": [
+      "src/main.js",
+      "src/project-saved-state-v25.js"
+    ],
+    "historicalUnchangedSafetyModules": 4,
+    "packageDifference": "test:v25 addition of project-dirty-performance-v25.test.mjs only",
+    "twoQaChangesAfterLoadedRuntime": "Kept distinct from S5-to-current runtime cache and empty-selection changes",
+    "readOnlyVerifier": {
+      "command": "python -B docs/execution/issue5-cloud/final-ui/verify_evidence.py --compare-originals",
+      "exitCode": 0,
+      "seconds": 0.384
+    }
+  },
+  "openFindings": [],
+  "limits": [
+    "No new product tests, browser actions, builds, Git mutations, Sites source synchronization or publication were performed by this review.",
+    "Exact evidence/release checkpoint CI, Sites source/build parity and authorized delivery are separate controller stages.",
+    "Source equality does not change the recorded local gate launch HEAD, dirty state or FAIL.",
+    "Book numeric angle and action order originate from controller observations; image comparison supports visible pose only.",
+    "No physical touch-device, owner GPU, hardware or ASA Lab integration readiness claim."
+  ],
+  "reviewerWrites": [
+    "docs/execution/issue5-cloud/final-review/independent-metadata-review.json"
+  ]
+}

@@ -1,0 +1,110 @@
+diff --git a/package.json b/package.json
+index df10bea..99439c3 100644
+--- a/package.json
++++ b/package.json
+@@ -26,7 +26,7 @@
+     "test:v22": "node --test --test-concurrency=1 qa/field-compact-v22.test.mjs qa/robot-camera-v22.test.mjs qa/program-menu-v22.test.mjs qa/lessons-v22.test.mjs",
+     "test:v23": "node --test --test-concurrency=1 qa/input-inspector-v23.test.mjs qa/program-ui-v23.test.mjs qa/field-decals-v23.test.mjs qa/robot-choices-v23.test.mjs qa/observation-panels-v23.test.mjs",
+     "test:v24": "node --test --test-concurrency=1 qa/field-authoring-v24.test.mjs qa/field-toolbar-v24.test.mjs qa/catalog-v24.test.mjs qa/terrain-drive-v24.test.mjs qa/lessons-v24.test.mjs qa/program-editor-v24.test.mjs qa/source-diagnostics-v24.test.mjs qa/program-input-v24.test.mjs qa/studio-layout-v24.test.mjs",
+-    "test:v25": "node --test --test-concurrency=1 qa/program-example-details-v25.test.mjs qa/program-source-actions-v25.test.mjs qa/program-action-ui-v25.test.mjs qa/project-saved-state-v25.test.mjs qa/project-transitions-v25.test.mjs qa/field-transitions-v25.test.mjs qa/power-v25.test.mjs"
++    "test:v25": "node --test --test-concurrency=1 qa/program-example-details-v25.test.mjs qa/program-source-actions-v25.test.mjs qa/program-action-ui-v25.test.mjs qa/project-saved-state-v25.test.mjs qa/project-transitions-v25.test.mjs qa/field-transitions-v25.test.mjs qa/power-v25.test.mjs qa/project-dirty-performance-v25.test.mjs"
+   },
+   "dependencies": {
+     "three": "0.185.1",
+diff --git a/src/main.js b/src/main.js
+index 9c2637b..c9e1022 100644
+--- a/src/main.js
++++ b/src/main.js
+@@ -135,7 +135,7 @@ function restoreSourceHistoryV25(snapshot){
+  refreshViews();renderToolbar();markDirty();
+ }
+ function updateHistory(){const a=$('#toolbar .history-actions [data-action="undo"]'),b=$('#toolbar .history-actions [data-action="redo"]');if(a)a.disabled=!history.length;if(b)b.disabled=!future.length;}
+-function pause(){clearManipulatorInputsV20(state);state.sim.imagePlayPending=null;const wasRunning=state.sim.running;if(wasRunning&&state.robot.manipulator){const arm=state.robot.manipulator;state.sim.armResumeTargets={targets:[...arm.targets],targetGripper:arm.targetGripper};arm.targets=[...arm.angles];arm.targetGripper=arm.gripper;}state.sim.running=false;if(wasRunning)state.sim.paused=true;state.sim.left=state.sim.right=0;resetMotorTelemetryV19(state.robot,state.sim);pressed.clear();manual={forward:0,turn:0};if(wasRunning)diagnostics?.record('simulation.pause');renderToolbar();updateMetrics();}
++function pause(){savedProjectGuardV25?.invalidateComparison();clearManipulatorInputsV20(state);state.sim.imagePlayPending=null;const wasRunning=state.sim.running;if(wasRunning&&state.robot.manipulator){const arm=state.robot.manipulator;state.sim.armResumeTargets={targets:[...arm.targets],targetGripper:arm.targetGripper};arm.targets=[...arm.angles];arm.targetGripper=arm.gripper;}state.sim.running=false;if(wasRunning)state.sim.paused=true;state.sim.left=state.sim.right=0;resetMotorTelemetryV19(state.robot,state.sim);pressed.clear();manual={forward:0,turn:0};if(wasRunning)diagnostics?.record('simulation.pause');renderToolbar();updateMetrics();}
+ function stop(source='manual'){recordCourseStopV21(state,source);pause();if(state.robot.manipulator){state.robot.manipulator.targets=[...state.robot.manipulator.angles];state.robot.manipulator.targetGripper=state.robot.manipulator.gripper;}delete state.sim.armResumeTargets;state.sim.paused=false;state.sim.status='Остановлено';diagnostics?.record('simulation.stop');renderToolbar();updateMetrics();}
+ function togglePause(){if(state.sim.paused)play();else if(state.sim.running)pause();}
+ function editStart({kind=null,id=null}={}){checkpoint();pause();fieldObjectEdit={before:clone(state.objects),ids:new Set(id&&(!kind||kind==='object')?[id]:[])};}
+@@ -164,7 +164,7 @@ function navigateHistoryV25(from,to,message){
+ }
+ function undo(){return navigateHistoryV25(history,future,'Действие отменено');}
+ function redo(){return navigateHistoryV25(future,history,'Действие возвращено');}
+-function updateProjectDirtyV25(){dirty=savedProjectGuardV25?savedProjectGuardV25.changed({all:true}).length>0:true;updateSaveStatus();}
++function updateProjectDirtyV25({programOnly=false}={}){dirty=savedProjectGuardV25?(programOnly?savedProjectGuardV25.changedProgram(state.program):savedProjectGuardV25.changed({all:true})).length>0:true;updateSaveStatus();}
+ function flushProjectEditorsV25(){if(flushProgramEditorsV25(views,{includeHidden:true}))return true;toast('Переход отменён: программа не принята. Введённый текст и блоки остаются в редакторе.');return false;}
+ function programTransitionV25(details,apply){
+  const source=programSourceSelectionV25(projectData());
+@@ -216,7 +216,7 @@ function mergePatch(patch,{record=true,inspector=true,sourceReplacement=false}={
+   if(sourceReplacement)checkpointProgramSourceV25();
+   const executionChanged=(patch.program.mode&&patch.program.mode!==state.program.mode)||('codeDrafts' in patch.program&&state.program.mode!=='blocks');
+   if(executionChanged){if(state.sim.running)pause();resetProgramV14(state);resetSourceProgramV17(state);state.sim.paused=false;delete state.sim.armResumeTargets;}
+-  Object.assign(state.program,patch.program);updateProjectDirtyV25();return true;
++  Object.assign(state.program,patch.program);updateProjectDirtyV25({programOnly:!state.sim.running});return true;
+  }
+  const previousProgramMode=state.program.control;
+  const programExecutionChanged=!!patch.program&&['workspace','control','pattern','speed','threshold','turn','avoid'].some(key=>key in patch.program);
+@@ -463,7 +463,7 @@ function loadKit(name,{confirmed=false,discardProgram=null}={}){
+  else if(name==='custom'){delete state.robot.manipulator;state.robot.builderMode='custom';state.robot.customParts||=[];}
+  else if(name==='empty'){delete state.robot.manipulator;state.robot.builderMode='standard';state.robot.customParts=[];state.robot.customBaseId=null;state.robot.customRevision=(state.robot.customRevision||0)+1;state.robot.parts=Object.fromEntries(Object.keys(SLOT_LABELS).map(key=>[key,null]));state.robot.placements={};}
+  else{delete state.robot.manipulator;state.robot.parts=kitParts(name==='round'?'round':'user');state.robot.builderMode='standard';state.robot.customParts=[];state.robot.customBaseId=null;state.robot.customRevision=(state.robot.customRevision||0)+1;state.robot.placements={};state.robot.lineSensorCount=2;Object.assign(state.robot,readAssemblySettings({},19),{lineSensorLayout:'terrain',roundLineLayout:'terrain'});}
+- resetProgramV14(state);resetSourceProgramV17(state);state.sim.paused=false;state.sim.time=0;delete state.sim.armResumeTargets;delete state.sim.armStartPose;if(state.robot.manipulator)state.sim.armStartPose=clone(state.robot.manipulator);if(state.layout.programSecondaryAuto)state.layout.previews.program[1]=state.program.control==='arduino'?'electronics':'robot';state.sim.servoAngle=0;normalizeRobot(state.robot);adaptRearSupport(state.robot);state.robot.explode=0;invalidateSimulation(state);selectedSlot=null;state.selected=null;robotPane='assembly';if(state.tab==='program')renderWorkspace();else{refreshViews();renderInspector();}renderToolbar();markDirty();mainView?.fit?.();toast(name==='custom'?'Своя сборка: импортируйте STL/OBJ или добавьте форму.':name==='empty'?'Пустая сборка. Выберите основание в каталоге.':'Стандартная сборка загружена');}
++ resetProgramV14(state);resetSourceProgramV17(state);state.sim.paused=false;state.sim.time=0;delete state.sim.armResumeTargets;delete state.sim.armStartPose;if(state.robot.manipulator)state.sim.armStartPose=clone(state.robot.manipulator);if(state.layout.programSecondaryAuto)state.layout.previews.program[1]=state.program.control==='arduino'?'electronics':'robot';state.sim.servoAngle=0;normalizeRobot(state.robot);adaptRearSupport(state.robot);state.robot.explode=0;invalidateSimulation(state);selectedSlot=null;state.selected=null;robotPane='assembly';if(name==='empty'){robotPane='catalog';partCategory='chassis';selectedCatalogId='chassis-user-platform-wide';}if(state.tab==='program')renderWorkspace();else{refreshViews();renderInspector();}renderToolbar();markDirty();mainView?.fit?.();toast(name==='custom'?'Своя сборка: импортируйте STL/OBJ или добавьте форму.':name==='empty'?'Пустая сборка. Выберите основание в каталоге.':'Стандартная сборка загружена');}
+ 
+ function loopLine(){const points=[];for(let i=0;i<=120;i++){const a=i/120*Math.PI*2;points.push([.68*Math.sin(a),.68*Math.cos(a)]);}return {id:uid('line'),points,width:.025,color:'#252d3d'};}
+ function prepareTaskProgramV25(robot,workspace,{mode='blocks',control='simple',settings={}}={}){
+@@ -762,7 +762,7 @@ installProjectSaveShortcutV17(document,()=>{if(!document.querySelector('.project
+ document.addEventListener('keydown',e=>{if(e.target.closest('.program-editor-v15,.blocklyWidgetDiv,.blocklyDropDownDiv,.blocklyContextMenu'))return;if(state.sim.running&&['field','program'].includes(state.tab)&&views.some(view=>view.inputs&&view.active!==false)&&programSensorCapabilitiesV20(state.robot).keyboard&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest('input,textarea,select,button,summary,a[href],[role=button],[role=tab],[contenteditable],[role=separator]')&&!$('#modal-root').children.length){if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();return;}if(e.key==='Escape'){fieldUI?.cancelDrag();closeMenu();$('#modal-root').innerHTML='';if(state.tab==='robot'&&state.tool==='measure')setRobotTool('select');select(null);return;}if(e.target.closest('input,textarea,select,button,summary,a[href],[role=button],[role=tab],[contenteditable],[role=separator]')||$('#modal-root').children.length)return;if(e.code==='Space'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();if(!e.repeat)play();return;}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo();return;}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='c'){e.preventDefault();copySelected();return;}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='v'){e.preventDefault();pasteSelection();return;}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='d'){e.preventDefault();duplicateSelected();return;}if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();deleteSelected();return;}if(e.key.toLowerCase()==='r'&&state.selected?.kind==='object'){const o=state.objects.find(x=>x.id===state.selected.id);if(o)quarterTurnFieldObject(o.id,e.shiftKey?'x':'y');return;}});
+ document.addEventListener('keyup',e=>{pressed.delete(e.key.length===1?e.key.toLowerCase():e.key);updateManual();});window.addEventListener('blur',()=>{pressed.clear();updateManual();});window.addEventListener('resize',()=>{syncViewVisibility();for(const v of views)if(v.active!==false)v.api?.resize?.();});compactViewport.addEventListener('change',()=>{renderWorkspace();renderToolbar();});document.addEventListener('visibilitychange',()=>{if(document.hidden&&state.sim.running)pause();syncViewVisibility();});
+ constructorUI=createConstructorUI({getState:()=>state,virtualInputsHTML:virtualInputsHTMLV21,onInstall:installComponent,onCustomImport:chooseCustomFile,onCustomPrimitive:addCustomPrimitive,onCustomChange:changeCustomPart,onCustomRemove:removeCustomPart,onCustomDuplicate:duplicateCustomPart,onRemoveSlot:removeSlot,onSelectSlot:slot=>select({kind:'part',id:slot}),onHighlight:slot=>{state.selected=slot?{kind:'part',id:slot}:null;refreshViews();},onKit:loadKit,onEmpty:()=>handleAction('empty-assembly'),onBeginEdit:editStart,onBeginServoEdit:checkpoint,onServoAngle:setServoAngle,onAssemblySetting:setAssemblySetting,onPowerSwitch:togglePowerSwitch,onExplode:value=>{state.robot.explode=clamp(value,0,1);refreshViews();markDirty();},onPlacement:setPartPlacement,onResetPlacement:slot=>{checkpoint();pause();delete state.robot.placements?.[slot];normalizeRobot(state.robot);refreshViews();renderInspector();markDirty();},onMovePart:slot=>{state.selected={kind:'part',id:slot};setRobotTool('move-part');},onSnapMounts:value=>{state.robot.snapMounts=value;markDirty();},onCenterMass:()=>handleAction('center-mass'),onLineSensorCount:value=>{checkpoint();pause();state.robot.lineSensorCount=clamp(value,1,3);delete state.robot.placements?.lineSensor;normalizeRobot(state.robot);invalidateSimulation(state);refreshViews();renderInspector();markDirty();},toast});
+-fieldManager=createFieldWorkspaceManager({getState:()=>state,getAuthoringObjects:()=>baselineObjects,onBeforeReplace:fieldTransitionV25,onApplyPreset:loadFieldPreset,onApplyDocument:applyFieldDocument,onPrepareDocument:doc=>doc.field.image?ensureFieldImage(doc.field.image):undefined,onChanged:()=>fieldUI?.refreshHeader(),onMetadataChanged:markDirty,notify:toast,download:downloadBlob});
++fieldManager=createFieldWorkspaceManager({getState:()=>state,getAuthoringObjects:()=>baselineObjects,onBeforeReplace:fieldTransitionV25,onApplyPreset:loadFieldPreset,onApplyDocument:applyFieldDocument,onPrepareDocument:doc=>doc.field.image?ensureFieldImage(doc.field.image):undefined,onChanged:()=>{savedProjectGuardV25?.invalidateComparison();fieldUI?.refreshHeader();},onMetadataChanged:markDirty,notify:toast,download:downloadBlob});
+ fieldManager.initialize({restored:!!lastSaved});
+ fieldAudio=createFieldAudio({onUnavailable:toast});
+ fieldUI=createFieldUI({getState:()=>state,isSidebarVisible:()=>compactViewport.matches?!state.layout.mobileFieldDockCollapsed:!state.layout.inspectorHidden,getFieldImageStatus:()=>state.field.image?fieldImageStatus(state.field.image).status:'ready',onFieldImageAction:fieldImageAction,onFieldImageChange:changeFieldImage,getFieldSummary:()=>fieldManager.getSummary(),onReloadField:()=>fieldManager.reloadCurrent(),onOpenFields:()=>fieldManager.openGallery(),onSaveField:opts=>fieldManager.saveCurrent(opts),onExportField:()=>fieldManager.exportCurrent(),onImportField:()=>fieldManager.importField(),onAddObject:addObject,onBeginObjectEdit:id=>editStart({kind:'object',id}),onEndObjectEdit:id=>editEnd({kind:'object',id}),onBeginLineEdit:id=>editStart({kind:'line',id}),onEndLineEdit:id=>editEnd({kind:'line',id}),onEditObject:editFieldObject,onReplaceObject:editFieldObject,onFieldSetting:changeFieldSetting,onPreset:loadFieldPreset,onAddText:addTextMark,onCopy:sel=>{state.selected=sel;copySelected();},onPaste:pasteSelection,hasClipboard:()=>!!fieldClipboard,onTool:tool=>{setTool(tool);renderInspector();},getDropPoint:(x,y,spec)=>mainView?.getFieldPoint?.(x,y,spec),onCatalogPreview:(spec,x,y)=>mainView?.setCatalogPreview?.(spec,x,y),onRobotInspect:()=>setTab('robot'),onRobotStart:returnRobotToStartV18,onRobotPose:editRobotFieldPose,onBeginRobotPose:editStart,onServo:setServoAngle,onBeginServoEdit:checkpoint,onDelete:sel=>{state.selected=sel;deleteSelected();},onDuplicate:sel=>{state.selected=sel;duplicateSelected();fieldUI.select(state.selected);},onLineEdit:editLineMark});
+diff --git a/src/project-saved-state-v25.js b/src/project-saved-state-v25.js
+index fbff4ee..01086a3 100644
+--- a/src/project-saved-state-v25.js
++++ b/src/project-saved-state-v25.js
+@@ -61,11 +61,24 @@ export function changedProjectSlicesV25(current,saved,scope={all:true}){
+ /** The baseline advances only after the host confirms durable storage. A flush
+  * accepts an editor buffer into memory; it never advances this baseline. */
+ export function createSavedProjectGuardV25({snapshot,flush=()=>true,save,choose,onError=()=>{},context=()=>''}){
+- let saved=clone(snapshot()),busy=false;
++ let saved=clone(snapshot()),busy=false,otherDirty=false;
++ const otherValues=project=>{const {tab,program,...values}=project;return values;};
++ const programValue=(value,present=true)=>stableProjectValueV25({present,value});
++ let savedProgram=programValue(saved.program,Object.hasOwn(saved,'program')),savedOthers=stableProjectValueV25(otherValues(saved));
++ function cacheSaved(){savedProgram=programValue(saved.program,Object.hasOwn(saved,'program'));savedOthers=stableProjectValueV25(otherValues(saved));otherDirty=null;}
++ function compareAll(current){
++  otherDirty=stableProjectValueV25(otherValues(current))!==savedOthers;
++  return otherDirty||programValue(current.program,Object.hasOwn(current,'program'))!==savedProgram?['Весь проект']:[];
++ }
+  return {
+   saved:()=>clone(saved),
+-  markSaved(project=snapshot()){saved=clone(project);},
+-  changed(scope){return changedProjectSlicesV25(snapshot(),saved,scope);},
++  markSaved(project=snapshot()){saved=clone(project);cacheSaved();},
++  changed(scope={all:true}){const current=snapshot();return scope.all?compareAll(current):changedProjectSlicesV25(current,saved,scope);},
++  // Only the host's accepted program-only patch can use this observation.
++  // Other authored edits must use changed({all:true}); async boundaries and
++  // field metadata/runtime changes explicitly invalidate the cached remainder.
++  changedProgram(program){return otherDirty===null?compareAll(snapshot()):otherDirty||programValue(program)!==savedProgram?['Весь проект']:[];},
++  invalidateComparison(){otherDirty=null;},
+   async run(scope,apply){
+    if(busy)return false;
+    busy=true;
+@@ -80,13 +93,13 @@ export function createSavedProjectGuardV25({snapshot,flush=()=>true,save,choose,
+      // decision if the host changed the source or replaced the project meanwhile.
+      if(context()!==key||stableProjectValueV25(snapshot())!==stableProjectValueV25(before)){onError(Error('Проект изменился во время выбора. Повторите действие для текущего проекта.'));return false;}
+      if(choice==='save'){
+-      const persisted=clone(before);if(await save(clone(persisted))!==true)return false;saved=persisted;
++      const persisted=clone(before);if(await save(clone(persisted))!==true)return false;saved=persisted;cacheSaved();
+       if(context()!==key||stableProjectValueV25(snapshot())!==stableProjectValueV25(before)){onError(Error('Во время сохранения появились новые изменения. Они остаются открытыми; переход отменён.'));return false;}
+      }
+     }
+     if(context()!==key)return false;
+     return (await apply({choice,saved:clone(saved)}))!==false;
+-   }catch(error){onError(error);return false;}finally{busy=false;}
++   }catch(error){onError(error);return false;}finally{busy=false;otherDirty=null;}
+   },
+  };
+ }

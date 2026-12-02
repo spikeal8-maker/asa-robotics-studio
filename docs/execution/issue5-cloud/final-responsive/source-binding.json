@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUtc": "2026-12-02T11:50:08.674632+00:00",
+  "sourceCandidateObservedCommit": "5a9f22aebb917eceff6c454fc4ab648a164566bb",
+  "sourceCommitMeaning": "Pinned source inputs at documentation assembly; final delivery commit/CI are controlled separately.",
+  "canonicalSourceDigest": "522784856a801d849c6ed95d033961ab6e7f9f0f1dfc5f203c78af6f899a3af2",
+  "canonicalSourceInputs": 710,
+  "mainSourceSha256": "dbd4d30395fd49fe58a5df457a80f66e35870b20945f9877dafc86ce0e664d1d",
+  "diskHtml": {
+    "path": "main.html",
+    "sha256": "8ad907cf54970f3a51bf614c8d6766543c04a78525c4066841230bbbf023ef72",
+    "bytes": 11557645
+  },
+  "servedHtml": {
+    "sha256": "bf9626146d06aa1642435e964e08da0b4f738a40c1d9ba17cd38f4cd2c24cb99",
+    "bytes": 11558857,
+    "observedBy": "Controller root; same iframe candidate as referenced S6 browser evidence",
+    "reconstructedFromExactDiskAndSuffix": true
+  },
+  "previewInjection": {
+    "file": "docs/execution/issue5-cloud/final-responsive/live-server-suffix.txt",
+    "sha256": "0c3f0d2ef9db6c6e9578eab3ec38d159d9e4fc17b8de8cd20ea2cc38aa703359",
+    "suffixBytes": 1228,
+    "addedBytes": 1212,
+    "method": "Unchanged disk prefix before final closing body tag plus exact observed live-server suffix including original closing tags"
+  },
+  "payloadSha256": "d3471d94e7df3bc26ad26bd47ede405b776fd09cc1e4377e4f9d2e4dc97c5383",
+  "buildEvidence": {
+    "file": "docs/execution/issue5-cloud/final-responsive/current-build-record.json",
+    "sha256": "e071d094da5a8f0f7f200bf98792944abef3ed8eea3728ff74eed06590cf10e8",
+    "currentManifestMatches": true
+  },
+  "rawCases": {
+    "file": "docs/execution/issue5-cloud/final-responsive/raw-cases.json",
+    "sha256": "00f65325f762ed2e983711aea59523f737cb7c5b5c050bb3d14866c5763e503c",
+    "bytes": 57449,
+    "count": 11,
+    "recordedBy": "root, real DOM geometry in cloud CUA",
+    "timestamps": "Raw rows have no per-case timestamp; this file records assembly time only."
+  },
+  "browserLoadedManifest": {
+    "file": "docs/execution/issue5-cloud/s6-browser/candidate-browser-source-manifest.json",
+    "sha256": "f926f1dd6b673cfc145ec1bd90478114d4f715e2d4998207bb66058c16d977b9",
+    "digest": "f583ea60f4e98a5568fe7d68752b44aca91ee6dd2183882ebbf74d8bfc3c9f18"
+  },
+  "manifestChangesSinceBrowserBuild": [
+    {
+      "path": "qa/editor-recovery-v17.test.mjs",
+      "browserBuild": "244b09dfb472c8f14114e8214569ddbdadc2bc9ecf0cac7baa47d9b6b5fbd38a",
+      "current": "578706aa31ee76fa397283ce7789806e0bc6eec79d296549749abbb1249f8c48"
+    },
+    {
+      "path": "qa/program-main-input-v21.test.mjs",
+      "browserBuild": "4432d08593a7231ff7672672f829fcb7b3d228bfaf8d67bbe5790b03a25b4e73",
+      "current": "4680b8f4d05c080427a8254f215982db38921cb33135c914929a0b8c77767d6f"
+    }
+  ],
+  "runtimeInputChanges": [],
+  "history": {
+    "file": "docs/execution/issue5-cloud/final-responsive/historical-responsive-layout-v24-5a9f22a.json",
+    "gitCommit": "5a9f22aebb917eceff6c454fc4ab648a164566bb",
+    "gitPath": "qa/responsive-layout-v24.json",
+    "gitBlob": "1275b580399086dc421fc8e702436e1b04b419b3",
+    "sha256": "4814088607d2ef614b66118dc0ce6847badb129ff56511c868a175f759dd3fbb",
+    "bytes": 486083,
+    "buildSha256": "d68587e5a75a4ee6978ae9c51209f1ca45d526c25b728e5d761eccb507d1b5d3",
+    "checks": 111,
+    "meaning": "Unmodified historical report; its 111 checks are not added to current cases or rebound to the new HTML."
+  },
+  "physicalDeviceTest": false,
+  "gpuMeasurement": false,
+  "limits": [
+    "Source binding does not claim complete UI acceptance, exact final CI, publication or owner acceptance.",
+    "No product/test inputs were changed to assemble this report.",
+    "Results presence is documented from a separate AX snapshot; Results rectangle was not measured in the 11 case rows."
+  ]
+}

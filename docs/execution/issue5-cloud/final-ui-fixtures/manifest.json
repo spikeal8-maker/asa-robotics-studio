@@ -1,0 +1,1488 @@
+{
+  "schemaVersion": 1,
+  "status": "PREPARED_AND_NORMALIZED_NOT_UI_ACCEPTED",
+  "observedHead": "bf66729c3af550c104e8d802f1d3a70f010861f7",
+  "mainSha256": "dbd4d30395fd49fe58a5df457a80f66e35870b20945f9877dafc86ce0e664d1d",
+  "htmlSha256": "8ad907cf54970f3a51bf614c8d6766543c04a78525c4066841230bbbf023ef72",
+  "sourceSha256": {
+    "src/main.js": "dbd4d30395fd49fe58a5df457a80f66e35870b20945f9877dafc86ce0e664d1d",
+    "qa/main-dependencies-v17.mjs": "eb378530e516aeca862c724327aefe1fab74fad7960782fead37b2bcdb01779c",
+    "src/catalog.js": "1e83bd3cad7ddcafff495243ecc0f920e4b6321674e16bc305d4823f9b2fa9e5",
+    "src/robot-model.js": "9a9f02877c15a24eb926ccac291609b2f69aa73c7c4ae73e2980639fbf3b0410",
+    "src/compatibility-v8.js": "a5c5f44363aeebbe18df57898bafb0a77bc7a5bc8c6f037328edbda377960ac5",
+    "src/custom-parts-v8.js": "4021becd350b2368d8d94dd3b9a7e956751cdb6bb724394ace023d96bfc31be5",
+    "src/layout-settings-v6.js": "aa8f399013141de203bbe6abdb1f41a7a9a3033673b24d62cc6db98d65101168",
+    "src/field-catalog-v9.js": "86d80780100e815d1d58c0e24185e95b7b1f01784922a7934631551fdcf9ca93",
+    "src/field-annotations-v11.js": "223ae875ade0d6b5be6e2fb806845789e8a33489ea311924e89a7b77ffe3eb33",
+    "src/field-image-v13.js": "cca15f4369753690495667dc1f39cc798cbb4769bd9b9f2f0c8f3f59d954614d",
+    "src/program-runtime-v14.js": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c",
+    "src/program-ui-state-v17.js": "bdc029b202f706250dbc641d8c1fba1009ab2d09873b4197cd4c2e0b700c1be6",
+    "src/program-source-runtime-v17.js": "b2618d0ede89c41076ef9503bbe8b56fe14fffc92fa468871be597707acd1e5b",
+    "src/drive-model-v17.js": "96d816b71ca0caeb4c8d7dee849e8ad0e96228d4dbd27a3f3cc2166d61100d3d",
+    "src/motor-telemetry-v19.js": "361c36f7211ca3b4f723f16c92113f43566204456b5e9bad20ebf09fad9aaf17",
+    "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
+    "src/manipulator-inputs-v20.js": "9f469f2fd3993558c55ce9b84e01cbb55bf474fea4cd2dfc51a96207bb344be3",
+    "src/line-sensor-v19.js": "58da2ad35448849b4027db7ce8820f0315828bedb074ccc195516a930332bfc2",
+    "src/physics.js": "29c0daec1c63ca1542d82e7356316bc35d60c020d373e5990dae6596b0935059",
+    "src/field-properties-v10.js": "843654b7a6c7c2998bb524d2078938bc5bc1f1df4be237e76e7c766c658772f0",
+    "src/field-authoring-v18.js": "bb47e308ad8e667ce851486686a187301254644cce46d7af9cd7b93e86b0ee33",
+    "src/field-lock-v19.js": "ece5996de99ba003d12a1143ff34a96681c06dbf854bff9220244ca2d064081a",
+    "src/project-saved-state-v25.js": "a22d8165ff94ff6cfa8de01b4a1f12d7296f95b8041e75994dac3a243b059e12",
+    "src/program-student-policy-v17.js": "8319b5c6ee8278ec5285e1e497067607228a5f323f5623c2fe2188f44de380ac",
+    "src/program-example-details-v25.js": "1b4cf01fff470aab071eb97a5f77888b58adce50841c9591a70dd7ace83d43b7",
+    "src/manipulator-fields-v21.js": "deaf2f856f4a90ad3b889b45a31d6a9867a080b6a102cafbe85c809ce4b60743",
+    "src/manipulator-ui-v15.js": "a733c2a3fe5be676b5d58f1db7051bef3f0076ecc7837b1999b5df954387d879",
+    "src/program-examples-v21.js": "715f6d442ded9a8193bf75acb951c32969976ae7e7f7ae785fea9a1ee2c299a1",
+    "src/program-editor-v14.js": "6399b806984ef03cd8070811aa9372c9bdd889e4e521025cd36895857b58baa8",
+    "src/field-manager-ui-v12.js": "f5e74c16935f57b86c0bc3e828197cf2492725fe7f9c4d48803f051e445534fd",
+    "src/project-confirmation-v25.js": "4dd34ca5a828683040a55b23b6316df4393ed50796f5b5db3ab9066deab6734d",
+    "scripts/workflow-lib.mjs": "d9904577d6a0cbd3fd97136e019b3c6db71ba8e6ad147a4736eb786490a274e3"
+  },
+  "robotVariantCount": 5,
+  "programFamilyCount": 4,
+  "programFamilies": [
+    "mobile",
+    "arm-articulated",
+    "arm-parallel",
+    "arm-articulated-long"
+  ],
+  "mobileBankSharedBy": [
+    "user",
+    "round"
+  ],
+  "textSourceCountPerFixture": 16,
+  "blockBankReferenceCount": 8,
+  "blockWaitSecondsForUiAuthoring": {
+    "mobile:simple": 1.11,
+    "mobile:arduino": 2.11,
+    "arm-articulated:simple": 1.22,
+    "arm-articulated:arduino": 2.22,
+    "arm-parallel:simple": 1.33,
+    "arm-parallel:arduino": 2.33,
+    "arm-articulated-long:simple": 1.44,
+    "arm-articulated-long:arduino": 2.44
+  },
+  "markers": {
+    "mobile:simple:python": "FINAL_UI|mobile|simple|python|SAVED",
+    "mobile:simple:cpp": "FINAL_UI|mobile|simple|cpp|SAVED",
+    "mobile:arduino:python": "FINAL_UI|mobile|arduino|python|SAVED",
+    "mobile:arduino:cpp": "FINAL_UI|mobile|arduino|cpp|SAVED",
+    "arm-articulated:simple:python": "FINAL_UI|arm-articulated|simple|python|SAVED",
+    "arm-articulated:simple:cpp": "FINAL_UI|arm-articulated|simple|cpp|SAVED",
+    "arm-articulated:arduino:python": "FINAL_UI|arm-articulated|arduino|python|SAVED",
+    "arm-articulated:arduino:cpp": "FINAL_UI|arm-articulated|arduino|cpp|SAVED",
+    "arm-parallel:simple:python": "FINAL_UI|arm-parallel|simple|python|SAVED",
+    "arm-parallel:simple:cpp": "FINAL_UI|arm-parallel|simple|cpp|SAVED",
+    "arm-parallel:arduino:python": "FINAL_UI|arm-parallel|arduino|python|SAVED",
+    "arm-parallel:arduino:cpp": "FINAL_UI|arm-parallel|arduino|cpp|SAVED",
+    "arm-articulated-long:simple:python": "FINAL_UI|arm-articulated-long|simple|python|SAVED",
+    "arm-articulated-long:simple:cpp": "FINAL_UI|arm-articulated-long|simple|cpp|SAVED",
+    "arm-articulated-long:arduino:python": "FINAL_UI|arm-articulated-long|arduino|python|SAVED",
+    "arm-articulated-long:arduino:cpp": "FINAL_UI|arm-articulated-long|arduino|cpp|SAVED"
+  },
+  "fixtures": [
+    {
+      "id": "user",
+      "stem": "tt",
+      "label": "Авторская · TT",
+      "family": "mobile",
+      "file": "final-ui-tt.json",
+      "bytes": 30305,
+      "sha256": "34b041eac9ac39bc3d97b6325961302320e7765ad17c1c35100f275df37e8599",
+      "sharedPath": "/workspace/shared/final-ui-tt.json",
+      "reference": {
+        "file": "reference-local-tt.json",
+        "bytes": 38424,
+        "sha256": "03d1d35587dec9cddacaa9d3e0cf2e8aff59d5de7e3e38c3769c37fe17b4dcc3"
+      },
+      "activeSource": "mobile:simple:python",
+      "independentTextSources": 16,
+      "normalizedImport": true,
+      "blockImport": "Excluded by actual public student transport; add Blocks through UI after opening",
+      "stockRobotSha256": "8042b579f5eb8e8e713e0b1c5e1355d4a6f778980ba63bf34977ccfaf95d976f",
+      "stockParts": {
+        "chassis": "chassis-user-platform-wide",
+        "controller": "controller-uno",
+        "driver": "driver-l298n",
+        "motorLeft": "motor-tt",
+        "motorRight": "motor-tt",
+        "wheelLeft": "wheel-tt65",
+        "wheelRight": "wheel-tt65",
+        "battery": "battery-2x18650",
+        "caster": "caster-swivel-21",
+        "sensor": "sensor-hcsr04",
+        "lineSensor": "lineSensor-tcrt5000-analog",
+        "topPlate": "topPlate-user-wide-copy",
+        "motorMounts": "mount-user-tt",
+        "standoffs": "standoffs-hex-30",
+        "casterRiser": "caster-riser-user",
+        "fasteners": "fasteners-m3-kit",
+        "servo": "servo-sg90",
+        "auxServo": null,
+        "powerSwitch": "power-switch",
+        "auxSwitch": "power-switch-kcd1",
+        "breadboard": "breadboard-mini170"
+      },
+      "manipulator": null,
+      "field": {
+        "width": 1.2,
+        "depth": 2.4,
+        "preset": "empty",
+        "start": {
+          "x": 0,
+          "z": 0.9999999985098837,
+          "yaw": 0
+        }
+      },
+      "objects": [
+        {
+          "id": "final-ui-book",
+          "label": "Учебник · A5",
+          "type": "book",
+          "x": 0.25,
+          "z": 0.2,
+          "width": 0.148,
+          "depth": 0.21,
+          "height": 0.018,
+          "mass": 0.35000000000000003
+        },
+        {
+          "id": "final-ui-cube",
+          "label": "Лёгкий кубик · 3 см",
+          "type": "block",
+          "x": -0.25,
+          "z": 0.25,
+          "width": 0.03,
+          "depth": 0.03,
+          "height": 0.03,
+          "mass": 0.000945
+        }
+      ],
+      "physicalAssemblyPreserved": true
+    },
+    {
+      "id": "round",
+      "stem": "n20",
+      "label": "Круглая · N20",
+      "family": "mobile",
+      "file": "final-ui-n20.json",
+      "bytes": 30279,
+      "sha256": "1f5379e12c87efba22917b618ac96aa77f4770a949594c88a74157de7fbbefb6",
+      "sharedPath": "/workspace/shared/final-ui-n20.json",
+      "reference": {
+        "file": "reference-local-n20.json",
+        "bytes": 38398,
+        "sha256": "37c4e461930c3ae41fe9b003e29b19a515ff4564f389ef620ef01b2fc11adfe2"
+      },
+      "activeSource": "mobile:simple:python",
+      "independentTextSources": 16,
+      "normalizedImport": true,
+      "blockImport": "Excluded by actual public student transport; add Blocks through UI after opening",
+      "stockRobotSha256": "44de2cdf0fb9e98172569810e3d0ccfd8acc377159d19d954a2a1a28e17bd46d",
+      "stockParts": {
+        "chassis": "chassis-round-160",
+        "topPlate": "topPlate-round-160",
+        "motorLeft": "motor-n20",
+        "motorRight": "motor-n20",
+        "wheelLeft": "wheel-n20-42",
+        "wheelRight": "wheel-n20-42",
+        "motorMounts": "mount-n20-round",
+        "standoffs": "standoffs-hex-35",
+        "caster": "caster-ball",
+        "casterRiser": "caster-riser-round",
+        "controller": "controller-uno",
+        "driver": "driver-l298n",
+        "battery": "battery-2x18650-longmount",
+        "sensor": "sensor-hcsr04",
+        "lineSensor": "lineSensor-tcrt5000-analog",
+        "breadboard": "breadboard-mini170",
+        "powerSwitch": "power-switch",
+        "auxSwitch": null,
+        "servo": null,
+        "auxServo": null,
+        "fasteners": "fasteners-m3-kit"
+      },
+      "manipulator": null,
+      "field": {
+        "width": 1.2,
+        "depth": 2.4,
+        "preset": "empty",
+        "start": {
+          "x": 0,
+          "z": 0.9999999985098837,
+          "yaw": 0
+        }
+      },
+      "objects": [
+        {
+          "id": "final-ui-book",
+          "label": "Учебник · A5",
+          "type": "book",
+          "x": 0.25,
+          "z": 0.2,
+          "width": 0.148,
+          "depth": 0.21,
+          "height": 0.018,
+          "mass": 0.35000000000000003
+        },
+        {
+          "id": "final-ui-cube",
+          "label": "Лёгкий кубик · 3 см",
+          "type": "block",
+          "x": -0.25,
+          "z": 0.25,
+          "width": 0.03,
+          "depth": 0.03,
+          "height": 0.03,
+          "mass": 0.000945
+        }
+      ],
+      "physicalAssemblyPreserved": true
+    },
+    {
+      "id": "arm-articulated",
+      "stem": "arm-articulated",
+      "label": "Манипулятор · угловой",
+      "family": "arm-articulated",
+      "file": "final-ui-arm-articulated.json",
+      "bytes": 30793,
+      "sha256": "8ce6d8135fd74dc445593e4d6153ec7bdbe7ca059ca30215fe10d1ac1c93b695",
+      "sharedPath": "/workspace/shared/final-ui-arm-articulated.json",
+      "reference": {
+        "file": "reference-local-arm-articulated.json",
+        "bytes": 38912,
+        "sha256": "8004dcc9fc91effe62271a246f8e5e5cd53c28713e328d2127c939303ba9aa02"
+      },
+      "activeSource": "arm-articulated:simple:python",
+      "independentTextSources": 16,
+      "normalizedImport": true,
+      "blockImport": "Excluded by actual public student transport; add Blocks through UI after opening",
+      "stockRobotSha256": "ed73d430e118743b84598312cc3614a6caf6cc1f997a886be45e8feea57464ed",
+      "stockParts": {
+        "chassis": "chassis-user-platform-wide",
+        "controller": "controller-uno",
+        "driver": "driver-l298n",
+        "motorLeft": "motor-tt",
+        "motorRight": "motor-tt",
+        "wheelLeft": "wheel-tt65",
+        "wheelRight": "wheel-tt65",
+        "battery": "battery-2x18650",
+        "caster": "caster-swivel-21",
+        "sensor": "sensor-hcsr04",
+        "lineSensor": "lineSensor-tcrt5000-analog",
+        "topPlate": "topPlate-user-wide-copy",
+        "motorMounts": "mount-user-tt",
+        "standoffs": "standoffs-hex-30",
+        "casterRiser": "caster-riser-user",
+        "fasteners": "fasteners-m3-kit",
+        "servo": "servo-sg90",
+        "auxServo": null,
+        "powerSwitch": "power-switch",
+        "auxSwitch": "power-switch-kcd1",
+        "breadboard": "breadboard-mini170"
+      },
+      "manipulator": {
+        "kind": "articulated",
+        "profile": "standard",
+        "angles": [
+          0,
+          35,
+          70,
+          0,
+          0
+        ],
+        "targets": [
+          0,
+          35,
+          70,
+          0,
+          0
+        ],
+        "gripper": 0.65,
+        "targetGripper": 0.65,
+        "speed": 60,
+        "tool": "gripper",
+        "toolActive": false,
+        "sensors": {
+          "distance": false,
+          "color": false,
+          "keyboard": false,
+          "pointer": false
+        }
+      },
+      "field": {
+        "width": 1.2,
+        "depth": 2.4,
+        "preset": "empty",
+        "start": {
+          "x": 0,
+          "z": 0.9999999985098837,
+          "yaw": 0
+        }
+      },
+      "objects": [
+        {
+          "id": "final-ui-book",
+          "label": "Учебник · A5",
+          "type": "book",
+          "x": 0.25,
+          "z": 0.2,
+          "width": 0.148,
+          "depth": 0.21,
+          "height": 0.018,
+          "mass": 0.35000000000000003
+        },
+        {
+          "id": "final-ui-cube",
+          "label": "Лёгкий кубик · 3 см",
+          "type": "block",
+          "x": -0.25,
+          "z": 0.25,
+          "width": 0.03,
+          "depth": 0.03,
+          "height": 0.03,
+          "mass": 0.000945
+        }
+      ],
+      "physicalAssemblyPreserved": true
+    },
+    {
+      "id": "arm-parallel",
+      "stem": "arm-parallel",
+      "label": "Манипулятор · плоскопараллельный",
+      "family": "arm-parallel",
+      "file": "final-ui-arm-parallel.json",
+      "bytes": 30793,
+      "sha256": "185bb2dff2549f66bfaeccea58be6343d4bcaa7e3a0e3abb98f1aebf3a833aec",
+      "sharedPath": "/workspace/shared/final-ui-arm-parallel.json",
+      "reference": {
+        "file": "reference-local-arm-parallel.json",
+        "bytes": 38912,
+        "sha256": "9cc47e1d5b15c1dcb3302c0edf368e870d0a3e7a685a837a0efde9a4c11244cf"
+      },
+      "activeSource": "arm-parallel:simple:python",
+      "independentTextSources": 16,
+      "normalizedImport": true,
+      "blockImport": "Excluded by actual public student transport; add Blocks through UI after opening",
+      "stockRobotSha256": "9f300414e2c8512727d459921c09961cbb7539be3f13d4ec4b60b145f7c6ea44",
+      "stockParts": {
+        "chassis": "chassis-user-platform-wide",
+        "controller": "controller-uno",
+        "driver": "driver-l298n",
+        "motorLeft": "motor-tt",
+        "motorRight": "motor-tt",
+        "wheelLeft": "wheel-tt65",
+        "wheelRight": "wheel-tt65",
+        "battery": "battery-2x18650",
+        "caster": "caster-swivel-21",
+        "sensor": "sensor-hcsr04",
+        "lineSensor": "lineSensor-tcrt5000-analog",
+        "topPlate": "topPlate-user-wide-copy",
+        "motorMounts": "mount-user-tt",
+        "standoffs": "standoffs-hex-30",
+        "casterRiser": "caster-riser-user",
+        "fasteners": "fasteners-m3-kit",
+        "servo": "servo-sg90",
+        "auxServo": null,
+        "powerSwitch": "power-switch",
+        "auxSwitch": "power-switch-kcd1",
+        "breadboard": "breadboard-mini170"
+      },
+      "manipulator": {
+        "kind": "parallel",
+        "profile": "standard",
+        "angles": [
+          0,
+          35,
+          20,
+          0
+        ],
+        "targets": [
+          0,
+          35,
+          20,
+          0
+        ],
+        "gripper": 0.65,
+        "targetGripper": 0.65,
+        "speed": 60,
+        "tool": "gripper",
+        "toolActive": false,
+        "sensors": {
+          "distance": false,
+          "color": false,
+          "keyboard": false,
+          "pointer": false
+        }
+      },
+      "field": {
+        "width": 1.2,
+        "depth": 2.4,
+        "preset": "empty",
+        "start": {
+          "x": 0,
+          "z": 0.9999999985098837,
+          "yaw": 0
+        }
+      },
+      "objects": [
+        {
+          "id": "final-ui-book",
+          "label": "Учебник · A5",
+          "type": "book",
+          "x": 0.25,
+          "z": 0.2,
+          "width": 0.148,
+          "depth": 0.21,
+          "height": 0.018,
+          "mass": 0.35000000000000003
+        },
+        {
+          "id": "final-ui-cube",
+          "label": "Лёгкий кубик · 3 см",
+          "type": "block",
+          "x": -0.25,
+          "z": 0.25,
+          "width": 0.03,
+          "depth": 0.03,
+          "height": 0.03,
+          "mass": 0.000945
+        }
+      ],
+      "physicalAssemblyPreserved": true
+    },
+    {
+      "id": "arm-articulated-long",
+      "stem": "arm-articulated-long",
+      "label": "Манипулятор · угловой · большой",
+      "family": "arm-articulated-long",
+      "file": "final-ui-arm-articulated-long.json",
+      "bytes": 30808,
+      "sha256": "6c1a82c57724fa800a5160c3a7bdf2de5640ec45fc8b4038edce22c96384e942",
+      "sharedPath": "/workspace/shared/final-ui-arm-articulated-long.json",
+      "reference": {
+        "file": "reference-local-arm-articulated-long.json",
+        "bytes": 38927,
+        "sha256": "b88c3129594a02e154a7f063503a7a5a2a447de23d3281f73dc0492e856ce489"
+      },
+      "activeSource": "arm-articulated-long:simple:python",
+      "independentTextSources": 16,
+      "normalizedImport": true,
+      "blockImport": "Excluded by actual public student transport; add Blocks through UI after opening",
+      "stockRobotSha256": "d1fdcb737dd791b41faadaa676b42a0a33b879d8f9967f327a068809120a1514",
+      "stockParts": {
+        "chassis": "chassis-user-platform-wide",
+        "controller": "controller-uno",
+        "driver": "driver-l298n",
+        "motorLeft": "motor-tt",
+        "motorRight": "motor-tt",
+        "wheelLeft": "wheel-tt65",
+        "wheelRight": "wheel-tt65",
+        "battery": "battery-2x18650",
+        "caster": "caster-swivel-21",
+        "sensor": "sensor-hcsr04",
+        "lineSensor": "lineSensor-tcrt5000-analog",
+        "topPlate": "topPlate-user-wide-copy",
+        "motorMounts": "mount-user-tt",
+        "standoffs": "standoffs-hex-30",
+        "casterRiser": "caster-riser-user",
+        "fasteners": "fasteners-m3-kit",
+        "servo": "servo-sg90",
+        "auxServo": null,
+        "powerSwitch": "power-switch",
+        "auxSwitch": "power-switch-kcd1",
+        "breadboard": "breadboard-mini170"
+      },
+      "manipulator": {
+        "kind": "articulated",
+        "profile": "long-reach",
+        "angles": [
+          0,
+          35,
+          70,
+          0,
+          0
+        ],
+        "targets": [
+          0,
+          35,
+          70,
+          0,
+          0
+        ],
+        "gripper": 0.65,
+        "targetGripper": 0.65,
+        "speed": 60,
+        "tool": "gripper",
+        "toolActive": false,
+        "sensors": {
+          "distance": false,
+          "color": false,
+          "keyboard": false,
+          "pointer": false
+        }
+      },
+      "field": {
+        "width": 1.2,
+        "depth": 2.4,
+        "preset": "empty",
+        "start": {
+          "x": 0,
+          "z": 0.9999999985098837,
+          "yaw": 0
+        }
+      },
+      "objects": [
+        {
+          "id": "final-ui-book",
+          "label": "Учебник · A5",
+          "type": "book",
+          "x": 0.25,
+          "z": 0.2,
+          "width": 0.148,
+          "depth": 0.21,
+          "height": 0.018,
+          "mass": 0.35000000000000003
+        },
+        {
+          "id": "final-ui-cube",
+          "label": "Лёгкий кубик · 3 см",
+          "type": "block",
+          "x": -0.25,
+          "z": 0.25,
+          "width": 0.03,
+          "depth": 0.03,
+          "height": 0.03,
+          "mass": 0.000945
+        }
+      ],
+      "physicalAssemblyPreserved": true
+    }
+  ],
+  "uiCatalog": {
+    "variants": [
+      {
+        "id": "user",
+        "family": "mobile",
+        "label": "Авторская · TT",
+        "selectorHtml": "<select class=\"robot-preset-select\" data-robot-preset aria-label=\"Модель робота\"><option value=\"user\" selected>Авторская · TT</option><option value=\"round\" >Круглая · N20</option><option value=\"arm-articulated\" >Манипулятор · угловой</option><option value=\"arm-parallel\" >Манипулятор · плоскопараллельный</option><option value=\"custom\" >Своя сборка</option></select>",
+        "legacyLongAvailability": "ready preset"
+      },
+      {
+        "id": "round",
+        "family": "mobile",
+        "label": "Круглая · N20",
+        "selectorHtml": "<select class=\"robot-preset-select\" data-robot-preset aria-label=\"Модель робота\"><option value=\"user\" >Авторская · TT</option><option value=\"round\" selected>Круглая · N20</option><option value=\"arm-articulated\" >Манипулятор · угловой</option><option value=\"arm-parallel\" >Манипулятор · плоскопараллельный</option><option value=\"custom\" >Своя сборка</option></select>",
+        "legacyLongAvailability": "ready preset"
+      },
+      {
+        "id": "arm-articulated",
+        "family": "arm-articulated",
+        "label": "Манипулятор · угловой",
+        "selectorHtml": "<select class=\"robot-preset-select\" data-robot-preset aria-label=\"Модель робота\"><option value=\"user\" >Авторская · TT</option><option value=\"round\" >Круглая · N20</option><option value=\"arm-articulated\" selected>Манипулятор · угловой</option><option value=\"arm-parallel\" >Манипулятор · плоскопараллельный</option><option value=\"custom\" >Своя сборка</option></select>",
+        "legacyLongAvailability": "ready preset"
+      },
+      {
+        "id": "arm-parallel",
+        "family": "arm-parallel",
+        "label": "Манипулятор · плоскопараллельный",
+        "selectorHtml": "<select class=\"robot-preset-select\" data-robot-preset aria-label=\"Модель робота\"><option value=\"user\" >Авторская · TT</option><option value=\"round\" >Круглая · N20</option><option value=\"arm-articulated\" >Манипулятор · угловой</option><option value=\"arm-parallel\" selected>Манипулятор · плоскопараллельный</option><option value=\"custom\" >Своя сборка</option></select>",
+        "legacyLongAvailability": "ready preset"
+      },
+      {
+        "id": "arm-articulated-long",
+        "family": "arm-articulated-long",
+        "label": "Манипулятор · угловой · большой",
+        "selectorHtml": "<select class=\"robot-preset-select\" data-robot-preset aria-label=\"Модель робота\"><option value=\"user\" >Авторская · TT</option><option value=\"round\" >Круглая · N20</option><option value=\"arm-articulated\" >Манипулятор · угловой</option><option value=\"arm-parallel\" >Манипулятор · плоскопараллельный</option><option value=\"arm-articulated-long\" selected>Манипулятор · угловой · большой</option><option value=\"custom\" >Своя сборка</option></select>",
+        "legacyLongAvailability": "Appears only while long arm is already loaded; return via existing full field task or this import"
+      }
+    ],
+    "fields": [
+      {
+        "id": "lab",
+        "label": "Полигон",
+        "size": "2,4 × 2,4 м",
+        "openLabel": "Открыть поле: Полигон",
+        "taskLabel": "Загрузить задание целиком: Полигон"
+      },
+      {
+        "id": "campus-v24",
+        "label": "Большой испытательный полигон · 10 × 10",
+        "size": "10 × 10 м",
+        "openLabel": "Открыть поле: Большой испытательный полигон · 10 × 10",
+        "taskLabel": "Загрузить задание целиком: Большой испытательный полигон · 10 × 10"
+      },
+      {
+        "id": "arm-articulated",
+        "label": "Угловой · кубики",
+        "size": "Круглый стол · Ø 1,2 м",
+        "openLabel": "Открыть поле: Угловой · кубики",
+        "taskLabel": "Загрузить задание целиком: Угловой · кубики"
+      },
+      {
+        "id": "arm-parallel",
+        "label": "Параллельный · кубики",
+        "size": "Круглый стол · Ø 1,2 м",
+        "openLabel": "Открыть поле: Параллельный · кубики",
+        "taskLabel": "Загрузить задание целиком: Параллельный · кубики"
+      },
+      {
+        "id": "arm-articulated-long",
+        "label": "Длиннорычажный · кубики",
+        "size": "Круглый стол · Ø 1,4 м",
+        "openLabel": "Открыть поле: Длиннорычажный · кубики",
+        "taskLabel": "Загрузить задание целиком: Длиннорычажный · кубики"
+      },
+      {
+        "id": "arm-articulated-draw",
+        "label": "Угловой · рисунок",
+        "size": "Круглый стол · Ø 1,2 м",
+        "openLabel": "Открыть поле: Угловой · рисунок",
+        "taskLabel": "Загрузить задание целиком: Угловой · рисунок"
+      },
+      {
+        "id": "arm-parallel-draw",
+        "label": "Параллельный · рисунок",
+        "size": "Круглый стол · Ø 1,2 м",
+        "openLabel": "Открыть поле: Параллельный · рисунок",
+        "taskLabel": "Загрузить задание целиком: Параллельный · рисунок"
+      },
+      {
+        "id": "arm-articulated-long-draw",
+        "label": "Длиннорычажный · рисунок",
+        "size": "Круглый стол · Ø 1,4 м",
+        "openLabel": "Открыть поле: Длиннорычажный · рисунок",
+        "taskLabel": "Загрузить задание целиком: Длиннорычажный · рисунок"
+      },
+      {
+        "id": "arm-articulated-sort",
+        "label": "Угловой · сортировка",
+        "size": "Круглый стол · Ø 1,2 м",
+        "openLabel": "Открыть поле: Угловой · сортировка",
+        "taskLabel": "Загрузить задание целиком: Угловой · сортировка"
+      },
+      {
+        "id": "arm-parallel-sort",
+        "label": "Параллельный · сортировка",
+        "size": "Круглый стол · Ø 1,2 м",
+        "openLabel": "Открыть поле: Параллельный · сортировка",
+        "taskLabel": "Загрузить задание целиком: Параллельный · сортировка"
+      },
+      {
+        "id": "arm-articulated-long-sort",
+        "label": "Длиннорычажный · сортировка",
+        "size": "Круглый стол · Ø 1,4 м",
+        "openLabel": "Открыть поле: Длиннорычажный · сортировка",
+        "taskLabel": "Загрузить задание целиком: Длиннорычажный · сортировка"
+      }
+    ],
+    "examples": [
+      {
+        "id": "v24-forward-time",
+        "title": "Вперёд · команды по порядку",
+        "controls": [
+          "simple"
+        ],
+        "family": "mobile",
+        "summaries": {
+          "mobile": {
+            "exampleId": "v24-forward-time",
+            "fieldId": "campus-v24",
+            "fieldLabel": "Большой испытательный полигон · 10 × 10",
+            "fieldSize": "10 × 10 м",
+            "control": "simple",
+            "mode": "python",
+            "sourceLabel": "Python",
+            "family": "mobile",
+            "robot": {
+              "family": "mobile",
+              "variant": "user",
+              "chassisId": "chassis-user-platform-wide",
+              "label": "Авторский · TT"
+            },
+            "start": "Старт A1 на поле «Большой испытательный полигон · 10 × 10»; штатное направление задания.",
+            "requiredSensors": [],
+            "sensors": "Датчики и внешние устройства ввода не требуются.",
+            "circuit": {
+              "powered": true,
+              "motorLeft": true,
+              "motorRight": true,
+              "sensorConnected": true,
+              "lineSensorConnected": true,
+              "powerSwitchOn": true,
+              "accessoryPowerOn": true
+            },
+            "description": "Поле «Большой испытательный полигон · 10 × 10» (10 × 10 м). Сборка: Авторский · TT. Старт A1 на поле «Большой испытательный полигон · 10 × 10»; штатное направление задания. Управление: Простое управление. Источник: Python — «Вперёд · команды по порядку». Датчики и ввод для программы: Датчики и внешние устройства ввода не требуются. Фиксированная схема включена: основное и дополнительное питание, моторы и соединения датчиков. Запуск — отдельным действием. Несовместимая сборка будет отклонена без замены проекта."
+          },
+          "arm-articulated": {
+            "exampleId": "v24-forward-time",
+            "fieldId": "campus-v24",
+            "fieldLabel": "Большой испытательный полигон · 10 × 10",
+            "fieldSize": "10 × 10 м",
+            "control": "simple",
+            "mode": "python",
+            "sourceLabel": "Python",
+            "family": "mobile",
+            "robot": {
+              "family": "mobile",
+              "variant": "user",
+              "chassisId": "chassis-user-platform-wide",
+              "label": "Авторский · TT"
+            },
+            "start": "Старт A1 на поле «Большой испытательный полигон · 10 × 10»; штатное направление задания.",
+            "requiredSensors": [],
+            "sensors": "Датчики и внешние устройства ввода не требуются.",
+            "circuit": {
+              "powered": true,
+              "motorLeft": true,
+              "motorRight": true,
+              "sensorConnected": true,
+              "lineSensorConnected": true,
+              "powerSwitchOn": true,
+              "accessoryPowerOn": true
+            },
+            "description": "Поле «Большой испытательный полигон · 10 × 10» (10 × 10 м). Сборка: Авторский · TT. Старт A1 на поле «Большой испытательный полигон · 10 × 10»; штатное направление задания. Управление: Простое управление. Источник: Python — «Вперёд · команды по порядку». Датчики и ввод для программы: Датчики и внешние устройства ввода не требуются. Фиксированная схема включена: основное и дополнительное питание, моторы и соединения датчиков. Запуск — отдельным действием. Несовместимая сборка будет отклонена без замены проекта."
+          },
+          "arm-parallel": {
+            "exampleId": "v24-forward-time",
+            "fieldId": "campus-v24",
+            "fieldLabel": "Большой испытательный полигон · 10 × 10",
+            "fieldSize": "10 × 10 м",
+            "control": "simple",
+            "mode": "python",
+            "sourceLabel": "Python",
+            "family": "mobile",
+            "robot": {
+              "family": "mobile",
+              "variant": "user",
+              "chassisId": "chassis-user-platform-wide",
+              "label": "Авторский · TT"
+            },
+            "start": "Старт A1 на поле «Большой испытательный полигон · 10 × 10»; штатное направление задания.",
+            "requiredSensors": [],
+            "sensors": "Датчики и внешние устройства ввода не требуются.",
+            "circuit": {
+              "powered": true,
+              "motorLeft": true,
+              "motorRight": true,
+              "sensorConnected": true,
+              "lineSensorConnected": true,
+              "powerSwitchOn": true,
+              "accessoryPowerOn": true
+            },
+            "description": "Поле «Большой испытательный полигон · 10 × 10» (10 × 10 м). Сборка: Авторский · TT. Старт A1 на поле «Большой испытательный полигон · 10 × 10»; штатное направление задания. Управление: Простое управление. Источник: Python — «Вперёд · команды по порядку». Датчики и ввод для программы: Датчики и внешние устройства ввода не требуются. Фиксированная схема включена: основное и дополнительное питание, моторы и соединения датчиков. Запуск — отдельным действием. Несовместимая сборка будет отклонена без замены проекта."
+          },
+          "arm-articulated-long": {
+            "exampleId": "v24-forward-time",
+            "fieldId": "campus-v24",
+            "fieldLabel": "Большой испытательный полигон · 10 × 10",
+            "fieldSize": "10 × 10 м",
+            "control": "simple",
+            "mode": "python",
+            "sourceLabel": "Python",
+            "family": "mobile",
+            "robot": {
+              "family": "mobile",
+              "variant": "user",
+              "chassisId": "chassis-user-platform-wide",
+              "label": "Авторский · TT"
+            },
+            "start": "Старт A1 на поле «Большой испытательный полигон · 10 × 10»; штатное направление задания.",
+            "requiredSensors": [],
+            "sensors": "Датчики и внешние устройства ввода не требуются.",
+            "circuit": {
+              "powered": true,
+              "motorLeft": true,
+              "motorRight": true,
+              "sensorConnected": true,
+              "lineSensorConnected": true,
+              "powerSwitchOn": true,
+              "accessoryPowerOn": true
+            },
+            "description": "Поле «Большой испытательный полигон · 10 × 10» (10 × 10 м). Сборка: Авторский · TT. Старт A1 на поле «Большой испытательный полигон · 10 × 10»; штатное направление задания. Управление: Простое управление. Источник: Python — «Вперёд · команды по порядку». Датчики и ввод для программы: Датчики и внешние устройства ввода не требуются. Фиксированная схема включена: основное и дополнительное питание, моторы и соединения датчиков. Запуск — отдельным действием. Несовместимая сборка будет отклонена без замены проекта."
+          }
+        }
+      },
+      {
+        "id": "encoder-one-turn",
+        "title": "Один оборот колёс",
+        "controls": [
+          "simple"
+        ],
+        "family": "mobile",
+        "summaries": {
+          "mobile": {
+            "exampleId": "encoder-one-turn",
+            "fieldId": "empty",
+            "fieldLabel": "Пустое поле",
+            "fieldSize": "1,2 × 2,4 м",
+            "control": "simple",
+            "mode": "python",
+            "sourceLabel": "Python",
+            "family": "mobile",
+            "robot": {
+              "family": "mobile",
+              "variant": "user",
+              "chassisId": "chassis-user-platform-wide",
+              "label": "Авторский · TT"
+            },
+            "start": "Штатный старт у короткого края пустого поля, носом вдоль длинной стороны; за корпусом оставлено 100 мм.",
+            "requiredSensors": [
+              "motor"
+            ],
+            "sensors": "виртуальные энкодеры колёс.",
+            "circuit": {
+              "powered": true,
+              "motorLeft": true,
+              "motorRight": true,
+              "sensorConnected": true,
+              "lineSensorConnected": true,
+              "powerSwitchOn": true,
+              "accessoryPowerOn": true
+            },
+            "description": "Поле «Пустое поле» (1,2 × 2,4 м). Сборка: Авторский · TT. Штатный старт у короткого края пустого поля, носом вдоль длинной стороны; за корпусом оставлено 100 мм. Управление: Простое управление. Источник: Python — «Один оборот колёс». Датчики и ввод для программы: виртуальные энкодеры колёс. Фиксированная схема включена: основное и дополнительное питание, моторы и соединения датчиков. Запуск — отдельным действием. Несовместимая сборка будет отклонена без замены проекта."
+          },
+          "arm-articulated": {
+            "exampleId": "encoder-one-turn",
+            "fieldId": "empty",
+            "fieldLabel": "Пустое поле",
+            "fieldSize": "1,2 × 2,4 м",
+            "control": "simple",
+            "mode": "python",
+            "sourceLabel": "Python",
+            "family": "mobile",
+            "robot": {
+              "family": "mobile",
+              "variant": "user",
+              "chassisId": "chassis-user-platform-wide",
+              "label": "Авторский · TT"
+            },
+            "start": "Штатный старт у короткого края пустого поля, носом вдоль длинной стороны; за корпусом оставлено 100 мм.",
+            "requiredSensors": [
+              "motor"
+            ],
+            "sensors": "виртуальные энкодеры колёс.",
+            "circuit": {
+              "powered": true,
+              "motorLeft": true,
+              "motorRight": true,
+              "sensorConnected": true,
+              "lineSensorConnected": true,
+              "powerSwitchOn": true,
+              "accessoryPowerOn": true
+            },
+            "description": "Поле «Пустое поле» (1,2 × 2,4 м). Сборка: Авторский · TT. Штатный старт у короткого края пустого поля, носом вдоль длинной стороны; за корпусом оставлено 100 мм. Управление: Простое управление. Источник: Python — «Один оборот колёс». Датчики и ввод для программы: виртуальные энкодеры колёс. Фиксированная схема включена: основное и дополнительное питание, моторы и соединения датчиков. Запуск — отдельным действием. Несовместимая сборка будет отклонена без замены проекта."
+          },
+          "arm-parallel": {
+            "exampleId": "encoder-one-turn",
+            "fieldId": "empty",
+            "fieldLabel": "Пустое поле",
+            "fieldSize": "1,2 × 2,4 м",
+            "control": "simple",
+            "mode": "python",
+            "sourceLabel": "Python",
+            "family": "mobile",
+            "robot": {
+              "family": "mobile",
+              "variant": "user",
+              "chassisId": "chassis-user-platform-wide",
+              "label": "Авторский · TT"
+            },
+            "start": "Штатный старт у короткого края пустого поля, носом вдоль длинной стороны; за корпусом оставлено 100 мм.",
+            "requiredSensors": [
+              "motor"
+            ],
+            "sensors": "виртуальные энкодеры колёс.",
+            "circuit": {
+              "powered": true,
+              "motorLeft": true,
+              "motorRight": true,
+              "sensorConnected": true,
+              "lineSensorConnected": true,
+              "powerSwitchOn": true,
+              "accessoryPowerOn": true
+            },
+            "description": "Поле «Пустое поле» (1,2 × 2,4 м). Сборка: Авторский · TT. Штатный старт у короткого края пустого поля, носом вдоль длинной стороны; за корпусом оставлено 100 мм. Управление: Простое управление. Источник: Python — «Один оборот колёс». Датчики и ввод для программы: виртуальные энкодеры колёс. Фиксированная схема включена: основное и дополнительное питание, моторы и соединения датчиков. Запуск — отдельным действием. Несовместимая сборка будет отклонена без замены проекта."
+          },
+          "arm-articulated-long": {
+            "exampleId": "encoder-one-turn",
+            "fieldId": "empty",
+            "fieldLabel": "Пустое поле",
+            "fieldSize": "1,2 × 2,4 м",
+            "control": "simple",
+            "mode": "python",
+            "sourceLabel": "Python",
+            "family": "mobile",
+            "robot": {
+              "family": "mobile",
+              "variant": "user",
+              "chassisId": "chassis-user-platform-wide",
+              "label": "Авторский · TT"
+            },
+            "start": "Штатный старт у короткого края пустого поля, носом вдоль длинной стороны; за корпусом оставлено 100 мм.",
+            "requiredSensors": [
+              "motor"
+            ],
+            "sensors": "виртуальные энкодеры колёс.",
+            "circuit": {
+              "powered": true,
+              "motorLeft": true,
+              "motorRight": true,
+              "sensorConnected": true,
+              "lineSensorConnected": true,
+              "powerSwitchOn": true,
+              "accessoryPowerOn": true
+            },
+            "description": "Поле «Пустое поле» (1,2 × 2,4 м). Сборка: Авторский · TT. Штатный старт у короткого края пустого поля, носом вдоль длинной стороны; за корпусом оставлено 100 мм. Управление: Простое управление. Источник: Python — «Один оборот колёс». Датчики и ввод для программы: виртуальные энкодеры колёс. Фиксированная схема включена: основное и дополнительное питание, моторы и соединения датчиков. Запуск — отдельным действием. Несовместимая сборка будет отклонена без замены проекта."
+          }
+        }
+      },
+      {
+        "id": "arm-wave",
+        "title": "Манипулятор · безопасная волна",
+        "controls": [
+          "simple",
+          "arduino"
+        ],
+        "family": "arm",
+        "summaries": {
+          "mobile": {
+            "exampleId": "arm-wave",
+            "fieldId": "arm-articulated",
+            "fieldLabel": "Угловой · кубики",
+            "fieldSize": "Круглый стол · Ø 1,2 м",
+            "control": "simple",
+            "mode": "python",
+            "sourceLabel": "Python",
+            "family": "arm-articulated",
+            "robot": {
+              "family": "arm-articulated",
+              "variant": "articulated",
+              "kind": "articulated",
+              "profile": "standard",
+              "label": "Угловой",
+              "tool": "suction"
+            },
+            "start": "Старт: основание в центре круглого стола; начальная поза выбранного задания для манипулятора «Угловой».",
+            "requiredSensors": [],
+            "sensors": "Датчики и внешние устройства ввода не требуются.",
+            "circuit": {
+              "powered": true,
+              "motorLeft": true,
+              "motorRight": true,
+              "sensorConnected": true,
+              "lineSensorConnected": true,
+              "powerSwitchOn": true,
+              "accessoryPowerOn": true
+            },
+            "description": "Поле «Угловой · кубики» (Круглый стол · Ø 1,2 м). Сборка: Угловой; инструмент — присоска. Старт: основание в центре круглого стола; начальная поза выбранного задания для манипулятора «Угловой». Управление: Простое управление. Источник: Python — «Манипулятор · безопасная волна». Датчики и ввод для программы: Датчики и внешние устройства ввода не требуются. Фиксированная схема включена: основное и дополнительное питание, моторы и соединения датчиков. Запуск — отдельным действием. Несовместимая сборка будет отклонена без замены проекта."
+          },
+          "arm-articulated": {
+            "exampleId": "arm-wave",
+            "fieldId": "arm-articulated",
+            "fieldLabel": "Угловой · кубики",
+            "fieldSize": "Круглый стол · Ø 1,2 м",
+            "control": "simple",
+            "mode": "python",
+            "sourceLabel": "Python",
+            "family": "arm-articulated",
+            "robot": {
+              "family": "arm-articulated",
+              "variant": "articulated",
+              "kind": "articulated",
+              "profile": "standard",
+              "label": "Угловой",
+              "tool": "suction"
+            },
+            "start": "Старт: основание в центре круглого стола; начальная поза выбранного задания для манипулятора «Угловой».",
+            "requiredSensors": [],
+            "sensors": "Датчики и внешние устройства ввода не требуются.",
+            "circuit": {
+              "powered": true,
+              "motorLeft": true,
+              "motorRight": true,
+              "sensorConnected": true,
+              "lineSensorConnected": true,
+              "powerSwitchOn": true,
+              "accessoryPowerOn": true
+            },
+            "description": "Поле «Угловой · кубики» (Круглый стол · Ø 1,2 м). Сборка: Угловой; инструмент — присоска. Старт: основание в центре круглого стола; начальная поза выбранного задания для манипулятора «Угловой». Управление: Простое управление. Источник: Python — «Манипулятор · безопасная волна». Датчики и ввод для программы: Датчики и внешние устройства ввода не требуются. Фиксированная схема включена: основное и дополнительное питание, моторы и соединения датчиков. Запуск — отдельным действием. Несовместимая сборка будет отклонена без замены проекта."
+          },
+          "arm-parallel": {
+            "exampleId": "arm-wave",
+            "fieldId": "arm-parallel",
+            "fieldLabel": "Параллельный · кубики",
+            "fieldSize": "Круглый стол · Ø 1,2 м",
+            "control": "simple",
+            "mode": "python",
+            "sourceLabel": "Python",
+            "family": "arm-parallel",
+            "robot": {
+              "family": "arm-parallel",
+              "variant": "parallel",
+              "kind": "parallel",
+              "profile": "standard",
+              "label": "Параллельный",
+              "tool": "suction"
+            },
+            "start": "Старт: основание в центре круглого стола; начальная поза выбранного задания для манипулятора «Параллельный».",
+            "requiredSensors": [],
+            "sensors": "Датчики и внешние устройства ввода не требуются.",
+            "circuit": {
+              "powered": true,
+              "motorLeft": true,
+              "motorRight": true,
+              "sensorConnected": true,
+              "lineSensorConnected": true,
+              "powerSwitchOn": true,
+              "accessoryPowerOn": true
+            },
+            "description": "Поле «Параллельный · кубики» (Круглый стол · Ø 1,2 м). Сборка: Параллельный; инструмент — присоска. Старт: основание в центре круглого стола; начальная поза выбранного задания для манипулятора «Параллельный». Управление: Простое управление. Источник: Python — «Манипулятор · безопасная волна». Датчики и ввод для программы: Датчики и внешние устройства ввода не требуются. Фиксированная схема включена: основное и дополнительное питание, моторы и соединения датчиков. Запуск — отдельным действием. Несовместимая сборка будет отклонена без замены проекта."
+          },
+          "arm-articulated-long": {
+            "exampleId": "arm-wave",
+            "fieldId": "arm-articulated-long",
+            "fieldLabel": "Длиннорычажный · кубики",
+            "fieldSize": "Круглый стол · Ø 1,4 м",
+            "control": "simple",
+            "mode": "python",
+            "sourceLabel": "Python",
+            "family": "arm-articulated-long",
+            "robot": {
+              "family": "arm-articulated-long",
+              "variant": "articulated-long",
+              "kind": "articulated",
+              "profile": "long-reach",
+              "label": "Длиннорычажный",
+              "tool": "suction"
+            },
+            "start": "Старт: основание в центре круглого стола; начальная поза выбранного задания для манипулятора «Длиннорычажный».",
+            "requiredSensors": [],
+            "sensors": "Датчики и внешние устройства ввода не требуются.",
+            "circuit": {
+              "powered": true,
+              "motorLeft": true,
+              "motorRight": true,
+              "sensorConnected": true,
+              "lineSensorConnected": true,
+              "powerSwitchOn": true,
+              "accessoryPowerOn": true
+            },
+            "description": "Поле «Длиннорычажный · кубики» (Круглый стол · Ø 1,4 м). Сборка: Длиннорычажный; инструмент — присоска. Старт: основание в центре круглого стола; начальная поза выбранного задания для манипулятора «Длиннорычажный». Управление: Простое управление. Источник: Python — «Манипулятор · безопасная волна». Датчики и ввод для программы: Датчики и внешние устройства ввода не требуются. Фиксированная схема включена: основное и дополнительное питание, моторы и соединения датчиков. Запуск — отдельным действием. Несовместимая сборка будет отклонена без замены проекта."
+          }
+        }
+      },
+      {
+        "id": "arm-grip",
+        "title": "Манипулятор · цикл схвата",
+        "controls": [
+          "simple",
+          "arduino"
+        ],
+        "family": "arm",
+        "summaries": {
+          "mobile": {
+            "exampleId": "arm-grip",
+            "fieldId": "arm-articulated",
+            "fieldLabel": "Угловой · кубики",
+            "fieldSize": "Круглый стол · Ø 1,2 м",
+            "control": "simple",
+            "mode": "python",
+            "sourceLabel": "Python",
+            "family": "arm-articulated",
+            "robot": {
+              "family": "arm-articulated",
+              "variant": "articulated",
+              "kind": "articulated",
+              "profile": "standard",
+              "label": "Угловой",
+              "tool": "gripper"
+            },
+            "start": "Старт: основание в центре круглого стола; начальная поза выбранного задания для манипулятора «Угловой».",
+            "requiredSensors": [],
+            "sensors": "Датчики и внешние устройства ввода не требуются.",
+            "circuit": {
+              "powered": true,
+              "motorLeft": true,
+              "motorRight": true,
+              "sensorConnected": true,
+              "lineSensorConnected": true,
+              "powerSwitchOn": true,
+              "accessoryPowerOn": true
+            },
+            "description": "Поле «Угловой · кубики» (Круглый стол · Ø 1,2 м). Сборка: Угловой; инструмент — клешня. Старт: основание в центре круглого стола; начальная поза выбранного задания для манипулятора «Угловой». Управление: Простое управление. Источник: Python — «Манипулятор · цикл схвата». Датчики и ввод для программы: Датчики и внешние устройства ввода не требуются. Фиксированная схема включена: основное и дополнительное питание, моторы и соединения датчиков. Запуск — отдельным действием. Несовместимая сборка будет отклонена без замены проекта."
+          },
+          "arm-articulated": {
+            "exampleId": "arm-grip",
+            "fieldId": "arm-articulated",
+            "fieldLabel": "Угловой · кубики",
+            "fieldSize": "Круглый стол · Ø 1,2 м",
+            "control": "simple",
+            "mode": "python",
+            "sourceLabel": "Python",
+            "family": "arm-articulated",
+            "robot": {
+              "family": "arm-articulated",
+              "variant": "articulated",
+              "kind": "articulated",
+              "profile": "standard",
+              "label": "Угловой",
+              "tool": "gripper"
+            },
+            "start": "Старт: основание в центре круглого стола; начальная поза выбранного задания для манипулятора «Угловой».",
+            "requiredSensors": [],
+            "sensors": "Датчики и внешние устройства ввода не требуются.",
+            "circuit": {
+              "powered": true,
+              "motorLeft": true,
+              "motorRight": true,
+              "sensorConnected": true,
+              "lineSensorConnected": true,
+              "powerSwitchOn": true,
+              "accessoryPowerOn": true
+            },
+            "description": "Поле «Угловой · кубики» (Круглый стол · Ø 1,2 м). Сборка: Угловой; инструмент — клешня. Старт: основание в центре круглого стола; начальная поза выбранного задания для манипулятора «Угловой». Управление: Простое управление. Источник: Python — «Манипулятор · цикл схвата». Датчики и ввод для программы: Датчики и внешние устройства ввода не требуются. Фиксированная схема включена: основное и дополнительное питание, моторы и соединения датчиков. Запуск — отдельным действием. Несовместимая сборка будет отклонена без замены проекта."
+          },
+          "arm-parallel": {
+            "exampleId": "arm-grip",
+            "fieldId": "arm-parallel",
+            "fieldLabel": "Параллельный · кубики",
+            "fieldSize": "Круглый стол · Ø 1,2 м",
+            "control": "simple",
+            "mode": "python",
+            "sourceLabel": "Python",
+            "family": "arm-parallel",
+            "robot": {
+              "family": "arm-parallel",
+              "variant": "parallel",
+              "kind": "parallel",
+              "profile": "standard",
+              "label": "Параллельный",
+              "tool": "gripper"
+            },
+            "start": "Старт: основание в центре круглого стола; начальная поза выбранного задания для манипулятора «Параллельный».",
+            "requiredSensors": [],
+            "sensors": "Датчики и внешние устройства ввода не требуются.",
+            "circuit": {
+              "powered": true,
+              "motorLeft": true,
+              "motorRight": true,
+              "sensorConnected": true,
+              "lineSensorConnected": true,
+              "powerSwitchOn": true,
+              "accessoryPowerOn": true
+            },
+            "description": "Поле «Параллельный · кубики» (Круглый стол · Ø 1,2 м). Сборка: Параллельный; инструмент — клешня. Старт: основание в центре круглого стола; начальная поза выбранного задания для манипулятора «Параллельный». Управление: Простое управление. Источник: Python — «Манипулятор · цикл схвата». Датчики и ввод для программы: Датчики и внешние устройства ввода не требуются. Фиксированная схема включена: основное и дополнительное питание, моторы и соединения датчиков. Запуск — отдельным действием. Несовместимая сборка будет отклонена без замены проекта."
+          },
+          "arm-articulated-long": {
+            "exampleId": "arm-grip",
+            "fieldId": "arm-articulated-long",
+            "fieldLabel": "Длиннорычажный · кубики",
+            "fieldSize": "Круглый стол · Ø 1,4 м",
+            "control": "simple",
+            "mode": "python",
+            "sourceLabel": "Python",
+            "family": "arm-articulated-long",
+            "robot": {
+              "family": "arm-articulated-long",
+              "variant": "articulated-long",
+              "kind": "articulated",
+              "profile": "long-reach",
+              "label": "Длиннорычажный",
+              "tool": "gripper"
+            },
+            "start": "Старт: основание в центре круглого стола; начальная поза выбранного задания для манипулятора «Длиннорычажный».",
+            "requiredSensors": [],
+            "sensors": "Датчики и внешние устройства ввода не требуются.",
+            "circuit": {
+              "powered": true,
+              "motorLeft": true,
+              "motorRight": true,
+              "sensorConnected": true,
+              "lineSensorConnected": true,
+              "powerSwitchOn": true,
+              "accessoryPowerOn": true
+            },
+            "description": "Поле «Длиннорычажный · кубики» (Круглый стол · Ø 1,4 м). Сборка: Длиннорычажный; инструмент — клешня. Старт: основание в центре круглого стола; начальная поза выбранного задания для манипулятора «Длиннорычажный». Управление: Простое управление. Источник: Python — «Манипулятор · цикл схвата». Датчики и ввод для программы: Датчики и внешние устройства ввода не требуются. Фиксированная схема включена: основное и дополнительное питание, моторы и соединения датчиков. Запуск — отдельным действием. Несовместимая сборка будет отклонена без замены проекта."
+          }
+        }
+      },
+      {
+        "id": "v24-arm-one",
+        "title": "Один кубик · подход и перенос",
+        "controls": [
+          "simple"
+        ],
+        "family": "arm",
+        "summaries": {
+          "mobile": {
+            "exampleId": "v24-arm-one",
+            "fieldId": "campus-arm-articulated-v24",
+            "fieldLabel": "Мастерская · угловой",
+            "fieldSize": "Круглый стол · Ø 1,2 м",
+            "control": "simple",
+            "mode": "python",
+            "sourceLabel": "Python",
+            "family": "arm-articulated",
+            "robot": {
+              "family": "arm-articulated",
+              "variant": "articulated",
+              "kind": "articulated",
+              "profile": "standard",
+              "label": "Угловой",
+              "tool": "suction"
+            },
+            "start": "Старт M1: основание в центре круглого стола; начальная поза выбранного задания для манипулятора «Угловой».",
+            "requiredSensors": [],
+            "sensors": "Датчики и внешние устройства ввода не требуются.",
+            "circuit": {
+              "powered": true,
+              "motorLeft": true,
+              "motorRight": true,
+              "sensorConnected": true,
+              "lineSensorConnected": true,
+              "powerSwitchOn": true,
+              "accessoryPowerOn": true
+            },
+            "description": "Поле «Мастерская · угловой» (Круглый стол · Ø 1,2 м). Сборка: Угловой; инструмент — присоска. Старт M1: основание в центре круглого стола; начальная поза выбранного задания для манипулятора «Угловой». Управление: Простое управление. Источник: Python — «Один кубик · подход и перенос». Датчики и ввод для программы: Датчики и внешние устройства ввода не требуются. Фиксированная схема включена: основное и дополнительное питание, моторы и соединения датчиков. Запуск — отдельным действием. Несовместимая сборка будет отклонена без замены проекта."
+          },
+          "arm-articulated": {
+            "exampleId": "v24-arm-one",
+            "fieldId": "campus-arm-articulated-v24",
+            "fieldLabel": "Мастерская · угловой",
+            "fieldSize": "Круглый стол · Ø 1,2 м",
+            "control": "simple",
+            "mode": "python",
+            "sourceLabel": "Python",
+            "family": "arm-articulated",
+            "robot": {
+              "family": "arm-articulated",
+              "variant": "articulated",
+              "kind": "articulated",
+              "profile": "standard",
+              "label": "Угловой",
+              "tool": "suction"
+            },
+            "start": "Старт M1: основание в центре круглого стола; начальная поза выбранного задания для манипулятора «Угловой».",
+            "requiredSensors": [],
+            "sensors": "Датчики и внешние устройства ввода не требуются.",
+            "circuit": {
+              "powered": true,
+              "motorLeft": true,
+              "motorRight": true,
+              "sensorConnected": true,
+              "lineSensorConnected": true,
+              "powerSwitchOn": true,
+              "accessoryPowerOn": true
+            },
+            "description": "Поле «Мастерская · угловой» (Круглый стол · Ø 1,2 м). Сборка: Угловой; инструмент — присоска. Старт M1: основание в центре круглого стола; начальная поза выбранного задания для манипулятора «Угловой». Управление: Простое управление. Источник: Python — «Один кубик · подход и перенос». Датчики и ввод для программы: Датчики и внешние устройства ввода не требуются. Фиксированная схема включена: основное и дополнительное питание, моторы и соединения датчиков. Запуск — отдельным действием. Несовместимая сборка будет отклонена без замены проекта."
+          },
+          "arm-parallel": {
+            "exampleId": "v24-arm-one",
+            "fieldId": "campus-arm-parallel-v24",
+            "fieldLabel": "Мастерская · параллельный",
+            "fieldSize": "Круглый стол · Ø 1,2 м",
+            "control": "simple",
+            "mode": "python",
+            "sourceLabel": "Python",
+            "family": "arm-parallel",
+            "robot": {
+              "family": "arm-parallel",
+              "variant": "parallel",
+              "kind": "parallel",
+              "profile": "standard",
+              "label": "Параллельный",
+              "tool": "suction"
+            },
+            "start": "Старт M1: основание в центре круглого стола; начальная поза выбранного задания для манипулятора «Параллельный».",
+            "requiredSensors": [],
+            "sensors": "Датчики и внешние устройства ввода не требуются.",
+            "circuit": {
+              "powered": true,
+              "motorLeft": true,
+              "motorRight": true,
+              "sensorConnected": true,
+              "lineSensorConnected": true,
+              "powerSwitchOn": true,
+              "accessoryPowerOn": true
+            },
+            "description": "Поле «Мастерская · параллельный» (Круглый стол · Ø 1,2 м). Сборка: Параллельный; инструмент — присоска. Старт M1: основание в центре круглого стола; начальная поза выбранного задания для манипулятора «Параллельный». Управление: Простое управление. Источник: Python — «Один кубик · подход и перенос». Датчики и ввод для программы: Датчики и внешние устройства ввода не требуются. Фиксированная схема включена: основное и дополнительное питание, моторы и соединения датчиков. Запуск — отдельным действием. Несовместимая сборка будет отклонена без замены проекта."
+          },
+          "arm-articulated-long": {
+            "exampleId": "v24-arm-one",
+            "fieldId": "campus-arm-articulated-v24",
+            "fieldLabel": "Мастерская · угловой",
+            "fieldSize": "Круглый стол · Ø 1,2 м",
+            "control": "simple",
+            "mode": "python",
+            "sourceLabel": "Python",
+            "family": "arm-articulated-long",
+            "robot": {
+              "family": "arm-articulated-long",
+              "variant": "articulated-long",
+              "kind": "articulated",
+              "profile": "long-reach",
+              "label": "Длиннорычажный",
+              "tool": "suction"
+            },
+            "start": "Старт M1: основание в центре круглого стола; начальная поза выбранного задания для манипулятора «Длиннорычажный».",
+            "requiredSensors": [],
+            "sensors": "Датчики и внешние устройства ввода не требуются.",
+            "circuit": {
+              "powered": true,
+              "motorLeft": true,
+              "motorRight": true,
+              "sensorConnected": true,
+              "lineSensorConnected": true,
+              "powerSwitchOn": true,
+              "accessoryPowerOn": true
+            },
+            "description": "Поле «Мастерская · угловой» (Круглый стол · Ø 1,2 м). Сборка: Длиннорычажный; инструмент — присоска. Старт M1: основание в центре круглого стола; начальная поза выбранного задания для манипулятора «Длиннорычажный». Управление: Простое управление. Источник: Python — «Один кубик · подход и перенос». Датчики и ввод для программы: Датчики и внешние устройства ввода не требуются. Фиксированная схема включена: основное и дополнительное питание, моторы и соединения датчиков. Запуск — отдельным действием. Несовместимая сборка будет отклонена без замены проекта."
+          }
+        }
+      },
+      {
+        "id": "v24-arm-draw",
+        "title": "Перо · контур по точкам",
+        "controls": [
+          "simple"
+        ],
+        "family": "arm",
+        "summaries": {
+          "mobile": {
+            "exampleId": "v24-arm-draw",
+            "fieldId": "campus-arm-articulated-v24",
+            "fieldLabel": "Мастерская · угловой",
+            "fieldSize": "Круглый стол · Ø 1,2 м",
+            "control": "simple",
+            "mode": "python",
+            "sourceLabel": "Python",
+            "family": "arm-articulated",
+            "robot": {
+              "family": "arm-articulated",
+              "variant": "articulated",
+              "kind": "articulated",
+              "profile": "standard",
+              "label": "Угловой",
+              "tool": "pen"
+            },
+            "start": "Старт M1: основание в центре круглого стола; начальная поза выбранного задания для манипулятора «Угловой».",
+            "requiredSensors": [],
+            "sensors": "Датчики и внешние устройства ввода не требуются.",
+            "circuit": {
+              "powered": true,
+              "motorLeft": true,
+              "motorRight": true,
+              "sensorConnected": true,
+              "lineSensorConnected": true,
+              "powerSwitchOn": true,
+              "accessoryPowerOn": true
+            },
+            "description": "Поле «Мастерская · угловой» (Круглый стол · Ø 1,2 м). Сборка: Угловой; инструмент — перо. Старт M1: основание в центре круглого стола; начальная поза выбранного задания для манипулятора «Угловой». Управление: Простое управление. Источник: Python — «Перо · контур по точкам». Датчики и ввод для программы: Датчики и внешние устройства ввода не требуются. Фиксированная схема включена: основное и дополнительное питание, моторы и соединения датчиков. Запуск — отдельным действием. Несовместимая сборка будет отклонена без замены проекта."
+          },
+          "arm-articulated": {
+            "exampleId": "v24-arm-draw",
+            "fieldId": "campus-arm-articulated-v24",
+            "fieldLabel": "Мастерская · угловой",
+            "fieldSize": "Круглый стол · Ø 1,2 м",
+            "control": "simple",
+            "mode": "python",
+            "sourceLabel": "Python",
+            "family": "arm-articulated",
+            "robot": {
+              "family": "arm-articulated",
+              "variant": "articulated",
+              "kind": "articulated",
+              "profile": "standard",
+              "label": "Угловой",
+              "tool": "pen"
+            },
+            "start": "Старт M1: основание в центре круглого стола; начальная поза выбранного задания для манипулятора «Угловой».",
+            "requiredSensors": [],
+            "sensors": "Датчики и внешние устройства ввода не требуются.",
+            "circuit": {
+              "powered": true,
+              "motorLeft": true,
+              "motorRight": true,
+              "sensorConnected": true,
+              "lineSensorConnected": true,
+              "powerSwitchOn": true,
+              "accessoryPowerOn": true
+            },
+            "description": "Поле «Мастерская · угловой» (Круглый стол · Ø 1,2 м). Сборка: Угловой; инструмент — перо. Старт M1: основание в центре круглого стола; начальная поза выбранного задания для манипулятора «Угловой». Управление: Простое управление. Источник: Python — «Перо · контур по точкам». Датчики и ввод для программы: Датчики и внешние устройства ввода не требуются. Фиксированная схема включена: основное и дополнительное питание, моторы и соединения датчиков. Запуск — отдельным действием. Несовместимая сборка будет отклонена без замены проекта."
+          },
+          "arm-parallel": {
+            "exampleId": "v24-arm-draw",
+            "fieldId": "campus-arm-parallel-v24",
+            "fieldLabel": "Мастерская · параллельный",
+            "fieldSize": "Круглый стол · Ø 1,2 м",
+            "control": "simple",
+            "mode": "python",
+            "sourceLabel": "Python",
+            "family": "arm-parallel",
+            "robot": {
+              "family": "arm-parallel",
+              "variant": "parallel",
+              "kind": "parallel",
+              "profile": "standard",
+              "label": "Параллельный",
+              "tool": "pen"
+            },
+            "start": "Старт M1: основание в центре круглого стола; начальная поза выбранного задания для манипулятора «Параллельный».",
+            "requiredSensors": [],
+            "sensors": "Датчики и внешние устройства ввода не требуются.",
+            "circuit": {
+              "powered": true,
+              "motorLeft": true,
+              "motorRight": true,
+              "sensorConnected": true,
+              "lineSensorConnected": true,
+              "powerSwitchOn": true,
+              "accessoryPowerOn": true
+            },
+            "description": "Поле «Мастерская · параллельный» (Круглый стол · Ø 1,2 м). Сборка: Параллельный; инструмент — перо. Старт M1: основание в центре круглого стола; начальная поза выбранного задания для манипулятора «Параллельный». Управление: Простое управление. Источник: Python — «Перо · контур по точкам». Датчики и ввод для программы: Датчики и внешние устройства ввода не требуются. Фиксированная схема включена: основное и дополнительное питание, моторы и соединения датчиков. Запуск — отдельным действием. Несовместимая сборка будет отклонена без замены проекта."
+          },
+          "arm-articulated-long": {
+            "exampleId": "v24-arm-draw",
+            "fieldId": "campus-arm-articulated-v24",
+            "fieldLabel": "Мастерская · угловой",
+            "fieldSize": "Круглый стол · Ø 1,2 м",
+            "control": "simple",
+            "mode": "python",
+            "sourceLabel": "Python",
+            "family": "arm-articulated-long",
+            "robot": {
+              "family": "arm-articulated-long",
+              "variant": "articulated-long",
+              "kind": "articulated",
+              "profile": "long-reach",
+              "label": "Длиннорычажный",
+              "tool": "pen"
+            },
+            "start": "Старт M1: основание в центре круглого стола; начальная поза выбранного задания для манипулятора «Длиннорычажный».",
+            "requiredSensors": [],
+            "sensors": "Датчики и внешние устройства ввода не требуются.",
+            "circuit": {
+              "powered": true,
+              "motorLeft": true,
+              "motorRight": true,
+              "sensorConnected": true,
+              "lineSensorConnected": true,
+              "powerSwitchOn": true,
+              "accessoryPowerOn": true
+            },
+            "description": "Поле «Мастерская · угловой» (Круглый стол · Ø 1,2 м). Сборка: Длиннорычажный; инструмент — перо. Старт M1: основание в центре круглого стола; начальная поза выбранного задания для манипулятора «Длиннорычажный». Управление: Простое управление. Источник: Python — «Перо · контур по точкам». Датчики и ввод для программы: Датчики и внешние устройства ввода не требуются. Фиксированная схема включена: основное и дополнительное питание, моторы и соединения датчиков. Запуск — отдельным действием. Несовместимая сборка будет отклонена без замены проекта."
+          }
+        }
+      }
+    ]
+  },
+  "limitations": [
+    "No UI operation executed by this generator.",
+    "Actual main initializer is extracted; no createDefaultState export exists in current main.",
+    "Public student transport intentionally excludes all block graphs; reference-local files describe a complete local project, not a way to import block answers.",
+    "Five robot variants have four program families; TT and N20 share mobile.",
+    "Large historical articulated arm is not an always-visible third ready arm option.",
+    "Product and QA sources are read-only; docs/execution is excluded from canonical source manifest."
+  ]
+}

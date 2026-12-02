@@ -1,0 +1,117 @@
+Browser tab: 9, Title: "Studio cloud QA", URL: "http://127.0.0.1:4173/__qa-guard.html".
+1 AXWebArea Studio cloud QA, URL: 127.0.0.1:4173/__qa-guard.html
+	2 container
+		3 text Экран 
+		4 pop up button (collapsed, settable) Экран, Value: 1280×720, ID: size, Secondary Actions: Expand
+			5 menu
+				6 (selected) 1280×720
+				7 1363×936
+				8 390×844
+				9 320×568
+				10 768×1024
+				11 1024×768
+				12 1920×1080
+		13 text Сборка 
+		14 pop up button (collapsed, settable) Сборка, Value: Текущий кандидат, ID: build, Secondary Actions: Expand
+			15 menu
+				16 Baseline S1
+				17 (selected) Текущий кандидат
+		18 text Сценарий 
+		19 text field (settable) Сценарий, Value: empty-idle-open, ID: label
+		20 button Замер 3 секунды, ID: sample
+		21 button Очистить тестовый профиль, ID: fresh
+		22 checkbox Ошибка записи: вкл., Value: 1, ID: storage-failure
+		23 text Готово
+	24 container Description: Проверяемая Studio, ID: app
+		25 AXWebArea ASA Robotics Studio · v24, URL: 127.0.0.1:4173/
+			202 container app
+				203 container
+					204 text ASA LAB
+					205 container Разделы лаборатории
+						206 button Поле
+						207 button Робот
+						208 button Электроника
+						209 button Программа
+					210 button Как пользоваться
+					211 button Сохранить
+					212 button Файл и настройки
+				213 container toolbar
+					238 toolbar Инструменты рабочего пространства
+						239 button Показать или скрыть связанные виды
+					240 button Запуск
+					241 checkbox (disabled) Description: Пауза, Value: 0
+					242 button Сброс
+				237 container workspace
+					243 container Description: Связанные виды, ID: studio-observer-v24
+						244 container
+							245 pop up button (collapsed) Description: Содержимое окна: Поле, Help: Поле · выбрать содержимое, Secondary Actions: Expand
+							246 container Description: Показатели: Поле, Help: Предметов на поле: 0 · Состояние опыта · Время симуляции
+								247 container Предметов на поле: 0
+									248 text 0 предм.
+								249 container Состояние опыта
+									250 text Готово
+								251 container Время симуляции
+									252 text 0,0 с
+							253 button Сделать главным
+							254 button (expanded) Description: Свернуть окно, Secondary Actions: Collapse
+							255 image Интерактивное 3D-поле. Левая кнопка выбирает и переносит предмет; правая вращает вокруг выбранного предмета, средняя перемещает камеру. Колесо приближает к выбранному предмету. На телефоне один палец переносит предмет или вращает фон, два пальца меняют масштаб и перемещают камеру.
+						256 splitter Description: Высота окон, Value: 50, ID: preview-resizer
+						257 container
+							258 pop up button (collapsed) Description: Содержимое окна: Робот, Help: Робот · выбрать содержимое, Secondary Actions: Expand
+							259 container Description: Показатели: Робот, Help: Углы суставов: 0° · 35° · 70° · 0° · 0° · Присоска выключена · Показания установленных датчиков пока отсутствуют
+								260 container Углы суставов: 0° · 35° · 70° · 0° · 0°
+									261 text Поза
+								262 container Присоска выключена
+									263 text Вакуум
+								264 container Показания установленных датчиков пока отсутствуют
+									265 text —
+							266 button Сделать главным
+							267 button (expanded) Description: Свернуть окно, Secondary Actions: Collapse
+							268 image Интерактивная 3D-модель робота. Левая кнопка выбирает деталь и переносит её в режиме перемещения; правая вращает модель, средняя или Shift с правой перемещает камеру. Колесо меняет масштаб. На телефоне один палец вращает модель, два пальца меняют масштаб и перемещают камеру.
+					269 splitter Description: Ширина наблюдения, Value: 50, ID: observer-resizer
+					270 container Программа
+						271 container main-host
+							272 container
+								273 pop up button (collapsed, settable) Description: Язык и управление, Help: Язык и управление: Python · простое, Value: Python · простое, Secondary Actions: Expand
+									274 menu
+										275 container Простое управление
+											276 Блоки · простое
+											277 (selected) Python · простое
+											278 C++ · простое
+										279 container Arduino
+											280 Блоки · Arduino
+											281 Python · Arduino
+											282 C++ · Arduino
+								283 button (collapsed) Description: Справочник команд, Secondary Actions: Expand
+								284 button Description: Заменить черновик кодом из блоков, Help: Заменить черновик кодом текущих блоков
+								285 button Копировать код
+								286 button Скачать код
+								287 button (collapsed) Description: Вид кода, Secondary Actions: Expand
+								288 pop up button (collapsed) Description: Примеры программ, Secondary Actions: Expand
+								289 checkbox Description: Монитор порта, Value: 0
+								290 button (collapsed) Description: Справка к программе, Secondary Actions: Expand
+							291 text entry area (settable) Description: Код Python, Value: # FINAL_UI|arm-articulated-long|simple|python|SAVED
+# ASA Robotics Studio — Python, виртуальный API симулятора.
+# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.
+import math
+import random
+from collections import defaultdict
+from asa_robot import (motors, sensors, wait, millis, robot)
+_vars = defaultdict(float)
+
+def setup():
+  wait(1.44)
+
+def loop():
+  pass
+
+setup()
+while True:
+  loop()
+
+# FINAL_SAVE_FAILURE_Растр
+			201 text (opacity: 0) Не удалось сохранить проект в браузере. Все изменения остаются открытыми; проверьте доступ и свободное место в хранилище.
+	199 button (collapsed) Результаты измерений, Secondary Actions: Expand
+		200 text Результаты измерений
+
+The focused UI element is 209 button Программа

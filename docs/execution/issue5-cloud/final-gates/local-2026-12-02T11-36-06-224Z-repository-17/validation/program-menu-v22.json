@@ -1,0 +1,44 @@
+{
+  "revision": 22,
+  "suite": "program-menu-v22",
+  "passed": 4,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "example folders navigate only visible choices, explain focused examples and restore focus without replacing code",
+      "passed": true
+    },
+    {
+      "name": "hover descriptions and outside dismissal are scoped to the editor and removed on disposal",
+      "passed": true
+    },
+    {
+      "name": "description is read-only and explicit program opening generates executable text without replacing Blocks or the other language",
+      "passed": true
+    },
+    {
+      "name": "compact result exposes distinct stopped outcomes without idle prose or motor writes",
+      "passed": true
+    }
+  ],
+  "sourceSha256": {
+    "src/robot-presets-v14.js": "7cc645041e653d6482feb172f7d8729ae085c2422c3458abf244bf6335a59b62",
+    "src/program-source-actions-v25.js": "6daada92816915cede274a67b647f77434172bc9ac4d50916a806d0f06851436",
+    "src/program-example-details-v25.js": "1b4cf01fff470aab071eb97a5f77888b58adce50841c9591a70dd7ace83d43b7",
+    "src/program-editor-v14.js": "6399b806984ef03cd8070811aa9372c9bdd889e4e521025cd36895857b58baa8",
+    "src/program-examples-v21.js": "715f6d442ded9a8193bf75acb951c32969976ae7e7f7ae785fea9a1ee2c299a1",
+    "src/program-example-library-v24.js": "c420add2a6388ed91db80bdb942cd006718a38a4d7442cb94dacd91f5e518502",
+    "src/program-example-library-v24.css": "416d3c3a07390c27e99b3dfc02953a7ece3db20ffd617575b55185eb20f9af00",
+    "src/lesson-campus-v24.js": "40fc8f6b14f1697af8afb77bdff6cba065ec3d5866c5365dcd156174cd544085",
+    "src/program-lessons-v24.js": "2bfb53a9fd26ad67c59538c69c66eb5e482f224751d450697a2a57ac94e6dcc8",
+    "src/lesson-fields-v22.js": "f24d3354c74e695361ade2e76e1a6110fb36a3634eb55c5a85f59cf7c84e439a",
+    "src/program-ui-state-v17.js": "bdc029b202f706250dbc641d8c1fba1009ab2d09873b4197cd4c2e0b700c1be6",
+    "src/program-source-runtime-v17.js": "b2618d0ede89c41076ef9503bbe8b56fe14fffc92fa468871be597707acd1e5b",
+    "src/course-results-v21.js": "3f99d77b125d91fdbac3d91e97f54103429f793aac1b8413ba52f361931463d7",
+    "src/course-results-v21.css": "5d7e60984d19d1514d8558d3cd3759a8105bfb3fdeb1a14d2664e4c759c7bc0b",
+    "src/studio-compact-v22.css": "f3d00367068b53e3f878b4ade27bd168fa523443ba575934b8b475c455fc9c57",
+    "qa/program-menu-v22.test.mjs": "41823b7dd808874bdba32f07dbbcafdeb5f022914bbdfe6ca92bd0bb8158f5be"
+  },
+  "sourceChangedDuringRun": [],
+  "scope": "Real DOM menu keyboard/pointer behavior, draft preservation and executable text ramp; observable race-result compact presentation. Pixel geometry is checked separately in the browser."
+}

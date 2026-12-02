@@ -1,7 +1,7 @@
 {
   "revision": 24,
   "suite": "editor-v24",
-  "passed": 28,
+  "passed": 42,
   "failed": 0,
   "reports": [
     "assets/validation/program-editor-v24.json",
@@ -41,11 +41,67 @@
       "passed": true
     },
     {
+      "name": "actual full-task action covers every catalog example and selected source while preserving the other family banks",
+      "passed": true
+    },
+    {
+      "name": "all nine historical arm field tasks preserve the target bank and load the selected source without replacing other graphs",
+      "passed": true
+    },
+    {
+      "name": "actual full-task repairs missing mandatory mobile parts before accepting the prepared assembly",
+      "passed": true
+    },
+    {
+      "name": "actual full-task rejects incompatible assembly atomically before pausing or checkpointing",
+      "passed": true
+    },
+    {
+      "name": "legacy full-task overflow and unsupported selections leave the complete running project and history untouched",
+      "passed": true
+    },
+    {
       "name": "all four native Scratch hats render a closed exterior and retain a connected inner stack",
       "passed": true
     },
     {
       "name": "historic external hat chains survive as detached blocks and never start executing",
+      "passed": true
+    },
+    {
+      "name": "rejected aggregate draft budget keeps the visible source, selection and failed flush through view changes",
+      "passed": true
+    },
+    {
+      "name": "project view recreation and language round trips retain only the matching source selection and scroll",
+      "passed": true
+    },
+    {
+      "name": "host false rejection preserves the pending text and retries flush after recovery",
+      "passed": true
+    },
+    {
+      "name": "host throw rejection preserves the pending text and retries flush after recovery",
+      "passed": true
+    },
+    {
+      "name": "regenerate never replaces a pending visible source when the host false rejects it",
+      "passed": true
+    },
+    {
+      "name": "regenerate never replaces a pending visible source when the host throw rejects it",
+      "passed": true
+    },
+    {
+      "name": "rejected native block commits keep their retry signature and do not claim a successful flush",
+      "passed": true
+    },
+    {
+      "name": "hidden rejected source survives semantic normalization and blocks disposal until the buffer is accepted",
+      "passed": true
+    },
+    {
+      "name": "pending native graph in a hidden editor blocks disposal even after another view selects text",
       "passed": true
     },
     {
@@ -81,11 +137,11 @@
       "passed": true
     },
     {
-      "name": "the closed example tree opens with keyboard focus and paired loading is delegated before fallback generation",
+      "name": "the closed example tree opens with keyboard focus and delegates only an explicit full-task action",
       "passed": true
     },
     {
-      "name": "example drafts stay fresh after loading short C++ code and become stale only after blocks change",
+      "name": "text examples keep independent Blocks and their own source when blocks or presentation change",
       "passed": true
     },
     {
@@ -122,8 +178,8 @@
     }
   ],
   "sourceSha256": {
-    "src/main.js": "5682acca9fb269b36c3a8cb0e0929e27f6578216433ab1b6e520fb964d983b5b",
-    "src/program-editor-v14.js": "a65b047c57fb677fe14fd97cb281715d18b4084bb8d8159e010cab723c8d312b",
+    "src/main.js": "dbd4d30395fd49fe58a5df457a80f66e35870b20945f9877dafc86ce0e664d1d",
+    "src/program-editor-v14.js": "6399b806984ef03cd8070811aa9372c9bdd889e4e521025cd36895857b58baa8",
     "src/program-ui-v24.css": "4a7c5c1b98a74c28ccb579089f52959be5897c58b72b05731ee12c206d2289e4",
     "src/program-ui-state-v17.js": "bdc029b202f706250dbc641d8c1fba1009ab2d09873b4197cd4c2e0b700c1be6",
     "src/program-code-reference-v17.js": "e1bc21b6b1e465d07b5e12ae1cb9c58d66c216981f2ce5dcfa2c984143c66995",
@@ -134,25 +190,34 @@
     "src/program-source-runtime-v17.js": "b2618d0ede89c41076ef9503bbe8b56fe14fffc92fa468871be597707acd1e5b",
     "src/program-example-library-v24.js": "c420add2a6388ed91db80bdb942cd006718a38a4d7442cb94dacd91f5e518502",
     "src/program-runtime-v14.js": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c",
-    "src/program-examples-v21.js": "f8501dc0f7073a031c4ac14946d7ec4497c2b9b4a0ff5f1da9930882976a576d",
+    "src/program-examples-v21.js": "715f6d442ded9a8193bf75acb951c32969976ae7e7f7ae785fea9a1ee2c299a1",
     "src/program-lessons-v24.js": "2bfb53a9fd26ad67c59538c69c66eb5e482f224751d450697a2a57ac94e6dcc8",
     "src/lesson-campus-v24.js": "40fc8f6b14f1697af8afb77bdff6cba065ec3d5866c5365dcd156174cd544085",
     "src/robot-presets-v14.js": "7cc645041e653d6482feb172f7d8729ae085c2422c3458abf244bf6335a59b62",
     "src/catalog.js": "1e83bd3cad7ddcafff495243ecc0f920e4b6321674e16bc305d4823f9b2fa9e5",
     "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
+    "src/manipulator-inputs-v20.js": "9f469f2fd3993558c55ce9b84e01cbb55bf474fea4cd2dfc51a96207bb344be3",
     "src/drive-model-v17.js": "96d816b71ca0caeb4c8d7dee849e8ad0e96228d4dbd27a3f3cc2166d61100d3d",
     "src/robot-model.js": "9a9f02877c15a24eb926ccac291609b2f69aa73c7c4ae73e2980639fbf3b0410",
     "src/custom-parts-v8.js": "4021becd350b2368d8d94dd3b9a7e956751cdb6bb724394ace023d96bfc31be5",
     "src/compatibility-v8.js": "a5c5f44363aeebbe18df57898bafb0a77bc7a5bc8c6f037328edbda377960ac5",
     "src/manipulator-fields-v21.js": "deaf2f856f4a90ad3b889b45a31d6a9867a080b6a102cafbe85c809ce4b60743",
+    "src/manipulator-task-v17.js": "e992dcc89e6218b77e57ccd341a4b1bde08514ca6c25ace768b9ce33de50c183",
     "src/field-catalog-v9.js": "86d80780100e815d1d58c0e24185e95b7b1f01784922a7934631551fdcf9ca93",
+    "src/program-source-actions-v25.js": "6daada92816915cede274a67b647f77434172bc9ac4d50916a806d0f06851436",
+    "src/program-example-details-v25.js": "1b4cf01fff470aab071eb97a5f77888b58adce50841c9591a70dd7ace83d43b7",
+    "src/lesson-fields-v22.js": "f24d3354c74e695361ade2e76e1a6110fb36a3634eb55c5a85f59cf7c84e439a",
+    "src/course-lab-v21.js": "7fc1c1cc513de003f700b61b59796ac0a414ab2005ec3c7ce0a2a49439fcda9e",
+    "src/pusher-experiment-v6.js": "162689a7fcb366eb9c93b1bf545b0320af88d256f089873404381ed70f3647b5",
+    "src/line-sensor-v19.js": "58da2ad35448849b4027db7ce8820f0315828bedb074ccc195516a930332bfc2",
     "src/motor-telemetry-v19.js": "361c36f7211ca3b4f723f16c92113f43566204456b5e9bad20ebf09fad9aaf17",
-    "src/physics.js": "d3fdc5654e360c304fe0e9012cd0ecfabe50f78ecc44d7787af4761956272ea3",
+    "src/physics.js": "29c0daec1c63ca1542d82e7356316bc35d60c020d373e5990dae6596b0935059",
     "src/layout-settings-v6.js": "aa8f399013141de203bbe6abdb1f41a7a9a3033673b24d62cc6db98d65101168",
     "src/field-image-v13.js": "cca15f4369753690495667dc1f39cc798cbb4769bd9b9f2f0c8f3f59d954614d",
     "src/field-annotations-v11.js": "223ae875ade0d6b5be6e2fb806845789e8a33489ea311924e89a7b77ffe3eb33",
-    "qa/program-editor-v24.test.mjs": "7b0d4be1ba82b15ddac8450d1e487a08d6af6cf28c39025e5ff7ce57acbc3faa",
-    "src/manipulator-inputs-v20.js": "9f469f2fd3993558c55ce9b84e01cbb55bf474fea4cd2dfc51a96207bb344be3",
+    "src/project-shortcuts-v17.js": "639c473f72e7e8113d3ca954317023d6f51f9aa01b37d3f8e4aa69538d751c4b",
+    "src/project-saved-state-v25.js": "a22d8165ff94ff6cfa8de01b4a1f12d7296f95b8041e75994dac3a243b059e12",
+    "qa/program-editor-v24.test.mjs": "78b6bbac09915c32f028beea8979bfca3a7e083184cc66fbb6abb18d4823a4ce",
     "src/asa-runtime-v17/arduino-program-runtime.js": "051ebb2d0f96cb2df88390e1bfcda3fc10cfc527577c125e464a9079fac06b1e",
     "qa/source-diagnostics-v24.test.mjs": "9110e6b622d7b44d771f4cc802fe522255be45e278fac6e901d9982a938f8f2c"
   },
@@ -201,6 +266,1680 @@
         "saved-arm-family"
       ]
     },
+    "fullTaskCatalog": [
+      {
+        "id": "avoid",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "garage"
+      },
+      {
+        "id": "avoid",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "garage"
+      },
+      {
+        "id": "avoid",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "garage"
+      },
+      {
+        "id": "avoid",
+        "control": "arduino",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "garage"
+      },
+      {
+        "id": "avoid",
+        "control": "arduino",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "garage"
+      },
+      {
+        "id": "avoid",
+        "control": "arduino",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "garage"
+      },
+      {
+        "id": "line",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "line"
+      },
+      {
+        "id": "line",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "line"
+      },
+      {
+        "id": "line",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "line"
+      },
+      {
+        "id": "line",
+        "control": "arduino",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "line"
+      },
+      {
+        "id": "line",
+        "control": "arduino",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "line"
+      },
+      {
+        "id": "line",
+        "control": "arduino",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "line"
+      },
+      {
+        "id": "line-analog-one",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "line"
+      },
+      {
+        "id": "line-analog-one",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "line"
+      },
+      {
+        "id": "line-analog-one",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "line"
+      },
+      {
+        "id": "line-digital",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "line"
+      },
+      {
+        "id": "line-digital",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "line"
+      },
+      {
+        "id": "line-digital",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "line"
+      },
+      {
+        "id": "square",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "empty"
+      },
+      {
+        "id": "square",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "empty"
+      },
+      {
+        "id": "square",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "empty"
+      },
+      {
+        "id": "square",
+        "control": "arduino",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "empty"
+      },
+      {
+        "id": "square",
+        "control": "arduino",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "empty"
+      },
+      {
+        "id": "square",
+        "control": "arduino",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "empty"
+      },
+      {
+        "id": "keyboard-drive",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "keyboard-drive",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "keyboard-drive",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "pointer-drive",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "pointer-drive",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "pointer-drive",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "distance-stop",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "lesson-distance"
+      },
+      {
+        "id": "distance-stop",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "lesson-distance"
+      },
+      {
+        "id": "distance-stop",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "lesson-distance"
+      },
+      {
+        "id": "encoder-one-turn",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "empty"
+      },
+      {
+        "id": "encoder-one-turn",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "empty"
+      },
+      {
+        "id": "encoder-one-turn",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "empty"
+      },
+      {
+        "id": "drive-ramp",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "empty"
+      },
+      {
+        "id": "drive-ramp",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "empty"
+      },
+      {
+        "id": "drive-ramp",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "empty"
+      },
+      {
+        "id": "drive-ramp",
+        "control": "arduino",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "empty"
+      },
+      {
+        "id": "drive-ramp",
+        "control": "arduino",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "empty"
+      },
+      {
+        "id": "drive-ramp",
+        "control": "arduino",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "empty"
+      },
+      {
+        "id": "line-stop",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "lab"
+      },
+      {
+        "id": "line-stop",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "lab"
+      },
+      {
+        "id": "line-stop",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "lab"
+      },
+      {
+        "id": "led-blink",
+        "control": "arduino",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "empty"
+      },
+      {
+        "id": "led-blink",
+        "control": "arduino",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "empty"
+      },
+      {
+        "id": "led-blink",
+        "control": "arduino",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "empty"
+      },
+      {
+        "id": "lesson-distance",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "lesson-distance"
+      },
+      {
+        "id": "lesson-distance",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "lesson-distance"
+      },
+      {
+        "id": "lesson-distance",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "lesson-distance"
+      },
+      {
+        "id": "lesson-push-block",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "lesson-push-block"
+      },
+      {
+        "id": "lesson-push-block",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "lesson-push-block"
+      },
+      {
+        "id": "lesson-push-block",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "lesson-push-block"
+      },
+      {
+        "id": "lesson-ball-gate",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "lesson-ball-gate"
+      },
+      {
+        "id": "lesson-ball-gate",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "lesson-ball-gate"
+      },
+      {
+        "id": "lesson-ball-gate",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "lesson-ball-gate"
+      },
+      {
+        "id": "lesson-shuttle",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "lesson-shuttle"
+      },
+      {
+        "id": "lesson-shuttle",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "lesson-shuttle"
+      },
+      {
+        "id": "lesson-shuttle",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "lesson-shuttle"
+      },
+      {
+        "id": "lesson-square",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "lesson-square"
+      },
+      {
+        "id": "lesson-square",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "lesson-square"
+      },
+      {
+        "id": "lesson-square",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "lesson-square"
+      },
+      {
+        "id": "arm",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "arm-articulated",
+        "preset": "arm-articulated"
+      },
+      {
+        "id": "arm",
+        "control": "simple",
+        "mode": "python",
+        "family": "arm-articulated",
+        "preset": "arm-articulated"
+      },
+      {
+        "id": "arm",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "arm-articulated",
+        "preset": "arm-articulated"
+      },
+      {
+        "id": "arm",
+        "control": "arduino",
+        "mode": "blocks",
+        "family": "arm-articulated",
+        "preset": "arm-articulated"
+      },
+      {
+        "id": "arm",
+        "control": "arduino",
+        "mode": "python",
+        "family": "arm-articulated",
+        "preset": "arm-articulated"
+      },
+      {
+        "id": "arm",
+        "control": "arduino",
+        "mode": "cpp",
+        "family": "arm-articulated",
+        "preset": "arm-articulated"
+      },
+      {
+        "id": "arm-wave",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "arm-articulated",
+        "preset": "arm-articulated"
+      },
+      {
+        "id": "arm-wave",
+        "control": "simple",
+        "mode": "python",
+        "family": "arm-articulated",
+        "preset": "arm-articulated"
+      },
+      {
+        "id": "arm-wave",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "arm-articulated",
+        "preset": "arm-articulated"
+      },
+      {
+        "id": "arm-wave",
+        "control": "arduino",
+        "mode": "blocks",
+        "family": "arm-articulated",
+        "preset": "arm-articulated"
+      },
+      {
+        "id": "arm-wave",
+        "control": "arduino",
+        "mode": "python",
+        "family": "arm-articulated",
+        "preset": "arm-articulated"
+      },
+      {
+        "id": "arm-wave",
+        "control": "arduino",
+        "mode": "cpp",
+        "family": "arm-articulated",
+        "preset": "arm-articulated"
+      },
+      {
+        "id": "arm-grip",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "arm-articulated",
+        "preset": "arm-articulated"
+      },
+      {
+        "id": "arm-grip",
+        "control": "simple",
+        "mode": "python",
+        "family": "arm-articulated",
+        "preset": "arm-articulated"
+      },
+      {
+        "id": "arm-grip",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "arm-articulated",
+        "preset": "arm-articulated"
+      },
+      {
+        "id": "arm-grip",
+        "control": "arduino",
+        "mode": "blocks",
+        "family": "arm-articulated",
+        "preset": "arm-articulated"
+      },
+      {
+        "id": "arm-grip",
+        "control": "arduino",
+        "mode": "python",
+        "family": "arm-articulated",
+        "preset": "arm-articulated"
+      },
+      {
+        "id": "arm-grip",
+        "control": "arduino",
+        "mode": "cpp",
+        "family": "arm-articulated",
+        "preset": "arm-articulated"
+      },
+      {
+        "id": "arm-keyboard",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "arm-articulated",
+        "preset": "arm-articulated"
+      },
+      {
+        "id": "arm-keyboard",
+        "control": "simple",
+        "mode": "python",
+        "family": "arm-articulated",
+        "preset": "arm-articulated"
+      },
+      {
+        "id": "arm-keyboard",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "arm-articulated",
+        "preset": "arm-articulated"
+      },
+      {
+        "id": "arm-pointer",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "arm-articulated",
+        "preset": "arm-articulated"
+      },
+      {
+        "id": "arm-pointer",
+        "control": "simple",
+        "mode": "python",
+        "family": "arm-articulated",
+        "preset": "arm-articulated"
+      },
+      {
+        "id": "arm-pointer",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "arm-articulated",
+        "preset": "arm-articulated"
+      },
+      {
+        "id": "arm-distance",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "arm-articulated",
+        "preset": "arm-articulated"
+      },
+      {
+        "id": "arm-distance",
+        "control": "simple",
+        "mode": "python",
+        "family": "arm-articulated",
+        "preset": "arm-articulated"
+      },
+      {
+        "id": "arm-distance",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "arm-articulated",
+        "preset": "arm-articulated"
+      },
+      {
+        "id": "v24-forward-time",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-forward-time",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-forward-time",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-reverse-time",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-reverse-time",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-reverse-time",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-pivot-time",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-pivot-time",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-pivot-time",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-pivot-encoder",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-pivot-encoder",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-pivot-encoder",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-square-sequence",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-square-sequence",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-square-sequence",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-square-loop",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-square-loop",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-square-loop",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-straight-encoder",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-straight-encoder",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-straight-encoder",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-straight-sync",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-straight-sync",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-straight-sync",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-line-single",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-line-single",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-line-single",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-line-digital",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-line-digital",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-line-digital",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-line-threshold",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-line-threshold",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-line-threshold",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-line-p",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-line-p",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-line-p",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-line-pd",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-line-pd",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-line-pd",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-line-stripe",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-line-stripe",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-line-stripe",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-range-stop",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-range-stop",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-range-stop",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-range-slow",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-range-slow",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-range-slow",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-wall-if",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-wall-if",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-wall-if",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-wall-p",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-wall-p",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-wall-p",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-obstacle-bypass",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-obstacle-bypass",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-obstacle-bypass",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-push-cube",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-push-cube",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-push-cube",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-ball-gate",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-ball-gate",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-ball-gate",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-push-can",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-push-can",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-push-can",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-ball-tennis",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "campus-objects-v24"
+      },
+      {
+        "id": "v24-ball-tennis",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "campus-objects-v24"
+      },
+      {
+        "id": "v24-ball-tennis",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "campus-objects-v24"
+      },
+      {
+        "id": "v24-ball-football",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "campus-objects-v24"
+      },
+      {
+        "id": "v24-ball-football",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "campus-objects-v24"
+      },
+      {
+        "id": "v24-ball-football",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "campus-objects-v24"
+      },
+      {
+        "id": "v24-maze-range",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "campus-maze-v24"
+      },
+      {
+        "id": "v24-maze-range",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "campus-maze-v24"
+      },
+      {
+        "id": "v24-maze-range",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "campus-maze-v24"
+      },
+      {
+        "id": "v24-levels-encoder",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "campus-levels-v24"
+      },
+      {
+        "id": "v24-levels-encoder",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "campus-levels-v24"
+      },
+      {
+        "id": "v24-levels-encoder",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "campus-levels-v24"
+      },
+      {
+        "id": "v24-levels-line",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "campus-levels-v24"
+      },
+      {
+        "id": "v24-levels-line",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "campus-levels-v24"
+      },
+      {
+        "id": "v24-levels-line",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "campus-levels-v24"
+      },
+      {
+        "id": "v24-campus-mission",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-campus-mission",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-campus-mission",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-slope-7",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-slope-7",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-slope-7",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-slope-10",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-slope-10",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-slope-10",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-slope-15",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-slope-15",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-slope-15",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-slope-20",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-slope-20",
+        "control": "simple",
+        "mode": "python",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-slope-20",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "mobile",
+        "preset": "campus-v24"
+      },
+      {
+        "id": "v24-arm-joints",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "arm-articulated",
+        "preset": "campus-arm-articulated-v24"
+      },
+      {
+        "id": "v24-arm-joints",
+        "control": "simple",
+        "mode": "python",
+        "family": "arm-articulated",
+        "preset": "campus-arm-articulated-v24"
+      },
+      {
+        "id": "v24-arm-joints",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "arm-articulated",
+        "preset": "campus-arm-articulated-v24"
+      },
+      {
+        "id": "v24-arm-grip",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "arm-articulated",
+        "preset": "campus-arm-articulated-v24"
+      },
+      {
+        "id": "v24-arm-grip",
+        "control": "simple",
+        "mode": "python",
+        "family": "arm-articulated",
+        "preset": "campus-arm-articulated-v24"
+      },
+      {
+        "id": "v24-arm-grip",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "arm-articulated",
+        "preset": "campus-arm-articulated-v24"
+      },
+      {
+        "id": "v24-arm-one",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "arm-articulated",
+        "preset": "campus-arm-articulated-v24"
+      },
+      {
+        "id": "v24-arm-one",
+        "control": "simple",
+        "mode": "python",
+        "family": "arm-articulated",
+        "preset": "campus-arm-articulated-v24"
+      },
+      {
+        "id": "v24-arm-one",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "arm-articulated",
+        "preset": "campus-arm-articulated-v24"
+      },
+      {
+        "id": "v24-arm-two",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "arm-articulated",
+        "preset": "campus-arm-articulated-v24"
+      },
+      {
+        "id": "v24-arm-two",
+        "control": "simple",
+        "mode": "python",
+        "family": "arm-articulated",
+        "preset": "campus-arm-articulated-v24"
+      },
+      {
+        "id": "v24-arm-two",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "arm-articulated",
+        "preset": "campus-arm-articulated-v24"
+      },
+      {
+        "id": "v24-arm-sort",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "arm-articulated",
+        "preset": "campus-arm-articulated-v24"
+      },
+      {
+        "id": "v24-arm-sort",
+        "control": "simple",
+        "mode": "python",
+        "family": "arm-articulated",
+        "preset": "campus-arm-articulated-v24"
+      },
+      {
+        "id": "v24-arm-sort",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "arm-articulated",
+        "preset": "campus-arm-articulated-v24"
+      },
+      {
+        "id": "v24-arm-draw",
+        "control": "simple",
+        "mode": "blocks",
+        "family": "arm-articulated",
+        "preset": "campus-arm-articulated-v24"
+      },
+      {
+        "id": "v24-arm-draw",
+        "control": "simple",
+        "mode": "python",
+        "family": "arm-articulated",
+        "preset": "campus-arm-articulated-v24"
+      },
+      {
+        "id": "v24-arm-draw",
+        "control": "simple",
+        "mode": "cpp",
+        "family": "arm-articulated",
+        "preset": "campus-arm-articulated-v24"
+      }
+    ],
+    "historicalFullTasks": [
+      {
+        "name": "arm-articulated",
+        "mode": "blocks",
+        "family": "arm-articulated"
+      },
+      {
+        "name": "arm-articulated",
+        "mode": "python",
+        "family": "arm-articulated"
+      },
+      {
+        "name": "arm-articulated",
+        "mode": "cpp",
+        "family": "arm-articulated"
+      },
+      {
+        "name": "arm-articulated-sort",
+        "mode": "blocks",
+        "family": "arm-articulated"
+      },
+      {
+        "name": "arm-articulated-sort",
+        "mode": "python",
+        "family": "arm-articulated"
+      },
+      {
+        "name": "arm-articulated-sort",
+        "mode": "cpp",
+        "family": "arm-articulated"
+      },
+      {
+        "name": "arm-articulated-draw",
+        "mode": "blocks",
+        "family": "arm-articulated"
+      },
+      {
+        "name": "arm-articulated-draw",
+        "mode": "python",
+        "family": "arm-articulated"
+      },
+      {
+        "name": "arm-articulated-draw",
+        "mode": "cpp",
+        "family": "arm-articulated"
+      },
+      {
+        "name": "arm-parallel",
+        "mode": "blocks",
+        "family": "arm-parallel"
+      },
+      {
+        "name": "arm-parallel",
+        "mode": "python",
+        "family": "arm-parallel"
+      },
+      {
+        "name": "arm-parallel",
+        "mode": "cpp",
+        "family": "arm-parallel"
+      },
+      {
+        "name": "arm-parallel-sort",
+        "mode": "blocks",
+        "family": "arm-parallel"
+      },
+      {
+        "name": "arm-parallel-sort",
+        "mode": "python",
+        "family": "arm-parallel"
+      },
+      {
+        "name": "arm-parallel-sort",
+        "mode": "cpp",
+        "family": "arm-parallel"
+      },
+      {
+        "name": "arm-parallel-draw",
+        "mode": "blocks",
+        "family": "arm-parallel"
+      },
+      {
+        "name": "arm-parallel-draw",
+        "mode": "python",
+        "family": "arm-parallel"
+      },
+      {
+        "name": "arm-parallel-draw",
+        "mode": "cpp",
+        "family": "arm-parallel"
+      },
+      {
+        "name": "arm-articulated-long",
+        "mode": "blocks",
+        "family": "arm-articulated-long"
+      },
+      {
+        "name": "arm-articulated-long",
+        "mode": "python",
+        "family": "arm-articulated-long"
+      },
+      {
+        "name": "arm-articulated-long",
+        "mode": "cpp",
+        "family": "arm-articulated-long"
+      },
+      {
+        "name": "arm-articulated-long-sort",
+        "mode": "blocks",
+        "family": "arm-articulated-long"
+      },
+      {
+        "name": "arm-articulated-long-sort",
+        "mode": "python",
+        "family": "arm-articulated-long"
+      },
+      {
+        "name": "arm-articulated-long-sort",
+        "mode": "cpp",
+        "family": "arm-articulated-long"
+      },
+      {
+        "name": "arm-articulated-long-draw",
+        "mode": "blocks",
+        "family": "arm-articulated-long"
+      },
+      {
+        "name": "arm-articulated-long-draw",
+        "mode": "python",
+        "family": "arm-articulated-long"
+      },
+      {
+        "name": "arm-articulated-long-draw",
+        "mode": "cpp",
+        "family": "arm-articulated-long"
+      }
+    ],
+    "fullTaskAssemblyRepairs": [
+      {
+        "id": "v24-forward-time",
+        "slot": "chassis"
+      },
+      {
+        "id": "v24-forward-time",
+        "slot": "controller"
+      },
+      {
+        "id": "v24-forward-time",
+        "slot": "driver"
+      },
+      {
+        "id": "v24-forward-time",
+        "slot": "motorLeft"
+      },
+      {
+        "id": "v24-forward-time",
+        "slot": "motorRight"
+      },
+      {
+        "id": "v24-forward-time",
+        "slot": "wheelLeft"
+      },
+      {
+        "id": "v24-forward-time",
+        "slot": "wheelRight"
+      },
+      {
+        "id": "v24-forward-time",
+        "slot": "battery"
+      },
+      {
+        "id": "v24-forward-time",
+        "slot": "caster"
+      },
+      {
+        "id": "encoder-one-turn",
+        "slot": "chassis"
+      },
+      {
+        "id": "encoder-one-turn",
+        "slot": "controller"
+      },
+      {
+        "id": "encoder-one-turn",
+        "slot": "driver"
+      },
+      {
+        "id": "encoder-one-turn",
+        "slot": "motorLeft"
+      },
+      {
+        "id": "encoder-one-turn",
+        "slot": "motorRight"
+      },
+      {
+        "id": "encoder-one-turn",
+        "slot": "wheelLeft"
+      },
+      {
+        "id": "encoder-one-turn",
+        "slot": "wheelRight"
+      },
+      {
+        "id": "encoder-one-turn",
+        "slot": "battery"
+      },
+      {
+        "id": "encoder-one-turn",
+        "slot": "caster"
+      }
+    ],
+    "fullTaskAssemblyRejections": [
+      {
+        "id": "v24-forward-time",
+        "slot": "battery",
+        "value": "battery-holder-9v-open"
+      },
+      {
+        "id": "v24-forward-time",
+        "slot": "topPlate",
+        "value": "topPlate-oval-copy"
+      },
+      {
+        "id": "v24-forward-time",
+        "slot": "standoffs",
+        "value": null
+      },
+      {
+        "id": "encoder-one-turn",
+        "slot": "battery",
+        "value": "battery-holder-9v-open"
+      },
+      {
+        "id": "encoder-one-turn",
+        "slot": "topPlate",
+        "value": "topPlate-oval-copy"
+      },
+      {
+        "id": "encoder-one-turn",
+        "slot": "standoffs",
+        "value": null
+      }
+    ],
+    "legacyTaskAtomicity": true,
     "diagnosticCases": [
       {
         "language": "cpp",
@@ -303,28 +2042,28 @@
       {
         "language": "cpp",
         "body": "empty",
-        "milliseconds": 1.1117879999999332,
+        "milliseconds": 1.1513570000000755,
         "code": "statement_budget_exceeded",
         "message": "Программа превысила лимит 512 операций за один проход Arduino. Проверьте условие цикла и добавьте wait(0.02) или delay(20), чтобы дать симуляции продолжить работу."
       },
       {
         "language": "cpp",
         "body": "assignment",
-        "milliseconds": 1.4319699999999784,
+        "milliseconds": 1.7465049999999565,
         "code": "statement_budget_exceeded",
         "message": "Программа превысила лимит 512 операций за один проход Arduino. Проверьте условие цикла и добавьте wait(0.02) или delay(20), чтобы дать симуляции продолжить работу."
       },
       {
         "language": "python",
         "body": "empty",
-        "milliseconds": 0.8439339999999902,
+        "milliseconds": 0.724988000000053,
         "code": "statement_budget_exceeded",
         "message": "Программа превысила лимит 512 операций за один проход Arduino. Проверьте условие цикла и добавьте wait(0.02) или delay(20), чтобы дать симуляции продолжить работу."
       },
       {
         "language": "python",
         "body": "assignment",
-        "milliseconds": 1.1458979999999883,
+        "milliseconds": 1.3379620000000614,
         "code": "statement_budget_exceeded",
         "message": "Программа превысила лимит 512 операций за один проход Arduino. Проверьте условие цикла и добавьте wait(0.02) или delay(20), чтобы дать симуляции продолжить работу."
       }

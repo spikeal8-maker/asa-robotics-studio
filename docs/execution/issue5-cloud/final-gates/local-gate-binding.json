@@ -1,0 +1,1763 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-02T11:57:06.306Z",
+  "method": "Copy a completed canonical run; read-only Git blob, current source, HTML and validation receipt comparisons. No test/build/checkout/push was run by this capture.",
+  "gate": {
+    "runId": "2026-12-02T11-36-06-224Z-repository-17",
+    "status": "FAIL",
+    "startedAt": "2026-12-02T11:36:06.224Z",
+    "completedAt": "2026-12-02T11:56:46.056Z",
+    "elapsedMs": 1239832,
+    "launchCommit": "0a63ec73d31918e466a8c4f16a16430c69bbc360",
+    "launchWorkingTreeDirty": true,
+    "launchBranch": "issue5/studio-ui-programs",
+    "capturedStateSha256": "ce927939be91410eabf3509c6afd4b253603bb883e4b41f907e465f9ce0f2c61",
+    "initialSourceDigest": "522784856a801d849c6ed95d033961ab6e7f9f0f1dfc5f203c78af6f899a3af2",
+    "finalSourceDigest": "522784856a801d849c6ed95d033961ab6e7f9f0f1dfc5f203c78af6f899a3af2",
+    "sourceChangedDuringRun": false,
+    "steps": [
+      {
+        "id": "policy-state-provenance",
+        "gate": "governance",
+        "status": "PASS",
+        "exitCode": 0,
+        "elapsedMs": 103
+      },
+      {
+        "id": "governance-regressions",
+        "gate": "governance",
+        "status": "PASS",
+        "exitCode": 0,
+        "elapsedMs": 987
+      },
+      {
+        "id": "whitespace-javascript-syntax",
+        "gate": "code",
+        "status": "PASS",
+        "exitCode": 0,
+        "elapsedMs": 18076
+      },
+      {
+        "id": "standalone-provenance-regressions",
+        "gate": "code",
+        "status": "PASS",
+        "exitCode": 0,
+        "elapsedMs": 172
+      },
+      {
+        "id": "standalone-build",
+        "gate": "code",
+        "status": "PASS",
+        "exitCode": 0,
+        "elapsedMs": 4371
+      },
+      {
+        "id": "standalone-integrity",
+        "gate": "code",
+        "status": "PASS",
+        "exitCode": 0,
+        "elapsedMs": 571
+      },
+      {
+        "id": "all-executable-tests",
+        "gate": "simulation",
+        "status": "PASS",
+        "exitCode": 0,
+        "elapsedMs": 1214573
+      },
+      {
+        "id": "current-source-evidence",
+        "gate": "repository",
+        "status": "FAIL",
+        "exitCode": 1,
+        "elapsedMs": 355
+      }
+    ]
+  },
+  "contentBinding": {
+    "candidateCommit": "5a9f22aebb917eceff6c454fc4ab648a164566bb",
+    "codeCommit": "b6ca5f99b2f4700b8123bbf211c7d32653106a21",
+    "expectedSourceDigest": "522784856a801d849c6ed95d033961ab6e7f9f0f1dfc5f203c78af6f899a3af2",
+    "manifestFileCount": 710,
+    "candidateCanonicalSourceDigest": "522784856a801d849c6ed95d033961ab6e7f9f0f1dfc5f203c78af6f899a3af2",
+    "candidateCanonicalSourceFileCount": 710,
+    "candidateMatchesRunManifest": true,
+    "candidateSourceMismatches": [],
+    "codeCommitMatchesCandidateSourceBlobs": true,
+    "codeCommitSourceBlobDifferences": [],
+    "launchCommitSourceBlobDifferences": [
+      "qa/program-main-input-v21.test.mjs"
+    ],
+    "currentSourceDigest": "522784856a801d849c6ed95d033961ab6e7f9f0f1dfc5f203c78af6f899a3af2",
+    "currentMatchesRunManifest": true,
+    "executionState": {
+      "candidateStateSha256": "88859be4e943989e619888afc5837a41ed937261786a7c715410acb1596e5bf4",
+      "currentStateSha256": "88859be4e943989e619888afc5837a41ed937261786a7c715410acb1596e5bf4",
+      "launchCommitStateSha256": "ce927939be91410eabf3509c6afd4b253603bb883e4b41f907e465f9ce0f2c61",
+      "candidateMatchesCapturedState": false,
+      "currentMatchesCapturedState": false,
+      "note": "Execution recovery documents are outside the canonical source manifest. Their state hashes are compared separately; source-content equality is not full-tree or exact-HEAD equality."
+    },
+    "provenanceNote": "The local run was launched at the recorded launchCommit with a dirty working tree. A later Git commit contains the exact tested source content. This content binding does not rename the local run HEAD or substitute for exact-commit GitHub CI."
+  },
+  "archive": [
+    {
+      "original": {
+        "path": ".openai/.local/gates/2026-12-02T11-36-06-224Z-repository-17/result.json",
+        "sha256": "639eeec7bb530a7ae6e3475b314a6939eac9bb0a99a5be8a1f4d7ba97eb041ee",
+        "bytes": 3880
+      },
+      "archived": {
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/result.json",
+        "sha256": "639eeec7bb530a7ae6e3475b314a6939eac9bb0a99a5be8a1f4d7ba97eb041ee",
+        "bytes": 3880
+      },
+      "additionalRedactionChangedBytes": false
+    },
+    {
+      "original": {
+        "path": ".openai/.local/gates/2026-12-02T11-36-06-224Z-repository-17/source-manifest.json",
+        "sha256": "b59f77c3cec508b5f950b7b40e82fd7af5e427050399010dff1f0d56cdd3ff30",
+        "bytes": 77940
+      },
+      "archived": {
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/source-manifest.json",
+        "sha256": "b59f77c3cec508b5f950b7b40e82fd7af5e427050399010dff1f0d56cdd3ff30",
+        "bytes": 77940
+      },
+      "additionalRedactionChangedBytes": false
+    },
+    {
+      "original": {
+        "path": ".openai/.local/gates/2026-12-02T11-36-06-224Z-repository-17/events.jsonl",
+        "sha256": "3cd00f6c563e0ef4eb9da4d6c1782826f876dd259a53944b46ad50f5e686e059",
+        "bytes": 3645
+      },
+      "archived": {
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/events.jsonl",
+        "sha256": "3cd00f6c563e0ef4eb9da4d6c1782826f876dd259a53944b46ad50f5e686e059",
+        "bytes": 3645
+      },
+      "additionalRedactionChangedBytes": false
+    },
+    {
+      "original": {
+        "path": ".openai/.local/gates/2026-12-02T11-36-06-224Z-repository-17/output.log",
+        "sha256": "2a21c2f3ade780dfb69216c8b71d884a7454422df5f0c2686f7e4971a36fc123",
+        "bytes": 185352
+      },
+      "archived": {
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/output.log",
+        "sha256": "2a21c2f3ade780dfb69216c8b71d884a7454422df5f0c2686f7e4971a36fc123",
+        "bytes": 185352
+      },
+      "additionalRedactionChangedBytes": false
+    }
+  ],
+  "candidateManifest": {
+    "path": "docs/execution/issue5-cloud/final-gates/candidate-source-manifest.json",
+    "sha256": "b59f77c3cec508b5f950b7b40e82fd7af5e427050399010dff1f0d56cdd3ff30",
+    "bytes": 77940
+  },
+  "requiredValidation": {
+    "count": 51,
+    "currentPass": 50,
+    "note": "Current source-bound receipts captured after completion. For a failed or cancelled run, successful individual receipts do not imply completion of every gate step.",
+    "entries": [
+      {
+        "path": "assets/validation/standalone-v17.json",
+        "sha256": "e071d094da5a8f0f7f200bf98792944abef3ed8eea3728ff74eed06590cf10e8",
+        "bytes": 78310,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/standalone-v17.json",
+          "sha256": "e071d094da5a8f0f7f200bf98792944abef3ed8eea3728ff74eed06590cf10e8",
+          "bytes": 78310
+        },
+        "status": "CURRENT_PASS",
+        "passed": true,
+        "failed": 0,
+        "sourceCount": 710,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/governance-v17.json",
+        "sha256": "9c5e10bed4e640cf458dc75139a60821d0eaba811651fa7be766221da67d3ceb",
+        "bytes": 4752,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/governance-v17.json",
+          "sha256": "9c5e10bed4e640cf458dc75139a60821d0eaba811651fa7be766221da67d3ceb",
+          "bytes": 4752
+        },
+        "status": "NOT_CURRENT_PASS",
+        "passed": 16,
+        "failed": 0,
+        "sourceCount": 23,
+        "staleSources": [
+          "docs/execution/current.yaml"
+        ]
+      },
+      {
+        "path": "assets/validation/field-v17.json",
+        "sha256": "16171728766ea7ce216c6037dff78070929d26670e3ed8ab6dcf4346ba52c6a7",
+        "bytes": 28378,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/field-v17.json",
+          "sha256": "16171728766ea7ce216c6037dff78070929d26670e3ed8ab6dcf4346ba52c6a7",
+          "bytes": 28378
+        },
+        "status": "CURRENT_PASS",
+        "passed": 124,
+        "failed": 0,
+        "sourceCount": 115,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/render-benchmark-v17.json",
+        "sha256": "59bfa414338e7532cd792e223a6d4f045862bb5e9ba1612f329d73794dafb39a",
+        "bytes": 2915,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/render-benchmark-v17.json",
+          "sha256": "59bfa414338e7532cd792e223a6d4f045862bb5e9ba1612f329d73794dafb39a",
+          "bytes": 2915
+        },
+        "status": "CURRENT_PASS",
+        "passed": null,
+        "failed": null,
+        "sourceCount": 4,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/gpu-depth-v16.json",
+        "sha256": "33925202d6656f72b0d70be52ccc43b1df3f488cfc741350574c31ab42efa09f",
+        "bytes": 1614,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/gpu-depth-v16.json",
+          "sha256": "33925202d6656f72b0d70be52ccc43b1df3f488cfc741350574c31ab42efa09f",
+          "bytes": 1614
+        },
+        "status": "CURRENT_PASS",
+        "passed": true,
+        "failed": null,
+        "sourceCount": 6,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/robot-start-v18.json",
+        "sha256": "08b609e31233fd085f4c0f63230d728a5e4930c54dbb09a5bdba119fcc0804e4",
+        "bytes": 6244,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/robot-start-v18.json",
+          "sha256": "08b609e31233fd085f4c0f63230d728a5e4930c54dbb09a5bdba119fcc0804e4",
+          "bytes": 6244
+        },
+        "status": "CURRENT_PASS",
+        "passed": 29,
+        "failed": 0,
+        "sourceCount": 16,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/program-editor-v18.json",
+        "sha256": "14f10ac7cbe4ee5010e1282bc748b8ca637044f2c34b253660854deba526f69a",
+        "bytes": 3292,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/program-editor-v18.json",
+          "sha256": "14f10ac7cbe4ee5010e1282bc748b8ca637044f2c34b253660854deba526f69a",
+          "bytes": 3292
+        },
+        "status": "CURRENT_PASS",
+        "passed": 22,
+        "failed": 0,
+        "sourceCount": 9,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/analog-sensor-v18.json",
+        "sha256": "f3382d48195766c3db892605dd523a555f725666e8d9187558f23a9486798e1a",
+        "bytes": 7168,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/analog-sensor-v18.json",
+          "sha256": "f3382d48195766c3db892605dd523a555f725666e8d9187558f23a9486798e1a",
+          "bytes": 7168
+        },
+        "status": "CURRENT_PASS",
+        "passed": 13,
+        "failed": 0,
+        "sourceCount": 15,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/field-inspector-v19.json",
+        "sha256": "294ca456ac89f2cf4ee47a3bb9ea9f9f099318a00742ebeebbc9b779950e119c",
+        "bytes": 4252,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/field-inspector-v19.json",
+          "sha256": "294ca456ac89f2cf4ee47a3bb9ea9f9f099318a00742ebeebbc9b779950e119c",
+          "bytes": 4252
+        },
+        "status": "CURRENT_PASS",
+        "passed": 15,
+        "failed": 0,
+        "sourceCount": 15,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/terrain-v19.json",
+        "sha256": "91b2e5b7341d05274a8a5ea75dc4c17c8df189ede38bdc841ba4e2edf7f3b650",
+        "bytes": 12183,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/terrain-v19.json",
+          "sha256": "91b2e5b7341d05274a8a5ea75dc4c17c8df189ede38bdc841ba4e2edf7f3b650",
+          "bytes": 12183
+        },
+        "status": "CURRENT_PASS",
+        "passed": 12,
+        "failed": 0,
+        "sourceCount": 21,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/program-learning-v19.json",
+        "sha256": "a7631f91e386957c2979c1e7f399342bca635b3f64c19a1727de634ed6d8f6b0",
+        "bytes": 3630,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/program-learning-v19.json",
+          "sha256": "a7631f91e386957c2979c1e7f399342bca635b3f64c19a1727de634ed6d8f6b0",
+          "bytes": 3630
+        },
+        "status": "CURRENT_PASS",
+        "passed": 12,
+        "failed": 0,
+        "sourceCount": 18,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/robot-sensors-v19.json",
+        "sha256": "72b0043f0db1c4632eea4262486e50dd8d0c7f1147cb51776c0df5ff0fa3e684",
+        "bytes": 2819,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/robot-sensors-v19.json",
+          "sha256": "72b0043f0db1c4632eea4262486e50dd8d0c7f1147cb51776c0df5ff0fa3e684",
+          "bytes": 2819
+        },
+        "status": "CURRENT_PASS",
+        "passed": 7,
+        "failed": 0,
+        "sourceCount": 16,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/motor-telemetry-v19.json",
+        "sha256": "87a554032e8d7eb3590defcbf73ba14fed02b049c782de9a980f9768a3656b82",
+        "bytes": 1518,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/motor-telemetry-v19.json",
+          "sha256": "87a554032e8d7eb3590defcbf73ba14fed02b049c782de9a980f9768a3656b82",
+          "bytes": 1518
+        },
+        "status": "CURRENT_PASS",
+        "passed": 5,
+        "failed": 0,
+        "sourceCount": 6,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/manipulator-v19.json",
+        "sha256": "91f720cb47ad2922ed789b63cb7679163022bb80806f4075b223dfdbf30f7ce0",
+        "bytes": 14726,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/manipulator-v19.json",
+          "sha256": "91f720cb47ad2922ed789b63cb7679163022bb80806f4075b223dfdbf30f7ce0",
+          "bytes": 14726
+        },
+        "status": "CURRENT_PASS",
+        "passed": 17,
+        "failed": 0,
+        "sourceCount": 23,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/studio-v19.json",
+        "sha256": "da8db861b08496b345dab777e1319b8f41cbf2731ee4c370f924a76bdd19f3f4",
+        "bytes": 20022,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/studio-v19.json",
+          "sha256": "da8db861b08496b345dab777e1319b8f41cbf2731ee4c370f924a76bdd19f3f4",
+          "bytes": 20022
+        },
+        "status": "CURRENT_PASS",
+        "passed": 68,
+        "failed": 0,
+        "sourceCount": 81,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/catalog-render-v20.json",
+        "sha256": "0ab1783fb73f33d7e19e1db6c2ef0ceb1c29940b2a762bfd89af2b0201e5bf9b",
+        "bytes": 12449,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/catalog-render-v20.json",
+          "sha256": "0ab1783fb73f33d7e19e1db6c2ef0ceb1c29940b2a762bfd89af2b0201e5bf9b",
+          "bytes": 12449
+        },
+        "status": "CURRENT_PASS",
+        "passed": 8,
+        "failed": 0,
+        "sourceCount": 17,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/program-feedback-v20.json",
+        "sha256": "ff0bec22c17b063a2f31d7db7855b061ff9186fbf32e6fd9911e5f2330ca8e4f",
+        "bytes": 3458,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/program-feedback-v20.json",
+          "sha256": "ff0bec22c17b063a2f31d7db7855b061ff9186fbf32e6fd9911e5f2330ca8e4f",
+          "bytes": 3458
+        },
+        "status": "CURRENT_PASS",
+        "passed": 19,
+        "failed": 0,
+        "sourceCount": 12,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/robot-feedback-v20.json",
+        "sha256": "dd925447a66d0ed81dffee5f073bc9f02981653b067f1c37f2bf6e928684c0ed",
+        "bytes": 9951,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/robot-feedback-v20.json",
+          "sha256": "dd925447a66d0ed81dffee5f073bc9f02981653b067f1c37f2bf6e928684c0ed",
+          "bytes": 9951
+        },
+        "status": "CURRENT_PASS",
+        "passed": 12,
+        "failed": 0,
+        "sourceCount": 28,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/course-v21.json",
+        "sha256": "a9ce0c0be7904de49d881d2f0b78122f5f48d2ac72b9cf40335f406b5e0434f4",
+        "bytes": 5181,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/course-v21.json",
+          "sha256": "a9ce0c0be7904de49d881d2f0b78122f5f48d2ac72b9cf40335f406b5e0434f4",
+          "bytes": 5181
+        },
+        "status": "CURRENT_PASS",
+        "passed": 8,
+        "failed": 0,
+        "sourceCount": 11,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/drawing-v21.json",
+        "sha256": "7bb355371f9b24700cbf25996791c0d3b57fadf6a1970a4b45a34acbaaa7abb6",
+        "bytes": 1177,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/drawing-v21.json",
+          "sha256": "7bb355371f9b24700cbf25996791c0d3b57fadf6a1970a4b45a34acbaaa7abb6",
+          "bytes": 1177
+        },
+        "status": "CURRENT_PASS",
+        "passed": 3,
+        "failed": 0,
+        "sourceCount": 7,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/wheel-v21.json",
+        "sha256": "6d8ed6238effff96df2ec5a57aac96a8598275b2a92321cd002e31d0e1e0b5ce",
+        "bytes": 12549,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/wheel-v21.json",
+          "sha256": "6d8ed6238effff96df2ec5a57aac96a8598275b2a92321cd002e31d0e1e0b5ce",
+          "bytes": 12549
+        },
+        "status": "CURRENT_PASS",
+        "passed": 8,
+        "failed": 0,
+        "sourceCount": 21,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/manipulator-v21.json",
+        "sha256": "b9344c54acddb53a7346e6422ccf56c07a5a5cee54f68e339f75215fe2848003",
+        "bytes": 30533,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/manipulator-v21.json",
+          "sha256": "b9344c54acddb53a7346e6422ccf56c07a5a5cee54f68e339f75215fe2848003",
+          "bytes": 30533
+        },
+        "status": "CURRENT_PASS",
+        "passed": 11,
+        "failed": 0,
+        "sourceCount": 12,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/program-v21.json",
+        "sha256": "1f8b6d16128782c52b6f9548013afab8582e1936c925e393b8b9ae459e6278c4",
+        "bytes": 12888,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/program-v21.json",
+          "sha256": "1f8b6d16128782c52b6f9548013afab8582e1936c925e393b8b9ae459e6278c4",
+          "bytes": 12888
+        },
+        "status": "CURRENT_PASS",
+        "passed": 16,
+        "failed": 0,
+        "sourceCount": 26,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/performance-v21.json",
+        "sha256": "0659e91e21220dacc00b2b5c1f82876d24cb310a3fe58fa9e6f330a7302cb0cb",
+        "bytes": 1266,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/performance-v21.json",
+          "sha256": "0659e91e21220dacc00b2b5c1f82876d24cb310a3fe58fa9e6f330a7302cb0cb",
+          "bytes": 1266
+        },
+        "status": "CURRENT_PASS",
+        "passed": 1,
+        "failed": 0,
+        "sourceCount": 5,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/program-lab-round-v21.json",
+        "sha256": "76edab5e7acee1455465ed889e62209289e0bdc010b99a459712ac3e515edbc2",
+        "bytes": 2376,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/program-lab-round-v21.json",
+          "sha256": "76edab5e7acee1455465ed889e62209289e0bdc010b99a459712ac3e515edbc2",
+          "bytes": 2376
+        },
+        "status": "CURRENT_PASS",
+        "passed": 1,
+        "failed": 0,
+        "sourceCount": 13,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/program-main-input-v21.json",
+        "sha256": "51ed55171450ba428cfb883c09d4ecc905cd5c68545ecf2336fb9362fcb5e2f2",
+        "bytes": 10655,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/program-main-input-v21.json",
+          "sha256": "51ed55171450ba428cfb883c09d4ecc905cd5c68545ecf2336fb9362fcb5e2f2",
+          "bytes": 10655
+        },
+        "status": "CURRENT_PASS",
+        "passed": 27,
+        "failed": 0,
+        "sourceCount": 16,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/field-compact-v22.json",
+        "sha256": "106588dd1117bb4df515722ec99b5c524ef9bc0540d6b7dc9ce3fb6f7057c7ed",
+        "bytes": 2268,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/field-compact-v22.json",
+          "sha256": "106588dd1117bb4df515722ec99b5c524ef9bc0540d6b7dc9ce3fb6f7057c7ed",
+          "bytes": 2268
+        },
+        "status": "CURRENT_PASS",
+        "passed": 6,
+        "failed": 0,
+        "sourceCount": 9,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/lessons-v22.json",
+        "sha256": "b9b1d8b6b5051d4d885fec0d0cd9c63a67835249dce47ca8be89feba2b6efd59",
+        "bytes": 40222,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/lessons-v22.json",
+          "sha256": "b9b1d8b6b5051d4d885fec0d0cd9c63a67835249dce47ca8be89feba2b6efd59",
+          "bytes": 40222
+        },
+        "status": "CURRENT_PASS",
+        "passed": 36,
+        "failed": 0,
+        "sourceCount": 24,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/program-menu-v22.json",
+        "sha256": "23d57b0086736c028f803bd29f4adb29f7e85a380f350511d2ed31fe57095351",
+        "bytes": 2639,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/program-menu-v22.json",
+          "sha256": "23d57b0086736c028f803bd29f4adb29f7e85a380f350511d2ed31fe57095351",
+          "bytes": 2639
+        },
+        "status": "CURRENT_PASS",
+        "passed": 4,
+        "failed": 0,
+        "sourceCount": 16,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/input-inspector-v23.json",
+        "sha256": "4ac6e376c74086c41e22d322d776fc4969a7b127cfb38c19a3e067b29a62aa47",
+        "bytes": 6981,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/input-inspector-v23.json",
+          "sha256": "4ac6e376c74086c41e22d322d776fc4969a7b127cfb38c19a3e067b29a62aa47",
+          "bytes": 6981
+        },
+        "status": "CURRENT_PASS",
+        "passed": 17,
+        "failed": 0,
+        "sourceCount": 25,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/program-ui-v23.json",
+        "sha256": "ddf3e9fa03994a6ed0d920c12ba55b1d257908179719f0bfed85e23aeb4492a2",
+        "bytes": 4144,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/program-ui-v23.json",
+          "sha256": "ddf3e9fa03994a6ed0d920c12ba55b1d257908179719f0bfed85e23aeb4492a2",
+          "bytes": 4144
+        },
+        "status": "CURRENT_PASS",
+        "passed": 14,
+        "failed": 0,
+        "sourceCount": 16,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/field-decals-v23.json",
+        "sha256": "c5a761da8d7d129f9c822e2dc46df980c836ff216735d0f389bc69f30c8a2343",
+        "bytes": 4145,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/field-decals-v23.json",
+          "sha256": "c5a761da8d7d129f9c822e2dc46df980c836ff216735d0f389bc69f30c8a2343",
+          "bytes": 4145
+        },
+        "status": "CURRENT_PASS",
+        "passed": 12,
+        "failed": 0,
+        "sourceCount": 15,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/robot-choices-v23.json",
+        "sha256": "349f935dba658271911743d8922668e8b37bd25ee5c51fa7a4fa331e37dcd70c",
+        "bytes": 3658,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/robot-choices-v23.json",
+          "sha256": "349f935dba658271911743d8922668e8b37bd25ee5c51fa7a4fa331e37dcd70c",
+          "bytes": 3658
+        },
+        "status": "CURRENT_PASS",
+        "passed": 7,
+        "failed": 0,
+        "sourceCount": 10,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/observation-panels-v23.json",
+        "sha256": "b42fa8586e88968c60d2c1bc5b7e6363cb2fc93fdd5b4b1bfdc6747f0bb6d8c4",
+        "bytes": 2899,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/observation-panels-v23.json",
+          "sha256": "b42fa8586e88968c60d2c1bc5b7e6363cb2fc93fdd5b4b1bfdc6747f0bb6d8c4",
+          "bytes": 2899
+        },
+        "status": "CURRENT_PASS",
+        "passed": 10,
+        "failed": 0,
+        "sourceCount": 12,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/field-authoring-v24.json",
+        "sha256": "8b36aaf3c94cc7461a90447981c665e684e6a53814ee9bbf76226809e3fe0c14",
+        "bytes": 5406,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/field-authoring-v24.json",
+          "sha256": "8b36aaf3c94cc7461a90447981c665e684e6a53814ee9bbf76226809e3fe0c14",
+          "bytes": 5406
+        },
+        "status": "CURRENT_PASS",
+        "passed": 7,
+        "failed": 0,
+        "sourceCount": 7,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/catalog-v24.json",
+        "sha256": "1daed0d842ec2f7e18b104c8bd2a7d8cbb5de96ac69c86f3fc20c84f343d32a6",
+        "bytes": 7275,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/catalog-v24.json",
+          "sha256": "1daed0d842ec2f7e18b104c8bd2a7d8cbb5de96ac69c86f3fc20c84f343d32a6",
+          "bytes": 7275
+        },
+        "status": "CURRENT_PASS",
+        "passed": 5,
+        "failed": 0,
+        "sourceCount": 5,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/terrain-drive-v24.json",
+        "sha256": "68fb5245b45698fd9d2876cbff1649a5a192a955e9104ff00a218f08623233dd",
+        "bytes": 106912,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/terrain-drive-v24.json",
+          "sha256": "68fb5245b45698fd9d2876cbff1649a5a192a955e9104ff00a218f08623233dd",
+          "bytes": 106912
+        },
+        "status": "CURRENT_PASS",
+        "passed": 19,
+        "failed": 0,
+        "sourceCount": 15,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/lessons-v24.json",
+        "sha256": "5d39718b68f5a63ba9247d0657873b2eff6c1506204a9eaa770e1a1255d306ec",
+        "bytes": 446238,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/lessons-v24.json",
+          "sha256": "5d39718b68f5a63ba9247d0657873b2eff6c1506204a9eaa770e1a1255d306ec",
+          "bytes": 446238
+        },
+        "status": "CURRENT_PASS",
+        "passed": true,
+        "failed": null,
+        "sourceCount": 32,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/program-editor-v24.json",
+        "sha256": "844ee47117576b5009e1154c0b762fac4c12abc8219bd1a131a37d8ce70de231",
+        "bytes": 53525,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/program-editor-v24.json",
+          "sha256": "844ee47117576b5009e1154c0b762fac4c12abc8219bd1a131a37d8ce70de231",
+          "bytes": 53525
+        },
+        "status": "CURRENT_PASS",
+        "passed": 34,
+        "failed": 0,
+        "sourceCount": 40,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/source-diagnostics-v24.json",
+        "sha256": "360009497817f6b2cd31ca099df3375c0303b9f7e8a5706cdacff9781596c1c7",
+        "bytes": 7750,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/source-diagnostics-v24.json",
+          "sha256": "360009497817f6b2cd31ca099df3375c0303b9f7e8a5706cdacff9781596c1c7",
+          "bytes": 7750
+        },
+        "status": "CURRENT_PASS",
+        "passed": 8,
+        "failed": 0,
+        "sourceCount": 8,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/field-toolbar-v24.json",
+        "sha256": "2357d4f081141396d0a16fbe79030900d563dfbe590cfc3a712b818e4d8d20ad",
+        "bytes": 5542,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/field-toolbar-v24.json",
+          "sha256": "2357d4f081141396d0a16fbe79030900d563dfbe590cfc3a712b818e4d8d20ad",
+          "bytes": 5542
+        },
+        "status": "CURRENT_PASS",
+        "passed": 6,
+        "failed": 0,
+        "sourceCount": 19,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/program-input-v24.json",
+        "sha256": "24ba077d07c7a855a54e87b32b422920a332d3345422687424c0f4add795b9f3",
+        "bytes": 3367,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/program-input-v24.json",
+          "sha256": "24ba077d07c7a855a54e87b32b422920a332d3345422687424c0f4add795b9f3",
+          "bytes": 3367
+        },
+        "status": "CURRENT_PASS",
+        "passed": 8,
+        "failed": 0,
+        "sourceCount": 14,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/studio-layout-v24.json",
+        "sha256": "97dbaf25dbb08f2897cd71398a2f37dbdf5dea1b239d1779be783fe123cdfbf5",
+        "bytes": 2101,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/studio-layout-v24.json",
+          "sha256": "97dbaf25dbb08f2897cd71398a2f37dbdf5dea1b239d1779be783fe123cdfbf5",
+          "bytes": 2101
+        },
+        "status": "CURRENT_PASS",
+        "passed": 9,
+        "failed": 0,
+        "sourceCount": 4,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/program-example-details-v25.json",
+        "sha256": "d188f90dcf30e0cb5942b501f21101f82e5f87d9016dfcb8b99d85c05a2b14e0",
+        "bytes": 148025,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/program-example-details-v25.json",
+          "sha256": "d188f90dcf30e0cb5942b501f21101f82e5f87d9016dfcb8b99d85c05a2b14e0",
+          "bytes": 148025
+        },
+        "status": "CURRENT_PASS",
+        "passed": 13,
+        "failed": 0,
+        "sourceCount": 32,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/program-source-actions-v25.json",
+        "sha256": "12ff153a9e9b9d5386facb51eeb789dad5464ca0efe25dc29921a46fd6b48a66",
+        "bytes": 2070,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/program-source-actions-v25.json",
+          "sha256": "12ff153a9e9b9d5386facb51eeb789dad5464ca0efe25dc29921a46fd6b48a66",
+          "bytes": 2070
+        },
+        "status": "CURRENT_PASS",
+        "passed": 10,
+        "failed": 0,
+        "sourceCount": 4,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/program-action-ui-v25.json",
+        "sha256": "fc7a5fe6844d72e2115e8588bd0d0d30530bb2150bc00d36636666a4b654675d",
+        "bytes": 2514,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/program-action-ui-v25.json",
+          "sha256": "fc7a5fe6844d72e2115e8588bd0d0d30530bb2150bc00d36636666a4b654675d",
+          "bytes": 2514
+        },
+        "status": "CURRENT_PASS",
+        "passed": 12,
+        "failed": 0,
+        "sourceCount": 6,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/project-saved-state-v25.json",
+        "sha256": "ca154b9b6a75e092ef35b714b7e47fbeece7587e79c97cbe9eaa998fa8bc3023",
+        "bytes": 3506,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/project-saved-state-v25.json",
+          "sha256": "ca154b9b6a75e092ef35b714b7e47fbeece7587e79c97cbe9eaa998fa8bc3023",
+          "bytes": 3506
+        },
+        "status": "CURRENT_PASS",
+        "passed": 21,
+        "failed": 0,
+        "sourceCount": 3,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/project-transitions-v25.json",
+        "sha256": "61da4c26c928b4bb592003c9abb5180a5336f04508666f13cbc97291aa2563c0",
+        "bytes": 3571,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/project-transitions-v25.json",
+          "sha256": "61da4c26c928b4bb592003c9abb5180a5336f04508666f13cbc97291aa2563c0",
+          "bytes": 3571
+        },
+        "status": "CURRENT_PASS",
+        "passed": 15,
+        "failed": 0,
+        "sourceCount": 8,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/field-transitions-v25.json",
+        "sha256": "fc6518974e4c3ab69036fab225e077a6f2db73362c02850a618851a84a05150a",
+        "bytes": 3526,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/field-transitions-v25.json",
+          "sha256": "fc6518974e4c3ab69036fab225e077a6f2db73362c02850a618851a84a05150a",
+          "bytes": 3526
+        },
+        "status": "CURRENT_PASS",
+        "passed": 16,
+        "failed": 0,
+        "sourceCount": 6,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/power-v25.json",
+        "sha256": "6b7f9ed2eff3d9c6c7d6824527b31369376e1137365f552e3c54665941484e94",
+        "bytes": 13674,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/power-v25.json",
+          "sha256": "6b7f9ed2eff3d9c6c7d6824527b31369376e1137365f552e3c54665941484e94",
+          "bytes": 13674
+        },
+        "status": "CURRENT_PASS",
+        "passed": 20,
+        "failed": 0,
+        "sourceCount": 5,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/project-dirty-performance-v25.json",
+        "sha256": "e8675f8b10cb2ce2b2f5e85ca39d43d25c0e07acd4eae93c0ad1717d01ecc2b9",
+        "bytes": 4734,
+        "archived": {
+          "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/project-dirty-performance-v25.json",
+          "sha256": "e8675f8b10cb2ce2b2f5e85ca39d43d25c0e07acd4eae93c0ad1717d01ecc2b9",
+          "bytes": 4734
+        },
+        "status": "CURRENT_PASS",
+        "passed": 12,
+        "failed": 0,
+        "sourceCount": 23,
+        "staleSources": []
+      }
+    ]
+  },
+  "html": [
+    {
+      "path": "main.html",
+      "sha256": "8ad907cf54970f3a51bf614c8d6766543c04a78525c4066841230bbbf023ef72",
+      "bytes": 11557645,
+      "matchesExpected": true
+    },
+    {
+      "path": "dist/index.html",
+      "sha256": "8ad907cf54970f3a51bf614c8d6766543c04a78525c4066841230bbbf023ef72",
+      "bytes": 11557645,
+      "matchesExpected": true
+    },
+    {
+      "path": "dist/ASA-Robotics-Studio.html",
+      "sha256": "8ad907cf54970f3a51bf614c8d6766543c04a78525c4066841230bbbf023ef72",
+      "bytes": 11557645,
+      "matchesExpected": true
+    },
+    {
+      "path": "dist/ASA-Robotics-Studio-v24.html",
+      "sha256": "8ad907cf54970f3a51bf614c8d6766543c04a78525c4066841230bbbf023ef72",
+      "bytes": 11557645,
+      "matchesExpected": true
+    }
+  ],
+  "observedGit": {
+    "head": "5a9f22aebb917eceff6c454fc4ab648a164566bb",
+    "branch": "issue5/studio-ui-programs",
+    "originMain": "a78241b344da053aeee7b893f5c2ac236753a653",
+    "divergence": {
+      "localOnly": 19,
+      "remoteOnly": 0
+    },
+    "dirtyPaths": [
+      {
+        "status": " M",
+        "path": "assets/validation/analog-sensor-v18.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/basketball-v16.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/catalog-v24.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/controls-v14.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/course-v21.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/diagnostics-v17.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/drawing-v21.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/editor-images-v13.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/editor-v11.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/editor-v12.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/editor-v24.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/electronics-v15.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-authoring-v24.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-decals-v23.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-inspector-v19.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-interaction-v10.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-physics-v11.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-properties-v10.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-toolbar-v24.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-transitions-v25.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-ui-v17.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-v10.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-v11.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-v12.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-v13.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-v14.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-v15.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-v16.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-v17.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-v9.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-world-v14.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/governance-v17.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/image-sensors-v13.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/input-inspector-v23.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/lessons-v22.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/lessons-v24.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/line-follow-v17.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/manipulator-v15.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/manipulator-v16.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/manipulator-v19.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/manipulator-v21.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/motor-telemetry-v19.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/observation-panels-v23.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/performance-v21.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/physics-v12.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/physics-v15.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/physics-v16.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/physics-v17.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/power-v25.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/program-editor-v18.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/program-editor-v24.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/program-example-details-v25.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/program-feedback-v20.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/program-input-v24.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/program-lab-round-v21.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/program-learning-v19.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/program-menu-v22.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/program-scratch-v15.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/program-simple-v16.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/program-ui-v23.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/program-v14.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/program-v21.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/project-transitions-v25.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/pusher-v9.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/reference-drive-v13.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/render-benchmark-v17.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/rendering-v16.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/robot-choices-v23.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/robot-feedback-v20.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/robot-start-v18.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/source-diagnostics-v24.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/standalone-v17.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/studio-layout-v24.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/studio-v19.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/terrain-drive-v24.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/terrain-v19.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/text-runtime-v17.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/wheel-v21.json"
+      },
+      {
+        "status": " M",
+        "path": "qa/responsive-layout-v24.json"
+      },
+      {
+        "status": "??",
+        "path": "dist/ASA-Robotics-Studio-v24.html"
+      },
+      {
+        "status": "??",
+        "path": "dist/ASA-Robotics-Studio.html"
+      },
+      {
+        "status": "??",
+        "path": "dist/__qa-guard.html"
+      },
+      {
+        "status": "??",
+        "path": "dist/__qa-passive.html"
+      },
+      {
+        "status": "??",
+        "path": "dist/index.html"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/control-scenes-v25.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/candidate-source-manifest.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/capture-final-gate.mjs"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/github-ci-observations.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/events.jsonl"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/result.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/source-manifest.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/analog-sensor-v18.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/catalog-render-v20.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/catalog-v24.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/course-v21.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/drawing-v21.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/field-authoring-v24.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/field-compact-v22.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/field-decals-v23.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/field-inspector-v19.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/field-toolbar-v24.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/field-transitions-v25.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/field-v17.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/governance-v17.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/gpu-depth-v16.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/input-inspector-v23.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/lessons-v22.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/lessons-v24.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/manipulator-v19.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/manipulator-v21.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/motor-telemetry-v19.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/observation-panels-v23.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/performance-v21.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/power-v25.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/program-action-ui-v25.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/program-editor-v18.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/program-editor-v24.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/program-example-details-v25.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/program-feedback-v20.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/program-input-v24.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/program-lab-round-v21.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/program-learning-v19.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/program-main-input-v21.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/program-menu-v22.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/program-source-actions-v25.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/program-ui-v23.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/program-v21.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/project-dirty-performance-v25.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/project-saved-state-v25.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/project-transitions-v25.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/render-benchmark-v17.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/robot-choices-v23.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/robot-feedback-v20.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/robot-sensors-v19.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/robot-start-v18.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/source-diagnostics-v24.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/standalone-v17.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/studio-layout-v24.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/studio-v19.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/terrain-drive-v24.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/terrain-v19.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/wheel-v21.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-responsive/README.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-responsive/current-build-record.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-responsive/handoff.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-responsive/historical-responsive-layout-v24-5a9f22a.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-responsive/independent-review.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-responsive/live-server-suffix.txt"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-responsive/preflight-command.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-responsive/preflight.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-responsive/raw-cases.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-responsive/receipt.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-responsive/results-presence.ax.txt"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-responsive/screenshot-manifest.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-responsive/screenshots/final-320-field.jpg"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-responsive/screenshots/final-gallery-1280.jpg"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-responsive/screenshots/final-gallery-768.jpg"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-responsive/screenshots/final-narrow-balls-large.jpg"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-responsive/screenshots/final-narrow-balls.jpg"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-responsive/screenshots/final-narrow-blocks.jpg"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-responsive/screenshots/final-narrow-book-preview.jpg"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-responsive/screenshots/final-wide-campus.jpg"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-responsive/screenshots/final-wide-program-campus.jpg"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-responsive/source-binding.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-responsive/validate_report.py"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-responsive/validation-command.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-responsive/validation.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-ui-fixtures/UI-GUIDE.RU.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-ui-fixtures/final-ui-arm-articulated-long.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-ui-fixtures/final-ui-arm-articulated.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-ui-fixtures/final-ui-arm-parallel.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-ui-fixtures/final-ui-n20.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-ui-fixtures/final-ui-tt.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-ui-fixtures/generate-fixtures.mjs"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-ui-fixtures/harness-risk-scan.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-ui-fixtures/manifest.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-ui-fixtures/preflight.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-ui-fixtures/preparation-receipt.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-ui-fixtures/reference-local-arm-articulated-long.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-ui-fixtures/reference-local-arm-articulated.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-ui-fixtures/reference-local-arm-parallel.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-ui-fixtures/reference-local-n20.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-ui-fixtures/reference-local-tt.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-ui/preflight-command.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-ui/preflight.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/sites-final-preparation/admission-checklist.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/sites-final-preparation/connector-observation.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/sites-final-preparation/local-observation.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/sites-final-preparation/plan-5a9f22a-command.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/sites-final-preparation/plan-5a9f22a-readonly.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/sites-final-preparation/plan-command.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/sites-final-preparation/preflight-command.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/sites-final-preparation/preflight.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/sites-final-preparation/receipt.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/sites-final-preparation/wip-classification.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/studio-preservation-map-v25.md"
+      }
+    ]
+  },
+  "notCovered": [
+    "No browser journey is executed here.",
+    "No physical phone, GPU or robot acceptance.",
+    "No merge, publication or owner acceptance.",
+    "GitHub CI is recorded separately by exact commit/run."
+  ]
+}

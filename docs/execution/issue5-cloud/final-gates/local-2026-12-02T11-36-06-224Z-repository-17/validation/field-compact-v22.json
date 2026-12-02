@@ -1,0 +1,46 @@
+{
+  "revision": 22,
+  "suite": "compact-field-authoring",
+  "passed": 6,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "field header keeps gallery and three labelled icon actions in one group without random regeneration",
+      "passed": true
+    },
+    {
+      "name": "one explicit width edit updates the route and future brush while preserving terminal stripes and undo source",
+      "passed": true
+    },
+    {
+      "name": "compact track controls open the named colour palette and keep one tool configuration",
+      "passed": true
+    },
+    {
+      "name": "folding the mobile track dock reveals drawing controls without rebuilding inline controls or changing desktop preferences",
+      "passed": true
+    },
+    {
+      "name": "image card follows Finish in the scrolling catalogue and edits a selected object without replacing the catalogue",
+      "passed": true
+    },
+    {
+      "name": "settings groups retain disclosure state while toggles and image navigation remain distinct",
+      "passed": true
+    }
+  ],
+  "sourceSha256": {
+    "src/field-ui-v9.js": "5524ee0bb329ba485f82ec237fa46285b9f97a8efd0a6197eba3c122f0a06cee",
+    "src/field-compact-v22.css": "61c422d4490180a87f7c1e039167d242998441e75149965dda4dd0924b98d37d",
+    "src/field-image-controls-v13.js": "8454d781ea742195e49207ebce15b2d5c471ed4627676bff1dd85f73a1fc0cc7",
+    "src/field-inspector-v19.js": "1ffea7f447004a69b5830e1d8b03be49e22e0f3e93c2dcfd3971c48360550a1c",
+    "src/field-controls-v14.js": "4a82dfd61688057fa4bd5295bd034b50ea484407fb2610abcb1070ec2056548b",
+    "src/field-catalog-v9.js": "86d80780100e815d1d58c0e24185e95b7b1f01784922a7934631551fdcf9ca93",
+    "src/field-library-v12.js": "f03721a4f8bd87d84dd040e1c67afe402b07d7b1166ae7bee24c5905de62c061",
+    "src/field-image-v13.js": "cca15f4369753690495667dc1f39cc798cbb4769bd9b9f2f0c8f3f59d954614d",
+    "qa/field-compact-v22.test.mjs": "990e35083965cbaa87f59c2543127f959ebbedb1a9f35fa34a527cea55140a83"
+  },
+  "sourceChangedDuringRun": [],
+  "browserLayoutTest": false,
+  "scope": "Real field UI DOM events, production course-width patch, named palette, image transform and field document round trip. Callback snapshots verify one edit transaction. Pixel layout and physical touch devices are separate checks."
+}

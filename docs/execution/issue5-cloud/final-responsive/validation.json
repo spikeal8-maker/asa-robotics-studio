@@ -1,0 +1,63 @@
+{
+  "status": "BROWSER_SCHEMA_SOURCE_GEOMETRY_PASS",
+  "report": "qa/responsive-layout-v24.json",
+  "reportSha256": "30146de841e28a23d3f9270ba1b24eac8b1154852e3411fb9263c79ac20a2f4c",
+  "rawCasesSha256": "00f65325f762ed2e983711aea59523f737cb7c5b5c050bb3d14866c5763e503c",
+  "cases": 11,
+  "viewports": [
+    [
+      320,
+      568
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      1280,
+      720
+    ]
+  ],
+  "actualPackagerBrowserContract": "PASS",
+  "packagerSha256": "1b8b4d72eb2efdf31cc2cfc9285a146bb8d38cb3fbbbca74e75ecbe6e76a3992",
+  "sourceFreshness": {
+    "inputs": 710,
+    "digest": "522784856a801d849c6ed95d033961ab6e7f9f0f1dfc5f203c78af6f899a3af2",
+    "status": "PASS"
+  },
+  "measuredControlRectangles": 64,
+  "measuredGalleryCardRectangles": 111,
+  "galleries": [
+    {
+      "kind": "field-gallery-768",
+      "cards": 37,
+      "columns": 2,
+      "withinViewportScope": "horizontal-card-bounds"
+    },
+    {
+      "kind": "field-gallery-1280",
+      "cards": 37,
+      "columns": 4,
+      "withinViewportScope": "horizontal-card-bounds"
+    },
+    {
+      "kind": "field-gallery-390",
+      "cards": 37,
+      "columns": 2,
+      "withinViewportScope": "horizontal-card-bounds"
+    }
+  ],
+  "historicalBytesPreserved": true,
+  "screenshots": 9,
+  "results": "AX presence only; bounds not measured",
+  "servedResponseReconstruction": "PASS",
+  "completePackageRun": "NOT_RUN",
+  "productTests": "NOT_RUN",
+  "physicalDeviceTest": false,
+  "gpuMeasurement": false,
+  "meaning": "Preparation validation only; clean committed packaging, complete UI acceptance, CI and release remain separate."
+}

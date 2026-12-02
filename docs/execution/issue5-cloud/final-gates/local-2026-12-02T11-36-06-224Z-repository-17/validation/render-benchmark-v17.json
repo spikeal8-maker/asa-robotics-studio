@@ -1,0 +1,90 @@
+{
+  "revision": 17,
+  "suite": "render-benchmark",
+  "baselineCommit": "01b7d91abadb1d9de0b676b762b0fff315d66448",
+  "baselineGitHubReference": "8231877",
+  "baselineManifestSha256": "28613170a1ee461a6fb5b0fdfef52617fcc400902b4ffa5f071b4c46e932bca5",
+  "environment": {
+    "runtime": "v24.22.3",
+    "platform": "linux",
+    "architecture": "x64",
+    "renderer": "CanvasSceneRenderer in Node; not browser or hardware FPS",
+    "width": 280,
+    "height": 220,
+    "warmupFrames": 12,
+    "measuredFrames": 60,
+    "order": "alternating, interleaved",
+    "scope": "Actual CAD, silhouette update and complete CPU raster; model loading and DOM layout excluded"
+  },
+  "measurements": [
+    {
+      "variant": "v16",
+      "frames": 60,
+      "medianMs": 20.904027000000497,
+      "p95Ms": 34.38141499999983,
+      "meanMs": 23.286355033333354,
+      "minMs": 19.735803999999916,
+      "maxMs": 80.31423900000027,
+      "lineSegments": 16937,
+      "lineCandidates": null,
+      "lineCulled": null,
+      "detail": {
+        "mode": "observer",
+        "tolerance": 0.004,
+        "triangles": 23819,
+        "meshes": 146,
+        "sourceTriangles": 253285,
+        "sourceMeshes": 703
+      }
+    },
+    {
+      "variant": "v17",
+      "frames": 60,
+      "medianMs": 23.236250000000155,
+      "p95Ms": 24.59371599999986,
+      "meanMs": 23.687052433333353,
+      "minMs": 22.07437200000004,
+      "maxMs": 43.46102999999994,
+      "lineSegments": 14117,
+      "lineCandidates": 37056,
+      "lineCulled": 22939,
+      "detail": {
+        "mode": "observer",
+        "tolerance": 0.002,
+        "triangles": 54695,
+        "meshes": 146,
+        "sourceTriangles": 253285,
+        "sourceMeshes": 703
+      }
+    }
+  ],
+  "gates": {
+    "medianRatioMaximum": 1.2,
+    "p95RatioMaximum": 1.5,
+    "medianRatio": 1.1115681203434917,
+    "p95Ratio": 0.7153200646337557,
+    "passed": true
+  },
+  "comparisonImage": {
+    "path": "assets/validation/robot-quality-v17.png",
+    "columns": [
+      "source CAD with current renderer",
+      "committed v16 pipeline",
+      "repaired v17 pipeline"
+    ],
+    "width": 1800,
+    "height": 500
+  },
+  "baselineSourceSha256": {
+    "src/canvas-renderer.js": "c10b4d3c47a724c683e907b7b1d6a76522ad189434169b7149fa9b883fda065b",
+    "src/model-edges.js": "00a2ee61c5b61854a37674691e2cedcd7d56ed76c0c1983c81f0063156ca9e2e",
+    "src/render-detail-v15.js": "b7e0b77d348a21bd96537c4a7f3691342e5a31ac0e9787e7586984bbc90a8f65"
+  },
+  "sourceSha256": {
+    "src/canvas-renderer.js": "a0b7877e0a56eb828a8a749e18dd9da95a29ca450e45a5434d039b24a047c1af",
+    "src/model-edges.js": "c1f2af9a2d582b4e337d5e3d8047359654299eaf6ab0647a83cece4256c968d7",
+    "src/render-detail-v15.js": "07b13dcf4ead5fe9f749cd5631aa9d32bf4ec97b88f5be7ac1566a02a03a7e7a",
+    "qa/render-benchmark-v17.mjs": "a6ca7e3eea352d92eb57a8d2d292e23e59f7f93d0f8ae06279bd0fdedfe76bf2"
+  },
+  "physicalDeviceTest": false
+}

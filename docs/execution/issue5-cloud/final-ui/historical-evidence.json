@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "historicalUiEvidence": [
+    {
+      "file": "docs/execution/issue5-cloud/s3-ui.json",
+      "sha256": "1aec030c740b427390ffecdf02fae711610d4deafb778aaf5e84cc6d05e339ea",
+      "bytes": 2053,
+      "recordedBuildSha256": "02722bfbc9b31a111011bb95f4ad49664e6f12981873f8e490c631580857e2d3",
+      "recordedFinalSmokeBuildSha256": "010241852b2470df6b7e9951eef8223a18e9f5705c9a9940acf2efd1b884cbd6",
+      "recordedSourceDigest": null,
+      "meaning": "Original historical evidence retained without mutation; absent bindings remain absent. Current digest is not retroactively assigned."
+    },
+    {
+      "file": "docs/execution/issue5-cloud/s5-ui-power.json",
+      "sha256": "6b04f1b091787980144cae7b22b5ecdedc4d6c59c460c5f1534ffd3b479e0081",
+      "bytes": 1419,
+      "recordedBuildSha256": null,
+      "recordedFinalSmokeBuildSha256": null,
+      "recordedSourceDigest": null,
+      "meaning": "Original historical evidence retained without mutation; absent bindings remain absent. Current digest is not retroactively assigned."
+    },
+    {
+      "file": "docs/execution/issue5-cloud/s5-ui-import.json",
+      "sha256": "7a296e3f4642b1661e250b1e079bd25a97ab4a9ad3141dd621edae4ef9ab4203",
+      "bytes": 1295,
+      "recordedBuildSha256": "8e49c05e7c836c1c2dbb04093a4cc75a37f03cbe1a08cf14fd6a12c32d9afe2f",
+      "recordedFinalSmokeBuildSha256": null,
+      "recordedSourceDigest": "967faeb3b5a926dfb7aa1968d27c114915b54923358c3a825bbd764ac7a953c1",
+      "meaning": "Original historical evidence retained without mutation; absent bindings remain absent. Current digest is not retroactively assigned."
+    },
+    {
+      "file": "docs/execution/issue5-cloud/s5-checkpoint.json",
+      "sha256": "696db79a483e905a04a86dfb7677e6e37f65db6cfac7792a57829c17d6a171e6",
+      "bytes": 2969,
+      "recordedBuildSha256": "8e49c05e7c836c1c2dbb04093a4cc75a37f03cbe1a08cf14fd6a12c32d9afe2f",
+      "recordedFinalSmokeBuildSha256": null,
+      "recordedSourceDigest": "b684010cd57624289f7a86fa1f4a832247fb3c3530d7349e353953f6d1069857",
+      "meaning": "Original historical evidence retained without mutation; absent bindings remain absent. Current digest is not retroactively assigned."
+    }
+  ],
+  "s5ToCurrent": {
+    "fromCommit": "7fc2a22c12d9f70f991077789d40b78f3309a87f",
+    "toSourceCommit": "5a9f22aebb917eceff6c454fc4ab648a164566bb",
+    "changedSrcFiles": [
+      "src/main.js",
+      "src/project-saved-state-v25.js"
+    ],
+    "patchFile": "docs/execution/issue5-cloud/final-ui/historical-s5-to-final.patch",
+    "patchSha256": "e74132c30be4b775266631973b01397dcebc4c69e809b8da0d8c59c2cd760aaa",
+    "changes": "S6 cached dirty-state comparison and invalidation boundaries; empty-assembly catalog selection restoration. No blanket runtime-identity claim for S5.",
+    "packageChange": "Only test:v25 gained the dirty-performance test; dependencies and all other package values unchanged.",
+    "unchangedSafetyModules": [
+      {
+        "file": "src/physics.js",
+        "sha256": "29c0daec1c63ca1542d82e7356316bc35d60c020d373e5990dae6596b0935059",
+        "byteIdenticalSinceS5": true
+      },
+      {
+        "file": "src/manipulator-physics-v16.js",
+        "sha256": "f72c0feab962f235d2350c675be3e3dcf92b6b3e4902c7f1300077bedfdd316d",
+        "byteIdenticalSinceS5": true
+      },
+      {
+        "file": "src/electronics-view-v14.js",
+        "sha256": "16c33b540bb8a369ec32d768579ac13044e08142ad0bf7daa74c92da23473bf8",
+        "byteIdenticalSinceS5": true
+      },
+      {
+        "file": "src/observation-panels-v23.js",
+        "sha256": "919c4102a487c6560c297c1116524a8a379fcda631e4b92f0ca8c386d7b3f0ac",
+        "byteIdenticalSinceS5": true
+      }
+    ],
+    "reviewReferences": [
+      {
+        "file": "docs/execution/issue5-cloud/s6-code-cost/integrated-review.json",
+        "sha256": "1890ad9d889fd6a11ca12f86fed2046414fd00b7fb72363118d7933b1f32b663"
+      },
+      {
+        "file": "docs/execution/issue5-cloud/s6-code-cost/optimization-regression.json",
+        "sha256": "3f096c331d0d92740261981f3f1cfe9e2059b03143106596c209306c0054106a"
+      },
+      {
+        "file": "docs/execution/issue5-cloud/ci-qa-repair/independent-review.json",
+        "sha256": "ca8c1cdd3ffbd875788a06a5a62e6381d711684fa9bbd844934a301ddfcc0d9c"
+      },
+      {
+        "file": "docs/execution/issue5-cloud/ci-qa-repair/source-change.json",
+        "sha256": "233cda5f6775fab245faff1a35e0e417febb52ce0782f18f8c0529cbcfc1a920"
+      }
+    ],
+    "claimBoundary": "Historical S5 UI is not re-labelled as a new browser run on current HTML; current behavior evidence, scoped regression and final repository gates remain separate."
+  },
+  "loadedCurrentHtmlToCurrentQaManifest": {
+    "fromDigest": "f583ea60f4e98a5568fe7d68752b44aca91ee6dd2183882ebbf74d8bfc3c9f18",
+    "toDigest": "522784856a801d849c6ed95d033961ab6e7f9f0f1dfc5f203c78af6f899a3af2",
+    "changedInputs": [
+      {
+        "path": "qa/editor-recovery-v17.test.mjs",
+        "browserBuild": "244b09dfb472c8f14114e8214569ddbdadc2bc9ecf0cac7baa47d9b6b5fbd38a",
+        "current": "578706aa31ee76fa397283ce7789806e0bc6eec79d296549749abbb1249f8c48"
+      },
+      {
+        "path": "qa/program-main-input-v21.test.mjs",
+        "browserBuild": "4432d08593a7231ff7672672f829fcb7b3d228bfaf8d67bbe5790b03a25b4e73",
+        "current": "4680b8f4d05c080427a8254f215982db38921cb33135c914929a0b8c77767d6f"
+      }
+    ],
+    "runtimeInputChanges": [],
+    "meaning": "Only these two QA files changed after the loaded current HTML source snapshot. This is a different bridge from the older S5 runtime-cache changes."
+  },
+  "s3Boundary": "S3 editor UI report retains its two originally recorded HTML hashes. Later S4/S5/S6 source changes are not claimed byte-identical to S3; final current journeys cover only actions actually repeated."
+}

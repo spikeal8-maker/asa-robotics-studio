@@ -1,0 +1,981 @@
+{
+  "schemaVersion": 1,
+  "mode": "RECOVERY_REQUIRED",
+  "scope": "studio",
+  "action": "edit",
+  "task": {
+    "id": "studio-issue5",
+    "status": "in_progress",
+    "goal": "Implement Issue #5 sequentially in existing Studio: S1, S2, S3, S4.1, S4.2, S5, S6, S7; separate dependent GitHub candidate only.",
+    "owner_authorization": {
+      "source": "Direct owner instruction 2026-12-02 Europe/Moscow; Issue #3 and Issue #5",
+      "summary": "Continue existing QUICK Draft PR #4 then sequential Issue #5 slices in cloud only. No user devices, no merge or deploy before required checks and fresh Sites source/parity."
+    },
+    "requirements": "https://github.com/spikeal8-maker/asa-robotics-studio/issues/5",
+    "checkpoint": "S6 saved at ffd05d4ecfae164d2e3b2941fda8f3dc0f29bea4 (exact evidence recovery 0a63ec73d31918e466a8c4f16a16430c69bbc360). Final legacy v21 harness repair saved at b6ca5f99b2f4700b8123bbf211c7d32653106a21:27/27 scoped PASS and independent review PASS, product unchanged. Full repository gate rerun in progress; final UI/S7/Sites parity follow."
+  },
+  "git": {
+    "head": "5a9f22aebb917eceff6c454fc4ab648a164566bb",
+    "branch": "issue5/studio-ui-programs",
+    "originMain": "a78241b344da053aeee7b893f5c2ac236753a653",
+    "divergence": {
+      "localOnly": 19,
+      "remoteOnly": 0
+    },
+    "dirtyPaths": [
+      {
+        "status": " M",
+        "path": "assets/validation/analog-sensor-v18.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/basketball-v16.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/catalog-v24.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/controls-v14.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/course-v21.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/diagnostics-v17.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/drawing-v21.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/editor-images-v13.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/editor-v11.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/editor-v12.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/electronics-v15.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-authoring-v24.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-decals-v23.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-inspector-v19.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-interaction-v10.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-physics-v11.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-properties-v10.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-toolbar-v24.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-ui-v17.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-v10.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-v11.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-v12.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-v13.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-v14.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-v15.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-v16.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-v17.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-v9.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-world-v14.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/governance-v17.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/image-sensors-v13.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/input-inspector-v23.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/lessons-v22.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/line-follow-v17.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/manipulator-v15.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/manipulator-v16.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/manipulator-v19.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/manipulator-v21.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/motor-telemetry-v19.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/observation-panels-v23.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/performance-v21.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/physics-v12.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/physics-v15.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/physics-v16.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/physics-v17.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/program-editor-v18.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/program-feedback-v20.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/program-lab-round-v21.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/program-learning-v19.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/program-menu-v22.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/program-scratch-v15.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/program-simple-v16.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/program-ui-v23.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/program-v14.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/program-v21.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/pusher-v9.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/reference-drive-v13.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/render-benchmark-v17.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/rendering-v16.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/robot-choices-v23.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/robot-feedback-v20.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/robot-start-v18.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/standalone-v17.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/studio-v19.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/terrain-v19.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/text-runtime-v17.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/wheel-v21.json"
+      },
+      {
+        "status": "??",
+        "path": "dist/ASA-Robotics-Studio-v24.html"
+      },
+      {
+        "status": "??",
+        "path": "dist/ASA-Robotics-Studio.html"
+      },
+      {
+        "status": "??",
+        "path": "dist/__qa-passive.html"
+      },
+      {
+        "status": "??",
+        "path": "dist/index.html"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/control-scenes-v25.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-gates/capture-final-gate.mjs"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-ui-fixtures/UI-GUIDE.RU.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-ui-fixtures/final-ui-arm-articulated-long.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-ui-fixtures/final-ui-arm-articulated.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-ui-fixtures/final-ui-arm-parallel.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-ui-fixtures/final-ui-n20.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-ui-fixtures/final-ui-tt.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-ui-fixtures/generate-fixtures.mjs"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-ui-fixtures/harness-risk-scan.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-ui-fixtures/manifest.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-ui-fixtures/preflight.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-ui-fixtures/preparation-receipt.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-ui-fixtures/reference-local-arm-articulated-long.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-ui-fixtures/reference-local-arm-articulated.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-ui-fixtures/reference-local-arm-parallel.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-ui-fixtures/reference-local-n20.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-ui-fixtures/reference-local-tt.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/sites-final-preparation/admission-checklist.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/sites-final-preparation/connector-observation.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/sites-final-preparation/local-observation.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/sites-final-preparation/plan-5a9f22a-command.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/sites-final-preparation/plan-5a9f22a-readonly.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/sites-final-preparation/plan-command.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/sites-final-preparation/preflight-command.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/sites-final-preparation/preflight.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/sites-final-preparation/receipt.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/sites-final-preparation/wip-classification.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/studio-preservation-map-v25.md"
+      }
+    ]
+  },
+  "remote": {
+    "status": "OBSERVED",
+    "head": "a78241b344da053aeee7b893f5c2ac236753a653",
+    "observedAt": "2026-12-02T11:47:34.685Z"
+  },
+  "blockers": [],
+  "reasons": [
+    "Existing changes must be classified and preserved before a new bounded slice"
+  ],
+  "safeAction": "Read the listed diff/remote/blocker evidence, restore the snapshot, and preserve existing work. Do not blindly repeat an interrupted mutation.",
+  "ci": {
+    "status": "RECORDED_REQUIRES_REMOTE_VERIFICATION",
+    "lastKnown": {
+      "gate:repository": {
+        "commit": "a78241b344da053aeee7b893f5c2ac236753a653",
+        "conclusion": "success",
+        "runId": 46668050898
+      }
+    }
+  },
+  "context": {
+    "scope": "studio",
+    "surfaces": [
+      {
+        "id": "governance",
+        "paths": [
+          "AGENTS.md",
+          "CONTRIBUTING.md",
+          "START_HERE_FOR_AI.md",
+          "scripts/",
+          "docs/execution/",
+          "docs/delivery/",
+          ".github/workflows/",
+          "assets/asa-lab-v17/governance/",
+          "qa/governance-v17.test.mjs",
+          ".gitignore"
+        ],
+        "read": [
+          "docs/delivery/ASA_LAB_RULES_ADAPTATION.md",
+          "docs/delivery/AGENT_CHANGE_WORKFLOW.md"
+        ],
+        "tests": [
+          "npm run gate:governance"
+        ],
+        "invariants": [
+          "single-current-state",
+          "read-only-recovery",
+          "exact-source-evidence",
+          "identical-local-ci-gate",
+          "no-secret-logs"
+        ]
+      },
+      {
+        "id": "programming",
+        "paths": [
+          "assets/asa-lab-v17/text-runtime/",
+          "qa/build-text-runtime-v17.mjs",
+          "qa/editor-recovery-v17.test.mjs",
+          "qa/program-ui-v17.test.mjs",
+          "qa/scratch-dom-harness-v17.mjs",
+          "qa/text-runtime-v17.test.mjs",
+          "src/asa-runtime-v17/",
+          "src/program-arduino-insertion-v17.js",
+          "src/program-arduino-language-v17.js",
+          "src/program-code-reference-v17.js",
+          "src/program-connect-sound-v17.js",
+          "src/program-definitions-v14.js",
+          "src/program-definitions-v15.js",
+          "src/program-editor-v14.js",
+          "src/program-runtime-v14.js",
+          "src/program-scratch-adapter-v15.js",
+          "src/program-scratch-v15.css",
+          "src/program-simple-code-v16.js",
+          "src/program-simple-v16.js",
+          "src/program-source-bridge-v17.js",
+          "src/program-source-compiler-v17.js",
+          "src/program-source-runtime-v17.js",
+          "src/program-student-policy-v17.js",
+          "src/program-ui-state-v17.js",
+          "src/project-shortcuts-v17.js",
+          "src/scratch-media-v15.js",
+          "src/scratch-workspace-v15.js",
+          "src/program-text-editor-v18.js",
+          "qa/program-editor-v18.test.mjs",
+          "src/program-learning-v19.js",
+          "qa/program-learning-v19.test.mjs",
+          "qa/program-simple-v16.test.mjs",
+          "qa/program-v14.test.mjs",
+          "qa/program-scratch-v15.test.mjs",
+          "src/manipulator-inputs-v20.js",
+          "qa/program-feedback-v20.test.mjs",
+          "src/studio-input-controls-v21.js",
+          "src/studio-input-controls-v21.css",
+          "src/program-examples-v21.js",
+          "qa/program-v21.test.mjs",
+          "qa/program-lab-round-v21.test.mjs",
+          "qa/program-main-input-v21.test.mjs",
+          "docs/text-runtime-v17.md",
+          "qa/program-menu-v22.test.mjs",
+          "qa/lessons-v22.test.mjs",
+          "src/lesson-fields-v22.js",
+          "src/program-ui-v23.css",
+          "qa/program-ui-v23.test.mjs",
+          "qa/input-inspector-v23.test.mjs",
+          "qa/observation-panels-v23.test.mjs",
+          "src/program-lessons-v24.js",
+          "src/program-example-library-v24.js",
+          "src/program-example-library-v24.css",
+          "src/program-ui-v24.css",
+          "qa/lessons-v24.test.mjs",
+          "qa/program-editor-v24.test.mjs",
+          "qa/source-diagnostics-v24.test.mjs",
+          "src/program-input-v24.css",
+          "qa/program-input-v24.test.mjs",
+          "src/scratch-tap-insert-v24.js",
+          "src/program-example-details-v25.js",
+          "src/program-source-actions-v25.js",
+          "qa/program-example-details-v25.test.mjs",
+          "qa/program-source-actions-v25.test.mjs",
+          "qa/program-action-ui-v25.test.mjs",
+          "src/project-saved-state-v25.js",
+          "src/project-confirmation-v25.js",
+          "qa/project-saved-state-v25.test.mjs",
+          "qa/project-transitions-v25.test.mjs",
+          "qa/project-dirty-performance-v25.test.mjs",
+          "qa/project-dirty-harness-v25.mjs"
+        ],
+        "read": [
+          "docs/requirements-v24.md",
+          "docs/requirements-v23.md",
+          "docs/requirements-v22.md",
+          "docs/requirements-v21.md",
+          "docs/requirements-v20.md",
+          "docs/requirements-v19.md",
+          "docs/requirements-v18.md",
+          "docs/programming-v17.md",
+          "docs/text-runtime-v17.md",
+          "docs/requirements-v17.md"
+        ],
+        "tests": [
+          "node --test qa/program-editor-v18.test.mjs",
+          "node --test --test-concurrency=1 qa/program-ui-v17.test.mjs qa/editor-recovery-v17.test.mjs qa/text-runtime-v17.test.mjs",
+          "node --test qa/program-scratch-v15.test.mjs qa/program-simple-v16.test.mjs"
+        ],
+        "invariants": [
+          "separate-workspaces",
+          "do-ao-pin-semantics",
+          "student-block-transport",
+          "visible-program-is-executed",
+          "save-without-loss"
+        ]
+      },
+      {
+        "id": "field",
+        "paths": [
+          "src/field-annotations-v11.js",
+          "src/field-appearance-v11.js",
+          "src/field-audio-v12.js",
+          "src/field-camera-v17.js",
+          "src/field-catalog-v9.js",
+          "src/field-controls-v14.js",
+          "src/field-decals-v16.js",
+          "src/field-experience-v12.js",
+          "src/field-feedback-v12.js",
+          "src/field-geometry-v8.js",
+          "src/field-image-controls-v13.js",
+          "src/field-image-surface-v13.js",
+          "src/field-image-v13.js",
+          "src/field-interaction-v10.js",
+          "src/field-library-v12.js",
+          "src/field-manager-ui-v12.js",
+          "src/field-palette-v12.js",
+          "src/field-properties-v10.js",
+          "src/field-runtime-v9.js",
+          "src/field-ui-v9.js",
+          "src/field-v10.css",
+          "src/field-v11.css",
+          "src/field-v12.css",
+          "src/field-v13.css",
+          "src/field-v14.css",
+          "src/field-v9.css",
+          "src/field-zones-v17.js",
+          "src/field-start-v18.js",
+          "src/field-authoring-v18.js",
+          "qa/robot-start-v18.test.mjs",
+          "src/field-inspector-v19.js",
+          "src/field-inspector-v19.css",
+          "src/field-lock-v19.js",
+          "src/field-surfaces-v19.js",
+          "src/field-multilevel-v19.js",
+          "qa/field-inspector-v19.test.mjs",
+          "qa/terrain-v19.test.mjs",
+          "qa/field-properties-v10.test.mjs",
+          "qa/field-interaction-v10.test.mjs",
+          "qa/editor-v10.test.mjs",
+          "qa/editor-v11.test.mjs",
+          "qa/editor-v12.test.mjs",
+          "qa/fields-v12.test.mjs",
+          "qa/courses-v13.test.mjs",
+          "qa/image-sensors-v13.test.mjs",
+          "src/course-results-v21.js",
+          "src/course-results-v21.css",
+          "src/course-lab-v21.js",
+          "src/manipulator-fields-v21.js",
+          "qa/course-v21.test.mjs",
+          "src/field-compact-v22.css",
+          "src/lesson-fields-v22.js",
+          "qa/field-compact-v22.test.mjs",
+          "qa/lessons-v22.test.mjs",
+          "src/field-inspector-compact-v23.css",
+          "src/field-image-object-v23.js",
+          "src/field-decals-v23.css",
+          "qa/field-decals-v23.test.mjs",
+          "src/field-decal-projection-v23.js",
+          "qa/fixtures/v23-field-image.png",
+          "src/field-authoring-v24.js",
+          "src/field-authoring-v24.css",
+          "qa/field-authoring-v24.test.mjs",
+          "src/lesson-campus-v24.js",
+          "qa/field-toolbar-v24.test.mjs",
+          "qa/field-transitions-v25.test.mjs"
+        ],
+        "read": [
+          "docs/requirements-v24.md",
+          "docs/requirements-v23.md",
+          "docs/requirements-v22.md",
+          "docs/requirements-v21.md",
+          "docs/requirements-v19.md",
+          "docs/requirements-v18.md",
+          "docs/requirements-v17.md",
+          "docs/physics-v17.md"
+        ],
+        "tests": [
+          "node --test qa/robot-start-v18.test.mjs",
+          "node --test qa/field-ui-v17.test.mjs qa/editor-v12.test.mjs"
+        ],
+        "invariants": [
+          "hidden-checkpoints-still-trigger",
+          "labels-are-not-optical-ink",
+          "camera-is-user-controlled",
+          "field-format-backward-compatibility"
+        ]
+      },
+      {
+        "id": "physics",
+        "paths": [
+          "src/catalog.js",
+          "src/drive-model-v17.js",
+          "src/manipulator-physics-v16.js",
+          "src/manipulator-task-runtime-v17.js",
+          "src/manipulator-task-v17.js",
+          "src/manipulator-v15.js",
+          "src/physics.js",
+          "src/compatibility-v8.js",
+          "src/assembly-layout-v6.js",
+          "src/robot-model.js",
+          "src/electronics-view-v14.js",
+          "src/line-sensor-v18.js",
+          "qa/analog-sensor-v18.test.mjs",
+          "docs/analog-sensor-v18.md",
+          "qa/mechanics-v8-report.json",
+          "qa/export-mechanics-v8.mjs",
+          "qa/validate-mechanics-v8.py",
+          "qa/mechanics-v8.test.mjs",
+          "src/motor-telemetry-v19.js",
+          "src/encoder-v19.js",
+          "src/line-sensor-v19.js",
+          "src/robot-presets-v14.js",
+          "src/layout-settings-v6.js",
+          "src/round-platform-v8.js",
+          "src/constructor-ui.js",
+          "src/manipulator-ui-v15.js",
+          "src/manipulator-v16.css",
+          "qa/robot-sensors-v19.test.mjs",
+          "qa/motor-telemetry-v19.test.mjs",
+          "qa/manipulator-v19.test.mjs",
+          "qa/manipulator-v15.test.mjs",
+          "qa/manipulator-v16.test.mjs",
+          "qa/round-v9.test.mjs",
+          "src/field-authoring-v18.js",
+          "qa/render-quality-v17.test.mjs",
+          "qa/physics-v17.test.mjs",
+          "assets/validation/physics-v17.json",
+          "src/encoder-pattern-v20.js",
+          "src/manipulator-sensor-contract-v20.js",
+          "src/manipulator-sensors-v20.js",
+          "src/pen-strokes-v16.js",
+          "qa/robot-feedback-v20.test.mjs",
+          "src/wheel-parts-v21.js",
+          "assets/wheel-v21/",
+          "qa/wheel-v21.test.mjs",
+          "qa/manipulator-v21.test.mjs",
+          "docs/wheel-v21.md",
+          "src/fabrication-selection-v6.js",
+          "qa/physics-v12.test.mjs",
+          "qa/line-follow-v17.test.mjs",
+          "qa/reference-drive-v13.test.mjs",
+          "assets/validation/physics-v12.json",
+          "assets/validation/reference-drive-v13.json",
+          "src/robot-terrain-v24.js",
+          "qa/terrain-drive-v24.test.mjs",
+          "qa/power-v25.test.mjs"
+        ],
+        "read": [
+          "docs/requirements-v24.md",
+          "docs/requirements-v23.md",
+          "docs/requirements-v22.md",
+          "docs/requirements-v21.md",
+          "docs/requirements-v20.md",
+          "docs/requirements-v19.md",
+          "docs/analog-sensor-v18.md",
+          "docs/requirements-v18.md",
+          "docs/physics-v17.md",
+          "docs/requirements-v17.md"
+        ],
+        "tests": [
+          "node --test qa/analog-sensor-v18.test.mjs",
+          "node --test qa/physics-v17.test.mjs qa/line-follow-v17.test.mjs"
+        ],
+        "invariants": [
+          "finite-values",
+          "deterministic-fixed-step",
+          "si-units",
+          "actual-sensor-program",
+          "contact-based-pick-place"
+        ]
+      },
+      {
+        "id": "render",
+        "paths": [
+          "src/scene.js",
+          "src/render-detail-v15.js",
+          "src/canvas-renderer.js",
+          "src/model-edges.js",
+          "src/robot-preset-sprites-v14.js",
+          "assets/previews/",
+          "qa/render-robot-presets-v14.mjs",
+          "qa/previews-v14.test.mjs",
+          "src/catalog-visual-v20.js",
+          "src/component-preview.js",
+          "qa/catalog-render-v20.test.mjs",
+          "src/drawing-view-v21.js",
+          "src/drawing-view-v21.css",
+          "qa/drawing-v21.test.mjs",
+          "qa/rendering-v15.test.mjs",
+          "qa/robot-camera-v22.test.mjs",
+          "src/observation-panels-v23.js",
+          "src/observation-panels-v23.css",
+          "qa/observation-panels-v23.test.mjs",
+          "src/manipulator-preset-preview-v23.js",
+          "src/robot-choices-v23.css",
+          "qa/robot-choices-v23.test.mjs",
+          "qa/catalog-v24.test.mjs"
+        ],
+        "read": [
+          "docs/requirements-v24.md",
+          "docs/requirements-v23.md",
+          "docs/requirements-v22.md",
+          "docs/requirements-v21.md",
+          "docs/requirements-v20.md",
+          "docs/render-quality-v17.md",
+          "docs/requirements-v17.md"
+        ],
+        "tests": [
+          "node --test qa/render-quality-v17.test.mjs",
+          "node qa/render-benchmark-v17.mjs"
+        ],
+        "invariants": [
+          "visual-lod-does-not-change-physics",
+          "preserve-holes-and-silhouettes",
+          "hidden-view-suspension",
+          "measured-performance-scope"
+        ]
+      },
+      {
+        "id": "integration",
+        "paths": [
+          "THIRD_PARTY_NOTICES.md",
+          "README.md",
+          "main.html",
+          "dist/",
+          "assets/validation/",
+          "build.mjs",
+          "docs/asa-lab-integration-v17.md",
+          "package-lock.json",
+          "package.json",
+          "qa/collect-field-v17.mjs",
+          "qa/main-dependencies-v17.mjs",
+          "qa/package-v17.py",
+          "qa/package-v18.py",
+          "qa/standalone-v17.test.mjs",
+          "requirements-qa.txt",
+          "src/index.html",
+          "src/main.js",
+          "docs/asa-lab-integration-audit-v18.md",
+          "docs/requirements-v18.md",
+          "VALIDATION-v18.md",
+          "qa/responsive-layout-v18.json",
+          "qa/program-editor-v18.jpg",
+          "qa/robot-start-v18.jpg",
+          "qa/python-narrow-v18.jpg",
+          "docs/requirements-v19.md",
+          "VALIDATION-v19.md",
+          "docs/robot-sensors-v19.md",
+          "qa/package-v19.py",
+          "qa/collect-v19.mjs",
+          "qa/responsive-layout-v19.json",
+          "qa/standalone-v19.test.mjs",
+          "assets/validation/field-inspector-v19.json",
+          "assets/validation/terrain-v19.json",
+          "assets/validation/program-learning-v19.json",
+          "assets/validation/robot-sensors-v19.json",
+          "assets/validation/motor-telemetry-v19.json",
+          "assets/validation/manipulator-v19.json",
+          "assets/validation/studio-v19.json",
+          "qa/editor-images-v13.test.mjs",
+          "qa/robot-start-v18.test.mjs",
+          "qa/analog-sensor-v18.test.mjs",
+          "qa/make-responsive-harness-v19.mjs",
+          "docs/requirements-v20.md",
+          "VALIDATION-v20.md",
+          "qa/package-v20.py",
+          "qa/responsive-layout-v20.json",
+          "qa/make-responsive-harness-v20.mjs",
+          "assets/validation/catalog-render-v20.json",
+          "assets/validation/program-feedback-v20.json",
+          "assets/validation/robot-feedback-v20.json",
+          "docs/requirements-v21.md",
+          "VALIDATION-v21.md",
+          "qa/package-v21.py",
+          "qa/responsive-layout-v21.json",
+          "assets/validation/program-v21.json",
+          "assets/validation/wheel-v21.json",
+          "assets/validation/manipulator-v21.json",
+          "assets/validation/course-v21.json",
+          "assets/validation/drawing-v21.json",
+          "qa/performance-v21.test.mjs",
+          "assets/validation/performance-v21.json",
+          "qa/make-responsive-harness-v21.mjs",
+          "assets/validation/program-lab-round-v21.json",
+          "assets/validation/program-main-input-v21.json",
+          "qa/course-v21.jpg",
+          "qa/drawing-v21.jpg",
+          "qa/mobile-v21.jpg",
+          "qa/browser-journeys-v21.json",
+          "src/studio-compact-v22.css",
+          "docs/requirements-v22.md",
+          "VALIDATION-v22.md",
+          "qa/package-v22.py",
+          "qa/make-responsive-harness-v22.mjs",
+          "qa/responsive-layout-v22.json",
+          "qa/v22-before-field.jpg",
+          "qa/v22-before-track.jpg",
+          "qa/v22-before-layout.json",
+          "qa/v22-field-desktop.jpg",
+          "qa/v22-track-desktop.jpg",
+          "qa/v22-program-desktop.jpg",
+          "qa/v22-mobile-390.jpg",
+          "qa/v22-live-field.jpg",
+          "docs/requirements-v23.md",
+          "docs/custom-robot-builder-plan-v23.md",
+          "VALIDATION-v23.md",
+          "src/studio-help-v23.js",
+          "qa/studio-help-v23.test.mjs",
+          "qa/package-v23.py",
+          "qa/make-responsive-harness-v23.mjs",
+          "qa/responsive-layout-v23.json",
+          "qa/v23-before-field.jpg",
+          "qa/v23-field-desktop.jpg",
+          "qa/v23-track-desktop.jpg",
+          "qa/v23-program-desktop.jpg",
+          "qa/v23-mobile-390.jpg",
+          "qa/v23-live-field.jpg",
+          ".gitignore",
+          "qa/browser-journeys-v23.json",
+          "docs/requirements-v24.md",
+          "VALIDATION-v24.md",
+          "qa/package-v24.py",
+          "qa/make-responsive-harness-v24.mjs",
+          "qa/responsive-layout-v24.json",
+          "qa/browser-journeys-v24.json",
+          "qa/v24-field-desktop.jpg",
+          "qa/v24-track-desktop.jpg",
+          "qa/v24-program-desktop.jpg",
+          "qa/v24-live-field.jpg",
+          "qa/v24-mobile-390.jpg",
+          "src/studio-layout-v24.js",
+          "src/studio-layout-v24.css",
+          "qa/studio-layout-v24.test.mjs"
+        ],
+        "read": [
+          "docs/requirements-v24.md",
+          "docs/requirements-v23.md",
+          "docs/requirements-v22.md",
+          "docs/requirements-v21.md",
+          "docs/requirements-v20.md",
+          "docs/requirements-v19.md",
+          "docs/asa-lab-integration-audit-v18.md",
+          "docs/asa-lab-integration-v17.md",
+          "docs/delivery/AGENT_CHANGE_WORKFLOW.md"
+        ],
+        "tests": [
+          "npm run gate:repository"
+        ],
+        "invariants": [
+          "single-build-content",
+          "source-dist-mirror-parity",
+          "separate-source-histories",
+          "host-authorization",
+          "no-asa-production-mutation"
+        ]
+      },
+      {
+        "id": "diagnostics",
+        "paths": [
+          "src/studio-diagnostics-v17.js",
+          "qa/diagnostics-v17.test.mjs",
+          "docs/runtime-diagnostics-v17.md"
+        ],
+        "read": [
+          "docs/requirements-v24.md",
+          "docs/requirements-v23.md",
+          "docs/requirements-v22.md",
+          "docs/runtime-diagnostics-v17.md",
+          "docs/delivery/ASA_LAB_RULES_ADAPTATION.md"
+        ],
+        "tests": [
+          "node --test qa/diagnostics-v17.test.mjs"
+        ],
+        "invariants": [
+          "bounded-memory-events",
+          "no-student-content",
+          "no-network-send",
+          "closed-error-codes",
+          "listener-disposal"
+        ]
+      }
+    ],
+    "readFirst": [
+      "AGENTS.md",
+      "START_HERE_FOR_AI.md",
+      "docs/execution/current.yaml"
+    ]
+  },
+  "github": {
+    "status": "NOT_RUN",
+    "reason": "No GitHub credential; local governance only"
+  },
+  "plannedPaths": [
+    "qa/responsive-layout-v24.json",
+    "docs/execution/issue5-cloud/final-responsive/receipt.json",
+    "docs/execution/issue5-cloud/final-responsive/README.md"
+  ]
+}

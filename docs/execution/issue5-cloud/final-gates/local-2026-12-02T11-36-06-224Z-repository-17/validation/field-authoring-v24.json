@@ -1,0 +1,202 @@
+{
+  "revision": 24,
+  "passed": 7,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "both named field views keep every board corner visible with robot, prop and line selected",
+      "passed": true
+    },
+    {
+      "name": "a ready track has a visible square sample only in the catalogue; field corners remain optically transparent",
+      "passed": true
+    },
+    {
+      "name": "the actual catalogue drag exposes a square guide before dropping, aligns to the snap point, and cancels cleanly",
+      "passed": true
+    },
+    {
+      "name": "selected freehand and straight strokes use their actual narrow path, not an enclosing circle",
+      "passed": true
+    },
+    {
+      "name": "the placement rectangle and stroke outline follow an inclined support without creating objects",
+      "passed": true
+    },
+    {
+      "name": "standard foam cubes reject all size edits while preserving existing saved geometry and rotation",
+      "passed": true
+    },
+    {
+      "name": "a stroke selection follows its movable can support after the real line mesh is rebuilt",
+      "passed": true
+    }
+  ],
+  "measurements": {
+    "cameras": [
+      {
+        "width": 2.4,
+        "depth": 2.4,
+        "aspect": 1.3,
+        "selected": "robot",
+        "name": "top",
+        "distance": 3.772420137810632
+      },
+      {
+        "width": 2.4,
+        "depth": 2.4,
+        "aspect": 1.3,
+        "selected": "robot",
+        "name": "perspective",
+        "distance": 4.3306738415967
+      },
+      {
+        "width": 2.4,
+        "depth": 2.4,
+        "aspect": 1.3,
+        "selected": "object",
+        "name": "top",
+        "distance": 3.772420137810632
+      },
+      {
+        "width": 2.4,
+        "depth": 2.4,
+        "aspect": 1.3,
+        "selected": "object",
+        "name": "perspective",
+        "distance": 4.3306738415967
+      },
+      {
+        "width": 2.4,
+        "depth": 2.4,
+        "aspect": 1.3,
+        "selected": "line",
+        "name": "top",
+        "distance": 3.772420137810632
+      },
+      {
+        "width": 2.4,
+        "depth": 2.4,
+        "aspect": 1.3,
+        "selected": "line",
+        "name": "perspective",
+        "distance": 4.3306738415967
+      },
+      {
+        "width": 10,
+        "depth": 10,
+        "aspect": 1.3,
+        "selected": "robot",
+        "name": "top",
+        "distance": 15.156663150516858
+      },
+      {
+        "width": 10,
+        "depth": 10,
+        "aspect": 1.3,
+        "selected": "robot",
+        "name": "perspective",
+        "distance": 17.173072739936
+      },
+      {
+        "width": 10,
+        "depth": 10,
+        "aspect": 1.3,
+        "selected": "object",
+        "name": "top",
+        "distance": 15.156663150516858
+      },
+      {
+        "width": 10,
+        "depth": 10,
+        "aspect": 1.3,
+        "selected": "object",
+        "name": "perspective",
+        "distance": 17.173072739936
+      },
+      {
+        "width": 10,
+        "depth": 10,
+        "aspect": 1.3,
+        "selected": "line",
+        "name": "top",
+        "distance": 15.156663150516858
+      },
+      {
+        "width": 10,
+        "depth": 10,
+        "aspect": 1.3,
+        "selected": "line",
+        "name": "perspective",
+        "distance": 17.173072739936
+      },
+      {
+        "width": 10,
+        "depth": 8,
+        "aspect": 0.5,
+        "selected": "robot",
+        "name": "top",
+        "distance": 30.210820890198562
+      },
+      {
+        "width": 10,
+        "depth": 8,
+        "aspect": 0.5,
+        "selected": "robot",
+        "name": "perspective",
+        "distance": 38.83912164133613
+      },
+      {
+        "width": 10,
+        "depth": 8,
+        "aspect": 0.5,
+        "selected": "object",
+        "name": "top",
+        "distance": 30.210820890198562
+      },
+      {
+        "width": 10,
+        "depth": 8,
+        "aspect": 0.5,
+        "selected": "object",
+        "name": "perspective",
+        "distance": 38.83912164133613
+      },
+      {
+        "width": 10,
+        "depth": 8,
+        "aspect": 0.5,
+        "selected": "line",
+        "name": "top",
+        "distance": 30.210820890198562
+      },
+      {
+        "width": 10,
+        "depth": 8,
+        "aspect": 0.5,
+        "selected": "line",
+        "name": "perspective",
+        "distance": 38.83912164133613
+      }
+    ],
+    "drag": {
+      "pose": {
+        "x": 0.15,
+        "z": 0.15,
+        "y": 0
+      },
+      "guideVertices": 80
+    }
+  },
+  "sourceSha256": {
+    "src/field-authoring-v24.js": "d332fdf098ee476957345c4f4c70c7b488f3f1515b3e9b11873bdef226fb04d9",
+    "src/field-authoring-v24.css": "6fcb81f61f295cc1cdeea2659b89c841ca6f123256f9641bfea19e2b2fdcd8e9",
+    "src/scene.js": "8bf4b4b03ec2963b577cfa1547eb53d05985e586175c86943844eac137901a10",
+    "src/field-properties-v10.js": "843654b7a6c7c2998bb524d2078938bc5bc1f1df4be237e76e7c766c658772f0",
+    "src/field-ui-v9.js": "5524ee0bb329ba485f82ec237fa46285b9f97a8efd0a6197eba3c122f0a06cee",
+    "src/field-controls-v14.js": "4a82dfd61688057fa4bd5295bd034b50ea484407fb2610abcb1070ec2056548b",
+    "qa/field-authoring-v24.test.mjs": "f16680b65f6c41d1d318289ae6be2409680858e49770012cd3a9b578fe15924b"
+  },
+  "staleSources": [],
+  "scope": "Production scene camera framing, catalogue drag guides, transparent ink and stroke contours; fixed foam dimension edits and saved-geometry compatibility. Browser toolbar layout is recorded separately."
+}

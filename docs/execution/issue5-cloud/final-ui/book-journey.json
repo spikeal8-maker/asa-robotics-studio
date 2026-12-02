@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "kind": "Qualified copy of the controller book-journey draft",
+  "original": {
+    "file": "docs/execution/issue5-cloud/final-ui/book-journey.raw.json",
+    "sha256": "f98ff28eec9936fc75fda827de626bb5457af77481846d91b7495062add08cfc"
+  },
+  "buildHtmlSha256": "8ad907cf54970f3a51bf614c8d6766543c04a78525c4066841230bbbf023ef72",
+  "iframeViewport": [
+    1280,
+    720
+  ],
+  "screenshotOuterDimensions": "Saved book images are 1348×926; the controller-reported product iframe was 1280×720. These dimensions are not interchangeable.",
+  "checks": {
+    "bookDragVisible": {
+      "observed": true,
+      "claim": "The book visibly moved relative to the field.",
+      "origin": "Saved image evidence plus controller pointer action",
+      "evidence": [
+        {
+          "file": "docs/execution/issue5-cloud/s6-browser/s6-candidate-empty-drag.png",
+          "sha256": "9a8bbacc5c1e70c77736954e13a6924a3019ced2111cfce2d9edb288ac4652ad"
+        }
+      ]
+    },
+    "undoInitiallyProtected": {
+      "observed": true,
+      "claim": "Undo exposed the protection choice before replacing authored work.",
+      "origin": "Controller native UI observation; no claim that a final scene image proves the dialog",
+      "evidence": []
+    },
+    "cancelRetainedScene": {
+      "observed": true,
+      "claim": "Cancel retained the active scene.",
+      "origin": "Controller native UI observation",
+      "evidence": []
+    },
+    "successfulSaveBeforeUndo": {
+      "observed": true,
+      "claim": "The controller selected Save successfully before Undo continued.",
+      "origin": "Controller native UI observation; a static image does not establish save ordering",
+      "evidence": []
+    },
+    "undoRestoredPriorPlacement": {
+      "observed": true,
+      "claim": "The saved drag and Undo images show the placement change associated with Undo.",
+      "origin": "Visible image comparison plus controller native Undo action",
+      "evidence": [
+        {
+          "file": "docs/execution/issue5-cloud/s6-browser/s6-candidate-empty-drag.png",
+          "sha256": "9a8bbacc5c1e70c77736954e13a6924a3019ced2111cfce2d9edb288ac4652ad"
+        },
+        {
+          "file": "docs/execution/issue5-cloud/final-ui/screenshots/s6-candidate-book-undo.jpg",
+          "sha256": "939b1dde74ba5f6cba393c095908c6031a82f16640c974ce76aa1fe62ea24e51"
+        }
+      ]
+    },
+    "redoAfterDiscardConfirmed": {
+      "observed": true,
+      "claim": "The controller chose Discard for the protected Redo, which then continued.",
+      "origin": "Controller native UI observation",
+      "evidence": []
+    },
+    "rotateY90": {
+      "observed": true,
+      "claim": "The controller entered/committed a 90° Y rotation; the saved image shows the changed orientation.",
+      "origin": "Exact angle: controller native UI observation. Orientation change: saved image",
+      "evidence": [
+        {
+          "file": "docs/execution/issue5-cloud/final-ui/screenshots/final-book-rotated-saved.jpg",
+          "sha256": "913c6e1d26ff0977f7ae91413b462b6b97937445b463f03a763ae5c2896e66b2"
+        }
+      ]
+    },
+    "saveAndReloadRetainedPositionAndRotation": {
+      "observed": true,
+      "claim": "The reopened scene visually retains the saved placement and orientation.",
+      "origin": "Controller Save/reload action log plus before/after image comparison; no hidden numeric pose equality claim",
+      "evidence": [
+        {
+          "file": "docs/execution/issue5-cloud/final-ui/screenshots/final-book-rotated-saved.jpg",
+          "sha256": "913c6e1d26ff0977f7ae91413b462b6b97937445b463f03a763ae5c2896e66b2"
+        },
+        {
+          "file": "docs/execution/issue5-cloud/final-ui/screenshots/final-book-reopened.jpg",
+          "sha256": "0d46c48294f85e1df76af4fbad9b283f8fb08f5f757b44a8dfbc917a515e2b87"
+        }
+      ]
+    }
+  },
+  "dimensionsAndMass": {
+    "dimensionsCm": [
+      14.8,
+      21,
+      1.8
+    ],
+    "massGrams": 350,
+    "origin": "Visible selected-object cards in drag, Undo and rotated images; native controller observation.",
+    "observedPhases": [
+      "drag",
+      "Undo",
+      "rotation"
+    ],
+    "reopenedCard": "Closed; dimensions/mass were not re-measured after reopen."
+  },
+  "limits": [
+    "Visible image positions/orientation are compared; hidden world-coordinate values, exact displacement and transformed vertices are not claimed.",
+    "Exact 90° and the Save/Cancel/Redo action sequence come from the controller native UI log; screenshots alone do not prove these actions or exact numeric angle.",
+    "Save/reload persistence is supported jointly by the recorded native actions and the before/after visible image pair.",
+    "The frozen original draft remains unchanged in book-journey.raw.json."
+  ]
+}

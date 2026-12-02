@@ -1,0 +1,620 @@
+{
+  "schemaVersion": 1,
+  "mode": "RECOVERY_REQUIRED",
+  "scope": "governance",
+  "action": "edit",
+  "task": {
+    "id": "studio-issue5",
+    "status": "in_progress",
+    "goal": "Implement Issue #5 sequentially in existing Studio: S1, S2, S3, S4.1, S4.2, S5, S6, S7; separate dependent GitHub candidate only.",
+    "owner_authorization": {
+      "source": "Direct owner instruction 2026-12-02 Europe/Moscow; Issue #3 and Issue #5",
+      "summary": "Continue existing QUICK Draft PR #4 then sequential Issue #5 slices in cloud only. No user devices, no merge or deploy before required checks and fresh Sites source/parity."
+    },
+    "requirements": "https://github.com/spikeal8-maker/asa-robotics-studio/issues/5",
+    "checkpoint": "S5 power implemented, reviewed and scoped verified at 7fc2a22c12d9f70f991077789d40b78f3309a87f. Continue S6 measured performance and pending legacy QA extraction repairs, then S7/final gates/Sites parity."
+  },
+  "git": {
+    "head": "bf66729c3af550c104e8d802f1d3a70f010861f7",
+    "branch": "issue5/studio-ui-programs",
+    "originMain": "a78241b344da053aeee7b893f5c2ac236753a653",
+    "divergence": {
+      "localOnly": 15,
+      "remoteOnly": 0
+    },
+    "dirtyPaths": [
+      {
+        "status": " M",
+        "path": ".gitignore"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/basketball-v16.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/controls-v14.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/diagnostics-v17.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/editor-images-v13.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/editor-recovery-v17.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/editor-v10.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/editor-v11.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/editor-v12.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/electronics-v15.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-interaction-v10.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-physics-v11.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-properties-v10.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-ui-v17.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-v10.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-v11.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-v12.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-v13.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-v14.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-v15.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-v16.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-v17.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-v9.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-world-v14.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/governance-v17.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/image-sensors-v13.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/line-follow-v17.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/manipulator-v15.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/manipulator-v16.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/physics-v12.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/physics-v15.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/physics-v16.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/physics-v17.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/program-scratch-v15.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/program-simple-v16.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/program-v14.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/project-saved-state-v25.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/pusher-v9.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/reference-drive-v13.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/render-benchmark-v17.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/rendering-v16.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/standalone-v17.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/text-runtime-v17.json"
+      },
+      {
+        "status": " M",
+        "path": "docs/delivery/gates.json"
+      },
+      {
+        "status": " M",
+        "path": "docs/delivery/surfaces.json"
+      },
+      {
+        "status": " M",
+        "path": "main.html"
+      },
+      {
+        "status": " M",
+        "path": "package.json"
+      },
+      {
+        "status": " M",
+        "path": "qa/editor-recovery-v17.test.mjs"
+      },
+      {
+        "status": " M",
+        "path": "qa/editor-v10.test.mjs"
+      },
+      {
+        "status": " M",
+        "path": "qa/empty-assembly-v8.test.mjs"
+      },
+      {
+        "status": " M",
+        "path": "src/main.js"
+      },
+      {
+        "status": " M",
+        "path": "src/project-saved-state-v25.js"
+      },
+      {
+        "status": "??",
+        "path": "assets/validation/project-dirty-performance-v25.json"
+      },
+      {
+        "status": "??",
+        "path": "dist/ASA-Robotics-Studio-v24.html"
+      },
+      {
+        "status": "??",
+        "path": "dist/ASA-Robotics-Studio.html"
+      },
+      {
+        "status": "??",
+        "path": "dist/index.html"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/ci-qa-repair-v17/README.RU.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/ci-qa-repair-v17/before-product-manifest.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/ci-qa-repair-v17/editor-recovery-v17.before.mjs"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/ci-qa-repair-v17/editor-recovery-v17.full-gate-failure.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/ci-qa-repair-v17/full-gate-failure-summary.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/ci-qa-repair-v17/qa-repair.patch"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/ci-qa-repair-v17/repair.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/ci-qa-repair-v17/s7-source-binding.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/ci-qa-repair/applied-repair.patch"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/ci-qa-repair/candidate-files.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/ci-qa-repair/ci-failure-excerpts.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/ci-qa-repair/focused-command.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/ci-qa-repair/independent-review.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/ci-qa-repair/preflight.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/ci-qa-repair/qa-extraction-repair.patch"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/ci-qa-repair/receipt.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/ci-qa-repair/recovery-classification.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/ci-qa-repair/source-change.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/control-scenes-v25.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-browser/README.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-browser/analysis-verification.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-browser/baseline-selection.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-browser/baseline-summary.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-browser/baseline-summary.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-browser/candidate-partial-16-pairing.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-browser/candidate-partial-16.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-browser/compare.py"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-browser/independent-analysis-review.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-browser/preparation-receipt.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-browser/raw-copy-receipt.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-browser/reviewer-s6-passive-study.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-browser/s6-baseline-campus-drag-confirmed.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-browser/s6-baseline-campus-drag.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-browser/s6-baseline-empty-drag-after.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-browser/s6-baseline-empty-drag-before.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-browser/s6-baseline-empty-drag-confirmed.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-browser/s6-baseline-final.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-browser/s6-baseline-lab-drag.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-browser/test_compare.py"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-code-cost/HANDOFF.RU.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-code-cost/RUN-REPRODUCTION.RU.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-code-cost/baseline-provenance.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-code-cost/commit-binding.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-code-cost/compare.mjs"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-code-cost/comparison-raw.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-code-cost/comparison-report.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-code-cost/evidence-copy-verification.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-code-cost/existing-guard-report.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-code-cost/existing-guard.test.mjs"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-code-cost/handoff-artifacts.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-code-cost/harness.mjs"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-code-cost/independent-review.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-code-cost/integrated-manifest.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-code-cost/integrated-review.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-code-cost/integrated-tests.txt"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-code-cost/observed-live-server-suffix.txt"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-code-cost/optimization-manifest.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-code-cost/optimization-regression.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-code-cost/optimization-regression.mjs"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-code-cost/optimization.patch"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-code-cost/provenance.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-code-cost/replay-smoke.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-code-cost/restoration.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-code-cost/restore-snapshots.py"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-fixtures/campus-v24-drag.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-fixtures/campus-v24.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-fixtures/empty-drag.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-fixtures/empty.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-fixtures/lab-drag.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-fixtures/lab.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-fixtures/manifest.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/s6-wip-classification.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/studio-preservation-map-v25.md"
+      },
+      {
+        "status": "??",
+        "path": "qa/project-dirty-harness-v25.mjs"
+      },
+      {
+        "status": "??",
+        "path": "qa/project-dirty-performance-v25.test.mjs"
+      }
+    ]
+  },
+  "remote": {
+    "status": "OBSERVED",
+    "head": "a78241b344da053aeee7b893f5c2ac236753a653",
+    "observedAt": "2026-12-02T11:18:41.617Z"
+  },
+  "blockers": [],
+  "reasons": [
+    "Existing changes must be classified and preserved before a new bounded slice"
+  ],
+  "safeAction": "Read the listed diff/remote/blocker evidence, restore the snapshot, and preserve existing work. Do not blindly repeat an interrupted mutation.",
+  "ci": {
+    "status": "RECORDED_REQUIRES_REMOTE_VERIFICATION",
+    "lastKnown": {
+      "gate:repository": {
+        "commit": "a78241b344da053aeee7b893f5c2ac236753a653",
+        "conclusion": "success",
+        "runId": 46668050898
+      }
+    }
+  },
+  "context": {
+    "scope": "governance",
+    "surfaces": [
+      {
+        "id": "governance",
+        "paths": [
+          "AGENTS.md",
+          "CONTRIBUTING.md",
+          "START_HERE_FOR_AI.md",
+          "scripts/",
+          "docs/execution/",
+          "docs/delivery/",
+          ".github/workflows/",
+          "assets/asa-lab-v17/governance/",
+          "qa/governance-v17.test.mjs",
+          ".gitignore"
+        ],
+        "read": [
+          "docs/delivery/ASA_LAB_RULES_ADAPTATION.md",
+          "docs/delivery/AGENT_CHANGE_WORKFLOW.md"
+        ],
+        "tests": [
+          "npm run gate:governance"
+        ],
+        "invariants": [
+          "single-current-state",
+          "read-only-recovery",
+          "exact-source-evidence",
+          "identical-local-ci-gate",
+          "no-secret-logs"
+        ]
+      }
+    ],
+    "readFirst": [
+      "AGENTS.md",
+      "START_HERE_FOR_AI.md",
+      "docs/execution/current.yaml"
+    ]
+  },
+  "github": {
+    "status": "NOT_RUN",
+    "reason": "No GitHub credential; local governance only"
+  },
+  "plannedPaths": [
+    "docs/execution/issue5-cloud/final-ui-fixtures/generate-fixtures.mjs",
+    "docs/execution/issue5-cloud/final-ui-fixtures/UI-GUIDE.RU.md",
+    "docs/execution/issue5-cloud/final-ui-fixtures/manifest.json"
+  ]
+}

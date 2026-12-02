@@ -1,0 +1,116 @@
+- banner:
+  - text: Сборка
+  - combobox "Сборка":
+    - option "Baseline S1"
+    - option "Текущий кандидат" [selected]
+  - text: Viewport
+  - combobox "Viewport":
+    - option "1280×720" [selected]
+    - option "1363×936"
+    - option "390×844"
+    - option "320×568"
+    - option "768×1024"
+    - option "1920×1080"
+  - text: Контрольная сцена
+  - textbox "Контрольная сцена": empty-seed1-TT-default
+  - text: Действие / виды
+  - textbox "Действие / виды": idle-open
+  - text: Секунды
+  - combobox "Секунды":
+    - option "5"
+    - option "10" [selected]
+    - option "20"
+    - option "30"
+  - checkbox "Счётчик WebGL calls"
+  - text: Счётчик WebGL calls
+  - button "Загрузить выбранную сборку"
+  - button "Начать замер"
+  - button "Завершить" [disabled]
+  - button "Скачать результаты JSON" [disabled]
+- status: "Загружено: Текущий кандидат. Подготовьте сцену через UI и дождитесь завершения загрузки."
+- iframe [active] [id="app"]:
+  - banner:
+    - generic: ASA
+    - text: LAB
+    - navigation "Разделы лаборатории":
+      - button "Поле":
+        - text: Поле
+      - button "Робот":
+        - text: Робот
+      - button "Электроника":
+        - text: Электроника
+      - button "Программа" [active]:
+        - text: Программа
+    - button "Как пользоваться":
+    - button "Сохранить":
+      - generic: Сохранить
+    - button "Файл и настройки":
+  - toolbar "Инструменты рабочего пространства":
+    - button "Показать или скрыть связанные виды":
+  - button "Запуск":
+    - generic: Запуск
+  - button "Пауза" [disabled]:
+  - button "Сброс":
+    - generic: Сброс
+  - main:
+    - complementary "Связанные виды":
+      - 'button "Содержимое окна: Поле"':
+        - generic: ⌄
+      - 'generic "Показатели: Поле"':
+        - 'generic "Предметов на поле: 2"': 2 предм.
+        - generic "Состояние опыта": Готово
+        - generic "Время симуляции": 0,0 с
+      - button "Сделать главным":
+      - button "Свернуть окно" [expanded]:
+      - generic "Интерактивное 3D-поле. Левая кнопка выбирает и переносит предмет; правая вращает вокруг выбранного предмета, средняя перемещает камеру. Колесо приближает к выбранному предмету. На телефоне один палец переносит предмет или вращает фон, два пальца меняют масштаб и перемещают камеру."
+      - separator "Высота окон"
+      - 'button "Содержимое окна: Робот"':
+        - generic: ⌄
+      - 'generic "Показатели: Робот"':
+        - 'generic "Левое колесо: 0 об/мин; угол 0°; направление по фактическому валу модели"': Л·0
+        - 'generic "Правое колесо: 0 об/мин; угол 0°; направление по фактическому валу модели"': П·0
+        - 'generic "Дальномер: 211 см; отражение:"': 211 см
+      - button "Сделать главным":
+      - button "Свернуть окно" [expanded]:
+      - generic "Интерактивная 3D-модель робота. Левая кнопка выбирает деталь и переносит её в режиме перемещения; правая вращает модель, средняя или Shift с правой перемещает камеру. Колесо меняет масштаб. На телефоне один палец вращает модель, два пальца меняют масштаб и перемещают камеру."
+      - text: Толкатель
+      - slider "Угол толкателя"
+      - status "Фактический угол толкателя": 0°
+    - separator "Ширина наблюдения"
+    - region "Программа":
+      - combobox "Язык и управление":
+        - option "Блоки · простое"
+        - option "Python · простое" [selected]
+        - option "C++ · простое"
+        - option "Блоки · Arduino"
+        - option "Python · Arduino"
+        - option "C++ · Arduino"
+      - button "Справочник команд":
+      - button "Заменить черновик кодом из блоков":
+      - button "Копировать код":
+      - button "Скачать код":
+      - button "Вид кода":
+      - button "Примеры программ":
+      - button "Монитор порта":
+      - button "Справка к программе":
+      - generic: 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21
+      - generic: "# FINAL_UI|mobile|simple|python|SAVED"
+      - generic: "# ASA Robotics Studio — Python, виртуальный API симулятора."
+      - generic: "# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++."
+      - generic: import math
+      - generic: import random
+      - generic: from collections import defaultdict
+      - generic: from asa_robot import (motors, sensors, wait, millis, pusher)
+      - generic: _vars = defaultdict(float)
+      - generic: "def setup():"
+      - generic: wait(1.11)
+      - generic: "def loop():"
+      - generic: pass
+      - generic: setup()
+      - generic: "while True:"
+      - generic: loop()
+      - generic: "# FINAL_UNSAVED_PY_Ласточка"
+      - textbox "Код Python"
+  - status
+- generic "Числа и границы измерения"
+- generic "Порядок"

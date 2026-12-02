@@ -1,0 +1,444 @@
+{
+  "revision": 19,
+  "suite": "manipulator",
+  "passed": 17,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "old four-value serial poses append neutral J5 while parallel imports remain four axes",
+      "passed": true
+    },
+    {
+      "name": "serial J5 rotates the real output flange about the tilted tool axis without changing TCP or J4 housing",
+      "passed": true
+    },
+    {
+      "name": "real control DOM shows and updates J5, retains focused input, and binds manual J5 to main",
+      "passed": true
+    },
+    {
+      "name": "actual main saves authored J5 through manual preview, program execution, pause, stop, reset and import",
+      "passed": true
+    },
+    {
+      "name": "all task poses have exact vertical tool solutions and unreachable requests fail explicitly",
+      "passed": true
+    },
+    {
+      "name": "all nine fields load and roundtrip finite programs with the right arm, tool and unchanged 256-node budget",
+      "passed": true
+    },
+    {
+      "name": "articulated/transfer: native editor roundtrip, actual main and VM grasp, lift, rotate, release and settle every cube",
+      "passed": true
+    },
+    {
+      "name": "articulated/sort: native editor roundtrip, actual main and VM grasp, lift, rotate, release and settle every cube",
+      "passed": true
+    },
+    {
+      "name": "parallel/transfer: native editor roundtrip, actual main and VM grasp, lift, rotate, release and settle every cube",
+      "passed": true
+    },
+    {
+      "name": "parallel/sort: native editor roundtrip, actual main and VM grasp, lift, rotate, release and settle every cube",
+      "passed": true
+    },
+    {
+      "name": "arm-articulated-long/transfer: native editor roundtrip, actual main and VM grasp, lift, rotate, release and settle every cube",
+      "passed": true
+    },
+    {
+      "name": "arm-articulated-long/sort: native editor roundtrip, actual main and VM grasp, lift, rotate, release and settle every cube",
+      "passed": true
+    },
+    {
+      "name": "a real suction constraint transmits pure serial J5 rotation to its raised cube",
+      "passed": true
+    },
+    {
+      "name": "articulated/draw: native editor roundtrip and physical pen write one continuous contour, then lift without a fabricated score",
+      "passed": true
+    },
+    {
+      "name": "parallel/draw: native editor roundtrip and physical pen write one continuous contour, then lift without a fabricated score",
+      "passed": true
+    },
+    {
+      "name": "arm-articulated-long/draw: native editor roundtrip and physical pen write one continuous contour, then lift without a fabricated score",
+      "passed": true
+    },
+    {
+      "name": "editor placement and a removed cube cannot complete sorting; drawing without activation produces no ink",
+      "passed": true
+    }
+  ],
+  "measurements": {
+    "programs": [
+      {
+        "kind": "articulated",
+        "task": "transfer",
+        "nodes": 109,
+        "statements": 58,
+        "points": 0
+      },
+      {
+        "kind": "articulated",
+        "task": "sort",
+        "nodes": 171,
+        "statements": 90,
+        "points": 0
+      },
+      {
+        "kind": "articulated",
+        "task": "draw",
+        "nodes": 197,
+        "statements": 101,
+        "points": 17
+      },
+      {
+        "kind": "parallel",
+        "task": "transfer",
+        "nodes": 89,
+        "statements": 48,
+        "points": 0
+      },
+      {
+        "kind": "parallel",
+        "task": "sort",
+        "nodes": 141,
+        "statements": 75,
+        "points": 0
+      },
+      {
+        "kind": "parallel",
+        "task": "draw",
+        "nodes": 159,
+        "statements": 82,
+        "points": 17
+      },
+      {
+        "kind": "arm-articulated-long",
+        "task": "transfer",
+        "nodes": 109,
+        "statements": 58,
+        "points": 0
+      },
+      {
+        "kind": "arm-articulated-long",
+        "task": "sort",
+        "nodes": 171,
+        "statements": 90,
+        "points": 0
+      },
+      {
+        "kind": "arm-articulated-long",
+        "task": "draw",
+        "nodes": 241,
+        "statements": 123,
+        "points": 22
+      }
+    ],
+    "nativeEditors": [
+      {
+        "label": "articulated/transfer",
+        "statements": 58,
+        "nodes": 109,
+        "nativeSerialization": true,
+        "positionPersisted": true
+      },
+      {
+        "label": "articulated/sort",
+        "statements": 90,
+        "nodes": 171,
+        "nativeSerialization": true,
+        "positionPersisted": true
+      },
+      {
+        "label": "parallel/transfer",
+        "statements": 48,
+        "nodes": 89,
+        "nativeSerialization": true,
+        "positionPersisted": true
+      },
+      {
+        "label": "parallel/sort",
+        "statements": 75,
+        "nodes": 141,
+        "nativeSerialization": true,
+        "positionPersisted": true
+      },
+      {
+        "label": "arm-articulated-long/transfer",
+        "statements": 58,
+        "nodes": 109,
+        "nativeSerialization": true,
+        "positionPersisted": true
+      },
+      {
+        "label": "arm-articulated-long/sort",
+        "statements": 90,
+        "nodes": 171,
+        "nativeSerialization": true,
+        "positionPersisted": true
+      },
+      {
+        "label": "articulated/draw",
+        "statements": 101,
+        "nodes": 197,
+        "nativeSerialization": true,
+        "positionPersisted": true
+      },
+      {
+        "label": "parallel/draw",
+        "statements": 82,
+        "nodes": 159,
+        "nativeSerialization": true,
+        "positionPersisted": true
+      },
+      {
+        "label": "arm-articulated-long/draw",
+        "statements": 123,
+        "nodes": 241,
+        "nativeSerialization": true,
+        "positionPersisted": true
+      }
+    ],
+    "tasks": [
+      {
+        "kind": "articulated",
+        "task": "transfer",
+        "timeSeconds": 23.499999999999307,
+        "picked": [
+          "arm-cube-0",
+          "arm-cube-1"
+        ],
+        "maxTravelPerStep": 0.0021733229521831805,
+        "maxHeldRoll": 0,
+        "results": [
+          {
+            "id": "arm-cube-0",
+            "targetErrorMetres": 0.00012583506177696896,
+            "peakHeightMetres": 0.0650573442531955
+          },
+          {
+            "id": "arm-cube-1",
+            "targetErrorMetres": 0.000007360997656157724,
+            "peakHeightMetres": 0.06505162460372799
+          }
+        ]
+      },
+      {
+        "kind": "articulated",
+        "task": "sort",
+        "timeSeconds": 35.24999999999864,
+        "picked": [
+          "arm-cube-0",
+          "arm-cube-1",
+          "arm-cube-2"
+        ],
+        "maxTravelPerStep": 0.0021964493856368424,
+        "maxHeldRoll": 45,
+        "results": [
+          {
+            "id": "arm-cube-0",
+            "targetErrorMetres": 0.0000027331267584104917,
+            "peakHeightMetres": 0.0600546767132461
+          },
+          {
+            "id": "arm-cube-1",
+            "targetErrorMetres": 0.0001245416692630052,
+            "peakHeightMetres": 0.060066367855152854
+          },
+          {
+            "id": "arm-cube-2",
+            "targetErrorMetres": 0.00007013406037792417,
+            "peakHeightMetres": 0.06005980427574595
+          }
+        ]
+      },
+      {
+        "kind": "parallel",
+        "task": "transfer",
+        "timeSeconds": 23.499999999999307,
+        "picked": [
+          "arm-cube-0",
+          "arm-cube-1"
+        ],
+        "maxTravelPerStep": 0.002340470773062923,
+        "maxHeldRoll": 0,
+        "results": [
+          {
+            "id": "arm-cube-0",
+            "targetErrorMetres": 0.00012579202784714406,
+            "peakHeightMetres": 0.06505832793960019
+          },
+          {
+            "id": "arm-cube-1",
+            "targetErrorMetres": 0.000007360984206443984,
+            "peakHeightMetres": 0.06505602043972841
+          }
+        ]
+      },
+      {
+        "kind": "parallel",
+        "task": "sort",
+        "timeSeconds": 35.24999999999864,
+        "picked": [
+          "arm-cube-0",
+          "arm-cube-1",
+          "arm-cube-2"
+        ],
+        "maxTravelPerStep": 0.0021964493856368424,
+        "maxHeldRoll": 45,
+        "results": [
+          {
+            "id": "arm-cube-0",
+            "targetErrorMetres": 0.0000027345073412891344,
+            "peakHeightMetres": 0.060054671727409206
+          },
+          {
+            "id": "arm-cube-1",
+            "targetErrorMetres": 0.0001245416692630135,
+            "peakHeightMetres": 0.060066367855152854
+          },
+          {
+            "id": "arm-cube-2",
+            "targetErrorMetres": 0.00007013424913825827,
+            "peakHeightMetres": 0.06005979933983771
+          }
+        ]
+      },
+      {
+        "kind": "arm-articulated-long",
+        "task": "transfer",
+        "timeSeconds": 23.499999999999307,
+        "picked": [
+          "arm-cube-0",
+          "arm-cube-1"
+        ],
+        "maxTravelPerStep": 0.0028276683238760013,
+        "maxHeldRoll": 0,
+        "results": [
+          {
+            "id": "arm-cube-0",
+            "targetErrorMetres": 0.00014359953105099835,
+            "peakHeightMetres": 0.06508459407428863
+          },
+          {
+            "id": "arm-cube-1",
+            "targetErrorMetres": 0.000007360974370137223,
+            "peakHeightMetres": 0.06508921459727357
+          }
+        ]
+      },
+      {
+        "kind": "arm-articulated-long",
+        "task": "sort",
+        "timeSeconds": 35.24999999999864,
+        "picked": [
+          "arm-cube-0",
+          "arm-cube-1",
+          "arm-cube-2"
+        ],
+        "maxTravelPerStep": 0.0029519233201156818,
+        "maxHeldRoll": 45,
+        "results": [
+          {
+            "id": "arm-cube-0",
+            "targetErrorMetres": 0.00000273436506001199,
+            "peakHeightMetres": 0.060084715412724365
+          },
+          {
+            "id": "arm-cube-1",
+            "targetErrorMetres": 0.00012472961731594846,
+            "peakHeightMetres": 0.060091986407556565
+          },
+          {
+            "id": "arm-cube-2",
+            "targetErrorMetres": 0.00007013421793906854,
+            "peakHeightMetres": 0.06008827281662647
+          }
+        ]
+      }
+    ],
+    "drawing": [
+      {
+        "kind": "articulated",
+        "timeSeconds": 9.750000000000087,
+        "points": 139,
+        "maxContourErrorMetres": 0.00019325594061061037,
+        "maxSampleGapMetres": 0.0027896442392004147
+      },
+      {
+        "kind": "parallel",
+        "timeSeconds": 9.750000000000087,
+        "points": 124,
+        "maxContourErrorMetres": 0.00019155740631816154,
+        "maxSampleGapMetres": 0.003307613059361743
+      },
+      {
+        "kind": "arm-articulated-long",
+        "timeSeconds": 11.000000000000016,
+        "points": 140,
+        "maxContourErrorMetres": 0.00013458041239864993,
+        "maxSampleGapMetres": 0.0031185581732774
+      }
+    ],
+    "rollAxis": {
+      "sweepCases": 9,
+      "wristExtensionMetres": 0.024,
+      "rollDegrees": 60
+    },
+    "inverseKinematics": {
+      "poses": 116,
+      "maxHeightDeviationMetres": 0.00006130953449416752
+    },
+    "heldJ5": {
+      "requestedDegrees": 60,
+      "measuredDegrees": 60.00000003543762,
+      "positionErrorMetres": 1.3877787807814457e-17
+    }
+  },
+  "sourceSha256": {
+    "src/robot-presets-v14.js": "7cc645041e653d6482feb172f7d8729ae085c2422c3458abf244bf6335a59b62",
+    "src/program-examples-v21.js": "715f6d442ded9a8193bf75acb951c32969976ae7e7f7ae785fea9a1ee2c299a1",
+    "src/program-source-actions-v25.js": "6daada92816915cede274a67b647f77434172bc9ac4d50916a806d0f06851436",
+    "src/program-example-details-v25.js": "1b4cf01fff470aab071eb97a5f77888b58adce50841c9591a70dd7ace83d43b7",
+    "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
+    "src/manipulator-ui-v15.js": "a733c2a3fe5be676b5d58f1db7051bef3f0076ecc7837b1999b5df954387d879",
+    "src/manipulator-v16.css": "accf1a2d0a57199a58f0a6393a937dfff9e56f498c0c184187933289e311cc0f",
+    "src/manipulator-task-v17.js": "e992dcc89e6218b77e57ccd341a4b1bde08514ca6c25ace768b9ce33de50c183",
+    "src/manipulator-task-runtime-v17.js": "f8b4d69593e2e63de504df2fb16f0f2891d8f878e9c4cbfbbb0f3fe2c5109a18",
+    "src/manipulator-physics-v16.js": "f72c0feab962f235d2350c675be3e3dcf92b6b3e4902c7f1300077bedfdd316d",
+    "src/manipulator-fields-v21.js": "deaf2f856f4a90ad3b889b45a31d6a9867a080b6a102cafbe85c809ce4b60743",
+    "src/field-catalog-v9.js": "86d80780100e815d1d58c0e24185e95b7b1f01784922a7934631551fdcf9ca93",
+    "src/physics.js": "29c0daec1c63ca1542d82e7356316bc35d60c020d373e5990dae6596b0935059",
+    "src/main.js": "dbd4d30395fd49fe58a5df457a80f66e35870b20945f9877dafc86ce0e664d1d",
+    "src/program-runtime-v14.js": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c",
+    "src/program-editor-v14.js": "6399b806984ef03cd8070811aa9372c9bdd889e4e521025cd36895857b58baa8",
+    "src/program-scratch-adapter-v15.js": "54ba0299b76c149ec5e3a51348dbb6c7f7219894e769ed3aab849afa1fb61030",
+    "src/scratch-workspace-v15.js": "3b47b16c0794c90bde8d3b7a8b609d682a77a2ff90af582c8087e55b4bc9786e",
+    "src/field-properties-v10.js": "843654b7a6c7c2998bb524d2078938bc5bc1f1df4be237e76e7c766c658772f0",
+    "qa/main-dependencies-v17.mjs": "eb378530e516aeca862c724327aefe1fab74fad7960782fead37b2bcdb01779c",
+    "qa/scratch-dom-harness-v17.mjs": "7a02e011c4daa8268e58ee416d87404da545ce0972726f1fb5fa11395c0707cb",
+    "qa/manipulator-v19.test.mjs": "b794d79f5595cf835fb33811c41a2a0a8806fdf801ca23107cd50072b9eaac8c",
+    "package-lock.json": "5993609e1b3dda6c831fdbc53152cc808de3294bedf177fdfc88b0d5ce319db6"
+  },
+  "staleSources": [],
+  "references": [
+    {
+      "url": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/rx150.html",
+      "usedFor": "Five-axis arrangement with independent wrist tilt and wrist rotation. Authored teaching dimensions and limits, no imported CAD."
+    },
+    {
+      "url": "https://www.dobot-robots.com/products/education/magician.html",
+      "usedFor": "Four-axis educational parallel mechanism and interchangeable tools. Authored closed linkage geometry."
+    }
+  ],
+  "scope": "Actual production main handlers, five-axis migration, physical output flange, DOM controls, persistence and pause/reset, inverse geometry, nine finite programs under the unchanged shared node budget, actual native editor open and saved Scratch roundtrip, real rigid contacts and suction constraints, placement settling and real contact pen strokes. SVG geometry is a DOM boundary double; browser painting and physical hardware are separate checks.",
+  "nativeScratchRenderedDom": true,
+  "svgGeometryBoundaryDouble": true,
+  "browserLayoutTest": false,
+  "physicalDeviceTest": false
+}

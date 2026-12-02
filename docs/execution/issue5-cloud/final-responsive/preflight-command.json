@@ -1,0 +1,22 @@
+{
+  "recordedAtUtc": "2026-12-02T11:47:34.709211+00:00",
+  "command": [
+    "npm",
+    "run",
+    "agent:preflight",
+    "--",
+    "--scope",
+    "studio",
+    "--check",
+    "--planned-path",
+    "qa/responsive-layout-v24.json",
+    "--planned-path",
+    "docs/execution/issue5-cloud/final-responsive/receipt.json",
+    "--planned-path",
+    "docs/execution/issue5-cloud/final-responsive/README.md"
+  ],
+  "exitCode": 2,
+  "stderr": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n",
+  "mode": "RECOVERY_REQUIRED",
+  "preservation": "Controller-owned dirty files are preserved; new writes confined to explicitly assigned report and final-responsive documentation. No SAFE_TO_START claimed."
+}

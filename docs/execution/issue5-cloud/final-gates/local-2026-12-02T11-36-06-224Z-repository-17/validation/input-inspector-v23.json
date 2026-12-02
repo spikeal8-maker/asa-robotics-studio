@@ -1,0 +1,177 @@
+{
+  "revision": 23,
+  "suite": "compact-input-inspector-v23",
+  "passed": 17,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "desktop has no overlay and keeps physical keyboard and pointer inputs through refresh",
+      "passed": true
+    },
+    {
+      "name": "touch palette starts as one icon, never appears in mini windows, and hides outside phone width",
+      "passed": true
+    },
+    {
+      "name": "moving the palette clamps it to the field, cancels cleanly and never mutates robot commands",
+      "passed": true
+    },
+    {
+      "name": "new and resized inspector cards displace the touch palette without covering them",
+      "passed": true
+    },
+    {
+      "name": "held touch keys release on cancel, lost capture, collapse, blur, resize and inactive view",
+      "passed": true
+    },
+    {
+      "name": "screen inputs have independent ownership and unchanged frame refresh does not rewrite their DOM",
+      "passed": true
+    },
+    {
+      "name": "explicit pointer input owns only the canvas gesture and leaves inspector buttons usable",
+      "passed": true
+    },
+    {
+      "name": "additional key selector changes program input without changing any motor state itself",
+      "passed": true
+    },
+    {
+      "name": "pause, removed capability, hidden document and disposal release only the touch palette ownership",
+      "passed": true
+    },
+    {
+      "name": "user blocks: code remapping makes A drive the real robot and an unmapped arrow do nothing",
+      "passed": true
+    },
+    {
+      "name": "user cpp: code remapping makes A drive the real robot and an unmapped arrow do nothing",
+      "passed": true
+    },
+    {
+      "name": "user python: code remapping makes A drive the real robot and an unmapped arrow do nothing",
+      "passed": true
+    },
+    {
+      "name": "round blocks: code remapping makes A drive the real robot and an unmapped arrow do nothing",
+      "passed": true
+    },
+    {
+      "name": "round cpp: code remapping makes A drive the real robot and an unmapped arrow do nothing",
+      "passed": true
+    },
+    {
+      "name": "round python: code remapping makes A drive the real robot and an unmapped arrow do nothing",
+      "passed": true
+    },
+    {
+      "name": "compact inspector keeps material beside dimensions and slope beside rotation while height edits reach geometry",
+      "passed": true
+    },
+    {
+      "name": "compact directed checkpoint retains functional course, tolerance and optical controls in horizontal groups",
+      "passed": true
+    }
+  ],
+  "measurements": {
+    "keyboardMappings": [
+      {
+        "robotId": "user",
+        "mode": "blocks",
+        "programKey": "KeyA",
+        "unmappedKey": "ArrowUp",
+        "travel": 0.16688888956066553,
+        "afterRelease": [
+          0,
+          0
+        ]
+      },
+      {
+        "robotId": "user",
+        "mode": "cpp",
+        "programKey": "KeyA",
+        "unmappedKey": "ArrowUp",
+        "travel": 0.16386024675193817,
+        "afterRelease": [
+          0,
+          0
+        ]
+      },
+      {
+        "robotId": "user",
+        "mode": "python",
+        "programKey": "KeyA",
+        "unmappedKey": "ArrowUp",
+        "travel": 0.16386024675193817,
+        "afterRelease": [
+          0,
+          0
+        ]
+      },
+      {
+        "robotId": "round",
+        "mode": "blocks",
+        "programKey": "KeyA",
+        "unmappedKey": "ArrowUp",
+        "travel": 0.07162758596271396,
+        "afterRelease": [
+          0,
+          0
+        ]
+      },
+      {
+        "robotId": "round",
+        "mode": "cpp",
+        "programKey": "KeyA",
+        "unmappedKey": "ArrowUp",
+        "travel": 0.07032714399982859,
+        "afterRelease": [
+          0,
+          0
+        ]
+      },
+      {
+        "robotId": "round",
+        "mode": "python",
+        "programKey": "KeyA",
+        "unmappedKey": "ArrowUp",
+        "travel": 0.07032714399982859,
+        "afterRelease": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "sourceSha256": {
+    "src/studio-input-controls-v21.js": "9ac9d6598f181bf032cb4ad23cca6f377432c098ec8730c887935ccdb9a71aac",
+    "src/studio-input-controls-v21.css": "f55269eec0521444bc9d5af983ec64ea4f5c45021c495b44006a52933a4cee88",
+    "src/ui-kit.js": "9989c792a3b118a8085d7757096ca80f0ced98f35c7ea28c24c2afb7d4af0e9d",
+    "src/field-v9.css": "4b493242dd3481fe3f97d532539f0e67bbcf9a45be4ee077b0696081b011ee34",
+    "src/field-v10.css": "25bd12b105c81b8cb046ed08ea3bd8b3fc42861591e6194344edf9407f8fc8bf",
+    "src/field-v11.css": "ed6a54d67b0c7e0dc30d0af371b6941405bc66bcab07a6bf4182c0b8ec087d79",
+    "src/field-v12.css": "bcd39a2bf766735088023ffbdf51ba0f48774b337006d6c7986871c8cba7f4b8",
+    "src/field-inspector-v19.css": "e952656586f1ff3070827987b0ef325ae5007383a38712a3dee784097a133f04",
+    "src/field-inspector-compact-v23.css": "0948982e1c046dedae0acdaddf9617bba08d2ffc2fe8915cd74f75f4356abb4c",
+    "src/manipulator-inputs-v20.js": "9f469f2fd3993558c55ce9b84e01cbb55bf474fea4cd2dfc51a96207bb344be3",
+    "src/field-ui-v9.js": "5524ee0bb329ba485f82ec237fa46285b9f97a8efd0a6197eba3c122f0a06cee",
+    "src/field-inspector-v19.js": "1ffea7f447004a69b5830e1d8b03be49e22e0f3e93c2dcfd3971c48360550a1c",
+    "src/field-properties-v10.js": "843654b7a6c7c2998bb524d2078938bc5bc1f1df4be237e76e7c766c658772f0",
+    "src/field-catalog-v9.js": "86d80780100e815d1d58c0e24185e95b7b1f01784922a7934631551fdcf9ca93",
+    "src/field-geometry-v8.js": "569beb24b86669fe7ac11c7f2fbb69c405e351e97193f895bdf2081305d87c9e",
+    "src/robot-presets-v14.js": "7cc645041e653d6482feb172f7d8729ae085c2422c3458abf244bf6335a59b62",
+    "src/robot-model.js": "9a9f02877c15a24eb926ccac291609b2f69aa73c7c4ae73e2980639fbf3b0410",
+    "src/program-examples-v21.js": "715f6d442ded9a8193bf75acb951c32969976ae7e7f7ae785fea9a1ee2c299a1",
+    "src/program-runtime-v14.js": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c",
+    "src/program-ui-state-v17.js": "bdc029b202f706250dbc641d8c1fba1009ab2d09873b4197cd4c2e0b700c1be6",
+    "src/program-source-runtime-v17.js": "b2618d0ede89c41076ef9503bbe8b56fe14fffc92fa468871be597707acd1e5b",
+    "src/program-source-compiler-v17.js": "bdadc29ea0552e5c5eebf498181452dabcc847014c712a40a84c317d635eccda",
+    "src/program-source-bridge-v17.js": "8c3141c7135e430c2794536e15b69c7843e08e4330db984a034280a109925f6f",
+    "src/physics.js": "29c0daec1c63ca1542d82e7356316bc35d60c020d373e5990dae6596b0935059",
+    "qa/input-inspector-v23.test.mjs": "bea9f1028e63065d36a78b4a2ae98d7cddc07e140e1a5abdf7e29298a81801ef"
+  },
+  "staleSources": [],
+  "browserLayoutTest": false,
+  "physicalDeviceTest": false,
+  "scope": "Real DOM event lifecycle with explicit touch media/geometry boundary doubles; actual input ownership and six complete physics keyboard-remapping scenarios in blocks/C++/Python. Inspector production DOM, computed-style contracts and actual property edits. Pixel layout and native physical touch require separate browser/device acceptance."
+}

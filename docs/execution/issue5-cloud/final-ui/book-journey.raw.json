@@ -1,0 +1,33 @@
+{
+  "buildHtmlSha256": "8ad907cf54970f3a51bf614c8d6766543c04a78525c4066841230bbbf023ef72",
+  "method": "real cloud UI, no app API",
+  "viewport": [
+    1280,
+    720
+  ],
+  "checks": {
+    "bookDragVisible": true,
+    "undoInitiallyProtected": true,
+    "cancelRetainedScene": true,
+    "successfulSaveBeforeUndo": true,
+    "undoRestoredPriorPlacement": true,
+    "redoAfterDiscardConfirmed": true,
+    "rotateY90": true,
+    "saveAndReloadRetainedPositionAndRotation": true
+  },
+  "dimensionsObservedCm": [
+    14.8,
+    21,
+    1.8
+  ],
+  "massObservedGrams": 350,
+  "screenshots": [
+    "s6-candidate-empty-drag.png",
+    "s6-candidate-book-undo.png",
+    "final-book-rotated-saved.png",
+    "final-book-reopened.png"
+  ],
+  "limits": [
+    "Pointer displacement verified visually; world-coordinate delta not read from hidden state."
+  ]
+}

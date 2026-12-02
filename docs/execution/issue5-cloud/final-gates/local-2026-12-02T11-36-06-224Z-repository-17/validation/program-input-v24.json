@@ -1,0 +1,68 @@
+{
+  "revision": 24,
+  "suite": "program-input-v24",
+  "passed": 8,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "physical and virtual keyboards pair, wrap and remove delimiters without duplicate save transactions",
+      "passed": true
+    },
+    {
+      "name": "comments, strings, paste, IME composition and native undo remain ordinary input",
+      "passed": true
+    },
+    {
+      "name": "screen-keyboard Enter and Backspace retain Python nesting and C++ brace layout",
+      "passed": true
+    },
+    {
+      "name": "indent and outdent preserve single-line selections and roundtrip whole selected lines",
+      "passed": true
+    },
+    {
+      "name": "line comments roundtrip a real executable program with blank lines and preserve its line mapping",
+      "passed": true
+    },
+    {
+      "name": "touch command insertion retains the caret, drafts, and font choice across language switches",
+      "passed": true
+    },
+    {
+      "name": "text undo and redo in the existing popup target the native edit transaction and save once",
+      "passed": true
+    },
+    {
+      "name": "native palette activation preserves fields, chain connectivity and grouped undo/redo",
+      "passed": true
+    }
+  ],
+  "metrics": {
+    "textTransactions": 22,
+    "pairedLanguages": [
+      "python",
+      "cpp"
+    ],
+    "nativeInsertions": 5,
+    "nativeFieldEdits": 1,
+    "nativeUndoRedo": 1
+  },
+  "sourceSha256": {
+    "src/program-editor-v14.js": "6399b806984ef03cd8070811aa9372c9bdd889e4e521025cd36895857b58baa8",
+    "src/program-text-editor-v18.js": "d5cfce4a5d57899d392b301a3c1ef6a81c984c9e813d0dca9cb78ef1b6b9173a",
+    "src/program-input-v24.css": "7162ad8f03b2c6275a6c12e5cb1dd377c79f7313b33fed041d153b03f4382442",
+    "src/scratch-tap-insert-v24.js": "07873c17113f4503a2ae46dbe8cf86291fa8a76f659c822decc9f8237ff36f18",
+    "src/scratch-workspace-v15.js": "3b47b16c0794c90bde8d3b7a8b609d682a77a2ff90af582c8087e55b4bc9786e",
+    "src/program-student-policy-v17.js": "8319b5c6ee8278ec5285e1e497067607228a5f323f5623c2fe2188f44de380ac",
+    "src/program-ui-state-v17.js": "bdc029b202f706250dbc641d8c1fba1009ab2d09873b4197cd4c2e0b700c1be6",
+    "src/program-code-reference-v17.js": "e1bc21b6b1e465d07b5e12ae1cb9c58d66c216981f2ce5dcfa2c984143c66995",
+    "src/program-scratch-adapter-v15.js": "54ba0299b76c149ec5e3a51348dbb6c7f7219894e769ed3aab849afa1fb61030",
+    "src/program-runtime-v14.js": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c",
+    "src/program-source-compiler-v17.js": "bdadc29ea0552e5c5eebf498181452dabcc847014c712a40a84c317d635eccda",
+    "src/program-source-runtime-v17.js": "b2618d0ede89c41076ef9503bbe8b56fe14fffc92fa468871be597707acd1e5b",
+    "qa/scratch-dom-harness-v17.mjs": "7a02e011c4daa8268e58ee416d87404da545ce0972726f1fb5fa11395c0707cb",
+    "qa/program-input-v24.test.mjs": "3d2bfc77478ee78c83f61467a94026082a1c6842453a0704e3508a7a051d0d9e"
+  },
+  "sourceChangedDuringRun": [],
+  "scope": "Editor DOM events with physical and virtual keyboard input paths; real pinned Scratch WorkspaceSvg, public serialization, connections, native numeric editor and grouped undo/redo under the JSDOM geometry boundary. Native CLICK events are dispatched at the gesture boundary. Browser hit-testing, browser text undo, on-screen keyboard UI, pixels and physical touch devices require separate browser/device journeys."
+}

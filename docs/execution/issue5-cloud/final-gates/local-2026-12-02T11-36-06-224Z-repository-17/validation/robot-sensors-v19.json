@@ -1,0 +1,55 @@
+{
+  "revision": 19,
+  "suite": "robot-sensors",
+  "passed": 7,
+  "failed": 0,
+  "scope": "Actual dimensioned Three.js geometry, production optical/pin model and document transport; no manufactured mount or physical sensor calibration.",
+  "checks": [
+    {
+      "name": "new TT/N20 presets bring AO optics closer to the wheels, while saved KY-033 remains digital",
+      "passed": true
+    },
+    {
+      "name": "visible Smart AO reference has the specified envelope and two optical windows",
+      "passed": true
+    },
+    {
+      "name": "TT disks rotate with the wheels and N20 readers watch existing wheel apertures from fixed mounts",
+      "passed": true
+    },
+    {
+      "name": "production optics and analog pin retain dark/bright polarity for Smart AO",
+      "passed": true
+    },
+    {
+      "name": "existing circuit maps a Smart AO signal to A0 without relabelling it as digital KY-033",
+      "passed": true
+    },
+    {
+      "name": "surface anchors, shell material and large objects survive strict field/project mark transport",
+      "passed": true
+    },
+    {
+      "name": "attached ink keeps its source frame when its support moves and the field shrinks",
+      "passed": true
+    }
+  ],
+  "sourceSha256": {
+    "src/line-sensor-v19.js": "58da2ad35448849b4027db7ce8820f0315828bedb074ccc195516a930332bfc2",
+    "src/line-sensor-v18.js": "1af6218e27d054eb0d0e9b2b895863532859e26097ee990656336f71e847f8de",
+    "src/catalog.js": "1e83bd3cad7ddcafff495243ecc0f920e4b6321674e16bc305d4823f9b2fa9e5",
+    "src/compatibility-v8.js": "a5c5f44363aeebbe18df57898bafb0a77bc7a5bc8c6f037328edbda377960ac5",
+    "src/robot-model.js": "9a9f02877c15a24eb926ccac291609b2f69aa73c7c4ae73e2980639fbf3b0410",
+    "src/robot-presets-v14.js": "7cc645041e653d6482feb172f7d8729ae085c2422c3458abf244bf6335a59b62",
+    "src/assembly-layout-v6.js": "6aeab429fe3307d788115d5280b84ed9a14d6ca499fe58f0423abc590995ed01",
+    "src/round-platform-v8.js": "2e89080c02061d2eae7100b98d492370197478bfe65d74604c6667ee77f2ef90",
+    "src/layout-settings-v6.js": "aa8f399013141de203bbe6abdb1f41a7a9a3033673b24d62cc6db98d65101168",
+    "src/encoder-v19.js": "e4b7eb469a56fa4982d6b6cf410c74f690c029dfa63660331247b7e4a453731f",
+    "src/encoder-pattern-v20.js": "d6cd050a708e9240288f319726862ebb2bc20cd70389e15ee93bdb1a267d832b",
+    "src/electronics-view-v14.js": "16c33b540bb8a369ec32d768579ac13044e08142ad0bf7daa74c92da23473bf8",
+    "src/field-library-v12.js": "f03721a4f8bd87d84dd040e1c67afe402b07d7b1166ae7bee24c5905de62c061",
+    "src/field-annotations-v11.js": "223ae875ade0d6b5be6e2fb806845789e8a33489ea311924e89a7b77ffe3eb33",
+    "src/physics.js": "29c0daec1c63ca1542d82e7356316bc35d60c020d373e5990dae6596b0935059",
+    "qa/robot-sensors-v19.test.mjs": "1d9c028c74fe94a5f3cd893f79f2d60816e91d258f4c4dd1bd851907f6909c00"
+  }
+}

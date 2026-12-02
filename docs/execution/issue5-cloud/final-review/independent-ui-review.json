@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "kind": "Independent final Studio UI evidence review",
+  "status": "SCOPED_FINAL_UI_REVIEW_PASS_DELIVERY_STAGES_PENDING",
+  "recordedAtUtc": "2026-12-02T12:03:24.959799+00:00",
+  "reviewer": "/root/reviewer",
+  "sourceBinding": {
+    "observedCommit": "5a9f22aebb917eceff6c454fc4ab648a164566bb",
+    "sourceDigest": "522784856a801d849c6ed95d033961ab6e7f9f0f1dfc5f203c78af6f899a3af2",
+    "sourceInputCount": 710,
+    "mainSourceSha256": "dbd4d30395fd49fe58a5df457a80f66e35870b20945f9877dafc86ce0e664d1d",
+    "htmlSha256": "8ad907cf54970f3a51bf614c8d6766543c04a78525c4066841230bbbf023ef72",
+    "earlierBrowserSourceDigest": "f583ea60f4e98a5568fe7d68752b44aca91ee6dd2183882ebbf74d8bfc3c9f18",
+    "changesSinceEarlierBrowserSourceManifest": [
+      {
+        "path": "qa/editor-recovery-v17.test.mjs",
+        "before": "244b09dfb472c8f14114e8214569ddbdadc2bc9ecf0cac7baa47d9b6b5fbd38a",
+        "after": "578706aa31ee76fa397283ce7789806e0bc6eec79d296549749abbb1249f8c48"
+      },
+      {
+        "path": "qa/program-main-input-v21.test.mjs",
+        "before": "4432d08593a7231ff7672672f829fcb7b3d228bfaf8d67bbe5790b03a25b4e73",
+        "after": "4680b8f4d05c080427a8254f215982db38921cb33135c914929a0b8c77767d6f"
+      }
+    ],
+    "runtimeInputChangesSinceEarlierBrowserSourceManifest": [],
+    "note": "Historical receipts retain their original digest. The current binding is a separately verified QA-only continuation; no receipt is rebound retrospectively."
+  },
+  "hashManifest": {
+    "path": "docs/execution/issue5-cloud/final-review/hash-manifest.json",
+    "sha256": "a2327eb52b0b8cd6cb27d095b9965b8f9a0cc2fd976c6f28225047ef5ce2cf96",
+    "fileCount": 120
+  },
+  "observedMarkerContexts": {
+    "arm-articulated|arduino|cpp": [
+      "final-ui-arm-Cpp-Arduino.ax.txt"
+    ],
+    "arm-articulated|simple|cpp": [
+      "final-ui-arm-Cpp-простое.ax.txt"
+    ],
+    "arm-articulated|arduino|python": [
+      "final-ui-arm-Python-Arduino.ax.txt"
+    ],
+    "arm-articulated|simple|python": [
+      "final-ui-arm-Python-простое.ax.txt",
+      "final-ui-arm-return.ax.txt",
+      "final-ui-arm-saved.ax.txt",
+      "final-ui-family-cancel.ax.txt"
+    ],
+    "arm-articulated-long|simple|python": [
+      "final-ui-fulltask-savefailure-retained-source.ax.txt",
+      "final-ui-image-reopened-source.ax.txt",
+      "final-ui-long-Python-простое.ax.txt"
+    ],
+    "arm-articulated-long|arduino|cpp": [
+      "final-ui-long-Cpp-Arduino.ax.txt"
+    ],
+    "arm-articulated-long|simple|cpp": [
+      "final-ui-long-Cpp-простое.ax.txt"
+    ],
+    "arm-articulated-long|arduino|python": [
+      "final-ui-long-Python-Arduino.ax.txt"
+    ],
+    "mobile|arduino|cpp": [
+      "final-ui-mobile-arduino-cpp.ax.txt"
+    ],
+    "mobile|arduino|python": [
+      "final-ui-mobile-arduino-python.ax.txt"
+    ],
+    "mobile|simple|cpp": [
+      "final-ui-mobile-simple-cpp.ax.txt"
+    ],
+    "mobile|simple|python": [
+      "final-ui-n20-mobile-bank.ax.txt",
+      "final-ui-outgoing-reopened.ax.txt",
+      "final-ui-tt-mobile-bank.ax.txt"
+    ],
+    "arm-parallel|arduino|cpp": [
+      "final-ui-parallel-Cpp-Arduino.ax.txt"
+    ],
+    "arm-parallel|simple|cpp": [
+      "final-ui-parallel-Cpp-простое.ax.txt"
+    ],
+    "arm-parallel|arduino|python": [
+      "final-ui-parallel-Python-Arduino.ax.txt"
+    ],
+    "arm-parallel|simple|python": [
+      "final-ui-parallel-Python-простое.ax.txt",
+      "final-ui-parallel-python.ax.txt"
+    ]
+  },
+  "checks": [
+    {
+      "id": "QUICK_START",
+      "result": "PASS",
+      "finding": "Ordinary first initialization of an isolated cleared QA profile: empty1.2x2.4m field (long side2.4m),300mm grid,0objects, standard TT near a short edge. All4 visible text sources empty; simple and Arduino workspace subtrees contain only their empty start/loop hats.",
+      "origin": [
+        "controller_ui_journal",
+        "read_only_dom_values",
+        "reviewer_accessibility_reading",
+        "reviewer_image_viewing"
+      ],
+      "evidence": [
+        "docs/execution/issue5-cloud/final-ui/new-project.raw.json",
+        "docs/execution/issue5-cloud/final-ui/ax/final-ui-new-field-settings.ax.txt",
+        "docs/execution/issue5-cloud/final-ui/ax/final-ui-new-blocks-simple.ax.txt",
+        "docs/execution/issue5-cloud/final-ui/ax/final-ui-new-Blocks-Arduino.ax.txt"
+      ],
+      "qualification": "The QA profile-clear button is outside Studio. No in-app New Project menu or physical device was claimed; workspace hats were distinguished from palette duplicates."
+    },
+    {
+      "id": "QUICK_FIELD_ONLY",
+      "result": "PASS",
+      "finding": "The actual ordinary10x10 field selection leaves all675 codepoints of One Wheel Turn Python unchanged. Raw before and after are equal; before/after native AX show the same source and selected language.",
+      "origin": [
+        "controller_ui_journal",
+        "reviewer_exact_text_comparison",
+        "reviewer_accessibility_reading"
+      ],
+      "sourceSha256": "bff53dfb02eda31791fdc40f73a228593379d2d532d93ba8f230bf57d6d657e8",
+      "evidence": [
+        "docs/execution/issue5-cloud/final-ui/journeys.raw.json",
+        "docs/execution/issue5-cloud/final-ui/ax/final-ui-wheel-before-field.ax.txt",
+        "docs/execution/issue5-cloud/final-ui/ax/final-ui-wheel-after-field.ax.txt"
+      ],
+      "qualification": "The controller performed clicks; reviewer verified raw equality and visible endpoints. No simulated invocation of the internal field loader is used as UI evidence."
+    },
+    {
+      "id": "S1_LAYOUT",
+      "result": "PASS_SCOPED",
+      "finding": "11 measured iframe cases at320x568/390x844/768x1024/1280x720.64 tab/action rectangles fit fully; all4 tabs equal per standard case.37 field cards occupy4 desktop or2 tablet/phone columns. Page horizontal overflow absent. Additional390 Results rectangle fits and text is visible.",
+      "origin": [
+        "controller_read_only_dom_geometry",
+        "reviewer_independent_read_only_validator",
+        "reviewer_image_viewing"
+      ],
+      "qualification": "Gallery bounds are horizontal; vertical scrolling is intentional. Results bounds are a separate journey observation, not silently added to the11-case report. The768 screenshot shows768x780 of a768x1024 iframe."
+    },
+    {
+      "id": "S2_VISUAL_AND_BOOK",
+      "result": "PASS_SCOPED",
+      "finding": "Six balls are visible by native catalog scrolling; fully visible cards fit their models. Narrow book preview shows cover, spine and pages. Book before/Undo/rotated/reopened images support moved placement, Undo and saved orientation/placement on reopen.",
+      "origin": [
+        "controller_ui_journal",
+        "reviewer_image_viewing"
+      ],
+      "qualification": "Partial neighboring cards are clipped by the catalog viewport. Dimensions14.8x21x1.8cm and350g are visible before reopen; the reopened book card is closed. Exact90degree action and guard/Cancel/Save/Redo order are controller observations, not deductions from PNGs. No world displacement or dynamic flicker measurement is inferred from screenshots."
+    },
+    {
+      "id": "S3_ERROR_AND_CONTEXT",
+      "result": "PASS_SCOPED",
+      "finding": "Visible invalid C++ reports line3 with navigation control and returns/stays in stopped Run state. Distinct visible text markers are present for all16 family/control/language contexts.",
+      "origin": [
+        "controller_ui_journal",
+        "reviewer_accessibility_reading"
+      ],
+      "qualification": "No-old-graph execution guarantee also relies on the earlier reviewed runtime fail-closed tests; a static stopped UI alone does not establish all runtime behavior."
+    },
+    {
+      "id": "S4_SAVE_DISCARD_CANCEL",
+      "result": "PASS_SCOPED",
+      "finding": "Full-task confirmation visibly lists field/start/objects, robot/switches and selected source. Cancel retains the outgoing context; Save-before-transition followed by reload restores the outgoing saved source. NoSave replaces the requested task without writing it over the saved10x10 baseline. TT/N20 roundtrip retains the same mobile source including the additional marker.",
+      "origin": [
+        "controller_ui_journal",
+        "reviewer_accessibility_reading",
+        "reviewer_exact_text_comparison",
+        "reviewer_image_viewing"
+      ],
+      "qualification": "Action ordering is the controller actual-UI record; reviewer checks snapshots and source endpoints independently. New task changes require a separate Save after transition."
+    },
+    {
+      "id": "S4_BLOCKS",
+      "result": "PASS_SCOPED",
+      "finding": "Native palette insertion, Undo/Redo and Save/reopen preserve distinct articulated simple1.22s and Arduino2.22s waits. Narrow pointer add/Undo of repeat10 works. Fresh startup workspaces have empty containers.",
+      "origin": [
+        "controller_ui_journal",
+        "reviewer_accessibility_reading",
+        "reviewer_image_viewing"
+      ],
+      "qualification": "Mouse pointer at narrow width is not a real touch-device test. Two native authored graph contexts are a UI representative; the complete family/control graph matrix remains supported by the earlier scoped tests, not claimed as8 manually authored final UI graphs."
+    },
+    {
+      "id": "S4_RASTER_SAVE_FAILURE",
+      "result": "PASS_SCOPED",
+      "finding": "Actual file chooser imports the existing reference raster. Native keyboard+Tab commits0.9x1.1m and17degrees. Genuine app Save during a full-task transition under explicit storage fault reports failure and retains field/source. After fault disable, actual Save/reload preserves transform and the identical Python source with FINAL_SAVE_FAILURE_Растр.",
+      "origin": [
+        "controller_ui_journal",
+        "reviewer_accessibility_reading",
+        "reviewer_exact_text_comparison",
+        "reviewer_image_viewing",
+        "reviewer_qa_harness_reading"
+      ],
+      "qualification": "Storage failure is injected only at browser Storage.setItem for asa-robotics-studio-v17, via a separate QA page button. Product source and internal app state are not replaced. Before/reopen raster screenshots use different cameras; visible added stroke survives, but exact vertices/count/world delta are not claimed. An uncommitted automation fill attempt is not classified as a product defect."
+    },
+    {
+      "id": "ARMS_AND_RESULTS",
+      "result": "PASS_SCOPED",
+      "finding": "Explicit gallery full tasks then actual Run produce an articulated1stroke/139points drawing, parallel1stroke/124points drawing, and long-arm2/2 completion in23.4 displayed seconds. Native UI returns to Run. Result text and a fitting Results rectangle are visible at390px.",
+      "origin": [
+        "controller_ui_journal",
+        "reviewer_accessibility_reading",
+        "reviewer_image_viewing",
+        "controller_read_only_dom_geometry"
+      ],
+      "qualification": "Counts are actual visible simulator labels. These are Studio simulation outcomes, not physical robot or ASA Lab spatial-integration/physics admission."
+    },
+    {
+      "id": "S2_TO_S6_PRIOR_REVIEW_CONTINUITY",
+      "result": "PASS_RETAINED",
+      "finding": "Previously reviewed source corrections and evidence remain valid at the same frozen runtime/build. Since browser source manifest f583 only the two reviewed historical QA repairs changed canonical inputs.",
+      "origin": [
+        "previous_independent_scoped_reviews",
+        "reviewer_source_manifest_comparison"
+      ],
+      "qualification": "S6 has no general browser speedup claim. Software-renderer slow large-field frames and single-window/session confounds remain in the reviewed performance interpretation."
+    }
+  ],
+  "openP1P2InReviewedScope": [],
+  "qualifications": [
+    "Reviewer did not perform a second browser journey: controller captured actual UI; reviewer read originals, exact stored copies, AX endpoints, images and DOM geometry.",
+    "No physical phone/tablet/touchscreen, owner GPU, real electrical solver, real robot or ASA Lab integration readiness is established by these cloud UI artifacts.",
+    "The raw book journey records controller actions. Only visible pose/orientation and before-reopen dimensions/mass were independently confirmed from screenshots.",
+    "A program source marker proves the visible source context, not execution of every prepared text source. Actual runtime correctness remains separately backed by scoped and mandatory tests.",
+    "Final S7 commit/build/CI binding, exact final repository gate/CI, clean committed packaging, fresh Sites source/content/build parity, main integration, publication/live verification and owner acceptance are separate controller stages."
+  ],
+  "independentExecution": [
+    {
+      "command": "python -B docs/execution/issue5-cloud/final-responsive/validate_report.py",
+      "result": "PASS",
+      "durationSeconds": 1.188,
+      "scope": "Read-only exact real packager browser block, geometry, bytes and source binding; no product tests, build or full packaging"
+    }
+  ],
+  "preservedPriorReviewReferences": [
+    "docs/execution/issue5-cloud/s3-code-gate.json",
+    "docs/execution/issue5-cloud/s4.1-checkpoint.json",
+    "docs/execution/issue5-cloud/s4.2-checkpoint.json",
+    "docs/execution/issue5-cloud/s5-checkpoint.json",
+    "docs/execution/issue5-cloud/s6-checkpoint.json",
+    "docs/execution/issue5-cloud/s6-code-cost/independent-review.json",
+    "docs/execution/issue5-cloud/s6-code-cost/integrated-review.json",
+    "docs/execution/issue5-cloud/s6-browser/independent-final-review.json",
+    "docs/execution/issue5-cloud/s6-browser/final-interpretation.md",
+    "docs/execution/issue5-cloud/ci-qa-repair/independent-review.json",
+    "docs/execution/issue5-cloud/ci-qa-repair-v17/repair.json",
+    "docs/execution/issue5-cloud/ci-qa-repair-v21/repair.json"
+  ],
+  "reviewerWrites": "Only independent review documents in docs/execution/issue5-cloud/final-review. No source, tested QA, build, captured evidence, Git or browser mutations.",
+  "nextAllowedReview": "Final S7/required gate/CI and actual existing Sites parity/delivery receipts after controller supplies their exact candidates."
+}

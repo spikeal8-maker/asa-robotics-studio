@@ -1,0 +1,215 @@
+Browser tab: 9, Title: "Studio S6 · пассивный CPU / RAF замер", URL: "http://127.0.0.1:4173/__qa-passive.html".
+1 AXWebArea Studio S6 · пассивный CPU / RAF замер, URL: 127.0.0.1:4173/__qa-passive.html
+	2 container
+		3 text Сборка
+		4 pop up button (collapsed, settable) Сборка, Value: Текущий кандидат, ID: build, Secondary Actions: Expand
+			5 menu
+				6 Baseline S1
+				7 (selected) Текущий кандидат
+		8 text Viewport
+		9 pop up button (collapsed, settable) Viewport, Value: 1280×720, ID: size, Secondary Actions: Expand
+			10 menu
+				11 (selected) 1280×720
+				12 1363×936
+				13 390×844
+				14 320×568
+				15 768×1024
+				16 1920×1080
+		17 text Контрольная сцена
+		18 text field (settable) Контрольная сцена, Value: empty-seed1-TT-default, ID: fixture
+		19 text Действие / виды
+		20 text field (settable) Действие / виды, Value: idle-open, ID: scenario
+		21 text Секунды
+		22 pop up button (collapsed, settable) Секунды, Value: 10, ID: seconds, Secondary Actions: Expand
+			23 menu
+				24 5
+				25 (selected) 10
+				26 20
+				27 30
+		28 checkbox (settable, integer) Description: Счётчик WebGL calls, Value: 0, ID: webgl
+		29 button Загрузить выбранную сборку, ID: load
+		30 button Начать замер, ID: start
+		31 button (disabled) Завершить, ID: stop
+		32 button (disabled) Скачать результаты JSON, ID: download
+	108 text Загружено: Текущий кандидат. Подготовьте сцену через UI и дождитесь завершения загрузки.
+	34 container Description: Studio: реальные пользовательские действия, ID: app
+		109 AXWebArea ASA Robotics Studio · v24, URL: about:srcdoc
+			110 container app
+				111 container
+					112 text ASA LAB
+					113 container Разделы лаборатории
+						114 button Поле
+						115 button Робот
+						116 button Электроника
+						117 button Программа
+					118 button Как пользоваться
+					119 button Сохранить
+					120 button Файл и настройки
+				121 container toolbar
+					646 toolbar Инструменты рабочего пространства
+						647 button Показать или скрыть связанные виды
+						648 button Отменить (Ctrl+Z)
+						649 button (disabled) Вернуть (Ctrl+Shift+Z)
+						650 checkbox Description: Перенос предметов, Value: 1
+						651 checkbox Description: Вращение камеры, Help: Вращать камеру · правая кнопка мыши, Value: 0
+						652 button Повернуть предмет
+						653 button Рисовать линию
+						654 button Прямой отрезок
+						655 button Стереть линию
+						656 button Поставить робота
+						657 button Дублировать выбранное (Ctrl+D)
+						658 button (disabled) Вставить из буфера (Ctrl+V)
+						659 button Удалить выбранное
+						660 checkbox Description: Мягкая привязка · Alt временно отключает, Value: 1
+						661 button Перспектива поля
+						662 button Вид поля сверху
+						663 button Следовать за роботом
+						664 button Показать поле целиком
+					665 container Результаты заезда
+						666 text Задание
+						667 text Предметы 2/2
+						668 text Готово ✓
+						669 text 23,4 с
+					670 button Запуск
+					671 checkbox (disabled) Description: Пауза, Value: 0
+					672 button Сброс
+					673 button Показать или скрыть компоненты
+				150 container workspace
+					518 container Description: Связанные виды, ID: studio-observer-v24
+						519 container
+							520 pop up button (collapsed) Description: Содержимое окна: Электроника, Help: Электроника · выбрать содержимое, Secondary Actions: Expand
+							521 container Description: Показатели: Электроника, Help: Питание модели включено · Электрическое потребление этой сборки не рассчитывается · Углы сервоприводов показаны на схеме
+								522 container Питание модели включено
+									523 text Пит. ✓
+								524 container Электрическое потребление этой сборки не рассчитывается
+									525 text — Вт
+								526 container Углы сервоприводов показаны на схеме
+									527 text Серво
+							528 button Сделать главным
+							529 button (expanded) Description: Свернуть окно, Secondary Actions: Collapse
+							530 container Схема манипулятора: Arduino Uno, пять сервоприводов и отдельное питание 5 В
+						531 splitter Description: Высота окон, Value: 50, ID: preview-resizer
+						532 container
+							533 pop up button (collapsed) Description: Содержимое окна: Робот, Help: Робот · выбрать содержимое, Secondary Actions: Expand
+							534 container Description: Показатели: Робот, Help: Углы суставов: -60° · 47° · 50° · 7° · 0° · Присоска выключена · Показания установленных датчиков пока отсутствуют
+								674 container Углы суставов: -60° · 47° · 50° · 7° · 0°
+									675 text Поза
+								676 container Присоска выключена
+									677 text Вакуум
+								678 container Показания установленных датчиков пока отсутствуют
+									679 text —
+							538 button Сделать главным
+							539 button (expanded) Description: Свернуть окно, Secondary Actions: Collapse
+							540 image Интерактивная 3D-модель робота. Левая кнопка выбирает деталь и переносит её в режиме перемещения; правая вращает модель, средняя или Shift с правой перемещает камеру. Колесо меняет масштаб. На телефоне один палец вращает модель, два пальца меняют масштаб и перемещают камеру.
+					541 splitter Description: Ширина наблюдения, Value: 50, ID: observer-resizer
+					542 container Поле
+						543 image Интерактивное 3D-поле. Левая кнопка выбирает и переносит предмет; правая вращает вокруг выбранного предмета, средняя перемещает камеру. Колесо приближает к выбранному предмету. На телефоне один палец переносит предмет или вращает фон, два пальца меняют масштаб и перемещают камеру.
+						544 container Масштаб поля
+							680 text 20 см
+					546 splitter Description: Ширина компонентов, Value: 50, ID: inspector-resizer
+					547 container Description: Компоненты и свойства, ID: inspector
+						548 pop up button Выбрать поле
+							549 text Длиннорычажный · кубики
+							550 text Ø 1,4 м
+						551 container Сохранение и обмен полями
+							552 button Сохранить в мои поля
+							553 button Скачать файл поля
+							554 button Открыть файл поля
+						555 tab group Редактор поля
+							556 tab (selected, settable, boolean) Предметы, Value: 1
+							557 tab (selectable, settable, boolean) Трасса, Value: 0
+							558 tab (selectable, settable, boolean) Поле, Value: 0
+						559 pop up button (collapsed, settable) Description: Категория предметов, Value: Все предметы, Secondary Actions: Expand
+							560 menu
+								561 (selected) Все предметы
+								562 Мячи
+								563 Предметы
+								564 Рельеф и стены
+								565 Книги
+						566 button Найти предмет
+						567 container Каталог предметов поля
+							568 button Description: Рассмотреть: Мяч для бассейна · 50 мм, Help: Мяч для бассейна · 50 мм
+								569 text Мяч для бассейна · 50 мм
+								570 text Ø 50 мм
+							571 button Description: Рассмотреть: Мяч для бассейна · 70 мм, Help: Мяч для бассейна · 70 мм
+								572 text Мяч для бассейна · 70 мм
+								573 text Ø 70 мм
+							574 button Description: Рассмотреть: Настольный теннис · 40 мм, Help: Настольный теннис · 40 мм
+								575 text Настольный теннис · 40 мм
+								576 text Ø 40 мм
+							577 button Description: Рассмотреть: Теннисный мяч · 67 мм, Help: Теннисный мяч · 67 мм
+								578 text Теннисный мяч · 67 мм
+								579 text Ø 67 мм
+							580 button Description: Рассмотреть: Баскетбольный мяч · № 7, Help: Баскетбольный мяч · № 7
+								581 text Баскетбольный мяч · № 7
+								582 text Ø 242 мм
+							583 button Description: Рассмотреть: Футбольный мяч · № 5, Help: Футбольный мяч · № 5
+								584 text Футбольный мяч · № 5
+								585 text Ø 220 мм
+							586 button Description: Рассмотреть: Банка 330 мл · пустая, Help: Банка 330 мл · пустая
+								587 text Банка 330 мл · пустая
+								588 text Ø 66,3 мм · 115,2 мм
+							589 button Description: Рассмотреть: Банка 330 мл · полная, Help: Банка 330 мл · полная
+								590 text Банка 330 мл · полная
+								591 text Ø 66,3 мм · 115,2 мм
+							592 button Description: Рассмотреть: Банка 500 мл · пустая, Help: Банка 500 мл · пустая
+								593 text Банка 500 мл · пустая
+								594 text Ø 66,2 мм · 168 мм
+							595 button Description: Рассмотреть: Банка 500 мл · полная, Help: Банка 500 мл · полная
+								596 text Банка 500 мл · полная
+								597 text Ø 66,2 мм · 168 мм
+							598 button Description: Рассмотреть: Лёгкий кубик · 2 см, Help: Лёгкий кубик · 2 см
+								599 text Лёгкий кубик · 2 см
+								600 text 20 × 20 × 20 мм
+							601 button Description: Рассмотреть: Лёгкий кубик · 3 см, Help: Лёгкий кубик · 3 см
+								602 text Лёгкий кубик · 3 см
+								603 text 30 × 30 × 30 мм
+							604 button Description: Рассмотреть: Лёгкий кубик · 5 см, Help: Лёгкий кубик · 5 см
+								605 text Лёгкий кубик · 5 см
+								606 text 50 × 50 × 50 мм
+							607 button Description: Рассмотреть: Деревянный брусок, Help: Деревянный брусок
+								608 text Деревянный брусок
+								609 text 120 × 60 × 120 мм
+							610 button Description: Рассмотреть: Стенка · доска, Help: Стенка · доска
+								611 text Стенка · доска
+								612 text 300 × 18 × 120 мм
+							613 button Description: Рассмотреть: Кофейная чашка · вверх дном, Help: Кофейная чашка · вверх дном
+								614 text Кофейная чашка · вверх дном
+								615 text 102 × 72 × 55 мм
+							616 button Description: Рассмотреть: Подиум · 30 × 30 см, Help: Подиум · 30 × 30 см
+								617 text Подиум · 30 × 30 см
+								618 text 300 × 300 × 30 мм
+							619 button Description: Рассмотреть: Коробка · 10 × 10 см, Help: Коробка · 10 × 10 см
+								620 text Коробка · 10 × 10 см
+								621 text 100 × 100 × 60 мм
+							622 button Description: Рассмотреть: Заезд / съезд · 30 см, Help: Заезд / съезд · 30 см
+								623 text Заезд / съезд · 30 см
+								624 text 300 × 300 × 30 мм
+							625 button Description: Рассмотреть: Подъём и спуск · 30 см, Help: Подъём и спуск · 30 см
+								626 text Подъём и спуск · 30 см
+								627 text 300 × 300 × 20 мм
+							628 button Description: Рассмотреть: Арка · въезд в гараж, Help: Арка · въезд в гараж
+								629 text Арка · въезд в гараж
+								630 text 300 × 120 × 200 мм
+							631 button Description: Рассмотреть: Альбом · A4, Help: Альбом · A4
+								632 text Альбом · A4
+								633 text 210 × 297 × 12 мм
+							634 button Description: Рассмотреть: Карманная книга, Help: Карманная книга
+								635 text Карманная книга
+								636 text 105 × 165 × 26 мм
+							637 button Description: Рассмотреть: Словарь Ожегова, Help: Словарь Ожегова
+								638 text Словарь Ожегова
+								639 text 130 × 205 × 60 мм
+							640 button Description: Рассмотреть: Учебник · A5, Help: Учебник · A5
+								641 text Учебник · A5
+								642 text 148 × 210 × 18 мм
+							643 button Description: Рассмотреть: Керамический кирпич, Help: Керамический кирпич
+								644 text Керамический кирпич
+								645 text 250 × 120 × 65 мм
+			489 text (opacity: 0) Проект сохранён в этом браузере
+	104 button (collapsed) Числа и границы измерения, Secondary Actions: Expand
+		105 text Числа и границы измерения
+	106 button (collapsed) Порядок, Secondary Actions: Expand
+		107 text Порядок
+
+The focused UI element is 109 AXWebArea ASA Robotics Studio · v24, URL: about:srcdoc

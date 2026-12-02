@@ -1,0 +1,100 @@
+{
+  "revision": 17,
+  "passed": 16,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "canonical state rejects a legacy blocker and preserves action/scope semantics",
+      "passed": true
+    },
+    {
+      "name": "source digest ignores generated files but detects source, test and dependency edits",
+      "passed": true
+    },
+    {
+      "name": "repository paths reject traversal and external symlink evidence",
+      "passed": true
+    },
+    {
+      "name": "Git snapshot retains spaces and exact dirty path status without mutation",
+      "passed": true
+    },
+    {
+      "name": "offline recovery cannot claim SAFE_TO_START and CLI returns exit 2",
+      "passed": true
+    },
+    {
+      "name": "remote receipt verifies independent checksum, checkout, origin and freshness",
+      "passed": true
+    },
+    {
+      "name": "live local-bare origin yields SAFE_TO_START; dirty state and stale tracking are rejected",
+      "passed": true
+    },
+    {
+      "name": "context selects exact programming invariants and rejects unmapped paths",
+      "passed": true
+    },
+    {
+      "name": "same gate expansion retains real ordered commands and refuses a cycle",
+      "passed": true
+    },
+    {
+      "name": "stale or escaping source-bound reports cannot be accepted",
+      "passed": true
+    },
+    {
+      "name": "actual failed child command preserves full evidence and masks secrets across chunks",
+      "passed": true
+    },
+    {
+      "name": "a command returning zero is not a PASS if source changes while it runs",
+      "passed": true
+    },
+    {
+      "name": "a successful fresh execution records exact inputs and never invents a CI conclusion",
+      "passed": true
+    },
+    {
+      "name": "remote governance fails without CI credentials and rejects stale recorded SHA/conclusion",
+      "passed": true
+    },
+    {
+      "name": "upstream blobs, canonical scripts, surface docs and real CI entrypoint agree",
+      "passed": true
+    },
+    {
+      "name": "log redaction removes credential URLs and known environment values",
+      "passed": true
+    }
+  ],
+  "failures": [],
+  "sourceSha256": {
+    "AGENTS.md": "e3848a2ff00de1b5e5c131392305574b7d1a9e79aca0a2cae6144910ff1738d9",
+    "CONTRIBUTING.md": "a98ce069116164288263ec3558fcb07ffbd8fd8c4debd113fb776d71400a02f2",
+    "START_HERE_FOR_AI.md": "22ea56c257ce668c8196f5b461bdbc3ab7384c572924cce142cf3cba899e751a",
+    "package.json": "74bd2058db006a8f3f5e79bb1e7ea4deb04de5d8aabc4e7cb9f000c8ec990a7a",
+    "requirements-qa.txt": "48536f6786c2ac8f09641fea5852e4151cd6ceca4e4972447118817c825a4d61",
+    "docs/execution/current.yaml": "fa67723303433d0d891b976b339e9ad80e5846d71f3a05858338174ee75c41cb",
+    "docs/delivery/gates.json": "ccb7191ab551154a401a211c29590fc13438636d7bbe4a3a39609ca63512215e",
+    "docs/delivery/surfaces.json": "15e8dbeed411803a656cba5de8f58df72c0407d6cc10894dd148ffdf69f68ef6",
+    "docs/delivery/AGENT_CHANGE_WORKFLOW.md": "c4efad7f11a7406a9f6ee9ff547f2184001a02b18a9014908beeae63e956b5e3",
+    "docs/delivery/ASA_LAB_RULES_ADAPTATION.md": "c54075a9675c3f41d5bf0ed0788c11212ca4ceddb78af21fb42f908490751886",
+    ".github/workflows/studio-gates.yml": "b6ec8756f6489d9b25d865fece515a4a05b475dd021c16e3eddd5f58db04d712",
+    "qa/governance-v17.test.mjs": "0f5f67c36287409f0f321b9073c23843d4442b425ae5ba52bd8989262d4ef098",
+    "assets/asa-lab-v17/governance/provenance.json": "d3e6dcf93e0362f82cc990a94e089e7d65a97d6d7eb3721b3981f36888fd5491",
+    "scripts/agent-context.mjs": "5b080c9dcc09a37cf39fdd7d3e43259ab713b9eb0e981c77101011b8f6f8b6d7",
+    "scripts/agent-preflight.mjs": "d6b1890e48a80f8f6bdd3ae2139251bfba17b0b40dd970b9286d109b17632918",
+    "scripts/agent-recover.mjs": "d115ad712ea770b6ed8de0ecc75c05337fae06755af2100de4c1ecbfc0e7aa28",
+    "scripts/check-code.mjs": "5b3513f5d7d612f5078db675bf012275e99126774bc59d1384bf66788d92012a",
+    "scripts/check-evidence.mjs": "707b654b3a29cb4ea1fe309e5734feea0257ab986ca8169aadc02209b3ec9b2b",
+    "scripts/check-standalone.mjs": "ded3deffc1a36f142d5d3b8c3557ed0a4090d92ed2dba204c82cf0c34c07e96e",
+    "scripts/run-gate.mjs": "35e08318c311e2f3fec2bd12fc4b5f9823a4634f4c474523709c942d1c201b9f",
+    "scripts/standalone-evidence.mjs": "3074789f739fdb4221908dc6ce3bc58feeabb0a10df48d907c7d918b101be524",
+    "scripts/validate-governance.mjs": "d5923ec5deb7f2e5c28e2e76c6fc3aad259db150d19aa047f0aed5c83ce8dc20",
+    "scripts/workflow-lib.mjs": "d9904577d6a0cbd3fd97136e019b3c6db71ba8e6ad147a4736eb786490a274e3"
+  },
+  "scope": "Actual temporary Git repositories, child processes, receipt and source-integrity validation, credential redaction, and mocked GitHub response comparison. No external network, production data or deployment.",
+  "githubCI": "NOT_RUN_BY_THIS_TEST",
+  "cache": false
+}

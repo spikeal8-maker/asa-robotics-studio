@@ -1,0 +1,21 @@
+{
+  "recordedAtUtc": "2026-12-02T11:57:04.144369+00:00",
+  "command": [
+    "npm",
+    "run",
+    "agent:preflight",
+    "--",
+    "--scope",
+    "studio",
+    "--check",
+    "--planned-path",
+    "docs/execution/issue5-cloud/final-ui/manifest.json",
+    "--planned-path",
+    "docs/execution/issue5-cloud/final-ui/README.md",
+    "--planned-path",
+    "docs/execution/issue5-cloud/final-ui/source-binding.json"
+  ],
+  "exitCode": 2,
+  "stderr": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n",
+  "preservation": "Known controller-owned dirty output/docs preserved; final-ui was absent before authoring; no SAFE_TO_START claim."
+}

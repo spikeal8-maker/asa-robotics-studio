@@ -1,0 +1,53 @@
+{
+  "revision": 19,
+  "suite": "program-learning",
+  "passed": 12,
+  "failed": 0,
+  "checks": [
+    "new projects expose exactly two empty hats and cannot start an example implicitly",
+    "actual native Scratch marks detached stacks inactive, preserves them and executes only after connection",
+    "combined motors and pivot commands execute with matching C++ and Python meanings",
+    "motor reporters read the host values in blocks and in the actual ASA text interpreter",
+    "unavailable or invalid motor telemetry stops execution instead of manufacturing zero",
+    "virtual encoder and power API stay outside the Arduino profile",
+    "lesson templates respond to sensor observations and their generated programs really execute",
+    "learning pane switches derived Python/C++ without modifying editable source drafts",
+    "articulated fifth joint has real bounded runtime targets and parallel arms reject it",
+    "native joint selectors offer five articulated axes and four parallel axes",
+    "new analog AO board uses the same real input polarity in blocks and generated hardware helpers",
+    "generated two-motor and pivot hardware helpers compile and drive actual stubbed pins"
+  ],
+  "failures": [],
+  "metrics": {
+    "nativeScratchConnectionAndInactiveStyle": true,
+    "actualAsaTelemetryExecution": true,
+    "learningPaneDomAndDraftPreservation": true,
+    "hardwareHelperCppCompiledAndExecuted": true
+  },
+  "sourceSha256": {
+    "src/robot-presets-v14.js": "7cc645041e653d6482feb172f7d8729ae085c2422c3458abf244bf6335a59b62",
+    "src/program-examples-v21.js": "715f6d442ded9a8193bf75acb951c32969976ae7e7f7ae785fea9a1ee2c299a1",
+    "src/program-source-actions-v25.js": "6daada92816915cede274a67b647f77434172bc9ac4d50916a806d0f06851436",
+    "src/program-example-details-v25.js": "1b4cf01fff470aab071eb97a5f77888b58adce50841c9591a70dd7ace83d43b7",
+    "src/program-learning-v19.js": "e293ed99f7cd89218a5a0b79f14ae3f611a70d6a2adb41283b41659b6ff9f58c",
+    "src/program-simple-v16.js": "11725522c435b252a8631013623d990986c7c00f7b2a705e5ebb35d97cda8927",
+    "src/program-simple-code-v16.js": "452594bf44ce9123608c4f6693c208747113c1f2f85379a4661f09d4fc9c9c5a",
+    "src/program-runtime-v14.js": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c",
+    "src/program-source-bridge-v17.js": "8c3141c7135e430c2794536e15b69c7843e08e4330db984a034280a109925f6f",
+    "src/program-source-runtime-v17.js": "b2618d0ede89c41076ef9503bbe8b56fe14fffc92fa468871be597707acd1e5b",
+    "src/program-source-compiler-v17.js": "bdadc29ea0552e5c5eebf498181452dabcc847014c712a40a84c317d635eccda",
+    "src/program-editor-v14.js": "6399b806984ef03cd8070811aa9372c9bdd889e4e521025cd36895857b58baa8",
+    "src/program-ui-state-v17.js": "bdc029b202f706250dbc641d8c1fba1009ab2d09873b4197cd4c2e0b700c1be6",
+    "src/program-code-reference-v17.js": "e1bc21b6b1e465d07b5e12ae1cb9c58d66c216981f2ce5dcfa2c984143c66995",
+    "src/scratch-workspace-v15.js": "3b47b16c0794c90bde8d3b7a8b609d682a77a2ff90af582c8087e55b4bc9786e",
+    "src/program-scratch-v15.css": "dcea19fcb07764b59e70be9223b233879d2e6f538a0954272a4f166e2920f927",
+    "src/line-sensor-v19.js": "58da2ad35448849b4027db7ce8820f0315828bedb074ccc195516a930332bfc2",
+    "qa/program-learning-v19.test.mjs": "551293fbf1102c3ccb71ae4dc3a8abbdce328f64427255ff1fbfef279421c40d"
+  },
+  "actualBlockAndAsaTextExecution": true,
+  "nativeScratchRenderedDom": true,
+  "svgGeometryBoundaryDouble": true,
+  "browserPaintingAndPointerHitTest": false,
+  "hardwareMotorMeasurement": false,
+  "physicalTrajectoryCoverage": "covered separately by the motor and field physics suites"
+}

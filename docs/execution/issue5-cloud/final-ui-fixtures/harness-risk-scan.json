@@ -1,0 +1,101 @@
+{
+  "status": "READ_ONLY_RISK_SCAN_NO_MISSING_EXTRACTION_FOUND",
+  "filesMentioningMergePatch": 7,
+  "actualMergePatchHarnesses": 5,
+  "missingHelperCandidates": [],
+  "files": [
+    {
+      "file": "qa/editor-recovery-v17.test.mjs",
+      "sha256": "578706aa31ee76fa397283ce7789806e0bc6eec79d296549749abbb1249f8c48",
+      "classification": "Actual main mergePatch extracted; updateProjectDirtyV25 also extracted after reviewed repair.",
+      "actualMergePatch": true,
+      "helperNamePresent": true,
+      "lines": [
+        206,
+        209,
+        219,
+        231,
+        237,
+        247,
+        258
+      ]
+    },
+    {
+      "file": "qa/editor-v11.test.mjs",
+      "sha256": "8f5b4458c22149b5305e81e100707e20ed252297388f80c2f25238ee02671e35",
+      "classification": "mergePatch is an existing UI callback boundary double; actual mergePatch not extracted in this test.",
+      "actualMergePatch": false,
+      "helperNamePresent": true,
+      "lines": [
+        48
+      ]
+    },
+    {
+      "file": "qa/editor-v12.test.mjs",
+      "sha256": "9132c235b98051379802d3fcb0297e84325c584980f5545eb723bb717535f4a9",
+      "classification": "Actual main mergePatch extracted; updateProjectDirtyV25 also extracted.",
+      "actualMergePatch": true,
+      "helperNamePresent": true,
+      "lines": [
+        29,
+        72,
+        73,
+        77,
+        78
+      ]
+    },
+    {
+      "file": "qa/project-dirty-harness-v25.mjs",
+      "sha256": "e3cf477fe6dc91cd071613ae051031139789f7fe0599e200efb5e422560c1130",
+      "classification": "Actual main mergePatch extracted; updateProjectDirtyV25 also extracted.",
+      "actualMergePatch": true,
+      "helperNamePresent": true,
+      "lines": [
+        33,
+        53,
+        55
+      ]
+    },
+    {
+      "file": "qa/project-dirty-performance-v25.test.mjs",
+      "sha256": "059c8d76441e0c11f1e9f4cbea72e8fe90be10157fa386dfaadebc4160b718f2",
+      "classification": "Caller of imported actual project-dirty-harness-v25; helper supplied there.",
+      "actualMergePatch": false,
+      "helperNamePresent": false,
+      "lines": [
+        21,
+        27,
+        32,
+        36,
+        41,
+        48
+      ]
+    },
+    {
+      "file": "qa/project-transitions-v25.test.mjs",
+      "sha256": "fa16df6afed8016190dcd0d6cfe037f13be3bd7524dbefba66f4b5592dd97feb",
+      "classification": "Actual main mergePatch extracted; updateProjectDirtyV25 also extracted.",
+      "actualMergePatch": true,
+      "helperNamePresent": true,
+      "lines": [
+        29,
+        32,
+        69,
+        133
+      ]
+    },
+    {
+      "file": "qa/robot-start-v18.test.mjs",
+      "sha256": "82d7e4a46aba3f601176f7d8e52b697e653b6acf43c00bcc87a5bae3e1fde959",
+      "classification": "Actual main mergePatch extracted; updateProjectDirtyV25 also extracted.",
+      "actualMergePatch": true,
+      "helperNamePresent": true,
+      "lines": [
+        39
+      ]
+    }
+  ],
+  "testExecution": "NOT_RUN; root final gate is authoritative",
+  "productOrQaChanges": false,
+  "limits": "Static name/dependency boundary inspection does not prove execution of every branch or substitute a fresh full gate."
+}

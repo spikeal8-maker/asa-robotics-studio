@@ -1,0 +1,177 @@
+Browser tab: 9, Title: "Studio S6 · пассивный CPU / RAF замер", URL: "http://127.0.0.1:4173/__qa-passive.html".
+1 AXWebArea Studio S6 · пассивный CPU / RAF замер, URL: 127.0.0.1:4173/__qa-passive.html
+	2 container
+		3 text Сборка
+		4 pop up button (collapsed, settable) Сборка, Value: Текущий кандидат, ID: build, Secondary Actions: Expand
+			5 menu
+				6 Baseline S1
+				7 (selected) Текущий кандидат
+		8 text Viewport
+		9 pop up button (collapsed, settable) Viewport, Value: 1280×720, ID: size, Secondary Actions: Expand
+			10 menu
+				11 (selected) 1280×720
+				12 1363×936
+				13 390×844
+				14 320×568
+				15 768×1024
+				16 1920×1080
+		17 text Контрольная сцена
+		18 text field (settable) Контрольная сцена, Value: empty-seed1-TT-default, ID: fixture
+		19 text Действие / виды
+		20 text field (settable) Действие / виды, Value: idle-open, ID: scenario
+		21 text Секунды
+		22 pop up button (collapsed, settable) Секунды, Value: 10, ID: seconds, Secondary Actions: Expand
+			23 menu
+				24 5
+				25 (selected) 10
+				26 20
+				27 30
+		28 checkbox (settable, integer) Description: Счётчик WebGL calls, Value: 0, ID: webgl
+		29 button Загрузить выбранную сборку, ID: load
+		30 button Начать замер, ID: start
+		31 button (disabled) Завершить, ID: stop
+		32 button (disabled) Скачать результаты JSON, ID: download
+	40 text Загружено: Текущий кандидат. Подготовьте сцену через UI и дождитесь завершения загрузки.
+	34 container Description: Studio: реальные пользовательские действия, ID: app
+		41 AXWebArea ASA Robotics Studio · v24, URL: about:srcdoc
+			42 container app
+				43 container
+					44 text ASA LAB
+					45 container Разделы лаборатории
+						46 button Поле
+						47 button Робот
+						48 button Электроника
+						49 button Программа
+					50 button Как пользоваться
+					51 button Сохранить
+					52 button Файл и настройки
+				53 container toolbar
+					268 toolbar Инструменты рабочего пространства
+						269 button Показать или скрыть связанные виды
+					270 button Запуск
+					271 checkbox (disabled) Description: Пауза, Value: 0
+					272 button Сброс
+				59 container workspace
+					120 container Description: Связанные виды, ID: studio-observer-v24
+						121 container
+							122 pop up button (collapsed) Description: Содержимое окна: Поле, Help: Поле · выбрать содержимое, Secondary Actions: Expand
+							123 container Description: Показатели: Поле, Help: Предметов на поле: 2 · Состояние опыта · Время симуляции
+								124 container Предметов на поле: 2
+									125 text 2 предм.
+								126 container Состояние опыта
+									127 text Готово
+								128 container Время симуляции
+									129 text 0,0 с
+							130 button Сделать главным
+							131 button (expanded) Description: Свернуть окно, Secondary Actions: Collapse
+							132 image Интерактивное 3D-поле. Левая кнопка выбирает и переносит предмет; правая вращает вокруг выбранного предмета, средняя перемещает камеру. Колесо приближает к выбранному предмету. На телефоне один палец переносит предмет или вращает фон, два пальца меняют масштаб и перемещают камеру.
+						133 splitter Description: Высота окон, Value: 50, ID: preview-resizer
+						134 container
+							135 pop up button (collapsed) Description: Содержимое окна: Робот, Help: Робот · выбрать содержимое, Secondary Actions: Expand
+							136 container Description: Показатели: Робот, Help: Питание приводов отключено. Углы суставов: 0° · 35° · 70° · 0° · 0° · Открытие схвата: 65% · Показания установленных датчиков пока отсутствуют
+								137 container Питание приводов отключено. Углы суставов: 0° · 35° · 70° · 0° · 0°
+									138 text Пит. —
+								139 container Открытие схвата: 65%
+									140 text Схват
+								141 container Показания установленных датчиков пока отсутствуют
+									142 text —
+							143 button Сделать главным
+							144 button (expanded) Description: Свернуть окно, Secondary Actions: Collapse
+							145 image Интерактивная 3D-модель робота. Левая кнопка выбирает деталь и переносит её в режиме перемещения; правая вращает модель, средняя или Shift с правой перемещает камеру. Колесо меняет масштаб. На телефоне один палец вращает модель, два пальца меняют масштаб и перемещают камеру.
+					146 splitter Description: Ширина наблюдения, Value: 50, ID: observer-resizer
+					147 container Программа
+						148 container main-host
+							149 container
+								150 pop up button (collapsed, settable) Description: Язык и управление, Help: Язык и управление: Блоки · простое, Value: Блоки · простое, Secondary Actions: Expand
+									151 menu
+										152 container Простое управление
+											153 (selected) Блоки · простое
+											154 Python · простое
+											155 C++ · простое
+										156 container Arduino
+											157 Блоки · Arduino
+											158 Python · Arduino
+											159 C++ · Arduino
+								168 button Отменить действие
+								169 button Вернуть действие
+								170 checkbox Description: Блоки и код рядом, Value: 0
+								164 button (collapsed) Description: Вид кода, Secondary Actions: Expand
+								165 pop up button (collapsed) Description: Примеры программ, Secondary Actions: Expand
+								166 checkbox Description: Монитор порта, Value: 0
+								167 button (collapsed) Description: Справка к программе, Secondary Actions: Expand
+							171 container
+								172 container Категории блоков
+									173 button (expanded) Description: Открыть или скрыть набор блоков, Secondary Actions: Collapse
+									174 checkbox Description: Суставы, Value: 0
+									175 checkbox Description: Управление, Value: 1
+									176 checkbox Description: Операторы, Value: 0
+									177 checkbox Description: Переменные, Value: 0
+									178 checkbox Description: Комментарии, Value: 0
+								179 splitter Description: Ширина категорий, Value: 64
+								180 container Рабочая область Scratch
+									181 container
+										182 image
+											183 container Description: undefined, ID: 2o[`i$Y$TL4%9[}-zc~E
+												184 text в начале
+												185 text повторять всегда
+										186 image
+										187 image
+										188 image
+										189 image
+											190 container !PUSq0BUElv-uJFV9m!0
+												215 button Добавить блок: в начале ?
+													216 text в начале
+												217 button Добавить блок: повторять всегда ?
+													218 text повторять всегда
+												223 button Добавить блок: повторить 10 раз ?
+													224 text 10
+													225 text повторить
+													226 text раз
+												227 button Добавить блок: повторять всегда ?
+													228 text повторять всегда
+												229 button Добавить блок: если ВЫСОКИЙ то ?
+													230 text ВЫСОКИЙ
+													231 text если
+													232 text то
+												233 button Добавить блок: если ВЫСОКИЙ то ? иначе ?
+													234 text ВЫСОКИЙ
+													235 text если
+													236 text то
+													237 text иначе
+												238 button Добавить блок: пока ВЫСОКИЙ ?
+													239 text ВЫСОКИЙ
+													240 text пока
+												241 button Добавить блок: считать вверх по 1 для i с 1 до 10 делать ?
+													242 text 1
+													243 text 1
+													244 text 10
+													245 text считать
+													246 text вверх
+													247 text по
+													248 text для
+													249 text i
+													250 text с
+													251 text до
+													252 text делать
+												254 button Добавить блок: ожидать 1 с
+													255 image blockly-1l
+													256 text 1.22
+													257 text ожидать
+													258 text с
+										253 image
+										207 image
+										208 image
+									267 text Добавлен блок: ожидать 1.22 с
+								209 splitter Description: Ширина набора блоков, Value: 100
+								210 container Размер блоков в наборе
+									211 button Уменьшить блоки в наборе
+									212 button 100%, Help: Исходный размер блоков
+									213 button Увеличить блоки в наборе
+									214 checkbox Description: Звук соединения блоков, Value: 0
+			114 text (opacity: 0) Проект сохранён в этом браузере
+	36 button (collapsed) Числа и границы измерения, Secondary Actions: Expand
+		37 text Числа и границы измерения
+	38 button (collapsed) Порядок, Secondary Actions: Expand
+		39 text Порядок
+
+The focused UI element is 168 button Отменить действие

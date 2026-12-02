@@ -1,0 +1,22 @@
+{
+  "observedAt": "2026-12-02T11:36:17.436519+00:00",
+  "command": [
+    "npm",
+    "run",
+    "agent:preflight",
+    "--",
+    "--scope",
+    "studio",
+    "--check",
+    "--planned-path",
+    "docs/execution/issue5-cloud/sites-final-preparation/receipt.json",
+    "--planned-path",
+    "docs/execution/issue5-cloud/sites-final-preparation/admission-checklist.md"
+  ],
+  "exitCode": 2,
+  "stderr": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n",
+  "mode": "RECOVERY_REQUIRED",
+  "localHead": "0a63ec73d31918e466a8c4f16a16430c69bbc360",
+  "dirtyCount": 91,
+  "meaning": "RECOVERY_REQUIRED is recorded as such; known controller-owned QA repair/generated reports are preserved. No SAFE_TO_START or release approval claimed."
+}

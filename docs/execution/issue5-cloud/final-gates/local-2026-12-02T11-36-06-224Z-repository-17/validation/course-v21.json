@@ -1,0 +1,195 @@
+{
+  "revision": 21,
+  "passed": 8,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "legacy automatic-finish flags never stop the real drive or freeze the simulation clock",
+      "passed": true
+    },
+    {
+      "name": "results distinguish program, manual and paused stops, and keep finish timing independent",
+      "passed": true
+    },
+    {
+      "name": "initial idle, a stalled powered wheel and a manual command cannot count as a program stop",
+      "passed": true
+    },
+    {
+      "name": "resuming a drive invalidates its old stop even when the robot subsequently stalls",
+      "passed": true
+    },
+    {
+      "name": "passive falling after program completion invalidates the current stop and preserves its history",
+      "passed": true
+    },
+    {
+      "name": "lab route reaches each actual ramp surface, keeps a physical stop stripe and mirrored finish",
+      "passed": true
+    },
+    {
+      "name": "all nine arm worktables are circular, larger, rimmed and preserve their authored round trip",
+      "passed": true
+    },
+    {
+      "name": "toolbar result DOM updates only when visible information changes",
+      "passed": true
+    }
+  ],
+  "measurements": {
+    "finish": [
+      {
+        "legacyStopFlag": true,
+        "finishTime": 1.6694574450199071,
+        "simTime": 3.9999999999999885,
+        "z": 0.10100300071554758,
+        "running": true
+      },
+      {
+        "legacyStopFlag": false,
+        "finishTime": 1.6694574450199071,
+        "simTime": 3.9999999999999885,
+        "z": 0.10100300071554758,
+        "running": true
+      }
+    ],
+    "passiveStops": [
+      {
+        "before": [
+          0.25,
+          0.15,
+          0
+        ],
+        "after": [
+          0.3781968126140843,
+          0.10412388447176651,
+          -0.017001745094127524
+        ],
+        "status": "Робот опрокинут",
+        "outcome": "Финиш пройден · остановка не подтверждена",
+        "historyPreserved": true
+      },
+      {
+        "before": [
+          0.3,
+          0.15,
+          0
+        ],
+        "after": [
+          0.30000004452712126,
+          0,
+          -4.559644377864769e-8
+        ],
+        "status": "Приземление",
+        "outcome": "Финиш пройден · остановка не подтверждена",
+        "historyPreserved": true
+      }
+    ],
+    "lab": [
+      {
+        "seed": 1,
+        "finish": {
+          "x": 0.78,
+          "z": -0.8
+        },
+        "stripe": [
+          [
+            0.66,
+            -0.74
+          ],
+          [
+            0.9,
+            -0.74
+          ]
+        ],
+        "attachedSurfaces": [
+          "lab-ramp-up",
+          "lab-platform",
+          "lab-ramp-down"
+        ]
+      },
+      {
+        "seed": 2,
+        "finish": {
+          "x": -0.78,
+          "z": -0.8
+        },
+        "stripe": [
+          [
+            -0.66,
+            -0.74
+          ],
+          [
+            -0.9,
+            -0.74
+          ]
+        ],
+        "attachedSurfaces": [
+          "lab-ramp-up",
+          "lab-platform",
+          "lab-ramp-down"
+        ]
+      }
+    ],
+    "tables": [
+      {
+        "id": "arm-articulated",
+        "diameter": 1.2,
+        "objects": 4
+      },
+      {
+        "id": "arm-parallel",
+        "diameter": 1.2,
+        "objects": 4
+      },
+      {
+        "id": "arm-articulated-long",
+        "diameter": 1.4,
+        "objects": 4
+      },
+      {
+        "id": "arm-articulated-sort",
+        "diameter": 1.2,
+        "objects": 6
+      },
+      {
+        "id": "arm-articulated-draw",
+        "diameter": 1.2,
+        "objects": 0
+      },
+      {
+        "id": "arm-parallel-sort",
+        "diameter": 1.2,
+        "objects": 6
+      },
+      {
+        "id": "arm-parallel-draw",
+        "diameter": 1.2,
+        "objects": 0
+      },
+      {
+        "id": "arm-articulated-long-sort",
+        "diameter": 1.4,
+        "objects": 6
+      },
+      {
+        "id": "arm-articulated-long-draw",
+        "diameter": 1.4,
+        "objects": 0
+      }
+    ]
+  },
+  "sourceSha256": {
+    "src/course-results-v21.js": "3f99d77b125d91fdbac3d91e97f54103429f793aac1b8413ba52f361931463d7",
+    "src/course-results-v21.css": "5d7e60984d19d1514d8558d3cd3759a8105bfb3fdeb1a14d2664e4c759c7bc0b",
+    "src/course-lab-v21.js": "7fc1c1cc513de003f700b61b59796ac0a414ab2005ec3c7ce0a2a49439fcda9e",
+    "src/manipulator-fields-v21.js": "deaf2f856f4a90ad3b889b45a31d6a9867a080b6a102cafbe85c809ce4b60743",
+    "src/main.js": "dbd4d30395fd49fe58a5df457a80f66e35870b20945f9877dafc86ce0e664d1d",
+    "src/physics.js": "29c0daec1c63ca1542d82e7356316bc35d60c020d373e5990dae6596b0935059",
+    "src/field-catalog-v9.js": "86d80780100e815d1d58c0e24185e95b7b1f01784922a7934631551fdcf9ca93",
+    "src/field-runtime-v9.js": "55613741a80d1b408a653b345274b3ca63ea3487216f78960b9fdff26a95c703",
+    "src/field-library-v12.js": "f03721a4f8bd87d84dd040e1c67afe402b07d7b1166ae7bee24c5905de62c061",
+    "src/scene.js": "8bf4b4b03ec2963b577cfa1547eb53d05985e586175c86943844eac137901a10",
+    "qa/course-v21.test.mjs": "6f82d4304b6fb85b83ec4911f831c60954da211e00f855fe85da53358f2e90b1"
+  }
+}
