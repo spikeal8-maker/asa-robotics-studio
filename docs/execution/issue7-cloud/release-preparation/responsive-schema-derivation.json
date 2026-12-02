@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "classification": "B: responsive evidence packaging projection omitted two required schema fields; native geometry itself passes",
+  "observedFailure": {
+    "executionSession": 72280,
+    "command": "python qa/package-v24.py --repo existing Sites checkout --output-dir issue7-release/distribution-f889 --expected-commit16dc7bc0520a2071713d34644f91009d543c755f",
+    "exitCode": 1,
+    "error": "RuntimeError: An unresolved browser layout case remains",
+    "check": "qa/package-v17.py:119",
+    "githubCommit": "f889ae9be518a56f27dbc0ded99de7654765f38d",
+    "sitesCommit": "16dc7bc0520a2071713d34644f91009d543c755f"
+  },
+  "before": {
+    "path": "docs/execution/issue7-cloud/release-preparation/responsive-before-package-schema.json",
+    "sha256": "f032e530bfeb7101dce066d100515b747f0e3c8ba92e74045e5c3c1ec2a3de6b",
+    "bytes": 198859
+  },
+  "after": {
+    "path": "qa/responsive-layout-v24.json",
+    "sha256": "e5fea3f329570527b21b72c848a8d7442bc2cddb3d6fc0680c021c103a1f610d",
+    "bytes": 200126
+  },
+  "derivations": [
+    {
+      "caseIndex": 0,
+      "kind": "program",
+      "viewport": {
+        "height": 1080,
+        "width": 1920
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "scope": "viewport frame, four navigation tabs and six visible header/execution actions; hidden preview camera rectangles are not visible-action claims",
+      "rectanglesChecked": 11
+    },
+    {
+      "caseIndex": 1,
+      "kind": "program",
+      "viewport": {
+        "height": 900,
+        "width": 1440
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "scope": "viewport frame, four navigation tabs and six visible header/execution actions; hidden preview camera rectangles are not visible-action claims",
+      "rectanglesChecked": 11
+    },
+    {
+      "caseIndex": 2,
+      "kind": "program",
+      "viewport": {
+        "height": 768,
+        "width": 1366
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "scope": "viewport frame, four navigation tabs and six visible header/execution actions; hidden preview camera rectangles are not visible-action claims",
+      "rectanglesChecked": 11
+    },
+    {
+      "caseIndex": 3,
+      "kind": "program",
+      "viewport": {
+        "height": 720,
+        "width": 1280
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "scope": "viewport frame, four navigation tabs and six visible header/execution actions; hidden preview camera rectangles are not visible-action claims",
+      "rectanglesChecked": 11
+    },
+    {
+      "caseIndex": 4,
+      "kind": "program",
+      "viewport": {
+        "height": 768,
+        "width": 1024
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "scope": "viewport frame, four navigation tabs and six visible header/execution actions; hidden preview camera rectangles are not visible-action claims",
+      "rectanglesChecked": 11
+    },
+    {
+      "caseIndex": 5,
+      "kind": "program",
+      "viewport": {
+        "height": 1024,
+        "width": 768
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "scope": "viewport frame, four navigation tabs and six visible header/execution actions; hidden preview camera rectangles are not visible-action claims",
+      "rectanglesChecked": 11
+    },
+    {
+      "caseIndex": 6,
+      "kind": "program",
+      "viewport": {
+        "height": 932,
+        "width": 430
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "scope": "viewport frame, four navigation tabs and six visible header/execution actions; hidden preview camera rectangles are not visible-action claims",
+      "rectanglesChecked": 11
+    },
+    {
+      "caseIndex": 7,
+      "kind": "program",
+      "viewport": {
+        "height": 844,
+        "width": 390
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "scope": "viewport frame, four navigation tabs and six visible header/execution actions; hidden preview camera rectangles are not visible-action claims",
+      "rectanglesChecked": 11
+    },
+    {
+      "caseIndex": 8,
+      "kind": "program",
+      "viewport": {
+        "height": 568,
+        "width": 320
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "scope": "viewport frame, four navigation tabs and six visible header/execution actions; hidden preview camera rectangles are not visible-action claims",
+      "rectanglesChecked": 11
+    },
+    {
+      "caseIndex": 9,
+      "kind": "program",
+      "viewport": {
+        "height": 700,
+        "width": 900
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "scope": "viewport frame, four navigation tabs and six visible header/execution actions; hidden preview camera rectangles are not visible-action claims",
+      "rectanglesChecked": 11
+    },
+    {
+      "caseIndex": 10,
+      "kind": "program",
+      "viewport": {
+        "height": 390,
+        "width": 844
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "scope": "viewport frame, four navigation tabs and six visible header/execution actions; hidden preview camera rectangles are not visible-action claims",
+      "rectanglesChecked": 11
+    },
+    {
+      "caseIndex": 11,
+      "kind": "gallery",
+      "viewport": {
+        "height": 844,
+        "width": 390
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "scope": "gallery dialog within viewport and every card within horizontal dialog bounds; lower rows scroll vertically as recorded",
+      "cardsChecked": 37,
+      "dialogChecked": true
+    },
+    {
+      "caseIndex": 12,
+      "kind": "gallery",
+      "viewport": {
+        "height": 1024,
+        "width": 768
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "scope": "gallery dialog within viewport and every card within horizontal dialog bounds; lower rows scroll vertically as recorded",
+      "cardsChecked": 37,
+      "dialogChecked": true
+    },
+    {
+      "caseIndex": 13,
+      "kind": "gallery",
+      "viewport": {
+        "height": 900,
+        "width": 1440
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "scope": "gallery dialog within viewport and every card within horizontal dialog bounds; lower rows scroll vertically as recorded",
+      "cardsChecked": 37,
+      "dialogChecked": true
+    }
+  ],
+  "rawGeometryChanged": false,
+  "caseCount": 14,
+  "productOrGateChanges": [],
+  "sourceDigest": "efa42cdc0c3601cb9f61af6cc074e2efe9727b3502ce89978d70b4defc13cc71",
+  "htmlSha256": "c35eaab34f22d5e8e91525e6a32016f8fada0854025b9ffb6781bbe5e7ebf629",
+  "next": "Independent evidence-only review, checkpoint exact JSON in GitHub, fresh exact CI and Sites sync/package. In-flight repository run remains explicitly anchored to f889; canonical source and state do not change."
+}

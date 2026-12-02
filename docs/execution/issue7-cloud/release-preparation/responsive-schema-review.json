@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/reviewer",
+  "reviewedAt": "2026-12-02T15:22:48.461962+00:00",
+  "verdict": "RESPONSIVE_EVIDENCE_SCHEMA_DERIVATION_REVIEW_PASS_EXACT_PACKAGE_CI_AND_RELEASE_PENDING",
+  "scope": "Evidence-only addition of required per-case horizontalPageOverflow and withinViewport flags to the existing native responsive report. No new browser run or product/gate fix is inferred.",
+  "reviewedFiles": {
+    "docs/execution/issue7-cloud/release-preparation/responsive-before-package-schema.json": {
+      "sha256": "f032e530bfeb7101dce066d100515b747f0e3c8ba92e74045e5c3c1ec2a3de6b",
+      "bytes": 198859
+    },
+    "docs/execution/issue7-cloud/release-preparation/responsive-schema-derivation.json": {
+      "sha256": "71eca28f0baab350df0516f27f7e6376d4361f35654fe89458d230fb14f94965",
+      "bytes": 7040
+    },
+    "qa/responsive-layout-v24.json": {
+      "sha256": "e5fea3f329570527b21b72c848a8d7442bc2cddb3d6fc0680c021c103a1f610d",
+      "bytes": 200126
+    },
+    "qa/package-v17.py": {
+      "sha256": "1b8b4d72eb2efdf31cc2cfc9285a146bb8d38cb3fbbbca74e75ecbe6e76a3992",
+      "bytes": 11725
+    },
+    "docs/execution/issue7-cloud/final-responsive/issue7-responsive-cases.json": {
+      "sha256": "751473ad6f60843015c2bb7b20bcda00c54da45e73e0ff16ac4fab8e4b82c263",
+      "bytes": 110747
+    }
+  },
+  "historicalFailure": {
+    "githubCommit": "f889ae9be518a56f27dbc0ded99de7654765f38d",
+    "sitesCommit": "16dc7bc0520a2071713d34644f91009d543c755f",
+    "packageCommandOrigin": "Controller session72280",
+    "error": "An unresolved browser layout case remains",
+    "classification": "Required evidence schema fields absent, not a geometry failure.",
+    "beforeCopyByteEqualsCommittedF889": true
+  },
+  "independentDerivation": {
+    "recordedCases": 14,
+    "allExistingCaseKeysAndValuesPreserved": true,
+    "allOriginalRawObservationsPreserved": true,
+    "programCases": 11,
+    "programRectanglesChecked": 121,
+    "programScope": "Per case: workspace frame plus4 navigation tabs and6 visible header/execution actions; finite, positive geometry, complete bounds inside the measured viewport. Hidden preview camera rectangles are not asserted visible.",
+    "galleryCases": 3,
+    "galleryDialogsChecked": 3,
+    "galleryCardsHorizontalBoundsChecked": 111,
+    "galleryScope": "Each finite dialog fits the viewport and all37 finite positive card rectangles stay horizontally within it. Lower rows intentionally scroll vertically; withinViewport does not claim that all37 cards are vertically visible at once.",
+    "overflowRule": "Recorded documentScrollWidth and bodyScrollWidth where present must not exceed measured viewport width plus0.5 CSSpx.",
+    "geometryToleranceCssPx": 0.5,
+    "allDerivedFlagsMatchSavedReport": true,
+    "otherTopLevelChanges": [
+      "bindingMethod clarifies three QA-only source migrations",
+      "packagingSchemaDerivation links the derivation receipt"
+    ]
+  },
+  "actualUnmodifiedGateBlock": {
+    "method": "AST-extracted the exact browser-admission block and its real source-hash validator from qa/package-v17.py; supplied the preserved before/after report and read-only current source bytes. No writer/full-package run.",
+    "gateSourceByteEqualsCommittedF889": true,
+    "before": "FAIL: An unresolved browser layout case remains",
+    "after": "PASS; including required320/390 viewport checks and source hashes",
+    "noGateOrAssertionWeakening": true
+  },
+  "unchangedRuntimeBinding": {
+    "sourceDigest": "efa42cdc0c3601cb9f61af6cc074e2efe9727b3502ce89978d70b4defc13cc71",
+    "htmlSha256": "c35eaab34f22d5e8e91525e6a32016f8fada0854025b9ffb6781bbe5e7ebf629",
+    "rawCasesSha256": "751473ad6f60843015c2bb7b20bcda00c54da45e73e0ff16ac4fab8e4b82c263"
+  },
+  "findings": [],
+  "limits": [
+    "The complete package command must run on the next clean exact Sites commit after saving/synchronizing this evidence repair.",
+    "The f889/16dc committed byte parity is historical and does not by itself admit a later metadata commit.",
+    "The in-flight full repository run remains bound to its recorded commit; exact new candidate CI and publication are separate controller stages.",
+    "Physical touchscreen and owner GPU/robot acceptance remain unclaimed."
+  ],
+  "reviewerMutations": [
+    "Only this separate assigned responsive-schema-review.json; no reviewed report/derivation/raw/source/gate/Sites/Git edits."
+  ]
+}

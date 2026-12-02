@@ -197,7 +197,9 @@
         "y": 70
       },
       "issues": [],
-      "passed": true
+      "passed": true,
+      "horizontalPageOverflow": false,
+      "withinViewport": true
     },
     {
       "actions": [
@@ -387,7 +389,9 @@
         "y": 70
       },
       "issues": [],
-      "passed": true
+      "passed": true,
+      "horizontalPageOverflow": false,
+      "withinViewport": true
     },
     {
       "actions": [
@@ -577,7 +581,9 @@
         "y": 70
       },
       "issues": [],
-      "passed": true
+      "passed": true,
+      "horizontalPageOverflow": false,
+      "withinViewport": true
     },
     {
       "actions": [
@@ -767,7 +773,9 @@
         "y": 70
       },
       "issues": [],
-      "passed": true
+      "passed": true,
+      "horizontalPageOverflow": false,
+      "withinViewport": true
     },
     {
       "actions": [
@@ -957,7 +965,9 @@
         "y": 70
       },
       "issues": [],
-      "passed": true
+      "passed": true,
+      "horizontalPageOverflow": false,
+      "withinViewport": true
     },
     {
       "actions": [
@@ -1147,7 +1157,9 @@
         "y": 110
       },
       "issues": [],
-      "passed": true
+      "passed": true,
+      "horizontalPageOverflow": false,
+      "withinViewport": true
     },
     {
       "actions": [
@@ -1337,7 +1349,9 @@
         "y": 110
       },
       "issues": [],
-      "passed": true
+      "passed": true,
+      "horizontalPageOverflow": false,
+      "withinViewport": true
     },
     {
       "actions": [
@@ -1527,7 +1541,9 @@
         "y": 110
       },
       "issues": [],
-      "passed": true
+      "passed": true,
+      "horizontalPageOverflow": false,
+      "withinViewport": true
     },
     {
       "actions": [
@@ -1717,7 +1733,9 @@
         "y": 110
       },
       "issues": [],
-      "passed": true
+      "passed": true,
+      "horizontalPageOverflow": false,
+      "withinViewport": true
     },
     {
       "actions": [
@@ -1907,7 +1925,9 @@
         "y": 110
       },
       "issues": [],
-      "passed": true
+      "passed": true,
+      "horizontalPageOverflow": false,
+      "withinViewport": true
     },
     {
       "actions": [
@@ -2097,7 +2117,9 @@
         "y": 110
       },
       "issues": [],
-      "passed": true
+      "passed": true,
+      "horizontalPageOverflow": false,
+      "withinViewport": true
     },
     {
       "cards": [
@@ -2526,7 +2548,9 @@
         "width": 390
       },
       "issues": [],
-      "passed": true
+      "passed": true,
+      "horizontalPageOverflow": false,
+      "withinViewport": true
     },
     {
       "cards": [
@@ -2955,7 +2979,9 @@
         "width": 768
       },
       "issues": [],
-      "passed": true
+      "passed": true,
+      "horizontalPageOverflow": false,
+      "withinViewport": true
     },
     {
       "cards": [
@@ -3384,7 +3410,9 @@
         "width": 1440
       },
       "issues": [],
-      "passed": true
+      "passed": true,
+      "horizontalPageOverflow": false,
+      "withinViewport": true
     }
   ],
   "evidence": {
@@ -4130,5 +4158,9 @@
     "src/wheel-fabrication-v6.js": "61e3297f90cd1699a646bf810cf576637db58a227c0ba8d4fa50e7f764a64e64",
     "src/wheel-parts-v21.js": "e170311797198d25f6f1fa7fa624243708c2ccc100af3b5a85d044116b24e357"
   },
-  "bindingMethod": "Final native-tested main.html remains byte-identical after the two independently reviewed QA-only migrations; this report binds the final canonical build manifest."
+  "bindingMethod": "Final native-tested main.html remains byte-identical after three independently reviewed QA-only migrations. Required packaging flags are derived from the unchanged recorded DOM geometry; no new browser run is implied.",
+  "packagingSchemaDerivation": {
+    "record": "docs/execution/issue7-cloud/release-preparation/responsive-schema-derivation.json",
+    "method": "Finite DOM geometry with0.5CSSpx tolerance; no product/gate change or substituted observation"
+  }
 }
