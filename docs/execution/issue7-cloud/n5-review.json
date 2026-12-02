@@ -1,0 +1,134 @@
+{
+  "schema": "asa-independent-scoped-review-v1",
+  "reviewer": "/root/reviewer",
+  "reviewedAtUtc": "2026-12-02T13:37:10.028614+00:00",
+  "verdict": "N5_SCOPED_UI_MODULE_REVIEW_PASS_HOST_INTEGRATION_AND_BROWSER_PENDING",
+  "baseCommit": "a7a4ffeb4e31584286120597e43152562e983879",
+  "reviewWorktree": "/workspace/scratch/1433fe7b14d1/studio-issue7-settings",
+  "handoff": {
+    "path": ".openai/.local/issue7-n5/handoff-receipt.json",
+    "bytes": 5607,
+    "sha256": "a2887eea3913f8bc752924d23d7de830472058978c59f05857f634926ce41178"
+  },
+  "artifacts": [
+    {
+      "path": "src/studio-settings-v26.js",
+      "bytes": 13296,
+      "sha256": "5889b64f82828f98ef67154d4498bbd62b1adeebc2e046040fa9124e4d062941"
+    },
+    {
+      "path": "src/studio-settings-v26.css",
+      "bytes": 6796,
+      "sha256": "54309d24a1cd1c0ba4b27314d7cee9285d83e3fe4fc78524cbab36295ec37942"
+    },
+    {
+      "path": "qa/studio-settings-v26.test.mjs",
+      "bytes": 14856,
+      "sha256": "9d19dd053cb821ac649e5d65d24066ff90a4d90a55f3a6212f8f9f6b300d4416"
+    },
+    {
+      "path": "assets/validation/studio-settings-v26.json",
+      "bytes": 3359,
+      "sha256": "3a03d5419c80de5bbd376d11088a76a674e736aa4f3f4d7b478f305defb849b5"
+    }
+  ],
+  "scope": "Независимый модуль окна настроек, разметка нейтрального аватара, CSS и тесты. Main/header, реальные операции приложения, экспорт диагностики и публикация в этот срез не входят.",
+  "evidence": {
+    "origin": "Тесты выполнены автором. Рецензент прочитал все три проверяемых файла и тестовые сценарии; самостоятельно сверил SHA/размеры, четыре source bindings и неизменность пяти основных модулей. Writer-тесты повторно не запускались.",
+    "passed": 16,
+    "failed": 0,
+    "bindings": {
+      "src/studio-settings-v26.js": "5889b64f82828f98ef67154d4498bbd62b1adeebc2e046040fa9124e4d062941",
+      "src/studio-settings-v26.css": "54309d24a1cd1c0ba4b27314d7cee9285d83e3fe4fc78524cbab36295ec37942",
+      "src/ui-kit.js": "9989c792a3b118a8085d7757096ca80f0ced98f35c7ea28c24c2afb7d4af0e9d",
+      "qa/studio-settings-v26.test.mjs": "9d19dd053cb821ac649e5d65d24066ff90a4d90a55f3a6212f8f9f6b300d4416"
+    },
+    "staleSourceBindings": []
+  },
+  "conclusions": [
+    {
+      "topic": "Изоляция проекта",
+      "result": "PASS",
+      "detail": "Модуль не получает state проекта и не обращается к хранилищу. Разрешены только четыре явных callback-действия. Диалог удаляет обработчики, снимает принадлежащую ему inert-блокировку и возвращает фокус до передачи действия хосту."
+    },
+    {
+      "topic": "Модальный жизненный цикл",
+      "result": "PASS",
+      "detail": "Повторное открытие использует один диалог; Escape, фон, кнопки и dispose выполняют единое закрытие. Отсоединённые старые кнопки не вызывают действия. Изначальные inert-атрибуты сохраняются; перерисованный аватар служит резервной целью фокуса."
+    },
+    {
+      "topic": "Клавиатура и вкладки",
+      "result": "PASS",
+      "detail": "У трёх вкладок согласованы aria-controls/labelledby, выбранное состояние и roving tabindex. Стрелки/Home/End переключают вкладки; Tab/Shift+Tab удерживаются в открытом диалоге. Скрытые панели исключены из фокуса."
+    },
+    {
+      "topic": "Ссылки и сведения",
+      "result": "PASS",
+      "detail": "Используются только предоставленные репозитории/сайт/профиль GitHub и маршрут создания issue. Внешние ссылки имеют noopener/noreferrer; нет вымышленных платёжных адресов, авторизации или профиля пользователя. Биографические сведения происходят из переданных владельцем данных и задания контролёра; независимая публичная биография не исследовалась."
+    },
+    {
+      "topic": "Копирование",
+      "result": "PASS",
+      "detail": "Clipboard вызывается только явной кнопкой. При отказе доступна настоящая readonly-ссылка и ручное копирование. Позднее завершение не меняет новую сессию и не переводит фокус из другой вкладки."
+    },
+    {
+      "topic": "Безопасность разметки",
+      "result": "PASS",
+      "detail": "Контент и адреса статичны, idPrefix очищается. Используется локальная SVG-иконка без внешней фотографии, шрифта, iframe или формы. Host action names ограничены белым списком."
+    }
+  ],
+  "unchangedProductSources": [
+    {
+      "path": "src/main.js",
+      "bytes": 134859,
+      "sha256": "dbd4d30395fd49fe58a5df457a80f66e35870b20945f9877dafc86ce0e664d1d",
+      "byteEqualToBase": true
+    },
+    {
+      "path": "src/project-saved-state-v25.js",
+      "bytes": 7676,
+      "sha256": "a22d8165ff94ff6cfa8de01b4a1f12d7296f95b8041e75994dac3a243b059e12",
+      "byteEqualToBase": true
+    },
+    {
+      "path": "src/project-confirmation-v25.js",
+      "bytes": 2842,
+      "sha256": "4dd34ca5a828683040a55b23b6316df4393ed50796f5b5db3ab9066deab6734d",
+      "byteEqualToBase": true
+    },
+    {
+      "path": "src/program-editor-v14.js",
+      "bytes": 70239,
+      "sha256": "6399b806984ef03cd8070811aa9372c9bdd889e4e521025cd36895857b58baa8",
+      "byteEqualToBase": true
+    },
+    {
+      "path": "src/physics.js",
+      "bytes": 88326,
+      "sha256": "29c0daec1c63ca1542d82e7356316bc35d60c020d373e5990dae6596b0935059",
+      "byteEqualToBase": true
+    }
+  ],
+  "blockingFindings": [],
+  "pendingIntegrationChecks": [
+    "Подключить аватар/пункт настроек в действующем header/menu и удостовериться, что сохраняются исходные действия models/help/layout-reset/download-diagnostics.",
+    "Проверить реальную геометрию 320 px и широкого экрана, прокрутку длинного About, доступность закрытия, переходы вкладок и отсутствие горизонтальной прокрутки.",
+    "Проверить открытие и закрытие рядом с существующими модальными окнами/горячими клавишами после подключения к main; отдельный модуль не доказывает интеграционную последовательность всех диалогов.",
+    "После объединения освежить evidence и пройти назначенные gates/CI. Физическое touch-устройство и действительный clipboard на опубликованном сайте в этом review не проверены."
+  ],
+  "reviewActions": {
+    "sourceWrites": false,
+    "testWrites": false,
+    "build": false,
+    "browser": false,
+    "gitHistoryWrites": false,
+    "onlyWrittenArtifact": "/workspace/scratch/1433fe7b14d1/studio-issue7/docs/execution/issue7-cloud/n5-review.json"
+  },
+  "releaseState": {
+    "integrated": "NOT_ASSERTED",
+    "committed": "NOT_ASSERTED",
+    "ciExactCandidate": "PENDING",
+    "published": "NOT_ASSERTED",
+    "ownerAccepted": "NOT_ASSERTED"
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/reviewer",
+  "reviewedAt": "2026-12-02T15:13:24.852957+00:00",
+  "verdict": "LOSSLESS_RAW_EVIDENCE_STORAGE_REVIEW_PASS",
+  "scope": "Storage-only relocation of exactly six newly added raw log/unified-diff captures. No product/test/gate or historical result interpretation change.",
+  "reviewedFiles": {
+    "docs/execution/issue7-cloud/evidence-storage/index.json": {
+      "sha256": "5503ab8b750e433bb1e1267b9a262bc1e6e3414eb36f272a93196c47f9d0c37d",
+      "bytes": 3164
+    },
+    "docs/execution/issue7-cloud/evidence-storage/README.md": {
+      "sha256": "87672404457982033ffadaf8650efee02f2c9f6351a86a562aee6c03d9ce5c4b",
+      "bytes": 1245
+    },
+    "docs/execution/issue7-cloud/evidence-storage/raw-evidence.zip": {
+      "sha256": "4fe763ffc59b3ff14cacf3c868e463f17f06e335bc7689da594c257e9728dde6",
+      "bytes": 65006
+    }
+  },
+  "archiveVerification": {
+    "entries": 6,
+    "decodedBytes": 200412,
+    "archiveBytes": 65006,
+    "archiveSha256": "4fe763ffc59b3ff14cacf3c868e463f17f06e335bc7689da594c257e9728dde6",
+    "allMembersByteEqualLocalOriginals": true,
+    "allOriginalSha256AndGitBlobIdsIndependentlyMatched": true,
+    "zipCrcAllPass": true,
+    "sortedUniqueRelativeRegularFileMembers": true,
+    "fixedTimestamp": [
+      1980,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "extraFieldsAndComments": "Empty",
+    "deterministicInMemoryRepack": "Repacking exact member metadata and bytes with DEFLATE level6 reproduced the complete archive byte-for-byte; no files were extracted or overwritten.",
+    "members": [
+      {
+        "logicalOriginalPath": "docs/execution/issue7-cloud/final-gate/second-keyboard-v18-failure/output.log",
+        "archiveMember": "docs/execution/issue7-cloud/final-gate/second-keyboard-v18-failure/output.log",
+        "rawBytes": 115019,
+        "rawSha256": "6636328ac5d9cc9b4b5d54e277b664bac839b068d1795b4964cca7b8c1e89b7d",
+        "originalGitBlob": "b1d30fcc1f7d722bc45164f5a23355715e9c3983"
+      },
+      {
+        "logicalOriginalPath": "docs/execution/issue7-cloud/n1-ci-repair/before.log",
+        "archiveMember": "docs/execution/issue7-cloud/n1-ci-repair/before.log",
+        "rawBytes": 1194,
+        "rawSha256": "5a74eb77558a6ea7c4db36f5b2ce200253bec36bd90e138cb8ed9647a295d3ac",
+        "originalGitBlob": "e6966fb6b469fec8a22b519dc4ec26d3369a6391"
+      },
+      {
+        "logicalOriginalPath": "docs/execution/issue7-cloud/n45-editor-v10-repair/repair.patch",
+        "archiveMember": "docs/execution/issue7-cloud/n45-editor-v10-repair/repair.patch",
+        "rawBytes": 17946,
+        "rawSha256": "4ae11a4ed1ea87fff411ee2fc03b6354d8428e5e0a545d8f41417abf5cf23577",
+        "originalGitBlob": "25202d2ceed7848fb628bf003a3ca54ece3d346f"
+      },
+      {
+        "logicalOriginalPath": "docs/execution/issue7-cloud/n45-program-editor-v24-repair/repair.patch",
+        "archiveMember": "docs/execution/issue7-cloud/n45-program-editor-v24-repair/repair.patch",
+        "rawBytes": 2383,
+        "rawSha256": "aaf19468178c8a1e07448dea971df82ec4124177b563250723f9a5a622efc0b9",
+        "originalGitBlob": "a8dbfe155b7e31484edb7e4dce300b5b3f3aa2dc"
+      },
+      {
+        "logicalOriginalPath": "docs/execution/issue7-cloud/n45-qa-migration/before.log",
+        "archiveMember": "docs/execution/issue7-cloud/n45-qa-migration/before.log",
+        "rawBytes": 3798,
+        "rawSha256": "c79e7d33b72251e7d4bf1eb68ce45afee996c507aed69b0be7f3ca055686daa3",
+        "originalGitBlob": "b38266f1298430889bef793a1db612fe5fcb7584"
+      },
+      {
+        "logicalOriginalPath": "docs/execution/issue7-cloud/n45-qa-migration/incremental-qa.patch",
+        "archiveMember": "docs/execution/issue7-cloud/n45-qa-migration/incremental-qa.patch",
+        "rawBytes": 60072,
+        "rawSha256": "539a68745a3008d8ff7c80a6be5c22e27de9dde94fbad05c815074e26dac2f77",
+        "originalGitBlob": "0d5e737956b9d46722b6926b1fc9943666f498d6"
+      }
+    ]
+  },
+  "referenceResolution": {
+    "completeLogicalPathMap": true,
+    "method": "For the six listed historical logical paths, read index.archivePath and its archiveMember; hash the decoded raw bytes. All other paths remain ordinary repository files.",
+    "historicalReceipts": "Original hashes and original failure/patch content are retained; historical handoff/reviewer bytes were not rewritten. Prior metadata-closure bound files were independently rehashed and all remain exact.",
+    "consumerBoundary": "Direct physical-file access to one of the six old raw paths must use the documented archive resolver; this is a storage change, not a new successful test or normalization of old output."
+  },
+  "unchangedCandidate": {
+    "canonicalSourceDigest": "efa42cdc0c3601cb9f61af6cc074e2efe9727b3502ce89978d70b4defc13cc71",
+    "canonicalInputs": 721,
+    "currentCanonicalManifestStillExact": true,
+    "mainHtmlSha256": "c35eaab34f22d5e8e91525e6a32016f8fada0854025b9ffb6781bbe5e7ebf629",
+    "governanceStateSha256": "239ad6ecc545ec817c4b53ef84bc56db67e581a278da3b88bcf779fc8ec0506d",
+    "governanceStateStillExact": true,
+    "hashBoundSourcePolicyGatesChanged": false
+  },
+  "whitespaceCheck": {
+    "command": "git diff --cached --check",
+    "observedExitCode": 0,
+    "reviewerChangedAttributesOrGates": false
+  },
+  "findings": [],
+  "limits": [
+    "No product, browser, performance or full test rerun.",
+    "This receipt does not assert commit/push, complete repository gate, exact CI, Sites parity or new publication.",
+    "Only the assigned storage independent-review.json was written by reviewer; archive/index/README, originals, source, QA, build and historical receipts were read-only."
+  ]
+}

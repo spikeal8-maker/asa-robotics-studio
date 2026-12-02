@@ -1,0 +1,290 @@
+{
+  "format": "ASA-Robotics-Studio-Project",
+  "version": 1,
+  "project": {
+    "format": "ASA-Robotics-Studio",
+    "version": 19,
+    "name": "UI7 · пустое поле · TT вперёд 20%",
+    "tab": "program",
+    "robot": {
+      "inputs": {
+        "keyboard": true,
+        "pointer": true
+      },
+      "driveModel": {
+        "mode": "realistic",
+        "mismatchPercent": 0,
+        "responseMs": 85,
+        "deadzonePercent": 7,
+        "voltage": null
+      },
+      "manipulator": null,
+      "builderMode": "standard",
+      "customParts": [],
+      "customBaseId": null,
+      "customRevision": 0,
+      "parts": {
+        "chassis": "chassis-user-platform-wide",
+        "controller": "controller-uno",
+        "driver": "driver-l298n",
+        "motorLeft": "motor-tt",
+        "motorRight": "motor-tt",
+        "wheelLeft": "wheel-tt65",
+        "wheelRight": "wheel-tt65",
+        "battery": "battery-2x18650",
+        "caster": "caster-swivel-21",
+        "sensor": "sensor-hcsr04",
+        "lineSensor": "lineSensor-tcrt5000-analog",
+        "topPlate": "topPlate-user-wide-copy",
+        "motorMounts": "mount-user-tt",
+        "standoffs": "standoffs-hex-30",
+        "casterRiser": "caster-riser-user",
+        "fasteners": "fasteners-m3-kit",
+        "servo": "servo-sg90",
+        "auxServo": null,
+        "powerSwitch": "power-switch",
+        "auxSwitch": "power-switch-kcd1",
+        "breadboard": "breadboard-mini170"
+      },
+      "color": "#4263ed",
+      "explode": 0,
+      "placements": {},
+      "lineSensorCount": 2,
+      "snapMounts": true,
+      "servoAngle": 0,
+      "servoLevel": "lower",
+      "lineSensorLayout": "terrain",
+      "rangeMount": "bracket",
+      "roundRangeMount": "under",
+      "roundLineLayout": "terrain",
+      "powerSwitchOn": true,
+      "accessoryPowerOn": true
+    },
+    "robotProgramBank": {},
+    "field": {
+      "width": 1.2,
+      "depth": 2.4,
+      "shape": "rectangle",
+      "border": true,
+      "color": "#ffffff",
+      "preset": "empty",
+      "seed": 1,
+      "presetSeed": 1,
+      "start": {
+        "x": 0,
+        "z": 0.9999999985098837,
+        "yaw": 0
+      },
+      "checkpointOrder": true,
+      "stopAtFinish": false,
+      "robotEditLocked": true,
+      "surface": "white",
+      "tileSize": 0.3,
+      "gridStep": 0.3,
+      "gridAlignment": "edge"
+    },
+    "lines": [],
+    "objects": [],
+    "circuit": {
+      "powered": true,
+      "motorLeft": true,
+      "motorRight": true,
+      "sensorConnected": true,
+      "lineSensorConnected": true
+    },
+    "program": {
+      "editorLayout": {
+        "categoryWidth": 64,
+        "paletteWidth": 260,
+        "paletteScale": 1,
+        "referenceWidth": 250,
+        "sound": false,
+        "learning": false,
+        "learningLanguage": "python",
+        "codeFontSize": 14,
+        "codeFont": "system",
+        "referenceExpanded": []
+      },
+      "codeDrafts": {},
+      "textStartMode": "blank",
+      "mode": "blocks",
+      "control": "simple",
+      "speed": 20,
+      "threshold": 20,
+      "turn": 90,
+      "avoid": false,
+      "pattern": "empty",
+      "cppCustom": null,
+      "workspace": {
+        "version": 2,
+        "setup": [
+          {
+            "type": "robot_motors",
+            "fields": {
+              "DIRECTION": "FORWARD"
+            },
+            "inputs": {
+              "SPEED": {
+                "type": "asa_number",
+                "fields": {
+                  "VALUE": "20"
+                },
+                "inputs": {}
+              }
+            },
+            "id": "Hk,f])9s7tu4}SKR~5DC",
+            "body": [],
+            "elseBody": []
+          }
+        ],
+        "loop": [
+          {
+            "type": "robot_motors",
+            "fields": {
+              "DIRECTION": "FORWARD"
+            },
+            "inputs": {
+              "SPEED": {
+                "type": "asa_number",
+                "fields": {
+                  "VALUE": "20"
+                },
+                "inputs": {}
+              }
+            },
+            "id": "-tYR53YZ|`/F#VF+}Y;k",
+            "body": [],
+            "elseBody": []
+          }
+        ],
+        "scratch": {
+          "blocks": {
+            "languageVersion": 0,
+            "blocks": [
+              {
+                "type": "robot_start",
+                "id": "robot-v15-3-hw7d4z",
+                "x": 24,
+                "y": 24,
+                "inputs": {
+                  "DO": {
+                    "block": {
+                      "type": "robot_motors",
+                      "id": "Hk,f])9s7tu4}SKR~5DC",
+                      "fields": {
+                        "DIRECTION": "FORWARD"
+                      },
+                      "inputs": {
+                        "SPEED": {
+                          "shadow": {
+                            "type": "asa_number",
+                            "id": "8q~qr+ZywVb_Jc{z98Hu",
+                            "fields": {
+                              "VALUE": "20"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "robot_forever",
+                "id": "robot-v15-4-vgnpx3",
+                "x": 24,
+                "y": 181,
+                "inputs": {
+                  "DO": {
+                    "block": {
+                      "type": "robot_motors",
+                      "id": "-tYR53YZ|`/F#VF+}Y;k",
+                      "fields": {
+                        "DIRECTION": "FORWARD"
+                      },
+                      "inputs": {
+                        "SPEED": {
+                          "shadow": {
+                            "type": "asa_number",
+                            "id": "@;})5BGPS8Ugp}*Mh^gE",
+                            "fields": {
+                              "VALUE": "20"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "workspaces": {}
+    },
+    "view": {
+      "grid": true,
+      "checkpoints": true,
+      "checkpointNumbers": true,
+      "rays": false,
+      "lineSensors": false,
+      "trail": true,
+      "sound": false,
+      "finishEffects": true
+    },
+    "layout": {
+      "observerWidth": 264,
+      "inspectorWidth": 304,
+      "programObserverWidth": 0,
+      "programSecondaryAuto": false,
+      "previewExplicit": {
+        "program": [
+          true,
+          true
+        ]
+      },
+      "previewCameras": {
+        "field": [
+          "top",
+          "top"
+        ],
+        "robot": [
+          "top",
+          "top"
+        ],
+        "electronics": [
+          "top",
+          "top"
+        ],
+        "program": [
+          "top",
+          "top"
+        ]
+      },
+      "ratio": 1.55,
+      "observerHidden": false,
+      "inspectorHidden": false,
+      "mobileFieldDockCollapsed": false,
+      "mobileProgramPreviewOpen": false,
+      "previews": {
+        "field": [
+          "program",
+          "robot"
+        ],
+        "robot": [
+          "field",
+          "electronics"
+        ],
+        "electronics": [
+          "field",
+          "robot"
+        ],
+        "program": [
+          "field",
+          "robot"
+        ]
+      }
+    }
+  }
+}

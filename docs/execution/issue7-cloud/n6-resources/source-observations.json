@@ -1,0 +1,70 @@
+{
+  "commit": "4ef4e22d3fefab80624755f4c9ef3e59c8f52217",
+  "files": {
+    "src/main.js": {
+      "sha256": "584c6325483de2430aa8c05e55b6edc7cadb8b5a0125ab5ade82958ff2c72f5c",
+      "lines": [
+        {
+          "line": 303,
+          "text": "function refreshViews(){if(observerKindsV21!==studioObserverKindsV24(state,compactViewport.matches,drawingPreviewKindsV21(state)).join(':')){renderWorkspace();return;}for(const v of views){if(v.active!==false)v.api?.setState(state);v.inputControls?.refresh();}updateMetrics();updateSelectionChip();}"
+        },
+        {
+          "line": 310,
+          "text": "function syncViewVisibility(){"
+        },
+        {
+          "line": 313,
+          "text": "  const active=!document.hidden&&(!v.mini||(studioObserverVisibleV24(state,compactViewport.matches)&&!v.container.closest('.preview-card')?.classList.contains('collapsed')));"
+        },
+        {
+          "line": 314,
+          "text": "  const changed=v.active!==active;v.active=active;v.api?.setActive?.(active);v.inputControls?.refresh();"
+        },
+        {
+          "line": 623,
+          "text": "function updateMetrics(){"
+        },
+        {
+          "line": 624,
+          "text": " updateObservationPanelsV23(document,state);"
+        },
+        {
+          "line": 787,
+          "text": "let last=performance.now(),lastUi=0;function frame(now){const dt=Math.min((now-last)/1000,.25);last=now;const wasRunning=state.sim.running;try{if(!document.hidden)window.Robotics3D.stepSimulation(state,dt,commands());}catch(e){diagnostics?.record('simulation.error',{error:e});console.error(e);state.sim.running=false;}fieldAudio?.update(state);if(wasRunning!==state.sim.running)renderToolbar();if(now-lastUi>80){refreshViews();lastUi=now;}frameCount++;requestAnimationFrame(frame);}requestAnimationFrame(frame);"
+        }
+      ]
+    },
+    "src/observation-panels-v23.js": {
+      "sha256": "3ffe29d6e10c3dae318159fa5280cbc9ac66d62b8544fa9a1efde5f1ff20875c",
+      "lines": [
+        {
+          "line": 133,
+          "text": "export function updateObservationPanelsV23(root,state){"
+        },
+        {
+          "line": 134,
+          "text": "  for(const element of root?.querySelectorAll?.('[data-preview-summary]')||[]){"
+        },
+        {
+          "line": 135,
+          "text": "    const facts=observationSnapshotV23(element.dataset.previewSummary,state),key=JSON.stringify(facts);"
+        },
+        {
+          "line": 136,
+          "text": "    if(element.dataset.summaryKey===key)continue;"
+        },
+        {
+          "line": 182,
+          "text": "  doc.addEventListener('click',click);doc.addEventListener('keydown',key,true);win?.addEventListener('resize',position);doc.addEventListener('scroll',position,true);"
+        }
+      ]
+    }
+  },
+  "interpretation": [
+    "Main excludes inactive views from setState and calls setActive when observer visibility changes.",
+    "Main telemetry updates are shared with refreshViews; frame refresh condition is >80ms and user actions can also refresh.",
+    "The HUD updater queries every remaining summary, including hidden DOM, and computes facts before its unchanged-key guard.",
+    "Picker registers exactly four document/window listeners and owns their removal; it creates no rendering loop."
+  ],
+  "boundary": "Read-only exact source observations, not a native browser measurement."
+}

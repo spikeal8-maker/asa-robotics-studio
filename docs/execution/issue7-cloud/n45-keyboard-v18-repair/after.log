@@ -1,0 +1,37 @@
+✔ start resolver chooses the active zone and uses absolute direction, never rotation plus direction (2.908868ms)
+✔ ordinary Run keeps the user placement; return to start stops running and paused experiments and resets execution (705.733889ms)
+✔ undo and redo restore both authored launch and actual rendered robot transforms (957.093144ms)
+✔ return to start without a zone uses saved placement and respects the robot edit lock (25.600189ms)
+✔ start placement and reload preserve actual platform support and an equivalent bounded heading (57.578792ms)
+✔ save, validation and reload retain authored objects while running, paused, stopped and reset (126.450792ms)
+✔ history around a running return-to-start never promotes runtime objects into saved authoring data (34.324681ms)
+✔ inspector edits preserve the edited and unrelated objects authored poses after a paused experiment (68.962674ms)
+✔ add, delete, duplicate and paste change only their explicit object identities through save, history and reset (166.988307ms)
+✔ real main scene callbacks author only the dragged object delta and preserve distinct visible history poses (31.828461ms)
+✔ line and unrelated editing transactions never capture runtime field props (30.11845ms)
+✔ field resize clamps authored and live placements independently and protects authored locked poses (53.244612ms)
+✔ legacy inspector colour and width handlers also preserve the authored arena (23.162927ms)
+✔ arm save uses authored angles and targets for running, pause, stop and reset without moving the live arm (257.997953ms)
+✔ explicit manual arm controls update authored joints, gripper and speed without stale resume targets (20.921933ms)
+✔ return-to-start persists and a repeated edited C++ run still executes the selected source (85.878151ms)
+✔ actual compact robot panel places the two buttons together, dispatches return and protects only during a running program (119.261414ms)
+✔ v19 new document has empty hats and a running-only lock; saved old programs are preserved (50.606874ms)
+✔ v19 live object property gesture creates one undo entry and one authored delta (29.102803ms)
+✔ v19 copied surface ink cannot create a dangling support after its platform is deleted (132.231213ms)
+✔ v19 authored shell thickness survives a manual inspector edit, save and reload (44.907513ms)
+✔ v20 installed arm sensors and authored pose survive reload and Reset before first Run (80.946821ms)
+✔ v20 Space belongs to the keyboard sensor only while an eligible field view is active (41.681406ms)
+✔ v19 arm task selection preserves the entire previous family program before applying preset settings (120.534791ms)
+✔ QUICK-A fresh field is empty, longitudinal and starts 100 mm behind the measured robot envelope (123.692266ms)
+✔ QUICK-A importing a historical 5 by 5 metre project preserves authored scene and programs after save and reopen (76.205181ms)
+✔ QUICK-A edge-aligned grid renders exactly four by eight cells and custom step is independent of objects (47.101466ms)
+✔ QUICK-B gallery presets preserve authored robot, wiring, independent graphs and language drafts, including Undo and reload (576.678333ms)
+✔ QUICK-B visible gallery actions load every old arm family and legacy lesson without changing ordinary field selection (6374.629586ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11558.991448

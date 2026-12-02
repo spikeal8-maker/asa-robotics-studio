@@ -1,0 +1,52 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Actual page event handlers are present
+    at file:///workspace/scratch/1433fe7b14d1/studio-issue7-blocks-ci/qa/field-toolbar-v24.test.mjs:46:8
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: undefined,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.3
+✖ qa/field-toolbar-v24.test.mjs (994.888712ms)
+✖ actual page handling ignores modified motion and Space without engaging legacy manual drive (67.670551ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1070.318713
+
+✖ failing tests:
+
+test at qa/field-toolbar-v24.test.mjs:1:1
+✖ qa/field-toolbar-v24.test.mjs (994.888712ms)
+  'test failed'
+
+test at qa/program-main-input-v21.test.mjs:29:24
+✖ actual page handling ignores modified motion and Space without engaging legacy manual drive (67.670551ms)
+  AssertionError [ERR_ASSERTION]: actual global input handlers must be found
+      at harness (file:///workspace/scratch/1433fe7b14d1/studio-issue7-blocks-ci/qa/program-main-input-v21.test.mjs:38:10)
+      at file:///workspace/scratch/1433fe7b14d1/studio-issue7-blocks-ci/qa/program-main-input-v21.test.mjs:64:11
+      at TestContext.<anonymous> (file:///workspace/scratch/1433fe7b14d1/studio-issue7-blocks-ci/qa/program-main-input-v21.test.mjs:29:43)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

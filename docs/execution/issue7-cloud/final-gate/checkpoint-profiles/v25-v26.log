@@ -1,0 +1,255 @@
+PROFILE test:v25
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> asa-robotics-studio@24.0.0 test:v25
+> node --test --test-concurrency=1 qa/program-example-details-v25.test.mjs qa/program-source-actions-v25.test.mjs qa/program-action-ui-v25.test.mjs qa/project-saved-state-v25.test.mjs qa/project-transitions-v25.test.mjs qa/field-transitions-v25.test.mjs qa/power-v25.test.mjs qa/project-dirty-performance-v25.test.mjs
+
+✔ delayed saved-field preparation is cancelled by Escape without late application (112.642195ms)
+✔ delayed saved-field preparation is cancelled by close-button without late application (39.488507ms)
+✔ delayed saved-field preparation is cancelled by close-method without late application (22.303637ms)
+✔ delayed saved-field preparation is cancelled by dispose without late application (19.597768ms)
+✔ a competing saved-field click cannot bypass the pending preparation or apply after the accepted request (26.529599ms)
+✔ a preset request cannot overtake the saved-field preparation (19.569746ms)
+✔ closing and reopening the gallery invalidates the old preparation without closing or replacing the newer gallery (67.148837ms)
+✔ accepted preparation reaches the real save guard and Cancel preserves the same gallery, source and field (25.338733ms)
+✔ failed durable Save keeps the prepared gallery and exact working field, then a later successful Save precedes application (42.810255ms)
+✔ Discard applies only the selected prepared field and leaves unrelated program content unchanged (37.384004ms)
+✔ preparation rejection leaves the gallery reusable and never enters the guard or applies the document (34.831931ms)
+✔ legacy callbacks without a host guard preserve confirmed field and explicit full-task payloads (41.992963ms)
+✔ legacy dirty-field Cancel and Discard retain their existing decision and application behavior (26.876493ms)
+✔ legacy Save stores the edited original field before loading the requested document (44.707366ms)
+✔ legacy field-library storage failure keeps the name dialog, working field and source intact until cancellation (46.501726ms)
+✔ explicit false from a synchronous apply callback is not reported as a successful document load (33.202952ms)
+PASS Run, Pause/Resume and Stop/Run preserve all five connections and both installed switches across visible sources and robot families
+PASS each imported false connection and installed switch survives actual project validation, Run, save and reopen
+PASS actual wheel physics respects main supply, individual motor links and auxiliary-only servo power
+PASS SG90 already uses main and auxiliary gates while direct paused actuation resumes from its held physical angle
+PASS all arm variants honor main, circuit and caller power in running and paused physics without stopping passive bodies
+PASS the separate auxiliary switch does not invent an arm supply connection absent from the existing fixed diagram
+PASS program dispatch cannot mutate unpowered arm actuator requests or SG90, in Blocks, Python and C++
+PASS visible Python and C++ execute their own drive and servo commands while the independent Blocks graph stays unchanged
+PASS a malformed visible source fails closed without running the independent moving graph or altering switch flags
+PASS an actual Blocks runtime error safely stops motor commands and keeps power choices
+PASS a finish records the crossing while the visible program continues and later performs its own stop
+PASS unpowered suction cannot create a contact constraint
+PASS cutting vacuum power releases a real raised cube into unchanged passive physics and holds the arm pose
+PASS a powered-off gripper keeps its frozen physical jaw hold until power permits an actual opening
+PASS power-off prevents new pen strokes without deleting existing physical ink
+PASS existing absent-switch migration remains a bypass instead of inventing an inaccessible off control
+PASS the real switch card, circuit, observation and 3D rocker agree after switch clicks and Run transitions
+PASS the fixed diagram removes all explicitly disconnected imported motor and sensor links and restores them on reconnection
+PASS an unpowered arm observation reports actual stopped supply rather than pending-target motion or energized vacuum
+PASS power transitions do not change authored masses, mechanism dimensions, field geometry or contact parameters
+{
+  "suite": "power",
+  "passed": 20,
+  "failed": 0,
+  "measurements": {
+    "lifecycleCases": 24,
+    "importCases": 7,
+    "powerCases": 6,
+    "armCases": 18,
+    "toolCases": 2,
+    "sourceCases": 7,
+    "domCases": 2
+  }
+}
+✔ qa/power-v25.test.mjs (5460.719543ms)
+✔ all 61 existing example IDs remain reachable and opening their menu or description changes no project state (230.257019ms)
+✔ real Open program button changes only the active python source (136.586983ms)
+✔ real Open program button changes only the active cpp source (87.03316ms)
+✔ real Blocks action preserves all independent text drafts and the other control graph (52.875681ms)
+✔ incompatible example explains the required family and does not silently change the robot or mode (94.996924ms)
+✔ only the explicit full task button delegates preparation and a cancelled full task keeps the description (66.24792ms)
+✔ opening a program waits for the host transition decision and keeps all data on cancellation (88.568715ms)
+✔ an open description refreshes compatibility and stopping rules after the visible representation selector changes (183.476712ms)
+✔ opening examples closes the description so controls never remain underneath it (72.334436ms)
+✔ opening code-settings closes the description so controls never remain underneath it (70.946829ms)
+✔ opening help closes the description so controls never remain underneath it (75.759496ms)
+✔ full task completion tolerates replacement of the editor by the host (205.826945ms)
+✔ full-task summary names the actual loader target for all examples, current families and control choices without changing context (11530.00307ms)
+✔ full-task summary resolves arm-grip concretely, distinguishes source labels and predicts stock fallback without mutations (367.067757ms)
+✔ every retained example explains the task, preparation, algorithm, result and stopping without promising an implicit full load (0.850423ms)
+✔ the real library markup exposes all detailed descriptions and unchanged program ids (104.908442ms)
+✔ all actual robot/control combinations receive read-only compatibility and keep every teaching graph unchanged (108.2366ms)
+✔ every example rejects the wrong family and reports a required control without switching either (24.763695ms)
+✔ missing sensors and disabled human input fail compatibility for historical and paired lessons (31.876093ms)
+✔ line compatibility respects AO/DO, required counts and the chosen control (1.931308ms)
+✔ motor examples require actual wheel-drive parts while the LED example remains available without them (47.90649ms)
+✔ a current gripper is required only when the arm program does not explicitly select its tool (2.705019ms)
+✔ wall lessons require a right-facing range sensor and only report the required correction (0.950852ms)
+✔ stopping instructions distinguish continuous, finite, timed and stress programs in their real control modes (1.034445ms)
+✔ all nine historical manipulator field tasks retain their own geometry, graphs and truthful descriptions without catalog duplicates (5.281488ms)
+✔ opening simple python replaces exactly one text source and preserves both block graphs (16.863556ms)
+✔ opening simple cpp replaces exactly one text source and preserves both block graphs (2.015902ms)
+✔ opening arduino python replaces exactly one text source and preserves both block graphs (1.936385ms)
+✔ opening arduino cpp replaces exactly one text source and preserves both block graphs (1.389188ms)
+✔ opening Blocks replaces only the selected control graph and keeps every text source (0.826439ms)
+✔ explicit full task can select simple text without replacing either saved control graph (0.763626ms)
+✔ a new family receives an empty independent Blocks source when its full task opens text (0.526947ms)
+✔ opening python preserves the executable legacy Blocks template instead of replacing it with empty containers (1.284204ms)
+✔ opening cpp preserves the executable legacy Blocks template instead of replacing it with empty containers (1.05132ms)
+✔ aggregate budget refusal is atomic and never truncates independent drafts (6.984608ms)
+✔ actual program-only main path validates every patch but performs no full project snapshot during ordinary input and exact revert (189.783614ms)
+✔ actual full markDirty refreshes every non-program category and a source revert cannot hide unrelated work (122.080323ms)
+✔ returning a non-program edit to the durable baseline clears its cached result without losing an edited source (124.213437ms)
+✔ actual pause invalidates a remainder changed by runtime servo requests before the next editor patch (5.902303ms)
+✔ layout edits during an active Blocks program keep a full comparison because live actuator requests can change robot data (6.968145ms)
+✔ actual field-manager metadata callback invalidates the remainder even when loaded metadata changes after apply (6.641793ms)
+✔ baseline replacement invalidates the selective observation and never assumes that caller state matches an explicit saved document (1.041285ms)
+✔ full comparison keeps the previous canonical semantics across fields, source banks, key order and tab-only changes (0.921408ms)
+✔ Cancel and failed Save preserve the saved cache and require a fresh decision on retry (0.969539ms)
+✔ transition guards inspect fresh complete state even when a caller changed a field without invalidating the UI observation (0.340362ms)
+✔ an obsolete decision or new edit during asynchronous Save still cancels transition and invalidates the observation (0.642978ms)
+✔ independent source guard decisions remain precise after the UI cache has seen only another source edit (0.391037ms)
+✔ memory acceptance remains unsaved until durable save, and exact revert becomes clean (17.107185ms)
+✔ discard restores only one language/control/family and preserves all unrelated working data (1.662942ms)
+✔ discarding an initially absent draft restores absence without erasing any other source (0.971602ms)
+✔ Blocks discard restores the active graph and its cached control without changing the alternate graph or text (1.314598ms)
+✔ source lookup follows family banks regardless of the visible robot (0.6174ms)
+✔ full task scope protects every replaced scene part and its selected bank but not unrelated drafts (2.740611ms)
+✔ failed save false prevents transition and preserves the successful baseline (4.526114ms)
+✔ failed save throw prevents transition and preserves the successful baseline (4.332598ms)
+✔ Save waits for success before applying and advances the baseline to the saved working project (7.278783ms)
+✔ Cancel, rejected flush and overlapping requests never apply a transition (2.573665ms)
+✔ an obsolete decision cannot overwrite edits made while its dialog was pending (5.978876ms)
+✔ a throwing editor flush is reported and fails closed before any dialog or transition (1.215542ms)
+✔ async save records exactly the persisted snapshot and cancels transition when newer work arrives (4.772618ms)
+✔ discard restores the actual saved legacy template graph with stable IDs instead of an empty workspace (2.320902ms)
+✔ real legacy control roundtrip has no source edits and Discard preserves both implicit templates (14.863677ms)
+✔ real confirmation buttons resolve cancel and restore focus/inert without touching project data (54.248882ms)
+✔ real confirmation buttons resolve discard and restore focus/inert without touching project data (12.893762ms)
+✔ real confirmation buttons resolve save and restore focus/inert without touching project data (14.468224ms)
+✔ a nested field gallery is suspended while the project decision is open and restored on Cancel (6.445154ms)
+✔ Escape with the real field gallery closes only the new decision and never strands an inert application (281.139582ms)
+✔ confirmation Escape cancels and Tab stays inside the three real actions (5.633136ms)
+✔ actual host + editor: Cancel retains visible text/selection; Save persists first; Discard restores only the leaving draft (541.034532ms)
+✔ actual host storage error refuses language transition, keeps the source and still asks on retry (132.206916ms)
+✔ actual source replacement waits for a decision, then global Undo and Redo restore both exact sources (303.139761ms)
+✔ actual regenerate button uses the same durable baseline and cannot replace text after Cancel or failed Save (115.607312ms)
+✔ actual family change protects assembly and leaving source; Discard keeps all other languages and family banks (153.28876ms)
+✔ real field gallery protects only the field and retains its context on Cancel; normal 10m choice preserves every program source (505.668264ms)
+✔ full task protects every replaced part and selected source; failure and cancellation preserve complete authoring state (178.724972ms)
+✔ hidden editor rejection stops full task before preparation and no accepted source or history is lost (65.851897ms)
+✔ source Undo and Redo preserve later changes to another language, scene and the current visible source (233.361329ms)
+✔ historical whole-project Undo requires a decision before it could overwrite later text and Cancel keeps the history entry (257.420421ms)
+✔ Undo of an independent Python replacement preserves running Blocks graph identity and simulation state (113.816391ms)
+✔ actual import input Cancel preserves the full working project, visible text and selection (127.143325ms)
+✔ actual import input Save persists the exact outgoing project before replacing it with independent incoming sources and bank (118.171662ms)
+✔ actual import input Discard replaces the requested complete project without writing over the last durable save (291.401593ms)
+✔ actual import input failed Save keeps the full current project and retries from the last successful baseline (117.801587ms)
+ℹ tests 100
+ℹ suites 0
+ℹ pass 100
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 29296.820322
+RESULT test:v25 0
+PROFILE test:v26
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> asa-robotics-studio@24.0.0 test:v26
+> node --test --test-concurrency=1 qa/program-duplicate-v26.test.mjs qa/preview-camera-v26.test.mjs qa/preview-header-v26.test.mjs qa/sensor-observation-v26.test.mjs qa/project-file-v26.test.mjs qa/standalone-download-v26.test.mjs qa/studio-settings-v26.test.mjs
+
+✔ one-time robot perspective frames its elevated pose and stays fixed when the robot moves (87.925638ms)
+✔ follow tracks translation, elevation and heading while retaining the same robot-relative framing (35.16675ms)
+✔ hidden follow view suspends drawing and resumes at the current robot pose (24.298085ms)
+✔ manual zoom exits follow and retains normal OrbitControls instead of snapping back (25.415001ms)
+✔ native double-click reports perspective to the host so follow cannot return after recreation (21.286215ms)
+✔ new field layout is Program above Robot; explicit saved observer choices survive migration (173.430646ms)
+✔ preview camera selection addresses its field view while the main program and other slots stay intact (13.218399ms)
+✔ preview return stops an active locked robot, keeps displaced objects and completed drawing; full Reset restores them (136.343586ms)
+✔ each field preview owns four named camera choices and a separate robot-only start action (59.572442ms)
+✔ native bubbling carries the originating preview index without installing duplicate global handlers (11.410785ms)
+✔ default or unknown camera input selects top, and non-field panes do not get field controls (36.81129ms)
+✔ changing telemetry retains focused value nodes and exposes individual labels without a combined tooltip (29.022095ms)
+✔ sensor values and program diagnostics remain text, including hostile strings (6.989867ms)
+✔ robot HUD retains a keyboard-scrollable region and focused facts; pane bounds are a CSS contract, not JSDOM geometry (26.083511ms)
+✔ HUD navigation preserves native scrolling without sending arrow/space commands to robot inputs, and disposes with the picker (14.074594ms)
+✔ context menu exposes internal fragment duplication and retains external clipboard restrictions (710.688503ms)
+✔ simple fragment keeps nested values, following stack, comments and fresh IDs without touching the original (917.745051ms)
+✔ arduino fragment keeps nested values, following stack, comments and fresh IDs without touching the original (453.893733ms)
+✔ native pointer placement respects zoom 0.5 and is one undoable transaction (753.021714ms)
+✔ native pointer placement respects zoom 1.25 and is one undoable transaction (1004.700362ms)
+✔ native connection preview snaps the copied fragment and undo restores the destination chain (948.155836ms)
+✔ cancelling preserves an existing redo history and never groups a later edit with the copy (769.890408ms)
+✔ native save and load cancel a pending copy before serializing or replacing the graph (721.126425ms)
+✔ touch menu selection release does not place; the next tap or drag places exactly once on a narrow workspace (715.742622ms)
+✔ pointercancel and outside release discard only the pending fragment (801.837635ms)
+✔ keyboard opens the actual context menu and arrows Enter and Escape control placement (805.245314ms)
+✔ hats shadows and locked blocks cannot be duplicated (479.210778ms)
+✔ cancel button, blur and undo remove pending copies without modifying authored state (1172.109155ms)
+✔ real native context menu activation starts placement after its deferred UI callback (747.20933ms)
+✔ stale deferred menu activation cannot recreate a fragment after its workspace is disposed (461.545167ms)
+✔ disposing a pending drag releases native resources and all placement listeners before another workspace opens (1120.358276ms)
+✔ complete own project round-trips through actual validation and keeps every authored section (488.946205ms)
+✔ all sixteen independent texts, eight native graphs, IDs, comments and positions survive the file (33.120545ms)
+✔ syntax-invalid text is backed up without compiling or running any previous block graph (28.601722ms)
+✔ disabled switches, disconnected circuit and custom primitive geometry remain unchanged (34.522171ms)
+✔ corrupt, future, prototype-bearing and over-limit files are rejected before application (49.797124ms)
+✔ unsupported blocks, dropped drafts, truncated field items and invalid preview kinds fail without silent repair (22.423292ms)
+✔ legacy own project files continue to preserve their native blocks and text sources (13.412236ms)
+✔ filename handles Russian project names and removes filesystem separators (0.352209ms)
+✔ partial full-file sections are rejected rather than erasing validated defaults (9.08069ms)
+✔ normally rotated books survive repeated unit-quaternion validation exactly (26.008629ms)
+✔ complete backup preserves an intentionally incompatible authored rear-support selection (14.392351ms)
+✔ shared JSON subobjects are serializable while actual cycles are rejected (50.048224ms)
+✔ actual file Save flushes visible and hidden editors before serializing all sixteen drafts and eight graphs (110.18244ms)
+✔ actual file download survives localStorage quota failure while every change and durable baseline remain intact (48.191867ms)
+✔ throwing actual download boundary never reports a successful save or advances the durable baseline (42.017133ms)
+✔ a rejected hidden editor blocks both file Save and import before a download, prompt or project replacement (46.670705ms)
+✔ actual import Cancel preserves all current parts, independent sources, history, selection and running state (65.104704ms)
+✔ actual import Discard replaces the whole project without overwriting the outgoing durable save and leaves a finite stopped model (198.689371ms)
+✔ actual import Save persists the complete outgoing project before replacement; the incoming project still requires its own Save (59.544056ms)
+✔ actual import Save error preserves every current section and runtime; retry saves successfully before applying the file (70.223873ms)
+✔ an old pending file.text result cannot overwrite a newer imported project (53.473685ms)
+✔ an old actual PNG image preload cannot overwrite a newer imported project (62.864762ms)
+✔ invalid or oversized project files never start a transition, flush an editor or replace any current work (28.779434ms)
+✔ a decision for an obsolete import cannot apply after a later request has acquired the import sequence (60.570049ms)
+✔ actual file-input change wiring clears the chooser and opens a complete own project without running its program (43.925477ms)
+✔ a full-file requires complete preview maps and cannot import a partial or invalid layout over the current project (83.554198ms)
+✔ legacy own import followed by file Save and Open preserves a null template workspace and independent family banks (65.161068ms)
+✔ wheel facts distinguish signed revolutions, degrees, impulses and rpm; unknown is not a fabricated zero (15.539312ms)
+✔ default two and supported one/three line probes expose per-index AO/reflection/logic in all three interpreters (192.629305ms)
+✔ digital KY-033 remains DO only; unsupported and missing line readings are explicitly unavailable (13.975847ms)
+✔ HC-SR04 and three-pin distance retain the runtime geometry contract while disconnected 999 is explained as fallback (22.051054ms)
+✔ both arm mechanisms and long serial arm expose installed RGB/distance with identical language semantics (27.619349ms)
+✔ native keyboard/pointer events agree with the HUD and interpreters, then release on blur or unavailable pointer (109.919182ms)
+✔ TT blocks: >105 turns each direction through actual Run/Pause/Stop and continuous interpreter/HUD agreement (3625.309787ms)
+✔ TT python: >105 turns each direction through actual Run/Pause/Stop and continuous interpreter/HUD agreement (3870.692141ms)
+✔ TT cpp: >105 turns each direction through actual Run/Pause/Stop and continuous interpreter/HUD agreement (3581.943429ms)
+✔ N20 blocks: >105 turns each direction through actual Run/Pause/Stop and continuous interpreter/HUD agreement (3406.359894ms)
+✔ N20 python: >105 turns each direction through actual Run/Pause/Stop and continuous interpreter/HUD agreement (4205.701513ms)
+✔ N20 cpp: >105 turns each direction through actual Run/Pause/Stop and continuous interpreter/HUD agreement (4271.776404ms)
+✔ all four distributed HTML files are identical and bound to the complete current source manifest (397.607073ms)
+✔ actual bootstrap reconstructs byte-exact clean HTML despite cloud-pointer and runtime DOM mutations with the gzip fallback (8547.12739ms)
+✔ actual bootstrap also preserves canonical bytes through the native DecompressionStream branch (2198.691979ms)
+✔ the actual standalone download handler fails closed when the canonical source snapshot is unavailable (10.925739ms)
+✔ managed live-reload injection cannot split the generated bootstrap or enter the clean download (7583.071424ms)
+✔ user avatar is a neutral local icon and delegates opening to the existing action controller (61.833269ms)
+✔ all three tabs own labelled panels and safe unique identifiers, including an invalid requested tab (58.580974ms)
+✔ open uses the selected tab, makes background inert and preserves a pre-existing inert state (19.797477ms)
+✔ native arrow/Home/End navigation activates panels and keeps one tab in the focus order (27.161002ms)
+✔ Tab and Shift+Tab wrap inside the dialog and programmatic outside focus is recovered (88.584017ms)
+✔ Escape restores the exact initiating element and removes the modal before its close callback (15.11941ms)
+✔ return focus falls back to the new header settings trigger after a header redraw (17.430207ms)
+✔ only backdrop itself dismisses; inner content and external links leave the dialog mounted (12.262658ms)
+✔ all existing settings actions dispatch exactly once after cleanup, without app state in this module (28.274424ms)
+✔ reopening reuses one live dialog and closing removes all owned document handlers across repeated cycles (133.707831ms)
+✔ developer and support destinations are exactly the confirmed HTTPS links and preserve accurate author initials (15.83161ms)
+✔ copy link runs only on its native button and announces clipboard success (15.089967ms)
+✔ clipboard unavailable or rejected preserves a real selectable link instead of a dead share action (25.629214ms)
+✔ late clipboard completion cannot mutate a new dialog or steal focus from another selected tab (38.59508ms)
+✔ dispose is idempotent and detached controls cannot call the controller or reopen the dialog (7.88204ms)
+✔ authored stylesheet parses and closed dialogs leave the host tree and inert attributes unchanged (8.398231ms)
+ℹ tests 91
+ℹ suites 0
+ℹ pass 91
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 63767.3685
+RESULT test:v26 0

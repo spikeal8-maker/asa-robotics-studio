@@ -20,13 +20,14 @@ import {normalizeProgramV14,resetProgramV14} from '../src/program-runtime-v14.js
 import {placeFieldObject,placeRobotOnSurface,resetSimulation,invalidateSimulation} from '../src/physics.js';
 import {applyCourseWidth} from '../src/field-controls-v14.js';
 import {icon} from '../src/ui-kit.js';
+import {robotFieldCameraPoseV26} from '../src/field-camera-v17.js';
 
 // This closes the integration gap between the existing geometry/history tests:
 // actual toolbar DOM -> actual delegated main.js action -> actual createView
 // pointer handler -> actual main edit callbacks, state and undo history.
 // DOM layout, Canvas text rasterization, notifications, inspector and optional
 // on-screen programme controls are boundary doubles. This is not browser QA.
-const sources=['src/main.js','src/scene.js','src/field-authoring-v24.js','src/field-authoring-v18.js','src/field-catalog-v9.js','src/field-controls-v14.js','src/field-geometry-v8.js','src/field-properties-v10.js','src/field-annotations-v11.js','src/field-interaction-v10.js','src/field-surfaces-v19.js','src/field-lock-v19.js','src/catalog.js','src/robot-model.js','src/physics.js','src/drive-model-v17.js','qa/dom-harness-v16.mjs','qa/main-dependencies-v17.mjs','qa/field-toolbar-v24.test.mjs'];
+const sources=['src/field-camera-v17.js','src/studio-settings-v26.js','src/ui-kit.js','src/main.js','src/scene.js','src/field-authoring-v24.js','src/field-authoring-v18.js','src/field-catalog-v9.js','src/field-controls-v14.js','src/field-geometry-v8.js','src/field-properties-v10.js','src/field-annotations-v11.js','src/field-interaction-v10.js','src/field-surfaces-v19.js','src/field-lock-v19.js','src/catalog.js','src/robot-model.js','src/physics.js','src/drive-model-v17.js','qa/dom-harness-v16.mjs','qa/main-dependencies-v17.mjs','qa/field-toolbar-v24.test.mjs'];
 const sha=path=>createHash('sha256').update(readFileSync(new URL('../'+path,import.meta.url))).digest('hex');
 const sourceSha256=Object.fromEntries(sources.map(path=>[path,sha(path)])),source=readFileSync(new URL('../src/main.js',import.meta.url),'utf8'),checks=[],measurements={};
 const near=(a,b,tolerance=1e-5)=>assert.ok(Math.abs(a-b)<tolerance,`${a} != ${b}`);
@@ -38,11 +39,12 @@ function actualFunction(name){
  for(let end=source.indexOf('\n',start);end>=0;end=source.indexOf('\n',end+1)){const candidate=source.slice(start,end);try{new vm.Script('('+candidate+')');return candidate;}catch(error){if(!(error instanceof SyntaxError))throw error;}}
  throw Error('Cannot parse production '+name);
 }
-const names=['flushProjectEditorsV25','updateProjectDirtyV25','programTransitionV25','fieldTransitionV25','normalizeRobot','compactRobot','projectData','historyData','checkpoint','updateHistory','pause','stop','togglePause','editStart','editEnd','checkpointProgramSourceV25','oppositeHistoryV25','navigateHistoryV25','restoreSourceHistoryV25','restoreSnapshot','undo','redo','markDirty','button','ib','formatTime','fieldToolButton','renderToolbar','normalizeSelection','select','makeView','refreshViews','copySelected','pasteSelection','deleteSelected','duplicateSelected','protectedFieldResize','changeFieldSetting','setTool','handleAction','quarterTurnFieldObject','editFieldObject','play','reset','saveProject','togglePowerSwitch','setTab'];
+const names=['flushProjectEditorsV25','updateProjectDirtyV25','programTransitionV25','fieldTransitionV25','normalizeRobot','compactRobot','projectData','historyData','checkpoint','updateHistory','pause','stop','togglePause','editStart','editEnd','checkpointProgramSourceV25','oppositeHistoryV25','navigateHistoryV25','restoreSourceHistoryV25','restoreSnapshot','undo','redo','markDirty','button','ib','formatTime','fieldToolButton','renderToolbar','normalizeSelection','select','makeView','refreshViews','copySelected','pasteSelection','deleteSelected','duplicateSelected','protectedFieldResize','changeFieldSetting','setTool','handleAction','quarterTurnFieldObject','editFieldObject','play','reset','saveProject','downloadBlob','downloadProjectFileV26','downloadStandaloneV26','togglePowerSwitch','setTab'];
 const declarations=source.slice(source.indexOf('const clone='),source.indexOf('function button('));
 const clickStart=source.indexOf("document.addEventListener('click',e=>{");
 const clickHandler=source.slice(clickStart,source.indexOf("\ndocument.addEventListener('dragstart'",clickStart));
-const keyHandler=source.split('\n').find(line=>line.startsWith("document.addEventListener('keydown',e=>{if(e.target.closest('.program-editor-v15"));
+const keyHandlers=source.split('\n').filter(line=>line.startsWith("document.addEventListener('keydown',"));
+assert.equal(keyHandlers.length,1,'One actual top-level keydown registration');const keyHandler=keyHandlers[0];
 assert.ok(clickStart>0&&keyHandler,'Actual page event handlers are present');
 
 function harness(objects=[]){
@@ -130,7 +132,21 @@ test('all four camera buttons frame or follow the real scene without changing au
   h.state.field.width=h.state.field.depth=10;h.view.setState(h.state);h.step(2);const authored=plain(h.run('projectData()')),cameraStates={};
   for(const action of ['camera-top','camera-perspective','camera-follow','fit']){
    h.action(action);const stats=h.view.getRenderStats();cameraStates[action]={position:stats.cameraPosition,target:stats.cameraTarget};
-   if(action==='camera-follow'){near(stats.cameraTarget[0],h.state.sim.x);near(stats.cameraTarget[2],h.state.sim.z);}
+   if(action==='camera-follow'){
+    const expected=robotFieldCameraPoseV26(h.state),previousSim={...h.state.sim};assert.equal(stats.cameraPreset,'follow');
+    stats.cameraTarget.forEach((value,i)=>near(value,expected.target[i]));stats.cameraPosition.forEach((value,i)=>near(value,expected.position[i]));
+    // N2 explicitly frames from behind and above, looking ahead of the robot.
+    // The old exact-centre target was superseded; geometry and yaw invariants
+    // below remain independent of the production pose helper.
+    near(stats.cameraTarget[0],h.state.sim.x);assert.ok(stats.cameraTarget[2]<h.state.sim.z);assert.ok(stats.cameraTarget[1]>h.state.sim.y);assert.ok(stats.cameraPosition[2]>h.state.sim.z);assert.ok(stats.cameraPosition[1]>stats.cameraTarget[1]);
+    Object.assign(h.state.sim,{x:previousSim.x+.4,y:previousSim.y+.2,z:previousSim.z-.3,yaw:Math.PI/2});h.view.setState(h.state);h.step();const moved=h.view.getRenderStats();
+    for(const key of ['cameraTarget','cameraPosition']){
+     const local=stats[key].map((value,i)=>value-[previousSim.x,previousSim.y,previousSim.z][i]);
+     near(moved[key][0],h.state.sim.x+local[2]);near(moved[key][1],h.state.sim.y+local[1]);near(moved[key][2],h.state.sim.z-local[0]);
+    }
+    measurements.follow={before:{target:stats.cameraTarget,eye:stats.cameraPosition},afterYawQuarterTurn:{target:moved.cameraTarget,eye:moved.cameraPosition}};
+    assert.deepEqual(plain(h.run('projectData()')),authored);Object.assign(h.state.sim,previousSim);h.view.setState(h.state);h.step();
+   }
    else{near(stats.cameraTarget[0],0);near(stats.cameraTarget[2],0);for(const x of [-5,5])for(const z of [-5,5]){const p=new THREE.Vector3(x,0,z).project(h.camera());assert.ok(Math.abs(p.x)<1&&Math.abs(p.y)<1&&p.z<1,`${action} includes field corner`);}}
    if(action==='camera-top')assert.ok(stats.cameraPosition[1]-stats.cameraTarget[1]>100*Math.hypot(stats.cameraPosition[0]-stats.cameraTarget[0],stats.cameraPosition[2]-stats.cameraTarget[2]));
   }

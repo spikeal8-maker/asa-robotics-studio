@@ -1,0 +1,830 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-02T14:14:09.062Z",
+  "scriptSha256": "9abe668420613024f6da2159d7b0eff6337444273928732d8a7c7e419977f24a",
+  "sourceManifestSha256": "2ed67ed665f4bc7a07ff0ff80a97defed29d335ce65afcc67c069d5cd1332940",
+  "reason": "The joint-process top measurement showed a slowdown although renderer, model and top-camera code are unchanged. Test exact same pixels in separate Node processes to avoid loading two copies of the renderer/model modules into one V8 process.",
+  "rendererSourceEquality": {
+    "src/canvas-renderer.js": "a0b7877e0a56eb828a8a749e18dd9da95a29ca450e45a5434d039b24a047c1af",
+    "src/robot-model.js": "9a9f02877c15a24eb926ccac291609b2f69aa73c7c4ae73e2980639fbf3b0410",
+    "src/field-decals-v16.js": "83d76918a03e8903810288936269d7d9114af52bbdd9e10305958e9801a8bc7d",
+    "src/robot-presets-v14.js": "7cc645041e653d6482feb172f7d8729ae085c2422c3458abf244bf6335a59b62",
+    "qa/dom-harness-v16.mjs": "c44acd188a8e5a1c34cacf6edd150f3a5e2cd3d388a801f90bd3dd33c96260cf"
+  },
+  "runs": [
+    {
+      "pair": 0,
+      "order": 0,
+      "label": "baseline",
+      "commit": "4695dc0d20111d2f3cd7af21f48d8536991dc2bf",
+      "warmupFrames": 8,
+      "timedFrames": 8,
+      "raw": [
+        {
+          "frame": 0,
+          "elapsedMs": 43.248075999999855,
+          "processCpuMs": 46.424,
+          "pixelsSha256": "b70f5e33256a8277a1305ffb6b6b21c10a467a0645e451e6011da40d7ca3ba34",
+          "canvas": {
+            "width": 128,
+            "height": 96
+          },
+          "triangles": 34039,
+          "calls": 34039,
+          "cameraPosition": [
+            0,
+            3.8499201378087426,
+            0.00000377242013781
+          ],
+          "cameraTarget": [
+            0,
+            0.0775,
+            0
+          ],
+          "renderer": "canvas3d"
+        },
+        {
+          "frame": 1,
+          "elapsedMs": 41.11603299999979,
+          "processCpuMs": 41.679,
+          "pixelsSha256": "2334675716406dd6c293a91cf61061792b9adee711d9503b80ab94cd057e5a62",
+          "canvas": {
+            "width": 128,
+            "height": 96
+          },
+          "triangles": 34045,
+          "calls": 34045,
+          "cameraPosition": [
+            0,
+            3.849920137808742,
+            0.0000037724201378099996
+          ],
+          "cameraTarget": [
+            0,
+            0.0775,
+            0
+          ],
+          "renderer": "canvas3d"
+        },
+        {
+          "frame": 2,
+          "elapsedMs": 44.49435399999993,
+          "processCpuMs": 44.868,
+          "pixelsSha256": "3f540579c10ac24a7f2c6cc490e5d5703ce20d458d5abb094f6d59672af9e527",
+          "canvas": {
+            "width": 128,
+            "height": 96
+          },
+          "triangles": 34233,
+          "calls": 34233,
+          "cameraPosition": [
+            0,
+            3.8499201378087418,
+            0.000003772420137809999
+          ],
+          "cameraTarget": [
+            0,
+            0.0775,
+            0
+          ],
+          "renderer": "canvas3d"
+        },
+        {
+          "frame": 3,
+          "elapsedMs": 31.977972000000136,
+          "processCpuMs": 33.089,
+          "pixelsSha256": "925ec351ff9f29cab3f0060a8223016f94b1b668f05d21ed917debb98ad640da",
+          "canvas": {
+            "width": 128,
+            "height": 96
+          },
+          "triangles": 34511,
+          "calls": 34511,
+          "cameraPosition": [
+            0,
+            3.8499201378087413,
+            0.0000037724201378099987
+          ],
+          "cameraTarget": [
+            0,
+            0.0775,
+            0
+          ],
+          "renderer": "canvas3d"
+        },
+        {
+          "frame": 4,
+          "elapsedMs": 33.16141599999992,
+          "processCpuMs": 33.559,
+          "pixelsSha256": "fe9388a2f931a412aba90b05063d6d196db60b00da634555d53632affbe6876f",
+          "canvas": {
+            "width": 128,
+            "height": 96
+          },
+          "triangles": 34600,
+          "calls": 34600,
+          "cameraPosition": [
+            0,
+            3.849920137808741,
+            0.0000037724201378099983
+          ],
+          "cameraTarget": [
+            0,
+            0.0775,
+            0
+          ],
+          "renderer": "canvas3d"
+        },
+        {
+          "frame": 5,
+          "elapsedMs": 31.277730000000247,
+          "processCpuMs": 31.919,
+          "pixelsSha256": "1dd0e16746f5af27ff806dfe13bc767595b30e94ad3de83b3ac1125342508bf1",
+          "canvas": {
+            "width": 128,
+            "height": 96
+          },
+          "triangles": 34584,
+          "calls": 34584,
+          "cameraPosition": [
+            0,
+            3.8499201378087404,
+            0.000003772420137809998
+          ],
+          "cameraTarget": [
+            0,
+            0.0775,
+            0
+          ],
+          "renderer": "canvas3d"
+        },
+        {
+          "frame": 6,
+          "elapsedMs": 32.46974699999964,
+          "processCpuMs": 32.79,
+          "pixelsSha256": "be1f46c6192a8fd6367e9d66813edb2e2170c319cbb951f01df1dcd84cacc35c",
+          "canvas": {
+            "width": 128,
+            "height": 96
+          },
+          "triangles": 34468,
+          "calls": 34468,
+          "cameraPosition": [
+            0,
+            3.84992013780874,
+            0.0000037724201378099975
+          ],
+          "cameraTarget": [
+            0,
+            0.0775,
+            0
+          ],
+          "renderer": "canvas3d"
+        },
+        {
+          "frame": 7,
+          "elapsedMs": 32.4991399999999,
+          "processCpuMs": 37.424,
+          "pixelsSha256": "9e704b2fcefa0cfecefa284958ded97fb3e735022be83102fdd64348160af698",
+          "canvas": {
+            "width": 128,
+            "height": 96
+          },
+          "triangles": 35067,
+          "calls": 35067,
+          "cameraPosition": [
+            0,
+            3.8499201378087395,
+            0.000003772420137809997
+          ],
+          "cameraTarget": [
+            0,
+            0.0775,
+            0
+          ],
+          "renderer": "canvas3d"
+        }
+      ],
+      "meanElapsedMs": 36.28055849999993,
+      "meanProcessCpuMs": 37.719,
+      "pendingAfterDispose": 0
+    },
+    {
+      "pair": 0,
+      "order": 1,
+      "label": "candidate",
+      "commit": "4ef4e22d3fefab80624755f4c9ef3e59c8f52217",
+      "warmupFrames": 8,
+      "timedFrames": 8,
+      "raw": [
+        {
+          "frame": 0,
+          "elapsedMs": 35.572079999999914,
+          "processCpuMs": 38.771,
+          "pixelsSha256": "b70f5e33256a8277a1305ffb6b6b21c10a467a0645e451e6011da40d7ca3ba34",
+          "canvas": {
+            "width": 128,
+            "height": 96
+          },
+          "triangles": 34039,
+          "calls": 34039,
+          "cameraPosition": [
+            0,
+            3.8499201378087426,
+            0.00000377242013781
+          ],
+          "cameraTarget": [
+            0,
+            0.0775,
+            0
+          ],
+          "renderer": "canvas3d"
+        },
+        {
+          "frame": 1,
+          "elapsedMs": 30.71621200000004,
+          "processCpuMs": 31.413,
+          "pixelsSha256": "2334675716406dd6c293a91cf61061792b9adee711d9503b80ab94cd057e5a62",
+          "canvas": {
+            "width": 128,
+            "height": 96
+          },
+          "triangles": 34045,
+          "calls": 34045,
+          "cameraPosition": [
+            0,
+            3.849920137808742,
+            0.0000037724201378099996
+          ],
+          "cameraTarget": [
+            0,
+            0.0775,
+            0
+          ],
+          "renderer": "canvas3d"
+        },
+        {
+          "frame": 2,
+          "elapsedMs": 32.683491000000004,
+          "processCpuMs": 32.941,
+          "pixelsSha256": "3f540579c10ac24a7f2c6cc490e5d5703ce20d458d5abb094f6d59672af9e527",
+          "canvas": {
+            "width": 128,
+            "height": 96
+          },
+          "triangles": 34233,
+          "calls": 34233,
+          "cameraPosition": [
+            0,
+            3.8499201378087418,
+            0.000003772420137809999
+          ],
+          "cameraTarget": [
+            0,
+            0.0775,
+            0
+          ],
+          "renderer": "canvas3d"
+        },
+        {
+          "frame": 3,
+          "elapsedMs": 37.54711199999997,
+          "processCpuMs": 38.654,
+          "pixelsSha256": "925ec351ff9f29cab3f0060a8223016f94b1b668f05d21ed917debb98ad640da",
+          "canvas": {
+            "width": 128,
+            "height": 96
+          },
+          "triangles": 34511,
+          "calls": 34511,
+          "cameraPosition": [
+            0,
+            3.8499201378087413,
+            0.0000037724201378099987
+          ],
+          "cameraTarget": [
+            0,
+            0.0775,
+            0
+          ],
+          "renderer": "canvas3d"
+        },
+        {
+          "frame": 4,
+          "elapsedMs": 36.05132700000013,
+          "processCpuMs": 36.526,
+          "pixelsSha256": "fe9388a2f931a412aba90b05063d6d196db60b00da634555d53632affbe6876f",
+          "canvas": {
+            "width": 128,
+            "height": 96
+          },
+          "triangles": 34600,
+          "calls": 34600,
+          "cameraPosition": [
+            0,
+            3.849920137808741,
+            0.0000037724201378099983
+          ],
+          "cameraTarget": [
+            0,
+            0.0775,
+            0
+          ],
+          "renderer": "canvas3d"
+        },
+        {
+          "frame": 5,
+          "elapsedMs": 41.218875000000025,
+          "processCpuMs": 42.061,
+          "pixelsSha256": "1dd0e16746f5af27ff806dfe13bc767595b30e94ad3de83b3ac1125342508bf1",
+          "canvas": {
+            "width": 128,
+            "height": 96
+          },
+          "triangles": 34584,
+          "calls": 34584,
+          "cameraPosition": [
+            0,
+            3.8499201378087404,
+            0.000003772420137809998
+          ],
+          "cameraTarget": [
+            0,
+            0.0775,
+            0
+          ],
+          "renderer": "canvas3d"
+        },
+        {
+          "frame": 6,
+          "elapsedMs": 43.664220000000114,
+          "processCpuMs": 44.087,
+          "pixelsSha256": "be1f46c6192a8fd6367e9d66813edb2e2170c319cbb951f01df1dcd84cacc35c",
+          "canvas": {
+            "width": 128,
+            "height": 96
+          },
+          "triangles": 34468,
+          "calls": 34468,
+          "cameraPosition": [
+            0,
+            3.84992013780874,
+            0.0000037724201378099975
+          ],
+          "cameraTarget": [
+            0,
+            0.0775,
+            0
+          ],
+          "renderer": "canvas3d"
+        },
+        {
+          "frame": 7,
+          "elapsedMs": 44.078559999999925,
+          "processCpuMs": 48.209,
+          "pixelsSha256": "9e704b2fcefa0cfecefa284958ded97fb3e735022be83102fdd64348160af698",
+          "canvas": {
+            "width": 128,
+            "height": 96
+          },
+          "triangles": 35067,
+          "calls": 35067,
+          "cameraPosition": [
+            0,
+            3.8499201378087395,
+            0.000003772420137809997
+          ],
+          "cameraTarget": [
+            0,
+            0.0775,
+            0
+          ],
+          "renderer": "canvas3d"
+        }
+      ],
+      "meanElapsedMs": 37.691484625000015,
+      "meanProcessCpuMs": 39.082750000000004,
+      "pendingAfterDispose": 0
+    },
+    {
+      "pair": 1,
+      "order": 0,
+      "label": "candidate",
+      "commit": "4ef4e22d3fefab80624755f4c9ef3e59c8f52217",
+      "warmupFrames": 8,
+      "timedFrames": 8,
+      "raw": [
+        {
+          "frame": 0,
+          "elapsedMs": 34.00908500000014,
+          "processCpuMs": 37.557,
+          "pixelsSha256": "b70f5e33256a8277a1305ffb6b6b21c10a467a0645e451e6011da40d7ca3ba34",
+          "canvas": {
+            "width": 128,
+            "height": 96
+          },
+          "triangles": 34039,
+          "calls": 34039,
+          "cameraPosition": [
+            0,
+            3.8499201378087426,
+            0.00000377242013781
+          ],
+          "cameraTarget": [
+            0,
+            0.0775,
+            0
+          ],
+          "renderer": "canvas3d"
+        },
+        {
+          "frame": 1,
+          "elapsedMs": 29.904645000000073,
+          "processCpuMs": 30.227,
+          "pixelsSha256": "2334675716406dd6c293a91cf61061792b9adee711d9503b80ab94cd057e5a62",
+          "canvas": {
+            "width": 128,
+            "height": 96
+          },
+          "triangles": 34045,
+          "calls": 34045,
+          "cameraPosition": [
+            0,
+            3.849920137808742,
+            0.0000037724201378099996
+          ],
+          "cameraTarget": [
+            0,
+            0.0775,
+            0
+          ],
+          "renderer": "canvas3d"
+        },
+        {
+          "frame": 2,
+          "elapsedMs": 32.640219000000116,
+          "processCpuMs": 32.97,
+          "pixelsSha256": "3f540579c10ac24a7f2c6cc490e5d5703ce20d458d5abb094f6d59672af9e527",
+          "canvas": {
+            "width": 128,
+            "height": 96
+          },
+          "triangles": 34233,
+          "calls": 34233,
+          "cameraPosition": [
+            0,
+            3.8499201378087418,
+            0.000003772420137809999
+          ],
+          "cameraTarget": [
+            0,
+            0.0775,
+            0
+          ],
+          "renderer": "canvas3d"
+        },
+        {
+          "frame": 3,
+          "elapsedMs": 31.50127999999995,
+          "processCpuMs": 32.602,
+          "pixelsSha256": "925ec351ff9f29cab3f0060a8223016f94b1b668f05d21ed917debb98ad640da",
+          "canvas": {
+            "width": 128,
+            "height": 96
+          },
+          "triangles": 34511,
+          "calls": 34511,
+          "cameraPosition": [
+            0,
+            3.8499201378087413,
+            0.0000037724201378099987
+          ],
+          "cameraTarget": [
+            0,
+            0.0775,
+            0
+          ],
+          "renderer": "canvas3d"
+        },
+        {
+          "frame": 4,
+          "elapsedMs": 32.23982799999999,
+          "processCpuMs": 32.565,
+          "pixelsSha256": "fe9388a2f931a412aba90b05063d6d196db60b00da634555d53632affbe6876f",
+          "canvas": {
+            "width": 128,
+            "height": 96
+          },
+          "triangles": 34600,
+          "calls": 34600,
+          "cameraPosition": [
+            0,
+            3.849920137808741,
+            0.0000037724201378099983
+          ],
+          "cameraTarget": [
+            0,
+            0.0775,
+            0
+          ],
+          "renderer": "canvas3d"
+        },
+        {
+          "frame": 5,
+          "elapsedMs": 30.68796999999995,
+          "processCpuMs": 31.624,
+          "pixelsSha256": "1dd0e16746f5af27ff806dfe13bc767595b30e94ad3de83b3ac1125342508bf1",
+          "canvas": {
+            "width": 128,
+            "height": 96
+          },
+          "triangles": 34584,
+          "calls": 34584,
+          "cameraPosition": [
+            0,
+            3.8499201378087404,
+            0.000003772420137809998
+          ],
+          "cameraTarget": [
+            0,
+            0.0775,
+            0
+          ],
+          "renderer": "canvas3d"
+        },
+        {
+          "frame": 6,
+          "elapsedMs": 31.44567700000016,
+          "processCpuMs": 31.674,
+          "pixelsSha256": "be1f46c6192a8fd6367e9d66813edb2e2170c319cbb951f01df1dcd84cacc35c",
+          "canvas": {
+            "width": 128,
+            "height": 96
+          },
+          "triangles": 34468,
+          "calls": 34468,
+          "cameraPosition": [
+            0,
+            3.84992013780874,
+            0.0000037724201378099975
+          ],
+          "cameraTarget": [
+            0,
+            0.0775,
+            0
+          ],
+          "renderer": "canvas3d"
+        },
+        {
+          "frame": 7,
+          "elapsedMs": 31.170041000000083,
+          "processCpuMs": 35.052,
+          "pixelsSha256": "9e704b2fcefa0cfecefa284958ded97fb3e735022be83102fdd64348160af698",
+          "canvas": {
+            "width": 128,
+            "height": 96
+          },
+          "triangles": 35067,
+          "calls": 35067,
+          "cameraPosition": [
+            0,
+            3.8499201378087395,
+            0.000003772420137809997
+          ],
+          "cameraTarget": [
+            0,
+            0.0775,
+            0
+          ],
+          "renderer": "canvas3d"
+        }
+      ],
+      "meanElapsedMs": 31.699843125000058,
+      "meanProcessCpuMs": 33.033875,
+      "pendingAfterDispose": 0
+    },
+    {
+      "pair": 1,
+      "order": 1,
+      "label": "baseline",
+      "commit": "4695dc0d20111d2f3cd7af21f48d8536991dc2bf",
+      "warmupFrames": 8,
+      "timedFrames": 8,
+      "raw": [
+        {
+          "frame": 0,
+          "elapsedMs": 34.7650299999998,
+          "processCpuMs": 38.286,
+          "pixelsSha256": "b70f5e33256a8277a1305ffb6b6b21c10a467a0645e451e6011da40d7ca3ba34",
+          "canvas": {
+            "width": 128,
+            "height": 96
+          },
+          "triangles": 34039,
+          "calls": 34039,
+          "cameraPosition": [
+            0,
+            3.8499201378087426,
+            0.00000377242013781
+          ],
+          "cameraTarget": [
+            0,
+            0.0775,
+            0
+          ],
+          "renderer": "canvas3d"
+        },
+        {
+          "frame": 1,
+          "elapsedMs": 31.897993999999926,
+          "processCpuMs": 32.285,
+          "pixelsSha256": "2334675716406dd6c293a91cf61061792b9adee711d9503b80ab94cd057e5a62",
+          "canvas": {
+            "width": 128,
+            "height": 96
+          },
+          "triangles": 34045,
+          "calls": 34045,
+          "cameraPosition": [
+            0,
+            3.849920137808742,
+            0.0000037724201378099996
+          ],
+          "cameraTarget": [
+            0,
+            0.0775,
+            0
+          ],
+          "renderer": "canvas3d"
+        },
+        {
+          "frame": 2,
+          "elapsedMs": 34.22725800000012,
+          "processCpuMs": 34.651,
+          "pixelsSha256": "3f540579c10ac24a7f2c6cc490e5d5703ce20d458d5abb094f6d59672af9e527",
+          "canvas": {
+            "width": 128,
+            "height": 96
+          },
+          "triangles": 34233,
+          "calls": 34233,
+          "cameraPosition": [
+            0,
+            3.8499201378087418,
+            0.000003772420137809999
+          ],
+          "cameraTarget": [
+            0,
+            0.0775,
+            0
+          ],
+          "renderer": "canvas3d"
+        },
+        {
+          "frame": 3,
+          "elapsedMs": 33.62272600000006,
+          "processCpuMs": 34.711,
+          "pixelsSha256": "925ec351ff9f29cab3f0060a8223016f94b1b668f05d21ed917debb98ad640da",
+          "canvas": {
+            "width": 128,
+            "height": 96
+          },
+          "triangles": 34511,
+          "calls": 34511,
+          "cameraPosition": [
+            0,
+            3.8499201378087413,
+            0.0000037724201378099987
+          ],
+          "cameraTarget": [
+            0,
+            0.0775,
+            0
+          ],
+          "renderer": "canvas3d"
+        },
+        {
+          "frame": 4,
+          "elapsedMs": 34.02539899999988,
+          "processCpuMs": 34.283,
+          "pixelsSha256": "fe9388a2f931a412aba90b05063d6d196db60b00da634555d53632affbe6876f",
+          "canvas": {
+            "width": 128,
+            "height": 96
+          },
+          "triangles": 34600,
+          "calls": 34600,
+          "cameraPosition": [
+            0,
+            3.849920137808741,
+            0.0000037724201378099983
+          ],
+          "cameraTarget": [
+            0,
+            0.0775,
+            0
+          ],
+          "renderer": "canvas3d"
+        },
+        {
+          "frame": 5,
+          "elapsedMs": 32.31315700000005,
+          "processCpuMs": 33.371,
+          "pixelsSha256": "1dd0e16746f5af27ff806dfe13bc767595b30e94ad3de83b3ac1125342508bf1",
+          "canvas": {
+            "width": 128,
+            "height": 96
+          },
+          "triangles": 34584,
+          "calls": 34584,
+          "cameraPosition": [
+            0,
+            3.8499201378087404,
+            0.000003772420137809998
+          ],
+          "cameraTarget": [
+            0,
+            0.0775,
+            0
+          ],
+          "renderer": "canvas3d"
+        },
+        {
+          "frame": 6,
+          "elapsedMs": 33.04187999999999,
+          "processCpuMs": 33.352,
+          "pixelsSha256": "be1f46c6192a8fd6367e9d66813edb2e2170c319cbb951f01df1dcd84cacc35c",
+          "canvas": {
+            "width": 128,
+            "height": 96
+          },
+          "triangles": 34468,
+          "calls": 34468,
+          "cameraPosition": [
+            0,
+            3.84992013780874,
+            0.0000037724201378099975
+          ],
+          "cameraTarget": [
+            0,
+            0.0775,
+            0
+          ],
+          "renderer": "canvas3d"
+        },
+        {
+          "frame": 7,
+          "elapsedMs": 35.769291000000294,
+          "processCpuMs": 40.845,
+          "pixelsSha256": "9e704b2fcefa0cfecefa284958ded97fb3e735022be83102fdd64348160af698",
+          "canvas": {
+            "width": 128,
+            "height": 96
+          },
+          "triangles": 35067,
+          "calls": 35067,
+          "cameraPosition": [
+            0,
+            3.8499201378087395,
+            0.000003772420137809997
+          ],
+          "cameraTarget": [
+            0,
+            0.0775,
+            0
+          ],
+          "renderer": "canvas3d"
+        }
+      ],
+      "meanElapsedMs": 33.707841875000014,
+      "meanProcessCpuMs": 35.223,
+      "pendingAfterDispose": 0
+    }
+  ],
+  "pairs": [
+    {
+      "pair": 0,
+      "pixelsAndGeometryIdentical": true,
+      "baselineMeanElapsedMs": 36.28055849999993,
+      "candidateMeanElapsedMs": 37.691484625000015,
+      "elapsedChangePercent": 3.8889316574332478,
+      "baselineMeanProcessCpuMs": 37.719,
+      "candidateMeanProcessCpuMs": 39.082750000000004
+    },
+    {
+      "pair": 1,
+      "pixelsAndGeometryIdentical": true,
+      "baselineMeanElapsedMs": 33.707841875000014,
+      "candidateMeanElapsedMs": 31.699843125000058,
+      "elapsedChangePercent": -5.957067074914757,
+      "baselineMeanProcessCpuMs": 35.223,
+      "candidateMeanProcessCpuMs": 33.033875
+    }
+  ],
+  "elapsedMs": 8667.726687,
+  "limitations": [
+    "Only two pairs, eight timed frames each after eight warm-up frames. Single shared cloud host, not a significance or hardware benchmark.",
+    "Identical pixels constrain the workload; isolated processes reduce cross-module JIT interference but do not prove which runtime effect explains any timing difference.",
+    "The initial contradictory raw samples remain preserved and must be reported. No physics step, product change, native browser or GPU timing."
+  ]
+}

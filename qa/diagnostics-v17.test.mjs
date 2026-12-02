@@ -11,6 +11,7 @@ import {resetMotorTelemetryV19} from '../src/motor-telemetry-v19.js';
 import {createManipulatorConfig} from '../src/manipulator-v15.js';
 import {manipulatorInputSnapshotV20,programKeyIndexV20} from '../src/manipulator-inputs-v20.js';
 import {MAIN_DEPENDENCIES_V17} from './main-dependencies-v17.mjs';
+import {icon} from '../src/ui-kit.js';
 
 const checks=[],failures=[];
 const check=(name,fn)=>test(name,async()=>{try{await fn();checks.push(name);}catch(error){failures.push({name,error:error.message});throw error;}});
@@ -87,14 +88,27 @@ check('production pagehide teardown keeps back-forward cache history and release
     observeInput();assert.deepEqual(manipulatorInputSnapshotV20(state),empty,'closed page releases the real input listeners');
   }finally{inputs.dispose();log.dispose();dom.window.close();}
 });
-check('actual menu exports JSON on click and exposes the fixed source/license link',async()=>{
-  const dom=new JSDOM(),downloads=[],log=createStudioDiagnosticsV17(),context=vm.createContext({...MAIN_DEPENDENCIES_V17,document:dom.window.document,menuOpen:false,$:selector=>dom.window.document.querySelector(selector),diagnostics:log,Blob,icon:()=>'<svg></svg>',esc:value=>String(value),downloadBlob:(blob,name)=>downloads.push({blob,name})});
+check('actual avatar settings exports diagnostics JSON and exposes the fixed Studio source link',async()=>{
+  const dom=new JSDOM('<div id="app"><header class="header">'+MAIN_DEPENDENCIES_V17.studioUserAvatarMarkupV26()+'</header></div><div id="modal-root"></div>',{url:'https://studio.invalid/'}),downloads=[],timers=[],errors=[],log=createStudioDiagnosticsV17();
+  dom.window.addEventListener('error',event=>{errors.push(event.error);event.preventDefault();});
+  const context=vm.createContext({...MAIN_DEPENDENCIES_V17,document:dom.window.document,menuOpen:false,$:selector=>dom.window.document.querySelector(selector),diagnostics:log,Blob,icon,esc:value=>String(value),
+    URL:{createObjectURL(blob){const url='blob:diagnostics-'+downloads.length;downloads.push({blob,url});return url;},revokeObjectURL(url){const item=downloads.find(download=>download.url===url);if(item)item.revoked=true;}},setTimeout(callback){timers.push(callback);return timers.length;}
+  });
+  dom.window.HTMLAnchorElement.prototype.click=function(){const download=downloads.find(item=>item.url===this.href);assert.ok(download);download.name=this.download;};
   try{
-    vm.runInContext(['button','closeMenu','openMenu','downloadDiagnostics','handleAction'].map(productionFunction).join('\n'),context);context.openMenu();
-    const button=dom.window.document.querySelector('[data-action="download-diagnostics"]');assert.equal(button.textContent,'Скачать диагностику');const link=dom.window.document.querySelector('a');assert.equal(link.getAttribute('href'),'https://github.com/spikeal8-maker/asa-robotics-studio');assert.equal(link.textContent,'Исходный код · AGPL-3.0');assert.ok(link.rel.includes('noreferrer'));assert.equal(downloads.length,0);
-    dom.window.document.addEventListener('click',event=>{const action=event.target.closest('[data-action]');if(action)context.handleAction(action.dataset.action);});log.record('simulation.start');button.dispatchEvent(new dom.window.MouseEvent('click',{bubbles:true}));
+    const clickStart=source.indexOf("document.addEventListener('click',e=>{"),clickEnd=source.indexOf("\ndocument.addEventListener('dragstart'",clickStart);assert.ok(clickStart>0&&clickEnd>clickStart);
+    // Execute the current delegated app click handler. Real settings owns its
+    // tabs/action lifecycle; downloadBlob executes with only URL/anchor host
+    // boundaries controlled. Other eager callback references are real extracts.
+    vm.runInContext(['button','closeMenu','openMenu','downloadBlob','downloadDiagnostics','handleAction','removeSlot','showSlotCatalog','setTab'].map(productionFunction).join('\n')+'\n'+source.slice(clickStart,clickEnd),context);
+    const avatar=dom.window.document.querySelector('.header [data-action="settings"]');assert.ok(avatar);avatar.click();assert.equal(context.studioSettingsV26.isOpen,true);assert.ok(dom.window.document.querySelector('.studio-settings-backdrop-v26'));
+    const button=dom.window.document.querySelector('[data-settings-action="download-diagnostics"]');assert.equal(button.querySelector('strong').textContent,'Скачать диагностику');assert.equal(downloads.length,0);
+    dom.window.document.querySelector('[data-settings-tab="developer"]').click();
+    const link=dom.window.document.querySelector('[data-settings-panel="developer"] a[href="https://github.com/spikeal8-maker/asa-robotics-studio"]');assert.ok(link);assert.equal(link.getAttribute('href'),'https://github.com/spikeal8-maker/asa-robotics-studio');assert.equal(link.textContent,'Исходный код ASA Robotics Studio');assert.ok(link.rel.includes('noreferrer'));assert.equal(downloads.length,0);
+    dom.window.document.querySelector('[data-settings-tab="settings"]').click();assert.equal(button.closest('[role="tabpanel"]').hidden,false);log.record('simulation.start');button.dispatchEvent(new dom.window.MouseEvent('click',{bubbles:true}));
     assert.equal(downloads.length,1);assert.equal(downloads[0].name,'ASA-Robotics-Studio-diagnostics-v17.json');assert.match(downloads[0].blob.type,/application\/json/);assert.equal(JSON.parse(await downloads[0].blob.text()).events[0].event,'simulation.start');assert.equal(dom.window.document.querySelector('.menu-popover'),null);
-  }finally{dom.window.close();}
+    assert.deepEqual(errors,[]);assert.equal(context.studioSettingsV26.isOpen,false);assert.equal(dom.window.document.querySelector('.studio-settings-backdrop-v26'),null);assert.equal(dom.window.document.querySelector('[inert]'),null);assert.equal(dom.window.document.querySelector('a[download]'),null);assert.equal(dom.window.document.activeElement,avatar);
+  }finally{context.studioSettingsV26?.dispose();for(const timer of timers)timer();log.dispose();dom.window.close();}
 });
 function runtimeHarness(){
   const state={program:normalizeProgramV14({workspace:templateProgramV17('straight','simple',{speed:30})}),sim:{running:false,time:0,left:0,right:0},robot:{parts:{}},circuit:{},field:{},view:{},objects:[],tab:'field'},messages=[];
@@ -114,7 +128,7 @@ check('production compile/runtime/storage failures record normalized codes witho
   h.context.saveProject();const last=h.diagnostics.snapshot().events.at(-1);assert.equal(last.event,'storage.failure');assert.equal(last.code,'storage_quota');assert.equal(last.operation,'project_save');assert.equal(h.diagnostics.serialize().includes('privateStudentSolution'),false);assert.equal(h.diagnostics.serialize().includes('private student'),false);
 });
 after(()=>{
-  const files=['src/studio-diagnostics-v17.js','src/main.js','src/motor-telemetry-v19.js','src/program-runtime-v14.js','src/manipulator-v15.js','src/manipulator-inputs-v20.js','qa/main-dependencies-v17.mjs','qa/diagnostics-v17.test.mjs'];
+  const files=['src/studio-settings-v26.js','src/ui-kit.js','src/studio-diagnostics-v17.js','src/main.js','src/motor-telemetry-v19.js','src/program-runtime-v14.js','src/manipulator-v15.js','src/manipulator-inputs-v20.js','qa/main-dependencies-v17.mjs','qa/diagnostics-v17.test.mjs'];
   const sourceSha256=Object.fromEntries(files.map(file=>[file,crypto.createHash('sha256').update(fs.readFileSync(new URL('../'+file,import.meta.url))).digest('hex')]));
-  fs.writeFileSync(new URL('../assets/validation/diagnostics-v17.json',import.meta.url),JSON.stringify({revision:17,suite:'diagnostics',passed:checks.length,failed:failures.length,checks,failures,sourceSha256,memoryOnly:true,actualProductionLifecycle:true,DOMEvents:true,browserDownloadDialog:false,automaticNetworkTransmission:false},null,2)+'\n');
+  fs.writeFileSync(new URL('../assets/validation/diagnostics-v17.json',import.meta.url),JSON.stringify({revision:17,suite:'diagnostics',passed:checks.length,failed:failures.length,checks,failures,sourceSha256,memoryOnly:true,actualProductionLifecycle:true,actualAvatarSettingsPath:true,actualProductionDownloadBlob:true,DOMEvents:true,browserDownloadDialog:false,automaticNetworkTransmission:false},null,2)+'\n');
 });

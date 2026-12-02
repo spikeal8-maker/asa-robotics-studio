@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "review": [
+    "Exactly six social destinations and two project destinations are added as static HTTPS links. Existing profile/Studio/Lab/issues/app links and author text remain.",
+    "All links use the existing external() helper, preserving target=_blank and rel=noopener noreferrer. No external images, embedded frames, automatic requests, payment form or inferred donation destination is added.",
+    "Support offers follow/share/feedback/contact through the owner-provided Telegram URL. Unconfirmed YouTube and Boosty destinations remain excluded in provenance.",
+    "The entire createStudioSettingsV26 controller is byte-identical to reviewed 5889b64f implementation: focus, keyboard, clipboard, inert ownership, action callbacks and disposal do not change.",
+    "CSS adds a scoped social grid with three minmax(0,1fr) columns, two below 480px, and wrapped links. Existing panel overflow and persistent footer remain; this source inspection is not a new native geometry result.",
+    "The previous set-membership test compared raw 'https://ii-busi.ru' to normalized HTMLAnchorElement.href 'https://ii-busi.ru/'. Normalizing the allowed URLs is correct; it preserves protocol/target/rel checks and additionally asserts the exact six social destinations plus both project destinations."
+  ],
+  "reviewer": "/root/reviewer",
+  "recordedAtUtc": "2026-12-02T14:29:33.160132+00:00",
+  "verdict": "N5_SOCIAL_EXTENSION_SCOPED_SOURCE_REVIEW_PASS_FINAL_BUILD_UI_PENDING",
+  "bindings": [
+    {
+      "path": "src/studio-settings-v26.js",
+      "sha256": "b1380d2cd8f75e80f9beb1248f819e5644ad701f8c84230d820c2e51d656373f",
+      "bytes": 14545
+    },
+    {
+      "path": "src/studio-settings-v26.css",
+      "sha256": "d31f64282a6569028dfec37a1fcd5900afa90295e39952885995786911ff7585",
+      "bytes": 7393
+    },
+    {
+      "path": "qa/studio-settings-v26.test.mjs",
+      "sha256": "1ebf1b2a4497fd564c63beecd732e46e6d5ed5d1e1ecf2382f077f7be3a28596",
+      "bytes": 15444
+    },
+    {
+      "path": "assets/validation/studio-settings-v26.json",
+      "sha256": "c459932db72ef4250b9d4aaa6bace413fc003fc854cdff8dcc8ce0c9f712f5e0",
+      "bytes": 3359
+    },
+    {
+      "path": "docs/execution/issue7-cloud/n5-public-links-provenance.json",
+      "sha256": "210213acbf6f986e16eeae408506afc86e3413502c07fbdcb5a396df0b788877",
+      "bytes": 1400
+    },
+    {
+      "path": ".openai/.local/n5-links-tests-after.log",
+      "sha256": "9f11a3d00a1e85645e4e71cf3500a1d737323fde1426d45fcc2bfc0c1b2f4c1f",
+      "bytes": 1892
+    }
+  ],
+  "sourceOfDestinations": "Controller's recorded recovery of exact previously owner-provided public URLs; compared byte-for-byte to the provenance record. Reviewer did not independently verify account ownership or visit the destinations.",
+  "destinations": {
+    "vk": "https://vk.com/spikeal.site",
+    "max": "https://web.max.ru/5708133",
+    "telegram": "https://t.me/spikeal",
+    "rutube": "https://rutube.ru/channel/2420333/",
+    "dzen": "https://dzen.ru/alikinas",
+    "instagram": "https://www.instagram.com/spikea.site/",
+    "izo": "https://izo.alikinas.ru/",
+    "aiRobots": "https://ii-busi.ru"
+  },
+  "checks": {
+    "authorFocusedPassed": 16,
+    "authorFocusedFailed": 0,
+    "independentlyVerifiedSourceBindings": 4,
+    "staleSourceBindings": [],
+    "reviewerReranWriterTests": false
+  },
+  "findings": [],
+  "limits": [
+    "Link liveness and account ownership are not independently certified by this review. Provenance explicitly records which addresses were not live-opened.",
+    "Previous wide/320 screenshots predate these extra links. Final build and native scroll/geometry check must refer to the extended candidate.",
+    "Full gates, exact candidate CI, Sites parity, publication and owner acceptance remain separate."
+  ],
+  "reviewerWrites": [
+    "docs/execution/issue7-cloud/n5-social-extension-review.json"
+  ],
+  "reviewerProductOrQaEdits": false
+}

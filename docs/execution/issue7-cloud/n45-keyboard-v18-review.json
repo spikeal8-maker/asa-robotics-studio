@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/reviewer",
+  "reviewedAt": "2026-12-02T14:45:34.204323+00:00",
+  "verdict": "QA_ONLY_KEYBOARD_V18_DEPENDENCY_REVIEW_PASS_EXACT_FULL_GATE_CI_PENDING",
+  "files": {
+    "qa/robot-start-v18.test.mjs": {
+      "sha256": "f35ad9a2d6b2f4819d6cf3987f6ec32f8f21a13000ebfb3a3329657f9dcf44e3",
+      "bytes": 46461
+    },
+    "assets/validation/robot-start-v18.json": {
+      "sha256": "20f2b189e44f42ca3c89c73295d0b3af2f5708bec7caa886da1ae0947b234e65",
+      "bytes": 6244
+    },
+    "docs/execution/issue7-cloud/n45-keyboard-v18-repair/robot-start-v18.before.mjs": {
+      "sha256": "82d7e4a46aba3f601176f7d8e52b697e653b6acf43c00bcc87a5bae3e1fde959",
+      "bytes": 46438
+    },
+    "docs/execution/issue7-cloud/n45-keyboard-v18-repair/before.json": {
+      "sha256": "02cfd0c5605251d066e238233ae407a3c13631574ea11381498c765a77799dc0",
+      "bytes": 7672
+    },
+    "src/main.js": {
+      "sha256": "d3826114b164f404765d9dc64b6200f2b44941130e432b9a43bf9c082987da4a",
+      "bytes": 139063
+    },
+    "qa/program-main-input-v21.test.mjs": {
+      "sha256": "96a69de5060014c168a2eef963b868e407d7537bc4cb061b56a2fd038d204515",
+      "bytes": 26403
+    }
+  },
+  "exactDelta": "A single VM context property studioSettingsV26:null was added; removing that exact insertion reproduces the saved before bytes.",
+  "before": {
+    "focusedReportPassed": 28,
+    "failed": 1,
+    "error": "ReferenceError: studioSettingsV26 is not defined in extracted global keydown handler."
+  },
+  "after": {
+    "focusedReportPassed": 29,
+    "failed": 0,
+    "sourceBindings": 16,
+    "allCurrent": true
+  },
+  "assertions": {
+    "priorAssertBearingLines": 95,
+    "allRetainedExactly": true
+  },
+  "reasoning": [
+    "The real main initializer declares let savedProjectGuardV25=null,studioSettingsV26=null; the legacy no-modal sensor-keyboard fixture must provide that actual initial state to the extracted handler.",
+    "The handler still tests every field/program/robot/electronics tab with active/inactive view and asserts zero JSDOM event errors and the same expected play calls.",
+    "Actual open-settings modality is separately covered by the real createStudioSettingsV26 controller test in program-main-input-v21; null here does not replace that coverage."
+  ],
+  "findings": [],
+  "limits": [
+    "Source, build, gate and behavior assertions were not changed.",
+    "Reviewer did not rerun writer tests or full gates.",
+    "The older responsive source manifest is now stale by this one QA-only file; its unchanged c35 HTML/UI evidence remains source-identifiable, and final manifest must be refreshed at final freeze.",
+    "No final CI, Sites parity or new publication claim."
+  ],
+  "reviewerMutations": [
+    "Only this separate review receipt."
+  ]
+}

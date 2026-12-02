@@ -9,14 +9,15 @@ import {createProgramV14} from '../src/program-editor-v14.js';
 import {createFieldWorkspaceManager} from '../src/field-manager-ui-v12.js';
 import {confirmProjectTransitionV25} from '../src/project-confirmation-v25.js';
 import {programCodeKeyV17} from '../src/program-ui-state-v17.js';
+import {parseProjectFileV26,PROJECT_FILE_LIMIT_V26} from '../src/project-file-v26.js';
 
 const modules=['catalog','robot-model','compatibility-v8','custom-parts-v8','layout-settings-v6','field-catalog-v9','field-annotations-v11','program-runtime-v14','physics','manipulator-v15','field-image-v13'];
 const dependencies=Object.assign({},...await Promise.all(modules.map(name=>import('../src/'+name+'.js'))));
-const source=readFileSync('src/main.js','utf8'),checks=[],files=['src/main.js','src/program-editor-v14.js','src/project-saved-state-v25.js','src/project-confirmation-v25.js','src/field-manager-ui-v12.js','src/project-shortcuts-v17.js','qa/main-dependencies-v17.mjs','qa/project-transitions-v25.test.mjs'];
+const source=readFileSync('src/main.js','utf8'),checks=[],files=['src/main.js','src/program-editor-v14.js','src/project-saved-state-v25.js','src/project-confirmation-v25.js','src/field-manager-ui-v12.js','src/project-shortcuts-v17.js','src/project-file-v26.js','qa/main-dependencies-v17.mjs','qa/project-transitions-v25.test.mjs'];
 const tick=()=>new Promise(resolve=>setTimeout(resolve,0)),plain=value=>JSON.parse(JSON.stringify(value));
 const check=(name,fn)=>test(name,async()=>{try{await fn();checks.push({name,passed:true});}catch(error){checks.push({name,passed:false,error:error.message});throw error;}});
 function actual(name){
- const start=source.indexOf('function '+name+'(');assert.ok(start>=0,name);
+ const asyncStart=source.indexOf('async function '+name+'('),start=asyncStart>=0?asyncStart:source.indexOf('function '+name+'(');assert.ok(start>=0,name);
  for(let end=source.indexOf('\n',start);end>=0;end=source.indexOf('\n',end+1)){const candidate=source.slice(start,end);try{new vm.Script('('+candidate+')');return candidate;}catch(error){if(!(error instanceof SyntaxError))throw error;}}
  throw Error('Cannot extract '+name);
 }
@@ -113,10 +114,11 @@ check('Undo of an independent Python replacement preserves running Blocks graph 
  }finally{h.close();}
 });
 function importHarness(){
- const h=harness(),start=source.indexOf("$('#import-file').addEventListener('change',async e=>{"),end=source.indexOf('\n});',start)+4;
- assert.ok(start>=0&&end>start,'actual import-file change handler');
+ const h=harness(),listener=source.split('\n').find(line=>line.startsWith("$('#import-file').addEventListener('change'")),sequence=source.split('\n').find(line=>line.startsWith('let importProjectSequenceV26='));
+ assert.ok(listener&&sequence,'actual import-file change handler and request sequence');
+ Object.assign(h.context,{parseProjectFileV26,PROJECT_FILE_LIMIT_V26});
  h.context.renderShell=()=>h.editor.setState(h.state);
- vm.runInContext(source.slice(start,end),h.context);
+ vm.runInContext(sequence+'\n'+actual('importProjectFileV26')+'\n'+listener,h.context);
  h.importFile=async project=>{
   const text=JSON.stringify(project),input=h.$('#import-file');Object.defineProperty(input,'files',{configurable:true,value:[{name:'project.asa.json',size:Buffer.byteLength(text),text:async()=>text}]});
   input.dispatchEvent(new h.dom.window.Event('change',{bubbles:true}));await tick();await tick();
@@ -136,23 +138,23 @@ async function working(h){
 check('actual import input Cancel preserves the full working project, visible text and selection',async()=>{
  const h=importHarness();try{
   const before=await working(h),saved=h.store.get('asa-robotics-studio-v17'),selection=[h.$('.ps-code').selectionStart,h.$('.ps-code').selectionEnd];await h.importFile(incoming(h));assert.match(h.$('.project-transition-v25').textContent,/Весь проект/);assert.deepEqual(plain(h.call('projectData')),before);
-  await h.choose('cancel');assert.deepEqual(plain(h.call('projectData')),before);assert.equal(h.store.get('asa-robotics-studio-v17'),saved);assert.equal(h.$('.ps-code').value,'# unsaved original · оставить при отмене\n');assert.deepEqual([h.$('.ps-code').selectionStart,h.$('.ps-code').selectionEnd],selection);assert.equal(h.messages.includes('Проект открыт'),false);
+  await h.choose('cancel');assert.deepEqual(plain(h.call('projectData')),before);assert.equal(h.store.get('asa-robotics-studio-v17'),saved);assert.equal(h.$('.ps-code').value,'# unsaved original · оставить при отмене\n');assert.deepEqual([h.$('.ps-code').selectionStart,h.$('.ps-code').selectionEnd],selection);assert.equal(h.messages.includes('Проект открыт из файла'),false);
  }finally{h.close();}
 });
 check('actual import input Save persists the exact outgoing project before replacing it with independent incoming sources and bank',async()=>{
  const h=importHarness();try{
   const before=await working(h),replacement=incoming(h);await h.importFile(replacement);await h.choose('save');await tick();
-  assert.deepEqual(JSON.parse(h.store.get('asa-robotics-studio-v17')),before);assert.equal(h.state.name,replacement.name);assert.equal(h.state.field.width,4);assert.equal(h.state.robot.powerSwitchOn,false);assert.equal(h.state.circuit.motorLeft,false);assert.equal(h.state.program.mode,'cpp');assert.equal(h.state.program.codeDrafts['mobile:simple:cpp'].text,'// incoming C++ independent\n');assert.equal(h.state.program.codeDrafts['mobile:simple:python'].text,'# incoming Python independent\n');assert.equal(h.state.robotProgramBank['arm-parallel'].codeDrafts['arm-parallel:simple:python'].text,'# incoming arm family\n');assert.equal(h.state.sim.running,false);assert.equal(h.run('history.length'),0);assert.equal(h.run('future.length'),0);assert.ok(h.run('savedProjectGuardV25.changed({all:true}).length')>0,'import is current work until a later explicit save');assert.equal(h.messages.at(-1),'Проект открыт');
+  assert.deepEqual(JSON.parse(h.store.get('asa-robotics-studio-v17')),before);assert.equal(h.state.name,replacement.name);assert.equal(h.state.field.width,4);assert.equal(h.state.robot.powerSwitchOn,false);assert.equal(h.state.circuit.motorLeft,false);assert.equal(h.state.program.mode,'cpp');assert.equal(h.state.program.codeDrafts['mobile:simple:cpp'].text,'// incoming C++ independent\n');assert.equal(h.state.program.codeDrafts['mobile:simple:python'].text,'# incoming Python independent\n');assert.equal(h.state.robotProgramBank['arm-parallel'].codeDrafts['arm-parallel:simple:python'].text,'# incoming arm family\n');assert.equal(h.state.sim.running,false);assert.equal(h.run('history.length'),0);assert.equal(h.run('future.length'),0);assert.ok(h.run('savedProjectGuardV25.changed({all:true}).length')>0,'import is current work until a later explicit save');assert.equal(h.messages.at(-1),'Проект открыт из файла');
  }finally{h.close();}
 });
 check('actual import input Discard replaces the requested complete project without writing over the last durable save',async()=>{
  const h=importHarness();try{
-  await working(h);const saved=h.store.get('asa-robotics-studio-v17'),replacement=incoming(h);await h.importFile(replacement);await h.choose('discard');await tick();assert.equal(h.store.get('asa-robotics-studio-v17'),saved);assert.equal(h.state.name,replacement.name);assert.equal(h.state.field.width,4);assert.equal(h.state.program.codeDrafts['mobile:simple:python'].text,'# incoming Python independent\n');assert.equal(h.state.robotProgramBank['arm-parallel'].codeDrafts['arm-parallel:simple:python'].text,'# incoming arm family\n');assert.equal(h.state.sim.running,false);assert.equal(h.messages.at(-1),'Проект открыт');
+  await working(h);const saved=h.store.get('asa-robotics-studio-v17'),replacement=incoming(h);await h.importFile(replacement);await h.choose('discard');await tick();assert.equal(h.store.get('asa-robotics-studio-v17'),saved);assert.equal(h.state.name,replacement.name);assert.equal(h.state.field.width,4);assert.equal(h.state.program.codeDrafts['mobile:simple:python'].text,'# incoming Python independent\n');assert.equal(h.state.robotProgramBank['arm-parallel'].codeDrafts['arm-parallel:simple:python'].text,'# incoming arm family\n');assert.equal(h.state.sim.running,false);assert.equal(h.messages.at(-1),'Проект открыт из файла');
  }finally{h.close();}
 });
 check('actual import input failed Save keeps the full current project and retries from the last successful baseline',async()=>{
  const h=importHarness();try{
-  const before=await working(h),saved=h.store.get('asa-robotics-studio-v17'),replacement=incoming(h);h.setStorageFailure(true);await h.importFile(replacement);await h.choose('save');await tick();assert.deepEqual(plain(h.call('projectData')),before);assert.equal(h.store.get('asa-robotics-studio-v17'),saved);assert.equal(h.$('.ps-code').value,'# unsaved original · оставить при отмене\n');assert.match(h.messages.at(-1),/Не удалось сохранить/);assert.equal(h.messages.includes('Проект открыт'),false);
+  const before=await working(h),saved=h.store.get('asa-robotics-studio-v17'),replacement=incoming(h);h.setStorageFailure(true);await h.importFile(replacement);await h.choose('save');await tick();assert.deepEqual(plain(h.call('projectData')),before);assert.equal(h.store.get('asa-robotics-studio-v17'),saved);assert.equal(h.$('.ps-code').value,'# unsaved original · оставить при отмене\n');assert.match(h.messages.at(-1),/Не удалось сохранить/);assert.equal(h.messages.includes('Проект открыт из файла'),false);
   h.setStorageFailure(false);await h.importFile(replacement);assert.ok(h.$('.project-transition-v25'));await h.choose('cancel');assert.deepEqual(plain(h.call('projectData')),before);
  }finally{h.close();}
 });

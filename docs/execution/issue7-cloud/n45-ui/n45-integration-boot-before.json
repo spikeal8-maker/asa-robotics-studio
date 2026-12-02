@@ -1,0 +1,36 @@
+{
+  "initialIntegrationBoot": {
+    "status": "FAIL",
+    "observed": "HTML parser displays tail of bootstrap; application does not start",
+    "ax": "Browser tab: 11, Title: \"ASA Robotics Studio · v24\", URL: \"http://127.0.0.1:4173/\".\n1 AXWebArea ASA Robotics Studio · v24, URL: 127.0.0.1:4173/\n\t2 text `.replace(\"__ASA_PACKED_RUNTIME_V26__\",()=>i).replace(\"__ASA_BOOTSTRAP_V26__\",()=>e);let t=document.getElementById(\"app\");t.innerHTML='\n\t3 container\n\t\t4 text ASA LAB \\u041E\\u0442\\u043A\\u0440\\u044B\\u0432\\u0430\\u044E \\u043B\\u0430\\u0431\\u043E\\u0440\\u0430\\u0442\\u043E\\u0440\\u0438\\u044E\\u2026\n\t5 text ';try{let o=Uint8Array.from(atob(i),x=>x.charCodeAt(0)),n;if(typeof DecompressionStream==\"function\")try{n=await new Response(new Blob([o]).stream().pipeThrough(new DecompressionStream(\"gzip\"))).text()}catch{n=K(V(o))}else n=K(V(o));let d=document.createElement(\"script\");d.textContent=n,document.body.appendChild(d),d.remove()}catch(o){console.error(o),t.textContent=\"\\u041D\\u0435 \\u0443\\u0434\\u0430\\u043B\\u043E\\u0441\\u044C \\u043E\\u0442\\u043A\\u0440\\u044B\\u0442\\u044C \\u043B\\u0430\\u0431\\u043E\\u0440\\u0430\\u0442\\u043E\\u0440\\u0438\\u044E: \"+o.message}})();})();\n\nThe focused UI element is 1 AXWebArea ASA Robotics Studio · v24, URL: 127.0.0.1:4173/",
+    "parser": {
+      "scripts": [
+        {
+          "end": "WLsfVcTvFDTusxfu21fmAna05DpKnXcxuQxnybXz25jFD5/OCcOKOOaC6W0JzDy39/qVRNIg3SEjZtDA3h8c7+Wb0UdhLLF5zjXpCoR9DjkT1xKHCqHX0GdlfMUV4C+V4kz3BWkgLs72J8hr/1n0wrvbA8cBlMrBSje37pTGl1F8A9YGexLdmxZ5e+u2JNvypzwbFksVHUxM02ve3CK8g9i7+1b35tb1usLJIOnaCC8tqOPLpT7vkpROlWlHyS9AmSGceQGkTIB9eBTFY9NIsqI2hTE1yAL/dQI2WZIopOwOJKVSWgRZQQCgzXKEgSoDIRWFAwL6ab3m29veYavRYMb/t7cARri43dkhMb2d0ST1JsENNuJV7N9Qc/IJEiVW3Ol6B1nr/enUZvvkmoPW1L+ikCM9Mxuy8JS6Z0PQOxQbWwuwJI6DZIo4hq6cCh1OYtxqd8zTukpFiTDoyY9DB2e/Vrl48M49xoXsqpoIgO9Zdgb/wgknBDZjfnjI+AIqGQV8eXsUUiHb4fPNBPQKtpmbCwxbcX7Y5wdgcgmdmzgXtytr9S1OiYjbnyWQpwKPhivLtLr/5/8DVe1YaIg3BwI=",
+          "id": "asa-payload-v15",
+          "length": 11228200
+        },
+        {
+          "end": "/(&|\\?)_cacheOverride=\\d+/, '');\n\t\t\t\t\t\telem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());\n\t\t\t\t\t}\n\t\t\t\t\thead.appendChild(elem);\n\t\t\t\t}\n\t\t\t}\n\t\t\tvar protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';\n\t\t\tvar address = protocol + window.location.host + window.location.pathname + '/ws';\n\t\t\tvar socket = new WebSocket(address);\n\t\t\tsocket.onmessage = function(msg) {\n\t\t\t\tif (msg.data == 'reload') window.location.reload();\n\t\t\t\telse if (msg.data == 'refreshcss') refreshCSS();\n\t\t\t};\n\t\t\tconsole.log('Live reload enabled.');\n\t\t})();\n\t}\n\t// ]]>\n",
+          "id": "",
+          "length": 352027
+        }
+      ],
+      "visibleTail": "`.replace(\"__ASA_PACKED_RUNTIME_V26__\",()=>i).replace(\"__ASA_BOOTSTRAP_V26__\",()=>e);let t=document.getElementById(\"app\");t.innerHTML='\nASA LAB\n\n\\u041E\\u0442\\u043A\\u0440\\u044B\\u0432\\u0430\\u044E \\u043B\\u0430\\u0431\\u043E\\u0440\\u0430\\u0442\\u043E\\u0440\\u0438\\u044E\\u2026\n\n';try{let o=Uint8Array.from(atob(i),x=>x.charCodeAt(0)),n;if(typeof DecompressionStream==\"function\")try{n=await new Response(new Blob([o]).stream().pipeThrough(new DecompressionStream(\"gzip\"))).text()}catch{n=K(V(o))}else n=K(V(o));let d=document.createElement(\"script\");d.textContent=n,document.body.appendChild(d),d.remove()}catch(o){console.error(o),t.textContent=\"\\u041D\\u0435 \\u0443\\u0434\\u0430\\u043B\\u043E\\u0441\\u044C \\u043E\\u0442\\u043A\\u0440\\u044B\\u0442\\u044C \\u043B\\u0430\\u0431\\u043E\\u0440\\u0430\\u0442\\u043E\\u0440\\u0438\\u044E: \"+o.message}})();})();"
+    },
+    "errors": [
+      {
+        "level": "error",
+        "message": "Error sending browser metadata to extension: Object",
+        "timestamp": "2026-12-02T14:02:22.487Z",
+        "url": "chrome-extension://kcdongibgcplmaagnmgpjhpjgmmaaaaa/content-script.bundle.js"
+      },
+      {
+        "level": "error",
+        "message": "SyntaxError: Unexpected end of input",
+        "timestamp": "2026-12-02T14:02:22.647Z",
+        "url": "http://127.0.0.1:4173/"
+      }
+    ]
+  }
+}

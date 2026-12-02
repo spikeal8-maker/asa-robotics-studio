@@ -1,0 +1,298 @@
+{
+  "schemaVersion": 1,
+  "review": "N45 integrated full project files, settings and canonical HTML",
+  "reviewer": "/root/reviewer",
+  "recordedAtUtc": "2026-12-02T14:09:12.016148+00:00",
+  "verdict": "N45_SCOPED_INTEGRATION_SOURCE_REVIEW_PASS_NATIVE_UI_AND_RELEASE_PENDING",
+  "worktree": "/workspace/scratch/1433fe7b14d1/studio-issue7",
+  "baseCommit": "4ef4e22d3fefab80624755f4c9ef3e59c8f52217",
+  "authority": "Read-only independent review requested by controller; only this review receipt is written. Product, tests, reports and build were not edited by reviewer.",
+  "sourceBindings": [
+    {
+      "path": "src/main.js",
+      "bytes": 139063,
+      "sha256": "d3826114b164f404765d9dc64b6200f2b44941130e432b9a43bf9c082987da4a"
+    },
+    {
+      "path": "src/project-file-v26.js",
+      "bytes": 9430,
+      "sha256": "4d49184235d6908ca80e9605cd88e3945d977eeae6902bf93cf0c027bb7d0b6b"
+    },
+    {
+      "path": "src/studio-settings-v26.js",
+      "bytes": 13296,
+      "sha256": "5889b64f82828f98ef67154d4498bbd62b1adeebc2e046040fa9124e4d062941"
+    },
+    {
+      "path": "src/studio-settings-v26.css",
+      "bytes": 6946,
+      "sha256": "788178c3a109ae83b2a9e09f16b855517e0528d3433e3bffad5b283ab1e3b3e3"
+    },
+    {
+      "path": "build.mjs",
+      "bytes": 5914,
+      "sha256": "93bff4d0f2353e49df79f8d9f29758d295546940892a571355de4ba43951055a"
+    },
+    {
+      "path": "qa/standalone-download-v26.test.mjs",
+      "bytes": 9487,
+      "sha256": "06fcc6cec09079d981514d1fcf5206833b10a7c91eb8f977ccab27b15665cbf1"
+    },
+    {
+      "path": "qa/project-file-v26.test.mjs",
+      "bytes": 31692,
+      "sha256": "509b1e4b3a96bc838c67f8263c8bab5ba44fbc186cdee129b4d603f61ba36ce3"
+    },
+    {
+      "path": "qa/project-transitions-v25.test.mjs",
+      "bytes": 24037,
+      "sha256": "52c71fbb368c2ae540ed70b700b54d89c93260db22459f15c203571825f7d66d"
+    },
+    {
+      "path": "qa/studio-settings-v26.test.mjs",
+      "bytes": 14856,
+      "sha256": "9d19dd053cb821ac649e5d65d24066ff90a4d90a55f3a6212f8f9f6b300d4416"
+    },
+    {
+      "path": "package.json",
+      "bytes": 5882,
+      "sha256": "75065383564b4c7acb0a6211d47a5e83daa0edd768e771242c8e9e016f662c49"
+    },
+    {
+      "path": "docs/delivery/gates.json",
+      "bytes": 5790,
+      "sha256": "a2a3ed059e96fa1220dd6608aaba4bfa9ff84ed8e508a2101a39b867eae2baf2"
+    }
+  ],
+  "priorScopedReviews": [
+    {
+      "path": "docs/execution/issue7-cloud/n4-review.json",
+      "bytes": 16316,
+      "sha256": "9ef9ca98482c800c412ff3b3fad492063e6cde4e846a85114090e299d828ee34"
+    },
+    {
+      "path": "docs/execution/issue7-cloud/n5-review.json",
+      "bytes": 8300,
+      "sha256": "9d3765a0a8859e2f3e4a5e4da4a78de074ea68427cdc21971de67030629c3892"
+    }
+  ],
+  "reviewedIntegration": [
+    "Current main differs from independently reviewed N4 main only by the N5 import/singleton, header avatar/file-only menu, settings dispatch, renderShell cleanup, Ctrl+S/general keyboard guards and non-persisted pagehide disposal.",
+    "All eight listed project-file and persistence functions are byte-identical to reviewed N4; strict project helper is byte-identical. Full project import still prepares/validates before the all-project saved-work guard and respects sequence cancellation, save failure, cancellation and outgoing durable baseline.",
+    "N5 settings JavaScript and tests are byte-identical to reviewed isolated candidate. Integrated CSS adds only the scoped 26px header avatar rule; real geometry remains a separate browser check.",
+    "Real main settings action creates one lazy controller. File menu is restricted to save project/open project/download standalone. Settings callbacks close the dialog and restore background inert/focus state before the existing host action runs.",
+    "Main renderShell closes settings and file menu before replacing the shell. Ctrl/Cmd+S is consumed while settings or project confirmation is mounted; other main keyboard actions stop while settings is open. Non-persisted pagehide disposes settings; bfcache pagehide preserves it.",
+    "Build appends settings CSS; package test:v26 includes the three new QA suites, npm test invokes test:v26, repository simulation gate invokes npm test, and three required evidence paths are added. Existing gates/policy/acceptance requirements are not removed."
+  ],
+  "fileHandlerEquality": [
+    {
+      "name": "downloadBlob",
+      "identical": true,
+      "sha256": "6b8bda0357de5829ec85bf4e4aaa99952049e86b0e6679f0ed2ef5c3931b5c66"
+    },
+    {
+      "name": "downloadProjectFileV26",
+      "identical": true,
+      "sha256": "1f1e9582d78d1dc9ae0bcb9495762efc883a465014963a2fe8943aaf1631213f"
+    },
+    {
+      "name": "downloadStandaloneV26",
+      "identical": true,
+      "sha256": "1dea4d0ff19da23a1e171986ee9f9b9dfda7d8fa29aac2766ddb3f016ea43fb8"
+    },
+    {
+      "name": "importProjectFileV26",
+      "identical": true,
+      "sha256": "dfa96d5e3760f723ae3a5946dbffdb5ee9284c4111e301a9f5f6bd6f2da7b9bd"
+    },
+    {
+      "name": "saveProject",
+      "identical": true,
+      "sha256": "c1ae631e7db5cafb5ff87d312a02272062e5d88416deee09140570e2e5b29749"
+    },
+    {
+      "name": "validateProject",
+      "identical": true,
+      "sha256": "9318ececde1477c2fb509cb529a14df55ea3e50b53eaff51dbcebbc033c7c58c"
+    },
+    {
+      "name": "projectData",
+      "identical": true,
+      "sha256": "2c8188e9d220b48529178123d0b734ce3738106f524388b5151843bf6afae2f4"
+    },
+    {
+      "name": "compactRobot",
+      "identical": true,
+      "sha256": "f133b6b40740ece364398ebbf35e131bf0a1ab931703d5161d42a2161649f2b5"
+    }
+  ],
+  "independentInMemoryBoundaryProbe": {
+    "kind": "independent-in-memory-actual-main-settings-boundary",
+    "mainSha256": "d3826114b164f404765d9dc64b6200f2b44941130e432b9a43bf9c082987da4a",
+    "passes": 5,
+    "checks": [
+      "Ctrl+S suppressed while settings is open; Escape only closes settings; focus/inert restored",
+      "four actual host callbacks run once after settings cleanup; help/model focus reaches their dialog",
+      "file-only menu, renderShell cleanup, and singleton reopening",
+      "Ctrl+S/header/menu map to file save, HTML remains separate, dirty-confirmation blocks shortcut",
+      "persisted pagehide retains settings; final pagehide disposes with no inert residue"
+    ],
+    "jsdomErrors": [],
+    "productWrites": 0,
+    "browserClaim": false,
+    "limits": [
+      "actual dispatch/listeners/menu/renderShell/settings/shortcut executed; render/physics/workspace and file download bodies observed with stubs",
+      "not native layout, file picker, physical touch, CI or release"
+    ]
+  },
+  "probeCaveat": "An initial reviewer fixture omitted a pre-existing delegated removeSlot binding and emitted JSDOM errors. After supplying the existing dependency and asserting the entire JSDOM error list is empty, the same actual-source boundary checks passed. No product fix was made for this fixture omission.",
+  "managedPreviewBootstrapIssue": {
+    "origin": "Controller native browser startup failure followed by independent source review, not inferred from passing DOM tests.",
+    "beforeEvidence": {
+      "path": "/workspace/shared/studio-issue7-ui/n45-integration-boot-before.json",
+      "sha256": "f2259d1f1cc56f94fb4ddbecb464b81bcc60322e3ad8a2ddb7d9d467ed94e3db",
+      "bytes": 4235
+    },
+    "symptom": "Managed live-server injection at the first literal closing body tag split the JavaScript-embedded raw shell; the bootstrap tail became visible and the app did not start.",
+    "fixReviewed": "Build embeds the immutable shell as UTF-8 base64 and decodes via existing fflate strFromU8 before canonical payload/bootstrap replacements. The bootstrap no longer contains raw shell closing-body markers.",
+    "regression": "Actual generated bootstrap is parsed after controlled live-reload insertion at the first closing body, then executed with the runtime entry blocked; exact clean HTML equals all four build artifacts and excludes injected reload code.",
+    "status": "SOURCE_FIX_AND_FOCUSED_REGRESSION_REVIEW_PASS_NATIVE_BROWSER_RETAKE_SEPARATE",
+    "limitations": "This regression executes bootstrap with application entry insertion observed; it does not execute the full bundled application or prove native download completion."
+  },
+  "testEvidence": {
+    "origin": "Controller-run frozen focused receipts independently read and hash-checked; reviewer did not rerun writer tests.",
+    "passed": 72,
+    "failed": 0,
+    "reports": [
+      {
+        "path": "assets/validation/project-file-v26.json",
+        "bytes": 7830,
+        "sha256": "7aee5458274de3d4f12765090aa679cdd720589e5f2bcc25532328e632356002",
+        "passed": 27,
+        "failed": 0,
+        "bindingsIndependentlyChecked": 33,
+        "staleBindings": []
+      },
+      {
+        "path": "assets/validation/project-transitions-v25.json",
+        "bytes": 3670,
+        "sha256": "527a335e413b33af34b0a816a3a8e978b3e1fda4786f7bb7b546f9ce58652501",
+        "passed": 15,
+        "failed": 0,
+        "bindingsIndependentlyChecked": 9,
+        "staleBindings": []
+      },
+      {
+        "path": "assets/validation/standalone-download-v26.json",
+        "bytes": 4197,
+        "sha256": "89961a5c4d6010251be65b2210a7adad3f28360cd5c228278bf3d3bb4b3e6983",
+        "passed": 5,
+        "failed": 0,
+        "bindingsIndependentlyChecked": 7,
+        "staleBindings": []
+      },
+      {
+        "path": "assets/validation/studio-settings-v26.json",
+        "bytes": 3359,
+        "sha256": "1471ea5cc2e4d09d4f959f456ca5c4688e9f1f1f71d44ec2f4c00f2e6f5833bb",
+        "passed": 16,
+        "failed": 0,
+        "bindingsIndependentlyChecked": 4,
+        "staleBindings": []
+      },
+      {
+        "path": "assets/validation/studio-layout-v24.json",
+        "bytes": 2101,
+        "sha256": "2e4d7c51612976eedd914f56babadedb565de55a75891c43b73d563882be0a0b",
+        "passed": 9,
+        "failed": 0,
+        "bindingsIndependentlyChecked": 4,
+        "staleBindings": []
+      }
+    ],
+    "sourceBindingsChecked": 57,
+    "staleBindings": []
+  },
+  "buildArtifacts": [
+    {
+      "path": "main.html",
+      "bytes": 12040793,
+      "sha256": "53e4db5f7933a9ecd690bdcfad43f4ea874a676220bea949cc71d292f6990c81"
+    },
+    {
+      "path": "dist/index.html",
+      "bytes": 12040793,
+      "sha256": "53e4db5f7933a9ecd690bdcfad43f4ea874a676220bea949cc71d292f6990c81"
+    },
+    {
+      "path": "dist/ASA-Robotics-Studio.html",
+      "bytes": 12040793,
+      "sha256": "53e4db5f7933a9ecd690bdcfad43f4ea874a676220bea949cc71d292f6990c81"
+    },
+    {
+      "path": "dist/ASA-Robotics-Studio-v24.html",
+      "bytes": 12040793,
+      "sha256": "53e4db5f7933a9ecd690bdcfad43f4ea874a676220bea949cc71d292f6990c81"
+    }
+  ],
+  "buildBinding": {
+    "sourceDigest": "a6a89f229f6fc0ab4d7ed0eaa7796d988166b31846328d74f54d9d5f357a006d",
+    "sourceCount": 721,
+    "committedArtifact": "CHECKED_BY_CI"
+  },
+  "unchangedFromN123": [
+    {
+      "path": "src/project-saved-state-v25.js",
+      "bytes": 7676,
+      "sha256": "a22d8165ff94ff6cfa8de01b4a1f12d7296f95b8041e75994dac3a243b059e12"
+    },
+    {
+      "path": "src/project-confirmation-v25.js",
+      "bytes": 2842,
+      "sha256": "4dd34ca5a828683040a55b23b6316df4393ed50796f5b5db3ab9066deab6734d"
+    },
+    {
+      "path": "src/program-editor-v14.js",
+      "bytes": 70239,
+      "sha256": "6399b806984ef03cd8070811aa9372c9bdd889e4e521025cd36895857b58baa8"
+    },
+    {
+      "path": "src/field-manager-ui-v12.js",
+      "bytes": 17702,
+      "sha256": "f5e74c16935f57b86c0bc3e828197cf2492725fe7f9c4d48803f051e445534fd"
+    },
+    {
+      "path": "src/physics.js",
+      "bytes": 88326,
+      "sha256": "29c0daec1c63ca1542d82e7356316bc35d60c020d373e5990dae6596b0935059"
+    },
+    {
+      "path": "src/scene.js",
+      "bytes": 105395,
+      "sha256": "61d6f6b5b9b9c77443e6ea26ce7ef351d7095ef7a84b6c5df08946f16d80a188"
+    },
+    {
+      "path": "src/program-runtime-v14.js",
+      "bytes": 52929,
+      "sha256": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c"
+    }
+  ],
+  "findings": [],
+  "remainingAcceptance": [
+    "Controller native browser startup after the base64 repair and real wide/narrow settings geometry.",
+    "Native full project file chooser/download/save/open journeys, including exact authored banks/graphs/raster and dirty Cancel/save failure; disk write completion cannot be inferred from anchor.click.",
+    "Final combined canonical gates and exact-commit CI. The separately reported N123 editor-recovery-v17 CI failure is outside this N45 source verdict and is not declared resolved here.",
+    "Final source/build binding, Sites parity, publication and owner acceptance."
+  ],
+  "claims": {
+    "nativeBrowserExecutedByReviewer": false,
+    "physicalTouch": false,
+    "fullRepositoryGatePass": false,
+    "exactFinalCiPass": false,
+    "published": false,
+    "ownerAccepted": false
+  },
+  "reviewerWrites": [
+    "docs/execution/issue7-cloud/n45-integration-review.json"
+  ]
+}

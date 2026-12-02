@@ -1,0 +1,368 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/reviewer",
+  "reviewedAt": "2026-12-02T14:46:19.052207+00:00",
+  "verdict": "SCOPED_FINAL_NATIVE_UI_RESPONSIVE_AND_RESOURCE_EVIDENCE_REVIEW_PASS_RELEASE_CI_AND_SITES_PARITY_PENDING",
+  "candidate": {
+    "htmlSha256": "c35eaab34f22d5e8e91525e6a32016f8fada0854025b9ffb6781bbe5e7ebf629",
+    "htmlBytes": 12042648,
+    "nativeDownloadAndFourCanonicalHtmlFilesByteEqual": true,
+    "responsiveReportSourceDigest": "94c2ef42f2344ad55eb4f021c2cc59fbdc8402596adaf72877d4ec49bf29ee54",
+    "canonicalSourceCount": 721,
+    "canonicalManifestIndependentlyMatchedAtFirstReview": true,
+    "subsequentObservedQaOnlyDelta": [
+      {
+        "path": "qa/robot-start-v18.test.mjs",
+        "reportSha256": "82d7e4a46aba3f601176f7d8e52b697e653b6acf43c00bcc87a5bae3e1fde959",
+        "observedSha256": "f35ad9a2d6b2f4819d6cf3987f6ec32f8f21a13000ebfb3a3329657f9dcf44e3"
+      }
+    ],
+    "sourceBindingQualification": "The initial canonical sourceManifest exactly matched all 721 responsive bindings. Root subsequently fixed one extracted-VM QA dependency; the matching runtime HTML remains byte-identical. This receipt retains the original responsive report binding; root must refresh final canonical manifest after the last QA repair."
+  },
+  "evidenceOrigin": "Root performed real native cloud CUA journeys and saved raw DOM/AX observations and downloads. Reviewer independently read evidence, viewed saved images, compared source/download bytes, matched expected source markers and recomputed recorded arithmetic/geometry. Reviewer did not repeat browser journeys.",
+  "evidence": {
+    "docs/execution/issue7-cloud/n45-final-ui/n45-final-ui.json": {
+      "sha256": "a227605ab872d5e56abfb8d77356b3860937f7f3434b3dd7bc36a718a2085c38",
+      "bytes": 14194
+    },
+    "docs/execution/issue7-cloud/n45-final-ui/n6-native-short.json": {
+      "sha256": "c0dd4e103d72b7bc4dc1cc8da6a01e875d87f22bf58adff26517739903ef019a",
+      "bytes": 65171
+    },
+    "qa/responsive-layout-v24.json": {
+      "sha256": "6e20e3d7c813673dbfb7521852736612861645ffa440f65771bab983698cd7fb",
+      "bytes": 198880
+    },
+    "docs/execution/issue7-cloud/final-responsive/issue7-responsive-cases.json": {
+      "sha256": "751473ad6f60843015c2bb7b20bcda00c54da45e73e0ff16ac4fab8e4b82c263",
+      "bytes": 110747
+    },
+    "docs/execution/issue7-cloud/n45-ui/ui7-full-project-A.expected.json": {
+      "sha256": "a1adeb1f0d6366ffddd5f4fd216c937cd11fc6f356da9c3f5a322e943f3635be",
+      "bytes": 21843
+    },
+    "docs/execution/issue7-cloud/n45-ui/ui7-full-project-A.asa-project.json": {
+      "sha256": "ec2f87dfe39b83962bc1be3464af4413c8f02f4642f1c896b273ba0cf933fb0f",
+      "bytes": 61239
+    },
+    "docs/execution/issue5-cloud/s6-browser/candidate-live-server-suffix.txt": {
+      "sha256": "0c3f0d2ef9db6c6e9578eab3ec38d159d9e4fc17b8de8cd20ea2cc38aa703359",
+      "bytes": 1228
+    },
+    "docs/execution/issue7-cloud/n45-final-ui/issue7-settings-wide-final.jpg": {
+      "sha256": "b659fabe61ff644ba132fdfbe455019969a2c13d28516ece6bf3516c67db330d",
+      "bytes": 115691
+    },
+    "docs/execution/issue7-cloud/n45-final-ui/issue7-socials-phone320-final.jpg": {
+      "sha256": "29cb2ba1a00e63e99e31d26073ab7257a39e06ddb909dc5f09e0ffa2007426b5",
+      "bytes": 28185
+    },
+    "docs/execution/issue7-cloud/n45-final-ui/issue7-settings-phone320-final.jpg": {
+      "sha256": "047875388d616e09bdc8a6f68fad640443f41e495e55ca3c89f28d723a54515e",
+      "bytes": 33224
+    },
+    "docs/execution/issue7-cloud/final-responsive/issue7-workspace-phone390-final.jpg": {
+      "sha256": "2efc2cedb5b158128f9eb6381f95d6e4feb97f376f46b610296465a221411a61",
+      "bytes": 31911
+    },
+    "docs/execution/issue7-cloud/final-responsive/issue7-workspace-wide-final.jpg": {
+      "sha256": "2b794a590399b211799c736f3acce238d2b09ce2c72e77b68b67867d85affc64",
+      "bytes": 80363
+    }
+  },
+  "priorIndependentReviews": {
+    "n45-integration-review.json": {
+      "sha256": "5462b1d8cae14e3a3c010db97485036b542fca50e5fdb1c25972a457ece25173",
+      "bytes": 12982
+    },
+    "n45-ui-review.json": {
+      "sha256": "46d07dfac67968dc39baba3f2e5804ee3549446eed584576b532a84b0b0c48fe",
+      "bytes": 9679
+    },
+    "n45-qa-integration-review.json": {
+      "sha256": "1f9d23ec3e22a17b3b0308f4973c0c5fbc542d23cbc2cbdf941a2f6beacd4f1b",
+      "bytes": 9346
+    },
+    "n5-social-extension-review.json": {
+      "sha256": "77ef4cab312f3a91dcdd3a437e764608b5b528e382c83c36c06b17074af3cf09",
+      "bytes": 3938
+    },
+    "n4-editor-v10-review.json": {
+      "sha256": "f441e82151e147f586a7ea8b62a64ffe43b0cdd5280965bfc174a88132414efc",
+      "bytes": 8960
+    },
+    "n45-keyboard-v18-review.json": {
+      "sha256": "67f35fb1f1f786e7c3415e4c966dfe2ac5b156ad8fd1d471f87503996f6e90f3",
+      "bytes": 2783
+    }
+  },
+  "ui": {
+    "longArmSources": [
+      {
+        "context": "arm-articulated-long:simple:python",
+        "sha256": "a3dde13f0b04dc24622d5758a1387cfe63868475b4c93e648d1e48ad57dd3793",
+        "bytes": 495,
+        "expectedFullTextMatched": true
+      },
+      {
+        "context": "arm-articulated-long:simple:cpp",
+        "sha256": "31d38b82bbc96638610071235e6b5f09ca3b9c0a73d4e655bf0b39b68f3b0e93",
+        "bytes": 227,
+        "expectedFullTextMatched": true
+      },
+      {
+        "context": "arm-articulated-long:arduino:python",
+        "sha256": "5b5df6808a3f0c518405815856182748c4c675079c115925203c715b00ca9c7c",
+        "bytes": 658,
+        "expectedFullTextMatched": true
+      },
+      {
+        "context": "arm-articulated-long:arduino:cpp",
+        "sha256": "818cf66fecc7b85b3024a3f8087f9ecfb0694920000e3b323cd18fe2ee01eddf",
+        "bytes": 1900,
+        "expectedFullTextMatched": true
+      }
+    ],
+    "sixteenContextCoverage": "The prior UI review records twelve accessible contexts; these four long-arm contexts complete the same fixture. Full native downloaded roundtrip preserved all sixteen texts and eight graphs in the prior review.",
+    "layoutReset": {
+      "beforeAfterSourceExact": true,
+      "characters": 1658,
+      "afterCameras": [
+        {
+          "mode": "top",
+          "pressed": "true"
+        },
+        {
+          "mode": "perspective",
+          "pressed": "false"
+        },
+        {
+          "mode": "robot",
+          "pressed": "false"
+        },
+        {
+          "mode": "follow",
+          "pressed": "false"
+        }
+      ],
+      "genericDialogQualification": "Raw after.dialog=true is an unfiltered query for any existing role=dialog, not a visibility test. Root separately clarified its AX after reset contains the app with settings closed. Pre-reset Follow selection is root native-action observation. The raw record is unchanged."
+    },
+    "settingsWide": {
+      "viewport": [
+        1363,
+        936
+      ],
+      "dialog": {
+        "height": 899.3125,
+        "width": 640,
+        "x": 361.5,
+        "y": 18.34375
+      },
+      "documentWidth": 1363,
+      "sixSocialUrlsObserved": true
+    },
+    "settings320": {
+      "viewport": [
+        320,
+        568
+      ],
+      "dialog": {
+        "height": 552,
+        "width": 304,
+        "x": 8,
+        "y": 8
+      },
+      "documentWidth": 320,
+      "nativeScrollTop": 499,
+      "sixSocialRectanglesWithin320ViewportAfterScroll": true,
+      "imageQualification": "The social screenshot is an earlier/different scroll instant showing the first four labels in two columns. All six final button rectangles come from the separate native-scroll DOM record. Do not equate these instants."
+    },
+    "saveBeforeImportQuotaFailure": {
+      "retainedText": "# UI7_QUOTA_PROTECTED_FINAL\narm.wait(0.42)\n",
+      "retainedProjectHeader": "ASA LABRobotics StudioUI7 · полный проект · контроль AПолеРоботЭлектроникаПрограммаЕсть измененияСохранить",
+      "reportedError": [
+        "",
+        "Не удалось сохранить проект в браузере. Все изменения остаются открытыми; проверьте доступ и свободное место в хранилище."
+      ],
+      "origin": "Controller native Save-before-import action with explicit storage-fault injection on the QA page, followed by real editor/error/header observation."
+    },
+    "nativeHtmlDownload": {
+      "returnedPath": "/opt/codex/downloads/ad5f8e1b-52a1-4d71-bc40-bdb91f64a107/9326626e-b4e8-4005-a886-305b363f712a",
+      "sharedPath": "/workspace/shared/studio-issue7-ui/issue7-native-main-final.html",
+      "exactCanonicalMainAndThreeDistCopies": true,
+      "sha256": "c35eaab34f22d5e8e91525e6a32016f8fada0854025b9ffb6781bbe5e7ebf629",
+      "bytes": 12042648
+    }
+  },
+  "responsive": {
+    "rawCases": 14,
+    "programViewportCases": 11,
+    "galleryCases": 3,
+    "fullyWithinViewportNavigationAndActionRectangles": 110,
+    "galleryCardHorizontalBoundsChecked": 111,
+    "cardsPerGallery": 37,
+    "galleryColumnsByWidth": {
+      "390": 2,
+      "768": 2,
+      "1440": 4
+    },
+    "equalFourNavigationTabWidths": true,
+    "documentHorizontalOverflowObserved": false,
+    "rawRecordsExactApartFromDerivedIssuesAndPassed": true,
+    "visualReview": "Wide 1280x720 and narrow 390x844 workspace images inspected. Header/navigation/run/reset fit. Narrow block workspace/editor toolbar use internal scrolling; page-level horizontal overflow is not observed. Gallery lower rows are intentionally vertically scrollable.",
+    "physicalTouchDevice": "NOT_RUN"
+  },
+  "nativeResources": {
+    "recordCount": 4,
+    "probeSha256": "d0c2417b7b3ca28fbb98a8a61253530140c86a958b2f1cde8c1d046d97af9eef",
+    "actualViewport": [
+      1280,
+      720
+    ],
+    "parentViewport": [
+      1363,
+      936
+    ],
+    "dpr": 1,
+    "hardware": "Cloud browser; software CanvasSceneRenderer fallback; not owner GPU",
+    "observedContextTypes": [
+      "2d"
+    ],
+    "rendererQualification": "Software CanvasSceneRenderer is the operator report; raw context metadata does not identify a GPU vendor.",
+    "documentVisible": true,
+    "hasFocus": false,
+    "httpProvenance": {
+      "sha256": "2b2896915f188dba22f61169c7ce7c5c24215d1922b2397b78e610c1eeeaca3b",
+      "bytes": 12043860,
+      "addedPreviewBytes": 1212,
+      "exactReconstructionAllFourWindows": true
+    },
+    "arithmeticAndCompleteness": "Mean=total/count, recorded quantile order, frame/interior counts and active-group/pending counts checked. No recorded trusted DOM events, patch failures, unstored callback frames, dropped PerformanceObserver entries or callback exceptions. Event-boundary completeness remains explicitly limited.",
+    "windows": [
+      {
+        "scenario": "N6-idle-top-open",
+        "elapsedWallMs": 10002,
+        "interiorCallbackBatchCpu": {
+          "count": 67,
+          "totalMs": 161.79999999329448,
+          "meanMs": 2.414925373034246,
+          "minMs": 1.8999999985098839,
+          "maxMs": 4.100000001490116,
+          "p50Ms": 2.399999998509884,
+          "p95Ms": 3,
+          "quantilesComplete": true
+        },
+        "rafSchedulingMeanMs": 144.3323529411765,
+        "pendingCallbacks": 3,
+        "callbackGroups": 3,
+        "domCanvasCount": 3,
+        "visibleByDomCount": 2,
+        "presentationCalls": []
+      },
+      {
+        "scenario": "N6-running-follow-open",
+        "elapsedWallMs": 10027.79999999702,
+        "interiorCallbackBatchCpu": {
+          "count": 56,
+          "totalMs": 4440.999999988824,
+          "meanMs": 79.30357142837185,
+          "minMs": 66.6000000052154,
+          "maxMs": 161.79999999701977,
+          "p50Ms": 72.30000000074506,
+          "p95Ms": 118.40000000223517,
+          "quantilesComplete": true
+        },
+        "rafSchedulingMeanMs": 173.35263157894735,
+        "pendingCallbacks": 3,
+        "callbackGroups": 3,
+        "domCanvasCount": 3,
+        "visibleByDomCount": 2,
+        "presentationCalls": [
+          {
+            "canvasId": 31,
+            "method": "putImageData",
+            "count": 58
+          },
+          {
+            "canvasId": 32,
+            "method": "putImageData",
+            "count": 58
+          }
+        ]
+      },
+      {
+        "scenario": "N6-running-observers-closed",
+        "elapsedWallMs": 10000.300000000745,
+        "interiorCallbackBatchCpu": {
+          "count": 21,
+          "totalMs": 87.09999999776483,
+          "meanMs": 4.1476190475126105,
+          "minMs": 2.2999999970197678,
+          "maxMs": 13.5,
+          "p50Ms": 3.099999997764826,
+          "p95Ms": 11.600000001490116,
+          "quantilesComplete": true
+        },
+        "rafSchedulingMeanMs": 415.0636363636364,
+        "pendingCallbacks": 1,
+        "callbackGroups": 1,
+        "domCanvasCount": 3,
+        "visibleByDomCount": 0,
+        "presentationCalls": []
+      },
+      {
+        "scenario": "N6-running-follow-after-6-complete-tab-and-view-cycles",
+        "elapsedWallMs": 10054.599999997765,
+        "interiorCallbackBatchCpu": {
+          "count": 63,
+          "totalMs": 4523,
+          "meanMs": 71.7936507936508,
+          "minMs": 63.29999999701977,
+          "maxMs": 285.9000000022352,
+          "p50Ms": 65.59999999776483,
+          "p95Ms": 84.39999999850988,
+          "quantilesComplete": true
+        },
+        "rafSchedulingMeanMs": 154.9140625,
+        "pendingCallbacks": 3,
+        "callbackGroups": 3,
+        "domCanvasCount": 3,
+        "visibleByDomCount": 2,
+        "presentationCalls": [
+          {
+            "canvasId": 292,
+            "method": "putImageData",
+            "count": 65
+          },
+          {
+            "canvasId": 293,
+            "method": "putImageData",
+            "count": 65
+          }
+        ]
+      }
+    ],
+    "boundedConclusion": "Closed observers retain three canvas elements with zero visibleByDom; only main RAF remains and no presentation calls occur. Reopened observers after six confirmed complete cycles have three callback groups and three canvas elements, two visible, matching the prior open endpoint. No accumulation of live view groups/DOM-canvas count is observed at these sampled endpoints.",
+    "interruption": "CUA call deadline after third completed sample; incomplete previous cycle count not claimed",
+    "confirmedCompleteCyclesAfterInterruption": 6,
+    "unknownEarlierIncompleteCycles": "Not counted or claimed.",
+    "limits": [
+      "Callback CPU includes application update, sensor work, render and probe overhead; it is not pure renderer/GPU time.",
+      "RAF scheduling cadence is separate from callback CPU.",
+      "The open running windows occur at different times/poses in one session, not a paired benchmark; 79.30 versus 71.79 ms does not prove general speedup.",
+      "Four finite windows and stable endpoint counts do not prove absence of all heap/GPU resource leaks.",
+      "Canvas IDs are session-local and remain below the prior probe cap in these windows.",
+      "No physical phone, owner GPU, real robot or hardware FPS claim."
+    ]
+  },
+  "findings": [],
+  "pendingReleaseConditions": [
+    "Finish exact repository gate and CI; preserve previous failed runs.",
+    "Refresh final source manifest after the last QA-only repair, save and push candidate/recovery metadata.",
+    "Independently compare actual existing Sites source/build/commit/archive before authorized publication.",
+    "Verify the newly published version; owner acceptance requires actual owner confirmation."
+  ],
+  "reviewerMutations": [
+    "Only this separate review receipt; no product/source/QA/build/raw-evidence changes."
+  ]
+}

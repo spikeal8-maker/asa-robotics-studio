@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/reviewer",
+  "reviewedAt": "2026-12-02T14:42:24.866261+00:00",
+  "verdict": "QA_ONLY_EDITOR_V10_FULL_PROJECT_ADAPTATION_REVIEW_PASS_EXACT_FULL_GATE_CI_PENDING",
+  "scope": [
+    "qa/editor-v10.test.mjs",
+    "assets/validation/editor-v10.json"
+  ],
+  "integrationObserved": {
+    "head": "4ef4e22d3fefab80624755f4c9ef3e59c8f52217",
+    "branch": "issue7/program-workflow",
+    "workingTree": "Known root integration work; reviewer wrote only this separate receipt"
+  },
+  "reviewedFiles": {
+    "qa/editor-v10.test.mjs": {
+      "sha256": "1f89674da3eba44a02b90ef751198763d70756cd44e03b37f5b99a9990592832",
+      "bytes": 30786
+    },
+    "assets/validation/editor-v10.json": {
+      "sha256": "7da48ed0592b7d20e7a6072a029eff949310af7ad78372fab1adce197931b1f9",
+      "bytes": 5081
+    }
+  },
+  "evidence": {
+    ".openai/.local/n4-editor-v10/handoff.json": {
+      "sha256": "5416c41e28756f37677c801fd51956f416fb118c8705c52ecd3b2fc00294df6b",
+      "bytes": 4215
+    },
+    ".openai/.local/n4-editor-v10/repair.patch": {
+      "sha256": "4ae11a4ed1ea87fff411ee2fc03b6354d8428e5e0a545d8f41417abf5cf23577",
+      "bytes": 17946
+    },
+    ".openai/.local/n4-editor-v10/editor-v10.test.mjs.before": {
+      "sha256": "2e9d9138c189940c178b856bd8a2757dd75635efa8da55b4d0827724a4ab0f53",
+      "bytes": 26703
+    },
+    ".openai/.local/n4-editor-v10/before.json": {
+      "sha256": "59f10ea69343e56274be9ce9f1f1595a09125f5e91a5da190451a1fdcd683c11",
+      "bytes": 6788
+    },
+    ".openai/.local/n4-editor-v10/before.log": {
+      "sha256": "a62aa22c6beab4ce6ce7c149294a639ef6ff8b2fc0b558ca891c68a84b0120fb",
+      "bytes": 4768
+    },
+    ".openai/.local/n4-editor-v10/runtime-baseline-diagnostic.json": {
+      "sha256": "e17a302e6dd79309572675544234c452f3fe19839e6bd5f1e4c4dcf5f59e0c21",
+      "bytes": 5623
+    },
+    ".openai/.local/n4-editor-v10/diagnostic.log": {
+      "sha256": "e4143ebc314058ee5b5682999e63793f10a813e2de17c982d15e1a15cfd18c20",
+      "bytes": 3055
+    },
+    ".openai/.local/n4-editor-v10/final.log": {
+      "sha256": "76baca22a92526e27c1804806354e28c8c8c8a7fab8eb1bca8857e578a0654b5",
+      "bytes": 2411
+    }
+  },
+  "observedFailures": {
+    "before": {
+      "passed": 19,
+      "failed": 3,
+      "cause": "The extracted VM lacked actual downloadProjectFileV26."
+    },
+    "intermediate": {
+      "passed": 21,
+      "failed": 1,
+      "cause": "Synthetic authored baseline copied runtime vx/vy/vz from a rotate helper; full serializer refused silent data loss."
+    },
+    "finalAuthorRun": {
+      "passed": 22,
+      "failed": 0,
+      "sourceBindings": 22,
+      "allMatchRootIntegration": true
+    }
+  },
+  "assertionAudit": {
+    "oldAssertBearingLines": 91,
+    "retainedExactAsSubstring": 87,
+    "changedLines": [
+      "assert.equal(h.downloads.length, 1); assert.equal(h.downloads[0].name, 'ASA-Robot-Project-v19.json');",
+      "assert.equal(data.studentBlockProgramsExcluded, true);",
+      "assert.equal(data.program.workspace, null); assert.deepEqual(data.program.workspaces, {});",
+      "assert.equal(Object.hasOwn(data, 'robotProgramBank'), false);"
+    ],
+    "meaning": "Only superseded filename/envelope/student graph-exclusion expectations were replaced with the owner-authorized full project format. Pose/material/mass/source/live state checks remain; exact full project, bank, browser copy and saved baseline assertions were added."
+  },
+  "independentProbe": {
+    "mode": "Read-only, in-memory Node import of actual production rotateFieldObjectQuarter, cleanAuthoredFieldObjectV18 and addAuthoredFieldObjectV18; did not run the writer QA suite.",
+    "passed": true,
+    "removedKeys": [
+      "vx",
+      "vy",
+      "vz"
+    ],
+    "actualPublicAddBoundaryEqual": true,
+    "liveObjectUnchanged": true,
+    "authorPropertiesChecked": [
+      "variantId",
+      "x",
+      "y",
+      "z",
+      "quaternion",
+      "physicsPosition",
+      "editLocked",
+      "locked",
+      "color",
+      "material",
+      "massMode",
+      "mass",
+      "infillPercent"
+    ]
+  },
+  "findings": [],
+  "reasoning": [
+    "The harness now executes the actual export action, production serializer/parser/validator/downloadBlob and saved-state guard; only rendering, localStorage host and browser URL/anchor activation are controlled.",
+    "The baseline fix matches the production add/edit authored boundary; it changes no live object and does not loosen the strict full-file serializer.",
+    "False and throwing hidden editor flush still return false, create no download and preserve the document; accepted source precedes serialization.",
+    "All 22 reported source bindings were independently rehashed and are byte-equal to integration."
+  ],
+  "sourceBindings": {
+    "src/manipulator-v15.js": {
+      "sha256": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
+      "bytes": 39138,
+      "matchesRoot": true
+    },
+    "src/program-runtime-v14.js": {
+      "sha256": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c",
+      "bytes": 52929,
+      "matchesRoot": true
+    },
+    "src/main.js": {
+      "sha256": "d3826114b164f404765d9dc64b6200f2b44941130e432b9a43bf9c082987da4a",
+      "bytes": 139063,
+      "matchesRoot": true
+    },
+    "src/field-properties-v10.js": {
+      "sha256": "843654b7a6c7c2998bb524d2078938bc5bc1f1df4be237e76e7c766c658772f0",
+      "bytes": 21958,
+      "matchesRoot": true
+    },
+    "src/field-catalog-v9.js": {
+      "sha256": "86d80780100e815d1d58c0e24185e95b7b1f01784922a7934631551fdcf9ca93",
+      "bytes": 30466,
+      "matchesRoot": true
+    },
+    "src/field-runtime-v9.js": {
+      "sha256": "55613741a80d1b408a653b345274b3ca63ea3487216f78960b9fdff26a95c703",
+      "bytes": 14962,
+      "matchesRoot": true
+    },
+    "src/field-geometry-v8.js": {
+      "sha256": "569beb24b86669fe7ac11c7f2fbb69c405e351e97193f895bdf2081305d87c9e",
+      "bytes": 7382,
+      "matchesRoot": true
+    },
+    "src/field-authoring-v18.js": {
+      "sha256": "bb47e308ad8e667ce851486686a187301254644cce46d7af9cd7b93e86b0ee33",
+      "bytes": 2994,
+      "matchesRoot": true
+    },
+    "src/physics.js": {
+      "sha256": "29c0daec1c63ca1542d82e7356316bc35d60c020d373e5990dae6596b0935059",
+      "bytes": 88326,
+      "matchesRoot": true
+    },
+    "src/catalog.js": {
+      "sha256": "1e83bd3cad7ddcafff495243ecc0f920e4b6321674e16bc305d4823f9b2fa9e5",
+      "bytes": 60528,
+      "matchesRoot": true
+    },
+    "src/robot-model.js": {
+      "sha256": "9a9f02877c15a24eb926ccac291609b2f69aa73c7c4ae73e2980639fbf3b0410",
+      "bytes": 71418,
+      "matchesRoot": true
+    },
+    "src/layout-settings-v6.js": {
+      "sha256": "aa8f399013141de203bbe6abdb1f41a7a9a3033673b24d62cc6db98d65101168",
+      "bytes": 3048,
+      "matchesRoot": true
+    },
+    "src/compatibility-v8.js": {
+      "sha256": "a5c5f44363aeebbe18df57898bafb0a77bc7a5bc8c6f037328edbda377960ac5",
+      "bytes": 6208,
+      "matchesRoot": true
+    },
+    "src/custom-parts-v8.js": {
+      "sha256": "4021becd350b2368d8d94dd3b9a7e956751cdb6bb724394ace023d96bfc31be5",
+      "bytes": 11552,
+      "matchesRoot": true
+    },
+    "qa/editor-v10.test.mjs": {
+      "sha256": "1f89674da3eba44a02b90ef751198763d70756cd44e03b37f5b99a9990592832",
+      "bytes": 30786,
+      "matchesRoot": true
+    },
+    "src/project-shortcuts-v17.js": {
+      "sha256": "639c473f72e7e8113d3ca954317023d6f51f9aa01b37d3f8e4aa69538d751c4b",
+      "bytes": 1450,
+      "matchesRoot": true
+    },
+    "src/project-saved-state-v25.js": {
+      "sha256": "a22d8165ff94ff6cfa8de01b4a1f12d7296f95b8041e75994dac3a243b059e12",
+      "bytes": 7676,
+      "matchesRoot": true
+    },
+    "src/project-confirmation-v25.js": {
+      "sha256": "4dd34ca5a828683040a55b23b6316df4393ed50796f5b5db3ab9066deab6734d",
+      "bytes": 2842,
+      "matchesRoot": true
+    },
+    "src/project-file-v26.js": {
+      "sha256": "4d49184235d6908ca80e9605cd88e3945d977eeae6902bf93cf0c027bb7d0b6b",
+      "bytes": 9430,
+      "matchesRoot": true
+    },
+    "src/field-image-v13.js": {
+      "sha256": "cca15f4369753690495667dc1f39cc798cbb4769bd9b9f2f0c8f3f59d954614d",
+      "bytes": 20420,
+      "matchesRoot": true
+    },
+    "src/field-camera-v17.js": {
+      "sha256": "37db7328aed5af331c1120ef15320fc2f8f5869bd5de646daa244d8e3c4f375d",
+      "bytes": 2690,
+      "matchesRoot": true
+    },
+    "qa/main-dependencies-v17.mjs": {
+      "sha256": "9bb2ab447582be3c55a482c39a1c568a6b07771bb7e820b036c25d37d90dcb00",
+      "bytes": 5558,
+      "matchesRoot": true
+    }
+  },
+  "limits": [
+    "The author-run 22/22 focused report was inspected; no full or writer-suite rerun was performed by reviewer.",
+    "JSDOM anchor activation is not native browser Save As or disk completion. Native file journeys have separate evidence.",
+    "No product, gate, policy, source, build or QA edits by reviewer.",
+    "Exact full repository gate, new CI and new Sites/publication are outside this verdict."
+  ]
+}

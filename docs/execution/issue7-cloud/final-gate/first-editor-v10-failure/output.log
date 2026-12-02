@@ -1,0 +1,1114 @@
+
+[governance/policy-state-provenance] node scripts/validate-governance.mjs
+{
+  "status": "PASS",
+  "scope": "local-governance",
+  "task": "studio-issue7",
+  "upstreamSources": 13,
+  "surfaces": 7,
+  "canonicalCommands": 10,
+  "github": {
+    "status": "NOT_RUN",
+    "reason": "No GitHub credential; local governance only"
+  }
+}
+
+[governance/governance-regressions] node --test qa/governance-v17.test.mjs
+
+[proof/failure] node -e process.stdout.write(process.env.GH_TOKEN.slice(0,15)); setTimeout(()=>{console.log(process.env.GH_TOKEN.slice(15)); console.error('intentional stderr'); process.exit(7)},10)
+✔ canonical state rejects a legacy blocker and preserves action/scope semantics (1.937797ms)
+✔ source digest ignores generated files but detects source, test and dependency edits (34.674501ms)
+✔ repository paths reject traversal and external symlink evidence (48.025549ms)
+✔ Git snapshot retains spaces and exact dirty path status without mutation (41.475478ms)
+✔ offline recovery cannot claim SAFE_TO_START and CLI returns exit 2 (135.601358ms)
+✔ remote receipt verifies independent checksum, checkout, origin and freshness (33.254568ms)
+✔ live local-bare origin yields SAFE_TO_START; dirty state and stale tracking are rejected (113.093795ms)
+✔ context selects exact programming invariants and rejects unmapped paths (0.900628ms)
+✔ same gate expansion retains real ordered commands and refuses a cycle (0.533807ms)
+✔ stale or escaping source-bound reports cannot be accepted (96.496004ms)
+[REDACTED]
+intentional stderr
+
+proof: FAIL
+Evidence: /tmp/asa-governance-test-HFycb6/.openai/.local/gates/2026-12-02T14-28-09-733Z-proof-51
+
+[proof/mutation] node -e require('node:fs').writeFileSync('src/main.js','changed during verification\n')
+✔ actual failed child command preserves full evidence and masks secrets across chunks (113.164148ms)
+
+proof: FAIL (source changed during verification)
+Evidence: /tmp/asa-governance-test-hhgYDk/.openai/.local/gates/2026-12-02T14-28-09-843Z-proof-51
+
+[proof/executes] node -e console.log('proof executed')
+✔ a command returning zero is not a PASS if source changes while it runs (96.738663ms)
+proof executed
+
+proof: PASS
+Evidence: /tmp/asa-governance-test-ds5xBc/.openai/.local/gates/2026-12-02T14-28-09-950Z-proof-51
+✔ a successful fresh execution records exact inputs and never invents a CI conclusion (98.092057ms)
+✔ remote governance fails without CI credentials and rejects stale recorded SHA/conclusion (39.248234ms)
+✔ upstream blobs, canonical scripts, surface docs and real CI entrypoint agree (5.604573ms)
+✔ log redaction removes credential URLs and known environment values (0.121499ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 972.384204
+
+[code/whitespace-javascript-syntax] node scripts/check-code.mjs
+{"status":"PASS","whitespace":"git diff --check","parsedJavaScriptFiles":327,"typecheck":"NOT_APPLICABLE: JavaScript project; this is a syntax check, not a TypeScript check"}
+
+[code/standalone-provenance-regressions] node --test qa/standalone-v17.test.mjs
+✔ source-bound output passes, but the same HTML cannot follow a changed input (4.658978ms)
+✔ an added build input cannot escape a previously complete manifest (2.9236ms)
+✔ changed HTML and payload are rejected even when source hashes remain fresh (1.928073ms)
+✔ CI rejects a fresh rebuilt output when the committed HTML is stale (30.596979ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 142.114596
+
+[code/standalone-build] npm run build
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> asa-robotics-studio@24.0.0 build
+> node build.mjs
+
+{"built":true,"bytes":12042648,"scriptBytes":34031381,"packedBytes":8421759,"standalone":true,"compression":"gzip","fallback":"fflate"}
+
+[code/standalone-integrity] node scripts/check-standalone.mjs
+{"status":"PASS","bytes":12042648,"sha256":"c35eaab34f22d5e8e91525e6a32016f8fada0854025b9ffb6781bbe5e7ebf629","identicalCopies":["main.html","dist/index.html","dist/ASA-Robotics-Studio.html","dist/ASA-Robotics-Studio-v24.html"],"externalScripts":false,"sourceDigest":"7e3859631e79b691c96091c012785ae27f77f67e1da05af025f474b33bf58b5b","sourceCount":721,"committedArtifact":"CHECKED_BY_CI"}
+
+[simulation/all-executable-tests] npm test
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> asa-robotics-studio@24.0.0 test
+> node --test --test-concurrency=1 qa/field-world-v14.test.mjs qa/previews-v14.test.mjs qa/program-v14.test.mjs qa/controls-v14.test.mjs qa/courses-v13.test.mjs qa/field-image-v13.test.mjs qa/editor-images-v13.test.mjs qa/image-sensors-v13.test.mjs qa/reference-drive-v13.test.mjs qa/fields-v12.test.mjs qa/physics-v12.test.mjs qa/render-v12.test.mjs qa/editor-v12.test.mjs qa/audio-v12.test.mjs qa/scene-v11.test.mjs qa/courses-v11.test.mjs qa/field-physics-v11.test.mjs qa/editor-v11.test.mjs qa/field-interaction-v10.test.mjs qa/field-properties-v10.test.mjs qa/editor-v10.test.mjs qa/project-v9.test.mjs qa/field-v9.test.mjs qa/pusher-v9.test.mjs qa/field-v8.test.mjs qa/physics-v2.test.mjs qa/round-v9.test.mjs qa/mechanics-v8.test.mjs qa/custom-parts-v8.test.mjs qa/empty-assembly-v8.test.mjs && node --test --test-concurrency=1 qa/physics-v15.test.mjs qa/rendering-v15.test.mjs qa/program-scratch-v15.test.mjs qa/manipulator-v15.test.mjs qa/electronics-v15.test.mjs && node qa/collect-field-v10.mjs && node qa/collect-field-v11.mjs && node qa/collect-field-v12.mjs && node qa/collect-field-v13.mjs && node qa/collect-field-v14.mjs && node qa/collect-field-v15.mjs && node --test --test-concurrency=1 qa/physics-v16.test.mjs qa/rendering-v16.test.mjs qa/program-simple-v16.test.mjs qa/manipulator-v16.test.mjs qa/basketball-v16.test.mjs && python qa/gpu-depth-v16.py && python qa/package-v16.test.py && node qa/collect-field-v16.mjs && node --test --test-concurrency=1 qa/field-ui-v17.test.mjs qa/program-ui-v17.test.mjs qa/physics-v17.test.mjs qa/line-follow-v17.test.mjs qa/render-quality-v17.test.mjs qa/editor-recovery-v17.test.mjs qa/text-runtime-v17.test.mjs qa/diagnostics-v17.test.mjs && node qa/render-benchmark-v17.mjs && node qa/collect-field-v17.mjs && npm run test:v18 && npm run test:v19 && npm run test:v20 && npm run test:v21 && npm run test:v22 && npm run test:v23 && npm run test:v24 && npm run test:v25 && npm run test:v26
+
+✔ sound off allocates no AudioContext, oscillator, buffer or gain despite a running robot and events (1.710221ms)
+✔ gesture enabling creates one graph and actual wheel duty controls motor frequency and loudness (0.734874ms)
+✔ new impact, sliding and finish events create distinct sounds once; bounded queues and repeated frames do not replay them (0.892616ms)
+✔ switching sound off mutes master and cancels already scheduled finish notes and contacts (0.500188ms)
+✔ hidden pages and explicit suspend silence every voice and consume background events without a burst on return (0.493327ms)
+✔ reset rewinds time and event ids, stops old voices, and permits fresh events even at the same zero time (0.504273ms)
+✔ dispose disconnects all active nodes, closes once, is idempotent and never recreates audio (0.434501ms)
+✔ partial audio graph failures close and disconnect the incomplete context; a later user attempt can recover (0.49487ms)
+✔ blocked autoplay consumes silent events, and a later unlock plays only subsequent contacts (0.328434ms)
+✔ unsupported WebAudio reports once, invalid telemetry stays finite, and contact bursts have bounded active voices (2.365838ms)
+✔ whole-route width changes preserve geometry, start bars, pin marks and original data (7.509806ms)
+✔ actual whole-route width handler pauses, records undo and survives field export (11.038413ms)
+✔ actual command integration does not overwrite manual servo position after pause or stop (2.855179ms)
+✔ download current field produces portable JSON of authored positions without robot or program (53.351294ms)
+✔ download a saved gallery card exports that field without loading or altering the current field (35.557601ms)
+✔ current and saved-field gallery exports are distinct and share the portable file format (28.971211ms)
+✔ round checkpoints remain round after a saved-field exchange (3.473641ms)
+{
+  "revision": 11,
+  "passed": 11,
+  "failed": 0,
+  "checks": [
+    "preset catalogue has compact names, coherent goals and no unavailable mini-sumo",
+    "every selectable preset resolves and provides an inline preview without network or scripts",
+    "seeded polygon is reproducible, actually varies, and objects do not intersect at spawn",
+    "new empty preset is a white 1.2 by 2.4 metre board with 300 mm grid and no lesson content",
+    "ramp course has a continuous 3cm deck, correct descent direction, start and finish",
+    "S outline is a continuous simple closed circuit fitting its 3.8×2.4m board",
+    "kegelring has eight marked cans and a whole metre of free ground outside the ring",
+    "garage uses one long arch and one rear wall, without stacked extra roofs",
+    "random maze has an exact connected passage graph and a valid entrance-to-exit route",
+    "sports balls keep regulation nominal dimensions and mass after save normalization",
+    "track catalogue includes normal and inverse diagonal/edge-corner pieces and six fixed ink colours"
+  ],
+  "measurements": {
+    "closedSLengthM": 12.90341830194986
+  },
+  "sourceSha256": {
+    "src/field-catalog-v9.js": "86d80780100e815d1d58c0e24185e95b7b1f01784922a7934631551fdcf9ca93",
+    "qa/courses-v11.test.mjs": "5cfcd016fc803810682a23c3beab9cabed7981180207712d982c3a8b7319ed9c"
+  }
+}
+✔ qa/courses-v11.test.mjs (814.934949ms)
+{
+  "revision": 13,
+  "passed": 10,
+  "failed": 0,
+  "checks": [
+    "catalogue replaces S and exposes all four reference courses without duplicate or raster presets",
+    "all marks are bounded finite editable geometry inside the portable field point budgets",
+    "S retains the dimensioned board, 50mm ink, 325mm centreline margins and both measured circular radii",
+    "S is one simple closed symmetric circuit rather than an open S or intersecting ribbon",
+    "short-track preserves a single central crossing, two lobes and the transverse start marker",
+    "modular course has 30cm cells, continuous real ramp surfaces and an arch on the final leg",
+    "Hello Robot reconstruction has one connected branch graph, four cycles and the five expected junctions",
+    "spawns are on the route, register exactly one start and never begin in a checkpoint or finish",
+    "mathematical route traversal accepts the ordered checkpoints and finish for all single-route courses",
+    "every course survives strict file roundtrip and both preview paths use its actual vector coordinates"
+  ],
+  "measurements": {
+    "s-line": {
+      "marks": 1,
+      "points": [
+        1083
+      ],
+      "routeLengthM": 12.90341830194986,
+      "minimumMeasuredRadiusM": 0.29999999999981886,
+      "maximumHeadingChangeRad": 0.03995356995356931,
+      "portableBytes": 45914
+    },
+    "short-track": {
+      "marks": 2,
+      "points": [
+        1179,
+        2
+      ],
+      "routeLengthM": 14.076683318650762,
+      "centralCrossing": [
+        -0.0144,
+        0.4752
+      ],
+      "startBarCrossings": 2,
+      "portableBytes": 56515
+    },
+    "modular-course": {
+      "marks": 1,
+      "points": [
+        704
+      ],
+      "routeLengthM": 8.35215920492151,
+      "defaultRiseM": 0.012,
+      "rampGrade": 0.04,
+      "minimumMeasuredRadiusM": 0.29999999999983284,
+      "curvatureRuns": 4,
+      "portableBytes": 28409
+    },
+    "line-network": {
+      "marks": 5,
+      "points": [
+        540,
+        383,
+        35,
+        2,
+        2
+      ],
+      "routeLengthM": 11.24897275202551,
+      "independentCycles": 4,
+      "junctionDegrees": [
+        [
+          -1.03,
+          0.21,
+          4
+        ],
+        [
+          0.21,
+          0.21,
+          4
+        ],
+        [
+          0.21,
+          -0.2,
+          4
+        ],
+        [
+          -0.21,
+          -0.61,
+          3
+        ],
+        [
+          1.03,
+          0.21,
+          3
+        ]
+      ],
+      "portableBytes": 34775
+    }
+  },
+  "sourceSha256": {
+    "src/reference-courses-v13.js": "ddbe62c68e4981ad5c92d050e3845bb021b1befead5cd5c6f830651b9334acb4",
+    "src/field-catalog-v9.js": "86d80780100e815d1d58c0e24185e95b7b1f01784922a7934631551fdcf9ca93",
+    "src/lesson-fields-v22.js": "f24d3354c74e695361ade2e76e1a6110fb36a3634eb55c5a85f59cf7c84e439a",
+    "src/field-library-v12.js": "f03721a4f8bd87d84dd040e1c67afe402b07d7b1166ae7bee24c5905de62c061",
+    "src/field-runtime-v9.js": "55613741a80d1b408a653b345274b3ca63ea3487216f78960b9fdff26a95c703",
+    "src/field-geometry-v8.js": "569beb24b86669fe7ac11c7f2fbb69c405e351e97193f895bdf2081305d87c9e",
+    "qa/courses-v13.test.mjs": "e5a3827a6e65a9ab86743f9a4ce519326e035656583c81ad3dbf9952cd490710"
+  }
+}
+✔ qa/courses-v13.test.mjs (767.546922ms)
+{"passed":8,"checks":["OBJ imports every triangle in selected millimetres, centred in XZ and seated at Y=0","centimetres and metres convert explicitly and oversized/invalid files are rejected","binary STL export uses millimetres and reimport preserves all mesh vertices","JSON preserves binary geometry, rotations, mass and explicit placement overrides","cylinders remain circular, duplicate IDs and malformed or excessive parts fail","own model transforms and manually entered mass use the same origin","below-floor geometry produces an error while a correctly seated part does not","drag metadata is present immediately and stays synchronized with pose overrides"]}
+✔ qa/custom-parts-v8.test.mjs (109.32242ms)
+{
+  "revision": 13,
+  "suite": "editor-images",
+  "passed": 14,
+  "failed": 0,
+  "checks": [
+    "portable field roundtrip retains embedded pixels, physical scale, transform and sensing without robot or program",
+    "image validation is enforced at the field-file boundary and cannot carry external or SVG URLs",
+    "own field image survives storage and actual JSON16 reload with an unchanged authored fingerprint",
+    "project12 migration preserves explicit sensor-overlay preferences while current saves use version16",
+    "gallery thumbnail embeds the same bitmap under vectors and clips rotated offsets to the actual field",
+    "independent object dimensions preserve the other axis; rotated contain-fit restores the source aspect",
+    "compact image controls expose metre dimensions and no bitmap bytes in frequent state keys",
+    "actual image edit is undoable and preserves the robot, objects, lines, program and circuit",
+    "transformed surface image deletion, undo and redo preserve bytes and every independent transform",
+    "invalid image commit and failed image-file preparation leave the current scene and history intact",
+    "a late bitmap decode cannot overwrite a different field selected during upload",
+    "actual image import commits only after preparation succeeds and is a normal undo step",
+    "start waits for readable pixels and an explicit Stop cancels the pending start",
+    "prepared pixel data resumes the requested start once, without requiring a second click"
+  ],
+  "failures": [],
+  "scope": "Production field files, library, image controls and actual extracted main handlers. Browser decoding/DOM are boundary doubles here; image pixels and physics have separate tests.",
+  "sourceSha256": {
+    "qa/main-dependencies-v17.mjs": "9bb2ab447582be3c55a482c39a1c568a6b07771bb7e820b036c25d37d90dcb00",
+    "src/robot-presets-v14.js": "7cc645041e653d6482feb172f7d8729ae085c2422c3458abf244bf6335a59b62",
+    "src/program-examples-v21.js": "715f6d442ded9a8193bf75acb951c32969976ae7e7f7ae785fea9a1ee2c299a1",
+    "src/program-source-actions-v25.js": "6daada92816915cede274a67b647f77434172bc9ac4d50916a806d0f06851436",
+    "src/program-example-details-v25.js": "1b4cf01fff470aab071eb97a5f77888b58adce50841c9591a70dd7ace83d43b7",
+    "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
+    "src/program-runtime-v14.js": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c",
+    "src/main.js": "d3826114b164f404765d9dc64b6200f2b44941130e432b9a43bf9c082987da4a",
+    "src/index.html": "4fd89fe7c4073690b288e9c67654f9507a51eee48f991575f5bb98d2bb1b244a",
+    "src/field-ui-v9.js": "5524ee0bb329ba485f82ec237fa46285b9f97a8efd0a6197eba3c122f0a06cee",
+    "src/field-v13.css": "26088053e5608efabaf473e8770d7242b78bb4eef86b3831a7634605a9abb2dc",
+    "src/field-image-controls-v13.js": "8454d781ea742195e49207ebce15b2d5c471ed4627676bff1dd85f73a1fc0cc7",
+    "src/field-image-v13.js": "cca15f4369753690495667dc1f39cc798cbb4769bd9b9f2f0c8f3f59d954614d",
+    "src/field-library-v12.js": "f03721a4f8bd87d84dd040e1c67afe402b07d7b1166ae7bee24c5905de62c061",
+    "src/field-manager-ui-v12.js": "f5e74c16935f57b86c0bc3e828197cf2492725fe7f9c4d48803f051e445534fd",
+    "src/field-catalog-v9.js": "86d80780100e815d1d58c0e24185e95b7b1f01784922a7934631551fdcf9ca93",
+    "qa/editor-images-v13.test.mjs": "f7cb1530fb9f6f9baae68ba4c33915e4d7a45f5e6409484336c71da5b28f905d"
+  }
+}
+✔ qa/editor-images-v13.test.mjs (1293.504484ms)
+{
+  "suite": "editor",
+  "passed": 19,
+  "failed": 3,
+  "checks": [
+    "fresh startup opens the empty field with the actual default ready robot",
+    "saved projects last viewed in Robot reopen on Field without losing editor properties",
+    "v9 storage fallback and direct JSON validation also reopen a saved Robot tab on Field",
+    "the running play action becomes Stop and preserves current pose and elapsed time",
+    "v17 Run executes edited source and rejects unsupported text without falling back to the saved graph",
+    "Pause and Continue retain the same pose, course state and simulation time",
+    "locking or unlocking editing while running preserves physics and does not pause or invalidate it",
+    "a locked object rejects transform and delete before an undo snapshot or simulation change",
+    "physical mobility changes independently of the editor lock",
+    "quarter-turn handler preserves custom colour and manual mass through normalization and real placement",
+    "replacing the 330 ml can with the 500 ml variant adopts its real dimensions and mass",
+    "variant replacement cannot bypass the editor lock even when a full catalogue object contains editLocked=false",
+    "shrinking the field rejects moving a protected object and succeeds after explicitly unlocking it",
+    "shrinking the field protects the locked robot start during a run independently of prop locks",
+    "changing to a round field checks the protected object footprint rather than only its centre",
+    "robot pose editing starts from the live simulation pose, not the old start marker",
+    "robot lock blocks both direct pose edits and sidebar start coordinates without disturbing a run",
+    "duplicating a rotated locked object keeps its orientation and physics while unlocking only the new copy",
+    "saving during a run exports authored object poses rather than transient simulated movement"
+  ],
+  "failures": [
+    {
+      "name": "the actual JSON download action exports the current project with pose and editor/physical properties intact",
+      "message": "downloadProjectFileV26 is not defined",
+      "stack": "evalmachine.<anonymous>:1\n(downloadProjectFileV26)()\n^\n\nReferenceError: downloadProjectFileV26 is not defined\n    at evalmachine.<anonymous>:1:1\n    at Script.runInContext (node:vm:149:12)\n    at Object.runInContext (node:vm:301:6)\n    at Object.run (file:///workspace/scratch/1433fe7b14d1/studio-issue7/qa/editor-v10.test.mjs:81:26)\n    at file:///workspace/scratch/1433fe7b14d1/studio-issue7/qa/editor-v10.test.mjs:324:5\n    at check (file:///workspace/scratch/1433fe7b14d1/studio-issue7/qa/editor-v10.test.mjs:102:15)\n    at file:///workspace/scratch/1433fe7b14d1/studio-issue7/qa/editor-v10.test.mjs:318:7"
+    },
+    {
+      "name": "the actual JSON export guard rejects false or throwing hidden editor flush without downloading or changing the project",
+      "message": "downloadProjectFileV26 is not defined",
+      "stack": "evalmachine.<anonymous>:1\nviews=pendingViews;(downloadProjectFileV26)()\n                   ^\n\nReferenceError: downloadProjectFileV26 is not defined\n    at evalmachine.<anonymous>:1:20\n    at Script.runInContext (node:vm:149:12)\n    at Object.runInContext (node:vm:301:6)\n    at Object.run (file:///workspace/scratch/1433fe7b14d1/studio-issue7/qa/editor-v10.test.mjs:81:26)\n    at file:///workspace/scratch/1433fe7b14d1/studio-issue7/qa/editor-v10.test.mjs:351:7\n    at check (file:///workspace/scratch/1433fe7b14d1/studio-issue7/qa/editor-v10.test.mjs:102:15)\n    at file:///workspace/scratch/1433fe7b14d1/studio-issue7/qa/editor-v10.test.mjs:340:7"
+    },
+    {
+      "name": "the actual JSON export includes source accepted by its editor flush before serialization",
+      "message": "downloadProjectFileV26 is not defined",
+      "stack": "evalmachine.<anonymous>:1\nviews=pendingViews;(downloadProjectFileV26)()\n                   ^\n\nReferenceError: downloadProjectFileV26 is not defined\n    at evalmachine.<anonymous>:1:20\n    at Script.runInContext (node:vm:149:12)\n    at Object.runInContext (node:vm:301:6)\n    at Object.run (file:///workspace/scratch/1433fe7b14d1/studio-issue7/qa/editor-v10.test.mjs:81:26)\n    at file:///workspace/scratch/1433fe7b14d1/studio-issue7/qa/editor-v10.test.mjs:367:5\n    at check (file:///workspace/scratch/1433fe7b14d1/studio-issue7/qa/editor-v10.test.mjs:102:15)\n    at file:///workspace/scratch/1433fe7b14d1/studio-issue7/qa/editor-v10.test.mjs:360:7"
+    }
+  ],
+  "measurements": {
+    "canReplacement": {
+      "fromHeight": 0.1152,
+      "toHeight": 0.168,
+      "toRadius": 0.0331,
+      "mass": 0.517
+    }
+  }
+}
+✖ qa/editor-v10.test.mjs (1018.247357ms)
+{
+  "suite": "editor",
+  "passed": 12,
+  "failed": 0,
+  "checks": [
+    "Copy snapshots without changing the field; Paste creates independent unlocked copies and undo entries",
+    "Duplicate uses the current selection immediately and does not replace the copied snapshot",
+    "clipboard insertion translates a whole stroke without distorting it at a field boundary",
+    "text and strokes retain independent editable properties through save, JSON validation and reopen",
+    "text editing clamps readable sizes and rejects invalid colour or unknown property without history pollution",
+    "Run preserves disabled power, motors and sensors across Stop/Run",
+    "Run preserves a disconnected line sensor and still rejects a robot missing its battery",
+    "the actual sidebar size handler preserves adjacent ramp bottoms and lets a moved object return to the floor",
+    "hidden observation views suspend and recreate correctly while main-view cameras survive tab and preset changes",
+    "collapsed previews, phone layout and hidden browser documents suspend only the relevant rendering work",
+    "the pusher preset installs the upper servo layout and a real cup while retaining an undoable previous robot",
+    "Paste and Duplicate respect the same field object and marking limits before changing history"
+  ],
+  "failures": [],
+  "measurements": {
+    "clipboard": {
+      "firstX": -0.25,
+      "secondX": -0.10000000000000003
+    },
+    "viewLifecycle": {
+      "disposed": 3,
+      "recreated": 2,
+      "preservedCameras": [
+        "top",
+        "front",
+        "follow"
+      ]
+    }
+  }
+}
+✔ qa/editor-v11.test.mjs (1460.587227ms)
+{
+  "revision": 12,
+  "suite": "editor",
+  "passed": 17,
+  "failed": 0,
+  "scope": "Actual extracted main.js functions plus the actual imported field manager with a minimal DOM event boundary. Production field storage, parsing, fingerprinting, normalizers and physics reset execute. Separate browser/render/physical driving checks remain necessary.",
+  "checks": [
+    "actual startup uses two empty program hats and quiet view defaults",
+    "field-only application keeps robot, program and circuit, replaces only the arena and is undoable",
+    "actual current project save/reopen retains every view toggle, stop-at-finish and local field association",
+    "legacy JSON1–11 migration disables old distance overlays and supplies new view defaults",
+    "v17 text drafts and splitter edits avoid scene rebuilds, normalization and global undo while block edits retain the real transaction",
+    "v17 local project save preserves editable text, native block work and robot-family program banks",
+    "field snapshots use authored baseline during run, pause and stop while explicit edits update that baseline",
+    "project save during a running experiment uses baseline and never mutates the live object",
+    "actual field settings update all view flags without pausing or resetting the experiment",
+    "actual manager cancel, Escape and discard guard prevent accidental replacement without saving",
+    "actual manager Save-and-open persists the edited field before switching and supports clean reload",
+    "actual manager quota failure keeps dialog and working field, with a readable error and safe cancellation",
+    "manager snapshots remain clean under simulated movement and field-only export keeps authored geometry",
+    "own-field association stays clean through actual project JSON validation and browser reload",
+    "reloadCurrent restores the saved own field after the dirty guard, never its builtin ancestor",
+    "annotation migration preserves thin ring markers and typed metadata without accepting malformed flags",
+    "manager displays actual saved thumbnails and human-readable storage failures"
+  ],
+  "failures": [],
+  "measurements": {
+    "builtinGallery": {
+      "cards": 37,
+      "thumbnails": 37,
+      "lessonIds": [
+        "lesson-ball-gate",
+        "lesson-distance",
+        "lesson-push-block",
+        "lesson-shuttle",
+        "lesson-square"
+      ],
+      "campusIds": [
+        "campus-v24",
+        "campus-objects-v24",
+        "campus-maze-v24",
+        "campus-levels-v24",
+        "campus-arm-articulated-v24",
+        "campus-arm-parallel-v24"
+      ]
+    }
+  },
+  "sourceSha256": {
+    "src/robot-presets-v14.js": "7cc645041e653d6482feb172f7d8729ae085c2422c3458abf244bf6335a59b62",
+    "src/program-examples-v21.js": "715f6d442ded9a8193bf75acb951c32969976ae7e7f7ae785fea9a1ee2c299a1",
+    "src/program-source-actions-v25.js": "6daada92816915cede274a67b647f77434172bc9ac4d50916a806d0f06851436",
+    "src/program-example-details-v25.js": "1b4cf01fff470aab071eb97a5f77888b58adce50841c9591a70dd7ace83d43b7",
+    "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
+    "src/program-runtime-v14.js": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c",
+    "src/main.js": "d3826114b164f404765d9dc64b6200f2b44941130e432b9a43bf9c082987da4a",
+    "src/field-manager-ui-v12.js": "f5e74c16935f57b86c0bc3e828197cf2492725fe7f9c4d48803f051e445534fd",
+    "src/field-library-v12.js": "f03721a4f8bd87d84dd040e1c67afe402b07d7b1166ae7bee24c5905de62c061",
+    "src/field-catalog-v9.js": "86d80780100e815d1d58c0e24185e95b7b1f01784922a7934631551fdcf9ca93",
+    "src/lesson-fields-v22.js": "f24d3354c74e695361ade2e76e1a6110fb36a3634eb55c5a85f59cf7c84e439a",
+    "src/field-annotations-v11.js": "223ae875ade0d6b5be6e2fb806845789e8a33489ea311924e89a7b77ffe3eb33",
+    "src/field-palette-v12.js": "b6eec2d417d928859ca22213c7d1e9aef5e821b2a24554e27a2ac884572750c7",
+    "qa/main-dependencies-v17.mjs": "9bb2ab447582be3c55a482c39a1c568a6b07771bb7e820b036c25d37d90dcb00",
+    "qa/editor-v12.test.mjs": "9132c235b98051379802d3fcb0297e84325c584980f5545eb723bb717535f4a9"
+  }
+}
+✔ qa/editor-v12.test.mjs (3788.506596ms)
+{
+  "passed": 2,
+  "checks": [
+    "custom assembly clears catalog and imported parts, preserves undo, refreshes mode and cache",
+    "standard assembly clears catalog and imported parts, preserves undo, refreshes mode and cache"
+  ]
+}
+✔ qa/empty-assembly-v8.test.mjs (554.138828ms)
+✔ strict image records accept real PNG bytes and canonicalise without mutating the input (3.381465ms)
+✔ external URLs, SVG, spoofed types, truncated bytes and corrupt PNG chunks are rejected before decoding (1.203244ms)
+✔ real static JPEG and WebP headers are recognised, and dimensions must match their bytes (1.188753ms)
+✔ animated PNG and WebP are refused because a field covering must have one stable sensor image (0.48102ms)
+✔ pixel cache shares an in-flight decode, exposes loading/ready, and closes the bitmap (2.003764ms)
+✔ a decoder failure stays an explicit error and synchronous sensing does not silently decode or fabricate pixels (0.893728ms)
+✔ upload validates type, source size and aspect before a browser decode, leaving the caller field unchanged (0.950301ms)
+✔ upload resizes, preserves aspect, fits the current field and returns decoded pixels of the final saved bytes (291.263856ms)
+✔ failed output compression is a clear failure with no partly prepared covering (1115.772816ms)
+✔ short image keys remain stable for copied payloads and distinguish placement without including image bytes (0.811577ms)
+✔ normalised scene image keys retain their validated header when a larger gallery passes through the bounded cache (0.806229ms)
+✔ world coordinates respect image top, rotation, translation, edges and outside samples (0.435382ms)
+✔ reflectance samples the actual RGBA pixels with alpha, opacity, bilinear mixing and the physical field boundary (0.972334ms)
+✔ surface geometry is clipped to rectangular or circular floor, never becomes terrain, and exposes a selectable decal (5.301736ms)
+✔ CPU renderer displays all uploaded quadrants in their sensor coordinates, including a rotated transparent pixel (45.028986ms)
+✔ semi-transparent field image has no doubled triangle seam, and clipping leaves the surrounding floor untouched (13.891339ms)
+✔ image ink stays beneath a low robot body, a real ramp and vector annotation instead of covering them (7.772659ms)
+✔ field mouse buttons keep selection, pan and orbit independent (0.911524ms)
+✔ camera pivot is actual selected bounds, robot, or exact field centre (1.003749ms)
+✔ axis projection uses a stable closest point and rejects parallel rays (0.193175ms)
+✔ sizing accepts up to five metres with one-centimetre snap and positive dimensions (0.263198ms)
+✔ rotation is signed around the requested world axis and supports quarter-turn snap (0.3188ms)
+✔ editor lock blocks transforms independently of physical mobility (0.158654ms)
+✔ clicks do not create edits; threshold and cancellation close one transaction (0.249448ms)
+✔ adding a second finger ends an edit without starting another one (0.21661ms)
+✔ all visible field solids receive crease edges; curved surfaces are not a triangle wireframe (63.138444ms)
+✔ cup render has the same real recess and overall size as the shared descriptor (14.184302ms)
+✔ arch has a continuous passage, with no invisible wall in its opening (10.099299ms)
+✔ detail preview follows book quarter turns around its centre, independently of field placement (14.931093ms)
+✔ detail preview applies legacy yaw and scale while catalog geometry stays canonical (13.47747ms)
+{
+  "revision": 11,
+  "passed": 10,
+  "checks": [
+    "adjacent 30 cm modules and tiny overlaps remain on the floor during placement",
+    "height or rotation edits preserve the existing bottom; dragging away from a support lowers it",
+    "released unsupported props fall and an off-centre real overlap tips instead of hovering",
+    "long-idle servo bodies wake contacts and push a ball in pause on both author-robot levels",
+    "upper servo sweeps the ball out of the physical cup recess after a long pause",
+    "paused cup contacts and servo timing remain identical at 120, 30, 15, 10 and 4 rendered frames per second",
+    "surface rolling losses distinguish felt from smooth plastic while mass alone does not",
+    "rolling resistance is not applied to airborne balls",
+    "diagonal and edge-to-corner tiles use the same geometry in reflectance sampling",
+    "the kegelring painted circle does not constrain robot motion before the outer border"
+  ],
+  "measurements": {
+    "overhang": {
+      "maximumQuaternionTilt": 0.2036654491848325,
+      "finalBottom": -0.0000026020441807189654
+    },
+    "longIdlePusher": {
+      "lower": 0.2740106848237916,
+      "upper": 0.2731033945542353
+    },
+    "cupPusher": {
+      "displacement": 0.47803804502211067,
+      "ballBottom": -0.0000019806074398436013,
+      "targetAngle": 110
+    },
+    "pausedFrameRates": [
+      {
+        "fps": 120,
+        "angle": 110,
+        "position": [
+          -0.47777110908276393,
+          -0.0000019806074398436013,
+          -0.16932309658103728
+        ]
+      },
+      {
+        "fps": 30,
+        "angle": 110,
+        "position": [
+          -0.47777110908276393,
+          -0.0000019806074398436013,
+          -0.16932309658103728
+        ]
+      },
+      {
+        "fps": 15,
+        "angle": 110,
+        "position": [
+          -0.47777110908276393,
+          -0.0000019806074398436013,
+          -0.16932309658103728
+        ]
+      },
+      {
+        "fps": 10,
+        "angle": 110,
+        "position": [
+          -0.47777110908276393,
+          -0.0000019806074398436013,
+          -0.16932309658103728
+        ]
+      },
+      {
+        "fps": 4,
+        "angle": 110,
+        "position": [
+          -0.47777110908276393,
+          -0.0000019806074398436013,
+          -0.16932309658103728
+        ]
+      }
+    ],
+    "rolling": {
+      "plastic": {
+        "x": 0.27122332585307696,
+        "vx": 0.1509114614004242,
+        "y": -0.000002069434845632101
+      },
+      "felt": {
+        "x": 0.12082636170964962,
+        "vx": 0,
+        "y": -0.0000020694351120648102
+      },
+      "heavyPlastic": {
+        "x": 0.2712234656948394,
+        "vx": 0.15091147297440866,
+        "y": -0.0000025818727878504366
+      }
+    },
+    "kegelringTravel": 1.4062355804829945,
+    "kegelringBorderClearance": 0.0037644195170055406
+  },
+  "physicalDeviceTest": false,
+  "scope": "Browser-local Cannon rigid bodies, contact/placement regressions, paused servo, materials, line reflectance. No hardware calibration.",
+  "sourceSha256": {
+    "src/field-runtime-v9.js": "55613741a80d1b408a653b345274b3ca63ea3487216f78960b9fdff26a95c703",
+    "src/field-geometry-v8.js": "569beb24b86669fe7ac11c7f2fbb69c405e351e97193f895bdf2081305d87c9e",
+    "src/field-properties-v10.js": "843654b7a6c7c2998bb524d2078938bc5bc1f1df4be237e76e7c766c658772f0",
+    "src/physics.js": "29c0daec1c63ca1542d82e7356316bc35d60c020d373e5990dae6596b0935059",
+    "src/pusher-experiment-v6.js": "162689a7fcb366eb9c93b1bf545b0320af88d256f089873404381ed70f3647b5",
+    "src/field-catalog-v9.js": "86d80780100e815d1d58c0e24185e95b7b1f01784922a7934631551fdcf9ca93",
+    "qa/field-physics-v11.test.mjs": "70750c754ef1b7f2f2e39e745675ed181ad78427896385f2a7c20df4c4f79615"
+  }
+}
+✔ qa/field-physics-v11.test.mjs (3056.320473ms)
+{
+  "revision": 10,
+  "passed": 13,
+  "checks": [
+    "physical variants keep fixed dimensions while primitive edits accept metre-sized structures",
+    "material edits change actual estimated mass and colour; printed PLA respects shell and infill",
+    "applying a complete transform twice keeps custom colour and manual mass",
+    "an explicit catalogue variant replacement adopts physical dimensions without bypassing edit lock",
+    "editor locking prevents transforms and variant replacement independently from physical mobility",
+    "a book rotated onto its edge seats by rotated geometry and survives JSON and reset",
+    "rotating and moving fixed terrain keeps the same physical roof and live support sampler",
+    "a taller default block is detected by the actual author range sensor",
+    "actual author drive pushes movable blocks and books while a fixed wall stays put",
+    "editor lock does not change a moving prop physical trajectory",
+    "a movable ramp is pushed from its high end without a stale terrain sampler holding the robot",
+    "inverted cup has a real recessed foot and supports a ball through its compound collider",
+    "new default teaching field includes visible line/start/checkpoint and fixed assembled relief"
+  ],
+  "measurements": {
+    "printedMass": {
+      "infill10": 0.23041382400000027,
+      "infill100": 1.0713599999999999
+    },
+    "authorBlockRange": 0.3785,
+    "push": {
+      "block-wood": {
+        "propZ": -0.25443254541950155,
+        "robotZ": -0.12412237437390036
+      },
+      "book-ozhegov": {
+        "propZ": -0.3263180746015077,
+        "robotZ": -0.12412237437390036
+      },
+      "ramp": {
+        "propZ": -0.42057687776137276,
+        "robotZ": -0.18618356156085375
+      }
+    },
+    "cupBall": {
+      "x": 0.585,
+      "y": 0.051997981612238085,
+      "z": 0
+    }
+  },
+  "physicalDeviceTest": false,
+  "driveModel": "ideal",
+  "sourceSha256": {
+    "src/field-catalog-v9.js": "86d80780100e815d1d58c0e24185e95b7b1f01784922a7934631551fdcf9ca93",
+    "src/field-properties-v10.js": "843654b7a6c7c2998bb524d2078938bc5bc1f1df4be237e76e7c766c658772f0",
+    "src/field-runtime-v9.js": "55613741a80d1b408a653b345274b3ca63ea3487216f78960b9fdff26a95c703",
+    "src/field-geometry-v8.js": "569beb24b86669fe7ac11c7f2fbb69c405e351e97193f895bdf2081305d87c9e",
+    "src/physics.js": "29c0daec1c63ca1542d82e7356316bc35d60c020d373e5990dae6596b0935059",
+    "qa/field-properties-v10.test.mjs": "767e0148e1ae402f6242e2a5d54c319f1cf257ba6562d4b3e17d059d1eb153be"
+  }
+}
+✔ qa/field-properties-v10.test.mjs (2641.052937ms)
+{
+  "passed": 16,
+  "checks": [
+    "three real terrain types default to one 30 cm module with conservative heights",
+    "each shared polyhedron is closed, outward facing, and matches analytic sections",
+    "compiled sampler and exact sections agree under scaling, rotation and elevation",
+    "climb, podium and descent have continuous joins and no scaled oversized defaults",
+    "author standard with two front sensors crosses the modular path without penetration or launch",
+    "reverse traversal and a 90 degree rotated course remain traversable",
+    "double-slope hill stays continuous and returns the robot to the floor",
+    "vertical podium side is a collision rather than an elevator",
+    "raised bridge admits passage below but low ceiling collides with the full assembly",
+    "painted paths tessellate to 1cm and sample the actual upper terrain",
+    "ground paint stays under a raised bridge; only an explicitly raised tile is read on its roof",
+    "ball and can spawn on solid pedestals and remain stable rather than flying out",
+    "ball rolls down either face of a physical double-slope module",
+    "fixed integration agrees at 30, 60 and 144 rendered frames per second",
+    "two forward binary sensors follow a curved line using only if/else motor controls",
+    "actual round robot crosses the same modular route with its own contact geometry"
+  ],
+  "measurements": {
+    "authorCourse": {
+      "endZ": -1.398361363118326,
+      "endY": 0,
+      "minimumClearance": 0.004424493048829755,
+      "peak": 0.03,
+      "largestVerticalStep": 0.0003743731245527907,
+      "grounded": true
+    },
+    "authorHill": {
+      "endZ": -1.398361363118326,
+      "endY": 0,
+      "minimumClearance": 0.0026328574821537654,
+      "peak": 0.018013709057545364,
+      "largestVerticalStep": 0.000499164166070383,
+      "grounded": true
+    },
+    "binaryLine": {
+      "endZ": -0.6001068175875106,
+      "maximumCentreError": 0.00854902565772702,
+      "leftCorrections": 36,
+      "rightCorrections": 17
+    },
+    "roundCourse": {
+      "endZ": -0.8239865962564245,
+      "endY": 0,
+      "minimumClearance": 0.006647126766566403,
+      "peak": 0.03,
+      "largestVerticalStep": 0.00016933184402849466,
+      "grounded": true
+    }
+  },
+  "physicalDeviceTest": false,
+  "driveModel": "ideal",
+  "roundRouteIncluded": true,
+  "method": "Terrain, clearance and contact qualification uses the original symmetric ideal drive. Current realistic motor response and analog block following are tested separately in v17. No physical robot or phone performance test."
+}
+✔ qa/field-v8.test.mjs (12034.174155ms)
+{
+  "revision": 9,
+  "passed": 24,
+  "checks": [
+    "repeated ramp placement excludes the moving surface and never accumulates height",
+    "bottom-origin prop placement lands on an external pedestal without counting itself",
+    "pointer projection uses a fixed drag plane for mouse and touch, rejecting a horizon ray",
+    "a catalog pointer released over side or bottom panels is outside the canvas",
+    "physics settles a released ball during pause without moving the robot or advancing run time",
+    "held props follow placement while editor gravity is active and settle after release",
+    "balls and cans remain dynamic; block and book locking changes actual physical behaviour",
+    "stacked book and empty can settle stably rather than repeatedly respawning at a raised height",
+    "fallen can survives JSON normalization, reset with preserved pose, and colour or mass edits",
+    "locking a fallen rectangular prop keeps its physical and visual orientation",
+    "material presets change rigid-body bounce instead of only changing the label",
+    "3D range sensor misses a low ball above its vertical field and detects it when lowered",
+    "sensor accounts for can height, horizontal field of view and module pitch",
+    "a small object between regular beam samples is detected by bounded target rays",
+    "track stripes retain their ink while transparent areas read the underlying field",
+    "paint colour and circular white boundary affect reflectance without adding collision walls",
+    "circular arena is one metre, borderless, and lets a robot push a can outside",
+    "checkpoint zones have no collider and swept entry catches a whole zone between frames",
+    "checkpoint direction and required order reject invalid entries without recording a pass",
+    "finish records elapsed time once after required checkpoints, and reset clears the course",
+    "route clock keeps running when the powered robot waits or stops at an obstacle",
+    "actual default author robot completes the closed S circuit, all four checkpoints and finish",
+    "beverage can shoulders, lid, rims and pull tab fit their declared 330 ml or 500 ml size",
+    "field preview uses the actual object geometry, actual sizes and independent resources"
+  ],
+  "measurements": {
+    "materialBounce": {
+      "paper": 0.008223865500632421,
+      "rubber": 0.20244507858487976
+    },
+    "ballDetection": {
+      "high": 4,
+      "low": 0.22544959572736412
+    },
+    "authorSLine": {
+      "elapsed": 119.01186602656394,
+      "events": [
+        {
+          "id": "s-start",
+          "type": "start",
+          "time": 0
+        },
+        {
+          "id": "s-cp1",
+          "type": "checkpoint",
+          "time": 23.767898108383683
+        },
+        {
+          "id": "s-cp2",
+          "type": "checkpoint",
+          "time": 48.31714142961317
+        },
+        {
+          "id": "s-cp3",
+          "type": "checkpoint",
+          "time": 72.97037098100886
+        },
+        {
+          "id": "s-cp4",
+          "type": "checkpoint",
+          "time": 97.46441148179684
+        },
+        {
+          "id": "s-finish",
+          "type": "finish",
+          "time": 119.01186602656394
+        }
+      ]
+    }
+  },
+  "sourceSha256": {
+    "src/physics.js": "29c0daec1c63ca1542d82e7356316bc35d60c020d373e5990dae6596b0935059",
+    "src/scene.js": "61d6f6b5b9b9c77443e6ea26ce7ef351d7095ef7a84b6c5df08946f16d80a188",
+    "src/field-runtime-v9.js": "55613741a80d1b408a653b345274b3ca63ea3487216f78960b9fdff26a95c703",
+    "src/field-geometry-v8.js": "569beb24b86669fe7ac11c7f2fbb69c405e351e97193f895bdf2081305d87c9e",
+    "src/field-catalog-v9.js": "86d80780100e815d1d58c0e24185e95b7b1f01784922a7934631551fdcf9ca93",
+    "src/catalog.js": "1e83bd3cad7ddcafff495243ecc0f920e4b6321674e16bc305d4823f9b2fa9e5",
+    "src/robot-model.js": "9a9f02877c15a24eb926ccac291609b2f69aa73c7c4ae73e2980639fbf3b0410"
+  },
+  "scope": "Digital tests of field runtime and mathematical pointer projection; no browser gesture or physical echo experiment.",
+  "physicalDeviceTest": false
+}
+✔ qa/field-v9.test.mjs (7356.607787ms)
+✔ route checkpoints are circular in renderer, hit tests and high-speed segment crossings (8.468255ms)
+✔ short-track requires eight checkpoints then a return across the start stripe (36.395387ms)
+✔ five named mazes have distinct reproducible bent paths, dead ends and connected passage graphs (35.503292ms)
+✔ maze walls occupy visible grid lines and are movable via soft segment snapping (4.276184ms)
+✔ all presets including five mazes survive the portable field file contract (103.508451ms)
+✔ low coffee cup has a connected curved handle, a real recessed bottom and consistent declared bounds (17.545237ms)
+✔ the standard upper pusher knocks a resting ball off the low coffee cup without moving the fixed cup or robot (695.73853ms)
+✔ explicit program wheel outputs override templates and work with speed zero (159.715607ms)
+✔ program wheel commands retain power and connection constraints and manual override (51.720851ms)
+✔ real block waits, turns, servo motion and live sensors use the same 120 Hz path at 0.01 s and 0.2 s frames (374.013384ms)
+✔ program completion and a runtime pin error stop inside a coarse frame without residual drive or accumulated time (11.975696ms)
+{
+  "revision": 12,
+  "passed": 13,
+  "failed": 0,
+  "checks": [
+    "every builtin field roundtrips as an independent field document with its actual geometry",
+    "field-only snapshots strip robot, circuit, code, account, layout and simulation without mutating source",
+    "older normalized items without variant IDs and zero-mass virtual marks remain saveable",
+    "authored tilted book, text, tile inversion, material, heights and both lock meanings survive export",
+    "fingerprints ignore names/runtime and respect baseline objects while detecting every authored edit",
+    "imports reject incompatible formats, missing required fields and unknown objects rather than loading a fragment",
+    "finite dimensions, poses and line bounds are strict with no NaN fallback or silent clipping",
+    "missing IDs receive stable values; duplicated IDs, oversized arrays and point budgets are rejected",
+    "library create/update/duplicate/delete persists independent deep copies in browser storage",
+    "quota, blocked storage, corrupt data, missing items and library limits are explicit non-destructive errors",
+    "actual thumbnail reflects placement, rotation, text and all geometry; strings cannot create SVG markup",
+    "actual thumbnails share the renderer material palette, including older dark cans and stale wood colours",
+    "default course has four ordered checkpoints, supported hill ink, a stop stripe and reproducible variations"
+  ],
+  "measurements": {
+    "builtinFields": {
+      "total": 37,
+      "circularArmTables": 11,
+      "lessonIds": [
+        "lesson-ball-gate",
+        "lesson-distance",
+        "lesson-push-block",
+        "lesson-shuttle",
+        "lesson-square"
+      ],
+      "previewPairs": 37,
+      "legacyFinishCannotStop": true
+    },
+    "defaultPreviewBytes": 11812,
+    "defaultRouteLengthM": 6.113191712544131,
+    "minimumRouteToNonSupportSolidClearanceM": 0.2029479807347525
+  },
+  "sourceSha256": {
+    "src/field-library-v12.js": "f03721a4f8bd87d84dd040e1c67afe402b07d7b1166ae7bee24c5905de62c061",
+    "src/field-catalog-v9.js": "86d80780100e815d1d58c0e24185e95b7b1f01784922a7934631551fdcf9ca93",
+    "src/lesson-fields-v22.js": "f24d3354c74e695361ade2e76e1a6110fb36a3634eb55c5a85f59cf7c84e439a",
+    "src/field-palette-v12.js": "b6eec2d417d928859ca22213c7d1e9aef5e821b2a24554e27a2ac884572750c7",
+    "src/course-lab-v21.js": "7fc1c1cc513de003f700b61b59796ac0a414ab2005ec3c7ce0a2a49439fcda9e",
+    "src/manipulator-fields-v21.js": "deaf2f856f4a90ad3b889b45a31d6a9867a080b6a102cafbe85c809ce4b60743",
+    "src/field-surfaces-v19.js": "4211dff8a2bc61ea337c5a4f4459a2b384c4ffd1f046c5f319b38970ce1b2343",
+    "qa/fields-v12.test.mjs": "e2cf58f2b9ac9f4a0b1ac4a036e577f27fb757823381ae7496d7d85bba62ce65"
+  }
+}
+✔ qa/fields-v12.test.mjs (885.163466ms)
+✔ actual author and round probes read different PNG pixels without any vector lines (391.23211ms)
+✔ PNG sensor sampling follows translated, rotated and resized metre coordinates (5.313845ms)
+✔ opacity and transparent PNG pixels mix with the actual floor reflectance (2.955266ms)
+✔ disabled, outside-image and outside-circle pixels leave the underlying floor reading (3.359543ms)
+✔ an undecoded image safely falls back and the image follower cannot drive before readiness (25.699719ms)
+✔ books block both the raster floor and vector paint on that floor (3.288398ms)
+✔ raised terrain occludes the raster while vector lines remain painted on that terrain (3.204183ms)
+✔ checkpoint and start areas add no optical collider and do not paint a second surface (1.195593ms)
+✔ actual 15 mm sensor range still applies to image readings (3.88636ms)
+✔ new vector marks and white erasure over a raster change the very same sensor readings (17.077578ms)
+✔ two real standard robots follow a PNG stripe using no hidden vector guide (264.68043ms)
+✔ the raster controller turns toward the dark probe and never selects a distant route (29.758032ms)
+✔ both standard robots follow a curved PNG using only optical feedback (1978.561256ms)
+✔ loss of the observed raster line allows only a bounded local sweep and then stops (28.188468ms)
+✔ one probe or disconnected probes do not silently enter a two-probe raster algorithm (3.147711ms)
+✔ physics frames neither decode the PNG again nor serialize its data URL (7.98336ms)
+{
+  "passed": 11,
+  "checks": [
+    "Both identical wide plates use actual shared mounting holes, front supports at X±40 mm and standard 30 mm standoffs.",
+    "All imported L298N solids point downward, retain 12.4 mm clearance, and four flush screws enter real plate holes.",
+    "Prepared 18650 and 3/4/6/8-AA holders rest directly on the lower plate, hit their actual mounting holes and keep the estimated COM within all three contact edges.",
+    "The main breadboard uses its own adhesive underside directly on the plate; no tray or invented screws.",
+    "Both Uno USB orientations use four real mounting holes; the board has separate short screws into threaded spacers.",
+    "Smart AO modules use real front/inset plate anchors with an external clip and 10 mm optical clearance; legacy spacer utility retains its documented KY-033 heights.",
+    "Both range sensors fit a single direct L-holder; its inverted use clears the lower deck and the SG90 ears touch the chosen plate underside.",
+    "The single printed pusher matches its collider on either level and reaches 47.35 mm beyond the actual front plate edge.",
+    "Actual front-sensor vertices constrain approach to about 10 degrees, above the 5.71-degree 30 mm/300 mm ramp. Static mass/contact APIs remain finite with incomplete assemblies.",
+    "Exploded views keep both servo-level assemblies above the ground.",
+    "Fresh actual-mesh Boolean report covers the wide author assembly, every approved battery, both sensors, both levels, front counts 1/2/3, discrete poses and continuous 180-degree arm sweeps. Source hashes match this test run."
+  ],
+  "summary": {
+    "clearance": {
+      "minimumY": 0.008600000149756665,
+      "frontApproachDegrees": 10.161223372067893,
+      "bySlot": {
+        "chassis": {
+          "minimumY": 0.043000000000000003,
+          "frontApproachDegrees": 26.593248205520894
+        },
+        "driver": {
+          "minimumY": 0.012399999135732656,
+          "frontApproachDegrees": 90
+        },
+        "lineSensor": {
+          "minimumY": 0.008600000149756665,
+          "frontApproachDegrees": 10.161223372067893
+        },
+        "servo": {
+          "minimumY": 0.024599999999999997,
+          "frontApproachDegrees": 20.68770220798943
+        },
+        "motorLeft": {
+          "minimumY": 0.0213,
+          "frontApproachDegrees": 61.92751092764501
+        },
+        "motorRight": {
+          "minimumY": 0.02130000079870224,
+          "frontApproachDegrees": 61.92751082247427
+        },
+        "motorMounts": {
+          "minimumY": 0.02,
+          "frontApproachDegrees": 90
+        },
+        "sensor": {
+          "minimumY": 0.07400000011175871,
+          "frontApproachDegrees": 49.25930373271495
+        },
+        "wheelLeft": {
+          "minimumY": 0.029999999810010197,
+          "frontApproachDegrees": 57.76104557800187
+        },
+        "wheelRight": {
+          "minimumY": 0.029999999810010197,
+          "frontApproachDegrees": 57.76104557800187
+        }
+      },
+      "units": {
+        "length": "m",
+        "angle": "degrees"
+      },
+      "method": "actual low mesh vertices relative to drive-wheel ground-contact line"
+    },
+    "stability": {
+      "mass": 0.603972028614565,
+      "center": {
+        "x": 0.000268638268517469,
+        "y": 0.05162504943017174,
+        "z": 0.009894603566657063
+      },
+      "margin": 0.024000309186657062,
+      "criticalSlope": {
+        "front": 24.933555637102334,
+        "rear": 56.218123614888626,
+        "left": 42.96480074094644,
+        "right": 42.64382826727
+      }
+    }
+  }
+}
+✔ qa/mechanics-v8.test.mjs (3559.420265ms)
+✔ a fixed thin wall stalls the actual servo on both levels without moving the robot (1708.749202ms)
+✔ swept collision respects a rotated five-millimetre wall and frame rate (213.902549ms)
+✔ an unlocked wall receives the real arm impulse and tips after a long idle (414.40327ms)
+✔ an unobstructed powered servo reaches its target and the unpowered servo stays still (181.182761ms)
+✔ the pusher is constrained by the actual field border, not only named props (109.404864ms)
+✔ a trace follows actual running motion and records one stop during a pause (31.565316ms)
+✔ disabled trace stops sampling and re-enabling never bridges the unrecorded interval (17.639445ms)
+✔ route points, stopped markers and event notifications stay bounded and reset together (2.825455ms)
+✔ contact sound events have per-pair and global throttles rather than frame-rate spam (0.546005ms)
+✔ checkpoint-only courses finish on the last accepted entry, never on initial placement (2.863982ms)
+✔ an explicit finish waits for checkpoint order and produces one completion (0.560046ms)
+✔ finish records the result and keeps driving for both values of the legacy stopAtFinish flag (58.06176ms)
+✔ line sensor light descriptors reflect actual probes and disappear when disabled or disconnected (1.355128ms)
+✔ thin walls join flush at 0, 45 and 90 degrees using their actual oriented faces (1.245696ms)
+✔ an object face closer than the grid wins, while free placement and Alt remain exact (0.438967ms)
+{
+  "passed": 14,
+  "checks": [
+    "robot climbs incline and falls from high edge under gravity",
+    "ball drops, rebounds and settles",
+    "ball rolls downhill on physical ramp",
+    "wall blocks robot while arch opening remains traversable",
+    "vertical ramp back is an obstacle, not a teleport",
+    "field bounds follow edited dimensions",
+    "missing wheel disables drive",
+    "fixed steps produce the same path at different frame rates",
+    "kinematic robot pushes a dynamic sphere",
+    "line scenario follows drawn track and needs a line sensor",
+    "line follower takes the shared quarter-turn tile",
+    "zero program speed also prevents automatic turning",
+    "distance ray follows the installed module position and rotation",
+    "one to three line modules sample their own positions and optical offset"
+  ]
+}
+✔ qa/physics-v2.test.mjs (1936.339221ms)
+✔ two ready cards represent complete compatible real assemblies, while chassis are single parts (312.40148ms)
+✔ ready preset creation never shares mutable placements or part choices (0.558233ms)
+✔ cached turntables are byte-identical to checked-in images rendered from the actual model sources (161.953366ms)
+✔ ball thumbnails give every ball enough area to recognize its texture and seam (0.764567ms)
+✔ only one visible hovered robot turntable animates; leaving, hiding and disposal cancel all work (2.257127ms)
+✔ real 3D card activation never overrides clipping or continuously resets and redraws the camera (12.635698ms)
+✔ constructor exposes two ready robots ahead of separate chassis cards and selects through explicit kit actions (2.323246ms)
+✔ legacy field scenarios remain explicitly outside the block executor (2.101168ms)
+✔ simple wheel blocks drive independent signed wheels (0.930412ms)
+✔ Arduino pin outputs map to the same differential drivetrain (0.745389ms)
+✔ missing pinMode fails closed with stopped motors and a readable error (0.536912ms)
+✔ invalid PWM pin fails closed (0.520227ms)
+✔ wait uses simulation time and pause preserves its remaining duration (0.375323ms)
+✔ distance conditions select the configured branch from live sensor values (0.618452ms)
+✔ two line sensors are read independently in the Arduino template (1.026293ms)
+✔ servo blocks expose a target without mutating authored robot placement (0.289156ms)
+✔ empty loop finishes at zero speed (0.241787ms)
+✔ no-wait forever loop is bounded per frame and serial log is bounded (2.040268ms)
+✔ new workspace reference, reset, and time rollback restart execution (0.301875ms)
+✔ workspace import preserves separate modes and refuses unsupported blocks (1.868655ms)
+✔ oversized workspaces are refused before execution (0.633184ms)
+✔ all original ASA Lab SVG are byte exact against acquired source manifest (1.18714ms)
+✔ definitions use actual ASA Lab IDs, colours, messages and input names (0.109491ms)
+✔ circuit wires terminate at asset pin coordinates, no zero endpoints (35.017366ms)
+✔ block lookup finds nested sequence for reorder/delete without changing other trees (0.238392ms)
+✔ numeric block edit survives normalization, execution, code views and mode roundtrip (2.268805ms)
+✔ unconnected INPUT_PULLUP reads HIGH while INPUT reads LOW (0.489963ms)
+✔ program clocks accept 200 ms frames and paused servo does not override manual preview (0.210741ms)
+✔ Arduino rejects high-level wheel bypass and simple mode rejects raw pin reporters (0.242778ms)
+✔ legacy user C++ remains byte-exact through import, block edits, templates and mode changes (0.964241ms)
+✔ C++ generated templates compile with Arduino stubs; Python parses for both modes (849.361695ms)
+✔ catalogue variants keep their real dimensions, mass, polarity and identity through JSON (9.310065ms)
+✔ edited checkpoint direction, tolerance and order survive project interchange (0.464555ms)
+✔ invalid rotations cannot poison a reopened scene with NaN geometry (0.601096ms)
+✔ round range and line mounting choices persist independently of author mounting (0.63042ms)
+✔ round battery choices are the two rear mounts; wrong holders and unfinished pusher are blocked (1.889565ms)
+✔ preset courses keep real props, an open marked ring and ordered invisible checkpoints (5.798608ms)
+{
+  "revision": 9,
+  "passed": 10,
+  "checks": [
+    "lower: fixed wooden support and actual 50 mm ball survive project normalization",
+    "lower: ball initially clears actual installed robot triangles",
+    "lower: paused servo removes the ball while drive and pedestal remain stationary",
+    "lower: running servo removes the ball while drive and pedestal remain stationary",
+    "lower: unpowered servo leaves the real ball and fixed support in place",
+    "upper: fixed wooden support and actual 50 mm ball survive project normalization",
+    "upper: ball initially clears actual installed robot triangles",
+    "upper: paused servo removes the ball while drive and pedestal remain stationary",
+    "upper: running servo removes the ball while drive and pedestal remain stationary",
+    "upper: unpowered servo leaves the real ball and fixed support in place"
+  ],
+  "measurements": {
+    "lower": {
+      "initialMeshClearance": 0.017305110495987826,
+      "pedestalHeight": 0.032999999999999995,
+      "ballDiameter": 0.05,
+      "pausedDisplacement": 0.2740106848237916,
+      "runningDisplacement": 0.2740106848237916
+    },
+    "upper": {
+      "initialMeshClearance": 0.017305110495987833,
+      "pedestalHeight": 0.067,
+      "ballDiameter": 0.05,
+      "pausedDisplacement": 0.2731033945542353,
+      "runningDisplacement": 0.2731033945542353
+    }
+  },
+  "sourceSha256": {
+    "src/pusher-experiment-v6.js": "162689a7fcb366eb9c93b1bf545b0320af88d256f089873404381ed70f3647b5",
+    "src/physics.js": "29c0daec1c63ca1542d82e7356316bc35d60c020d373e5990dae6596b0935059",
+    "src/robot-model.js": "9a9f02877c15a24eb926ccac291609b2f69aa73c7c4ae73e2980639fbf3b0410",
+    "src/field-catalog-v9.js": "86d80780100e815d1d58c0e24185e95b7b1f01784922a7934631551fdcf9ca93",
+    "qa/pusher-v9.test.mjs": "be5a77cdac934591c63edfb074dfebdfe68d39879d9ab8346576a8fd7de12884"
+  },
+  "scope": "Two-level author chassis, triangle clearance and Cannon simulation in pause/run modes; no physical robot test.",
+  "physicalDeviceTest": false
+}
+✔ qa/pusher-v9.test.mjs (2635.117752ms)
+✔ the default robot completes the dimensioned S, four checkpoints and one finish (6664.738154ms)
+✔ the round robot completes the dimensioned S, four checkpoints and one finish (12818.895224ms)
+✔ the default robot completes the modular route, ramp, turns, arch and finish (10349.256816ms)
+✔ the round robot completes the modular route, ramp, turns, arch and finish (20655.020369ms)
+✔ saved legacy colours cannot override the chosen physical material (87.580698ms)
+✔ all four old dark cans become readable painted aluminium with light metal lids (122.375876ms)
+✔ surface grain is low contrast, repeatable and scaled in metres (99.43184ms)
+✔ there is one start marker and the fallback has no raised square (1.134803ms)
+✔ CPU depth buffer keeps a ground zone below a low body while its exposed fill remains visible (24.134391ms)
+✔ trace follows recorded 3D terrain positions, reuses buffers, stops collecting visual work when hidden, and resets (5.372241ms)
+✔ trace and stop markers render on the field without painting through the robot (4.88989ms)
+✔ line sensor footprints use actual sampled endpoints and distinguish dark line, light floor and unreadable height (1.250163ms)
+✔ finish feedback stays at the completed zone, fades while paused, does not replay, and resets cleanly (0.935769ms)
+✔ trace geometry stays bounded even if an imported or old runtime trace exceeds its contract (1.874403ms)
+✔ active round fabrication files are the exact checked STL / DXF / SVG bytes (20.503979ms)
+✔ the chassis closes the saddle directly and all three rolling contacts meet the ground (1.161993ms)
+✔ all six declared Uno poses match actual manufactured bores; arbitrary edits remain disclosed (1.455556ms)
+✔ round accepts the two compact power options and matches longitudinal 18650 mounting axes (15.216252ms)
+✔ front / wide / near line layouts have drilled holes for every supported count (1.01056ms)
+✔ range upper and underside placements expose real acoustic height and a through-wire window (2.128398ms)
+✔ the reserved SG90 body window does not masquerade as a completed servo mount (0.308475ms)
+✔ N20 uses untouched manufacturer triangles; both gearbox axial stops use measured shoulders (48.282422ms)
+✔ N20 reference mass centres track actual motor boxes under manual translations and yaw (1151.397496ms)
+✔ placement is free outside the 15 mm attraction neighbourhood (1.139079ms)
+✔ nearby grid intersections and cell centres attract; Alt and toggle release them (0.233694ms)
+✔ edge attraction applies only where object footprints genuinely face each other (0.236158ms)
+✔ whole stroke translation preserves every segment and the original source (0.428672ms)
+✔ text labels have selectable dimensions and move without a physical collider (2.202577ms)
+✔ each material has a real deterministic texture and a distinct surface pattern (155.210213ms)
+✔ arch is one continuous solid with a clear opening and exact overall dimensions (16.552753ms)
+✔ tennis ball has felt texture and one curved seam, basketball has actual groove geometry (81.902587ms)
+✔ football has the 12 pentagons and 20 hexagons of a sewn 32-panel ball (28.932784ms)
+✔ software texture shading preserves visible dark-material detail in linear light (0.351839ms)
+ℹ tests 175
+ℹ suites 0
+ℹ pass 174
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 115207.46799
+
+✖ failing tests:
+
+test at qa/editor-v10.test.mjs:1:1
+✖ qa/editor-v10.test.mjs (1018.247357ms)
+  'test failed'
+
+repository: FAIL
+Evidence: /workspace/scratch/1433fe7b14d1/studio-issue7/.openai/.local/gates/2026-12-02T14-28-08-448Z-repository-20

@@ -1,8 +1,8 @@
 {
   "revision": 24,
   "suite": "editor-v24",
-  "passed": 42,
-  "failed": 0,
+  "passed": 34,
+  "failed": 8,
   "reports": [
     "assets/validation/program-editor-v24.json",
     "assets/validation/source-diagnostics-v24.json"
@@ -10,23 +10,28 @@
   "checks": [
     {
       "name": "actual campus loader preserves independent drafts when selecting a blocks example",
-      "passed": true
+      "passed": false,
+      "error": "normalizePreviewCamerasV26 is not defined"
     },
     {
       "name": "actual campus loader preserves independent drafts when selecting a python example",
-      "passed": true
+      "passed": false,
+      "error": "normalizePreviewCamerasV26 is not defined"
     },
     {
       "name": "actual campus loader preserves independent drafts when selecting a cpp example",
-      "passed": true
+      "passed": false,
+      "error": "normalizePreviewCamerasV26 is not defined"
     },
     {
       "name": "actual campus loader preserves the active Arduino graph before opening a simple field lesson",
-      "passed": true
+      "passed": false,
+      "error": "normalizePreviewCamerasV26 is not defined"
     },
     {
       "name": "actual campus loader restores the target robot bank and loadKit returns both families without draft loss",
-      "passed": true
+      "passed": false,
+      "error": "normalizePreviewCamerasV26 is not defined"
     },
     {
       "name": "actual campus loader creates an independent program for a robot family with no saved bank",
@@ -34,11 +39,13 @@
     },
     {
       "name": "actual campus loader rejects an oversized generated draft atomically for same-family",
-      "passed": true
+      "passed": false,
+      "error": "Got unwanted exception: the owner project can be reopened before the attempted replacement\nActual message: \"normalizePreviewCamerasV26 is not defined\""
     },
     {
       "name": "actual campus loader rejects an oversized generated draft atomically for saved-arm-family",
-      "passed": true
+      "passed": false,
+      "error": "Got unwanted exception: the owner project can be reopened before the attempted replacement\nActual message: \"normalizePreviewCamerasV26 is not defined\""
     },
     {
       "name": "actual full-task action covers every catalog example and selected source while preserving the other family banks",
@@ -46,7 +53,8 @@
     },
     {
       "name": "all nine historical arm field tasks preserve the target bank and load the selected source without replacing other graphs",
-      "passed": true
+      "passed": false,
+      "error": "normalizePreviewCamerasV26 is not defined"
     },
     {
       "name": "actual full-task repairs missing mandatory mobile parts before accepting the prepared assembly",
@@ -178,14 +186,14 @@
     }
   ],
   "sourceSha256": {
-    "src/main.js": "dbd4d30395fd49fe58a5df457a80f66e35870b20945f9877dafc86ce0e664d1d",
+    "src/main.js": "d3826114b164f404765d9dc64b6200f2b44941130e432b9a43bf9c082987da4a",
     "src/program-editor-v14.js": "6399b806984ef03cd8070811aa9372c9bdd889e4e521025cd36895857b58baa8",
     "src/program-ui-v24.css": "4a7c5c1b98a74c28ccb579089f52959be5897c58b72b05731ee12c206d2289e4",
     "src/program-ui-state-v17.js": "bdc029b202f706250dbc641d8c1fba1009ab2d09873b4197cd4c2e0b700c1be6",
     "src/program-code-reference-v17.js": "e1bc21b6b1e465d07b5e12ae1cb9c58d66c216981f2ce5dcfa2c984143c66995",
     "src/program-text-editor-v18.js": "d5cfce4a5d57899d392b301a3c1ef6a81c984c9e813d0dca9cb78ef1b6b9173a",
     "src/program-scratch-adapter-v15.js": "54ba0299b76c149ec5e3a51348dbb6c7f7219894e769ed3aab849afa1fb61030",
-    "src/scratch-workspace-v15.js": "3b47b16c0794c90bde8d3b7a8b609d682a77a2ff90af582c8087e55b4bc9786e",
+    "src/scratch-workspace-v15.js": "ee4d9de049f152a1d8286c545f97cb4d2fb45928157ae6ba564783040e81ee87",
     "src/program-source-compiler-v17.js": "bdadc29ea0552e5c5eebf498181452dabcc847014c712a40a84c317d635eccda",
     "src/program-source-runtime-v17.js": "b2618d0ede89c41076ef9503bbe8b56fe14fffc92fa468871be597707acd1e5b",
     "src/program-example-library-v24.js": "c420add2a6388ed91db80bdb942cd006718a38a4d7442cb94dacd91f5e518502",
@@ -250,21 +258,14 @@
     "insertedAndExecuted": 8,
     "keyRuns": 4,
     "campusDraftIsolation": {
-      "representations": [
-        "blocks",
-        "python",
-        "cpp"
-      ],
+      "representations": [],
       "executed": [
         "python",
         "cpp"
       ],
-      "familyRoundTrips": 2,
-      "projectRoundTrips": 7,
-      "atomicRejections": [
-        "same-family",
-        "saved-arm-family"
-      ]
+      "familyRoundTrips": 1,
+      "projectRoundTrips": 0,
+      "atomicRejections": []
     },
     "fullTaskCatalog": [
       {
@@ -1696,143 +1697,6 @@
         "preset": "campus-arm-articulated-v24"
       }
     ],
-    "historicalFullTasks": [
-      {
-        "name": "arm-articulated",
-        "mode": "blocks",
-        "family": "arm-articulated"
-      },
-      {
-        "name": "arm-articulated",
-        "mode": "python",
-        "family": "arm-articulated"
-      },
-      {
-        "name": "arm-articulated",
-        "mode": "cpp",
-        "family": "arm-articulated"
-      },
-      {
-        "name": "arm-articulated-sort",
-        "mode": "blocks",
-        "family": "arm-articulated"
-      },
-      {
-        "name": "arm-articulated-sort",
-        "mode": "python",
-        "family": "arm-articulated"
-      },
-      {
-        "name": "arm-articulated-sort",
-        "mode": "cpp",
-        "family": "arm-articulated"
-      },
-      {
-        "name": "arm-articulated-draw",
-        "mode": "blocks",
-        "family": "arm-articulated"
-      },
-      {
-        "name": "arm-articulated-draw",
-        "mode": "python",
-        "family": "arm-articulated"
-      },
-      {
-        "name": "arm-articulated-draw",
-        "mode": "cpp",
-        "family": "arm-articulated"
-      },
-      {
-        "name": "arm-parallel",
-        "mode": "blocks",
-        "family": "arm-parallel"
-      },
-      {
-        "name": "arm-parallel",
-        "mode": "python",
-        "family": "arm-parallel"
-      },
-      {
-        "name": "arm-parallel",
-        "mode": "cpp",
-        "family": "arm-parallel"
-      },
-      {
-        "name": "arm-parallel-sort",
-        "mode": "blocks",
-        "family": "arm-parallel"
-      },
-      {
-        "name": "arm-parallel-sort",
-        "mode": "python",
-        "family": "arm-parallel"
-      },
-      {
-        "name": "arm-parallel-sort",
-        "mode": "cpp",
-        "family": "arm-parallel"
-      },
-      {
-        "name": "arm-parallel-draw",
-        "mode": "blocks",
-        "family": "arm-parallel"
-      },
-      {
-        "name": "arm-parallel-draw",
-        "mode": "python",
-        "family": "arm-parallel"
-      },
-      {
-        "name": "arm-parallel-draw",
-        "mode": "cpp",
-        "family": "arm-parallel"
-      },
-      {
-        "name": "arm-articulated-long",
-        "mode": "blocks",
-        "family": "arm-articulated-long"
-      },
-      {
-        "name": "arm-articulated-long",
-        "mode": "python",
-        "family": "arm-articulated-long"
-      },
-      {
-        "name": "arm-articulated-long",
-        "mode": "cpp",
-        "family": "arm-articulated-long"
-      },
-      {
-        "name": "arm-articulated-long-sort",
-        "mode": "blocks",
-        "family": "arm-articulated-long"
-      },
-      {
-        "name": "arm-articulated-long-sort",
-        "mode": "python",
-        "family": "arm-articulated-long"
-      },
-      {
-        "name": "arm-articulated-long-sort",
-        "mode": "cpp",
-        "family": "arm-articulated-long"
-      },
-      {
-        "name": "arm-articulated-long-draw",
-        "mode": "blocks",
-        "family": "arm-articulated-long"
-      },
-      {
-        "name": "arm-articulated-long-draw",
-        "mode": "python",
-        "family": "arm-articulated-long"
-      },
-      {
-        "name": "arm-articulated-long-draw",
-        "mode": "cpp",
-        "family": "arm-articulated-long"
-      }
-    ],
     "fullTaskAssemblyRepairs": [
       {
         "id": "v24-forward-time",
@@ -2042,28 +1906,28 @@
       {
         "language": "cpp",
         "body": "empty",
-        "milliseconds": 1.1513570000000755,
+        "milliseconds": 1.0543350000000373,
         "code": "statement_budget_exceeded",
         "message": "Программа превысила лимит 512 операций за один проход Arduino. Проверьте условие цикла и добавьте wait(0.02) или delay(20), чтобы дать симуляции продолжить работу."
       },
       {
         "language": "cpp",
         "body": "assignment",
-        "milliseconds": 1.7465049999999565,
+        "milliseconds": 1.6993960000000925,
         "code": "statement_budget_exceeded",
         "message": "Программа превысила лимит 512 операций за один проход Arduino. Проверьте условие цикла и добавьте wait(0.02) или delay(20), чтобы дать симуляции продолжить работу."
       },
       {
         "language": "python",
         "body": "empty",
-        "milliseconds": 0.724988000000053,
+        "milliseconds": 0.809413999999947,
         "code": "statement_budget_exceeded",
         "message": "Программа превысила лимит 512 операций за один проход Arduino. Проверьте условие цикла и добавьте wait(0.02) или delay(20), чтобы дать симуляции продолжить работу."
       },
       {
         "language": "python",
         "body": "assignment",
-        "milliseconds": 1.3379620000000614,
+        "milliseconds": 1.2235740000000987,
         "code": "statement_budget_exceeded",
         "message": "Программа превысила лимит 512 операций за один проход Arduino. Проверьте условие цикла и добавьте wait(0.02) или delay(20), чтобы дать симуляции продолжить работу."
       }

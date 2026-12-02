@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUtc": "2026-12-02T15:03:34.950305+00:00",
+  "status": "FOCUSED_QA_REPAIR_PASS_FROZEN_FOR_INDEPENDENT_REVIEW",
+  "classification": {
+    "class": "B",
+    "kind": "EXTRACTED_VM_DEPENDENCY_MISSING",
+    "cause": "Current production validateProject calls normalizePreviewCamerasV26, correctly imported by main. The legacy campusLoaderHarness imports production modules through mainFixtureModules but omits field-camera-v17, so eight actual serialization/reopen cases throw before the preserved assertions complete.",
+    "notProductDefect": "No product mutation is proposed; actual field-camera-v17 export will be supplied through the existing dynamic production-module import registry.",
+    "minimalChange": "Append field-camera-v17 to mainFixtureModules; its source automatically joins the existing evidence manifest.",
+    "behavioralAssertions": "Every existing assert-bearing line and case name will be kept byte-for-byte."
+  },
+  "command": "node --test qa/program-editor-v24.test.mjs",
+  "exitCode": 0,
+  "before": {
+    "passed": 26,
+    "failed": 8,
+    "sourceBindings": 40,
+    "origin": "Already completed controller run; preserved raw log and report, no redundant before rerun"
+  },
+  "after": {
+    "passed": 34,
+    "failed": 0,
+    "durationMs": 14243.89104,
+    "sourceBindings": 41,
+    "staleSourceBindings": [],
+    "sourceChangedDuringRun": []
+  },
+  "preservation": {
+    "assertionBearingLines": 157,
+    "orderedAssertionLinesByteIdentical": true,
+    "orderedCaseNamesIdentical": true,
+    "oneLineInverseRestoresOriginalQa": true,
+    "productFilesCompared": 186,
+    "productChangedPaths": [],
+    "newSourceBinding": "src/field-camera-v17.js",
+    "dependency": "Actual dynamic import supplies normalizePreviewCamerasV26 and preview camera exports; no implementation stub or behavior bypass."
+  },
+  "artifacts": {
+    "qa": {
+      "path": "qa/program-editor-v24.test.mjs",
+      "bytes": 57605,
+      "sha256": "f45c3b84c1cb1a3e2eb1fe29aacbff3fdab727d226c1c26f6de5c570920c0e64"
+    },
+    "report": {
+      "path": "assets/validation/program-editor-v24.json",
+      "bytes": 53624,
+      "sha256": "257c7d7084e92a853d099c1e06ea8232a88144cbbbb0acda820688294e03329c"
+    },
+    "before": {
+      "path": "docs/execution/issue7-cloud/n45-program-editor-v24-repair/before.json",
+      "bytes": 35637,
+      "sha256": "56c19935d651544ebffa1613daf2fe75a9c90e3132c67d8f301d06fe2ab6dacf"
+    },
+    "patch": {
+      "path": "docs/execution/issue7-cloud/n45-program-editor-v24-repair/repair.patch",
+      "bytes": 2383,
+      "sha256": "aaf19468178c8a1e07448dea971df82ec4124177b563250723f9a5a622efc0b9"
+    },
+    "beforeQa": {
+      "path": "docs/execution/issue7-cloud/n45-program-editor-v24-repair/program-editor-v24.test.mjs.before",
+      "bytes": 57586,
+      "sha256": "78b6bbac09915c32f028beea8979bfca3a7e083184cc66fbb6abb18d4823a4ce"
+    },
+    "beforeReport": {
+      "path": "docs/execution/issue7-cloud/n45-program-editor-v24-repair/program-editor-v24.json.before",
+      "bytes": 50911,
+      "sha256": "81fa86e2148cf029fc1555860c9908f36074e6ea52b9f0dc5539f5717381608f"
+    },
+    "failureLog": {
+      "path": "docs/execution/issue7-cloud/n45-program-editor-v24-repair/remaining-profiles-failure.txt",
+      "bytes": 71527,
+      "sha256": "ce1902dc05bbf4ae3b9c80cc0f39e46c63ee71de00297f66976ea0f9341c8ec1"
+    },
+    "afterLog": {
+      "path": "docs/execution/issue7-cloud/n45-program-editor-v24-repair/focused-after.txt",
+      "bytes": 3878,
+      "sha256": "62b2dea7c9a55e4ab22a6a7675506b86b68811b1f8be962b102de6074c2c879c"
+    },
+    "afterReport": {
+      "path": "docs/execution/issue7-cloud/n45-program-editor-v24-repair/focused-after.json",
+      "bytes": 53624,
+      "sha256": "257c7d7084e92a853d099c1e06ea8232a88144cbbbb0acda820688294e03329c"
+    }
+  },
+  "sourceDigest": "Controller will rebuild canonical manifest after this QA-only change; old5d419 snapshot remains historical.",
+  "limitations": [
+    "Focused QA only, not a full v24 or repository rerun.",
+    "Existing native UI/HTML unchanged because all186 product/build files match the before snapshot.",
+    "No product/current/shared QA/build/Git changes by this repair.",
+    "Independent reviewer result is recorded separately after review."
+  ]
+}

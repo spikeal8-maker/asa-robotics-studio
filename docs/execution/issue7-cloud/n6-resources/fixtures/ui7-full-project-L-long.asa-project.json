@@ -1,0 +1,1553 @@
+{
+  "format": "ASA-Robotics-Studio-Project",
+  "version": 1,
+  "project": {
+    "format": "ASA-Robotics-Studio",
+    "version": 19,
+    "name": "UI7 · большой манипулятор · контроль L",
+    "tab": "program",
+    "robot": {
+      "inputs": {
+        "keyboard": true,
+        "pointer": true
+      },
+      "driveModel": {
+        "mode": "realistic",
+        "mismatchPercent": 0,
+        "responseMs": 85,
+        "deadzonePercent": 7,
+        "voltage": null
+      },
+      "manipulator": {
+        "kind": "articulated",
+        "profile": "long-reach",
+        "angles": [
+          0,
+          35,
+          70,
+          0,
+          0
+        ],
+        "targets": [
+          0,
+          35,
+          70,
+          0,
+          0
+        ],
+        "gripper": 0.65,
+        "targetGripper": 0.65,
+        "speed": 60,
+        "tool": "gripper",
+        "toolActive": false,
+        "sensors": {
+          "distance": false,
+          "color": false,
+          "keyboard": false,
+          "pointer": false
+        }
+      },
+      "builderMode": "standard",
+      "customParts": [],
+      "customBaseId": null,
+      "customRevision": 0,
+      "parts": {
+        "chassis": "chassis-user-platform-wide",
+        "controller": "controller-uno",
+        "driver": "driver-l298n",
+        "motorLeft": "motor-tt",
+        "motorRight": "motor-tt",
+        "wheelLeft": "wheel-tt65",
+        "wheelRight": "wheel-tt65",
+        "battery": "battery-2x18650",
+        "caster": "caster-swivel-21",
+        "sensor": "sensor-hcsr04",
+        "lineSensor": "lineSensor-tcrt5000-analog",
+        "topPlate": "topPlate-user-wide-copy",
+        "motorMounts": "mount-user-tt",
+        "standoffs": "standoffs-hex-30",
+        "casterRiser": "caster-riser-user",
+        "fasteners": "fasteners-m3-kit",
+        "servo": "servo-sg90",
+        "auxServo": null,
+        "powerSwitch": "power-switch",
+        "auxSwitch": "power-switch-kcd1",
+        "breadboard": "breadboard-mini170"
+      },
+      "color": "#4263ed",
+      "explode": 0,
+      "placements": {},
+      "lineSensorCount": 2,
+      "snapMounts": true,
+      "servoAngle": 0,
+      "servoLevel": "lower",
+      "lineSensorLayout": "terrain",
+      "rangeMount": "bracket",
+      "roundRangeMount": "under",
+      "roundLineLayout": "terrain",
+      "powerSwitchOn": false,
+      "accessoryPowerOn": false
+    },
+    "robotProgramBank": {
+      "mobile": {
+        "editorLayout": {
+          "categoryWidth": 64,
+          "paletteWidth": 260,
+          "paletteScale": 1,
+          "referenceWidth": 250,
+          "sound": false,
+          "learning": false,
+          "learningLanguage": "python",
+          "codeFontSize": 18,
+          "codeFont": "courier",
+          "referenceExpanded": []
+        },
+        "codeDrafts": {
+          "mobile:simple:python": {
+            "text": "# UI7_MOBILE_SIMPLE_PY_A\n# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import (motors, sensors, wait, millis, pusher)\n_vars = defaultdict(float)\n\ndef setup():\n  wait(1.11)\n\ndef loop():\n  pass\n\nsetup()\nwhile True:\n  loop()\n",
+            "generatedFrom": "d979fd03-772f8fe7-378"
+          },
+          "mobile:simple:cpp": {
+            "text": "// UI7_MOBILE_SIMPLE_CPP_A\n// ASA Robotics Studio · C++ / API симулятора\n// Учебный код выполняется в Studio.\n\nvoid setup() {\n  Serial.begin(9600);\n  wait(1.11);\n}\nvoid loop() {\n}\n",
+            "generatedFrom": "3cc036d2-67a6e8b2-153"
+          },
+          "mobile:arduino:python": {
+            "text": "# UI7_MOBILE_ARDUINO_PY_A\n# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import (pinMode, digitalWrite, analogWrite, digitalRead, analogRead, servoWrite, distanceCm, delay, delayMicroseconds, millis, INPUT, OUTPUT, INPUT_PULLUP, HIGH, LOW, A0, A1, A2, A3, A4, A5)\n_vars = defaultdict(float)\n\ndef setup():\n  delay((2.12) * 1000)\n\ndef loop():\n  pass\n\nsetup()\nwhile True:\n  loop()\n",
+            "generatedFrom": "7ad9addd-1367d123-532"
+          },
+          "mobile:arduino:cpp": {
+            "text": "// UI7_MOBILE_ARDUINO_CPP_A\n// ASA Robotics Studio · Arduino Uno R3 / L298N\n// ENA D5, ENB D6, IN1 D4, IN2 D7, IN3 D8, IN4 D12.\n// Дальномер HC-SR04: TRIG D9, ECHO D10; линия A0/A1; сервопривод D3.\n// Время движения и пороги необходимо калибровать на реальном роботе.\n\nvoid wheels(int left, int right) {\n  digitalWrite(4, left >= 0); digitalWrite(7, left < 0);\n  digitalWrite(8, right >= 0); digitalWrite(12, right < 0);\n  analogWrite(5, constrain(abs(left), 0, 100) * 255L / 100);\n  analogWrite(6, constrain(abs(right), 0, 100) * 255L / 100);\n}\nfloat distanceCm() {\n  digitalWrite(9, LOW); delayMicroseconds(2);\n  digitalWrite(9, HIGH); delayMicroseconds(10); digitalWrite(9, LOW);\n  unsigned long duration = pulseIn(10, HIGH, 30000);\n  return duration ? duration / 58.0f : 999.0f;\n}\nvoid setup() {\n  Serial.begin(9600);\n  delay((2.12) * 1000);\n}\nvoid loop() {\n}\n",
+            "generatedFrom": "c12b5339-e6e08993-836"
+          }
+        },
+        "textStartMode": "blank",
+        "mode": "blocks",
+        "control": "simple",
+        "speed": 35,
+        "threshold": 20,
+        "turn": 90,
+        "avoid": true,
+        "pattern": "empty",
+        "cppCustom": null,
+        "workspace": {
+          "version": 2,
+          "setup": [
+            {
+              "type": "asa_wait",
+              "fields": {
+                "UNIT": "SECONDS"
+              },
+              "inputs": {
+                "TIME": {
+                  "type": "asa_number",
+                  "fields": {
+                    "VALUE": 1.11
+                  },
+                  "inputs": {}
+                }
+              },
+              "id": "ui7-mobile-simple-block-2",
+              "body": [],
+              "elseBody": []
+            }
+          ],
+          "loop": [],
+          "scratch": {
+            "blocks": {
+              "languageVersion": 0,
+              "blocks": [
+                {
+                  "type": "robot_start",
+                  "id": "ui7-mobile-simple-block-1",
+                  "x": 70,
+                  "y": 50,
+                  "inputs": {
+                    "DO": {
+                      "block": {
+                        "type": "asa_wait",
+                        "id": "ui7-mobile-simple-block-2",
+                        "fields": {
+                          "UNIT": "SECONDS"
+                        },
+                        "inputs": {
+                          "TIME": {
+                            "shadow": {
+                              "type": "asa_number",
+                              "id": "ui7-mobile-simple-block-3",
+                              "fields": {
+                                "VALUE": 1.11
+                              }
+                            }
+                          }
+                        },
+                        "icons": {
+                          "comment": {
+                            "text": "UI7_GRAPH_MOBILE_SIMPLE_A",
+                            "pinned": true,
+                            "height": 80,
+                            "width": 220
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "robot_forever",
+                  "id": "ui7-mobile-simple-block-4",
+                  "x": 400,
+                  "y": 50,
+                  "inputs": {}
+                }
+              ]
+            }
+          }
+        },
+        "workspaces": {
+          "simple": {
+            "version": 2,
+            "setup": [
+              {
+                "type": "asa_wait",
+                "fields": {
+                  "UNIT": "SECONDS"
+                },
+                "inputs": {
+                  "TIME": {
+                    "type": "asa_number",
+                    "fields": {
+                      "VALUE": 1.11
+                    },
+                    "inputs": {}
+                  }
+                },
+                "id": "ui7-mobile-simple-block-2",
+                "body": [],
+                "elseBody": []
+              }
+            ],
+            "loop": [],
+            "scratch": {
+              "blocks": {
+                "languageVersion": 0,
+                "blocks": [
+                  {
+                    "type": "robot_start",
+                    "id": "ui7-mobile-simple-block-1",
+                    "x": 70,
+                    "y": 50,
+                    "inputs": {
+                      "DO": {
+                        "block": {
+                          "type": "asa_wait",
+                          "id": "ui7-mobile-simple-block-2",
+                          "fields": {
+                            "UNIT": "SECONDS"
+                          },
+                          "inputs": {
+                            "TIME": {
+                              "shadow": {
+                                "type": "asa_number",
+                                "id": "ui7-mobile-simple-block-3",
+                                "fields": {
+                                  "VALUE": 1.11
+                                }
+                              }
+                            }
+                          },
+                          "icons": {
+                            "comment": {
+                              "text": "UI7_GRAPH_MOBILE_SIMPLE_A",
+                              "pinned": true,
+                              "height": 80,
+                              "width": 220
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "robot_forever",
+                    "id": "ui7-mobile-simple-block-4",
+                    "x": 400,
+                    "y": 50,
+                    "inputs": {}
+                  }
+                ]
+              }
+            }
+          },
+          "arduino": {
+            "version": 2,
+            "setup": [
+              {
+                "type": "asa_wait",
+                "fields": {
+                  "UNIT": "SECONDS"
+                },
+                "inputs": {
+                  "TIME": {
+                    "type": "asa_number",
+                    "fields": {
+                      "VALUE": 2.12
+                    },
+                    "inputs": {}
+                  }
+                },
+                "id": "ui7-mobile-arduino-block-2",
+                "body": [],
+                "elseBody": []
+              }
+            ],
+            "loop": [],
+            "scratch": {
+              "blocks": {
+                "languageVersion": 0,
+                "blocks": [
+                  {
+                    "type": "asa_setup",
+                    "id": "ui7-mobile-arduino-block-1",
+                    "x": 70,
+                    "y": 50,
+                    "inputs": {
+                      "DO": {
+                        "block": {
+                          "type": "asa_wait",
+                          "id": "ui7-mobile-arduino-block-2",
+                          "fields": {
+                            "UNIT": "SECONDS"
+                          },
+                          "inputs": {
+                            "TIME": {
+                              "shadow": {
+                                "type": "asa_number",
+                                "id": "ui7-mobile-arduino-block-3",
+                                "fields": {
+                                  "VALUE": 2.12
+                                }
+                              }
+                            }
+                          },
+                          "icons": {
+                            "comment": {
+                              "text": "UI7_GRAPH_MOBILE_ARDUINO_A",
+                              "pinned": true,
+                              "height": 80,
+                              "width": 220
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "asa_loop",
+                    "id": "ui7-mobile-arduino-block-4",
+                    "x": 400,
+                    "y": 50,
+                    "inputs": {}
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "arm-articulated": {
+        "editorLayout": {
+          "categoryWidth": 64,
+          "paletteWidth": 260,
+          "paletteScale": 1,
+          "referenceWidth": 250,
+          "sound": false,
+          "learning": false,
+          "learningLanguage": "python",
+          "codeFontSize": 18,
+          "codeFont": "courier",
+          "referenceExpanded": []
+        },
+        "codeDrafts": {
+          "arm-articulated:simple:python": {
+            "text": "# UI7_ARM_ARTICULATED_SIMPLE_PY_A\n# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import (motors, sensors, wait, millis, robot)\n_vars = defaultdict(float)\n\ndef setup():\n  wait(3.13)\n\ndef loop():\n  pass\n\nsetup()\nwhile True:\n  loop()\n",
+            "generatedFrom": "632eadbc-1a9abf84-377"
+          },
+          "arm-articulated:simple:cpp": {
+            "text": "// UI7_ARM_ARTICULATED_SIMPLE_CPP_A\n// ASA Robotics Studio · C++ / API симулятора\n// Учебный код выполняется в Studio.\n\nvoid setup() {\n  Serial.begin(9600);\n  wait(3.13);\n}\nvoid loop() {\n}\n",
+            "generatedFrom": "49862b5a-8fa0d502-153"
+          },
+          "arm-articulated:arduino:python": {
+            "text": "# UI7_ARM_ARTICULATED_ARDUINO_PY_A\n# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import (pinMode, digitalWrite, analogWrite, digitalRead, analogRead, servoWrite, distanceCm, delay, delayMicroseconds, millis, INPUT, OUTPUT, INPUT_PULLUP, HIGH, LOW, A0, A1, A2, A3, A4, A5, robot)\n_vars = defaultdict(float)\n\ndef setup():\n  delay((4.14) * 1000)\n\ndef loop():\n  pass\n\nsetup()\nwhile True:\n  loop()\n",
+            "generatedFrom": "121d2cb3-a8be552b-539"
+          },
+          "arm-articulated:arduino:cpp": {
+            "text": "// UI7_ARM_ARTICULATED_ARDUINO_CPP_A\n// ASA Robotics Studio · Arduino Uno R3 / учебный манипулятор\n// 4 Servo: D3, D5, D6, D9; захват D10. Это пример калибровки, не прошивка Dobot.\n// Проверьте нулевые положения, механические пределы и отдельное питание сервоприводов.\n#include <Servo.h>\nServo armJoints[4];\nServo gripperServo;\nconst byte armPins[4] = {3, 5, 6, 9};\nconst int armOffsets[4] = {90, 0, 90, 90};\nconst int armMinimum[4] = {-90, 0, -60, -90};\nconst int armMaximum[4] = {90, 85, 85, 90};\nvoid armJoint(int index, int angle) {\n  if (index < 1 || index > 4) return;\n  int i = index - 1;\n  if (!armJoints[i].attached()) armJoints[i].attach(armPins[i]);\n  armJoints[i].write(constrain(constrain(angle, armMinimum[i], armMaximum[i]) + armOffsets[i], 0, 180));\n}\nvoid armGripper(int percent) {\n  if (!gripperServo.attached()) gripperServo.attach(10);\n  gripperServo.write(20 + constrain(percent, 0, 100) * 80 / 100);\n}\nenum class ArmTool { Gripper, Suction, Pen };\nArmTool activeTool = ArmTool::Gripper;\n// Учебная оснастка: драйвер насоса D11, сервоподъём пера D10 (углы 30/80).\n// Установите выбранный инструмент вручную и откалибруйте углы перед загрузкой.\nvoid armToolActive(bool active) {\n  if (activeTool == ArmTool::Gripper) armGripper(active ? 0 : 100);\n  else if (activeTool == ArmTool::Suction) { pinMode(11, OUTPUT); digitalWrite(11, active ? HIGH : LOW); }\n  else { if (!gripperServo.attached()) gripperServo.attach(10); gripperServo.write(active ? 30 : 80); }\n}\nvoid armTool(ArmTool tool) { armToolActive(false); activeTool = tool; armToolActive(false); }\nvoid setup() {\n  Serial.begin(9600);\n  delay((4.14) * 1000);\n}\nvoid loop() {\n}\n",
+            "generatedFrom": "10cfc97a-9e30c1f4-1616"
+          }
+        },
+        "textStartMode": "blank",
+        "mode": "blocks",
+        "control": "simple",
+        "speed": 35,
+        "threshold": 20,
+        "turn": 90,
+        "avoid": true,
+        "pattern": "empty",
+        "cppCustom": null,
+        "workspace": {
+          "version": 2,
+          "setup": [
+            {
+              "type": "asa_wait",
+              "fields": {
+                "UNIT": "SECONDS"
+              },
+              "inputs": {
+                "TIME": {
+                  "type": "asa_number",
+                  "fields": {
+                    "VALUE": 3.13
+                  },
+                  "inputs": {}
+                }
+              },
+              "id": "ui7-arm-articulated-simple-block-2",
+              "body": [],
+              "elseBody": []
+            }
+          ],
+          "loop": [],
+          "scratch": {
+            "blocks": {
+              "languageVersion": 0,
+              "blocks": [
+                {
+                  "type": "robot_start",
+                  "id": "ui7-arm-articulated-simple-block-1",
+                  "x": 70,
+                  "y": 50,
+                  "inputs": {
+                    "DO": {
+                      "block": {
+                        "type": "asa_wait",
+                        "id": "ui7-arm-articulated-simple-block-2",
+                        "fields": {
+                          "UNIT": "SECONDS"
+                        },
+                        "inputs": {
+                          "TIME": {
+                            "shadow": {
+                              "type": "asa_number",
+                              "id": "ui7-arm-articulated-simple-block-3",
+                              "fields": {
+                                "VALUE": 3.13
+                              }
+                            }
+                          }
+                        },
+                        "icons": {
+                          "comment": {
+                            "text": "UI7_GRAPH_ARM_ARTICULATED_SIMPLE_A",
+                            "pinned": true,
+                            "height": 80,
+                            "width": 220
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "robot_forever",
+                  "id": "ui7-arm-articulated-simple-block-4",
+                  "x": 400,
+                  "y": 50,
+                  "inputs": {}
+                }
+              ]
+            }
+          }
+        },
+        "workspaces": {
+          "simple": {
+            "version": 2,
+            "setup": [
+              {
+                "type": "asa_wait",
+                "fields": {
+                  "UNIT": "SECONDS"
+                },
+                "inputs": {
+                  "TIME": {
+                    "type": "asa_number",
+                    "fields": {
+                      "VALUE": 3.13
+                    },
+                    "inputs": {}
+                  }
+                },
+                "id": "ui7-arm-articulated-simple-block-2",
+                "body": [],
+                "elseBody": []
+              }
+            ],
+            "loop": [],
+            "scratch": {
+              "blocks": {
+                "languageVersion": 0,
+                "blocks": [
+                  {
+                    "type": "robot_start",
+                    "id": "ui7-arm-articulated-simple-block-1",
+                    "x": 70,
+                    "y": 50,
+                    "inputs": {
+                      "DO": {
+                        "block": {
+                          "type": "asa_wait",
+                          "id": "ui7-arm-articulated-simple-block-2",
+                          "fields": {
+                            "UNIT": "SECONDS"
+                          },
+                          "inputs": {
+                            "TIME": {
+                              "shadow": {
+                                "type": "asa_number",
+                                "id": "ui7-arm-articulated-simple-block-3",
+                                "fields": {
+                                  "VALUE": 3.13
+                                }
+                              }
+                            }
+                          },
+                          "icons": {
+                            "comment": {
+                              "text": "UI7_GRAPH_ARM_ARTICULATED_SIMPLE_A",
+                              "pinned": true,
+                              "height": 80,
+                              "width": 220
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "robot_forever",
+                    "id": "ui7-arm-articulated-simple-block-4",
+                    "x": 400,
+                    "y": 50,
+                    "inputs": {}
+                  }
+                ]
+              }
+            }
+          },
+          "arduino": {
+            "version": 2,
+            "setup": [
+              {
+                "type": "asa_wait",
+                "fields": {
+                  "UNIT": "SECONDS"
+                },
+                "inputs": {
+                  "TIME": {
+                    "type": "asa_number",
+                    "fields": {
+                      "VALUE": 4.14
+                    },
+                    "inputs": {}
+                  }
+                },
+                "id": "ui7-arm-articulated-arduino-block-2",
+                "body": [],
+                "elseBody": []
+              }
+            ],
+            "loop": [],
+            "scratch": {
+              "blocks": {
+                "languageVersion": 0,
+                "blocks": [
+                  {
+                    "type": "asa_setup",
+                    "id": "ui7-arm-articulated-arduino-block-1",
+                    "x": 70,
+                    "y": 50,
+                    "inputs": {
+                      "DO": {
+                        "block": {
+                          "type": "asa_wait",
+                          "id": "ui7-arm-articulated-arduino-block-2",
+                          "fields": {
+                            "UNIT": "SECONDS"
+                          },
+                          "inputs": {
+                            "TIME": {
+                              "shadow": {
+                                "type": "asa_number",
+                                "id": "ui7-arm-articulated-arduino-block-3",
+                                "fields": {
+                                  "VALUE": 4.14
+                                }
+                              }
+                            }
+                          },
+                          "icons": {
+                            "comment": {
+                              "text": "UI7_GRAPH_ARM_ARTICULATED_ARDUINO_A",
+                              "pinned": true,
+                              "height": 80,
+                              "width": 220
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "asa_loop",
+                    "id": "ui7-arm-articulated-arduino-block-4",
+                    "x": 400,
+                    "y": 50,
+                    "inputs": {}
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "arm-parallel": {
+        "editorLayout": {
+          "categoryWidth": 64,
+          "paletteWidth": 260,
+          "paletteScale": 1,
+          "referenceWidth": 250,
+          "sound": false,
+          "learning": false,
+          "learningLanguage": "python",
+          "codeFontSize": 18,
+          "codeFont": "courier",
+          "referenceExpanded": []
+        },
+        "codeDrafts": {
+          "arm-parallel:simple:python": {
+            "text": "# UI7_ARM_PARALLEL_SIMPLE_PY_A\n# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import (motors, sensors, wait, millis, robot)\n_vars = defaultdict(float)\n\ndef setup():\n  wait(5.15)\n\ndef loop():\n  pass\n\nsetup()\nwhile True:\n  loop()\n",
+            "generatedFrom": "67272a64-644c69b4-377"
+          },
+          "arm-parallel:simple:cpp": {
+            "text": "// UI7_ARM_PARALLEL_SIMPLE_CPP_A\n// ASA Robotics Studio · C++ / API симулятора\n// Учебный код выполняется в Studio.\n\nvoid setup() {\n  Serial.begin(9600);\n  wait(5.15);\n}\nvoid loop() {\n}\n",
+            "generatedFrom": "e1f2e0a2-b79ac152-153"
+          },
+          "arm-parallel:arduino:python": {
+            "text": "# UI7_ARM_PARALLEL_ARDUINO_PY_A\n# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import (pinMode, digitalWrite, analogWrite, digitalRead, analogRead, servoWrite, distanceCm, delay, delayMicroseconds, millis, INPUT, OUTPUT, INPUT_PULLUP, HIGH, LOW, A0, A1, A2, A3, A4, A5, robot)\n_vars = defaultdict(float)\n\ndef setup():\n  delay((6.16) * 1000)\n\ndef loop():\n  pass\n\nsetup()\nwhile True:\n  loop()\n",
+            "generatedFrom": "b36a4b-8bf1b5b-539"
+          },
+          "arm-parallel:arduino:cpp": {
+            "text": "// UI7_ARM_PARALLEL_ARDUINO_CPP_A\n// ASA Robotics Studio · Arduino Uno R3 / учебный манипулятор\n// 4 Servo: D3, D5, D6, D9; захват D10. Это пример калибровки, не прошивка Dobot.\n// Проверьте нулевые положения, механические пределы и отдельное питание сервоприводов.\n#include <Servo.h>\nServo armJoints[4];\nServo gripperServo;\nconst byte armPins[4] = {3, 5, 6, 9};\nconst int armOffsets[4] = {90, 0, 90, 90};\nconst int armMinimum[4] = {-90, 0, -60, -90};\nconst int armMaximum[4] = {90, 85, 85, 90};\nvoid armJoint(int index, int angle) {\n  if (index < 1 || index > 4) return;\n  int i = index - 1;\n  if (!armJoints[i].attached()) armJoints[i].attach(armPins[i]);\n  armJoints[i].write(constrain(constrain(angle, armMinimum[i], armMaximum[i]) + armOffsets[i], 0, 180));\n}\nvoid armGripper(int percent) {\n  if (!gripperServo.attached()) gripperServo.attach(10);\n  gripperServo.write(20 + constrain(percent, 0, 100) * 80 / 100);\n}\nenum class ArmTool { Gripper, Suction, Pen };\nArmTool activeTool = ArmTool::Gripper;\n// Учебная оснастка: драйвер насоса D11, сервоподъём пера D10 (углы 30/80).\n// Установите выбранный инструмент вручную и откалибруйте углы перед загрузкой.\nvoid armToolActive(bool active) {\n  if (activeTool == ArmTool::Gripper) armGripper(active ? 0 : 100);\n  else if (activeTool == ArmTool::Suction) { pinMode(11, OUTPUT); digitalWrite(11, active ? HIGH : LOW); }\n  else { if (!gripperServo.attached()) gripperServo.attach(10); gripperServo.write(active ? 30 : 80); }\n}\nvoid armTool(ArmTool tool) { armToolActive(false); activeTool = tool; armToolActive(false); }\nvoid setup() {\n  Serial.begin(9600);\n  delay((6.16) * 1000);\n}\nvoid loop() {\n}\n",
+            "generatedFrom": "b8deb91e-c354b244-1616"
+          }
+        },
+        "textStartMode": "blank",
+        "mode": "blocks",
+        "control": "simple",
+        "speed": 35,
+        "threshold": 20,
+        "turn": 90,
+        "avoid": true,
+        "pattern": "empty",
+        "cppCustom": null,
+        "workspace": {
+          "version": 2,
+          "setup": [
+            {
+              "type": "asa_wait",
+              "fields": {
+                "UNIT": "SECONDS"
+              },
+              "inputs": {
+                "TIME": {
+                  "type": "asa_number",
+                  "fields": {
+                    "VALUE": 5.15
+                  },
+                  "inputs": {}
+                }
+              },
+              "id": "ui7-arm-parallel-simple-block-2",
+              "body": [],
+              "elseBody": []
+            }
+          ],
+          "loop": [],
+          "scratch": {
+            "blocks": {
+              "languageVersion": 0,
+              "blocks": [
+                {
+                  "type": "robot_start",
+                  "id": "ui7-arm-parallel-simple-block-1",
+                  "x": 70,
+                  "y": 50,
+                  "inputs": {
+                    "DO": {
+                      "block": {
+                        "type": "asa_wait",
+                        "id": "ui7-arm-parallel-simple-block-2",
+                        "fields": {
+                          "UNIT": "SECONDS"
+                        },
+                        "inputs": {
+                          "TIME": {
+                            "shadow": {
+                              "type": "asa_number",
+                              "id": "ui7-arm-parallel-simple-block-3",
+                              "fields": {
+                                "VALUE": 5.15
+                              }
+                            }
+                          }
+                        },
+                        "icons": {
+                          "comment": {
+                            "text": "UI7_GRAPH_ARM_PARALLEL_SIMPLE_A",
+                            "pinned": true,
+                            "height": 80,
+                            "width": 220
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "robot_forever",
+                  "id": "ui7-arm-parallel-simple-block-4",
+                  "x": 400,
+                  "y": 50,
+                  "inputs": {}
+                }
+              ]
+            }
+          }
+        },
+        "workspaces": {
+          "simple": {
+            "version": 2,
+            "setup": [
+              {
+                "type": "asa_wait",
+                "fields": {
+                  "UNIT": "SECONDS"
+                },
+                "inputs": {
+                  "TIME": {
+                    "type": "asa_number",
+                    "fields": {
+                      "VALUE": 5.15
+                    },
+                    "inputs": {}
+                  }
+                },
+                "id": "ui7-arm-parallel-simple-block-2",
+                "body": [],
+                "elseBody": []
+              }
+            ],
+            "loop": [],
+            "scratch": {
+              "blocks": {
+                "languageVersion": 0,
+                "blocks": [
+                  {
+                    "type": "robot_start",
+                    "id": "ui7-arm-parallel-simple-block-1",
+                    "x": 70,
+                    "y": 50,
+                    "inputs": {
+                      "DO": {
+                        "block": {
+                          "type": "asa_wait",
+                          "id": "ui7-arm-parallel-simple-block-2",
+                          "fields": {
+                            "UNIT": "SECONDS"
+                          },
+                          "inputs": {
+                            "TIME": {
+                              "shadow": {
+                                "type": "asa_number",
+                                "id": "ui7-arm-parallel-simple-block-3",
+                                "fields": {
+                                  "VALUE": 5.15
+                                }
+                              }
+                            }
+                          },
+                          "icons": {
+                            "comment": {
+                              "text": "UI7_GRAPH_ARM_PARALLEL_SIMPLE_A",
+                              "pinned": true,
+                              "height": 80,
+                              "width": 220
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "robot_forever",
+                    "id": "ui7-arm-parallel-simple-block-4",
+                    "x": 400,
+                    "y": 50,
+                    "inputs": {}
+                  }
+                ]
+              }
+            }
+          },
+          "arduino": {
+            "version": 2,
+            "setup": [
+              {
+                "type": "asa_wait",
+                "fields": {
+                  "UNIT": "SECONDS"
+                },
+                "inputs": {
+                  "TIME": {
+                    "type": "asa_number",
+                    "fields": {
+                      "VALUE": 6.16
+                    },
+                    "inputs": {}
+                  }
+                },
+                "id": "ui7-arm-parallel-arduino-block-2",
+                "body": [],
+                "elseBody": []
+              }
+            ],
+            "loop": [],
+            "scratch": {
+              "blocks": {
+                "languageVersion": 0,
+                "blocks": [
+                  {
+                    "type": "asa_setup",
+                    "id": "ui7-arm-parallel-arduino-block-1",
+                    "x": 70,
+                    "y": 50,
+                    "inputs": {
+                      "DO": {
+                        "block": {
+                          "type": "asa_wait",
+                          "id": "ui7-arm-parallel-arduino-block-2",
+                          "fields": {
+                            "UNIT": "SECONDS"
+                          },
+                          "inputs": {
+                            "TIME": {
+                              "shadow": {
+                                "type": "asa_number",
+                                "id": "ui7-arm-parallel-arduino-block-3",
+                                "fields": {
+                                  "VALUE": 6.16
+                                }
+                              }
+                            }
+                          },
+                          "icons": {
+                            "comment": {
+                              "text": "UI7_GRAPH_ARM_PARALLEL_ARDUINO_A",
+                              "pinned": true,
+                              "height": 80,
+                              "width": 220
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "asa_loop",
+                    "id": "ui7-arm-parallel-arduino-block-4",
+                    "x": 400,
+                    "y": 50,
+                    "inputs": {}
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "arm-articulated-long": {
+        "editorLayout": {
+          "categoryWidth": 64,
+          "paletteWidth": 260,
+          "paletteScale": 1,
+          "referenceWidth": 250,
+          "sound": false,
+          "learning": false,
+          "learningLanguage": "python",
+          "codeFontSize": 18,
+          "codeFont": "courier",
+          "referenceExpanded": []
+        },
+        "codeDrafts": {
+          "arm-articulated-long:simple:python": {
+            "text": "# UI7_ARM_ARTICULATED_LONG_SIMPLE_PY_A\n# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import (motors, sensors, wait, millis, robot)\n_vars = defaultdict(float)\n\ndef setup():\n  wait(7.17)\n\ndef loop():\n  pass\n\nsetup()\nwhile True:\n  loop()\n",
+            "generatedFrom": "17cfd80c-adfe13e4-377"
+          },
+          "arm-articulated-long:simple:cpp": {
+            "text": "// UI7_ARM_ARTICULATED_LONG_SIMPLE_CPP_A\n// ASA Robotics Studio · C++ / API симулятора\n// Учебный код выполняется в Studio.\n\nvoid setup() {\n  Serial.begin(9600);\n  wait(7.17);\n}\nvoid loop() {\n}\n",
+            "generatedFrom": "84a82dca-df94ada2-153"
+          },
+          "arm-articulated-long:arduino:python": {
+            "text": "# UI7_ARM_ARTICULATED_LONG_ARDUINO_PY_A\n# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import (pinMode, digitalWrite, analogWrite, digitalRead, analogRead, servoWrite, distanceCm, delay, delayMicroseconds, millis, INPUT, OUTPUT, INPUT_PULLUP, HIGH, LOW, A0, A1, A2, A3, A4, A5, robot)\n_vars = defaultdict(float)\n\ndef setup():\n  delay((8.18) * 1000)\n\ndef loop():\n  pass\n\nsetup()\nwhile True:\n  loop()\n",
+            "generatedFrom": "263269c3-68bfe18b-539"
+          },
+          "arm-articulated-long:arduino:cpp": {
+            "text": "// UI7_ARM_ARTICULATED_LONG_ARDUINO_CPP_A\n// ASA Robotics Studio · Arduino Uno R3 / учебный манипулятор\n// 4 Servo: D3, D5, D6, D9; захват D10. Это пример калибровки, не прошивка Dobot.\n// Проверьте нулевые положения, механические пределы и отдельное питание сервоприводов.\n#include <Servo.h>\nServo armJoints[4];\nServo gripperServo;\nconst byte armPins[4] = {3, 5, 6, 9};\nconst int armOffsets[4] = {90, 0, 90, 90};\nconst int armMinimum[4] = {-90, 0, -60, -90};\nconst int armMaximum[4] = {90, 85, 85, 90};\nvoid armJoint(int index, int angle) {\n  if (index < 1 || index > 4) return;\n  int i = index - 1;\n  if (!armJoints[i].attached()) armJoints[i].attach(armPins[i]);\n  armJoints[i].write(constrain(constrain(angle, armMinimum[i], armMaximum[i]) + armOffsets[i], 0, 180));\n}\nvoid armGripper(int percent) {\n  if (!gripperServo.attached()) gripperServo.attach(10);\n  gripperServo.write(20 + constrain(percent, 0, 100) * 80 / 100);\n}\nenum class ArmTool { Gripper, Suction, Pen };\nArmTool activeTool = ArmTool::Gripper;\n// Учебная оснастка: драйвер насоса D11, сервоподъём пера D10 (углы 30/80).\n// Установите выбранный инструмент вручную и откалибруйте углы перед загрузкой.\nvoid armToolActive(bool active) {\n  if (activeTool == ArmTool::Gripper) armGripper(active ? 0 : 100);\n  else if (activeTool == ArmTool::Suction) { pinMode(11, OUTPUT); digitalWrite(11, active ? HIGH : LOW); }\n  else { if (!gripperServo.attached()) gripperServo.attach(10); gripperServo.write(active ? 30 : 80); }\n}\nvoid armTool(ArmTool tool) { armToolActive(false); activeTool = tool; armToolActive(false); }\nvoid setup() {\n  Serial.begin(9600);\n  delay((8.18) * 1000);\n}\nvoid loop() {\n}\n",
+            "generatedFrom": "b7ebba2a-e878a294-1616"
+          }
+        },
+        "textStartMode": "blank",
+        "mode": "blocks",
+        "control": "simple",
+        "speed": 35,
+        "threshold": 20,
+        "turn": 90,
+        "avoid": true,
+        "pattern": "empty",
+        "cppCustom": null,
+        "workspace": {
+          "version": 2,
+          "setup": [
+            {
+              "type": "asa_wait",
+              "fields": {
+                "UNIT": "SECONDS"
+              },
+              "inputs": {
+                "TIME": {
+                  "type": "asa_number",
+                  "fields": {
+                    "VALUE": 7.17
+                  },
+                  "inputs": {}
+                }
+              },
+              "id": "ui7-arm-articulated-long-simple-block-2",
+              "body": [],
+              "elseBody": []
+            }
+          ],
+          "loop": [],
+          "scratch": {
+            "blocks": {
+              "languageVersion": 0,
+              "blocks": [
+                {
+                  "type": "robot_start",
+                  "id": "ui7-arm-articulated-long-simple-block-1",
+                  "x": 70,
+                  "y": 50,
+                  "inputs": {
+                    "DO": {
+                      "block": {
+                        "type": "asa_wait",
+                        "id": "ui7-arm-articulated-long-simple-block-2",
+                        "fields": {
+                          "UNIT": "SECONDS"
+                        },
+                        "inputs": {
+                          "TIME": {
+                            "shadow": {
+                              "type": "asa_number",
+                              "id": "ui7-arm-articulated-long-simple-block-3",
+                              "fields": {
+                                "VALUE": 7.17
+                              }
+                            }
+                          }
+                        },
+                        "icons": {
+                          "comment": {
+                            "text": "UI7_GRAPH_ARM_ARTICULATED_LONG_SIMPLE_A",
+                            "pinned": true,
+                            "height": 80,
+                            "width": 220
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "robot_forever",
+                  "id": "ui7-arm-articulated-long-simple-block-4",
+                  "x": 400,
+                  "y": 50,
+                  "inputs": {}
+                }
+              ]
+            }
+          }
+        },
+        "workspaces": {
+          "simple": {
+            "version": 2,
+            "setup": [
+              {
+                "type": "asa_wait",
+                "fields": {
+                  "UNIT": "SECONDS"
+                },
+                "inputs": {
+                  "TIME": {
+                    "type": "asa_number",
+                    "fields": {
+                      "VALUE": 7.17
+                    },
+                    "inputs": {}
+                  }
+                },
+                "id": "ui7-arm-articulated-long-simple-block-2",
+                "body": [],
+                "elseBody": []
+              }
+            ],
+            "loop": [],
+            "scratch": {
+              "blocks": {
+                "languageVersion": 0,
+                "blocks": [
+                  {
+                    "type": "robot_start",
+                    "id": "ui7-arm-articulated-long-simple-block-1",
+                    "x": 70,
+                    "y": 50,
+                    "inputs": {
+                      "DO": {
+                        "block": {
+                          "type": "asa_wait",
+                          "id": "ui7-arm-articulated-long-simple-block-2",
+                          "fields": {
+                            "UNIT": "SECONDS"
+                          },
+                          "inputs": {
+                            "TIME": {
+                              "shadow": {
+                                "type": "asa_number",
+                                "id": "ui7-arm-articulated-long-simple-block-3",
+                                "fields": {
+                                  "VALUE": 7.17
+                                }
+                              }
+                            }
+                          },
+                          "icons": {
+                            "comment": {
+                              "text": "UI7_GRAPH_ARM_ARTICULATED_LONG_SIMPLE_A",
+                              "pinned": true,
+                              "height": 80,
+                              "width": 220
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "robot_forever",
+                    "id": "ui7-arm-articulated-long-simple-block-4",
+                    "x": 400,
+                    "y": 50,
+                    "inputs": {}
+                  }
+                ]
+              }
+            }
+          },
+          "arduino": {
+            "version": 2,
+            "setup": [
+              {
+                "type": "asa_wait",
+                "fields": {
+                  "UNIT": "SECONDS"
+                },
+                "inputs": {
+                  "TIME": {
+                    "type": "asa_number",
+                    "fields": {
+                      "VALUE": 8.18
+                    },
+                    "inputs": {}
+                  }
+                },
+                "id": "ui7-arm-articulated-long-arduino-block-2",
+                "body": [],
+                "elseBody": []
+              }
+            ],
+            "loop": [],
+            "scratch": {
+              "blocks": {
+                "languageVersion": 0,
+                "blocks": [
+                  {
+                    "type": "asa_setup",
+                    "id": "ui7-arm-articulated-long-arduino-block-1",
+                    "x": 70,
+                    "y": 50,
+                    "inputs": {
+                      "DO": {
+                        "block": {
+                          "type": "asa_wait",
+                          "id": "ui7-arm-articulated-long-arduino-block-2",
+                          "fields": {
+                            "UNIT": "SECONDS"
+                          },
+                          "inputs": {
+                            "TIME": {
+                              "shadow": {
+                                "type": "asa_number",
+                                "id": "ui7-arm-articulated-long-arduino-block-3",
+                                "fields": {
+                                  "VALUE": 8.18
+                                }
+                              }
+                            }
+                          },
+                          "icons": {
+                            "comment": {
+                              "text": "UI7_GRAPH_ARM_ARTICULATED_LONG_ARDUINO_A",
+                              "pinned": true,
+                              "height": 80,
+                              "width": 220
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "asa_loop",
+                    "id": "ui7-arm-articulated-long-arduino-block-4",
+                    "x": 400,
+                    "y": 50,
+                    "inputs": {}
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "field": {
+      "width": 1.2,
+      "depth": 2.4,
+      "shape": "rectangle",
+      "border": true,
+      "color": "#ffffff",
+      "preset": "empty",
+      "seed": 1,
+      "presetSeed": 1,
+      "start": {
+        "x": 0,
+        "z": 0.9999999985098837,
+        "yaw": 0
+      },
+      "checkpointOrder": true,
+      "stopAtFinish": false,
+      "robotEditLocked": true,
+      "surface": "white",
+      "tileSize": 0.3,
+      "gridStep": 0.3,
+      "gridAlignment": "edge"
+    },
+    "lines": [],
+    "objects": [
+      {
+        "type": "book",
+        "category": "books",
+        "label": "Учебник · A5",
+        "width": 0.148,
+        "depth": 0.21,
+        "height": 0.018,
+        "mass": 0.35000000000000003,
+        "color": "#79a2a0",
+        "material": "paper",
+        "locked": false,
+        "massEstimated": true,
+        "bookTitle": "УЧЕБНИК",
+        "note": "Условный размерный образец. Измерьте свою книгу и измените габариты.",
+        "variantId": "book-a5",
+        "id": "ui7-book-rotate-46",
+        "x": 0.32,
+        "z": 0.14,
+        "y": 0,
+        "rotation": 0,
+        "editLocked": false,
+        "massMode": "manual",
+        "infillPercent": 20,
+        "shellThickness": 0.002,
+        "referenceMass": 0.35,
+        "referenceMaterial": "paper"
+      }
+    ],
+    "circuit": {
+      "powered": false,
+      "motorLeft": false,
+      "motorRight": true,
+      "sensorConnected": false,
+      "lineSensorConnected": false
+    },
+    "program": {
+      "editorLayout": {
+        "categoryWidth": 64,
+        "paletteWidth": 260,
+        "paletteScale": 1,
+        "referenceWidth": 250,
+        "sound": false,
+        "learning": false,
+        "learningLanguage": "python",
+        "codeFontSize": 18,
+        "codeFont": "courier",
+        "referenceExpanded": []
+      },
+      "codeDrafts": {
+        "arm-articulated-long:simple:python": {
+          "text": "# UI7_ARM_ARTICULATED_LONG_SIMPLE_PY_A\n# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import (motors, sensors, wait, millis, robot)\n_vars = defaultdict(float)\n\ndef setup():\n  wait(7.17)\n\ndef loop():\n  pass\n\nsetup()\nwhile True:\n  loop()\n",
+          "generatedFrom": "17cfd80c-adfe13e4-377"
+        },
+        "arm-articulated-long:simple:cpp": {
+          "text": "// UI7_ARM_ARTICULATED_LONG_SIMPLE_CPP_A\n// ASA Robotics Studio · C++ / API симулятора\n// Учебный код выполняется в Studio.\n\nvoid setup() {\n  Serial.begin(9600);\n  wait(7.17);\n}\nvoid loop() {\n}\n",
+          "generatedFrom": "84a82dca-df94ada2-153"
+        },
+        "arm-articulated-long:arduino:python": {
+          "text": "# UI7_ARM_ARTICULATED_LONG_ARDUINO_PY_A\n# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import (pinMode, digitalWrite, analogWrite, digitalRead, analogRead, servoWrite, distanceCm, delay, delayMicroseconds, millis, INPUT, OUTPUT, INPUT_PULLUP, HIGH, LOW, A0, A1, A2, A3, A4, A5, robot)\n_vars = defaultdict(float)\n\ndef setup():\n  delay((8.18) * 1000)\n\ndef loop():\n  pass\n\nsetup()\nwhile True:\n  loop()\n",
+          "generatedFrom": "263269c3-68bfe18b-539"
+        },
+        "arm-articulated-long:arduino:cpp": {
+          "text": "// UI7_ARM_ARTICULATED_LONG_ARDUINO_CPP_A\n// ASA Robotics Studio · Arduino Uno R3 / учебный манипулятор\n// 4 Servo: D3, D5, D6, D9; захват D10. Это пример калибровки, не прошивка Dobot.\n// Проверьте нулевые положения, механические пределы и отдельное питание сервоприводов.\n#include <Servo.h>\nServo armJoints[4];\nServo gripperServo;\nconst byte armPins[4] = {3, 5, 6, 9};\nconst int armOffsets[4] = {90, 0, 90, 90};\nconst int armMinimum[4] = {-90, 0, -60, -90};\nconst int armMaximum[4] = {90, 85, 85, 90};\nvoid armJoint(int index, int angle) {\n  if (index < 1 || index > 4) return;\n  int i = index - 1;\n  if (!armJoints[i].attached()) armJoints[i].attach(armPins[i]);\n  armJoints[i].write(constrain(constrain(angle, armMinimum[i], armMaximum[i]) + armOffsets[i], 0, 180));\n}\nvoid armGripper(int percent) {\n  if (!gripperServo.attached()) gripperServo.attach(10);\n  gripperServo.write(20 + constrain(percent, 0, 100) * 80 / 100);\n}\nenum class ArmTool { Gripper, Suction, Pen };\nArmTool activeTool = ArmTool::Gripper;\n// Учебная оснастка: драйвер насоса D11, сервоподъём пера D10 (углы 30/80).\n// Установите выбранный инструмент вручную и откалибруйте углы перед загрузкой.\nvoid armToolActive(bool active) {\n  if (activeTool == ArmTool::Gripper) armGripper(active ? 0 : 100);\n  else if (activeTool == ArmTool::Suction) { pinMode(11, OUTPUT); digitalWrite(11, active ? HIGH : LOW); }\n  else { if (!gripperServo.attached()) gripperServo.attach(10); gripperServo.write(active ? 30 : 80); }\n}\nvoid armTool(ArmTool tool) { armToolActive(false); activeTool = tool; armToolActive(false); }\nvoid setup() {\n  Serial.begin(9600);\n  delay((8.18) * 1000);\n}\nvoid loop() {\n}\n",
+          "generatedFrom": "b7ebba2a-e878a294-1616"
+        }
+      },
+      "textStartMode": "blank",
+      "mode": "blocks",
+      "control": "simple",
+      "speed": 35,
+      "threshold": 20,
+      "turn": 90,
+      "avoid": true,
+      "pattern": "empty",
+      "cppCustom": null,
+      "workspace": {
+        "version": 2,
+        "setup": [
+          {
+            "type": "asa_wait",
+            "fields": {
+              "UNIT": "SECONDS"
+            },
+            "inputs": {
+              "TIME": {
+                "type": "asa_number",
+                "fields": {
+                  "VALUE": 7.17
+                },
+                "inputs": {}
+              }
+            },
+            "id": "ui7-arm-articulated-long-simple-block-2",
+            "body": [],
+            "elseBody": []
+          }
+        ],
+        "loop": [],
+        "scratch": {
+          "blocks": {
+            "languageVersion": 0,
+            "blocks": [
+              {
+                "type": "robot_start",
+                "id": "ui7-arm-articulated-long-simple-block-1",
+                "x": 70,
+                "y": 50,
+                "inputs": {
+                  "DO": {
+                    "block": {
+                      "type": "asa_wait",
+                      "id": "ui7-arm-articulated-long-simple-block-2",
+                      "fields": {
+                        "UNIT": "SECONDS"
+                      },
+                      "inputs": {
+                        "TIME": {
+                          "shadow": {
+                            "type": "asa_number",
+                            "id": "ui7-arm-articulated-long-simple-block-3",
+                            "fields": {
+                              "VALUE": 7.17
+                            }
+                          }
+                        }
+                      },
+                      "icons": {
+                        "comment": {
+                          "text": "UI7_GRAPH_ARM_ARTICULATED_LONG_SIMPLE_A",
+                          "pinned": true,
+                          "height": 80,
+                          "width": 220
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "robot_forever",
+                "id": "ui7-arm-articulated-long-simple-block-4",
+                "x": 400,
+                "y": 50,
+                "inputs": {}
+              }
+            ]
+          }
+        }
+      },
+      "workspaces": {
+        "simple": {
+          "version": 2,
+          "setup": [
+            {
+              "type": "asa_wait",
+              "fields": {
+                "UNIT": "SECONDS"
+              },
+              "inputs": {
+                "TIME": {
+                  "type": "asa_number",
+                  "fields": {
+                    "VALUE": 7.17
+                  },
+                  "inputs": {}
+                }
+              },
+              "id": "ui7-arm-articulated-long-simple-block-2",
+              "body": [],
+              "elseBody": []
+            }
+          ],
+          "loop": [],
+          "scratch": {
+            "blocks": {
+              "languageVersion": 0,
+              "blocks": [
+                {
+                  "type": "robot_start",
+                  "id": "ui7-arm-articulated-long-simple-block-1",
+                  "x": 70,
+                  "y": 50,
+                  "inputs": {
+                    "DO": {
+                      "block": {
+                        "type": "asa_wait",
+                        "id": "ui7-arm-articulated-long-simple-block-2",
+                        "fields": {
+                          "UNIT": "SECONDS"
+                        },
+                        "inputs": {
+                          "TIME": {
+                            "shadow": {
+                              "type": "asa_number",
+                              "id": "ui7-arm-articulated-long-simple-block-3",
+                              "fields": {
+                                "VALUE": 7.17
+                              }
+                            }
+                          }
+                        },
+                        "icons": {
+                          "comment": {
+                            "text": "UI7_GRAPH_ARM_ARTICULATED_LONG_SIMPLE_A",
+                            "pinned": true,
+                            "height": 80,
+                            "width": 220
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "robot_forever",
+                  "id": "ui7-arm-articulated-long-simple-block-4",
+                  "x": 400,
+                  "y": 50,
+                  "inputs": {}
+                }
+              ]
+            }
+          }
+        },
+        "arduino": {
+          "version": 2,
+          "setup": [
+            {
+              "type": "asa_wait",
+              "fields": {
+                "UNIT": "SECONDS"
+              },
+              "inputs": {
+                "TIME": {
+                  "type": "asa_number",
+                  "fields": {
+                    "VALUE": 8.18
+                  },
+                  "inputs": {}
+                }
+              },
+              "id": "ui7-arm-articulated-long-arduino-block-2",
+              "body": [],
+              "elseBody": []
+            }
+          ],
+          "loop": [],
+          "scratch": {
+            "blocks": {
+              "languageVersion": 0,
+              "blocks": [
+                {
+                  "type": "asa_setup",
+                  "id": "ui7-arm-articulated-long-arduino-block-1",
+                  "x": 70,
+                  "y": 50,
+                  "inputs": {
+                    "DO": {
+                      "block": {
+                        "type": "asa_wait",
+                        "id": "ui7-arm-articulated-long-arduino-block-2",
+                        "fields": {
+                          "UNIT": "SECONDS"
+                        },
+                        "inputs": {
+                          "TIME": {
+                            "shadow": {
+                              "type": "asa_number",
+                              "id": "ui7-arm-articulated-long-arduino-block-3",
+                              "fields": {
+                                "VALUE": 8.18
+                              }
+                            }
+                          }
+                        },
+                        "icons": {
+                          "comment": {
+                            "text": "UI7_GRAPH_ARM_ARTICULATED_LONG_ARDUINO_A",
+                            "pinned": true,
+                            "height": 80,
+                            "width": 220
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "asa_loop",
+                  "id": "ui7-arm-articulated-long-arduino-block-4",
+                  "x": 400,
+                  "y": 50,
+                  "inputs": {}
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "view": {
+      "grid": true,
+      "checkpoints": true,
+      "checkpointNumbers": true,
+      "rays": false,
+      "lineSensors": false,
+      "trail": true,
+      "sound": false,
+      "finishEffects": true
+    },
+    "layout": {
+      "observerWidth": 280,
+      "inspectorWidth": 300,
+      "programObserverWidth": 300,
+      "programSecondaryAuto": false,
+      "previewExplicit": {
+        "field": [
+          true,
+          true
+        ],
+        "robot": [
+          true,
+          true
+        ],
+        "electronics": [
+          true,
+          true
+        ],
+        "program": [
+          true,
+          true
+        ]
+      },
+      "previewCameras": {
+        "field": [
+          "top",
+          "top"
+        ],
+        "robot": [
+          "top",
+          "top"
+        ],
+        "electronics": [
+          "top",
+          "top"
+        ],
+        "program": [
+          "top",
+          "top"
+        ]
+      },
+      "ratio": 1.4,
+      "observerHidden": false,
+      "inspectorHidden": false,
+      "mobileFieldDockCollapsed": false,
+      "mobileProgramPreviewOpen": false,
+      "previews": {
+        "field": [
+          "program",
+          "robot"
+        ],
+        "robot": [
+          "field",
+          "electronics"
+        ],
+        "electronics": [
+          "field",
+          "robot"
+        ],
+        "program": [
+          "field",
+          "robot"
+        ]
+      }
+    }
+  }
+}

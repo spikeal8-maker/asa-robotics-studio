@@ -1,0 +1,96 @@
+{
+  "schema": "asa-independent-scoped-review-v1",
+  "reviewer": "/root/reviewer",
+  "reviewedAtUtc": "2026-12-02T14:01:22.172151+00:00",
+  "verdict": "N7_SCOPED_DOCUMENTARY_REVIEW_PASS_COMBINED_BINDING_AND_RELEASE_PENDING",
+  "scope": "Только два frozen preservation-addendum документа и проверка указанных источников/ресурсов. Повторный аудит исходников или запуск продуктовых тестов не выполнялись.",
+  "documents": [
+    {
+      "path": "/workspace/scratch/1433fe7b14d1/studio-issue7/docs/execution/issue7-cloud/preservation-addendum.json",
+      "bytes": 38634,
+      "sha256": "6681b1de699eb786ccc35e03a5453c896c772e1f885d0d9117288cea634e569b"
+    },
+    {
+      "path": "/workspace/scratch/1433fe7b14d1/studio-issue7/docs/execution/issue7-cloud/preservation-addendum.md",
+      "bytes": 19256,
+      "sha256": "753a1b5c0360850ff6c5785f167bab2ad562d5f9f4374ed99254e9d8b238c708"
+    }
+  ],
+  "independentChecks": {
+    "preservationRows": 14,
+    "scopedSourceBindings": 14,
+    "boundRecordsVerified": 29,
+    "markdownLinksVerified": 7,
+    "missingOrMismatchedBindings": [],
+    "resources": {
+      "resourceFiles": 317,
+      "resourceBytes": 59340929,
+      "resourceListDigest": "a5053a6da4d751147ce0820524f84382c964f1a6915b8a41173f4870b8eef2b5",
+      "fabricationPayloads": 36,
+      "fabricationBytes": 8882055,
+      "fabricationListDigest": "3c95728c26e410371398d4d4e7877da1b663b8b7b5fce009f9400e9328f78455",
+      "mismatch": [],
+      "method": "Рецензент заново прочитал фактические317 файлов, вызвал настоящий getComponentFabricationFiles для user/round, распаковал36gzip payloads и сверил каждый SHA/размер и итоговые digest с исторической картой и addendum. Никаких генераторов, тестовых runners, рендера или симуляции."
+    },
+    "controllerUiReceipt": {
+      "path": "docs/execution/issue7-cloud/n123-ui/n123-ui-progress.json",
+      "sha256": "810541ac0a90557316000bd6c7dad34708600a02ee1b6ce0f46ea43f505e0606",
+      "bytes": 59655
+    },
+    "sharedCopyByteEqual": true,
+    "uiFinalBuildConfirmedInRaw": "3e4defaa5481b4deda66eb8dfc44d41de961e1c1c8ecf97e961a7c6b3c50d6eb",
+    "uiOpenDefectsInRaw": []
+  },
+  "conclusions": [
+    {
+      "topic": "Карта контрактов",
+      "result": "PASS",
+      "detail": "14 строк связывают реальные модули и идентификаторы с сохраняемым поведением и профильной проверкой. Полный собственный файл отделён от внешнего clipboard; семейства/controls/draft keys соответствуют actual source contracts."
+    },
+    {
+      "topic": "Исторические источники",
+      "result": "PASS",
+      "detail": "Прежние246 source bindings не перепривязаны к изменённому коду. У N2 и N4 main.js разные originWorktree и SHA; оба прямо названы изолированными снимками, не общей финальной версией."
+    },
+    {
+      "topic": "Ресурсы и изготовление",
+      "result": "PASS",
+      "detail": "Ни один из317 ресурсов или36 фактических изготовительных payloads не изменён. Существующие ID, геометрия, материалы, крепления и изготовительные маршруты не замещены документальными заглушками."
+    },
+    {
+      "topic": "Геометрия N3",
+      "result": "PASS_DOCUMENTARY",
+      "detail": "Исходный header424.5/canvas0 и промежуточный collapsed34/header131 сохранены как исторические FAIL. Поздний final expanded/collapsed retake привязан к root JSON и build3e4defaa. Нулевой canvas только в collapsed назван намеренным. Reviewer receipts с первоначальным pending не переписаны задним числом."
+    },
+    {
+      "topic": "Тесты и приёмка",
+      "result": "PASS",
+      "detail": "29 повторённых N3 проверок и49 прежних результатов разделены. N4 JSDOM bootstrap и controlled file boundaries не объявлены native file-picker приёмкой. N5 standalone module review отделён от host/browser integration."
+    },
+    {
+      "topic": "Общая поставка",
+      "result": "PASS_PENDING_BOUNDING",
+      "detail": "Combined N1–N5 commit/digest/HTML/CI оставлены null с прямым объяснением. Более узкий N1–N3 checkpoint не считается финальной общей поставкой. Статусы публикации новых функций и owner acceptance не присвоены заранее."
+    },
+    {
+      "topic": "Внешние границы",
+      "result": "PASS",
+      "detail": "Неизвестные social/donation URLs оставлены null. D01/D02 и отдельный допуск ASA Lab, запрет автоматического server/DB переноса сохранены; физическое touch-устройство и GPU владельца не заявлены проверенными."
+    }
+  ],
+  "blockingFindings": [],
+  "pendingFinalization": [
+    "После общей N1–N5 интеграции контролёр добавляет точный commit/source/build/CI и обновляет только фактически подтверждённые состояния.",
+    "Native N4 file/download/reopen и N5 host/settings browser проверки остаются pending в reviewed документах.",
+    "Физический touchscreen и owner acceptance остаются отдельными фактическими стадиями."
+  ],
+  "reviewActions": {
+    "reviewedDocumentWrites": false,
+    "productWrites": false,
+    "testWrites": false,
+    "build": false,
+    "browser": false,
+    "gitHistoryWrites": false,
+    "onlyWrittenArtifact": "/workspace/scratch/1433fe7b14d1/studio-issue7/docs/execution/issue7-cloud/n7-documentary-review.json"
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "task": "Issue #7 N6 bounded HUD/camera resource and performance verification",
+  "createdAt": "2026-12-02T14:17:54.488738+00:00",
+  "status": "PREPARED_AND_EXECUTED_IN_ISOLATED_CLOUD_ONLY",
+  "rootCandidateCommit": "4ef4e22d3fefab80624755f4c9ef3e59c8f52217",
+  "workingHead": "4695dc0d20111d2f3cd7af21f48d8536991dc2bf",
+  "worktreeStatusUnchanged": true,
+  "ownedScope": ".openai/.local/issue7-n6 only in studio-issue7-telemetry",
+  "productChanges": [],
+  "existingN3Preserved": 13,
+  "tests": {
+    "boundedQA": {
+      "passed": 11,
+      "failed": 0,
+      "seconds": 18.927467792999998,
+      "report": "resource-qa-result.json"
+    },
+    "isolatedTop": {
+      "pairs": 2,
+      "seconds": 8.667726687,
+      "report": "isolated-top-result.json",
+      "pixelsEquivalent": true
+    },
+    "readOnlyVerifier": {
+      "exitCode": 0,
+      "log": "verification.log"
+    }
+  },
+  "sourceSnapshots": {
+    "manifest": "source-snapshots.json",
+    "files": 376,
+    "bytes": 69109256,
+    "durableInputs": "Exact two commits plus fixtures/original-n3-observation.js; prepared snapshots are reproducible and excluded from artifact copying."
+  },
+  "rawErratum": {
+    "report": "resource-qa-result.json",
+    "field": "limitations",
+    "originalPhrase": "same 22-fact state",
+    "correction": "Actual fixture and all factual assertions/raw counts are 21. Preserve original bytes; README explains this descriptive typo."
+  },
+  "interpretation": {
+    "hud": "Final 21-fact HUD has bounded DOM costs in this Node/JSDOM fixture. Retained hidden summaries continue telemetry updates. No hardware extrapolation.",
+    "resources": "Measured owned listeners, scheduled frames, observers and attached canvases return to zero in repeated actual createView/picker lifecycle fixtures. Not a complete heap/GPU leak proof.",
+    "timing": "Preserve original mixed-process slowdowns. Two isolated top pairs with exact same pixels gave +3.89% and -5.96%; no stable speedup/regression claim.",
+    "follow": "New view follows robot heading/elevation; differing images make old/new render timing non-equivalent."
+  },
+  "nativeBrowser": "NOT_RUN_BY_THIS_AGENT; short controller-only protocol in README, old S6 24-pair baseline not repeated",
+  "githubPush": "NOT_RUN_BY_THIS_AGENT",
+  "fullGate": "NOT_RUN_IN_THIS_SLICE",
+  "ci": "NOT_RUN_IN_THIS_SLICE",
+  "sites": "NO_ACTION",
+  "databaseActions": "NONE",
+  "asaLab": "Read-only exact PR/main snapshot in asa-lab-status.json; unchanged blocker cycle",
+  "review": "SCOPED_CONTENT_PASS_REPORTED; README snapshot-byte total corrected on reviewer request; final hash confirmation pending",
+  "artifactFiles": {
+    "README.md": {
+      "sha256": "ddb1ab226ea71d95f5abb694204c995e192a618602fc2efa500412ab6ad38b4e",
+      "bytes": 13567
+    },
+    "asa-lab-status.json": {
+      "sha256": "a902038f374fd17dbdb51197b71415db3d4d320f9c8a93a79fe76b977eda5570",
+      "bytes": 6455
+    },
+    "fixtures/original-n3-observation.js": {
+      "sha256": "7331abed9cc41c594bc20d55a37395eea6a519c4cb64748149cb8ea85f72252e",
+      "bytes": 22930
+    },
+    "initial-preservation.json": {
+      "sha256": "ac64f4c55a121e30a1e05a26b1cbd3f2188f5b116c60fa5cc8d99e3ed4964f09",
+      "bytes": 2687
+    },
+    "isolated-top-probe.mjs": {
+      "sha256": "9abe668420613024f6da2159d7b0eff6337444273928732d8a7c7e419977f24a",
+      "bytes": 5572
+    },
+    "isolated-top-result.json": {
+      "sha256": "dfda4eb1f385a9eac273bddae4238a1813029cdcc8856fe76c3f1a3ac4900b76",
+      "bytes": 22805
+    },
+    "isolated-top.log": {
+      "sha256": "c60c879e61bf2ed56946f9876b6697929b4ea72d7e2d9afb47788ddfe9368328",
+      "bytes": 696
+    },
+    "preflight-result.json": {
+      "sha256": "087bacad703ef4925507b6b2207b0a29123a0cd850d6fa5d32c6239c7b71f921",
+      "bytes": 271
+    },
+    "preflight.stderr.log": {
+      "sha256": "9aac3da9a7039a99c345545c32f286aa65c358d571bfce7e00d94625d095c829",
+      "bytes": 150
+    },
+    "preflight.stdout.log": {
+      "sha256": "75f19263d823f379fb9a4c03e40a2abbbb7bfbb8685d894a9f315bdd7073b45b",
+      "bytes": 22797
+    },
+    "preparation-attempt1.json": {
+      "sha256": "98f1d631756665cb38c3da5d9034750390872104fa6eb5cebececa679af38606",
+      "bytes": 289
+    },
+    "prepare-snapshots.py": {
+      "sha256": "4e9863ffa48ad212dce8a0a69e017402f7d390ff88efe70b264d25feb683ca65",
+      "bytes": 3901
+    },
+    "resource-qa-result.json": {
+      "sha256": "9fe7fe36ea7349ea39dc901288eb2aadb72cb16344c9968616fba2f756f660b3",
+      "bytes": 81571
+    },
+    "resource-qa.log": {
+      "sha256": "053a18fc6c6c3a0f5329da2a31cd80c9d85a0a31b4ccc0813f490f2113fde516",
+      "bytes": 1642
+    },
+    "run-resource-qa.mjs": {
+      "sha256": "1d4d20a9c7d59b2b1258b45bc888824bc93acf84420fe078d8ea8a49df5dd86d",
+      "bytes": 20892
+    },
+    "source-equivalence.json": {
+      "sha256": "d33e30eedcd57ae226da19935b962e8286d7ac44ef32427e2ce2866159d3786b",
+      "bytes": 3013
+    },
+    "source-observations.json": {
+      "sha256": "1967f2351fa92b3edba119bc0a1c022c152090db6b45960a4766bcfd17f318f8",
+      "bytes": 3377
+    },
+    "source-snapshots.json": {
+      "sha256": "2ed67ed665f4bc7a07ff0ff80a97defed29d335ce65afcc67c069d5cd1332940",
+      "bytes": 64527
+    },
+    "syntax-attempt1.log": {
+      "sha256": "4b4c9d072a0c2b5cc9931209956dc29ef5e3afe30a553aedc98a7b6abfe214d4",
+      "bytes": 1221
+    },
+    "verification.log": {
+      "sha256": "9a0729542fdd489ac101e6b1ff80f6f9b883cbf485196b6b8477856dd8a3d7c7",
+      "bytes": 201
+    },
+    "verify-evidence.py": {
+      "sha256": "d791eda54f186ae0ffb197b9891c3353c58765c1d062bb6e3c4abba25223ca54",
+      "bytes": 5655
+    }
+  },
+  "artifactCountWithoutReceipt": 21,
+  "artifactBytesWithoutReceipt": 284219,
+  "nextAllowedAction": "Independent review of scripts, arithmetic, bounds and source binding. Root preserves bounded evidence and performs remaining real UI/final gate/release under programme authority.",
+  "editorialCorrection": {
+    "file": "README.md",
+    "reason": "Snapshot files total is 69 109 256 bytes; earlier 52 MB described approximately the two base tar archives and omitted supplemental/overlay. Raw results and scripts unchanged."
+  }
+}

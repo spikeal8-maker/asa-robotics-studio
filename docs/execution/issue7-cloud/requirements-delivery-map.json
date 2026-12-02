@@ -1,0 +1,1327 @@
+{
+  "schemaVersion": 1,
+  "kind": "requirements-delivery-coverage-index",
+  "recordedAtUtc": "2026-12-02T14:53:28.580861+00:00",
+  "status": "DOCUMENTED_SCOPED_EVIDENCE_RELEASE_STAGE_SEPARATED",
+  "purpose": "Индекс фактически реализованных требований и доказательств, не новый тестовый прогон, не независимое ревью кода/QA автора и не источник разрешения на выпуск.",
+  "issues": {
+    "3": "https://github.com/spikeal8-maker/asa-robotics-studio/issues/3",
+    "5": "https://github.com/spikeal8-maker/asa-robotics-studio/issues/5",
+    "7": "https://github.com/spikeal8-maker/asa-robotics-studio/issues/7"
+  },
+  "snapshot": {
+    "observedHead": "4ef4e22d3fefab80624755f4c9ef3e59c8f52217",
+    "headScope": "N1–N3 committed checkpoint only; root-owned integration WIP is preserved and separately observed by per-file SHA.",
+    "sourceBindings": "Current module bytes plus observed canonical standalone manifest; no enclosing future commit or CI is inferred.",
+    "currentMainSha256": "d3826114b164f404765d9dc64b6200f2b44941130e432b9a43bf9c082987da4a",
+    "uiCanonicalHtml": {
+      "sha256": "c35eaab34f22d5e8e91525e6a32016f8fada0854025b9ffb6781bbe5e7ebf629",
+      "bytes": 12042648,
+      "evidenceId": "n45_final_ui"
+    },
+    "enclosingIssue7Commit": null,
+    "enclosingIssue7Ci": null,
+    "enclosingIssue7Publication": null,
+    "integrationCommitNotYetRecorded": true,
+    "currentCanonicalSourceDigest": "efa42cdc0c3601cb9f61af6cc074e2efe9727b3502ce89978d70b4defc13cc71",
+    "currentCanonicalSourceCount": 721,
+    "canonicalDigestEvidenceId": "final_source_binding"
+  },
+  "releasedBaseline": {
+    "issues": [
+      3,
+      5
+    ],
+    "commit": "4695dc0d20111d2f3cd7af21f48d8536991dc2bf",
+    "mergedPrs": [
+      4,
+      6
+    ],
+    "ci": {
+      "runId": 46880953171,
+      "conclusion": "success",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/actions/runs/46880953171"
+    },
+    "siteVersion": 27,
+    "sitesSourceCommit": "89bdfba64c80c22d94b63a085d89a60629cec281",
+    "url": "https://asa-robotics-studio-a28.spikeal8.chatgpt.site/",
+    "deploymentId": "appgdep_6b10159696848191b431ac485221c92f",
+    "publication": "SUCCEEDED",
+    "audience": "existing public audience unchanged",
+    "ownerAccepted": "NOT_RUN",
+    "evidenceId": "released27"
+  },
+  "provenance": {
+    "recoveryEvidenceId": "recovery",
+    "searchedHistoricalNames": [
+      "feature/issue-5-studio-ux",
+      "cf2bbfe",
+      "99c0fe2"
+    ],
+    "finding": "Исходники этих указателей не найдены в фактически осмотренных разрешённых облачных материалах; извлечённые чаты классифицированы как текст, не исходный код. Никакого утверждения о безвозвратной потере или недоступных/неосмотренных средах.",
+    "continuedFrom": "Сохранённая GitHub issue5/studio-ui-programs и проверенные последующие коммиты."
+  },
+  "scopeRules": [
+    "PASS относится только к явно названному scope конкретного сохранённого evidence.",
+    "Исторические source/build/commit поля evidence сохраняются; current per-module hashes не ретегают старые браузерные прогоны.",
+    "Модельная/VM/JSDOM проверка и actual cloud UI раздельны; native cloud pointer не физический touch.",
+    "Последующие root gate/CI/publication записываются отдельно после завершения; этот coverage index их не предсказывает."
+  ],
+  "counts": {
+    "requirementsRows": 21,
+    "currentModuleBindings": 31,
+    "evidenceBindings": 44,
+    "fieldIds": 37,
+    "programIds": 61,
+    "objectVariants": 41,
+    "programFamilies": 4,
+    "mechanicalKitVariants": 5,
+    "independentTextDrafts": 16,
+    "independentControlGraphs": 8
+  },
+  "sources": {
+    "src/main.js": {
+      "path": "src/main.js",
+      "sha256": "d3826114b164f404765d9dc64b6200f2b44941130e432b9a43bf9c082987da4a",
+      "bytes": 139063
+    },
+    "src/catalog.js": {
+      "path": "src/catalog.js",
+      "sha256": "1e83bd3cad7ddcafff495243ecc0f920e4b6321674e16bc305d4823f9b2fa9e5",
+      "bytes": 60528
+    },
+    "src/field-catalog-v9.js": {
+      "path": "src/field-catalog-v9.js",
+      "sha256": "86d80780100e815d1d58c0e24185e95b7b1f01784922a7934631551fdcf9ca93",
+      "bytes": 30466
+    },
+    "src/field-manager-ui-v12.js": {
+      "path": "src/field-manager-ui-v12.js",
+      "sha256": "f5e74c16935f57b86c0bc3e828197cf2492725fe7f9c4d48803f051e445534fd",
+      "bytes": 17702
+    },
+    "src/catalog-visual-v20.js": {
+      "path": "src/catalog-visual-v20.js",
+      "sha256": "9c209a6321e175098ff23179b63f724204c976fc56809503ead3c903b0b7935c",
+      "bytes": 4124
+    },
+    "src/component-preview.js": {
+      "path": "src/component-preview.js",
+      "sha256": "0ff6d1d1683dae7b0721c0bbbc1212c79f722f578402ff296d4a21909cc2f950",
+      "bytes": 14479
+    },
+    "src/scene.js": {
+      "path": "src/scene.js",
+      "sha256": "61d6f6b5b9b9c77443e6ea26ce7ef351d7095ef7a84b6c5df08946f16d80a188",
+      "bytes": 105395
+    },
+    "src/studio-layout-v24.js": {
+      "path": "src/studio-layout-v24.js",
+      "sha256": "0d0c08b2ac486c6136f87b61528edb05d4d517e5c2ff3df22aa47efe9802d23b",
+      "bytes": 4525
+    },
+    "src/studio-layout-v24.css": {
+      "path": "src/studio-layout-v24.css",
+      "sha256": "8149a60da81c13685775a04972f2708e6fe53259c32c0939dca01cccfea5294c",
+      "bytes": 10944
+    },
+    "src/program-editor-v14.js": {
+      "path": "src/program-editor-v14.js",
+      "sha256": "6399b806984ef03cd8070811aa9372c9bdd889e4e521025cd36895857b58baa8",
+      "bytes": 70239
+    },
+    "src/program-text-editor-v18.js": {
+      "path": "src/program-text-editor-v18.js",
+      "sha256": "d5cfce4a5d57899d392b301a3c1ef6a81c984c9e813d0dca9cb78ef1b6b9173a",
+      "bytes": 13648
+    },
+    "src/program-ui-state-v17.js": {
+      "path": "src/program-ui-state-v17.js",
+      "sha256": "bdc029b202f706250dbc641d8c1fba1009ab2d09873b4197cd4c2e0b700c1be6",
+      "bytes": 4633
+    },
+    "src/program-example-details-v25.js": {
+      "path": "src/program-example-details-v25.js",
+      "sha256": "1b4cf01fff470aab071eb97a5f77888b58adce50841c9591a70dd7ace83d43b7",
+      "bytes": 57238
+    },
+    "src/program-example-library-v24.js": {
+      "path": "src/program-example-library-v24.js",
+      "sha256": "c420add2a6388ed91db80bdb942cd006718a38a4d7442cb94dacd91f5e518502",
+      "bytes": 3616
+    },
+    "src/program-source-actions-v25.js": {
+      "path": "src/program-source-actions-v25.js",
+      "sha256": "6daada92816915cede274a67b647f77434172bc9ac4d50916a806d0f06851436",
+      "bytes": 1819
+    },
+    "src/project-saved-state-v25.js": {
+      "path": "src/project-saved-state-v25.js",
+      "sha256": "a22d8165ff94ff6cfa8de01b4a1f12d7296f95b8041e75994dac3a243b059e12",
+      "bytes": 7676
+    },
+    "src/project-confirmation-v25.js": {
+      "path": "src/project-confirmation-v25.js",
+      "sha256": "4dd34ca5a828683040a55b23b6316df4393ed50796f5b5db3ab9066deab6734d",
+      "bytes": 2842
+    },
+    "src/scratch-workspace-v15.js": {
+      "path": "src/scratch-workspace-v15.js",
+      "sha256": "ee4d9de049f152a1d8286c545f97cb4d2fb45928157ae6ba564783040e81ee87",
+      "bytes": 21459
+    },
+    "src/scratch-tap-insert-v24.js": {
+      "path": "src/scratch-tap-insert-v24.js",
+      "sha256": "07873c17113f4503a2ae46dbe8cf86291fa8a76f659c822decc9f8237ff36f18",
+      "bytes": 5360
+    },
+    "src/scratch-duplicate-v26.js": {
+      "path": "src/scratch-duplicate-v26.js",
+      "sha256": "7bead8f5971f14e1d6ede2ad9e832885815c2ac185e5e22a730de6c3ee965339",
+      "bytes": 14504
+    },
+    "src/program-student-policy-v17.js": {
+      "path": "src/program-student-policy-v17.js",
+      "sha256": "dbd5e8d09f835fee4cef6e4546585aaced9eecb85e808b0ff1fab1bc2668ccac",
+      "bytes": 3095
+    },
+    "src/field-camera-v17.js": {
+      "path": "src/field-camera-v17.js",
+      "sha256": "37db7328aed5af331c1120ef15320fc2f8f5869bd5de646daa244d8e3c4f375d",
+      "bytes": 2690
+    },
+    "src/observation-panels-v23.js": {
+      "path": "src/observation-panels-v23.js",
+      "sha256": "3ffe29d6e10c3dae318159fa5280cbc9ac66d62b8544fa9a1efde5f1ff20875c",
+      "bytes": 23437
+    },
+    "src/observation-panels-v23.css": {
+      "path": "src/observation-panels-v23.css",
+      "sha256": "ce235cf82d4d88ea8630e13f1ba6e86a4673a5fd32325f90e1d8341a26a36ba3",
+      "bytes": 7892
+    },
+    "src/physics.js": {
+      "path": "src/physics.js",
+      "sha256": "29c0daec1c63ca1542d82e7356316bc35d60c020d373e5990dae6596b0935059",
+      "bytes": 88326
+    },
+    "src/manipulator-physics-v16.js": {
+      "path": "src/manipulator-physics-v16.js",
+      "sha256": "f72c0feab962f235d2350c675be3e3dcf92b6b3e4902c7f1300077bedfdd316d",
+      "bytes": 22909
+    },
+    "src/project-file-v26.js": {
+      "path": "src/project-file-v26.js",
+      "sha256": "4d49184235d6908ca80e9605cd88e3945d977eeae6902bf93cf0c027bb7d0b6b",
+      "bytes": 9430
+    },
+    "build.mjs": {
+      "path": "build.mjs",
+      "sha256": "93bff4d0f2353e49df79f8d9f29758d295546940892a571355de4ba43951055a",
+      "bytes": 5914
+    },
+    "src/studio-settings-v26.js": {
+      "path": "src/studio-settings-v26.js",
+      "sha256": "b1380d2cd8f75e80f9beb1248f819e5644ad701f8c84230d820c2e51d656373f",
+      "bytes": 14545
+    },
+    "src/studio-settings-v26.css": {
+      "path": "src/studio-settings-v26.css",
+      "sha256": "d31f64282a6569028dfec37a1fcd5900afa90295e39952885995786911ff7585",
+      "bytes": 7393
+    },
+    "src/studio-help-v23.js": {
+      "path": "src/studio-help-v23.js",
+      "sha256": "ea9850327dd57301907be14ebf52d6b43ecf9bb80f6f5abbbd7500f166045ba5",
+      "bytes": 6047
+    }
+  },
+  "evidence": {
+    "recovery": {
+      "path": "docs/execution/issue5-cloud/cloud-source-recovery.json",
+      "sha256": "3e7d372dc0f46f2be8bb9f265cf08995622e63dce9a8d0cfc64446b0ab71bc52",
+      "bytes": 1296,
+      "scope": "Ограниченный поиск прежних облачных исходников; сообщения не подменяют код.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    },
+    "quick": {
+      "path": "docs/execution/quick-review-cloud/quick-browser-journeys.json",
+      "sha256": "4bd006001979b1db7351462e2c96b9c4ca8b3d4277a42f0057fd95a225f7e4cf",
+      "bytes": 4760,
+      "scope": "Исторические реальные QUICK-сценарии на собственном build; старое ограничение student JSON позже изменено N4.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    },
+    "released27": {
+      "path": "docs/execution/issue5-cloud/published-v27/release.json",
+      "sha256": "3307596959ede189d2fff4223f7a7d78bd2397a864d182056897408e6d183656",
+      "bytes": 3074,
+      "scope": "Факт main/PR/CI/Sites27 и постпубликационных сценариев Issues3/5.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    },
+    "released27_review": {
+      "path": "docs/execution/issue5-cloud/published-v27/independent-release-review.json",
+      "sha256": "96877eb4caa4cab691a6a7eb9600e71624c5a624c60bc11a6392ebc92b4f11d1",
+      "bytes": 10453,
+      "scope": "Независимое чтение фактов старого выпуска.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    },
+    "s1": {
+      "path": "docs/execution/issue5-cloud/final-responsive/receipt.json",
+      "sha256": "864af69a935505c5c927f506f195750fbf3c88748971935ac74e66f723003552",
+      "bytes": 8061,
+      "scope": "Финальные 11 responsive DOM-случаев старого пакета.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    },
+    "s2": {
+      "path": "docs/execution/issue5-cloud/s2-balls-desktop.json",
+      "sha256": "0feba4a3f8883b01e5ad57316a392b06d8aa08a3730dabfe7027ccc96df1c9ad",
+      "bytes": 2164,
+      "scope": "Реальные шесть каталоговых превью и renderer/viewport.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    },
+    "book": {
+      "path": "docs/execution/issue5-cloud/final-ui/book-journey.json",
+      "sha256": "1b7b1c8fe5210cdf1907dfb0ce63d7d410ea59418e4e0c0a12e57f03b3fe06c4",
+      "bytes": 4780,
+      "scope": "Источники каждого вывода по книге: изображения и отдельные native-action наблюдения.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    },
+    "s3": {
+      "path": "docs/execution/issue5-cloud/s3-ui.json",
+      "sha256": "1aec030c740b427390ffecdf02fae711610d4deafb778aaf5e84cc6d05e339ea",
+      "bytes": 2053,
+      "scope": "Исторический редактор: кириллица, выделение/шрифт, ошибка/строка, Serial и reopen.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    },
+    "s41": {
+      "path": "docs/execution/issue5-cloud/s4.1-checkpoint.json",
+      "sha256": "0f6d13baac08f003591d1ef29c11585e36fde55c46e29cac72e810eeb917d52d",
+      "bytes": 1515,
+      "scope": "Scoped examples/actions/atomic-loader checkpoint, исходные SHA не переименованы.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    },
+    "s42": {
+      "path": "docs/execution/issue5-cloud/s4.2-checkpoint.json",
+      "sha256": "64189d7a557df0ce74d74718b4d122f2f73f09ce2842f2c44052709ef1317d17",
+      "bytes": 2820,
+      "scope": "Scoped durable-save/transition/history checkpoint.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    },
+    "old_final_ui": {
+      "path": "docs/execution/issue5-cloud/final-ui/journeys.raw.json",
+      "sha256": "6f757ce2c24a3661f1fa92b22f6ec6041bfe5795551e59c9ac5aeb25c1d156e7",
+      "bytes": 13085,
+      "scope": "Финальные нативные действия Issue5; read-only raw.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    },
+    "old_text_banks": {
+      "path": "docs/execution/issue5-cloud/final-ui/program-bank-markers.json",
+      "sha256": "adfeabc405bae15af4a307faa4ddeb64f40527ddf38fa6649bb5d7038f50035a",
+      "bytes": 8093,
+      "scope": "16 отдельных видимых текстовых контекстов в финальном Issue5 UI.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    },
+    "old_new_project": {
+      "path": "docs/execution/issue5-cloud/final-ui/new-project.raw.json",
+      "sha256": "ec7e43606ea147c6fc1e0eaf5771ebd03c28914ca89c23a6d587ab80a67f47ad",
+      "bytes": 1647,
+      "scope": "Новая инициализация пустого профиля через реальный UI.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    },
+    "s5": {
+      "path": "docs/execution/issue5-cloud/s5-ui-import.json",
+      "sha256": "7a296e3f4642b1661e250b1e079bd25a97ab4a9ad3141dd621edae4ef9ab4203",
+      "bytes": 1295,
+      "scope": "Исторический native import/off connections/Save-Cancel-error power UI.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    },
+    "s5_checkpoint": {
+      "path": "docs/execution/issue5-cloud/s5-checkpoint.json",
+      "sha256": "696db79a483e905a04a86dfb7677e6e37f65db6cfac7792a57829c17d6a171e6",
+      "bytes": 2969,
+      "scope": "Power implementation, focused tests and review boundary.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    },
+    "s6_cpu": {
+      "path": "docs/execution/issue5-cloud/s6-code-cost/HANDOFF.RU.md",
+      "sha256": "66da3d5421746276fc07462ae89dee98de57caa8825340e56d3710eb97d144f7",
+      "bytes": 18030,
+      "scope": "Actual-handler CPU/allocation benchmark and isolated optimization; not renderer.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    },
+    "s6_cpu_integration": {
+      "path": "docs/execution/issue5-cloud/s6-code-cost/integrated-review.json",
+      "sha256": "1890ad9d889fd6a11ca12f86fed2046414fd00b7fb72363118d7933b1f32b663",
+      "bytes": 966,
+      "scope": "Независимая привязка integrated S5+S6 и 12 cache-regressions.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    },
+    "s6_browser": {
+      "path": "docs/execution/issue5-cloud/s6-browser/final-interpretation.md",
+      "sha256": "dcdc7cf5c438b3ea03bec53cb15c2fd3ae7de4791c7b434c4739af489dffc8ca",
+      "bytes": 11235,
+      "scope": "24 paired windows на трёх полях; timing/renderer/limits.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    },
+    "s6_browser_review": {
+      "path": "docs/execution/issue5-cloud/s6-browser/independent-final-review.json",
+      "sha256": "e27a38e40f60806ff32f9d283cd3d3c52593b254fd35e40d66e2a974bf4c2740",
+      "bytes": 2501,
+      "scope": "Независимое чтение 24 пар и точной runtime-привязки.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    },
+    "s7": {
+      "path": "docs/execution/issue5-cloud/control-scenes-v25.json",
+      "sha256": "49b735286464216d6cb7ab272ecaa3b848c583cc0ca50078f2382e6cf0279209",
+      "bytes": 463940,
+      "scope": "Историческая точная карта 37/61/41,246source,317resource,36fabrication,19scenes.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    },
+    "s7_review": {
+      "path": "docs/execution/issue5-cloud/final-review/independent-s7-final-review.json",
+      "sha256": "45cc7a0e1ecfbb59610b8eef50fe049e3e236b72b865bef86d9901974b25ff51",
+      "bytes": 3472,
+      "scope": "Независимое documentary review исторической карты.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    },
+    "n1": {
+      "path": "docs/execution/issue7-cloud/n1-review.json",
+      "sha256": "4b11c6f146407a6749c80e859e5a15d202e1b1cdcbb4879653646e606dc08857",
+      "bytes": 8592,
+      "scope": "Native-fragment source/QA review; browser отдельно.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    },
+    "n2": {
+      "path": "docs/execution/issue7-cloud/n2-review.json",
+      "sha256": "18e84ccd0bf483d9355e56b314439ed18a2d25fc7babe693c81bb19a4a1d9df0",
+      "bytes": 7197,
+      "scope": "Camera/Home source/QA review.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    },
+    "n3": {
+      "path": "docs/execution/issue7-cloud/n3-review.json",
+      "sha256": "7d4785c66e715c41546ead186c67c50e24cef1d087b1faa2f05120cace2d0700",
+      "bytes": 16990,
+      "scope": "Telemetry/model/interpreter review, включая 6 длительных случаев.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    },
+    "n3_hud": {
+      "path": "docs/execution/issue7-cloud/n3-hud-collapsed-review.json",
+      "sha256": "3a7b4ecf328fd1b3d874f9adefad4c3788832527573cb5c0f9792d03f5f4d696",
+      "bytes": 6575,
+      "scope": "Последняя scoped CSS repair-review; реальная геометрия в n123_ui.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    },
+    "n123": {
+      "path": "docs/execution/issue7-cloud/n123-checkpoint.json",
+      "sha256": "c31eb36e4ef5066c4058372e2c9958cb4365369d750324b9dfbdd1b40be0708f",
+      "bytes": 1856,
+      "scope": "Сохранённый ограниченный N1–N3 build/checkpoint.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    },
+    "n123_ui": {
+      "path": "docs/execution/issue7-cloud/n123-ui/n123-ui-progress.json",
+      "sha256": "810541ac0a90557316000bd6c7dad34708600a02ee1b6ce0f46ea43f505e0606",
+      "bytes": 59655,
+      "scope": "Настоящий UI fragment/cameras/Home/HUD, сохранённые дефекты и final retake.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    },
+    "n4": {
+      "path": "docs/execution/issue7-cloud/n4-review.json",
+      "sha256": "9ef9ca98482c800c412ff3b3fad492063e6cde4e846a85114090e299d828ee34",
+      "bytes": 16316,
+      "scope": "Full-file/actual handlers/standalone bootstrap,46 scoped boundary cases.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    },
+    "n5": {
+      "path": "docs/execution/issue7-cloud/n5-review.json",
+      "sha256": "9d3765a0a8859e2f3e4a5e4da4a78de074ea68427cdc21971de67030629c3892",
+      "bytes": 8300,
+      "scope": "Settings module lifecycle/accessibility/privacy scope.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    },
+    "n5_social": {
+      "path": "docs/execution/issue7-cloud/n5-social-extension-review.json",
+      "sha256": "77ef4cab312f3a91dcdd3a437e764608b5b528e382c83c36c06b17074af3cf09",
+      "bytes": 3938,
+      "scope": "Owner-provided social destination extension source review.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    },
+    "n5_links": {
+      "path": "docs/execution/issue7-cloud/n5-public-links-provenance.json",
+      "sha256": "210213acbf6f986e16eeae408506afc86e3413502c07fbdcb5a396df0b788877",
+      "bytes": 1400,
+      "scope": "Точные подтверждённые владельцем адреса и ограничения проверки доступности.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    },
+    "n45_ui": {
+      "path": "docs/execution/issue7-cloud/n45-ui-review.json",
+      "sha256": "46d07dfac67968dc39baba3f2e5804ee3549446eed584576b532a84b0b0c48fe",
+      "bytes": 9679,
+      "scope": "Native full-file всех 16texts/8graphs comparison, Save/Discard/Cancel, settings UI.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    },
+    "n45_final_ui": {
+      "path": "docs/execution/issue7-cloud/n45-final-ui-review.json",
+      "sha256": "24cbc3978a6a6bfaacaa4d8e828e3ebcf43da11cf9df6b5fb35d63c75ab112bc",
+      "bytes": 15583,
+      "scope": "Последние long4texts, storage failure, exactHTML, responsive14cases и native4windows.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    },
+    "n45_final_receipt": {
+      "path": "docs/execution/issue7-cloud/n45-final-ui/receipt.json",
+      "sha256": "8cadf53a0357c0cb5cdca1d36f9ce3817bf1416112224a08ee2722d0dabab1e1",
+      "bytes": 2057,
+      "scope": "Финальный HTMLc35 и native download bytes/hash.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    },
+    "responsive7": {
+      "path": "docs/execution/issue7-cloud/final-responsive/issue7-responsive-cases.json",
+      "sha256": "751473ad6f60843015c2bb7b20bcda00c54da45e73e0ff16ac4fab8e4b82c263",
+      "bytes": 110747,
+      "scope": "14 реальных случаев:11 program viewports и 3 galleries.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    },
+    "n6_review": {
+      "path": "docs/execution/issue7-cloud/n6-resources/independent-review.json",
+      "sha256": "4e936e2b3567d6e2fe62ed19353fa949b0aab93b44cc39a8f4155eb1efc6cbf2",
+      "bytes": 3487,
+      "scope": "Независимый ограниченный resource/lifecycle/CPU review.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    },
+    "n6_native": {
+      "path": "docs/execution/issue7-cloud/n6-resources/native-supplement-interpretation.json",
+      "sha256": "7e2435bb60273b554ef5fbef0c404dd4ae228a208f514f7f37277daf0baa0942",
+      "bytes": 18627,
+      "scope": "Четыре native окна,6 подтверждённых полных циклов, честная интерпретация.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    },
+    "n7": {
+      "path": "docs/execution/issue7-cloud/preservation-addendum.json",
+      "sha256": "cb76aae6a61595a2aa2823110b18b25ac7167c028adf884f3918d3e8dad4a477",
+      "bytes": 66064,
+      "scope": "Дополнение N1–N7 к старой карте; отдельные новые source bindings.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    },
+    "asa_lab": {
+      "path": "docs/execution/issue7-cloud/n6-resources/asa-lab-status.json",
+      "sha256": "a902038f374fd17dbdb51197b71415db3d4d320f9c8a93a79fe76b977eda5570",
+      "bytes": 6455,
+      "scope": "Отдельное фактическое состояние ASA Lab; не разрешение на интеграцию.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    },
+    "qa_migration": {
+      "path": "docs/execution/issue7-cloud/n45-qa-integration-review.json",
+      "sha256": "1f9d23ec3e22a17b3b0308f4973c0c5fbc542d23cbc2cbdf941a2f6beacd4f1b",
+      "bytes": 9346,
+      "scope": "Независимый review65 actual-harness checks после N4/N5 изменений.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    },
+    "qa_export_repair": {
+      "path": "docs/execution/issue7-cloud/n4-editor-v10-review.json",
+      "sha256": "f441e82151e147f586a7ea8b62a64ffe43b0cdd5280965bfc174a88132414efc",
+      "bytes": 8960,
+      "scope": "Отдельный review22 old export QA after actual full-file migration.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    },
+    "qa_keyboard_repair": {
+      "path": "docs/execution/issue7-cloud/n45-keyboard-v18-review.json",
+      "sha256": "67f35fb1f1f786e7c3415e4c966dfe2ac5b156ad8fd1d471f87503996f6e90f3",
+      "bytes": 2783,
+      "scope": "Отдельный scoped review dependency adaptation native keyboard harness.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    },
+    "final_source_binding": {
+      "path": "docs/execution/issue7-cloud/n6-resources/sourceproof/final-transfer-handoff.json",
+      "sha256": "ef2281afae7abfe8b410454c124407d3d4405bf50b5043cec6b889807c86b68d",
+      "bytes": 16343,
+      "scope": "Final frozen N6/N7 source binding: efa42c after three QA-only repairs, runtime HTML c35 unchanged; enclosing commit/CI/publication pending.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    },
+    "qa_v24_repair": {
+      "path": "docs/execution/issue7-cloud/n45-program-editor-v24-review.json",
+      "sha256": "f7d49d0986dbd1e375749c11ed59b6a9a338de46d201d0f3f06f362c83e97edc",
+      "bytes": 5270,
+      "scope": "Независимый scoped review единственного реального camera-module импорта в extracted validateProject harness: 26/8 → 34/0; 157 assert-строк и 34 имени случаев сохранены, 41 свежая привязка, 186 продуктовых файлов неизменны.",
+      "bindingRule": "Original source/build/run fields inside this saved evidence retain their historical meaning."
+    }
+  },
+  "requirements": [
+    {
+      "id": "Q1",
+      "issues": [
+        3,
+        5
+      ],
+      "requirement": "Пустой новый проект и сохранность старых проектов",
+      "modules": [
+        "src/main.js",
+        "src/field-catalog-v9.js",
+        "src/program-ui-state-v17.js"
+      ],
+      "preservedIdsOrContracts": [
+        "empty",
+        "mobile",
+        "user",
+        "simple",
+        "arduino"
+      ],
+      "implemented": "Новая штатная инициализация: пустое поле 2,4×1,2 м, сетка 300 мм, штатный TT у короткого края, пустые программные источники. Импорт и повторное открытие сохраняют авторские размеры и содержимое.",
+      "checks": [
+        "qa/program-main-input-v21.test.mjs",
+        "qa/robot-start-v18.test.mjs",
+        "qa/project-v9.test.mjs"
+      ],
+      "evidenceIds": [
+        "quick",
+        "old_new_project",
+        "old_final_ui",
+        "released27"
+      ],
+      "confirmedScope": "Автоматика плюс actual empty-profile UI/reopen; новый проект не подменён выдуманным пунктом меню.",
+      "limitations": [
+        "Физический робот и полный ручной перебор всех исторических пользовательских файлов не заявлены."
+      ],
+      "deliveryStage": "RELEASED_V27_SCOPED_EVIDENCE"
+    },
+    {
+      "id": "Q2",
+      "issues": [
+        3,
+        5
+      ],
+      "requirement": "Выбор поля независим от программы; полный комплект явный",
+      "modules": [
+        "src/main.js",
+        "src/field-manager-ui-v12.js",
+        "src/program-source-actions-v25.js",
+        "src/program-example-details-v25.js"
+      ],
+      "preservedIdsOrContracts": [
+        "intent=field",
+        "intent=lesson"
+      ],
+      "implemented": "Обычный выбор меняет поле/его содержимое. Отдельная кнопка «Загрузить задание целиком» подготавливает объявленные поле, сборку, схему, старт и выбранный источник. Комплексные задания и манипуляторы доступны.",
+      "checks": [
+        "qa/program-main-input-v21.test.mjs",
+        "qa/program-action-ui-v25.test.mjs",
+        "qa/field-transitions-v25.test.mjs"
+      ],
+      "evidenceIds": [
+        "quick",
+        "s41",
+        "old_final_ui",
+        "released27"
+      ],
+      "confirmedScope": "В реальном UI выбор 10×10 сохранил Python «Один оборот колёс» без Run; после публикации поле-only сценарий повторён.",
+      "limitations": [
+        "Открытие описания или папки не является загрузкой; сохранённое историческое evidence не переименовано в новый Issue7 UI."
+      ],
+      "deliveryStage": "RELEASED_V27_SCOPED_EVIDENCE"
+    },
+    {
+      "id": "Q3",
+      "issues": [
+        3,
+        5
+      ],
+      "requirement": "Шесть размерных миниатюр мячей",
+      "modules": [
+        "src/field-catalog-v9.js",
+        "src/component-preview.js",
+        "src/catalog-visual-v20.js"
+      ],
+      "preservedIdsOrContracts": [
+        "ball-pool-50",
+        "ball-pool-70",
+        "ball-table-tennis",
+        "ball-tennis",
+        "ball-basketball-7",
+        "ball-football-5"
+      ],
+      "implemented": "Сохраняются шесть реальных IDs, разные относительные диаметры, физические размеры и массы; preview framing не обрезает предметы.",
+      "checks": [
+        "qa/catalog-render-v20.test.mjs",
+        "qa/catalog-v24.test.mjs"
+      ],
+      "evidenceIds": [
+        "quick",
+        "s2",
+        "old_final_ui"
+      ],
+      "confirmedScope": "Все шесть карточек видны через настоящий каталог и прокрутку; снимок 1363×936, DPR1 фиксирует depth-buffer renderer.",
+      "limitations": [
+        "Облачный renderer не удостоверяет вид на видеокарте владельца."
+      ],
+      "deliveryStage": "RELEASED_V27_SCOPED_EVIDENCE"
+    },
+    {
+      "id": "S1",
+      "issues": [
+        5
+      ],
+      "requirement": "Компоновка, доступные действия и состояние",
+      "modules": [
+        "src/studio-layout-v24.js",
+        "src/studio-layout-v24.css",
+        "src/main.js"
+      ],
+      "preservedIdsOrContracts": [
+        "field",
+        "robot",
+        "electronics",
+        "program"
+      ],
+      "implemented": "Компактная шапка, четыре равные вкладки, Save/Run/Pause/Reset/results, panel widths/folds, встроенное поле; отсутствие горизонтальной прокрутки всей страницы;4desktop/2phone-tablet карточки.",
+      "checks": [
+        "qa/studio-layout-v24.test.mjs",
+        "qa/field-toolbar-v24.test.mjs"
+      ],
+      "evidenceIds": [
+        "s1",
+        "old_final_ui",
+        "responsive7",
+        "n45_final_ui"
+      ],
+      "confirmedScope": "Старый финальный 11-case DOM pass; новый пакет отдельно имеет 14 случаев на 11 размерах/3 галереи и фотографии wide/narrow.",
+      "limitations": [
+        "135 исторических S1 проверок не складываются с 11/14 последующими как один прогон; физический touch NOT_RUN."
+      ],
+      "deliveryStage": "RELEASED_V27_SCOPED_EVIDENCE"
+    },
+    {
+      "id": "S2",
+      "issues": [
+        5
+      ],
+      "requirement": "Визуал, предметы и жизненный цикл превью",
+      "modules": [
+        "src/catalog-visual-v20.js",
+        "src/component-preview.js",
+        "src/scene.js",
+        "src/field-catalog-v9.js"
+      ],
+      "preservedIdsOrContracts": [
+        "book-a5",
+        "ball-basketball-7",
+        "41 object variants"
+      ],
+      "implemented": "Сохранены уже читаемые округлые мячи, швы/свет/контакт и книга; проверены lifecycle/видимость превью и настоящие предметные операции. Визуал не изменяет геометрию, массу, оптику и контакты.",
+      "checks": [
+        "qa/catalog-render-v20.test.mjs",
+        "qa/catalog-v24.test.mjs",
+        "qa/editor-v10.test.mjs"
+      ],
+      "evidenceIds": [
+        "s2",
+        "book",
+        "s7"
+      ],
+      "confirmedScope": "Книга прошла выбор, фактическое перемещение указателем 100CSSpx, поворот, Undo/Redo, Save/reopen; изображения и журнал действий разделены.",
+      "limitations": [
+        "Численная world-coordinate дельта drag не считывалась; точный 90° поворот подтверждён native-action наблюдением, не извлечён из картинки;41 ручных циклов сохранения/открытия не заявлен."
+      ],
+      "deliveryStage": "RELEASED_V27_SCOPED_EVIDENCE"
+    },
+    {
+      "id": "S3",
+      "issues": [
+        5
+      ],
+      "requirement": "Редактор текста, видимый источник и ошибки",
+      "modules": [
+        "src/program-editor-v14.js",
+        "src/program-text-editor-v18.js",
+        "src/program-ui-state-v17.js",
+        "src/main.js"
+      ],
+      "preservedIdsOrContracts": [
+        "Blocks",
+        "Python",
+        "C++",
+        "simple",
+        "arduino"
+      ],
+      "implemented": "Согласованы текст/подсветка/caret/selection/номера/scroll, шрифты и размеры, кириллица/длинные/пустые строки/Tab, отступы/пары/комментарии/UndoRedo, справочник/вставка/Serial. Rejected buffer и выделение переживают refresh; editable source отделён от generated view; ошибка не запускает старый граф.",
+      "checks": [
+        "qa/program-editor-v18.test.mjs",
+        "qa/program-editor-v24.test.mjs",
+        "qa/program-input-v24.test.mjs",
+        "qa/program-main-input-v21.test.mjs"
+      ],
+      "evidenceIds": [
+        "s3",
+        "old_final_ui",
+        "old_text_banks",
+        "n45_ui",
+        "n45_final_ui"
+      ],
+      "confirmedScope": "S3 actual UI шрифт Menlo20/кириллица/selection/reopen/Serial/ошибка Python строка 7; финальный Issue5 ArduinoC++строка 3; новый N4 invalid-sourcefile/Run/reopen.",
+      "limitations": [
+        "Подробные S3 font/caret/Python-error наблюдения сохраняют собственный build; не объявлены повторёнными в каждом финальном viewport."
+      ],
+      "deliveryStage": "RELEASED_V27_SCOPED_EVIDENCE"
+    },
+    {
+      "id": "S41",
+      "issues": [
+        5
+      ],
+      "requirement": "61 программа: описания, совместимость и три действия",
+      "modules": [
+        "src/program-example-details-v25.js",
+        "src/program-example-library-v24.js",
+        "src/program-source-actions-v25.js",
+        "src/program-editor-v14.js",
+        "src/main.js"
+      ],
+      "preservedIdsOrContracts": [
+        "37 field IDs",
+        "61 program IDs",
+        "mobile",
+        "arm-articulated",
+        "arm-parallel",
+        "arm-articulated-long"
+      ],
+      "implemented": "Описание раскрывает цель, сложность, совместимые поле/старт/сборку/датчики, алгоритм, результат и остановку. Program-only заменяет выбранный источник; full-task показывает точную подготовку. Проверки частей/инструмента/режима предотвращают молчаливую несовместимость; атомарная подготовка сохраняет независимые источники.",
+      "checks": [
+        "qa/program-example-details-v25.test.mjs",
+        "qa/program-source-actions-v25.test.mjs",
+        "qa/program-action-ui-v25.test.mjs",
+        "qa/program-main-input-v21.test.mjs"
+      ],
+      "evidenceIds": [
+        "s41",
+        "old_final_ui",
+        "s7",
+        "qa_v24_repair"
+      ],
+      "confirmedScope": "Actual61uniqueIDs, semanticgraph preservation и target-summary mapping проверены; реальные mobile/оба standardarm/longarm fulltasks доступны и исполнены.",
+      "limitations": [
+        "Числа не удерживаются дублями; весь каталог не назван 61 ручных запусков через интерфейс. Открытие program-only не обещает готовый fulltask."
+      ],
+      "deliveryStage": "RELEASED_V27_SCOPED_EVIDENCE"
+    },
+    {
+      "id": "S42",
+      "issues": [
+        5
+      ],
+      "requirement": "Независимые банки и безопасные переходы",
+      "modules": [
+        "src/program-ui-state-v17.js",
+        "src/project-saved-state-v25.js",
+        "src/project-confirmation-v25.js",
+        "src/main.js",
+        "src/field-manager-ui-v12.js"
+      ],
+      "preservedIdsOrContracts": [
+        "4 families × 2 controls × Python/C++ = 16 drafts",
+        "4 families × 2 controls = 8 graphs"
+      ],
+      "implemented": "Dirty сравнивается с последним успешным сохранением. Flush в память не считается Save. Save-before-transition требует успешную запись; Discard отбрасывает только затронутое; Cancel/ошибка оставляют контекст; async stale completions не применяются. Source undo не стирает поздние независимые изменения.",
+      "checks": [
+        "qa/project-saved-state-v25.test.mjs",
+        "qa/project-transitions-v25.test.mjs",
+        "qa/field-transitions-v25.test.mjs",
+        "qa/project-dirty-performance-v25.test.mjs"
+      ],
+      "evidenceIds": [
+        "s42",
+        "old_final_ui",
+        "old_text_banks",
+        "n45_ui",
+        "n45_final_ui",
+        "qa_v24_repair"
+      ],
+      "confirmedScope": "Issue5 full-task multicomponent guard и 16visibletexts; два нативно созданных/сохранённых Blocks графа 1.22/2.22. N4 позднее отдельно подтвердил полный файл 16texts/8graphs и все 16 видимых контекстов.",
+      "limitations": [
+        "TT/N20 — два kit одного mobilebank. Ошибка Storage намеренно введена в QA оболочке, после чего нажата настоящая Save; не названа естественным переполнением. Все 8 графов не создавались вручную заново."
+      ],
+      "deliveryStage": "RELEASED_V27_SCOPED_EVIDENCE"
+    },
+    {
+      "id": "S5",
+      "issues": [
+        5
+      ],
+      "requirement": "Run сохраняет питание/проводку; исполнение и результаты",
+      "modules": [
+        "src/main.js",
+        "src/physics.js",
+        "src/manipulator-physics-v16.js"
+      ],
+      "preservedIdsOrContracts": [
+        "KCD11",
+        "KCD1",
+        "fixed circuit connection flags"
+      ],
+      "implemented": "Run/PauseResume/StopRun не включают выключатели или соединения. Готовая схема создаётся новым проектом/явным fulltask. Приводы и манипулятор учитывают питание, пассивная физика продолжает работать; card/circuit/model отражают одно состояние. Активный источник, fail-closed ошибка и программная остановка сохранены.",
+      "checks": [
+        "qa/power-v25.test.mjs",
+        "qa/project-transitions-v25.test.mjs",
+        "qa/manipulator-v16.test.mjs"
+      ],
+      "evidenceIds": [
+        "s5",
+        "s5_checkpoint",
+        "old_final_ui",
+        "released27"
+      ],
+      "confirmedScope": "Actual main/auxoff и importedfalseconnections проверены; опубликованный v27 отдельно прошёл KCD11 Run/Pause/Resume/StopRun. Программы стандартных/длинного манипуляторов дали след/результат и остановились.",
+      "limitations": [
+        "Фиксированная схема не объявлена solverASA Lab. Старые aux/import UI имеют собственные привязки исходников; последующие source-preserved claims отделены от повторного postpublishKCD11."
+      ],
+      "deliveryStage": "RELEASED_V27_SCOPED_EVIDENCE"
+    },
+    {
+      "id": "S6",
+      "issues": [
+        5
+      ],
+      "requirement": "Измеренная оптимизация и сопоставимая производительность",
+      "modules": [
+        "src/main.js",
+        "src/project-saved-state-v25.js",
+        "src/scene.js"
+      ],
+      "preservedIdsOrContracts": [
+        "2.4×1.2m",
+        "5×5m",
+        "10×10m"
+      ],
+      "implemented": "Устранено полное проектное клонирование/каноническое сравнение при каждом локальном текстовом вводе; authoritative saved-state guard остаётся свежим. Сняты actual handler CPU/allocation и 24browserpairedwindows: покой/камера/drag/code/RunPause/views/tabs.",
+      "checks": [
+        "qa/project-dirty-performance-v25.test.mjs",
+        "qa/project-saved-state-v25.test.mjs"
+      ],
+      "evidenceIds": [
+        "s6_cpu",
+        "s6_cpu_integration",
+        "s6_browser",
+        "s6_browser_review"
+      ],
+      "confirmedScope": "Измерения с версиями среды/renderer/viewportDPR и p50/p95/latency; профильная CPU причина исправлена, модель/частоты/контакты не снижены.",
+      "limitations": [
+        "Общего browser/GPU ускорения не установлено. На части облачных сценариев времена выросли;24singlepair иразнаяисториясессии ограничивают причинность. Nodehandler не renderer."
+      ],
+      "deliveryStage": "RELEASED_V27_SCOPED_EVIDENCE"
+    },
+    {
+      "id": "S7",
+      "issues": [
+        5
+      ],
+      "requirement": "Карта переноса, ресурсы и контрольные сцены",
+      "modules": [
+        "src/catalog.js",
+        "src/field-catalog-v9.js",
+        "src/scene.js",
+        "src/program-ui-state-v17.js"
+      ],
+      "preservedIdsOrContracts": [
+        "37 fields",
+        "61 programs",
+        "41 objects",
+        "317 resource files",
+        "36 fabrication payloads",
+        "19 control scenes"
+      ],
+      "implemented": "Сохранены фактические ID/ресурсы/модели/материалы/камеры/взаимодействия/редактор/проект/банки и профильные проверки. Исторический source-map246 привязан к 5a9; последующий выпуск 4695 и новые изменения отдельно.",
+      "checks": [
+        "Исторические source/resource/fabrication SHA checks и scene semantic fingerprints; ссылка на полную карту вместо дублирования списков."
+      ],
+      "evidenceIds": [
+        "s7",
+        "s7_review",
+        "released27",
+        "n7",
+        "asa_lab"
+      ],
+      "confirmedScope": "Старый пакет выпущен; N7 независимо дополняет изменённые модули и проверяет сохранённые 317resources/36manufacturingpayloads.",
+      "limitations": [
+        "Документальная карта не завершает перенос в ASA Lab; D01/D02 и canonicalhost/physics/persistence требования сохраняются.246 старых sourceSHA не объявлены неизменными после N1–N5."
+      ],
+      "deliveryStage": "RELEASED_V27_SCOPED_EVIDENCE"
+    },
+    {
+      "id": "N1",
+      "issues": [
+        7
+      ],
+      "requirement": "Дублировать свой native Scratch-фрагмент и разместить",
+      "modules": [
+        "src/scratch-duplicate-v26.js",
+        "src/scratch-workspace-v15.js",
+        "src/program-student-policy-v17.js"
+      ],
+      "preservedIdsOrContracts": [
+        "Дублировать фрагмент",
+        "selected + nested + following",
+        "fresh block IDs",
+        "immutable hats"
+      ],
+      "implemented": "Нативная копия выбранного блока с вложенными и следующими блоками прикрепляется к указателю, учитывает snap/zoom; новые ID/comments, одна Undo группа. Pendingcopy отменяется Escape/dispose/flush/Save с понятным состоянием; доступна клавиатура и pointer/touchcode. Внешний clipboard закрыт, hats неизменяемы.",
+      "checks": [
+        "qa/program-duplicate-v26.test.mjs",
+        "qa/editor-recovery-v17.test.mjs"
+      ],
+      "evidenceIds": [
+        "n1",
+        "n123",
+        "n123_ui",
+        "qa_migration"
+      ],
+      "confirmedScope": "Actual Scratchbehavior focused54case scope и финальные 16focus; настоящий menu→pointer→snapcycle→singleUndoRedo→Escape/Savecancel прошёл.",
+      "limitations": [
+        "Это фрагмент с продолжением, не обещание копирования единственного блока без хвоста. Физический touch/device NOT_RUN."
+      ],
+      "deliveryStage": "IMPLEMENTED_SCOPED_VERIFIED_INTEGRATED_CANDIDATE_PUBLICATION_PENDING"
+    },
+    {
+      "id": "N2-camera",
+      "issues": [
+        7
+      ],
+      "requirement": "Четыре независимых пресета дополнительных камер",
+      "modules": [
+        "src/field-camera-v17.js",
+        "src/scene.js",
+        "src/observation-panels-v23.js",
+        "src/main.js"
+      ],
+      "preservedIdsOrContracts": [
+        "top",
+        "perspective",
+        "robot",
+        "follow"
+      ],
+      "implemented": "В каждом preview свой сохранённый preset, по умолчанию top. Follow использует third-person взгляд вперёд/сверху, камера позади робота, перемещение и yaw следуют модели; существующий orbit/pan/zoom сохранён.",
+      "checks": [
+        "qa/preview-camera-v26.test.mjs",
+        "qa/preview-header-v26.test.mjs",
+        "qa/field-toolbar-v24.test.mjs"
+      ],
+      "evidenceIds": [
+        "n2",
+        "n123_ui",
+        "qa_migration",
+        "n45_final_ui"
+      ],
+      "confirmedScope": "Native preset/scroll/Runfollow UI плюс actual pose и независимые behind/above/ahead/yaw/translation invariants.",
+      "limitations": [
+        "Модельный вид не доказывает аппаратный 3D renderer; старое ожидание target=center заменено явной новой спецификацией."
+      ],
+      "deliveryStage": "IMPLEMENTED_SCOPED_VERIFIED_INTEGRATED_CANDIDATE_PUBLICATION_PENDING"
+    },
+    {
+      "id": "N2-home",
+      "issues": [
+        7
+      ],
+      "requirement": "Возврат только робота к старту",
+      "modules": [
+        "src/main.js",
+        "src/scene.js",
+        "src/observation-panels-v23.js"
+      ],
+      "preservedIdsOrContracts": [
+        "robot-only Home",
+        "authored object baseline",
+        "full Reset separate"
+      ],
+      "implemented": "Отдельное действие возвращает робота к старту, сохраняя перемещённые предметы и авторский документ; полный Reset остаётся отдельной операцией.",
+      "checks": [
+        "qa/preview-camera-v26.test.mjs",
+        "qa/robot-start-v18.test.mjs"
+      ],
+      "evidenceIds": [
+        "n2",
+        "n123_ui"
+      ],
+      "confirmedScope": "Native фото before/displaced/afterHome/afterReset и actual state assertions различают оба действия.",
+      "limitations": [
+        "Временная физическая поза не превращается в исходную авторскую сцену при обычном lifecycle."
+      ],
+      "deliveryStage": "IMPLEMENTED_SCOPED_VERIFIED_INTEGRATED_CANDIDATE_PUBLICATION_PENDING"
+    },
+    {
+      "id": "N3",
+      "issues": [
+        7
+      ],
+      "requirement": "Полные правдивые показания установленной модели",
+      "modules": [
+        "src/observation-panels-v23.js",
+        "src/observation-panels-v23.css"
+      ],
+      "preservedIdsOrContracts": [
+        "turns",
+        "degrees",
+        "encoder pulses",
+        "RPM",
+        "approximate W",
+        "1/2/3 line channels",
+        "DO/AO",
+        "distance",
+        "RGB",
+        "keyboard/pointer"
+      ],
+      "implemented": "HUD показывает действительные существующие каналы/единицы/статус, не меняет число датчиков, механику, частоты или семантику DO/AO. Накопленные обороты иугол не обрезаются доодногооборота; недоступность не выдаётся за измеренный 0/999. Focus/scroll и узкий HUD сохраняются.",
+      "checks": [
+        "qa/sensor-observation-v26.test.mjs",
+        "qa/preview-header-v26.test.mjs",
+        "qa/observation-panels-v23.test.mjs",
+        "qa/motor-telemetry-v19.test.mjs"
+      ],
+      "evidenceIds": [
+        "n3",
+        "n3_hud",
+        "n123_ui",
+        "n6_review"
+      ],
+      "confirmedScope": "6 длительных TT/N20×Blocks/Python/C++ настоящие обработчики/physicsdt1/120: >105 оборотов вкаждомнаправлении, PauseStop/Reset/RPM/HUD. Native180px expanded178×89canvas; collapsedheaderfits/End/servo1°.",
+      "limitations": [
+        "105+ — исходная модель в JSDOM и настоящие интерпретаторы, не длительный прогон на настоящем устройстве; pivot модель не straightTTforward20 native окно. Мощность учебная оценка."
+      ],
+      "deliveryStage": "IMPLEMENTED_SCOPED_VERIFIED_INTEGRATED_CANDIDATE_PUBLICATION_PENDING"
+    },
+    {
+      "id": "N4-files",
+      "issues": [
+        7
+      ],
+      "requirement": "Полный собственный файл проекта и безопасное открытие",
+      "modules": [
+        "src/project-file-v26.js",
+        "src/main.js",
+        "src/project-saved-state-v25.js"
+      ],
+      "preservedIdsOrContracts": [
+        "ASA-Robotics-Studio-Project",
+        "version=1",
+        "*.asa-project.json",
+        "legacy project v19",
+        "16 drafts",
+        "8 graphs"
+      ],
+      "implemented": "Save/CtrlS скачивает валидированный полный authoringenvelope с полем/объектами/роботом/фиксированнойпроводкой/камерами/layout/всемибанками. Runtime позы/скорости исключены. Hiddeneditors flush; ошибка download не Save; storagequota не блокирует file иоставляет dirty. Open защищён Save/Discard/Cancel/error и sequence отстарых text/imagepreload.",
+      "checks": [
+        "qa/project-file-v26.test.mjs",
+        "qa/project-transitions-v25.test.mjs",
+        "qa/editor-recovery-v17.test.mjs",
+        "qa/editor-v10.test.mjs"
+      ],
+      "evidenceIds": [
+        "n4",
+        "n45_ui",
+        "n45_final_ui",
+        "qa_migration",
+        "qa_export_repair"
+      ],
+      "confirmedScope": "Nativefilechooser/download roundtrip:16texts/8graphs exact, поля robot/circuit/объектов/компоновки/cameras сохранены; все 16 текстовыхконтекстов показаны через UI. Legacyworkspace: null/pattern сохраняется. Actualinvalidsource сохраняется иошибка Run неиграетстарыйграф.",
+      "limitations": [
+        "Файл не является серверным ProjectCore. После successfulguardSave сохраняется исходящийдокумент; новыйзагруженный task требуетсвоего Save. Nativeexport добавил только field.libraryName метаданные; побайтовое равенство всего JSON не заявлена."
+      ],
+      "deliveryStage": "IMPLEMENTED_SCOPED_VERIFIED_INTEGRATED_CANDIDATE_PUBLICATION_PENDING"
+    },
+    {
+      "id": "N4-html",
+      "issues": [
+        7
+      ],
+      "requirement": "Скачивание точного автономного HTML",
+      "modules": [
+        "build.mjs",
+        "src/main.js"
+      ],
+      "preservedIdsOrContracts": [
+        "window.__ASA_CLEAN_HTML",
+        "immutable source template",
+        "main.html + 3 distributed copies"
+      ],
+      "implemented": "Bootstrap восстанавливает канонический HTML из неизменяемый шаблон+payload+собственноготекста; DOM работающего приложения/cloudpointeroverlay не попадают вскачиваемуюпоставку.",
+      "checks": [
+        "qa/standalone-download-v26.test.mjs",
+        "qa/standalone-v17.test.mjs"
+      ],
+      "evidenceIds": [
+        "n4",
+        "n45_final_receipt",
+        "n45_final_ui"
+      ],
+      "confirmedScope": "Actualgeneratedbootstrap/JSDOM с overlay; nativeUIdownload и 4canonicalHTML совпали: c35eaab…/12042648B.",
+      "limitations": [
+        "Исторический v27download имел совпадающий payload, но DOM добавления; этотреальныйдефект устранён N4. Новый release/sitepublication ещё отдельныйшаг."
+      ],
+      "deliveryStage": "IMPLEMENTED_SCOPED_VERIFIED_INTEGRATED_CANDIDATE_PUBLICATION_PENDING"
+    },
+    {
+      "id": "N5",
+      "issues": [
+        7
+      ],
+      "requirement": "Аватар, настройки, сведения и ссылки",
+      "modules": [
+        "src/studio-settings-v26.js",
+        "src/studio-settings-v26.css",
+        "src/main.js",
+        "src/studio-help-v23.js"
+      ],
+      "preservedIdsOrContracts": [
+        "settings",
+        "developer",
+        "support",
+        "VK",
+        "MAX",
+        "Telegram",
+        "RuTube",
+        "Дзен",
+        "Instagram"
+      ],
+      "implemented": "Нейтральныйаватар открывает 3 вкладкинастроек: реальныедействиясправки/CAD/диагностики/resetlayout, биографияпереданнаявладельцем, подтверждённыессылки и немонетарнаяподдержка. Modalkeyboard/focus/inert/dispose, safeexternallinks/clipboardfallback; нового auth/админправнет.",
+      "checks": [
+        "qa/studio-settings-v26.test.mjs",
+        "qa/diagnostics-v17.test.mjs"
+      ],
+      "evidenceIds": [
+        "n5",
+        "n5_social",
+        "n5_links",
+        "n45_ui",
+        "n45_final_ui",
+        "qa_migration"
+      ],
+      "confirmedScope": "Nativewide1363 и 320dialog304px, internalScroll499,6 социальныхпрямоугольников, Escape/focus; resetlayout сохраняеттекст и topcamera. Help/CAD/diagnosticdownload — реальный root-tabUI.",
+      "limitations": [
+        "Биография не независимо исследованапублично. Не все внешние URL удалосьоткрыть; доступностьсервисовнеобещана. YouTube канал/Boosty/paymentdestination неустановлены, вымышленныхплатежейнет. Clipboardreadback непроверен."
+      ],
+      "deliveryStage": "IMPLEMENTED_SCOPED_VERIFIED_INTEGRATED_CANDIDATE_PUBLICATION_PENDING"
+    },
+    {
+      "id": "N6",
+      "issues": [
+        7
+      ],
+      "requirement": "Ограниченная проверка затрат и ресурсов",
+      "modules": [
+        "src/observation-panels-v23.js",
+        "src/scene.js"
+      ],
+      "preservedIdsOrContracts": [
+        "HUD stable keyed nodes",
+        "preview setActive/dispose",
+        "6 complete tab/view cycles"
+      ],
+      "implemented": "Проверены неизменные/меняющиеся HUD, скрытые view, create-hide-resume-dispose и detachedhandlers. Physicscontacts/частота датчиков/полянеурезаны. Сохранены медленныезначения и отдельные native окна.",
+      "checks": [
+        "n6-resources/run-resource-qa.mjs",
+        "n6-resources/isolated-top-probe.mjs",
+        "native RAF passive probe in saved evidence"
+      ],
+      "evidenceIds": [
+        "n6_review",
+        "n6_native",
+        "n45_final_ui",
+        "responsive7",
+        "final_source_binding"
+      ],
+      "confirmedScope": "60unchangedupdates0DOMmutations;180updatesstable21nodes;40picker и 16viewcyclesboundedcleanup;2isolatedtopAB/BA. Native4×~10s: pendingRAF3→1→3, закрытые preview0presentation,6 подтверждённыхполныхциклов.",
+      "limitations": [
+        "HiddenHUD продолжает лёгкие updates; остановленадорогая presentation. CPU/render/RAF не GPUtime; A/Btop направленияразные, общейвыигрышненайден. Nativebeforeafter разные robot/contactposes; endpointcounts неполноедоказательствоотсутствия heap/GPUleaks. Неизвестныециклыпрерваннойпопыткиисключены."
+      ],
+      "deliveryStage": "IMPLEMENTED_SCOPED_VERIFIED_INTEGRATED_CANDIDATE_PUBLICATION_PENDING"
+    },
+    {
+      "id": "N7",
+      "issues": [
+        7
+      ],
+      "requirement": "Дополнение карты переносимости N1–N7",
+      "modules": [
+        "src/scratch-duplicate-v26.js",
+        "src/field-camera-v17.js",
+        "src/observation-panels-v23.js",
+        "src/project-file-v26.js",
+        "build.mjs",
+        "src/studio-settings-v26.js"
+      ],
+      "preservedIdsOrContracts": [
+        "existing37/61/41 IDs",
+        "317 inherited resources",
+        "36 fabrication payloads"
+      ],
+      "implemented": "Отдельнаякарта module/resource/ID→сохранить→проверка дополняет прежнюю S7 безперезаписи еёисторических SHA. Новыетранзакции/камеры/HUD/fullfile/template/settings связаныс review/UI/resources.",
+      "checks": [
+        "Сохранённые sourcebindings и decodedfabrication checks в preservation-addendum/N6 documentary evidence."
+      ],
+      "evidenceIds": [
+        "n7",
+        "s7",
+        "n6_review",
+        "asa_lab",
+        "final_source_binding"
+      ],
+      "confirmedScope": "Фактические ID/ресурсы и границыпереноса перечислены; биография/URL не превращеныв auth; новый fullproject не ProjectCoreASA Lab.",
+      "limitations": [
+        "EnclosingIssue7commit/CI/publication ещёнеобъявлены. ASA Lab отдельно: принятый static#1383 непеределан, D01/D02 остаются, spatialintegration/сервер/БД не выполнены."
+      ],
+      "deliveryStage": "IMPLEMENTED_SCOPED_VERIFIED_INTEGRATED_CANDIDATE_PUBLICATION_PENDING"
+    },
+    {
+      "id": "DELIVERY",
+      "issues": [
+        3,
+        5,
+        7
+      ],
+      "requirement": "Сохранённый выпуск и новый кандидат — разные стадии",
+      "modules": [],
+      "preservedIdsOrContracts": [
+        "PR4",
+        "PR6",
+        "PR8",
+        "Sites27"
+      ],
+      "implemented": "Issues3/5: PR4/6 слиты, exactCI4695SUCCESS, existingSite27 опубликован и проверен. N1–N3 сохранены 4ef в PR8; N4–N7 интегрированырабочимкандидатомсотдельными review/UIevidence. Исправленные QA-harnessfailures сохранены, итоговый canonicalgate/CI контролирует root.",
+      "checks": [
+        "npm run gate:repository (controller/CI action; not rerun by this index author)"
+      ],
+      "evidenceIds": [
+        "released27",
+        "released27_review",
+        "n123",
+        "qa_migration",
+        "qa_export_repair",
+        "qa_keyboard_repair",
+        "n45_final_ui",
+        "final_source_binding",
+        "qa_v24_repair"
+      ],
+      "confirmedScope": "Старыйвыпускготов иработает; этотдокумент — coverageindex поимеющимсярезультатам, несамостоятельный releasegate и не независимое review авторского QA.",
+      "limitations": [
+        "Точный enclosingcommit/новый CI/новая publication здесь PENDING; принятиевладельцем NOT_RUN. Не считатьстарый CI4695 доказательством Issue7."
+      ],
+      "deliveryStage": "OLD_RELEASED_NEW_RELEASE_PENDING"
+    }
+  ],
+  "globalLimitations": {
+    "physicalTouch": "NOT_RUN",
+    "physicalRobot": "NOT_RUN",
+    "ownerGpuPerformance": "NOT_RUN",
+    "ownerAcceptance": "NOT_RUN",
+    "generalGpuOrBrowserSpeedup": "NOT_ESTABLISHED",
+    "asaLabSpatialIntegration": "NOT_COMPLETED_D01_D02_RETAINED",
+    "asaLabDeploymentAndDatabase": "NOT_RUN_NOT_AUTHORIZED_BY_STUDIO_TASK",
+    "newIssue7ExactCommitCiPublication": "CONTROLLER_PENDING"
+  },
+  "validationOfThisIndex": {
+    "method": "Read existing source bytes/evidence, validate JSON structure, unique row IDs and local references; no product tests/build/Git changes.",
+    "independentReview": "PENDING_SEPARATE_REVIEW",
+    "ownedPaths": [
+      "docs/execution/issue7-cloud/requirements-delivery-map.json",
+      "docs/execution/issue7-cloud/requirements-delivery-map.md"
+    ]
+  },
+  "metadataUpdatedAtUtc": "2026-12-02T15:07:01.024204+00:00"
+}

@@ -1,0 +1,37 @@
+{
+  "scope": "Additional profiles after two historical repository failures; not a full repository run",
+  "parent": "4ef4e22d3fefab80624755f4c9ef3e59c8f52217",
+  "profiles": {
+    "v19": {
+      "passed": 67,
+      "failed": 0
+    },
+    "v20": {
+      "passed": 39,
+      "failed": 0
+    },
+    "v21": {
+      "passed": 76,
+      "failed": 0
+    },
+    "v22": {
+      "passed": 51,
+      "failed": 0
+    },
+    "v23": {
+      "passed": 60,
+      "failed": 0
+    },
+    "v24": {
+      "passed": 342,
+      "failed": 8
+    }
+  },
+  "physicalExampleExecutions": 246,
+  "failure": "qa/program-editor-v24.test.mjs isolated validateProject lacked real normalizePreviewCamerasV26 dependency",
+  "category": "B: impacted extracted QA environment; no product defect inferred",
+  "repairOwner": "/root/recover_cloud",
+  "reviewer": "/root/reviewer",
+  "next": "Run repaired program-editor-v24 only, finish v25/v26, then mandatory complete repository gate on frozen candidate",
+  "rawLog": "output.log"
+}

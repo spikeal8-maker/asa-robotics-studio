@@ -7,6 +7,7 @@ import {JSDOM} from 'jsdom';
 import * as ScratchBlocks from 'scratch-blocks';
 import {installProjectSaveShortcutV17,commitScratchFieldEditorsV17} from '../src/project-shortcuts-v17.js';
 import {scratchStateToProgramV15} from '../src/program-scratch-adapter-v15.js';
+import {installScratchDuplicationV26} from '../src/scratch-duplicate-v26.js';
 import {createProgramV14} from '../src/program-editor-v14.js';
 import {normalizeProgramV14,templateProgramV17,templateProgramV19,templateArmProgramV15,generateProgramCodeV14,stepProgramV14,resetProgramV14,readProgramPinV17} from '../src/program-runtime-v14.js';
 import {prepareSourceProgramV17,stepSourceProgramV17,resetSourceProgramV17} from '../src/program-source-runtime-v17.js';
@@ -20,6 +21,12 @@ import {getStandardCompatibilityIssues} from '../src/compatibility-v8.js';
 import {customGeometryWarnings} from '../src/custom-parts-v8.js';
 import {readAssemblySettings} from '../src/layout-settings-v6.js';
 import {MAIN_DEPENDENCIES_V17} from './main-dependencies-v17.mjs';
+import {makeDirtyHarness,sourceFiles as dirtySourceFiles} from './project-dirty-harness-v25.mjs';
+import {serializeProjectFileV26,parseProjectFileV26,projectFilenameV26,PROJECT_FILE_FORMAT_V26} from '../src/project-file-v26.js';
+import {normalizeFieldMark} from '../src/field-annotations-v11.js';
+import {normalizeFieldImage} from '../src/field-image-v13.js';
+import {confirmProjectTransitionV25} from '../src/project-confirmation-v25.js';
+import {icon} from '../src/ui-kit.js';
 
 const checks=[],failures=[];
 const check=(name,fn)=>test(name,async()=>{try{await fn();checks.push(name);}catch(error){failures.push({name,error:error.message});throw error;}});
@@ -36,17 +43,41 @@ function makeState(mode='cpp',control='simple'){
   return {program:normalizeProgramV14({mode,control,workspace:templateProgramV17('straight',control,{speed:28})}),robot:normalizeCatalogRobot({parts:{...defaultRobotParts(),lineSensor:'lineSensor-tcrt5000'},lineSensorCount:2,powerSwitchOn:true,accessoryPowerOn:true}),sim:{running:false,time:0},circuit:{powered:true,motorLeft:true,motorRight:true,sensorConnected:true,lineSensorConnected:true}};
 }
 function saveHarness(){
-  const dom=new JSDOM('<div id="editor"></div><div class="blocklyWidgetDiv"><input></div>',{url:'https://studio.invalid/'}),state=makeState(),messages=[];
+  // Use the complete production initializer/projectData, normalizers and guard.
+  // A four-property mock document cannot exercise the full-file Save contract.
+  const h=makeDirtyHarness('empty',100),context=h.context,state=h.state,initial=makeState();
+  state.program=initial.program;state.robot=context.normalizeRobot(initial.robot);
+  const dom=new JSDOM('<div id="app"><div id="editor"></div><span id="saved-indicator"></span></div><div class="blocklyWidgetDiv"><input></div>',{url:'https://studio.invalid/'}),messages=[],downloads=[],timers=[];
   const container=dom.window.document.querySelector('#editor');
   const editor=createProgramV14(container,{state,onChange:patch=>{state.program=normalizeProgramV14({...state.program,...patch.program});}});
-  const context=vm.createContext({...MAIN_DEPENDENCIES_V17,diagnostics:null,views:[{kind:'program',api:editor}],localStorage:dom.window.localStorage,STORE:'project',projectData:()=>structuredClone(state),lastSaved:'',dirty:true,updateSaveStatus(){},toast:text=>messages.push(text)});
-  vm.runInContext(productionFunction('saveProject'),context);
-  // The exact production registration is exercised, so the capture helper must
-  // be wired into the app, not only pass an isolated utility test.
-  const registration=source.split('\n').find(line=>line.startsWith('installProjectSaveShortcutV17('));assert.ok(registration);
-  context.document=dom.window.document;context.installProjectSaveShortcutV17=installProjectSaveShortcutV17;
-  vm.runInContext(registration,context);
-  return {dom,state,editor,container,messages,context,read:()=>JSON.parse(dom.window.localStorage.getItem('project')),dispose(){editor.dispose();dom.window.close();}};
+  Object.assign(context,MAIN_DEPENDENCIES_V17,{document:dom.window.document,$:selector=>dom.window.document.querySelector(selector),localStorage:dom.window.localStorage,
+    normalizeFieldMark,normalizeFieldImage,serializeProjectFileV26,parseProjectFileV26,projectFilenameV26,confirmProjectTransitionV25,Blob,icon,
+    toast:text=>messages.push(text),installProjectSaveShortcutV17,
+    URL:{createObjectURL(blob){const url='blob:save-harness-'+downloads.length;downloads.push({blob,url});return url;},revokeObjectURL(url){const download=downloads.find(item=>item.url===url);if(download)download.revoked=true;}},
+    setTimeout(callback,delay){timers.push({callback,delay});return timers.length;}
+  });
+  // Anchor activation and the browser URL registry are host boundaries. The
+  // production downloadBlob, serializer and durable browser save run unchanged.
+  dom.window.HTMLAnchorElement.prototype.click=function(){const item=downloads.find(download=>download.url===this.href);assert.ok(item);item.name=this.download;item.activated=true;};
+  vm.runInContext(['adaptRearSupport','validateProject','flushProjectEditorsV25','saveProject','downloadBlob','downloadProjectFileV26','updateSaveStatus'].map(productionFunction).join('\n'),context);
+  const guardSetup=source.split('\n').find(line=>line.startsWith('savedProjectGuardV25=createSavedProjectGuardV25('));assert.ok(guardSetup);vm.runInContext(guardSetup,context);
+  // The initializer owns lexical application variables. Bridge test access to
+  // those actual variables, rather than shadowing them with inert VM properties.
+  for(const name of ['views','dirty','lastSaved','studioSettingsV26'])Object.defineProperty(context,name,{configurable:true,get:()=>vm.runInContext(name,context),set:value=>{context.saveHarnessValue=value;try{vm.runInContext(name+'=saveHarnessValue',context);}finally{delete context.saveHarnessValue;}}});
+  context.views=[{kind:'program',active:true,api:editor}];context.dirty=true;
+  // The exact production registration must route Ctrl/Cmd+S through full file
+  // Save, while preserving modal guards and capture-phase native input flushing.
+  const registration=source.split('\n').find(line=>line.startsWith('installProjectSaveShortcutV17('));assert.ok(registration);vm.runInContext(registration,context);
+  const store=vm.runInContext('STORE',context);
+  return {dom,state,editor,container,messages,downloads,context,read:()=>JSON.parse(dom.window.localStorage.getItem(store)),dispose(){context.studioSettingsV26?.dispose();editor.dispose();for(const timer of timers)timer.callback();dom.window.close();}};
+}
+async function assertDownloadedProject(h){
+  assert.equal(h.downloads.length,1);const download=h.downloads[0];assert.equal(download.activated,true);assert.equal(download.name,projectFilenameV26(h.state.name));assert.equal(download.blob.type,'application/json;charset=utf-8');
+  const text=await download.blob.text(),envelope=JSON.parse(text),parsed=parseProjectFileV26(text,{validateProject:h.context.validateProject});
+  assert.equal(envelope.format,PROJECT_FILE_FORMAT_V26);assert.equal(envelope.version,1);assert.equal(parsed.complete,true);
+  assert.deepEqual(envelope.project,JSON.parse(JSON.stringify(h.context.projectData())));assert.deepEqual(envelope.project,h.read());
+  for(const key of ['robot','robotProgramBank','field','lines','objects','circuit','program','view','layout'])assert.ok(Object.hasOwn(envelope.project,key),key+' is in the full file');
+  assert.equal(Object.hasOwn(envelope.project,'sim'),false);assert.equal(h.dom.window.document.querySelector('a[download]'),null);return envelope;
 }
 check('rejected editor buffers block actual Save, Play, tab changes and workspace destruction',()=>{
   for(const failure of ['false','throw']){
@@ -64,46 +95,46 @@ check('actual Save reports failure without clearing dirty state and succeeds onl
     h.context.localStorage=original;assert.equal(h.context.saveProject(),true);assert.equal(h.context.dirty,false);assert.ok(h.read());
   }finally{h.dispose();}
 });
-check('Ctrl/Cmd+S inside the real source editor saves the complete project and prevents browser Save As',()=>{
+check('Ctrl/Cmd+S inside the real source editor saves the complete project and prevents browser Save As',async()=>{
   for(const modifier of ['ctrlKey','metaKey']){
     const h=saveHarness();try{
       const graph=structuredClone(h.state.program.workspace),area=h.container.querySelector('.ps-code'),text='// '+modifier+'\nvoid loop(){ delay(25); }\n';
       area.value=text;area.dispatchEvent(new h.dom.window.Event('input',{bubbles:true}));
       const event=new h.dom.window.KeyboardEvent('keydown',{key:'s',[modifier]:true,bubbles:true,cancelable:true});area.dispatchEvent(event);
       assert.equal(event.defaultPrevented,true);assert.equal(h.messages.length,1);
-      const saved=h.read();assert.deepEqual(saved.program.workspace,graph);assert.equal(saved.program.codeDrafts[programCodeKeyV17(saved.program,saved.robot)].text,text);
+      const saved=h.read();assert.deepEqual(saved.program.workspace,graph);assert.equal(saved.program.codeDrafts[programCodeKeyV17(saved.program,saved.robot)].text,text);await assertDownloadedProject(h);
     }finally{h.dispose();}
   }
 });
-check('physical Ctrl/Cmd+S saves Russian-layout source and ignores composition and Alt',()=>{
+check('physical Ctrl/Cmd+S saves Russian-layout source and ignores composition and Alt',async()=>{
   for(const modifier of ['ctrlKey','metaKey']){
     const h=saveHarness();try{
       const area=h.container.querySelector('.ps-code'),text='// русский текст\nvoid loop(){wait(.02);}';area.value=text;
       const key=new h.dom.window.KeyboardEvent('keydown',{key:'ы',code:'KeyS',[modifier]:true,bubbles:true,cancelable:true});area.dispatchEvent(key);
       assert.equal(key.defaultPrevented,true);assert.equal(h.read().program.codeDrafts[programCodeKeyV17(h.state.program,h.state.robot)].text,text);
       for(const extra of [{isComposing:true},{altKey:true}]){const skipped=new h.dom.window.KeyboardEvent('keydown',{key:'ы',code:'KeyS',[modifier]:true,...extra,bubbles:true,cancelable:true});area.dispatchEvent(skipped);assert.equal(skipped.defaultPrevented,false);}
-      assert.equal(h.messages.length,1);
+      assert.equal(h.messages.length,1);await assertDownloadedProject(h);
     }finally{h.dispose();}
   }
 });
-check('project Save flushes an uncommitted editor value before serializing local storage',()=>{
+check('project Save flushes an uncommitted editor value before serializing local storage',async()=>{
   const h=saveHarness();try{
     const area=h.container.querySelector('.ps-code'),text='// latest native value\nvoid loop(){ delay(40); }\n';area.value=text;
     area.dispatchEvent(new h.dom.window.KeyboardEvent('keydown',{key:'S',ctrlKey:true,bubbles:true,cancelable:true}));
-    assert.equal(h.read().program.codeDrafts[programCodeKeyV17(h.state.program,h.state.robot)].text,text);
+    assert.equal(h.read().program.codeDrafts[programCodeKeyV17(h.state.program,h.state.robot)].text,text);await assertDownloadedProject(h);
   }finally{h.dispose();}
 });
-check('capture Save crosses a Blockly input stopPropagation boundary and retains block workspaces',()=>{
+check('capture Save crosses a Blockly input stopPropagation boundary and retains block workspaces',async()=>{
   const h=saveHarness();try{
     const input=h.dom.window.document.querySelector('.blocklyWidgetDiv input');input.addEventListener('keydown',event=>event.stopPropagation());
     h.state.program.workspaces.arduino=templateProgramV17('line','arduino');
     const event=new h.dom.window.KeyboardEvent('keydown',{key:'s',ctrlKey:true,bubbles:true,cancelable:true});input.dispatchEvent(event);
     assert.equal(event.defaultPrevented,true);assert.deepEqual(h.read().program.workspaces,h.state.program.workspaces);
     input.dispatchEvent(new h.dom.window.KeyboardEvent('keydown',{key:'s',ctrlKey:true,repeat:true,bubbles:true,cancelable:true}));assert.equal(h.messages.length,1);
-    const ordinary=new h.dom.window.KeyboardEvent('keydown',{key:'s',bubbles:true,cancelable:true});input.dispatchEvent(ordinary);assert.equal(ordinary.defaultPrevented,false);
+    const ordinary=new h.dom.window.KeyboardEvent('keydown',{key:'s',bubbles:true,cancelable:true});input.dispatchEvent(ordinary);assert.equal(ordinary.defaultPrevented,false);await assertDownloadedProject(h);
   }finally{h.dispose();}
 });
-check('Save ignores hidden views and rejects a conflicting visible buffer without overwriting a newer draft',()=>{
+check('Save stops before hidden views when a conflicting visible buffer rejects flush without overwriting a newer draft',()=>{
   const h=saveHarness();try{
     let hiddenFlushes=0;h.context.views.push({kind:'program',active:false,api:{flush(){hiddenFlushes++;h.state.program.workspace=null;}}});
     const key=programCodeKeyV17(h.state.program,h.state.robot),newer='// newer draft from another active view\n';
@@ -113,9 +144,9 @@ check('Save ignores hidden views and rejects a conflicting visible buffer withou
     assert.equal(hiddenFlushes,0);assert.equal(h.read(),null);assert.equal(h.state.program.codeDrafts[key].text,newer);assert.equal(h.container.querySelector('.ps-code').value,'// stale pending value\n');assert.ok(h.state.program.workspace);assert.equal(h.context.dirty,true);
   }finally{h.dispose();}
 });
-check('native unfinished numeric field commits through the production Scratch save without closing a different workspace',()=>{
+check('native unfinished numeric field commits through the production Scratch save without closing a different workspace',async()=>{
   const h=saveHarness(),S=ScratchBlocks,previousGlobals=Object.fromEntries(['window','document','Element'].map(key=>[key,Object.getOwnPropertyDescriptor(globalThis,key)])),previousMain=S.common.getMainWorkspace();
-  const workspaces=[];
+  const workspaces=[];let fragmentDuplication;
   try{
     for(const key of ['window','document','Element'])Object.defineProperty(globalThis,key,{value:key==='window'?h.dom.window:key==='document'?h.dom.window.document:h.dom.window.Element,configurable:true,writable:true});
     S.utils.xml.injectDependencies({document:h.dom.window.document,DOMParser:h.dom.window.DOMParser,XMLSerializer:h.dom.window.XMLSerializer});
@@ -140,14 +171,27 @@ check('native unfinished numeric field commits through the production Scratch sa
     openField(other.w,other.field);commitScratchFieldEditorsV17(S,own.w);assert.equal(S.WidgetDiv.isVisible(),true);assert.equal(other.field.isBeingEdited_,true);commitScratchFieldEditorsV17(S,other.w);
     const area=openField(own.w,own.field);area.value='37';area.dispatchEvent(new h.dom.window.Event('input',{bubbles:true}));assert.equal(own.field.isBeingEdited_,true);assert.equal(S.WidgetDiv.isVisible(),true);
     const scratchSource=fs.readFileSync(new URL('../src/scratch-workspace-v15.js',import.meta.url),'utf8'),saveMethod=scratchSource.split('\n').find(line=>line.trimStart().startsWith('save(){'));assert.ok(saveMethod);
-    const engineSave=vm.runInNewContext('({'+saveMethod+'}).save',{ScratchBlocks:S,workspace:own.w,commitScratchFieldEditorsV17,scratchStateToProgramV15,cancelAnimationFrame(){},changeFrame:0});
+    // The extracted production method now cancels its pending fragment before
+    // committing native fields. Supply the actual workspace-owned controller,
+    // as createScratchWorkspaceV15 does; an absent closure would reject flush
+    // before native field validation/disposal can execute.
+    fragmentDuplication=installScratchDuplicationV26(S,own.w,{host:h.container});
+    const engineSave=vm.runInNewContext('({'+saveMethod+'}).save',{ScratchBlocks:S,workspace:own.w,fragmentDuplication,commitScratchFieldEditorsV17,scratchStateToProgramV15,cancelAnimationFrame(){},changeFrame:0});
     h.state.program=normalizeProgramV14({...h.state.program,mode:'blocks'});h.context.views=[{kind:'program',active:true,api:{flush(){h.state.program=normalizeProgramV14({...h.state.program,workspace:engineSave()});}}}];
     area.dispatchEvent(new h.dom.window.KeyboardEvent('keydown',{key:'s',ctrlKey:true,bubbles:true,cancelable:true}));
-    assert.equal(own.field.isBeingEdited_,false);assert.equal(S.WidgetDiv.isVisible(),false);assert.equal(h.read().program.workspace.setup[0].inputs.LEFT.fields.VALUE,37);
+    assert.equal(own.field.isBeingEdited_,false);assert.equal(S.WidgetDiv.isVisible(),false);assert.equal(h.read().program.workspace.setup[0].inputs.LEFT.fields.VALUE,37);const downloaded=await assertDownloadedProject(h);assert.equal(downloaded.project.program.workspace.setup[0].inputs.LEFT.fields.VALUE,37);
   }finally{
-    if(S.WidgetDiv.isVisible())S.WidgetDiv.hide();for(const w of workspaces)w.dispose();S.WidgetDiv.testOnly_setDiv(null);S.common.setMainWorkspace(previousMain);
+    fragmentDuplication?.dispose();if(S.WidgetDiv.isVisible())S.WidgetDiv.hide();for(const w of workspaces)w.dispose();S.WidgetDiv.testOnly_setDiv(null);S.common.setMainWorkspace(previousMain);
     for(const [key,descriptor]of Object.entries(previousGlobals))if(descriptor)Object.defineProperty(globalThis,key,descriptor);else delete globalThis[key];h.dispose();
   }
+});
+check('actual shell renders the native settings avatar and disposes the open settings session before rebuilding',()=>{
+  const h=saveHarness();try{
+    vm.runInContext(['button','ib','closeMenu','renderShell'].map(productionFunction).join('\n'),h.context);
+    h.context.renderShell();const avatar=h.dom.window.document.querySelector('.header [data-action="settings"]');assert.ok(avatar);assert.equal(avatar.getAttribute('aria-label'),'Настройки пользователя');assert.ok(avatar.querySelector('svg'));
+    h.context.studioSettingsV26=h.context.createStudioSettingsV26({document:h.dom.window.document});h.context.studioSettingsV26.open({returnFocus:avatar});assert.equal(h.context.studioSettingsV26.isOpen,true);assert.ok(h.dom.window.document.querySelector('.studio-settings-backdrop-v26'));
+    h.context.renderShell();assert.equal(h.context.studioSettingsV26.isOpen,false);assert.equal(h.dom.window.document.querySelector('.studio-settings-backdrop-v26'),null);assert.equal(h.dom.window.document.querySelector('[inert]'),null);assert.ok(h.dom.window.document.querySelector('.header [data-action="settings"]'));assert.equal(h.downloads.length,0);
+  }finally{h.dispose();}
 });
 check('Save shortcut teardown and unrelated editor shortcuts preserve their event behavior',()=>{
   const dom=new JSDOM('<textarea></textarea>');let saves=0;
@@ -268,7 +312,7 @@ check('live arm tool feedback and editor recreation keep the running source stab
  }finally{editor.dispose();dom.window.close();}
 });
 after(()=>{
-  const files=['src/main.js','src/motor-telemetry-v19.js','src/program-editor-v14.js','src/program-student-policy-v17.js','src/program-runtime-v14.js','src/program-source-runtime-v17.js','src/program-source-compiler-v17.js','src/manipulator-v15.js','src/manipulator-inputs-v20.js','src/project-shortcuts-v17.js','src/scratch-workspace-v15.js','src/program-scratch-adapter-v15.js','src/project-saved-state-v25.js','src/catalog.js','src/robot-model.js','src/compatibility-v8.js','src/custom-parts-v8.js','src/layout-settings-v6.js','src/drive-model-v17.js','qa/main-dependencies-v17.mjs','qa/editor-recovery-v17.test.mjs'];
+  const files=[...new Set([...dirtySourceFiles,'src/project-file-v26.js','src/studio-settings-v26.js','src/ui-kit.js','src/field-camera-v17.js','src/field-annotations-v11.js','src/field-image-v13.js','src/project-confirmation-v25.js','src/main.js','src/motor-telemetry-v19.js','src/program-editor-v14.js','src/program-student-policy-v17.js','src/program-runtime-v14.js','src/program-source-runtime-v17.js','src/program-source-compiler-v17.js','src/manipulator-v15.js','src/manipulator-inputs-v20.js','src/project-shortcuts-v17.js','src/scratch-workspace-v15.js','src/scratch-duplicate-v26.js','src/program-simple-v16.js','src/program-scratch-adapter-v15.js','src/project-saved-state-v25.js','src/catalog.js','src/robot-model.js','src/compatibility-v8.js','src/custom-parts-v8.js','src/layout-settings-v6.js','src/drive-model-v17.js','qa/main-dependencies-v17.mjs','qa/editor-recovery-v17.test.mjs'])];
   const sourceSha256=Object.fromEntries(files.map(file=>[file,crypto.createHash('sha256').update(fs.readFileSync(new URL('../'+file,import.meta.url))).digest('hex')]));
-  fs.writeFileSync(new URL('../assets/validation/editor-recovery-v17.json',import.meta.url),JSON.stringify({revision:17,suite:'editor-recovery',passed:checks.length,failed:failures.length,checks,failures,sourceSha256,actualProductionSave:true,DOMKeyboardEvents:true,nativeNumericFieldInputAndDisposal:true,nativeFieldGeometryBoundaryDouble:true,blockVMExecuted:true,browserSaveAsDialog:false,physicalArduino:false},null,2)+'\n');
+  fs.writeFileSync(new URL('../assets/validation/editor-recovery-v17.json',import.meta.url),JSON.stringify({revision:17,suite:'editor-recovery',passed:checks.length,failed:failures.length,checks,failures,sourceSha256,actualProductionSave:true,actualFullProjectSnapshot:true,actualFullFileSerializer:true,downloadBoundary:"Node Blob + JSDOM anchor activation; native browser Save As/disk completion not exercised",actualSettingsShellAndController:true,DOMKeyboardEvents:true,nativeNumericFieldInputAndDisposal:true,nativeFieldGeometryBoundaryDouble:true,blockVMExecuted:true,browserSaveAsDialog:false,physicalArduino:false},null,2)+'\n');
 });

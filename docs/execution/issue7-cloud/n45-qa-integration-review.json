@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "review": "N45 legacy QA integration after approved full file/settings/camera changes",
+  "reviewer": "/root/reviewer",
+  "recordedAtUtc": "2026-12-02T14:28:22.660547+00:00",
+  "verdict": "QA_ONLY_N45_INTEGRATION_SCOPED_REVIEW_PASS_EXACT_COMBINED_CI_PENDING",
+  "worktree": "/workspace/scratch/1433fe7b14d1/studio-issue7-blocks-ci",
+  "baseHead": "4ef4e22d3fefab80624755f4c9ef3e59c8f52217",
+  "incrementalBaseEditorQa": "8482cad0dff94ecbe74e1305b505f3e4045e4506e809cd0deda562b7bb74fb31",
+  "scope": "Five QA source files and four generated receipts. The root-owned product inputs were copied byte-identically solely to execute the candidate; no authored product changes are part of the reviewed patch.",
+  "handoff": {
+    "path": "/workspace/scratch/1433fe7b14d1/studio-issue7-blocks-ci/.openai/.local/n4-save-harness/handoff.json",
+    "sha256": "80a998037c291b91326aa370aea1ea4ecebd4903dbbd7e31fcd71c11f52856c8"
+  },
+  "patch": {
+    "path": "/workspace/scratch/1433fe7b14d1/studio-issue7-blocks-ci/.openai/.local/n4-save-harness/incremental-qa.patch",
+    "sha256": "539a68745a3008d8ff7c80a6be5c22e27de9dde94fbad05c815074e26dac2f77"
+  },
+  "log": {
+    "path": "/workspace/scratch/1433fe7b14d1/studio-issue7-blocks-ci/.openai/.local/n4-save-harness/final-65-current-settings.log",
+    "sha256": "6ce85db55d1058155f923d2e024a08300a0cb0506bfae5aafd5a8198726e83d8"
+  },
+  "bindings": [
+    {
+      "path": "qa/editor-recovery-v17.test.mjs",
+      "sha256": "2e136a55092653b291375055b96c3ca8097d54a54c4de6667f15eaac3e4a548f",
+      "bytes": 38263,
+      "beforeSha256": "8482cad0dff94ecbe74e1305b505f3e4045e4506e809cd0deda562b7bb74fb31"
+    },
+    {
+      "path": "qa/main-dependencies-v17.mjs",
+      "sha256": "9bb2ab447582be3c55a482c39a1c568a6b07771bb7e820b036c25d37d90dcb00",
+      "bytes": 5558,
+      "beforeSha256": "b6322559a8811fbe7bf16e90c63ef8f1d0a2f3376332736dc3571af1c6f59585"
+    },
+    {
+      "path": "qa/program-main-input-v21.test.mjs",
+      "sha256": "96a69de5060014c168a2eef963b868e407d7537bc4cb061b56a2fd038d204515",
+      "bytes": 26403,
+      "beforeSha256": "4680b8f4d05c080427a8254f215982db38921cb33135c914929a0b8c77767d6f"
+    },
+    {
+      "path": "qa/field-toolbar-v24.test.mjs",
+      "sha256": "9f81790067b8408947d20e31719ac038511a6b9bfab7013700e83a0ad1026a5a",
+      "bytes": 20937,
+      "beforeSha256": "405943088185a2a7ce41a77343e8962e994cc7e448cfd1b146873ce1f556b1de"
+    },
+    {
+      "path": "qa/diagnostics-v17.test.mjs",
+      "sha256": "773a1a712e52e9d89340f15e1cfbe33fb201929821bd90e664876fcb869b8ee4",
+      "bytes": 19717,
+      "beforeSha256": "4c978a13aa8a1f1299d3d86724d1b73f5df532a0944aa80f4f692b1ff7068d4b"
+    },
+    {
+      "path": "assets/validation/editor-recovery-v17.json",
+      "sha256": "e99021ad78be65b3e85b779cc1651dae7e958774ca066d93619c3219ab1d13a6",
+      "bytes": 6876,
+      "beforeSha256": "530882c7a0da077ec173685b20da8f48b6ccc62dfc10abddc3b850318285b319"
+    },
+    {
+      "path": "assets/validation/program-main-input-v21.json",
+      "sha256": "205d0112ade7338552c0d4c1f29db5c23ccccc1b6fc7200ad0143b72fc460a62",
+      "bytes": 10987,
+      "beforeSha256": "51ed55171450ba428cfb883c09d4ecc905cd5c68545ecf2336fb9362fcb5e2f2"
+    },
+    {
+      "path": "assets/validation/field-toolbar-v24.json",
+      "sha256": "1734d8ca95248452d0257160872de66529587990ddff19ac811aa08370e397d8",
+      "bytes": 6294,
+      "beforeSha256": "2357d4f081141396d0a16fbe79030900d563dfbe590cfc3a712b818e4d8d20ad"
+    },
+    {
+      "path": "assets/validation/diagnostics-v17.json",
+      "sha256": "e15834c8a76d62c858925809bfd4b0483a7df36c85b2ac0f7374795ef9348f50",
+      "bytes": 2359,
+      "beforeSha256": "cf856b7845cbc43e76a06301227273710b036d019a17a489cb3fc9f05753753d"
+    }
+  ],
+  "copiedControllerInputs": [
+    {
+      "path": "src/main.js",
+      "sha256": "d3826114b164f404765d9dc64b6200f2b44941130e432b9a43bf9c082987da4a",
+      "matchesFrozenCopy": true,
+      "matchesRootNow": true
+    },
+    {
+      "path": "src/project-file-v26.js",
+      "sha256": "4d49184235d6908ca80e9605cd88e3945d977eeae6902bf93cf0c027bb7d0b6b",
+      "matchesFrozenCopy": true,
+      "matchesRootNow": true
+    },
+    {
+      "path": "src/studio-settings-v26.js",
+      "sha256": "b1380d2cd8f75e80f9beb1248f819e5644ad701f8c84230d820c2e51d656373f",
+      "matchesFrozenCopy": true,
+      "matchesRootNow": true
+    },
+    {
+      "path": "src/ui-kit.js",
+      "sha256": "9989c792a3b118a8085d7757096ca80f0ced98f35c7ea28c24c2afb7d4af0e9d",
+      "matchesFrozenCopy": true,
+      "matchesRootNow": true
+    },
+    {
+      "path": "src/studio-help-v23.js",
+      "sha256": "ea9850327dd57301907be14ebf52d6b43ecf9bb80f6f5abbbd7500f166045ba5",
+      "matchesFrozenCopy": true,
+      "matchesRootNow": true
+    }
+  ],
+  "findings": [],
+  "reasoning": [
+    "The old Ctrl/Cmd+S harness extracted the real registration but omitted downloadProjectFileV26 and used an incomplete mock document. The replacement uses the actual initializer, projectData, normalization, saved-state guard, serializer, saveProject and downloadBlob. Only URL registry/anchor activation, UI painting and other explicitly named host boundaries are controlled.",
+    "New download assertions inspect the real Blob MIME/name/envelope, parse it through actual full-project validation, compare its full project to actual projectData and localStorage, require all authored sections, reject runtime sim inclusion, and verify anchor cleanup.",
+    "The separately reviewed N1 native numeric-field closure repair remains intact: actual fragment controller, native field input/commit and a value of 37 are checked both in durable browser copy and in the full downloaded project.",
+    "Old keyboard locators depended on the first statement of a top-level handler. New locators require exactly one top-level keydown registration and execute its full unchanged source. Added real settings controller checks guard Space/Delete/Duplicate/Undo while open and restore behavior after close.",
+    "Toolbar eager function references use real extracts of the three download functions. Existing authored geometry, history, four camera modes and interaction tests are retained.",
+    "N2 intentionally superseded the old follow target at the robot centre. The replacement checks actual pose output plus independent ahead/behind/elevation and quarter-turn/translation geometry, including unchanged authored project data. This is an approved behavior expectation change, not a widened tolerance.",
+    "Diagnostics now follows the approved actual avatar -> delegated main -> real settings tabs -> callback -> actual downloadBlob path. The exact Studio repository URL and noreferrer assertion are retained, the visible label follows its new location, and existing privacy/error/lifecycle assertions remain.",
+    "Native application file dialogs/disk completion, physical devices, final combined full gates and exact-commit CI are not claimed by these tests."
+  ],
+  "assertionAudit": {
+    "editorRecovery": {
+      "oldDirectAssertLines": 55,
+      "allPreservedAsExactSource": true
+    },
+    "mainInput": {
+      "oldDirectAssertLines": 43,
+      "allPreservedAsExactSource": true
+    },
+    "fieldToolbar": {
+      "oldDirectAssertLines": 26,
+      "allPreservedAsExactSource": true,
+      "explicitSupersededExpectation": "The old near(robot-centre z) follow expectation is replaced with the approved look-ahead pose and independent geometry assertions."
+    },
+    "diagnostics": {
+      "oldDirectAssertLines": 36,
+      "unchangedExactLines": 35,
+      "changedLine": "Old File-menu route/label is replaced by actual avatar/settings/developer route. Fixed source URL, noreferrer and zero-download-before-action assertions remain."
+    }
+  },
+  "evidence": {
+    "origin": "Author-run frozen isolated receipts independently read; no writer test rerun by reviewer.",
+    "passed": 65,
+    "failed": 0,
+    "sourceBindingCount": 90,
+    "staleSourceBindings": [],
+    "allFiveControllerCopiesIndependentlyEqualToRoot": true,
+    "reports": [
+      {
+        "path": "assets/validation/editor-recovery-v17.json",
+        "passed": 21,
+        "failed": 0,
+        "bindings": 40,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/program-main-input-v21.json",
+        "passed": 28,
+        "failed": 0,
+        "bindings": 18,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/field-toolbar-v24.json",
+        "passed": 6,
+        "failed": 0,
+        "bindings": 22,
+        "staleSources": []
+      },
+      {
+        "path": "assets/validation/diagnostics-v17.json",
+        "passed": 10,
+        "failed": 0,
+        "bindings": 10,
+        "staleSources": []
+      }
+    ],
+    "durationMs": 18737.936489
+  },
+  "limits": [
+    "A legacy toolbar source-locator failure happened before its report writer registered; the handoff correctly labels the older counterfactual report as historical and uses the actual failure log.",
+    "N5 social-link/CSS extension is a separate source/UI review; this verdict only confirms the exact new settings source was the input to these QA runs.",
+    "No repository/CI/publication success is implied."
+  ],
+  "reviewerWrites": [
+    "docs/execution/issue7-cloud/n45-qa-integration-review.json"
+  ],
+  "reviewerProductOrQaEdits": false
+}

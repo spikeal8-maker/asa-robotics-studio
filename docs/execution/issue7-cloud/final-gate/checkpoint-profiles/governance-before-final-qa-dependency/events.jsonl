@@ -1,0 +1,6 @@
+{"at":"2026-12-02T14:51:26.512Z","type":"run-start","runId":"2026-12-02T14-51-26-276Z-governance-19","gate":"governance","commit":"4ef4e22d3fefab80624755f4c9ef3e59c8f52217","sourceDigest":"5d419c51783ea76f9fae4418d1dabb6ce8117c15398fb29e25c1658f4957465e","dirty":true,"cache":"DISABLED","taskId":"studio-issue7"}
+{"at":"2026-12-02T14:51:26.514Z","type":"step-start","id":"policy-state-provenance","gate":"governance","command":["node","scripts/validate-governance.mjs"]}
+{"at":"2026-12-02T14:51:26.614Z","type":"step-end","id":"policy-state-provenance","gate":"governance","command":["node","scripts/validate-governance.mjs"],"status":"PASS","exitCode":0,"signal":null,"error":null,"elapsedMs":101,"stdoutBytes":254,"stderrBytes":0}
+{"at":"2026-12-02T14:51:26.614Z","type":"step-start","id":"governance-regressions","gate":"governance","command":["node","--test","qa/governance-v17.test.mjs"]}
+{"at":"2026-12-02T14:51:27.741Z","type":"step-end","id":"governance-regressions","gate":"governance","command":["node","--test","qa/governance-v17.test.mjs"],"status":"PASS","exitCode":0,"signal":null,"error":null,"elapsedMs":1127,"stdoutBytes":2380,"stderrBytes":0}
+{"at":"2026-12-02T14:51:27.896Z","type":"run-end","status":"PASS","elapsedMs":1620,"sourceChangedDuringRun":false}

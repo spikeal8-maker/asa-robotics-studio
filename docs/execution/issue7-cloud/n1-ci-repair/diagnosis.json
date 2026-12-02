@@ -1,0 +1,10 @@
+{
+  "commit": "4ef4e22d3fefab80624755f4c9ef3e59c8f52217",
+  "productionSaveSourceSha256": "ee4d9de049f152a1d8286c545f97cb4d2fb45928157ae6ba564783040e81ee87",
+  "method": "    save(){fragmentDuplication.cancel('Неразмещённая копия отменена перед сохранением.');commitScratchFieldEditorsV17(ScratchBlocks,workspace);cancelAnimationFrame(changeFrame);changeFrame=0;return scratchStateToProgramV15(ScratchBlocks.serialization.workspaces.save(workspace));},",
+  "failure": {
+    "name": "ReferenceError",
+    "message": "fragmentDuplication is not defined"
+  },
+  "classification": "B: legacy extracted-method QA omitted the new real fragment controller from its lexical environment. The full actual-native-field test independently reproduces true !== false at line146."
+}

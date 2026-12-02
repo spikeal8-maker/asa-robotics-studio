@@ -1,0 +1,262 @@
+{
+  "label": "Combined N1–N5 final UI supplement",
+  "startedAt": "2026-12-02T14:28:51.801Z",
+  "observations": [
+    {
+      "scenario": "long-arm-visible-independent-source",
+      "mode": "Python · простое",
+      "firstLine": "# UI7_ARM_ARTICULATED_LONG_SIMPLE_PY_A",
+      "fullText": "# UI7_ARM_ARTICULATED_LONG_SIMPLE_PY_A\n# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import (motors, sensors, wait, millis, robot)\n_vars = defaultdict(float)\n\ndef setup():\n  wait(7.17)\n\ndef loop():\n  pass\n\nsetup()\nwhile True:\n  loop()\n",
+      "observedAt": "2026-12-02T14:29:01.204Z"
+    },
+    {
+      "scenario": "long-arm-visible-independent-source",
+      "mode": "C++ · простое",
+      "firstLine": "// UI7_ARM_ARTICULATED_LONG_SIMPLE_CPP_A",
+      "fullText": "// UI7_ARM_ARTICULATED_LONG_SIMPLE_CPP_A\n// ASA Robotics Studio · C++ / API симулятора\n// Учебный код выполняется в Studio.\n\nvoid setup() {\n  Serial.begin(9600);\n  wait(7.17);\n}\nvoid loop() {\n}\n",
+      "observedAt": "2026-12-02T14:29:01.616Z"
+    },
+    {
+      "scenario": "long-arm-visible-independent-source",
+      "mode": "Python · Arduino",
+      "firstLine": "# UI7_ARM_ARTICULATED_LONG_ARDUINO_PY_A",
+      "fullText": "# UI7_ARM_ARTICULATED_LONG_ARDUINO_PY_A\n# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import (pinMode, digitalWrite, analogWrite, digitalRead, analogRead, servoWrite, distanceCm, delay, delayMicroseconds, millis, INPUT, OUTPUT, INPUT_PULLUP, HIGH, LOW, A0, A1, A2, A3, A4, A5, robot)\n_vars = defaultdict(float)\n\ndef setup():\n  delay((8.18) * 1000)\n\ndef loop():\n  pass\n\nsetup()\nwhile True:\n  loop()\n",
+      "observedAt": "2026-12-02T14:29:01.999Z"
+    },
+    {
+      "scenario": "long-arm-visible-independent-source",
+      "mode": "C++ · Arduino",
+      "firstLine": "// UI7_ARM_ARTICULATED_LONG_ARDUINO_CPP_A",
+      "fullText": "// UI7_ARM_ARTICULATED_LONG_ARDUINO_CPP_A\n// ASA Robotics Studio · Arduino Uno R3 / учебный манипулятор\n// 4 Servo: D3, D5, D6, D9; захват D10. Это пример калибровки, не прошивка Dobot.\n// Проверьте нулевые положения, механические пределы и отдельное питание сервоприводов.\n#include <Servo.h>\nServo armJoints[4];\nServo gripperServo;\nconst byte armPins[4] = {3, 5, 6, 9};\nconst int armOffsets[4] = {90, 0, 90, 90};\nconst int armMinimum[4] = {-90, 0, -60, -90};\nconst int armMaximum[4] = {90, 85, 85, 90};\nvoid armJoint(int index, int angle) {\n  if (index < 1 || index > 4) return;\n  int i = index - 1;\n  if (!armJoints[i].attached()) armJoints[i].attach(armPins[i]);\n  armJoints[i].write(constrain(constrain(angle, armMinimum[i], armMaximum[i]) + armOffsets[i], 0, 180));\n}\nvoid armGripper(int percent) {\n  if (!gripperServo.attached()) gripperServo.attach(10);\n  gripperServo.write(20 + constrain(percent, 0, 100) * 80 / 100);\n}\nenum class ArmTool { Gripper, Suction, Pen };\nArmTool activeTool = ArmTool::Gripper;\n// Учебная оснастка: драйвер насоса D11, сервоподъём пера D10 (углы 30/80).\n// Установите выбранный инструмент вручную и откалибруйте углы перед загрузкой.\nvoid armToolActive(bool active) {\n  if (activeTool == ArmTool::Gripper) armGripper(active ? 0 : 100);\n  else if (activeTool == ArmTool::Suction) { pinMode(11, OUTPUT); digitalWrite(11, active ? HIGH : LOW); }\n  else { if (!gripperServo.attached()) gripperServo.attach(10); gripperServo.write(active ? 30 : 80); }\n}\nvoid armTool(ArmTool tool) { armToolActive(false); activeTool = tool; armToolActive(false); }\nvoid setup() {\n  Serial.begin(9600);\n  delay((8.18) * 1000);\n}\nvoid loop() {\n}\n",
+      "observedAt": "2026-12-02T14:29:02.427Z"
+    },
+    {
+      "scenario": "settings-layout-reset-preserves-source",
+      "before": "// UI7_ARM_ARTICULATED_LONG_ARDUINO_CPP_A\n// ASA Robotics Studio · Arduino Uno R3 / учебный манипулятор\n// 4 Servo: D3, D5, D6, D9; захват D10. Это пример калибровки, не прошивка Dobot.\n// Проверьте нулевые положения, механические пределы и отдельное питание сервоприводов.\n#include <Servo.h>\nServo armJoints[4];\nServo gripperServo;\nconst byte armPins[4] = {3, 5, 6, 9};\nconst int armOffsets[4] = {90, 0, 90, 90};\nconst int armMinimum[4] = {-90, 0, -60, -90};\nconst int armMaximum[4] = {90, 85, 85, 90};\nvoid armJoint(int index, int angle) {\n  if (index < 1 || index > 4) return;\n  int i = index - 1;\n  if (!armJoints[i].attached()) armJoints[i].attach(armPins[i]);\n  armJoints[i].write(constrain(constrain(angle, armMinimum[i], armMaximum[i]) + armOffsets[i], 0, 180));\n}\nvoid armGripper(int percent) {\n  if (!gripperServo.attached()) gripperServo.attach(10);\n  gripperServo.write(20 + constrain(percent, 0, 100) * 80 / 100);\n}\nenum class ArmTool { Gripper, Suction, Pen };\nArmTool activeTool = ArmTool::Gripper;\n// Учебная оснастка: драйвер насоса D11, сервоподъём пера D10 (углы 30/80).\n// Установите выбранный инструмент вручную и откалибруйте углы перед загрузкой.\nvoid armToolActive(bool active) {\n  if (activeTool == ArmTool::Gripper) armGripper(active ? 0 : 100);\n  else if (activeTool == ArmTool::Suction) { pinMode(11, OUTPUT); digitalWrite(11, active ? HIGH : LOW); }\n  else { if (!gripperServo.attached()) gripperServo.attach(10); gripperServo.write(active ? 30 : 80); }\n}\nvoid armTool(ArmTool tool) { armToolActive(false); activeTool = tool; armToolActive(false); }\nvoid setup() {\n  Serial.begin(9600);\n  delay((8.18) * 1000);\n}\nvoid loop() {\n}\n",
+      "after": {
+        "cameras": [
+          {
+            "mode": "top",
+            "pressed": "true"
+          },
+          {
+            "mode": "perspective",
+            "pressed": "false"
+          },
+          {
+            "mode": "robot",
+            "pressed": "false"
+          },
+          {
+            "mode": "follow",
+            "pressed": "false"
+          }
+        ],
+        "code": "// UI7_ARM_ARTICULATED_LONG_ARDUINO_CPP_A\n// ASA Robotics Studio · Arduino Uno R3 / учебный манипулятор\n// 4 Servo: D3, D5, D6, D9; захват D10. Это пример калибровки, не прошивка Dobot.\n// Проверьте нулевые положения, механические пределы и отдельное питание сервоприводов.\n#include <Servo.h>\nServo armJoints[4];\nServo gripperServo;\nconst byte armPins[4] = {3, 5, 6, 9};\nconst int armOffsets[4] = {90, 0, 90, 90};\nconst int armMinimum[4] = {-90, 0, -60, -90};\nconst int armMaximum[4] = {90, 85, 85, 90};\nvoid armJoint(int index, int angle) {\n  if (index < 1 || index > 4) return;\n  int i = index - 1;\n  if (!armJoints[i].attached()) armJoints[i].attach(armPins[i]);\n  armJoints[i].write(constrain(constrain(angle, armMinimum[i], armMaximum[i]) + armOffsets[i], 0, 180));\n}\nvoid armGripper(int percent) {\n  if (!gripperServo.attached()) gripperServo.attach(10);\n  gripperServo.write(20 + constrain(percent, 0, 100) * 80 / 100);\n}\nenum class ArmTool { Gripper, Suction, Pen };\nArmTool activeTool = ArmTool::Gripper;\n// Учебная оснастка: драйвер насоса D11, сервоподъём пера D10 (углы 30/80).\n// Установите выбранный инструмент вручную и откалибруйте углы перед загрузкой.\nvoid armToolActive(bool active) {\n  if (activeTool == ArmTool::Gripper) armGripper(active ? 0 : 100);\n  else if (activeTool == ArmTool::Suction) { pinMode(11, OUTPUT); digitalWrite(11, active ? HIGH : LOW); }\n  else { if (!gripperServo.attached()) gripperServo.attach(10); gripperServo.write(active ? 30 : 80); }\n}\nvoid armTool(ArmTool tool) { armToolActive(false); activeTool = tool; armToolActive(false); }\nvoid setup() {\n  Serial.begin(9600);\n  delay((8.18) * 1000);\n}\nvoid loop() {\n}\n",
+        "dialog": true
+      }
+    },
+    {
+      "scenario": "final-social-settings-wide",
+      "dialog": {
+        "height": 899.3125,
+        "width": 640,
+        "x": 361.5,
+        "y": 18.34375
+      },
+      "links": [
+        {
+          "href": "https://github.com/spikeal8-maker",
+          "label": "GitHub разработчика",
+          "visible": true
+        },
+        {
+          "href": "https://vk.com/spikeal.site",
+          "label": "ВКонтакте",
+          "visible": true
+        },
+        {
+          "href": "https://web.max.ru/5708133",
+          "label": "MAX",
+          "visible": true
+        },
+        {
+          "href": "https://t.me/spikeal",
+          "label": "Telegram",
+          "visible": true
+        },
+        {
+          "href": "https://rutube.ru/channel/2420333/",
+          "label": "RUTUBE",
+          "visible": true
+        },
+        {
+          "href": "https://dzen.ru/alikinas",
+          "label": "Дзен",
+          "visible": true
+        },
+        {
+          "href": "https://www.instagram.com/spikea.site/",
+          "label": "Instagram",
+          "visible": true
+        },
+        {
+          "href": "https://asa-robotics-studio-a28.spikeal8.chatgpt.site/",
+          "label": "Открыть ASA Robotics Studio",
+          "visible": true
+        },
+        {
+          "href": "https://github.com/spikeal8-maker/asa-robotics-studio",
+          "label": "Исходный код ASA Robotics Studio",
+          "visible": true
+        },
+        {
+          "href": "https://github.com/spikeal8-maker/asa-lab",
+          "label": "Репозиторий ASA Lab",
+          "visible": true
+        },
+        {
+          "href": "https://izo.alikinas.ru/",
+          "label": "IZO ASA",
+          "visible": true
+        },
+        {
+          "href": "https://ii-busi.ru/",
+          "label": "ИИ и роботы",
+          "visible": true
+        }
+      ],
+      "viewport": [
+        1363,
+        936
+      ],
+      "width": 1363
+    },
+    {
+      "scenario": "final-social-settings-320",
+      "dialog": {
+        "height": 552,
+        "width": 304,
+        "x": 8,
+        "y": 8
+      },
+      "socials": [
+        {
+          "height": 40,
+          "href": "https://vk.com/spikeal.site",
+          "label": "ВКонтакте",
+          "width": 127.5,
+          "x": 21,
+          "y": 615.4375
+        },
+        {
+          "height": 40,
+          "href": "https://web.max.ru/5708133",
+          "label": "MAX",
+          "width": 127.5,
+          "x": 156.5,
+          "y": 615.4375
+        },
+        {
+          "height": 40,
+          "href": "https://t.me/spikeal",
+          "label": "Telegram",
+          "width": 127.5,
+          "x": 21,
+          "y": 663.4375
+        },
+        {
+          "height": 40,
+          "href": "https://rutube.ru/channel/2420333/",
+          "label": "RUTUBE",
+          "width": 127.5,
+          "x": 156.5,
+          "y": 663.4375
+        },
+        {
+          "height": 40,
+          "href": "https://dzen.ru/alikinas",
+          "label": "Дзен",
+          "width": 127.5,
+          "x": 21,
+          "y": 711.4375
+        },
+        {
+          "height": 40,
+          "href": "https://www.instagram.com/spikea.site/",
+          "label": "Instagram",
+          "width": 127.5,
+          "x": 156.5,
+          "y": 711.4375
+        }
+      ],
+      "viewport": [
+        320,
+        568
+      ],
+      "width": 320
+    },
+    {
+      "scenario": "320-socials-native-scroll",
+      "scroll": 499,
+      "socials": [
+        {
+          "bottom": 156.4375,
+          "label": "ВКонтакте",
+          "right": 148.5,
+          "x": 21,
+          "y": 116.4375
+        },
+        {
+          "bottom": 156.4375,
+          "label": "MAX",
+          "right": 284,
+          "x": 156.5,
+          "y": 116.4375
+        },
+        {
+          "bottom": 204.4375,
+          "label": "Telegram",
+          "right": 148.5,
+          "x": 21,
+          "y": 164.4375
+        },
+        {
+          "bottom": 204.4375,
+          "label": "RUTUBE",
+          "right": 284,
+          "x": 156.5,
+          "y": 164.4375
+        },
+        {
+          "bottom": 252.4375,
+          "label": "Дзен",
+          "right": 148.5,
+          "x": 21,
+          "y": 212.4375
+        },
+        {
+          "bottom": 252.4375,
+          "label": "Instagram",
+          "right": 284,
+          "x": 156.5,
+          "y": 212.4375
+        }
+      ]
+    },
+    {
+      "scenario": "native-save-before-file-import-quota-failure",
+      "code": "# UI7_QUOTA_PROTECTED_FINAL\narm.wait(0.42)\n",
+      "error": [
+        "",
+        "Не удалось сохранить проект в браузере. Все изменения остаются открытыми; проверьте доступ и свободное место в хранилище."
+      ],
+      "header": "ASA LABRobotics StudioUI7 · полный проект · контроль AПолеРоботЭлектроникаПрограммаЕсть измененияСохранить"
+    },
+    {
+      "scenario": "native-final-standalone-download",
+      "returnedPath": "/opt/codex/downloads/ad5f8e1b-52a1-4d71-bc40-bdb91f64a107/9326626e-b4e8-4005-a886-305b363f712a",
+      "sharedPath": "/workspace/shared/studio-issue7-ui/issue7-native-main-final.html"
+    }
+  ]
+}

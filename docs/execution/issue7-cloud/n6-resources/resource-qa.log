@@ -1,0 +1,76 @@
+{
+  "passed": 11,
+  "failed": 0,
+  "seconds": 18.927467792999998,
+  "result": "resource-qa-result.json",
+  "hud": [
+    {
+      "scenario": "steady",
+      "facts": {
+        "originalN3": 21,
+        "finalN3": 21,
+        "legacyRelease": 3
+      },
+      "medianMs": {
+        "originalN3": 0.18051225000000007,
+        "finalN3": 0.23465256666666695,
+        "legacyRelease": 0.03516383333333882
+      }
+    },
+    {
+      "scenario": "changing",
+      "facts": {
+        "originalN3": 21,
+        "finalN3": 21,
+        "legacyRelease": 3
+      },
+      "medianMs": {
+        "originalN3": 0.5008392833333346,
+        "finalN3": 0.5090465499999937,
+        "legacyRelease": 0.18012451666666796
+      }
+    },
+    {
+      "scenario": "hidden-changing",
+      "facts": {
+        "originalN3": 21,
+        "finalN3": 21,
+        "legacyRelease": 3
+      },
+      "medianMs": {
+        "originalN3": 0.5392654333333288,
+        "finalN3": 0.5212118333333289,
+        "legacyRelease": 0.1740954833333338
+      }
+    },
+    {
+      "scenario": "no-panels",
+      "facts": {
+        "originalN3": 0,
+        "finalN3": 0,
+        "legacyRelease": 0
+      },
+      "medianMs": {
+        "originalN3": 0.0027301833333391794,
+        "finalN3": 0.0025881500000044374,
+        "legacyRelease": 0.002617699999988569
+      }
+    }
+  ],
+  "scene": [
+    {
+      "camera": "top",
+      "medianMs": {
+        "legacyScene": 34.77839825000001,
+        "finalScene": 46.15662449999991
+      }
+    },
+    {
+      "camera": "follow",
+      "medianMs": {
+        "legacyScene": 29.121248000000378,
+        "finalScene": 42.97130225000001
+      }
+    }
+  ]
+}

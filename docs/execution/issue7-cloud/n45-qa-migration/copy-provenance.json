@@ -1,0 +1,68 @@
+{
+  "scope": "QA-only N4 save harness adaptation",
+  "baseHead": "4ef4e22d3fefab80624755f4c9ef3e59c8f52217",
+  "knownPriorWork": "Reviewed N1 QA 8482cad0 + report530882c7; preserved before applying N4 delta",
+  "copiedControllerInputs": [
+    {
+      "path": "src/main.js",
+      "source": "/workspace/scratch/1433fe7b14d1/studio-issue7/src/main.js",
+      "sha256": "d3826114b164f404765d9dc64b6200f2b44941130e432b9a43bf9c082987da4a",
+      "bytes": 139063,
+      "previousSha256": "584c6325483de2430aa8c05e55b6edc7cadb8b5a0125ab5ade82958ff2c72f5c",
+      "changedCopy": true,
+      "authoredByAgent": false
+    },
+    {
+      "path": "src/project-file-v26.js",
+      "source": "/workspace/scratch/1433fe7b14d1/studio-issue7/src/project-file-v26.js",
+      "sha256": "4d49184235d6908ca80e9605cd88e3945d977eeae6902bf93cf0c027bb7d0b6b",
+      "bytes": 9430,
+      "previousSha256": null,
+      "changedCopy": true,
+      "authoredByAgent": false
+    },
+    {
+      "path": "src/studio-settings-v26.js",
+      "source": "/workspace/scratch/1433fe7b14d1/studio-issue7/src/studio-settings-v26.js",
+      "sha256": "b1380d2cd8f75e80f9beb1248f819e5644ad701f8c84230d820c2e51d656373f",
+      "bytes": 14545,
+      "previousSha256": null,
+      "changedCopy": true,
+      "authoredByAgent": false,
+      "historicalFrozenSha256": "5889b64f82828f98ef67154d4498bbd62b1adeebc2e046040fa9124e4d062941",
+      "refreshReason": "Controller added verified social/project links; same settings lifecycle. Prior65PASS receipts archived, current short affected profiles rerun."
+    },
+    {
+      "path": "src/ui-kit.js",
+      "source": "/workspace/scratch/1433fe7b14d1/studio-issue7/src/ui-kit.js",
+      "sha256": "9989c792a3b118a8085d7757096ca80f0ced98f35c7ea28c24c2afb7d4af0e9d",
+      "bytes": 11022,
+      "previousSha256": "9989c792a3b118a8085d7757096ca80f0ced98f35c7ea28c24c2afb7d4af0e9d",
+      "changedCopy": false,
+      "authoredByAgent": false
+    },
+    {
+      "path": "src/studio-help-v23.js",
+      "source": "/workspace/scratch/1433fe7b14d1/studio-issue7/src/studio-help-v23.js",
+      "sha256": "ea9850327dd57301907be14ebf52d6b43ecf9bb80f6f5abbbd7500f166045ba5",
+      "bytes": 6047,
+      "previousSha256": "14122d099f414734474a3e6e92912706c621a27e08a9eb8d2b4bd2442cb2e97d",
+      "changedCopy": true,
+      "authoredByAgent": false
+    }
+  ],
+  "preflightClassification": {
+    "mode": "RECOVERY_REQUIRED",
+    "blockers": [],
+    "reason": "known dirty changes only",
+    "scope": "programming",
+    "observedRemoteHead": "4695dc0d20111d2f3cd7af21f48d8536991dc2bf",
+    "observedAt": "2026-12-02T14:15:45.872Z",
+    "classified": [
+      "Reviewed N1 QA+receipt archived separately before N4 edits",
+      "Exact root-frozen main/project-file/settings source copies are authorized QA input snapshots, not authored changes",
+      "Before failing counterfactual report retained as history"
+    ],
+    "controllerAuthorization": "Explicit root NEW_TASK to adapt save harness and real main dependencies in blocks-ci; no product edits"
+  }
+}

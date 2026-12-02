@@ -1,0 +1,36 @@
+{
+  "command": [
+    "rg",
+    "-n",
+    "--glob",
+    "*.mjs",
+    "exportAction|const exportStart|,export:|handleAction|installProjectSaveShortcutV17\\(",
+    "qa"
+  ],
+  "root": "/workspace/scratch/1433fe7b14d1/studio-issue7",
+  "exitCode": 0,
+  "output": "qa/editor-recovery-v17.test.mjs:70:  const registration=source.split('\\n').find(line=>line.startsWith('installProjectSaveShortcutV17('));assert.ok(registration);vm.runInContext(registration,context);\nqa/editor-recovery-v17.test.mjs:198:  const remove=installProjectSaveShortcutV17(dom.window.document,()=>saves++),area=dom.window.document.querySelector('textarea');\nqa/diagnostics-v17.test.mjs:103:    vm.runInContext(['button','closeMenu','openMenu','downloadBlob','downloadDiagnostics','handleAction','removeSlot','showSlotCatalog','setTab'].map(productionFunction).join('\\n')+'\\n'+source.slice(clickStart,clickEnd),context);\nqa/editor-v10.test.mjs:39:const exportStart = source.indexOf(',export:');\nqa/editor-v10.test.mjs:42:const exportAction = source.slice(exportStart + ',export:'.length, exportEnd);\nqa/editor-v10.test.mjs:43:new vm.Script('(' + exportAction + ')');\nqa/editor-v10.test.mjs:324:  h.run('(' + exportAction + ')()');\nqa/editor-v10.test.mjs:351:    h.run('views=pendingViews;(' + exportAction + ')()');\nqa/editor-v10.test.mjs:367:  h.run('views=pendingViews;(' + exportAction + ')()');\nqa/field-toolbar-v24.test.mjs:42:const names=['flushProjectEditorsV25','updateProjectDirtyV25','programTransitionV25','fieldTransitionV25','normalizeRobot','compactRobot','projectData','historyData','checkpoint','updateHistory','pause','stop','togglePause','editStart','editEnd','checkpointProgramSourceV25','oppositeHistoryV25','navigateHistoryV25','restoreSourceHistoryV25','restoreSnapshot','undo','redo','markDirty','button','ib','formatTime','fieldToolButton','renderToolbar','normalizeSelection','select','makeView','refreshViews','copySelected','pasteSelection','deleteSelected','duplicateSelected','protectedFieldResize','changeFieldSetting','setTool','handleAction','quarterTurnFieldObject','editFieldObject','play','reset','saveProject','downloadBlob','downloadProjectFileV26','downloadStandaloneV26','togglePowerSwitch','setTab'];\nqa/program-main-input-v21.test.mjs:41:  const removeSave=installProjectSaveShortcutV17(document,()=>calls.push('saveProject'));\n",
+  "findings": [
+    {
+      "path": "qa/editor-v10.test.mjs",
+      "finding": "Only remaining exact exportAction extraction requiring new full-file handler; repaired in this slice."
+    },
+    {
+      "paths": [
+        "qa/editor-recovery-v17.test.mjs",
+        "qa/field-toolbar-v24.test.mjs",
+        "qa/diagnostics-v17.test.mjs"
+      ],
+      "finding": "Already repaired exact production shortcut/action/settings paths; real new functions present."
+    },
+    {
+      "path": "qa/program-main-input-v21.test.mjs",
+      "finding": "Direct installProjectSaveShortcutV17 callback tests shortcut routing, not extraction of the file serializer action."
+    },
+    {
+      "path": "qa/program-ui-v17.test.mjs",
+      "finding": "Legacy studentProjectTransportV17 unit contract still exists; no failing new public export action here. No edit."
+    }
+  ],
+  "scopeLimit": "Pattern-bound scan of QA source only; not a claim that all full-gate stages pass."
+}

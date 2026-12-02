@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/reviewer",
+  "reviewedAt": "2026-12-02T15:04:39.123807+00:00",
+  "verdict": "QA_ONLY_PROGRAM_EDITOR_V24_ACTUAL_DEPENDENCY_REVIEW_PASS_EXACT_FULL_REPOSITORY_CI_PENDING",
+  "scope": [
+    "qa/program-editor-v24.test.mjs",
+    "assets/validation/program-editor-v24.json"
+  ],
+  "evidence": {
+    "docs/execution/issue7-cloud/n45-program-editor-v24-repair/handoff.json": {
+      "sha256": "994e3759e8ab268b368b96c364c26b28ac39b737395ace4de44dff60dc01d63f",
+      "bytes": 4295
+    },
+    "docs/execution/issue7-cloud/n45-program-editor-v24-repair/before.json": {
+      "sha256": "56c19935d651544ebffa1613daf2fe75a9c90e3132c67d8f301d06fe2ab6dacf",
+      "bytes": 35637
+    },
+    "docs/execution/issue7-cloud/n45-program-editor-v24-repair/repair.patch": {
+      "sha256": "aaf19468178c8a1e07448dea971df82ec4124177b563250723f9a5a622efc0b9",
+      "bytes": 2383
+    },
+    "docs/execution/issue7-cloud/n45-program-editor-v24-repair/program-editor-v24.test.mjs.before": {
+      "sha256": "78b6bbac09915c32f028beea8979bfca3a7e083184cc66fbb6abb18d4823a4ce",
+      "bytes": 57586
+    },
+    "docs/execution/issue7-cloud/n45-program-editor-v24-repair/program-editor-v24.json.before": {
+      "sha256": "81fa86e2148cf029fc1555860c9908f36074e6ea52b9f0dc5539f5717381608f",
+      "bytes": 50911
+    },
+    "docs/execution/issue7-cloud/n45-program-editor-v24-repair/remaining-profiles-failure.txt": {
+      "sha256": "ce1902dc05bbf4ae3b9c80cc0f39e46c63ee71de00297f66976ea0f9341c8ec1",
+      "bytes": 71527
+    },
+    "docs/execution/issue7-cloud/n45-program-editor-v24-repair/focused-after.txt": {
+      "sha256": "62b2dea7c9a55e4ab22a6a7675506b86b68811b1f8be962b102de6074c2c879c",
+      "bytes": 3878
+    },
+    "docs/execution/issue7-cloud/n45-program-editor-v24-repair/focused-after.json": {
+      "sha256": "257c7d7084e92a853d099c1e06ea8232a88144cbbbb0acda820688294e03329c",
+      "bytes": 53624
+    },
+    "qa/program-editor-v24.test.mjs": {
+      "sha256": "f45c3b84c1cb1a3e2eb1fe29aacbff3fdab727d226c1c26f6de5c570920c0e64",
+      "bytes": 57605
+    },
+    "assets/validation/program-editor-v24.json": {
+      "sha256": "257c7d7084e92a853d099c1e06ea8232a88144cbbbb0acda820688294e03329c",
+      "bytes": 53624
+    },
+    "src/main.js": {
+      "sha256": "d3826114b164f404765d9dc64b6200f2b44941130e432b9a43bf9c082987da4a",
+      "bytes": 139063
+    },
+    "src/field-camera-v17.js": {
+      "sha256": "37db7328aed5af331c1120ef15320fc2f8f5869bd5de646daa244d8e3c4f375d",
+      "bytes": 2690
+    }
+  },
+  "before": {
+    "focusedCasesPassed": 26,
+    "failed": 8,
+    "sourceBindings": 40,
+    "origin": "Preserved controller remaining-profiles run, not a new reviewer rerun.",
+    "failure": "Actual extracted validateProject references normalizePreviewCamerasV26, absent from the legacy fixture module registry."
+  },
+  "after": {
+    "focusedCasesPassed": 34,
+    "failed": 0,
+    "authorRunDurationMs": 14243.89104,
+    "sourceBindings": 41,
+    "staleSourceBindings": [],
+    "sourceChangedDuringRun": []
+  },
+  "independentlyChecked": {
+    "singleRegistryAddition": "field-camera-v17",
+    "oneLineInverseRestoresBeforeBytes": true,
+    "orderedAssertBearingLinesPreserved": 157,
+    "orderedCaseNamesPreserved": 34,
+    "productBuildPackageFilesCompared": 186,
+    "productChangedPaths": [],
+    "preservedAfterReportByteEqualsGenerated": true,
+    "newBinding": "src/field-camera-v17.js",
+    "actualRegistryModuleImportProbe": {
+      "newExports": [
+        "advanceFieldFocusV17",
+        "normalizePreviewCamerasV26",
+        "previewCameraV26",
+        "robotFieldCameraPoseV26",
+        "selectionFootprintV17"
+      ],
+      "shadowedPreviousExports": [],
+      "actualNormalizerPreservesValidCameraSelections": true
+    },
+    "htmlUnchanged": {
+      "sha256": "c35eaab34f22d5e8e91525e6a32016f8fada0854025b9ffb6781bbe5e7ebf629",
+      "bytes": 12042648
+    }
+  },
+  "findings": [],
+  "reasoning": [
+    "The repair supplies the production dependency through the existing dynamic import path. It neither stubs camera normalization nor bypasses project validation.",
+    "All former behavior assertions and case order are unchanged; actual source evidence now includes the imported camera module.",
+    "The isolated failure was eight VM dependency errors. Physical execution and other profile totals belong to their own reports and are not combined into a full v24/repository PASS."
+  ],
+  "bindingConsequence": "The previous independently reviewed5d419 checkpoint remains historical. This additional QA-only source change requires a fresh final canonical manifest and a third-file inverse provenance bridge before exact delivery binding. Runtime HTML and186 product/build/package files are unchanged.",
+  "limits": [
+    "No writer QA suite, full v24 profile, full repository gate, performance measurement or native UI rerun was executed by reviewer.",
+    "Existing native UI evidence retains its c35 runtime hash and original source digest; it is not relabeled as a new browser run.",
+    "Exact final commit, CI, existing-Sites parity and publication remain controller stages."
+  ],
+  "reviewerMutations": [
+    "Only this separate reviewer receipt; no product, QA, build, source, state or author evidence edits."
+  ]
+}

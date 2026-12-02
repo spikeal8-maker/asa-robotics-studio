@@ -1,0 +1,545 @@
+{
+  "status": "SYNTHETIC_VALIDATED_NOT_UI_ACCEPTED",
+  "file": {
+    "path": "/workspace/shared/studio-issue7-ui/ui7-full-project-A.asa-project.json",
+    "filename": "ui7-full-project-A.asa-project.json",
+    "sha256": "ec2f87dfe39b83962bc1be3464af4413c8f02f4642f1c896b273ba0cf933fb0f",
+    "bytes": 61239
+  },
+  "provenance": {
+    "repository": "spikeal8-maker/asa-robotics-studio",
+    "worktree": "/workspace/scratch/1433fe7b14d1/studio-issue7-files",
+    "baseHead": "a7a4ffeb4e31584286120597e43152562e983879",
+    "method": "Actual initializer/projectData from current main via makeDirtyHarness; real normalizers, native graph adapter, code generator, source compiler and full-file validator. No product/test/report file changed.",
+    "sourceSha256": {
+      "src/main.js": "6904b8c906f077ffb436f2a38fbcc369f2678a6afe318acbe0160cb50fcd04c1",
+      "src/catalog.js": "1e83bd3cad7ddcafff495243ecc0f920e4b6321674e16bc305d4823f9b2fa9e5",
+      "src/robot-model.js": "9a9f02877c15a24eb926ccac291609b2f69aa73c7c4ae73e2980639fbf3b0410",
+      "src/compatibility-v8.js": "a5c5f44363aeebbe18df57898bafb0a77bc7a5bc8c6f037328edbda377960ac5",
+      "src/custom-parts-v8.js": "4021becd350b2368d8d94dd3b9a7e956751cdb6bb724394ace023d96bfc31be5",
+      "src/layout-settings-v6.js": "aa8f399013141de203bbe6abdb1f41a7a9a3033673b24d62cc6db98d65101168",
+      "src/field-catalog-v9.js": "86d80780100e815d1d58c0e24185e95b7b1f01784922a7934631551fdcf9ca93",
+      "src/program-runtime-v14.js": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c",
+      "src/program-ui-state-v17.js": "bdc029b202f706250dbc641d8c1fba1009ab2d09873b4197cd4c2e0b700c1be6",
+      "src/program-source-runtime-v17.js": "b2618d0ede89c41076ef9503bbe8b56fe14fffc92fa468871be597707acd1e5b",
+      "src/drive-model-v17.js": "96d816b71ca0caeb4c8d7dee849e8ad0e96228d4dbd27a3f3cc2166d61100d3d",
+      "src/motor-telemetry-v19.js": "361c36f7211ca3b4f723f16c92113f43566204456b5e9bad20ebf09fad9aaf17",
+      "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
+      "src/manipulator-inputs-v20.js": "9f469f2fd3993558c55ce9b84e01cbb55bf474fea4cd2dfc51a96207bb344be3",
+      "src/line-sensor-v19.js": "58da2ad35448849b4027db7ce8820f0315828bedb074ccc195516a930332bfc2",
+      "src/physics.js": "29c0daec1c63ca1542d82e7356316bc35d60c020d373e5990dae6596b0935059",
+      "src/field-properties-v10.js": "843654b7a6c7c2998bb524d2078938bc5bc1f1df4be237e76e7c766c658772f0",
+      "src/field-authoring-v18.js": "bb47e308ad8e667ce851486686a187301254644cce46d7af9cd7b93e86b0ee33",
+      "src/field-lock-v19.js": "ece5996de99ba003d12a1143ff34a96681c06dbf854bff9220244ca2d064081a",
+      "src/project-saved-state-v25.js": "a22d8165ff94ff6cfa8de01b4a1f12d7296f95b8041e75994dac3a243b059e12",
+      "src/field-manager-ui-v12.js": "f5e74c16935f57b86c0bc3e828197cf2492725fe7f9c4d48803f051e445534fd",
+      "qa/project-dirty-harness-v25.mjs": "e3cf477fe6dc91cd071613ae051031139789f7fe0599e200efb5e422560c1130",
+      "qa/project-dirty-performance-v25.test.mjs": "059c8d76441e0c11f1e9f4cbea72e8fe90be10157fa386dfaadebc4160b718f2",
+      "qa/main-dependencies-v17.mjs": "b6322559a8811fbe7bf16e90c63ef8f1d0a2f3376332736dc3571af1c6f59585",
+      "src/field-annotations-v11.js": "223ae875ade0d6b5be6e2fb806845789e8a33489ea311924e89a7b77ffe3eb33",
+      "src/field-image-v13.js": "cca15f4369753690495667dc1f39cc798cbb4769bd9b9f2f0c8f3f59d954614d",
+      "src/program-scratch-adapter-v15.js": "54ba0299b76c149ec5e3a51348dbb6c7f7219894e769ed3aab849afa1fb61030",
+      "src/project-file-v26.js": "4d49184235d6908ca80e9605cd88e3945d977eeae6902bf93cf0c027bb7d0b6b",
+      "src/program-source-compiler-v17.js": "bdadc29ea0552e5c5eebf498181452dabcc847014c712a40a84c317d635eccda",
+      "src/field-camera-v17.js": "37db7328aed5af331c1120ef15320fc2f8f5869bd5de646daa244d8e3c4f375d"
+    },
+    "generatorSha256": "e871f7ad9928401980a571f4ed4223928f710af1ec181a0b1e2b33d213406ba5"
+  },
+  "project": {
+    "name": "UI7 · полный проект · контроль A",
+    "tab": "program",
+    "robotPreset": "user",
+    "robotMenuLabel": "Авторская · TT",
+    "robotParts": {
+      "chassis": "chassis-user-platform-wide",
+      "controller": "controller-uno",
+      "driver": "driver-l298n",
+      "motorLeft": "motor-tt",
+      "motorRight": "motor-tt",
+      "wheelLeft": "wheel-tt65",
+      "wheelRight": "wheel-tt65",
+      "battery": "battery-2x18650",
+      "caster": "caster-swivel-21",
+      "sensor": "sensor-hcsr04",
+      "lineSensor": "lineSensor-tcrt5000-analog",
+      "topPlate": "topPlate-user-wide-copy",
+      "motorMounts": "mount-user-tt",
+      "standoffs": "standoffs-hex-30",
+      "casterRiser": "caster-riser-user",
+      "fasteners": "fasteners-m3-kit",
+      "servo": "servo-sg90",
+      "auxServo": null,
+      "powerSwitch": "power-switch",
+      "auxSwitch": "power-switch-kcd1",
+      "breadboard": "breadboard-mini170"
+    },
+    "primaryPowerSwitchOn": false,
+    "accessoryPowerOn": false,
+    "circuit": {
+      "powered": false,
+      "motorLeft": false,
+      "motorRight": true,
+      "sensorConnected": false,
+      "lineSensorConnected": false
+    },
+    "field": {
+      "width": 1.2,
+      "depth": 2.4,
+      "gridStep": 0.3,
+      "start": {
+        "x": 0,
+        "z": 0.9999999985098837,
+        "yaw": 0
+      }
+    },
+    "book": {
+      "id": "ui7-book-rotate-46",
+      "type": "book",
+      "xMetres": 0.32,
+      "zMetres": 0.14,
+      "yawDegrees": 46,
+      "authoredObject": {
+        "type": "book",
+        "category": "books",
+        "label": "Учебник · A5",
+        "width": 0.148,
+        "depth": 0.21,
+        "height": 0.018,
+        "mass": 0.35000000000000003,
+        "color": "#79a2a0",
+        "material": "paper",
+        "locked": false,
+        "massEstimated": true,
+        "bookTitle": "УЧЕБНИК",
+        "note": "Условный размерный образец. Измерьте свою книгу и измените габариты.",
+        "variantId": "book-a5",
+        "id": "ui7-book-rotate-46",
+        "x": 0.32,
+        "z": 0.14,
+        "y": 0,
+        "rotation": 0,
+        "editLocked": false,
+        "massMode": "manual",
+        "infillPercent": 20,
+        "shellThickness": 0.002,
+        "referenceMass": 0.35,
+        "referenceMaterial": "paper"
+      }
+    },
+    "layout": {
+      "observerWidth": 280,
+      "inspectorWidth": 300,
+      "programObserverWidth": 300,
+      "programSecondaryAuto": false,
+      "previewExplicit": {
+        "field": [
+          true,
+          true
+        ],
+        "robot": [
+          true,
+          true
+        ],
+        "electronics": [
+          true,
+          true
+        ],
+        "program": [
+          true,
+          true
+        ]
+      },
+      "previewCameras": {
+        "field": [
+          "perspective",
+          "top"
+        ],
+        "robot": [
+          "robot",
+          "top"
+        ],
+        "electronics": [
+          "follow",
+          "top"
+        ],
+        "program": [
+          "follow",
+          "perspective"
+        ]
+      },
+      "ratio": 1.4,
+      "observerHidden": false,
+      "inspectorHidden": false,
+      "mobileFieldDockCollapsed": false,
+      "mobileProgramPreviewOpen": false,
+      "previews": {
+        "field": [
+          "program",
+          "robot"
+        ],
+        "robot": [
+          "field",
+          "electronics"
+        ],
+        "electronics": [
+          "field",
+          "robot"
+        ],
+        "program": [
+          "field",
+          "robot"
+        ]
+      }
+    },
+    "sourceMode": "blocks",
+    "control": "simple"
+  },
+  "markers": [
+    {
+      "family": "mobile",
+      "robotMenuLabel": "Авторская · TT; Круглая · N20",
+      "control": "simple",
+      "language": "python",
+      "key": "mobile:simple:python",
+      "marker": "UI7_MOBILE_SIMPLE_PY_A",
+      "firstLine": "# UI7_MOBILE_SIMPLE_PY_A",
+      "representation": "Python · простое",
+      "textSha256": "447adb29f31e97857774576af5cd3bf1709c0200e00eca4b1b842f64e9059a2b",
+      "textBytes": 482,
+      "sourceCompile": "PASS_WITHOUT_EXECUTION"
+    },
+    {
+      "family": "mobile",
+      "robotMenuLabel": "Авторская · TT; Круглая · N20",
+      "control": "simple",
+      "language": "cpp",
+      "key": "mobile:simple:cpp",
+      "marker": "UI7_MOBILE_SIMPLE_CPP_A",
+      "firstLine": "// UI7_MOBILE_SIMPLE_CPP_A",
+      "representation": "C++ · простое",
+      "textSha256": "6cf6436622eaeed82b2e478cf3cb6a30a6d6798981260743f4f5bcc718589fd0",
+      "textBytes": 213,
+      "sourceCompile": "PASS_WITHOUT_EXECUTION"
+    },
+    {
+      "family": "mobile",
+      "robotMenuLabel": "Авторская · TT; Круглая · N20",
+      "control": "arduino",
+      "language": "python",
+      "key": "mobile:arduino:python",
+      "marker": "UI7_MOBILE_ARDUINO_PY_A",
+      "firstLine": "# UI7_MOBILE_ARDUINO_PY_A",
+      "representation": "Python · Arduino",
+      "textSha256": "3915ae4753549f5a4311b015fc77e51041e1399092f63c7c91a6361f38eb5e52",
+      "textBytes": 637,
+      "sourceCompile": "PASS_WITHOUT_EXECUTION"
+    },
+    {
+      "family": "mobile",
+      "robotMenuLabel": "Авторская · TT; Круглая · N20",
+      "control": "arduino",
+      "language": "cpp",
+      "key": "mobile:arduino:cpp",
+      "marker": "UI7_MOBILE_ARDUINO_CPP_A",
+      "firstLine": "// UI7_MOBILE_ARDUINO_CPP_A",
+      "representation": "C++ · Arduino",
+      "textSha256": "ed39571643a8cf3e70339a1bb989c6a6634b9f32ab68f01dd07a90e6a5c348ad",
+      "textBytes": 947,
+      "sourceCompile": "PASS_WITHOUT_EXECUTION"
+    },
+    {
+      "family": "arm-articulated",
+      "robotMenuLabel": "Манипулятор · угловой",
+      "control": "simple",
+      "language": "python",
+      "key": "arm-articulated:simple:python",
+      "marker": "UI7_ARM_ARTICULATED_SIMPLE_PY_A",
+      "firstLine": "# UI7_ARM_ARTICULATED_SIMPLE_PY_A",
+      "representation": "Python · простое",
+      "textSha256": "462b5ece2b571496eabd1505536792f4e27827620fc961661f5a15b5e70119ca",
+      "textBytes": 490,
+      "sourceCompile": "PASS_WITHOUT_EXECUTION"
+    },
+    {
+      "family": "arm-articulated",
+      "robotMenuLabel": "Манипулятор · угловой",
+      "control": "simple",
+      "language": "cpp",
+      "key": "arm-articulated:simple:cpp",
+      "marker": "UI7_ARM_ARTICULATED_SIMPLE_CPP_A",
+      "firstLine": "// UI7_ARM_ARTICULATED_SIMPLE_CPP_A",
+      "representation": "C++ · простое",
+      "textSha256": "d4a3c329b0b7b7b8c3cff646c42160e8a1b203ac77b8201973eeea64bb603257",
+      "textBytes": 222,
+      "sourceCompile": "PASS_WITHOUT_EXECUTION"
+    },
+    {
+      "family": "arm-articulated",
+      "robotMenuLabel": "Манипулятор · угловой",
+      "control": "arduino",
+      "language": "python",
+      "key": "arm-articulated:arduino:python",
+      "marker": "UI7_ARM_ARTICULATED_ARDUINO_PY_A",
+      "firstLine": "# UI7_ARM_ARTICULATED_ARDUINO_PY_A",
+      "representation": "Python · Arduino",
+      "textSha256": "5ec4c3d696ad83897b7c8d70822daa0799ef56555ad7df98fe2a11315362ba39",
+      "textBytes": 653,
+      "sourceCompile": "PASS_WITHOUT_EXECUTION"
+    },
+    {
+      "family": "arm-articulated",
+      "robotMenuLabel": "Манипулятор · угловой",
+      "control": "arduino",
+      "language": "cpp",
+      "key": "arm-articulated:arduino:cpp",
+      "marker": "UI7_ARM_ARTICULATED_ARDUINO_CPP_A",
+      "firstLine": "// UI7_ARM_ARTICULATED_ARDUINO_CPP_A",
+      "representation": "C++ · Arduino",
+      "textSha256": "6708b7199f7c299ccc90daca09d86012462dc00809d43eebdb623e0f93eb3094",
+      "textBytes": 1895,
+      "sourceCompile": "PASS_WITHOUT_EXECUTION"
+    },
+    {
+      "family": "arm-parallel",
+      "robotMenuLabel": "Манипулятор · плоскопараллельный",
+      "control": "simple",
+      "language": "python",
+      "key": "arm-parallel:simple:python",
+      "marker": "UI7_ARM_PARALLEL_SIMPLE_PY_A",
+      "firstLine": "# UI7_ARM_PARALLEL_SIMPLE_PY_A",
+      "representation": "Python · простое",
+      "textSha256": "5a5df1546aff29783ebd88aa201af88244f17ddcfd4b9ea5ba178d25e1792125",
+      "textBytes": 487,
+      "sourceCompile": "PASS_WITHOUT_EXECUTION"
+    },
+    {
+      "family": "arm-parallel",
+      "robotMenuLabel": "Манипулятор · плоскопараллельный",
+      "control": "simple",
+      "language": "cpp",
+      "key": "arm-parallel:simple:cpp",
+      "marker": "UI7_ARM_PARALLEL_SIMPLE_CPP_A",
+      "firstLine": "// UI7_ARM_PARALLEL_SIMPLE_CPP_A",
+      "representation": "C++ · простое",
+      "textSha256": "95ae08c32ef4966dd4e366190a36536b4929f4ae36754e78f755f360844095b8",
+      "textBytes": 219,
+      "sourceCompile": "PASS_WITHOUT_EXECUTION"
+    },
+    {
+      "family": "arm-parallel",
+      "robotMenuLabel": "Манипулятор · плоскопараллельный",
+      "control": "arduino",
+      "language": "python",
+      "key": "arm-parallel:arduino:python",
+      "marker": "UI7_ARM_PARALLEL_ARDUINO_PY_A",
+      "firstLine": "# UI7_ARM_PARALLEL_ARDUINO_PY_A",
+      "representation": "Python · Arduino",
+      "textSha256": "d5ee92905b68400be00957438b2e8daa0c0db231f58e73a059cfdbc167df6897",
+      "textBytes": 650,
+      "sourceCompile": "PASS_WITHOUT_EXECUTION"
+    },
+    {
+      "family": "arm-parallel",
+      "robotMenuLabel": "Манипулятор · плоскопараллельный",
+      "control": "arduino",
+      "language": "cpp",
+      "key": "arm-parallel:arduino:cpp",
+      "marker": "UI7_ARM_PARALLEL_ARDUINO_CPP_A",
+      "firstLine": "// UI7_ARM_PARALLEL_ARDUINO_CPP_A",
+      "representation": "C++ · Arduino",
+      "textSha256": "ce8ccde2ba394436d4489288fcc1a9cdb927e1d877c743b51f27bdc4ba5c34a3",
+      "textBytes": 1892,
+      "sourceCompile": "PASS_WITHOUT_EXECUTION"
+    },
+    {
+      "family": "arm-articulated-long",
+      "robotMenuLabel": "Манипулятор · угловой · большой",
+      "control": "simple",
+      "language": "python",
+      "key": "arm-articulated-long:simple:python",
+      "marker": "UI7_ARM_ARTICULATED_LONG_SIMPLE_PY_A",
+      "firstLine": "# UI7_ARM_ARTICULATED_LONG_SIMPLE_PY_A",
+      "representation": "Python · простое",
+      "textSha256": "a3dde13f0b04dc24622d5758a1387cfe63868475b4c93e648d1e48ad57dd3793",
+      "textBytes": 495,
+      "sourceCompile": "PASS_WITHOUT_EXECUTION"
+    },
+    {
+      "family": "arm-articulated-long",
+      "robotMenuLabel": "Манипулятор · угловой · большой",
+      "control": "simple",
+      "language": "cpp",
+      "key": "arm-articulated-long:simple:cpp",
+      "marker": "UI7_ARM_ARTICULATED_LONG_SIMPLE_CPP_A",
+      "firstLine": "// UI7_ARM_ARTICULATED_LONG_SIMPLE_CPP_A",
+      "representation": "C++ · простое",
+      "textSha256": "31d38b82bbc96638610071235e6b5f09ca3b9c0a73d4e655bf0b39b68f3b0e93",
+      "textBytes": 227,
+      "sourceCompile": "PASS_WITHOUT_EXECUTION"
+    },
+    {
+      "family": "arm-articulated-long",
+      "robotMenuLabel": "Манипулятор · угловой · большой",
+      "control": "arduino",
+      "language": "python",
+      "key": "arm-articulated-long:arduino:python",
+      "marker": "UI7_ARM_ARTICULATED_LONG_ARDUINO_PY_A",
+      "firstLine": "# UI7_ARM_ARTICULATED_LONG_ARDUINO_PY_A",
+      "representation": "Python · Arduino",
+      "textSha256": "5b5df6808a3f0c518405815856182748c4c675079c115925203c715b00ca9c7c",
+      "textBytes": 658,
+      "sourceCompile": "PASS_WITHOUT_EXECUTION"
+    },
+    {
+      "family": "arm-articulated-long",
+      "robotMenuLabel": "Манипулятор · угловой · большой",
+      "control": "arduino",
+      "language": "cpp",
+      "key": "arm-articulated-long:arduino:cpp",
+      "marker": "UI7_ARM_ARTICULATED_LONG_ARDUINO_CPP_A",
+      "firstLine": "// UI7_ARM_ARTICULATED_LONG_ARDUINO_CPP_A",
+      "representation": "C++ · Arduino",
+      "textSha256": "818cf66fecc7b85b3024a3f8087f9ecfb0694920000e3b323cd18fe2ee01eddf",
+      "textBytes": 1900,
+      "sourceCompile": "PASS_WITHOUT_EXECUTION"
+    }
+  ],
+  "graphs": [
+    {
+      "family": "mobile",
+      "robotMenuLabel": "Авторская · TT; Круглая · N20",
+      "control": "simple",
+      "representation": "Блоки · простое",
+      "seconds": 1.11,
+      "commentMarker": "UI7_GRAPH_MOBILE_SIMPLE_A",
+      "waitId": "ui7-mobile-simple-block-2",
+      "hatTypes": [
+        "robot_start",
+        "robot_forever"
+      ],
+      "graphSha256": "d807bba81b13bd7ee9b483c4fe85801fcf18de3037a8957315cbea0ca12335b8"
+    },
+    {
+      "family": "mobile",
+      "robotMenuLabel": "Авторская · TT; Круглая · N20",
+      "control": "arduino",
+      "representation": "Блоки · Arduino",
+      "seconds": 2.12,
+      "commentMarker": "UI7_GRAPH_MOBILE_ARDUINO_A",
+      "waitId": "ui7-mobile-arduino-block-2",
+      "hatTypes": [
+        "asa_setup",
+        "asa_loop"
+      ],
+      "graphSha256": "3eee605f39edb3e3ecd7281471f96f1912334fb8def1ed9066389c8d82bd591a"
+    },
+    {
+      "family": "arm-articulated",
+      "robotMenuLabel": "Манипулятор · угловой",
+      "control": "simple",
+      "representation": "Блоки · простое",
+      "seconds": 3.13,
+      "commentMarker": "UI7_GRAPH_ARM_ARTICULATED_SIMPLE_A",
+      "waitId": "ui7-arm-articulated-simple-block-2",
+      "hatTypes": [
+        "robot_start",
+        "robot_forever"
+      ],
+      "graphSha256": "0d59a3b090064628656fe09443de5bf21dc3507c5c2d267fc368efe0769d9cbb"
+    },
+    {
+      "family": "arm-articulated",
+      "robotMenuLabel": "Манипулятор · угловой",
+      "control": "arduino",
+      "representation": "Блоки · Arduino",
+      "seconds": 4.14,
+      "commentMarker": "UI7_GRAPH_ARM_ARTICULATED_ARDUINO_A",
+      "waitId": "ui7-arm-articulated-arduino-block-2",
+      "hatTypes": [
+        "asa_setup",
+        "asa_loop"
+      ],
+      "graphSha256": "8829527736e26df4cee478034cac38d62442895550dc8e51159d0bc18402f4df"
+    },
+    {
+      "family": "arm-parallel",
+      "robotMenuLabel": "Манипулятор · плоскопараллельный",
+      "control": "simple",
+      "representation": "Блоки · простое",
+      "seconds": 5.15,
+      "commentMarker": "UI7_GRAPH_ARM_PARALLEL_SIMPLE_A",
+      "waitId": "ui7-arm-parallel-simple-block-2",
+      "hatTypes": [
+        "robot_start",
+        "robot_forever"
+      ],
+      "graphSha256": "70434383b049e195fe75d16b93b27720f84a0838b7f739971481dedea05bd441"
+    },
+    {
+      "family": "arm-parallel",
+      "robotMenuLabel": "Манипулятор · плоскопараллельный",
+      "control": "arduino",
+      "representation": "Блоки · Arduino",
+      "seconds": 6.16,
+      "commentMarker": "UI7_GRAPH_ARM_PARALLEL_ARDUINO_A",
+      "waitId": "ui7-arm-parallel-arduino-block-2",
+      "hatTypes": [
+        "asa_setup",
+        "asa_loop"
+      ],
+      "graphSha256": "b23aba698fc2b9f4ec4a9bfda4a05696b61e0be8ecaf62fb75b226f80be90f7f"
+    },
+    {
+      "family": "arm-articulated-long",
+      "robotMenuLabel": "Манипулятор · угловой · большой",
+      "control": "simple",
+      "representation": "Блоки · простое",
+      "seconds": 7.17,
+      "commentMarker": "UI7_GRAPH_ARM_ARTICULATED_LONG_SIMPLE_A",
+      "waitId": "ui7-arm-articulated-long-simple-block-2",
+      "hatTypes": [
+        "robot_start",
+        "robot_forever"
+      ],
+      "graphSha256": "71fa5eb374b052b0243b78ba821da205012c5ac6034b5f9b24db735dc27a0a71"
+    },
+    {
+      "family": "arm-articulated-long",
+      "robotMenuLabel": "Манипулятор · угловой · большой",
+      "control": "arduino",
+      "representation": "Блоки · Arduino",
+      "seconds": 8.18,
+      "commentMarker": "UI7_GRAPH_ARM_ARTICULATED_LONG_ARDUINO_A",
+      "waitId": "ui7-arm-articulated-long-arduino-block-2",
+      "hatTypes": [
+        "asa_setup",
+        "asa_loop"
+      ],
+      "graphSha256": "9124249c5b748aaada050d6b9cad69c39e64916d78d4190ded057856001c424d"
+    }
+  ],
+  "checks": {
+    "completeRoundTrip": "PASS",
+    "sourceCompileCount": 16,
+    "sourceExecution": "NOT_RUN",
+    "distinctGraphCount": 8,
+    "stockAssemblyErrors": 0,
+    "stockRobotMechanicalProperties": "UNCHANGED",
+    "generatedFileContainsRuntimeSim": false
+  },
+  "uiAssertions": [
+    "Open with the actual project-file chooser; no automatic Run.",
+    "The active Blocks/simple graph shows wait 1.11 and its native comment marker.",
+    "Save in the browser, then reopen the actual downloaded file and inspect every independent source/graph context.",
+    "Primary KCD11 and auxiliary power remain off; circuit mixed false/true flags remain distinct.",
+    "The A5 book stays at X32cm/Y14cm, yaw46degrees; physical dimensions and mass stay stock.",
+    "Program observer field camera is follow; all explicit slot preferences survive Save/Open.",
+    "Choose the 16 representation/family contexts in markers and compare the first visible line. TT and N20 share mobile; no fifth bank is expected.",
+    "Changing robot family may prompt for current changes: do not mistake Discard for storage of a new source. Save the established baseline before destructive transitions."
+  ],
+  "limits": [
+    "Fixture validation and source compilation are not native browser acceptance.",
+    "No compile/run step modified the fixture or simulation; Run is not required for data-preservation checking.",
+    "A text comment marker plus graph number identifies each context; all exact text/graph hashes are recorded for downloaded-file comparison."
+  ]
+}

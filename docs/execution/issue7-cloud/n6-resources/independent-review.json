@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "origin": "reviewer-message",
+  "reviewer": "/root/reviewer",
+  "recordedBy": "/root/asa_lab_status",
+  "recordedAtUtc": "2026-12-02T14:29:41.852748+00:00",
+  "verdict": "N6_SCOPED_EVIDENCE_AND_METHOD_REVIEW_PASS_NATIVE_BROWSER_AND_FINAL_RELEASE_SEPARATE",
+  "authority": "Independent read-only review reported by reviewer in team messages; this is a documentary transcription, not a pre-existing reviewer-authored file or digital signature. No repeated performance run was done by the reviewer. Metadata-only hash confirmation requested after this transcription.",
+  "packet": {
+    "handoffSha256": "c7f93c3e2be91850763609dbb2e9b1b91f04065d86518e3379b1020d98281333",
+    "readmeSha256": "ddb1ab226ea71d95f5abb694204c995e192a618602fc2efa500412ab6ad38b4e",
+    "artifactBindingsVerified": 21
+  },
+  "independentlyExecutedReadOnlyVerifier": {
+    "sourceFiles": 376,
+    "preservedWorkingFiles": 13,
+    "checks": 11,
+    "hudBatches": 108,
+    "sceneBatches": 20,
+    "isolatedPairs": 2,
+    "result": "PASS"
+  },
+  "methodAndRawBindings": {
+    "run-resource-qa.mjs": {
+      "sha256": "1d4d20a9c7d59b2b1258b45bc888824bc93acf84420fe078d8ea8a49df5dd86d",
+      "bytes": 20892
+    },
+    "isolated-top-probe.mjs": {
+      "sha256": "9abe668420613024f6da2159d7b0eff6337444273928732d8a7c7e419977f24a",
+      "bytes": 5572
+    },
+    "verify-evidence.py": {
+      "sha256": "d791eda54f186ae0ffb197b9891c3353c58765c1d062bb6e3c4abba25223ca54",
+      "bytes": 5655
+    },
+    "resource-qa-result.json": {
+      "sha256": "9fe7fe36ea7349ea39dc901288eb2aadb72cb16344c9968616fba2f756f660b3",
+      "bytes": 81571
+    },
+    "isolated-top-result.json": {
+      "sha256": "dfda4eb1f385a9eac273bddae4238a1813029cdcc8856fe76c3f1a3ac4900b76",
+      "bytes": 22805
+    },
+    "source-snapshots.json": {
+      "sha256": "2ed67ed665f4bc7a07ff0ff80a97defed29d335ce65afcc67c069d5cd1332940",
+      "bytes": 64527
+    }
+  },
+  "observations": [
+    "Both runners, source observations, README and verifier read independently.",
+    "All frozen artifact hashes matched; final editorial correction states exact69 109 256 snapshot bytes.",
+    "Original joint-process slowdown retained; limited AB/BA8-frame results do not prove speedup or stable regression.",
+    "Measured lifecycle/listener/observer/RAF/canvas cleanup is scoped, not all heap/GPU resource proof.",
+    "Raw descriptive22-fact typo is explicitly corrected to21 by actual fixture/assertion/raw counts; raw bytes remain unchanged."
+  ],
+  "notCovered": [
+    "Native browser N6 protocol",
+    "Final integrated CI/release",
+    "General GPU/FPS/owner hardware claims",
+    "Complete absence of every heap/GPU leak"
+  ],
+  "reviewerFinalMessage": "Финальный N6 scoped review PASS. Metadata correction проверена: READMEddb1ab22…/handoffc7f93c3e…, 21 artifact binding fresh; runner/raw/result/verifier/source-manifest unchanged. Отдельно выполненный read-only verifier PASS376sources/13preserved/11checks/108HUDbatches/20scenebatches/2pairs. Все ограничения/историческое ухудшение/21fact erratum сохранены. Native browser protocol, finalCI/release и всеheap/GPUleaks этим PASS не покрыты. Можно durable-сохранить этот независимый verdict в отдельномreviewmetadata. Я не менял ни packet, ни продукт и не запускал измерения повторно."
+}

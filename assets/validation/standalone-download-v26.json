@@ -1,0 +1,94 @@
+{
+  "revision": 26,
+  "passed": 5,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "all four distributed HTML files are identical and bound to the complete current source manifest",
+      "passed": true
+    },
+    {
+      "name": "actual bootstrap reconstructs byte-exact clean HTML despite cloud-pointer and runtime DOM mutations with the gzip fallback",
+      "passed": true
+    },
+    {
+      "name": "actual bootstrap also preserves canonical bytes through the native DecompressionStream branch",
+      "passed": true
+    },
+    {
+      "name": "the actual standalone download handler fails closed when the canonical source snapshot is unavailable",
+      "passed": true
+    },
+    {
+      "name": "managed live-reload injection cannot split the generated bootstrap or enter the clean download",
+      "passed": true
+    }
+  ],
+  "sourceSha256": {
+    "build.mjs": "93bff4d0f2353e49df79f8d9f29758d295546940892a571355de4ba43951055a",
+    "src/index.html": "4fd89fe7c4073690b288e9c67654f9507a51eee48f991575f5bb98d2bb1b244a",
+    "src/main.js": "d3826114b164f404765d9dc64b6200f2b44941130e432b9a43bf9c082987da4a",
+    "scripts/standalone-evidence.mjs": "3074789f739fdb4221908dc6ce3bc58feeabb0a10df48d907c7d918b101be524",
+    "scripts/workflow-lib.mjs": "d9904577d6a0cbd3fd97136e019b3c6db71ba8e6ad147a4736eb786490a274e3",
+    "qa/project-dirty-harness-v25.mjs": "e3cf477fe6dc91cd071613ae051031139789f7fe0599e200efb5e422560c1130",
+    "qa/standalone-download-v26.test.mjs": "06fcc6cec09079d981514d1fcf5206833b10a7c91eb8f977ccab27b15665cbf1"
+  },
+  "staleSources": [],
+  "artifacts": {
+    "main.html": {
+      "sha256": "c35eaab34f22d5e8e91525e6a32016f8fada0854025b9ffb6781bbe5e7ebf629",
+      "bytes": 12042648
+    },
+    "dist/index.html": {
+      "sha256": "c35eaab34f22d5e8e91525e6a32016f8fada0854025b9ffb6781bbe5e7ebf629",
+      "bytes": 12042648
+    },
+    "dist/ASA-Robotics-Studio.html": {
+      "sha256": "c35eaab34f22d5e8e91525e6a32016f8fada0854025b9ffb6781bbe5e7ebf629",
+      "bytes": 12042648
+    },
+    "dist/ASA-Robotics-Studio-v24.html": {
+      "sha256": "c35eaab34f22d5e8e91525e6a32016f8fada0854025b9ffb6781bbe5e7ebf629",
+      "bytes": 12042648
+    }
+  },
+  "staleArtifacts": [],
+  "buildBinding": {
+    "sourceDigest": "5d419c51783ea76f9fae4418d1dabb6ce8117c15398fb29e25c1658f4957465e",
+    "sourceCount": 721,
+    "committedArtifact": "CHECKED_BY_CI"
+  },
+  "executions": [
+    {
+      "mode": "fflate gzip fallback",
+      "htmlSha256": "c35eaab34f22d5e8e91525e6a32016f8fada0854025b9ffb6781bbe5e7ebf629",
+      "snapshotSha256": "c35eaab34f22d5e8e91525e6a32016f8fada0854025b9ffb6781bbe5e7ebf629",
+      "snapshotBytes": 12042648,
+      "payloadSha256": "599f5c25f7a69b8c7e547fab8258909c775cb124b446567042ab832ab2d8599c",
+      "blockedRuntimeEntries": 1,
+      "injectedDomRetained": true,
+      "applicationExecuted": false
+    },
+    {
+      "mode": "native DecompressionStream",
+      "htmlSha256": "c35eaab34f22d5e8e91525e6a32016f8fada0854025b9ffb6781bbe5e7ebf629",
+      "snapshotSha256": "c35eaab34f22d5e8e91525e6a32016f8fada0854025b9ffb6781bbe5e7ebf629",
+      "snapshotBytes": 12042648,
+      "payloadSha256": "599f5c25f7a69b8c7e547fab8258909c775cb124b446567042ab832ab2d8599c",
+      "blockedRuntimeEntries": 1,
+      "injectedDomRetained": true,
+      "applicationExecuted": false
+    },
+    {
+      "mode": "managed live-reload injection",
+      "htmlSha256": "c35eaab34f22d5e8e91525e6a32016f8fada0854025b9ffb6781bbe5e7ebf629",
+      "snapshotSha256": "c35eaab34f22d5e8e91525e6a32016f8fada0854025b9ffb6781bbe5e7ebf629",
+      "snapshotBytes": 12042648,
+      "payloadSha256": "599f5c25f7a69b8c7e547fab8258909c775cb124b446567042ab832ab2d8599c",
+      "blockedRuntimeEntries": 1,
+      "injectedDomRetained": true,
+      "applicationExecuted": false
+    }
+  ],
+  "scope": "Actual generated bootstrap executed in JSDOM with currentScript and mutated runtime DOM, followed by the actual standalone download handler. Runtime entry insertion and browser download are observed boundaries: the bundled application is not executed. Exact byte equality covers main.html and all three distributed HTML copies; browser native download completion remains a separate UI check."
+}

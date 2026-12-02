@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "4695dc0d20111d2f3cd7af21f48d8536991dc2bf",
+  "candidateCommit": "4ef4e22d3fefab80624755f4c9ef3e59c8f52217",
+  "unchanged": [
+    {
+      "path": "src/canvas-renderer.js",
+      "sha256": "a0b7877e0a56eb828a8a749e18dd9da95a29ca450e45a5434d039b24a047c1af",
+      "bytes": 33024,
+      "equal": true
+    },
+    {
+      "path": "src/robot-model.js",
+      "sha256": "9a9f02877c15a24eb926ccac291609b2f69aa73c7c4ae73e2980639fbf3b0410",
+      "bytes": 71418,
+      "equal": true
+    },
+    {
+      "path": "src/model-edges.js",
+      "sha256": "c1f2af9a2d582b4e337d5e3d8047359654299eaf6ab0647a83cece4256c968d7",
+      "bytes": 9955,
+      "equal": true
+    },
+    {
+      "path": "src/render-detail-v15.js",
+      "sha256": "07b13dcf4ead5fe9f749cd5631aa9d32bf4ec97b88f5be7ac1566a02a03a7e7a",
+      "bytes": 9624,
+      "equal": true
+    },
+    {
+      "path": "src/field-decals-v16.js",
+      "sha256": "83d76918a03e8903810288936269d7d9114af52bbdd9e10305958e9801a8bc7d",
+      "bytes": 964,
+      "equal": true
+    },
+    {
+      "path": "src/field-appearance-v11.js",
+      "sha256": "e211d75b67535aa3d060239a6f79c37d4954fbd09c099c7dbded4add1c1946c9",
+      "bytes": 16232,
+      "equal": true
+    },
+    {
+      "path": "src/field-feedback-v12.js",
+      "sha256": "e87ccd5cec15e64262c2871eb571bfdd7b965d6391deb14cdbef5731f9bb9a26",
+      "bytes": 17181,
+      "equal": true
+    },
+    {
+      "path": "src/robot-presets-v14.js",
+      "sha256": "7cc645041e653d6482feb172f7d8729ae085c2422c3458abf244bf6335a59b62",
+      "bytes": 2402,
+      "equal": true
+    },
+    {
+      "path": "src/physics.js",
+      "sha256": "29c0daec1c63ca1542d82e7356316bc35d60c020d373e5990dae6596b0935059",
+      "bytes": 88326,
+      "equal": true
+    },
+    {
+      "path": "src/encoder-pattern-v20.js",
+      "sha256": "d6cd050a708e9240288f319726862ebb2bc20cd70389e15ee93bdb1a267d832b",
+      "bytes": 645,
+      "equal": true
+    },
+    {
+      "path": "src/motor-telemetry-v19.js",
+      "sha256": "361c36f7211ca3b4f723f16c92113f43566204456b5e9bad20ebf09fad9aaf17",
+      "bytes": 5594,
+      "equal": true
+    },
+    {
+      "path": "src/line-sensor-v18.js",
+      "sha256": "1af6218e27d054eb0d0e9b2b895863532859e26097ee990656336f71e847f8de",
+      "bytes": 4097,
+      "equal": true
+    },
+    {
+      "path": "src/line-sensor-v19.js",
+      "sha256": "58da2ad35448849b4027db7ce8820f0315828bedb074ccc195516a930332bfc2",
+      "bytes": 1285,
+      "equal": true
+    },
+    {
+      "path": "qa/dom-harness-v16.mjs",
+      "sha256": "c44acd188a8e5a1c34cacf6edd150f3a5e2cd3d388a801f90bd3dd33c96260cf",
+      "bytes": 2580,
+      "equal": true
+    }
+  ],
+  "qualification": "Model, software renderer, detail policy, sensor/physics and fake-DOM boundary bytes are equal. scene.js and field-camera-v17.js intentionally differ for the N2 camera feature. Equal top frame pixel hashes are in isolated-top-result.json. This does not isolate a causal JIT explanation for the joint-process timings."
+}

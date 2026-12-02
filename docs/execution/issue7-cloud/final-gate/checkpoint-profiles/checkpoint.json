@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "stage": "N4/N5 implementation and N6/N7 evidence checkpoint before complete repository rerun",
+  "parentCommit": "4ef4e22d3fefab80624755f4c9ef3e59c8f52217",
+  "commitBinding": "Exact enclosing Git commit; controller resolves SHA in PR8 and subsequent release receipt",
+  "sourceDigest": "efa42cdc0c3601cb9f61af6cc074e2efe9727b3502ce89978d70b4defc13cc71",
+  "htmlSha256": "c35eaab34f22d5e8e91525e6a32016f8fada0854025b9ffb6781bbe5e7ebf629",
+  "htmlBytes": 12042648,
+  "sourceInputCount": 721,
+  "gates": {
+    "code": "PASS final-code/result.json",
+    "governance": "PASS final-governance/result.json",
+    "evidence": "PASS final-evidence.log",
+    "repository": "PENDING complete frozen execution",
+    "exactCi": "PENDING new checkpoint commit"
+  },
+  "focused": {
+    "v19": [
+      67,
+      0
+    ],
+    "v20": [
+      39,
+      0
+    ],
+    "v21": [
+      76,
+      0
+    ],
+    "v22": [
+      51,
+      0
+    ],
+    "v23": [
+      60,
+      0
+    ],
+    "v24Historical": [
+      342,
+      8
+    ],
+    "v24Repair": [
+      34,
+      0
+    ],
+    "v25": [
+      100,
+      0
+    ],
+    "v26": [
+      91,
+      0
+    ]
+  },
+  "assertionPreservation": "Three extracted VM repairs retain actual dependencies and preceding assertions; scoped reviews saved independently",
+  "runtimeUnchangedAfterBrowserCapture": true,
+  "publication": {
+    "currentPublicVersion": 27,
+    "newIssue7Release": "PENDING gates/CI/Sites parity",
+    "audience": "public unchanged"
+  },
+  "ownerAcceptance": "NOT_RUN",
+  "next": "Save checkpoint, run canonical gate:repository and exact GitHub CI; prepare exact independent Sites source; publish only once all required gates pass"
+}

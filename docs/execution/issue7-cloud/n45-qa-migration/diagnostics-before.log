@@ -1,0 +1,32 @@
+✔ bounded ring keeps chronological recent events and reports losses without any timer recording (6.58652ms)
+✔ exports contain only approved metadata and no project, student source, error text, stack, storage or URL data (0.85478ms)
+✔ export snapshots are detached and cannot mutate retained events or build identity (41.096995ms)
+✔ malformed values, non-finite clocks and hostile getters never create invalid JSON or leak arbitrary strings (0.961247ms)
+✔ error classifier uses a closed vocabulary instead of retaining caller messages (0.442593ms)
+✔ real window error/rejection listeners attach once, detach, and stop after disposal (9.10343ms)
+✔ production pagehide teardown keeps back-forward cache history and releases a closed page (17.127288ms)
+✖ actual menu exports JSON on click and exposes the fixed source/license link (13.008678ms)
+✔ production lifecycle records start, pause, resume, stop and reset while successful steps stay quiet (6.377762ms)
+✔ production compile/runtime/storage failures record normalized codes without student text (27.473781ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 9
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1364.354991
+
+✖ failing tests:
+
+test at qa/diagnostics-v17.test.mjs:16:24
+✖ actual menu exports JSON on click and exposes the fixed source/license link (13.008678ms)
+  TypeError [Error]: Cannot read properties of null (reading 'textContent')
+      at file:///workspace/scratch/1433fe7b14d1/studio-issue7-blocks-ci/qa/diagnostics-v17.test.mjs:94:112
+      at TestContext.<anonymous> (file:///workspace/scratch/1433fe7b14d1/studio-issue7-blocks-ci/qa/diagnostics-v17.test.mjs:16:54)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

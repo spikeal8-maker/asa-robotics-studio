@@ -1,0 +1,48 @@
+{
+  "status": "SCOPED_INDEPENDENT_REVIEW_PASS",
+  "baseCommit": "4ef4e22d3fefab80624755f4c9ef3e59c8f52217",
+  "worktree": "/workspace/scratch/1433fe7b14d1/studio-issue7-blocks-ci",
+  "classification": "B: legacy QA extraction lacked a newly introduced production closure dependency; no product defect found",
+  "before": {
+    "focusedCases": 1,
+    "passed": 0,
+    "failed": 1,
+    "log": ".openai/.local/n1-ci/before.log",
+    "receipt": ".openai/.local/n1-ci/before.json",
+    "diagnosis": ".openai/.local/n1-ci/diagnosis.json"
+  },
+  "change": "Supply actual installScratchDuplicationV26 workspace controller to the extracted production save() VM and dispose it; preserve every existing numeric-field, other-workspace and saved-value assertion. Bind new helper and its lifecycle-type module.",
+  "after": {
+    "focusedPassed": 1,
+    "fullFilePassed": 20,
+    "failed": 0,
+    "log": ".openai/.local/n1-ci/full-editor-after.log",
+    "sourceBindingCount": 23,
+    "staleSources": [],
+    "syntax": "PASS",
+    "whitespace": "PASS"
+  },
+  "bindings": {
+    "qa/editor-recovery-v17.test.mjs": {
+      "sha256": "8482cad0dff94ecbe74e1305b505f3e4045e4506e809cd0deda562b7bb74fb31",
+      "bytes": 32787
+    },
+    "assets/validation/editor-recovery-v17.json": {
+      "sha256": "530882c7a0da077ec173685b20da8f48b6ccc62dfc10abddc3b850318285b319",
+      "bytes": 4802
+    }
+  },
+  "productFilesChanged": [],
+  "noBuildCommitPush": true,
+  "nextRisk": "N4 actual Ctrl+S registration uses downloadProjectFileV26, so the existing minimal saveHarness must separately use a complete actual project and download boundary after N4 integration.",
+  "independentReview": {
+    "reviewer": "/root/reviewer",
+    "verdict": "QA_ONLY_N1_CI_REPAIR_PASS",
+    "reviewedQaSha256": "8482cad0dff94ecbe74e1305b505f3e4045e4506e809cd0deda562b7bb74fb31",
+    "reviewedReportSha256": "530882c7a0da077ec173685b20da8f48b6ccc62dfc10abddc3b850318285b319",
+    "unchangedOriginalAssertLines": 55,
+    "freshBindings": 23,
+    "conclusion": "Actual controller restores the extracted lexical environment; all original assert lines preserved in order. Disposal precedes workspace disposal. Product unchanged. N4 shortcut adaptation and integration CI are separate.",
+    "reviewerDidNotEditOrRerunWriters": true
+  }
+}

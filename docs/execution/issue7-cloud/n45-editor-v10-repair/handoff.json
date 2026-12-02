@@ -1,0 +1,103 @@
+{
+  "status": "FROZEN_FOCUSED_PASS_PENDING_INDEPENDENT_REVIEW",
+  "task": "Issue7 N4 QA-only legacy editor-v10 full-file export migration",
+  "baseHead": "4ef4e22d3fefab80624755f4c9ef3e59c8f52217",
+  "ownedPaths": [
+    "qa/editor-v10.test.mjs",
+    "assets/validation/editor-v10.json"
+  ],
+  "files": [
+    {
+      "path": "qa/editor-v10.test.mjs",
+      "sha256": "1f89674da3eba44a02b90ef751198763d70756cd44e03b37f5b99a9990592832",
+      "bytes": 30786,
+      "beforeSha256": "2e9d9138c189940c178b856bd8a2757dd75635efa8da55b4d0827724a4ab0f53"
+    },
+    {
+      "path": "assets/validation/editor-v10.json",
+      "sha256": "7da48ed0592b7d20e7a6072a029eff949310af7ad78372fab1adce197931b1f9",
+      "bytes": 5081,
+      "beforeSha256": "0776b23673f2cfe4cfb4bb58feac67ef96c6e9d9a0e488fee159a6aacc8c2ba6"
+    }
+  ],
+  "patchSha256": "4ae11a4ed1ea87fff411ee2fc03b6354d8428e5e0a545d8f41417abf5cf23577",
+  "sourceInputs": {
+    "src/main.js": {
+      "sha256": "d3826114b164f404765d9dc64b6200f2b44941130e432b9a43bf9c082987da4a",
+      "bytes": 139063,
+      "matchesRoot": true
+    },
+    "src/project-file-v26.js": {
+      "sha256": "4d49184235d6908ca80e9605cd88e3945d977eeae6902bf93cf0c027bb7d0b6b",
+      "bytes": 9430,
+      "matchesRoot": true
+    },
+    "src/field-authoring-v18.js": {
+      "sha256": "bb47e308ad8e667ce851486686a187301254644cce46d7af9cd7b93e86b0ee33",
+      "bytes": 2994,
+      "matchesRoot": true
+    },
+    "qa/main-dependencies-v17.mjs": {
+      "sha256": "9bb2ab447582be3c55a482c39a1c568a6b07771bb7e820b036c25d37d90dcb00",
+      "bytes": 5558,
+      "matchesRoot": true
+    }
+  },
+  "authoredProductChanges": false,
+  "prior65CaseHandoffUnchanged": true,
+  "before": {
+    "passed": 19,
+    "failed": 3,
+    "log": "before.log",
+    "report": "before.json",
+    "reason": "Actual exportAction resolves to downloadProjectFileV26 missing in legacy extracted VM."
+  },
+  "intermediate": {
+    "passed": 21,
+    "failed": 1,
+    "log": "diagnostic.log",
+    "report": "runtime-baseline-diagnostic.json",
+    "reason": "Legacy setObjects fixture copied rotate helper runtime vx/vy/vz into baselineObjects; strict N4 serializer correctly refused loss of these unsupported authored fields."
+  },
+  "after": {
+    "command": "node qa/editor-v10.test.mjs",
+    "passed": 22,
+    "failed": 0,
+    "exitCode": 0,
+    "log": "final.log",
+    "report": "assets/validation/editor-v10.json",
+    "bindings": 22,
+    "staleSources": []
+  },
+  "implementation": [
+    "Actual current initializer/projectData/validateProject retained, actual production saved-state guard wiring added.",
+    "Actual serializeProjectFileV26/parseProjectFileV26 and downloadProjectFileV26/downloadBlob execute; only browser URL/anchor activation, storage and rendering are controlled boundaries.",
+    "Fixture authored baseline now invokes actual cleanAuthoredFieldObjectV18, preserving live physics and all prior position/orientation/material/mass assertions.",
+    "Full version1 envelope replaces superseded student-stripped export expectation; independent family bank and authored graph/text remain exact.",
+    "Durable save and baseline match the captured full file; hidden false/throw flush exports nothing; accepted source precedes serialization."
+  ],
+  "assertionAudit": {
+    "oldAssertBearingLines": 91,
+    "oldLinesRetainedExactAsSubstring": 87,
+    "changedAssertLines": [
+      "assert.equal(h.downloads.length, 1); assert.equal(h.downloads[0].name, 'ASA-Robot-Project-v19.json');",
+      "assert.equal(data.studentBlockProgramsExcluded, true);",
+      "assert.equal(data.program.workspace, null); assert.deepEqual(data.program.workspaces, {});",
+      "assert.equal(Object.hasOwn(data, 'robotProgramBank'), false);"
+    ],
+    "explanation": "Only former filename/envelope/student graph-exclusion expectations are updated to the authorized full-file format; prior object/pose/physics/source assertions remain."
+  },
+  "scopeScan": "related-qa-scan.json",
+  "checks": {
+    "syntax": "PASS",
+    "whitespace": "PASS"
+  },
+  "limits": [
+    "No product source/build/CI changes",
+    "No full-gate rerun",
+    "No browser Save As/disk completion claim"
+  ],
+  "independentReview": {
+    "status": "PENDING"
+  }
+}

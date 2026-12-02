@@ -1,0 +1,42 @@
+✔ actual campus loader preserves independent drafts when selecting a blocks example (494.745729ms)
+✔ actual campus loader preserves independent drafts when selecting a python example (78.334135ms)
+✔ actual campus loader preserves independent drafts when selecting a cpp example (52.506274ms)
+✔ actual campus loader preserves the active Arduino graph before opening a simple field lesson (31.964798ms)
+✔ actual campus loader restores the target robot bank and loadKit returns both families without draft loss (24.560562ms)
+✔ actual campus loader creates an independent program for a robot family with no saved bank (18.467689ms)
+✔ actual campus loader rejects an oversized generated draft atomically for same-family (192.936544ms)
+✔ actual campus loader rejects an oversized generated draft atomically for saved-arm-family (287.374352ms)
+✔ actual full-task action covers every catalog example and selected source while preserving the other family banks (5530.325451ms)
+✔ all nine historical arm field tasks preserve the target bank and load the selected source without replacing other graphs (533.161252ms)
+✔ actual full-task repairs missing mandatory mobile parts before accepting the prepared assembly (598.53299ms)
+✔ actual full-task rejects incompatible assembly atomically before pausing or checkpointing (432.435801ms)
+✔ legacy full-task overflow and unsupported selections leave the complete running project and history untouched (837.158937ms)
+✔ all four native Scratch hats render a closed exterior and retain a connected inner stack (1072.853722ms)
+✔ historic external hat chains survive as detached blocks and never start executing (4.621643ms)
+✔ rejected aggregate draft budget keeps the visible source, selection and failed flush through view changes (154.996051ms)
+✔ project view recreation and language round trips retain only the matching source selection and scroll (184.00405ms)
+✔ host false rejection preserves the pending text and retries flush after recovery (81.554502ms)
+✔ host throw rejection preserves the pending text and retries flush after recovery (78.075302ms)
+✔ regenerate never replaces a pending visible source when the host false rejects it (44.786301ms)
+✔ regenerate never replaces a pending visible source when the host throw rejects it (57.13677ms)
+✔ rejected native block commits keep their retry signature and do not claim a successful flush (1.906651ms)
+✔ hidden rejected source survives semantic normalization and blocks disposal until the buffer is accepted (64.91621ms)
+✔ pending native graph in a hidden editor blocks disposal even after another view selects text (1.151127ms)
+✔ font and 12–22px size are persisted, normalized and applied without changing source or simulation (142.690699ms)
+✔ the command reference groups every supported entry and defaults to closed native categories (183.747081ms)
+✔ typing a font size during execution survives telemetry, resizing, Tab and closing without depending on change (424.966637ms)
+✔ click and drag insert real defaults which compile and execute for Python and C++ (696.682912ms)
+✔ function snippets are added at top level even when the caret is inside a body (189.171909ms)
+✔ key-hold snippets command the motors only while the assigned key is held (104.736471ms)
+✔ one-press snippets execute once per press, including a long hold and a later second press (95.779755ms)
+✔ error diagnostics highlight the authored line and the jump button selects that exact line (58.759377ms)
+✔ the closed example tree opens with keyboard focus and delegates only an explicit full-task action (85.396602ms)
+✔ text examples keep independent Blocks and their own source when blocks or presentation change (332.06821ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14243.89104

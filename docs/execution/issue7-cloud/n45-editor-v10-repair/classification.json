@@ -1,0 +1,22 @@
+{
+  "baseHead": "4ef4e22d3fefab80624755f4c9ef3e59c8f52217",
+  "task": "QA-only N4 actual JSON export adaptation",
+  "ownedPaths": [
+    "qa/editor-v10.test.mjs",
+    "assets/validation/editor-v10.json"
+  ],
+  "knownPriorWork": "Five QA + four reports already independently reviewed and copied by root; exact controller source input copies from previous slice remain classified. No edits to these prior files in this slice.",
+  "controllerMainSha256": "d3826114b164f404765d9dc64b6200f2b44941130e432b9a43bf9c082987da4a",
+  "projectFileSha256": "4d49184235d6908ca80e9605cd88e3945d977eeae6902bf93cf0c027bb7d0b6b",
+  "rootFailureLog": "/workspace/scratch/1433fe7b14d1/studio-issue7/.openai/.local/issue7-final-gate.log",
+  "reportedFailure": "Three actual export cases ReferenceError downloadProjectFileV26 is not defined",
+  "preflight": {
+    "mode": "RECOVERY_REQUIRED",
+    "scope": "field",
+    "blockers": [],
+    "reason": "Known prior QA and exact controller source copies, preserved before new bounded edit",
+    "remoteHead": "4695dc0d20111d2f3cd7af21f48d8536991dc2bf",
+    "observedAt": "2026-12-02T14:33:07.306Z",
+    "continuationAuthorization": "Explicit root assignment of these two QA/report paths after previous scoped handoff"
+  }
+}

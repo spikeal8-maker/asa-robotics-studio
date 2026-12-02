@@ -1,0 +1,280 @@
+{
+  "schema": "asa-independent-scoped-review-v1",
+  "reviewer": "/root/reviewer",
+  "reviewedAtUtc": "2026-12-02T13:45:05.361261+00:00",
+  "verdict": "N4_SCOPED_SOURCE_AND_BOUNDARY_REVIEW_PASS_NATIVE_FILE_UI_AND_RELEASE_PENDING",
+  "worktree": "/workspace/scratch/1433fe7b14d1/studio-issue7-files",
+  "baseCommit": "a7a4ffeb4e31584286120597e43152562e983879",
+  "handoff": {
+    "path": ".openai/.local/n4-qa/handoff.json",
+    "sha256": "a9975fcd13ab91f12fb6bb36131887b03287a4ac47f1ee97fc7d656dd59561f5",
+    "bytes": 4088
+  },
+  "scope": "Полный файл проекта: строгий serializer/parser, N4 изменения main Save/download/import/validateProject и сборочный bootstrap для точного автономного HTML; профильные QA и их привязки. Ранее проверенные N2 изменения в том же main не переоцениваются.",
+  "sources": [
+    {
+      "path": "src/project-file-v26.js",
+      "sha256": "4d49184235d6908ca80e9605cd88e3945d977eeae6902bf93cf0c027bb7d0b6b",
+      "bytes": 9430
+    },
+    {
+      "path": "src/main.js",
+      "sha256": "6904b8c906f077ffb436f2a38fbcc369f2678a6afe318acbe0160cb50fcd04c1",
+      "bytes": 139104
+    },
+    {
+      "path": "build.mjs",
+      "sha256": "76d017b34591c2782644b913cf1465c5b8ec0e9641fd3ad798e61fb68b69dad9",
+      "bytes": 5712
+    }
+  ],
+  "tests": [
+    {
+      "path": "qa/project-file-v26.test.mjs",
+      "sha256": "509b1e4b3a96bc838c67f8263c8bab5ba44fbc186cdee129b4d603f61ba36ce3",
+      "bytes": 31692
+    },
+    {
+      "path": "qa/project-transitions-v25.test.mjs",
+      "sha256": "52c71fbb368c2ae540ed70b700b54d89c93260db22459f15c203571825f7d66d",
+      "bytes": 24037
+    },
+    {
+      "path": "qa/standalone-download-v26.test.mjs",
+      "sha256": "0edca876d6b81666225a7988bc12d66080d26782008925b4f18e58a004f80212",
+      "bytes": 8684
+    }
+  ],
+  "verification": {
+    "origin": "Автор выполнил 46 профильных случаев и изолированную сборку. Рецензент прочитал реальные source/handlers/build и все добавленные сценарии, независимо сверил 762 source bindings, точные HTML/распакованный payload и исходный Git HTML контрпримера. Выполнены только небольшие in-memory probes serializer + actual validateProject; writer-тесты и сборка рецензентом не запускались.",
+    "passedCases": 46,
+    "failedCases": 0,
+    "reports": [
+      {
+        "path": "assets/validation/project-file-v26.json",
+        "sha256": "63a82a987a75dba6fb5dfa75fc0ac2ba054d1d65bde80de4994e8f6d4517d62b",
+        "bytes": 7830,
+        "passed": 27,
+        "failed": 0,
+        "sourceCount": 33,
+        "staleSourceBindings": []
+      },
+      {
+        "path": "assets/validation/project-transitions-v25.json",
+        "sha256": "9bd47de7e61c484ea571c5b5330bafca3120f9b0b27c666bb4c11f5719a55a42",
+        "bytes": 3670,
+        "passed": 15,
+        "failed": 0,
+        "sourceCount": 9,
+        "staleSourceBindings": []
+      },
+      {
+        "path": "assets/validation/standalone-download-v26.json",
+        "sha256": "558b7edc81728cd6b889363cdb9a103bc6916a2da13e08358c585751a4705f6d",
+        "bytes": 3583,
+        "passed": 4,
+        "failed": 0,
+        "sourceCount": 7,
+        "staleSourceBindings": []
+      },
+      {
+        "path": "assets/validation/standalone-v17.json",
+        "sha256": "b1fd8ca94d3bd8e1de19b04f5d676a354469c1f7f3f4aff16d47777e68bf08c0",
+        "bytes": 78624,
+        "passed": true,
+        "failed": 0,
+        "sourceCount": 713,
+        "staleSourceBindings": []
+      }
+    ],
+    "sourceBindingCount": 762,
+    "buildSourceDigest": "055ae39b9ac619ac7bb8701facd5d700fe1e43e3d4117a0c78a8114544e78874"
+  },
+  "closedFindings": [
+    {
+      "id": "N4-P2-required-shape",
+      "status": "CLOSED",
+      "finding": "Пустые обязательные field/program/layout разделы принимались, а возврат raw затем удалял defaults, добавленные validator.",
+      "resolution": "До legacy validator проверяются обязательные разделы, старт, поля программы и пары всех вкладок. Неполные файлы отклоняются до guard/apply; профильные negative cases сохранены."
+    },
+    {
+      "id": "N4-P2-rotated-object",
+      "status": "CLOSED",
+      "finding": "Повторная нормализация корректного единичного quaternion могла менять последний бит и запрещала Save обычной повёрнутой книги.",
+      "resolution": "Исключение ограничено objects[index].quaternion длины 4, единичной нормой и покомпонентной разностью <=8 Number.EPSILON. После проверки возвращаются исходные точные числа; остальные изменения данных по-прежнему запрещены. Тесты 4°,6°,46° сохраняют весь объект точно."
+    },
+    {
+      "id": "N4-P2-preview-explicit",
+      "status": "CLOSED",
+      "finding": "Файл без layout.previewExplicit принимался и ломал действующий обработчик выбора превью.",
+      "resolution": "previewExplicit и previewCameras обязательны как plain object; записи explicit ограничены известными вкладками и двумя boolean. Независимый повторный actual-module probe подтвердил отказ до применения; добавлен тест actual importer без потери текущего проекта."
+    },
+    {
+      "id": "N4-P2-implicit-legacy-source",
+      "status": "CLOSED",
+      "finding": "Законный legacy workspace:null с pattern:line отклонялся новым полным Save.",
+      "resolution": "null сохранён как поддерживаемый шаблонный источник при наличии полного program shape. Независимый повторный probe подтвердил programExact и совпадение generated Python. Реальный legacy import→file Save→Open сохраняет null/pattern, независимые drafts и banks."
+    }
+  ],
+  "reviewConclusions": [
+    {
+      "topic": "Полнота и сохранность",
+      "result": "PASS",
+      "detail": "Транспорт использует полный projectData, не studentProjectTransport. Сохраняются текущая программа, независимые family/control/language banks, native графы/ID/comments/positions, поле/растровая подложка/разметка, робот/детали/схема и предпочтения. Синтаксически ошибочный текст сохраняется без компиляции или запуска старого графа."
+    },
+    {
+      "topic": "Строгая валидация",
+      "result": "PASS",
+      "detail": "Проверяются UTF-8 размер <=20 МБ, JSON формат/версия, finite числа, глубина/число элементов, запрещённые prototype-ключи и циклы при экспорте. Неизвестные графы, потерянные drafts и обрезаемые данные отвергаются, а не исправляются незаметно. Собственный полный backup вызывает preserveAuthored; старый путь миграции по умолчанию не ослаблен."
+    },
+    {
+      "topic": "Save и baseline",
+      "result": "PASS",
+      "detail": "Видимые и скрытые редакторы flush до снимка. Сначала готовится полный Blob и запрашивается download; только успешный localStorage.setItem с точным ожидаемым снимком продвигает baseline. Quota не блокирует сам файл и не объявляет browser copy сохранённой; изменение/отказ второго flush не стирает рабочие данные."
+    },
+    {
+      "topic": "Import и решение владельца",
+      "result": "PASS",
+      "detail": "Чтение/валидация/подготовка PNG выполняются до замены, старые async file/image completions отсекаются sequence. Используется прежний all-project guard с Save/Discard/Cancel/error; Save сохраняет исходящий проект перед переходом. Входящий проект остаётся несохранённым до отдельного Save и не запускается автоматически."
+    },
+    {
+      "topic": "Прежние проверки",
+      "result": "PASS",
+      "detail": "В project-transitions-v25 заменены extraction/listener wiring на реальные async handler и sequence, добавлены imports/binding, актуализирована точная строка toast. Смысл прежних 15 assertions сохранён, включая старые независимые sources/selection/Undo и отмену при ошибке сохранения."
+    },
+    {
+      "topic": "Чистый автономный HTML",
+      "result": "PASS",
+      "detail": "Bootstrap синхронно захватывает собственный script text до await и восстанавливает build-owned shell из исходного шаблона, packed payload и bootstrap. Live document.outerHTML больше не используется. Проверены fallback fflate и DecompressionStream; actual download handler отдаёт byte-exact canonical HTML при постороннем overlay и изменённом runtime DOM."
+    }
+  ],
+  "htmlArtifacts": [
+    {
+      "path": "main.html",
+      "sha256": "6385f7fcece73595c053de32034b56dfd7c810f9173817d9e7bfdf0fa96e23f2",
+      "bytes": 11896119
+    },
+    {
+      "path": "dist/index.html",
+      "sha256": "6385f7fcece73595c053de32034b56dfd7c810f9173817d9e7bfdf0fa96e23f2",
+      "bytes": 11896119
+    },
+    {
+      "path": "dist/ASA-Robotics-Studio.html",
+      "sha256": "6385f7fcece73595c053de32034b56dfd7c810f9173817d9e7bfdf0fa96e23f2",
+      "bytes": 11896119
+    },
+    {
+      "path": "dist/ASA-Robotics-Studio-v24.html",
+      "sha256": "6385f7fcece73595c053de32034b56dfd7c810f9173817d9e7bfdf0fa96e23f2",
+      "bytes": 11896119
+    }
+  ],
+  "standaloneExecutions": [
+    {
+      "mode": "fflate gzip fallback",
+      "htmlSha256": "6385f7fcece73595c053de32034b56dfd7c810f9173817d9e7bfdf0fa96e23f2",
+      "snapshotSha256": "6385f7fcece73595c053de32034b56dfd7c810f9173817d9e7bfdf0fa96e23f2",
+      "snapshotBytes": 11896119,
+      "payloadSha256": "f6afe03e8472997e4e085d1ccd49a6d3ff08a92a5a884c12d1d31330dd7d764c",
+      "blockedRuntimeEntries": 1,
+      "injectedDomRetained": true,
+      "applicationExecuted": false
+    },
+    {
+      "mode": "native DecompressionStream",
+      "htmlSha256": "6385f7fcece73595c053de32034b56dfd7c810f9173817d9e7bfdf0fa96e23f2",
+      "snapshotSha256": "6385f7fcece73595c053de32034b56dfd7c810f9173817d9e7bfdf0fa96e23f2",
+      "snapshotBytes": 11896119,
+      "payloadSha256": "f6afe03e8472997e4e085d1ccd49a6d3ff08a92a5a884c12d1d31330dd7d764c",
+      "blockedRuntimeEntries": 1,
+      "injectedDomRetained": true,
+      "applicationExecuted": false
+    }
+  ],
+  "payload": {
+    "sha256": "f6afe03e8472997e4e085d1ccd49a6d3ff08a92a5a884c12d1d31330dd7d764c",
+    "decodedBytes": 33981941,
+    "independentlyDecodedAndComparedToDeclaredDigest": true
+  },
+  "standaloneCounterfactual": {
+    "path": ".openai/.local/n4-qa/standalone-before.json",
+    "sha256": "8d9d47cb0601f71ba5b93c3c4db765e7c5d252aa1f711a149dbddbad4a3094ac",
+    "bytes": 558,
+    "actualPreservedGitArtifactConfirmed": true,
+    "observation": {
+      "method": "Actual preserved release main.html bootstrap, injected DOM before evaluation, runtime script append blocked",
+      "htmlSha256": "8ad907cf54970f3a51bf614c8d6766543c04a78525c4066841230bbbf023ef72",
+      "htmlBytes": 11557645,
+      "cleanSha256": "a49ba0d015cb4f74cde5e2f3db14ca4b1e122e81cddb1c3d34cce921a7f63f69",
+      "cleanBytes": 11557758,
+      "equal": false,
+      "leakedInjectedOverlay": true,
+      "blockedRuntimeEntries": 1,
+      "expectedRegressionObserved": true,
+      "baseCommit": "4695dc0d20111d2f3cd7af21f48d8536991dc2bf",
+      "exactGitArtifactMatch": true
+    }
+  },
+  "unchangedSafetyAndRuntimeModules": [
+    {
+      "path": "src/project-saved-state-v25.js",
+      "sha256": "a22d8165ff94ff6cfa8de01b4a1f12d7296f95b8041e75994dac3a243b059e12",
+      "bytes": 7676,
+      "byteEqualToBase": true
+    },
+    {
+      "path": "src/project-confirmation-v25.js",
+      "sha256": "4dd34ca5a828683040a55b23b6316df4393ed50796f5b5db3ab9066deab6734d",
+      "bytes": 2842,
+      "byteEqualToBase": true
+    },
+    {
+      "path": "src/project-shortcuts-v17.js",
+      "sha256": "639c473f72e7e8113d3ca954317023d6f51f9aa01b37d3f8e4aa69538d751c4b",
+      "bytes": 1450,
+      "byteEqualToBase": true
+    },
+    {
+      "path": "src/program-editor-v14.js",
+      "sha256": "6399b806984ef03cd8070811aa9372c9bdd889e4e521025cd36895857b58baa8",
+      "bytes": 70239,
+      "byteEqualToBase": true
+    },
+    {
+      "path": "src/physics.js",
+      "sha256": "29c0daec1c63ca1542d82e7356316bc35d60c020d373e5990dae6596b0935059",
+      "bytes": 88326,
+      "byteEqualToBase": true
+    },
+    {
+      "path": "src/program-runtime-v14.js",
+      "sha256": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c",
+      "bytes": 52929,
+      "byteEqualToBase": true
+    },
+    {
+      "path": "src/program-source-runtime-v17.js",
+      "sha256": "b2618d0ede89c41076ef9503bbe8b56fe14fffc92fa468871be597707acd1e5b",
+      "bytes": 11018,
+      "byteEqualToBase": true
+    }
+  ],
+  "blockingFindings": [],
+  "limitationsAndPending": [
+    "Файл хранит авторский проект, а не продолжающийся физический runtime/стек выполнения. Состояние запущенной симуляции не экспортируется.",
+    "anchor.click подтверждает передачу файла браузеру, но не завершённую запись на диск. UI сообщает это явно; saved baseline основан на успешной копии в браузере.",
+    "Нужны реальные native file-picker/download UI сценарии после интеграции: 16 независимых текстов, графы, поле/растр, переключатели, Save/Open/Cancel/quota, повторное открытие и сравнение скачанного HTML с финальной сборкой.",
+    "Bootstrap-тест исполняет настоящий загрузчик, но преднамеренно блокирует добавление runtime script. Он не подтверждает запуск всего приложения из скачанного файла; это следующая браузерная проверка контролёра.",
+    "Итоговый объединённый source/build, gates, CI, Git и публикация пока не заявляются этим срезом.",
+    "Подтверждённая узкая геометрия N3 исправляется отдельно; этот N4 PASS не закрывает тот дефект."
+  ],
+  "reviewActions": {
+    "productWrites": false,
+    "testWrites": false,
+    "build": false,
+    "browser": false,
+    "gitHistoryWrites": false,
+    "onlyWrittenArtifact": "/workspace/scratch/1433fe7b14d1/studio-issue7/docs/execution/issue7-cloud/n4-review.json"
+  }
+}

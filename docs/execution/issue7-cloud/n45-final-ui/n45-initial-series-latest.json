@@ -1,0 +1,443 @@
+{
+  "initialIntegrationBoot": {
+    "status": "FAIL",
+    "observed": "HTML parser displays tail of bootstrap; application does not start",
+    "ax": "Browser tab: 11, Title: \"ASA Robotics Studio · v24\", URL: \"http://127.0.0.1:4173/\".\n1 AXWebArea ASA Robotics Studio · v24, URL: 127.0.0.1:4173/\n\t2 text `.replace(\"__ASA_PACKED_RUNTIME_V26__\",()=>i).replace(\"__ASA_BOOTSTRAP_V26__\",()=>e);let t=document.getElementById(\"app\");t.innerHTML='\n\t3 container\n\t\t4 text ASA LAB \\u041E\\u0442\\u043A\\u0440\\u044B\\u0432\\u0430\\u044E \\u043B\\u0430\\u0431\\u043E\\u0440\\u0430\\u0442\\u043E\\u0440\\u0438\\u044E\\u2026\n\t5 text ';try{let o=Uint8Array.from(atob(i),x=>x.charCodeAt(0)),n;if(typeof DecompressionStream==\"function\")try{n=await new Response(new Blob([o]).stream().pipeThrough(new DecompressionStream(\"gzip\"))).text()}catch{n=K(V(o))}else n=K(V(o));let d=document.createElement(\"script\");d.textContent=n,document.body.appendChild(d),d.remove()}catch(o){console.error(o),t.textContent=\"\\u041D\\u0435 \\u0443\\u0434\\u0430\\u043B\\u043E\\u0441\\u044C \\u043E\\u0442\\u043A\\u0440\\u044B\\u0442\\u044C \\u043B\\u0430\\u0431\\u043E\\u0440\\u0430\\u0442\\u043E\\u0440\\u0438\\u044E: \"+o.message}})();})();\n\nThe focused UI element is 1 AXWebArea ASA Robotics Studio · v24, URL: 127.0.0.1:4173/",
+    "parser": {
+      "scripts": [
+        {
+          "end": "WLsfVcTvFDTusxfu21fmAna05DpKnXcxuQxnybXz25jFD5/OCcOKOOaC6W0JzDy39/qVRNIg3SEjZtDA3h8c7+Wb0UdhLLF5zjXpCoR9DjkT1xKHCqHX0GdlfMUV4C+V4kz3BWkgLs72J8hr/1n0wrvbA8cBlMrBSje37pTGl1F8A9YGexLdmxZ5e+u2JNvypzwbFksVHUxM02ve3CK8g9i7+1b35tb1usLJIOnaCC8tqOPLpT7vkpROlWlHyS9AmSGceQGkTIB9eBTFY9NIsqI2hTE1yAL/dQI2WZIopOwOJKVSWgRZQQCgzXKEgSoDIRWFAwL6ab3m29veYavRYMb/t7cARri43dkhMb2d0ST1JsENNuJV7N9Qc/IJEiVW3Ol6B1nr/enUZvvkmoPW1L+ikCM9Mxuy8JS6Z0PQOxQbWwuwJI6DZIo4hq6cCh1OYtxqd8zTukpFiTDoyY9DB2e/Vrl48M49xoXsqpoIgO9Zdgb/wgknBDZjfnjI+AIqGQV8eXsUUiHb4fPNBPQKtpmbCwxbcX7Y5wdgcgmdmzgXtytr9S1OiYjbnyWQpwKPhivLtLr/5/8DVe1YaIg3BwI=",
+          "id": "asa-payload-v15",
+          "length": 11228200
+        },
+        {
+          "end": "/(&|\\?)_cacheOverride=\\d+/, '');\n\t\t\t\t\t\telem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());\n\t\t\t\t\t}\n\t\t\t\t\thead.appendChild(elem);\n\t\t\t\t}\n\t\t\t}\n\t\t\tvar protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';\n\t\t\tvar address = protocol + window.location.host + window.location.pathname + '/ws';\n\t\t\tvar socket = new WebSocket(address);\n\t\t\tsocket.onmessage = function(msg) {\n\t\t\t\tif (msg.data == 'reload') window.location.reload();\n\t\t\t\telse if (msg.data == 'refreshcss') refreshCSS();\n\t\t\t};\n\t\t\tconsole.log('Live reload enabled.');\n\t\t})();\n\t}\n\t// ]]>\n",
+          "id": "",
+          "length": 352027
+        }
+      ],
+      "visibleTail": "`.replace(\"__ASA_PACKED_RUNTIME_V26__\",()=>i).replace(\"__ASA_BOOTSTRAP_V26__\",()=>e);let t=document.getElementById(\"app\");t.innerHTML='\nASA LAB\n\n\\u041E\\u0442\\u043A\\u0440\\u044B\\u0432\\u0430\\u044E \\u043B\\u0430\\u0431\\u043E\\u0440\\u0430\\u0442\\u043E\\u0440\\u0438\\u044E\\u2026\n\n';try{let o=Uint8Array.from(atob(i),x=>x.charCodeAt(0)),n;if(typeof DecompressionStream==\"function\")try{n=await new Response(new Blob([o]).stream().pipeThrough(new DecompressionStream(\"gzip\"))).text()}catch{n=K(V(o))}else n=K(V(o));let d=document.createElement(\"script\");d.textContent=n,document.body.appendChild(d),d.remove()}catch(o){console.error(o),t.textContent=\"\\u041D\\u0435 \\u0443\\u0434\\u0430\\u043B\\u043E\\u0441\\u044C \\u043E\\u0442\\u043A\\u0440\\u044B\\u0442\\u044C \\u043B\\u0430\\u0431\\u043E\\u0440\\u0430\\u0442\\u043E\\u0440\\u0438\\u044E: \"+o.message}})();})();"
+    },
+    "errors": [
+      {
+        "level": "error",
+        "message": "Error sending browser metadata to extension: Object",
+        "timestamp": "2026-12-02T14:02:22.487Z",
+        "url": "chrome-extension://kcdongibgcplmaagnmgpjhpjgmmaaaaa/content-script.bundle.js"
+      },
+      {
+        "level": "error",
+        "message": "SyntaxError: Unexpected end of input",
+        "timestamp": "2026-12-02T14:02:22.647Z",
+        "url": "http://127.0.0.1:4173/"
+      }
+    ]
+  },
+  "settingsDeveloper": {
+    "dialog": "Настройки пользователя\nНастройки\nО разработчике\nПоддержать\n\nРАЗРАБОТЧИК ASA\n\nАлександр Сергеевич Аликин\n\nПредприниматель и педагог · Москва\n\nПреподаёт информатику, технологию и робототехнику, ведёт проектно-исследовательскую работу в Школе № 1580.\n\nСоздаёт образовательные программы. Имеет опыт создания и продажи бизнеса.\n\nASA — Alexander Sergeevich Alikin, Александр Сергеевич Аликин.\n\nGitHub разработчика\nПроекты\nОткрыть ASA Robotics Studio\nИсходный код ASA Robotics Studio\nРепозиторий ASA Lab\nВернуться к работе",
+    "focused": "О разработчике",
+    "inert": true,
+    "links": [
+      {
+        "text": "GitHub разработчика",
+        "url": "https://github.com/spikeal8-maker"
+      },
+      {
+        "text": "Открыть ASA Robotics Studio",
+        "url": "https://asa-robotics-studio-a28.spikeal8.chatgpt.site/"
+      },
+      {
+        "text": "Исходный код ASA Robotics Studio",
+        "url": "https://github.com/spikeal8-maker/asa-robotics-studio"
+      },
+      {
+        "text": "Репозиторий ASA Lab",
+        "url": "https://github.com/spikeal8-maker/asa-lab"
+      }
+    ]
+  },
+  "support": {
+    "status": "Ссылка скопирована.",
+    "links": [
+      {
+        "text": "Открыть проект на GitHub",
+        "url": "https://github.com/spikeal8-maker/asa-robotics-studio"
+      },
+      {
+        "text": "Создать обращение",
+        "url": "https://github.com/spikeal8-maker/asa-robotics-studio/issues/new"
+      }
+    ]
+  },
+  "settingsClose": {
+    "dialogs": 0,
+    "focus": "Настройки пользователя",
+    "inert": false
+  },
+  "initialFileSave": {
+    "downloadPath": "/opt/codex/downloads/ad5f8e1b-52a1-4d71-bc40-bdb91f64a107/61123d17-ef9f-4778-8bff-571b6fa2e232",
+    "copy": "/workspace/shared/studio-issue7-ui/n4-before-import.asa-project.json"
+  },
+  "fixtureOpen": {
+    "ax": "Browser tab: 11, Title: \"ASA Robotics Studio · v24\", URL: \"http://127.0.0.1:4173/\".\n1 AXWebArea ASA Robotics Studio · v24, URL: 127.0.0.1:4173/\n\t2 container app\n\t\t3 container\n\t\t\t85 text ASA LAB UI7 · полный проект · контроль A\n\t\t\t86 container Разделы лаборатории\n\t\t\t\t87 button Поле\n\t\t\t\t88 button Робот\n\t\t\t\t89 button Электроника\n\t\t\t\t90 button Программа\n\t\t\t91 text Есть изменения\n\t\t\t8 button Как пользоваться\n\t\t\t9 button Сохранить\n\t\t\t10 button Файл проекта\n\t\t\t11 pop up button Настройки пользователя\n\t\t12 container toolbar\n\t\t\t13 toolbar Инструменты рабочего пространства\n\t\t\t\t14 button Показать или скрыть связанные виды\n\t\t\t15 button Запуск\n\t\t\t16 checkbox (disabled) Description: Пауза, Value: 0\n\t\t\t17 button Сброс\n\t\t\t92 text 00:00.0\n\t\t18 container workspace\n\t\t\t93 container Description: Связанные виды, ID: studio-observer-v24\n\t\t\t\t94 container\n\t\t\t\t\t95 pop up button (collapsed) Description: Содержимое окна: Поле, Help: Поле · выбрать содержимое, Secondary Actions: Expand\n\t\t\t\t\t96 container Показатели: Поле\n\t\t\t\t\t\t97 container Предметов на поле: 1\n\t\t\t\t\t\t\t98 text 1 предм.\n\t\t\t\t\t\t99 container Состояние опыта\n\t\t\t\t\t\t\t100 text Готово\n\t\t\t\t\t\t101 container Время симуляции\n\t\t\t\t\t\t\t102 text 0,0 с\n\t\t\t\t\t103 button Сделать главным\n\t\t\t\t\t104 button (expanded) Description: Свернуть окно, Secondary Actions: Collapse\n\t\t\t\t\t105 container Камера поля и старт робота\n\t\t\t\t\t\t106 checkbox Description: Всё поле сверху, Value: 0\n\t\t\t\t\t\t107 checkbox Description: Всё поле в перспективе, Value: 0\n\t\t\t\t\t\t108 checkbox Description: Приблизиться к роботу, Value: 0\n\t\t\t\t\t\t109 checkbox Description: Следовать за роботом, Value: 1\n\t\t\t\t\t\t110 button Description: Вернуть робота на старт, Help: На старт · сохранить сдвинутые предметы\n\t\t\t\t\t111 image Интерактивное 3D-поле. Левая кнопка выбирает и переносит предмет; правая вращает вокруг выбранного предмета, средняя перемещает камеру. Колесо приближает к выбранному предмету. На телефоне один палец переносит предмет или вращает фон, два пальца меняют масштаб и перемещают камеру.\n\t\t\t\t112 splitter Description: Высота окон, Value: 50, ID: preview-resizer\n\t\t\t\t113 container\n\t\t\t\t\t114 pop up button (collapsed) Description: Содержимое окна: Робот, Help: Робот · выбрать содержимое, Secondary Actions: Expand\n\t\t\t\t\t115 text Модель\n\t\t\t\t\t116 container Показатели: Робот\n\t\t\t\t\t\t117 container Левое привод: питание выключено. Накопленная позиция модели сохраняется.\n\t\t\t\t\t\t\t118 text Л привод выкл.\n\t\t\t\t\t\t119 container Левое колесо: накопленные обороты выходного вала со знаком, от последнего сброса симуляции. Pause и Stop их не обнуляют. Питание приводов выключено; это сохранённая позиция виртуального вала. Значение: 0 об.\n\t\t\t\t\t\t\t120 text Л 0 об\n\t\t\t\t\t\t121 container Левое колесо: накопленный угол выходного вала со знаком; 360° = 1 оборот. Питание приводов выключено; это сохранённая позиция виртуального вала. Значение: 0 °.\n\t\t\t\t\t\t\t122 text Л 0 °\n\t\t\t\t\t\t123 container Левое виртуальный энкодер: знаковая позиция в импульсах; 20 импульсов за оборот. Направление известно симулятору, а не одноканальному оптическому датчику. Питание приводов выключено; это сохранённая позиция виртуального вала. Значение: 0 имп.\n\t\t\t\t\t\t\t124 text Л 0 имп\n\t\t\t\t\t\t125 container Левое колесо: текущая скорость вращения со знаком. Это скорость, а не накопленное число оборотов. Питание приводов выключено; это сохранённая позиция виртуального вала. Значение: 0 об/мин.\n\t\t\t\t\t\t\t126 text Л 0 об/мин\n\t\t\t\t\t\t127 container Левое мотор: оценка электрической мощности учебной DC-модели. Это не измерение физического датчика тока. Значение: 0 Вт ≈.\n\t\t\t\t\t\t\t128 text Л 0 Вт ≈\n\t\t\t\t\t\t129 container Правое привод: питание выключено. Накопленная позиция модели сохраняется.\n\t\t\t\t\t\t\t130 text П привод выкл.\n\t\t\t\t\t\t131 container Правое колесо: накопленные обороты выходного вала со знаком, от последнего сброса симуляции. Pause и Stop их не обнуляют. Питание приводов выключено; это сохранённая позиция виртуального вала. Значение: 0 об.\n\t\t\t\t\t\t\t132 text П 0 об\n\t\t\t\t\t\t133 container Правое колесо: накопленный угол выходного вала со знаком; 360° = 1 оборот. Питание приводов выключено; это сохранённая позиция виртуального вала. Значение: 0 °.\n\t\t\t\t\t\t\t134 text П 0 °\n\t\t\t\t\t\t135 container Правое виртуальный энкодер: знаковая позиция в импульсах; 20 импульсов за оборот. Направление известно симулятору, а не одноканальному оптическому датчику. Питание приводов выключено; это сохранённая позиция виртуального вала. Значение: 0 имп.\n\t\t\t\t\t\t\t136 text П 0 имп\n\t\t\t\t\t\t137 container Правое колесо: текущая скорость вращения со знаком. Это скорость, а не накопленное число оборотов. Питание приводов выключено; это сохранённая позиция виртуального вала. Значение: 0 об/мин.\n\t\t\t\t\t\t\t138 text П 0 об/мин\n\t\t\t\t\t\t139 container Правое мотор: оценка электрической мощности учебной DC-модели. Это не измерение физического датчика тока. Значение: 0 Вт ≈.\n\t\t\t\t\t\t\t140 text П 0 Вт ≈\n\t\t\t\t\t\t141 container Дальномер: расстояние геометрической модели в сантиметрах. Питание приводов выключено; существующий программный API продолжает читать геометрию модели. Значение: недоступно. Сигнал дальномера отключён. Программный запасной ответ 999 см не является измерением.\n\t\t\t\t\t\t\t142 text Д — см\n\t\t\t\t\t\t143 container Расстояние продолжает вычисляться геометрически при выключенном питании приводов. Это поведение виртуального API, а не работа обесточенного физического дальномера.\n\t\t\t\t\t\t\t144 text Д: модель · пит. выкл.\n\t\t\t\t\t\t145 container Датчик линии 1 (A0): отражение R для sensors.reflection — 0 тёмное, 1023 светлое. Это учебная оптическая модель. Значение: недоступно. Питание датчика выключено; программные 1023 / false являются запасными ответами.\n\t\t\t\t\t\t\t146 text Лин1 R — /1023\n\t\t\t\t\t\t147 container Датчик линии 1 (A0): выход AO как код 10-битного АЦП analogRead. Его полярность обратна отражению; это не измеренное напряжение. Значение: недоступно. Питание датчика выключено; программные 1023 / false являются запасными ответами.\n\t\t\t\t\t\t\t148 text Лин1 AO — /1023\n\t\t\t\t\t\t149 container Датчик линии 1 (A0): логическое sensors.line, 1 — линия, 0 — линия не найдена. Значение: недоступно. Питание датчика выключено; программные 1023 / false являются запасными ответами.\n\t\t\t\t\t\t\t150 text Лин1 линия —\n\t\t\t\t\t\t151 container Датчик линии 2 (A1): отражение R для sensors.reflection — 0 тёмное, 1023 светлое. Это учебная оптическая модель. Значение: недоступно. Питание датчика выключено; программные 1023 / false являются запасными ответами.\n\t\t\t\t\t\t\t152 text Лин2 R — /1023\n\t\t\t\t\t\t153 container Датчик линии 2 (A1): выход AO как код 10-битного АЦП analogRead. Его полярность обратна отражению; это не измеренное напряжение. Значение: недоступно. Питание датчика выключено; программные 1023 / false являются запасными ответами.\n\t\t\t\t\t\t\t154 text Лин2 AO — /1023\n\t\t\t\t\t\t155 container Датчик линии 2 (A1): логическое sensors.line, 1 — линия, 0 — линия не найдена. Значение: недоступно. Питание датчика выключено; программные 1023 / false являются запасными ответами.\n\t\t\t\t\t\t\t156 text Лин2 линия —\n\t\t\t\t\t\t157 container Виртуальный клавиатурный вход программы. Нажаты: ни одной. Ввод кода и сочетания браузера не передаются.\n\t\t\t\t\t\t\t158 text Клавиши: нет\n\t\t\t\t\t\t159 container Виртуальный sensors.pointer_available: координаты недоступны; сначала наведите указатель или включите сенсорный ввод на поле.\n\t\t\t\t\t\t\t160 text Указатель: нет\n\t\t\t\t\t\t161 container Виртуальный указатель: X поля в сантиметрах от центра. Мировой Z отображается как Y поля. Значение: недоступно. Указатель вне поля; чтение координат программой сообщит ошибку.\n\t\t\t\t\t\t\t162 text Ук X — см\n\t\t\t\t\t\t163 container Виртуальный указатель: Y поля в сантиметрах от центра. Мировой Z отображается как Y поля. Значение: недоступно. Указатель вне поля; чтение координат программой сообщит ошибку.\n\t\t\t\t\t\t\t164 text Ук Y — см\n\t\t\t\t\t165 button Сделать главным\n\t\t\t\t\t166 button (expanded) Description: Свернуть окно, Secondary Actions: Collapse\n\t\t\t\t\t167 image Интерактивная 3D-модель робота. Левая кнопка выбирает деталь и переносит её в режиме перемещения; правая вращает модель, средняя или Shift с правой перемещает камеру. Колесо меняет масштаб. На телефоне один палец вращает модель, два пальца меняют масштаб и перемещают камеру.\n\t\t\t\t\t168 text Толкатель\n\t\t\t\t\t169 slider (settable, integer) Description: Угол толкателя, Value: 0\n\t\t\t\t\t170 container Фактический угол толкателя\n\t\t\t\t\t\t171 text 0°\n\t\t\t39 splitter Description: Ширина наблюдения, Value: 50, ID: observer-resizer\n\t\t\t172 container Программа\n\t\t\t\t173 container main-host\n\t\t\t\t\t174 container\n\t\t\t\t\t\t175 pop up button (collapsed, settable) Description: Язык и управление, Help: Язык и управление: Блоки · простое, Value: Блоки · простое, Secondary Actions: Expand\n\t\t\t\t\t\t\t176 menu\n\t\t\t\t\t\t\t\t177 container Простое управление\n\t\t\t\t\t\t\t\t\t178 (selected) Блоки · простое\n\t\t\t\t\t\t\t\t\t179 Python · простое\n\t\t\t\t\t\t\t\t\t180 C++ · простое\n\t\t\t\t\t\t\t\t181 container Arduino\n\t\t\t\t\t\t\t\t\t182 Блоки · Arduino\n\t\t\t\t\t\t\t\t\t183 Python · Arduino\n\t\t\t\t\t\t\t\t\t184 C++ · Arduino\n\t\t\t\t\t\t185 button Отменить действие\n\t\t\t\t\t\t186 button Вернуть действие\n\t\t\t\t\t\t187 checkbox Description: Блоки и код рядом, Value: 0\n\t\t\t\t\t\t188 button (collapsed) Description: Вид кода, Secondary Actions: Expand\n\t\t\t\t\t\t189 pop up button (collapsed) Description: Примеры программ, Secondary Actions: Expand\n\t\t\t\t\t\t190 checkbox Description: Монитор порта, Value: 0\n\t\t\t\t\t\t191 button (collapsed) Description: Справка к программе, Secondary Actions: Expand\n\t\t\t\t\t192 container\n\t\t\t\t\t\t193 container Категории блоков\n\t\t\t\t\t\t\t194 button (expanded) Description: Открыть или скрыть набор блоков, Secondary Actions: Collapse\n\t\t\t\t\t\t\t195 checkbox Description: Движение, Value: 1\n\t\t\t\t\t\t\t196 checkbox Description: Датчики, Value: 0\n\t\t\t\t\t\t\t197 checkbox Description: Управление, Value: 0\n\t\t\t\t\t\t\t198 checkbox Description: Операторы, Value: 0\n\t\t\t\t\t\t\t199 checkbox Description: Переменные, Value: 0\n\t\t\t\t\t\t\t200 checkbox Description: Комментарии, Value: 0\n\t\t\t\t\t\t201 splitter Description: Ширина категорий, Value: 64\n\t\t\t\t\t\t202 container Рабочая область Scratch\n\t\t\t\t\t\t\t203 container\n\t\t\t\t\t\t\t\t204 image\n\t\t\t\t\t\t\t\t\t205 container Description: undefined, ID: */HLsvrBCqM@fFU{S~;Z\n\t\t\t\t\t\t\t\t\t\t206 text entry area (settable) Value: UI7_GRAPH_MOBILE_SIMPLE_A, ID: ui7-mobile-simple-block-2_comment_comment_textarea_\n\t\t\t\t\t\t\t\t\t\t207 text 1.11\n\t\t\t\t\t\t\t\t\t\t208 text ожидать\n\t\t\t\t\t\t\t\t\t\t209 text с\n\t\t\t\t\t\t\t\t\t\t210 text в начале\n\t\t\t\t\t\t\t\t\t\t211 text повторять всегда\n\t\t\t\t\t\t\t\t212 image\n\t\t\t\t\t\t\t\t213 image\n\t\t\t\t\t\t\t\t214 image\n\t\t\t\t\t\t\t\t215 image\n\t\t\t\t\t\t\t\t\t216 container ]xB]2fbx)W?mJ7i*~$%r\n\t\t\t\t\t\t\t\t\t\t217 button Добавить блок: оба мотора вперёд · скорость 45 %\n\t\t\t\t\t\t\t\t\t\t\t218 text 45\n\t\t\t\t\t\t\t\t\t\t\t219 text оба мотора\n\t\t\t\t\t\t\t\t\t\t\t220 text вперёд\n\t\t\t\t\t\t\t\t\t\t\t221 text · скорость\n\t\t\t\t\t\t\t\t\t\t\t222 text %\n\t\t\t\t\t\t\t\t\t\t223 button Добавить блок: мотор левый вперёд · скорость 45 %\n\t\t\t\t\t\t\t\t\t\t\t224 text 45\n\t\t\t\t\t\t\t\t\t\t\t225 text мотор\n\t\t\t\t\t\t\t\t\t\t\t226 text левый\n\t\t\t\t\t\t\t\t\t\t\t227 text вперёд\n\t\t\t\t\t\t\t\t\t\t\t228 text · скорость\n\t\t\t\t\t\t\t\t\t\t\t229 text %\n\t\t\t\t\t\t\t\t\t\t230 button Добавить блок: разворот налево · скорость 35 %\n\t\t\t\t\t\t\t\t\t\t\t231 text 35\n\t\t\t\t\t\t\t\t\t\t\t232 text разворот\n\t\t\t\t\t\t\t\t\t\t\t233 text налево\n\t\t\t\t\t\t\t\t\t\t\t234 text · скорость\n\t\t\t\t\t\t\t\t\t\t\t235 text %\n\t\t\t\t\t\t\t\t\t\t236 button Добавить блок: колёса: левое 45 % · правое 45 %\n\t\t\t\t\t\t\t\t\t\t\t237 text 45\n\t\t\t\t\t\t\t\t\t\t\t238 text 45\n\t\t\t\t\t\t\t\t\t\t\t239 text колёса: левое\n\t\t\t\t\t\t\t\t\t\t\t240 text % · правое\n\t\t\t\t\t\t\t\t\t\t\t241 text %\n\t\t\t\t\t\t\t\t\t\t242 button Добавить блок: остановить оба мотора\n\t\t\t\t\t\t\t\t\t\t\t243 text остановить\n\t\t\t\t\t\t\t\t\t\t\t244 text оба мотора\n\t\t\t\t\t\t\t\t\t\t245 button Добавить блок: сервопривод толкателя: 90 °\n\t\t\t\t\t\t\t\t\t\t\t246 text 90\n\t\t\t\t\t\t\t\t\t\t\t247 text сервопривод толкателя:\n\t\t\t\t\t\t\t\t\t\t\t248 text °\n\t\t\t\t\t\t\t\t249 image\n\t\t\t\t\t\t\t\t250 image\n\t\t\t\t\t\t251 splitter Description: Ширина набора блоков, Value: 100\n\t\t\t\t\t\t252 container Размер блоков в наборе\n\t\t\t\t\t\t\t253 button Уменьшить блоки в наборе\n\t\t\t\t\t\t\t254 button 100%, Help: Исходный размер блоков\n\t\t\t\t\t\t\t255 button Увеличить блоки в наборе\n\t\t\t\t\t\t\t256 checkbox Description: Звук соединения блоков, Value: 0\n\t84 text (opacity: 0) Проект открыт из файла\n\nThe focused UI element is 1 AXWebArea ASA Robotics Studio · v24, URL: 127.0.0.1:4173/",
+    "dom": "- banner:\n  - generic: ASA\n  - text: LAB\n  - strong: UI7 · полный проект · контроль A\n  - navigation \"Разделы лаборатории\":\n    - button \"Поле\":\n      - text: Поле\n    - button \"Робот\":\n      - text: Робот\n    - button \"Электроника\":\n      - text: Электроника\n    - button \"Программа\":\n      - text: Программа\n  - generic: Есть изменения\n  - button \"Как пользоваться\":\n  - button \"Сохранить\":\n    - generic: Сохранить\n  - button \"Файл проекта\":\n  - button \"Настройки пользователя\":\n- toolbar \"Инструменты рабочего пространства\":\n  - button \"Показать или скрыть связанные виды\":\n- button \"Запуск\":\n  - generic: Запуск\n- button \"Пауза\" [disabled]:\n- button \"Сброс\":\n  - generic: Сброс\n- generic: 00:00.0\n- main:\n  - complementary \"Связанные виды\":\n    - 'button \"Содержимое окна: Поле\"':\n      - generic: ⌄\n    - 'generic \"Показатели: Поле\"':\n      - 'generic \"Предметов на поле: 1\"': 1 предм.\n      - generic \"Состояние опыта\": Готово\n      - generic \"Время симуляции\": 0,0 с\n    - button \"Сделать главным\":\n    - button \"Свернуть окно\" [expanded]:\n    - group \"Камера поля и старт робота\":\n      - button \"Всё поле сверху\":\n      - button \"Всё поле в перспективе\":\n      - button \"Приблизиться к роботу\":\n      - button \"Следовать за роботом\" [pressed]:\n      - button \"Вернуть робота на старт\":\n    - generic \"Интерактивное 3D-поле. Левая кнопка выбирает и переносит предмет; правая вращает вокруг выбранного предмета, средняя перемещает камеру. Колесо приближает к выбранному предмету. На телефоне один палец переносит предмет или вращает фон, два пальца меняют масштаб и перемещают камеру.\"\n    - separator \"Высота окон\"\n    - 'button \"Содержимое окна: Робот\"':\n      - generic: ⌄\n    - generic \"Показания симуляции; физическая калибровка и полноценная электрическая схема датчиков сюда не входят\": Модель\n    - 'region \"Показатели: Робот\"':\n      - 'generic \"Левое привод: питание выключено. Накопленная позиция модели сохраняется.\"': Л привод выкл.\n      - 'generic \"Левое колесо: накопленные обороты выходного вала со знаком, от последнего сброса симуляции. Pause и Stop их не обнуляют. Питание приводов выключено; это сохранённая позиция виртуального вала. Значение: 0 об.\"': Л 0 об\n      - 'generic \"Левое колесо: накопленный угол выходного вала со знаком; 360° = 1 оборот. Питание приводов выключено; это сохранённая позиция виртуального вала. Значение: 0 °.\"': Л 0 °\n      - 'generic \"Левое виртуальный энкодер: знаковая позиция в импульсах; 20 импульсов за оборот. Направление известно симулятору, а не одноканальному оптическому датчику. Питание приводов выключено; это сохранённая позиция виртуального вала. Значение: 0 имп.\"': Л 0 имп\n      - 'generic \"Левое колесо: текущая скорость вращения со знаком. Это скорость, а не накопленное число оборотов. Питание приводов выключено; это сохранённая позиция виртуального вала. Значение: 0 об/мин.\"': Л 0 об/мин\n      - 'generic \"Левое мотор: оценка электрической мощности учебной DC-модели. Это не измерение физического датчика тока. Значение: 0 Вт ≈.\"': Л 0 Вт ≈\n      - 'generic \"Правое привод: питание выключено. Накопленная позиция модели сохраняется.\"': П привод выкл.\n      - 'generic \"Правое колесо: накопленные обороты выходного вала со знаком, от последнего сброса симуляции. Pause и Stop их не обнуляют. Питание приводов выключено; это сохранённая позиция виртуального вала. Значение: 0 об.\"': П 0 об\n      - 'generic \"Правое колесо: накопленный угол выходного вала со знаком; 360° = 1 оборот. Питание приводов выключено; это сохранённая позиция виртуального вала. Значение: 0 °.\"': П 0 °\n      - 'generic \"Правое виртуальный энкодер: знаковая позиция в импульсах; 20 импульсов за оборот. Направление известно симулятору, а не одноканальному оптическому датчику. Питание приводов выключено; это сохранённая позиция виртуального вала. Значение: 0 имп.\"': П 0 имп\n      - 'generic \"Правое колесо: текущая скорость вращения со знаком. Это скорость, а не накопленное число оборотов. Питание приводов выключено; это сохранённая позиция виртуального вала. Значение: 0 об/мин.\"': П 0 об/мин\n      - 'generic \"Правое мотор: оценка электрической мощности учебной DC-модели. Это не измерение физического датчика тока. Значение: 0 Вт ≈.\"': П 0 Вт ≈\n      - 'generic \"Дальномер: расстояние геометрической модели в сантиметрах. Питание приводов выключено; существующий программный API продолжает читать геометрию модели. Значение: недоступно. Сигнал дальномера отключён. Программный запасной ответ 999 см не является измерением.\"': Д — см\n      - generic \"Расстояние продолжает вычисляться геометрически при выключенном питании приводов. Это поведение виртуального API, а не работа обесточенного физического дальномера.\": \"Д: модель · пит. выкл.\"\n      - 'generic \"Датчик линии 1 (A0): отражение R для sensors.reflection — 0 тёмное, 1023 светлое. Это учебная оптическая модель. Значение: недоступно. Питание датчика выключено; программные 1023 / false являются запасными ответами.\"': Лин1 R — /1023\n      - 'generic \"Датчик линии 1 (A0): выход AO как код 10-битного АЦП analogRead. Его полярность обратна отражению; это не измеренное напряжение. Значение: недоступно. Питание датчика выключено; программные 1023 / false являются запасными ответами.\"': Лин1 AO — /1023\n      - 'generic \"Датчик линии 1 (A0): логическое sensors.line, 1 — линия, 0 — линия не найдена. Значение: недоступно. Питание датчика выключено; программные 1023 / false являются запасными ответами.\"': Лин1 линия —\n      - 'generic \"Датчик линии 2 (A1): отражение R для sensors.reflection — 0 тёмное, 1023 светлое. Это учебная оптическая модель. Значение: недоступно. Питание датчика выключено; программные 1023 / false являются запасными ответами.\"': Лин2 R — /1023\n      - 'generic \"Датчик линии 2 (A1): выход AO как код 10-битного АЦП analogRead. Его полярность обратна отражению; это не измеренное напряжение. Значение: недоступно. Питание датчика выключено; программные 1023 / false являются запасными ответами.\"': Лин2 AO — /1023\n      - 'generic \"Датчик линии 2 (A1): логическое sensors.line, 1 — линия, 0 — линия не найдена. Значение: недоступно. Питание датчика выключено; программные 1023 / false являются запасными ответами.\"': Лин2 линия —\n      - 'generic \"Виртуальный клавиатурный вход программы. Нажаты: ни одной. Ввод кода и сочетания браузера не передаются.\"': \"Клавиши: нет\"\n      - 'generic \"Виртуальный sensors.pointer_available: координаты недоступны; сначала наведите указатель или включите сенсорный ввод на поле.\"': \"Указатель: нет\"\n      - 'generic \"Виртуальный указатель: X поля в сантиметрах от центра. Мировой Z отображается как Y поля. Значение: недоступно. Указатель вне поля; чтение координат программой сообщит ошибку.\"': Ук X — см\n      - 'generic \"Виртуальный указатель: Y поля в сантиметрах от центра. Мировой Z отображается как Y поля. Значение: недоступно. Указатель вне поля; чтение координат программой сообщит ошибку.\"': Ук Y — см\n    - button \"Сделать главным\":\n    - button \"Свернуть окно\" [expanded]:\n    - generic \"Интерактивная 3D-модель робота. Левая кнопка выбирает деталь и переносит её в режиме перемещения; правая вращает модель, средняя или Shift с правой перемещает камеру. Колесо меняет масштаб. На телефоне один палец вращает модель, два пальца меняют масштаб и перемещают камеру.\"\n    - text: Толкатель\n    - slider \"Угол толкателя\": \"0\"\n    - status \"Фактический угол толкателя\": 0°\n  - separator \"Ширина наблюдения\"\n  - region \"Программа\":\n    - combobox \"Язык и управление\":\n      - option \"Блоки · простое\" [selected]\n      - option \"Python · простое\"\n      - option \"C++ · простое\"\n      - option \"Блоки · Arduino\"\n      - option \"Python · Arduino\"\n      - option \"C++ · Arduino\"\n    - button \"Отменить действие\":\n    - button \"Вернуть действие\":\n    - button \"Блоки и код рядом\":\n    - button \"Вид кода\":\n    - button \"Примеры программ\":\n    - button \"Монитор порта\":\n    - button \"Справка к программе\":\n    - navigation \"Категории блоков\":\n      - button \"Открыть или скрыть набор блоков\" [expanded]:\n      - button \"Движение\" [pressed]:\n        - generic: Движение\n      - button \"Датчики\":\n        - generic: Датчики\n      - button \"Управление\":\n        - generic: Управление\n      - button \"Операторы\":\n        - generic: Операторы\n      - button \"Переменные\":\n        - generic: Переменные\n      - button \"Комментарии\":\n        - generic: Комментарии\n    - separator \"Ширина категорий\"\n    - generic \"Рабочая область Scratch\":\n      - status\n    - separator \"Ширина набора блоков\"\n    - generic \"Размер блоков в наборе\":\n      - button \"Уменьшить блоки в наборе\": −\n      - button \"100%\"\n      - button \"Увеличить блоки в наборе\": +\n      - button \"Звук соединения блоков\":\n- status: Проект открыт из файла"
+  },
+  "fixtureRoundtrip": {
+    "downloadPath": "/opt/codex/downloads/ad5f8e1b-52a1-4d71-bc40-bdb91f64a107/f94d74cc-ed53-4be2-9669-e5b2d75aed45",
+    "copy": "/workspace/shared/studio-issue7-ui/n4-fixture-roundtrip.asa-project.json",
+    "differences": [
+      {
+        "path": "$.project.field.libraryName",
+        "actual": "Пустое поле"
+      }
+    ],
+    "exactSections": {
+      "program": true,
+      "robotProgramBank": true,
+      "robot": true,
+      "objects": true,
+      "circuit": true,
+      "lines": true,
+      "view": true,
+      "layout": true
+    }
+  },
+  "sources": [
+    {
+      "value": "simple:python",
+      "observed": {
+        "dialog": "Вид кода×РазмерШрифтСистемный моноширинныйConsolasMenloCourier NewAa 0123456789 · = + −ОтменитьВернутьОтступУбрать отступКомментарийВставить команду",
+        "graphText": "UI7_GRAPH...  1.11 ожидать с в начале повторять всегда 45 оба мотора вперёд · скорость % 45 мотор левый вперёд · скорость % 35 разворот налево · скорость % 45 45 колёса: левое % · правое % остановить оба мотора 90 сервопривод толкателя: °",
+        "mode": "simple:python",
+        "texts": [
+          {
+            "label": "Код Python",
+            "value": "# UI7_MOBILE_SIMPLE_PY_A\n# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import (motors, sensors, wait, millis, pusher)\n_vars = defaultdict(float)\n\ndef setup():\n  wait(1.11)\n\ndef loop():\n  pass\n\nsetup()\nwhile True:\n  loop()\n"
+          }
+        ]
+      }
+    },
+    {
+      "value": "simple:cpp",
+      "observed": {
+        "dialog": "Вид кода×РазмерШрифтСистемный моноширинныйConsolasMenloCourier NewAa 0123456789 · = + −ОтменитьВернутьОтступУбрать отступКомментарийВставить команду",
+        "graphText": "UI7_GRAPH...  1.11 ожидать с в начале повторять всегда 45 оба мотора вперёд · скорость % 45 мотор левый вперёд · скорость % 35 разворот налево · скорость % 45 45 колёса: левое % · правое % остановить оба мотора 90 сервопривод толкателя: °",
+        "mode": "simple:cpp",
+        "texts": [
+          {
+            "label": "Код C++",
+            "value": "// UI7_MOBILE_SIMPLE_CPP_A\n// ASA Robotics Studio · C++ / API симулятора\n// Учебный код выполняется в Studio.\n\nvoid setup() {\n  Serial.begin(9600);\n  wait(1.11);\n}\nvoid loop() {\n}\n"
+          }
+        ]
+      }
+    },
+    {
+      "value": "arduino:python",
+      "observed": {
+        "dialog": "Вид кода×РазмерШрифтСистемный моноширинныйConsolasMenloCourier NewAa 0123456789 · = + −ОтменитьВернутьОтступУбрать отступКомментарийВставить команду",
+        "graphText": "UI7_GRAPH...  1.11 ожидать с в начале повторять всегда в начале долгое время",
+        "mode": "arduino:python",
+        "texts": [
+          {
+            "label": "Код Python",
+            "value": "# UI7_MOBILE_ARDUINO_PY_A\n# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import (pinMode, digitalWrite, analogWrite, digitalRead, analogRead, servoWrite, distanceCm, delay, delayMicroseconds, millis, INPUT, OUTPUT, INPUT_PULLUP, HIGH, LOW, A0, A1, A2, A3, A4, A5)\n_vars = defaultdict(float)\n\ndef setup():\n  delay((2.12) * 1000)\n\ndef loop():\n  pass\n\nsetup()\nwhile True:\n  loop()\n"
+          }
+        ]
+      }
+    },
+    {
+      "value": "arduino:cpp",
+      "observed": {
+        "dialog": "Вид кода×РазмерШрифтСистемный моноширинныйConsolasMenloCourier NewAa 0123456789 · = + −ОтменитьВернутьОтступУбрать отступКомментарийВставить команду",
+        "graphText": "UI7_GRAPH...  1.11 ожидать с в начале повторять всегда в начале долгое время",
+        "mode": "arduino:cpp",
+        "texts": [
+          {
+            "label": "Код C++",
+            "value": "// UI7_MOBILE_ARDUINO_CPP_A\n// ASA Robotics Studio · Arduino Uno R3 / L298N\n// ENA D5, ENB D6, IN1 D4, IN2 D7, IN3 D8, IN4 D12.\n// Дальномер HC-SR04: TRIG D9, ECHO D10; линия A0/A1; сервопривод D3.\n// Время движения и пороги необходимо калибровать на реальном роботе.\n\nvoid wheels(int left, int right) {\n  digitalWrite(4, left >= 0); digitalWrite(7, left < 0);\n  digitalWrite(8, right >= 0); digitalWrite(12, right < 0);\n  analogWrite(5, constrain(abs(left), 0, 100) * 255L / 100);\n  analogWrite(6, constrain(abs(right), 0, 100) * 255L / 100);\n}\nfloat distanceCm() {\n  digitalWrite(9, LOW); delayMicroseconds(2);\n  digitalWrite(9, HIGH); delayMicroseconds(10); digitalWrite(9, LOW);\n  unsigned long duration = pulseIn(10, HIGH, 30000);\n  return duration ? duration / 58.0f : 999.0f;\n}\nvoid setup() {\n  Serial.begin(9600);\n  delay((2.12) * 1000);\n}\nvoid loop() {\n}\n"
+          }
+        ]
+      }
+    },
+    {
+      "value": "simple:blocks",
+      "observed": {
+        "dialog": "Вид кода×РазмерШрифтСистемный моноширинныйConsolasMenloCourier NewAa 0123456789 · = + −ОтменитьВернутьОтступУбрать отступКомментарийВставить команду",
+        "graphText": "UI7_GRAPH...  1.11 ожидать с в начале повторять всегда 45 оба мотора вперёд · скорость % 45 мотор левый вперёд · скорость % 35 разворот налево · скорость % 45 45 колёса: левое % · правое % остановить оба мотора 90 сервопривод толкателя: °",
+        "mode": "simple:blocks",
+        "texts": [
+          {
+            "label": null,
+            "value": "<redacted>"
+          }
+        ]
+      }
+    }
+  ],
+  "editorUndoRedo": {
+    "original": "# UI7_MOBILE_SIMPLE_PY_A\n# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import (motors, sensors, wait, millis, pusher)\n_vars = defaultdict(float)\n\ndef setup():\n  wait(1.11)\n\ndef loop():\n  pass\n\nsetup()\nwhile True:\n  loop()\n",
+    "edited": "# UI7_MOBILE_SIMPLE_PY_A\n# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import (motors, sensors, wait, millis, pusher)\n_vars = defaultdict(float)\n\ndef setup():\n  wait(1.11)\n\ndef loop():\n  pass\n\nsetup()\nwhile True:\n  loop()\n\n# UI7_NATIVE_EDIT_B",
+    "undone": "# UI7_MOBILE_SIMPLE_PY_A\n# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import (motors, sensors, wait, millis, pusher)\n_vars = defaultdict(float)\n\ndef setup():\n  wait(1.11)\n\ndef loop():\n  pass\n\nsetup()\nwhile True:\n  loop()\n\n# UI7_NATIVE_EDIT_",
+    "redone": "# UI7_MOBILE_SIMPLE_PY_A\n# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import (motors, sensors, wait, millis, pusher)\n_vars = defaultdict(float)\n\ndef setup():\n  wait(1.11)\n\ndef loop():\n  pass\n\nsetup()\nwhile True:\n  loop()\n\n# UI7_NATIVE_EDIT_B",
+    "redoExact": true,
+    "undoChanged": true
+  },
+  "importCancel": {
+    "text": "# UI7_MOBILE_SIMPLE_PY_A\n# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import (motors, sensors, wait, millis, pusher)\n_vars = defaultdict(float)\n\ndef setup():\n  wait(1.11)\n\ndef loop():\n  pass\n\nsetup()\nwhile True:\n  loop()\n\n# UI7_NATIVE_EDIT_B",
+    "preserved": true
+  },
+  "importSave": {
+    "incomingMode": "simple:blocks",
+    "reload": {
+      "mode": "simple:python",
+      "name": "UI7 · полный проект · контроль A",
+      "texts": [
+        {
+          "label": "Код Python",
+          "value": "# UI7_MOBILE_SIMPLE_PY_A\n# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import (motors, sensors, wait, millis, pusher)\n_vars = defaultdict(float)\n\ndef setup():\n  wait(1.11)\n\ndef loop():\n  pass\n\nsetup()\nwhile True:\n  loop()\n\n# UI7_NATIVE_EDIT_B"
+        }
+      ]
+    },
+    "outgoingDurable": true
+  },
+  "importDiscard": {
+    "incomingText": "# UI7_MOBILE_SIMPLE_PY_A\n# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import (motors, sensors, wait, millis, pusher)\n_vars = defaultdict(float)\n\ndef setup():\n  wait(1.11)\n\ndef loop():\n  pass\n\nsetup()\nwhile True:\n  loop()\n"
+  },
+  "invalidRun": "- banner:\n  - generic: ASA\n  - text: LAB\n  - strong: UI7 · полный проект · контроль A\n  - navigation \"Разделы лаборатории\":\n    - button \"Поле\":\n      - text: Поле\n    - button \"Робот\":\n      - text: Робот\n    - button \"Электроника\":\n      - text: Электроника\n    - button \"Программа\":\n      - text: Программа\n  - generic: Есть изменения\n  - button \"Как пользоваться\":\n  - button \"Сохранить\":\n    - generic: Сохранить\n  - button \"Файл проекта\":\n  - button \"Настройки пользователя\":\n- toolbar \"Инструменты рабочего пространства\":\n  - button \"Показать или скрыть связанные виды\":\n- button \"Запуск\" [active]:\n  - generic: Запуск\n- button \"Пауза\" [disabled]:\n- button \"Сброс\":\n  - generic: Сброс\n- generic: 00:00.0\n- main:\n  - complementary \"Связанные виды\":\n    - 'button \"Содержимое окна: Поле\"':\n      - generic: ⌄\n    - 'generic \"Показатели: Поле\"':\n      - 'generic \"Предметов на поле: 1\"': 1 предм.\n      - generic \"Состояние опыта\": Готово\n      - generic \"Время симуляции\": 0,0 с\n    - button \"Сделать главным\":\n    - button \"Свернуть окно\" [expanded]:\n    - group \"Камера поля и старт робота\":\n      - button \"Всё поле сверху\":\n      - button \"Всё поле в перспективе\":\n      - button \"Приблизиться к роботу\":\n      - button \"Следовать за роботом\" [pressed]:\n      - button \"Вернуть робота на старт\":\n    - generic \"Интерактивное 3D-поле. Левая кнопка выбирает и переносит предмет; правая вращает вокруг выбранного предмета, средняя перемещает камеру. Колесо приближает к выбранному предмету. На телефоне один палец переносит предмет или вращает фон, два пальца меняют масштаб и перемещают камеру.\"\n    - separator \"Высота окон\"\n    - 'button \"Содержимое окна: Робот\"':\n      - generic: ⌄\n    - generic \"Показания симуляции; физическая калибровка и полноценная электрическая схема датчиков сюда не входят\": Модель\n    - 'region \"Показатели: Робот\"':\n      - 'generic \"Левое привод: питание выключено. Накопленная позиция модели сохраняется.\"': Л привод выкл.\n      - 'generic \"Левое колесо: накопленные обороты выходного вала со знаком, от последнего сброса симуляции. Pause и Stop их не обнуляют. Питание приводов выключено; это сохранённая позиция виртуального вала. Значение: 0 об.\"': Л 0 об\n      - 'generic \"Левое колесо: накопленный угол выходного вала со знаком; 360° = 1 оборот. Питание приводов выключено; это сохранённая позиция виртуального вала. Значение: 0 °.\"': Л 0 °\n      - 'generic \"Левое виртуальный энкодер: знаковая позиция в импульсах; 20 импульсов за оборот. Направление известно симулятору, а не одноканальному оптическому датчику. Питание приводов выключено; это сохранённая позиция виртуального вала. Значение: 0 имп.\"': Л 0 имп\n      - 'generic \"Левое колесо: текущая скорость вращения со знаком. Это скорость, а не накопленное число оборотов. Питание приводов выключено; это сохранённая позиция виртуального вала. Значение: 0 об/мин.\"': Л 0 об/мин\n      - 'generic \"Левое мотор: оценка электрической мощности учебной DC-модели. Это не измерение физического датчика тока. Значение: 0 Вт ≈.\"': Л 0 Вт ≈\n      - 'generic \"Правое привод: питание выключено. Накопленная позиция модели сохраняется.\"': П привод выкл.\n      - 'generic \"Правое колесо: накопленные обороты выходного вала со знаком, от последнего сброса симуляции. Pause и Stop их не обнуляют. Питание приводов выключено; это сохранённая позиция виртуального вала. Значение: 0 об.\"': П 0 об\n      - 'generic \"Правое колесо: накопленный угол выходного вала со знаком; 360° = 1 оборот. Питание приводов выключено; это сохранённая позиция виртуального вала. Значение: 0 °.\"': П 0 °\n      - 'generic \"Правое виртуальный энкодер: знаковая позиция в импульсах; 20 импульсов за оборот. Направление известно симулятору, а не одноканальному оптическому датчику. Питание приводов выключено; это сохранённая позиция виртуального вала. Значение: 0 имп.\"': П 0 имп\n      - 'generic \"Правое колесо: текущая скорость вращения со знаком. Это скорость, а не накопленное число оборотов. Питание приводов выключено; это сохранённая позиция виртуального вала. Значение: 0 об/мин.\"': П 0 об/мин\n      - 'generic \"Правое мотор: оценка электрической мощности учебной DC-модели. Это не измерение физического датчика тока. Значение: 0 Вт ≈.\"': П 0 Вт ≈\n      - 'generic \"Дальномер: расстояние геометрической модели в сантиметрах. Питание приводов выключено; существующий программный API продолжает читать геометрию модели. Значение: недоступно. Сигнал дальномера отключён. Программный запасной ответ 999 см не является измерением.\"': Д — см\n      - generic \"Расстояние продолжает вычисляться геометрически при выключенном питании приводов. Это поведение виртуального API, а не работа обесточенного физического дальномера.\": \"Д: модель · пит. выкл.\"\n      - 'generic \"Датчик линии 1 (A0): отражение R для sensors.reflection — 0 тёмное, 1023 светлое. Это учебная оптическая модель. Значение: недоступно. Питание датчика выключено; программные 1023 / false являются запасными ответами.\"': Лин1 R — /1023\n      - 'generic \"Датчик линии 1 (A0): выход AO как код 10-битного АЦП analogRead. Его полярность обратна отражению; это не измеренное напряжение. Значение: недоступно. Питание датчика выключено; программные 1023 / false являются запасными ответами.\"': Лин1 AO — /1023\n      - 'generic \"Датчик линии 1 (A0): логическое sensors.line, 1 — линия, 0 — линия не найдена. Значение: недоступно. Питание датчика выключено; программные 1023 / false являются запасными ответами.\"': Лин1 линия —\n      - 'generic \"Датчик линии 2 (A1): отражение R для sensors.reflection — 0 тёмное, 1023 светлое. Это учебная оптическая модель. Значение: недоступно. Питание датчика выключено; программные 1023 / false являются запасными ответами.\"': Лин2 R — /1023\n      - 'generic \"Датчик линии 2 (A1): выход AO как код 10-битного АЦП analogRead. Его полярность обратна отражению; это не измеренное напряжение. Значение: недоступно. Питание датчика выключено; программные 1023 / false являются запасными ответами.\"': Лин2 AO — /1023\n      - 'generic \"Датчик линии 2 (A1): логическое sensors.line, 1 — линия, 0 — линия не найдена. Значение: недоступно. Питание датчика выключено; программные 1023 / false являются запасными ответами.\"': Лин2 линия —\n      - 'generic \"Виртуальный клавиатурный вход программы. Нажаты: ни одной. Ввод кода и сочетания браузера не передаются.\"': \"Клавиши: нет\"\n      - 'generic \"Виртуальный sensors.pointer_available: координаты недоступны; сначала наведите указатель или включите сенсорный ввод на поле.\"': \"Указатель: нет\"\n      - 'generic \"Виртуальный указатель: X поля в сантиметрах от центра. Мировой Z отображается как Y поля. Значение: недоступно. Указатель вне поля; чтение координат программой сообщит ошибку.\"': Ук X — см\n      - 'generic \"Виртуальный указатель: Y поля в сантиметрах от центра. Мировой Z отображается как Y поля. Значение: недоступно. Указатель вне поля; чтение координат программой сообщит ошибку.\"': Ук Y — см\n    - button \"Сделать главным\":\n    - button \"Свернуть окно\" [expanded]:\n    - generic \"Интерактивная 3D-модель робота. Левая кнопка выбирает деталь и переносит её в режиме перемещения; правая вращает модель, средняя или Shift с правой перемещает камеру. Колесо меняет масштаб. На телефоне один палец вращает модель, два пальца меняют масштаб и перемещают камеру.\"\n    - text: Толкатель\n    - slider \"Угол толкателя\": \"0\"\n    - status \"Фактический угол толкателя\": 0°\n  - separator \"Ширина наблюдения\"\n  - region \"Программа\":\n    - combobox \"Язык и управление\":\n      - option \"Блоки · простое\"\n      - option \"Python · простое\" [selected]\n      - option \"C++ · простое\"\n      - option \"Блоки · Arduino\"\n      - option \"Python · Arduino\"\n      - option \"C++ · Arduino\"\n    - button \"Справочник команд\":\n    - button \"Заменить черновик кодом из блоков\":\n    - button \"Копировать код\":\n    - button \"Скачать код\":\n    - button \"Вид кода\":\n    - button \"Примеры программ\":\n    - button \"Монитор порта\":\n    - button \"Справка к программе\":\n    - generic: 1 2 3\n    - generic: def broken(\n    - generic: \"# UI7_INVALID_TEXT_MUST_SURVIVE_FILE\"\n    - textbox \"Код Python\": \"def broken( # UI7_INVALID_TEXT_MUST_SURVIVE_FILE\"\n    - alert: \"Строка 1: Неподдерживаемое выражение Python возле «broken»\"\n    - button \"Строка 1\"\n- status: \"Строка 1: Неподдерживаемое выражение Python возле «broken»\"",
+  "invalidSaved": {
+    "downloadPath": "/opt/codex/downloads/ad5f8e1b-52a1-4d71-bc40-bdb91f64a107/fb6a8783-378c-4690-87fa-2d3a6d91d02b"
+  },
+  "htmlDownload": {
+    "path": "/opt/codex/downloads/ad5f8e1b-52a1-4d71-bc40-bdb91f64a107/a9702b31-5a3d-402c-a290-7fe42f1e9668",
+    "copy": "/workspace/shared/studio-issue7-ui/n4-native-main.html",
+    "sha256": "53e4db5f7933a9ecd690bdcfad43f4ea874a676220bea949cc71d292f6990c81",
+    "bytes": 12040793,
+    "canonicalEqual": true
+  },
+  "narrowSettings": {
+    "avatar": {
+      "bottom": 29,
+      "height": 26,
+      "right": 314,
+      "width": 26,
+      "x": 288,
+      "y": 3
+    },
+    "buttons": [
+      {
+        "bottom": 59,
+        "height": 40,
+        "label": "Закрыть настройки",
+        "right": 301,
+        "width": 40,
+        "x": 261,
+        "y": 19
+      },
+      {
+        "bottom": 111,
+        "height": 44,
+        "label": "Настройки",
+        "right": 111,
+        "width": 92,
+        "x": 19,
+        "y": 67
+      },
+      {
+        "bottom": 111,
+        "height": 44,
+        "label": "О разработчике",
+        "right": 206,
+        "width": 92,
+        "x": 114,
+        "y": 67
+      },
+      {
+        "bottom": 111,
+        "height": 44,
+        "label": "Поддержать",
+        "right": 301,
+        "width": 92,
+        "x": 209,
+        "y": 67
+      },
+      {
+        "bottom": 274.3125,
+        "height": 103.375,
+        "label": "Восстановить расположениеВернуть стандартное расположение панелей.",
+        "right": 284,
+        "width": 263,
+        "x": 21,
+        "y": 170.9375
+      },
+      {
+        "bottom": 369.5,
+        "height": 85.1875,
+        "label": "Источники CAD-моделейПроисхождение деталей и сведения о лицензиях.",
+        "right": 284,
+        "width": 263,
+        "x": 21,
+        "y": 284.3125
+      },
+      {
+        "bottom": 464.6875,
+        "height": 85.1875,
+        "label": "Управление и возможностиКлавиатура, инструменты и работа с симуляцией.",
+        "right": 284,
+        "width": 263,
+        "x": 21,
+        "y": 379.5
+      },
+      {
+        "bottom": 559.875,
+        "height": 85.1875,
+        "label": "Скачать диагностикуСохранить технический журнал для разбора ошибки.",
+        "right": 284,
+        "width": 263,
+        "x": 21,
+        "y": 474.6875
+      },
+      {
+        "bottom": 0,
+        "height": 0,
+        "label": "Скопировать",
+        "right": 0,
+        "width": 0,
+        "x": 0,
+        "y": 0
+      },
+      {
+        "bottom": 549,
+        "height": 42,
+        "label": "Вернуться к работе",
+        "right": 299,
+        "width": 159.125,
+        "x": 139.875,
+        "y": 507
+      }
+    ],
+    "dialog": {
+      "bottom": 560,
+      "height": 552,
+      "right": 312,
+      "width": 304,
+      "x": 8,
+      "y": 8
+    },
+    "header": {
+      "bottom": 64,
+      "height": 64,
+      "right": 320,
+      "width": 320,
+      "x": 0,
+      "y": 0
+    },
+    "viewport": {
+      "height": 568,
+      "scrollWidth": 320,
+      "width": 320
+    }
+  },
+  "settingsSaveShortcut": {
+    "noDownload": true
+  },
+  "settingsHelp": {
+    "shown": true,
+    "settingsGone": true
+  },
+  "settingsModels": true,
+  "settingsDiagnostics": {
+    "status": "native download event timeout in iframe; settings closed; no app error observed; root-tab retest required",
+    "rootCompleted": "/opt/codex/downloads/ad5f8e1b-52a1-4d71-bc40-bdb91f64a107/6246a259-54ae-4c3c-a779-d9b264756c34"
+  },
+  "narrowMenu": {
+    "menu": {
+      "bottom": 164,
+      "right": 314,
+      "width": 250,
+      "x": 64
+    },
+    "scrollWidth": 320,
+    "text": "Сохранить проект в файлОткрыть проект из файлаСкачать один HTML-файл",
+    "width": 320
+  },
+  "phoneFile": {
+    "reopenedText": "def broken(\n  # UI7_INVALID_TEXT_MUST_SURVIVE_FILE\n",
+    "downloadStatus": "download event timeout for iframe; root native download previously completed",
+    "uiAfterSave": "\":\n      - generic: Поле\n  - button \"Запуск\":\n  - button \"Пауза\" [disabled]:\n  - button \"Сброс\":\n  - main:\n    - region \"Программа\":\n      - combobox \"Язык и управление\":\n        - option \"Блоки · простое\"\n        - option \"Python · простое\" [selected]\n        - option \"C++ · простое\"\n        - option \"Блоки · Arduino\"\n        - option \"Python · Arduino\"\n        - option \"C++ · Arduino\"\n      - button \"Справочник команд\":\n      - button \"Заменить черновик кодом из блоков\":\n      - button \"Копировать код\":\n      - button \"Скачать код\":\n      - button \"Вид кода\":\n      - button \"Примеры программ\":\n      - button \"Монитор порта\":\n      - button \"Справка к программе\":\n      - generic: 1 2 3\n      - generic: def broken(\n      - generic: \"# UI7_INVALID_TEXT_MUST_SURVIVE_FILE\"\n      - textbox \"Код Python\"\n  - status: Файл проекта передан браузеру для сохранения. Копия сохранена в этом браузере."
+  },
+  "familyBaselineFile": "/opt/codex/downloads/ad5f8e1b-52a1-4d71-bc40-bdb91f64a107/cd8c852d-5d65-4bd6-a37a-1841d2eb885b",
+  "familySources": [
+    {
+      "family": "round",
+      "mode": "simple:python",
+      "first": "# UI7_MOBILE_SIMPLE_PY_A",
+      "text": "# UI7_MOBILE_SIMPLE_PY_A\n# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import (motors, sensors, wait, millis, pusher)\n_vars = defaultdict(float)\n\ndef setup():\n  wait(1.11)\n\ndef loop():\n  pass\n\nsetup()\nwhile True:\n  loop()\n"
+    },
+    {
+      "family": "round",
+      "mode": "simple:cpp",
+      "first": "// UI7_MOBILE_SIMPLE_CPP_A",
+      "text": "// UI7_MOBILE_SIMPLE_CPP_A\n// ASA Robotics Studio · C++ / API симулятора\n// Учебный код выполняется в Studio.\n\nvoid setup() {\n  Serial.begin(9600);\n  wait(1.11);\n}\nvoid loop() {\n}\n"
+    },
+    {
+      "family": "round",
+      "mode": "arduino:python",
+      "first": "# UI7_MOBILE_ARDUINO_PY_A",
+      "text": "# UI7_MOBILE_ARDUINO_PY_A\n# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import (pinMode, digitalWrite, analogWrite, digitalRead, analogRead, servoWrite, distanceCm, delay, delayMicroseconds, millis, INPUT, OUTPUT, INPUT_PULLUP, HIGH, LOW, A0, A1, A2, A3, A4, A5)\n_vars = defaultdict(float)\n\ndef setup():\n  delay((2.12) * 1000)\n\ndef loop():\n  pass\n\nsetup()\nwhile True:\n  loop()\n"
+    },
+    {
+      "family": "round",
+      "mode": "arduino:cpp",
+      "first": "// UI7_MOBILE_ARDUINO_CPP_A",
+      "text": "// UI7_MOBILE_ARDUINO_CPP_A\n// ASA Robotics Studio · Arduino Uno R3 / L298N\n// ENA D5, ENB D6, IN1 D4, IN2 D7, IN3 D8, IN4 D12.\n// Дальномер HC-SR04: TRIG D9, ECHO D10; линия A0/A1; сервопривод D3.\n// Время движения и пороги необходимо калибровать на реальном роботе.\n\nvoid wheels(int left, int right) {\n  digitalWrite(4, left >= 0); digitalWrite(7, left < 0);\n  digitalWrite(8, right >= 0); digitalWrite(12, right < 0);\n  analogWrite(5, constrain(abs(left), 0, 100) * 255L / 100);\n  analogWrite(6, constrain(abs(right), 0, 100) * 255L / 100);\n}\nfloat distanceCm() {\n  digitalWrite(9, LOW); delayMicroseconds(2);\n  digitalWrite(9, HIGH); delayMicroseconds(10); digitalWrite(9, LOW);\n  unsigned long duration = pulseIn(10, HIGH, 30000);\n  return duration ? duration / 58.0f : 999.0f;\n}\nvoid setup() {\n  Serial.begin(9600);\n  delay((2.12) * 1000);\n}\nvoid loop() {\n}\n"
+    },
+    {
+      "family": "arm-articulated",
+      "mode": "simple:python",
+      "first": "# UI7_ARM_ARTICULATED_SIMPLE_PY_A",
+      "text": "# UI7_ARM_ARTICULATED_SIMPLE_PY_A\n# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import (motors, sensors, wait, millis, robot)\n_vars = defaultdict(float)\n\ndef setup():\n  wait(3.13)\n\ndef loop():\n  pass\n\nsetup()\nwhile True:\n  loop()\n"
+    },
+    {
+      "family": "arm-articulated",
+      "mode": "simple:cpp",
+      "first": "// UI7_ARM_ARTICULATED_SIMPLE_CPP_A",
+      "text": "// UI7_ARM_ARTICULATED_SIMPLE_CPP_A\n// ASA Robotics Studio · C++ / API симулятора\n// Учебный код выполняется в Studio.\n\nvoid setup() {\n  Serial.begin(9600);\n  wait(3.13);\n}\nvoid loop() {\n}\n"
+    },
+    {
+      "family": "arm-articulated",
+      "mode": "arduino:python",
+      "first": "# UI7_ARM_ARTICULATED_ARDUINO_PY_A",
+      "text": "# UI7_ARM_ARTICULATED_ARDUINO_PY_A\n# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import (pinMode, digitalWrite, analogWrite, digitalRead, analogRead, servoWrite, distanceCm, delay, delayMicroseconds, millis, INPUT, OUTPUT, INPUT_PULLUP, HIGH, LOW, A0, A1, A2, A3, A4, A5, robot)\n_vars = defaultdict(float)\n\ndef setup():\n  delay((4.14) * 1000)\n\ndef loop():\n  pass\n\nsetup()\nwhile True:\n  loop()\n"
+    },
+    {
+      "family": "arm-articulated",
+      "mode": "arduino:cpp",
+      "first": "// UI7_ARM_ARTICULATED_ARDUINO_CPP_A",
+      "text": "// UI7_ARM_ARTICULATED_ARDUINO_CPP_A\n// ASA Robotics Studio · Arduino Uno R3 / учебный манипулятор\n// 4 Servo: D3, D5, D6, D9; захват D10. Это пример калибровки, не прошивка Dobot.\n// Проверьте нулевые положения, механические пределы и отдельное питание сервоприводов.\n#include <Servo.h>\nServo armJoints[4];\nServo gripperServo;\nconst byte armPins[4] = {3, 5, 6, 9};\nconst int armOffsets[4] = {90, 0, 90, 90};\nconst int armMinimum[4] = {-90, 0, -60, -90};\nconst int armMaximum[4] = {90, 85, 85, 90};\nvoid armJoint(int index, int angle) {\n  if (index < 1 || index > 4) return;\n  int i = index - 1;\n  if (!armJoints[i].attached()) armJoints[i].attach(armPins[i]);\n  armJoints[i].write(constrain(constrain(angle, armMinimum[i], armMaximum[i]) + armOffsets[i], 0, 180));\n}\nvoid armGripper(int percent) {\n  if (!gripperServo.attached()) gripperServo.attach(10);\n  gripperServo.write(20 + constrain(percent, 0, 100) * 80 / 100);\n}\nenum class ArmTool { Gripper, Suction, Pen };\nArmTool activeTool = ArmTool::Gripper;\n// Учебная оснастка: драйвер насоса D11, сервоподъём пера D10 (углы 30/80).\n// Установите выбранный инструмент вручную и откалибруйте углы перед загрузкой.\nvoid armToolActive(bool active) {\n  if (activeTool == ArmTool::Gripper) armGripper(active ? 0 : 100);\n  else if (activeTool == ArmTool::Suction) { pinMode(11, OUTPUT); digitalWrite(11, active ? HIGH : LOW); }\n  else { if (!gripperServo.attached()) gripperServo.attach(10); gripperServo.write(active ? 30 : 80); }\n}\nvoid armTool(ArmTool tool) { armToolActive(false); activeTool = tool; armToolActive(false); }\nvoid setup() {\n  Serial.begin(9600);\n  delay((4.14) * 1000);\n}\nvoid loop() {\n}\n"
+    },
+    {
+      "family": "arm-parallel",
+      "mode": "simple:python",
+      "first": "# UI7_ARM_PARALLEL_SIMPLE_PY_A",
+      "text": "# UI7_ARM_PARALLEL_SIMPLE_PY_A\n# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import (motors, sensors, wait, millis, robot)\n_vars = defaultdict(float)\n\ndef setup():\n  wait(5.15)\n\ndef loop():\n  pass\n\nsetup()\nwhile True:\n  loop()\n"
+    },
+    {
+      "family": "arm-parallel",
+      "mode": "simple:cpp",
+      "first": "// UI7_ARM_PARALLEL_SIMPLE_CPP_A",
+      "text": "// UI7_ARM_PARALLEL_SIMPLE_CPP_A\n// ASA Robotics Studio · C++ / API симулятора\n// Учебный код выполняется в Studio.\n\nvoid setup() {\n  Serial.begin(9600);\n  wait(5.15);\n}\nvoid loop() {\n}\n"
+    },
+    {
+      "family": "arm-parallel",
+      "mode": "arduino:python",
+      "first": "# UI7_ARM_PARALLEL_ARDUINO_PY_A",
+      "text": "# UI7_ARM_PARALLEL_ARDUINO_PY_A\n# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import (pinMode, digitalWrite, analogWrite, digitalRead, analogRead, servoWrite, distanceCm, delay, delayMicroseconds, millis, INPUT, OUTPUT, INPUT_PULLUP, HIGH, LOW, A0, A1, A2, A3, A4, A5, robot)\n_vars = defaultdict(float)\n\ndef setup():\n  delay((6.16) * 1000)\n\ndef loop():\n  pass\n\nsetup()\nwhile True:\n  loop()\n"
+    },
+    {
+      "family": "arm-parallel",
+      "mode": "arduino:cpp",
+      "first": "// UI7_ARM_PARALLEL_ARDUINO_CPP_A",
+      "text": "// UI7_ARM_PARALLEL_ARDUINO_CPP_A\n// ASA Robotics Studio · Arduino Uno R3 / учебный манипулятор\n// 4 Servo: D3, D5, D6, D9; захват D10. Это пример калибровки, не прошивка Dobot.\n// Проверьте нулевые положения, механические пределы и отдельное питание сервоприводов.\n#include <Servo.h>\nServo armJoints[4];\nServo gripperServo;\nconst byte armPins[4] = {3, 5, 6, 9};\nconst int armOffsets[4] = {90, 0, 90, 90};\nconst int armMinimum[4] = {-90, 0, -60, -90};\nconst int armMaximum[4] = {90, 85, 85, 90};\nvoid armJoint(int index, int angle) {\n  if (index < 1 || index > 4) return;\n  int i = index - 1;\n  if (!armJoints[i].attached()) armJoints[i].attach(armPins[i]);\n  armJoints[i].write(constrain(constrain(angle, armMinimum[i], armMaximum[i]) + armOffsets[i], 0, 180));\n}\nvoid armGripper(int percent) {\n  if (!gripperServo.attached()) gripperServo.attach(10);\n  gripperServo.write(20 + constrain(percent, 0, 100) * 80 / 100);\n}\nenum class ArmTool { Gripper, Suction, Pen };\nArmTool activeTool = ArmTool::Gripper;\n// Учебная оснастка: драйвер насоса D11, сервоподъём пера D10 (углы 30/80).\n// Установите выбранный инструмент вручную и откалибруйте углы перед загрузкой.\nvoid armToolActive(bool active) {\n  if (activeTool == ArmTool::Gripper) armGripper(active ? 0 : 100);\n  else if (activeTool == ArmTool::Suction) { pinMode(11, OUTPUT); digitalWrite(11, active ? HIGH : LOW); }\n  else { if (!gripperServo.attached()) gripperServo.attach(10); gripperServo.write(active ? 30 : 80); }\n}\nvoid armTool(ArmTool tool) { armToolActive(false); activeTool = tool; armToolActive(false); }\nvoid setup() {\n  Serial.begin(9600);\n  delay((6.16) * 1000);\n}\nvoid loop() {\n}\n"
+    }
+  ]
+}

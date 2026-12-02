@@ -1,0 +1,18 @@
+✔ bounded ring keeps chronological recent events and reports losses without any timer recording (5.795975ms)
+✔ exports contain only approved metadata and no project, student source, error text, stack, storage or URL data (0.781332ms)
+✔ export snapshots are detached and cannot mutate retained events or build identity (41.058972ms)
+✔ malformed values, non-finite clocks and hostile getters never create invalid JSON or leak arbitrary strings (0.83421ms)
+✔ error classifier uses a closed vocabulary instead of retaining caller messages (0.486447ms)
+✔ real window error/rejection listeners attach once, detach, and stop after disposal (8.555984ms)
+✔ production pagehide teardown keeps back-forward cache history and releases a closed page (16.665449ms)
+✔ actual avatar settings exports diagnostics JSON and exposes the fixed Studio source link (44.868778ms)
+✔ production lifecycle records start, pause, resume, stop and reset while successful steps stay quiet (5.86074ms)
+✔ production compile/runtime/storage failures record normalized codes without student text (24.477566ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1386.706693

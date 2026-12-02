@@ -1,0 +1,43 @@
+{
+  "suite": "editor",
+  "passed": 21,
+  "failed": 1,
+  "checks": [
+    "fresh startup opens the empty field with the actual default ready robot",
+    "saved projects last viewed in Robot reopen on Field without losing editor properties",
+    "v9 storage fallback and direct JSON validation also reopen a saved Robot tab on Field",
+    "the running play action becomes Stop and preserves current pose and elapsed time",
+    "v17 Run executes edited source and rejects unsupported text without falling back to the saved graph",
+    "Pause and Continue retain the same pose, course state and simulation time",
+    "locking or unlocking editing while running preserves physics and does not pause or invalidate it",
+    "a locked object rejects transform and delete before an undo snapshot or simulation change",
+    "physical mobility changes independently of the editor lock",
+    "quarter-turn handler preserves custom colour and manual mass through normalization and real placement",
+    "replacing the 330 ml can with the 500 ml variant adopts its real dimensions and mass",
+    "variant replacement cannot bypass the editor lock even when a full catalogue object contains editLocked=false",
+    "shrinking the field rejects moving a protected object and succeeds after explicitly unlocking it",
+    "shrinking the field protects the locked robot start during a run independently of prop locks",
+    "changing to a round field checks the protected object footprint rather than only its centre",
+    "robot pose editing starts from the live simulation pose, not the old start marker",
+    "robot lock blocks both direct pose edits and sidebar start coordinates without disturbing a run",
+    "duplicating a rotated locked object keeps its orientation and physics while unlocking only the new copy",
+    "the actual JSON export guard rejects false or throwing hidden editor flush without downloading or changing the project",
+    "the actual JSON export includes source accepted by its editor flush before serialization",
+    "saving during a run exports authored object poses rather than transient simulated movement"
+  ],
+  "failures": [
+    {
+      "name": "the actual JSON download action exports the current project with pose and editor/physical properties intact",
+      "message": "Expected values to be strictly equal:\n\nfalse !== true\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nfalse !== true\n\n    at file:///workspace/scratch/1433fe7b14d1/studio-issue7-blocks-ci/qa/editor-v10.test.mjs:342:10\n    at check (file:///workspace/scratch/1433fe7b14d1/studio-issue7-blocks-ci/qa/editor-v10.test.mjs:118:15)\n    at file:///workspace/scratch/1433fe7b14d1/studio-issue7-blocks-ci/qa/editor-v10.test.mjs:335:7"
+    }
+  ],
+  "measurements": {
+    "canReplacement": {
+      "fromHeight": 0.1152,
+      "toHeight": 0.168,
+      "toRadius": 0.0331,
+      "mass": 0.517
+    }
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "revision": 18,
+  "suite": "robot-start-and-persistence",
+  "passed": 28,
+  "failed": 1,
+  "scope": "Actual production main handlers, production physics and source executor; real field-panel DOM clicks and actual scene transforms with renderer boundary capture. Browser layout and physical robot are not covered.",
+  "checks": [
+    {
+      "name": "start resolver chooses the active zone and uses absolute direction, never rotation plus direction",
+      "passed": true
+    },
+    {
+      "name": "ordinary Run keeps the user placement; return to start stops running and paused experiments and resets execution",
+      "passed": true
+    },
+    {
+      "name": "undo and redo restore both authored launch and actual rendered robot transforms",
+      "passed": true
+    },
+    {
+      "name": "return to start without a zone uses saved placement and respects the robot edit lock",
+      "passed": true
+    },
+    {
+      "name": "start placement and reload preserve actual platform support and an equivalent bounded heading",
+      "passed": true
+    },
+    {
+      "name": "save, validation and reload retain authored objects while running, paused, stopped and reset",
+      "passed": true
+    },
+    {
+      "name": "history around a running return-to-start never promotes runtime objects into saved authoring data",
+      "passed": true
+    },
+    {
+      "name": "inspector edits preserve the edited and unrelated objects authored poses after a paused experiment",
+      "passed": true
+    },
+    {
+      "name": "add, delete, duplicate and paste change only their explicit object identities through save, history and reset",
+      "passed": true
+    },
+    {
+      "name": "real main scene callbacks author only the dragged object delta and preserve distinct visible history poses",
+      "passed": true
+    },
+    {
+      "name": "line and unrelated editing transactions never capture runtime field props",
+      "passed": true
+    },
+    {
+      "name": "field resize clamps authored and live placements independently and protects authored locked poses",
+      "passed": true
+    },
+    {
+      "name": "legacy inspector colour and width handlers also preserve the authored arena",
+      "passed": true
+    },
+    {
+      "name": "arm save uses authored angles and targets for running, pause, stop and reset without moving the live arm",
+      "passed": true
+    },
+    {
+      "name": "explicit manual arm controls update authored joints, gripper and speed without stale resume targets",
+      "passed": true
+    },
+    {
+      "name": "return-to-start persists and a repeated edited C++ run still executes the selected source",
+      "passed": true
+    },
+    {
+      "name": "actual compact robot panel places the two buttons together, dispatches return and protects only during a running program",
+      "passed": true
+    },
+    {
+      "name": "v19 new document has empty hats and a running-only lock; saved old programs are preserved",
+      "passed": true
+    },
+    {
+      "name": "v19 live object property gesture creates one undo entry and one authored delta",
+      "passed": true
+    },
+    {
+      "name": "v19 copied surface ink cannot create a dangling support after its platform is deleted",
+      "passed": true
+    },
+    {
+      "name": "v19 authored shell thickness survives a manual inspector edit, save and reload",
+      "passed": true
+    },
+    {
+      "name": "v20 installed arm sensors and authored pose survive reload and Reset before first Run",
+      "passed": true
+    },
+    {
+      "name": "v20 Space belongs to the keyboard sensor only while an eligible field view is active",
+      "passed": false,
+      "error": "actual global handler has every production dependency\n+ actual - expected\n\n+ [\n+   ReferenceError: studioSettingsV26 is not defined\n+       at Document.<anonymous> (evalmachine.<anonymous>:1:41)\n+       at Document.callTheUserObjectsOperation (/workspace/scratch/1433fe7b14d1/studio/node_modules/jsdom/lib/jsdom/living/generated/EventListener.js:26:30)\n+       at innerInvokeEventListeners (/workspace/scratch/1433fe7b14d1/studio/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:350:25)\n+       at invokeEventListeners (/workspace/scratch/1433fe7b14d1/studio/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:286:3)\n+       at HTMLBodyElementImpl._dispatch (/workspace/scratch/1433fe7b14d1/studio/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:233:9)\n+       at HTMLBodyElementImpl.dispatchEvent (/workspace/scratch/1433fe7b14d1/studio/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:104:17)\n+       at HTMLBodyElement.dispatchEvent (/workspace/scratch/1433fe7b14d1/studio/node_modules/jsdom/lib/jsdom/living/generated/EventTarget.js:241:34)\n+       at file:///workspace/scratch/1433fe7b14d1/studio-issue7/qa/robot-start-v18.test.mjs:274:122\n+       at TestContext.<anonymous> (file:///workspace/scratch/1433fe7b14d1/studio-issue7/qa/robot-start-v18.test.mjs:57:55)\n+       at Test.runInAsyncScope (node:async_hooks:227:14)\n+ ]\n- []\n"
+    },
+    {
+      "name": "v19 arm task selection preserves the entire previous family program before applying preset settings",
+      "passed": true
+    },
+    {
+      "name": "QUICK-A fresh field is empty, longitudinal and starts 100 mm behind the measured robot envelope",
+      "passed": true
+    },
+    {
+      "name": "QUICK-A importing a historical 5 by 5 metre project preserves authored scene and programs after save and reopen",
+      "passed": true
+    },
+    {
+      "name": "QUICK-A edge-aligned grid renders exactly four by eight cells and custom step is independent of objects",
+      "passed": true
+    },
+    {
+      "name": "QUICK-B gallery presets preserve authored robot, wiring, independent graphs and language drafts, including Undo and reload",
+      "passed": true
+    },
+    {
+      "name": "QUICK-B visible gallery actions load every old arm family and legacy lesson without changing ordinary field selection",
+      "passed": true
+    }
+  ],
+  "sourceSha256": {
+    "src/robot-presets-v14.js": "7cc645041e653d6482feb172f7d8729ae085c2422c3458abf244bf6335a59b62",
+    "src/program-examples-v21.js": "715f6d442ded9a8193bf75acb951c32969976ae7e7f7ae785fea9a1ee2c299a1",
+    "src/program-source-actions-v25.js": "6daada92816915cede274a67b647f77434172bc9ac4d50916a806d0f06851436",
+    "src/program-example-details-v25.js": "1b4cf01fff470aab071eb97a5f77888b58adce50841c9591a70dd7ace83d43b7",
+    "src/main.js": "d3826114b164f404765d9dc64b6200f2b44941130e432b9a43bf9c082987da4a",
+    "src/field-manager-ui-v12.js": "f5e74c16935f57b86c0bc3e828197cf2492725fe7f9c4d48803f051e445534fd",
+    "src/field-catalog-v9.js": "86d80780100e815d1d58c0e24185e95b7b1f01784922a7934631551fdcf9ca93",
+    "src/field-authoring-v18.js": "bb47e308ad8e667ce851486686a187301254644cce46d7af9cd7b93e86b0ee33",
+    "qa/main-dependencies-v17.mjs": "9bb2ab447582be3c55a482c39a1c568a6b07771bb7e820b036c25d37d90dcb00",
+    "src/field-start-v18.js": "bfeeaaa6e0d8b8337735940a769e7cebe2ac11884fb3c159b1a977c9ed72f551",
+    "src/field-ui-v9.js": "5524ee0bb329ba485f82ec237fa46285b9f97a8efd0a6197eba3c122f0a06cee",
+    "src/physics.js": "29c0daec1c63ca1542d82e7356316bc35d60c020d373e5990dae6596b0935059",
+    "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
+    "src/manipulator-inputs-v20.js": "9f469f2fd3993558c55ce9b84e01cbb55bf474fea4cd2dfc51a96207bb344be3",
+    "src/field-runtime-v9.js": "55613741a80d1b408a653b345274b3ca63ea3487216f78960b9fdff26a95c703",
+    "qa/robot-start-v18.test.mjs": "82d7e4a46aba3f601176f7d8e52b697e653b6acf43c00bcc87a5bae3e1fde959"
+  }
+}

@@ -1,0 +1,196 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> asa-robotics-studio@24.0.0 agent:preflight
+> node scripts/agent-preflight.mjs --path qa/editor-recovery-v17.test.mjs --check --planned-path qa/editor-recovery-v17.test.mjs --planned-path qa/main-dependencies-v17.mjs --planned-path assets/validation/editor-recovery-v17.json
+
+{
+  "schemaVersion": 1,
+  "mode": "RECOVERY_REQUIRED",
+  "scope": "programming",
+  "action": "edit",
+  "task": {
+    "id": "studio-issue7",
+    "status": "in_progress",
+    "goal": "Finish owner-requested native block duplication and placement, preview cameras and robot-only start, complete installed sensor telemetry, full project-file Save/Open, avatar settings and truthful developer/project/support pages.",
+    "owner_authorization": {
+      "source": "Direct owner follow-up 2026-12-02 Europe/Moscow; Issue #7",
+      "summary": "Finish existing delivery then implement new Studio UX without personal devices. Full own-project file and internal block duplication are explicitly requested product behavior; all gates, Git and release controls stay unchanged."
+    },
+    "requirements": "https://github.com/spikeal8-maker/asa-robotics-studio/issues/7",
+    "checkpoint": "N1–N3 completion checkpoint: native duplicate placement/Undo/cancel, per-preview cameras and robot-only Home, complete installed sensor HUD verified by scoped tests, independent reviews and actual wide/320px UI. Observed narrow HUD overflow and collapsed specificity defects repaired and retested. Exact code and evidence are in this enclosing Git commit; PR #8 records the resolved commit SHA. N4/N5 are implemented and independently reviewed in isolated worktrees; integrate and verify native full-file/settings paths next. Existing public Site remains verified version 27."
+  },
+  "git": {
+    "head": "4ef4e22d3fefab80624755f4c9ef3e59c8f52217",
+    "branch": "issue7/native-field-ci",
+    "originMain": "4695dc0d20111d2f3cd7af21f48d8536991dc2bf",
+    "divergence": {
+      "localOnly": 2,
+      "remoteOnly": 0
+    },
+    "dirtyPaths": [
+      {
+        "status": " M",
+        "path": "assets/validation/editor-recovery-v17.json"
+      },
+      {
+        "status": " M",
+        "path": "qa/editor-recovery-v17.test.mjs"
+      },
+      {
+        "status": " M",
+        "path": "src/main.js"
+      },
+      {
+        "status": "??",
+        "path": "src/project-file-v26.js"
+      },
+      {
+        "status": "??",
+        "path": "src/studio-settings-v26.js"
+      }
+    ]
+  },
+  "remote": {
+    "status": "OBSERVED",
+    "head": "4695dc0d20111d2f3cd7af21f48d8536991dc2bf",
+    "observedAt": "2026-12-02T14:15:45.872Z"
+  },
+  "blockers": [],
+  "reasons": [
+    "Existing changes must be classified and preserved before a new bounded slice"
+  ],
+  "safeAction": "Read the listed diff/remote/blocker evidence, restore the snapshot, and preserve existing work. Do not blindly repeat an interrupted mutation.",
+  "ci": {
+    "status": "RECORDED_REQUIRES_REMOTE_VERIFICATION",
+    "lastKnown": {
+      "gate:repository": {
+        "commit": "a7a4ffeb4e31584286120597e43152562e983879",
+        "conclusion": "success",
+        "runId": 46888697698
+      }
+    }
+  },
+  "context": {
+    "scope": "programming",
+    "surfaces": [
+      {
+        "id": "programming",
+        "paths": [
+          "assets/asa-lab-v17/text-runtime/",
+          "qa/build-text-runtime-v17.mjs",
+          "qa/editor-recovery-v17.test.mjs",
+          "qa/program-ui-v17.test.mjs",
+          "qa/scratch-dom-harness-v17.mjs",
+          "qa/text-runtime-v17.test.mjs",
+          "src/asa-runtime-v17/",
+          "src/program-arduino-insertion-v17.js",
+          "src/program-arduino-language-v17.js",
+          "src/program-code-reference-v17.js",
+          "src/program-connect-sound-v17.js",
+          "src/program-definitions-v14.js",
+          "src/program-definitions-v15.js",
+          "src/program-editor-v14.js",
+          "src/program-runtime-v14.js",
+          "src/program-scratch-adapter-v15.js",
+          "src/program-scratch-v15.css",
+          "src/program-simple-code-v16.js",
+          "src/program-simple-v16.js",
+          "src/program-source-bridge-v17.js",
+          "src/program-source-compiler-v17.js",
+          "src/program-source-runtime-v17.js",
+          "src/program-student-policy-v17.js",
+          "src/program-ui-state-v17.js",
+          "src/project-shortcuts-v17.js",
+          "src/scratch-media-v15.js",
+          "src/scratch-workspace-v15.js",
+          "src/program-text-editor-v18.js",
+          "qa/program-editor-v18.test.mjs",
+          "src/program-learning-v19.js",
+          "qa/program-learning-v19.test.mjs",
+          "qa/program-simple-v16.test.mjs",
+          "qa/program-v14.test.mjs",
+          "qa/program-scratch-v15.test.mjs",
+          "src/manipulator-inputs-v20.js",
+          "qa/program-feedback-v20.test.mjs",
+          "src/studio-input-controls-v21.js",
+          "src/studio-input-controls-v21.css",
+          "src/program-examples-v21.js",
+          "qa/program-v21.test.mjs",
+          "qa/program-lab-round-v21.test.mjs",
+          "qa/program-main-input-v21.test.mjs",
+          "docs/text-runtime-v17.md",
+          "qa/program-menu-v22.test.mjs",
+          "qa/lessons-v22.test.mjs",
+          "src/lesson-fields-v22.js",
+          "src/program-ui-v23.css",
+          "qa/program-ui-v23.test.mjs",
+          "qa/input-inspector-v23.test.mjs",
+          "qa/observation-panels-v23.test.mjs",
+          "src/program-lessons-v24.js",
+          "src/program-example-library-v24.js",
+          "src/program-example-library-v24.css",
+          "src/program-ui-v24.css",
+          "qa/lessons-v24.test.mjs",
+          "qa/program-editor-v24.test.mjs",
+          "qa/source-diagnostics-v24.test.mjs",
+          "src/program-input-v24.css",
+          "qa/program-input-v24.test.mjs",
+          "src/scratch-tap-insert-v24.js",
+          "src/program-example-details-v25.js",
+          "src/program-source-actions-v25.js",
+          "qa/program-example-details-v25.test.mjs",
+          "qa/program-source-actions-v25.test.mjs",
+          "qa/program-action-ui-v25.test.mjs",
+          "src/project-saved-state-v25.js",
+          "src/project-confirmation-v25.js",
+          "qa/project-saved-state-v25.test.mjs",
+          "qa/project-transitions-v25.test.mjs",
+          "qa/project-dirty-performance-v25.test.mjs",
+          "qa/project-dirty-harness-v25.mjs",
+          "src/scratch-duplicate-v26.js",
+          "qa/program-duplicate-v26.test.mjs",
+          "src/project-file-v26.js",
+          "qa/project-file-v26.test.mjs"
+        ],
+        "read": [
+          "docs/requirements-v24.md",
+          "docs/requirements-v23.md",
+          "docs/requirements-v22.md",
+          "docs/requirements-v21.md",
+          "docs/requirements-v20.md",
+          "docs/requirements-v19.md",
+          "docs/requirements-v18.md",
+          "docs/programming-v17.md",
+          "docs/text-runtime-v17.md",
+          "docs/requirements-v17.md"
+        ],
+        "tests": [
+          "node --test qa/program-editor-v18.test.mjs",
+          "node --test --test-concurrency=1 qa/program-ui-v17.test.mjs qa/editor-recovery-v17.test.mjs qa/text-runtime-v17.test.mjs",
+          "node --test qa/program-scratch-v15.test.mjs qa/program-simple-v16.test.mjs"
+        ],
+        "invariants": [
+          "separate-workspaces",
+          "do-ao-pin-semantics",
+          "student-block-transport",
+          "visible-program-is-executed",
+          "save-without-loss"
+        ]
+      }
+    ],
+    "readFirst": [
+      "AGENTS.md",
+      "START_HERE_FOR_AI.md",
+      "docs/execution/current.yaml"
+    ]
+  },
+  "github": {
+    "status": "NOT_RUN",
+    "reason": "No GitHub credential; local governance only"
+  },
+  "plannedPaths": [
+    "qa/editor-recovery-v17.test.mjs",
+    "qa/main-dependencies-v17.mjs",
+    "assets/validation/editor-recovery-v17.json"
+  ]
+}

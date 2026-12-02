@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "review": "N45 native UI evidence and help correction",
+  "reviewer": "/root/reviewer",
+  "recordedAtUtc": "2026-12-02T14:20:58.241126+00:00",
+  "verdict": "N45_SCOPED_NATIVE_UI_EVIDENCE_AND_HELP_REVIEW_PASS_FINAL_ACCEPTANCE_PENDING",
+  "sourceScope": "Controller cloud-browser evidence for build 53e4db5f7933a9ecd690bdcfad43f4ea874a676220bea949cc71d292f6990c81 on 4ef4e22d3fefab80624755f4c9ef3e59c8f52217 plus N45 integration; help correction is later and must be included in the next verified build.",
+  "bindings": [
+    {
+      "path": "docs/execution/issue7-cloud/n45-ui/n45-ui-progress.json",
+      "sha256": "fdab9287240c5e117ab7dd805987aa9298f938c2c2444aa5f53beface1f301c4",
+      "bytes": 80535
+    },
+    {
+      "path": "docs/execution/issue7-cloud/n45-ui/n45-integration-boot-before.json",
+      "sha256": "f2259d1f1cc56f94fb4ddbecb464b81bcc60322e3ad8a2ddb7d9d467ed94e3db",
+      "bytes": 4235
+    },
+    {
+      "path": "docs/execution/issue7-cloud/n45-ui/n5-about-wide.jpg",
+      "sha256": "d4bbd1b5782eef83e035f01dd247911b7e6a472dd367e9abc1674f0376e1566b",
+      "bytes": 120777
+    },
+    {
+      "path": "docs/execution/issue7-cloud/n45-ui/n5-about-phone320.jpg",
+      "sha256": "a7decf48a403ab401d240b9cc95d6d1d6d24fbe553b66b215de6c6eea548225c",
+      "bytes": 33589
+    },
+    {
+      "path": "docs/execution/issue7-cloud/n45-ui/ui7-full-project-A.asa-project.json",
+      "sha256": "ec2f87dfe39b83962bc1be3464af4413c8f02f4642f1c896b273ba0cf933fb0f",
+      "bytes": 61239
+    },
+    {
+      "path": "docs/execution/issue7-cloud/n45-ui/ui7-full-project-A.expected.json",
+      "sha256": "a1adeb1f0d6366ffddd5f4fd216c937cd11fc6f356da9c3f5a322e943f3635be",
+      "bytes": 21843
+    },
+    {
+      "path": "docs/execution/issue7-cloud/n45-ui/ui7-full-project-A-guide.md",
+      "sha256": "8eef26779d87e40586689207ee6910b0eb6b0d8d5623236e3f4858052eee9406",
+      "bytes": 6277
+    },
+    {
+      "path": "docs/execution/issue7-cloud/n45-ui/n4-fixture-roundtrip.asa-project.json",
+      "sha256": "2c06882bb380eea3398ee3b74973319c9b1eebe5a2b83020108e0d01994fcb15",
+      "bytes": 61284
+    },
+    {
+      "path": "docs/execution/issue7-cloud/n45-ui/n4-invalid-source.asa-project.json",
+      "sha256": "2f5cdda4092373cd2b6e05f5bd4adda62ceac713e43ba047340cd6245600dcd8",
+      "bytes": 60837
+    },
+    {
+      "path": "docs/execution/issue7-cloud/n45-ui/n4-before-import.asa-project.json",
+      "sha256": "895345d8c3883ee4a35b1f1b8136fa9c0622361c29bd498fe8091369f563af14",
+      "bytes": 9472
+    },
+    {
+      "path": "docs/execution/issue7-cloud/n45-ui/n5-native-diagnostics.json",
+      "sha256": "13f3644b1baa80aafb8af8c946fd56eb60d9fda578bf5ddb76027190d2d87f9b",
+      "bytes": 602
+    },
+    {
+      "path": "docs/execution/issue7-cloud/n45-ui/receipt.json",
+      "sha256": "7d971da28855d8bad26d696484494faef598f4cd31f91d8e04b0ab16497ad7ba",
+      "bytes": 2219
+    },
+    {
+      "path": "src/studio-help-v23.js",
+      "sha256": "ea9850327dd57301907be14ebf52d6b43ecf9bb80f6f5abbbd7500f166045ba5",
+      "bytes": 6047
+    },
+    {
+      "path": "docs/execution/issue7-cloud/n45-integration-review.json",
+      "sha256": "5462b1d8cae14e3a3c010db97485036b542fca50e5fdb1c25972a457ece25173",
+      "bytes": 12982
+    }
+  ],
+  "nativeFilesIndependentlyRead": [
+    {
+      "path": "/opt/codex/downloads/ad5f8e1b-52a1-4d71-bc40-bdb91f64a107/a9702b31-5a3d-402c-a290-7fe42f1e9668",
+      "sha256": "53e4db5f7933a9ecd690bdcfad43f4ea874a676220bea949cc71d292f6990c81",
+      "bytes": 12040793
+    },
+    {
+      "path": "/opt/codex/downloads/ad5f8e1b-52a1-4d71-bc40-bdb91f64a107/f94d74cc-ed53-4be2-9669-e5b2d75aed45",
+      "sha256": "2c06882bb380eea3398ee3b74973319c9b1eebe5a2b83020108e0d01994fcb15",
+      "bytes": 61284
+    },
+    {
+      "path": "/opt/codex/downloads/ad5f8e1b-52a1-4d71-bc40-bdb91f64a107/6246a259-54ae-4c3c-a779-d9b264756c34",
+      "sha256": "13f3644b1baa80aafb8af8c946fd56eb60d9fda578bf5ddb76027190d2d87f9b",
+      "bytes": 602
+    }
+  ],
+  "observations": [
+    {
+      "topic": "Native project-file roundtrip",
+      "origin": "Controller native Open/Save actions; reviewer independently compared original fixture and completed download bytes/content.",
+      "result": "PASS",
+      "details": "Exact program, all robotProgramBank values, robot, objects, circuit, lines, view and layout. The only whole-document JSON difference is the added $.project.field.libraryName = Пустое поле. All 16 expected text SHA-256 values match, and all eight family/control graphs remain exactly equal."
+    },
+    {
+      "topic": "Visible sources",
+      "origin": "Read-only controller DOM observations in raw sources and familySources arrays.",
+      "result": "PASS_WITH_SCOPE",
+      "details": "Four mobile source contexts were shown directly. Twelve family observations cover round/mobile, articulated and parallel, yielding 12 unique source contexts in total. The long-arm bank and its four text sources/two graphs are verified in the downloaded JSON, not claimed as separately displayed or executed in this UI packet."
+    },
+    {
+      "topic": "Undo/Redo and import decisions",
+      "origin": "Controller native typing/key/UI actions with raw text observations; reviewer independently compares values.",
+      "result": "PASS",
+      "details": "Undo changes the latest edit; Redo returns exactly to edited text. The recorded Undo removed the last character and did not undo the complete appended string in one step. Cancel retains the exact edited source. Save before import persists the outgoing edit, confirmed after reload. Discard opens the incoming original source."
+    },
+    {
+      "topic": "Invalid source persistence",
+      "origin": "Actual UI AX and completed native project download.",
+      "result": "PASS",
+      "details": "Malformed Python remains in the downloaded file and is visible after narrow-file reopen. Run shows line 1 diagnostic and disabled Pause, without replacing the draft. No successful execution of malformed source is claimed."
+    },
+    {
+      "topic": "Canonical HTML download",
+      "origin": "Controller completed native download; reviewer read both native download path and shared copy, compared against main.html.",
+      "result": "PASS",
+      "sha256": "53e4db5f7933a9ecd690bdcfad43f4ea874a676220bea949cc71d292f6990c81",
+      "bytes": 12040793,
+      "details": "Full HTML bytes match the verified canonical build, not only the decoded runtime payload. The earlier raw-template startup failure remains preserved separately."
+    },
+    {
+      "topic": "Settings and geometry",
+      "origin": "Reviewer visually inspected wide and 320px screenshots; read native DOM bounds and focus/inert observations.",
+      "result": "PASS_WITH_SCOPE",
+      "details": "Three tabs, dialog and footer fit the viewport; 320px document scrollWidth is 320. Dialog x8,width304,right312,bottom560 within 320x568. Long content is internally scrollable; this does not assert every settings action is simultaneously fully visible. File menu right314,width250 fits. Escape restores avatar focus and removes inert. Support reports copied link; reviewer did not independently read the OS clipboard."
+    },
+    {
+      "topic": "Native callbacks",
+      "origin": "Controller native UI observations and completed diagnostic-file bytes.",
+      "result": "PASS_WITH_ENUMERATED_GAP",
+      "details": "Help and CAD models open after closing settings; diagnostics completed in the root tab and its bytes are retained. The file-save shortcut produced no download while settings was open. Native layout-reset result is not recorded in this packet; the actual main dispatcher was already checked by the separate independent in-memory integration probe."
+    },
+    {
+      "topic": "Help correction",
+      "origin": "Read-only exact five-string source diff against N123 checkpoint and comparison with previously reviewed implementations.",
+      "result": "SOURCE_REVIEW_PASS_REBUILD_PENDING",
+      "details": "Updates file-save/Ctrl+S to full backup with graphs and independent sources, routes settings/diagnostics to avatar, documents fragment duplication and Escape, four preview camera modes, robot-only return versus global Reset. It removes the obsolete statement forbidding full-file block transport without changing external clipboard policy. No runtime logic or gate policy changes."
+    }
+  ],
+  "limits": [
+    "Physical phone/touch was not tested; 320px viewport and pointer/keyboard operation are distinguished from a physical device.",
+    "Two iframe native download event timeouts remain unconfirmed there, despite successful browser-copy toast. Root-tab project, HTML and diagnostics native downloads completed and were independently read.",
+    "The browser protocol was performed by the controller; reviewer read the immutable evidence and actual files, not a second live browser run.",
+    "No native layout-reset callback observation is present yet. No claim that all 16 source contexts or all eight graphs were individually rendered/run.",
+    "The help correction postdates the inspected screenshots/build. Final exact candidate build, focused checks, full gates/CI, Sites parity, publication and owner acceptance remain separate."
+  ],
+  "productFindings": [],
+  "additionalFollowup": [
+    {
+      "id": "N45-UI-layout-reset",
+      "scope": "evidence",
+      "status": "PENDING_NATIVE_OBSERVATION",
+      "note": "Controller has been told the packet lacks an explicit real-layout reset observation; no source defect found."
+    }
+  ],
+  "reviewerWrites": [
+    "docs/execution/issue7-cloud/n45-ui-review.json"
+  ],
+  "reviewerProductOrTestWrites": false
+}

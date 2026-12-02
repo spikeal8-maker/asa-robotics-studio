@@ -1,0 +1,16 @@
+{"at":"2026-12-02T14:39:11.026Z","type":"run-start","runId":"2026-12-02T14-39-10-579Z-repository-19","gate":"repository","commit":"4ef4e22d3fefab80624755f4c9ef3e59c8f52217","sourceDigest":"94c2ef42f2344ad55eb4f021c2cc59fbdc8402596adaf72877d4ec49bf29ee54","dirty":true,"cache":"DISABLED","taskId":"studio-issue7"}
+{"at":"2026-12-02T14:39:11.027Z","type":"step-start","id":"policy-state-provenance","gate":"governance","command":["node","scripts/validate-governance.mjs"]}
+{"at":"2026-12-02T14:39:11.113Z","type":"step-end","id":"policy-state-provenance","gate":"governance","command":["node","scripts/validate-governance.mjs"],"status":"PASS","exitCode":0,"signal":null,"error":null,"elapsedMs":87,"stdoutBytes":254,"stderrBytes":0}
+{"at":"2026-12-02T14:39:11.114Z","type":"step-start","id":"governance-regressions","gate":"governance","command":["node","--test","qa/governance-v17.test.mjs"]}
+{"at":"2026-12-02T14:39:12.006Z","type":"step-end","id":"governance-regressions","gate":"governance","command":["node","--test","qa/governance-v17.test.mjs"],"status":"PASS","exitCode":0,"signal":null,"error":null,"elapsedMs":893,"stdoutBytes":2379,"stderrBytes":0}
+{"at":"2026-12-02T14:39:12.006Z","type":"step-start","id":"whitespace-javascript-syntax","gate":"code","command":["node","scripts/check-code.mjs"]}
+{"at":"2026-12-02T14:39:33.200Z","type":"step-end","id":"whitespace-javascript-syntax","gate":"code","command":["node","scripts/check-code.mjs"],"status":"PASS","exitCode":0,"signal":null,"error":null,"elapsedMs":21194,"stdoutBytes":175,"stderrBytes":0}
+{"at":"2026-12-02T14:39:33.201Z","type":"step-start","id":"standalone-provenance-regressions","gate":"code","command":["node","--test","qa/standalone-v17.test.mjs"]}
+{"at":"2026-12-02T14:39:33.401Z","type":"step-end","id":"standalone-provenance-regressions","gate":"code","command":["node","--test","qa/standalone-v17.test.mjs"],"status":"PASS","exitCode":0,"signal":null,"error":null,"elapsedMs":200,"stdoutBytes":466,"stderrBytes":0}
+{"at":"2026-12-02T14:39:33.402Z","type":"step-start","id":"standalone-build","gate":"code","command":["npm","run","build"]}
+{"at":"2026-12-02T14:39:37.957Z","type":"step-end","id":"standalone-build","gate":"code","command":["npm","run","build"],"status":"PASS","exitCode":0,"signal":null,"error":null,"elapsedMs":4555,"stdoutBytes":190,"stderrBytes":150}
+{"at":"2026-12-02T14:39:37.958Z","type":"step-start","id":"standalone-integrity","gate":"code","command":["node","scripts/check-standalone.mjs"]}
+{"at":"2026-12-02T14:39:38.571Z","type":"step-end","id":"standalone-integrity","gate":"code","command":["node","scripts/check-standalone.mjs"],"status":"PASS","exitCode":0,"signal":null,"error":null,"elapsedMs":613,"stdoutBytes":389,"stderrBytes":0}
+{"at":"2026-12-02T14:39:38.572Z","type":"step-start","id":"all-executable-tests","gate":"simulation","command":["npm","test"]}
+{"at":"2026-12-02T14:43:49.936Z","type":"step-end","id":"all-executable-tests","gate":"simulation","command":["npm","test"],"status":"FAIL","exitCode":1,"signal":null,"error":null,"elapsedMs":251364,"stdoutBytes":110029,"stderrBytes":410}
+{"at":"2026-12-02T14:43:50.370Z","type":"run-end","status":"FAIL","elapsedMs":279790,"sourceChangedDuringRun":false}

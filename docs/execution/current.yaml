@@ -13,7 +13,7 @@
       "summary": "Finish existing delivery then implement new Studio UX without personal devices. Full own-project file and internal block duplication are explicitly requested product behavior; all gates, Git and release controls stay unchanged."
     },
     "requirements": "https://github.com/spikeal8-maker/asa-robotics-studio/issues/7",
-    "checkpoint": "N1–N3 completion checkpoint: native duplicate placement/Undo/cancel, per-preview cameras and robot-only Home, complete installed sensor HUD verified by scoped tests, independent reviews and actual wide/320px UI. Observed narrow HUD overflow and collapsed specificity defects repaired and retested. Exact code and evidence are in this enclosing Git commit; PR #8 records the resolved commit SHA. N4/N5 are implemented and independently reviewed in isolated worktrees; integrate and verify native full-file/settings paths next. Existing public Site remains verified version 27."
+    "checkpoint": "N1–N5 integrated and independently reviewed; native full-project files preserve sixteen text contexts and eight graphs; final wide/320+ responsive UI, Home vs Reset, cameras, diagnostics/settings and exact clean HTML download checked. N6 bounded resources and N7 preservation map are frozen. Three extracted legacy QA dependency failures were preserved and repaired with unchanged assertions: editor-v10 22/22, robot-start-v18 29/29, program-editor-v24 34/34. Additional profiles v19–v23 passed; v24 retained 342 PASS plus the eight subsequently repaired cases, including all 246 physical example executions; v25 100/100 and v26 91/91 PASS. Fresh code gate PASS on source efa42cdc and unchanged c35 HTML. This is the implementation checkpoint; mandatory complete repository gate, exact checkpoint CI and existing-Sites publication still follow. Existing public Site remains version27."
   },
   "program": {
     "controller": "root",
@@ -40,19 +40,19 @@
       {
         "id": "N4",
         "owner": "root",
-        "status": "in_progress",
+        "status": "completed",
         "goal": "Complete own-project file Save/Open with preserved source banks, guarded async restore and clean standalone HTML download."
       },
       {
         "id": "N5",
         "owner": "root",
-        "status": "in_progress",
+        "status": "completed",
         "goal": "Avatar settings, accurate developer page and verified project/support destinations."
       },
       {
         "id": "N6",
         "owner": "root",
-        "status": "pending",
+        "status": "in_progress",
         "goal": "Integrated focused/full gates, independent review, real UI wide/narrow journeys, exact CI and existing-site release."
       }
     ]
@@ -72,7 +72,7 @@
       "lastObservedCommit": "4695dc0d20111d2f3cd7af21f48d8536991dc2bf",
       "policy": "Independent history; synchronize exact source blobs and main.html. dist is generated only in the Sites source checkout. Never rebase these histories onto each other.",
       "observationMethod": "Fresh direct GitHub ref readback; PR4 and PR6 merged true. Clean new issue7 worktree at the exact released commit; old generated preview files preserved in previous worktree.",
-      "lastObservedAt": "2026-12-02T13:04:34.684Z"
+      "lastObservedAt": "2026-12-02T14:27:27.550Z"
     },
     "upstreamRules": {
       "repository": "spikeal8-maker/asa-lab",
@@ -86,9 +86,9 @@
     ],
     "last_known": {
       "gate:repository": {
-        "commit": "a7a4ffeb4e31584286120597e43152562e983879",
-        "conclusion": "success",
-        "runId": 46888697698
+        "commit": "4ef4e22d3fefab80624755f4c9ef3e59c8f52217",
+        "conclusion": "failure",
+        "runId": 46896816233
       }
     }
   },
@@ -455,6 +455,20 @@
       "completedBy": "docs/execution/issue5-cloud/published-v27/release.json"
     },
     "issue7": {
+      "stage": "N1–N5 integrated, reviewed implementation checkpoint; N6 exact full gate/CI/release pending",
+      "parentCommit": "4ef4e22d3fefab80624755f4c9ef3e59c8f52217",
+      "buildSha256": "c35eaab34f22d5e8e91525e6a32016f8fada0854025b9ffb6781bbe5e7ebf629",
+      "sourceDigest": "efa42cdc0c3601cb9f61af6cc074e2efe9727b3502ce89978d70b4defc13cc71",
+      "pullRequest": "https://github.com/spikeal8-maker/asa-robotics-studio/pull/8",
+      "review": "Scoped code, QA migrations, final native UI and bounded N6 independent PASS; receipts under issue7-cloud",
+      "browserEvidence": "docs/execution/issue7-cloud/n45-final-ui/receipt.json",
+      "responsiveEvidence": "qa/responsive-layout-v24.json",
+      "preservationMap": "docs/execution/issue7-cloud/preservation-addendum.json",
+      "canonicalFinalGate": "Two repository attempts and one remaining-profile run exposed three obsolete extracted QA dependencies. Focused repairs22/22,29/29,34/34 PASS; old assertions retained. v19–v23 PASS; v24 other342 PASS including246 physical executions; v25 100/100 and v26 91/91 PASS. Final complete repository rerun and exact checkpoint CI remain pending.",
+      "published": false,
+      "ownerAccepted": "NOT_RUN"
+    },
+    "issue7PreviousCheckpoint": {
       "stage": "N1–N3 candidate checkpoint; N4/N5 integration next",
       "parentCommit": "a7a4ffeb4e31584286120597e43152562e983879",
       "buildSha256": "3e4defaa5481b4deda66eb8dfc44d41de961e1c1c8ecf97e961a7c6b3c50d6eb",
@@ -469,7 +483,7 @@
   },
   "nextAllowedTask": {
     "scope": "studio",
-    "task": "Implement Issue #7 bounded slices N1–N5 in isolated worktrees with one editor per common file. Preserve released #3/#5 behavior. Root integrates reviewed exact diffs and source-bound main.html; each coherent slice is committed and pushed before continuation. Complete N6 exact-CI and existing-site release. Missing confirmed social/donation URLs affect only those links.",
+    "task": "Finish frozen combined repository gate and independent final evidence review, commit/push exact candidate and verify CI, synchronize exact blobs with independent existing Sites history, then publish to unchanged public audience and verify live. ASA Lab dependency-admission blocker stays separate.",
     "entrypoint": "START_HERE_FOR_AI.md",
     "currentState": "docs/execution/current.yaml"
   },

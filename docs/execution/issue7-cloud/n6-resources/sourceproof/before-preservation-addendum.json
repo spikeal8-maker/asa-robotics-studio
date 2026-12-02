@@ -1,0 +1,960 @@
+{
+  "schemaVersion": 1,
+  "kind": "studio-issue7-preservation-addendum",
+  "status": "SCOPED_MODULE_BINDINGS_RECORDED_INTEGRATION_PENDING",
+  "recordedAtUtc": "2026-12-02T13:54:38.467483+00:00",
+  "issue": "https://github.com/spikeal8-maker/asa-robotics-studio/issues/7",
+  "binding": {
+    "baseReleasedCommit": "4695dc0d20111d2f3cd7af21f48d8536991dc2bf",
+    "integrationCommitNotYetRecorded": true,
+    "integrationCommit": null,
+    "integrationSourceDigest": null,
+    "integrationHtmlSha256": null,
+    "integrationCi": null,
+    "reason": "Each hash is a frozen isolated slice. The controller will record the exact enclosing integrated commit, complete source/build digest, CI and release after actual checks; no future self SHA is guessed.",
+    "integrationScope": "Combined Issue7 N1–N5 source/build delivery; a narrower N1–N3 checkpoint does not assign this final binding."
+  },
+  "preflight": {
+    "mode": "RECOVERY_REQUIRED",
+    "scope": "governance",
+    "blockers": [],
+    "reasons": [
+      "Existing changes must be classified and preserved before a new bounded slice"
+    ],
+    "authorization": "Controller assigned only these two new docs after known work classification. No existing source/state/map is modified."
+  },
+  "inheritedBaseline": {
+    "maps": [
+      {
+        "path": "docs/execution/issue5-cloud/control-scenes-v25.json",
+        "sha256": "49b735286464216d6cb7ab272ecaa3b848c583cc0ca50078f2382e6cf0279209",
+        "bytes": 463940
+      },
+      {
+        "path": "docs/execution/issue5-cloud/studio-preservation-map-v25.md",
+        "sha256": "424a4013342ceb9eca3dc9313567e758d653311d738db3958aecfa7a1564ef00",
+        "bytes": 27999
+      }
+    ],
+    "historicalSourceBindingCount": 246,
+    "catalogCounts": {
+      "fields": 37,
+      "programs": 61,
+      "objects": 41
+    },
+    "resourceSets": [
+      {
+        "path": "assets/cad",
+        "fileCount": 34,
+        "digestSha256": "731854d83380827307c9324e1e09567a6b94c53d85837cf8482adb8f3d2eb6a6"
+      },
+      {
+        "path": "assets/fabrication",
+        "fileCount": 16,
+        "digestSha256": "f1a7fec1e65dadc2cbec81bb94e09384ae98211dc46b2e189b64d97b8bcba298"
+      },
+      {
+        "path": "assets/wheels-v6",
+        "fileCount": 16,
+        "digestSha256": "87934cdec931fcb85ae193fdc095effbe908fcdf90d78259002aef8e3897db68"
+      },
+      {
+        "path": "assets/round-v8",
+        "fileCount": 14,
+        "digestSha256": "407c034225970612ccfaa23770795ae803b30d351fc48281bf696bd3ac557b50"
+      },
+      {
+        "path": "assets/round-v9",
+        "fileCount": 14,
+        "digestSha256": "47d764bb9bbe45be7acbb7758f00ead05980738ba169613b954932cfd03e925e"
+      },
+      {
+        "path": "assets/user-chassis",
+        "fileCount": 113,
+        "digestSha256": "30e85368efb546a21c0e8ed1c8251de10aacc0b45734798d657064ff2a3f551c"
+      },
+      {
+        "path": "assets/wheel-v21",
+        "fileCount": 12,
+        "digestSha256": "2fcfee9d5d04d6b5322aca90704f7e50aa86f645217b8c735f97103d791347f9"
+      },
+      {
+        "path": "assets/asa-lab-v14",
+        "fileCount": 19,
+        "digestSha256": "aae2b7f2c88a8d4a446b74b6f86561f1a21a2de94fcf4a257c7b0d1f4f601d18"
+      },
+      {
+        "path": "assets/asa-lab-v15",
+        "fileCount": 8,
+        "digestSha256": "a5f0abbceea81bbcc9131bd9dd662bd381c23dcd024ae8d2b742d03794432f60"
+      },
+      {
+        "path": "assets/asa-lab-v17",
+        "fileCount": 36,
+        "digestSha256": "758e9aca924db485520e10e459083ccbe18a59233ca739d367ed56ea06d2ba82"
+      },
+      {
+        "path": "assets/licenses",
+        "fileCount": 9,
+        "digestSha256": "0ca80e4a389b7167d0c4b820c33566c4bb80f6dbc8778f4d2c0cb42e142e0d61"
+      },
+      {
+        "path": "assets/reference-fields-v13",
+        "fileCount": 6,
+        "digestSha256": "49eee4ca995c91d21c28388b799ab35ac7a271d37372b06351102faa7122a950"
+      },
+      {
+        "path": "assets/previews",
+        "fileCount": 20,
+        "digestSha256": "1ee6e7640665d94746f1657261dc0966675d431a60b39cecc44c7f3cfcd3fdab"
+      }
+    ],
+    "freshByteVerification": {
+      "method": "Read current bytes for all inherited resource files; invoke actual getComponentFabricationFiles for user/round, decompress each real gzip payload and compare its bytes SHA-256 with the historical S7 routes. No generator, renderer or simulation test run.",
+      "resourceFiles": 317,
+      "resourceBytes": 59340929,
+      "fabricationPayloads": 36,
+      "fabricationBytes": 8882055,
+      "mismatch": [],
+      "resourceListDigest": "a5053a6da4d751147ce0820524f84382c964f1a6915b8a41173f4870b8eef2b5",
+      "fabricationListDigest": "3c95728c26e410371398d4d4e7877da1b663b8b7b5fce009f9400e9328f78455",
+      "resourceSourceMapSha256": "49b735286464216d6cb7ab272ecaa3b848c583cc0ca50078f2382e6cf0279209",
+      "digestDefinitions": {
+        "resourceListDigest": "SHA-256 of compact JSON.stringify array in inherited resourceSets/files order; each record keys are path, sha256, bytes.",
+        "fabricationListDigest": "SHA-256 of compact JSON.stringify array in inherited fabricationUiRoutes kit/component/file order; each record keys are kit, id, filename, sha256, bytes."
+      }
+    },
+    "historicalBindingsAreNotRetagged": true,
+    "modifiedIssue7ModulesHaveSeparateBindings": true
+  },
+  "sourceSnapshots": {
+    "N1": {
+      "originWorktree": "/workspace/scratch/1433fe7b14d1/studio-issue7-blocks",
+      "sources": [
+        {
+          "path": "src/program-student-policy-v17.js",
+          "sha256": "dbd5e8d09f835fee4cef6e4546585aaced9eecb85e808b0ff1fab1bc2668ccac",
+          "bytes": 3095,
+          "verifiedAgainstFrozenWorktree": true
+        },
+        {
+          "path": "src/scratch-workspace-v15.js",
+          "sha256": "ee4d9de049f152a1d8286c545f97cb4d2fb45928157ae6ba564783040e81ee87",
+          "bytes": 21459,
+          "verifiedAgainstFrozenWorktree": true
+        },
+        {
+          "path": "src/scratch-duplicate-v26.js",
+          "sha256": "7bead8f5971f14e1d6ede2ad9e832885815c2ac185e5e22a730de6c3ee965339",
+          "bytes": 14504,
+          "verifiedAgainstFrozenWorktree": true
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/execution/issue7-cloud/n1/handoff.json",
+          "sha256": "c5c376c238fdab8f8b997b28935c34b922aee093678ab84e848a9db7ecf0548f",
+          "bytes": 4684
+        },
+        {
+          "path": "docs/execution/issue7-cloud/n1/before.json",
+          "sha256": "edbf3a7bfa903d4bc4d010dacadd2ac0fb762a5d5cf2ea8173f7b0b9a7df08ca",
+          "bytes": 2305
+        },
+        {
+          "path": "docs/execution/issue7-cloud/n1-review.json",
+          "sha256": "4b11c6f146407a6749c80e859e5a15d202e1b1cdcbb4879653646e606dc08857",
+          "bytes": 8592
+        }
+      ],
+      "focused": {
+        "passed": 16,
+        "failed": 0
+      },
+      "adjacent": {
+        "passed": 38,
+        "failed": 0
+      },
+      "independentReview": "N1_SCOPED_SOURCE_REVIEW_PASS_NATIVE_BROWSER_AND_RELEASE_PENDING"
+    },
+    "N2": {
+      "originWorktree": "/workspace/scratch/1433fe7b14d1/studio-issue7-camera",
+      "sources": [
+        {
+          "path": "src/main.js",
+          "sha256": "584c6325483de2430aa8c05e55b6edc7cadb8b5a0125ab5ade82958ff2c72f5c",
+          "bytes": 137071,
+          "verifiedAgainstFrozenWorktree": true
+        },
+        {
+          "path": "src/scene.js",
+          "sha256": "61d6f6b5b9b9c77443e6ea26ce7ef351d7095ef7a84b6c5df08946f16d80a188",
+          "bytes": 105395,
+          "verifiedAgainstFrozenWorktree": true
+        },
+        {
+          "path": "src/field-camera-v17.js",
+          "sha256": "37db7328aed5af331c1120ef15320fc2f8f5869bd5de646daa244d8e3c4f375d",
+          "bytes": 2690,
+          "verifiedAgainstFrozenWorktree": true
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/execution/issue7-cloud/n2-review.json",
+          "sha256": "18e84ccd0bf483d9355e56b314439ed18a2d25fc7babe693c81bb19a4a1d9df0",
+          "bytes": 7197
+        }
+      ],
+      "focused": {
+        "passed": 8,
+        "failed": 0
+      },
+      "adjacent": "50 prior adjacent checks are historical, not a new run of the final source.",
+      "independentReview": "N2_SCOPED_SOURCE_REVIEW_PASS_HEADER_INTEGRATION_UI_AND_RELEASE_PENDING",
+      "scope": "main.js is the isolated N2 host snapshot, not an integrated-final main.js hash."
+    },
+    "N3": {
+      "originWorktree": "/workspace/scratch/1433fe7b14d1/studio-issue7-telemetry",
+      "sources": [
+        {
+          "path": "src/observation-panels-v23.js",
+          "sha256": "3ffe29d6e10c3dae318159fa5280cbc9ac66d62b8544fa9a1efde5f1ff20875c",
+          "bytes": 23437,
+          "verifiedAgainstFrozenWorktree": true
+        },
+        {
+          "path": "src/observation-panels-v23.css",
+          "sha256": "ce235cf82d4d88ea8630e13f1ba6e86a4673a5fd32325f90e1d8341a26a36ba3",
+          "bytes": 7892,
+          "verifiedAgainstFrozenWorktree": true
+        },
+        {
+          "path": "src/program-simple-v16.js",
+          "sha256": "688660c6de8aed9a14ab0330d6c4992af8953ddc3516f611048736fe2be3ac17",
+          "bytes": 9639,
+          "verifiedAgainstFrozenWorktree": true
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/execution/issue7-cloud/n3/handoff.json",
+          "sha256": "6ac0566066caa9c6ea01819caa9d5decec812419d7b74abc105a29903b9b2d43",
+          "bytes": 15032
+        },
+        {
+          "path": "docs/execution/issue7-cloud/n3-review.json",
+          "sha256": "7d4785c66e715c41546ead186c67c50e24cef1d087b1faa2f05120cace2d0700",
+          "bytes": 16990
+        },
+        {
+          "path": "docs/execution/issue7-cloud/n3-hud-review.json",
+          "sha256": "65f7f5d49d31da728f3e07980d55a2139b5e158ad4255defd0ab8c9ce8fd8832",
+          "bytes": 10457
+        },
+        {
+          "path": "docs/execution/issue7-cloud/n3-hud-collapsed-review.json",
+          "sha256": "3a7b4ecf328fd1b3d874f9adefad4c3788832527573cb5c0f9792d03f5f4d696",
+          "bytes": 6575
+        }
+      ],
+      "historicalSourceBindings": [
+        {
+          "path": "src/observation-panels-v23.js",
+          "sha256": "7331abed9cc41c594bc20d55a37395eea6a519c4cb64748149cb8ea85f72252e",
+          "bytes": 22930
+        },
+        {
+          "path": "src/observation-panels-v23.css",
+          "sha256": "9462f58ee6d5ca5b1d62e9de6351192cd6f7f6bdf4a243f6f8dfb7aa1adef765",
+          "bytes": 6957
+        },
+        {
+          "path": "src/program-simple-v16.js",
+          "sha256": "688660c6de8aed9a14ab0330d6c4992af8953ddc3516f611048736fe2be3ac17",
+          "bytes": 9639
+        }
+      ],
+      "initialReviewedCases": {
+        "passed": 76,
+        "failed": 0,
+        "status": "HISTORICAL_ORIGINAL_HUD"
+      },
+      "finalRepairRerun": {
+        "passed": 29,
+        "failed": 0
+      },
+      "unchangedAdjacentRetained": {
+        "passed": 49,
+        "failed": 0,
+        "status": "PRIOR_SOURCE_BOUND_REPORTS_NOT_A_NEW_78_CASE_RUN"
+      },
+      "independentReviews": [
+        "N3_SCOPED_SOURCE_REVIEW_PASS_NATIVE_BROWSER_AND_RELEASE_PENDING",
+        "N3_HUD_REPAIR_SCOPED_CODE_REVIEW_PASS_REAL_GEOMETRY_RETEST_PENDING",
+        "N3_COLLAPSED_CSS_SCOPED_CODE_REVIEW_PASS_RENDERED_RETEST_PENDING"
+      ],
+      "browserRetake": "CONTROLLER_REPORTED_FINAL_EXPANDED_AND_COLLAPSED_PASS; historical review documents retain their original pending wording"
+    },
+    "N4": {
+      "originWorktree": "/workspace/scratch/1433fe7b14d1/studio-issue7-files",
+      "sources": [
+        {
+          "path": "src/project-file-v26.js",
+          "sha256": "4d49184235d6908ca80e9605cd88e3945d977eeae6902bf93cf0c027bb7d0b6b",
+          "bytes": 9430,
+          "verifiedAgainstFrozenWorktree": true
+        },
+        {
+          "path": "src/main.js",
+          "sha256": "6904b8c906f077ffb436f2a38fbcc369f2678a6afe318acbe0160cb50fcd04c1",
+          "bytes": 139104,
+          "verifiedAgainstFrozenWorktree": true
+        },
+        {
+          "path": "build.mjs",
+          "sha256": "76d017b34591c2782644b913cf1465c5b8ec0e9641fd3ad798e61fb68b69dad9",
+          "bytes": 5712,
+          "verifiedAgainstFrozenWorktree": true
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/execution/issue7-cloud/n4-review.json",
+          "sha256": "9ef9ca98482c800c412ff3b3fad492063e6cde4e846a85114090e299d828ee34",
+          "bytes": 16316
+        }
+      ],
+      "focused": {
+        "passed": 46,
+        "failed": 0,
+        "breakdown": {
+          "projectFile": 27,
+          "legacyTransitions": 15,
+          "standaloneBootstrap": 4
+        }
+      },
+      "independentReview": "N4_SCOPED_SOURCE_AND_BOUNDARY_REVIEW_PASS_NATIVE_FILE_UI_AND_RELEASE_PENDING",
+      "isolatedBuild": {
+        "sourceDigest": "055ae39b9ac619ac7bb8701facd5d700fe1e43e3d4117a0c78a8114544e78874",
+        "sourceCount": 713,
+        "html": {
+          "sha256": "6385f7fcece73595c053de32034b56dfd7c810f9173817d9e7bfdf0fa96e23f2",
+          "bytes": 11896119
+        },
+        "identicalHtmlCopies": 4,
+        "status": "SCOPED_ISOLATED_BUILD_NOT_FINAL_INTEGRATION"
+      },
+      "scope": "main.js is the isolated N4 host snapshot. Native file UI remains a separate controller check."
+    },
+    "N5": {
+      "originWorktree": "/workspace/scratch/1433fe7b14d1/studio-issue7-settings",
+      "sources": [
+        {
+          "path": "src/studio-settings-v26.js",
+          "sha256": "5889b64f82828f98ef67154d4498bbd62b1adeebc2e046040fa9124e4d062941",
+          "bytes": 13296,
+          "verifiedAgainstFrozenWorktree": true
+        },
+        {
+          "path": "src/studio-settings-v26.css",
+          "sha256": "54309d24a1cd1c0ba4b27314d7cee9285d83e3fe4fc78524cbab36295ec37942",
+          "bytes": 6796,
+          "verifiedAgainstFrozenWorktree": true
+        }
+      ],
+      "evidence": [
+        {
+          "path": "docs/execution/issue7-cloud/n5-review.json",
+          "sha256": "9d3765a0a8859e2f3e4a5e4da4a78de074ea68427cdc21971de67030629c3892",
+          "bytes": 8300
+        },
+        {
+          "path": "/workspace/scratch/1433fe7b14d1/studio-issue7-settings/.openai/.local/issue7-n5/handoff-receipt.json",
+          "sha256": "a2887eea3913f8bc752924d23d7de830472058978c59f05857f634926ce41178",
+          "bytes": 5607
+        }
+      ],
+      "focused": {
+        "passed": 16,
+        "failed": 0
+      },
+      "independentReview": "N5_SCOPED_UI_MODULE_REVIEW_PASS_HOST_INTEGRATION_AND_BROWSER_PENDING",
+      "scope": "Dialog/avatar and CSS only; root owns host dispatch and integrated browser geometry."
+    }
+  },
+  "preservationMap": [
+    {
+      "id": "native-fragment",
+      "slice": "N1",
+      "modules": [
+        "src/scratch-duplicate-v26.js",
+        "src/scratch-workspace-v15.js",
+        "src/program-student-policy-v17.js"
+      ],
+      "ids": [
+        "blockDuplicate",
+        "robot_start",
+        "robot_forever",
+        "asa_setup",
+        "asa_loop"
+      ],
+      "preserve": "«Дублировать фрагмент» копирует выбранный блок, вложенные блоки и продолжение. Native block/shadow IDs новые; оригинал, поля, комментарии и позиции сохраняются. Контейнеры начала/цикла неизменяемы. Native drag/snap при текущем zoom и одна группа Undo/Redo.",
+      "verification": [
+        "qa/program-duplicate-v26.test.mjs",
+        "qa/program-ui-v17.test.mjs",
+        "qa/program-input-v24.test.mjs",
+        "qa/program-scratch-v15.test.mjs"
+      ],
+      "status": "54 scoped cases PASS; independent review PASS; controller native UI observations separate"
+    },
+    {
+      "id": "pending-fragment-lifecycle",
+      "slice": "N1",
+      "modules": [
+        "src/scratch-duplicate-v26.js",
+        "src/scratch-workspace-v15.js"
+      ],
+      "ids": [
+        "pending",
+        "flush",
+        "dispose",
+        "Escape",
+        "pointercancel"
+      ],
+      "preserve": "Копия предварительная до размещения. Escape, отмена, выход/потеря указателя, blur, dispose и flush отменяют её, сохраняя исходный граф и прежние Undo/Redo. Save сообщает об отмене непроставленной копии. Клавиатура и pointer/touch используют одну транзакцию; внешний clipboard ограничен.",
+      "verification": [
+        "qa/program-duplicate-v26.test.mjs"
+      ],
+      "status": "Native DOM/pointer/keyboard PASS; physical touch NOT_RUN"
+    },
+    {
+      "id": "preview-cameras",
+      "slice": "N2",
+      "modules": [
+        "src/field-camera-v17.js",
+        "src/scene.js",
+        "src/main.js",
+        "src/observation-panels-v23.js"
+      ],
+      "ids": [
+        "top",
+        "perspective",
+        "robot",
+        "follow",
+        "layout.previewCameras",
+        "field",
+        "robot",
+        "electronics",
+        "program"
+      ],
+      "preserve": "Четыре камеры; top по умолчанию. Отдельное сохранённое значение у каждого tab/slot 0–1. robot приближает один раз, follow следует за позой. Ручная навигация и double-click выходят из follow и синхронизируют host. Пересоздание/скрытие вида не заменяет проект. Старый явный выбор содержимого сохраняется; только известный старый неявный default мигрирует на Программа над Роботом.",
+      "verification": [
+        "qa/preview-camera-v26.test.mjs",
+        "qa/preview-header-v26.test.mjs"
+      ],
+      "status": "8 focused cases and independent review PASS; final combined acceptance separate"
+    },
+    {
+      "id": "robot-only-home",
+      "slice": "N2",
+      "modules": [
+        "src/main.js",
+        "src/field-start-v18.js",
+        "src/field-lock-v19.js",
+        "src/physics.js",
+        "src/pen-strokes-v16.js"
+      ],
+      "ids": [
+        "returnRobotFromPreviewV26",
+        "returnRobotToStartV18",
+        "baselineObjects",
+        "penStrokes",
+        "penStrokeSerial"
+      ],
+      "preserve": "Home останавливает выполнение и соблюдает прежний замок/start/surface placement. Текущие сдвинутые предметы и авторский baselineObjects сохраняются. Завершённые штрихи/serial пера сохраняются без активного контакта. Общий Reset продолжает восстанавливать авторскую сцену. Механика и частота датчиков не меняются.",
+      "verification": [
+        "qa/preview-camera-v26.test.mjs",
+        "qa/robot-start-v18.test.mjs",
+        "qa/field-authoring-v24.test.mjs"
+      ],
+      "status": "Scoped source review PASS; controller Home/Reset UI observations recorded separately"
+    },
+    {
+      "id": "wheel-telemetry",
+      "slice": "N3",
+      "modules": [
+        "src/observation-panels-v23.js",
+        "src/program-simple-v16.js",
+        "src/motor-telemetry-v19.js",
+        "src/program-runtime-v14.js"
+      ],
+      "ids": [
+        "left-turns",
+        "right-turns",
+        "left-angle",
+        "right-angle",
+        "left-pulses",
+        "right-pulses",
+        "left-rpm",
+        "right-rpm",
+        "left-power",
+        "right-power",
+        "robot_motor_angle"
+      ],
+      "preserve": "Знаковые обороты, градусы, импульсы и текущие об/мин берутся из motorTelemetry. Мощность в Вт явно оценочная. Raw value отделён от округления текста; 360° = один оборот. Pause/Stop сохраняют накопленную позицию, Reset задаёт начало. Blocks/Python/C++ читают тот же контракт; существующая Arduino float32-конверсия указана явно.",
+      "verification": [
+        "qa/sensor-observation-v26.test.mjs",
+        "qa/motor-telemetry-v19.test.mjs",
+        "qa/program-feedback-v20.test.mjs"
+      ],
+      "status": "Six real-physics user/round × blocks/python/cpp forward/reverse runs exceed 105 turns; final repair suite 29 PASS"
+    },
+    {
+      "id": "installed-sensors",
+      "slice": "N3",
+      "modules": [
+        "src/observation-panels-v23.js",
+        "src/line-sensor-v18.js",
+        "src/line-sensor-v19.js",
+        "src/manipulator-inputs-v20.js",
+        "src/program-runtime-v14.js"
+      ],
+      "ids": [
+        "distance",
+        "distance-model-status",
+        "line-{i}-reflection",
+        "line-{i}-analog",
+        "line-{i}-digital",
+        "color-r",
+        "color-g",
+        "color-b",
+        "keyboard",
+        "pointer-available",
+        "pointer-x",
+        "pointer-y"
+      ],
+      "preserve": "Только установленные поддерживаемые capabilities. Дальность/указатель — см; R и AO — разные 0–1023 величины с обратной полярностью; DO/логическая линия цифровые; RGB 0–255. Недоступность и отключение объясняются; запасные 999 или 1023/false не выдаются за измерение. Клавиатура/указатель и обесточенное геометрическое наблюдение честно виртуальные. Field X/Y соответствует world X/Z.",
+      "verification": [
+        "qa/sensor-observation-v26.test.mjs",
+        "qa/analog-sensor-v18.test.mjs",
+        "qa/observation-panels-v23.test.mjs"
+      ],
+      "status": "Shared runtime/pin/physics contract; no solver, calibrated hardware or optical-frequency claim"
+    },
+    {
+      "id": "bounded-hud",
+      "slice": "N3",
+      "modules": [
+        "src/observation-panels-v23.js",
+        "src/observation-panels-v23.css"
+      ],
+      "ids": [
+        "observation-summary-v23",
+        "data-preview-summary",
+        "preview-card"
+      ],
+      "preserve": "Подписанная scrollable область показателей ограничена размером окна; развернутая модель остаётся видимой. Клавиши прокрутки HUD не превращаются в управление роботом. Свернутое окно сохраняет доступность header/actions; скрытый canvas имеет нулевую высоту намеренно.",
+      "verification": [
+        "qa/preview-header-v26.test.mjs",
+        "qa/observation-panels-v23.test.mjs"
+      ],
+      "status": "Final CSS ce235…: 29 rerun PASS; code review PASS; controller expanded/collapsed geometry retake PASS. Earlier FAIL retained"
+    },
+    {
+      "id": "complete-file",
+      "slice": "N4",
+      "modules": [
+        "src/project-file-v26.js",
+        "src/main.js"
+      ],
+      "ids": [
+        "ASA-Robotics-Studio-Project",
+        "version:1",
+        ".asa-project.json",
+        "ASA-Robotics-Studio",
+        "version:19",
+        "projectData",
+        "robotProgramBank"
+      ],
+      "preserve": "Envelope v1 содержит полный native v19: поле/растр/разметку/предметы, авторскую сборку/выключатели/схему, активную программу/банки, view/layout. Сохраняются 16 независимых текстовых и 8 графовых контекстов, IDs/comments/positions и ошибочный авторский текст. Частичные preview maps отвергаются. Исторический workspace:null/pattern не материализуется. Полный собственный backup явно разрешён Issue7; внешний block clipboard отдельно ограничен.",
+      "verification": [
+        "qa/project-file-v26.test.mjs"
+      ],
+      "status": "27 file/module/handler checks PASS; native picker/download/reopen UI pending"
+    },
+    {
+      "id": "file-transactions",
+      "slice": "N4",
+      "modules": [
+        "src/main.js",
+        "src/project-file-v26.js",
+        "src/project-saved-state-v25.js",
+        "src/project-confirmation-v25.js",
+        "src/project-shortcuts-v17.js"
+      ],
+      "ids": [
+        "downloadProjectFileV26",
+        "saveProject",
+        "importProjectFileV26",
+        "importProjectSequenceV26",
+        "savedProjectGuardV25"
+      ],
+      "preserve": "Flush видимых и скрытых редакторов предшествует файлу. Запрос download не доказывает запись на диск. Только успешный browser Save продвигает baseline; quota не мешает файлу и не снимает dirty, исключение download не объявляет Save. Валидация/image preload до all-project guard; Save сохраняет исходящий документ, входящий требует отдельного Save. Старые text/image completion не заменяют новый запрос. Invalid file не выполняет переход; импорт не запускает программу.",
+      "verification": [
+        "qa/project-file-v26.test.mjs",
+        "qa/project-transitions-v25.test.mjs"
+      ],
+      "status": "Actual handlers + real DOM/guard/physics PASS; all 15 prior transition cases retained"
+    },
+    {
+      "id": "immutable-html",
+      "slice": "N4",
+      "modules": [
+        "build.mjs",
+        "src/index.html",
+        "src/main.js"
+      ],
+      "ids": [
+        "__ASA_PACKED_RUNTIME_V26__",
+        "__ASA_BOOTSTRAP_V26__",
+        "asa-payload-v15",
+        "window.__ASA_CLEAN_HTML",
+        "downloadStandaloneV26"
+      ],
+      "preserve": "Канонический HTML восстанавливается из immutable source template, точного packed payload и текста bootstrap, захваченного синхронно до await. Runtime DOM/cloud overlay не экспортируются. Native gzip и fflate fallback сохранены. Actual download использует чистый snapshot и отказывает при его отсутствии.",
+      "verification": [
+        "qa/standalone-download-v26.test.mjs",
+        "scripts/standalone-evidence.mjs"
+      ],
+      "status": "4 actual bootstrap/download checks PASS; four byte-identical HTML copies; isolated N4 build only"
+    },
+    {
+      "id": "settings-lifecycle",
+      "slice": "N5",
+      "modules": [
+        "src/studio-settings-v26.js",
+        "src/studio-settings-v26.css"
+      ],
+      "ids": [
+        "settings",
+        "developer",
+        "support",
+        "layout-reset",
+        "models",
+        "help",
+        "download-diagnostics",
+        "studioUserAvatarMarkupV26",
+        "createStudioSettingsV26"
+      ],
+      "preserve": "Нейтральная локальная аватарка открывает настройки без вывода об аккаунте/auth. Сохраняются доступные вкладки, inert background, focus return, Escape/backdrop/dispose, один dialog и cleanup. Host action вызывается один раз после закрытия. Late clipboard completion не воздействует на новую сессию.",
+      "verification": [
+        "qa/studio-settings-v26.test.mjs"
+      ],
+      "status": "16 DOM checks and independent module review PASS; integrated host/browser pending"
+    },
+    {
+      "id": "developer-support",
+      "slice": "N5",
+      "modules": [
+        "src/studio-settings-v26.js"
+      ],
+      "ids": [
+        "STUDIO_SETTINGS_LINKS_V26",
+        "STUDIO_SETTINGS_TABS_V26"
+      ],
+      "preserve": "Данные владельца: Александр Сергеевич Аликин / Alexander Sergeevich Alikin; Москва, Школа №1580, преподавание, робототехника, проектно-исследовательская работа, образовательные программы и бизнес. Только подтверждённые GitHub/Studio/Lab/Issues/site URL. Share с ручным fallback. Социальные и донатные URL неизвестны; не выдумывать логин, оплату или назначения.",
+      "verification": [
+        "qa/studio-settings-v26.test.mjs",
+        "docs/execution/issue7-cloud/n5-review.json"
+      ],
+      "status": "Content/module review PASS; no external messages, payments or account mutations"
+    },
+    {
+      "id": "inherited-resources",
+      "slice": "N7",
+      "modules": [
+        "docs/execution/issue5-cloud/control-scenes-v25.json",
+        "docs/execution/issue5-cloud/studio-preservation-map-v25.md"
+      ],
+      "ids": [
+        "37 fields",
+        "61 programs",
+        "41 objects",
+        "317 resource files",
+        "36 fabrication payloads"
+      ],
+      "preserve": "Прежние ID/модели/материалы/геометрия креплений/массы/контакты/оптика/изготовительные файлы сохраняются. 246 source bindings остаются историческим снимком; изменённые Issue7 модули имеют новые scoped bindings здесь. Ресурсные записи не дублируются.",
+      "verification": [
+        "Current bytes of all 317 resources versus old map",
+        "Actual getComponentFabricationFiles user/round: decompress and SHA-compare all 36 payloads"
+      ],
+      "status": "317 resource files / 36 decoded payloads exact; mismatch=[]"
+    },
+    {
+      "id": "asa-lab-boundary",
+      "slice": "N7",
+      "modules": [
+        "docs/execution/issue5-cloud/studio-preservation-map-v25.md",
+        "docs/execution/issue7-cloud/preservation-addendum.json"
+      ],
+      "ids": [
+        "D01",
+        "D02"
+      ],
+      "preserve": "Перенос этой карты требует отдельного допуска ASA Lab. Статика/картинка не доказывают пространственную интеграцию, shared solver/Worker/clock или физическую калибровку. Серверное развёртывание, БД и миграции ASA Lab этим срезом не разрешены.",
+      "verification": [
+        "Separate ASA Lab task/dependency gates/D01-D02 review"
+      ],
+      "status": "NOT_INTEGRATED; DATABASE_ACTIONS_NONE"
+    }
+  ],
+  "programContract": {
+    "families": [
+      "mobile",
+      "arm-articulated",
+      "arm-parallel",
+      "arm-articulated-long"
+    ],
+    "controls": [
+      "simple",
+      "arduino"
+    ],
+    "editableLanguages": [
+      "python",
+      "cpp"
+    ],
+    "draftKeys": [
+      "mobile:simple:python",
+      "mobile:simple:cpp",
+      "mobile:arduino:python",
+      "mobile:arduino:cpp",
+      "arm-articulated:simple:python",
+      "arm-articulated:simple:cpp",
+      "arm-articulated:arduino:python",
+      "arm-articulated:arduino:cpp",
+      "arm-parallel:simple:python",
+      "arm-parallel:simple:cpp",
+      "arm-parallel:arduino:python",
+      "arm-parallel:arduino:cpp",
+      "arm-articulated-long:simple:python",
+      "arm-articulated-long:simple:cpp",
+      "arm-articulated-long:arduino:python",
+      "arm-articulated-long:arduino:cpp"
+    ],
+    "graphContexts": 8,
+    "activeAndBankFields": [
+      "program",
+      "robotProgramBank"
+    ],
+    "fullFileEnvelope": {
+      "format": "ASA-Robotics-Studio-Project",
+      "version": 1,
+      "projectFormat": "ASA-Robotics-Studio",
+      "projectVersion": 19,
+      "extension": ".asa-project.json",
+      "utf8ByteLimit": 20000000
+    },
+    "legacyImport": "Existing validateProject migration remains. Focused legacy v19 import->full Save/Open preserves null workspace/pattern and family banks."
+  },
+  "confirmedSettingsUrls": {
+    "developer": "https://github.com/spikeal8-maker",
+    "studio": "https://github.com/spikeal8-maker/asa-robotics-studio",
+    "lab": "https://github.com/spikeal8-maker/asa-lab",
+    "issues": "https://github.com/spikeal8-maker/asa-robotics-studio/issues/new",
+    "site": "https://asa-robotics-studio-a28.spikeal8.chatgpt.site/"
+  },
+  "unconfiguredSettingsUrls": {
+    "social": null,
+    "donation": null,
+    "reason": "No confirmed owner destinations supplied."
+  },
+  "controllerBrowserObservation": {
+    "repositoryReceipt": {
+      "path": "docs/execution/issue7-cloud/n123-ui/n123-ui-progress.json",
+      "sha256": "810541ac0a90557316000bd6c7dad34708600a02ee1b6ce0f46ea43f505e0606",
+      "bytes": 59655
+    },
+    "latestControllerReceipt": {
+      "path": "/workspace/shared/studio-issue7-ui/n123-ui-progress.json",
+      "sha256": "810541ac0a90557316000bd6c7dad34708600a02ee1b6ce0f46ea43f505e0606",
+      "bytes": 59655
+    },
+    "sameBytes": true,
+    "finalBuild": "3e4defaa5481b4deda66eb8dfc44d41de961e1c1c8ecf97e961a7c6b3c50d6eb",
+    "repositoryBuildHistory": null,
+    "observedCaseIds": [
+      "fresh-default-field",
+      "program-default-top-preview",
+      "native-add-block",
+      "native-keyboard-add",
+      "used-block-context-menu",
+      "copy-attached-before-placement",
+      "pending-copy-keyboard-move",
+      "cancel-pending-copy",
+      "native-pointer-snap-copy",
+      "undo-native-copy",
+      "redo-native-copy",
+      "save-cancels-unplaced-copy",
+      "camera-nearby",
+      "follow-and-run",
+      "follow-running-telemetry",
+      "robot-only-home-stops-active-program",
+      "run-with-objects",
+      "pause-after-pushing",
+      "full-reset-restores-object-baseline",
+      "explicit-pause",
+      "phone390-program",
+      "phone390-preview-open",
+      "phone320-preview-camera",
+      "minimum-observer-robot-hud",
+      "repaired-minimum-observer",
+      "repaired-hud-native-keyboard-scroll",
+      "repaired-hud-collapse",
+      "repaired-hud-pusher-accessible",
+      "final-collapsed-robot-hud",
+      "final-expanded-robot-hud",
+      "final-collapsed-field-controls"
+    ],
+    "geometryHistory": {
+      "save-cancels-unplaced-copy": {
+        "dragging": 0
+      },
+      "minimum-observer-robot-hud": {
+        "measurement": {
+          "canvas": [
+            {
+              "h": 0,
+              "w": 178
+            }
+          ],
+          "header": 424.5,
+          "rect": {
+            "h": 247.484375,
+            "w": 180
+          },
+          "summary": {
+            "h": 389.5,
+            "overflow": "visible",
+            "scroll": 389
+          }
+        }
+      },
+      "repaired-minimum-observer": {
+        "build": "fc48898b8ac3cdd41d6b34e7124d16ca78ee64ebb9793fa4ef58f7ea3c2c6d87",
+        "measurement": {
+          "canvas": [
+            {
+              "h": 89,
+              "w": 178
+            }
+          ],
+          "header": 156.484375,
+          "rect": {
+            "h": 247.484375,
+            "w": 180
+          },
+          "summary": {
+            "h": 121.484375,
+            "overflow": "auto",
+            "scroll": 389
+          }
+        }
+      },
+      "repaired-hud-native-keyboard-scroll": {
+        "measurement": {
+          "clientHeight": 120,
+          "lastBottom": 621.015625,
+          "lastText": "Ук Y — см",
+          "lastTop": 604.515625,
+          "scrollHeight": 389,
+          "scrollTop": 269,
+          "viewportBottom": 622,
+          "viewportTop": 500.515625
+        }
+      },
+      "repaired-hud-collapse": {
+        "measurement": {
+          "canvas": 0,
+          "classes": "preview-card collapsed",
+          "header": 131,
+          "overflow": "hidden",
+          "pane": 34
+        }
+      },
+      "final-collapsed-robot-hud": {
+        "build": "3e4defaa5481b4deda66eb8dfc44d41de961e1c1c8ecf97e961a7c6b3c50d6eb",
+        "measurement": {
+          "canvas": 0,
+          "header": 131,
+          "pane": 133,
+          "region": 96,
+          "scroll": 389
+        }
+      },
+      "final-expanded-robot-hud": {
+        "measurement": {
+          "canvas": 89,
+          "header": 156.484375,
+          "pane": 247.484375
+        }
+      },
+      "final-collapsed-field-controls": {
+        "measurement": {
+          "bottom": 148,
+          "controls": [
+            {
+              "bottom": 143,
+              "label": "Всё поле сверху",
+              "top": 111
+            },
+            {
+              "bottom": 143,
+              "label": "Всё поле в перспективе",
+              "top": 111
+            },
+            {
+              "bottom": 143,
+              "label": "Приблизиться к роботу",
+              "top": 111
+            },
+            {
+              "bottom": 143,
+              "label": "Следовать за роботом",
+              "top": 111
+            },
+            {
+              "bottom": 143,
+              "label": "Вернуть робота на старт",
+              "top": 111
+            }
+          ],
+          "header": 70,
+          "pane": 72
+        }
+      }
+    },
+    "openDefects": [],
+    "physicalTouch": "NOT_RUN; native mouse/keyboard in cloud browser and synthetic touch DOM regression separately",
+    "scope": "N1-N3 only; before failures retained. Root final expanded/collapsed repair retake passes; N4/N5 final integrated UI not claimed."
+  },
+  "acceptanceState": {
+    "physicalTouch": "NOT_RUN",
+    "ownerAcceptance": "NOT_RUN",
+    "finalIntegratedUi": "PENDING_CONTROLLER",
+    "exactIntegratedCi": "PENDING",
+    "issue7Publication": "NOT_RUN",
+    "asaLabIntegration": "NOT_RUN_D01_D02_RETAINED",
+    "databaseActions": "NONE"
+  },
+  "remainingChecks": [
+    "Controller native file picker/download/Save-Open journeys for integrated N4.",
+    "Integrated avatar/settings host dispatch and wide/narrow rendered dialog for N5.",
+    "Exact integrated source/build binding, required gates/CI, existing Sites parity and release.",
+    "Physical touch-device and owner acceptance remain separate observations."
+  ],
+  "documentationReview": {
+    "status": "PENDING_INDEPENDENT_REVIEW",
+    "reviewerMustNotEditProduct": true
+  }
+}

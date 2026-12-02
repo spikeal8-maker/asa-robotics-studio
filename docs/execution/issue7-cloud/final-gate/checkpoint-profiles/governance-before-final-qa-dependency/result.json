@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "runId": "2026-12-02T14-51-26-276Z-governance-19",
+  "gate": "governance",
+  "status": "PASS",
+  "startedAt": "2026-12-02T14:51:26.276Z",
+  "completedAt": "2026-12-02T14:51:27.896Z",
+  "elapsedMs": 1620,
+  "taskId": "studio-issue7",
+  "commit": "4ef4e22d3fefab80624755f4c9ef3e59c8f52217",
+  "branch": "issue7/program-workflow",
+  "workingTreeDirty": true,
+  "sourceDigest": "5d419c51783ea76f9fae4418d1dabb6ce8117c15398fb29e25c1658f4957465e",
+  "finalSourceDigest": "5d419c51783ea76f9fae4418d1dabb6ce8117c15398fb29e25c1658f4957465e",
+  "sourceChangedDuringRun": false,
+  "stateSha256": "d35c249bf571d9590d491ea2485a85c28a1e1b0d7ee373ea5cba4c2d7d1322ff",
+  "cache": {
+    "used": false,
+    "nxSkipNxCache": "true",
+    "note": "Every listed command executed in this run; dependency download cache is not test-result evidence."
+  },
+  "steps": [
+    {
+      "id": "policy-state-provenance",
+      "gate": "governance",
+      "command": [
+        "node",
+        "scripts/validate-governance.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "elapsedMs": 101,
+      "stdoutBytes": 254,
+      "stderrBytes": 0
+    },
+    {
+      "id": "governance-regressions",
+      "gate": "governance",
+      "command": [
+        "node",
+        "--test",
+        "qa/governance-v17.test.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "elapsedMs": 1127,
+      "stdoutBytes": 2380,
+      "stderrBytes": 0
+    }
+  ],
+  "error": null,
+  "notRunByThisGate": [
+    "browser WebGL journey",
+    "physical robot",
+    "physical phone",
+    "electrical hardware calibration"
+  ],
+  "notApplicable": [
+    "ASA Lab PostgreSQL/RLS gates",
+    "ASA Lab Docker update/backup/restore",
+    "Nx cache accounting"
+  ],
+  "gitHubRun": null,
+  "logs": {
+    "events": "events.jsonl",
+    "output": "output.log",
+    "source": "source-manifest.json"
+  }
+}

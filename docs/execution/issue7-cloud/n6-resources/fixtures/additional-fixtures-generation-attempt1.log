@@ -1,0 +1,20 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'e2881a0a9688ae20d5ac4c01225104c5aa5ce0ccb040ff8ae97c64085fa8d4f6'
+- 'd807bba81b13bd7ee9b483c4fe85801fcf18de3037a8957315cbea0ca12335b8'
+
+    at file:///workspace/shared/studio-issue7-ui/generate-additional-ui-fixtures.mjs:55:51 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'e2881a0a9688ae20d5ac4c01225104c5aa5ce0ccb040ff8ae97c64085fa8d4f6',
+  expected: 'd807bba81b13bd7ee9b483c4fe85801fcf18de3037a8957315cbea0ca12335b8',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

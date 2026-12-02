@@ -1,0 +1,39 @@
+{
+  "at": "2026-12-02T14:06:52.163880+00:00",
+  "head": "4695dc0d20111d2f3cd7af21f48d8536991dc2bf",
+  "branch": "issue7/sensors-preview-header",
+  "status": [
+    " M assets/validation/observation-panels-v23.json",
+    " M assets/validation/program-feedback-v20.json",
+    " M assets/validation/program-learning-v19.json",
+    " M docs/delivery/surfaces.json",
+    " M docs/execution/current.yaml",
+    " M qa/observation-panels-v23.test.mjs",
+    " M src/observation-panels-v23.css",
+    " M src/observation-panels-v23.js",
+    " M src/program-simple-v16.js",
+    "?? assets/validation/preview-header-v26.json",
+    "?? assets/validation/sensor-observation-v26.json"
+  ],
+  "preserve": {
+    "src/observation-panels-v23.js": "3ffe29d6e10c3dae318159fa5280cbc9ac66d62b8544fa9a1efde5f1ff20875c",
+    "src/observation-panels-v23.css": "ce235cf82d4d88ea8630e13f1ba6e86a4673a5fd32325f90e1d8341a26a36ba3",
+    "src/program-simple-v16.js": "688660c6de8aed9a14ab0330d6c4992af8953ddc3516f611048736fe2be3ac17",
+    "qa/observation-panels-v23.test.mjs": "c87fbbbaa768da0bcb4d485eb2f83c9bfd6d1bd4c9a82ec4371ff7010c3f71e5",
+    "qa/preview-header-v26.test.mjs": "951092ec3f59a501b351376da61596070ea8ce71af993a8d01767743f4948772",
+    "qa/sensor-observation-v26.test.mjs": "f9268f064378d328749e52994b4f15b9f894e7772cce5206734a67a82dae8300",
+    "assets/validation/observation-panels-v23.json": "955be2d267a0666cc21289edd64aa8160d0b269a5dc047f2d1b303679f6f4fb8",
+    "assets/validation/preview-header-v26.json": "e5d2add7b0b641131709421320d0b5a19be1107bd31dd67155186c9636dc9557",
+    "assets/validation/sensor-observation-v26.json": "d3f94905e2bd5cd5b3538a56f57390a27663ad3cd1919de9ccebecebd42dd1f6",
+    "docs/execution/current.yaml": "053212c3bf440ddffe5c68b045606022bf27827f4ac8a4b1e6c593f2eb39a722",
+    "docs/delivery/surfaces.json": "524796278b8040244eb6cda2bffd68e1504736a32c47d0fa259add27a28d7314",
+    "assets/validation/program-feedback-v20.json": "54ba3a6070262f47089dae4c6c12e159c8b6227870203b8fb68fe3005ff3af17",
+    "assets/validation/program-learning-v19.json": "a96b29f3c4b9dafb8e1356d52c1a03b0d83edb273effb10b6166e87436758043"
+  },
+  "scope": "Only new ignored .openai/.local/issue7-n6 files. Existing N3 and controller selection copies are frozen and preserved; root published them at 4ef4e22d3fefab80624755f4c9ef3e59c8f52217. No canonical source/report/root integration changes.",
+  "preflightClassification": {
+    "mode": "RECOVERY_REQUIRED",
+    "blockers": [],
+    "reason": "Known already handed-off N3 code/reports and root controller copies only. All modified tracked paths and owned new N3 paths are hash preserved. N6 writes are outside canonical source and reports."
+  }
+}

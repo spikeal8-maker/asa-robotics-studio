@@ -1,6 +1,6 @@
 {
   "version": 24,
-  "generatedAt": "2026-12-02T11:55:15.779Z",
+  "generatedAt": "2026-12-02T14:59:48.448Z",
   "sourceSha256": {
     "src/lesson-campus-v24.js": "40fc8f6b14f1697af8afb77bdff6cba065ec3d5866c5365dcd156174cd544085",
     "src/program-lessons-v24.js": "2bfb53a9fd26ad67c59538c69c66eb5e482f224751d450697a2a57ac94e6dcc8",
@@ -21,7 +21,7 @@
     "src/catalog.js": "1e83bd3cad7ddcafff495243ecc0f920e4b6321674e16bc305d4823f9b2fa9e5",
     "src/physics.js": "29c0daec1c63ca1542d82e7356316bc35d60c020d373e5990dae6596b0935059",
     "src/program-runtime-v14.js": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c",
-    "src/program-simple-v16.js": "11725522c435b252a8631013623d990986c7c00f7b2a705e5ebb35d97cda8927",
+    "src/program-simple-v16.js": "688660c6de8aed9a14ab0330d6c4992af8953ddc3516f611048736fe2be3ac17",
     "src/program-ui-state-v17.js": "bdc029b202f706250dbc641d8c1fba1009ab2d09873b4197cd4c2e0b700c1be6",
     "src/program-source-runtime-v17.js": "b2618d0ede89c41076ef9503bbe8b56fe14fffc92fa468871be597707acd1e5b",
     "src/program-source-compiler-v17.js": "bdadc29ea0552e5c5eebf498181452dabcc847014c712a40a84c317d635eccda",
@@ -88,11 +88,11 @@
       "passed": true
     },
     {
-      "name": "v24-reverse-time / user / blocks",
+      "name": "v24-forward-time / round / python",
       "passed": true
     },
     {
-      "name": "v24-forward-time / round / python",
+      "name": "v24-reverse-time / user / blocks",
       "passed": true
     },
     {
@@ -104,7 +104,11 @@
       "passed": true
     },
     {
-      "name": "v24-reverse-time / round / cpp",
+      "name": "v24-reverse-time / round / blocks",
+      "passed": true
+    },
+    {
+      "name": "v24-reverse-time / user / python",
       "passed": true
     },
     {
@@ -112,11 +116,7 @@
       "passed": true
     },
     {
-      "name": "v24-reverse-time / round / blocks",
-      "passed": true
-    },
-    {
-      "name": "v24-reverse-time / user / python",
+      "name": "v24-reverse-time / round / cpp",
       "passed": true
     },
     {
@@ -128,19 +128,19 @@
       "passed": true
     },
     {
-      "name": "v24-pivot-time / user / python",
-      "passed": true
-    },
-    {
       "name": "v24-pivot-time / user / cpp",
       "passed": true
     },
     {
-      "name": "v24-pivot-time / round / python",
+      "name": "v24-pivot-time / user / python",
       "passed": true
     },
     {
       "name": "v24-pivot-time / round / cpp",
+      "passed": true
+    },
+    {
+      "name": "v24-pivot-time / round / python",
       "passed": true
     },
     {
@@ -156,11 +156,11 @@
       "passed": true
     },
     {
-      "name": "v24-pivot-encoder / round / cpp",
+      "name": "v24-pivot-encoder / user / python",
       "passed": true
     },
     {
-      "name": "v24-pivot-encoder / user / python",
+      "name": "v24-pivot-encoder / round / cpp",
       "passed": true
     },
     {
@@ -172,15 +172,15 @@
       "passed": true
     },
     {
+      "name": "v24-square-sequence / user / cpp",
+      "passed": true
+    },
+    {
       "name": "v24-square-sequence / round / blocks",
       "passed": true
     },
     {
       "name": "v24-square-sequence / user / python",
-      "passed": true
-    },
-    {
-      "name": "v24-square-sequence / user / cpp",
       "passed": true
     },
     {
@@ -224,11 +224,11 @@
       "passed": true
     },
     {
-      "name": "v24-straight-encoder / round / blocks",
+      "name": "v24-straight-encoder / user / python",
       "passed": true
     },
     {
-      "name": "v24-straight-encoder / user / python",
+      "name": "v24-straight-encoder / round / blocks",
       "passed": true
     },
     {
@@ -360,19 +360,19 @@
       "passed": true
     },
     {
-      "name": "v24-line-pd / user / blocks",
-      "passed": true
-    },
-    {
       "name": "v24-line-pd / user / cpp",
       "passed": true
     },
     {
-      "name": "v24-line-pd / round / blocks",
+      "name": "v24-line-pd / user / blocks",
       "passed": true
     },
     {
       "name": "v24-line-pd / user / python",
+      "passed": true
+    },
+    {
+      "name": "v24-line-pd / round / blocks",
       "passed": true
     },
     {
@@ -400,14 +400,6 @@
       "passed": true
     },
     {
-      "name": "v24-line-stripe / round / cpp",
-      "passed": true
-    },
-    {
-      "name": "v24-line-stripe / round / python",
-      "passed": true
-    },
-    {
       "name": "v24-range-stop / user / blocks",
       "passed": true
     },
@@ -416,7 +408,11 @@
       "passed": true
     },
     {
-      "name": "v24-range-stop / round / blocks",
+      "name": "v24-line-stripe / round / cpp",
+      "passed": true
+    },
+    {
+      "name": "v24-line-stripe / round / python",
       "passed": true
     },
     {
@@ -424,7 +420,7 @@
       "passed": true
     },
     {
-      "name": "v24-range-stop / round / cpp",
+      "name": "v24-range-stop / round / blocks",
       "passed": true
     },
     {
@@ -432,7 +428,7 @@
       "passed": true
     },
     {
-      "name": "v24-range-slow / user / blocks",
+      "name": "v24-range-stop / round / cpp",
       "passed": true
     },
     {
@@ -440,7 +436,7 @@
       "passed": true
     },
     {
-      "name": "v24-range-slow / user / python",
+      "name": "v24-range-slow / user / blocks",
       "passed": true
     },
     {
@@ -448,11 +444,15 @@
       "passed": true
     },
     {
-      "name": "v24-range-slow / round / cpp",
+      "name": "v24-range-slow / user / python",
       "passed": true
     },
     {
       "name": "v24-range-slow / round / python",
+      "passed": true
+    },
+    {
+      "name": "v24-range-slow / round / cpp",
       "passed": true
     },
     {
@@ -596,15 +596,15 @@
       "passed": true
     },
     {
+      "name": "v24-push-can / round / python",
+      "passed": true
+    },
+    {
       "name": "v24-ball-tennis / user / blocks",
       "passed": true
     },
     {
       "name": "v24-ball-tennis / user / cpp",
-      "passed": true
-    },
-    {
-      "name": "v24-push-can / round / python",
       "passed": true
     },
     {
@@ -648,11 +648,11 @@
       "passed": true
     },
     {
-      "name": "v24-maze-range / round / blocks",
+      "name": "v24-maze-range / user / blocks",
       "passed": true
     },
     {
-      "name": "v24-maze-range / user / blocks",
+      "name": "v24-maze-range / round / blocks",
       "passed": true
     },
     {
@@ -672,11 +672,11 @@
       "passed": true
     },
     {
-      "name": "v24-maze-range / round / python",
+      "name": "v24-maze-range / round / cpp",
       "passed": true
     },
     {
-      "name": "v24-maze-range / round / cpp",
+      "name": "v24-maze-range / round / python",
       "passed": true
     },
     {
@@ -688,11 +688,11 @@
       "passed": true
     },
     {
-      "name": "v24-levels-encoder / round / cpp",
+      "name": "v24-levels-line / user / blocks",
       "passed": true
     },
     {
-      "name": "v24-levels-line / user / blocks",
+      "name": "v24-levels-encoder / round / cpp",
       "passed": true
     },
     {
@@ -784,11 +784,11 @@
       "passed": true
     },
     {
-      "name": "v24-slope-15 / user / blocks",
+      "name": "v24-slope-10 / round / cpp",
       "passed": true
     },
     {
-      "name": "v24-slope-10 / round / cpp",
+      "name": "v24-slope-15 / user / blocks",
       "passed": true
     },
     {
@@ -812,11 +812,11 @@
       "passed": true
     },
     {
-      "name": "v24-slope-15 / round / python",
+      "name": "v24-slope-20 / user / blocks",
       "passed": true
     },
     {
-      "name": "v24-slope-20 / user / blocks",
+      "name": "v24-slope-15 / round / python",
       "passed": true
     },
     {
@@ -832,15 +832,11 @@
       "passed": true
     },
     {
-      "name": "v24-slope-20 / round / blocks",
-      "passed": true
-    },
-    {
-      "name": "v24-slope-20 / round / cpp",
-      "passed": true
-    },
-    {
       "name": "v24-arm-joints / articulated / cpp",
+      "passed": true
+    },
+    {
+      "name": "v24-slope-20 / round / blocks",
       "passed": true
     },
     {
@@ -848,11 +844,11 @@
       "passed": true
     },
     {
-      "name": "v24-arm-joints / parallel / blocks",
+      "name": "v24-slope-20 / round / cpp",
       "passed": true
     },
     {
-      "name": "v24-arm-joints / parallel / cpp",
+      "name": "v24-arm-joints / parallel / blocks",
       "passed": true
     },
     {
@@ -860,7 +856,7 @@
       "passed": true
     },
     {
-      "name": "v24-arm-joints / parallel / python",
+      "name": "v24-arm-joints / parallel / cpp",
       "passed": true
     },
     {
@@ -868,15 +864,11 @@
       "passed": true
     },
     {
+      "name": "v24-arm-joints / parallel / python",
+      "passed": true
+    },
+    {
       "name": "v24-arm-joints / arm-articulated-long / cpp",
-      "passed": true
-    },
-    {
-      "name": "v24-arm-joints / arm-articulated-long / python",
-      "passed": true
-    },
-    {
-      "name": "v24-arm-grip / articulated / blocks",
       "passed": true
     },
     {
@@ -884,7 +876,11 @@
       "passed": true
     },
     {
-      "name": "v24-arm-grip / articulated / python",
+      "name": "v24-arm-grip / articulated / blocks",
+      "passed": true
+    },
+    {
+      "name": "v24-arm-joints / arm-articulated-long / python",
       "passed": true
     },
     {
@@ -892,7 +888,7 @@
       "passed": true
     },
     {
-      "name": "v24-arm-grip / parallel / cpp",
+      "name": "v24-arm-grip / articulated / python",
       "passed": true
     },
     {
@@ -900,11 +896,15 @@
       "passed": true
     },
     {
-      "name": "v24-arm-grip / arm-articulated-long / blocks",
+      "name": "v24-arm-grip / parallel / cpp",
       "passed": true
     },
     {
       "name": "v24-arm-grip / arm-articulated-long / cpp",
+      "passed": true
+    },
+    {
+      "name": "v24-arm-grip / arm-articulated-long / blocks",
       "passed": true
     },
     {
@@ -916,11 +916,11 @@
       "passed": true
     },
     {
-      "name": "v24-arm-one / articulated / cpp",
+      "name": "v24-arm-one / articulated / python",
       "passed": true
     },
     {
-      "name": "v24-arm-one / articulated / python",
+      "name": "v24-arm-one / articulated / cpp",
       "passed": true
     },
     {
@@ -932,11 +932,11 @@
       "passed": true
     },
     {
-      "name": "v24-arm-one / parallel / python",
+      "name": "v24-arm-one / arm-articulated-long / blocks",
       "passed": true
     },
     {
-      "name": "v24-arm-one / arm-articulated-long / blocks",
+      "name": "v24-arm-one / parallel / python",
       "passed": true
     },
     {
@@ -968,11 +968,11 @@
       "passed": true
     },
     {
-      "name": "v24-arm-two / parallel / python",
+      "name": "v24-arm-two / arm-articulated-long / blocks",
       "passed": true
     },
     {
-      "name": "v24-arm-two / arm-articulated-long / blocks",
+      "name": "v24-arm-two / parallel / python",
       "passed": true
     },
     {
@@ -1000,11 +1000,11 @@
       "passed": true
     },
     {
-      "name": "v24-arm-sort / parallel / python",
+      "name": "v24-arm-sort / parallel / cpp",
       "passed": true
     },
     {
-      "name": "v24-arm-sort / parallel / cpp",
+      "name": "v24-arm-sort / parallel / python",
       "passed": true
     },
     {
@@ -1024,19 +1024,19 @@
       "passed": true
     },
     {
-      "name": "v24-arm-draw / parallel / blocks",
-      "passed": true
-    },
-    {
       "name": "v24-arm-draw / articulated / python",
       "passed": true
     },
     {
-      "name": "v24-arm-draw / parallel / cpp",
+      "name": "v24-arm-draw / parallel / blocks",
       "passed": true
     },
     {
       "name": "v24-arm-sort / arm-articulated-long / python",
+      "passed": true
+    },
+    {
+      "name": "v24-arm-draw / parallel / cpp",
       "passed": true
     },
     {
@@ -1048,11 +1048,11 @@
       "passed": true
     },
     {
-      "name": "v24-arm-draw / arm-articulated-long / cpp",
+      "name": "v24-arm-draw / arm-articulated-long / python",
       "passed": true
     },
     {
-      "name": "v24-arm-draw / arm-articulated-long / python",
+      "name": "v24-arm-draw / arm-articulated-long / cpp",
       "passed": true
     },
     {

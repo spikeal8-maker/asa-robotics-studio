@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/reviewer",
+  "reviewedAt": "2026-12-02T14:59:08.149974+00:00",
+  "verdict": "SCOPED_FROZEN_CHECKPOINT_DOCUMENT_SOURCE_AND_UI_REVIEW_PASS_EXACT_FULL_REPOSITORY_CI_SITES_PENDING",
+  "purpose": "Independent checkpoint review for saving the integrated candidate. It does not replace the required exact full gate, CI, existing-Sites parity, publication or owner acceptance.",
+  "observedCandidate": {
+    "head": "4ef4e22d3fefab80624755f4c9ef3e59c8f52217",
+    "headMeaning": "Committed N1–N3 ancestor; whole integrated candidate is not assigned a future commit SHA.",
+    "sourceDigest": "5d419c51783ea76f9fae4418d1dabb6ce8117c15398fb29e25c1658f4957465e",
+    "canonicalInputs": 721,
+    "canonicalSourceManifestIndependentlyComputed": true,
+    "allCurrentHashesMatchStandaloneAndResponsive": true,
+    "html": {
+      "sha256": "c35eaab34f22d5e8e91525e6a32016f8fada0854025b9ffb6781bbe5e7ebf629",
+      "bytes": 12042648
+    },
+    "mainSource": {
+      "sha256": "d3826114b164f404765d9dc64b6200f2b44941130e432b9a43bf9c082987da4a",
+      "bytes": 139063
+    },
+    "enclosingCommit": null,
+    "enclosingCi": null,
+    "newPublication": null
+  },
+  "reviewedCheckpointFiles": {
+    "docs/execution/issue7-cloud/requirements-delivery-map.json": {
+      "sha256": "6ec948b73a6bf5f4ab4f977b267e876e430330481f8fb83e5e7e63784c0a93f3",
+      "bytes": 66623
+    },
+    "docs/execution/issue7-cloud/requirements-delivery-map.md": {
+      "sha256": "375a8db76c07b22f39aa04487636a4e1e9585e7782e1e016b192a445dbd50de2",
+      "bytes": 23303
+    },
+    "docs/execution/issue7-cloud/preservation-addendum.json": {
+      "sha256": "5a102de4f2fed505366f88e8d0a877ade66cea71bff16792b1872be53d8ff96a",
+      "bytes": 63386
+    },
+    "docs/execution/issue7-cloud/preservation-addendum.md": {
+      "sha256": "adcc891c42f83548e7f1ed93a703f55c2db627efe93b41d4f6256eadc1edadf1",
+      "bytes": 30638
+    },
+    "docs/execution/issue7-cloud/n6-resources/native-supplement-interpretation.json": {
+      "sha256": "f2f14ba91beef6a4fbddf013ef29b1d8bde64ed40d84b029463ef085bb480b88",
+      "bytes": 17871
+    },
+    "docs/execution/issue7-cloud/n6-resources/native-supplement-interpretation.md": {
+      "sha256": "62ac4679ab6f8f7147fd59c5261ffb5fc0f7fee98c81e5e752dfaf2f93ea0e48",
+      "bytes": 7632
+    },
+    "docs/execution/issue7-cloud/n6-resources/sourceproof/final-transfer-handoff.json": {
+      "sha256": "a732ed46381dca914618ed8b44ac73bb6a80e6106dfd67ac14848b77329cf8e4",
+      "bytes": 15587
+    },
+    "assets/validation/standalone-v17.json": {
+      "sha256": "4c2b9a802fcb3ad3d6c67445b235fd8f83f3487f19fc38c5fe0fcac0dcec7291",
+      "bytes": 79471
+    },
+    "qa/responsive-layout-v24.json": {
+      "sha256": "e19eb2f85efb4558c70aa6a2a12fef9ebf1546ceee63a6ceed54f01b98cf9c76",
+      "bytes": 198859
+    },
+    "docs/execution/current.yaml": {
+      "sha256": "2973b0670bbb055374af825cacbdade8ef3d3339237d64dc3bb8964b9703036f",
+      "bytes": 30339
+    }
+  },
+  "priorIndependentCodeAndUiReviews": {
+    "n1-review.json": {
+      "sha256": "4b11c6f146407a6749c80e859e5a15d202e1b1cdcbb4879653646e606dc08857",
+      "bytes": 8592
+    },
+    "n2-review.json": {
+      "sha256": "18e84ccd0bf483d9355e56b314439ed18a2d25fc7babe693c81bb19a4a1d9df0",
+      "bytes": 7197
+    },
+    "n3-review.json": {
+      "sha256": "7d4785c66e715c41546ead186c67c50e24cef1d087b1faa2f05120cace2d0700",
+      "bytes": 16990
+    },
+    "n3-hud-collapsed-review.json": {
+      "sha256": "3a7b4ecf328fd1b3d874f9adefad4c3788832527573cb5c0f9792d03f5f4d696",
+      "bytes": 6575
+    },
+    "n4-review.json": {
+      "sha256": "9ef9ca98482c800c412ff3b3fad492063e6cde4e846a85114090e299d828ee34",
+      "bytes": 16316
+    },
+    "n5-review.json": {
+      "sha256": "9d3765a0a8859e2f3e4a5e4da4a78de074ea68427cdc21971de67030629c3892",
+      "bytes": 8300
+    },
+    "n45-integration-review.json": {
+      "sha256": "5462b1d8cae14e3a3c010db97485036b542fca50e5fdb1c25972a457ece25173",
+      "bytes": 12982
+    },
+    "n45-qa-integration-review.json": {
+      "sha256": "1f9d23ec3e22a17b3b0308f4973c0c5fbc542d23cbc2cbdf941a2f6beacd4f1b",
+      "bytes": 9346
+    },
+    "n5-social-extension-review.json": {
+      "sha256": "77ef4cab312f3a91dcdd3a437e764608b5b528e382c83c36c06b17074af3cf09",
+      "bytes": 3938
+    },
+    "n4-editor-v10-review.json": {
+      "sha256": "f441e82151e147f586a7ea8b62a64ffe43b0cdd5280965bfc174a88132414efc",
+      "bytes": 8960
+    },
+    "n45-keyboard-v18-review.json": {
+      "sha256": "67f35fb1f1f786e7c3415e4c966dfe2ac5b156ad8fd1d471f87503996f6e90f3",
+      "bytes": 2783
+    },
+    "n45-final-ui-review.json": {
+      "sha256": "24cbc3978a6a6bfaacaa4d8e828e3ebcf43da11cf9df6b5fb35d63c75ab112bc",
+      "bytes": 15583
+    }
+  },
+  "checks": {
+    "coverage": {
+      "requirementsRows": 21,
+      "uniqueRequirementIds": 21,
+      "currentModuleBindings": 31,
+      "evidenceBindings": 43,
+      "localMarkdownLinks": 54,
+      "allPresentAndExact": true,
+      "closedFinding": "N5 preserved tab ID project was corrected to actual settings; developer/support unchanged.",
+      "deliveryDistinction": "Issues3/5 release4695/Sites27 remains separate from Issue7 enclosing commit/CI/publication, which are null. Model/JSDOM105+ turns, native UI, software timing, physical touch, owner GPU and owner acceptance retain separate scopes.",
+      "recoveryLimit": "Unavailable historical branch/commit source is described only within actually inspected cloud materials; irreversible loss is not claimed."
+    },
+    "n7": {
+      "preservationRows": 16,
+      "currentProductSourceBindings": 16,
+      "currentEvidenceBindings": 16,
+      "allCurrentBindingsExact": true,
+      "inheritedResourcesReadByReviewer": 317,
+      "inheritedResourceBytes": 59340929,
+      "resourceMismatch": [],
+      "fabricationPayloadEvidence": "Previously reviewed exact36 decoded-payload check is preserved; no fabrication rerun in this metadata review.",
+      "historicalSourceSnapshots": "Original isolated N1–N5 snapshots and Issue5 source-map hashes keep their original meaning.",
+      "asaLabBoundary": "D01/D02, separate native integration admission, server and database restrictions remain; no spatial integration claim."
+    },
+    "n6Transfer": {
+      "artifactCountExcludingHandoff": 48,
+      "artifactBytesExcludingHandoff": 769698,
+      "handoffBytes": 15587,
+      "allFrozenHashesExact": true,
+      "nativeWindowArithmetic": "Four derived windows match saved raw counts/totals and recorded quantiles. The original source of p95 is explicitly the probe aggregate, not a reconstruction from absent samples.",
+      "nativeResourceScope": "Six confirmed complete cycles after an interrupted attempt; unknown prior actions excluded. Closed views record zero presentation and one main RAF; reopened endpoints return to3active groups/3DOM canvases. No global heap/GPU or speedup claim."
+    },
+    "qaOnlyProvenance": {
+      "captureSourceDigest": "7e3859631e79b691c96091c012785ae27f77f67e1da05af025f474b33bf58b5b",
+      "intermediateSourceDigest": "94c2ef42f2344ad55eb4f021c2cc59fbdc8402596adaf72877d4ec49bf29ee54",
+      "finalSourceDigest": "5d419c51783ea76f9fae4418d1dabb6ce8117c15398fb29e25c1658f4957465e",
+      "onlyChangedInputs": [
+        {
+          "path": "qa/editor-v10.test.mjs",
+          "beforeSha256": "2e9d9138c189940c178b856bd8a2757dd75635efa8da55b4d0827724a4ab0f53",
+          "afterSha256": "1f89674da3eba44a02b90ef751198763d70756cd44e03b37f5b99a9990592832"
+        },
+        {
+          "path": "qa/robot-start-v18.test.mjs",
+          "beforeSha256": "82d7e4a46aba3f601176f7d8e52b697e653b6acf43c00bcc87a5bae3e1fde959",
+          "afterSha256": "f35ad9a2d6b2f4819d6cf3987f6ec32f8f21a13000ebfb3a3329657f9dcf44e3"
+        }
+      ],
+      "bothInverseDigestsIndependentlyReconstructed": true,
+      "runtimeInputsChanged": [],
+      "nativeHtmlAndFourCanonicalCopiesUnchanged": "c35eaab34f22d5e8e91525e6a32016f8fada0854025b9ffb6781bbe5e7ebf629",
+      "httpProvenance": "The recorded1212-byte managed-preview injection exactly reconstructs2b2896915f188dba22f61169c7ce7c5c24215d1922b2397b78e610c1eeeaca3b for all4 native windows."
+    },
+    "state": "Task remains in_progress; delivery.issue7.published=false; previous Sites27 publication is explicitly historical. Last-known CI4ef remains failure; exact candidate full repository/CI are still required. Required gate:repository and existing release controls remain."
+  },
+  "findings": [],
+  "unresolvedCodeOrDocumentFindingInReviewedScope": false,
+  "remainingReleaseConditions": [
+    "Controller completes the mandatory exact full repository gate and CI; partial profiles/focused PASS are not aggregated into repository PASS.",
+    "Save and push the exact candidate and recovery records after fresh remote/state checks.",
+    "Independently compare actual existing Sites source/build/commit/archive and retain its separate Git history.",
+    "Publish within the existing authorization to the previous audience, then verify the live result.",
+    "Owner acceptance and physical touch/robot/GPU observations remain separate and unclaimed."
+  ],
+  "reviewerActions": [
+    "Read source/evidence and exact hashes; inspected preserved actual UI screenshots in the preceding scoped review.",
+    "Ran only read-only canonical-manifest, inverse-digest, file/hash/link and arithmetic checks. No product/performance/full-suite rerun.",
+    "Wrote only this separate reviewer receipt; did not modify reviewed product, QA, build, state, N7/native/coverage documents or raw evidence."
+  ]
+}

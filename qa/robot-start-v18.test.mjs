@@ -270,7 +270,7 @@ check('v20 Space belongs to the keyboard sensor only while an eligible field vie
   const dom=new JSDOM('<body><div id="modal-root"></div></body>'),document=dom.window.document,errors=[];let plays=0;
   dom.window.addEventListener('error',event=>errors.push(event.error));
   try{
-   vm.runInNewContext(handler,{document,programSensorCapabilitiesV20,state:{tab,sim:{running:true},robot:{manipulator:{sensors:{keyboard:true}}}},views:[{inputs:{},active}],$:selector=>document.querySelector(selector),play:()=>plays++});
+   vm.runInNewContext(handler,{document,studioSettingsV26:null,programSensorCapabilitiesV20,state:{tab,sim:{running:true},robot:{manipulator:{sensors:{keyboard:true}}}},views:[{inputs:{},active}],$:selector=>document.querySelector(selector),play:()=>plays++});
    const event=new dom.window.KeyboardEvent('keydown',{key:' ',code:'Space',bubbles:true,cancelable:true});document.body.dispatchEvent(event);
    assert.deepEqual(errors,[],'actual global handler has every production dependency');
    assert.equal(plays,active&&['field','program'].includes(tab)?0:1,tab+' active='+active);

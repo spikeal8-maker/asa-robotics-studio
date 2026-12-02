@@ -1,0 +1,90 @@
+{
+  "revision": 26,
+  "suite": "studio-settings",
+  "passed": 16,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "user avatar is a neutral local icon and delegates opening to the existing action controller",
+      "passed": true
+    },
+    {
+      "name": "all three tabs own labelled panels and safe unique identifiers, including an invalid requested tab",
+      "passed": true
+    },
+    {
+      "name": "open uses the selected tab, makes background inert and preserves a pre-existing inert state",
+      "passed": true
+    },
+    {
+      "name": "native arrow/Home/End navigation activates panels and keeps one tab in the focus order",
+      "passed": true
+    },
+    {
+      "name": "Tab and Shift+Tab wrap inside the dialog and programmatic outside focus is recovered",
+      "passed": true
+    },
+    {
+      "name": "Escape restores the exact initiating element and removes the modal before its close callback",
+      "passed": true
+    },
+    {
+      "name": "return focus falls back to the new header settings trigger after a header redraw",
+      "passed": true
+    },
+    {
+      "name": "only backdrop itself dismisses; inner content and external links leave the dialog mounted",
+      "passed": true
+    },
+    {
+      "name": "all existing settings actions dispatch exactly once after cleanup, without app state in this module",
+      "passed": true
+    },
+    {
+      "name": "reopening reuses one live dialog and closing removes all owned document handlers across repeated cycles",
+      "passed": true
+    },
+    {
+      "name": "developer and support destinations are exactly the confirmed HTTPS links and preserve accurate author initials",
+      "passed": true
+    },
+    {
+      "name": "copy link runs only on its native button and announces clipboard success",
+      "passed": true
+    },
+    {
+      "name": "clipboard unavailable or rejected preserves a real selectable link instead of a dead share action",
+      "passed": true
+    },
+    {
+      "name": "late clipboard completion cannot mutate a new dialog or steal focus from another selected tab",
+      "passed": true
+    },
+    {
+      "name": "dispose is idempotent and detached controls cannot call the controller or reopen the dialog",
+      "passed": true
+    },
+    {
+      "name": "authored stylesheet parses and closed dialogs leave the host tree and inert attributes unchanged",
+      "passed": true
+    }
+  ],
+  "sourceSha256": {
+    "src/studio-settings-v26.js": "b1380d2cd8f75e80f9beb1248f819e5644ad701f8c84230d820c2e51d656373f",
+    "src/studio-settings-v26.css": "d31f64282a6569028dfec37a1fcd5900afa90295e39952885995786911ff7585",
+    "src/ui-kit.js": "9989c792a3b118a8085d7757096ca80f0ced98f35c7ea28c24c2afb7d4af0e9d",
+    "qa/studio-settings-v26.test.mjs": "1ebf1b2a4497fd564c63beecd732e46e6d5ed5d1e1ecf2382f077f7be3a28596"
+  },
+  "staleSources": [],
+  "scope": {
+    "actualDomTabKeyboardClickFocusLifecycle": true,
+    "clipboardBoundaryControlled": true,
+    "controllerActionsForwarded": true,
+    "noProductStateAccess": true,
+    "realBrowser320AndWideLayout": false,
+    "physicalTouch": false,
+    "accountAuthentication": false,
+    "donationIntegration": false,
+    "sourceProvenance": "Author facts supplied by the owner profile and controller; only confirmed project/profile URLs. Root owns header/menu integration and browser verification."
+  }
+}

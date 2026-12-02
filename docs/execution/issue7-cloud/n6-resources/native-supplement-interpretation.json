@@ -1,0 +1,612 @@
+{
+  "schemaVersion": 1,
+  "status": "NATIVE_CONTROLLER_WINDOW_INTERPRETATION_ARITHMETIC_AND_PROVENANCE_PASS_REVIEW_PENDING",
+  "raw": {
+    "path": "docs/execution/issue7-cloud/n45-final-ui/n6-native-short.json",
+    "sha256": "c0dd4e103d72b7bc4dc1cc8da6a01e875d87f22bf58adff26517739903ef019a",
+    "bytes": 65171
+  },
+  "analysisScript": {
+    "path": "docs/execution/issue7-cloud/n6-resources/sourceproof/analyse-native-supplement.py",
+    "sha256": "025e50d24629d41b22ff87938ba616d686442b363ae541febbe3c6f6159c715e",
+    "bytes": 21954
+  },
+  "sourceBinding": {
+    "canonicalHtml": {
+      "path": "main.html",
+      "sha256": "c35eaab34f22d5e8e91525e6a32016f8fada0854025b9ffb6781bbe5e7ebf629",
+      "bytes": 12042648
+    },
+    "sourceDigest": "7e3859631e79b691c96091c012785ae27f77f67e1da05af025f474b33bf58b5b",
+    "sourceDigestMeaning": "Observed capture freeze before the QA-only legacy editor test repair; the browser records exact HTML bytes, not a manifest API read.",
+    "currentSourceDigest": "efa42cdc0c3601cb9f61af6cc074e2efe9727b3502ce89978d70b4defc13cc71",
+    "qaOnlySourceBridge": {
+      "captureSourceDigest": "7e3859631e79b691c96091c012785ae27f77f67e1da05af025f474b33bf58b5b",
+      "intermediateSourceDigest": "94c2ef42f2344ad55eb4f021c2cc59fbdc8402596adaf72877d4ec49bf29ee54",
+      "currentSourceDigest": "efa42cdc0c3601cb9f61af6cc074e2efe9727b3502ce89978d70b4defc13cc71",
+      "sourceCount": 721,
+      "onlyChangedManifestInputs": [
+        {
+          "path": "qa/editor-v10.test.mjs",
+          "beforeSha256": "2e9d9138c189940c178b856bd8a2757dd75635efa8da55b4d0827724a4ab0f53",
+          "afterSha256": "1f89674da3eba44a02b90ef751198763d70756cd44e03b37f5b99a9990592832"
+        },
+        {
+          "path": "qa/program-editor-v24.test.mjs",
+          "beforeSha256": "78b6bbac09915c32f028beea8979bfca3a7e083184cc66fbb6abb18d4823a4ce",
+          "afterSha256": "f45c3b84c1cb1a3e2eb1fe29aacbff3fdab727d226c1c26f6de5c570920c0e64"
+        },
+        {
+          "path": "qa/robot-start-v18.test.mjs",
+          "beforeSha256": "82d7e4a46aba3f601176f7d8e52b697e653b6acf43c00bcc87a5bae3e1fde959",
+          "afterSha256": "f35ad9a2d6b2f4819d6cf3987f6ec32f8f21a13000ebfb3a3329657f9dcf44e3"
+        }
+      ],
+      "editorV10Before": {
+        "path": "docs/execution/issue7-cloud/n45-editor-v10-repair/editor-v10.test.mjs.before",
+        "sha256": "2e9d9138c189940c178b856bd8a2757dd75635efa8da55b4d0827724a4ab0f53",
+        "bytes": 26703
+      },
+      "programEditorV24Before": {
+        "path": "docs/execution/issue7-cloud/n45-program-editor-v24-repair/program-editor-v24.test.mjs.before",
+        "sha256": "78b6bbac09915c32f028beea8979bfca3a7e083184cc66fbb6abb18d4823a4ce",
+        "bytes": 57586
+      },
+      "programEditorV24Review": {
+        "path": "docs/execution/issue7-cloud/n45-program-editor-v24-review.json",
+        "sha256": "f7d49d0986dbd1e375749c11ed59b6a9a338de46d201d0f3f06f362c83e97edc",
+        "bytes": 5270
+      },
+      "intermediateManifest": {
+        "path": "docs/execution/issue7-cloud/n6-resources/sourceproof/standalone-at-94c2.json",
+        "sha256": "63a6f5ed568479a07c1830a8844b865dbe3ade58b275fe13bf81237053b180e3",
+        "bytes": 79471
+      },
+      "digestMethod": "SHA256 of compact JSON object sorted by full path, identical to scripts/workflow-lib.mjs sourceManifest",
+      "inverseDigestMatchesCapture": true,
+      "runtimeInputsChanged": [],
+      "canonicalHtmlUnchanged": true,
+      "currentStandaloneEvidence": {
+        "path": "assets/validation/standalone-v17.json",
+        "sha256": "c30489c35694561c7a7dac41c9058fa4d8681ea2f59dd9b026851a13992b036f",
+        "bytes": 79471
+      }
+    },
+    "sourceCount": 721,
+    "payloadSha256": "599f5c25f7a69b8c7e547fab8258909c775cb124b446567042ab832ab2d8599c",
+    "servedHttpSha256": "2b2896915f188dba22f61169c7ce7c5c24215d1922b2397b78e610c1eeeaca3b",
+    "servedHttpBytes": 12043860,
+    "allFourWindowsMatchServedHash": true,
+    "managedPreviewTransform": {
+      "priorExactSuffix": {
+        "path": "docs/execution/issue5-cloud/s6-browser/candidate-live-server-suffix.txt",
+        "sha256": "0c3f0d2ef9db6c6e9578eab3ec38d159d9e4fc17b8de8cd20ea2cc38aa703359",
+        "bytes": 1228
+      },
+      "addedBytes": 1212,
+      "addedSha256": "10f71928360f098be7a178d9117d21708aa415bc3f341fa70008ab52117b5fac",
+      "method": "Exact unchanged current HTML prefix before closing body plus the previously observed live-server suffix reproduces every window HTTP hash. Application payload is unchanged."
+    },
+    "probeSha256": "d0c2417b7b3ca28fbb98a8a61253530140c86a958b2f1cde8c1d046d97af9eef",
+    "commit": null,
+    "ci": null
+  },
+  "environment": {
+    "browser": "Chrome156 Linux cloud browser",
+    "iframeViewport": [
+      1280,
+      720
+    ],
+    "dpr": 1,
+    "documentVisible": true,
+    "hasFocus": false,
+    "renderer": "Controller-reported CanvasSceneRenderer software fallback; raw contextTypes are2d and renderer fields are null. No GPU backend identity inferred.",
+    "fixture": {
+      "path": "docs/execution/issue7-cloud/n6-resources/fixtures/ui7-empty-TT-forward20.asa-project.json",
+      "sha256": "e0853f9f5893fd9c749a5dcc3a1ab41b0e04d1d43b30836a398e55e7491091a2",
+      "bytes": 7427
+    },
+    "fixtureIdentityLimit": "Probe records the operator's fixture label, not a read of internal application/project state."
+  },
+  "windows": [
+    {
+      "index": 0,
+      "scenario": "N6-idle-top-open",
+      "startedAt": "2026-12-02T14:32:19.974Z",
+      "elapsedWallMs": 10002,
+      "interiorRafBatchWork": {
+        "count": 67,
+        "totalMs": 161.79999999329448,
+        "meanMs": 2.414925373034246,
+        "minMs": 1.8999999985098839,
+        "maxMs": 4.100000001490116,
+        "p50Ms": 2.399999998509884,
+        "p95Ms": 3,
+        "quantilesComplete": true
+      },
+      "rafSchedulingCadence": {
+        "count": 68,
+        "totalMs": 9814.600000000002,
+        "meanMs": 144.3323529411765,
+        "minMs": 116.59999999999854,
+        "maxMs": 266.59999999999854,
+        "p50Ms": 133.29999999999927,
+        "p95Ms": 233.29999999999927,
+        "quantilesComplete": true
+      },
+      "callbackCount": 207,
+      "callbackGroups": [
+        {
+          "id": 3,
+          "count": 69,
+          "presentationCalls": 0,
+          "canvasIds": []
+        },
+        {
+          "id": 16,
+          "count": 69,
+          "presentationCalls": 0,
+          "canvasIds": []
+        },
+        {
+          "id": 17,
+          "count": 69,
+          "presentationCalls": 0,
+          "canvasIds": []
+        }
+      ],
+      "scheduledPending": {
+        "start": 3,
+        "end": 3
+      },
+      "domCanvasCount": 3,
+      "visibleCanvasCount": 2,
+      "canvasPresentationCalls": 0,
+      "presentationCountsByCanvas": [],
+      "canvasGeometry": [
+        {
+          "id": 31,
+          "contextTypes": [
+            "2d"
+          ],
+          "renderer": null,
+          "pixelSize": [
+            392,
+            255
+          ],
+          "cssSize": [
+            478.3125,
+            310.515625
+          ],
+          "visibleByDom": true,
+          "intersectsViewport": true
+        },
+        {
+          "id": 32,
+          "contextTypes": [
+            "2d"
+          ],
+          "renderer": null,
+          "pixelSize": [
+            478,
+            104
+          ],
+          "cssSize": [
+            478.3125,
+            104.484375
+          ],
+          "visibleByDom": true,
+          "intersectsViewport": true
+        },
+        {
+          "id": 33,
+          "contextTypes": [
+            "2d"
+          ],
+          "renderer": null,
+          "pixelSize": [
+            300,
+            150
+          ],
+          "cssSize": [
+            0,
+            0
+          ],
+          "visibleByDom": false,
+          "intersectsViewport": false
+        }
+      ],
+      "performanceEntryCounts": {},
+      "inWindowTrustedEvents": {},
+      "completeAggregateStats": true
+    },
+    {
+      "index": 1,
+      "scenario": "N6-running-follow-open",
+      "startedAt": "2026-12-02T14:32:34.668Z",
+      "elapsedWallMs": 10027.79999999702,
+      "interiorRafBatchWork": {
+        "count": 56,
+        "totalMs": 4440.999999988824,
+        "meanMs": 79.30357142837185,
+        "minMs": 66.6000000052154,
+        "maxMs": 161.79999999701977,
+        "p50Ms": 72.30000000074506,
+        "p95Ms": 118.40000000223517,
+        "quantilesComplete": true
+      },
+      "rafSchedulingCadence": {
+        "count": 57,
+        "totalMs": 9881.099999999999,
+        "meanMs": 173.35263157894735,
+        "minMs": 133.29999999999563,
+        "maxMs": 499.90000000000146,
+        "p50Ms": 150,
+        "p95Ms": 283.29999999999563,
+        "quantilesComplete": true
+      },
+      "callbackCount": 174,
+      "callbackGroups": [
+        {
+          "id": 3,
+          "count": 58,
+          "presentationCalls": 0,
+          "canvasIds": []
+        },
+        {
+          "id": 16,
+          "count": 58,
+          "presentationCalls": 58,
+          "canvasIds": [
+            31
+          ]
+        },
+        {
+          "id": 17,
+          "count": 58,
+          "presentationCalls": 58,
+          "canvasIds": [
+            32
+          ]
+        }
+      ],
+      "scheduledPending": {
+        "start": 3,
+        "end": 3
+      },
+      "domCanvasCount": 3,
+      "visibleCanvasCount": 2,
+      "canvasPresentationCalls": 116,
+      "presentationCountsByCanvas": [
+        {
+          "id": 31,
+          "count": 58
+        },
+        {
+          "id": 32,
+          "count": 58
+        }
+      ],
+      "canvasGeometry": [
+        {
+          "id": 31,
+          "contextTypes": [
+            "2d"
+          ],
+          "renderer": null,
+          "pixelSize": [
+            392,
+            255
+          ],
+          "cssSize": [
+            478.3125,
+            310.515625
+          ],
+          "visibleByDom": true,
+          "intersectsViewport": true
+        },
+        {
+          "id": 32,
+          "contextTypes": [
+            "2d"
+          ],
+          "renderer": null,
+          "pixelSize": [
+            478,
+            104
+          ],
+          "cssSize": [
+            478.3125,
+            104.484375
+          ],
+          "visibleByDom": true,
+          "intersectsViewport": true
+        },
+        {
+          "id": 33,
+          "contextTypes": [
+            "2d"
+          ],
+          "renderer": null,
+          "pixelSize": [
+            300,
+            150
+          ],
+          "cssSize": [
+            0,
+            0
+          ],
+          "visibleByDom": false,
+          "intersectsViewport": false
+        }
+      ],
+      "performanceEntryCounts": {
+        "longtask": 58
+      },
+      "inWindowTrustedEvents": {},
+      "completeAggregateStats": true
+    },
+    {
+      "index": 2,
+      "scenario": "N6-running-observers-closed",
+      "startedAt": "2026-12-02T14:32:57.313Z",
+      "elapsedWallMs": 10000.300000000745,
+      "interiorRafBatchWork": {
+        "count": 21,
+        "totalMs": 87.09999999776483,
+        "meanMs": 4.1476190475126105,
+        "minMs": 2.2999999970197678,
+        "maxMs": 13.5,
+        "p50Ms": 3.099999997764826,
+        "p95Ms": 11.600000001490116,
+        "quantilesComplete": true
+      },
+      "rafSchedulingCadence": {
+        "count": 22,
+        "totalMs": 9131.400000000001,
+        "meanMs": 415.0636363636364,
+        "minMs": 83.29999999999563,
+        "maxMs": 1016.5,
+        "p50Ms": 133.3000000000029,
+        "p95Ms": 1016.5,
+        "quantilesComplete": true
+      },
+      "callbackCount": 23,
+      "callbackGroups": [
+        {
+          "id": 3,
+          "count": 23,
+          "presentationCalls": 0,
+          "canvasIds": []
+        }
+      ],
+      "scheduledPending": {
+        "start": 1,
+        "end": 1
+      },
+      "domCanvasCount": 3,
+      "visibleCanvasCount": 0,
+      "canvasPresentationCalls": 0,
+      "presentationCountsByCanvas": [],
+      "canvasGeometry": [
+        {
+          "id": 31,
+          "contextTypes": [
+            "2d"
+          ],
+          "renderer": null,
+          "pixelSize": [
+            392,
+            255
+          ],
+          "cssSize": [
+            0,
+            233.328125
+          ],
+          "visibleByDom": false,
+          "intersectsViewport": true
+        },
+        {
+          "id": 32,
+          "contextTypes": [
+            "2d"
+          ],
+          "renderer": null,
+          "pixelSize": [
+            478,
+            104
+          ],
+          "cssSize": [
+            0,
+            88
+          ],
+          "visibleByDom": false,
+          "intersectsViewport": true
+        },
+        {
+          "id": 33,
+          "contextTypes": [
+            "2d"
+          ],
+          "renderer": null,
+          "pixelSize": [
+            300,
+            150
+          ],
+          "cssSize": [
+            0,
+            0
+          ],
+          "visibleByDom": false,
+          "intersectsViewport": false
+        }
+      ],
+      "performanceEntryCounts": {
+        "longtask": 1
+      },
+      "inWindowTrustedEvents": {},
+      "completeAggregateStats": true
+    },
+    {
+      "index": 3,
+      "scenario": "N6-running-follow-after-6-complete-tab-and-view-cycles",
+      "startedAt": "2026-12-02T14:35:12.623Z",
+      "elapsedWallMs": 10054.599999997765,
+      "interiorRafBatchWork": {
+        "count": 63,
+        "totalMs": 4523,
+        "meanMs": 71.7936507936508,
+        "minMs": 63.29999999701977,
+        "maxMs": 285.9000000022352,
+        "p50Ms": 65.59999999776483,
+        "p95Ms": 84.39999999850988,
+        "quantilesComplete": true
+      },
+      "rafSchedulingCadence": {
+        "count": 64,
+        "totalMs": 9914.5,
+        "meanMs": 154.9140625,
+        "minMs": 116.59999999997672,
+        "maxMs": 399.9000000000233,
+        "p50Ms": 133.30000000001746,
+        "p95Ms": 249.89999999999418,
+        "quantilesComplete": true
+      },
+      "callbackCount": 195,
+      "callbackGroups": [
+        {
+          "id": 3,
+          "count": 65,
+          "presentationCalls": 0,
+          "canvasIds": []
+        },
+        {
+          "id": 451,
+          "count": 65,
+          "presentationCalls": 65,
+          "canvasIds": [
+            292
+          ]
+        },
+        {
+          "id": 452,
+          "count": 65,
+          "presentationCalls": 65,
+          "canvasIds": [
+            293
+          ]
+        }
+      ],
+      "scheduledPending": {
+        "start": 3,
+        "end": 3
+      },
+      "domCanvasCount": 3,
+      "visibleCanvasCount": 2,
+      "canvasPresentationCalls": 130,
+      "presentationCountsByCanvas": [
+        {
+          "id": 292,
+          "count": 65
+        },
+        {
+          "id": 293,
+          "count": 65
+        }
+      ],
+      "canvasGeometry": [
+        {
+          "id": 292,
+          "contextTypes": [
+            "2d"
+          ],
+          "renderer": null,
+          "pixelSize": [
+            392,
+            255
+          ],
+          "cssSize": [
+            478.3125,
+            310.515625
+          ],
+          "visibleByDom": true,
+          "intersectsViewport": true
+        },
+        {
+          "id": 293,
+          "contextTypes": [
+            "2d"
+          ],
+          "renderer": null,
+          "pixelSize": [
+            478,
+            104
+          ],
+          "cssSize": [
+            478.3125,
+            104.484375
+          ],
+          "visibleByDom": true,
+          "intersectsViewport": true
+        },
+        {
+          "id": 33,
+          "contextTypes": [
+            "2d"
+          ],
+          "renderer": null,
+          "pixelSize": [
+            300,
+            150
+          ],
+          "cssSize": [
+            0,
+            0
+          ],
+          "visibleByDom": false,
+          "intersectsViewport": false
+        }
+      ],
+      "performanceEntryCounts": {
+        "longtask": 65
+      },
+      "inWindowTrustedEvents": {},
+      "completeAggregateStats": true
+    }
+  ],
+  "cycles": {
+    "knownCompleted": 6,
+    "completionBatches": [
+      3,
+      3
+    ],
+    "interruptedPriorBatch": "CUA call deadline after third completed sample; incomplete previous cycle count not claimed",
+    "controllerReportedDeadlineSeconds": 50,
+    "unknownPartialActionsExcluded": true,
+    "exactTotalActionsNotKnown": true,
+    "twelveCyclesClaimed": false
+  },
+  "findings": {
+    "idleNoUnnecessaryPresentation": true,
+    "closedObserversNoPresentation": true,
+    "closedObserverCanvasWidthZero": true,
+    "closedGlobalProgramLoopRetained": true,
+    "afterKnownCyclesDomCanvasCountSame": true,
+    "afterKnownCyclesActiveCallbackGroupCountSame": true,
+    "afterKnownCyclesPendingRafSame": true,
+    "resourceLeakGloballyProvenAbsent": false,
+    "performanceBeforeAfterDirectlyComparable": false
+  },
+  "operatorContext": "Simulation continued between samples and during switching; controller reports robot reached field edge. The post-cycle window has a different pose/contact/warm-up history. Timing differences are descriptive, not a speedup/regression estimate.",
+  "statisticsBoundary": "Means rechecked from raw totals/counts and totals cross-checked against callback/canvas groups. p50/p95 are the passive probe's recorded complete quantiles; individual duration arrays are absent here, so quantiles are preserved, not independently reconstructed or pooled.",
+  "limits": [
+    "One10-second window per state; no repeated matched-scene performance comparison.",
+    "Synchronous callback work includes model/UI/software rendering and probe overhead; it is not pure renderer time, layout/paint, GPU completion or owner hardware.",
+    "RAF scheduling intervals remain separate from work duration; no FPS gain is claimed.",
+    "The50-second interrupted interaction batch is not a measurement window and contributes no claimed cycle count. Six confirmed subsequent cycles are a lower bound, not a proof that exactly six total interactions occurred.",
+    "Canvas/callback IDs are local to the iframe. A higher numeric ID reflects history, not a leak. All three live DOM canvases are represented; visible IDs remain below the512 registration cap.",
+    "No in-window trusted interaction events were recorded; UI setup/cycles occurred outside these sampled windows. Their count is controller evidence.",
+    "Event Timing/Long Tasks/LoAF are separate thresholded observations. Do not add them to RAF work or infer zero input latency from no Event Timing entry.",
+    "The unchanged original Node study remains pinned to4695/4ef. This native supplement is separately bound to c35; no old measurement is retagged."
+  ]
+}

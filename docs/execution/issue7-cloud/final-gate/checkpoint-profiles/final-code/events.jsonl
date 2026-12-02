@@ -1,0 +1,10 @@
+{"at":"2026-12-02T15:04:03.653Z","type":"run-start","runId":"2026-12-02T15-04-03-261Z-code-18","gate":"code","commit":"4ef4e22d3fefab80624755f4c9ef3e59c8f52217","sourceDigest":"efa42cdc0c3601cb9f61af6cc074e2efe9727b3502ce89978d70b4defc13cc71","dirty":true,"cache":"DISABLED","taskId":"studio-issue7"}
+{"at":"2026-12-02T15:04:03.654Z","type":"step-start","id":"whitespace-javascript-syntax","gate":"code","command":["node","scripts/check-code.mjs"]}
+{"at":"2026-12-02T15:04:24.764Z","type":"step-end","id":"whitespace-javascript-syntax","gate":"code","command":["node","scripts/check-code.mjs"],"status":"PASS","exitCode":0,"signal":null,"error":null,"elapsedMs":21110,"stdoutBytes":175,"stderrBytes":0}
+{"at":"2026-12-02T15:04:24.765Z","type":"step-start","id":"standalone-provenance-regressions","gate":"code","command":["node","--test","qa/standalone-v17.test.mjs"]}
+{"at":"2026-12-02T15:04:24.956Z","type":"step-end","id":"standalone-provenance-regressions","gate":"code","command":["node","--test","qa/standalone-v17.test.mjs"],"status":"PASS","exitCode":0,"signal":null,"error":null,"elapsedMs":191,"stdoutBytes":467,"stderrBytes":0}
+{"at":"2026-12-02T15:04:24.957Z","type":"step-start","id":"standalone-build","gate":"code","command":["npm","run","build"]}
+{"at":"2026-12-02T15:04:29.609Z","type":"step-end","id":"standalone-build","gate":"code","command":["npm","run","build"],"status":"PASS","exitCode":0,"signal":null,"error":null,"elapsedMs":4653,"stdoutBytes":190,"stderrBytes":150}
+{"at":"2026-12-02T15:04:29.611Z","type":"step-start","id":"standalone-integrity","gate":"code","command":["node","scripts/check-standalone.mjs"]}
+{"at":"2026-12-02T15:04:30.048Z","type":"step-end","id":"standalone-integrity","gate":"code","command":["node","scripts/check-standalone.mjs"],"status":"PASS","exitCode":0,"signal":null,"error":null,"elapsedMs":438,"stdoutBytes":389,"stderrBytes":0}
+{"at":"2026-12-02T15:04:30.213Z","type":"run-end","status":"PASS","elapsedMs":26952,"sourceChangedDuringRun":false}

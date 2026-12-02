@@ -1,0 +1,412 @@
+
+> asa-robotics-studio@24.0.0 agent:preflight
+> node scripts/agent-preflight.mjs --scope governance --check --planned-path docs/execution/issue7-cloud/preservation-addendum.json --planned-path docs/execution/issue7-cloud/preservation-addendum.md --planned-path docs/execution/issue7-cloud/n6-resources/handoff.json
+
+{
+  "schemaVersion": 1,
+  "mode": "RECOVERY_REQUIRED",
+  "scope": "governance",
+  "action": "edit",
+  "task": {
+    "id": "studio-issue7",
+    "status": "in_progress",
+    "goal": "Finish owner-requested native block duplication and placement, preview cameras and robot-only start, complete installed sensor telemetry, full project-file Save/Open, avatar settings and truthful developer/project/support pages.",
+    "owner_authorization": {
+      "source": "Direct owner follow-up 2026-12-02 Europe/Moscow; Issue #7",
+      "summary": "Finish existing delivery then implement new Studio UX without personal devices. Full own-project file and internal block duplication are explicitly requested product behavior; all gates, Git and release controls stay unchanged."
+    },
+    "requirements": "https://github.com/spikeal8-maker/asa-robotics-studio/issues/7",
+    "checkpoint": "N1–N5 integrated candidate: native duplicate placement, four preview cameras and robot-only Home, complete installed-sensor HUD, full project-file Save/Open, clean standalone HTML, avatar settings and owner-confirmed social/project links. Scoped tests and independent reviews are preserved under issue7-cloud. Exact N1–N3 commit 4ef4e22 CI failed only at an extracted legacy save() QA closure; actual dependency repair and N4/N5 harness migrations passed 65/65. Final combined repository gate, remaining browser scenarios, exact candidate CI and existing-site release are next. Public Site remains verified version 27."
+  },
+  "git": {
+    "head": "4ef4e22d3fefab80624755f4c9ef3e59c8f52217",
+    "branch": "issue7/program-workflow",
+    "originMain": "4695dc0d20111d2f3cd7af21f48d8536991dc2bf",
+    "divergence": {
+      "localOnly": 2,
+      "remoteOnly": 0
+    },
+    "dirtyPaths": [
+      {
+        "status": " M",
+        "path": "assets/validation/controls-v14.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/diagnostics-v17.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/editor-images-v13.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/editor-recovery-v17.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/editor-v10.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/editor-v11.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/editor-v12.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-image-v13.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-interaction-v10.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/field-toolbar-v24.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/governance-v17.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/observation-panels-v23.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/program-main-input-v21.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/project-transitions-v25.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/standalone-v17.json"
+      },
+      {
+        "status": " M",
+        "path": "assets/validation/studio-layout-v24.json"
+      },
+      {
+        "status": " M",
+        "path": "build.mjs"
+      },
+      {
+        "status": " M",
+        "path": "docs/delivery/gates.json"
+      },
+      {
+        "status": " M",
+        "path": "docs/execution/current.yaml"
+      },
+      {
+        "status": " M",
+        "path": "main.html"
+      },
+      {
+        "status": " M",
+        "path": "package.json"
+      },
+      {
+        "status": " M",
+        "path": "qa/diagnostics-v17.test.mjs"
+      },
+      {
+        "status": " M",
+        "path": "qa/editor-recovery-v17.test.mjs"
+      },
+      {
+        "status": " M",
+        "path": "qa/field-toolbar-v24.test.mjs"
+      },
+      {
+        "status": " M",
+        "path": "qa/main-dependencies-v17.mjs"
+      },
+      {
+        "status": " M",
+        "path": "qa/program-main-input-v21.test.mjs"
+      },
+      {
+        "status": " M",
+        "path": "qa/project-transitions-v25.test.mjs"
+      },
+      {
+        "status": " M",
+        "path": "src/main.js"
+      },
+      {
+        "status": " M",
+        "path": "src/studio-help-v23.js"
+      },
+      {
+        "status": "??",
+        "path": "assets/validation/project-file-v26.json"
+      },
+      {
+        "status": "??",
+        "path": "assets/validation/standalone-download-v26.json"
+      },
+      {
+        "status": "??",
+        "path": "assets/validation/studio-settings-v26.json"
+      },
+      {
+        "status": "??",
+        "path": "dist/ASA-Robotics-Studio-v24.html"
+      },
+      {
+        "status": "??",
+        "path": "dist/ASA-Robotics-Studio.html"
+      },
+      {
+        "status": "??",
+        "path": "dist/index.html"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue7-cloud/n1-ci-repair/before.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue7-cloud/n1-ci-repair/diagnosis.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue7-cloud/n1-ci-repair/focused-after.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue7-cloud/n1-ci-repair/handoff.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue7-cloud/n4-handoff.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue7-cloud/n4-review.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue7-cloud/n4-standalone-before.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue7-cloud/n45-final-preflight.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue7-cloud/n45-integration-review.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue7-cloud/n45-integration-start.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue7-cloud/n45-qa-integration-review.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue7-cloud/n45-qa-migration/before.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue7-cloud/n45-qa-migration/copy-provenance.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue7-cloud/n45-qa-migration/handoff.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue7-cloud/n45-qa-migration/incremental-qa.patch"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue7-cloud/n45-ui-review.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue7-cloud/n45-ui/n4-before-import.asa-project.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue7-cloud/n45-ui/n4-fixture-roundtrip.asa-project.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue7-cloud/n45-ui/n4-invalid-source.asa-project.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue7-cloud/n45-ui/n45-integration-boot-before.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue7-cloud/n45-ui/n45-ui-progress.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue7-cloud/n45-ui/n5-about-phone320.jpg"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue7-cloud/n45-ui/n5-about-wide.jpg"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue7-cloud/n45-ui/n5-native-diagnostics.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue7-cloud/n45-ui/receipt.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue7-cloud/n45-ui/ui7-full-project-A-guide.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue7-cloud/n45-ui/ui7-full-project-A.asa-project.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue7-cloud/n45-ui/ui7-full-project-A.expected.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue7-cloud/n5-handoff.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue7-cloud/n5-public-links-provenance.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue7-cloud/n5-review.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue7-cloud/n6-resources/sourceproof/before-preservation-addendum.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue7-cloud/n6-resources/sourceproof/before-preservation-addendum.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue7-cloud/n6-resources/sourceproof/before-transfer.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue7-cloud/n7-documentary-review.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue7-cloud/preservation-addendum.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue7-cloud/preservation-addendum.md"
+      },
+      {
+        "status": "??",
+        "path": "qa/project-file-v26.test.mjs"
+      },
+      {
+        "status": "??",
+        "path": "qa/standalone-download-v26.test.mjs"
+      },
+      {
+        "status": "??",
+        "path": "qa/studio-settings-v26.test.mjs"
+      },
+      {
+        "status": "??",
+        "path": "src/project-file-v26.js"
+      },
+      {
+        "status": "??",
+        "path": "src/studio-settings-v26.css"
+      },
+      {
+        "status": "??",
+        "path": "src/studio-settings-v26.js"
+      }
+    ]
+  },
+  "remote": {
+    "status": "OBSERVED",
+    "head": "4695dc0d20111d2f3cd7af21f48d8536991dc2bf",
+    "observedAt": "2026-12-02T14:29:03.946Z"
+  },
+  "blockers": [],
+  "reasons": [
+    "Existing changes must be classified and preserved before a new bounded slice"
+  ],
+  "safeAction": "Read the listed diff/remote/blocker evidence, restore the snapshot, and preserve existing work. Do not blindly repeat an interrupted mutation.",
+  "ci": {
+    "status": "RECORDED_REQUIRES_REMOTE_VERIFICATION",
+    "lastKnown": {
+      "gate:repository": {
+        "commit": "4ef4e22d3fefab80624755f4c9ef3e59c8f52217",
+        "conclusion": "failure",
+        "runId": 46896816233
+      }
+    }
+  },
+  "context": {
+    "scope": "governance",
+    "surfaces": [
+      {
+        "id": "governance",
+        "paths": [
+          "AGENTS.md",
+          "CONTRIBUTING.md",
+          "START_HERE_FOR_AI.md",
+          "scripts/",
+          "docs/execution/",
+          "docs/delivery/",
+          ".github/workflows/",
+          "assets/asa-lab-v17/governance/",
+          "qa/governance-v17.test.mjs",
+          ".gitignore"
+        ],
+        "read": [
+          "docs/delivery/ASA_LAB_RULES_ADAPTATION.md",
+          "docs/delivery/AGENT_CHANGE_WORKFLOW.md"
+        ],
+        "tests": [
+          "npm run gate:governance"
+        ],
+        "invariants": [
+          "single-current-state",
+          "read-only-recovery",
+          "exact-source-evidence",
+          "identical-local-ci-gate",
+          "no-secret-logs"
+        ]
+      }
+    ],
+    "readFirst": [
+      "AGENTS.md",
+      "START_HERE_FOR_AI.md",
+      "docs/execution/current.yaml"
+    ]
+  },
+  "github": {
+    "status": "NOT_RUN",
+    "reason": "No GitHub credential; local governance only"
+  },
+  "plannedPaths": [
+    "docs/execution/issue7-cloud/preservation-addendum.json",
+    "docs/execution/issue7-cloud/preservation-addendum.md",
+    "docs/execution/issue7-cloud/n6-resources/handoff.json"
+  ]
+}

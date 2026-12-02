@@ -1,0 +1,121 @@
+{
+  "revision": 26,
+  "scope": "Issue7 N5 standalone settings/developer/support dialog and neutral user avatar; root integrates header/menu",
+  "frozenAtUtc": "2026-12-02T13:34:24.658276+00:00",
+  "baseCommit": "a7a4ffeb4e31584286120597e43152562e983879",
+  "branch": "issue7/developer-settings",
+  "worktree": "/workspace/scratch/1433fe7b14d1/studio-issue7-settings",
+  "artifacts": [
+    {
+      "path": "src/studio-settings-v26.js",
+      "bytes": 13296,
+      "sha256": "5889b64f82828f98ef67154d4498bbd62b1adeebc2e046040fa9124e4d062941"
+    },
+    {
+      "path": "src/studio-settings-v26.css",
+      "bytes": 6796,
+      "sha256": "54309d24a1cd1c0ba4b27314d7cee9285d83e3fe4fc78524cbab36295ec37942"
+    },
+    {
+      "path": "qa/studio-settings-v26.test.mjs",
+      "bytes": 14856,
+      "sha256": "9d19dd053cb821ac649e5d65d24066ff90a4d90a55f3a6212f8f9f6b300d4416"
+    },
+    {
+      "path": "assets/validation/studio-settings-v26.json",
+      "bytes": 3359,
+      "sha256": "3a03d5419c80de5bbd376d11088a76a674e736aa4f3f4d7b478f305defb849b5"
+    }
+  ],
+  "patch": {
+    "path": "/workspace/scratch/1433fe7b14d1/studio-issue7-settings/.openai/.local/issue7-n5/n5-studio-settings.patch",
+    "bytes": 39473,
+    "sha256": "d4cfb72e6cd813fdb67632f4d05d200d6ce7ff1b008e44f7a86c671ad0a702f5"
+  },
+  "controllerOwnedExcluded": [
+    {
+      "path": ".gitignore",
+      "bytes": 2961,
+      "sha256": "6c4c21dd2995b3ee904703301fafa44c0b43a86a1400b17a72a24f5d29824401"
+    },
+    {
+      "path": "docs/delivery/surfaces.json",
+      "bytes": 18637,
+      "sha256": "62b728400d02214ce975091079865f7d3cb7fa6aaf95cd51275f3548e2ed3c03"
+    }
+  ],
+  "preflight": {
+    "status": "RECOVERY_REQUIRED",
+    "exitCode": 2,
+    "reason": "Two controller-owned exact map/ignore copies classified before implementation; new source scope authorized by root. No SAFE_TO_START claim.",
+    "observedRemote": "4695dc0d20111d2f3cd7af21f48d8536991dc2bf",
+    "observedAt": "2026-12-02T13:29:06.126Z",
+    "localOnly": 1,
+    "remoteOnly": 0,
+    "blockers": [],
+    "githubGovernance": "NOT_RUN: credential unavailable in this agent",
+    "log": "preflight.log",
+    "classification": "initial-classification.json"
+  },
+  "tests": {
+    "command": "node --test qa/studio-settings-v26.test.mjs",
+    "passed": 16,
+    "failed": 0,
+    "log": "settings-focused.log",
+    "wallMs": 1122.643872,
+    "syntax": "PASS",
+    "whitespace": "PASS",
+    "sourceBindings": "PASS; four exact source SHA-256",
+    "realBrowserGeometry": "PENDING root"
+  },
+  "integration": {
+    "imports": [
+      "studioUserAvatarMarkupV26",
+      "studioSettingsMarkupV26",
+      "createStudioSettingsV26"
+    ],
+    "css": "src/studio-settings-v26.css",
+    "avatar": "studioUserAvatarMarkupV26(): neutral local SVG button data-action=settings; label/title Настройки пользователя; no identity/auth inference",
+    "controller": "createStudioSettingsV26({document,onAction,onClose}) returns open({tab,returnFocus}), close(reason), dispose(), element/isOpen getters",
+    "tabs": [
+      "settings",
+      "developer",
+      "support"
+    ],
+    "actions": [
+      "layout-reset",
+      "models",
+      "help",
+      "download-diagnostics"
+    ],
+    "ordering": "Dialog closes, clears listeners and restores background/focus before onAction(action). onClose({reason,tab}) precedes action callback.",
+    "focusFallback": "New .header/header settings trigger, then any settings trigger, when original opener is detached or inert.",
+    "repeatOpen": "One live dialog; updates active tab and focus without duplicate listeners.",
+    "clipboard": "Only native button invocation; uses navigator.clipboard.writeText when available, otherwise real readonly URL and manual-copy instruction. Late completion does not affect a newer session or steal focus from another tab."
+  },
+  "contentProvenance": {
+    "developer": "Owner profile and direct controller instructions: Александр Сергеевич Аликин / Alexander Sergeevich Alikin; Moscow, School1580; entrepreneur and teacher of informatics, technology, robotics and project/research; educational programmes, creation and sale of businesses.",
+    "urls": "Only confirmed GitHub developer/repositories, the repository issue-creation route and existing public Studio URL. No invented social/donation/login destinations."
+  },
+  "selfReview": {
+    "passed": true,
+    "focusAndKeyboard": "One selected tab; labelled panels; hidden panels excluded from focus; Tab/Shift+Tab wrap; Escape; backdrop; exact cleanup; originally inert host preserved.",
+    "security": "Static confirmed HTTPS destinations with noopener/noreferrer; dynamic identifier sanitized; no image/external font/auth/account state.",
+    "bounds": "Scoped responsive CSS for 320px, bounded scrolling body and persistent dialog controls. Pixel geometry awaits actual browser."
+  },
+  "status": {
+    "implemented": true,
+    "focusedChecked": true,
+    "independentReview": "PENDING",
+    "committed": false,
+    "pushed": false,
+    "ciExactCandidate": "PENDING root integration",
+    "published": false
+  },
+  "limits": [
+    "No main, project/runtime, package, root current state or build changed.",
+    "Root owns existing action behavior; tests prove single forwarding after cleanup, not integrated app action outcome.",
+    "JSDOM tests are actual DOM/keyboard/lifecycle checks, not 320px painted browser geometry or physical touchscreen evidence.",
+    "Clipboard success/failure uses a controlled browser boundary in tests; no actual external messages, issues or account writes performed."
+  ]
+}

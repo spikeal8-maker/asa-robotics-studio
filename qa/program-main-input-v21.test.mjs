@@ -24,22 +24,23 @@ import {prepareSourceProgramV17} from '../src/program-source-runtime-v17.js';
 import {programCodeKeyV17,programSourceFingerprintV17} from '../src/program-ui-state-v17.js';
 
 const source=readFileSync('src/main.js','utf8'),checks=[],failures=[],measurements={};
-const files=['src/main.js','src/manipulator-inputs-v20.js','src/project-shortcuts-v17.js','src/layout-settings-v6.js','src/robot-model.js','src/field-catalog-v9.js','src/course-lab-v21.js','src/lesson-fields-v22.js','src/program-examples-v21.js','src/program-example-details-v25.js','src/program-source-actions-v25.js','src/program-runtime-v14.js','src/lesson-campus-v24.js','src/program-lessons-v24.js','qa/main-dependencies-v17.mjs','qa/program-main-input-v21.test.mjs'];
+const files=['src/studio-settings-v26.js','src/ui-kit.js','src/main.js','src/manipulator-inputs-v20.js','src/project-shortcuts-v17.js','src/layout-settings-v6.js','src/robot-model.js','src/field-catalog-v9.js','src/course-lab-v21.js','src/lesson-fields-v22.js','src/program-examples-v21.js','src/program-example-details-v25.js','src/program-source-actions-v25.js','src/program-runtime-v14.js','src/lesson-campus-v24.js','src/program-lessons-v24.js','qa/main-dependencies-v17.mjs','qa/program-main-input-v21.test.mjs'];
 const sha=file=>createHash('sha256').update(readFileSync(file)).digest('hex'),sourceSha256=Object.fromEntries(files.map(file=>[file,sha(file)]));
 const check=(name,fn)=>test(name,()=>{try{fn();checks.push(name);}catch(error){failures.push({name,error:error.message});throw error;}});
 function harness(){
   const dom=new JSDOM('<div id="modal-root"></div><main tabindex="0"></main><textarea></textarea>',{pretendToBeVisual:true}),document=dom.window.document,target=document.querySelector('main');
   const state={sim:{running:true},tab:'field',robot:{inputs:{keyboard:true,pointer:true}},selected:null},calls=[];
   const inputs=installManipulatorInputsV20({target,getState:()=>state,toField:()=>({x:0,z:0})});
-  const context=vm.createContext({document,state,views:[{inputs,active:true}],programSensorCapabilitiesV20,$:selector=>document.querySelector(selector),pressed:new Set(),manual:{forward:0,turn:0},...Object.fromEntries(['play','undo','redo','copySelected','pasteSelection','duplicateSelected','deleteSelected'].map(name=>[name,()=>calls.push(name)]))});
+  const context=vm.createContext({...MAIN_DEPENDENCIES_V17,document,state,views:[{inputs,active:true}],programSensorCapabilitiesV20,$:selector=>document.querySelector(selector),pressed:new Set(),manual:{forward:0,turn:0},...Object.fromEntries(['play','undo','redo','copySelected','pasteSelection','duplicateSelected','deleteSelected'].map(name=>[name,()=>calls.push(name)]))});
   const update=source.split('\n').find(line=>line.startsWith('function updateManual()'));
-  const down=source.split('\n').find(line=>line.startsWith("document.addEventListener('keydown',e=>{if(e.target.closest('.program-editor-v15"));
+  const downHandlers=source.split('\n').filter(line=>line.startsWith("document.addEventListener('keydown',"));
+  assert.equal(downHandlers.length,1,'one actual top-level keydown registration');const down=downHandlers[0];
   const upLine=source.split('\n').find(line=>line.startsWith("document.addEventListener('keyup',"));
   assert.ok(update&&down&&upLine,'actual global input handlers must be found');
   vm.runInContext(update+'\n'+down+'\n'+upLine.slice(0,upLine.indexOf('});')+3),context);
   const removeSave=installProjectSaveShortcutV17(document,()=>calls.push('saveProject'));
   function key(type,code,key,modifiers={},element=target){const event=new dom.window.KeyboardEvent(type,{code,key,bubbles:true,cancelable:true,...modifiers});element.dispatchEvent(event);return event;}
-  return{dom,document,target,state,context,calls,key,dispose(){removeSave();inputs.dispose();dom.window.close();}};
+  return{dom,document,target,state,context,calls,key,dispose(){context.studioSettingsV26?.dispose();removeSave();inputs.dispose();dom.window.close();}};
 }
 
 function productionFunction(name){
@@ -101,6 +102,17 @@ check('project shortcuts run actions while keys never directly drive motors with
     }
     h.state.robot.inputs.keyboard=false;for(const [code,key]of [['ArrowUp','ArrowUp'],['KeyW','w'],['KeyA','a']]){h.key('keydown',code,key);assert.equal(h.context.manual.forward,0);assert.equal(h.context.manual.turn,0);assert.deepEqual(manipulatorInputSnapshotV20(h.state).keys,[]);h.key('keyup',code,key);}
     h.state.sim.running=false;const before=h.calls.length;h.key('keydown','Space',' ');assert.deepEqual(h.calls.slice(before),['play']);
+  }finally{h.dispose();}
+});
+
+check('native settings modal blocks actual global scene shortcuts and closing it restores their behavior',()=>{
+  const h=harness();try{
+    h.state.sim.running=false;h.state.robot.inputs.keyboard=false;
+    h.context.studioSettingsV26=h.context.createStudioSettingsV26({document:h.document});h.context.studioSettingsV26.open({returnFocus:h.target});
+    assert.equal(h.context.studioSettingsV26.isOpen,true);assert.ok(h.document.querySelector('.studio-settings-backdrop-v26'));
+    for(const [code,key,modifiers] of [['Space',' ',{}],['Delete','Delete',{}],['KeyD','d',{ctrlKey:true}],['KeyZ','z',{ctrlKey:true}]])h.key('keydown',code,key,modifiers);
+    assert.deepEqual(h.calls,[]);assert.deepEqual(manipulatorInputSnapshotV20(h.state).keys,[]);assert.equal(h.context.manual.forward,0);assert.equal(h.context.manual.turn,0);
+    h.context.studioSettingsV26.close();assert.equal(h.document.querySelector('.studio-settings-backdrop-v26'),null);h.key('keydown','Space',' ');assert.deepEqual(h.calls,['play']);
   }finally{h.dispose();}
 });
 
@@ -202,7 +214,7 @@ check('actual loadKit preserves every authored lesson graph and text draft when 
 
 after(()=>{
   const staleSources=files.filter(file=>sourceSha256[file]!==sha(file));
-  writeFileSync('assets/validation/program-main-input-v21.json',JSON.stringify({revision:21,suite:'program-main-input-v21',passed:checks.length,failed:failures.length,checks,failures,measurements,sourceSha256,staleSources,actualMainEventHandlers:true,actualMainPresetMigrationAndUndo:true,actualDomKeyboardEvents:true,actualPairedLessonLoading:true,scope:'Global application keyboard routing, fresh defaults, saved-project layout preservation, explicit guided lab and five paired lesson selections on TT/N20, authored-scene Undo, drivetrain preservation and unchanged owner graphs/drafts on assembly switches; no browser painting or physical-device claim.'},null,2)+'\n');
+  writeFileSync('assets/validation/program-main-input-v21.json',JSON.stringify({revision:21,suite:'program-main-input-v21',passed:checks.length,failed:failures.length,checks,failures,measurements,sourceSha256,staleSources,actualMainEventHandlers:true,actualSettingsModalGuard:true,actualMainPresetMigrationAndUndo:true,actualDomKeyboardEvents:true,actualPairedLessonLoading:true,scope:'Global application keyboard routing, fresh defaults, saved-project layout preservation, explicit guided lab and five paired lesson selections on TT/N20, authored-scene Undo, drivetrain preservation and unchanged owner graphs/drafts on assembly switches; no browser painting or physical-device claim.'},null,2)+'\n');
   assert.deepEqual(staleSources,[],'Source changed during the main-input regression run');
 });
 

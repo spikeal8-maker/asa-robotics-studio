@@ -1,0 +1,124 @@
+{
+  "status": "FROZEN_FOR_SCOPED_REVIEW",
+  "head": "a7a4ffeb4e31584286120597e43152562e983879",
+  "authoredPaths": [
+    "qa/project-file-v26.test.mjs",
+    "qa/project-transitions-v25.test.mjs",
+    "qa/standalone-download-v26.test.mjs",
+    "assets/validation/project-file-v26.json",
+    "assets/validation/project-transitions-v25.json",
+    "assets/validation/standalone-download-v26.json"
+  ],
+  "rootOwnedSourceUnchangedByThisAgent": [
+    "src/project-file-v26.js",
+    "src/main.js",
+    "build.mjs"
+  ],
+  "rootAuthorizedIsolatedBuild": {
+    "command": "npm run build",
+    "exitCode": 0,
+    "sourceDigest": "055ae39b9ac619ac7bb8701facd5d700fe1e43e3d4117a0c78a8114544e78874",
+    "identicalHtmlCopies": 4
+  },
+  "commands": [
+    {
+      "command": "node --test --test-concurrency=1 qa/project-file-v26.test.mjs qa/project-transitions-v25.test.mjs",
+      "passed": 42,
+      "failed": 0,
+      "log": ".openai/.local/n4-qa/handlers-final.log"
+    },
+    {
+      "command": "node --test qa/standalone-download-v26.test.mjs",
+      "passed": 4,
+      "failed": 0,
+      "log": ".openai/.local/n4-qa/standalone-final.log"
+    }
+  ],
+  "bindings": {
+    "qa/project-file-v26.test.mjs": {
+      "sha256": "509b1e4b3a96bc838c67f8263c8bab5ba44fbc186cdee129b4d603f61ba36ce3",
+      "bytes": 31692
+    },
+    "qa/project-transitions-v25.test.mjs": {
+      "sha256": "52c71fbb368c2ae540ed70b700b54d89c93260db22459f15c203571825f7d66d",
+      "bytes": 24037
+    },
+    "qa/standalone-download-v26.test.mjs": {
+      "sha256": "0edca876d6b81666225a7988bc12d66080d26782008925b4f18e58a004f80212",
+      "bytes": 8684
+    },
+    "assets/validation/project-file-v26.json": {
+      "sha256": "63a82a987a75dba6fb5dfa75fc0ac2ba054d1d65bde80de4994e8f6d4517d62b",
+      "bytes": 7830
+    },
+    "assets/validation/project-transitions-v25.json": {
+      "sha256": "9bd47de7e61c484ea571c5b5330bafca3120f9b0b27c666bb4c11f5719a55a42",
+      "bytes": 3670
+    },
+    "assets/validation/standalone-download-v26.json": {
+      "sha256": "558b7edc81728cd6b889363cdb9a103bc6916a2da13e08358c585751a4705f6d",
+      "bytes": 3583
+    },
+    "assets/validation/standalone-v17.json": {
+      "sha256": "b1fd8ca94d3bd8e1de19b04f5d676a354469c1f7f3f4aff16d47777e68bf08c0",
+      "bytes": 78624
+    },
+    "src/project-file-v26.js": {
+      "sha256": "4d49184235d6908ca80e9605cd88e3945d977eeae6902bf93cf0c027bb7d0b6b",
+      "bytes": 9430
+    },
+    "src/main.js": {
+      "sha256": "6904b8c906f077ffb436f2a38fbcc369f2678a6afe318acbe0160cb50fcd04c1",
+      "bytes": 139104
+    },
+    "build.mjs": {
+      "sha256": "76d017b34591c2782644b913cf1465c5b8ec0e9641fd3ad798e61fb68b69dad9",
+      "bytes": 5712
+    },
+    "main.html": {
+      "sha256": "6385f7fcece73595c053de32034b56dfd7c810f9173817d9e7bfdf0fa96e23f2",
+      "bytes": 11896119
+    }
+  },
+  "receipts": [
+    {
+      "path": "assets/validation/project-file-v26.json",
+      "passed": 27,
+      "failed": 0,
+      "sourceCount": 33,
+      "staleSources": []
+    },
+    {
+      "path": "assets/validation/project-transitions-v25.json",
+      "passed": 15,
+      "failed": 0,
+      "sourceCount": 9,
+      "staleSources": []
+    },
+    {
+      "path": "assets/validation/standalone-download-v26.json",
+      "passed": 4,
+      "failed": 0,
+      "sourceCount": 7,
+      "staleSources": []
+    },
+    {
+      "path": "assets/validation/standalone-v17.json",
+      "passed": true,
+      "failed": 0,
+      "sourceCount": 713,
+      "staleSources": []
+    }
+  ],
+  "counterfactual": {
+    "path": ".openai/.local/n4-qa/standalone-before.json",
+    "sha256": "8d9d47cb0601f71ba5b93c3c4db765e7c5d252aa1f711a149dbddbad4a3094ac",
+    "expectedRegressionObserved": true
+  },
+  "limitations": [
+    "DOM/VM boundary QA; native cloud-browser file picker and download UI are separate.",
+    "Only the generated bootstrap executes; application payload append is intentionally blocked.",
+    "No product source edits, gate changes, commits, pushes or publication by this agent.",
+    "Complete integration source and HTML will be built and checked by the controller."
+  ]
+}

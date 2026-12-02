@@ -1,0 +1,37 @@
+{
+  "exitCode": 2,
+  "seconds": 5.853750332000345,
+  "command": [
+    "npm",
+    "run",
+    "agent:preflight",
+    "--",
+    "--scope",
+    "governance",
+    "--check",
+    "--planned-path",
+    "docs/execution/issue7-cloud/preservation-addendum.json",
+    "--planned-path",
+    "docs/execution/issue7-cloud/preservation-addendum.md",
+    "--planned-path",
+    "docs/execution/issue7-cloud/n6-resources/handoff.json"
+  ],
+  "summary": {
+    "mode": "RECOVERY_REQUIRED",
+    "blockers": [],
+    "reasons": [
+      "Existing changes must be classified and preserved before a new bounded slice"
+    ],
+    "remote": {
+      "status": "OBSERVED",
+      "head": "4695dc0d20111d2f3cd7af21f48d8536991dc2bf",
+      "observedAt": "2026-12-02T14:29:03.946Z"
+    },
+    "plannedPaths": [
+      "docs/execution/issue7-cloud/preservation-addendum.json",
+      "docs/execution/issue7-cloud/preservation-addendum.md",
+      "docs/execution/issue7-cloud/n6-resources/handoff.json"
+    ]
+  },
+  "knownWorkClassification": "Root-assigned existing integration retained, historical N7 docs copied before edits; continue only scoped document slice."
+}

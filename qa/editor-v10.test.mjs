@@ -6,6 +6,10 @@ import assert from 'node:assert/strict';
 import {readFileSync, writeFileSync, mkdirSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import vm from 'node:vm';
+import {JSDOM} from 'jsdom';
+import {serializeProjectFileV26,parseProjectFileV26,projectFilenameV26,PROJECT_FILE_FORMAT_V26} from '../src/project-file-v26.js';
+import {normalizeFieldImage} from '../src/field-image-v13.js';
+import {confirmProjectTransitionV25} from '../src/project-confirmation-v25.js';
 import {SLOT_LABELS, defaultRobotParts, kitParts, getComponent, normalizeRobot as normalizeCatalogRobot, getAssemblyIssues} from '../src/catalog.js';
 import {getRobotMechanics, getRobotMassProperties} from '../src/robot-model.js';
 import {getStandardCompatibilityIssues} from '../src/compatibility-v8.js';
@@ -17,8 +21,9 @@ import {normalizeFieldMark,translatedFieldMark} from '../src/field-annotations-v
 import {placeFieldObject, resetSimulation, invalidateSimulation, placeRobotOnSurface} from '../src/physics.js';
 
 // Execute the application's declarations and actual handlers. Only DOM/render,
-// storage and download boundaries are replaced; geometry, catalogue validation,
-// robot normalization and physics placement remain the production functions.
+// storage and browser URL/anchor boundaries are controlled; full-file serialization,
+// geometry, catalogue validation, robot normalization and physics placement run
+// unchanged. This harness does not certify a browser Save As dialog or disk write.
 const source = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
 function actualFunction(name) {
   const start = source.indexOf('function ' + name + '(');
@@ -45,17 +50,29 @@ const names = [
   'normalizeRobot', 'adaptRearSupport', 'compactRobot', 'projectData', 'historyData',
   'checkpoint', 'pause', 'stop', 'togglePause', 'editStart', 'editEnd', 'markDirty',
   'saveProject', 'validateProject', 'flushProjectEditorsV25', 'updateProjectDirtyV25',
+  'downloadBlob', 'downloadProjectFileV26',
   'editFieldObject', 'quarterTurnFieldObject',
   'protectedFieldResize', 'changeFieldSetting', 'editRobotFieldPose',
   'deleteSelected', 'duplicateSelected', 'play', 'reset', 'programDriveStep',
 ];
 const handlers = names.map(actualFunction).join('\n');
+const guardSetup=source.split('\n').find(line=>line.startsWith('savedProjectGuardV25=createSavedProjectGuardV25('));
+assert.ok(guardSetup,'Actual application saved-state guard wiring exists');
+const cleanups=[];
 
 function harness(saved = {}) {
-  const calls = [], downloads = [], messages = [], storage = new Map(Object.entries(saved));
+  const calls = [], downloads = [], messages = [], storage = new Map(Object.entries(saved)),timers=[];
+  const dom=new JSDOM('<div id="app"></div>',{url:'https://studio.invalid/'});
+  // Only the browser URL registry and anchor activation are controlled. The
+  // extracted production downloadBlob must create/remove the actual DOM anchor.
+  dom.window.HTMLAnchorElement.prototype.click=function(){const item=downloads.find(download=>download.url===this.href);assert.ok(item);item.name=this.download;item.activated=true;};
+  cleanups.push(()=>{for(const timer of timers)timer();dom.window.close();});
   const boundaries = Object.fromEntries(['refreshViews', 'renderToolbar', 'renderInspector', 'renderWorkspace', 'updateMetrics', 'updateHistory', 'updateSaveStatus'].map(name => [name, () => calls.push(name)]));
   const context = vm.createContext({...MAIN_DEPENDENCIES_V17,normalizeManipulator,createManipulatorConfig,MANIPULATOR_PRESETS,MANIPULATOR_LIMITS,placeRobotOnSurface,normalizeProgramV14,stepProgramV14,resetProgramV14,templateProgramV14,templateArmProgramV15,applyCourseWidth,
-    ...boundaries, structuredClone, Blob,
+    ...boundaries, structuredClone, Blob,document:dom.window.document,
+    serializeProjectFileV26,parseProjectFileV26,projectFilenameV26,normalizeFieldImage,confirmProjectTransitionV25,
+    URL:{createObjectURL(blob){const url='blob:editor-export-'+downloads.length;downloads.push({blob,url});return url;},revokeObjectURL(url){const item=downloads.find(download=>download.url===url);if(item)item.revoked=true;}},
+    setTimeout(callback){timers.push(callback);return timers.length;},
     console: {info: (...args) => messages.push(args.join(' '))},
     SLOT_LABELS, defaultRobotParts, kitParts, getComponent, normalizeCatalogRobot,
     getAssemblyIssues, getRobotMechanics, getRobotMassProperties,
@@ -65,7 +82,6 @@ function harness(saved = {}) {
     applyFieldPropertyPatch, rotateFieldObjectQuarter, getFieldObjectExtents, normalizeFieldMark,translatedFieldMark,
     invalidateSimulation: state => { calls.push('invalidate'); return invalidateSimulation(state); },
     toast: message => messages.push(message),
-    downloadBlob: (blob, name) => downloads.push({blob, name}),
     localStorage: {getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value)},
     window: {
       matchMedia: () => ({matches: false}),
@@ -77,10 +93,10 @@ function harness(saved = {}) {
     mockMainView: {fit: () => calls.push('fit')},
     mockFieldUI: {refreshPanel: () => calls.push('panel')},
   });
-  vm.runInContext(handlers + '\n' + declarations + '\n' + restoreSaved + '\nmainView=mockMainView;fieldUI=mockFieldUI;', context, {filename: 'actual-main-v10-handlers.js'});
+  vm.runInContext(handlers + '\n' + declarations + '\n' + restoreSaved + '\n'+guardSetup+'\nmainView=mockMainView;fieldUI=mockFieldUI;', context, {filename: 'actual-main-v10-handlers.js'});
   const run = text => vm.runInContext(text, context);
   return {
-    calls, downloads, messages, storage, context, run,
+    calls, downloads, messages, storage, context, run,dom,
     get state() { return run('state'); },
     get baseline() { return run('baselineObjects'); },
     get history() { return run('history'); },
@@ -89,7 +105,9 @@ function harness(saved = {}) {
       context.fixtureObjects = structuredClone(objects);
       // Replacing an entire fixture also removes ink whose terrain support was
       // removed. Otherwise the v21 default hill leaves an invalid project.
-      run('state.objects=fixtureObjects;state.lines=state.lines.filter(mark=>mark.surface?.kind!=="object"||state.objects.some(object=>object.id===mark.surface.objectId));baselineObjects=clone(state.objects);state.selected=null;');
+      // Match the actual authored-object boundary: transient velocities returned
+      // by the rotate/placement helpers remain in live state, never in the save.
+      run('state.objects=fixtureObjects;state.lines=state.lines.filter(mark=>mark.surface?.kind!=="object"||state.objects.some(object=>object.id===mark.surface.objectId));baselineObjects=state.objects.map(cleanAuthoredFieldObjectV18);state.selected=null;');
     },
   };
 }
@@ -101,6 +119,7 @@ const pose = s => [s.x, s.y, s.z, s.yaw, s.pitch, s.roll, s.time];
 async function check(name, callback) {
   try { await callback(); checks.push(name); }
   catch (error) { failures.push({name, message: error.message, stack: error.stack}); }
+  finally { for(const dispose of cleanups.splice(0))dispose(); }
 }
 
 await check('fresh startup opens the empty field with the actual default ready robot', () => {
@@ -320,16 +339,23 @@ await check('the actual JSON download action exports the current project with po
   const original = {...rotateFieldObjectQuarter(makeFieldObject('block-wood', 'export-prop', {x: .5, color: '#45a3ce', material: 'plastic', infillPercent: 37, massMode: 'manual', mass: .246}), 'z'), editLocked: true, locked: false};
   h.setObjects([original]); h.state.field.robotEditLocked = true;
   h.state.program.workspace = MAIN_DEPENDENCIES_V17.templateProgramV17('line', 'simple', {speed: 24});
-  const authoredProgram = copy(h.state.program);
-  h.run('(' + exportAction + ')()');
-  // v17 separates portable student project files from full local autosave:
-  // object/robot data still roundtrips, but block answers do not leave via JSON.
-  assert.equal(h.downloads.length, 1); assert.equal(h.downloads[0].name, 'ASA-Robot-Project-v19.json');
-  const data = JSON.parse(await h.downloads[0].blob.text());
+  h.state.robotProgramBank['arm-parallel']=normalizeProgramV14({mode:'python',control:'simple',pattern:'empty',workspace:{version:1,setup:[],loop:[]},codeDrafts:{'arm-parallel:simple:python':{text:'# Независимый банк манипулятора\n',generatedFrom:'fixture'}}});
+  const authoredProgram = copy(h.state.program),authoredDocument=copy(h.call('projectData'));
+  const exportResult=h.run('(' + exportAction + ')()');assert.equal(exportResult,true,h.messages.join(' | '));
+  // Issue7 explicitly exports the author's complete project. Keep the prior
+  // field/object/pose assertions while checking the new versioned envelope,
+  // unchanged authored graphs and independent family bank instead of stripping.
+  assert.equal(h.downloads.length, 1); assert.equal(h.downloads[0].name,projectFilenameV26(h.state.name));assert.equal(h.downloads[0].activated,true);
+  const text=await h.downloads[0].blob.text(),envelope=JSON.parse(text),data=envelope.project;
+  assert.equal(envelope.format,PROJECT_FILE_FORMAT_V26);assert.equal(envelope.version,1);
   assert.equal(data.version, 19); assert.equal(data.format, 'ASA-Robotics-Studio');
-  assert.equal(data.studentBlockProgramsExcluded, true);
-  assert.equal(data.program.workspace, null); assert.deepEqual(data.program.workspaces, {});
-  assert.equal(Object.hasOwn(data, 'robotProgramBank'), false);
+  assert.equal(Object.hasOwn(data,'studentBlockProgramsExcluded'),false);
+  assert.deepEqual(data.program,authoredProgram);assert.deepEqual(data.robotProgramBank,authoredDocument.robotProgramBank);
+  assert.deepEqual(data,authoredDocument);assert.deepEqual(copy(h.call('projectData')),authoredDocument);
+  assert.deepEqual(JSON.parse(h.storage.get(h.run('STORE'))),authoredDocument);assert.deepEqual(copy(h.run('savedProjectGuardV25.saved()')),authoredDocument);assert.equal(h.run('dirty'),false);
+  const parsed=parseProjectFileV26(text,{validateProject:h.context.validateProject});assert.equal(parsed.complete,true);assert.deepEqual(parsed.project.objects,data.objects);assert.deepEqual(parsed.project.program,authoredProgram);assert.deepEqual(parsed.project.robotProgramBank,authoredDocument.robotProgramBank);
+  assert.equal(h.dom.window.document.querySelector('a[download]'),null);assert.equal(Object.hasOwn(data,'sim'),false);
+  for(const key of ['vx','vy','vz']){assert.equal(Object.hasOwn(data.objects[0],key),false,'runtime '+key+' excluded from authored file');assert.equal(h.state.objects[0][key],0,'live '+key+' not changed by export');}
   assert.deepEqual(copy(h.state.program), authoredProgram, 'download must not delete the locally authored blocks');
   assert.equal(data.field.robotEditLocked, true);
   for (const key of ['variantId', 'x', 'y', 'z', 'quaternion', 'physicsPosition', 'editLocked', 'locked', 'color', 'material', 'massMode', 'mass', 'infillPercent']) assert.deepEqual(data.objects[0][key], copy(original[key]), key);
@@ -348,7 +374,7 @@ await check('the actual JSON export guard rejects false or throwing hidden edito
       if (rejection === 'throw') throw new Error('Rejected pending source');
       return false;
     }}}];
-    h.run('views=pendingViews;(' + exportAction + ')()');
+    assert.equal(h.run('views=pendingViews;(' + exportAction + ')()'),false);
     assert.equal(flushes, 1, 'Export must flush hidden editors through the actual includeHidden guard');
     assert.equal(h.downloads.length, 0, 'Rejected input must not export an older accepted project');
     assert.deepEqual(copy(h.call('projectData')), before);
@@ -364,9 +390,11 @@ await check('the actual JSON export includes source accepted by its editor flush
     h.state.program.codeDrafts = {'mobile:simple:python': {text: accepted, generatedFrom: ''}};
     return true;
   }}}];
-  h.run('views=pendingViews;(' + exportAction + ')()');
+  assert.equal(h.run('views=pendingViews;(' + exportAction + ')()'),true);
   assert.equal(h.downloads.length, 1);
-  const exported = JSON.parse(await h.downloads[0].blob.text());
+  const text=await h.downloads[0].blob.text(),envelope=JSON.parse(text),exported=envelope.project;
+  assert.equal(envelope.format,PROJECT_FILE_FORMAT_V26);assert.equal(envelope.version,1);assert.equal(parseProjectFileV26(text,{validateProject:h.context.validateProject}).complete,true);
+  assert.deepEqual(exported,copy(h.call('projectData')));assert.deepEqual(exported,JSON.parse(h.storage.get(h.run('STORE'))));
   assert.equal(exported.program.codeDrafts['mobile:simple:python'].text, accepted);
   assert.equal(h.state.program.codeDrafts['mobile:simple:python'].text, accepted);
 });
@@ -381,15 +409,15 @@ await check('saving during a run exports authored object poses rather than trans
 
 const tracked = [
   'src/manipulator-v15.js', 'src/program-runtime-v14.js', 'src/main.js', 'src/field-properties-v10.js', 'src/field-catalog-v9.js',
-  'src/field-runtime-v9.js', 'src/field-geometry-v8.js', 'src/physics.js',
+  'src/field-runtime-v9.js', 'src/field-geometry-v8.js', 'src/field-authoring-v18.js', 'src/physics.js',
   'src/catalog.js', 'src/robot-model.js', 'src/layout-settings-v6.js',
   'src/compatibility-v8.js', 'src/custom-parts-v8.js', 'qa/editor-v10.test.mjs',
-  'src/project-shortcuts-v17.js', 'src/project-saved-state-v25.js', 'qa/main-dependencies-v17.mjs',
+  'src/project-shortcuts-v17.js', 'src/project-saved-state-v25.js', 'src/project-confirmation-v25.js', 'src/project-file-v26.js', 'src/field-image-v13.js', 'src/field-camera-v17.js', 'qa/main-dependencies-v17.mjs',
 ];
 const sourceSha256 = Object.fromEntries(tracked.map(path => [path, createHash('sha256').update(readFileSync(new URL('../' + path, import.meta.url))).digest('hex')]));
 const report = {
   revision: 10, suite: 'editor', passed: checks.length, failed: failures.length,
-  scope: 'Actual main.js declarations, storage restore and editor handlers in a VM. DOM/render, storage and download boundaries are stubbed. Production geometry, normalizers and physics placement execute. This is a digital regression check, not a manufactured-robot or browser rendering certification.',
+  scope: 'Actual main.js declarations, storage restore, full project snapshot, saved-state guard, serializer/validator, downloadBlob and editor handlers in a VM. Rendering, storage and browser URL/anchor activation are controlled host boundaries; JSDOM owns the actual download anchor. Production geometry, normalizers and physics placement execute. No native browser Save As/disk completion, physical robot or rendering certification is claimed.',
   checks, failures, measurements, sourceSha256,
 };
 const reportUrl = new URL('../assets/validation/editor-v10.json', import.meta.url);

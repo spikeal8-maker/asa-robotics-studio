@@ -1,0 +1,2719 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-02T14:11:42.541Z",
+  "sourceSnapshotsSha256": "2ed67ed665f4bc7a07ff0ff80a97defed29d335ce65afcc67c069d5cd1332940",
+  "harnessSha256": "1d4d20a9c7d59b2b1258b45bc888824bc93acf84420fe078d8ea8a49df5dd86d",
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "linux",
+    "arch": "x64",
+    "cpuModel": "AMD EPYC 9V74 80-Core Processor",
+    "logicalCpuCount": 9,
+    "jsdom": "26.1.0"
+  },
+  "checks": [
+    {
+      "name": "original N3 and final N3 retain exactly the same fact values for the timed fixture",
+      "passed": true,
+      "elapsedMs": 16.376461000000063,
+      "evidence": {
+        "facts": 21,
+        "legacyFacts": 3
+      }
+    },
+    {
+      "name": "HUD paired descriptive batches: steady, changing, hidden-changing and absent summaries",
+      "passed": true,
+      "elapsedMs": 2270.579062,
+      "evidence": {
+        "scenarios": 4,
+        "samples": 108,
+        "quantiles": "nearest rank on nine batch means per source/scenario; not individual event latency"
+      }
+    },
+    {
+      "name": "final HUD keeps nodes/focus/scroll; steady calls make no DOM mutation, hidden summaries still receive updates",
+      "passed": true,
+      "elapsedMs": 140.163947,
+      "evidence": {
+        "facts": 21,
+        "steadyCalls": 60,
+        "changedCalls": 180,
+        "summaryChildAddsRemoves": 0,
+        "focusRetained": true,
+        "scrollRetained": true,
+        "hiddenSummaryStillUpdated": true
+      }
+    },
+    {
+      "name": "originalN3 picker: 40 open/select/dispose cycles restore listeners and remove menus",
+      "passed": true,
+      "elapsedMs": 136.32466700000077,
+      "evidence": {
+        "cycles": 40,
+        "activeListeners": 4,
+        "afterDisposeListeners": 0,
+        "callbacks": 40,
+        "menusAfterDispose": 0,
+        "rafRequests": 0
+      }
+    },
+    {
+      "name": "finalN3 picker: 40 open/select/dispose cycles restore listeners and remove menus",
+      "passed": true,
+      "elapsedMs": 129.7825130000001,
+      "evidence": {
+        "cycles": 40,
+        "activeListeners": 4,
+        "afterDisposeListeners": 0,
+        "callbacks": 40,
+        "menusAfterDispose": 0,
+        "rafRequests": 0
+      }
+    },
+    {
+      "name": "legacyScene real view: active, intersection and document hiding suspend drawing and follow pose updates",
+      "passed": true,
+      "elapsedMs": 43.158620000000155,
+      "evidence": [
+        {
+          "mode": "setActive",
+          "hiddenSetStateCalls": 80,
+          "hiddenFrames": 0,
+          "hiddenPoseUpdates": 0,
+          "resumedFrames": 1,
+          "pendingAfterResume": 1
+        },
+        {
+          "mode": "intersection",
+          "hiddenSetStateCalls": 80,
+          "hiddenFrames": 0,
+          "hiddenPoseUpdates": 0,
+          "resumedFrames": 1,
+          "pendingAfterResume": 1
+        },
+        {
+          "mode": "document",
+          "hiddenSetStateCalls": 80,
+          "hiddenFrames": 0,
+          "hiddenPoseUpdates": 0,
+          "resumedFrames": 1,
+          "pendingAfterResume": 1
+        }
+      ]
+    },
+    {
+      "name": "finalScene real view: active, intersection and document hiding suspend drawing and follow pose updates",
+      "passed": true,
+      "elapsedMs": 51.48462399999971,
+      "evidence": [
+        {
+          "mode": "setActive",
+          "hiddenSetStateCalls": 80,
+          "hiddenFrames": 0,
+          "hiddenPoseUpdates": 0,
+          "resumedFrames": 1,
+          "pendingAfterResume": 1
+        },
+        {
+          "mode": "intersection",
+          "hiddenSetStateCalls": 80,
+          "hiddenFrames": 0,
+          "hiddenPoseUpdates": 0,
+          "resumedFrames": 1,
+          "pendingAfterResume": 1
+        },
+        {
+          "mode": "document",
+          "hiddenSetStateCalls": 80,
+          "hiddenFrames": 0,
+          "hiddenPoseUpdates": 0,
+          "resumedFrames": 1,
+          "pendingAfterResume": 1
+        }
+      ]
+    },
+    {
+      "name": "legacyScene real view: 16 repeated create/hide/resume/dispose cycles release owned resources",
+      "passed": true,
+      "elapsedMs": 109.21053099999972,
+      "evidence": {
+        "cycles": 16,
+        "allOwnedCountsReturnToZero": true,
+        "scope": "Rendered empty fixture with robot parts omitted, real scene/OrbitControls/software renderer lifecycle"
+      }
+    },
+    {
+      "name": "finalScene real view: 16 repeated create/hide/resume/dispose cycles release owned resources",
+      "passed": true,
+      "elapsedMs": 106.75796700000046,
+      "evidence": {
+        "cycles": 16,
+        "allOwnedCountsReturnToZero": true,
+        "scope": "Rendered empty fixture with robot parts omitted, real scene/OrbitControls/software renderer lifecycle"
+      }
+    },
+    {
+      "name": "full default TT scene: bounded alternating old/new top and follow elapsed-work samples",
+      "passed": true,
+      "elapsedMs": 15851.622040999999,
+      "evidence": {
+        "scenarios": 2,
+        "batchesPerSourceScenario": 5,
+        "timedFrames": 80,
+        "scope": "Inclusive synchronous work, process CPU separate, simulated RAF cadence not measured FPS"
+      }
+    },
+    {
+      "name": "pinned source snapshots and frozen N3 work remain unchanged",
+      "passed": true,
+      "elapsedMs": 71.35863600000084,
+      "evidence": {
+        "snapshotFiles": 376,
+        "preservedWorkingFiles": 13,
+        "drift": []
+      }
+    }
+  ],
+  "hudMeasurements": [
+    {
+      "scenario": "steady",
+      "updatesPerBatch": 60,
+      "warmupBatches": 2,
+      "measurementBatches": 9,
+      "facts": {
+        "originalN3": 21,
+        "finalN3": 21,
+        "legacyRelease": 3
+      },
+      "raw": [
+        {
+          "batch": 0,
+          "label": "originalN3",
+          "order": 0,
+          "updates": 60,
+          "elapsedMs": 17.813048999999864,
+          "perUpdateElapsedMs": 0.29688414999999774,
+          "processCpuMs": 22.83,
+          "perUpdateProcessCpuMs": 0.3805
+        },
+        {
+          "batch": 0,
+          "label": "finalN3",
+          "order": 1,
+          "updates": 60,
+          "elapsedMs": 15.811588000000029,
+          "perUpdateElapsedMs": 0.2635264666666671,
+          "processCpuMs": 16.482,
+          "perUpdateProcessCpuMs": 0.2747
+        },
+        {
+          "batch": 0,
+          "label": "legacyRelease",
+          "order": 2,
+          "updates": 60,
+          "elapsedMs": 5.358148000000256,
+          "perUpdateElapsedMs": 0.08930246666667092,
+          "processCpuMs": 7.302,
+          "perUpdateProcessCpuMs": 0.1217
+        },
+        {
+          "batch": 1,
+          "label": "legacyRelease",
+          "order": 0,
+          "updates": 60,
+          "elapsedMs": 4.344364000000041,
+          "perUpdateElapsedMs": 0.07240606666666735,
+          "processCpuMs": 4.759,
+          "perUpdateProcessCpuMs": 0.07931666666666666
+        },
+        {
+          "batch": 1,
+          "label": "finalN3",
+          "order": 1,
+          "updates": 60,
+          "elapsedMs": 16.00369099999989,
+          "perUpdateElapsedMs": 0.2667281833333315,
+          "processCpuMs": 18.804,
+          "perUpdateProcessCpuMs": 0.3134
+        },
+        {
+          "batch": 1,
+          "label": "originalN3",
+          "order": 2,
+          "updates": 60,
+          "elapsedMs": 27.474809999999707,
+          "perUpdateElapsedMs": 0.4579134999999951,
+          "processCpuMs": 39.623,
+          "perUpdateProcessCpuMs": 0.6603833333333333
+        },
+        {
+          "batch": 2,
+          "label": "originalN3",
+          "order": 0,
+          "updates": 60,
+          "elapsedMs": 4.330244000000221,
+          "perUpdateElapsedMs": 0.07217073333333701,
+          "processCpuMs": 5.204,
+          "perUpdateProcessCpuMs": 0.08673333333333333
+        },
+        {
+          "batch": 2,
+          "label": "finalN3",
+          "order": 1,
+          "updates": 60,
+          "elapsedMs": 4.242503999999826,
+          "perUpdateElapsedMs": 0.0707083999999971,
+          "processCpuMs": 10.157,
+          "perUpdateProcessCpuMs": 0.16928333333333334
+        },
+        {
+          "batch": 2,
+          "label": "legacyRelease",
+          "order": 2,
+          "updates": 60,
+          "elapsedMs": 1.5004320000002735,
+          "perUpdateElapsedMs": 0.02500720000000456,
+          "processCpuMs": 3.509,
+          "perUpdateProcessCpuMs": 0.05848333333333333
+        },
+        {
+          "batch": 3,
+          "label": "legacyRelease",
+          "order": 0,
+          "updates": 60,
+          "elapsedMs": 2.109830000000329,
+          "perUpdateElapsedMs": 0.03516383333333882,
+          "processCpuMs": 2.392,
+          "perUpdateProcessCpuMs": 0.03986666666666667
+        },
+        {
+          "batch": 3,
+          "label": "finalN3",
+          "order": 1,
+          "updates": 60,
+          "elapsedMs": 6.160381000000143,
+          "perUpdateElapsedMs": 0.10267301666666905,
+          "processCpuMs": 13.265,
+          "perUpdateProcessCpuMs": 0.22108333333333333
+        },
+        {
+          "batch": 3,
+          "label": "originalN3",
+          "order": 2,
+          "updates": 60,
+          "elapsedMs": 3.484606999999869,
+          "perUpdateElapsedMs": 0.05807678333333115,
+          "processCpuMs": 3.49,
+          "perUpdateProcessCpuMs": 0.058166666666666665
+        },
+        {
+          "batch": 4,
+          "label": "originalN3",
+          "order": 0,
+          "updates": 60,
+          "elapsedMs": 3.177092999999786,
+          "perUpdateElapsedMs": 0.05295154999999643,
+          "processCpuMs": 3.179,
+          "perUpdateProcessCpuMs": 0.052983333333333334
+        },
+        {
+          "batch": 4,
+          "label": "finalN3",
+          "order": 1,
+          "updates": 60,
+          "elapsedMs": 3.2558289999997214,
+          "perUpdateElapsedMs": 0.054263816666662024,
+          "processCpuMs": 3.259,
+          "perUpdateProcessCpuMs": 0.054316666666666666
+        },
+        {
+          "batch": 4,
+          "label": "legacyRelease",
+          "order": 2,
+          "updates": 60,
+          "elapsedMs": 1.2122460000000501,
+          "perUpdateElapsedMs": 0.020204100000000835,
+          "processCpuMs": 1.215,
+          "perUpdateProcessCpuMs": 0.02025
+        },
+        {
+          "batch": 5,
+          "label": "legacyRelease",
+          "order": 0,
+          "updates": 60,
+          "elapsedMs": 1.1198209999997744,
+          "perUpdateElapsedMs": 0.018663683333329573,
+          "processCpuMs": 1.121,
+          "perUpdateProcessCpuMs": 0.018683333333333333
+        },
+        {
+          "batch": 5,
+          "label": "finalN3",
+          "order": 1,
+          "updates": 60,
+          "elapsedMs": 3.560910000000149,
+          "perUpdateElapsedMs": 0.05934850000000248,
+          "processCpuMs": 3.567,
+          "perUpdateProcessCpuMs": 0.05945
+        },
+        {
+          "batch": 5,
+          "label": "originalN3",
+          "order": 2,
+          "updates": 60,
+          "elapsedMs": 6.0285469999998895,
+          "perUpdateElapsedMs": 0.10047578333333149,
+          "processCpuMs": 10.673,
+          "perUpdateProcessCpuMs": 0.17788333333333334
+        },
+        {
+          "batch": 6,
+          "label": "originalN3",
+          "order": 0,
+          "updates": 60,
+          "elapsedMs": 17.032897999999932,
+          "perUpdateElapsedMs": 0.2838816333333322,
+          "processCpuMs": 17.305,
+          "perUpdateProcessCpuMs": 0.28841666666666665
+        },
+        {
+          "batch": 6,
+          "label": "finalN3",
+          "order": 1,
+          "updates": 60,
+          "elapsedMs": 16.548745000000054,
+          "perUpdateElapsedMs": 0.27581241666666756,
+          "processCpuMs": 17.418,
+          "perUpdateProcessCpuMs": 0.2903
+        },
+        {
+          "batch": 6,
+          "label": "legacyRelease",
+          "order": 2,
+          "updates": 60,
+          "elapsedMs": 4.5100179999999455,
+          "perUpdateElapsedMs": 0.07516696666666575,
+          "processCpuMs": 4.518,
+          "perUpdateProcessCpuMs": 0.0753
+        },
+        {
+          "batch": 7,
+          "label": "legacyRelease",
+          "order": 0,
+          "updates": 60,
+          "elapsedMs": 4.087195000000065,
+          "perUpdateElapsedMs": 0.06811991666666775,
+          "processCpuMs": 4.094,
+          "perUpdateProcessCpuMs": 0.06823333333333333
+        },
+        {
+          "batch": 7,
+          "label": "finalN3",
+          "order": 1,
+          "updates": 60,
+          "elapsedMs": 15.029414000000088,
+          "perUpdateElapsedMs": 0.2504902333333348,
+          "processCpuMs": 18.142,
+          "perUpdateProcessCpuMs": 0.3023666666666667
+        },
+        {
+          "batch": 7,
+          "label": "originalN3",
+          "order": 2,
+          "updates": 60,
+          "elapsedMs": 10.830735000000004,
+          "perUpdateElapsedMs": 0.18051225000000007,
+          "processCpuMs": 13.45,
+          "perUpdateProcessCpuMs": 0.22416666666666665
+        },
+        {
+          "batch": 8,
+          "label": "originalN3",
+          "order": 0,
+          "updates": 60,
+          "elapsedMs": 12.377456000000166,
+          "perUpdateElapsedMs": 0.2062909333333361,
+          "processCpuMs": 12.388,
+          "perUpdateProcessCpuMs": 0.20646666666666666
+        },
+        {
+          "batch": 8,
+          "label": "finalN3",
+          "order": 1,
+          "updates": 60,
+          "elapsedMs": 14.079154000000017,
+          "perUpdateElapsedMs": 0.23465256666666695,
+          "processCpuMs": 14.091,
+          "perUpdateProcessCpuMs": 0.23485
+        },
+        {
+          "batch": 8,
+          "label": "legacyRelease",
+          "order": 2,
+          "updates": 60,
+          "elapsedMs": 1.6183759999998983,
+          "perUpdateElapsedMs": 0.026972933333331638,
+          "processCpuMs": 2.028,
+          "perUpdateProcessCpuMs": 0.0338
+        }
+      ],
+      "summary": {
+        "originalN3": {
+          "perUpdateElapsedMs": {
+            "n": 9,
+            "min": 0.05295154999999643,
+            "median": 0.18051225000000007,
+            "p95": 0.4579134999999951,
+            "max": 0.4579134999999951,
+            "mean": 0.18990636851851747
+          },
+          "perUpdateProcessCpuMs": {
+            "n": 9,
+            "min": 0.052983333333333334,
+            "median": 0.20646666666666666,
+            "p95": 0.6603833333333333,
+            "max": 0.6603833333333333,
+            "mean": 0.23729999999999998
+          }
+        },
+        "finalN3": {
+          "perUpdateElapsedMs": {
+            "n": 9,
+            "min": 0.054263816666662024,
+            "median": 0.23465256666666695,
+            "p95": 0.27581241666666756,
+            "max": 0.27581241666666756,
+            "mean": 0.1753559555555554
+          },
+          "perUpdateProcessCpuMs": {
+            "n": 9,
+            "min": 0.054316666666666666,
+            "median": 0.23485,
+            "p95": 0.3134,
+            "max": 0.3134,
+            "mean": 0.21330555555555555
+          }
+        },
+        "legacyRelease": {
+          "perUpdateElapsedMs": {
+            "n": 9,
+            "min": 0.018663683333329573,
+            "median": 0.03516383333333882,
+            "p95": 0.08930246666667092,
+            "max": 0.08930246666667092,
+            "mean": 0.047889685185186354
+          },
+          "perUpdateProcessCpuMs": {
+            "n": 9,
+            "min": 0.018683333333333333,
+            "median": 0.05848333333333333,
+            "p95": 0.1217,
+            "max": 0.1217,
+            "mean": 0.05729259259259259
+          }
+        }
+      }
+    },
+    {
+      "scenario": "changing",
+      "updatesPerBatch": 60,
+      "warmupBatches": 2,
+      "measurementBatches": 9,
+      "facts": {
+        "originalN3": 21,
+        "finalN3": 21,
+        "legacyRelease": 3
+      },
+      "raw": [
+        {
+          "batch": 0,
+          "label": "originalN3",
+          "order": 0,
+          "updates": 60,
+          "elapsedMs": 37.34958200000028,
+          "perUpdateElapsedMs": 0.622493033333338,
+          "processCpuMs": 45.241,
+          "perUpdateProcessCpuMs": 0.7540166666666667
+        },
+        {
+          "batch": 0,
+          "label": "finalN3",
+          "order": 1,
+          "updates": 60,
+          "elapsedMs": 41.59522599999991,
+          "perUpdateElapsedMs": 0.6932537666666652,
+          "processCpuMs": 50.941,
+          "perUpdateProcessCpuMs": 0.8490166666666666
+        },
+        {
+          "batch": 0,
+          "label": "legacyRelease",
+          "order": 2,
+          "updates": 60,
+          "elapsedMs": 20.420901999999842,
+          "perUpdateElapsedMs": 0.340348366666664,
+          "processCpuMs": 40.495,
+          "perUpdateProcessCpuMs": 0.6749166666666667
+        },
+        {
+          "batch": 1,
+          "label": "legacyRelease",
+          "order": 0,
+          "updates": 60,
+          "elapsedMs": 11.971466999999848,
+          "perUpdateElapsedMs": 0.19952444999999747,
+          "processCpuMs": 21.994,
+          "perUpdateProcessCpuMs": 0.36656666666666665
+        },
+        {
+          "batch": 1,
+          "label": "finalN3",
+          "order": 1,
+          "updates": 60,
+          "elapsedMs": 31.490299999999934,
+          "perUpdateElapsedMs": 0.5248383333333322,
+          "processCpuMs": 47.627,
+          "perUpdateProcessCpuMs": 0.7937833333333333
+        },
+        {
+          "batch": 1,
+          "label": "originalN3",
+          "order": 2,
+          "updates": 60,
+          "elapsedMs": 30.74509199999966,
+          "perUpdateElapsedMs": 0.5124181999999943,
+          "processCpuMs": 39.992,
+          "perUpdateProcessCpuMs": 0.6665333333333333
+        },
+        {
+          "batch": 2,
+          "label": "originalN3",
+          "order": 0,
+          "updates": 60,
+          "elapsedMs": 34.78026,
+          "perUpdateElapsedMs": 0.5796709999999999,
+          "processCpuMs": 68.815,
+          "perUpdateProcessCpuMs": 1.1469166666666666
+        },
+        {
+          "batch": 2,
+          "label": "finalN3",
+          "order": 1,
+          "updates": 60,
+          "elapsedMs": 33.16432699999996,
+          "perUpdateElapsedMs": 0.5527387833333326,
+          "processCpuMs": 62.418,
+          "perUpdateProcessCpuMs": 1.0403
+        },
+        {
+          "batch": 2,
+          "label": "legacyRelease",
+          "order": 2,
+          "updates": 60,
+          "elapsedMs": 10.94793800000025,
+          "perUpdateElapsedMs": 0.18246563333333748,
+          "processCpuMs": 13.678,
+          "perUpdateProcessCpuMs": 0.22796666666666668
+        },
+        {
+          "batch": 3,
+          "label": "legacyRelease",
+          "order": 0,
+          "updates": 60,
+          "elapsedMs": 10.807471000000078,
+          "perUpdateElapsedMs": 0.18012451666666796,
+          "processCpuMs": 12.644,
+          "perUpdateProcessCpuMs": 0.21073333333333333
+        },
+        {
+          "batch": 3,
+          "label": "finalN3",
+          "order": 1,
+          "updates": 60,
+          "elapsedMs": 30.54279299999962,
+          "perUpdateElapsedMs": 0.5090465499999937,
+          "processCpuMs": 31.143,
+          "perUpdateProcessCpuMs": 0.51905
+        },
+        {
+          "batch": 3,
+          "label": "originalN3",
+          "order": 2,
+          "updates": 60,
+          "elapsedMs": 30.5705039999998,
+          "perUpdateElapsedMs": 0.5095083999999966,
+          "processCpuMs": 40.275,
+          "perUpdateProcessCpuMs": 0.67125
+        },
+        {
+          "batch": 4,
+          "label": "originalN3",
+          "order": 0,
+          "updates": 60,
+          "elapsedMs": 29.495508999999856,
+          "perUpdateElapsedMs": 0.4915918166666643,
+          "processCpuMs": 47.353,
+          "perUpdateProcessCpuMs": 0.7892166666666667
+        },
+        {
+          "batch": 4,
+          "label": "finalN3",
+          "order": 1,
+          "updates": 60,
+          "elapsedMs": 30.70571400000017,
+          "perUpdateElapsedMs": 0.5117619000000029,
+          "processCpuMs": 36.034,
+          "perUpdateProcessCpuMs": 0.6005666666666667
+        },
+        {
+          "batch": 4,
+          "label": "legacyRelease",
+          "order": 2,
+          "updates": 60,
+          "elapsedMs": 10.60897900000009,
+          "perUpdateElapsedMs": 0.17681631666666817,
+          "processCpuMs": 12.434,
+          "perUpdateProcessCpuMs": 0.20723333333333332
+        },
+        {
+          "batch": 5,
+          "label": "legacyRelease",
+          "order": 0,
+          "updates": 60,
+          "elapsedMs": 9.77005199999985,
+          "perUpdateElapsedMs": 0.16283419999999751,
+          "processCpuMs": 10.174,
+          "perUpdateProcessCpuMs": 0.16956666666666667
+        },
+        {
+          "batch": 5,
+          "label": "finalN3",
+          "order": 1,
+          "updates": 60,
+          "elapsedMs": 30.139408000000003,
+          "perUpdateElapsedMs": 0.5023234666666667,
+          "processCpuMs": 30.149,
+          "perUpdateProcessCpuMs": 0.5024833333333333
+        },
+        {
+          "batch": 5,
+          "label": "originalN3",
+          "order": 2,
+          "updates": 60,
+          "elapsedMs": 28.690702999999758,
+          "perUpdateElapsedMs": 0.4781783833333293,
+          "processCpuMs": 28.995,
+          "perUpdateProcessCpuMs": 0.48325
+        },
+        {
+          "batch": 6,
+          "label": "originalN3",
+          "order": 0,
+          "updates": 60,
+          "elapsedMs": 27.966315000000122,
+          "perUpdateElapsedMs": 0.466105250000002,
+          "processCpuMs": 32.269,
+          "perUpdateProcessCpuMs": 0.5378166666666667
+        },
+        {
+          "batch": 6,
+          "label": "finalN3",
+          "order": 1,
+          "updates": 60,
+          "elapsedMs": 30.059369999999944,
+          "perUpdateElapsedMs": 0.5009894999999991,
+          "processCpuMs": 35.262,
+          "perUpdateProcessCpuMs": 0.5877
+        },
+        {
+          "batch": 6,
+          "label": "legacyRelease",
+          "order": 2,
+          "updates": 60,
+          "elapsedMs": 12.094849000000067,
+          "perUpdateElapsedMs": 0.2015808166666678,
+          "processCpuMs": 22.396,
+          "perUpdateProcessCpuMs": 0.3732666666666667
+        },
+        {
+          "batch": 7,
+          "label": "legacyRelease",
+          "order": 0,
+          "updates": 60,
+          "elapsedMs": 8.998043999999936,
+          "perUpdateElapsedMs": 0.14996739999999895,
+          "processCpuMs": 9.002,
+          "perUpdateProcessCpuMs": 0.15003333333333332
+        },
+        {
+          "batch": 7,
+          "label": "finalN3",
+          "order": 1,
+          "updates": 60,
+          "elapsedMs": 28.427875999999742,
+          "perUpdateElapsedMs": 0.47379793333332904,
+          "processCpuMs": 28.872,
+          "perUpdateProcessCpuMs": 0.4812
+        },
+        {
+          "batch": 7,
+          "label": "originalN3",
+          "order": 2,
+          "updates": 60,
+          "elapsedMs": 30.050357000000076,
+          "perUpdateElapsedMs": 0.5008392833333346,
+          "processCpuMs": 30.789,
+          "perUpdateProcessCpuMs": 0.51315
+        },
+        {
+          "batch": 8,
+          "label": "originalN3",
+          "order": 0,
+          "updates": 60,
+          "elapsedMs": 29.118873999999778,
+          "perUpdateElapsedMs": 0.48531456666666295,
+          "processCpuMs": 30.787,
+          "perUpdateProcessCpuMs": 0.5131166666666667
+        },
+        {
+          "batch": 8,
+          "label": "finalN3",
+          "order": 1,
+          "updates": 60,
+          "elapsedMs": 28.577815999999984,
+          "perUpdateElapsedMs": 0.47629693333333306,
+          "processCpuMs": 28.587,
+          "perUpdateProcessCpuMs": 0.47645
+        },
+        {
+          "batch": 8,
+          "label": "legacyRelease",
+          "order": 2,
+          "updates": 60,
+          "elapsedMs": 10.55564000000004,
+          "perUpdateElapsedMs": 0.175927333333334,
+          "processCpuMs": 12.066,
+          "perUpdateProcessCpuMs": 0.2011
+        }
+      ],
+      "summary": {
+        "originalN3": {
+          "perUpdateElapsedMs": {
+            "n": 9,
+            "min": 0.466105250000002,
+            "median": 0.5008392833333346,
+            "p95": 0.622493033333338,
+            "max": 0.622493033333338,
+            "mean": 0.5162355481481469
+          },
+          "perUpdateProcessCpuMs": {
+            "n": 9,
+            "min": 0.48325,
+            "median": 0.6665333333333333,
+            "p95": 1.1469166666666666,
+            "max": 1.1469166666666666,
+            "mean": 0.6750296296296298
+          }
+        },
+        "finalN3": {
+          "perUpdateElapsedMs": {
+            "n": 9,
+            "min": 0.47379793333332904,
+            "median": 0.5090465499999937,
+            "p95": 0.6932537666666652,
+            "max": 0.6932537666666652,
+            "mean": 0.5272274629629616
+          },
+          "perUpdateProcessCpuMs": {
+            "n": 9,
+            "min": 0.47645,
+            "median": 0.5877,
+            "p95": 1.0403,
+            "max": 1.0403,
+            "mean": 0.650061111111111
+          }
+        },
+        "legacyRelease": {
+          "perUpdateElapsedMs": {
+            "n": 9,
+            "min": 0.14996739999999895,
+            "median": 0.18012451666666796,
+            "p95": 0.340348366666664,
+            "max": 0.340348366666664,
+            "mean": 0.1966210037037037
+          },
+          "perUpdateProcessCpuMs": {
+            "n": 9,
+            "min": 0.15003333333333332,
+            "median": 0.21073333333333333,
+            "p95": 0.6749166666666667,
+            "max": 0.6749166666666667,
+            "mean": 0.28682037037037034
+          }
+        }
+      }
+    },
+    {
+      "scenario": "hidden-changing",
+      "updatesPerBatch": 60,
+      "warmupBatches": 2,
+      "measurementBatches": 9,
+      "facts": {
+        "originalN3": 21,
+        "finalN3": 21,
+        "legacyRelease": 3
+      },
+      "raw": [
+        {
+          "batch": 0,
+          "label": "originalN3",
+          "order": 0,
+          "updates": 60,
+          "elapsedMs": 34.15821300000016,
+          "perUpdateElapsedMs": 0.5693035500000027,
+          "processCpuMs": 44.2,
+          "perUpdateProcessCpuMs": 0.7366666666666667
+        },
+        {
+          "batch": 0,
+          "label": "finalN3",
+          "order": 1,
+          "updates": 60,
+          "elapsedMs": 29.92282000000023,
+          "perUpdateElapsedMs": 0.4987136666666705,
+          "processCpuMs": 29.934,
+          "perUpdateProcessCpuMs": 0.4989
+        },
+        {
+          "batch": 0,
+          "label": "legacyRelease",
+          "order": 2,
+          "updates": 60,
+          "elapsedMs": 9.921676999999818,
+          "perUpdateElapsedMs": 0.1653612833333303,
+          "processCpuMs": 12.549,
+          "perUpdateProcessCpuMs": 0.20915
+        },
+        {
+          "batch": 1,
+          "label": "legacyRelease",
+          "order": 0,
+          "updates": 60,
+          "elapsedMs": 12.44262099999969,
+          "perUpdateElapsedMs": 0.2073770166666615,
+          "processCpuMs": 21.169,
+          "perUpdateProcessCpuMs": 0.35281666666666667
+        },
+        {
+          "batch": 1,
+          "label": "finalN3",
+          "order": 1,
+          "updates": 60,
+          "elapsedMs": 28.33591000000024,
+          "perUpdateElapsedMs": 0.4722651666666707,
+          "processCpuMs": 28.503,
+          "perUpdateProcessCpuMs": 0.47505
+        },
+        {
+          "batch": 1,
+          "label": "originalN3",
+          "order": 2,
+          "updates": 60,
+          "elapsedMs": 28.891849999999977,
+          "perUpdateElapsedMs": 0.48153083333333296,
+          "processCpuMs": 28.902,
+          "perUpdateProcessCpuMs": 0.4817
+        },
+        {
+          "batch": 2,
+          "label": "originalN3",
+          "order": 0,
+          "updates": 60,
+          "elapsedMs": 32.35592599999973,
+          "perUpdateElapsedMs": 0.5392654333333288,
+          "processCpuMs": 52.777,
+          "perUpdateProcessCpuMs": 0.8796166666666667
+        },
+        {
+          "batch": 2,
+          "label": "finalN3",
+          "order": 1,
+          "updates": 60,
+          "elapsedMs": 30.293225999999777,
+          "perUpdateElapsedMs": 0.5048870999999963,
+          "processCpuMs": 30.225,
+          "perUpdateProcessCpuMs": 0.50375
+        },
+        {
+          "batch": 2,
+          "label": "legacyRelease",
+          "order": 2,
+          "updates": 60,
+          "elapsedMs": 10.445729000000028,
+          "perUpdateElapsedMs": 0.1740954833333338,
+          "processCpuMs": 10.454,
+          "perUpdateProcessCpuMs": 0.17423333333333332
+        },
+        {
+          "batch": 3,
+          "label": "legacyRelease",
+          "order": 0,
+          "updates": 60,
+          "elapsedMs": 9.144030000000384,
+          "perUpdateElapsedMs": 0.1524005000000064,
+          "processCpuMs": 9.826,
+          "perUpdateProcessCpuMs": 0.16376666666666667
+        },
+        {
+          "batch": 3,
+          "label": "finalN3",
+          "order": 1,
+          "updates": 60,
+          "elapsedMs": 31.272709999999734,
+          "perUpdateElapsedMs": 0.5212118333333289,
+          "processCpuMs": 39.868,
+          "perUpdateProcessCpuMs": 0.6644666666666666
+        },
+        {
+          "batch": 3,
+          "label": "originalN3",
+          "order": 2,
+          "updates": 60,
+          "elapsedMs": 31.720738999999867,
+          "perUpdateElapsedMs": 0.5286789833333311,
+          "processCpuMs": 34.631,
+          "perUpdateProcessCpuMs": 0.5771833333333334
+        },
+        {
+          "batch": 4,
+          "label": "originalN3",
+          "order": 0,
+          "updates": 60,
+          "elapsedMs": 38.42395600000009,
+          "perUpdateElapsedMs": 0.6403992666666681,
+          "processCpuMs": 49.512,
+          "perUpdateProcessCpuMs": 0.8252
+        },
+        {
+          "batch": 4,
+          "label": "finalN3",
+          "order": 1,
+          "updates": 60,
+          "elapsedMs": 31.159771999999975,
+          "perUpdateElapsedMs": 0.5193295333333329,
+          "processCpuMs": 31.16,
+          "perUpdateProcessCpuMs": 0.5193333333333333
+        },
+        {
+          "batch": 4,
+          "label": "legacyRelease",
+          "order": 2,
+          "updates": 60,
+          "elapsedMs": 10.283298999999715,
+          "perUpdateElapsedMs": 0.17138831666666193,
+          "processCpuMs": 10.289,
+          "perUpdateProcessCpuMs": 0.17148333333333332
+        },
+        {
+          "batch": 5,
+          "label": "legacyRelease",
+          "order": 0,
+          "updates": 60,
+          "elapsedMs": 12.100827999999638,
+          "perUpdateElapsedMs": 0.20168046666666062,
+          "processCpuMs": 16.367,
+          "perUpdateProcessCpuMs": 0.2727833333333333
+        },
+        {
+          "batch": 5,
+          "label": "finalN3",
+          "order": 1,
+          "updates": 60,
+          "elapsedMs": 36.83174400000007,
+          "perUpdateElapsedMs": 0.6138624000000011,
+          "processCpuMs": 47.962,
+          "perUpdateProcessCpuMs": 0.7993666666666667
+        },
+        {
+          "batch": 5,
+          "label": "originalN3",
+          "order": 2,
+          "updates": 60,
+          "elapsedMs": 34.24305800000002,
+          "perUpdateElapsedMs": 0.5707176333333337,
+          "processCpuMs": 36.857,
+          "perUpdateProcessCpuMs": 0.6142833333333333
+        },
+        {
+          "batch": 6,
+          "label": "originalN3",
+          "order": 0,
+          "updates": 60,
+          "elapsedMs": 34.51400199999989,
+          "perUpdateElapsedMs": 0.5752333666666648,
+          "processCpuMs": 39.549,
+          "perUpdateProcessCpuMs": 0.65915
+        },
+        {
+          "batch": 6,
+          "label": "finalN3",
+          "order": 1,
+          "updates": 60,
+          "elapsedMs": 48.19482400000015,
+          "perUpdateElapsedMs": 0.8032470666666692,
+          "processCpuMs": 58.274,
+          "perUpdateProcessCpuMs": 0.9712333333333333
+        },
+        {
+          "batch": 6,
+          "label": "legacyRelease",
+          "order": 2,
+          "updates": 60,
+          "elapsedMs": 14.951630000000023,
+          "perUpdateElapsedMs": 0.24919383333333373,
+          "processCpuMs": 14.957,
+          "perUpdateProcessCpuMs": 0.24928333333333333
+        },
+        {
+          "batch": 7,
+          "label": "legacyRelease",
+          "order": 0,
+          "updates": 60,
+          "elapsedMs": 15.152365999999802,
+          "perUpdateElapsedMs": 0.25253943333333,
+          "processCpuMs": 15.693,
+          "perUpdateProcessCpuMs": 0.26155
+        },
+        {
+          "batch": 7,
+          "label": "finalN3",
+          "order": 1,
+          "updates": 60,
+          "elapsedMs": 31.298397000000023,
+          "perUpdateElapsedMs": 0.5216399500000004,
+          "processCpuMs": 31.307,
+          "perUpdateProcessCpuMs": 0.5217833333333334
+        },
+        {
+          "batch": 7,
+          "label": "originalN3",
+          "order": 2,
+          "updates": 60,
+          "elapsedMs": 30.485760000000028,
+          "perUpdateElapsedMs": 0.5080960000000004,
+          "processCpuMs": 35.477,
+          "perUpdateProcessCpuMs": 0.5912833333333334
+        },
+        {
+          "batch": 8,
+          "label": "originalN3",
+          "order": 0,
+          "updates": 60,
+          "elapsedMs": 28.107242999999926,
+          "perUpdateElapsedMs": 0.4684540499999988,
+          "processCpuMs": 28.105,
+          "perUpdateProcessCpuMs": 0.46841666666666665
+        },
+        {
+          "batch": 8,
+          "label": "finalN3",
+          "order": 1,
+          "updates": 60,
+          "elapsedMs": 31.44667500000014,
+          "perUpdateElapsedMs": 0.5241112500000024,
+          "processCpuMs": 37.109,
+          "perUpdateProcessCpuMs": 0.6184833333333334
+        },
+        {
+          "batch": 8,
+          "label": "legacyRelease",
+          "order": 2,
+          "updates": 60,
+          "elapsedMs": 9.922636000000239,
+          "perUpdateElapsedMs": 0.16537726666667066,
+          "processCpuMs": 10.554,
+          "perUpdateProcessCpuMs": 0.1759
+        }
+      ],
+      "summary": {
+        "originalN3": {
+          "perUpdateElapsedMs": {
+            "n": 9,
+            "min": 0.4684540499999988,
+            "median": 0.5392654333333288,
+            "p95": 0.6403992666666681,
+            "max": 0.6403992666666681,
+            "mean": 0.5424087907407401
+          },
+          "perUpdateProcessCpuMs": {
+            "n": 9,
+            "min": 0.46841666666666665,
+            "median": 0.6142833333333333,
+            "p95": 0.8796166666666667,
+            "max": 0.8796166666666667,
+            "mean": 0.6481666666666667
+          }
+        },
+        "finalN3": {
+          "perUpdateElapsedMs": {
+            "n": 9,
+            "min": 0.4722651666666707,
+            "median": 0.5212118333333289,
+            "p95": 0.8032470666666692,
+            "max": 0.8032470666666692,
+            "mean": 0.553251996296297
+          },
+          "perUpdateProcessCpuMs": {
+            "n": 9,
+            "min": 0.47505,
+            "median": 0.5217833333333334,
+            "p95": 0.9712333333333333,
+            "max": 0.9712333333333333,
+            "mean": 0.619151851851852
+          }
+        },
+        "legacyRelease": {
+          "perUpdateElapsedMs": {
+            "n": 9,
+            "min": 0.1524005000000064,
+            "median": 0.1740954833333338,
+            "p95": 0.25253943333333,
+            "max": 0.25253943333333,
+            "mean": 0.19326817777777655
+          },
+          "perUpdateProcessCpuMs": {
+            "n": 9,
+            "min": 0.16376666666666667,
+            "median": 0.20915,
+            "p95": 0.35281666666666667,
+            "max": 0.35281666666666667,
+            "mean": 0.22566296296296295
+          }
+        }
+      }
+    },
+    {
+      "scenario": "no-panels",
+      "updatesPerBatch": 60,
+      "warmupBatches": 2,
+      "measurementBatches": 9,
+      "facts": {
+        "originalN3": 0,
+        "finalN3": 0,
+        "legacyRelease": 0
+      },
+      "raw": [
+        {
+          "batch": 0,
+          "label": "originalN3",
+          "order": 0,
+          "updates": 60,
+          "elapsedMs": 0.23669900000004418,
+          "perUpdateElapsedMs": 0.0039449833333340695,
+          "processCpuMs": 0.249,
+          "perUpdateProcessCpuMs": 0.00415
+        },
+        {
+          "batch": 0,
+          "label": "finalN3",
+          "order": 1,
+          "updates": 60,
+          "elapsedMs": 0.1900210000003426,
+          "perUpdateElapsedMs": 0.003167016666672377,
+          "processCpuMs": 0.386,
+          "perUpdateProcessCpuMs": 0.0064333333333333334
+        },
+        {
+          "batch": 0,
+          "label": "legacyRelease",
+          "order": 2,
+          "updates": 60,
+          "elapsedMs": 0.203841000000466,
+          "perUpdateElapsedMs": 0.0033973500000077667,
+          "processCpuMs": 0.589,
+          "perUpdateProcessCpuMs": 0.009816666666666666
+        },
+        {
+          "batch": 1,
+          "label": "legacyRelease",
+          "order": 0,
+          "updates": 60,
+          "elapsedMs": 0.15772199999992154,
+          "perUpdateElapsedMs": 0.0026286999999986923,
+          "processCpuMs": 0.157,
+          "perUpdateProcessCpuMs": 0.002616666666666667
+        },
+        {
+          "batch": 1,
+          "label": "finalN3",
+          "order": 1,
+          "updates": 60,
+          "elapsedMs": 0.17567899999994552,
+          "perUpdateElapsedMs": 0.0029279833333324254,
+          "processCpuMs": 0.467,
+          "perUpdateProcessCpuMs": 0.007783333333333333
+        },
+        {
+          "batch": 1,
+          "label": "originalN3",
+          "order": 2,
+          "updates": 60,
+          "elapsedMs": 0.15576899999996385,
+          "perUpdateElapsedMs": 0.0025961499999993974,
+          "processCpuMs": 0.156,
+          "perUpdateProcessCpuMs": 0.0026
+        },
+        {
+          "batch": 2,
+          "label": "originalN3",
+          "order": 0,
+          "updates": 60,
+          "elapsedMs": 0.15251500000067608,
+          "perUpdateElapsedMs": 0.0025419166666779346,
+          "processCpuMs": 0.152,
+          "perUpdateProcessCpuMs": 0.002533333333333333
+        },
+        {
+          "batch": 2,
+          "label": "finalN3",
+          "order": 1,
+          "updates": 60,
+          "elapsedMs": 0.15207400000053894,
+          "perUpdateElapsedMs": 0.002534566666675649,
+          "processCpuMs": 0.152,
+          "perUpdateProcessCpuMs": 0.002533333333333333
+        },
+        {
+          "batch": 2,
+          "label": "legacyRelease",
+          "order": 2,
+          "updates": 60,
+          "elapsedMs": 0.15405699999973876,
+          "perUpdateElapsedMs": 0.0025676166666623126,
+          "processCpuMs": 0.155,
+          "perUpdateProcessCpuMs": 0.0025833333333333333
+        },
+        {
+          "batch": 3,
+          "label": "legacyRelease",
+          "order": 0,
+          "updates": 60,
+          "elapsedMs": 0.15274500000032276,
+          "perUpdateElapsedMs": 0.002545750000005379,
+          "processCpuMs": 0.153,
+          "perUpdateProcessCpuMs": 0.00255
+        },
+        {
+          "batch": 3,
+          "label": "finalN3",
+          "order": 1,
+          "updates": 60,
+          "elapsedMs": 0.15396700000019337,
+          "perUpdateElapsedMs": 0.0025661166666698892,
+          "processCpuMs": 0.155,
+          "perUpdateProcessCpuMs": 0.0025833333333333333
+        },
+        {
+          "batch": 3,
+          "label": "originalN3",
+          "order": 2,
+          "updates": 60,
+          "elapsedMs": 0.17854299999999057,
+          "perUpdateElapsedMs": 0.0029757166666665095,
+          "processCpuMs": 0.179,
+          "perUpdateProcessCpuMs": 0.0029833333333333335
+        },
+        {
+          "batch": 4,
+          "label": "originalN3",
+          "order": 0,
+          "updates": 60,
+          "elapsedMs": 0.16381100000035076,
+          "perUpdateElapsedMs": 0.0027301833333391794,
+          "processCpuMs": 0.164,
+          "perUpdateProcessCpuMs": 0.0027333333333333333
+        },
+        {
+          "batch": 4,
+          "label": "finalN3",
+          "order": 1,
+          "updates": 60,
+          "elapsedMs": 0.15498899999965943,
+          "perUpdateElapsedMs": 0.0025831499999943238,
+          "processCpuMs": 0.155,
+          "perUpdateProcessCpuMs": 0.0025833333333333333
+        },
+        {
+          "batch": 4,
+          "label": "legacyRelease",
+          "order": 2,
+          "updates": 60,
+          "elapsedMs": 0.1520440000003873,
+          "perUpdateElapsedMs": 0.002534066666673122,
+          "processCpuMs": 0.152,
+          "perUpdateProcessCpuMs": 0.002533333333333333
+        },
+        {
+          "batch": 5,
+          "label": "legacyRelease",
+          "order": 0,
+          "updates": 60,
+          "elapsedMs": 0.15248499999961496,
+          "perUpdateElapsedMs": 0.0025414166666602495,
+          "processCpuMs": 0.153,
+          "perUpdateProcessCpuMs": 0.00255
+        },
+        {
+          "batch": 5,
+          "label": "finalN3",
+          "order": 1,
+          "updates": 60,
+          "elapsedMs": 0.15388700000039535,
+          "perUpdateElapsedMs": 0.0025647833333399222,
+          "processCpuMs": 0.154,
+          "perUpdateProcessCpuMs": 0.0025666666666666667
+        },
+        {
+          "batch": 5,
+          "label": "originalN3",
+          "order": 2,
+          "updates": 60,
+          "elapsedMs": 0.15225499999996828,
+          "perUpdateElapsedMs": 0.0025375833333328044,
+          "processCpuMs": 0.153,
+          "perUpdateProcessCpuMs": 0.00255
+        },
+        {
+          "batch": 6,
+          "label": "originalN3",
+          "order": 0,
+          "updates": 60,
+          "elapsedMs": 0.1978820000003907,
+          "perUpdateElapsedMs": 0.003298033333339845,
+          "processCpuMs": 0.199,
+          "perUpdateProcessCpuMs": 0.0033166666666666665
+        },
+        {
+          "batch": 6,
+          "label": "finalN3",
+          "order": 1,
+          "updates": 60,
+          "elapsedMs": 0.17327600000044185,
+          "perUpdateElapsedMs": 0.0028879333333406976,
+          "processCpuMs": 0.174,
+          "perUpdateProcessCpuMs": 0.0029
+        },
+        {
+          "batch": 6,
+          "label": "legacyRelease",
+          "order": 2,
+          "updates": 60,
+          "elapsedMs": 0.15706199999931414,
+          "perUpdateElapsedMs": 0.002617699999988569,
+          "processCpuMs": 0.423,
+          "perUpdateProcessCpuMs": 0.00705
+        },
+        {
+          "batch": 7,
+          "label": "legacyRelease",
+          "order": 0,
+          "updates": 60,
+          "elapsedMs": 0.158462999999756,
+          "perUpdateElapsedMs": 0.002641049999995933,
+          "processCpuMs": 0.734,
+          "perUpdateProcessCpuMs": 0.012233333333333334
+        },
+        {
+          "batch": 7,
+          "label": "finalN3",
+          "order": 1,
+          "updates": 60,
+          "elapsedMs": 0.1608569999998508,
+          "perUpdateElapsedMs": 0.0026809499999975134,
+          "processCpuMs": 0.287,
+          "perUpdateProcessCpuMs": 0.004783333333333333
+        },
+        {
+          "batch": 7,
+          "label": "originalN3",
+          "order": 2,
+          "updates": 60,
+          "elapsedMs": 0.16244900000037887,
+          "perUpdateElapsedMs": 0.002707483333339648,
+          "processCpuMs": 0.163,
+          "perUpdateProcessCpuMs": 0.0027166666666666667
+        },
+        {
+          "batch": 8,
+          "label": "originalN3",
+          "order": 0,
+          "updates": 60,
+          "elapsedMs": 0.16969999999946594,
+          "perUpdateElapsedMs": 0.0028283333333244324,
+          "processCpuMs": 0.17,
+          "perUpdateProcessCpuMs": 0.0028333333333333335
+        },
+        {
+          "batch": 8,
+          "label": "finalN3",
+          "order": 1,
+          "updates": 60,
+          "elapsedMs": 0.15528900000026624,
+          "perUpdateElapsedMs": 0.0025881500000044374,
+          "processCpuMs": 0.156,
+          "perUpdateProcessCpuMs": 0.0026
+        },
+        {
+          "batch": 8,
+          "label": "legacyRelease",
+          "order": 2,
+          "updates": 60,
+          "elapsedMs": 0.29260100000010425,
+          "perUpdateElapsedMs": 0.004876683333335071,
+          "processCpuMs": 1.791,
+          "perUpdateProcessCpuMs": 0.02985
+        }
+      ],
+      "summary": {
+        "originalN3": {
+          "perUpdateElapsedMs": {
+            "n": 9,
+            "min": 0.0025375833333328044,
+            "median": 0.0027301833333391794,
+            "p95": 0.0039449833333340695,
+            "max": 0.0039449833333340695,
+            "mean": 0.0029067092592615354
+          },
+          "perUpdateProcessCpuMs": {
+            "n": 9,
+            "min": 0.002533333333333333,
+            "median": 0.0027333333333333333,
+            "p95": 0.00415,
+            "max": 0.00415,
+            "mean": 0.0029351851851851848
+          }
+        },
+        "finalN3": {
+          "perUpdateElapsedMs": {
+            "n": 9,
+            "min": 0.002534566666675649,
+            "median": 0.0025881500000044374,
+            "p95": 0.003167016666672377,
+            "max": 0.003167016666672377,
+            "mean": 0.0027222944444474707
+          },
+          "perUpdateProcessCpuMs": {
+            "n": 9,
+            "min": 0.002533333333333333,
+            "median": 0.0026,
+            "p95": 0.007783333333333333,
+            "max": 0.007783333333333333,
+            "mean": 0.003862962962962962
+          }
+        },
+        "legacyRelease": {
+          "perUpdateElapsedMs": {
+            "n": 9,
+            "min": 0.002534066666673122,
+            "median": 0.002617699999988569,
+            "p95": 0.004876683333335071,
+            "max": 0.004876683333335071,
+            "mean": 0.0029278148148141215
+          },
+          "perUpdateProcessCpuMs": {
+            "n": 9,
+            "min": 0.002533333333333333,
+            "median": 0.002616666666666667,
+            "p95": 0.02985,
+            "max": 0.02985,
+            "mean": 0.007975925925925926
+          }
+        }
+      }
+    }
+  ],
+  "sceneMeasurements": [
+    {
+      "camera": "top",
+      "hostViewport": {
+        "width": 128,
+        "height": 96,
+        "dpr": 1
+      },
+      "assembly": "Full robotPresetConfig(user), no object/line changes; empty 1.2 x 2.4 field",
+      "warmupFramesPerCreation": 2,
+      "raw": [
+        {
+          "batch": 0,
+          "label": "legacyScene",
+          "frames": 4,
+          "elapsedMs": 127.48037499999919,
+          "perFrameElapsedMs": 31.870093749999796,
+          "processCpuMs": 131.072,
+          "perFrameProcessCpuMs": 32.768,
+          "renderer": "canvas3d",
+          "triangles": 34511,
+          "calls": 34511
+        },
+        {
+          "batch": 0,
+          "label": "finalScene",
+          "frames": 4,
+          "elapsedMs": 243.99470999999994,
+          "perFrameElapsedMs": 60.998677499999985,
+          "processCpuMs": 248.057,
+          "perFrameProcessCpuMs": 62.01425,
+          "renderer": "canvas3d",
+          "triangles": 34511,
+          "calls": 34511
+        },
+        {
+          "batch": 1,
+          "label": "finalScene",
+          "frames": 4,
+          "elapsedMs": 184.62649799999963,
+          "perFrameElapsedMs": 46.15662449999991,
+          "processCpuMs": 185.571,
+          "perFrameProcessCpuMs": 46.39275,
+          "renderer": "canvas3d",
+          "triangles": 34511,
+          "calls": 34511
+        },
+        {
+          "batch": 1,
+          "label": "legacyScene",
+          "frames": 4,
+          "elapsedMs": 127.29834800000026,
+          "perFrameElapsedMs": 31.824587000000065,
+          "processCpuMs": 128.465,
+          "perFrameProcessCpuMs": 32.11625,
+          "renderer": "canvas3d",
+          "triangles": 34511,
+          "calls": 34511
+        },
+        {
+          "batch": 2,
+          "label": "legacyScene",
+          "frames": 4,
+          "elapsedMs": 139.11359300000004,
+          "perFrameElapsedMs": 34.77839825000001,
+          "processCpuMs": 140.494,
+          "perFrameProcessCpuMs": 35.1235,
+          "renderer": "canvas3d",
+          "triangles": 34511,
+          "calls": 34511
+        },
+        {
+          "batch": 2,
+          "label": "finalScene",
+          "frames": 4,
+          "elapsedMs": 179.2268210000002,
+          "perFrameElapsedMs": 44.80670525000005,
+          "processCpuMs": 180.487,
+          "perFrameProcessCpuMs": 45.12175,
+          "renderer": "canvas3d",
+          "triangles": 34511,
+          "calls": 34511
+        },
+        {
+          "batch": 3,
+          "label": "finalScene",
+          "frames": 4,
+          "elapsedMs": 208.812774,
+          "perFrameElapsedMs": 52.2031935,
+          "processCpuMs": 210.451,
+          "perFrameProcessCpuMs": 52.61275,
+          "renderer": "canvas3d",
+          "triangles": 34511,
+          "calls": 34511
+        },
+        {
+          "batch": 3,
+          "label": "legacyScene",
+          "frames": 4,
+          "elapsedMs": 144.1652359999989,
+          "perFrameElapsedMs": 36.04130899999973,
+          "processCpuMs": 144.893,
+          "perFrameProcessCpuMs": 36.22325,
+          "renderer": "canvas3d",
+          "triangles": 34511,
+          "calls": 34511
+        },
+        {
+          "batch": 4,
+          "label": "legacyScene",
+          "frames": 4,
+          "elapsedMs": 143.8940670000011,
+          "perFrameElapsedMs": 35.97351675000027,
+          "processCpuMs": 146.303,
+          "perFrameProcessCpuMs": 36.57575,
+          "renderer": "canvas3d",
+          "triangles": 34511,
+          "calls": 34511
+        },
+        {
+          "batch": 4,
+          "label": "finalScene",
+          "frames": 4,
+          "elapsedMs": 179.96925100000044,
+          "perFrameElapsedMs": 44.99231275000011,
+          "processCpuMs": 182.342,
+          "perFrameProcessCpuMs": 45.5855,
+          "renderer": "canvas3d",
+          "triangles": 34511,
+          "calls": 34511
+        }
+      ],
+      "summary": {
+        "legacyScene": {
+          "perFrameElapsedMs": {
+            "n": 5,
+            "min": 31.824587000000065,
+            "median": 34.77839825000001,
+            "p95": 36.04130899999973,
+            "max": 36.04130899999973,
+            "mean": 34.09758094999997
+          },
+          "perFrameProcessCpuMs": {
+            "n": 5,
+            "min": 32.11625,
+            "median": 35.1235,
+            "p95": 36.57575,
+            "max": 36.57575,
+            "mean": 34.561350000000004
+          }
+        },
+        "finalScene": {
+          "perFrameElapsedMs": {
+            "n": 5,
+            "min": 44.80670525000005,
+            "median": 46.15662449999991,
+            "p95": 60.998677499999985,
+            "max": 60.998677499999985,
+            "mean": 49.83150270000001
+          },
+          "perFrameProcessCpuMs": {
+            "n": 5,
+            "min": 45.12175,
+            "median": 46.39275,
+            "p95": 62.01425,
+            "max": 62.01425,
+            "mean": 50.3454
+          }
+        }
+      },
+      "qualification": "Same top preset and scripted pose sequence; timings include setState, scene callback and software canvas boundary."
+    },
+    {
+      "camera": "follow",
+      "hostViewport": {
+        "width": 128,
+        "height": 96,
+        "dpr": 1
+      },
+      "assembly": "Full robotPresetConfig(user), no object/line changes; empty 1.2 x 2.4 field",
+      "warmupFramesPerCreation": 2,
+      "raw": [
+        {
+          "batch": 0,
+          "label": "legacyScene",
+          "frames": 4,
+          "elapsedMs": 116.48499200000151,
+          "perFrameElapsedMs": 29.121248000000378,
+          "processCpuMs": 125.212,
+          "perFrameProcessCpuMs": 31.303,
+          "renderer": "canvas3d",
+          "triangles": 39704,
+          "calls": 39704
+        },
+        {
+          "batch": 0,
+          "label": "finalScene",
+          "frames": 4,
+          "elapsedMs": 170.09214900000006,
+          "perFrameElapsedMs": 42.523037250000016,
+          "processCpuMs": 214.222,
+          "perFrameProcessCpuMs": 53.5555,
+          "renderer": "canvas3d",
+          "triangles": 39843,
+          "calls": 39829
+        },
+        {
+          "batch": 1,
+          "label": "finalScene",
+          "frames": 4,
+          "elapsedMs": 161.9192409999996,
+          "perFrameElapsedMs": 40.4798102499999,
+          "processCpuMs": 165.076,
+          "perFrameProcessCpuMs": 41.269,
+          "renderer": "canvas3d",
+          "triangles": 39843,
+          "calls": 39829
+        },
+        {
+          "batch": 1,
+          "label": "legacyScene",
+          "frames": 4,
+          "elapsedMs": 115.12511799999993,
+          "perFrameElapsedMs": 28.781279499999982,
+          "processCpuMs": 118.132,
+          "perFrameProcessCpuMs": 29.533,
+          "renderer": "canvas3d",
+          "triangles": 39704,
+          "calls": 39704
+        },
+        {
+          "batch": 2,
+          "label": "legacyScene",
+          "frames": 4,
+          "elapsedMs": 111.16069900000002,
+          "perFrameElapsedMs": 27.790174750000006,
+          "processCpuMs": 112.154,
+          "perFrameProcessCpuMs": 28.0385,
+          "renderer": "canvas3d",
+          "triangles": 39704,
+          "calls": 39704
+        },
+        {
+          "batch": 2,
+          "label": "finalScene",
+          "frames": 4,
+          "elapsedMs": 177.31371099999888,
+          "perFrameElapsedMs": 44.32842774999972,
+          "processCpuMs": 178.507,
+          "perFrameProcessCpuMs": 44.62675,
+          "renderer": "canvas3d",
+          "triangles": 39843,
+          "calls": 39829
+        },
+        {
+          "batch": 3,
+          "label": "finalScene",
+          "frames": 4,
+          "elapsedMs": 206.88454800000181,
+          "perFrameElapsedMs": 51.721137000000454,
+          "processCpuMs": 208.418,
+          "perFrameProcessCpuMs": 52.1045,
+          "renderer": "canvas3d",
+          "triangles": 39843,
+          "calls": 39829
+        },
+        {
+          "batch": 3,
+          "label": "legacyScene",
+          "frames": 4,
+          "elapsedMs": 135.2437510000018,
+          "perFrameElapsedMs": 33.81093775000045,
+          "processCpuMs": 133.976,
+          "perFrameProcessCpuMs": 33.494,
+          "renderer": "canvas3d",
+          "triangles": 39704,
+          "calls": 39704
+        },
+        {
+          "batch": 4,
+          "label": "legacyScene",
+          "frames": 4,
+          "elapsedMs": 140.298106000002,
+          "perFrameElapsedMs": 35.0745265000005,
+          "processCpuMs": 141.752,
+          "perFrameProcessCpuMs": 35.438,
+          "renderer": "canvas3d",
+          "triangles": 39704,
+          "calls": 39704
+        },
+        {
+          "batch": 4,
+          "label": "finalScene",
+          "frames": 4,
+          "elapsedMs": 171.88520900000003,
+          "perFrameElapsedMs": 42.97130225000001,
+          "processCpuMs": 173.229,
+          "perFrameProcessCpuMs": 43.30725,
+          "renderer": "canvas3d",
+          "triangles": 39843,
+          "calls": 39829
+        }
+      ],
+      "summary": {
+        "legacyScene": {
+          "perFrameElapsedMs": {
+            "n": 5,
+            "min": 27.790174750000006,
+            "median": 29.121248000000378,
+            "p95": 35.0745265000005,
+            "max": 35.0745265000005,
+            "mean": 30.915633300000263
+          },
+          "perFrameProcessCpuMs": {
+            "n": 5,
+            "min": 28.0385,
+            "median": 31.303,
+            "p95": 35.438,
+            "max": 35.438,
+            "mean": 31.5613
+          }
+        },
+        "finalScene": {
+          "perFrameElapsedMs": {
+            "n": 5,
+            "min": 40.4798102499999,
+            "median": 42.97130225000001,
+            "p95": 51.721137000000454,
+            "max": 51.721137000000454,
+            "mean": 44.40474290000002
+          },
+          "perFrameProcessCpuMs": {
+            "n": 5,
+            "min": 41.269,
+            "median": 44.62675,
+            "p95": 53.5555,
+            "max": 53.5555,
+            "mean": 46.97260000000001
+          }
+        }
+      },
+      "qualification": "Camera output intentionally differs: new follow tracks heading/elevation. This is measured work for the requested behavior, not identical rendered pixels."
+    }
+  ],
+  "sceneResources": [
+    {
+      "label": "legacyScene",
+      "visibility": [
+        {
+          "mode": "setActive",
+          "hiddenSetStateCalls": 80,
+          "hiddenFrames": 0,
+          "hiddenPoseUpdates": 0,
+          "resumedFrames": 1,
+          "pendingAfterResume": 1
+        },
+        {
+          "mode": "intersection",
+          "hiddenSetStateCalls": 80,
+          "hiddenFrames": 0,
+          "hiddenPoseUpdates": 0,
+          "resumedFrames": 1,
+          "pendingAfterResume": 1
+        },
+        {
+          "mode": "document",
+          "hiddenSetStateCalls": 80,
+          "hiddenFrames": 0,
+          "hiddenPoseUpdates": 0,
+          "resumedFrames": 1,
+          "pendingAfterResume": 1
+        }
+      ],
+      "activeResources": {
+        "pendingRaf": 1,
+        "docListeners": 2,
+        "windowListeners": 1,
+        "hostListeners": 2,
+        "createdNodeListeners": 15,
+        "activeResizeObservers": 1,
+        "activeIntersectionObservers": 1,
+        "attachedChildren": 1
+      }
+    },
+    {
+      "label": "finalScene",
+      "visibility": [
+        {
+          "mode": "setActive",
+          "hiddenSetStateCalls": 80,
+          "hiddenFrames": 0,
+          "hiddenPoseUpdates": 0,
+          "resumedFrames": 1,
+          "pendingAfterResume": 1
+        },
+        {
+          "mode": "intersection",
+          "hiddenSetStateCalls": 80,
+          "hiddenFrames": 0,
+          "hiddenPoseUpdates": 0,
+          "resumedFrames": 1,
+          "pendingAfterResume": 1
+        },
+        {
+          "mode": "document",
+          "hiddenSetStateCalls": 80,
+          "hiddenFrames": 0,
+          "hiddenPoseUpdates": 0,
+          "resumedFrames": 1,
+          "pendingAfterResume": 1
+        }
+      ],
+      "activeResources": {
+        "pendingRaf": 1,
+        "docListeners": 2,
+        "windowListeners": 1,
+        "hostListeners": 2,
+        "createdNodeListeners": 15,
+        "activeResizeObservers": 1,
+        "activeIntersectionObservers": 1,
+        "attachedChildren": 1
+      }
+    },
+    {
+      "label": "legacyScene",
+      "repeatCycles": [
+        {
+          "cycle": 0,
+          "active": {
+            "pendingRaf": 1,
+            "docListeners": 2,
+            "windowListeners": 1,
+            "hostListeners": 2,
+            "createdNodeListeners": 15,
+            "activeResizeObservers": 1,
+            "activeIntersectionObservers": 1,
+            "attachedChildren": 1
+          },
+          "disposed": {
+            "pendingRaf": 0,
+            "docListeners": 0,
+            "windowListeners": 0,
+            "hostListeners": 0,
+            "createdNodeListeners": 0,
+            "activeResizeObservers": 0,
+            "activeIntersectionObservers": 0,
+            "attachedChildren": 0
+          }
+        },
+        {
+          "cycle": 1,
+          "active": {
+            "pendingRaf": 1,
+            "docListeners": 2,
+            "windowListeners": 1,
+            "hostListeners": 2,
+            "createdNodeListeners": 15,
+            "activeResizeObservers": 1,
+            "activeIntersectionObservers": 1,
+            "attachedChildren": 1
+          },
+          "disposed": {
+            "pendingRaf": 0,
+            "docListeners": 0,
+            "windowListeners": 0,
+            "hostListeners": 0,
+            "createdNodeListeners": 0,
+            "activeResizeObservers": 0,
+            "activeIntersectionObservers": 0,
+            "attachedChildren": 0
+          }
+        },
+        {
+          "cycle": 2,
+          "active": {
+            "pendingRaf": 1,
+            "docListeners": 2,
+            "windowListeners": 1,
+            "hostListeners": 2,
+            "createdNodeListeners": 15,
+            "activeResizeObservers": 1,
+            "activeIntersectionObservers": 1,
+            "attachedChildren": 1
+          },
+          "disposed": {
+            "pendingRaf": 0,
+            "docListeners": 0,
+            "windowListeners": 0,
+            "hostListeners": 0,
+            "createdNodeListeners": 0,
+            "activeResizeObservers": 0,
+            "activeIntersectionObservers": 0,
+            "attachedChildren": 0
+          }
+        },
+        {
+          "cycle": 3,
+          "active": {
+            "pendingRaf": 1,
+            "docListeners": 2,
+            "windowListeners": 1,
+            "hostListeners": 2,
+            "createdNodeListeners": 15,
+            "activeResizeObservers": 1,
+            "activeIntersectionObservers": 1,
+            "attachedChildren": 1
+          },
+          "disposed": {
+            "pendingRaf": 0,
+            "docListeners": 0,
+            "windowListeners": 0,
+            "hostListeners": 0,
+            "createdNodeListeners": 0,
+            "activeResizeObservers": 0,
+            "activeIntersectionObservers": 0,
+            "attachedChildren": 0
+          }
+        },
+        {
+          "cycle": 4,
+          "active": {
+            "pendingRaf": 1,
+            "docListeners": 2,
+            "windowListeners": 1,
+            "hostListeners": 2,
+            "createdNodeListeners": 15,
+            "activeResizeObservers": 1,
+            "activeIntersectionObservers": 1,
+            "attachedChildren": 1
+          },
+          "disposed": {
+            "pendingRaf": 0,
+            "docListeners": 0,
+            "windowListeners": 0,
+            "hostListeners": 0,
+            "createdNodeListeners": 0,
+            "activeResizeObservers": 0,
+            "activeIntersectionObservers": 0,
+            "attachedChildren": 0
+          }
+        },
+        {
+          "cycle": 5,
+          "active": {
+            "pendingRaf": 1,
+            "docListeners": 2,
+            "windowListeners": 1,
+            "hostListeners": 2,
+            "createdNodeListeners": 15,
+            "activeResizeObservers": 1,
+            "activeIntersectionObservers": 1,
+            "attachedChildren": 1
+          },
+          "disposed": {
+            "pendingRaf": 0,
+            "docListeners": 0,
+            "windowListeners": 0,
+            "hostListeners": 0,
+            "createdNodeListeners": 0,
+            "activeResizeObservers": 0,
+            "activeIntersectionObservers": 0,
+            "attachedChildren": 0
+          }
+        },
+        {
+          "cycle": 6,
+          "active": {
+            "pendingRaf": 1,
+            "docListeners": 2,
+            "windowListeners": 1,
+            "hostListeners": 2,
+            "createdNodeListeners": 15,
+            "activeResizeObservers": 1,
+            "activeIntersectionObservers": 1,
+            "attachedChildren": 1
+          },
+          "disposed": {
+            "pendingRaf": 0,
+            "docListeners": 0,
+            "windowListeners": 0,
+            "hostListeners": 0,
+            "createdNodeListeners": 0,
+            "activeResizeObservers": 0,
+            "activeIntersectionObservers": 0,
+            "attachedChildren": 0
+          }
+        },
+        {
+          "cycle": 7,
+          "active": {
+            "pendingRaf": 1,
+            "docListeners": 2,
+            "windowListeners": 1,
+            "hostListeners": 2,
+            "createdNodeListeners": 15,
+            "activeResizeObservers": 1,
+            "activeIntersectionObservers": 1,
+            "attachedChildren": 1
+          },
+          "disposed": {
+            "pendingRaf": 0,
+            "docListeners": 0,
+            "windowListeners": 0,
+            "hostListeners": 0,
+            "createdNodeListeners": 0,
+            "activeResizeObservers": 0,
+            "activeIntersectionObservers": 0,
+            "attachedChildren": 0
+          }
+        },
+        {
+          "cycle": 8,
+          "active": {
+            "pendingRaf": 1,
+            "docListeners": 2,
+            "windowListeners": 1,
+            "hostListeners": 2,
+            "createdNodeListeners": 15,
+            "activeResizeObservers": 1,
+            "activeIntersectionObservers": 1,
+            "attachedChildren": 1
+          },
+          "disposed": {
+            "pendingRaf": 0,
+            "docListeners": 0,
+            "windowListeners": 0,
+            "hostListeners": 0,
+            "createdNodeListeners": 0,
+            "activeResizeObservers": 0,
+            "activeIntersectionObservers": 0,
+            "attachedChildren": 0
+          }
+        },
+        {
+          "cycle": 9,
+          "active": {
+            "pendingRaf": 1,
+            "docListeners": 2,
+            "windowListeners": 1,
+            "hostListeners": 2,
+            "createdNodeListeners": 15,
+            "activeResizeObservers": 1,
+            "activeIntersectionObservers": 1,
+            "attachedChildren": 1
+          },
+          "disposed": {
+            "pendingRaf": 0,
+            "docListeners": 0,
+            "windowListeners": 0,
+            "hostListeners": 0,
+            "createdNodeListeners": 0,
+            "activeResizeObservers": 0,
+            "activeIntersectionObservers": 0,
+            "attachedChildren": 0
+          }
+        },
+        {
+          "cycle": 10,
+          "active": {
+            "pendingRaf": 1,
+            "docListeners": 2,
+            "windowListeners": 1,
+            "hostListeners": 2,
+            "createdNodeListeners": 15,
+            "activeResizeObservers": 1,
+            "activeIntersectionObservers": 1,
+            "attachedChildren": 1
+          },
+          "disposed": {
+            "pendingRaf": 0,
+            "docListeners": 0,
+            "windowListeners": 0,
+            "hostListeners": 0,
+            "createdNodeListeners": 0,
+            "activeResizeObservers": 0,
+            "activeIntersectionObservers": 0,
+            "attachedChildren": 0
+          }
+        },
+        {
+          "cycle": 11,
+          "active": {
+            "pendingRaf": 1,
+            "docListeners": 2,
+            "windowListeners": 1,
+            "hostListeners": 2,
+            "createdNodeListeners": 15,
+            "activeResizeObservers": 1,
+            "activeIntersectionObservers": 1,
+            "attachedChildren": 1
+          },
+          "disposed": {
+            "pendingRaf": 0,
+            "docListeners": 0,
+            "windowListeners": 0,
+            "hostListeners": 0,
+            "createdNodeListeners": 0,
+            "activeResizeObservers": 0,
+            "activeIntersectionObservers": 0,
+            "attachedChildren": 0
+          }
+        },
+        {
+          "cycle": 12,
+          "active": {
+            "pendingRaf": 1,
+            "docListeners": 2,
+            "windowListeners": 1,
+            "hostListeners": 2,
+            "createdNodeListeners": 15,
+            "activeResizeObservers": 1,
+            "activeIntersectionObservers": 1,
+            "attachedChildren": 1
+          },
+          "disposed": {
+            "pendingRaf": 0,
+            "docListeners": 0,
+            "windowListeners": 0,
+            "hostListeners": 0,
+            "createdNodeListeners": 0,
+            "activeResizeObservers": 0,
+            "activeIntersectionObservers": 0,
+            "attachedChildren": 0
+          }
+        },
+        {
+          "cycle": 13,
+          "active": {
+            "pendingRaf": 1,
+            "docListeners": 2,
+            "windowListeners": 1,
+            "hostListeners": 2,
+            "createdNodeListeners": 15,
+            "activeResizeObservers": 1,
+            "activeIntersectionObservers": 1,
+            "attachedChildren": 1
+          },
+          "disposed": {
+            "pendingRaf": 0,
+            "docListeners": 0,
+            "windowListeners": 0,
+            "hostListeners": 0,
+            "createdNodeListeners": 0,
+            "activeResizeObservers": 0,
+            "activeIntersectionObservers": 0,
+            "attachedChildren": 0
+          }
+        },
+        {
+          "cycle": 14,
+          "active": {
+            "pendingRaf": 1,
+            "docListeners": 2,
+            "windowListeners": 1,
+            "hostListeners": 2,
+            "createdNodeListeners": 15,
+            "activeResizeObservers": 1,
+            "activeIntersectionObservers": 1,
+            "attachedChildren": 1
+          },
+          "disposed": {
+            "pendingRaf": 0,
+            "docListeners": 0,
+            "windowListeners": 0,
+            "hostListeners": 0,
+            "createdNodeListeners": 0,
+            "activeResizeObservers": 0,
+            "activeIntersectionObservers": 0,
+            "attachedChildren": 0
+          }
+        },
+        {
+          "cycle": 15,
+          "active": {
+            "pendingRaf": 1,
+            "docListeners": 2,
+            "windowListeners": 1,
+            "hostListeners": 2,
+            "createdNodeListeners": 15,
+            "activeResizeObservers": 1,
+            "activeIntersectionObservers": 1,
+            "attachedChildren": 1
+          },
+          "disposed": {
+            "pendingRaf": 0,
+            "docListeners": 0,
+            "windowListeners": 0,
+            "hostListeners": 0,
+            "createdNodeListeners": 0,
+            "activeResizeObservers": 0,
+            "activeIntersectionObservers": 0,
+            "attachedChildren": 0
+          }
+        }
+      ]
+    },
+    {
+      "label": "finalScene",
+      "repeatCycles": [
+        {
+          "cycle": 0,
+          "active": {
+            "pendingRaf": 1,
+            "docListeners": 2,
+            "windowListeners": 1,
+            "hostListeners": 2,
+            "createdNodeListeners": 15,
+            "activeResizeObservers": 1,
+            "activeIntersectionObservers": 1,
+            "attachedChildren": 1
+          },
+          "disposed": {
+            "pendingRaf": 0,
+            "docListeners": 0,
+            "windowListeners": 0,
+            "hostListeners": 0,
+            "createdNodeListeners": 0,
+            "activeResizeObservers": 0,
+            "activeIntersectionObservers": 0,
+            "attachedChildren": 0
+          }
+        },
+        {
+          "cycle": 1,
+          "active": {
+            "pendingRaf": 1,
+            "docListeners": 2,
+            "windowListeners": 1,
+            "hostListeners": 2,
+            "createdNodeListeners": 15,
+            "activeResizeObservers": 1,
+            "activeIntersectionObservers": 1,
+            "attachedChildren": 1
+          },
+          "disposed": {
+            "pendingRaf": 0,
+            "docListeners": 0,
+            "windowListeners": 0,
+            "hostListeners": 0,
+            "createdNodeListeners": 0,
+            "activeResizeObservers": 0,
+            "activeIntersectionObservers": 0,
+            "attachedChildren": 0
+          }
+        },
+        {
+          "cycle": 2,
+          "active": {
+            "pendingRaf": 1,
+            "docListeners": 2,
+            "windowListeners": 1,
+            "hostListeners": 2,
+            "createdNodeListeners": 15,
+            "activeResizeObservers": 1,
+            "activeIntersectionObservers": 1,
+            "attachedChildren": 1
+          },
+          "disposed": {
+            "pendingRaf": 0,
+            "docListeners": 0,
+            "windowListeners": 0,
+            "hostListeners": 0,
+            "createdNodeListeners": 0,
+            "activeResizeObservers": 0,
+            "activeIntersectionObservers": 0,
+            "attachedChildren": 0
+          }
+        },
+        {
+          "cycle": 3,
+          "active": {
+            "pendingRaf": 1,
+            "docListeners": 2,
+            "windowListeners": 1,
+            "hostListeners": 2,
+            "createdNodeListeners": 15,
+            "activeResizeObservers": 1,
+            "activeIntersectionObservers": 1,
+            "attachedChildren": 1
+          },
+          "disposed": {
+            "pendingRaf": 0,
+            "docListeners": 0,
+            "windowListeners": 0,
+            "hostListeners": 0,
+            "createdNodeListeners": 0,
+            "activeResizeObservers": 0,
+            "activeIntersectionObservers": 0,
+            "attachedChildren": 0
+          }
+        },
+        {
+          "cycle": 4,
+          "active": {
+            "pendingRaf": 1,
+            "docListeners": 2,
+            "windowListeners": 1,
+            "hostListeners": 2,
+            "createdNodeListeners": 15,
+            "activeResizeObservers": 1,
+            "activeIntersectionObservers": 1,
+            "attachedChildren": 1
+          },
+          "disposed": {
+            "pendingRaf": 0,
+            "docListeners": 0,
+            "windowListeners": 0,
+            "hostListeners": 0,
+            "createdNodeListeners": 0,
+            "activeResizeObservers": 0,
+            "activeIntersectionObservers": 0,
+            "attachedChildren": 0
+          }
+        },
+        {
+          "cycle": 5,
+          "active": {
+            "pendingRaf": 1,
+            "docListeners": 2,
+            "windowListeners": 1,
+            "hostListeners": 2,
+            "createdNodeListeners": 15,
+            "activeResizeObservers": 1,
+            "activeIntersectionObservers": 1,
+            "attachedChildren": 1
+          },
+          "disposed": {
+            "pendingRaf": 0,
+            "docListeners": 0,
+            "windowListeners": 0,
+            "hostListeners": 0,
+            "createdNodeListeners": 0,
+            "activeResizeObservers": 0,
+            "activeIntersectionObservers": 0,
+            "attachedChildren": 0
+          }
+        },
+        {
+          "cycle": 6,
+          "active": {
+            "pendingRaf": 1,
+            "docListeners": 2,
+            "windowListeners": 1,
+            "hostListeners": 2,
+            "createdNodeListeners": 15,
+            "activeResizeObservers": 1,
+            "activeIntersectionObservers": 1,
+            "attachedChildren": 1
+          },
+          "disposed": {
+            "pendingRaf": 0,
+            "docListeners": 0,
+            "windowListeners": 0,
+            "hostListeners": 0,
+            "createdNodeListeners": 0,
+            "activeResizeObservers": 0,
+            "activeIntersectionObservers": 0,
+            "attachedChildren": 0
+          }
+        },
+        {
+          "cycle": 7,
+          "active": {
+            "pendingRaf": 1,
+            "docListeners": 2,
+            "windowListeners": 1,
+            "hostListeners": 2,
+            "createdNodeListeners": 15,
+            "activeResizeObservers": 1,
+            "activeIntersectionObservers": 1,
+            "attachedChildren": 1
+          },
+          "disposed": {
+            "pendingRaf": 0,
+            "docListeners": 0,
+            "windowListeners": 0,
+            "hostListeners": 0,
+            "createdNodeListeners": 0,
+            "activeResizeObservers": 0,
+            "activeIntersectionObservers": 0,
+            "attachedChildren": 0
+          }
+        },
+        {
+          "cycle": 8,
+          "active": {
+            "pendingRaf": 1,
+            "docListeners": 2,
+            "windowListeners": 1,
+            "hostListeners": 2,
+            "createdNodeListeners": 15,
+            "activeResizeObservers": 1,
+            "activeIntersectionObservers": 1,
+            "attachedChildren": 1
+          },
+          "disposed": {
+            "pendingRaf": 0,
+            "docListeners": 0,
+            "windowListeners": 0,
+            "hostListeners": 0,
+            "createdNodeListeners": 0,
+            "activeResizeObservers": 0,
+            "activeIntersectionObservers": 0,
+            "attachedChildren": 0
+          }
+        },
+        {
+          "cycle": 9,
+          "active": {
+            "pendingRaf": 1,
+            "docListeners": 2,
+            "windowListeners": 1,
+            "hostListeners": 2,
+            "createdNodeListeners": 15,
+            "activeResizeObservers": 1,
+            "activeIntersectionObservers": 1,
+            "attachedChildren": 1
+          },
+          "disposed": {
+            "pendingRaf": 0,
+            "docListeners": 0,
+            "windowListeners": 0,
+            "hostListeners": 0,
+            "createdNodeListeners": 0,
+            "activeResizeObservers": 0,
+            "activeIntersectionObservers": 0,
+            "attachedChildren": 0
+          }
+        },
+        {
+          "cycle": 10,
+          "active": {
+            "pendingRaf": 1,
+            "docListeners": 2,
+            "windowListeners": 1,
+            "hostListeners": 2,
+            "createdNodeListeners": 15,
+            "activeResizeObservers": 1,
+            "activeIntersectionObservers": 1,
+            "attachedChildren": 1
+          },
+          "disposed": {
+            "pendingRaf": 0,
+            "docListeners": 0,
+            "windowListeners": 0,
+            "hostListeners": 0,
+            "createdNodeListeners": 0,
+            "activeResizeObservers": 0,
+            "activeIntersectionObservers": 0,
+            "attachedChildren": 0
+          }
+        },
+        {
+          "cycle": 11,
+          "active": {
+            "pendingRaf": 1,
+            "docListeners": 2,
+            "windowListeners": 1,
+            "hostListeners": 2,
+            "createdNodeListeners": 15,
+            "activeResizeObservers": 1,
+            "activeIntersectionObservers": 1,
+            "attachedChildren": 1
+          },
+          "disposed": {
+            "pendingRaf": 0,
+            "docListeners": 0,
+            "windowListeners": 0,
+            "hostListeners": 0,
+            "createdNodeListeners": 0,
+            "activeResizeObservers": 0,
+            "activeIntersectionObservers": 0,
+            "attachedChildren": 0
+          }
+        },
+        {
+          "cycle": 12,
+          "active": {
+            "pendingRaf": 1,
+            "docListeners": 2,
+            "windowListeners": 1,
+            "hostListeners": 2,
+            "createdNodeListeners": 15,
+            "activeResizeObservers": 1,
+            "activeIntersectionObservers": 1,
+            "attachedChildren": 1
+          },
+          "disposed": {
+            "pendingRaf": 0,
+            "docListeners": 0,
+            "windowListeners": 0,
+            "hostListeners": 0,
+            "createdNodeListeners": 0,
+            "activeResizeObservers": 0,
+            "activeIntersectionObservers": 0,
+            "attachedChildren": 0
+          }
+        },
+        {
+          "cycle": 13,
+          "active": {
+            "pendingRaf": 1,
+            "docListeners": 2,
+            "windowListeners": 1,
+            "hostListeners": 2,
+            "createdNodeListeners": 15,
+            "activeResizeObservers": 1,
+            "activeIntersectionObservers": 1,
+            "attachedChildren": 1
+          },
+          "disposed": {
+            "pendingRaf": 0,
+            "docListeners": 0,
+            "windowListeners": 0,
+            "hostListeners": 0,
+            "createdNodeListeners": 0,
+            "activeResizeObservers": 0,
+            "activeIntersectionObservers": 0,
+            "attachedChildren": 0
+          }
+        },
+        {
+          "cycle": 14,
+          "active": {
+            "pendingRaf": 1,
+            "docListeners": 2,
+            "windowListeners": 1,
+            "hostListeners": 2,
+            "createdNodeListeners": 15,
+            "activeResizeObservers": 1,
+            "activeIntersectionObservers": 1,
+            "attachedChildren": 1
+          },
+          "disposed": {
+            "pendingRaf": 0,
+            "docListeners": 0,
+            "windowListeners": 0,
+            "hostListeners": 0,
+            "createdNodeListeners": 0,
+            "activeResizeObservers": 0,
+            "activeIntersectionObservers": 0,
+            "attachedChildren": 0
+          }
+        },
+        {
+          "cycle": 15,
+          "active": {
+            "pendingRaf": 1,
+            "docListeners": 2,
+            "windowListeners": 1,
+            "hostListeners": 2,
+            "createdNodeListeners": 15,
+            "activeResizeObservers": 1,
+            "activeIntersectionObservers": 1,
+            "attachedChildren": 1
+          },
+          "disposed": {
+            "pendingRaf": 0,
+            "docListeners": 0,
+            "windowListeners": 0,
+            "hostListeners": 0,
+            "createdNodeListeners": 0,
+            "activeResizeObservers": 0,
+            "activeIntersectionObservers": 0,
+            "attachedChildren": 0
+          }
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Node/JSDOM and the existing fake DOM canvas boundary, not a native browser. No layout/paint/GPU timing or hardware claim.",
+    "Timing batches are descriptive single-session process observations; source freshness and bounded resources are asserted, speed improvements are not.",
+    "HUD telemetry values are deterministic fixtures. No physics or interpreter is stepped here; the earlier real-model long-turn tests remain separate.",
+    "Original N3 and final N3 use the same 22-fact state. Legacy-release HUD has fewer facts: its comparison describes extra functionality cost, not equivalent output.",
+    "Scene lifecycle fixture omits installed robot parts to bound reconstruction work. Timing fixture retains the full default TT assembly and field. Neither changes product code.",
+    "Listeners, scheduled callbacks, observer disconnect and DOM ownership are measurable here. These counts do not prove absence of all heap/GPU resource leaks.",
+    "Raw samples are serial, with alternating source order. GC, JIT, cloud scheduling and cross-process load remain uncontrolled."
+  ],
+  "finishedAt": "2026-12-02T14:12:01.470Z",
+  "elapsedMs": 18927.467793,
+  "passed": 11,
+  "failed": 0
+}

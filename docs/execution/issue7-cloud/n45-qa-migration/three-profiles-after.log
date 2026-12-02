@@ -1,0 +1,155 @@
+✔ rejected editor buffers block actual Save, Play, tab changes and workspace destruction (27.095604ms)
+✔ actual Save reports failure without clearing dirty state and succeeds only after storage accepts it (406.648276ms)
+✔ Ctrl/Cmd+S inside the real source editor saves the complete project and prevents browser Save As (222.324134ms)
+✔ physical Ctrl/Cmd+S saves Russian-layout source and ignores composition and Alt (265.10708ms)
+✔ project Save flushes an uncommitted editor value before serializing local storage (111.975742ms)
+✔ capture Save crosses a Blockly input stopPropagation boundary and retains block workspaces (98.962437ms)
+✔ Save stops before hidden views when a conflicting visible buffer rejects flush without overwriting a newer draft (81.50965ms)
+✔ native unfinished numeric field commits through the production Scratch save without closing a different workspace (117.486436ms)
+✔ actual shell renders the native settings avatar and disposes the open settings session before rebuilding (111.009839ms)
+✔ Save shortcut teardown and unrelated editor shortcuts preserve their event behavior (6.805373ms)
+✔ student file roundtrip retains both languages for all robot families while excluding every bank graph (2.586714ms)
+✔ actual Arduino VM ADC reads KY-033 DO voltage rather than a fabricated continuous AO signal (16.51864ms)
+✔ fixed-wiring input disconnection, pull-up, Uno aliases and legacy AO have explicit distinct semantics (1.502806ms)
+✔ installed AO reflection stays continuous while digital-only DO rejects the reflection command (1.098219ms)
+✔ actual text patch validation rejects an oversized draft set before changing execution or accepted state (5.020772ms)
+✔ actual Play and physics dispatch execute the visible text with no hidden block workspace (42.371854ms)
+✔ actual source pause/resume preserves time, while a text edit starts the newly visible program (21.424844ms)
+✔ switching source to blocks resets execution authority and uses the current authored block graph (10.556853ms)
+✔ actual Play refuses invalid source before starting any otherwise valid block program (16.990857ms)
+✔ native representation selection atomically changes control/language and clears paused execution and stale arm resume targets (318.976047ms)
+✔ live arm tool feedback and editor recreation keep the running source stable while edits still restart actual execution (270.136954ms)
+✖ actual selection, move and rotation buttons edit the picked object and preserve one undo transaction per gesture (1622.815194ms)
+✖ actual freehand and segment buttons draw editable geometry; eraser and delete restore exactly through toolbar undo/redo (1129.072ms)
+✖ real keyboard copy and toolbar paste/duplicate/delete preserve clipboard snapshots and undoable field content (944.159022ms)
+✖ place-robot button sets actual launch position and direction while the running-program robot lock prevents movement (937.197871ms)
+✖ snap toolbar button controls actual object placement and Alt temporarily bypasses snapping (774.732332ms)
+✖ all four camera buttons frame or follow the real scene without changing authored content; camera tool orbits with left drag (1105.466319ms)
+✔ actual page handling ignores modified motion and Space without engaging legacy manual drive (55.439446ms)
+✔ ordinary program controls still reach inputs while native text editing stays untouched (10.864867ms)
+✔ focused disclosure and action controls keep native Space Enter and arrows without triggering scene commands (32.568031ms)
+✔ project shortcuts run actions while keys never directly drive motors without an input module (12.028791ms)
+✔ native settings modal blocks actual global scene shortcuts and closing it restores their behavior (26.406136ms)
+✔ fresh startup uses terrain AO geometry while importing saved explicit layouts preserves them (294.156003ms)
+✔ explicit lab selection prepares supported TT and N20 sensors and Undo restores the authored layout (629.116177ms)
+✔ full lab task refuses an unsupported historical standard assembly without losing its authored scene or layout (30.933199ms)
+✔ lab selection preserves a custom builder layout and placement (128.968534ms)
+✔ actual user loadFieldPreset lesson-distance prepares its graph, preserves drivetrain and undoes the entire authored scene (210.899379ms)
+✔ actual user loadFieldPreset lesson-push-block prepares its graph, preserves drivetrain and undoes the entire authored scene (31.570309ms)
+✔ actual user loadFieldPreset lesson-ball-gate prepares its graph, preserves drivetrain and undoes the entire authored scene (30.321417ms)
+✔ actual user loadFieldPreset lesson-shuttle prepares its graph, preserves drivetrain and undoes the entire authored scene (31.352437ms)
+✔ actual user loadFieldPreset lesson-square prepares its graph, preserves drivetrain and undoes the entire authored scene (34.453369ms)
+✔ actual round loadFieldPreset lesson-distance prepares its graph, preserves drivetrain and undoes the entire authored scene (201.504611ms)
+✔ actual round loadFieldPreset lesson-push-block prepares its graph, preserves drivetrain and undoes the entire authored scene (24.030603ms)
+✔ actual round loadFieldPreset lesson-ball-gate prepares its graph, preserves drivetrain and undoes the entire authored scene (25.290011ms)
+✔ actual round loadFieldPreset lesson-shuttle prepares its graph, preserves drivetrain and undoes the entire authored scene (27.266224ms)
+✔ actual round loadFieldPreset lesson-square prepares its graph, preserves drivetrain and undoes the entire authored scene (26.970707ms)
+✔ actual distance lesson selection keeps an already installed range sensor on both assemblies (186.074144ms)
+✔ actual loadKit preserves every authored lesson graph and text draft when TT and N20 are exchanged (246.740423ms)
+✔ actual user campus selection prepares field, start and editable blocks, then Undo restores the whole project (288.760721ms)
+✔ actual user campus selection prepares field, start and editable cpp, then Undo restores the whole project (158.132235ms)
+✔ actual user campus selection prepares field, start and editable python, then Undo restores the whole project (141.455391ms)
+✔ actual round campus selection prepares field, start and editable blocks, then Undo restores the whole project (395.97409ms)
+✔ actual round campus selection prepares field, start and editable cpp, then Undo restores the whole project (130.427024ms)
+✔ actual round campus selection prepares field, start and editable python, then Undo restores the whole project (114.079676ms)
+✔ both new arm tables create the requested family and switching back to the campus restores wheel operation (121.198961ms)
+ℹ tests 55
+ℹ suites 0
+ℹ pass 49
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15225.883628
+
+✖ failing tests:
+
+test at qa/field-toolbar-v24.test.mjs:35:23
+✖ actual selection, move and rotation buttons edit the picked object and preserve one undo transaction per gesture (1622.815194ms)
+  ReferenceError [Error]: downloadProjectFileV26 is not defined
+      at handleAction (evalmachine.<anonymous>:159:941)
+      at Document.<anonymous> (evalmachine.<anonymous>:217:125)
+      at Document.callTheUserObjectsOperation (/workspace/scratch/1433fe7b14d1/studio/node_modules/jsdom/lib/jsdom/living/generated/EventListener.js:26:30)
+      at innerInvokeEventListeners (/workspace/scratch/1433fe7b14d1/studio/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:350:25)
+      at invokeEventListeners (/workspace/scratch/1433fe7b14d1/studio/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:286:3)
+      at HTMLButtonElementImpl._dispatch (/workspace/scratch/1433fe7b14d1/studio/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:233:9)
+      at fireAnEvent (/workspace/scratch/1433fe7b14d1/studio/node_modules/jsdom/lib/jsdom/living/helpers/events.js:18:36)
+      at HTMLButtonElementImpl.click (/workspace/scratch/1433fe7b14d1/studio/node_modules/jsdom/lib/jsdom/living/nodes/HTMLElement-impl.js:85:5)
+      at HTMLButtonElement.click (/workspace/scratch/1433fe7b14d1/studio/node_modules/jsdom/lib/jsdom/living/generated/HTMLElement.js:108:34)
+      at Object.action (file:///workspace/scratch/1433fe7b14d1/studio-issue7-blocks-ci/qa/field-toolbar-v24.test.mjs:69:196)
+
+test at qa/field-toolbar-v24.test.mjs:35:23
+✖ actual freehand and segment buttons draw editable geometry; eraser and delete restore exactly through toolbar undo/redo (1129.072ms)
+  ReferenceError [Error]: downloadProjectFileV26 is not defined
+      at handleAction (evalmachine.<anonymous>:159:941)
+      at Document.<anonymous> (evalmachine.<anonymous>:217:125)
+      at Document.callTheUserObjectsOperation (/workspace/scratch/1433fe7b14d1/studio/node_modules/jsdom/lib/jsdom/living/generated/EventListener.js:26:30)
+      at innerInvokeEventListeners (/workspace/scratch/1433fe7b14d1/studio/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:350:25)
+      at invokeEventListeners (/workspace/scratch/1433fe7b14d1/studio/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:286:3)
+      at HTMLButtonElementImpl._dispatch (/workspace/scratch/1433fe7b14d1/studio/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:233:9)
+      at fireAnEvent (/workspace/scratch/1433fe7b14d1/studio/node_modules/jsdom/lib/jsdom/living/helpers/events.js:18:36)
+      at HTMLButtonElementImpl.click (/workspace/scratch/1433fe7b14d1/studio/node_modules/jsdom/lib/jsdom/living/nodes/HTMLElement-impl.js:85:5)
+      at HTMLButtonElement.click (/workspace/scratch/1433fe7b14d1/studio/node_modules/jsdom/lib/jsdom/living/generated/HTMLElement.js:108:34)
+      at Object.action (file:///workspace/scratch/1433fe7b14d1/studio-issue7-blocks-ci/qa/field-toolbar-v24.test.mjs:69:196)
+
+test at qa/field-toolbar-v24.test.mjs:35:23
+✖ real keyboard copy and toolbar paste/duplicate/delete preserve clipboard snapshots and undoable field content (944.159022ms)
+  ReferenceError [Error]: downloadProjectFileV26 is not defined
+      at handleAction (evalmachine.<anonymous>:159:941)
+      at Document.<anonymous> (evalmachine.<anonymous>:217:125)
+      at Document.callTheUserObjectsOperation (/workspace/scratch/1433fe7b14d1/studio/node_modules/jsdom/lib/jsdom/living/generated/EventListener.js:26:30)
+      at innerInvokeEventListeners (/workspace/scratch/1433fe7b14d1/studio/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:350:25)
+      at invokeEventListeners (/workspace/scratch/1433fe7b14d1/studio/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:286:3)
+      at HTMLButtonElementImpl._dispatch (/workspace/scratch/1433fe7b14d1/studio/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:233:9)
+      at fireAnEvent (/workspace/scratch/1433fe7b14d1/studio/node_modules/jsdom/lib/jsdom/living/helpers/events.js:18:36)
+      at HTMLButtonElementImpl.click (/workspace/scratch/1433fe7b14d1/studio/node_modules/jsdom/lib/jsdom/living/nodes/HTMLElement-impl.js:85:5)
+      at HTMLButtonElement.click (/workspace/scratch/1433fe7b14d1/studio/node_modules/jsdom/lib/jsdom/living/generated/HTMLElement.js:108:34)
+      at Object.action (file:///workspace/scratch/1433fe7b14d1/studio-issue7-blocks-ci/qa/field-toolbar-v24.test.mjs:69:196)
+
+test at qa/field-toolbar-v24.test.mjs:35:23
+✖ place-robot button sets actual launch position and direction while the running-program robot lock prevents movement (937.197871ms)
+  ReferenceError [Error]: downloadProjectFileV26 is not defined
+      at handleAction (evalmachine.<anonymous>:159:941)
+      at Document.<anonymous> (evalmachine.<anonymous>:217:125)
+      at Document.callTheUserObjectsOperation (/workspace/scratch/1433fe7b14d1/studio/node_modules/jsdom/lib/jsdom/living/generated/EventListener.js:26:30)
+      at innerInvokeEventListeners (/workspace/scratch/1433fe7b14d1/studio/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:350:25)
+      at invokeEventListeners (/workspace/scratch/1433fe7b14d1/studio/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:286:3)
+      at HTMLButtonElementImpl._dispatch (/workspace/scratch/1433fe7b14d1/studio/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:233:9)
+      at fireAnEvent (/workspace/scratch/1433fe7b14d1/studio/node_modules/jsdom/lib/jsdom/living/helpers/events.js:18:36)
+      at HTMLButtonElementImpl.click (/workspace/scratch/1433fe7b14d1/studio/node_modules/jsdom/lib/jsdom/living/nodes/HTMLElement-impl.js:85:5)
+      at HTMLButtonElement.click (/workspace/scratch/1433fe7b14d1/studio/node_modules/jsdom/lib/jsdom/living/generated/HTMLElement.js:108:34)
+      at Object.action (file:///workspace/scratch/1433fe7b14d1/studio-issue7-blocks-ci/qa/field-toolbar-v24.test.mjs:69:196)
+
+test at qa/field-toolbar-v24.test.mjs:35:23
+✖ snap toolbar button controls actual object placement and Alt temporarily bypasses snapping (774.732332ms)
+  ReferenceError [Error]: downloadProjectFileV26 is not defined
+      at handleAction (evalmachine.<anonymous>:159:941)
+      at Document.<anonymous> (evalmachine.<anonymous>:217:125)
+      at Document.callTheUserObjectsOperation (/workspace/scratch/1433fe7b14d1/studio/node_modules/jsdom/lib/jsdom/living/generated/EventListener.js:26:30)
+      at innerInvokeEventListeners (/workspace/scratch/1433fe7b14d1/studio/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:350:25)
+      at invokeEventListeners (/workspace/scratch/1433fe7b14d1/studio/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:286:3)
+      at HTMLButtonElementImpl._dispatch (/workspace/scratch/1433fe7b14d1/studio/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:233:9)
+      at fireAnEvent (/workspace/scratch/1433fe7b14d1/studio/node_modules/jsdom/lib/jsdom/living/helpers/events.js:18:36)
+      at HTMLButtonElementImpl.click (/workspace/scratch/1433fe7b14d1/studio/node_modules/jsdom/lib/jsdom/living/nodes/HTMLElement-impl.js:85:5)
+      at HTMLButtonElement.click (/workspace/scratch/1433fe7b14d1/studio/node_modules/jsdom/lib/jsdom/living/generated/HTMLElement.js:108:34)
+      at Object.action (file:///workspace/scratch/1433fe7b14d1/studio-issue7-blocks-ci/qa/field-toolbar-v24.test.mjs:69:196)
+
+test at qa/field-toolbar-v24.test.mjs:35:23
+✖ all four camera buttons frame or follow the real scene without changing authored content; camera tool orbits with left drag (1105.466319ms)
+  AssertionError [ERR_ASSERTION]: 0.81 != 0.9
+      at near (file:///workspace/scratch/1433fe7b14d1/studio-issue7-blocks-ci/qa/field-toolbar-v24.test.mjs:32:41)
+      at file:///workspace/scratch/1433fe7b14d1/studio-issue7-blocks-ci/qa/field-toolbar-v24.test.mjs:134:75
+      at TestContext.<anonymous> (file:///workspace/scratch/1433fe7b14d1/studio-issue7-blocks-ci/qa/field-toolbar-v24.test.mjs:35:46)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

@@ -1,0 +1,1051 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUtc": "2026-12-02T15:02:15.659989+00:00",
+  "head": "4ef4e22d3fefab80624755f4c9ef3e59c8f52217",
+  "task": "QA-only main extraction dependency repair; assigned test/report and this evidence directory only",
+  "preflight": {
+    "status": "RECOVERY_REQUIRED",
+    "reasons": [
+      "Existing changes must be classified and preserved before a new bounded slice"
+    ],
+    "blockers": [],
+    "plannedPaths": [
+      "qa/program-editor-v24.test.mjs",
+      "assets/validation/program-editor-v24.json",
+      "docs/execution/issue7-cloud/n45-program-editor-v24-repair/before.json",
+      "docs/execution/issue7-cloud/n45-program-editor-v24-repair/handoff.json"
+    ],
+    "classification": "Known root integration/source/QA/generated/evidence WIP preserved; all listed edits are controller or delegated work. This repair has explicit ownership of one test and report only. Initial path-argument syntax error is saved separately; no mutation occurred."
+  },
+  "failure": {
+    "commandOrigin": "Controller completed session42942 / remaining profiles",
+    "passed": 26,
+    "failed": 8,
+    "checks": [
+      {
+        "name": "actual campus loader preserves independent drafts when selecting a blocks example",
+        "passed": false,
+        "error": "normalizePreviewCamerasV26 is not defined"
+      },
+      {
+        "name": "actual campus loader preserves independent drafts when selecting a python example",
+        "passed": false,
+        "error": "normalizePreviewCamerasV26 is not defined"
+      },
+      {
+        "name": "actual campus loader preserves independent drafts when selecting a cpp example",
+        "passed": false,
+        "error": "normalizePreviewCamerasV26 is not defined"
+      },
+      {
+        "name": "actual campus loader preserves the active Arduino graph before opening a simple field lesson",
+        "passed": false,
+        "error": "normalizePreviewCamerasV26 is not defined"
+      },
+      {
+        "name": "actual campus loader restores the target robot bank and loadKit returns both families without draft loss",
+        "passed": false,
+        "error": "normalizePreviewCamerasV26 is not defined"
+      },
+      {
+        "name": "actual campus loader rejects an oversized generated draft atomically for same-family",
+        "passed": false,
+        "error": "Got unwanted exception: the owner project can be reopened before the attempted replacement\nActual message: \"normalizePreviewCamerasV26 is not defined\""
+      },
+      {
+        "name": "actual campus loader rejects an oversized generated draft atomically for saved-arm-family",
+        "passed": false,
+        "error": "Got unwanted exception: the owner project can be reopened before the attempted replacement\nActual message: \"normalizePreviewCamerasV26 is not defined\""
+      },
+      {
+        "name": "all nine historical arm field tasks preserve the target bank and load the selected source without replacing other graphs",
+        "passed": false,
+        "error": "normalizePreviewCamerasV26 is not defined"
+      }
+    ],
+    "sourceBindings": 40,
+    "staleSources": [],
+    "sourceChangedDuringRun": []
+  },
+  "classification": {
+    "class": "B",
+    "kind": "EXTRACTED_VM_DEPENDENCY_MISSING",
+    "cause": "Current production validateProject calls normalizePreviewCamerasV26, correctly imported by main. The legacy campusLoaderHarness imports production modules through mainFixtureModules but omits field-camera-v17, so eight actual serialization/reopen cases throw before the preserved assertions complete.",
+    "notProductDefect": "No product mutation is proposed; actual field-camera-v17 export will be supplied through the existing dynamic production-module import registry.",
+    "minimalChange": "Append field-camera-v17 to mainFixtureModules; its source automatically joins the existing evidence manifest.",
+    "behavioralAssertions": "Every existing assert-bearing line and case name will be kept byte-for-byte."
+  },
+  "copies": [
+    {
+      "origin": {
+        "path": "qa/program-editor-v24.test.mjs",
+        "bytes": 57586,
+        "sha256": "78b6bbac09915c32f028beea8979bfca3a7e083184cc66fbb6abb18d4823a4ce"
+      },
+      "stored": {
+        "path": "docs/execution/issue7-cloud/n45-program-editor-v24-repair/program-editor-v24.test.mjs.before",
+        "bytes": 57586,
+        "sha256": "78b6bbac09915c32f028beea8979bfca3a7e083184cc66fbb6abb18d4823a4ce"
+      }
+    },
+    {
+      "origin": {
+        "path": "assets/validation/program-editor-v24.json",
+        "bytes": 50911,
+        "sha256": "81fa86e2148cf029fc1555860c9908f36074e6ea52b9f0dc5539f5717381608f"
+      },
+      "stored": {
+        "path": "docs/execution/issue7-cloud/n45-program-editor-v24-repair/program-editor-v24.json.before",
+        "bytes": 50911,
+        "sha256": "81fa86e2148cf029fc1555860c9908f36074e6ea52b9f0dc5539f5717381608f"
+      }
+    },
+    {
+      "origin": {
+        "path": ".openai/.local/n45-remaining-profiles.log",
+        "bytes": 71527,
+        "sha256": "ce1902dc05bbf4ae3b9c80cc0f39e46c63ee71de00297f66976ea0f9341c8ec1"
+      },
+      "stored": {
+        "path": "docs/execution/issue7-cloud/n45-program-editor-v24-repair/remaining-profiles-failure.txt",
+        "bytes": 71527,
+        "sha256": "ce1902dc05bbf4ae3b9c80cc0f39e46c63ee71de00297f66976ea0f9341c8ec1"
+      }
+    }
+  ],
+  "productSnapshot": [
+    {
+      "path": "build.mjs",
+      "bytes": 5914,
+      "sha256": "93bff4d0f2353e49df79f8d9f29758d295546940892a571355de4ba43951055a"
+    },
+    {
+      "path": "main.html",
+      "bytes": 12042648,
+      "sha256": "c35eaab34f22d5e8e91525e6a32016f8fada0854025b9ffb6781bbe5e7ebf629"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 35507,
+      "sha256": "5993609e1b3dda6c831fdbc53152cc808de3294bedf177fdfc88b0d5ce319db6"
+    },
+    {
+      "path": "package.json",
+      "bytes": 5882,
+      "sha256": "75065383564b4c7acb0a6211d47a5e83daa0edd768e771242c8e9e016f662c49"
+    },
+    {
+      "path": "src/asa-runtime-v17/arduino-adc-observation.js",
+      "bytes": 1732,
+      "sha256": "60b5c4a51c6bf7b3c183fdddff798fafac06761fb0789e49882a25c9b77aca82"
+    },
+    {
+      "path": "src/asa-runtime-v17/arduino-program-runtime.js",
+      "bytes": 139218,
+      "sha256": "051ebb2d0f96cb2df88390e1bfcda3fc10cfc527577c125e464a9079fac06b1e"
+    },
+    {
+      "path": "src/asa-runtime-v17/arduino-pulse-runtime.js",
+      "bytes": 3406,
+      "sha256": "86455820c172a5f368004cc19c57e0a49df7f55070984300d1bf905ca3cac2f9"
+    },
+    {
+      "path": "src/asa-runtime-v17/arduino-random.js",
+      "bytes": 3066,
+      "sha256": "9dae7b14a92b2fe4bc339fd99c4f240586997a44b75c2d400b2e5ac90b4d32d4"
+    },
+    {
+      "path": "src/asa-runtime-v17/arduino-runtime-history.js",
+      "bytes": 4838,
+      "sha256": "1d701cc3eb996052bb5246d0242400ddb5247737a79ef419b9392b90d240c173"
+    },
+    {
+      "path": "src/asa-runtime-v17/arduino-serial-runtime.js",
+      "bytes": 8048,
+      "sha256": "5eebdef1a2b725d6f154e315b585ce737d36ee776bcf08455589b8245be8a845"
+    },
+    {
+      "path": "src/asa-runtime-v17/arduino-servo-runtime.js",
+      "bytes": 8302,
+      "sha256": "661ae6a66d95b67f78cce7b9047d998a40c3956b534312eb696d72d05e513abf"
+    },
+    {
+      "path": "src/asa-runtime-v17/arduino-stable-loop.js",
+      "bytes": 1458,
+      "sha256": "286ec2bf0aaf6f80961d69d6317b90784cfec7a3c54a1fa7a40edf5433af834e"
+    },
+    {
+      "path": "src/asa-runtime-v17/arduino-switch-syntax.js",
+      "bytes": 4342,
+      "sha256": "de461d5c40b2c469ae22e9320c919a22bd376c8a7f781356dab756d4cf5b739d"
+    },
+    {
+      "path": "src/asa-runtime-v17/arduino-user-functions.js",
+      "bytes": 7945,
+      "sha256": "7fa12ff41cc6d53db0e71c8bdd22fba0b8e77de7c2d8599d003eadd74abde090"
+    },
+    {
+      "path": "src/asa-runtime-v17/arduino-values.js",
+      "bytes": 10644,
+      "sha256": "98568c93b95b74e86ec06309cd2b99335389ba66f9bccb2bc2e57d59ae1337f4"
+    },
+    {
+      "path": "src/asa-runtime-v17/arduino-waveform-runtime.js",
+      "bytes": 4736,
+      "sha256": "671f960633e0acd155330dbf88e3e27a13cc2d816fd7e94a4570d474dac7efc8"
+    },
+    {
+      "path": "src/asa-runtime-v17/models/device-model.js",
+      "bytes": 2197,
+      "sha256": "2536207dbb9af9bef80d91e4009f2ca1383d3e80e4f77eed11c57579f018834c"
+    },
+    {
+      "path": "src/asa-scratch-definitions-v15.js",
+      "bytes": 26762,
+      "sha256": "c23b96c8acbe7992d70e47c9786ec30292c4983741b928164832d71b74915fa4"
+    },
+    {
+      "path": "src/assembly-layout-v6.js",
+      "bytes": 6818,
+      "sha256": "6aeab429fe3307d788115d5280b84ed9a14d6ca499fe58f0423abc590995ed01"
+    },
+    {
+      "path": "src/asset-data.js",
+      "bytes": 8609014,
+      "sha256": "1176b4450d0606f1aafd706ca019076aa8ff06c1ac524af65d37784d23595b5c"
+    },
+    {
+      "path": "src/balance-v7.js",
+      "bytes": 2771,
+      "sha256": "4df79df606f9385380995c95662520c8b3b9a753e93da8927565e26a2f3f8075"
+    },
+    {
+      "path": "src/battery-holder-prepared-v7.js",
+      "bytes": 1083252,
+      "sha256": "7f9ffd7760a48ee3fcd4ac7a445261fc5dbe5e68381c21f28971543a99a6ffdb"
+    },
+    {
+      "path": "src/canvas-renderer.js",
+      "bytes": 33024,
+      "sha256": "a0b7877e0a56eb828a8a749e18dd9da95a29ca450e45a5434d039b24a047c1af"
+    },
+    {
+      "path": "src/catalog-parts-v6.js",
+      "bytes": 16127,
+      "sha256": "b46952717c9c8f6b8dd761f77e94b900968a10cd1e4eb268d3589b01b92d5702"
+    },
+    {
+      "path": "src/catalog-visual-v20.js",
+      "bytes": 4124,
+      "sha256": "9c209a6321e175098ff23179b63f724204c976fc56809503ead3c903b0b7935c"
+    },
+    {
+      "path": "src/catalog.js",
+      "bytes": 60528,
+      "sha256": "1e83bd3cad7ddcafff495243ecc0f920e4b6321674e16bc305d4823f9b2fa9e5"
+    },
+    {
+      "path": "src/circuit-routing-v15.js",
+      "bytes": 4680,
+      "sha256": "c699d020cd4c053c33920fe80254942b82bfbe720e18cf16e21b848d1d936c9c"
+    },
+    {
+      "path": "src/compatibility-v8.js",
+      "bytes": 6208,
+      "sha256": "a5c5f44363aeebbe18df57898bafb0a77bc7a5bc8c6f037328edbda377960ac5"
+    },
+    {
+      "path": "src/component-assets-v4.js",
+      "bytes": 14350,
+      "sha256": "6a328d920d13aae167508ab0cc5cc1a97fe7e4543f05c63c6f93ff6e115d95af"
+    },
+    {
+      "path": "src/component-labels-v5.js",
+      "bytes": 5656,
+      "sha256": "b2c2548667a6f1fe3aaddea6f8ca3f6912521ece39757b65c8503a59436840b3"
+    },
+    {
+      "path": "src/component-preview.js",
+      "bytes": 14479,
+      "sha256": "0ff6d1d1683dae7b0721c0bbbc1212c79f722f578402ff296d4a21909cc2f950"
+    },
+    {
+      "path": "src/constructor-ui.js",
+      "bytes": 44308,
+      "sha256": "4f68b5fc322becc6319cf47076f4368ec22a4d90ebc0c1c9bcfd3645554fc84e"
+    },
+    {
+      "path": "src/constructor-v3.css",
+      "bytes": 34526,
+      "sha256": "53b7c4256dc33a942e0cbbdee75482c21f823d6da00fdf02cc5eef8dcde0ee9e"
+    },
+    {
+      "path": "src/course-lab-v21.js",
+      "bytes": 3981,
+      "sha256": "7fc1c1cc513de003f700b61b59796ac0a414ab2005ec3c7ce0a2a49439fcda9e"
+    },
+    {
+      "path": "src/course-results-v21.css",
+      "bytes": 1640,
+      "sha256": "5d7e60984d19d1514d8558d3cd3759a8105bfb3fdeb1a14d2664e4c759c7bc0b"
+    },
+    {
+      "path": "src/course-results-v21.js",
+      "bytes": 8122,
+      "sha256": "3f99d77b125d91fdbac3d91e97f54103429f793aac1b8413ba52f361931463d7"
+    },
+    {
+      "path": "src/custom-parts-v8.js",
+      "bytes": 11552,
+      "sha256": "4021becd350b2368d8d94dd3b9a7e956751cdb6bb724394ace023d96bfc31be5"
+    },
+    {
+      "path": "src/drawing-view-v21.css",
+      "bytes": 844,
+      "sha256": "b1f6bdd426926b2ac3fa684f21e33f2127b390844a054d45631bb66b6e175a67"
+    },
+    {
+      "path": "src/drawing-view-v21.js",
+      "bytes": 5163,
+      "sha256": "d7e355737bfa95363c6efcf3f4b5698282b64404b55b0a5110255c77cd7485f3"
+    },
+    {
+      "path": "src/drive-model-v17.js",
+      "bytes": 4168,
+      "sha256": "96d816b71ca0caeb4c8d7dee849e8ad0e96228d4dbd27a3f3cc2166d61100d3d"
+    },
+    {
+      "path": "src/editors.css",
+      "bytes": 31832,
+      "sha256": "5e26b8308b05b048a636eac65f746d3186eab4acc1d69959cecb7d8c1ea1ddeb"
+    },
+    {
+      "path": "src/editors.js",
+      "bytes": 9438,
+      "sha256": "ef2df2a0b6ee58c79603d4c7a9cf8ed9cd2787a1a817ac5253515deec223c339"
+    },
+    {
+      "path": "src/electronics-art-v14.js",
+      "bytes": 217032,
+      "sha256": "654ea4dcc4466b9f0e47f0a60ad29143c252060204ef6728460cdd1c60bc7853"
+    },
+    {
+      "path": "src/electronics-view-v14.js",
+      "bytes": 23694,
+      "sha256": "16c33b540bb8a369ec32d768579ac13044e08142ad0bf7daa74c92da23473bf8"
+    },
+    {
+      "path": "src/encoder-pattern-v20.js",
+      "bytes": 645,
+      "sha256": "d6cd050a708e9240288f319726862ebb2bc20cd70389e15ee93bdb1a267d832b"
+    },
+    {
+      "path": "src/encoder-v19.js",
+      "bytes": 9107,
+      "sha256": "e4b7eb469a56fa4982d6b6cf410c74f690c029dfa63660331247b7e4a453731f"
+    },
+    {
+      "path": "src/fabrication-selection-v6.js",
+      "bytes": 6440,
+      "sha256": "874b09d6a5dcfde3dd2948e5d0246f006bfb38967dba1d55597f7cee018884ef"
+    },
+    {
+      "path": "src/fabrication.js",
+      "bytes": 1077838,
+      "sha256": "5919abc5297a125e21b1512f5e9d3ec618765972c75c904b469c79a4eb203d05"
+    },
+    {
+      "path": "src/field-annotations-v11.js",
+      "bytes": 3820,
+      "sha256": "223ae875ade0d6b5be6e2fb806845789e8a33489ea311924e89a7b77ffe3eb33"
+    },
+    {
+      "path": "src/field-appearance-v11.js",
+      "bytes": 16232,
+      "sha256": "e211d75b67535aa3d060239a6f79c37d4954fbd09c099c7dbded4add1c1946c9"
+    },
+    {
+      "path": "src/field-audio-v12.js",
+      "bytes": 5717,
+      "sha256": "051c7e40805af5140c3525e690defd2c811fd7b19949e865a9e49d24e9c779b3"
+    },
+    {
+      "path": "src/field-authoring-v18.js",
+      "bytes": 2994,
+      "sha256": "bb47e308ad8e667ce851486686a187301254644cce46d7af9cd7b93e86b0ee33"
+    },
+    {
+      "path": "src/field-authoring-v24.css",
+      "bytes": 1697,
+      "sha256": "6fcb81f61f295cc1cdeea2659b89c841ca6f123256f9641bfea19e2b2fdcd8e9"
+    },
+    {
+      "path": "src/field-authoring-v24.js",
+      "bytes": 3241,
+      "sha256": "d332fdf098ee476957345c4f4c70c7b488f3f1515b3e9b11873bdef226fb04d9"
+    },
+    {
+      "path": "src/field-camera-v17.js",
+      "bytes": 2690,
+      "sha256": "37db7328aed5af331c1120ef15320fc2f8f5869bd5de646daa244d8e3c4f375d"
+    },
+    {
+      "path": "src/field-catalog-v9.js",
+      "bytes": 30466,
+      "sha256": "86d80780100e815d1d58c0e24185e95b7b1f01784922a7934631551fdcf9ca93"
+    },
+    {
+      "path": "src/field-compact-v22.css",
+      "bytes": 12130,
+      "sha256": "61c422d4490180a87f7c1e039167d242998441e75149965dda4dd0924b98d37d"
+    },
+    {
+      "path": "src/field-controls-v14.js",
+      "bytes": 1880,
+      "sha256": "4a82dfd61688057fa4bd5295bd034b50ea484407fb2610abcb1070ec2056548b"
+    },
+    {
+      "path": "src/field-decal-projection-v23.js",
+      "bytes": 9912,
+      "sha256": "90f687f6ac34e3814f2b6339808fb875434a9a8e7232489822c9305b39e988fc"
+    },
+    {
+      "path": "src/field-decals-v16.js",
+      "bytes": 964,
+      "sha256": "83d76918a03e8903810288936269d7d9114af52bbdd9e10305958e9801a8bc7d"
+    },
+    {
+      "path": "src/field-decals-v23.css",
+      "bytes": 3390,
+      "sha256": "b6f355f44d658ea1d3619e269284bb91c5cde8fba67e9a2fd6ad077c189dc794"
+    },
+    {
+      "path": "src/field-experience-v12.js",
+      "bytes": 4713,
+      "sha256": "7d727de36991ea748b80b3ff74b08c27b1da09152fbb074c9b727e8877f10360"
+    },
+    {
+      "path": "src/field-feedback-v12.js",
+      "bytes": 17181,
+      "sha256": "e87ccd5cec15e64262c2871eb571bfdd7b965d6391deb14cdbef5731f9bb9a26"
+    },
+    {
+      "path": "src/field-geometry-v8.js",
+      "bytes": 7382,
+      "sha256": "569beb24b86669fe7ac11c7f2fbb69c405e351e97193f895bdf2081305d87c9e"
+    },
+    {
+      "path": "src/field-image-controls-v13.js",
+      "bytes": 6982,
+      "sha256": "8454d781ea742195e49207ebce15b2d5c471ed4627676bff1dd85f73a1fc0cc7"
+    },
+    {
+      "path": "src/field-image-object-v23.js",
+      "bytes": 2539,
+      "sha256": "009b4674233bf8013cf5fa4519656b6941c9537b735050cade3004366c693abd"
+    },
+    {
+      "path": "src/field-image-surface-v13.js",
+      "bytes": 3783,
+      "sha256": "1d9f8c52b3754909c16da36feb1ba5f1d5b8795b4a6e327f0f0b1d3786dda46d"
+    },
+    {
+      "path": "src/field-image-v13.js",
+      "bytes": 20420,
+      "sha256": "cca15f4369753690495667dc1f39cc798cbb4769bd9b9f2f0c8f3f59d954614d"
+    },
+    {
+      "path": "src/field-inspector-compact-v23.css",
+      "bytes": 6372,
+      "sha256": "0948982e1c046dedae0acdaddf9617bba08d2ffc2fe8915cd74f75f4356abb4c"
+    },
+    {
+      "path": "src/field-inspector-v19.css",
+      "bytes": 16476,
+      "sha256": "e952656586f1ff3070827987b0ef325ae5007383a38712a3dee784097a133f04"
+    },
+    {
+      "path": "src/field-inspector-v19.js",
+      "bytes": 15693,
+      "sha256": "1ffea7f447004a69b5830e1d8b03be49e22e0f3e93c2dcfd3971c48360550a1c"
+    },
+    {
+      "path": "src/field-interaction-v10.js",
+      "bytes": 10578,
+      "sha256": "534df448ff54f0e875c2660fceefb747f4ba2a71b01ae5d160679f4196740b0f"
+    },
+    {
+      "path": "src/field-library-v12.js",
+      "bytes": 33525,
+      "sha256": "f03721a4f8bd87d84dd040e1c67afe402b07d7b1166ae7bee24c5905de62c061"
+    },
+    {
+      "path": "src/field-lock-v19.js",
+      "bytes": 286,
+      "sha256": "ece5996de99ba003d12a1143ff34a96681c06dbf854bff9220244ca2d064081a"
+    },
+    {
+      "path": "src/field-manager-ui-v12.js",
+      "bytes": 17702,
+      "sha256": "f5e74c16935f57b86c0bc3e828197cf2492725fe7f9c4d48803f051e445534fd"
+    },
+    {
+      "path": "src/field-multilevel-v19.js",
+      "bytes": 7335,
+      "sha256": "9676d7db943415518c6d643c04acabb570566a38ca389242cceb57f1cdd31f3d"
+    },
+    {
+      "path": "src/field-palette-v12.js",
+      "bytes": 1512,
+      "sha256": "b6eec2d417d928859ca22213c7d1e9aef5e821b2a24554e27a2ac884572750c7"
+    },
+    {
+      "path": "src/field-properties-v10.js",
+      "bytes": 21958,
+      "sha256": "843654b7a6c7c2998bb524d2078938bc5bc1f1df4be237e76e7c766c658772f0"
+    },
+    {
+      "path": "src/field-runtime-v9.js",
+      "bytes": 14962,
+      "sha256": "55613741a80d1b408a653b345274b3ca63ea3487216f78960b9fdff26a95c703"
+    },
+    {
+      "path": "src/field-start-v18.js",
+      "bytes": 1361,
+      "sha256": "bfeeaaa6e0d8b8337735940a769e7cebe2ac11884fb3c159b1a977c9ed72f551"
+    },
+    {
+      "path": "src/field-surfaces-v19.js",
+      "bytes": 6190,
+      "sha256": "4211dff8a2bc61ea337c5a4f4459a2b384c4ffd1f046c5f319b38970ce1b2343"
+    },
+    {
+      "path": "src/field-ui-v9.js",
+      "bytes": 65215,
+      "sha256": "5524ee0bb329ba485f82ec237fa46285b9f97a8efd0a6197eba3c122f0a06cee"
+    },
+    {
+      "path": "src/field-v10.css",
+      "bytes": 8540,
+      "sha256": "25bd12b105c81b8cb046ed08ea3bd8b3fc42861591e6194344edf9407f8fc8bf"
+    },
+    {
+      "path": "src/field-v11.css",
+      "bytes": 11109,
+      "sha256": "ed6a54d67b0c7e0dc30d0af371b6941405bc66bcab07a6bf4182c0b8ec087d79"
+    },
+    {
+      "path": "src/field-v12.css",
+      "bytes": 13412,
+      "sha256": "bcd39a2bf766735088023ffbdf51ba0f48774b337006d6c7986871c8cba7f4b8"
+    },
+    {
+      "path": "src/field-v13.css",
+      "bytes": 2361,
+      "sha256": "26088053e5608efabaf473e8770d7242b78bb4eef86b3831a7634605a9abb2dc"
+    },
+    {
+      "path": "src/field-v14.css",
+      "bytes": 8194,
+      "sha256": "5d4d79e13da2fe7bc1759e9c1d6405fbefbec9bdc52c4b01fc583022aa9c7717"
+    },
+    {
+      "path": "src/field-v9.css",
+      "bytes": 10626,
+      "sha256": "4b493242dd3481fe3f97d532539f0e67bbcf9a45be4ee077b0696081b011ee34"
+    },
+    {
+      "path": "src/field-zones-v17.js",
+      "bytes": 3579,
+      "sha256": "debbd36f6b3f25a8dd69e824c7606b1eb9b8c85decc92996aaccc298e889c448"
+    },
+    {
+      "path": "src/imported-v4.js",
+      "bytes": 8232594,
+      "sha256": "edfcca83be927427a12bbcdaa6b920473851e7949d0a0a995ff6085c3949080c"
+    },
+    {
+      "path": "src/index.html",
+      "bytes": 920,
+      "sha256": "4fd89fe7c4073690b288e9c67654f9507a51eee48f991575f5bb98d2bb1b244a"
+    },
+    {
+      "path": "src/layout-settings-v6.js",
+      "bytes": 3048,
+      "sha256": "aa8f399013141de203bbe6abdb1f41a7a9a3033673b24d62cc6db98d65101168"
+    },
+    {
+      "path": "src/lesson-campus-v24.js",
+      "bytes": 33292,
+      "sha256": "40fc8f6b14f1697af8afb77bdff6cba065ec3d5866c5365dcd156174cd544085"
+    },
+    {
+      "path": "src/lesson-fields-v22.js",
+      "bytes": 8413,
+      "sha256": "f24d3354c74e695361ade2e76e1a6110fb36a3634eb55c5a85f59cf7c84e439a"
+    },
+    {
+      "path": "src/line-sensor-v18.js",
+      "bytes": 4097,
+      "sha256": "1af6218e27d054eb0d0e9b2b895863532859e26097ee990656336f71e847f8de"
+    },
+    {
+      "path": "src/line-sensor-v19.js",
+      "bytes": 1285,
+      "sha256": "58da2ad35448849b4027db7ce8820f0315828bedb074ccc195516a930332bfc2"
+    },
+    {
+      "path": "src/main.js",
+      "bytes": 139063,
+      "sha256": "d3826114b164f404765d9dc64b6200f2b44941130e432b9a43bf9c082987da4a"
+    },
+    {
+      "path": "src/manipulator-fields-v21.js",
+      "bytes": 2854,
+      "sha256": "deaf2f856f4a90ad3b889b45a31d6a9867a080b6a102cafbe85c809ce4b60743"
+    },
+    {
+      "path": "src/manipulator-inputs-v20.js",
+      "bytes": 12054,
+      "sha256": "9f469f2fd3993558c55ce9b84e01cbb55bf474fea4cd2dfc51a96207bb344be3"
+    },
+    {
+      "path": "src/manipulator-physics-v16.js",
+      "bytes": 22909,
+      "sha256": "f72c0feab962f235d2350c675be3e3dcf92b6b3e4902c7f1300077bedfdd316d"
+    },
+    {
+      "path": "src/manipulator-preset-preview-v23.js",
+      "bytes": 1800,
+      "sha256": "2e42166dfa186105f07f5d21a8ebb407b6877e893255ac51979ff3faf04b50d8"
+    },
+    {
+      "path": "src/manipulator-sensor-contract-v20.js",
+      "bytes": 682,
+      "sha256": "ae7dd6dff4107f6208859dd4b66e7898691ddc1976933df9894614abc4795056"
+    },
+    {
+      "path": "src/manipulator-sensors-v20.js",
+      "bytes": 9724,
+      "sha256": "2f678d8ef8b2a13a4ae688fc00303f11351db3b2d456d4d7d8ec8c7f4b0f57d3"
+    },
+    {
+      "path": "src/manipulator-task-runtime-v17.js",
+      "bytes": 4995,
+      "sha256": "f8b4d69593e2e63de504df2fb16f0f2891d8f878e9c4cbfbbb0f3fe2c5109a18"
+    },
+    {
+      "path": "src/manipulator-task-v17.js",
+      "bytes": 9083,
+      "sha256": "e992dcc89e6218b77e57ccd341a4b1bde08514ca6c25ace768b9ce33de50c183"
+    },
+    {
+      "path": "src/manipulator-ui-v15.js",
+      "bytes": 12730,
+      "sha256": "a733c2a3fe5be676b5d58f1db7051bef3f0076ecc7837b1999b5df954387d879"
+    },
+    {
+      "path": "src/manipulator-v15.js",
+      "bytes": 39138,
+      "sha256": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e"
+    },
+    {
+      "path": "src/manipulator-v16.css",
+      "bytes": 10513,
+      "sha256": "accf1a2d0a57199a58f0a6393a937dfff9e56f498c0c184187933289e311cc0f"
+    },
+    {
+      "path": "src/maze-layout-v14.js",
+      "bytes": 2940,
+      "sha256": "584c6c7414932fb529d5390c0fa999ce212dbe9f913ea77d364d86fcf753df11"
+    },
+    {
+      "path": "src/mechanics-v5.js",
+      "bytes": 16249,
+      "sha256": "8414577dd6c04eadd3bf9cce02c5dc904cc1b199fae82718048b42cf6d48089e"
+    },
+    {
+      "path": "src/model-edges.js",
+      "bytes": 9955,
+      "sha256": "c1f2af9a2d582b4e337d5e3d8047359654299eaf6ab0647a83cece4256c968d7"
+    },
+    {
+      "path": "src/motor-telemetry-v19.js",
+      "bytes": 5594,
+      "sha256": "361c36f7211ca3b4f723f16c92113f43566204456b5e9bad20ebf09fad9aaf17"
+    },
+    {
+      "path": "src/observation-panels-v23.css",
+      "bytes": 7892,
+      "sha256": "ce235cf82d4d88ea8630e13f1ba6e86a4673a5fd32325f90e1d8341a26a36ba3"
+    },
+    {
+      "path": "src/observation-panels-v23.js",
+      "bytes": 23437,
+      "sha256": "3ffe29d6e10c3dae318159fa5280cbc9ac66d62b8544fa9a1efde5f1ff20875c"
+    },
+    {
+      "path": "src/parts-v6.js",
+      "bytes": 13209,
+      "sha256": "4e90f3a1d542212a78a97214b39610f08d742cfc8442c7e170dd97c477179156"
+    },
+    {
+      "path": "src/pen-strokes-v16.js",
+      "bytes": 3624,
+      "sha256": "dcf9fb9a042fef7ad43b74df2944090aeb9f8e838a3969c404b0e7ff15415b0e"
+    },
+    {
+      "path": "src/physics.js",
+      "bytes": 88326,
+      "sha256": "29c0daec1c63ca1542d82e7356316bc35d60c020d373e5990dae6596b0935059"
+    },
+    {
+      "path": "src/program-arduino-insertion-v17.js",
+      "bytes": 1383,
+      "sha256": "0da1b8622e65227f4e0a4279a0840566753ea6c889ac8d87858ed5cab4b90836"
+    },
+    {
+      "path": "src/program-arduino-language-v17.js",
+      "bytes": 16906,
+      "sha256": "8d10c9b932b7bf484048df8e7d42f475877511bc7c6ddd6f63771134beba4ee2"
+    },
+    {
+      "path": "src/program-code-reference-v17.js",
+      "bytes": 30569,
+      "sha256": "e1bc21b6b1e465d07b5e12ae1cb9c58d66c216981f2ce5dcfa2c984143c66995"
+    },
+    {
+      "path": "src/program-connect-sound-v17.js",
+      "bytes": 4405,
+      "sha256": "e0be06bffc7f7ed3d4cadb0e9e14f7006c97ad9a7d9163911125bda015cb383b"
+    },
+    {
+      "path": "src/program-definitions-v14.js",
+      "bytes": 10689,
+      "sha256": "8830d028c3159a5d3ea29f9bb7796ec603a341dd9da7fe4b530348ea029a8210"
+    },
+    {
+      "path": "src/program-definitions-v15.js",
+      "bytes": 28461,
+      "sha256": "9575d72106a0043c27ad24e76a54f16fddff24e4e7a5571f11b859f28b617960"
+    },
+    {
+      "path": "src/program-editor-v14.js",
+      "bytes": 70239,
+      "sha256": "6399b806984ef03cd8070811aa9372c9bdd889e4e521025cd36895857b58baa8"
+    },
+    {
+      "path": "src/program-example-details-v25.js",
+      "bytes": 57238,
+      "sha256": "1b4cf01fff470aab071eb97a5f77888b58adce50841c9591a70dd7ace83d43b7"
+    },
+    {
+      "path": "src/program-example-library-v24.css",
+      "bytes": 3713,
+      "sha256": "416d3c3a07390c27e99b3dfc02953a7ece3db20ffd617575b55185eb20f9af00"
+    },
+    {
+      "path": "src/program-example-library-v24.js",
+      "bytes": 3616,
+      "sha256": "c420add2a6388ed91db80bdb942cd006718a38a4d7442cb94dacd91f5e518502"
+    },
+    {
+      "path": "src/program-examples-v21.js",
+      "bytes": 18695,
+      "sha256": "715f6d442ded9a8193bf75acb951c32969976ae7e7f7ae785fea9a1ee2c299a1"
+    },
+    {
+      "path": "src/program-input-v24.css",
+      "bytes": 1277,
+      "sha256": "7162ad8f03b2c6275a6c12e5cb1dd377c79f7313b33fed041d153b03f4382442"
+    },
+    {
+      "path": "src/program-learning-v19.js",
+      "bytes": 1500,
+      "sha256": "e293ed99f7cd89218a5a0b79f14ae3f611a70d6a2adb41283b41659b6ff9f58c"
+    },
+    {
+      "path": "src/program-lessons-v24.js",
+      "bytes": 12418,
+      "sha256": "2bfb53a9fd26ad67c59538c69c66eb5e482f224751d450697a2a57ac94e6dcc8"
+    },
+    {
+      "path": "src/program-runtime-v14.js",
+      "bytes": 52929,
+      "sha256": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c"
+    },
+    {
+      "path": "src/program-scratch-adapter-v15.js",
+      "bytes": 6390,
+      "sha256": "54ba0299b76c149ec5e3a51348dbb6c7f7219894e769ed3aab849afa1fb61030"
+    },
+    {
+      "path": "src/program-scratch-v15.css",
+      "bytes": 20381,
+      "sha256": "dcea19fcb07764b59e70be9223b233879d2e6f538a0954272a4f166e2920f927"
+    },
+    {
+      "path": "src/program-simple-code-v16.js",
+      "bytes": 4261,
+      "sha256": "452594bf44ce9123608c4f6693c208747113c1f2f85379a4661f09d4fc9c9c5a"
+    },
+    {
+      "path": "src/program-simple-v16.js",
+      "bytes": 9639,
+      "sha256": "688660c6de8aed9a14ab0330d6c4992af8953ddc3516f611048736fe2be3ac17"
+    },
+    {
+      "path": "src/program-source-actions-v25.js",
+      "bytes": 1819,
+      "sha256": "6daada92816915cede274a67b647f77434172bc9ac4d50916a806d0f06851436"
+    },
+    {
+      "path": "src/program-source-bridge-v17.js",
+      "bytes": 5785,
+      "sha256": "8c3141c7135e430c2794536e15b69c7843e08e4330db984a034280a109925f6f"
+    },
+    {
+      "path": "src/program-source-compiler-v17.js",
+      "bytes": 30809,
+      "sha256": "bdadc29ea0552e5c5eebf498181452dabcc847014c712a40a84c317d635eccda"
+    },
+    {
+      "path": "src/program-source-runtime-v17.js",
+      "bytes": 11018,
+      "sha256": "b2618d0ede89c41076ef9503bbe8b56fe14fffc92fa468871be597707acd1e5b"
+    },
+    {
+      "path": "src/program-student-policy-v17.js",
+      "bytes": 3095,
+      "sha256": "dbd5e8d09f835fee4cef6e4546585aaced9eecb85e808b0ff1fab1bc2668ccac"
+    },
+    {
+      "path": "src/program-text-editor-v18.js",
+      "bytes": 13648,
+      "sha256": "d5cfce4a5d57899d392b301a3c1ef6a81c984c9e813d0dca9cb78ef1b6b9173a"
+    },
+    {
+      "path": "src/program-ui-state-v17.js",
+      "bytes": 4633,
+      "sha256": "bdc029b202f706250dbc641d8c1fba1009ab2d09873b4197cd4c2e0b700c1be6"
+    },
+    {
+      "path": "src/program-ui-v23.css",
+      "bytes": 6220,
+      "sha256": "1bb5637a5193e76f77969ae51f43e8f5256df4f79dfd4fefe1878e167b4b2f04"
+    },
+    {
+      "path": "src/program-ui-v24.css",
+      "bytes": 5159,
+      "sha256": "4a7c5c1b98a74c28ccb579089f52959be5897c58b72b05731ee12c206d2289e4"
+    },
+    {
+      "path": "src/project-confirmation-v25.js",
+      "bytes": 2842,
+      "sha256": "4dd34ca5a828683040a55b23b6316df4393ed50796f5b5db3ab9066deab6734d"
+    },
+    {
+      "path": "src/project-file-v26.js",
+      "bytes": 9430,
+      "sha256": "4d49184235d6908ca80e9605cd88e3945d977eeae6902bf93cf0c027bb7d0b6b"
+    },
+    {
+      "path": "src/project-saved-state-v25.js",
+      "bytes": 7676,
+      "sha256": "a22d8165ff94ff6cfa8de01b4a1f12d7296f95b8041e75994dac3a243b059e12"
+    },
+    {
+      "path": "src/project-shortcuts-v17.js",
+      "bytes": 1450,
+      "sha256": "639c473f72e7e8113d3ca954317023d6f51f9aa01b37d3f8e4aa69538d751c4b"
+    },
+    {
+      "path": "src/pusher-experiment-v6.js",
+      "bytes": 2297,
+      "sha256": "162689a7fcb366eb9c93b1bf545b0320af88d256f089873404381ed70f3647b5"
+    },
+    {
+      "path": "src/reference-courses-v13.js",
+      "bytes": 12572,
+      "sha256": "ddbe62c68e4981ad5c92d050e3845bb021b1befead5cd5c6f830651b9334acb4"
+    },
+    {
+      "path": "src/render-detail-v15.js",
+      "bytes": 9624,
+      "sha256": "07b13dcf4ead5fe9f749cd5631aa9d32bf4ec97b88f5be7ac1566a02a03a7e7a"
+    },
+    {
+      "path": "src/robot-choices-v23.css",
+      "bytes": 616,
+      "sha256": "a7b5d917b456af3bc49c0471f77cc39e8f353f34e4d9bd762e9d2266d71491ec"
+    },
+    {
+      "path": "src/robot-contact-v15.js",
+      "bytes": 3823,
+      "sha256": "359a45c55f15e2f9fa21b3d06ac6bea6d7c0756b2dfeb106a2caa2443a641a5b"
+    },
+    {
+      "path": "src/robot-editor-contact-v16.js",
+      "bytes": 11430,
+      "sha256": "ba494f5fb1623f68a7b875e140ab6f0d522bdc6aec62ecb3dc416dcf0fa37a63"
+    },
+    {
+      "path": "src/robot-model.js",
+      "bytes": 71418,
+      "sha256": "9a9f02877c15a24eb926ccac291609b2f69aa73c7c4ae73e2980639fbf3b0410"
+    },
+    {
+      "path": "src/robot-preset-preview-v14.js",
+      "bytes": 3557,
+      "sha256": "6ff3db607cc31e5466b08c947c288cf006d4e6086730c1e918c793825eaaabe2"
+    },
+    {
+      "path": "src/robot-preset-sprites-v14.js",
+      "bytes": 118109,
+      "sha256": "0a590ffc819303cf93e48e7288688e34a910ce4fa0a756f3a54b70ba3127f16d"
+    },
+    {
+      "path": "src/robot-presets-v14.js",
+      "bytes": 2402,
+      "sha256": "7cc645041e653d6482feb172f7d8729ae085c2422c3458abf244bf6335a59b62"
+    },
+    {
+      "path": "src/round-platform-v8.js",
+      "bytes": 24062,
+      "sha256": "2e89080c02061d2eae7100b98d492370197478bfe65d74604c6667ee77f2ef90"
+    },
+    {
+      "path": "src/ruler-v7.css",
+      "bytes": 2140,
+      "sha256": "420c2fb1e52f0606f57e304ce041eb535372d46cd3133852e17a0f9b4deb5b1c"
+    },
+    {
+      "path": "src/ruler-v7.js",
+      "bytes": 8361,
+      "sha256": "b15f323bc505a58b3f0ec5d8615fd5ed9b9ed987a0298986beeda4a7bed919b6"
+    },
+    {
+      "path": "src/scene.js",
+      "bytes": 105395,
+      "sha256": "61d6f6b5b9b9c77443e6ea26ce7ef351d7095ef7a84b6c5df08946f16d80a188"
+    },
+    {
+      "path": "src/scratch-duplicate-v26.js",
+      "bytes": 14504,
+      "sha256": "7bead8f5971f14e1d6ede2ad9e832885815c2ac185e5e22a730de6c3ee965339"
+    },
+    {
+      "path": "src/scratch-media-v15.js",
+      "bytes": 8090,
+      "sha256": "48968fd2c4f37e78b471d1a0dfcfe5240d289d641c721d739ea0d57802272f8a"
+    },
+    {
+      "path": "src/scratch-tap-insert-v24.js",
+      "bytes": 5360,
+      "sha256": "07873c17113f4503a2ae46dbe8cf86291fa8a76f659c822decc9f8237ff36f18"
+    },
+    {
+      "path": "src/scratch-workspace-v15.js",
+      "bytes": 21459,
+      "sha256": "ee4d9de049f152a1d8286c545f97cb4d2fb45928157ae6ba564783040e81ee87"
+    },
+    {
+      "path": "src/standard-wheels-v5.js",
+      "bytes": 6906,
+      "sha256": "5633ea79c6cd93665518a006dc722221cce00468a7b129e9ed072d5ffdd906cc"
+    },
+    {
+      "path": "src/studio-compact-v22.css",
+      "bytes": 6022,
+      "sha256": "f3d00367068b53e3f878b4ade27bd168fa523443ba575934b8b475c455fc9c57"
+    },
+    {
+      "path": "src/studio-diagnostics-v17.js",
+      "bytes": 6767,
+      "sha256": "1a1c0780e43ce842b373823a98108978b2cf72fa05f475bf1aeed0188332d6f2"
+    },
+    {
+      "path": "src/studio-help-v23.js",
+      "bytes": 6047,
+      "sha256": "ea9850327dd57301907be14ebf52d6b43ecf9bb80f6f5abbbd7500f166045ba5"
+    },
+    {
+      "path": "src/studio-input-controls-v21.css",
+      "bytes": 3333,
+      "sha256": "f55269eec0521444bc9d5af983ec64ea4f5c45021c495b44006a52933a4cee88"
+    },
+    {
+      "path": "src/studio-input-controls-v21.js",
+      "bytes": 15954,
+      "sha256": "9ac9d6598f181bf032cb4ad23cca6f377432c098ec8730c887935ccdb9a71aac"
+    },
+    {
+      "path": "src/studio-layout-v24.css",
+      "bytes": 10944,
+      "sha256": "8149a60da81c13685775a04972f2708e6fe53259c32c0939dca01cccfea5294c"
+    },
+    {
+      "path": "src/studio-layout-v24.js",
+      "bytes": 4525,
+      "sha256": "0d0c08b2ac486c6136f87b61528edb05d4d517e5c2ff3df22aa47efe9802d23b"
+    },
+    {
+      "path": "src/studio-settings-v26.css",
+      "bytes": 7393,
+      "sha256": "d31f64282a6569028dfec37a1fcd5900afa90295e39952885995786911ff7585"
+    },
+    {
+      "path": "src/studio-settings-v26.js",
+      "bytes": 14545,
+      "sha256": "b1380d2cd8f75e80f9beb1248f819e5644ad701f8c84230d820c2e51d656373f"
+    },
+    {
+      "path": "src/studio-v15.css",
+      "bytes": 5450,
+      "sha256": "6d444646b228024c245f6a04c2572bdccb2454a6213cc422d4ad78392e705620"
+    },
+    {
+      "path": "src/studio-v17.css",
+      "bytes": 967,
+      "sha256": "6c0117003f41ed404bbd14d55e38920d5f45e1a1ec92f23a17292495004c8aaa"
+    },
+    {
+      "path": "src/studio-v2.css",
+      "bytes": 7557,
+      "sha256": "4a774bc5d9cd34e8a044cf2eca6fb2c22fc2024c740ce408908f4ac7fca4c047"
+    },
+    {
+      "path": "src/styles.css",
+      "bytes": 20868,
+      "sha256": "233e05ec0cc7b08ddb272d125a4f607dffaab4584583a36c97fad5f5e7222bb2"
+    },
+    {
+      "path": "src/track-surface-v15.js",
+      "bytes": 761,
+      "sha256": "38899a345d230057a1c3fac2f8737d0e820113ca154be7c09908248b50bfef89"
+    },
+    {
+      "path": "src/ui-kit.js",
+      "bytes": 11022,
+      "sha256": "9989c792a3b118a8085d7757096ca80f0ced98f35c7ea28c24c2afb7d4af0e9d"
+    },
+    {
+      "path": "src/user-chassis.js",
+      "bytes": 4202938,
+      "sha256": "f4f9f5ecb1bf5b191f541b35067c0dbb105d279277c085efb9da69898bfce12e"
+    },
+    {
+      "path": "src/wheel-fabrication-v6.js",
+      "bytes": 435775,
+      "sha256": "61e3297f90cd1699a646bf810cf576637db58a227c0ba8d4fa50e7f764a64e64"
+    },
+    {
+      "path": "src/wheel-parts-v21.js",
+      "bytes": 2296,
+      "sha256": "e170311797198d25f6f1fa7fa624243708c2ccc100af3b5a85d044116b24e357"
+    }
+  ],
+  "assertionLineCount": 157,
+  "assertionLinesSha256": "bd2f4bbbfbe6be703fb02f20740bfb6f706bc8146f2c44ec7934ebfabbb66ece",
+  "futureTests": "Only node --test qa/program-editor-v24.test.mjs; no v24/fullgate/build rerun."
+}
