@@ -156,7 +156,7 @@ function authoredLessonScene(h,kit){
   snapshot.circuit.sensorConnected=false;
   snapshot.robotPose={x:.22,y:0,z:.18,yaw:.4,pitch:0,roll:0};
   snapshot.program=normalizeProgramV14({mode:'cpp',control:'arduino',pattern:'empty',textStartMode:'blank',workspace:{version:1,setup:[{id:'authored-wait',type:'asa_wait',fields:{UNIT:'SECONDS'},inputs:{TIME:{type:'asa_number',fields:{VALUE:.125}}},body:[],elseBody:[]}],loop:[]},codeDrafts:{'mobile:arduino:cpp':{text:'void setup() { delay(125); }\nvoid loop() {}',generatedFrom:''}}});
-  h.call('checkpointProgramSourceV25','oppositeHistoryV25','navigateHistoryV25','restoreSourceHistoryV25','restoreSnapshot',snapshot);
+  h.call('restoreSnapshot',snapshot);
 }
 
 for(const kit of ['user','round'])for(const {id} of LESSON_FIELDS_V22)check(`actual ${kit} loadFieldPreset ${id} prepares its graph, preserves drivetrain and undoes the entire authored scene`,()=>{

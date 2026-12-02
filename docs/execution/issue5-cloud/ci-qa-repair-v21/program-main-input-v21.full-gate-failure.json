@@ -1,0 +1,213 @@
+{
+  "revision": 21,
+  "suite": "program-main-input-v21",
+  "passed": 15,
+  "failed": 12,
+  "checks": [
+    "actual page handling ignores modified motion and Space without engaging legacy manual drive",
+    "ordinary program controls still reach inputs while native text editing stays untouched",
+    "focused disclosure and action controls keep native Space Enter and arrows without triggering scene commands",
+    "project shortcuts run actions while keys never directly drive motors without an input module",
+    "fresh startup uses terrain AO geometry while importing saved explicit layouts preserves them",
+    "explicit lab selection prepares supported TT and N20 sensors and Undo restores the authored layout",
+    "full lab task refuses an unsupported historical standard assembly without losing its authored scene or layout",
+    "lab selection preserves a custom builder layout and placement",
+    "actual user loadFieldPreset lesson-distance prepares its graph, preserves drivetrain and undoes the entire authored scene",
+    "actual round loadFieldPreset lesson-distance prepares its graph, preserves drivetrain and undoes the entire authored scene",
+    "actual distance lesson selection keeps an already installed range sensor on both assemblies",
+    "actual loadKit preserves every authored lesson graph and text draft when TT and N20 are exchanged",
+    "actual user campus selection prepares field, start and editable blocks, then Undo restores the whole project",
+    "actual round campus selection prepares field, start and editable blocks, then Undo restores the whole project",
+    "both new arm tables create the requested family and switching back to the campus restores wheel operation"
+  ],
+  "failures": [
+    {
+      "name": "actual user loadFieldPreset lesson-push-block prepares its graph, preserves drivetrain and undoes the entire authored scene",
+      "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'sensor-hcsr04'\n- null\n"
+    },
+    {
+      "name": "actual user loadFieldPreset lesson-ball-gate prepares its graph, preserves drivetrain and undoes the entire authored scene",
+      "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'sensor-hcsr04'\n- null\n"
+    },
+    {
+      "name": "actual user loadFieldPreset lesson-shuttle prepares its graph, preserves drivetrain and undoes the entire authored scene",
+      "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'sensor-hcsr04'\n- null\n"
+    },
+    {
+      "name": "actual user loadFieldPreset lesson-square prepares its graph, preserves drivetrain and undoes the entire authored scene",
+      "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'sensor-hcsr04'\n- null\n"
+    },
+    {
+      "name": "actual round loadFieldPreset lesson-push-block prepares its graph, preserves drivetrain and undoes the entire authored scene",
+      "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'sensor-hcsr04'\n- null\n"
+    },
+    {
+      "name": "actual round loadFieldPreset lesson-ball-gate prepares its graph, preserves drivetrain and undoes the entire authored scene",
+      "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'sensor-hcsr04'\n- null\n"
+    },
+    {
+      "name": "actual round loadFieldPreset lesson-shuttle prepares its graph, preserves drivetrain and undoes the entire authored scene",
+      "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'sensor-hcsr04'\n- null\n"
+    },
+    {
+      "name": "actual round loadFieldPreset lesson-square prepares its graph, preserves drivetrain and undoes the entire authored scene",
+      "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'sensor-hcsr04'\n- null\n"
+    },
+    {
+      "name": "actual user campus selection prepares field, start and editable cpp, then Undo restores the whole project",
+      "error": "\"undefined\" is not valid JSON"
+    },
+    {
+      "name": "actual user campus selection prepares field, start and editable python, then Undo restores the whole project",
+      "error": "\"undefined\" is not valid JSON"
+    },
+    {
+      "name": "actual round campus selection prepares field, start and editable cpp, then Undo restores the whole project",
+      "error": "\"undefined\" is not valid JSON"
+    },
+    {
+      "name": "actual round campus selection prepares field, start and editable python, then Undo restores the whole project",
+      "error": "\"undefined\" is not valid JSON"
+    }
+  ],
+  "measurements": {
+    "labPrepared": [
+      {
+        "chassis": "chassis-user-platform-wide",
+        "speed": 30,
+        "lineSensor": "lineSensor-tcrt5000-analog",
+        "count": 2,
+        "terrain": true,
+        "explicitPlacementRemoved": true
+      },
+      {
+        "chassis": "chassis-round-160",
+        "speed": 45,
+        "lineSensor": "lineSensor-tcrt5000-analog",
+        "count": 2,
+        "terrain": true,
+        "explicitPlacementRemoved": true
+      }
+    ],
+    "lessonsPrepared": [
+      {
+        "kit": "user",
+        "id": "lesson-distance",
+        "chassis": "chassis-user-platform-wide",
+        "mode": "blocks",
+        "control": "simple",
+        "rangeSensor": "sensor-hcsr04",
+        "graphMatches": true,
+        "drivetrainPreserved": true,
+        "authoredSceneRestored": true
+      },
+      {
+        "kit": "round",
+        "id": "lesson-distance",
+        "chassis": "chassis-round-160",
+        "mode": "blocks",
+        "control": "simple",
+        "rangeSensor": "sensor-hcsr04",
+        "graphMatches": true,
+        "drivetrainPreserved": true,
+        "authoredSceneRestored": true
+      }
+    ],
+    "lessonKitChanges": [
+      {
+        "id": "lesson-distance",
+        "from": "user",
+        "to": "round",
+        "graphPreserved": true,
+        "textDraftPreserved": true
+      },
+      {
+        "id": "lesson-push-block",
+        "from": "user",
+        "to": "round",
+        "graphPreserved": true,
+        "textDraftPreserved": true
+      },
+      {
+        "id": "lesson-ball-gate",
+        "from": "user",
+        "to": "round",
+        "graphPreserved": true,
+        "textDraftPreserved": true
+      },
+      {
+        "id": "lesson-shuttle",
+        "from": "user",
+        "to": "round",
+        "graphPreserved": true,
+        "textDraftPreserved": true
+      },
+      {
+        "id": "lesson-square",
+        "from": "user",
+        "to": "round",
+        "graphPreserved": true,
+        "textDraftPreserved": true
+      },
+      {
+        "id": "lesson-distance",
+        "from": "round",
+        "to": "user",
+        "graphPreserved": true,
+        "textDraftPreserved": true
+      },
+      {
+        "id": "lesson-push-block",
+        "from": "round",
+        "to": "user",
+        "graphPreserved": true,
+        "textDraftPreserved": true
+      },
+      {
+        "id": "lesson-ball-gate",
+        "from": "round",
+        "to": "user",
+        "graphPreserved": true,
+        "textDraftPreserved": true
+      },
+      {
+        "id": "lesson-shuttle",
+        "from": "round",
+        "to": "user",
+        "graphPreserved": true,
+        "textDraftPreserved": true
+      },
+      {
+        "id": "lesson-square",
+        "from": "round",
+        "to": "user",
+        "graphPreserved": true,
+        "textDraftPreserved": true
+      }
+    ]
+  },
+  "sourceSha256": {
+    "src/main.js": "dbd4d30395fd49fe58a5df457a80f66e35870b20945f9877dafc86ce0e664d1d",
+    "src/manipulator-inputs-v20.js": "9f469f2fd3993558c55ce9b84e01cbb55bf474fea4cd2dfc51a96207bb344be3",
+    "src/project-shortcuts-v17.js": "639c473f72e7e8113d3ca954317023d6f51f9aa01b37d3f8e4aa69538d751c4b",
+    "src/layout-settings-v6.js": "aa8f399013141de203bbe6abdb1f41a7a9a3033673b24d62cc6db98d65101168",
+    "src/robot-model.js": "9a9f02877c15a24eb926ccac291609b2f69aa73c7c4ae73e2980639fbf3b0410",
+    "src/field-catalog-v9.js": "86d80780100e815d1d58c0e24185e95b7b1f01784922a7934631551fdcf9ca93",
+    "src/course-lab-v21.js": "7fc1c1cc513de003f700b61b59796ac0a414ab2005ec3c7ce0a2a49439fcda9e",
+    "src/lesson-fields-v22.js": "f24d3354c74e695361ade2e76e1a6110fb36a3634eb55c5a85f59cf7c84e439a",
+    "src/program-examples-v21.js": "715f6d442ded9a8193bf75acb951c32969976ae7e7f7ae785fea9a1ee2c299a1",
+    "src/program-example-details-v25.js": "1b4cf01fff470aab071eb97a5f77888b58adce50841c9591a70dd7ace83d43b7",
+    "src/program-source-actions-v25.js": "6daada92816915cede274a67b647f77434172bc9ac4d50916a806d0f06851436",
+    "src/program-runtime-v14.js": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c",
+    "src/lesson-campus-v24.js": "40fc8f6b14f1697af8afb77bdff6cba065ec3d5866c5365dcd156174cd544085",
+    "src/program-lessons-v24.js": "2bfb53a9fd26ad67c59538c69c66eb5e482f224751d450697a2a57ac94e6dcc8",
+    "qa/main-dependencies-v17.mjs": "eb378530e516aeca862c724327aefe1fab74fad7960782fead37b2bcdb01779c",
+    "qa/program-main-input-v21.test.mjs": "4432d08593a7231ff7672672f829fcb7b3d228bfaf8d67bbe5790b03a25b4e73"
+  },
+  "staleSources": [],
+  "actualMainEventHandlers": true,
+  "actualMainPresetMigrationAndUndo": true,
+  "actualDomKeyboardEvents": true,
+  "actualPairedLessonLoading": true,
+  "scope": "Global application keyboard routing, fresh defaults, saved-project layout preservation, explicit guided lab and five paired lesson selections on TT/N20, authored-scene Undo, drivetrain preservation and unchanged owner graphs/drafts on assembly switches; no browser painting or physical-device claim."
+}

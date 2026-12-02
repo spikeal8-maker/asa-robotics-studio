@@ -1,0 +1,285 @@
+✔ actual page handling ignores modified motion and Space without engaging legacy manual drive (75.742527ms)
+✔ ordinary program controls still reach inputs while native text editing stays untouched (17.359323ms)
+✔ focused disclosure and action controls keep native Space Enter and arrows without triggering scene commands (55.66768ms)
+✔ project shortcuts run actions while keys never directly drive motors without an input module (15.899241ms)
+✔ fresh startup uses terrain AO geometry while importing saved explicit layouts preserves them (518.00875ms)
+✔ explicit lab selection prepares supported TT and N20 sensors and Undo restores the authored layout (550.523977ms)
+✔ full lab task refuses an unsupported historical standard assembly without losing its authored scene or layout (26.468322ms)
+✔ lab selection preserves a custom builder layout and placement (104.74112ms)
+✔ actual user loadFieldPreset lesson-distance prepares its graph, preserves drivetrain and undoes the entire authored scene (27.914133ms)
+✖ actual user loadFieldPreset lesson-push-block prepares its graph, preserves drivetrain and undoes the entire authored scene (24.218825ms)
+✖ actual user loadFieldPreset lesson-ball-gate prepares its graph, preserves drivetrain and undoes the entire authored scene (23.929138ms)
+✖ actual user loadFieldPreset lesson-shuttle prepares its graph, preserves drivetrain and undoes the entire authored scene (25.249085ms)
+✖ actual user loadFieldPreset lesson-square prepares its graph, preserves drivetrain and undoes the entire authored scene (25.762753ms)
+✔ actual round loadFieldPreset lesson-distance prepares its graph, preserves drivetrain and undoes the entire authored scene (21.112126ms)
+✖ actual round loadFieldPreset lesson-push-block prepares its graph, preserves drivetrain and undoes the entire authored scene (19.11389ms)
+✖ actual round loadFieldPreset lesson-ball-gate prepares its graph, preserves drivetrain and undoes the entire authored scene (20.3761ms)
+✖ actual round loadFieldPreset lesson-shuttle prepares its graph, preserves drivetrain and undoes the entire authored scene (20.89787ms)
+✖ actual round loadFieldPreset lesson-square prepares its graph, preserves drivetrain and undoes the entire authored scene (20.602634ms)
+✔ actual distance lesson selection keeps an already installed range sensor on both assemblies (265.268795ms)
+✔ actual loadKit preserves every authored lesson graph and text draft when TT and N20 are exchanged (219.364178ms)
+✔ actual user campus selection prepares field, start and editable blocks, then Undo restores the whole project (265.172233ms)
+✖ actual user campus selection prepares field, start and editable cpp, then Undo restores the whole project (28.685971ms)
+✖ actual user campus selection prepares field, start and editable python, then Undo restores the whole project (35.794711ms)
+✔ actual round campus selection prepares field, start and editable blocks, then Undo restores the whole project (205.834902ms)
+✖ actual round campus selection prepares field, start and editable cpp, then Undo restores the whole project (29.258185ms)
+✖ actual round campus selection prepares field, start and editable python, then Undo restores the whole project (27.121986ms)
+✔ both new arm tables create the requested family and switching back to the campus restores wheel operation (173.37072ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 15
+ℹ fail 12
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4236.432528
+
+✖ failing tests:
+
+test at qa/program-main-input-v21.test.mjs:29:24
+✖ actual user loadFieldPreset lesson-push-block prepares its graph, preserves drivetrain and undoes the entire authored scene (24.218825ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'sensor-hcsr04'
+  - null
+  
+      at file:///workspace/scratch/1433fe7b14d1/studio/qa/program-main-input-v21.test.mjs:172:10
+      at TestContext.<anonymous> (file:///workspace/scratch/1433fe7b14d1/studio/qa/program-main-input-v21.test.mjs:29:43)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'sensor-hcsr04',
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at qa/program-main-input-v21.test.mjs:29:24
+✖ actual user loadFieldPreset lesson-ball-gate prepares its graph, preserves drivetrain and undoes the entire authored scene (23.929138ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'sensor-hcsr04'
+  - null
+  
+      at file:///workspace/scratch/1433fe7b14d1/studio/qa/program-main-input-v21.test.mjs:172:10
+      at TestContext.<anonymous> (file:///workspace/scratch/1433fe7b14d1/studio/qa/program-main-input-v21.test.mjs:29:43)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'sensor-hcsr04',
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at qa/program-main-input-v21.test.mjs:29:24
+✖ actual user loadFieldPreset lesson-shuttle prepares its graph, preserves drivetrain and undoes the entire authored scene (25.249085ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'sensor-hcsr04'
+  - null
+  
+      at file:///workspace/scratch/1433fe7b14d1/studio/qa/program-main-input-v21.test.mjs:172:10
+      at TestContext.<anonymous> (file:///workspace/scratch/1433fe7b14d1/studio/qa/program-main-input-v21.test.mjs:29:43)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'sensor-hcsr04',
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at qa/program-main-input-v21.test.mjs:29:24
+✖ actual user loadFieldPreset lesson-square prepares its graph, preserves drivetrain and undoes the entire authored scene (25.762753ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'sensor-hcsr04'
+  - null
+  
+      at file:///workspace/scratch/1433fe7b14d1/studio/qa/program-main-input-v21.test.mjs:172:10
+      at TestContext.<anonymous> (file:///workspace/scratch/1433fe7b14d1/studio/qa/program-main-input-v21.test.mjs:29:43)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'sensor-hcsr04',
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at qa/program-main-input-v21.test.mjs:29:24
+✖ actual round loadFieldPreset lesson-push-block prepares its graph, preserves drivetrain and undoes the entire authored scene (19.11389ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'sensor-hcsr04'
+  - null
+  
+      at file:///workspace/scratch/1433fe7b14d1/studio/qa/program-main-input-v21.test.mjs:172:10
+      at TestContext.<anonymous> (file:///workspace/scratch/1433fe7b14d1/studio/qa/program-main-input-v21.test.mjs:29:43)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'sensor-hcsr04',
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at qa/program-main-input-v21.test.mjs:29:24
+✖ actual round loadFieldPreset lesson-ball-gate prepares its graph, preserves drivetrain and undoes the entire authored scene (20.3761ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'sensor-hcsr04'
+  - null
+  
+      at file:///workspace/scratch/1433fe7b14d1/studio/qa/program-main-input-v21.test.mjs:172:10
+      at TestContext.<anonymous> (file:///workspace/scratch/1433fe7b14d1/studio/qa/program-main-input-v21.test.mjs:29:43)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'sensor-hcsr04',
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at qa/program-main-input-v21.test.mjs:29:24
+✖ actual round loadFieldPreset lesson-shuttle prepares its graph, preserves drivetrain and undoes the entire authored scene (20.89787ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'sensor-hcsr04'
+  - null
+  
+      at file:///workspace/scratch/1433fe7b14d1/studio/qa/program-main-input-v21.test.mjs:172:10
+      at TestContext.<anonymous> (file:///workspace/scratch/1433fe7b14d1/studio/qa/program-main-input-v21.test.mjs:29:43)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'sensor-hcsr04',
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at qa/program-main-input-v21.test.mjs:29:24
+✖ actual round loadFieldPreset lesson-square prepares its graph, preserves drivetrain and undoes the entire authored scene (20.602634ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'sensor-hcsr04'
+  - null
+  
+      at file:///workspace/scratch/1433fe7b14d1/studio/qa/program-main-input-v21.test.mjs:172:10
+      at TestContext.<anonymous> (file:///workspace/scratch/1433fe7b14d1/studio/qa/program-main-input-v21.test.mjs:29:43)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'sensor-hcsr04',
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at qa/program-main-input-v21.test.mjs:29:24
+✖ actual user campus selection prepares field, start and editable cpp, then Undo restores the whole project (28.685971ms)
+  SyntaxError [Error]: "undefined" is not valid JSON
+      at JSON.parse (<anonymous>)
+      at plain (file:///workspace/scratch/1433fe7b14d1/studio/qa/program-main-input-v21.test.mjs:60:25)
+      at file:///workspace/scratch/1433fe7b14d1/studio/qa/program-main-input-v21.test.mjs:217:139
+      at TestContext.<anonymous> (file:///workspace/scratch/1433fe7b14d1/studio/qa/program-main-input-v21.test.mjs:29:43)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at qa/program-main-input-v21.test.mjs:29:24
+✖ actual user campus selection prepares field, start and editable python, then Undo restores the whole project (35.794711ms)
+  SyntaxError [Error]: "undefined" is not valid JSON
+      at JSON.parse (<anonymous>)
+      at plain (file:///workspace/scratch/1433fe7b14d1/studio/qa/program-main-input-v21.test.mjs:60:25)
+      at file:///workspace/scratch/1433fe7b14d1/studio/qa/program-main-input-v21.test.mjs:217:139
+      at TestContext.<anonymous> (file:///workspace/scratch/1433fe7b14d1/studio/qa/program-main-input-v21.test.mjs:29:43)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at qa/program-main-input-v21.test.mjs:29:24
+✖ actual round campus selection prepares field, start and editable cpp, then Undo restores the whole project (29.258185ms)
+  SyntaxError [Error]: "undefined" is not valid JSON
+      at JSON.parse (<anonymous>)
+      at plain (file:///workspace/scratch/1433fe7b14d1/studio/qa/program-main-input-v21.test.mjs:60:25)
+      at file:///workspace/scratch/1433fe7b14d1/studio/qa/program-main-input-v21.test.mjs:217:139
+      at TestContext.<anonymous> (file:///workspace/scratch/1433fe7b14d1/studio/qa/program-main-input-v21.test.mjs:29:43)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at qa/program-main-input-v21.test.mjs:29:24
+✖ actual round campus selection prepares field, start and editable python, then Undo restores the whole project (27.121986ms)
+  SyntaxError [Error]: "undefined" is not valid JSON
+      at JSON.parse (<anonymous>)
+      at plain (file:///workspace/scratch/1433fe7b14d1/studio/qa/program-main-input-v21.test.mjs:60:25)
+      at file:///workspace/scratch/1433fe7b14d1/studio/qa/program-main-input-v21.test.mjs:217:139
+      at TestContext.<anonymous> (file:///workspace/scratch/1433fe7b14d1/studio/qa/program-main-input-v21.test.mjs:29:43)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "task": "studio-issue5",
+  "slice": "bounded legacy v21 authored-scene QA fixture repair",
+  "status": "SCOPED_PASS_FINAL_GATE_PENDING",
+  "completedAt": "2026-12-02T11:29:47.217071+00:00",
+  "observedHeadBefore": "bf66729c3af550c104e8d802f1d3a70f010861f7",
+  "observedHeadAfter": "bf66729c3af550c104e8d802f1d3a70f010861f7",
+  "classification": {
+    "type": "B",
+    "scope": "legacy QA fixture invocation",
+    "productDefectFound": false,
+    "cause": "Mechanical helper-name expansion changed actual restoreSnapshot call into checkpointProgramSourceV25 call; authored fixture was never restored."
+  },
+  "fullGateFailure": {
+    "runId": "2026-12-02T11-17-26-297Z-repository-17",
+    "gate": "repository",
+    "status": "FAIL",
+    "startedAt": "2026-12-02T11:17:26.297Z",
+    "completedAt": "2026-12-02T11:26:47.240Z",
+    "elapsedMs": 560943,
+    "commit": "bf66729c3af550c104e8d802f1d3a70f010861f7",
+    "branch": "issue5/studio-ui-programs",
+    "workingTreeDirty": true,
+    "sourceDigest": "52a1d4917e25226b941cc457744abb81dc76376747f43a347690c8196d35d2b5",
+    "finalSourceDigest": "52a1d4917e25226b941cc457744abb81dc76376747f43a347690c8196d35d2b5",
+    "sourceChangedDuringRun": false,
+    "v21NodeTests": {
+      "total": 75,
+      "passed": 63,
+      "failed": 12,
+      "allFailuresIn": "qa/program-main-input-v21.test.mjs"
+    },
+    "v17NodeTests": {
+      "total": 123,
+      "passed": 123,
+      "failed": 0
+    },
+    "outsideAssignedFileFailures": []
+  },
+  "counterfactual": {
+    "onlyChangedExpression": {
+      "before": "h.call('checkpointProgramSourceV25','oppositeHistoryV25','navigateHistoryV25','restoreSourceHistoryV25','restoreSnapshot',snapshot);",
+      "after": "h.call('restoreSnapshot',snapshot);"
+    },
+    "forwardSubstitutionExact": true,
+    "inverseSubstitutionExact": true,
+    "assertionsChanged": false,
+    "fixtureDataChanged": false,
+    "productionFunctionsStubbed": false,
+    "before": {
+      "command": "node --test qa/program-main-input-v21.test.mjs",
+      "passed": 15,
+      "failed": 12,
+      "durationMs": 4236.432528,
+      "qaSha256": "4432d08593a7231ff7672672f829fcb7b3d228bfaf8d67bbe5790b03a25b4e73",
+      "log": "before.log"
+    },
+    "after": {
+      "command": "node --test qa/program-main-input-v21.test.mjs",
+      "passed": 27,
+      "failed": 0,
+      "durationMs": 4878.4912,
+      "qaSha256": "4680b8f4d05c080427a8254f215982db38921cb33135c914929a0b8c77767d6f",
+      "report": "assets/validation/program-main-input-v21.json",
+      "reportSha256": "51ed55171450ba428cfb883c09d4ecc905cd5c68545ecf2336fb9362fcb5e2f2",
+      "log": "after.log"
+    }
+  },
+  "profileSelection": "Complete affected 27-case file. Full test:v21 not rerun: other48 v21 cases passed in original gate and share no modified fixture.",
+  "sourceBindingCount": 16,
+  "staleSourceBindings": [],
+  "productIdentity": {
+    "fileCount": 184,
+    "changedPaths": [],
+    "manifest": "before-product-manifest.json",
+    "mainSha256": "dbd4d30395fd49fe58a5df457a80f66e35870b20945f9877dafc86ce0e664d1d",
+    "htmlSha256": "8ad907cf54970f3a51bf614c8d6766543c04a78525c4066841230bbbf023ef72",
+    "allFourHtmlIdentical": true
+  },
+  "review": {
+    "status": "PASS",
+    "reviewer": "/root/reviewer",
+    "mode": "read-only; no source/report writes",
+    "qaSha256": "4680b8f4d05c080427a8254f215982db38921cb33135c914929a0b8c77767d6f",
+    "scope": "Exact one-line forward/inverse, actual harness dispatch/restoreSnapshot, preserved assertions, before15/12 after27/0,16freshsourcebindings,184unchangedproduct/buildfiles; S7sole-entryaddition inverseexact,246freshSHAs and prior245unchanged",
+    "s7MetadataOnly": "PASS",
+    "finalGateAndCi": "PENDING controller"
+  },
+  "changedAuthoredQa": [
+    "qa/program-main-input-v21.test.mjs"
+  ],
+  "buildRun": false,
+  "sharedManifestChanges": false,
+  "finalCandidateCommit": null,
+  "finalSourceDigest": null,
+  "CI": "NOT_RUN",
+  "GitMutation": "NOT_RUN",
+  "publication": "NOT_RUN",
+  "ownerAcceptance": "NOT_RUN",
+  "nextAllowedAction": "Controller saves bounded QA repair, then runs final repository gate and exact candidate CI.",
+  "evidenceSha256": {
+    "README.RU.md": "a31f749f20a1f95888980647ff86497dad4e06cdd9673825e640f8adc4de17ef",
+    "after.log": "883637e2b6e7f020e8f20e660f7abd02667c71c3bed4257bea2cdf96479aefe5",
+    "before-product-manifest.json": "a8a4fd9194b54419c9a17b7fb4d37766ec9cf6c01ccd18af145db0f56ccf0027",
+    "before.log": "f9079db39719c4c8428c04d6a7d65eb83d99cfce2783518453cc6439160ceb08",
+    "full-gate-failure-summary.json": "f111b1f741e596104791a8703f1d73782da3bf6cc8b344ce4ab7520594079ca5",
+    "preflight.json": "d2b5168f50c71f0b51cac041d30b62742e53770e3a73ec26ceb554ce7cd4ea95",
+    "program-main-input-v21.before.mjs": "4432d08593a7231ff7672672f829fcb7b3d228bfaf8d67bbe5790b03a25b4e73",
+    "program-main-input-v21.full-gate-failure.json": "a64df1b35b631ebaa72b79ecc0a12c2b1f660234ec4ea20a67a4e7dcd8d6e502",
+    "qa-repair.patch": "23c1e6a7f9fdaca75396cebcf9b2850ce7cb59eb5554338cfa94ff52cf05c5f8",
+    "s7-source-binding.json": "29297cb2b2d2cd81667090ab1d558a02cd53094bf8d5ad218d4e832437eb22e7"
+  },
+  "s7DocumentChanges": {
+    "scope": "One new QA source binding; path was absent from previous S7 sourceResources. Existing245 bindings preserved. No catalog/resource/UI/final binding changes.",
+    "controllerCheckpointAtUpdate": "0a63ec73d31918e466a8c4f16a16430c69bbc360",
+    "sourceCountBefore": 245,
+    "sourceCountAfter": 246,
+    "preservedExistingEntries": 245,
+    "changedExistingEntries": [],
+    "addedPath": "qa/program-main-input-v21.test.mjs",
+    "addedEntry": {
+      "sha256": "4680b8f4d05c080427a8254f215982db38921cb33135c914929a0b8c77767d6f",
+      "bytes": 25150,
+      "gitBlob": "226010fd58cbdce472cf0c39e7f7219ecb069fc2",
+      "blobAtObservedCommit": "857906b450b1b8f44e6bcc10661f7391bfc6e19a",
+      "matchesObservedCommit": false
+    },
+    "staleSourceBindings": [],
+    "before": {
+      "docs/execution/issue5-cloud/control-scenes-v25.json": "b635e4d2c4be05a230dcc9cc08f10b87553977120bd73467bfd0acf5978006ca",
+      "docs/execution/issue5-cloud/studio-preservation-map-v25.md": "c2c1317c5d18dcfa3c1b02b87a4b2a293e804d1fc5866934a8207f5bea251c24"
+    },
+    "after": {
+      "docs/execution/issue5-cloud/control-scenes-v25.json": "4dcbd80e79a7ef47731d77dbe96c6d3bce9d410ea021922da547e63e5c5d0cf2",
+      "docs/execution/issue5-cloud/studio-preservation-map-v25.md": "da4b42ba1e7735e308c3115f5d7e523844b7fc1f0ea2b4f331672617c5a1422b"
+    },
+    "finalCandidateCommit": null,
+    "finalSourceDigest": null,
+    "finalBuildSha256": null,
+    "finalCi": null
+  },
+  "sharedManifestScope": "Canonical build/gate/shared product manifests unchanged; separately authorized S7 document addition is recorded in s7DocumentChanges.",
+  "controllerCheckpointAfterTests": "0a63ec73d31918e466a8c4f16a16430c69bbc360"
+}
