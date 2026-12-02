@@ -1,0 +1,10 @@
+{
+  "commit": "56dddf282b74449ec2478cfe548398703eb8812c",
+  "codeCommit": "dfb56d8cc9adfd89983c7e4be33014374c7cbcfe",
+  "runId": 46856936320,
+  "jobId": 143375815708,
+  "conclusion": "failure",
+  "classification": "B: S4.1 UI wording changed intentionally; older regeneration assertion still required false blocks-changed wording",
+  "failure": "qa/program-ui-v17.test.mjs: changed blocks preserve a text draft and expose regeneration without a service strip; expected /Блоки изменились/, actual Заменить черновик кодом текущих блоков",
+  "fix": "Require exact neutral action label while retaining unchanged draft/regeneration behavior assertions. Next candidate runs complete mandatory gate."
+}

@@ -13,7 +13,7 @@
       "summary": "Continue existing QUICK Draft PR #4 then sequential Issue #5 slices in cloud only. No user devices, no merge or deploy before required checks and fresh Sites source/parity."
     },
     "requirements": "https://github.com/spikeal8-maker/asa-robotics-studio/issues/5",
-    "checkpoint": "S4.1 implemented, reviewed and scoped verified at dfb56d8cc9adfd89983c7e4be33014374c7cbcfe. Distinct field/program/full-task actions preserve independent sources. Continue S4.2 unsaved transition protection, then S5/S6/S7 and final repository/Sites release gates."
+    "checkpoint": "S4.2 implemented and scoped verified in this checkpoint. Durable Save/Discard/Cancel and source-only Undo/Redo protect independent work. Next S5 power, S6 measured performance, S7 final binding and full release checks."
   },
   "program": {
     "controller": "root",
@@ -46,13 +46,13 @@
       {
         "id": "S4.2",
         "owner": "root",
-        "status": "in_progress",
+        "status": "completed",
         "goal": "Защитить несохранённые изменения относительно последнего успешного сохранения и сохранить независимые источники."
       },
       {
         "id": "S5",
         "owner": "root",
-        "status": "pending",
+        "status": "in_progress",
         "goal": "Сохранить пользовательские выключатели и логические соединения при запуске и безопасном исполнении."
       },
       {
@@ -325,8 +325,31 @@
         "browser": "docs/execution/issue5-cloud/s4.1-ui.json",
         "review": "scoped PASS /root/reviewer; reviewer did not edit code",
         "gate": "gate:code PASS; all four HTML identical",
-        "ci": "pending exact commit run",
+        "ci": {
+          "commit": "56dddf282b74449ec2478cfe548398703eb8812c",
+          "runId": 46856936320,
+          "conclusion": "failure",
+          "cause": "Obsolete QA expected a misleading regeneration tooltip; title-only assertion corrected in S4.2, data-preservation assertions retained.",
+          "evidence": "docs/execution/issue5-cloud/s4.1-ci-followup.json"
+        },
         "limits": "S4.2 save/discard/cancel, S5 power, S6 performance, S7 final binding and full release checks remain pending"
+      },
+      "S4.2": {
+        "status": "verified",
+        "commitBinding": "Enclosing code checkpoint, exact SHA recorded by following metadata checkpoint",
+        "buildSha256": "0c28cf5de28efe05b5b10cfafa4df32217cc6bcc20a609ae9050a550c2da411b",
+        "sourceDigest": "1ec1aab98d6578ff1159d1cd6596cf8b1b39eef10abe4febc6a2b983a3c84a66",
+        "evidence": "docs/execution/issue5-cloud/s4.2-checkpoint.json",
+        "gate": "gate:code PASS",
+        "focusedTests": "52/52 PASS including 4 actual import-handler scenarios; adjacent 56/56 PASS",
+        "browser": "docs/execution/issue5-cloud/s4.2-ui-final.json",
+        "review": "scoped PASS /root/reviewer",
+        "ci": "pending exact commit run",
+        "limits": [
+          "Whole browser import and full-task transitions are included in final integrated acceptance; actual import-handler tests pass.",
+          "Performance cost of saved-state dirty comparison is being measured in S6.",
+          "Exact final CI, repository gate, Sites parity, main and publication remain pending."
+        ]
       }
     },
     "stateRepair": {

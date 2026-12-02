@@ -1,0 +1,61 @@
+{
+  "stage": "S4.2",
+  "method": "cloud CUA actual product UI; separate disposable QA origin",
+  "buildSha256": "0c28cf5de28efe05b5b10cfafa4df32217cc6bcc20a609ae9050a550c2da411b",
+  "sourceDigest": "1ec1aab98d6578ff1159d1cd6596cf8b1b39eef10abe4febc6a2b983a3c84a66",
+  "observedAt": "2026-12-02T10:23:20.971Z",
+  "checks": {
+    "savedArduinoReopened": true,
+    "lateCppSurvivesUndo": true,
+    "lateCppSurvivesRedo": true,
+    "undoRestoresPython": true,
+    "phoneCancelRetains": true,
+    "phoneDiscardPreservesCpp": true,
+    "phoneDiscardRestoresOnlyPython": true
+  },
+  "narrowGeometry": {
+    "buttons": [
+      {
+        "rect": [
+          134.578125,
+          530.84375,
+          57.46875,
+          36
+        ],
+        "text": "Отмена"
+      },
+      {
+        "rect": [
+          199.046875,
+          530.84375,
+          87.28125,
+          36
+        ],
+        "text": "Не сохранять"
+      },
+      {
+        "rect": [
+          293.328125,
+          530.84375,
+          72.671875,
+          36
+        ],
+        "text": "Сохранить"
+      }
+    ],
+    "dialog": [
+      8,
+      261.15625,
+      374,
+      321.6875
+    ],
+    "scrollWidth": 390,
+    "width": 390
+  },
+  "evidence": [
+    "s4.2-save-decision-narrow.jpg"
+  ],
+  "limitations": [
+    "Real import UI and complete task replacement are scheduled in final integrated journeys; 4 actual import-handler tests cover current implementation."
+  ]
+}

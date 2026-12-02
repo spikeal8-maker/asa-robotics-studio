@@ -1,0 +1,21 @@
+{
+  "buildSha256": "584d3e8e63386e82bd08b3a30118a0bcdca737cca3b56c7aae0b28f026078c79",
+  "viewport": [
+    1280,
+    720
+  ],
+  "sourceDigest": "1cf4292735ad4627754bf15653d59db107e6e17b5755199f17e4880141766cb2",
+  "steps": [
+    "Fresh empty Blocks -> empty Python",
+    "Python saved sentinel -> modified -> C++ request Cancel retains current Python",
+    "QA ambient Storage.setItem QuotaExceededError -> Save decision refuses transition and retains text",
+    "Storage restored -> Save succeeds before C++ transition",
+    "C++ saved sentinel -> modified -> Arduino Python Discard restores only C++ last saved",
+    "Arduino Python different sentinel Save -> simple C++ exact restore -> simple Python exact restore"
+  ],
+  "python": "# PY_WORKING_Чайка\ndef setup():\n    print(\"PY_WORKING_Чайка\")\n",
+  "cpp": "// CPP_SAVED_Беркут\nvoid setup() { Serial.println(\"CPP_SAVED_Беркут\"); }\n",
+  "arduino": "# ARDUINO_SAVED_Сова\ndef setup():\n    print(\"ARDUINO_SAVED_Сова\")\n",
+  "allExpectedMatches": true,
+  "scope": "Real cloud-browser UI; error injected by separate QA environment toggle, candidate HTML unmodified; no ASAStudio function calls."
+}

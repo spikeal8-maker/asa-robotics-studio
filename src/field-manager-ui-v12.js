@@ -15,13 +15,14 @@ export function createFieldWorkspaceManager(callbacks){
  let storage;try{storage=localStorage;}catch{storage=null;}
  const library=createFieldLibrary(storage);
  let currentId=null,currentName='',cleanFingerprint='',currentFingerprint='',summary=null,initialDirty=false;
- let overlay=null,cancelDialog=null,returnFocus=null,galleryTab='presets',busy=false;
+ let overlay=null,cancelDialog=null,returnFocus=null,galleryTab='presets',busy=false,preparingDocument=null;
  const previewCache=new Map();
  const state=()=>callbacks.getState();
  const snapshot=(name=currentName)=>createFieldDocument(state(),{name:name||'Моё поле',objects:callbacks.getAuthoringObjects()});
  const notify=text=>callbacks.notify?.(text);
- function close(resolveCancel=true){const cancel=cancelDialog;cancelDialog=null;overlay?.remove();overlay=null;document.removeEventListener('keydown',modalKeydown,true);const app=document.getElementById('app');if(app)app.inert=false;if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});returnFocus=null;if(resolveCancel)cancel?.();}
+ function close(resolveCancel=true){if(preparingDocument){preparingDocument.cancelled=true;preparingDocument=null;}const cancel=cancelDialog;cancelDialog=null;overlay?.remove();overlay=null;document.removeEventListener('keydown',modalKeydown,true);const app=document.getElementById('app');if(app)app.inert=false;if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});returnFocus=null;if(resolveCancel)cancel?.();}
  function modalKeydown(e){
+  if(overlay?.inert)return;
   e.stopPropagation();
   if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close();return;}
   if(e.key!=='Tab'||!overlay)return;
@@ -83,12 +84,23 @@ export function createFieldWorkspaceManager(callbacks){
   refreshStatus();if(!summary.dirty)return Promise.resolve('discard');
   return new Promise(resolve=>mount('Открыть другое поле?','<div class="fm-confirm-body"><p>В поле «'+esc(currentName)+'» есть несохранённые изменения. Можно сохранить их или открыть выбранное поле без сохранения.</p><footer>'+action('cancel','close','Отмена')+action('save','save','Сохранить и открыть')+action('discard','folder','Открыть без сохранения','primary')+'</footer></div>',{onCancel:()=>resolve('cancel'),onClick:e=>{const a=e.target.closest('[data-fm-action]')?.dataset.fmAction;if(['cancel','discard','save'].includes(a)){close(false);resolve(a);}}}));
  }
- async function replaceSafely(apply){
-  if(busy)return false;busy=true;
-  try{const choice=await confirmReplacement();if(choice==='cancel')return false;if(choice==='save'&&!await saveCurrent({quiet:true}))return false;close();return (await apply())!==false;}catch(error){notify(error.message||'Не удалось открыть поле');return false;}finally{busy=false;}
+ async function replaceSafely(apply,context={intent:'field'}){
+  if(busy||preparingDocument)return false;busy=true;
+  try{
+   if(callbacks.onBeforeReplace){const result=await callbacks.onBeforeReplace(context,apply);if(result!==false)close();return result!==false;}
+   const choice=await confirmReplacement();if(choice==='cancel')return false;if(choice==='save'&&!await saveCurrent({quiet:true}))return false;close();return (await apply())!==false;
+  }catch(error){notify(error.message||'Не удалось открыть поле');return false;}finally{busy=false;}
  }
- function requestPreset(id,options={}){return replaceSafely(()=>callbacks.onApplyPreset(id,{intent:'field',...options,confirmed:true}));}
- function requestDocument(doc,{id=null,name=doc.name}={}){return replaceSafely(async()=>{await callbacks.onPrepareDocument?.(doc);callbacks.onApplyDocument(doc);loaded({id,name});notify('Поле «'+name+'» открыто');});}
+ function requestPreset(id,options={}){return replaceSafely(()=>callbacks.onApplyPreset(id,{intent:'field',...options,confirmed:true}),{intent:options.intent||'field',preset:id});}
+ async function requestDocument(doc,{id=null,name=doc.name}={}){
+  if(busy||preparingDocument)return false;const request={cancelled:false};preparingDocument=request;
+  try{
+   const preparation=callbacks.onPrepareDocument?.(doc);if(preparation?.then)await preparation;
+   if(request.cancelled||preparingDocument!==request)return false;preparingDocument=null;
+   return await replaceSafely(()=>{if(callbacks.onApplyDocument(doc)===false)return false;loaded({id,name});notify('Поле «'+name+'» открыто');return true;},{intent:'field',document:doc});
+  }catch(error){if(!request.cancelled)notify(errorText(error));return false;}
+  finally{if(preparingDocument===request)preparingDocument=null;}
+ }
  function reloadCurrent(){
   if(currentId){const result=library.get(currentId);if(!result.ok||!result.entry){notify(errorText(result.error));return;}return requestDocument(result.entry.document,{id:result.entry.id,name:result.entry.name});}
   const f=state().field;return requestPreset(f.preset,{seed:f.seed||1});

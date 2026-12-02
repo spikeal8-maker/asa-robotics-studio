@@ -1,0 +1,78 @@
+{
+  "suite": "project-transitions-v25",
+  "passed": 15,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "actual host + editor: Cancel retains visible text/selection; Save persists first; Discard restores only the leaving draft",
+      "passed": true
+    },
+    {
+      "name": "actual host storage error refuses language transition, keeps the source and still asks on retry",
+      "passed": true
+    },
+    {
+      "name": "actual source replacement waits for a decision, then global Undo and Redo restore both exact sources",
+      "passed": true
+    },
+    {
+      "name": "actual regenerate button uses the same durable baseline and cannot replace text after Cancel or failed Save",
+      "passed": true
+    },
+    {
+      "name": "actual family change protects assembly and leaving source; Discard keeps all other languages and family banks",
+      "passed": true
+    },
+    {
+      "name": "real field gallery protects only the field and retains its context on Cancel; normal 10m choice preserves every program source",
+      "passed": true
+    },
+    {
+      "name": "full task protects every replaced part and selected source; failure and cancellation preserve complete authoring state",
+      "passed": true
+    },
+    {
+      "name": "hidden editor rejection stops full task before preparation and no accepted source or history is lost",
+      "passed": true
+    },
+    {
+      "name": "source Undo and Redo preserve later changes to another language, scene and the current visible source",
+      "passed": true
+    },
+    {
+      "name": "historical whole-project Undo requires a decision before it could overwrite later text and Cancel keeps the history entry",
+      "passed": true
+    },
+    {
+      "name": "Undo of an independent Python replacement preserves running Blocks graph identity and simulation state",
+      "passed": true
+    },
+    {
+      "name": "actual import input Cancel preserves the full working project, visible text and selection",
+      "passed": true
+    },
+    {
+      "name": "actual import input Save persists the exact outgoing project before replacing it with independent incoming sources and bank",
+      "passed": true
+    },
+    {
+      "name": "actual import input Discard replaces the requested complete project without writing over the last durable save",
+      "passed": true
+    },
+    {
+      "name": "actual import input failed Save keeps the full current project and retries from the last successful baseline",
+      "passed": true
+    }
+  ],
+  "scope": "Actual extracted main handlers, actual editor/gallery/confirmation DOM, real normalization and local storage boundary including quota failure. Renderer boundary doubles; browser acceptance separately required.",
+  "sourceSha256": {
+    "src/main.js": "01f1db644e3d1666b8d86e75406c709c13354e9aca1d3cd6a3f4635bfc119190",
+    "src/program-editor-v14.js": "6399b806984ef03cd8070811aa9372c9bdd889e4e521025cd36895857b58baa8",
+    "src/project-saved-state-v25.js": "bf256d8cb931f56f1e86cb33b458880386e6c81456debdc66eb651c2e0767665",
+    "src/project-confirmation-v25.js": "4dd34ca5a828683040a55b23b6316df4393ed50796f5b5db3ab9066deab6734d",
+    "src/field-manager-ui-v12.js": "f5e74c16935f57b86c0bc3e828197cf2492725fe7f9c4d48803f051e445534fd",
+    "src/project-shortcuts-v17.js": "639c473f72e7e8113d3ca954317023d6f51f9aa01b37d3f8e4aa69538d751c4b",
+    "qa/main-dependencies-v17.mjs": "eb378530e516aeca862c724327aefe1fab74fad7960782fead37b2bcdb01779c",
+    "qa/project-transitions-v25.test.mjs": "fa16df6afed8016190dcd0d6cfe037f13be3bd7524dbefba66f4b5592dd97feb"
+  }
+}

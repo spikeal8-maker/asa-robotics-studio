@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "runId": "2026-12-02T10-17-11-837Z-code-50",
+  "gate": "code",
+  "status": "PASS",
+  "startedAt": "2026-12-02T10:17:11.837Z",
+  "completedAt": "2026-12-02T10:17:35.379Z",
+  "elapsedMs": 23542,
+  "taskId": "studio-issue5",
+  "commit": "56dddf282b74449ec2478cfe548398703eb8812c",
+  "branch": "issue5/studio-ui-programs",
+  "workingTreeDirty": true,
+  "sourceDigest": "1ec1aab98d6578ff1159d1cd6596cf8b1b39eef10abe4febc6a2b983a3c84a66",
+  "finalSourceDigest": "1ec1aab98d6578ff1159d1cd6596cf8b1b39eef10abe4febc6a2b983a3c84a66",
+  "sourceChangedDuringRun": false,
+  "stateSha256": "c4fda1b75f828d790908eab8fa3f338e3b7e0e413189b60d1c1d14846b11ecc0",
+  "cache": {
+    "used": false,
+    "nxSkipNxCache": "true",
+    "note": "Every listed command executed in this run; dependency download cache is not test-result evidence."
+  },
+  "steps": [
+    {
+      "id": "whitespace-javascript-syntax",
+      "gate": "code",
+      "command": [
+        "node",
+        "scripts/check-code.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "elapsedMs": 18141,
+      "stdoutBytes": 175,
+      "stderrBytes": 0
+    },
+    {
+      "id": "standalone-provenance-regressions",
+      "gate": "code",
+      "command": [
+        "node",
+        "--test",
+        "qa/standalone-v17.test.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "elapsedMs": 177,
+      "stdoutBytes": 468,
+      "stderrBytes": 0
+    },
+    {
+      "id": "standalone-build",
+      "gate": "code",
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "elapsedMs": 4433,
+      "stdoutBytes": 190,
+      "stderrBytes": 150
+    },
+    {
+      "id": "standalone-integrity",
+      "gate": "code",
+      "command": [
+        "node",
+        "scripts/check-standalone.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "elapsedMs": 516,
+      "stdoutBytes": 389,
+      "stderrBytes": 0
+    }
+  ],
+  "error": null,
+  "notRunByThisGate": [
+    "browser WebGL journey",
+    "physical robot",
+    "physical phone",
+    "electrical hardware calibration"
+  ],
+  "notApplicable": [
+    "ASA Lab PostgreSQL/RLS gates",
+    "ASA Lab Docker update/backup/restore",
+    "Nx cache accounting"
+  ],
+  "gitHubRun": null,
+  "logs": {
+    "events": "events.jsonl",
+    "output": "output.log",
+    "source": "source-manifest.json"
+  }
+}

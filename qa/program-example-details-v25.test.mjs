@@ -14,7 +14,7 @@ import {FIELD_PRESETS} from '../src/field-catalog-v9.js';
 import {manipulatorFieldDescriptorV21} from '../src/manipulator-fields-v21.js';
 import {manipulatorTaskProgramV19} from '../src/manipulator-task-v17.js';
 
-const loaderModules=['robot-presets-v14','catalog','manipulator-v15','manipulator-inputs-v20','drive-model-v17','robot-model','custom-parts-v8','compatibility-v8','manipulator-fields-v21','manipulator-task-v17','lesson-campus-v24','program-lessons-v24','field-catalog-v9','program-runtime-v14','program-ui-state-v17','program-source-runtime-v17','program-source-actions-v25','program-examples-v21','program-example-details-v25','lesson-fields-v22','course-lab-v21','pusher-experiment-v6','line-sensor-v19','motor-telemetry-v19','physics','layout-settings-v6'];
+const loaderModules=['robot-presets-v14','catalog','manipulator-v15','manipulator-inputs-v20','drive-model-v17','robot-model','custom-parts-v8','compatibility-v8','manipulator-fields-v21','manipulator-task-v17','lesson-campus-v24','program-lessons-v24','field-catalog-v9','program-runtime-v14','program-ui-state-v17','program-source-runtime-v17','program-source-actions-v25','program-examples-v21','program-example-details-v25','lesson-fields-v22','course-lab-v21','pusher-experiment-v6','line-sensor-v19','motor-telemetry-v19','physics','layout-settings-v6','project-shortcuts-v17','project-saved-state-v25'];
 const loaderDependencies=Object.assign({},...await Promise.all(loaderModules.map(name=>import('../src/'+name+'.js'))));
 const files=[...new Set(['src/main.js','src/program-example-details-v25.js','src/program-examples-v21.js','src/program-example-library-v24.js','src/manipulator-inputs-v20.js','src/line-sensor-v19.js','src/lesson-campus-v24.js','src/lesson-fields-v22.js','src/program-lessons-v24.js','src/program-runtime-v14.js','src/manipulator-v15.js','src/manipulator-task-v17.js','src/manipulator-fields-v21.js','src/field-catalog-v9.js','src/robot-presets-v14.js','src/catalog.js','src/robot-model.js','src/mechanics-v5.js',...loaderModules.map(name=>'src/'+name+'.js'),'qa/program-example-details-v25.test.mjs'])];
 const digest=value=>createHash('sha256').update(value).digest('hex');
@@ -46,10 +46,10 @@ function mainFunction(name){
  throw Error('Cannot extract actual main function '+name);
 }
 function taskLoader(robot){
- const noop=()=>{},scope={...loaderDependencies,clone:structuredClone,normalizeCatalogRobot:loaderDependencies.normalizeRobot,clamp:(value,min,max)=>Math.min(max,Math.max(min,Number(value)||0)),pause:noop,checkpoint:noop,fieldUI:null,fieldManager:null,renderWorkspace:noop,renderToolbar:noop,markDirty:noop,mainView:null,fieldCamera:'perspective',toast:noop,baselineObjects:[],window:{Robotics3D:{resetSimulation:loaderDependencies.resetSimulation}}};
+ const noop=()=>{},scope={savedProjectGuardV25:null,views:[],...loaderDependencies,clone:structuredClone,normalizeCatalogRobot:loaderDependencies.normalizeRobot,clamp:(value,min,max)=>Math.min(max,Math.max(min,Number(value)||0)),pause:noop,checkpoint:noop,fieldUI:null,fieldManager:null,renderWorkspace:noop,renderToolbar:noop,markDirty:noop,mainView:null,fieldCamera:'perspective',toast:noop,baselineObjects:[],window:{Robotics3D:{resetSimulation:loaderDependencies.resetSimulation}}};
  vm.createContext(scope);
  const declarations=['const defaultField=','const defaultSim='].map(prefix=>mainSource.split('\n').find(line=>line.startsWith(prefix)));
- vm.runInContext(declarations.concat(['normalizeRobot','prepareTaskProgramV25','prepareMobileTaskRobotV25','applyPreparedTaskV25','loadProgramTaskV25','loadCampusLessonV24','loadFieldPreset'].map(mainFunction)).join('\n'),scope);
+ vm.runInContext(declarations.concat(['flushProjectEditorsV25','updateProjectDirtyV25','programTransitionV25','fieldTransitionV25','normalizeRobot','prepareTaskProgramV25','prepareMobileTaskRobotV25','applyPreparedTaskV25','loadProgramTaskV25','loadCampusLessonV24','loadFieldPreset'].map(mainFunction)).join('\n'),scope);
  scope.state={robot:structuredClone(robot),program:loaderDependencies.normalizeProgramV14({mode:'blocks',control:'simple',textStartMode:'blank',workspace:{version:1,setup:[],loop:[]}}),sim:{},circuit:{},robotProgramBank:{}};
  return scope;
 }

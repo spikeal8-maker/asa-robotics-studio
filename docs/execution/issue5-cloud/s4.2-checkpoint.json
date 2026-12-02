@@ -1,0 +1,57 @@
+{
+  "slice": "S4.2",
+  "parent": "56dddf282b74449ec2478cfe548398703eb8812c",
+  "status": "implemented_scoped_verified",
+  "sourceSha256": {
+    "src/main.js": "01f1db644e3d1666b8d86e75406c709c13354e9aca1d3cd6a3f4635bfc119190",
+    "src/program-editor-v14.js": "6399b806984ef03cd8070811aa9372c9bdd889e4e521025cd36895857b58baa8",
+    "src/field-manager-ui-v12.js": "f5e74c16935f57b86c0bc3e828197cf2492725fe7f9c4d48803f051e445534fd",
+    "src/project-saved-state-v25.js": "bf256d8cb931f56f1e86cb33b458880386e6c81456debdc66eb651c2e0767665",
+    "src/project-confirmation-v25.js": "4dd34ca5a828683040a55b23b6316df4393ed50796f5b5db3ab9066deab6734d"
+  },
+  "standaloneSha256": "0c28cf5de28efe05b5b10cfafa4df32217cc6bcc20a609ae9050a550c2da411b",
+  "sourceDigest": "1ec1aab98d6578ff1159d1cd6596cf8b1b39eef10abe4febc6a2b983a3c84a66",
+  "implemented": [
+    "durable saved baseline, independent from editor flush",
+    "scope-specific Save/Discard/Cancel, storage failure retains current data",
+    "source-only undo/redo preserves later independent changes and inactive live runtime",
+    "guards for family, program, full task, field replacement and imported whole project",
+    "async field preparation lease cancels on Escape/close/dispose and rejects stale completion"
+  ],
+  "tests": {
+    "savedState": 21,
+    "projectTransitionsIncludingImport": 15,
+    "fieldTransitions": 16,
+    "finalFocusedTotal": 52,
+    "finalFocusedFailed": 0,
+    "adjacentRegressionTests": 56,
+    "adjacentRegressionFailed": 0,
+    "regressionScopeNote": "Adjacent suite ran before final exception-handling-only catch; full final repository gate remains required."
+  },
+  "review": {
+    "status": "PASS",
+    "reviewer": "/root/reviewer",
+    "mode": "read-only independent source/QA review",
+    "closedFindings": [
+      "program source Undo restored stale unrelated sources",
+      "pending field prepare applied after Escape"
+    ],
+    "additional": "Inactive-source Undo verified against actual stepProgramV14 without resetting active Blocks workspace."
+  },
+  "browser": {
+    "first": "s4.2-ui-first.json",
+    "final": "s4.2-ui-final.json",
+    "screenshots": [
+      "s4.2-save-decision-desktop.jpg",
+      "s4.2-storage-failure.jpg",
+      "s4.2-save-decision-narrow.jpg"
+    ],
+    "scope": "Actual cloud UI Save failure/retry, Cancel/Discard, independent languages and Arduino, save/reopen, Undo/Redo with distinct later C++ data, 390px dialog geometry."
+  },
+  "ciFollowup": "s4.1-ci-followup.json",
+  "limitations": [
+    "Whole browser import and full-task transitions are included in final integrated acceptance; actual import-handler tests pass.",
+    "Performance cost of saved-state dirty comparison is being measured in S6.",
+    "Exact final CI, repository gate, Sites parity, main and publication remain pending."
+  ]
+}

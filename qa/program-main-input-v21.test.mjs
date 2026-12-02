@@ -52,7 +52,7 @@ function lifecycleHarness(){
   // Only rendering/notifications are boundary doubles; no preset logic is copied.
   const messages=[],context=vm.createContext({...MAIN_DEPENDENCIES_V17,structuredClone,SLOT_LABELS,defaultRobotParts,kitParts,getComponent,normalizeCatalogRobot,getAssemblyIssues,getRobotMechanics,getRobotMassProperties,getStandardCompatibilityIssues,validateCustomParts,getCustomComponent,customGeometryWarnings,readAssemblySettings,migrateStarterLayoutV8,createFieldPresetV9,makeFieldObject,normalizeFieldObject,normalizeFieldMark,normalizeProgramV14,resetProgramV14,createManipulatorConfig,invalidateSimulation,
     ...Object.fromEntries(['refreshViews','renderToolbar','renderInspector','renderWorkspace','updateMetrics','updateHistory','updateSaveStatus'].map(name=>[name,()=>{}])),toast:message=>messages.push(message),window:{matchMedia:()=>({matches:false}),Robotics3D:{resetSimulation}}});
-  const names=['normalizeRobot','adaptRearSupport','compactRobot','projectData','historyData','checkpoint','pause','stop','markDirty','validateProject','loadKit','prepareTaskProgramV25','prepareMobileTaskRobotV25','applyPreparedTaskV25','loadProgramTaskV25','loadCampusLessonV24','applyFieldDocument','loadFieldPreset','restoreSnapshot','undo'];
+  const names=['flushProjectEditorsV25','updateProjectDirtyV25','programTransitionV25','fieldTransitionV25','normalizeRobot','adaptRearSupport','compactRobot','projectData','historyData','checkpoint','pause','stop','markDirty','validateProject','loadKit','prepareTaskProgramV25','prepareMobileTaskRobotV25','applyPreparedTaskV25','loadProgramTaskV25','loadCampusLessonV24','applyFieldDocument','loadFieldPreset','checkpointProgramSourceV25','oppositeHistoryV25','navigateHistoryV25','restoreSourceHistoryV25','restoreSnapshot','undo'];
   const declarations=source.slice(source.indexOf('const clone='),source.indexOf('function button('));
   vm.runInContext(names.map(productionFunction).join('\n')+'\n'+declarations,context);
   return{messages,get state(){return vm.runInContext('state',context);},get history(){return vm.runInContext('history',context);},call:(name,...args)=>context[name](...args)};
@@ -156,7 +156,7 @@ function authoredLessonScene(h,kit){
   snapshot.circuit.sensorConnected=false;
   snapshot.robotPose={x:.22,y:0,z:.18,yaw:.4,pitch:0,roll:0};
   snapshot.program=normalizeProgramV14({mode:'cpp',control:'arduino',pattern:'empty',textStartMode:'blank',workspace:{version:1,setup:[{id:'authored-wait',type:'asa_wait',fields:{UNIT:'SECONDS'},inputs:{TIME:{type:'asa_number',fields:{VALUE:.125}}},body:[],elseBody:[]}],loop:[]},codeDrafts:{'mobile:arduino:cpp':{text:'void setup() { delay(125); }\nvoid loop() {}',generatedFrom:''}}});
-  h.call('restoreSnapshot',snapshot);
+  h.call('checkpointProgramSourceV25','oppositeHistoryV25','navigateHistoryV25','restoreSourceHistoryV25','restoreSnapshot',snapshot);
 }
 
 for(const kit of ['user','round'])for(const {id} of LESSON_FIELDS_V22)check(`actual ${kit} loadFieldPreset ${id} prepares its graph, preserves drivetrain and undoes the entire authored scene`,()=>{

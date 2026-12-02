@@ -53,7 +53,7 @@ function application(kind='articulated'){
   checkpoint:noop,refreshViews:noop,renderToolbar:noop,renderInspector:noop,renderWorkspace:noop,updateMetrics:noop,markDirty:noop,toast:noop,pressed:new Set(),manual:{},fieldAudio:null,fieldUI:null,fieldManager:null,mainView:null,fieldCamera:'perspective',window:{Robotics3D:{resetSimulation}},uid:prefix=>prefix+'-fixture'};
  vm.createContext(context);
  const defaults=source.split('\n').filter(line=>line.startsWith('const defaultField=')||line.startsWith('const defaultLayout=')||line.startsWith('const defaultSim=')).join('\n');
- vm.runInContext(defaults+'\n'+['normalizeRobot','adaptRearSupport','compactRobot','projectData','validateProject','pause','stop','play','reset','programDriveStep','editManipulatorControlV18','prepareTaskProgramV25','prepareMobileTaskRobotV25','applyPreparedTaskV25','loadProgramTaskV25','loadCampusLessonV24','loadFieldPreset'].map(actualFunction).join('\n'),context);
+ vm.runInContext(defaults+'\n'+['flushProjectEditorsV25','updateProjectDirtyV25','programTransitionV25','fieldTransitionV25','normalizeRobot','adaptRearSupport','compactRobot','projectData','validateProject','pause','stop','play','reset','programDriveStep','editManipulatorControlV18','prepareTaskProgramV25','prepareMobileTaskRobotV25','applyPreparedTaskV25','loadProgramTaskV25','loadCampusLessonV24','loadFieldPreset'].map(actualFunction).join('\n'),context);
  return context;
 }
 function taskApplication(kind,task){const app=application(kind);app.loadFieldPreset((kind.startsWith('arm-')?kind:'arm-'+kind)+(task==='transfer'?'':'-'+task),{confirmed:true,intent:'lesson'});return app;}

@@ -1,0 +1,83 @@
+{
+  "suite": "field-transitions-v25",
+  "passed": 16,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "delayed saved-field preparation is cancelled by Escape without late application",
+      "passed": true
+    },
+    {
+      "name": "delayed saved-field preparation is cancelled by close-button without late application",
+      "passed": true
+    },
+    {
+      "name": "delayed saved-field preparation is cancelled by close-method without late application",
+      "passed": true
+    },
+    {
+      "name": "delayed saved-field preparation is cancelled by dispose without late application",
+      "passed": true
+    },
+    {
+      "name": "a competing saved-field click cannot bypass the pending preparation or apply after the accepted request",
+      "passed": true
+    },
+    {
+      "name": "a preset request cannot overtake the saved-field preparation",
+      "passed": true
+    },
+    {
+      "name": "closing and reopening the gallery invalidates the old preparation without closing or replacing the newer gallery",
+      "passed": true
+    },
+    {
+      "name": "accepted preparation reaches the real save guard and Cancel preserves the same gallery, source and field",
+      "passed": true
+    },
+    {
+      "name": "failed durable Save keeps the prepared gallery and exact working field, then a later successful Save precedes application",
+      "passed": true
+    },
+    {
+      "name": "Discard applies only the selected prepared field and leaves unrelated program content unchanged",
+      "passed": true
+    },
+    {
+      "name": "preparation rejection leaves the gallery reusable and never enters the guard or applies the document",
+      "passed": true
+    },
+    {
+      "name": "legacy callbacks without a host guard preserve confirmed field and explicit full-task payloads",
+      "passed": true
+    },
+    {
+      "name": "legacy dirty-field Cancel and Discard retain their existing decision and application behavior",
+      "passed": true
+    },
+    {
+      "name": "legacy Save stores the edited original field before loading the requested document",
+      "passed": true
+    },
+    {
+      "name": "legacy field-library storage failure keeps the name dialog, working field and source intact until cancellation",
+      "passed": true
+    },
+    {
+      "name": "explicit false from a synchronous apply callback is not reported as a successful document load",
+      "passed": true
+    }
+  ],
+  "measurements": [],
+  "sourceSha256": {
+    "src/field-manager-ui-v12.js": "f5e74c16935f57b86c0bc3e828197cf2492725fe7f9c4d48803f051e445534fd",
+    "src/field-library-v12.js": "f03721a4f8bd87d84dd040e1c67afe402b07d7b1166ae7bee24c5905de62c061",
+    "src/field-catalog-v9.js": "86d80780100e815d1d58c0e24185e95b7b1f01784922a7934631551fdcf9ca93",
+    "src/project-saved-state-v25.js": "bf256d8cb931f56f1e86cb33b458880386e6c81456debdc66eb651c2e0767665",
+    "src/project-confirmation-v25.js": "4dd34ca5a828683040a55b23b6316df4393ed50796f5b5db3ab9066deab6734d",
+    "qa/field-transitions-v25.test.mjs": "e13ea24bb42652be94f95a9f0633cf9f186aba8f52c55edaef37bf6e3819cff9"
+  },
+  "testSha256": "e13ea24bb42652be94f95a9f0633cf9f186aba8f52c55edaef37bf6e3819cff9",
+  "staleSources": [],
+  "scope": "Actual createFieldWorkspaceManager, field document/library code, durable project guard and real JSDOM gallery/confirmation/name forms. Deferred preparation and storage quota are controlled external boundaries. No substituted manager lifecycle, apply sequencing or guard logic; live browser acceptance remains separate."
+}

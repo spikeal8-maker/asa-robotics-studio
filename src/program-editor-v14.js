@@ -4,6 +4,7 @@ import {programSensorCapabilitiesV20} from './manipulator-inputs-v20.js';
 import {PROGRAM_EXAMPLES_V21,programExamplesV21,programExampleWorkspaceV21} from './program-examples-v21.js';
 import {programExampleDetailsV25,programFullTaskSummaryV25} from './program-example-details-v25.js';
 import {replaceProgramSourceV25} from './program-source-actions-v25.js';
+import {robotProgramFamilyV21} from './manipulator-fields-v21.js';
 import {exampleLibraryMarkupV24,visibleExampleButtonsV24,setExampleFoldersExpandedV24} from './program-example-library-v24.js';
 import {programLearningSourceV19} from './program-learning-v19.js';
 import {getPreparedSourceProgramV17} from './program-source-runtime-v17.js';
@@ -38,7 +39,7 @@ export function createProgramV14(container,options={}){
   function program(){const raw=state.program||{},inputs=[raw.mode,raw.control,raw.workspace,raw.workspaces,raw.cppCustom,raw.pattern,raw.speed,raw.threshold,raw.turn,raw.avoid,raw.editorLayout,raw.codeDrafts,raw.textStartMode];if(!normalized||inputs.some((v,i)=>v!==normalInputs[i])){normalized=normalizeProgramV14(raw);normalInputs=inputs;}return normalized;}
   function currentWorkspace(){const p=program();if(p.workspace)return p.workspace;const key=JSON.stringify([p.control,p.pattern,p.speed,p.threshold,state.robot?.manipulator?.kind]);if(key!==fallbackKey){fallbackKey=key;workspaceFallback=templateProgramV19(state.robot?.manipulator?'empty':p.pattern,p.control,p);}return workspaceFallback;}
   function keyFor(workspace){let key=signatureCache.get(workspace);if(!key){key=JSON.stringify(workspace.scratch||workspace);signatureCache.set(workspace,key);}return key;}
-  function emit(patch){if(options.onChange?.({program:patch})===false)return false;setState(state);return true;}
+  function emit(patch,meta={}){if(options.onChange?.({program:patch},meta)===false)return false;setState(state);return true;}
   function commit(workspace){const priorNative=lastNativeSignature,priorLoaded=loadedSignature;try{const signature=keyFor(workspace);if(signature===lastNativeSignature)return true;const validated=normalizeProgramV14({...program(),workspace});
     // Host refresh is synchronous: stage signatures so it cannot reload the
     // same Scratch edit and erase native Undo. Roll back on any rejection.
@@ -96,21 +97,24 @@ export function createProgramV14(container,options={}){
     if(focus||closeFocused)$('[data-action="example-close"]').focus();else if(action){const button=panel.querySelector('[data-example-action="'+action+'"]');if(!button.disabled)button.focus();else $('[data-action="example-close"]').focus();}
   }
   async function selectExample(id,intent='program'){
-    const item=PROGRAM_EXAMPLES_V21.find(item=>item.id===id);if(!item||flush()===false)return false;const p=program();
+    const item=PROGRAM_EXAMPLES_V21.find(item=>item.id===id);if(!item||flush()===false)return false;const p=program(),origin=[robotProgramFamilyV21(state.robot),p.control,p.mode].join('|');
     try{
       if(intent==='lesson'){
         if(!options.onLoadExample||await options.onLoadExample(id,{mode:p.mode,control:p.control,intent:'lesson'})===false)return false;
         if(!disposed){closeExampleDetails();notice='';}return true;
       }
       const details=programExampleDetailsV25(item,{robot:state.robot,control:p.control});if(!details.compatible){openExampleDetails(id);return false;}
-      const workspace=programExampleWorkspaceV21(id,{robot:state.robot,control:p.control,settings:p}),next=replaceProgramSourceV25(p,state.robot,workspace,{mode:p.mode,control:p.control});
-      const patch=p.mode==='blocks'?{workspace:next.workspace,workspaces:next.workspaces}:{codeDrafts:next.codeDrafts};
-      const apply=()=>{if(emit(patch)===false)return false;loadedSignature='';notice='';closeExampleDetails();return true;};
+      const apply=()=>{
+        if(disposed||[robotProgramFamilyV21(state.robot),program().control,program().mode].join('|')!==origin)return false;
+        const current=program(),compatibility=programExampleDetailsV25(item,{robot:state.robot,control:current.control});if(!compatibility.compatible){openExampleDetails(id);return false;}
+        const workspace=programExampleWorkspaceV21(id,{robot:state.robot,control:current.control,settings:current}),next=replaceProgramSourceV25(current,state.robot,workspace,{mode:current.mode,control:current.control});
+        const patch=current.mode==='blocks'?{workspace:next.workspace,workspaces:next.workspaces}:{codeDrafts:next.codeDrafts};
+        if(emit(patch,{sourceReplacement:true})===false)return false;loadedSignature='';notice='';if(!disposed)closeExampleDetails();return true;
+      };
       if(options.onProgramTransition)return await options.onProgramTransition({kind:'replace',mode:p.mode,control:p.control,label:item.title},apply);
       return apply();
     }catch(error){if(!disposed){notice=error.message;updateTelemetry();}return false;}
   }
-
   function renderHelp(){
     const p=program(),language=p.mode==='blocks'?p.editorLayout.learningLanguage:p.mode,capabilities=programSensorCapabilitiesV20(state.robot),key=JSON.stringify([p.mode,p.control,language,state.robot?.manipulator?.kind,capabilities]);
     if(key===helpKey)return;helpKey=key;
@@ -272,9 +276,33 @@ export function createProgramV14(container,options={}){
   function showCompletions(){if(program().mode==='blocks'||textArea.selectionStart!==textArea.selectionEnd){hideCompletions();return;}const found=programCompletionsV18(textArea.value,textArea.selectionStart,program().mode,referenceEntries);completion=found?{...found,source:textArea.value,key:programCodeKeyV17(program(),state.robot)}:null;completionIndex=0;if(!completion){hideCompletions();return;}const list=$('.ps-completions');list.innerHTML=completion.items.map((item,index)=>`<button type="button" role="option" data-completion="${index}" aria-selected="${index===0}"><code>${esc(item.label)}</code><span>${esc(item.detail)}</span></button>`).join('');list.hidden=false;textArea.setAttribute('aria-expanded','true');positionCompletions();}
   function acceptCompletion(index){if(!completionIsCurrent()){hideCompletions();return false;}const entry=completion.items[index];if(!entry)return false;const change=programCompletionEditV18(textArea.value,completion.from,completion.to,entry,program().mode);return applySourceEdit(change);}
   function toggleReference(value=!showReference){showReference=value;$('.ps-reference').hidden=!value;$('.ps-reference-resizer').hidden=!value;$('[data-action="reference"]').setAttribute('aria-expanded',String(value));applyLayout();}
-  function changeRepresentation(value){const match=/^(simple|arduino):(blocks|python|cpp)$/.exec(value);if(!match)return;const nextControl=match[1],nextMode=match[2];if(flush()===false){$('[data-representation]').value=program().control+':'+program().mode;return;}const p=program();if(p.control===nextControl&&p.mode===nextMode)return;const patch=p.control===nextControl?{}:switchProgramControlV14({...p,workspace:currentWorkspace()},nextControl,state.robot);emit({...patch,mode:nextMode});}
+  async function regenerateSource(){
+    if(flush()===false)return false;
+    const p=program(),origin=[robotProgramFamilyV21(state.robot),p.control,p.mode].join('|');
+    const apply=()=>{
+      if(disposed||[robotProgramFamilyV21(state.robot),program().control,program().mode].join('|')!==origin)return false;
+      try{const drafts=normalizeProgramUiV17({codeDrafts:{...program().codeDrafts,[codeKey]:{text:generatedText,generatedFrom:generatedHash}}}).codeDrafts;if(emit({codeDrafts:drafts},{sourceReplacement:true})===false)throw Error('Не удалось заменить черновик. Введённый текст остаётся в редакторе.');notice='';renderSource(true);return true;}catch(error){notice=error.message;updateTelemetry();return false;}
+    };
+    if(options.onProgramTransition)return options.onProgramTransition({kind:'replace',mode:p.mode,control:p.control,label:'Код текущих блоков'},apply);
+    if(textArea.value&&globalThis.confirm&&!confirm('Заменить этот текст текущим кодом из блоков?'))return false;
+    return apply();
+  }
+  async function changeRepresentation(value){
+    const match=/^(simple|arduino):(blocks|python|cpp)$/.exec(value);if(!match)return false;const nextControl=match[1],nextMode=match[2];
+    const p=program(),origin=[robotProgramFamilyV21(state.robot),p.control,p.mode].join('|');$('[data-representation]').value=p.control+':'+p.mode;
+    if(flush()===false)return false;if(p.control===nextControl&&p.mode===nextMode)return true;
+    const apply=({program:restored}={})=>{
+      if(disposed||[robotProgramFamilyV21(state.robot),program().control,program().mode].join('|')!==origin)return false;
+      const current=program(),base=restored||current,sourcePatch=restored?(p.mode==='blocks'?{workspace:base.workspace,workspaces:base.workspaces}:{codeDrafts:base.codeDrafts}):{};
+      const patch=current.control===nextControl?{}:switchProgramControlV14({...base,workspace:base.workspace||currentWorkspace()},nextControl,state.robot);
+      return emit({...sourcePatch,...patch,mode:nextMode},{sourceReplacement:!!restored});
+    };
+    try{return options.onProgramTransition?await options.onProgramTransition({kind:'representation',mode:p.mode,control:p.control,nextMode,nextControl},apply):apply();}
+    catch(error){if(!disposed){notice=error.message;updateTelemetry();}return false;}
+    finally{if(!disposed)$('[data-representation]').value=program().control+':'+program().mode;}
+  }
   async function click(event){if(event.target===textArea){hideCompletions();return;}const button=event.target.closest('button');if(!button||!container.contains(button))return;event.stopPropagation();if(button.dataset.codeEdit){codeEditAction(button.dataset.codeEdit);return;}if(button.dataset.example){openExampleDetails(button.dataset.example);return;}if(button.dataset.exampleAction){await selectExample(selectedExampleV25,button.dataset.exampleAction);return;}if(button.dataset.exampleExpand){setExampleFoldersExpandedV24($('.ps-example-list'),button.dataset.exampleExpand==='all');hideExampleDescription();return;}if(button.dataset.category){category=button.dataset.category;updateCategories();return;}if(button.dataset.snippet){const entry=referenceEntries.find(e=>e.id===button.dataset.snippet);if(entry)insertSnippet(entry.example);return;}if(button.dataset.completion!=null){acceptCompletion(Number(button.dataset.completion));return;}
-    switch(button.dataset.action){case 'example-close':closeExampleDetails();$('[data-action="examples"]').focus();break;case 'code-settings':toggleCodeSettings();break;case 'code-settings-close':toggleCodeSettings(false,{restoreFocus:true});break;case 'reference-expand':expandReference(true);break;case 'reference-collapse':expandReference(false);break;case 'error-line':focusErrorLine();break;case 'help':toggleHelp();break;case 'help-close':toggleHelp(false,{restoreFocus:true});break;case 'help-reference':toggleHelp(false);toggleReference(true);$('.ps-reference-search input').focus();break;case 'learning':saveLayout({learning:!program().editorLayout.learning});commitLayout();engine?.resize();break;case 'examples':toggleExamples();break;case 'palette':engine?.togglePalette();break;case 'undo':engine?.undo();break;case 'redo':engine?.undo(true);break;case 'fit':engine?.fit();break;case 'serial':toggleSerial(!showSerial,{manual:true});updateTelemetry();break;case 'serial-close':toggleSerial(false,{manual:true});$('[data-action="serial"]').focus();break;case 'reference':toggleReference();break;case 'palette-smaller':saveLayout({paletteScale:Math.max(.7,program().editorLayout.paletteScale-.1)});commitLayout();break;case 'palette-larger':saveLayout({paletteScale:Math.min(1.4,program().editorLayout.paletteScale+.1)});commitLayout();break;case 'palette-reset':saveLayout({paletteScale:1});commitLayout();break;case 'sound':saveLayout({sound:!program().editorLayout.sound});commitLayout();break;case 'download-legacy':downloadText('robot-original.ino',legacyProgramCodeV14(program()));break;case 'download-code':downloadText(program().mode==='cpp'?(textArea.value.startsWith('// ASA Robotics Studio · C++ / API симулятора')?'robot-simulator.cpp':'robot.ino'):'robot.py',textArea.value);break;case 'regenerate':if(textArea.value&&globalThis.confirm&&!confirm('Заменить этот текст текущим кодом из блоков?'))break;{try{const drafts=normalizeProgramUiV17({codeDrafts:{...program().codeDrafts,[codeKey]:{text:generatedText,generatedFrom:generatedHash}}}).codeDrafts;if(emit({codeDrafts:drafts})===false)throw Error('Не удалось заменить черновик. Введённый текст остаётся в редакторе.');notice='';renderSource(true);}catch(error){notice=error.message;updateTelemetry();}break;}case 'copy-code':try{await navigator.clipboard.writeText(textArea.value);copyFeedback(button,true);}catch{textArea.focus();textArea.select();document.execCommand?.('copy');copyFeedback(button,false);}break;}
+    switch(button.dataset.action){case 'example-close':closeExampleDetails();$('[data-action="examples"]').focus();break;case 'code-settings':toggleCodeSettings();break;case 'code-settings-close':toggleCodeSettings(false,{restoreFocus:true});break;case 'reference-expand':expandReference(true);break;case 'reference-collapse':expandReference(false);break;case 'error-line':focusErrorLine();break;case 'help':toggleHelp();break;case 'help-close':toggleHelp(false,{restoreFocus:true});break;case 'help-reference':toggleHelp(false);toggleReference(true);$('.ps-reference-search input').focus();break;case 'learning':saveLayout({learning:!program().editorLayout.learning});commitLayout();engine?.resize();break;case 'examples':toggleExamples();break;case 'palette':engine?.togglePalette();break;case 'undo':engine?.undo();break;case 'redo':engine?.undo(true);break;case 'fit':engine?.fit();break;case 'serial':toggleSerial(!showSerial,{manual:true});updateTelemetry();break;case 'serial-close':toggleSerial(false,{manual:true});$('[data-action="serial"]').focus();break;case 'reference':toggleReference();break;case 'palette-smaller':saveLayout({paletteScale:Math.max(.7,program().editorLayout.paletteScale-.1)});commitLayout();break;case 'palette-larger':saveLayout({paletteScale:Math.min(1.4,program().editorLayout.paletteScale+.1)});commitLayout();break;case 'palette-reset':saveLayout({paletteScale:1});commitLayout();break;case 'sound':saveLayout({sound:!program().editorLayout.sound});commitLayout();break;case 'download-legacy':downloadText('robot-original.ino',legacyProgramCodeV14(program()));break;case 'download-code':downloadText(program().mode==='cpp'?(textArea.value.startsWith('// ASA Robotics Studio · C++ / API симулятора')?'robot-simulator.cpp':'robot.ino'):'robot.py',textArea.value);break;case 'regenerate':await regenerateSource();break;case 'copy-code':try{await navigator.clipboard.writeText(textArea.value);copyFeedback(button,true);}catch{textArea.focus();textArea.select();document.execCommand?.('copy');copyFeedback(button,false);}break;}
   }
   function copyFeedback(button,copied){if(disposed)return;clearTimeout(copyFeedbackTimer);button.innerHTML=icon(copied?'check':'copy-code');const label=copied?'Код скопирован':'Код выделен для копирования';button.title=label;button.setAttribute('aria-label',label);copyFeedbackTimer=setTimeout(()=>{if(disposed)return;button.innerHTML=icon('copy-code');button.title='Копировать код';button.setAttribute('aria-label','Копировать код');},1500);}
   function change(event){const element=event.target;if(element.matches('[data-representation]')){event.stopPropagation();toggleExamples(false);changeRepresentation(element.value);return;}if(element.matches('[data-learning-language]')){saveLayout({learningLanguage:element.value});commitLayout();}else if(element.matches('[data-code-font-size]')){event.stopPropagation();commitCodeFontSize(true);}else if(element.matches('[data-code-font]')){saveLayout({codeFont:element.value});commitLayout();}}
