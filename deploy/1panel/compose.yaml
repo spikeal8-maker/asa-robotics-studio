@@ -1,0 +1,27 @@
+name: asa-robotics-studio
+services:
+  studio:
+    image: asa-robotics-studio:24.0.0-a78241b344da
+    pull_policy: never
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:18240:8080"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    cpus: 1.0
+    pids_limit: 64
+    healthcheck:
+      test: ["CMD-SHELL", "test -s /usr/share/nginx/html/index.html && wget -q -O /dev/null http://127.0.0.1:8080/healthz"]
+      interval: 20s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

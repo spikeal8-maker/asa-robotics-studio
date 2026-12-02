@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-02",
+  "source": {
+    "version": "24.0.0",
+    "sha": "a78241b344da053aeee7b893f5c2ac236753a653",
+    "ciRun": 46668050898,
+    "conclusion": "success",
+    "htmlSha256": "d68587e5a75a4ee6978ae9c51209f1ca45d526c25b728e5d761eccb507d1b5d3",
+    "htmlBytes": 11524981,
+    "gzipSha256": "71285ab09da17cfc4c6df0d7231d5509fcf6c4d46ed0ed152c74e1793dac9454",
+    "gzipBytes": 8386482
+  },
+  "runtime": {
+    "tag": "asa-robotics-studio:24.0.0-a78241b344da",
+    "base": "nginx@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3",
+    "imageId": "sha256:ab90b52e5cd191eaeb80bcafe77a38078e44d9d67cf49240bc102a64b57c495f",
+    "imageBytes": 45292170,
+    "package": "PASS",
+    "isolatedSmoke": "PASS"
+  },
+  "deployment": {
+    "compose": "NOT_CREATED_BLOCKED",
+    "website": "CREATED_PROXY_UPSTREAM_UNAVAILABLE",
+    "dns": "NXDOMAIN",
+    "tls": "NOT_RUN",
+    "browser": "NOT_RUN",
+    "load": "NOT_RUN",
+    "neighborHttp": {
+      "asaLab": 200,
+      "publikator": 200
+    }
+  }
+}
