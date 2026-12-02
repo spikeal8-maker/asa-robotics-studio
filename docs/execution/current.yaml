@@ -13,7 +13,7 @@
       "summary": "Continue existing QUICK Draft PR #4 then sequential Issue #5 slices in cloud only. No user devices, no merge or deploy before required checks and fresh Sites source/parity."
     },
     "requirements": "https://github.com/spikeal8-maker/asa-robotics-studio/issues/5",
-    "checkpoint": "S6 product and measured evidence saved at ffd05d4ecfae164d2e3b2941fda8f3dc0f29bea4; this recovery records exact raw suffix bytes and restores the checkpoint. Final v21 historical harness repair, integrated UI/S7, full gate, exact CI and Sites release remain."
+    "checkpoint": "S6 saved at ffd05d4ecfae164d2e3b2941fda8f3dc0f29bea4 (exact evidence recovery 0a63ec73d31918e466a8c4f16a16430c69bbc360). Final legacy v21 harness repair saved at b6ca5f99b2f4700b8123bbf211c7d32653106a21:27/27 scoped PASS and independent review PASS, product unchanged. Full repository gate rerun in progress; final UI/S7/Sites parity follow."
   },
   "program": {
     "controller": "root",
@@ -400,6 +400,14 @@
       "defect": "Canonical preflight rejected all eight slices: missing goal and unsupported verified/not_started statuses.",
       "change": "Restored existing schema: S1 ready_for_review, remaining slices pending; recorded implementation evidence and deployment blocker unchanged. No policy, validator or gate modifications.",
       "independentReview": "/root/reviewer confirmed both causes and the minimal state-only repair."
+    },
+    "legacyQaFollowupV21": {
+      "commit": "b6ca5f99b2f4700b8123bbf211c7d32653106a21",
+      "evidence": "docs/execution/issue5-cloud/ci-qa-repair-v21/repair.json",
+      "tests": "27/27 PASS",
+      "review": "PASS /root/reviewer",
+      "productChanged": false,
+      "finalRepositoryGate": "IN_PROGRESS"
     }
   },
   "nextAllowedTask": {
