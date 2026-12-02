@@ -15,6 +15,7 @@ import {programCodeKeyV17} from '../src/program-ui-state-v17.js';
 import {compileSourceProgramV17} from '../src/program-source-compiler-v17.js';
 import {prepareSourceProgramV17,stepSourceProgramV17} from '../src/program-source-runtime-v17.js';
 import {programCommandReferenceV17} from '../src/program-code-reference-v17.js';
+import {robotPresetConfig} from '../src/robot-presets-v14.js';
 import {scratchDomHarnessV17} from './scratch-dom-harness-v17.mjs';
 
 const root=path.resolve(new URL('../',import.meta.url).pathname),temporary=fs.mkdtempSync(path.join(os.tmpdir(),'asa-learning-v19-'));
@@ -117,7 +118,7 @@ check('lesson templates respond to sensor observations and their generated progr
 
 check('learning pane switches derived Python/C++ without modifying editable source drafts',()=>{
   const dom=new JSDOM('<main></main>'),container=dom.window.document.querySelector('main');Object.defineProperty(container,'clientWidth',{get:()=>1100});
-  const workspace={setup:[createProgramBlockV14('robot_motors')],loop:[wait(10)]},s=state(workspace);s.sim.running=false;s.program.codeDrafts['mobile:simple:python']={text:'print(987)\n',generatedFrom:'own'};
+  const workspace={setup:[createProgramBlockV14('robot_motors')],loop:[wait(10)]},s=state(workspace,'blocks',robotPresetConfig('user'));s.sim.running=false;s.program.codeDrafts['mobile:simple:python']={text:'print(987)\n',generatedFrom:'own'};
   const original=structuredClone(s.program.codeDrafts),editor=createProgramV14(container,{state:s,mountScratch:false,onChange:patch=>{s.program=normalizeProgramV14({...s.program,...patch.program});}}),click=selector=>container.querySelector(selector).dispatchEvent(new dom.window.MouseEvent('click',{bubbles:true}));
   try{
     click('.ps-block-tools [data-action="learning"]');assert.equal(container.querySelector('.ps-learning').hidden,false);assert.match(container.querySelector('.ps-learning-code').textContent,/motors\.set\("all", "forward", 45\)/);assert.ok(!container.querySelector('.ps-learning-code').textContent.includes('987'));
@@ -126,7 +127,11 @@ check('learning pane switches derived Python/C++ without modifying editable sour
     s.program=normalizeProgramV14({...s.program,workspace:{setup:[node('robot_motors',{SPEED:value(27)},{DIRECTION:'BACKWARD'})],loop:[wait(10)]}});editor.setState(s);assert.match(container.querySelector('.ps-learning-code').textContent,/Direction::Backward, 27/);assert.deepEqual(s.program.codeDrafts,original);
     const mutation=new dom.window.MutationObserver(()=>{});mutation.observe(container,{subtree:true,childList:true,attributes:true,characterData:true});for(let i=0;i<100;i++)editor.setState(s);assert.equal(mutation.takeRecords().length,0);mutation.disconnect();
     const representation=container.querySelector('[data-representation]');representation.value='arduino:blocks';representation.dispatchEvent(new dom.window.Event('change',{bubbles:true}));assert.equal(container.querySelector('.ps-learning').hidden,true);assert.equal(container.querySelector('.ps-block-tools [data-action="learning"]').hidden,true);assert.deepEqual(s.program.codeDrafts,original);
-    const values=[...container.querySelectorAll('[data-example]')].map(button=>button.dataset.example);assert.ok(!values.includes('straight')&&!values.includes('empty'));assert.ok(values.includes('avoid')&&values.includes('line')&&values.includes('square')&&values.includes('drive-ramp')&&values.includes('led-blink'));assert.ok(!values.includes('line-analog-one')&&!values.includes('line-digital'));representation.value='simple:blocks';representation.dispatchEvent(new dom.window.Event('change',{bubbles:true}));const simpleValues=[...container.querySelectorAll('[data-example]')].map(button=>button.dataset.example);for(const id of ['line-analog-one','line-digital','keyboard-drive','pointer-drive','line-stop'])assert.ok(simpleValues.includes(id),id);
+    const values=[...container.querySelectorAll('[data-example]')].map(button=>button.dataset.example);assert.equal(values.length,61);assert.ok(!values.includes('straight')&&!values.includes('empty'));assert.ok(values.includes('avoid')&&values.includes('line')&&values.includes('square')&&values.includes('drive-ramp')&&values.includes('led-blink'));
+    assert.ok(values.includes('line-analog-one')&&values.includes('line-digital'));
+    const beforeDescription=JSON.stringify(s.program);click('[data-action="examples"]');click('[data-example="line-analog-one"]');assert.equal(container.querySelector('[data-example-action="program"]').disabled,true);assert.match(container.querySelector('.ps-example-incompatible').textContent,/Простое управление/);assert.equal(JSON.stringify(s.program),beforeDescription);click('[data-action="example-close"]');
+    representation.value='simple:blocks';representation.dispatchEvent(new dom.window.Event('change',{bubbles:true}));const simpleValues=[...container.querySelectorAll('[data-example]')].map(button=>button.dataset.example);for(const id of ['line-analog-one','line-digital','keyboard-drive','pointer-drive','line-stop'])assert.ok(simpleValues.includes(id),id);
+    click('[data-action="examples"]');click('[data-example="line-analog-one"]');assert.equal(container.querySelector('[data-example-action="program"]').disabled,false);assert.deepEqual(s.program.codeDrafts,original);
     metrics.learningPaneDomAndDraftPreservation=true;
   }finally{editor.dispose();dom.window.close();}
 });
@@ -164,7 +169,7 @@ check('generated two-motor and pivot hardware helpers compile and drive actual s
 });
 
 after(()=>{
-  const files=['src/program-learning-v19.js','src/program-simple-v16.js','src/program-simple-code-v16.js','src/program-runtime-v14.js','src/program-source-bridge-v17.js','src/program-source-runtime-v17.js','src/program-source-compiler-v17.js','src/program-editor-v14.js','src/program-ui-state-v17.js','src/program-code-reference-v17.js','src/scratch-workspace-v15.js','src/program-scratch-v15.css','src/line-sensor-v19.js','qa/program-learning-v19.test.mjs'];
+  const files=['src/robot-presets-v14.js','src/program-examples-v21.js','src/program-source-actions-v25.js','src/program-example-details-v25.js','src/program-learning-v19.js','src/program-simple-v16.js','src/program-simple-code-v16.js','src/program-runtime-v14.js','src/program-source-bridge-v17.js','src/program-source-runtime-v17.js','src/program-source-compiler-v17.js','src/program-editor-v14.js','src/program-ui-state-v17.js','src/program-code-reference-v17.js','src/scratch-workspace-v15.js','src/program-scratch-v15.css','src/line-sensor-v19.js','qa/program-learning-v19.test.mjs'];
   const sourceSha256=Object.fromEntries(files.map(file=>[file,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,file))).digest('hex')]));
   fs.writeFileSync(path.join(root,'assets/validation/program-learning-v19.json'),JSON.stringify({revision:19,suite:'program-learning',passed:checks.length,failed:failures.length,checks,failures,metrics,sourceSha256,actualBlockAndAsaTextExecution:true,nativeScratchRenderedDom:true,svgGeometryBoundaryDouble:true,browserPaintingAndPointerHitTest:false,hardwareMotorMeasurement:false,physicalTrajectoryCoverage:'covered separately by the motor and field physics suites'},null,2)+'\n');
   fs.rmSync(temporary,{recursive:true,force:true});

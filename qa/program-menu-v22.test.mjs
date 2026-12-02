@@ -11,10 +11,10 @@ import {courseResultsMarkupV21,updateCourseResultsV21} from '../src/course-resul
 import {robotPresetConfig} from '../src/robot-presets-v14.js';
 import {makeFieldObject} from '../src/field-catalog-v9.js';
 
-const files=['src/program-editor-v14.js','src/program-examples-v21.js','src/program-example-library-v24.js','src/program-example-library-v24.css','src/lesson-campus-v24.js','src/program-lessons-v24.js','src/lesson-fields-v22.js','src/program-ui-state-v17.js','src/program-source-runtime-v17.js','src/course-results-v21.js','src/course-results-v21.css','src/studio-compact-v22.css','qa/program-menu-v22.test.mjs'];
+const files=['src/robot-presets-v14.js','src/program-source-actions-v25.js','src/program-example-details-v25.js','src/program-editor-v14.js','src/program-examples-v21.js','src/program-example-library-v24.js','src/program-example-library-v24.css','src/lesson-campus-v24.js','src/program-lessons-v24.js','src/lesson-fields-v22.js','src/program-ui-state-v17.js','src/program-source-runtime-v17.js','src/course-results-v21.js','src/course-results-v21.css','src/studio-compact-v22.css','qa/program-menu-v22.test.mjs'];
 const sha=path=>createHash('sha256').update(readFileSync(new URL('../'+path,import.meta.url))).digest('hex');
 const sources=Object.fromEntries(files.map(path=>[path,sha(path)])),checks=[];
-const check=(name,fn)=>test(name,()=>{try{fn();checks.push({name,passed:true});}catch(error){checks.push({name,passed:false,error:error.message});throw error;}});
+const check=(name,fn)=>test(name,async()=>{try{await fn();checks.push({name,passed:true});}catch(error){checks.push({name,passed:false,error:error.message});throw error;}});
 function harness(mode='blocks'){
  const dom=new JSDOM('<main></main><button id="outside">Другая кнопка</button>',{pretendToBeVisual:true}),container=dom.window.document.querySelector('main');
  const state={robot:robotPresetConfig('user'),sim:{running:false,time:0},circuit:{},program:normalizeProgramV14({mode,control:'simple',textStartMode:'blank',workspace:{version:1,setup:[],loop:[]}})};
@@ -72,13 +72,16 @@ check('hover descriptions and outside dismissal are scoped to the editor and rem
  }finally{dom.window.close();}
 });
 
-check('explicit menu selection generates the selected text draft and executes to a zero-motor result without replacing the other language',()=>{
+check('description is read-only and explicit program opening generates executable text without replacing Blocks or the other language',async()=>{
  for(const mode of ['cpp','python']){
   const h=harness(mode),{state,container,editor}=h;
   try{
    const other=programCodeKeyV17(state.program,state.robot,mode==='cpp'?'python':'cpp');state.program={...state.program,codeDrafts:{...state.program.codeDrafts,[other]:{text:'owner draft',generatedFrom:''}}};editor.setState(state);
+   const before=JSON.stringify(state.program),blocks=structuredClone(state.program.workspace);
    assert.equal(editor.getCode(),'');container.querySelector('[data-action="examples"]').click();container.querySelector('[data-example-expand="all"]').click();container.querySelector('[data-example="drive-ramp"]').click();
-   assert.equal(container.querySelector('.ps-examples').hidden,true);assert.equal(state.program.codeDrafts[other].text,'owner draft');assert.ok(editor.getCode().length>50);
+   assert.equal(JSON.stringify(state.program),before);assert.equal(editor.getCode(),'');assert.equal(container.querySelector('.ps-example-details').hidden,false);
+   container.querySelector('[data-example-action="program"]').click();await new Promise(resolve=>setTimeout(resolve,0));
+   assert.equal(container.querySelector('.ps-example-details').hidden,true);assert.equal(state.program.codeDrafts[other].text,'owner draft');assert.ok(editor.getCode().length>50);assert.deepEqual(state.program.workspace,blocks);
    const prepared=prepareSourceProgramV17(state);assert.equal(prepared.ok,true,prepared.error);state.sim.running=true;const speeds=new Set();let command;
    for(let i=0;i<420;i++){command=stepSourceProgramV17(state,.01);state.sim.time+=.01;assert.equal(command.error,null);if(command.left>0)speeds.add(Math.round(command.left*100));}
    assert.ok(speeds.size>=4);assert.equal(command.left,0);assert.equal(command.right,0);

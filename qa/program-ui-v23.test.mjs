@@ -11,7 +11,7 @@ import {prepareSourceProgramV17,stepSourceProgramV17,resetSourceProgramV17} from
 import {installManipulatorInputsV20} from '../src/manipulator-inputs-v20.js';
 import {robotPresetConfig} from '../src/robot-presets-v14.js';
 
-const files=['src/program-editor-v14.js','src/program-ui-v23.css','src/program-learning-v19.js','src/program-runtime-v14.js','src/program-code-reference-v17.js','src/program-text-editor-v18.js','src/program-ui-state-v17.js','src/program-source-runtime-v17.js','src/program-source-compiler-v17.js','src/program-source-bridge-v17.js','src/manipulator-inputs-v20.js','qa/program-ui-v23.test.mjs'];
+const files=['src/robot-presets-v14.js','src/program-examples-v21.js','src/program-source-actions-v25.js','src/program-example-details-v25.js','src/program-editor-v14.js','src/program-ui-v23.css','src/program-learning-v19.js','src/program-runtime-v14.js','src/program-code-reference-v17.js','src/program-text-editor-v18.js','src/program-ui-state-v17.js','src/program-source-runtime-v17.js','src/program-source-compiler-v17.js','src/program-source-bridge-v17.js','src/manipulator-inputs-v20.js','qa/program-ui-v23.test.mjs'];
 const sha=path=>createHash('sha256').update(readFileSync(new URL('../'+path,import.meta.url))).digest('hex');
 const sourceSha256=Object.fromEntries(files.map(path=>[path,sha(path)])),checks=[],metrics={shortAndLongRuntimeRuns:0,keyMappingRuntimeRuns:0};
 const check=(name,fn)=>test(name,()=>{try{fn();checks.push({name,passed:true});}catch(error){checks.push({name,passed:false,error:error.message});throw error;}});

@@ -3,6 +3,7 @@ import {programSensorCapabilitiesV20} from './manipulator-inputs-v20.js';
 import {LESSON_FIELDS_V22,lessonDefinitionV22,lessonProgramWorkspaceV22} from './lesson-fields-v22.js';
 import {CAMPUS_LESSONS_V24,campusLessonDefinitionV24} from './lesson-campus-v24.js';
 import {programLessonWorkspaceV24} from './program-lessons-v24.js';
+import {programExampleDetailsV25} from './program-example-details-v25.js';
 
 const field=(id,label)=>Object.freeze({id,label});
 const emptyFields=[field('empty','Пустое поле')],lineFields=[field('line','Кольцевая линия')],armFields=[field('arm-articulated','Угловой · кубики'),field('arm-parallel','Параллельный · кубики'),field('arm-articulated-long','Длиннорычажный · кубики')];
@@ -53,7 +54,7 @@ export const PROGRAM_EXAMPLES_V21=Object.freeze([
   example('arm-pointer','Суставы · указатель на поле','arm',['simple'],['pointer'],0,'X управляет основанием в пределах ±25°, Y — плечом в пределах 30–40°. Это управление углами, не перемещение кисти в точку поля.'),
   example('arm-distance','Манипулятор · монитор расстояния','arm',['simple'],['distance'],0,'Показание установленного на кисти дальномера выводится в монитор каждые 0,1 с.'),
   ...CAMPUS_LESSONS_V24,
-]);
+].map(item=>Object.freeze({...item,...programExampleDetailsV25(item)})));
 
 export function programExamplesV21({robot={},control='simple'}={}){
   const family=robot.manipulator?'arm':'mobile',capabilities=programSensorCapabilitiesV20(robot),count=robot.lineSensorCount===undefined?2:Number(robot.lineSensorCount);

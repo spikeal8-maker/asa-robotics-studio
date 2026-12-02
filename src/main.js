@@ -4,7 +4,9 @@ import {resetMotorTelemetryV19} from './motor-telemetry-v19.js';
 import {SMART_TCRT_AO_V19} from './line-sensor-v19.js';
 import {installManipulatorInputsV20,clearManipulatorInputsV20,programSensorCapabilitiesV20} from './manipulator-inputs-v20.js';
 import {createStudioInputControlsV21} from './studio-input-controls-v21.js';
-import {programExampleWorkspaceV21} from './program-examples-v21.js';
+import {PROGRAM_EXAMPLES_V21,programExampleWorkspaceV21} from './program-examples-v21.js';
+import {programExampleDetailsV25} from './program-example-details-v25.js';
+import {replaceProgramSourceV25} from './program-source-actions-v25.js';
 import {manipulatorFieldDescriptorV21,robotProgramFamilyV21} from './manipulator-fields-v21.js';
 import {courseResultsMarkupV21,updateCourseResultsV21,recordCourseStopV21} from './course-results-v21.js';
 import {labProgramSettingsV21} from './course-lab-v21.js';
@@ -210,7 +212,7 @@ function makeView(container,kind,mini=false){
  const opts={state,mini,onMeasurementClose:()=>setRobotTool('select'),onSelect:select,onPartMove:handlePartMove,onEditStart:editStart,onEditEnd:editEnd,onImageMove:image=>{if(!state.field.image)return;const next=normalizeFieldImage(image);createFieldDocument({...state,field:{...state.field,image:next}},{objects:baselineObjects});state.field.image=next;markDirty();refreshViews();},onMove:(id,coords)=>{const o=state.objects.find(x=>x.id===id);if(!o||o.editLocked)return;fieldObjectEdit?.ids.add(id);Object.assign(o,applyFieldPropertyPatch(o,coords));if(['width','depth','height','radius','quaternion'].some(k=>k in coords))invalidateSimulation(state);markDirty();},onLineCreate:line=>{if(state.lines.length>=120){toast('Сначала удалите лишние линии: предел 120 штрихов.');return;}if(line.surface?.kind==='object'&&!state.objects.some(object=>object.id===line.surface.objectId)){toast('Предмет под линией больше не существует');return;}state.lines.push({...line,id:line.id||uid('line')});markDirty();},onLineMove:(id,patch)=>{const line=state.lines.find(l=>l.id===id);if(line){Object.assign(line,patch);markDirty();}},onLineDelete:id=>{state.lines=state.lines.filter(x=>x.id!==id);state.selected=null;markDirty();},onStartChange:(start,{preserveSim=false}={})=>{if(isRobotPoseLockedV19(state))return;state.field.start={...state.field.start,...start};if(!preserveSim){state.sim.x=start.x;state.sim.z=start.z;state.sim.yaw=start.yaw??state.sim.yaw;for(const key of ['y','pitch','roll'])if(Number.isFinite(start[key]))state.sim[key]=start[key];if(!Number.isFinite(start.y))placeRobotOnSurface(state,start.x,start.z,start.yaw??state.sim.yaw);}markDirty();},onAddObject:(type,coords)=>addObject(type,coords),onChange:patch=>mergePatch(patch,{inspector:state.tab!=='program'})};
  if(kind==='field'||kind==='robot')api=window.Robotics3D.createView(container,{...opts,kind});
  if(kind==='electronics')api=window.RoboticsEditors.createCircuit(container,opts);
- if(kind==='program')api=window.RoboticsEditors.createProgram(container,{...opts,onLoadExample:(id,{mode})=>{if(!campusLessonDefinitionV24(id))return false;loadFieldPreset(id,{mode,intent:'lesson'});return true;}});
+ if(kind==='program')api=window.RoboticsEditors.createProgram(container,{...opts,onLoadExample:(id,{mode,control,intent})=>intent==='lesson'?loadProgramTaskV25(id,{mode,control}):false});
  if(kind==='drawing')api=createDrawingViewV21(container,opts);
  if(api){const view={api,kind,container,mini};views.push(view);api.setTool?.(mini?'select':state.tool);if(!mini&&['field','robot'].includes(kind))api.setCamera?.(kind==='field'?fieldCamera:robotCamera);if(kind==='field'&&typeof api.screenToField==='function'&&container?.addEventListener){const isActive=()=>view.active!==false&&['field','program'].includes(state.tab)&&!$('#modal-root').children.length;view.inputs=installManipulatorInputsV20({target:container,getState:()=>state,toField:(x,y)=>api.screenToField(x,y),isActive});view.inputControls=createStudioInputControlsV21({container,input:view.inputs,getState:()=>state,isActive,primary:!mini});}}
  }catch(e){console.error(e);container.innerHTML='<div class="empty-error"><strong>Не удалось открыть представление</strong><p>'+esc(e.message)+'</p></div>';}
@@ -412,35 +414,61 @@ function loadKit(name){constructorUI?.close();checkpoint();pause();
  resetProgramV14(state);resetSourceProgramV17(state);state.sim.paused=false;state.sim.time=0;delete state.sim.armResumeTargets;delete state.sim.armStartPose;if(state.robot.manipulator)state.sim.armStartPose=clone(state.robot.manipulator);if(state.layout.programSecondaryAuto)state.layout.previews.program[1]=state.program.control==='arduino'?'electronics':'robot';state.sim.servoAngle=0;normalizeRobot(state.robot);adaptRearSupport(state.robot);state.robot.explode=0;invalidateSimulation(state);selectedSlot=null;state.selected=null;robotPane='assembly';if(state.tab==='program')renderWorkspace();else{refreshViews();renderInspector();}renderToolbar();markDirty();mainView?.fit?.();toast(name==='custom'?'Своя сборка: импортируйте STL/OBJ или добавьте форму.':'Стандартная сборка загружена');}
 
 function loopLine(){const points=[];for(let i=0;i<=120;i++){const a=i/120*Math.PI*2;points.push([.68*Math.sin(a),.68*Math.cos(a)]);}return {id:uid('line'),points,width:.025,color:'#252d3d'};}
+function prepareTaskProgramV25(robot,workspace,{mode='blocks',control='simple',settings={}}={}){
+ if(!['blocks','python','cpp'].includes(mode))throw Error('Неизвестный программный источник');
+ if(!['simple','arduino'].includes(control))throw Error('Неизвестный режим управления');
+ const previousProgram=clone(state.program),previousFamily=robotProgramFamilyV21(state.robot),nextFamily=robotProgramFamilyV21(robot),robotProgramBank=clone(state.robotProgramBank||{});
+ const saved=previousFamily===nextFamily?previousProgram:robotProgramBank[nextFamily]||{};
+ const base=normalizeProgramV14({...saved,textStartMode:'blank',editorLayout:previousProgram.editorLayout});
+ const replaced=replaceProgramSourceV25(base,robot,workspace,{mode,control,settings});
+ const program=normalizeProgramV14({...replaced,exampleId:settings.exampleId});
+ if(previousFamily!==nextFamily)robotProgramBank[previousFamily]=previousProgram;
+ // Validate all retained sources before pausing or adding an undo entry. Keep
+ // inactive banks byte-equivalent rather than replacing them with normalization.
+ for(const savedProgram of Object.values(robotProgramBank))normalizeProgramV14(savedProgram);
+ return {program,robotProgramBank};
+}
+function prepareMobileTaskRobotV25(robot){
+ delete robot.manipulator;robot.parts||={};
+ if(['chassis','controller','driver','motorLeft','motorRight','wheelLeft','wheelRight','battery','caster'].some(slot=>!getComponent(robot.parts[slot]))){
+  robot.parts=kitParts(robot.parts.chassis==='chassis-round-160'?'round':'user');robot.builderMode='standard';robot.customParts=[];robot.customBaseId=null;robot.customRevision=(robot.customRevision||0)+1;robot.placements={};
+  Object.assign(robot,readAssemblySettings({},19),{lineSensorCount:2,lineSensorLayout:'terrain',roundLineLayout:'terrain'});
+ }
+ return normalizeRobot(robot);
+}
+function applyPreparedTaskV25({robot,field,objects,lines,program,robotProgramBank,preset,notice}){
+ const assemblyErrors=robot.manipulator?[]:getAssemblyIssues(robot).filter(issue=>issue.severity==='error');
+ if(assemblyErrors.length)throw Error('Не удалось подготовить сборку для задания: '+assemblyErrors.map(issue=>issue.text).join(' ')+' Откройте «Робот → Сборка».');
+ checkpoint();pause();fieldUI?.close();state.selected=null;state.tool='select';
+ Object.assign(state,{robot,field,objects,lines,program,robotProgramBank});
+ state.sim=defaultSim();if(robot.manipulator)state.sim.armStartPose=clone(robot.manipulator);
+ Object.assign(state.circuit,{powered:true,motorLeft:true,motorRight:true,sensorConnected:true,lineSensorConnected:true});robot.powerSwitchOn=true;robot.accessoryPowerOn=true;
+ resetProgramV14(state);resetSourceProgramV17(state);baselineObjects=clone(objects);window.Robotics3D.resetSimulation(state,{preserveObjectPose:true});state.sim.running=false;state.sim.paused=false;invalidateSimulation(state);
+ fieldManager?.didLoadPreset(preset);renderWorkspace();renderToolbar();markDirty();mainView?.setCamera?.(fieldCamera,fieldCamera!=='follow');toast(notice);return true;
+}
+function loadProgramTaskV25(id,{mode=state.program.mode,control=state.program.control}={}){
+ const definition=PROGRAM_EXAMPLES_V21.find(item=>item.id===id);if(!definition){toast('Учебная программа не найдена.');return false;}
+ if(!['blocks','python','cpp'].includes(mode))throw Error('Неизвестный программный источник');
+ if(!['simple','arduino'].includes(control))throw Error('Неизвестный режим управления');
+ const selectedControl=definition.controls.includes(control)?control:definition.controls[0];
+ if(definition.paired)return loadFieldPreset(id,{mode,control:selectedControl,intent:'lesson'});
+ const family=robotProgramFamilyV21(state.robot),field=definition.family==='arm'?definition.compatibleFields.find(item=>item.id===family)||definition.compatibleFields[0]:definition.compatibleFields[0];
+ return loadFieldPreset(field.id,{mode,control:selectedControl,intent:'lesson',exampleId:id});
+}
 function loadCampusLessonV24(name,mode='blocks'){
  const id=campusDefaultLessonV24(name)||name,definition=campusLessonDefinitionV24(id);if(!definition)return false;
- const previousProgram=clone(state.program),previousFamily=robotProgramFamilyV21(state.robot),robot=clone(state.robot);
+ const robot=clone(state.robot);
  const kind=name==='campus-arm-parallel-v24'?'parallel':name==='campus-arm-articulated-v24'?'articulated':undefined;
  if(kind&&robot.manipulator?.kind!==kind)delete robot.manipulator;
+ if(definition.family==='mobile')prepareMobileTaskRobotV25(robot);
  prepareCampusRobotV24(robot,id,{kind});normalizeRobot(robot);
- const nextFamily=robotProgramFamilyV21(robot),savedProgram=previousFamily===nextFamily?previousProgram:clone(state.robotProgramBank?.[nextFamily]||{});
  const scene=createCampusLessonSceneV24(id,makeFieldObject,{robot,preset:name}),field={...defaultField(),...scene.field};
  const objects=scene.objects.map(o=>normalizeFieldObject(o,o.id,field)).filter(Boolean);
- // A lesson replaces its simple graph and selected language, not the owner's
- // independent drafts or Arduino graph. The active graph may be newer than its
- // cached workspace, including when explicitly selecting a lesson.
- const workspace=programLessonWorkspaceV24(id,{robot}),workspaces={...savedProgram.workspaces};
- if(savedProgram.workspace)workspaces[savedProgram.control==='arduino'?'arduino':'simple']=savedProgram.workspace;
- workspaces.simple=clone(workspace);
- let program=normalizeProgramV14({...scene.program,mode:['cpp','python'].includes(mode)?mode:'blocks',control:'simple',workspace,workspaces,codeDrafts:savedProgram.codeDrafts,cppCustom:savedProgram.cppCustom,textStartMode:'blank',editorLayout:previousProgram.editorLayout});
- if(program.mode!=='blocks'){const text=generateProgramCodeV14(program,robot,program.mode,{runtimeOnly:true});program=normalizeProgramV14({...program,codeDrafts:{...program.codeDrafts,[programCodeKeyV17(program,robot)]:{text,generatedFrom:programSourceFingerprintV17(generateProgramCodeV14(program,robot,program.mode))}}});}
- // Validate the complete candidate before changing the authored scene or its
- // history. Exceeding the draft budget leaves all existing owner data intact.
- checkpoint();pause();fieldUI?.close();state.selected=null;state.tool='select';
- if(previousFamily!==nextFamily){state.robotProgramBank||={};state.robotProgramBank[previousFamily]=previousProgram;}
- state.robot=robot;state.field=field;state.objects=objects;state.lines=scene.lines;state.program=program;
- state.sim=defaultSim();if(state.robot.manipulator)state.sim.armStartPose=clone(state.robot.manipulator);
- Object.assign(state.circuit,{powered:true,motorLeft:true,motorRight:true,sensorConnected:true,lineSensorConnected:true});state.robot.powerSwitchOn=true;state.robot.accessoryPowerOn=true;
- resetProgramV14(state);resetSourceProgramV17(state);baselineObjects=clone(state.objects);window.Robotics3D.resetSimulation(state,{preserveObjectPose:true});invalidateSimulation(state);
- fieldManager?.didLoadPreset(scene.field.preset);renderWorkspace();renderToolbar();markDirty();mainView?.setCamera?.(fieldCamera,fieldCamera!=='follow');toast(definition.description);return true;
+ const selected=prepareTaskProgramV25(robot,programLessonWorkspaceV24(id,{robot}),{mode,control:'simple',settings:scene.program});
+ return applyPreparedTaskV25({robot,field,objects,lines:scene.lines,...selected,preset:scene.field.preset,notice:definition.description});
 }
-function loadFieldPreset(name,{seed=1,confirmed=false,mode='blocks',intent='field'}={}){
- if(fieldManager&&!confirmed)return fieldManager.requestPreset(name,{seed,mode,intent});
+function loadFieldPreset(name,{seed=1,confirmed=false,mode='blocks',control,exampleId,intent='field'}={}){
+ if(fieldManager&&!confirmed)return fieldManager.requestPreset(name,{seed,mode,control,exampleId,intent});
  if(intent!=='lesson'){
   const robot=clone(state.robot),scene=createFieldPresetV9(name,{seed,robot});if(!scene){toast('Поле не найдено.');return false;}
   const arm=manipulatorFieldDescriptorV21(name),campus=campusLessonDefinitionV24(campusDefaultLessonV24(name)||name),legacy=lessonDefinitionV22(name);
@@ -454,20 +482,61 @@ function loadFieldPreset(name,{seed=1,confirmed=false,mode='blocks',intent='fiel
   applyFieldDocument({field,objects,lines:scene.lines,view:{}},{preset:name});
   toast(['Поле загружено. Сборка, схема и программы сохранены.',...hints].join(' '));return true;
  }
- if(campusDefaultLessonV24(name)||campusLessonDefinitionV24(name))return loadCampusLessonV24(name,mode);
- if(name==='pusher'&&!getRobotPusherPose(state.robot)?.active){toast('Для опыта установите SG90 в сборку с держателем толкателя.');return;}
- const previousProgram=clone(state.program),previousFamily=robotProgramFamilyV21(state.robot);
- checkpoint();pause();fieldUI?.close();state.selected=null;state.field=defaultField();state.field.preset=name;state.lines=[];
- if(!manipulatorFieldDescriptorV21(name)&&name!=='empty'&&state.robot.manipulator){state.robotProgramBank||={};state.robotProgramBank[previousFamily]=previousProgram;delete state.robot.manipulator;normalizeRobot(state.robot);delete state.sim.armStartPose;}
- const extra=createFieldPresetV9(name,{seed,robot:state.robot});if(extra){state.field={...state.field,...extra.field};state.objects=extra.objects;state.lines=extra.lines;Object.assign(state.program,extra.program);if(extra.program.pattern==='line'&&!state.robot.parts.lineSensor){state.robot.parts.lineSensor=SMART_TCRT_AO_V19.id;normalizeRobot(state.robot);}state.circuit.lineSensorConnected=true;}
- if(lessonDefinitionV22(name)){prepareLessonRobotV22(state.robot,name);normalizeRobot(state.robot);state.program.control='simple';state.circuit.sensorConnected=true;}
- if(name==='lab'){state.program.control='simple';state.robot.parts.lineSensor=SMART_TCRT_AO_V19.id;state.robot.lineSensorCount=2;if(state.robot.builderMode!=='custom'&&['chassis-user-platform','chassis-user-platform-wide','chassis-round-160'].includes(state.robot.parts.chassis)){state.robot.lineSensorLayout='terrain';state.robot.roundLineLayout='terrain';delete state.robot.placements?.lineSensor;}normalizeRobot(state.robot);Object.assign(state.program,labProgramSettingsV21(state.robot));}
-
-
-
-
- if(name==='pusher'){state.robot.servoLevel='upper';delete state.robot.placements?.servo;delete state.robot.placements?.sensor;normalizeRobot(state.robot);const experiment=createPusherExperiment(state.robot,{support:'cup'});state.field={...state.field,...experiment.field,servoTargetAngle:experiment.targetAngle||110};state.objects=experiment.objects;state.robot.servoAngle=0;state.sim.servoAngle=0;state.program.pattern='straight';state.program.avoid=false;state.program.speed=0;state.circuit.powered=true;state.robot.powerSwitchOn=true;state.robot.accessoryPowerOn=true;}
- state.objects=state.objects.map(o=>normalizeFieldObject(o,o.id||uid('obj'),state.field)).filter(Boolean);state.program.mode='blocks';const armMatch=manipulatorFieldDescriptorV21(name);if(armMatch){const {kind,profile,task}=armMatch,configuration={kind,profile},layout=manipulatorTaskLayoutV19(configuration,task);state.robotProgramBank||={};state.robotProgramBank[previousFamily]=previousProgram;state.robot.manipulator=createManipulatorConfig(configuration);state.robot.manipulator.speed=layout.speed;state.robot.manipulator.angles=[...layout.startAngles];state.robot.manipulator.targets=[...layout.startAngles];setManipulatorTool(state.robot,layout.tool);normalizeRobot(state.robot);state.sim.armStartPose=clone(state.robot.manipulator);delete state.sim.armResumeTargets;state.program.control='simple';state.program.pattern='empty';state.program.workspace=manipulatorTaskProgramV19(configuration,task);}else state.program.workspace=lessonDefinitionV22(name)&&!state.robot.manipulator?programExampleWorkspaceV21(name,{robot:state.robot,control:'simple'}):name==='lab'&&!state.robot.manipulator?programExampleWorkspaceV21('line-stop',{robot:state.robot,control:'simple',settings:state.program}):extra?.program?.workspace?clone(extra.program.workspace):state.robot.manipulator?templateProgramV19('empty',state.program.control,state.program):templateProgramV19(state.program.pattern,state.program.control,state.program);resetProgramV14(state);resetSourceProgramV17(state);baselineObjects=clone(state.objects);window.Robotics3D.resetSimulation(state,{preserveObjectPose:true});state.sim.running=false;state.sim.paused=false;invalidateSimulation(state);fieldManager?.didLoadPreset(name);renderWorkspace();renderToolbar();markDirty();mainView?.setCamera?.(fieldCamera,fieldCamera!=='follow');toast(lessonDefinitionV22(name)?lessonDefinitionV22(name).description:name==='lab'?'Полигон готов: два аналоговых датчика и крепление для подъёмов. Программа остановит робота по полосе.':name==='pusher'?'Мяч на чашке. Толкатель поднят на верхний ярус: поверните до 110° ползунком у вида робота или кнопкой рядом.':name==='ramp'?'Нажмите «Запуск»: робот подъедет к нижнему краю горки.':name==='line'?'Трасса и программа следования по линии готовы.':'Поле загружено. Изменения можно отменить.');
+ if(!exampleId&&(campusDefaultLessonV24(name)||campusLessonDefinitionV24(name)))return loadCampusLessonV24(name,mode);
+ if(!['blocks','python','cpp'].includes(mode))throw Error('Неизвестный программный источник');
+ if(control!==undefined&&!['simple','arduino'].includes(control))throw Error('Неизвестный режим управления');
+ const impliedId=lessonDefinitionV22(name)?name:name==='lab'?'line-stop':name==='line'?'line':null;
+ const definition=PROGRAM_EXAMPLES_V21.find(item=>item.id===(exampleId||impliedId));
+ if(exampleId&&!definition){toast('Учебная программа не найдена.');return false;}
+ if(definition&&!definition.compatibleFields.some(field=>field.id===name))throw Error('Для этой программы выберите совместимое поле: '+definition.compatibleFields.map(field=>field.label).join(', '));
+ const robot=clone(state.robot),armMatch=manipulatorFieldDescriptorV21(name);
+ if(name==='pusher'&&!getRobotPusherPose(robot)?.active){toast('Для опыта установите SG90 в сборку с держателем толкателя.');return false;}
+ let armLayout=null;
+ if(armMatch){
+  const configuration={kind:armMatch.kind,profile:armMatch.profile};armLayout=manipulatorTaskLayoutV19(configuration,armMatch.task);
+  robot.manipulator=createManipulatorConfig(configuration);robot.manipulator.speed=armLayout.speed;robot.manipulator.angles=[...armLayout.startAngles];robot.manipulator.targets=[...armLayout.startAngles];setManipulatorTool(robot,armLayout.tool);
+ }else if(definition?.family==='mobile'||name!=='empty'||!robot.manipulator)prepareMobileTaskRobotV25(robot);
+ const preferredControl=control??state.program.control,selectedControl=definition?(definition.controls.includes(preferredControl)?preferredControl:definition.controls[0]):armMatch?'simple':preferredControl;
+ const extra=createFieldPresetV9(name,{seed,robot});if(!extra){toast('Поле не найдено.');return false;}
+ let field={...defaultField(),...extra.field},objects=extra.objects;
+ const family=robotProgramFamilyV21(robot),savedProgram=family===robotProgramFamilyV21(state.robot)?state.program:state.robotProgramBank?.[family]||{};
+ const settings={...extra.program,exampleId:definition?.id||extra.program?.exampleId};
+ if(lessonDefinitionV22(name))prepareLessonRobotV22(robot,name);
+ if(!robot.manipulator&&extra.program?.pattern==='line'&&!robot.parts.lineSensor)robot.parts.lineSensor=SMART_TCRT_AO_V19.id;
+ if(name==='lab'){
+  robot.parts.lineSensor=SMART_TCRT_AO_V19.id;robot.lineSensorCount=2;
+  if(robot.builderMode!=='custom'&&['chassis-user-platform','chassis-user-platform-wide','chassis-round-160'].includes(robot.parts.chassis)){robot.lineSensorLayout='terrain';robot.roundLineLayout='terrain';delete robot.placements?.lineSensor;}
+  Object.assign(settings,labProgramSettingsV21(robot));
+ }
+ if(definition){
+  const requirements=programExampleDetailsV25(definition,{robot,control:selectedControl}).requiredSensors;
+  if(robot.manipulator){
+   for(const sensor of requirements)if(['distance','color','keyboard','pointer'].includes(sensor))robot.manipulator.sensors[sensor]=true;
+   if(['arm','arm-grip'].includes(definition.id))setManipulatorTool(robot,'gripper');
+  }else{
+   const capabilities=programSensorCapabilitiesV20(robot);
+   if(requirements.includes('distance')){if(!capabilities.distance)robot.parts.sensor='sensor-hcsr04';if(robot.placements?.sensor)robot.placements.sensor={...robot.placements.sensor,rotation:0};}
+   if(requirements.includes('line')||requirements.includes('reflection')){
+    if(!capabilities.line||requirements.includes('reflection')&&!capabilities.reflection)robot.parts.lineSensor=SMART_TCRT_AO_V19.id;
+    robot.lineSensorCount=Math.max(definition.minimumLines||1,Number(robot.lineSensorCount)||2);
+   }
+   for(const input of ['keyboard','pointer'])if(requirements.includes(input))robot.inputs={...robot.inputs,[input]:true};
+  }
+ }
+ if(name==='pusher'){
+  robot.servoLevel='upper';delete robot.placements?.servo;delete robot.placements?.sensor;normalizeRobot(robot);
+  const experiment=createPusherExperiment(robot,{support:'cup'});field={...field,...experiment.field,servoTargetAngle:experiment.targetAngle||110};objects=experiment.objects;robot.servoAngle=0;
+  Object.assign(settings,{pattern:'straight',avoid:false,speed:0});
+ }
+ if(exampleId==='square'&&name==='empty')field={...field,width:5,depth:5,start:{x:0,z:0,yaw:0}};
+ normalizeRobot(robot);
+ if(definition){const compatibility=programExampleDetailsV25(definition,{robot,control:selectedControl});if(!compatibility.compatible)throw Error(compatibility.issues.map(issue=>issue.message).join(' '));}
+ const workspace=definition?programExampleWorkspaceV21(definition.id,{robot,control:selectedControl,settings:{...savedProgram,...settings}}):armMatch?manipulatorTaskProgramV19({kind:armMatch.kind,profile:armMatch.profile},armMatch.task):extra.program?.workspace?clone(extra.program.workspace):templateProgramV19(robot.manipulator?'empty':settings.pattern,selectedControl,{...savedProgram,...settings});
+ if(armMatch&&!definition)Object.assign(settings,{pattern:'empty',control:'simple'});
+ const selected=prepareTaskProgramV25(robot,workspace,{mode,control:selectedControl,settings});
+ objects=objects.map((object,index)=>normalizeFieldObject(object,object.id||'task-object-'+index,field)).filter(Boolean);
+ const notice=name==='lab'?'Полигон готов: два аналоговых датчика и крепление для подъёмов. Программа остановит робота по полосе.':name==='pusher'?'Мяч на чашке. Толкатель поднят на верхний ярус: поверните до 110° ползунком у вида робота или кнопкой рядом.':definition?'Задание «'+definition.title+'» загружено. Запуск — отдельным действием.':armLayout?armLayout.instruction:'Задание загружено. Изменения можно отменить; запуск — отдельным действием.';
+ return applyPreparedTaskV25({robot,field,objects,lines:extra.lines,...selected,preset:name,notice});
 }
 function applyFieldDocument(doc,{preset=null}={}){
  const arm=state.robot.manipulator?clone(state.robot.manipulator):null,armStart=arm?clone(state.sim.armStartPose||arm):null;

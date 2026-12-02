@@ -1,0 +1,54 @@
+{
+  "suite": "program-source-actions-v25",
+  "passed": 10,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "opening simple python replaces exactly one text source and preserves both block graphs",
+      "passed": true
+    },
+    {
+      "name": "opening simple cpp replaces exactly one text source and preserves both block graphs",
+      "passed": true
+    },
+    {
+      "name": "opening arduino python replaces exactly one text source and preserves both block graphs",
+      "passed": true
+    },
+    {
+      "name": "opening arduino cpp replaces exactly one text source and preserves both block graphs",
+      "passed": true
+    },
+    {
+      "name": "opening Blocks replaces only the selected control graph and keeps every text source",
+      "passed": true
+    },
+    {
+      "name": "explicit full task can select simple text without replacing either saved control graph",
+      "passed": true
+    },
+    {
+      "name": "a new family receives an empty independent Blocks source when its full task opens text",
+      "passed": true
+    },
+    {
+      "name": "opening python preserves the executable legacy Blocks template instead of replacing it with empty containers",
+      "passed": true
+    },
+    {
+      "name": "opening cpp preserves the executable legacy Blocks template instead of replacing it with empty containers",
+      "passed": true
+    },
+    {
+      "name": "aggregate budget refusal is atomic and never truncates independent drafts",
+      "passed": true
+    }
+  ],
+  "scope": "Real program normalization and generation, no host mutation. Browser action separation is checked separately.",
+  "sourceSha256": {
+    "src/program-source-actions-v25.js": "6daada92816915cede274a67b647f77434172bc9ac4d50916a806d0f06851436",
+    "src/program-runtime-v14.js": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c",
+    "src/program-ui-state-v17.js": "bdc029b202f706250dbc641d8c1fba1009ab2d09873b4197cd4c2e0b700c1be6",
+    "qa/program-source-actions-v25.test.mjs": "fa35287afcce95b039c5c4caf8582a41096d0dc86fffe2fb744d2a238e720a4f"
+  }
+}

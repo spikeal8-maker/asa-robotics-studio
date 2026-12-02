@@ -1,0 +1,35 @@
+{
+  "slice": "S4.1",
+  "status": "implemented_reviewed_scoped_verified",
+  "sourceBase": "3483d128ac067d84767e5145530d079bdee6a99f",
+  "sourceCommitBinding": "Commit containing this file; recovery metadata to record exact resulting SHA next",
+  "buildSha256": "6733733300b186faea776b89d172b21c6feb74e9c746dcf758008b2e030c79a1",
+  "sourceDigest": "eeac379a52635d18eac41c96d6d1d9c0c085a42eda0752c34594fb7a7bd2b09e",
+  "review": {
+    "status": "scoped PASS",
+    "agent": "/root/reviewer",
+    "files": [
+      "src/main.js",
+      "src/program-editor-v14.js",
+      "src/program-source-actions-v25.js",
+      "src/program-example-details-v25.js"
+    ],
+    "notes": "Atomic preparation, all 61 actual program IDs, unselected source preservation, legacy implicit workspace, main readiness and concrete task description independently reviewed. Reviewer did not edit product code."
+  },
+  "tests": {
+    "metadata": "13/13 PASS including 610 real main-loader comparisons",
+    "sources": "10/10 PASS",
+    "actionUI": "12/12 PASS; final description wiring asserted",
+    "regressions": "196/196 PASS before description-only refinement; full final gate will bind current source reports",
+    "codeGate": "PASS with unchanged source digest; all four HTML copies identical"
+  },
+  "browser": "s4.1-ui.json",
+  "remaining": [
+    "S4.2 unsaved transition guard",
+    "S5 power",
+    "S6 performance",
+    "S7 preservation receipt",
+    "final repository gate and CI",
+    "Sites source parity and release conditions"
+  ]
+}

@@ -20,7 +20,7 @@ import {robotPresetConfig} from '../src/robot-presets-v14.js';
 import {scratchDomHarnessV17} from './scratch-dom-harness-v17.mjs';
 import {flushProgramEditorsV25} from '../src/project-shortcuts-v17.js';
 
-const mainFixtureModules=['robot-presets-v14','catalog','manipulator-v15','drive-model-v17','robot-model','custom-parts-v8','compatibility-v8','manipulator-fields-v21','lesson-campus-v24','program-lessons-v24','field-catalog-v9','program-runtime-v14','program-ui-state-v17','program-source-runtime-v17','motor-telemetry-v19','physics','layout-settings-v6','field-image-v13','field-annotations-v11'];
+const mainFixtureModules=['robot-presets-v14','catalog','manipulator-v15','manipulator-inputs-v20','drive-model-v17','robot-model','custom-parts-v8','compatibility-v8','manipulator-fields-v21','manipulator-task-v17','lesson-campus-v24','program-lessons-v24','field-catalog-v9','program-runtime-v14','program-ui-state-v17','program-source-runtime-v17','program-source-actions-v25','program-examples-v21','program-example-details-v25','lesson-fields-v22','course-lab-v21','pusher-experiment-v6','line-sensor-v19','motor-telemetry-v19','physics','layout-settings-v6','field-image-v13','field-annotations-v11'];
 const mainFixtureExports=Object.assign({},...await Promise.all(mainFixtureModules.map(name=>import('../src/'+name+'.js'))));
 const files=[...new Set(['src/main.js','src/program-editor-v14.js','src/program-ui-v24.css','src/program-ui-state-v17.js','src/program-code-reference-v17.js','src/program-text-editor-v18.js','src/program-scratch-adapter-v15.js','src/scratch-workspace-v15.js','src/program-source-compiler-v17.js','src/program-source-runtime-v17.js','src/program-example-library-v24.js','src/program-runtime-v14.js','src/program-examples-v21.js','src/program-lessons-v24.js','src/lesson-campus-v24.js',...mainFixtureModules.map(name=>'src/'+name+'.js'),'qa/program-editor-v24.test.mjs'])];
 const sha=file=>createHash('sha256').update(readFileSync(new URL('../'+file,import.meta.url))).digest('hex');
@@ -67,7 +67,7 @@ function campusLoaderHarness(program=ownerProgram(),bank={}){
  const noop=()=>{},notifications={checkpoints:0,pauses:0},scope={...mainFixtureExports,structuredClone,clone:structuredClone,normalizeCatalogRobot:mainFixtureExports.normalizeRobot,clamp:(value,min,max)=>Math.min(max,Math.max(min,Number(value)||0)),pause:()=>{notifications.pauses++;},checkpoint:()=>{notifications.checkpoints++;},notifications,fieldUI:null,fieldManager:null,constructorUI:null,renderWorkspace:noop,renderToolbar:noop,renderInspector:noop,refreshViews:noop,markDirty:noop,mainView:null,fieldCamera:'perspective',toast:noop,baselineObjects:[],window:{Robotics3D:{resetSimulation:mainFixtureExports.resetSimulation}}};
  vm.createContext(scope);
  const declarations=['const labels=','const previewLabels=','const defaultLayout=','const defaultField=','const defaultSim='].map(prefix=>{const line=mainSource.split('\n').find(candidate=>candidate.startsWith(prefix));assert.ok(line,'Missing actual declaration '+prefix);return line;});
- vm.runInContext(declarations.concat(['normalizeRobot','adaptRearSupport','compactRobot','projectData','validateProject','loadKit','loadCampusLessonV24'].map(actualMainFunction)).join('\n'),scope);
+ vm.runInContext(declarations.concat(['normalizeRobot','adaptRearSupport','compactRobot','projectData','validateProject','loadKit','prepareTaskProgramV25','prepareMobileTaskRobotV25','applyPreparedTaskV25','loadProgramTaskV25','loadCampusLessonV24','loadFieldPreset'].map(actualMainFunction)).join('\n'),scope);
  scope.state={name:'Owner draft recovery',tab:'program',robot:robotPresetConfig('user'),program:structuredClone(program),sim:{},circuit:{},view:{},layout:vm.runInContext('defaultLayout()',scope),robotProgramBank:structuredClone(bank)};
  return scope;
 }
@@ -77,14 +77,15 @@ for(const mode of ['blocks','python','cpp'])check('actual campus loader preserve
  assert.equal(h.loadCampusLessonV24('v24-forward-time',mode),true);
  const after=h.state.program,selected=mode==='blocks'?null:programCodeKeyV17(after,h.state.robot);
  assert.equal(after.mode,mode);assert.equal(after.control,'simple');assert.equal(after.exampleId,'v24-forward-time');
- assert.notDeepEqual(plain(after.workspace),before.workspace,'the chosen example replaces the active block graph');
+ if(mode==='blocks')assert.notDeepEqual(plain(after.workspace),before.workspace,'an explicit Blocks example replaces its selected graph');
+ else assert.deepEqual(plain(after.workspace),before.workspace,'loading a text source preserves the independent active Blocks graph');
  for(const [key,draft]of Object.entries(before.codeDrafts))if(key!==selected)assert.deepEqual(plain(after.codeDrafts[key]),draft,'unselected draft '+key+' survives example loading');
  assert.deepEqual(plain(after.workspaces.arduino),before.workspaces.arduino,'inactive Arduino blocks survive');
  assert.equal(after.cppCustom,before.cppCustom,'legacy authored C++ survives');assert.deepEqual(plain(after.editorLayout),before.editorLayout);
  if(selected){
-  const generated=generateProgramCodeV14(after,h.state.robot,mode,{runtimeOnly:true});
+  const example=normalizeProgramV14({...after,workspace:mainFixtureExports.programLessonWorkspaceV24('v24-forward-time',{robot:h.state.robot})}),generated=generateProgramCodeV14(example,h.state.robot,mode,{runtimeOnly:true});
   assert.equal(after.codeDrafts[selected].text,generated);assert.notEqual(generated,before.codeDrafts[selected].text);
-  assert.equal(after.codeDrafts[selected].generatedFrom,programSourceFingerprintV17(generateProgramCodeV14(after,h.state.robot,mode)));
+  assert.equal(after.codeDrafts[selected].generatedFrom,programSourceFingerprintV17(generateProgramCodeV14(example,h.state.robot,mode)));
   const compiled=compileSourceProgramV17(generated,mode,{robot:h.state.robot,control:after.control});assert.equal(compiled.ok,true,compiled.error);
   h.state.sim.running=true;let sawMovement=false,last;
   for(let index=0;index<500;index++){last=stepSourceProgramV17(h.state,.01);assert.equal(last.error,null,last.error);sawMovement||=last.left>0&&last.right>0;h.state.sim.time+=.01;}
@@ -149,6 +150,100 @@ for(const destination of ['same-family','saved-arm-family'])check('actual campus
  const restored=h.validateProject(JSON.parse(JSON.stringify(h.projectData()))),retained=destination==='same-family'?restored.program:restored.robotProgramBank['arm-parallel'];
  assert.equal(digest(retained.codeDrafts),digest(saturated.codeDrafts),'reopening retains every original byte; no draft is truncated to make the example fit');
  metrics.campusDraftIsolation.atomicRejections.push(destination);metrics.campusDraftIsolation.projectRoundTrips++;
+});
+
+check('actual full-task action covers every catalog example and selected source while preserving the other family banks',()=>{
+ const records=[];
+ for(const definition of mainFixtureExports.PROGRAM_EXAMPLES_V21)for(const control of definition.controls)for(const mode of ['blocks','python','cpp']){
+  const bank=Object.fromEntries(['arm-articulated','arm-parallel','arm-articulated-long'].map(family=>[family,ownerProgram(family,'cpp','arduino')]));
+  const h=campusLoaderHarness(ownerProgram('mobile',mode,control),bank),before=plain(h.state);
+  assert.equal(h.loadProgramTaskV25(definition.id,{mode,control}),true,definition.id+' '+mode);
+  const program=h.state.program,family=mainFixtureExports.robotProgramFamilyV21(h.state.robot),prior=family==='mobile'?before.program:before.robotProgramBank[family],key=programCodeKeyV17(program,h.state.robot);
+  assert.equal(program.mode,mode);assert.equal(program.control,control);assert.equal(program.exampleId,definition.id);
+  assert.equal(mainFixtureExports.programExampleDetailsV25(definition,{robot:h.state.robot,control}).compatible,true,definition.id+' prepared assembly');
+  if(mode==='blocks')assert.notDeepEqual(plain(program.workspace),prior.workspace);
+  else{
+   const expectedGraph=prior.control===control?prior.workspace:prior.workspaces[control]||{version:1,setup:[],loop:[]};
+   assert.deepEqual(plain(program.workspace),expectedGraph,definition.id+' preserves independent Blocks');
+   const draft=program.codeDrafts[key],compiled=compileSourceProgramV17(draft.text,mode,{robot:h.state.robot,control});
+   assert.equal(compiled.ok,true,definition.id+' '+mode+': '+compiled.error);assert.doesNotMatch(draft.text,/Owner /);
+  }
+  const otherControl=control==='simple'?'arduino':'simple',otherGraph=prior.control===otherControl?prior.workspace:prior.workspaces[otherControl];
+  assert.deepEqual(plain(program.workspaces[otherControl]),otherGraph);
+  for(const [savedKey,draft]of Object.entries(prior.codeDrafts))if(mode==='blocks'||savedKey!==key)assert.deepEqual(plain(program.codeDrafts[savedKey]),draft,definition.id+' retains '+savedKey);
+  assert.equal(program.cppCustom,prior.cppCustom);assert.equal(h.state.sim.running,false);assert.equal(h.state.sim.time,0);
+  for(const value of Object.values(h.state.circuit))assert.equal(value,true);
+  assert.equal(h.state.robot.powerSwitchOn,true);assert.equal(h.state.robot.accessoryPowerOn,true);
+  if(family!=='mobile')assert.deepEqual(plain(h.state.robotProgramBank.mobile),before.program);
+  for(const [savedFamily,saved]of Object.entries(before.robotProgramBank))assert.deepEqual(plain(h.state.robotProgramBank[savedFamily]),saved,definition.id+' retains inactive bank '+savedFamily);
+  records.push({id:definition.id,control,mode,family,preset:h.state.field.preset});
+ }
+ assert.equal(new Set(records.map(row=>row.id)).size,61);metrics.fullTaskCatalog=records;
+});
+
+check('all nine historical arm field tasks preserve the target bank and load the selected source without replacing other graphs',()=>{
+ const records=[];
+ for(const kind of ['articulated','parallel','articulated-long'])for(const task of ['transfer','sort','draw'])for(const mode of ['blocks','python','cpp']){
+  const name='arm-'+kind+(task==='transfer'?'':'-'+task),family='arm-'+kind,target=ownerProgram(family,'cpp','arduino'),h=campusLoaderHarness(ownerProgram('mobile','python'),{[family]:target}),before=plain(h.state);
+  assert.equal(h.loadFieldPreset(name,{confirmed:true,intent:'lesson',mode}),true,name+' '+mode);
+  assert.equal(mainFixtureExports.robotProgramFamilyV21(h.state.robot),family);assert.equal(h.state.field.preset,name);assert.equal(h.state.program.mode,mode);assert.equal(h.state.program.control,'simple');
+  assert.deepEqual(plain(h.state.robotProgramBank.mobile),before.program);assert.deepEqual(plain(h.state.program.workspaces.arduino),plain(target.workspace));
+  const selectedKey=mode==='blocks'?null:programCodeKeyV17(h.state.program,h.state.robot);
+  for(const [key,draft]of Object.entries(target.codeDrafts))if(key!==selectedKey)assert.deepEqual(plain(h.state.program.codeDrafts[key]),plain(draft));
+  if(mode!=='blocks'){
+   assert.deepEqual(plain(h.state.program.workspace),plain(target.workspaces.simple));
+   const draft=h.state.program.codeDrafts[programCodeKeyV17(h.state.program,h.state.robot)],compiled=compileSourceProgramV17(draft.text,mode,{robot:h.state.robot,control:'simple'});assert.equal(compiled.ok,true,compiled.error);
+  }
+  const layout=mainFixtureExports.manipulatorTaskLayoutV19({kind:kind==='parallel'?'parallel':'articulated',profile:kind==='articulated-long'?'long-reach':'standard'},task);
+  assert.equal(h.state.robot.manipulator.tool,layout.tool);assert.deepEqual(plain(h.state.robot.manipulator.angles),plain(layout.startAngles));
+  assert.deepEqual(h.state.objects.filter(object=>object.id.startsWith('arm-cube-')).map(object=>object.width),layout.items.map(item=>item.size));
+  const restored=h.validateProject(JSON.parse(JSON.stringify(h.projectData())));assert.deepEqual(plain(restored.program),plain(h.state.program));assert.deepEqual(plain(restored.robotProgramBank.mobile),before.program);
+  records.push({name,mode,family});
+ }
+ assert.equal(records.length,27);metrics.historicalFullTasks=records;
+});
+
+check('actual full-task repairs missing mandatory mobile parts before accepting the prepared assembly',()=>{
+ const records=[];
+ for(const id of ['v24-forward-time','encoder-one-turn'])for(const slot of ['chassis','controller','driver','motorLeft','motorRight','wheelLeft','wheelRight','battery','caster']){
+  const h=campusLoaderHarness();h.state.robot.parts[slot]=null;
+  assert.equal(h.loadProgramTaskV25(id,{mode:'blocks',control:'simple'}),true,id+' '+slot);
+  assert.equal(h.state.robot.driveReady,true,id+' must prepare a working assembly after missing '+slot);
+  assert.deepEqual(mainFixtureExports.getAssemblyIssues(h.state.robot).filter(issue=>issue.severity==='error'),[],id+' '+slot);
+  assert.equal(h.notifications.checkpoints,1);records.push({id,slot});
+ }
+ metrics.fullTaskAssemblyRepairs=records;
+});
+
+check('actual full-task rejects incompatible assembly atomically before pausing or checkpointing',()=>{
+ const records=[],hash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
+ for(const id of ['v24-forward-time','encoder-one-turn'])for(const [slot,value] of [['battery','battery-holder-9v-open'],['topPlate','topPlate-oval-copy'],['standoffs',null]]){
+  const h=campusLoaderHarness();h.loadCampusLessonV24('v24-reverse-time');h.state.robot.parts[slot]=value;
+  Object.assign(h.state.sim,{running:true,time:4.75,left:.21,right:.24});Object.assign(h.notifications,{checkpoints:0,pauses:0});
+  const before=hash(h.state),baseline=hash(h.baselineObjects);
+  assert.throws(()=>h.loadProgramTaskV25(id,{mode:'python',control:'simple'}),/Не удалось подготовить сборку/);
+  assert.equal(hash(h.state),before);assert.equal(hash(h.baselineObjects),baseline);assert.deepEqual(h.notifications,{checkpoints:0,pauses:0});records.push({id,slot,value});
+ }
+ metrics.fullTaskAssemblyRejections=records;
+});
+
+check('legacy full-task overflow and unsupported selections leave the complete running project and history untouched',()=>{
+ const hash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
+ for(const destination of ['same-family','example-arm-bank','historical-arm-bank']){
+  const family=destination==='same-family'?'mobile':destination==='example-arm-bank'?'arm-articulated':'arm-parallel',h=campusLoaderHarness();h.loadCampusLessonV24('v24-reverse-time');
+  const keys=['mobile:simple:cpp','mobile:arduino:cpp','mobile:arduino:python','arm-parallel:simple:cpp','arm-parallel:arduino:cpp','arm-parallel:arduino:python'],codeDrafts=Object.fromEntries(keys.map(key=>[key,{text:'x'.repeat(1_000_000),generatedFrom:''}]));
+  const saturated=normalizeProgramV14({...ownerProgram(family,'blocks'),codeDrafts});
+  if(destination==='same-family')h.state.program=saturated;else h.state.robotProgramBank[family]=saturated;
+  Object.assign(h.state.sim,{running:true,time:7.25,left:.25,right:.33,programRuntime:{serial:['owner state']}});Object.assign(h.notifications,{checkpoints:0,pauses:0});
+  const before=hash(h.state),baseline=hash(h.baselineObjects);
+  const attempt=()=>destination==='same-family'?h.loadProgramTaskV25('encoder-one-turn',{mode:'python',control:'simple'}):destination==='example-arm-bank'?h.loadProgramTaskV25('arm-wave',{mode:'python',control:'simple'}):h.loadFieldPreset('arm-parallel-sort',{confirmed:true,intent:'lesson',mode:'python'});
+  assert.throws(attempt,/Текст программы превышает допустимый размер/);assert.equal(hash(h.state),before);assert.equal(hash(h.baselineObjects),baseline);assert.deepEqual(h.notifications,{checkpoints:0,pauses:0});
+ }
+ const h=campusLoaderHarness();h.loadCampusLessonV24('v24-reverse-time');Object.assign(h.state.sim,{running:true,time:3});Object.assign(h.notifications,{checkpoints:0,pauses:0});const before=hash(h.state);
+ assert.equal(h.loadProgramTaskV25('unknown-task',{mode:'blocks',control:'simple'}),false);assert.equal(h.loadFieldPreset('unknown-field',{confirmed:true,intent:'lesson'}),false);
+ assert.throws(()=>h.loadProgramTaskV25('drive-ramp',{mode:'unknown',control:'simple'}),/источник/);assert.throws(()=>h.loadProgramTaskV25('drive-ramp',{mode:'blocks',control:'unknown'}),/режим/);
+ assert.throws(()=>h.loadFieldPreset('line',{confirmed:true,intent:'lesson',exampleId:'distance-stop'}),/совместимое поле/);
+ assert.equal(hash(h.state),before);assert.deepEqual(h.notifications,{checkpoints:0,pauses:0});metrics.legacyTaskAtomicity=true;
 });
 
 check('all four native Scratch hats render a closed exterior and retain a connected inner stack',async()=>{
@@ -371,24 +466,26 @@ check('error diagnostics highlight the authored line and the jump button selects
  }finally{h.close();}
 });
 
-check('the closed example tree opens with keyboard focus and paired loading is delegated before fallback generation',()=>{
+check('the closed example tree opens with keyboard focus and delegates only an explicit full-task action',async()=>{
  const calls=[],h=harness({onLoadExample:(id,context)=>{calls.push({id,context});return true;}});try{
   h.click('[data-action="examples"]');const folders=[...h.container.querySelectorAll('[data-example-folder]')];assert.ok(folders.length);assert.ok(folders.every(folder=>!folder.open));assert.equal(h.dom.window.document.activeElement,folders[0].querySelector('summary'));
-  h.click('[data-example-expand="all"]');assert.ok(folders.every(folder=>folder.open));const example=h.$('[data-example]');example.focus();assert.equal(h.$('.ps-example-description').hidden,false);const source=h.editor.getCode(),patchCount=h.patches.length;example.click();assert.deepEqual(calls,[{id:example.dataset.example,context:{mode:'python',control:'simple'}}]);assert.equal(h.editor.getCode(),source);assert.equal(h.patches.length,patchCount);assert.equal(h.$('.ps-examples').hidden,true);
+  h.click('[data-example-expand="all"]');assert.ok(folders.every(folder=>folder.open));const example=h.$('[data-example]');example.focus();assert.equal(h.$('.ps-example-description').hidden,false);const source=h.editor.getCode(),patchCount=h.patches.length;example.click();assert.deepEqual(calls,[]);assert.equal(h.editor.getCode(),source);assert.equal(h.patches.length,patchCount);assert.equal(h.$('.ps-example-details').hidden,false);
+  h.click('[data-example-action="lesson"]');await new Promise(resolve=>setTimeout(resolve,0));assert.deepEqual(calls,[{id:example.dataset.example,context:{mode:'python',control:'simple',intent:'lesson'}}]);assert.equal(h.editor.getCode(),source);assert.equal(h.patches.length,patchCount);assert.equal(h.$('.ps-example-details').hidden,true);
  }finally{h.close();}
 });
 
-check('example drafts stay fresh after loading short C++ code and become stale only after blocks change',()=>{
+check('text examples keep independent Blocks and their own source when blocks or presentation change',async()=>{
  for(const mode of ['cpp','python']){
   const h=harness({mode});try{
-   h.click('[data-action="examples"]');h.click('[data-example-expand="all"]');h.click('[data-example="v24-forward-time"]');h.editor.setState(h.state);
-   const p=h.state.program,key=programCodeKeyV17(p,h.state.robot),draft=p.codeDrafts[key],canonical=generateProgramCodeV14(p,h.state.robot,mode),runtime=generateProgramCodeV14(p,h.state.robot,mode,{runtimeOnly:true});
+   const before=plain(h.state.program.workspace);h.click('[data-action="examples"]');h.click('[data-example-expand="all"]');h.click('[data-example="v24-forward-time"]');h.click('[data-example-action="program"]');await new Promise(resolve=>setTimeout(resolve,0));h.editor.setState(h.state);
+   const p=h.state.program,key=programCodeKeyV17(p,h.state.robot),draft=p.codeDrafts[key],example=normalizeProgramV14({...p,workspace:mainFixtureExports.programLessonWorkspaceV24('v24-forward-time',{robot:h.state.robot})}),canonical=generateProgramCodeV14(example,h.state.robot,mode),runtime=generateProgramCodeV14(example,h.state.robot,mode,{runtimeOnly:true});
+   assert.deepEqual(plain(p.workspace),before,'opening an independent text example preserves Blocks');
    assert.equal(draft.text,runtime);assert.equal(draft.generatedFrom,programSourceFingerprintV17(canonical));assert.equal(h.editor.getCode(),runtime);
    if(mode==='cpp'){assert.notEqual(runtime,canonical);assert.match(runtime,/^\/\/ ASA Robotics Studio · C\+\+ \/ API симулятора/);}
-   assert.equal(h.$('[data-action="regenerate"]').title,'Заменить черновик кодом из блоков');assert.equal(compileSourceProgramV17(runtime,mode,{robot:h.state.robot}).ok,true);
+   assert.equal(h.$('[data-action="regenerate"]').title,'Заменить черновик кодом текущих блоков');assert.equal(compileSourceProgramV17(runtime,mode,{robot:h.state.robot}).ok,true);
    const workspace=structuredClone(p.workspace);workspace.setup.push({id:'new-visible-print',type:'asa_serial_print',fields:{},inputs:{TEXT:{type:'asa_number',fields:{VALUE:42}}},body:[],elseBody:[]});
    h.state.program=normalizeProgramV14({...p,workspace});h.editor.setState(h.state);
-   assert.match(h.$('[data-action="regenerate"]').title,/^Блоки изменились\./);assert.equal(h.editor.getCode(),runtime,'changed blocks cannot replace the saved source implicitly');
+   assert.equal(h.$('[data-action="regenerate"]').title,'Заменить черновик кодом текущих блоков');assert.equal(h.editor.getCode(),runtime,'changed blocks cannot replace the saved source implicitly');
   }finally{h.close();}
  }
 });

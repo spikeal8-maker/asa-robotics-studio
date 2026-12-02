@@ -24,7 +24,7 @@ import {prepareSourceProgramV17} from '../src/program-source-runtime-v17.js';
 import {programCodeKeyV17,programSourceFingerprintV17} from '../src/program-ui-state-v17.js';
 
 const source=readFileSync('src/main.js','utf8'),checks=[],failures=[],measurements={};
-const files=['src/main.js','src/manipulator-inputs-v20.js','src/project-shortcuts-v17.js','src/layout-settings-v6.js','src/robot-model.js','src/field-catalog-v9.js','src/course-lab-v21.js','src/lesson-fields-v22.js','src/program-examples-v21.js','src/program-runtime-v14.js','src/lesson-campus-v24.js','src/program-lessons-v24.js','qa/main-dependencies-v17.mjs','qa/program-main-input-v21.test.mjs'];
+const files=['src/main.js','src/manipulator-inputs-v20.js','src/project-shortcuts-v17.js','src/layout-settings-v6.js','src/robot-model.js','src/field-catalog-v9.js','src/course-lab-v21.js','src/lesson-fields-v22.js','src/program-examples-v21.js','src/program-example-details-v25.js','src/program-source-actions-v25.js','src/program-runtime-v14.js','src/lesson-campus-v24.js','src/program-lessons-v24.js','qa/main-dependencies-v17.mjs','qa/program-main-input-v21.test.mjs'];
 const sha=file=>createHash('sha256').update(readFileSync(file)).digest('hex'),sourceSha256=Object.fromEntries(files.map(file=>[file,sha(file)]));
 const check=(name,fn)=>test(name,()=>{try{fn();checks.push(name);}catch(error){failures.push({name,error:error.message});throw error;}});
 function harness(){
@@ -52,7 +52,7 @@ function lifecycleHarness(){
   // Only rendering/notifications are boundary doubles; no preset logic is copied.
   const messages=[],context=vm.createContext({...MAIN_DEPENDENCIES_V17,structuredClone,SLOT_LABELS,defaultRobotParts,kitParts,getComponent,normalizeCatalogRobot,getAssemblyIssues,getRobotMechanics,getRobotMassProperties,getStandardCompatibilityIssues,validateCustomParts,getCustomComponent,customGeometryWarnings,readAssemblySettings,migrateStarterLayoutV8,createFieldPresetV9,makeFieldObject,normalizeFieldObject,normalizeFieldMark,normalizeProgramV14,resetProgramV14,createManipulatorConfig,invalidateSimulation,
     ...Object.fromEntries(['refreshViews','renderToolbar','renderInspector','renderWorkspace','updateMetrics','updateHistory','updateSaveStatus'].map(name=>[name,()=>{}])),toast:message=>messages.push(message),window:{matchMedia:()=>({matches:false}),Robotics3D:{resetSimulation}}});
-  const names=['normalizeRobot','adaptRearSupport','compactRobot','projectData','historyData','checkpoint','pause','stop','markDirty','validateProject','loadKit','loadCampusLessonV24','applyFieldDocument','loadFieldPreset','restoreSnapshot','undo'];
+  const names=['normalizeRobot','adaptRearSupport','compactRobot','projectData','historyData','checkpoint','pause','stop','markDirty','validateProject','loadKit','prepareTaskProgramV25','prepareMobileTaskRobotV25','applyPreparedTaskV25','loadProgramTaskV25','loadCampusLessonV24','applyFieldDocument','loadFieldPreset','restoreSnapshot','undo'];
   const declarations=source.slice(source.indexOf('const clone='),source.indexOf('function button('));
   vm.runInContext(names.map(productionFunction).join('\n')+'\n'+declarations,context);
   return{messages,get state(){return vm.runInContext('state',context);},get history(){return vm.runInContext('history',context);},call:(name,...args)=>context[name](...args)};
@@ -115,7 +115,7 @@ check('fresh startup uses terrain AO geometry while importing saved explicit lay
 
 check('explicit lab selection prepares supported TT and N20 sensors and Undo restores the authored layout',()=>{
   measurements.labPrepared=[];
-  for(const chassis of ['chassis-user-platform','chassis-user-platform-wide','chassis-round-160']){
+  for(const chassis of ['chassis-user-platform-wide','chassis-round-160']){
     const h=lifecycleHarness();h.call('loadKit',chassis==='chassis-round-160'?'round':'user');
     Object.assign(h.state.robot,{lineSensorLayout:'front',roundLineLayout:'front',lineSensorCount:3,placements:{lineSensor:legacyPlacement()}});h.state.robot.parts.chassis=chassis;h.state.robot.parts.lineSensor='lineSensor-qtr';h.state.program.control='arduino';
     const before=plain(h.call('compactRobot',h.state.robot));h.call('loadFieldPreset','lab',{confirmed:true,intent:'lesson'});
@@ -124,6 +124,19 @@ check('explicit lab selection prepares supported TT and N20 sensors and Undo res
     measurements.labPrepared.push({chassis,speed:h.state.program.speed,lineSensor:h.state.robot.parts.lineSensor,count:h.state.robot.lineSensorCount,terrain:true,explicitPlacementRemoved:true});
     h.call('undo');assert.equal(h.state.robot.parts.lineSensor,before.parts.lineSensor);assert.equal(h.state.robot.lineSensorCount,before.lineSensorCount);assert.equal(h.state.robot.lineSensorLayout,before.lineSensorLayout);assert.equal(h.state.robot.roundLineLayout,before.roundLineLayout);assert.deepEqual(plain(h.state.robot.placements.lineSensor),before.placements.lineSensor);
   }
+});
+
+check('full lab task refuses an unsupported historical standard assembly without losing its authored scene or layout',()=>{
+  const h=lifecycleHarness();h.call('loadKit','user');
+  // The legacy plate remains valid saved data. It is not one of the two
+  // currently supported standard assemblies, even with its matching top plate.
+  Object.assign(h.state.robot.parts,{chassis:'chassis-user-platform',topPlate:'topPlate-user-copy',lineSensor:'lineSensor-qtr'});
+  Object.assign(h.state.robot,{lineSensorLayout:'front',roundLineLayout:'front',lineSensorCount:3,placements:{lineSensor:legacyPlacement()}});
+  Object.assign(h.state.sim,{running:true,time:7.25,left:.2,right:.3});
+  const before=JSON.stringify(h.state),history=JSON.stringify(h.history),authored=JSON.stringify(h.call('projectData'));
+  assert.throws(()=>h.call('loadFieldPreset','lab',{confirmed:true,intent:'lesson'}),/Не удалось подготовить сборку.*Сначала выберите основание стандартной сборки/);
+  assert.equal(JSON.stringify(h.state),before);assert.equal(JSON.stringify(h.history),history);assert.equal(JSON.stringify(h.call('projectData')),authored);
+  const reopened=h.call('validateProject',JSON.parse(authored));assert.equal(reopened.robot.parts.chassis,'chassis-user-platform');assert.equal(reopened.robot.parts.topPlate,'topPlate-user-copy');assert.deepEqual(plain(reopened.robot.placements.lineSensor),legacyPlacement());
 });
 
 check('lab selection preserves a custom builder layout and placement',()=>{
@@ -154,7 +167,7 @@ for(const kit of ['user','round'])for(const {id} of LESSON_FIELDS_V22)check(`act
   for(const [key,value] of Object.entries(expected.field))assert.deepEqual(plain(h.state.field[key]),plain(value),'field '+key);
   assert.deepEqual(plain(h.call('projectData').objects),plain(expected.objects.map(object=>normalizeFieldObject(object,object.id,h.state.field))));
   assert.deepEqual(plain(h.state.lines),plain(expected.lines));
-  assert.deepEqual(plain(h.state.program.workspace),plain(programExampleWorkspaceV21(id,{robot:h.state.robot,control:'simple'})));
+  assert.deepEqual(plain(h.state.program.workspace),plain(normalizeProgramV14({control:'simple',workspace:programExampleWorkspaceV21(id,{robot:h.state.robot,control:'simple'})}).workspace));
   assert.ok(h.state.program.workspace.setup.length>0);assert.equal(h.state.program.workspace.loop.length,0);
   assert.equal(h.state.robot.parts.sensor,id==='lesson-distance'?'sensor-hcsr04':null);assert.equal(h.state.circuit.sensorConnected,true);
   for(const [slot,part] of Object.entries(before.robot.parts))if(slot!=='sensor')assert.equal(h.state.robot.parts[slot],part,'preserved '+slot);
@@ -170,7 +183,7 @@ check('actual distance lesson selection keeps an already installed range sensor 
   for(const kit of ['user','round']){
     const h=lifecycleHarness();h.call('loadKit',kit);h.state.robot.parts.sensor='sensor-ping3';
     h.call('loadFieldPreset','lesson-distance',{confirmed:true,intent:'lesson'});assert.equal(h.state.robot.parts.sensor,'sensor-ping3');assert.equal(h.state.circuit.sensorConnected,true);
-    assert.deepEqual(plain(h.state.program.workspace),plain(programExampleWorkspaceV21('lesson-distance',{robot:h.state.robot,control:'simple'})));
+    assert.deepEqual(plain(h.state.program.workspace),plain(normalizeProgramV14({control:'simple',workspace:programExampleWorkspaceV21('lesson-distance',{robot:h.state.robot,control:'simple'})}).workspace));
   }
 });
 
@@ -199,8 +212,9 @@ for(const kit of ['user','round'])for(const mode of ['blocks','cpp','python'])ch
   h.call('loadFieldPreset',id,{confirmed:true,intent:'lesson',mode});const definition=campusLessonDefinitionV24(id);
   assert.equal(h.state.field.preset,'campus-v24');assert.equal(h.state.field.width,10);assert.equal(h.state.program.exampleId,id);assert.equal(h.state.program.mode,mode);assert.equal(h.state.program.control,'simple');
   assert.equal(h.state.robot.driveModel.mismatchPercent,0);assert.equal(h.state.sim.running,false);assert.deepEqual(plain(h.state.field.start),CAMPUS_STARTS_V24[definition.station]);
-  assert.deepEqual(plain(h.state.program.workspace),plain(normalizeProgramV14({control:'simple',workspace:programExampleWorkspaceV21(id,{robot:h.state.robot,control:'simple'})}).workspace));
-  if(mode!=='blocks'){const compilation=prepareSourceProgramV17(h.state);assert.equal(compilation.ok,true,compilation.error);assert.ok(compilation.source.length>100);const draft=h.state.program.codeDrafts[programCodeKeyV17(h.state.program,h.state.robot)];assert.equal(draft.generatedFrom,programSourceFingerprintV17(generateProgramCodeV14(h.state.program,h.state.robot,mode)));assert.equal(draft.text,generateProgramCodeV14(h.state.program,h.state.robot,mode,{runtimeOnly:true}));}
+  const example=normalizeProgramV14({...h.state.program,control:'simple',workspace:programExampleWorkspaceV21(id,{robot:h.state.robot,control:'simple'})});
+  if(mode==='blocks')assert.deepEqual(plain(h.state.program.workspace),plain(example.workspace));
+  else{assert.deepEqual(plain(h.state.program.workspace),before.program.workspaces.simple||{version:1,setup:[],loop:[]});assert.deepEqual(plain(h.state.program.workspaces.arduino),before.program.workspace);const compilation=prepareSourceProgramV17(h.state);assert.equal(compilation.ok,true,compilation.error);assert.ok(compilation.source.length>100);const draft=h.state.program.codeDrafts[programCodeKeyV17(h.state.program,h.state.robot)];assert.equal(draft.generatedFrom,programSourceFingerprintV17(generateProgramCodeV14(example,h.state.robot,mode)));assert.equal(draft.text,generateProgramCodeV14(example,h.state.robot,mode,{runtimeOnly:true}));}
   h.call('undo');assert.deepEqual(plain(h.call('projectData')),before);
  }
 });

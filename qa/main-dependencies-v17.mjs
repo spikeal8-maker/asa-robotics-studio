@@ -1,5 +1,6 @@
 import {flushProgramEditorsV25} from '../src/project-shortcuts-v17.js';
-import {getRobotCollisionEnvelope} from '../src/robot-model.js';
+import {getRobotCollisionEnvelope,getRobotPusherPose} from '../src/robot-model.js';
+import {createPusherExperiment} from '../src/pusher-experiment-v6.js';
 import {studioObserverKindsV24,studioObserverVisibleV24,studioFieldDockCollapsedV24,programPreviewToggleMarkupV24,syncStudioLayoutV24} from '../src/studio-layout-v24.js';
 import {campusDefaultLessonV24,campusLessonDefinitionV24,prepareCampusRobotV24,createCampusLessonSceneV24} from '../src/lesson-campus-v24.js';
 import {programLessonWorkspaceV24} from '../src/program-lessons-v24.js';
@@ -14,7 +15,9 @@ import {resetMotorTelemetryV19} from '../src/motor-telemetry-v19.js';
 import {SMART_TCRT_AO_V19} from '../src/line-sensor-v19.js';
 import {installManipulatorInputsV20,clearManipulatorInputsV20,programSensorCapabilitiesV20} from '../src/manipulator-inputs-v20.js';
 import {manipulatorFieldDescriptorV21,robotProgramFamilyV21} from '../src/manipulator-fields-v21.js';
-import {programExampleWorkspaceV21} from '../src/program-examples-v21.js';
+import {PROGRAM_EXAMPLES_V21,programExampleWorkspaceV21} from '../src/program-examples-v21.js';
+import {programExampleDetailsV25} from '../src/program-example-details-v25.js';
+import {replaceProgramSourceV25} from '../src/program-source-actions-v25.js';
 import {lessonDefinitionV22,prepareLessonRobotV22} from '../src/lesson-fields-v22.js';
 import {courseResultsMarkupV21,updateCourseResultsV21,recordCourseStopV21} from '../src/course-results-v21.js';
 import {labProgramSettingsV21} from '../src/course-lab-v21.js';
@@ -31,7 +34,7 @@ import {prepareSourceProgramV17,stepSourceProgramV17,resetSourceProgramV17} from
 import {normalizeManipulator,MANIPULATOR_PRESETS,setManipulatorTool,setManipulatorToolActive,setManipulatorSensorV20} from '../src/manipulator-v15.js';
 import {applyAuthoredFieldPatchV18,addAuthoredFieldObjectV18,cleanAuthoredFieldObjectV18} from '../src/field-authoring-v18.js';
 
-export const MAIN_DEPENDENCIES_V17=Object.freeze({normalizeProgramUiV17,flushProgramEditorsV25,getRobotCollisionEnvelope,studioObserverKindsV24,studioObserverVisibleV24,studioFieldDockCollapsedV24,programPreviewToggleMarkupV24,syncStudioLayoutV24,campusDefaultLessonV24,campusLessonDefinitionV24,prepareCampusRobotV24,createCampusLessonSceneV24,programLessonWorkspaceV24,generateProgramCodeV14,programCodeKeyV17,programSourceFingerprintV17,manipulatorSelectionPresetsV23,
+export const MAIN_DEPENDENCIES_V17=Object.freeze({PROGRAM_EXAMPLES_V21,programExampleDetailsV25,replaceProgramSourceV25,getRobotPusherPose,createPusherExperiment,normalizeProgramUiV17,flushProgramEditorsV25,getRobotCollisionEnvelope,studioObserverKindsV24,studioObserverVisibleV24,studioFieldDockCollapsedV24,programPreviewToggleMarkupV24,syncStudioLayoutV24,campusDefaultLessonV24,campusLessonDefinitionV24,prepareCampusRobotV24,createCampusLessonSceneV24,programLessonWorkspaceV24,generateProgramCodeV14,programCodeKeyV17,programSourceFingerprintV17,manipulatorSelectionPresetsV23,
  diagnostics:null,observationHeaderMarkupV23,updateObservationPanelsV23,createObservationPickerV23,studioHelpMarkupV23,manipulatorTaskLayoutV19,manipulatorTaskProgramV19,isRobotPoseLockedV19,resetMotorTelemetryV19,SMART_TCRT_AO_V19,
  normalizeDriveModelV17,templateProgramV17,templateProgramV19,templateFoamTaskV17,
  studentProjectTransportV17,sourceExecutionNoticeV17,prepareSourceProgramV17,stepSourceProgramV17,resetSourceProgramV17,

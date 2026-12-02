@@ -17,7 +17,7 @@ import {resetManipulatorTaskV17} from '../src/manipulator-task-runtime-v17.js';
 import {normalizeProgramV14,stepProgramV14,resetProgramV14,PROGRAM_LIMITS} from '../src/program-runtime-v14.js';
 import {programToScratchStateV15} from '../src/program-scratch-adapter-v15.js';
 import {scratchDomHarnessV17} from './scratch-dom-harness-v17.mjs';
-import {SLOT_LABELS,defaultRobotParts,kitParts,getComponent,normalizeRobot as normalizeCatalogRobot} from '../src/catalog.js';
+import {SLOT_LABELS,defaultRobotParts,kitParts,getComponent,getAssemblyIssues,normalizeRobot as normalizeCatalogRobot} from '../src/catalog.js';
 import {validateCustomParts,getCustomComponent} from '../src/custom-parts-v8.js';
 import {readAssemblySettings,migrateStarterLayoutV8} from '../src/layout-settings-v6.js';
 import {createFieldPresetV9,normalizeFieldObject} from '../src/field-catalog-v9.js';
@@ -49,11 +49,11 @@ function application(kind='articulated'){
  const state={name:'Manipulator QA',tab:'field',robot,robotProgramBank:{},sim:{},objects:[],lines:[],field:{width:1,depth:.8,border:false,start:{x:0,z:0,yaw:0}},circuit:{},program:normalizeProgramV14({control:'simple',workspace:{setup:[],loop:[]}}),view:{},layout:{previews:{program:['field','robot']}}};
  resetSimulation(state);const noop=()=>{};
  const context={...MAIN_DEPENDENCIES_V17,state,views:[],baselineObjects:[],clone:structuredClone,clamp:(value,min,max)=>Math.max(min,Math.min(max,Number(value)||0)),labels:{field:'Поле',robot:'Робот',electronics:'Электроника',program:'Программа'},
-  normalizeManipulator,createManipulatorConfig,MANIPULATOR_LIMITS,normalizeProgramV14,stepProgramV14,resetProgramV14,SLOT_LABELS,defaultRobotParts,kitParts,getComponent,normalizeCatalogRobot,validateCustomParts,getCustomComponent,readAssemblySettings,migrateStarterLayoutV8,createFieldPresetV9,normalizeFieldObject,normalizeFieldMark,normalizeFieldImage,invalidateSimulation,
+  normalizeManipulator,createManipulatorConfig,MANIPULATOR_LIMITS,normalizeProgramV14,stepProgramV14,resetProgramV14,SLOT_LABELS,defaultRobotParts,kitParts,getComponent,getAssemblyIssues,normalizeCatalogRobot,validateCustomParts,getCustomComponent,readAssemblySettings,migrateStarterLayoutV8,createFieldPresetV9,normalizeFieldObject,normalizeFieldMark,normalizeFieldImage,invalidateSimulation,
   checkpoint:noop,refreshViews:noop,renderToolbar:noop,renderInspector:noop,renderWorkspace:noop,updateMetrics:noop,markDirty:noop,toast:noop,pressed:new Set(),manual:{},fieldAudio:null,fieldUI:null,fieldManager:null,mainView:null,fieldCamera:'perspective',window:{Robotics3D:{resetSimulation}},uid:prefix=>prefix+'-fixture'};
  vm.createContext(context);
- const defaults=source.split('\n').filter(line=>line.startsWith('const defaultField=')||line.startsWith('const defaultLayout=')).join('\n');
- vm.runInContext(defaults+'\n'+['normalizeRobot','adaptRearSupport','compactRobot','projectData','validateProject','pause','stop','play','reset','programDriveStep','editManipulatorControlV18','loadFieldPreset'].map(actualFunction).join('\n'),context);
+ const defaults=source.split('\n').filter(line=>line.startsWith('const defaultField=')||line.startsWith('const defaultLayout=')||line.startsWith('const defaultSim=')).join('\n');
+ vm.runInContext(defaults+'\n'+['normalizeRobot','adaptRearSupport','compactRobot','projectData','validateProject','pause','stop','play','reset','programDriveStep','editManipulatorControlV18','prepareTaskProgramV25','prepareMobileTaskRobotV25','applyPreparedTaskV25','loadProgramTaskV25','loadCampusLessonV24','loadFieldPreset'].map(actualFunction).join('\n'),context);
  return context;
 }
 function taskApplication(kind,task){const app=application(kind);app.loadFieldPreset((kind.startsWith('arm-')?kind:'arm-'+kind)+(task==='transfer'?'':'-'+task),{confirmed:true,intent:'lesson'});return app;}
@@ -207,7 +207,7 @@ test('editor placement and a removed cube cannot complete sorting; drawing witho
  const draw=taskApplication('articulated','draw');draw.state.program.workspace.setup=draw.state.program.workspace.setup.filter(node=>node.type!=='asa_robot_tool_active'||node.fields.ACTIVE!=='ON');executeTask(draw);assert.deepEqual(draw.state.sim.penStrokes,[]);assert.equal(draw.state.sim.manipulatorTask,undefined);
 });
 
-const sources=['src/manipulator-v15.js','src/manipulator-ui-v15.js','src/manipulator-v16.css','src/manipulator-task-v17.js','src/manipulator-task-runtime-v17.js','src/manipulator-physics-v16.js','src/manipulator-fields-v21.js','src/field-catalog-v9.js','src/physics.js','src/main.js','src/program-runtime-v14.js','src/program-editor-v14.js','src/program-scratch-adapter-v15.js','src/scratch-workspace-v15.js','src/field-properties-v10.js','qa/main-dependencies-v17.mjs','qa/scratch-dom-harness-v17.mjs','qa/manipulator-v19.test.mjs','package-lock.json'];
+const sources=['src/robot-presets-v14.js','src/program-examples-v21.js','src/program-source-actions-v25.js','src/program-example-details-v25.js','src/manipulator-v15.js','src/manipulator-ui-v15.js','src/manipulator-v16.css','src/manipulator-task-v17.js','src/manipulator-task-runtime-v17.js','src/manipulator-physics-v16.js','src/manipulator-fields-v21.js','src/field-catalog-v9.js','src/physics.js','src/main.js','src/program-runtime-v14.js','src/program-editor-v14.js','src/program-scratch-adapter-v15.js','src/scratch-workspace-v15.js','src/field-properties-v10.js','qa/main-dependencies-v17.mjs','qa/scratch-dom-harness-v17.mjs','qa/manipulator-v19.test.mjs','package-lock.json'];
 const sha=path=>createHash('sha256').update(readFileSync(new URL('../'+path,import.meta.url))).digest('hex');
 const sourceSha256=Object.fromEntries(sources.map(path=>[path,sha(path)]));
 after(()=>{

@@ -18,13 +18,14 @@ import {prepareSourceProgramV17,stepSourceProgramV17} from '../src/program-sourc
 import {programCommandReferenceV17} from '../src/program-code-reference-v17.js';
 import {createProgramV14} from '../src/program-editor-v14.js';
 import {normalizeRobot,kitParts} from '../src/catalog.js';
+import {robotPresetConfig} from '../src/robot-presets-v14.js';
 import {createFieldPresetV9} from '../src/field-catalog-v9.js';
 import {createManipulatorConfig,getManipulatorPose,setManipulatorTool,setManipulatorToolActive,MANIPULATOR_LIMITS} from '../src/manipulator-v15.js';
 import {resetSimulation,stepSimulation} from '../src/physics.js';
 import {scratchDomHarnessV17} from './scratch-dom-harness-v17.mjs';
 
 const root=path.resolve(new URL('../',import.meta.url).pathname),temporary=fs.mkdtempSync(path.join(os.tmpdir(),'asa-program-v21-'));
-const files=['src/manipulator-inputs-v20.js','src/studio-input-controls-v21.js','src/studio-input-controls-v21.css','src/program-examples-v21.js','src/program-editor-v14.js','src/program-runtime-v14.js','src/program-ui-state-v17.js','src/program-student-policy-v17.js','src/program-source-compiler-v17.js','src/program-source-bridge-v17.js','src/program-source-runtime-v17.js','src/program-code-reference-v17.js','src/program-simple-v16.js','src/scratch-workspace-v15.js','src/physics.js','src/manipulator-v15.js','src/manipulator-physics-v16.js','src/robot-model.js','src/field-catalog-v9.js','src/course-lab-v21.js','src/field-zones-v17.js','src/main.js','qa/program-v21.test.mjs'];
+const files=['src/robot-presets-v14.js','src/program-source-actions-v25.js','src/program-example-details-v25.js','src/manipulator-inputs-v20.js','src/studio-input-controls-v21.js','src/studio-input-controls-v21.css','src/program-examples-v21.js','src/program-editor-v14.js','src/program-runtime-v14.js','src/program-ui-state-v17.js','src/program-student-policy-v17.js','src/program-source-compiler-v17.js','src/program-source-bridge-v17.js','src/program-source-runtime-v17.js','src/program-code-reference-v17.js','src/program-simple-v16.js','src/scratch-workspace-v15.js','src/physics.js','src/manipulator-v15.js','src/manipulator-physics-v16.js','src/robot-model.js','src/field-catalog-v9.js','src/course-lab-v21.js','src/field-zones-v17.js','src/main.js','qa/program-v21.test.mjs'];
 const sha=file=>crypto.createHash('sha256').update(fs.readFileSync(path.join(root,file))).digest('hex'),sourceSha256=Object.fromEntries(files.map(file=>[file,sha(file)]));
 const checks=[],failures=[],measurements={};
 const check=(name,fn)=>test(name,async()=>{try{await fn();checks.push(name);}catch(error){failures.push({name,error:error.message});throw error;}});
@@ -140,13 +141,20 @@ check('distance encoder and speed lessons stop from their own observations and c
   }
 });
 
-check('new editors remain empty until an explicit example choice and preserve the other language draft',()=>{
+check('new editors stay empty through example description and explicit program opening preserves Blocks and the other language',async()=>{
   let count=0;
-  for(const robot of [wheel(),...armConfigurations.map(arm)])for(const mode of ['cpp','python'])for(const control of ['simple','arduino']){
+  for(const robot of [robotPresetConfig('user'),...armConfigurations.map(arm)])for(const mode of ['cpp','python'])for(const control of ['simple','arduino']){
     const s={robot,sim:{running:false},program:normalizeProgramV14({mode,control,textStartMode:'blank',workspace:{version:1,setup:[],loop:[]}})};
     const other=programCodeKeyV17(s.program,robot,mode==='cpp'?'python':'cpp');s.program.codeDrafts[other]={text:'owner saved text',generatedFrom:''};
     const dom=new JSDOM('<main></main>',{pretendToBeVisual:true}),container=dom.window.document.querySelector('main'),editor=createProgramV14(container,{state:s,mountScratch:false,onChange:patch=>{s.program=normalizeProgramV14({...s.program,...patch.program});}});
-    try{assert.equal(editor.getCode(),'');assert.match(prepareSourceProgramV17(s).error,/Программа пуста/);container.querySelector('[data-action="examples"]').click();assert.equal(container.querySelector('.ps-examples').hidden,false);const choice=robot.manipulator?'arm-wave':'drive-ramp';container.querySelector('[data-example="'+choice+'"]').click();assert.ok(editor.getCode().length>20);assert.equal(prepareSourceProgramV17(s).ok,true);assert.equal(s.program.codeDrafts[other].text,'owner saved text');count++;}finally{editor.dispose();dom.window.close();}
+    try{
+      assert.equal(editor.getCode(),'');assert.match(prepareSourceProgramV17(s).error,/Программа пуста/);
+      const before=JSON.stringify(s.program),blocks=structuredClone(s.program.workspace);
+      container.querySelector('[data-action="examples"]').click();assert.equal(container.querySelector('.ps-examples').hidden,false);const choice=robot.manipulator?'arm-wave':'drive-ramp';container.querySelector('[data-example="'+choice+'"]').click();
+      assert.equal(JSON.stringify(s.program),before);assert.equal(editor.getCode(),'');assert.equal(container.querySelector('.ps-example-details').hidden,false);
+      container.querySelector('[data-example-action="program"]').click();await new Promise(resolve=>setTimeout(resolve,0));
+      assert.ok(editor.getCode().length>20);assert.equal(prepareSourceProgramV17(s).ok,true);assert.deepEqual(s.program.workspace,blocks);assert.equal(s.program.codeDrafts[other].text,'owner saved text');count++;
+    }finally{editor.dispose();dom.window.close();}
   }
   measurements.emptyAndExplicitEditors=count;
 });
