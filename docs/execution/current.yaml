@@ -13,7 +13,7 @@
       "summary": "Continue existing QUICK Draft PR #4 then sequential Issue #5 slices in cloud only. No user devices, no merge or deploy before required checks and fresh Sites source/parity."
     },
     "requirements": "https://github.com/spikeal8-maker/asa-robotics-studio/issues/5",
-    "checkpoint": "S4.2 implemented and scoped verified in this checkpoint. Durable Save/Discard/Cancel and source-only Undo/Redo protect independent work. Next S5 power, S6 measured performance, S7 final binding and full release checks."
+    "checkpoint": "S4.2 implemented, reviewed and scoped verified at 8dd3b36775b3c7019e7eda1b52f1501e5cf9e877. Next S5 power, S6 measured performance, S7 final binding and full release checks."
   },
   "program": {
     "controller": "root",
@@ -336,7 +336,6 @@
       },
       "S4.2": {
         "status": "verified",
-        "commitBinding": "Enclosing code checkpoint, exact SHA recorded by following metadata checkpoint",
         "buildSha256": "0c28cf5de28efe05b5b10cfafa4df32217cc6bcc20a609ae9050a550c2da411b",
         "sourceDigest": "1ec1aab98d6578ff1159d1cd6596cf8b1b39eef10abe4febc6a2b983a3c84a66",
         "evidence": "docs/execution/issue5-cloud/s4.2-checkpoint.json",
@@ -349,7 +348,8 @@
           "Whole browser import and full-task transitions are included in final integrated acceptance; actual import-handler tests pass.",
           "Performance cost of saved-state dirty comparison is being measured in S6.",
           "Exact final CI, repository gate, Sites parity, main and publication remain pending."
-        ]
+        ],
+        "commit": "8dd3b36775b3c7019e7eda1b52f1501e5cf9e877"
       }
     },
     "stateRepair": {
