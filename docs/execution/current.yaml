@@ -22,42 +22,50 @@
       {
         "id": "S1",
         "owner": "root",
-        "status": "verified"
+        "status": "ready_for_review",
+        "goal": "Закрепить компактную компоновку и доступность действий; проверить сохранение состояния при смене панелей."
       },
       {
         "id": "S2",
         "owner": "root",
-        "status": "not_started"
+        "status": "pending",
+        "goal": "Проверить и исправить визуал предметов и preview без изменения физических свойств."
       },
       {
         "id": "S3",
         "owner": "root",
-        "status": "not_started"
+        "status": "pending",
+        "goal": "Проверить и исправить существующий редактор, ввод, подсветку, диагностику и независимые источники."
       },
       {
         "id": "S4.1",
         "owner": "root",
-        "status": "not_started"
+        "status": "pending",
+        "goal": "Разделить выбор поля, открытие программы и явную загрузку полного учебного задания."
       },
       {
         "id": "S4.2",
         "owner": "root",
-        "status": "not_started"
+        "status": "pending",
+        "goal": "Защитить несохранённые изменения относительно последнего успешного сохранения и сохранить независимые источники."
       },
       {
         "id": "S5",
         "owner": "root",
-        "status": "not_started"
+        "status": "pending",
+        "goal": "Сохранить пользовательские выключатели и логические соединения при запуске и безопасном исполнении."
       },
       {
         "id": "S6",
         "owner": "root",
-        "status": "not_started"
+        "status": "pending",
+        "goal": "Измерить отзывчивость одинаковых сцен и исправить подтверждённые лишние пересборки и скрытую отрисовку."
       },
       {
         "id": "S7",
         "owner": "root",
-        "status": "not_started"
+        "status": "pending",
+        "goal": "Зафиксировать карту сохраняемых модулей, ресурсов и контрольных сцен для будущего переноса."
       }
     ]
   },
@@ -230,6 +238,12 @@
           "No merge, publication or owner acceptance."
         ]
       }
+    },
+    "stateRepair": {
+      "baselineCommit": "2e16bcdfb4271b42759a0fe4a7bb07d0d851ec16",
+      "defect": "Canonical preflight rejected all eight slices: missing goal and unsupported verified/not_started statuses.",
+      "change": "Restored existing schema: S1 ready_for_review, remaining slices pending; recorded implementation evidence and deployment blocker unchanged. No policy, validator or gate modifications.",
+      "independentReview": "/root/reviewer confirmed both causes and the minimal state-only repair."
     }
   },
   "nextAllowedTask": {
