@@ -13,7 +13,7 @@
       "summary": "Continue existing QUICK Draft PR #4 then sequential Issue #5 slices in cloud only. No user devices, no merge or deploy before required checks and fresh Sites source/parity."
     },
     "requirements": "https://github.com/spikeal8-maker/asa-robotics-studio/issues/5",
-    "checkpoint": "Implementation source snapshot 5a9f22aebb917eceff6c454fc4ab648a164566bb is frozen. S1–S6 saved; final real-UI/11 responsive cases and S7 preservation evidence are prepared for this checkpoint. The full local repository run completed all executable tests PASS but its final evidence step rejected governance/current.yaml after a concurrent checkpoint change; exact FAIL retained. Refresh only affected governance/evidence after state freeze; exact immutable-candidate CI and Sites parity/release remain required. Exact implementation CI 46872953103 on 5a9f22a completed SUCCESS; canonical full gate passed there. Local current-state governance/evidence refresh also PASS."
+    "checkpoint": "S1–S7 implementation and final UI/S7 evidence are saved in GitHub checkpoint 8ca3ff9b0f16b3b9a0b36872cb7709b762db93b0. Product source remains the exact successful 5a9f22a snapshot (digest 522784…). Existing Sites source b13dc8ce783f37eaea2154a2d0feb4c1cb5cbec0 is clean, pushed and archived with independent parity PASS. The former source-unavailable blocker is resolved by factual evidence. This metadata/release candidate still requires its own exact-SHA CI, final metadata parity, main integration and authorized existing-site publication; none is declared in advance."
   },
   "program": {
     "controller": "root",
@@ -64,7 +64,7 @@
       {
         "id": "S7",
         "owner": "root",
-        "status": "ready_for_review",
+        "status": "completed",
         "goal": "Зафиксировать карту сохраняемых модулей, ресурсов и контрольных сцен для будущего переноса."
       }
     ]
@@ -74,36 +74,24 @@
       "kind": "Sites",
       "baselineCommit": "b6bb095c19bd9cc7b2c55ac81292a2ce1804c45e",
       "projectId": "appgprj_6b0aed90b114819194190656ff1f8d00",
-      "lastObservedCommit": "88f8e09387c47dcf3e53ecaa87979a5702029d2a",
-      "lastObservedAt": "2026-12-02T11:50:50Z",
-      "observationMethod": "Fresh official Sites helper opening without source argument, authenticated ls-remote/fetch, FETCH_HEAD and clean HEAD verified. External receipt and canonical SAFE_TO_START preflight saved in sites-final-parity; candidate synchronization still pending."
+      "lastObservedCommit": "b13dc8ce783f37eaea2154a2d0feb4c1cb5cbec0",
+      "lastObservedAt": "2026-12-02T12:19:00Z",
+      "observationMethod": "Official Sites helper save/push/ls-remote verification; root and independent reviewer verified clean committed tree and exact archive. 1472 shared GitHub blobs and preserved hosting agree; source histories remain independent."
     },
     "githubMirror": {
       "repository": "spikeal8-maker/asa-robotics-studio",
       "baselineCommit": "b01342941aec3d30585884f94079f47814a071c6",
       "lastObservedCommit": "a78241b344da053aeee7b893f5c2ac236753a653",
       "policy": "Independent history; synchronize exact source blobs and main.html. dist is generated only in the Sites source checkout. Never rebase these histories onto each other.",
-      "observationMethod": "Fresh origin/main observed by canonical cloud preflight; candidate branch HEAD 5a9f22aebb917eceff6c454fc4ab648a164566bb contains main and QUICK.",
-      "lastObservedAt": "2026-12-02T12:03:31.283Z"
+      "observationMethod": "Canonical preflight freshly observed main a78241b344da053aeee7b893f5c2ac236753a653; candidate branch 8ca3ff9b0f16b3b9a0b36872cb7709b762db93b0 contains main and QUICK. Known work is limited to root parity/state evidence and independent review receipts.",
+      "lastObservedAt": "2026-12-02T12:20:58.361Z"
     },
     "upstreamRules": {
       "repository": "spikeal8-maker/asa-lab",
       "commit": "c63d19de69e63bcc9cb51e64ea35f3cabe600679"
     }
   },
-  "blocking": [
-    {
-      "id": "sites-source-unavailable",
-      "kind": "deployment_blocker",
-      "scope": "studio",
-      "blocks": [
-        "deploy",
-        "merge",
-        "release"
-      ],
-      "reason": "Existing Sites source HEAD, digest, parity and independent review must be verified before merge or publication."
-    }
-  ],
+  "blocking": [],
   "gates": {
     "required": [
       "gate:repository"
@@ -213,15 +201,15 @@
     "status": "in_progress",
     "ownerAcceptance": "NOT_RUN",
     "site": {
-      "status": "BLOCKED",
-      "reason": "Fresh existing Sites source/parity required; no merge or publication performed.",
+      "status": "PREPARED_NOT_PUBLISHED",
+      "reason": "Existing source/parity blocker factually resolved; final candidate CI, final metadata sync and explicit native publish remain outstanding.",
       "freshSource": {
-        "commit": "88f8e09387c47dcf3e53ecaa87979a5702029d2a",
+        "commit": "b13dc8ce783f37eaea2154a2d0feb4c1cb5cbec0",
         "workingTree": "clean",
-        "method": "official Sites helper opened existing source",
-        "parity": "PENDING exact clean candidate sync/build and independent review",
-        "observedAt": "2026-12-02T11:50:50Z",
-        "preflight": "SAFE_TO_START / EXTERNAL_RECEIPT / exit0 before sync"
+        "method": "official Sites helper save/push/archive followed by independent committed-tree/archive review",
+        "parity": "PASS for GitHub8ca3ff9:1472sharedpaths/710canonicalinputs/51requiredreports/4HTML; hosting and public audience unchanged",
+        "evidence": "docs/execution/issue5-cloud/sites-final-parity/",
+        "independentReview": "docs/execution/issue5-cloud/final-review/c1-sites-parity-review.json"
       }
     },
     "slices": {
@@ -395,6 +383,15 @@
           "Exact final gate/CI/Sites source parity/main/publication/owner acceptance pending."
         ],
         "repositoryGate": "FAIL: 12 legacy v21 authored-scene harness cases; separate repair prepared. No product failure established."
+      },
+      "S7": {
+        "status": "verified",
+        "implementationCommit": "5a9f22aebb917eceff6c454fc4ab648a164566bb",
+        "evidenceCheckpoint": "8ca3ff9b0f16b3b9a0b36872cb7709b762db93b0",
+        "map": "docs/execution/issue5-cloud/control-scenes-v25.json",
+        "summary": "246sourcebindings,317resources,13resource-setdigests,19controlscenes; actual UI and retained historical observations classified separately",
+        "review": "docs/execution/issue5-cloud/final-review/independent-s7-final-review.json",
+        "limits": "Transfer map only; no ASA Lab integration or owner acceptance."
       }
     },
     "stateRepair": {
@@ -416,7 +413,7 @@
       "sourceDigest": "522784856a801d849c6ed95d033961ab6e7f9f0f1dfc5f203c78af6f899a3af2",
       "buildSha256": "8ad907cf54970f3a51bf614c8d6766543c04a78525c4066841230bbbf023ef72",
       "mainSourceSha256": "dbd4d30395fd49fe58a5df457a80f66e35870b20945f9877dafc86ce0e664d1d",
-      "candidateCommit": "Enclosing evidence checkpoint; exact SHA is identified by GitHub history and subsequent release receipt, never fabricated inside its own commit.",
+      "candidateCommit": "Enclosing release-admission checkpoint, identified externally by GitHub commit and final CI; no self-referential SHA.",
       "localRepository": {
         "status": "FAIL",
         "runId": "2026-12-02T11-36-06-224Z-repository-17",
@@ -444,12 +441,30 @@
         "conclusion": "success",
         "url": "https://github.com/spikeal8-maker/asa-robotics-studio/actions/runs/46872953103",
         "scope": "Full canonical gate:repository on exact immutable implementation snapshot; upcoming evidence/release checkpoint remains separately checked."
+      },
+      "evidenceCheckpoint": "8ca3ff9b0f16b3b9a0b36872cb7709b762db93b0",
+      "sitesParity": {
+        "status": "PASS",
+        "review": "docs/execution/issue5-cloud/final-review/c1-sites-parity-review.json",
+        "sitesCommit": "b13dc8ce783f37eaea2154a2d0feb4c1cb5cbec0",
+        "githubCommit": "8ca3ff9b0f16b3b9a0b36872cb7709b762db93b0",
+        "finalMetadataSync": "PENDING after this checkpoint is saved"
       }
+    },
+    "sliceEvidenceIsHistorical": "S1–S6 records retain their original per-slice state; finalVerification and releasePreparation describe the integrated candidate.",
+    "releasePreparation": {
+      "status": "READY_FOR_FINAL_CANDIDATE_CI",
+      "evidenceCheckpoint": "8ca3ff9b0f16b3b9a0b36872cb7709b762db93b0",
+      "sitesPreparedCommit": "b13dc8ce783f37eaea2154a2d0feb4c1cb5cbec0",
+      "parityReview": "docs/execution/issue5-cloud/final-review/c1-sites-parity-review.json",
+      "packageReceipt": "docs/execution/issue5-cloud/sites-final-parity/c1-package-release.json",
+      "scope": "Product source/build unchanged. Enclosing checkpoint adds factual blocker resolution and receipts; its metadata must be copied to Sites and checked before release.",
+      "pipelineObservation": "C1 full CI46879024339 was still in_progress when this successor checkpoint was prepared; no C1 success claimed."
     }
   },
   "nextAllowedTask": {
     "scope": "studio",
-    "task": "Save reviewed final evidence/S7 and regenerate current-state governance/evidence; synchronize the clean candidate to existing Sites through exact blobs, obtain independent source/build parity review, then complete exact-SHA CI, authorized main integration and public release. Preserve active blocker until its facts are satisfied.",
+    "task": "Obtain successful canonical gate:repository CI of this exact release candidate; sync its metadata to the clean existing Sites source, verify committed source/build/archive parity, integrate the checked candidate into main without rewriting history, publish to the existing public site and verify the live field-only/power regressions. Record actual deployment separately; owner acceptance remains NOT_RUN.",
     "entrypoint": "START_HERE_FOR_AI.md",
     "currentState": "docs/execution/current.yaml"
   },
@@ -464,5 +479,25 @@
       "ciConclusion": "success",
       "evidence": "docs/execution/quick-review-cloud"
     }
-  }
+  },
+  "resolvedBlockers": [
+    {
+      "id": "sites-source-unavailable",
+      "kind": "deployment_blocker",
+      "scope": "studio",
+      "blocks": [
+        "deploy",
+        "merge",
+        "release"
+      ],
+      "reason": "Existing Sites source HEAD, digest, parity and independent review must be verified before merge or publication.",
+      "resolvedAt": "2026-12-02T12:23:19.014958+00:00",
+      "resolution": "Existing Sites source was freshly opened, exact GitHub candidate blobs copied, official build completed, source committed/pushed and archived, and independent content/committed-tree/archive parity review passed. Final release-candidate CI and unchanged-source metadata sync remain mandatory.",
+      "githubCommit": "8ca3ff9b0f16b3b9a0b36872cb7709b762db93b0",
+      "sitesCommit": "b13dc8ce783f37eaea2154a2d0feb4c1cb5cbec0",
+      "evidence": "docs/execution/issue5-cloud/sites-final-parity/",
+      "independentReview": "docs/execution/issue5-cloud/final-review/c1-sites-parity-review.json",
+      "independentReviewSha256": "7e0343d8c0ce78cffb0af0a0985d1a83204f2f32a28be34177db54dd793b1393"
+    }
+  ]
 }

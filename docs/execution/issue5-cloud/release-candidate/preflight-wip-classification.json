@@ -1,0 +1,74 @@
+{
+  "preflightMode": "RECOVERY_REQUIRED",
+  "exitCode": 2,
+  "remote": {
+    "status": "OBSERVED",
+    "head": "a78241b344da053aeee7b893f5c2ac236753a653",
+    "observedAt": "2026-12-02T12:20:58.361Z"
+  },
+  "git": {
+    "head": "8ca3ff9b0f16b3b9a0b36872cb7709b762db93b0",
+    "branch": "issue5/studio-ui-programs",
+    "originMain": "a78241b344da053aeee7b893f5c2ac236753a653",
+    "divergence": {
+      "localOnly": 20,
+      "remoteOnly": 0
+    },
+    "dirtyPaths": [
+      {
+        "status": "??",
+        "path": "dist/ASA-Robotics-Studio-v24.html"
+      },
+      {
+        "status": "??",
+        "path": "dist/ASA-Robotics-Studio.html"
+      },
+      {
+        "status": "??",
+        "path": "dist/__qa-guard.html"
+      },
+      {
+        "status": "??",
+        "path": "dist/__qa-passive.html"
+      },
+      {
+        "status": "??",
+        "path": "dist/index.html"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/final-review/c1-whitespace-classification.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/sites-final-parity/c1-committed-parity.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/sites-final-parity/c1-helper-receipt.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/sites-final-parity/c1-ignored-artifacts.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/sites-final-parity/c1-package-release.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/sites-final-parity/c1-sync-apply.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/sites-final-parity/c1-sync-built-verification.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/execution/issue5-cloud/sites-final-parity/c1-sync-plan.json"
+      }
+    ]
+  },
+  "classification": "All untracked work belongs to root Sites parity receipts, independent reviewer receipts, or generated preview dist. No unknown contribution, reset, clean, stash or history rewrite. Existing state blocker applied only to merge/deploy/release; this checkpoint is evidence work.",
+  "allowedNext": "Refresh governance/evidence for frozen current.yaml; independent review; exact-path commit/push; full final CI required"
+}

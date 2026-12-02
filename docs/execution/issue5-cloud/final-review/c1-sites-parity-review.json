@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/reviewer",
+  "reviewedAtUtc": "2026-12-02T12:22:38.102049+00:00",
+  "verdict": "SITES_COMMITTED_SOURCE_BUILD_AND_ARCHIVE_PARITY_PASS_PUBLICATION_PENDING",
+  "scope": "Independent read-only review of actual C1 blob synchronization/build followed by the official helper commit and both packaging artifacts. Publication and exact release-CI completion are not claimed.",
+  "sourceRoot": "/workspace/scratch/1433fe7b14d1/studio",
+  "targetRoot": "/workspace/scratch/1433fe7b14d1/sites-source/.sites-checkout",
+  "sourceCommit": "8ca3ff9b0f16b3b9a0b36872cb7709b762db93b0",
+  "targetParentAndInitialObservedHead": "88f8e09387c47dcf3e53ecaa87979a5702029d2a",
+  "finalObservedSitesCommit": "b13dc8ce783f37eaea2154a2d0feb4c1cb5cbec0",
+  "projectId": "appgprj_6b0aed90b114819194190656ff1f8d00",
+  "bindings": {
+    "/workspace/scratch/1433fe7b14d1/sites-parity-candidate/c1-sync-plan.json": {
+      "sha256": "a5428b7037989a6211e2ea8cdd0dbbd1b889a1635939fa0bc316f9a1269837dd",
+      "bytes": 1012100
+    },
+    "/workspace/scratch/1433fe7b14d1/sites-parity-candidate/c1-sync-apply.json": {
+      "sha256": "bf939b09853fa384d21e9966deafcf38679338ab5e0f8a9fd499f114ca1e585c",
+      "bytes": 99032
+    },
+    "/workspace/scratch/1433fe7b14d1/sites-parity-candidate/c1-sync-built-verification.json": {
+      "sha256": "66fc34dfa3908f8c0e0bfb2d48227d443adbaff304399f2bd818aca30d91bd49",
+      "bytes": 74551
+    },
+    "/workspace/scratch/1433fe7b14d1/sites-parity-candidate/c1-committed-parity.json": {
+      "sha256": "477a1c5b47eae9050acb2d07ccbecd405d8fd07af9df9939761a84be50ca8ad1",
+      "bytes": 600
+    },
+    "/workspace/scratch/1433fe7b14d1/sites-parity-candidate/blob-sync.py": {
+      "sha256": "6be691dc9b0ce196bba27fea5704236dc1de6acf71b4c1ebaba5029c589bf74c",
+      "bytes": 22674
+    },
+    "/workspace/scratch/1433fe7b14d1/sites-parity-candidate/c1-sites.tar.gz": {
+      "sha256": "0c89737b4bff650b9babf444a17f0de827b3c88b9c7b458b2f5ceaec019a20b3",
+      "bytes": 25236031
+    },
+    "/workspace/scratch/1433fe7b14d1/sites-parity-candidate/c1-package/ASA-Robotics-Studio-v24-release.json": {
+      "sha256": "5fb42593f01ba16813acf27c0d001aa223a836c87263943c58697e0ab8624c17",
+      "bytes": 2784
+    },
+    "/workspace/scratch/1433fe7b14d1/sites-parity-candidate/c1-package/ASA-Robotics-Studio-v24-source.zip": {
+      "sha256": "0b2627d2796e3a041842b8d9da05ad5cdbbcb0f6a805bd43e0e96b2121c433c7",
+      "bytes": 80382551
+    },
+    "/workspace/scratch/1433fe7b14d1/sites-parity-candidate/c1-package/ASA-Robotics-Studio-v24.html": {
+      "sha256": "8ad907cf54970f3a51bf614c8d6766543c04a78525c4066841230bbbf023ef72",
+      "bytes": 11557645
+    }
+  },
+  "planMaterialSha256": "dba1c29099cc5e78a1a4d4f18a17cc9bec6ae3c15b802bb6b1335a9c0e7a6885",
+  "workingCopyReview": {
+    "synchronizedPathsAndImmutableGitBlobsRead": 1472,
+    "targetByteAndModeDifferences": [],
+    "symlinkPaths": [],
+    "canonicalInputs": 710,
+    "canonicalSourceDigest": "522784856a801d849c6ed95d033961ab6e7f9f0f1dfc5f203c78af6f899a3af2",
+    "canonicalManifestsExactlyEqualAndStable": true,
+    "requiredReportsVerifiedAgainstActualTargetSources": 51,
+    "requiredReportsPassed": 51,
+    "reportFailures": [],
+    "html": {
+      "main.html": {
+        "sha256": "8ad907cf54970f3a51bf614c8d6766543c04a78525c4066841230bbbf023ef72",
+        "bytes": 11557645
+      },
+      "dist/index.html": {
+        "sha256": "8ad907cf54970f3a51bf614c8d6766543c04a78525c4066841230bbbf023ef72",
+        "bytes": 11557645
+      },
+      "dist/ASA-Robotics-Studio.html": {
+        "sha256": "8ad907cf54970f3a51bf614c8d6766543c04a78525c4066841230bbbf023ef72",
+        "bytes": 11557645
+      },
+      "dist/ASA-Robotics-Studio-v24.html": {
+        "sha256": "8ad907cf54970f3a51bf614c8d6766543c04a78525c4066841230bbbf023ef72",
+        "bytes": 11557645
+      }
+    },
+    "payloadDecodedBytes": 33968485,
+    "payloadDeclaredAndActualSha256": "d3471d94e7df3bc26ad26bd47ede405b776fd09cc1e4377e4f9d2e4dc97c5383",
+    "standaloneEvidenceSourceCount": 710,
+    "externalScriptTags": 0,
+    "workingDistContainsExactlyThreeDeclaredHtml": true,
+    "qaDistFiles": 0,
+    "hostingSha256": "bea82942e355df055c8a68b6cf46ea5a3e0b6a1ec196186b0c75d3c603b5f087",
+    "hostingBytesAndExpectedProjectPreserved": true,
+    "gitCommonDirsSeparate": true,
+    "initialTargetStatusEntries": 551,
+    "unexpectedInitialStatusPaths": []
+  },
+  "committedReview": {
+    "sitesCommit": "b13dc8ce783f37eaea2154a2d0feb4c1cb5cbec0",
+    "soleParent": "88f8e09387c47dcf3e53ecaa87979a5702029d2a",
+    "workingTreeClean": true,
+    "sourceGitTreePaths": 1473,
+    "sitesGitTreePaths": 1476,
+    "synchronizedPathsMatchSourceBlobAndMode": 1472,
+    "additionalPreservedHostingPathAlsoMatches": true,
+    "sourcePathsMissingFromTarget": [],
+    "sourceBlobOrModeDifferences": [],
+    "targetOnlyPaths": [
+      "dist/ASA-Robotics-Studio-v24.html",
+      "dist/ASA-Robotics-Studio.html",
+      "dist/index.html"
+    ],
+    "allFourCommittedHtmlMatchWorkingAndExpectedHash": true,
+    "remotePushOrigin": "Controller reported successful official helper push and source/archive completion. Reviewer read local Git objects and files; no independent network query was performed."
+  },
+  "deploymentArchive": {
+    "file": "/workspace/scratch/1433fe7b14d1/sites-parity-candidate/c1-sites.tar.gz",
+    "sha256": "0c89737b4bff650b9babf444a17f0de827b3c88b9c7b458b2f5ceaec019a20b3",
+    "bytes": 25236031,
+    "directories": [
+      "dist",
+      "dist/.openai"
+    ],
+    "regularFiles": [
+      "dist/.openai/hosting.json",
+      "dist/ASA-Robotics-Studio.html",
+      "dist/ASA-Robotics-Studio-v24.html",
+      "dist/index.html"
+    ],
+    "htmlSha256": "8ad907cf54970f3a51bf614c8d6766543c04a78525c4066841230bbbf023ef72",
+    "hostingSha256": "bea82942e355df055c8a68b6cf46ea5a3e0b6a1ec196186b0c75d3c603b5f087",
+    "allFileBytesMatchTarget": true,
+    "unexpectedPaths": [],
+    "links": [],
+    "qaFiles": []
+  },
+  "canonicalPackage": {
+    "receipt": "/workspace/scratch/1433fe7b14d1/sites-parity-candidate/c1-package/ASA-Robotics-Studio-v24-release.json",
+    "receiptSha256": "5fb42593f01ba16813acf27c0d001aa223a836c87263943c58697e0ab8624c17",
+    "commandExitZeroReportedByController": true,
+    "reviewerDidNotRerunPackager": true,
+    "recordedCommit": "b13dc8ce783f37eaea2154a2d0feb4c1cb5cbec0",
+    "browserCases": 11,
+    "checks": 193,
+    "checkScope": "Canonical v24 package aggregates required scoped reports; full repository CI remains separate.",
+    "sourceZipSha256": "0b2627d2796e3a041842b8d9da05ad5cdbbcb0f6a805bd43e0e96b2121c433c7",
+    "sourceZipBytes": 80382551,
+    "zipCommentEqualsSitesCommit": true,
+    "archivePrefix": "ASA-Robotics-Studio-v24-source/",
+    "zipFilesComparedToExactGitBlobs": 1476,
+    "zipMissingExtraDuplicateOrMismatchedPaths": [],
+    "sourceZipSymlinks": [],
+    "packagedHtmlMatchesExpected": true
+  },
+  "sequenceNote": "Initial working-copy PASS was sent before the helper changed HEAD. A write-time guard noticed the new HEAD and stopped before writing a provisional review. The requested committed-tree/archive review was completed next; both observed stages are recorded here.",
+  "remainingControllerStages": [
+    "Bind exact release/evidence checkpoint and required successful CI.",
+    "Use the reviewed existing Sites project/archive through the authorized publication flow and preserve its audience.",
+    "Verify the published version; record owner acceptance only after actual confirmation."
+  ],
+  "openFindings": [],
+  "notClaimed": [
+    "Published version verified",
+    "Owner acceptance",
+    "Physical touch-device, owner GPU or ASA Lab integration readiness"
+  ],
+  "reviewerActions": {
+    "sourceWrites": false,
+    "targetWrites": false,
+    "productTests": false,
+    "build": false,
+    "gitMutation": false,
+    "network": false,
+    "browser": false,
+    "onlyWrittenDocument": "docs/execution/issue5-cloud/final-review/c1-sites-parity-review.json"
+  }
+}

@@ -1,0 +1,2610 @@
+{
+  "kind": "Read-only content/build/evidence parity; separate final CI/preflight/review/publication still required",
+  "status": "PASS",
+  "sourceCommit": "8ca3ff9b0f16b3b9a0b36872cb7709b762db93b0",
+  "sitesObservedCommit": "88f8e09387c47dcf3e53ecaa87979a5702029d2a",
+  "commonSourceDigest": "522784856a801d849c6ed95d033961ab6e7f9f0f1dfc5f203c78af6f899a3af2",
+  "canonicalSourceParity": true,
+  "hostingPreserved": true,
+  "committedGithubMainHtmlMatchesSites": true,
+  "transportDriftOutsideValidation": [],
+  "stableDuringRead": true,
+  "unexpectedDistFiles": [],
+  "standalone": {
+    "status": "PASS",
+    "sha256": "8ad907cf54970f3a51bf614c8d6766543c04a78525c4066841230bbbf023ef72",
+    "bytes": 11557645,
+    "payloadSha256": "d3471d94e7df3bc26ad26bd47ede405b776fd09cc1e4377e4f9d2e4dc97c5383",
+    "sourceDigest": "522784856a801d849c6ed95d033961ab6e7f9f0f1dfc5f203c78af6f899a3af2",
+    "sourceCount": 710,
+    "committedArtifact": "CHECKED_BY_CI"
+  },
+  "requiredEvidence": [
+    {
+      "status": "PASS",
+      "path": "assets/validation/standalone-v17.json",
+      "checks": true,
+      "sourceCount": 710,
+      "sha256": "e071d094da5a8f0f7f200bf98792944abef3ed8eea3728ff74eed06590cf10e8"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/governance-v17.json",
+      "checks": 16,
+      "sourceCount": 23,
+      "sha256": "4867de0858f7fb2cf095ff0b44a76b4c4d9714977c3f4e82076d9ce61cf21e7f"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/field-v17.json",
+      "checks": 124,
+      "sourceCount": 115,
+      "sha256": "16171728766ea7ce216c6037dff78070929d26670e3ed8ab6dcf4346ba52c6a7"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/render-benchmark-v17.json",
+      "checks": null,
+      "sourceCount": 4,
+      "sha256": "59bfa414338e7532cd792e223a6d4f045862bb5e9ba1612f329d73794dafb39a"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/gpu-depth-v16.json",
+      "checks": true,
+      "sourceCount": 6,
+      "sha256": "33925202d6656f72b0d70be52ccc43b1df3f488cfc741350574c31ab42efa09f"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/robot-start-v18.json",
+      "checks": 29,
+      "sourceCount": 16,
+      "sha256": "08b609e31233fd085f4c0f63230d728a5e4930c54dbb09a5bdba119fcc0804e4"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/program-editor-v18.json",
+      "checks": 22,
+      "sourceCount": 9,
+      "sha256": "14f10ac7cbe4ee5010e1282bc748b8ca637044f2c34b253660854deba526f69a"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/analog-sensor-v18.json",
+      "checks": 13,
+      "sourceCount": 15,
+      "sha256": "f3382d48195766c3db892605dd523a555f725666e8d9187558f23a9486798e1a"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/field-inspector-v19.json",
+      "checks": 15,
+      "sourceCount": 15,
+      "sha256": "294ca456ac89f2cf4ee47a3bb9ea9f9f099318a00742ebeebbc9b779950e119c"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/terrain-v19.json",
+      "checks": 12,
+      "sourceCount": 21,
+      "sha256": "91b2e5b7341d05274a8a5ea75dc4c17c8df189ede38bdc841ba4e2edf7f3b650"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/program-learning-v19.json",
+      "checks": 12,
+      "sourceCount": 18,
+      "sha256": "a7631f91e386957c2979c1e7f399342bca635b3f64c19a1727de634ed6d8f6b0"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/robot-sensors-v19.json",
+      "checks": 7,
+      "sourceCount": 16,
+      "sha256": "72b0043f0db1c4632eea4262486e50dd8d0c7f1147cb51776c0df5ff0fa3e684"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/motor-telemetry-v19.json",
+      "checks": 5,
+      "sourceCount": 6,
+      "sha256": "87a554032e8d7eb3590defcbf73ba14fed02b049c782de9a980f9768a3656b82"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/manipulator-v19.json",
+      "checks": 17,
+      "sourceCount": 23,
+      "sha256": "91f720cb47ad2922ed789b63cb7679163022bb80806f4075b223dfdbf30f7ce0"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/studio-v19.json",
+      "checks": 68,
+      "sourceCount": 81,
+      "sha256": "da8db861b08496b345dab777e1319b8f41cbf2731ee4c370f924a76bdd19f3f4"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/catalog-render-v20.json",
+      "checks": 8,
+      "sourceCount": 17,
+      "sha256": "0ab1783fb73f33d7e19e1db6c2ef0ceb1c29940b2a762bfd89af2b0201e5bf9b"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/program-feedback-v20.json",
+      "checks": 19,
+      "sourceCount": 12,
+      "sha256": "ff0bec22c17b063a2f31d7db7855b061ff9186fbf32e6fd9911e5f2330ca8e4f"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/robot-feedback-v20.json",
+      "checks": 12,
+      "sourceCount": 28,
+      "sha256": "dd925447a66d0ed81dffee5f073bc9f02981653b067f1c37f2bf6e928684c0ed"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/course-v21.json",
+      "checks": 8,
+      "sourceCount": 11,
+      "sha256": "a9ce0c0be7904de49d881d2f0b78122f5f48d2ac72b9cf40335f406b5e0434f4"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/drawing-v21.json",
+      "checks": 3,
+      "sourceCount": 7,
+      "sha256": "7bb355371f9b24700cbf25996791c0d3b57fadf6a1970a4b45a34acbaaa7abb6"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/wheel-v21.json",
+      "checks": 8,
+      "sourceCount": 21,
+      "sha256": "6d8ed6238effff96df2ec5a57aac96a8598275b2a92321cd002e31d0e1e0b5ce"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/manipulator-v21.json",
+      "checks": 11,
+      "sourceCount": 12,
+      "sha256": "b9344c54acddb53a7346e6422ccf56c07a5a5cee54f68e339f75215fe2848003"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/program-v21.json",
+      "checks": 16,
+      "sourceCount": 26,
+      "sha256": "1f8b6d16128782c52b6f9548013afab8582e1936c925e393b8b9ae459e6278c4"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/performance-v21.json",
+      "checks": 1,
+      "sourceCount": 5,
+      "sha256": "0659e91e21220dacc00b2b5c1f82876d24cb310a3fe58fa9e6f330a7302cb0cb"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/program-lab-round-v21.json",
+      "checks": 1,
+      "sourceCount": 13,
+      "sha256": "76edab5e7acee1455465ed889e62209289e0bdc010b99a459712ac3e515edbc2"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/program-main-input-v21.json",
+      "checks": 27,
+      "sourceCount": 16,
+      "sha256": "51ed55171450ba428cfb883c09d4ecc905cd5c68545ecf2336fb9362fcb5e2f2"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/field-compact-v22.json",
+      "checks": 6,
+      "sourceCount": 9,
+      "sha256": "106588dd1117bb4df515722ec99b5c524ef9bc0540d6b7dc9ce3fb6f7057c7ed"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/lessons-v22.json",
+      "checks": 36,
+      "sourceCount": 24,
+      "sha256": "b9b1d8b6b5051d4d885fec0d0cd9c63a67835249dce47ca8be89feba2b6efd59"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/program-menu-v22.json",
+      "checks": 4,
+      "sourceCount": 16,
+      "sha256": "23d57b0086736c028f803bd29f4adb29f7e85a380f350511d2ed31fe57095351"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/input-inspector-v23.json",
+      "checks": 17,
+      "sourceCount": 25,
+      "sha256": "4ac6e376c74086c41e22d322d776fc4969a7b127cfb38c19a3e067b29a62aa47"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/program-ui-v23.json",
+      "checks": 14,
+      "sourceCount": 16,
+      "sha256": "ddf3e9fa03994a6ed0d920c12ba55b1d257908179719f0bfed85e23aeb4492a2"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/field-decals-v23.json",
+      "checks": 12,
+      "sourceCount": 15,
+      "sha256": "c5a761da8d7d129f9c822e2dc46df980c836ff216735d0f389bc69f30c8a2343"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/robot-choices-v23.json",
+      "checks": 7,
+      "sourceCount": 10,
+      "sha256": "349f935dba658271911743d8922668e8b37bd25ee5c51fa7a4fa331e37dcd70c"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/observation-panels-v23.json",
+      "checks": 10,
+      "sourceCount": 12,
+      "sha256": "b42fa8586e88968c60d2c1bc5b7e6363cb2fc93fdd5b4b1bfdc6747f0bb6d8c4"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/field-authoring-v24.json",
+      "checks": 7,
+      "sourceCount": 7,
+      "sha256": "8b36aaf3c94cc7461a90447981c665e684e6a53814ee9bbf76226809e3fe0c14"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/catalog-v24.json",
+      "checks": 5,
+      "sourceCount": 5,
+      "sha256": "1daed0d842ec2f7e18b104c8bd2a7d8cbb5de96ac69c86f3fc20c84f343d32a6"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/terrain-drive-v24.json",
+      "checks": 19,
+      "sourceCount": 15,
+      "sha256": "68fb5245b45698fd9d2876cbff1649a5a192a955e9104ff00a218f08623233dd"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/lessons-v24.json",
+      "checks": true,
+      "sourceCount": 32,
+      "sha256": "5d39718b68f5a63ba9247d0657873b2eff6c1506204a9eaa770e1a1255d306ec"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/program-editor-v24.json",
+      "checks": 34,
+      "sourceCount": 40,
+      "sha256": "844ee47117576b5009e1154c0b762fac4c12abc8219bd1a131a37d8ce70de231"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/source-diagnostics-v24.json",
+      "checks": 8,
+      "sourceCount": 8,
+      "sha256": "360009497817f6b2cd31ca099df3375c0303b9f7e8a5706cdacff9781596c1c7"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/field-toolbar-v24.json",
+      "checks": 6,
+      "sourceCount": 19,
+      "sha256": "2357d4f081141396d0a16fbe79030900d563dfbe590cfc3a712b818e4d8d20ad"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/program-input-v24.json",
+      "checks": 8,
+      "sourceCount": 14,
+      "sha256": "24ba077d07c7a855a54e87b32b422920a332d3345422687424c0f4add795b9f3"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/studio-layout-v24.json",
+      "checks": 9,
+      "sourceCount": 4,
+      "sha256": "97dbaf25dbb08f2897cd71398a2f37dbdf5dea1b239d1779be783fe123cdfbf5"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/program-example-details-v25.json",
+      "checks": 13,
+      "sourceCount": 32,
+      "sha256": "d188f90dcf30e0cb5942b501f21101f82e5f87d9016dfcb8b99d85c05a2b14e0"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/program-source-actions-v25.json",
+      "checks": 10,
+      "sourceCount": 4,
+      "sha256": "12ff153a9e9b9d5386facb51eeb789dad5464ca0efe25dc29921a46fd6b48a66"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/program-action-ui-v25.json",
+      "checks": 12,
+      "sourceCount": 6,
+      "sha256": "fc7a5fe6844d72e2115e8588bd0d0d30530bb2150bc00d36636666a4b654675d"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/project-saved-state-v25.json",
+      "checks": 21,
+      "sourceCount": 3,
+      "sha256": "ca154b9b6a75e092ef35b714b7e47fbeece7587e79c97cbe9eaa998fa8bc3023"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/project-transitions-v25.json",
+      "checks": 15,
+      "sourceCount": 8,
+      "sha256": "61da4c26c928b4bb592003c9abb5180a5336f04508666f13cbc97291aa2563c0"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/field-transitions-v25.json",
+      "checks": 16,
+      "sourceCount": 6,
+      "sha256": "fc6518974e4c3ab69036fab225e077a6f2db73362c02850a618851a84a05150a"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/power-v25.json",
+      "checks": 20,
+      "sourceCount": 5,
+      "sha256": "6b7f9ed2eff3d9c6c7d6824527b31369376e1137365f552e3c54665941484e94"
+    },
+    {
+      "status": "PASS",
+      "path": "assets/validation/project-dirty-performance-v25.json",
+      "checks": 12,
+      "sourceCount": 23,
+      "sha256": "e8675f8b10cb2ce2b2f5e85ca39d43d25c0e07acd4eae93c0ad1717d01ecc2b9"
+    }
+  ],
+  "githubStatus": [
+    {
+      "status": "??",
+      "path": "dist/ASA-Robotics-Studio-v24.html"
+    },
+    {
+      "status": "??",
+      "path": "dist/ASA-Robotics-Studio.html"
+    },
+    {
+      "status": "??",
+      "path": "dist/__qa-guard.html"
+    },
+    {
+      "status": "??",
+      "path": "dist/__qa-passive.html"
+    },
+    {
+      "status": "??",
+      "path": "dist/index.html"
+    }
+  ],
+  "sitesStatus": [
+    {
+      "status": " M",
+      "path": ".gitignore"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/analog-sensor-v18.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/basketball-v16.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/catalog-render-v20.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/catalog-v24.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/controls-v14.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/course-v21.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/courses-v11.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/courses-v13.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/diagnostics-v17.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/drawing-v21.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/editor-images-v13.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/editor-recovery-v17.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/editor-v10.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/editor-v11.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/editor-v12.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/editor-v24.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/electronics-v15.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/field-authoring-v24.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/field-compact-v22.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/field-decals-v23.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/field-image-v13.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/field-inspector-v19.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/field-interaction-v10.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/field-physics-v11.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/field-properties-v10.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/field-toolbar-v24.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/field-ui-v17.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/field-v10.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/field-v11.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/field-v12.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/field-v13.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/field-v14.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/field-v15.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/field-v16.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/field-v17.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/field-v9.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/field-world-v14.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/fields-v12.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/governance-v17.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/gpu-depth-v16.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/image-sensors-v13.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/input-inspector-v23.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/lessons-v22.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/lessons-v24.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/line-follow-v17.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/manipulator-v15.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/manipulator-v16.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/manipulator-v19.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/manipulator-v21.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/motor-telemetry-v19.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/observation-panels-v23.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/performance-v21.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/physics-v12.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/physics-v15.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/physics-v16.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/physics-v17.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/previews-v14.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/program-editor-v18.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/program-editor-v24.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/program-feedback-v20.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/program-input-v24.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/program-lab-round-v21.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/program-learning-v19.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/program-main-input-v21.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/program-menu-v22.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/program-scratch-v15.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/program-simple-v16.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/program-ui-v17.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/program-ui-v23.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/program-v14.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/program-v21.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/pusher-v9.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/reference-drive-v13.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/render-benchmark-v17.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/render-quality-v17.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/render-v12.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/rendering-v15.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/rendering-v16.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/robot-choices-v23.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/robot-feedback-v20.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/robot-sensors-v19.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/robot-start-v18.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/scene-v11.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/source-diagnostics-v24.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/standalone-v17.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/studio-layout-v24.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/studio-v19.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/terrain-drive-v24.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/terrain-v19.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/text-runtime-v17.json"
+    },
+    {
+      "status": " M",
+      "path": "assets/validation/wheel-v21.json"
+    },
+    {
+      "status": " M",
+      "path": "dist/ASA-Robotics-Studio-v24.html"
+    },
+    {
+      "status": " M",
+      "path": "dist/ASA-Robotics-Studio.html"
+    },
+    {
+      "status": " M",
+      "path": "dist/index.html"
+    },
+    {
+      "status": " M",
+      "path": "docs/delivery/gates.json"
+    },
+    {
+      "status": " M",
+      "path": "docs/delivery/surfaces.json"
+    },
+    {
+      "status": " M",
+      "path": "docs/execution/current.yaml"
+    },
+    {
+      "status": " M",
+      "path": "main.html"
+    },
+    {
+      "status": " M",
+      "path": "package.json"
+    },
+    {
+      "status": " M",
+      "path": "qa/actuators-v7.test.mjs"
+    },
+    {
+      "status": " M",
+      "path": "qa/catalog-v24.test.mjs"
+    },
+    {
+      "status": " M",
+      "path": "qa/courses-v11.test.mjs"
+    },
+    {
+      "status": " M",
+      "path": "qa/editor-images-v13.test.mjs"
+    },
+    {
+      "status": " M",
+      "path": "qa/editor-recovery-v17.test.mjs"
+    },
+    {
+      "status": " M",
+      "path": "qa/editor-v10.test.mjs"
+    },
+    {
+      "status": " M",
+      "path": "qa/editor-v11.test.mjs"
+    },
+    {
+      "status": " M",
+      "path": "qa/editor-v12.test.mjs"
+    },
+    {
+      "status": " M",
+      "path": "qa/empty-assembly-v8.test.mjs"
+    },
+    {
+      "status": " M",
+      "path": "qa/field-toolbar-v24.test.mjs"
+    },
+    {
+      "status": " M",
+      "path": "qa/fields-v12.test.mjs"
+    },
+    {
+      "status": " M",
+      "path": "qa/main-dependencies-v17.mjs"
+    },
+    {
+      "status": " M",
+      "path": "qa/make-responsive-harness-v24.mjs"
+    },
+    {
+      "status": " M",
+      "path": "qa/manipulator-v19.test.mjs"
+    },
+    {
+      "status": " M",
+      "path": "qa/previews-v14.test.mjs"
+    },
+    {
+      "status": " M",
+      "path": "qa/program-editor-v24.test.mjs"
+    },
+    {
+      "status": " M",
+      "path": "qa/program-learning-v19.test.mjs"
+    },
+    {
+      "status": " M",
+      "path": "qa/program-main-input-v21.test.mjs"
+    },
+    {
+      "status": " M",
+      "path": "qa/program-menu-v22.test.mjs"
+    },
+    {
+      "status": " M",
+      "path": "qa/program-ui-v17.test.mjs"
+    },
+    {
+      "status": " M",
+      "path": "qa/program-ui-v23.test.mjs"
+    },
+    {
+      "status": " M",
+      "path": "qa/program-v21.test.mjs"
+    },
+    {
+      "status": " M",
+      "path": "qa/responsive-layout-v24.json"
+    },
+    {
+      "status": " M",
+      "path": "qa/robot-start-v18.test.mjs"
+    },
+    {
+      "status": " M",
+      "path": "src/component-preview.js"
+    },
+    {
+      "status": " M",
+      "path": "src/electronics-view-v14.js"
+    },
+    {
+      "status": " M",
+      "path": "src/field-catalog-v9.js"
+    },
+    {
+      "status": " M",
+      "path": "src/field-feedback-v12.js"
+    },
+    {
+      "status": " M",
+      "path": "src/field-library-v12.js"
+    },
+    {
+      "status": " M",
+      "path": "src/field-manager-ui-v12.js"
+    },
+    {
+      "status": " M",
+      "path": "src/field-ui-v9.js"
+    },
+    {
+      "status": " M",
+      "path": "src/field-v12.css"
+    },
+    {
+      "status": " M",
+      "path": "src/main.js"
+    },
+    {
+      "status": " M",
+      "path": "src/manipulator-physics-v16.js"
+    },
+    {
+      "status": " M",
+      "path": "src/observation-panels-v23.js"
+    },
+    {
+      "status": " M",
+      "path": "src/physics.js"
+    },
+    {
+      "status": " M",
+      "path": "src/program-editor-v14.js"
+    },
+    {
+      "status": " M",
+      "path": "src/program-example-library-v24.css"
+    },
+    {
+      "status": " M",
+      "path": "src/program-examples-v21.js"
+    },
+    {
+      "status": " M",
+      "path": "src/project-shortcuts-v17.js"
+    },
+    {
+      "status": " M",
+      "path": "src/scene.js"
+    },
+    {
+      "status": " M",
+      "path": "src/studio-compact-v22.css"
+    },
+    {
+      "status": " M",
+      "path": "src/studio-layout-v24.css"
+    },
+    {
+      "status": "??",
+      "path": "assets/validation/field-transitions-v25.json"
+    },
+    {
+      "status": "??",
+      "path": "assets/validation/power-v25.json"
+    },
+    {
+      "status": "??",
+      "path": "assets/validation/program-action-ui-v25.json"
+    },
+    {
+      "status": "??",
+      "path": "assets/validation/program-example-details-v25.json"
+    },
+    {
+      "status": "??",
+      "path": "assets/validation/program-source-actions-v25.json"
+    },
+    {
+      "status": "??",
+      "path": "assets/validation/project-dirty-performance-v25.json"
+    },
+    {
+      "status": "??",
+      "path": "assets/validation/project-saved-state-v25.json"
+    },
+    {
+      "status": "??",
+      "path": "assets/validation/project-transitions-v25.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/README.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/acceptance.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/ci-qa-repair-v17/README.RU.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/ci-qa-repair-v17/before-product-manifest.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/ci-qa-repair-v17/editor-recovery-v17.before.mjs"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/ci-qa-repair-v17/editor-recovery-v17.full-gate-failure.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/ci-qa-repair-v17/full-gate-failure-summary.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/ci-qa-repair-v17/qa-repair.patch"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/ci-qa-repair-v17/repair.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/ci-qa-repair-v17/s7-source-binding.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/ci-qa-repair-v21/README.RU.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/ci-qa-repair-v21/before-product-manifest.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/ci-qa-repair-v21/full-gate-failure-summary.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/ci-qa-repair-v21/preflight.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/ci-qa-repair-v21/program-main-input-v21.before.mjs"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/ci-qa-repair-v21/program-main-input-v21.full-gate-failure.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/ci-qa-repair-v21/qa-repair.patch"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/ci-qa-repair-v21/repair.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/ci-qa-repair-v21/s7-source-binding.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/ci-qa-repair/applied-repair.patch"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/ci-qa-repair/candidate-files.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/ci-qa-repair/ci-failure-excerpts.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/ci-qa-repair/focused-command.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/ci-qa-repair/independent-review.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/ci-qa-repair/preflight.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/ci-qa-repair/qa-extraction-repair.patch"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/ci-qa-repair/receipt.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/ci-qa-repair/recovery-classification.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/ci-qa-repair/source-change.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/cloud-source-recovery.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/control-scenes-v25.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-checkpoint/focused-results.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-checkpoint/implementation-ci.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-checkpoint/wip-classification.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/README.RU.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/candidate-source-manifest.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/capture-final-gate.mjs"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/github-ci-observations.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/events.jsonl"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/result.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/source-manifest.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/analog-sensor-v18.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/catalog-render-v20.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/catalog-v24.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/course-v21.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/drawing-v21.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/field-authoring-v24.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/field-compact-v22.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/field-decals-v23.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/field-inspector-v19.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/field-toolbar-v24.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/field-transitions-v25.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/field-v17.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/governance-v17.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/gpu-depth-v16.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/input-inspector-v23.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/lessons-v22.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/lessons-v24.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/manipulator-v19.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/manipulator-v21.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/motor-telemetry-v19.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/observation-panels-v23.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/performance-v21.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/power-v25.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/program-action-ui-v25.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/program-editor-v18.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/program-editor-v24.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/program-example-details-v25.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/program-feedback-v20.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/program-input-v24.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/program-lab-round-v21.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/program-learning-v19.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/program-main-input-v21.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/program-menu-v22.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/program-source-actions-v25.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/program-ui-v23.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/program-v21.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/project-dirty-performance-v25.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/project-saved-state-v25.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/project-transitions-v25.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/render-benchmark-v17.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/robot-choices-v23.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/robot-feedback-v20.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/robot-sensors-v19.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/robot-start-v18.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/source-diagnostics-v24.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/standalone-v17.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/studio-layout-v24.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/studio-v19.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/terrain-drive-v24.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/terrain-v19.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-2026-12-02T11-36-06-224Z-repository-17/validation/wheel-v21.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/local-gate-binding.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-gates/package-manifest.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-responsive/README.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-responsive/current-build-record.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-responsive/handoff.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-responsive/historical-responsive-layout-v24-5a9f22a.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-responsive/independent-review.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-responsive/live-server-suffix.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-responsive/preflight-command.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-responsive/preflight.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-responsive/raw-cases.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-responsive/receipt.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-responsive/results-presence.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-responsive/screenshot-manifest.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-responsive/screenshots/final-320-field.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-responsive/screenshots/final-gallery-1280.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-responsive/screenshots/final-gallery-768.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-responsive/screenshots/final-narrow-balls-large.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-responsive/screenshots/final-narrow-balls.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-responsive/screenshots/final-narrow-blocks.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-responsive/screenshots/final-narrow-book-preview.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-responsive/screenshots/final-wide-campus.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-responsive/screenshots/final-wide-program-campus.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-responsive/source-binding.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-responsive/validate_report.py"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-responsive/validation-command.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-responsive/validation.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-review/hash-manifest.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-review/independent-metadata-review.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-review/independent-s7-final-review.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-review/independent-ui-review.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-review/independent-ui-review.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui-fixtures/UI-GUIDE.RU.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui-fixtures/final-ui-arm-articulated-long.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui-fixtures/final-ui-arm-articulated.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui-fixtures/final-ui-arm-parallel.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui-fixtures/final-ui-n20.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui-fixtures/final-ui-tt.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui-fixtures/generate-fixtures.mjs"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui-fixtures/harness-risk-scan.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui-fixtures/manifest.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui-fixtures/preflight.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui-fixtures/preparation-receipt.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui-fixtures/reference-local-arm-articulated-long.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui-fixtures/reference-local-arm-articulated.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui-fixtures/reference-local-arm-parallel.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui-fixtures/reference-local-n20.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui-fixtures/reference-local-tt.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/README.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-after-fulltask-save.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-arm-Cpp-Arduino.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-arm-Cpp-simple.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-arm-Python-Arduino.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-arm-Python-simple.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-arm-draw-ink.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-arm-draw-run.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-arm-draw-source.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-arm-return.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-arm-saved.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-blocks-arduino-reopened.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-blocks-arduino.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-blocks-simple-reopened.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-blocks-simple.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-blocks-undo.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-cpp-error.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-family-cancel.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-fulltask-discard-after.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-fulltask-discard-guard.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-fulltask-discard-reopened-field.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-fulltask-discard-reopened-source.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-fulltask-savefailure-error.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-fulltask-savefailure-guard.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-fulltask-savefailure-retained-image.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-fulltask-savefailure-retained-source.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-image-line.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-image-loaded.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-image-native-size.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-image-native-transform.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-image-reopened-source.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-image-reopened.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-image-transform.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-long-Cpp-Arduino.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-long-Cpp-simple.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-long-Python-Arduino.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-long-Python-simple.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-long-result.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-mobile-arduino-cpp.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-mobile-arduino-python.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-mobile-simple-cpp.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-n20-mobile-bank.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-narrow-balls.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-narrow-block-add.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-narrow-block-undo.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-new-Blocks-Arduino.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-new-Cpp-Arduino.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-new-Cpp-simple.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-new-Python-Arduino.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-new-Python-simple.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-new-blocks-simple.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-new-field-settings.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-new-start.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-outgoing-reopened.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-parallel-Cpp-Arduino.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-parallel-Cpp-simple.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-parallel-Python-Arduino.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-parallel-Python-simple.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-parallel-draw-ink.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-parallel-draw-load.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-parallel-draw-run.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-parallel-python.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-results-narrow.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-tt-mobile-bank.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-wheel-after-field.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-wheel-before-field.ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/book-journey.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/book-journey.raw.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/copy-manifest.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/guard-qa-page.html"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/historical-evidence.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/historical-s5-to-final.patch"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/journeys.raw.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/manifest.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/new-project.raw.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/preflight-command.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/preflight.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/program-bank-markers.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/screenshots/final-arm-draw.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/screenshots/final-book-reopened.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/screenshots/final-book-rotated-saved.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/screenshots/final-image-edited.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/screenshots/final-image-reopened.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/screenshots/final-long-cubes.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/screenshots/final-narrow-results.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/screenshots/final-new-start.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/screenshots/final-parallel-draw.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/screenshots/final-ui-fulltask-confirm.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/screenshots/s6-candidate-book-undo.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/source-binding.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/validation-command.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/validation.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/final-ui/verify_evidence.py"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s1-before-narrow-tabs.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s1-before-narrow-tabs.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s1-code-gate.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s1-final-320.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s1-final-desktop.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s1-final-gallery-320.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s1-final-manual.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s1-layout-final.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s2-balls-desktop.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s2-balls-desktop.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s3-code-gate.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s3-desktop.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s3-editor-rejection-before.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s3-final-desktop.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s3-narrow.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s3-ui.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s4.1-checkpoint.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s4.1-ci-followup.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s4.1-code-gate.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s4.1-example-narrow.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s4.1-summary-final-ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s4.1-summary-final.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s4.1-task-desktop.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s4.1-ui.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s4.1-wip-classification.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s4.2-checkpoint.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s4.2-code-gate.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s4.2-save-decision-desktop.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s4.2-save-decision-narrow.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s4.2-storage-failure-ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s4.2-storage-failure.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s4.2-ui-final.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s4.2-ui-first.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s4.2-wip-classification.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s5-aux-off-running-ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s5-aux-off-running.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s5-checkpoint.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s5-code-gate.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s5-fixture-classification.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s5-import-disconnected-running.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s5-import-disconnected.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s5-import-running-ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s5-main-off-running-ax.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s5-main-off-running.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s5-prototype-patch-manifest.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s5-prototype-power-after.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s5-prototype-power-before.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s5-prototype-source-manifest.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s5-ui-import.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s5-ui-power.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s5-wip-classification.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-browser/README.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-browser/analysis-verification.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-browser/baseline-selection.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-browser/baseline-summary.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-browser/baseline-summary.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-browser/candidate-browser-code-gate.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-browser/candidate-browser-source-manifest.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-browser/candidate-copy-receipt.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-browser/candidate-current-build-record.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-browser/candidate-current-source-manifest.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-browser/candidate-final.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-browser/candidate-live-server-suffix.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-browser/candidate-partial-16-pairing.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-browser/candidate-partial-16.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-browser/candidate-provenance.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-browser/candidate-source-copy-receipt.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-browser/compare.py"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-browser/final-comparison-verification.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-browser/final-interpretation.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-browser/independent-analysis-review.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-browser/independent-final-review.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-browser/paired-comparison.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-browser/paired-comparison.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-browser/preparation-receipt.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-browser/raw-copy-receipt.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-browser/reviewer-s6-passive-study.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-browser/s6-baseline-campus-drag-confirmed.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-browser/s6-baseline-campus-drag.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-browser/s6-baseline-empty-drag-after.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-browser/s6-baseline-empty-drag-before.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-browser/s6-baseline-empty-drag-confirmed.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-browser/s6-baseline-final.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-browser/s6-baseline-lab-drag.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-browser/s6-candidate-campus-drag.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-browser/s6-candidate-empty-drag.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-browser/s6-candidate-lab-drag.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-browser/test_compare.py"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-browser/verify_candidate_provenance.py"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-checkpoint.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-code-cost/HANDOFF.RU.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-code-cost/RUN-REPRODUCTION.RU.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-code-cost/baseline-provenance.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-code-cost/commit-binding.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-code-cost/compare.mjs"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-code-cost/comparison-raw.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-code-cost/comparison-report.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-code-cost/evidence-copy-verification.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-code-cost/existing-guard-report.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-code-cost/existing-guard.test.mjs"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-code-cost/handoff-artifacts.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-code-cost/harness.mjs"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-code-cost/independent-review.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-code-cost/integrated-manifest.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-code-cost/integrated-review.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-code-cost/integrated-tests.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-code-cost/observed-live-server-suffix.txt"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-code-cost/optimization-manifest.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-code-cost/optimization-regression.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-code-cost/optimization-regression.mjs"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-code-cost/optimization.patch"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-code-cost/provenance.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-code-cost/replay-smoke.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-code-cost/restoration.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-code-cost/restore-snapshots.py"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-fixtures/campus-v24-drag.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-fixtures/campus-v24.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-fixtures/empty-drag.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-fixtures/empty.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-fixtures/lab-drag.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-fixtures/lab.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-fixtures/manifest.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-repository-gate-result.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-transport-repair.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/s6-wip-classification.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/sites-final-parity/official-opening-remote-receipt.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/sites-final-parity/preflight-before-sync.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/sites-final-preparation/admission-checklist.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/sites-final-preparation/connector-observation.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/sites-final-preparation/local-observation.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/sites-final-preparation/plan-5a9f22a-command.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/sites-final-preparation/plan-5a9f22a-readonly.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/sites-final-preparation/plan-command.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/sites-final-preparation/preflight-command.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/sites-final-preparation/preflight.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/sites-final-preparation/receipt.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/sites-final-preparation/wip-classification.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/issue5-cloud/studio-preservation-map-v25.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/quick-review-cloud/README.md"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/quick-review-cloud/quick-after-gallery.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/quick-review-cloud/quick-arm-sort.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/quick-review-cloud/quick-balls-phone-end.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/quick-review-cloud/quick-balls-phone-start.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/quick-review-cloud/quick-before-gallery.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/quick-review-cloud/quick-browser-journeys.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/quick-review-cloud/quick-code-reopened.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/quick-review-cloud/quick-custom-robot-reopened.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/quick-review-cloud/quick-empty-perspective.jpg"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/quick-review-cloud/repository-gate.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/quick01-browser/browser-report.json"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/quick01-browser/desktop-balls.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/quick01-browser/desktop-perspective.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/quick01-browser/desktop-top.png"
+    },
+    {
+      "status": "??",
+      "path": "docs/execution/quick01-browser/mobile-balls.png"
+    },
+    {
+      "status": "??",
+      "path": "qa/field-transitions-v25.test.mjs"
+    },
+    {
+      "status": "??",
+      "path": "qa/power-v25.test.mjs"
+    },
+    {
+      "status": "??",
+      "path": "qa/program-action-ui-v25.test.mjs"
+    },
+    {
+      "status": "??",
+      "path": "qa/program-example-details-v25.test.mjs"
+    },
+    {
+      "status": "??",
+      "path": "qa/program-source-actions-v25.test.mjs"
+    },
+    {
+      "status": "??",
+      "path": "qa/project-dirty-harness-v25.mjs"
+    },
+    {
+      "status": "??",
+      "path": "qa/project-dirty-performance-v25.test.mjs"
+    },
+    {
+      "status": "??",
+      "path": "qa/project-saved-state-v25.test.mjs"
+    },
+    {
+      "status": "??",
+      "path": "qa/project-transitions-v25.test.mjs"
+    },
+    {
+      "status": "??",
+      "path": "src/program-example-details-v25.js"
+    },
+    {
+      "status": "??",
+      "path": "src/program-source-actions-v25.js"
+    },
+    {
+      "status": "??",
+      "path": "src/project-confirmation-v25.js"
+    },
+    {
+      "status": "??",
+      "path": "src/project-saved-state-v25.js"
+    }
+  ],
+  "releaseAcceptance": "NOT_CLAIMED"
+}

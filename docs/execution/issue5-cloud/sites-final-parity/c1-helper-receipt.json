@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-02T12:20:12.804352+00:00",
+  "project_id": "appgprj_6b0aed90b114819194190656ff1f8d00",
+  "githubCandidate": "8ca3ff9b0f16b3b9a0b36872cb7709b762db93b0",
+  "source": {
+    "method": "Official Sites site-workflow.mjs; complete opening result and credential supplied through hidden stdin",
+    "commit_sha": "b13dc8ce783f37eaea2154a2d0feb4c1cb5cbec0",
+    "pushedAndRemoteVerifiedByHelper": true,
+    "workingTree": "clean",
+    "gitHistoriesRemainSeparate": true
+  },
+  "build": {
+    "method": "Official install-dependencies.mjs then build-site.mjs",
+    "installationExitCode": 0,
+    "buildExitCode": 0,
+    "sourceDigest": "522784856a801d849c6ed95d033961ab6e7f9f0f1dfc5f203c78af6f899a3af2",
+    "htmlSha256": "8ad907cf54970f3a51bf614c8d6766543c04a78525c4066841230bbbf023ef72"
+  },
+  "publication": "NOT_RUN",
+  "audience": "public; unchanged access revision 2",
+  "archive": {
+    "path": "/workspace/scratch/1433fe7b14d1/sites-parity-candidate/c1-sites.tar.gz",
+    "bytes": 25236031,
+    "sha256": "0c89737b4bff650b9babf444a17f0de827b3c88b9c7b458b2f5ceaec019a20b3"
+  },
+  "ignoredEvidence": "17 exact immutable GitHub-tracked logs staged explicitly by an ordered command inside official helper; no .gitignore or helper change",
+  "scopeVerification": "Initial C1 --verify-plan omitted generated dist preview paths and exited 2. Classified all five generated paths explicitly; rerun exit0. Neither plan validation is a release gate.",
+  "whitespace": "C1 staged diff --check exit2 was not stopped by controller orchestration before pushing. Independent review classified all 93 findings as exact raw evidence across 22 paths, with zero authored/source defects; the raw FAIL remains recorded. No normalisation or weakening of gates."
+}

@@ -1,0 +1,900 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/reviewer",
+  "reviewedAtUtc": "2026-12-02T12:16:07.869935+00:00",
+  "verdict": "ALL_WHITESPACE_FINDINGS_CLASSIFIED_AS_IMMUTABLE_EVIDENCE_OR_EXACT_DIFF_FORMAT",
+  "scope": "Read-only classification of every git diff --check finding in committed5a9-to-C1 range; this is not a PASS of that command or a release authorization.",
+  "command": [
+    "git",
+    "diff",
+    "--check",
+    "5a9f22aebb917eceff6c454fc4ab648a164566bb",
+    "8ca3ff9b0f16b3b9a0b36872cb7709b762db93b0"
+  ],
+  "base": "5a9f22aebb917eceff6c454fc4ab648a164566bb",
+  "candidate": "8ca3ff9b0f16b3b9a0b36872cb7709b762db93b0",
+  "exitCode": 2,
+  "stdoutSha256": "0ef9f9ad22e397c31971921763664dd6e791577b9f77b6f547ee8dc6f3c5f90c",
+  "stdoutBytes": 11947,
+  "stderr": "",
+  "stdoutExactUtf8": "docs/execution/issue5-cloud/final-responsive/live-server-suffix.txt:1: trailing whitespace.\n+<!-- Code injected by live-server -->\r\ndocs/execution/issue5-cloud/final-responsive/live-server-suffix.txt:2: trailing whitespace.\n+<script type=\"text/javascript\">\r\ndocs/execution/issue5-cloud/final-responsive/live-server-suffix.txt:3: trailing whitespace.\n+\t// <![CDATA[  <-- For SVG support\r\ndocs/execution/issue5-cloud/final-responsive/live-server-suffix.txt:4: trailing whitespace.\n+\tif ('WebSocket' in window) {\r\ndocs/execution/issue5-cloud/final-responsive/live-server-suffix.txt:5: trailing whitespace.\n+\t\t(function() {\r\ndocs/execution/issue5-cloud/final-responsive/live-server-suffix.txt:6: trailing whitespace.\n+\t\t\tfunction refreshCSS() {\r\ndocs/execution/issue5-cloud/final-responsive/live-server-suffix.txt:7: trailing whitespace.\n+\t\t\t\tvar sheets = [].slice.call(document.getElementsByTagName(\"link\"));\r\ndocs/execution/issue5-cloud/final-responsive/live-server-suffix.txt:8: trailing whitespace.\n+\t\t\t\tvar head = document.getElementsByTagName(\"head\")[0];\r\ndocs/execution/issue5-cloud/final-responsive/live-server-suffix.txt:9: trailing whitespace.\n+\t\t\t\tfor (var i = 0; i < sheets.length; ++i) {\r\ndocs/execution/issue5-cloud/final-responsive/live-server-suffix.txt:10: trailing whitespace.\n+\t\t\t\t\tvar elem = sheets[i];\r\ndocs/execution/issue5-cloud/final-responsive/live-server-suffix.txt:11: trailing whitespace.\n+\t\t\t\t\thead.removeChild(elem);\r\ndocs/execution/issue5-cloud/final-responsive/live-server-suffix.txt:12: trailing whitespace.\n+\t\t\t\t\tvar rel = elem.rel;\r\ndocs/execution/issue5-cloud/final-responsive/live-server-suffix.txt:13: trailing whitespace.\n+\t\t\t\t\tif (elem.href && typeof rel != \"string\" || rel.length == 0 || rel.toLowerCase() == \"stylesheet\") {\r\ndocs/execution/issue5-cloud/final-responsive/live-server-suffix.txt:14: trailing whitespace.\n+\t\t\t\t\t\tvar url = elem.href.replace(/(&|\\?)_cacheOverride=\\d+/, '');\r\ndocs/execution/issue5-cloud/final-responsive/live-server-suffix.txt:15: trailing whitespace.\n+\t\t\t\t\t\telem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());\r\ndocs/execution/issue5-cloud/final-responsive/live-server-suffix.txt:16: trailing whitespace.\n+\t\t\t\t\t}\r\ndocs/execution/issue5-cloud/final-responsive/live-server-suffix.txt:17: trailing whitespace.\n+\t\t\t\t\thead.appendChild(elem);\r\ndocs/execution/issue5-cloud/final-responsive/live-server-suffix.txt:18: trailing whitespace.\n+\t\t\t\t}\r\ndocs/execution/issue5-cloud/final-responsive/live-server-suffix.txt:19: trailing whitespace.\n+\t\t\t}\r\ndocs/execution/issue5-cloud/final-responsive/live-server-suffix.txt:20: trailing whitespace.\n+\t\t\tvar protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';\r\ndocs/execution/issue5-cloud/final-responsive/live-server-suffix.txt:21: trailing whitespace.\n+\t\t\tvar address = protocol + window.location.host + window.location.pathname + '/ws';\r\ndocs/execution/issue5-cloud/final-responsive/live-server-suffix.txt:22: trailing whitespace.\n+\t\t\tvar socket = new WebSocket(address);\r\ndocs/execution/issue5-cloud/final-responsive/live-server-suffix.txt:23: trailing whitespace.\n+\t\t\tsocket.onmessage = function(msg) {\r\ndocs/execution/issue5-cloud/final-responsive/live-server-suffix.txt:24: trailing whitespace.\n+\t\t\t\tif (msg.data == 'reload') window.location.reload();\r\ndocs/execution/issue5-cloud/final-responsive/live-server-suffix.txt:25: trailing whitespace.\n+\t\t\t\telse if (msg.data == 'refreshcss') refreshCSS();\r\ndocs/execution/issue5-cloud/final-responsive/live-server-suffix.txt:26: trailing whitespace.\n+\t\t\t};\r\ndocs/execution/issue5-cloud/final-responsive/live-server-suffix.txt:27: trailing whitespace.\n+\t\t\tconsole.log('Live reload enabled.');\r\ndocs/execution/issue5-cloud/final-responsive/live-server-suffix.txt:28: trailing whitespace.\n+\t\t})();\r\ndocs/execution/issue5-cloud/final-responsive/live-server-suffix.txt:29: trailing whitespace.\n+\t}\r\ndocs/execution/issue5-cloud/final-responsive/live-server-suffix.txt:30: trailing whitespace.\n+\t// ]]>\r\ndocs/execution/issue5-cloud/final-responsive/live-server-suffix.txt:31: trailing whitespace.\n+</script>\r\ndocs/execution/issue5-cloud/final-ui/ax/final-ui-fulltask-discard-guard.ax.txt:44: trailing whitespace.\n+\t\t\t\t\t\t220 AXListMarker • \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-fulltask-discard-guard.ax.txt:47: trailing whitespace.\n+\t\t\t\t\t\t223 AXListMarker • \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-fulltask-discard-guard.ax.txt:50: trailing whitespace.\n+\t\t\t\t\t\t226 AXListMarker • \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-fulltask-savefailure-error.ax.txt:4: trailing whitespace.\n+\t\t3 text Экран \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-fulltask-savefailure-error.ax.txt:14: trailing whitespace.\n+\t\t13 text Сборка \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-fulltask-savefailure-error.ax.txt:19: trailing whitespace.\n+\t\t18 text Сценарий \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-fulltask-savefailure-guard.ax.txt:4: trailing whitespace.\n+\t\t3 text Экран \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-fulltask-savefailure-guard.ax.txt:14: trailing whitespace.\n+\t\t13 text Сборка \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-fulltask-savefailure-guard.ax.txt:19: trailing whitespace.\n+\t\t18 text Сценарий \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-fulltask-savefailure-guard.ax.txt:34: trailing whitespace.\n+\t\t\t\t\t\t395 AXListMarker • \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-fulltask-savefailure-retained-image.ax.txt:4: trailing whitespace.\n+\t\t3 text Экран \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-fulltask-savefailure-retained-image.ax.txt:14: trailing whitespace.\n+\t\t13 text Сборка \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-fulltask-savefailure-retained-image.ax.txt:19: trailing whitespace.\n+\t\t18 text Сценарий \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-fulltask-savefailure-retained-source.ax.txt:4: trailing whitespace.\n+\t\t3 text Экран \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-fulltask-savefailure-retained-source.ax.txt:14: trailing whitespace.\n+\t\t13 text Сборка \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-fulltask-savefailure-retained-source.ax.txt:19: trailing whitespace.\n+\t\t18 text Сценарий \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-image-loaded.ax.txt:4: trailing whitespace.\n+\t\t3 text Экран \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-image-loaded.ax.txt:14: trailing whitespace.\n+\t\t13 text Сборка \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-image-loaded.ax.txt:19: trailing whitespace.\n+\t\t18 text Сценарий \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-image-native-size.ax.txt:4: trailing whitespace.\n+\t\t3 text Экран \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-image-native-size.ax.txt:14: trailing whitespace.\n+\t\t13 text Сборка \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-image-native-size.ax.txt:19: trailing whitespace.\n+\t\t18 text Сценарий \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-image-native-transform.ax.txt:4: trailing whitespace.\n+\t\t3 text Экран \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-image-native-transform.ax.txt:14: trailing whitespace.\n+\t\t13 text Сборка \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-image-native-transform.ax.txt:19: trailing whitespace.\n+\t\t18 text Сценарий \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-image-reopened-source.ax.txt:4: trailing whitespace.\n+\t\t3 text Экран \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-image-reopened-source.ax.txt:14: trailing whitespace.\n+\t\t13 text Сборка \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-image-reopened-source.ax.txt:19: trailing whitespace.\n+\t\t18 text Сценарий \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-image-reopened.ax.txt:4: trailing whitespace.\n+\t\t3 text Экран \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-image-reopened.ax.txt:14: trailing whitespace.\n+\t\t13 text Сборка \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-image-reopened.ax.txt:19: trailing whitespace.\n+\t\t18 text Сценарий \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-image-transform.ax.txt:4: trailing whitespace.\n+\t\t3 text Экран \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-image-transform.ax.txt:14: trailing whitespace.\n+\t\t13 text Сборка \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-image-transform.ax.txt:19: trailing whitespace.\n+\t\t18 text Сценарий \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-mobile-simple-cpp.ax.txt:4: trailing whitespace.\n+\t\t3 text Экран \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-mobile-simple-cpp.ax.txt:14: trailing whitespace.\n+\t\t13 text Сборка \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-mobile-simple-cpp.ax.txt:19: trailing whitespace.\n+\t\t18 text Сценарий \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-new-Blocks-Arduino.ax.txt:4: trailing whitespace.\n+\t\t3 text Экран \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-new-Blocks-Arduino.ax.txt:14: trailing whitespace.\n+\t\t13 text Сборка \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-new-Blocks-Arduino.ax.txt:19: trailing whitespace.\n+\t\t18 text Сценарий \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-new-Cpp-Arduino.ax.txt:4: trailing whitespace.\n+\t\t3 text Экран \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-new-Cpp-Arduino.ax.txt:14: trailing whitespace.\n+\t\t13 text Сборка \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-new-Cpp-Arduino.ax.txt:19: trailing whitespace.\n+\t\t18 text Сценарий \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-new-Cpp-simple.ax.txt:4: trailing whitespace.\n+\t\t3 text Экран \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-new-Cpp-simple.ax.txt:14: trailing whitespace.\n+\t\t13 text Сборка \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-new-Cpp-simple.ax.txt:19: trailing whitespace.\n+\t\t18 text Сценарий \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-new-Python-Arduino.ax.txt:4: trailing whitespace.\n+\t\t3 text Экран \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-new-Python-Arduino.ax.txt:14: trailing whitespace.\n+\t\t13 text Сборка \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-new-Python-Arduino.ax.txt:19: trailing whitespace.\n+\t\t18 text Сценарий \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-new-Python-simple.ax.txt:4: trailing whitespace.\n+\t\t3 text Экран \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-new-Python-simple.ax.txt:14: trailing whitespace.\n+\t\t13 text Сборка \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-new-Python-simple.ax.txt:19: trailing whitespace.\n+\t\t18 text Сценарий \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-new-blocks-simple.ax.txt:4: trailing whitespace.\n+\t\t3 text Экран \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-new-blocks-simple.ax.txt:14: trailing whitespace.\n+\t\t13 text Сборка \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-new-blocks-simple.ax.txt:19: trailing whitespace.\n+\t\t18 text Сценарий \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-new-field-settings.ax.txt:4: trailing whitespace.\n+\t\t3 text Экран \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-new-field-settings.ax.txt:14: trailing whitespace.\n+\t\t13 text Сборка \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-new-field-settings.ax.txt:19: trailing whitespace.\n+\t\t18 text Сценарий \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-new-start.ax.txt:4: trailing whitespace.\n+\t\t3 text Экран \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-new-start.ax.txt:14: trailing whitespace.\n+\t\t13 text Сборка \ndocs/execution/issue5-cloud/final-ui/ax/final-ui-new-start.ax.txt:19: trailing whitespace.\n+\t\t18 text Сценарий \ndocs/execution/issue5-cloud/final-ui/historical-s5-to-final.patch:51: trailing whitespace.\n+ \n",
+  "summary": {
+    "files": 22,
+    "findings": 93,
+    "type": "trailing whitespace",
+    "categories": {
+      "suffixFindings": 31,
+      "axFindings": 61,
+      "patchFindings": 1
+    },
+    "rawAxFiles": 20,
+    "authoredMistakesFound": 0,
+    "unclassifiedFindings": 0,
+    "changedPaths": 300,
+    "changedCanonicalSourcePaths": []
+  },
+  "files": [
+    {
+      "path": "docs/execution/issue5-cloud/final-responsive/live-server-suffix.txt",
+      "category": "OBSERVED_HTTP_SUFFIX_BYTE_COPY",
+      "count": 31,
+      "sha256": "0c3f0d2ef9db6c6e9578eab3ec38d159d9e4fc17b8de8cd20ea2cc38aa703359",
+      "bytes": 1228,
+      "originalBytesMatch": true,
+      "lineCategoryVerified": true,
+      "findings": [
+        {
+          "line": 1,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "<!-- Code injected by live-server -->\r\n"
+        },
+        {
+          "line": 2,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "<script type=\"text/javascript\">\r\n"
+        },
+        {
+          "line": 3,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t// <![CDATA[  <-- For SVG support\r\n"
+        },
+        {
+          "line": 4,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\tif ('WebSocket' in window) {\r\n"
+        },
+        {
+          "line": 5,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t(function() {\r\n"
+        },
+        {
+          "line": 6,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t\tfunction refreshCSS() {\r\n"
+        },
+        {
+          "line": 7,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t\t\tvar sheets = [].slice.call(document.getElementsByTagName(\"link\"));\r\n"
+        },
+        {
+          "line": 8,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t\t\tvar head = document.getElementsByTagName(\"head\")[0];\r\n"
+        },
+        {
+          "line": 9,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t\t\tfor (var i = 0; i < sheets.length; ++i) {\r\n"
+        },
+        {
+          "line": 10,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t\t\t\tvar elem = sheets[i];\r\n"
+        },
+        {
+          "line": 11,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t\t\t\thead.removeChild(elem);\r\n"
+        },
+        {
+          "line": 12,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t\t\t\tvar rel = elem.rel;\r\n"
+        },
+        {
+          "line": 13,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t\t\t\tif (elem.href && typeof rel != \"string\" || rel.length == 0 || rel.toLowerCase() == \"stylesheet\") {\r\n"
+        },
+        {
+          "line": 14,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t\t\t\t\tvar url = elem.href.replace(/(&|\\?)_cacheOverride=\\d+/, '');\r\n"
+        },
+        {
+          "line": 15,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t\t\t\t\telem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());\r\n"
+        },
+        {
+          "line": 16,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t\t\t\t}\r\n"
+        },
+        {
+          "line": 17,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t\t\t\thead.appendChild(elem);\r\n"
+        },
+        {
+          "line": 18,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t\t\t}\r\n"
+        },
+        {
+          "line": 19,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t\t}\r\n"
+        },
+        {
+          "line": 20,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t\tvar protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';\r\n"
+        },
+        {
+          "line": 21,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t\tvar address = protocol + window.location.host + window.location.pathname + '/ws';\r\n"
+        },
+        {
+          "line": 22,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t\tvar socket = new WebSocket(address);\r\n"
+        },
+        {
+          "line": 23,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t\tsocket.onmessage = function(msg) {\r\n"
+        },
+        {
+          "line": 24,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t\t\tif (msg.data == 'reload') window.location.reload();\r\n"
+        },
+        {
+          "line": 25,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t\t\telse if (msg.data == 'refreshcss') refreshCSS();\r\n"
+        },
+        {
+          "line": 26,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t\t};\r\n"
+        },
+        {
+          "line": 27,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t\tconsole.log('Live reload enabled.');\r\n"
+        },
+        {
+          "line": 28,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t})();\r\n"
+        },
+        {
+          "line": 29,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t}\r\n"
+        },
+        {
+          "line": 30,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t// ]]>\r\n"
+        },
+        {
+          "line": 31,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "</script>\r\n"
+        }
+      ],
+      "provenance": {
+        "original": "docs/execution/issue5-cloud/s6-browser/candidate-live-server-suffix.txt",
+        "originalCommit": "5a9f22aebb917eceff6c454fc4ab648a164566bb",
+        "meaning": "All31 flagged lines end CRLF in the byte-exact observed server suffix; normalization changes response provenance.",
+        "reconstructedHttpSha256": "bf9626146d06aa1642435e964e08da0b4f738a40c1d9ba17cd38f4cd2c24cb99",
+        "reconstructedHttpBytes": 11558857
+      }
+    },
+    {
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-fulltask-discard-guard.ax.txt",
+      "category": "RAW_AX_BYTE_COPY",
+      "count": 3,
+      "sha256": "6488d7111e0eac4c358a14c1afdd6b444a1881c6588933adfd1ce338a218f642",
+      "bytes": 3481,
+      "originalBytesMatch": true,
+      "lineCategoryVerified": true,
+      "findings": [
+        {
+          "line": 44,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t\t\t\t\t220 AXListMarker • \n"
+        },
+        {
+          "line": 47,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t\t\t\t\t223 AXListMarker • \n"
+        },
+        {
+          "line": 50,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t\t\t\t\t226 AXListMarker • \n"
+        }
+      ],
+      "provenance": {
+        "original": "/workspace/shared/final-ui-fulltask-discard-guard.ax.txt",
+        "manifest": "docs/execution/issue5-cloud/final-ui/copy-manifest.json",
+        "manifestSha256": "1fd600af667911a5a798742daa51db213f275e19a9ce695c602f4457e10b560b",
+        "meaning": "Trailing spaces are in exact native accessibility snapshots, not newly authored prose."
+      }
+    },
+    {
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-fulltask-savefailure-error.ax.txt",
+      "category": "RAW_AX_BYTE_COPY",
+      "count": 3,
+      "sha256": "1e416a378d657b1852d144903d09b202daaf73b2deaab6aa5492f46e34c2d527",
+      "bytes": 23254,
+      "originalBytesMatch": true,
+      "lineCategoryVerified": true,
+      "findings": [
+        {
+          "line": 4,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t3 text Экран \n"
+        },
+        {
+          "line": 14,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t13 text Сборка \n"
+        },
+        {
+          "line": 19,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t18 text Сценарий \n"
+        }
+      ],
+      "provenance": {
+        "original": "/workspace/shared/final-ui-fulltask-savefailure-error.ax.txt",
+        "manifest": "docs/execution/issue5-cloud/final-ui/copy-manifest.json",
+        "manifestSha256": "1fd600af667911a5a798742daa51db213f275e19a9ce695c602f4457e10b560b",
+        "meaning": "Trailing spaces are in exact native accessibility snapshots, not newly authored prose."
+      }
+    },
+    {
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-fulltask-savefailure-guard.ax.txt",
+      "category": "RAW_AX_BYTE_COPY",
+      "count": 4,
+      "sha256": "606d3eb9cc646f5a30f80916cffff652bff642e454a60871e44fd6b3166ee6e8",
+      "bytes": 2401,
+      "originalBytesMatch": true,
+      "lineCategoryVerified": true,
+      "findings": [
+        {
+          "line": 4,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t3 text Экран \n"
+        },
+        {
+          "line": 14,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t13 text Сборка \n"
+        },
+        {
+          "line": 19,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t18 text Сценарий \n"
+        },
+        {
+          "line": 34,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t\t\t\t\t395 AXListMarker • \n"
+        }
+      ],
+      "provenance": {
+        "original": "/workspace/shared/final-ui-fulltask-savefailure-guard.ax.txt",
+        "manifest": "docs/execution/issue5-cloud/final-ui/copy-manifest.json",
+        "manifestSha256": "1fd600af667911a5a798742daa51db213f275e19a9ce695c602f4457e10b560b",
+        "meaning": "Trailing spaces are in exact native accessibility snapshots, not newly authored prose."
+      }
+    },
+    {
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-fulltask-savefailure-retained-image.ax.txt",
+      "category": "RAW_AX_BYTE_COPY",
+      "count": 3,
+      "sha256": "d4aabcb5187e6d0b67be99e2e1ecfe78891ecbe74ca5111b53aa0869bf98213a",
+      "bytes": 13762,
+      "originalBytesMatch": true,
+      "lineCategoryVerified": true,
+      "findings": [
+        {
+          "line": 4,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t3 text Экран \n"
+        },
+        {
+          "line": 14,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t13 text Сборка \n"
+        },
+        {
+          "line": 19,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t18 text Сценарий \n"
+        }
+      ],
+      "provenance": {
+        "original": "/workspace/shared/final-ui-fulltask-savefailure-retained-image.ax.txt",
+        "manifest": "docs/execution/issue5-cloud/final-ui/copy-manifest.json",
+        "manifestSha256": "1fd600af667911a5a798742daa51db213f275e19a9ce695c602f4457e10b560b",
+        "meaning": "Trailing spaces are in exact native accessibility snapshots, not newly authored prose."
+      }
+    },
+    {
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-fulltask-savefailure-retained-source.ax.txt",
+      "category": "RAW_AX_BYTE_COPY",
+      "count": 3,
+      "sha256": "901c48b8d69ff93697efccc8beb76caefb9f6f46eb052608562411b6ae0d40e2",
+      "bytes": 7328,
+      "originalBytesMatch": true,
+      "lineCategoryVerified": true,
+      "findings": [
+        {
+          "line": 4,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t3 text Экран \n"
+        },
+        {
+          "line": 14,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t13 text Сборка \n"
+        },
+        {
+          "line": 19,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t18 text Сценарий \n"
+        }
+      ],
+      "provenance": {
+        "original": "/workspace/shared/final-ui-fulltask-savefailure-retained-source.ax.txt",
+        "manifest": "docs/execution/issue5-cloud/final-ui/copy-manifest.json",
+        "manifestSha256": "1fd600af667911a5a798742daa51db213f275e19a9ce695c602f4457e10b560b",
+        "meaning": "Trailing spaces are in exact native accessibility snapshots, not newly authored prose."
+      }
+    },
+    {
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-image-loaded.ax.txt",
+      "category": "RAW_AX_BYTE_COPY",
+      "count": 3,
+      "sha256": "27b82ea4159d21830ace91ade0f1eb16cea9e299c02057f009f1ae3e12178e01",
+      "bytes": 13613,
+      "originalBytesMatch": true,
+      "lineCategoryVerified": true,
+      "findings": [
+        {
+          "line": 4,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t3 text Экран \n"
+        },
+        {
+          "line": 14,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t13 text Сборка \n"
+        },
+        {
+          "line": 19,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t18 text Сценарий \n"
+        }
+      ],
+      "provenance": {
+        "original": "/workspace/shared/final-ui-image-loaded.ax.txt",
+        "manifest": "docs/execution/issue5-cloud/final-ui/copy-manifest.json",
+        "manifestSha256": "1fd600af667911a5a798742daa51db213f275e19a9ce695c602f4457e10b560b",
+        "meaning": "Trailing spaces are in exact native accessibility snapshots, not newly authored prose."
+      }
+    },
+    {
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-image-native-size.ax.txt",
+      "category": "RAW_AX_BYTE_COPY",
+      "count": 3,
+      "sha256": "acce4dd1f863719763018bfecf931a29a81386fc9f250c2fa038b3c7372a6229",
+      "bytes": 13626,
+      "originalBytesMatch": true,
+      "lineCategoryVerified": true,
+      "findings": [
+        {
+          "line": 4,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t3 text Экран \n"
+        },
+        {
+          "line": 14,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t13 text Сборка \n"
+        },
+        {
+          "line": 19,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t18 text Сценарий \n"
+        }
+      ],
+      "provenance": {
+        "original": "/workspace/shared/final-ui-image-native-size.ax.txt",
+        "manifest": "docs/execution/issue5-cloud/final-ui/copy-manifest.json",
+        "manifestSha256": "1fd600af667911a5a798742daa51db213f275e19a9ce695c602f4457e10b560b",
+        "meaning": "Trailing spaces are in exact native accessibility snapshots, not newly authored prose."
+      }
+    },
+    {
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-image-native-transform.ax.txt",
+      "category": "RAW_AX_BYTE_COPY",
+      "count": 3,
+      "sha256": "7831833ea9b55a35d67f88780f75e8b942efdcfd3fee0165dab4acc7e9d0ee5b",
+      "bytes": 13624,
+      "originalBytesMatch": true,
+      "lineCategoryVerified": true,
+      "findings": [
+        {
+          "line": 4,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t3 text Экран \n"
+        },
+        {
+          "line": 14,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t13 text Сборка \n"
+        },
+        {
+          "line": 19,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t18 text Сценарий \n"
+        }
+      ],
+      "provenance": {
+        "original": "/workspace/shared/final-ui-image-native-transform.ax.txt",
+        "manifest": "docs/execution/issue5-cloud/final-ui/copy-manifest.json",
+        "manifestSha256": "1fd600af667911a5a798742daa51db213f275e19a9ce695c602f4457e10b560b",
+        "meaning": "Trailing spaces are in exact native accessibility snapshots, not newly authored prose."
+      }
+    },
+    {
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-image-reopened-source.ax.txt",
+      "category": "RAW_AX_BYTE_COPY",
+      "count": 3,
+      "sha256": "54c09f23acec9112f9ade58c4fc676d884ad51286d222fe1af416be85d98f67a",
+      "bytes": 7067,
+      "originalBytesMatch": true,
+      "lineCategoryVerified": true,
+      "findings": [
+        {
+          "line": 4,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t3 text Экран \n"
+        },
+        {
+          "line": 14,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t13 text Сборка \n"
+        },
+        {
+          "line": 19,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t18 text Сценарий \n"
+        }
+      ],
+      "provenance": {
+        "original": "/workspace/shared/final-ui-image-reopened-source.ax.txt",
+        "manifest": "docs/execution/issue5-cloud/final-ui/copy-manifest.json",
+        "manifestSha256": "1fd600af667911a5a798742daa51db213f275e19a9ce695c602f4457e10b560b",
+        "meaning": "Trailing spaces are in exact native accessibility snapshots, not newly authored prose."
+      }
+    },
+    {
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-image-reopened.ax.txt",
+      "category": "RAW_AX_BYTE_COPY",
+      "count": 3,
+      "sha256": "9262df9a702ec1e7da96e53c51561106ff2dda58e5067b9aac49d370fba4f71c",
+      "bytes": 13458,
+      "originalBytesMatch": true,
+      "lineCategoryVerified": true,
+      "findings": [
+        {
+          "line": 4,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t3 text Экран \n"
+        },
+        {
+          "line": 14,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t13 text Сборка \n"
+        },
+        {
+          "line": 19,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t18 text Сценарий \n"
+        }
+      ],
+      "provenance": {
+        "original": "/workspace/shared/final-ui-image-reopened.ax.txt",
+        "manifest": "docs/execution/issue5-cloud/final-ui/copy-manifest.json",
+        "manifestSha256": "1fd600af667911a5a798742daa51db213f275e19a9ce695c602f4457e10b560b",
+        "meaning": "Trailing spaces are in exact native accessibility snapshots, not newly authored prose."
+      }
+    },
+    {
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-image-transform.ax.txt",
+      "category": "RAW_AX_BYTE_COPY",
+      "count": 3,
+      "sha256": "7bba907b8227a1ad4eada1337e9cb3ec023865e86642ae569af1ca895a193bbf",
+      "bytes": 13634,
+      "originalBytesMatch": true,
+      "lineCategoryVerified": true,
+      "findings": [
+        {
+          "line": 4,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t3 text Экран \n"
+        },
+        {
+          "line": 14,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t13 text Сборка \n"
+        },
+        {
+          "line": 19,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t18 text Сценарий \n"
+        }
+      ],
+      "provenance": {
+        "original": "/workspace/shared/final-ui-image-transform.ax.txt",
+        "manifest": "docs/execution/issue5-cloud/final-ui/copy-manifest.json",
+        "manifestSha256": "1fd600af667911a5a798742daa51db213f275e19a9ce695c602f4457e10b560b",
+        "meaning": "Trailing spaces are in exact native accessibility snapshots, not newly authored prose."
+      }
+    },
+    {
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-mobile-simple-cpp.ax.txt",
+      "category": "RAW_AX_BYTE_COPY",
+      "count": 3,
+      "sha256": "417ae0a70fae03f6748bb99c13e69bb8bce5a439dbab240cf0d3cc9dbeb5a0f9",
+      "bytes": 10967,
+      "originalBytesMatch": true,
+      "lineCategoryVerified": true,
+      "findings": [
+        {
+          "line": 4,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t3 text Экран \n"
+        },
+        {
+          "line": 14,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t13 text Сборка \n"
+        },
+        {
+          "line": 19,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t18 text Сценарий \n"
+        }
+      ],
+      "provenance": {
+        "original": "/workspace/shared/final-ui-mobile-simple-cpp.ax.txt",
+        "manifest": "docs/execution/issue5-cloud/final-ui/copy-manifest.json",
+        "manifestSha256": "1fd600af667911a5a798742daa51db213f275e19a9ce695c602f4457e10b560b",
+        "meaning": "Trailing spaces are in exact native accessibility snapshots, not newly authored prose."
+      }
+    },
+    {
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-new-Blocks-Arduino.ax.txt",
+      "category": "RAW_AX_BYTE_COPY",
+      "count": 3,
+      "sha256": "f0b7e2b661e14cbd4664d7b34ffd39480ea852c74f763ad5ad7e7b181e1e60ce",
+      "bytes": 8025,
+      "originalBytesMatch": true,
+      "lineCategoryVerified": true,
+      "findings": [
+        {
+          "line": 4,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t3 text Экран \n"
+        },
+        {
+          "line": 14,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t13 text Сборка \n"
+        },
+        {
+          "line": 19,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t18 text Сценарий \n"
+        }
+      ],
+      "provenance": {
+        "original": "/workspace/shared/final-ui-new-Блоки-Arduino.ax.txt",
+        "manifest": "docs/execution/issue5-cloud/final-ui/copy-manifest.json",
+        "manifestSha256": "1fd600af667911a5a798742daa51db213f275e19a9ce695c602f4457e10b560b",
+        "meaning": "Trailing spaces are in exact native accessibility snapshots, not newly authored prose."
+      }
+    },
+    {
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-new-Cpp-Arduino.ax.txt",
+      "category": "RAW_AX_BYTE_COPY",
+      "count": 3,
+      "sha256": "97e33429ea7f464633cb9f330248b679253355842feac897b985a3cee8c13601",
+      "bytes": 6503,
+      "originalBytesMatch": true,
+      "lineCategoryVerified": true,
+      "findings": [
+        {
+          "line": 4,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t3 text Экран \n"
+        },
+        {
+          "line": 14,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t13 text Сборка \n"
+        },
+        {
+          "line": 19,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t18 text Сценарий \n"
+        }
+      ],
+      "provenance": {
+        "original": "/workspace/shared/final-ui-new-Cpp-Arduino.ax.txt",
+        "manifest": "docs/execution/issue5-cloud/final-ui/copy-manifest.json",
+        "manifestSha256": "1fd600af667911a5a798742daa51db213f275e19a9ce695c602f4457e10b560b",
+        "meaning": "Trailing spaces are in exact native accessibility snapshots, not newly authored prose."
+      }
+    },
+    {
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-new-Cpp-simple.ax.txt",
+      "category": "RAW_AX_BYTE_COPY",
+      "count": 3,
+      "sha256": "8fd781d7cb42e713f6c80759133e9694113233707109e28d6982ccf7caa6c147",
+      "bytes": 7016,
+      "originalBytesMatch": true,
+      "lineCategoryVerified": true,
+      "findings": [
+        {
+          "line": 4,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t3 text Экран \n"
+        },
+        {
+          "line": 14,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t13 text Сборка \n"
+        },
+        {
+          "line": 19,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t18 text Сценарий \n"
+        }
+      ],
+      "provenance": {
+        "original": "/workspace/shared/final-ui-new-Cpp-простое.ax.txt",
+        "manifest": "docs/execution/issue5-cloud/final-ui/copy-manifest.json",
+        "manifestSha256": "1fd600af667911a5a798742daa51db213f275e19a9ce695c602f4457e10b560b",
+        "meaning": "Trailing spaces are in exact native accessibility snapshots, not newly authored prose."
+      }
+    },
+    {
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-new-Python-Arduino.ax.txt",
+      "category": "RAW_AX_BYTE_COPY",
+      "count": 3,
+      "sha256": "3e68e9bc6c3d545965648dff393c23468c45d397f5a4b6bec3b6eae8a333762f",
+      "bytes": 6512,
+      "originalBytesMatch": true,
+      "lineCategoryVerified": true,
+      "findings": [
+        {
+          "line": 4,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t3 text Экран \n"
+        },
+        {
+          "line": 14,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t13 text Сборка \n"
+        },
+        {
+          "line": 19,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t18 text Сценарий \n"
+        }
+      ],
+      "provenance": {
+        "original": "/workspace/shared/final-ui-new-Python-Arduino.ax.txt",
+        "manifest": "docs/execution/issue5-cloud/final-ui/copy-manifest.json",
+        "manifestSha256": "1fd600af667911a5a798742daa51db213f275e19a9ce695c602f4457e10b560b",
+        "meaning": "Trailing spaces are in exact native accessibility snapshots, not newly authored prose."
+      }
+    },
+    {
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-new-Python-simple.ax.txt",
+      "category": "RAW_AX_BYTE_COPY",
+      "count": 3,
+      "sha256": "bf44f4cbde860f0496a6b7254d0f5e7178ed8ea0eb7ebb639ca66007c80750d2",
+      "bytes": 7025,
+      "originalBytesMatch": true,
+      "lineCategoryVerified": true,
+      "findings": [
+        {
+          "line": 4,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t3 text Экран \n"
+        },
+        {
+          "line": 14,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t13 text Сборка \n"
+        },
+        {
+          "line": 19,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t18 text Сценарий \n"
+        }
+      ],
+      "provenance": {
+        "original": "/workspace/shared/final-ui-new-Python-простое.ax.txt",
+        "manifest": "docs/execution/issue5-cloud/final-ui/copy-manifest.json",
+        "manifestSha256": "1fd600af667911a5a798742daa51db213f275e19a9ce695c602f4457e10b560b",
+        "meaning": "Trailing spaces are in exact native accessibility snapshots, not newly authored prose."
+      }
+    },
+    {
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-new-blocks-simple.ax.txt",
+      "category": "RAW_AX_BYTE_COPY",
+      "count": 3,
+      "sha256": "70240ba7c16581e617039cba1ae901a23dc4d1276f771451030d2ee171991e58",
+      "bytes": 9851,
+      "originalBytesMatch": true,
+      "lineCategoryVerified": true,
+      "findings": [
+        {
+          "line": 4,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t3 text Экран \n"
+        },
+        {
+          "line": 14,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t13 text Сборка \n"
+        },
+        {
+          "line": 19,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t18 text Сценарий \n"
+        }
+      ],
+      "provenance": {
+        "original": "/workspace/shared/final-ui-new-blocks-simple.ax.txt",
+        "manifest": "docs/execution/issue5-cloud/final-ui/copy-manifest.json",
+        "manifestSha256": "1fd600af667911a5a798742daa51db213f275e19a9ce695c602f4457e10b560b",
+        "meaning": "Trailing spaces are in exact native accessibility snapshots, not newly authored prose."
+      }
+    },
+    {
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-new-field-settings.ax.txt",
+      "category": "RAW_AX_BYTE_COPY",
+      "count": 3,
+      "sha256": "d085f6729fb7375a0984f752acf2a9a0a1556d75ecf3edf46164d8e52432c17a",
+      "bytes": 11559,
+      "originalBytesMatch": true,
+      "lineCategoryVerified": true,
+      "findings": [
+        {
+          "line": 4,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t3 text Экран \n"
+        },
+        {
+          "line": 14,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t13 text Сборка \n"
+        },
+        {
+          "line": 19,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t18 text Сценарий \n"
+        }
+      ],
+      "provenance": {
+        "original": "/workspace/shared/final-ui-new-field-settings.ax.txt",
+        "manifest": "docs/execution/issue5-cloud/final-ui/copy-manifest.json",
+        "manifestSha256": "1fd600af667911a5a798742daa51db213f275e19a9ce695c602f4457e10b560b",
+        "meaning": "Trailing spaces are in exact native accessibility snapshots, not newly authored prose."
+      }
+    },
+    {
+      "path": "docs/execution/issue5-cloud/final-ui/ax/final-ui-new-start.ax.txt",
+      "category": "RAW_AX_BYTE_COPY",
+      "count": 3,
+      "sha256": "b1969eb6f9a0fa4690c8403563c48698b9ea5a761437056add4121eab5afdf45",
+      "bytes": 14525,
+      "originalBytesMatch": true,
+      "lineCategoryVerified": true,
+      "findings": [
+        {
+          "line": 4,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t3 text Экран \n"
+        },
+        {
+          "line": 14,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t13 text Сборка \n"
+        },
+        {
+          "line": 19,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": "\t\t18 text Сценарий \n"
+        }
+      ],
+      "provenance": {
+        "original": "/workspace/shared/final-ui-new-start.ax.txt",
+        "manifest": "docs/execution/issue5-cloud/final-ui/copy-manifest.json",
+        "manifestSha256": "1fd600af667911a5a798742daa51db213f275e19a9ce695c602f4457e10b560b",
+        "meaning": "Trailing spaces are in exact native accessibility snapshots, not newly authored prose."
+      }
+    },
+    {
+      "path": "docs/execution/issue5-cloud/final-ui/historical-s5-to-final.patch",
+      "category": "EXACT_GIT_DIFF_CONTEXT_LINE",
+      "count": 1,
+      "sha256": "e74132c30be4b775266631973b01397dcebc4c69e809b8da0d8c59c2cd760aaa",
+      "bytes": 18779,
+      "originalBytesMatch": true,
+      "lineCategoryVerified": true,
+      "findings": [
+        {
+          "line": 51,
+          "description": "trailing whitespace.",
+          "exactLineUtf8": " \n"
+        }
+      ],
+      "provenance": {
+        "originalCommand": [
+          "git",
+          "diff",
+          "--binary",
+          "7fc2a22c12d9f70f991077789d40b78f3309a87f",
+          "5a9f22aebb917eceff6c454fc4ab648a164566bb",
+          "--",
+          "src/main.js",
+          "src/project-saved-state-v25.js",
+          "package.json"
+        ],
+        "meaning": "Line51 is a one-space-prefixed blank context line of an unmodified unified diff; the prefix is part of the diff format."
+      }
+    }
+  ],
+  "orchestrationObservation": {
+    "origin": "Controller root message assigning this review",
+    "report": "Controller reported that the staging orchestration continued to push C1 before classifying a nonzero diff --check exit. Reviewer independently reproduced exit2 on committed range; did not independently replay or observe the earlier push sequence.",
+    "handling": "Retain nonzero result and classification; do not relabel exit2 as PASS."
+  },
+  "limits": [
+    "No evidence normalization, .gitattributes/config/gate/policy edits or exception introduced.",
+    "Exact original AX snapshots, server suffix and historical patch remain unchanged.",
+    "No product source, QA, build, Git history or Sites mutation.",
+    "Canonical release gates, exact-candidate CI and Sites parity remain required independently of this content classification."
+  ],
+  "reviewerWrites": [
+    "docs/execution/issue5-cloud/final-review/c1-whitespace-classification.json"
+  ]
+}
