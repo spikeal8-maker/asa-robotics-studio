@@ -13,7 +13,7 @@
       "summary": "Continue existing QUICK Draft PR #4 then sequential Issue #5 slices in cloud only. No user devices, no merge or deploy before required checks and fresh Sites source/parity."
     },
     "requirements": "https://github.com/spikeal8-maker/asa-robotics-studio/issues/5",
-    "checkpoint": "S1 checkpoint and state repair saved in PR #6; S2 source unchanged and 37 focused checks passed. Cloud UI visually verified six balls and book, rotation/place/undo/redo/save/reopen. Continue S3; final aggregate browser acceptance remains required."
+    "checkpoint": "S3 scoped editor safety complete: rejection/hidden buffers, Save/Run/disposal guards and cursor retention. Reviewed by independent reviewer, focused regressions and gate:code pass; cloud UI evidence retained. Continue S4.1 then S4.2/S5/S6/S7; full final gate and release remain pending."
   },
   "program": {
     "controller": "root",
@@ -34,7 +34,7 @@
       {
         "id": "S3",
         "owner": "root",
-        "status": "pending",
+        "status": "completed",
         "goal": "Проверить и исправить существующий редактор, ввод, подсветку, диагностику и независимые источники."
       },
       {
@@ -272,6 +272,44 @@
             "Narrow viewport and final aggregate build verification pending."
           ]
         }
+      },
+      "S3": {
+        "status": "verified",
+        "commitBinding": "This checkpoint commit; parent d96488c053e2d9c635feb6900db841e8fd08e3e1. GitHub delivery identifies exact enclosing SHA.",
+        "sourceDigest": "a626784ea92d16a345a4601fe812373cb529b90b2c51c62554e6b60489e6ecdd",
+        "buildSha256": "010241852b2470df6b7e9951eef8223a18e9f5705c9a9940acf2efd1b884cbd6",
+        "implementation": [
+          "rejected text remains visible and blocks Save/Run/disposal",
+          "native block rejection retries without losing Undo signature",
+          "regeneration handles false/throw without replacing rejected buffer",
+          "hidden text and block buffers checked before disposal",
+          "source-specific transient cursor and scroll restored by matching fingerprint",
+          "storage failure returns false and keeps dirty state"
+        ],
+        "focusedTests": "102 original editor/input checks PASS; final extended editor/recovery 49/49 PASS; immediately preceding input/UI extended set 74/74 PASS",
+        "gate": "gate:code PASS; identical four standalone HTML copies",
+        "review": {
+          "status": "PASS",
+          "reviewer": "/root/reviewer",
+          "closedFindings": [
+            "block commit false return",
+            "regeneration buffer loss",
+            "hidden buffer disposal including Blocks to text"
+          ]
+        },
+        "browser": {
+          "report": "docs/execution/issue5-cloud/s3-ui.json",
+          "screenshots": [
+            "docs/execution/issue5-cloud/s3-narrow.jpg",
+            "docs/execution/issue5-cloud/s3-final-desktop.jpg"
+          ],
+          "scope": "Real cloud UI typing, selection/tab roundtrip, font settings, narrow viewport, error line navigation, Serial/Run/Pause, Save/reopen. Final build reopen/tab smoke separately bound in report."
+        },
+        "limitations": [
+          "S4 replacement confirmations remain separate.",
+          "Software renderer field transition exceeded default 3-second automation deadline once; rendered state verified, investigate in S6.",
+          "Full repository gate/exact final CI/main/publication/owner acceptance pending."
+        ]
       }
     },
     "stateRepair": {
@@ -283,7 +321,7 @@
   },
   "nextAllowedTask": {
     "scope": "studio",
-    "task": "S3 editor and fail-closed text-buffer preservation, then S4.1/S4.2/S5/S6/S7. Existing release conditions remain.",
+    "task": "S4.1 explicit program/whole-task actions, then S4.2 saved-baseline guards, S5 power, S6 measured performance and S7 preservation map.",
     "entrypoint": "START_HERE_FOR_AI.md",
     "currentState": "docs/execution/current.yaml"
   },

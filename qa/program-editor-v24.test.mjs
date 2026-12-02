@@ -18,6 +18,7 @@ import {stepSourceProgramV17} from '../src/program-source-runtime-v17.js';
 import {installManipulatorInputsV20} from '../src/manipulator-inputs-v20.js';
 import {robotPresetConfig} from '../src/robot-presets-v14.js';
 import {scratchDomHarnessV17} from './scratch-dom-harness-v17.mjs';
+import {flushProgramEditorsV25} from '../src/project-shortcuts-v17.js';
 
 const mainFixtureModules=['robot-presets-v14','catalog','manipulator-v15','drive-model-v17','robot-model','custom-parts-v8','compatibility-v8','manipulator-fields-v21','lesson-campus-v24','program-lessons-v24','field-catalog-v9','program-runtime-v14','program-ui-state-v17','program-source-runtime-v17','motor-telemetry-v19','physics','layout-settings-v6','field-image-v13','field-annotations-v11'];
 const mainFixtureExports=Object.assign({},...await Promise.all(mainFixtureModules.map(name=>import('../src/'+name+'.js'))));
@@ -31,12 +32,12 @@ function model(mode='python',control='simple',text='def setup():\n    wait(0.02)
  if(mode!=='blocks')program.codeDrafts[programCodeKeyV17(program,robot)]={text,generatedFrom:''};
  return {robot,program,circuit:{},sim:{running:false,time:0,distance:.42,lineAnalog:[512,512],lineSignals:[false,false],lineReflectance:[.5,.5],motorTelemetry:{left:{angleDeg:0,revolutions:0,powerW:0},right:{angleDeg:0,revolutions:0,powerW:0}}}};
 }
-function harness({mode='python',control='simple',text,layout,onLoadExample}={}){
+function harness({mode='python',control='simple',text,layout,onLoadExample,onPatch}={}){
  const dom=new JSDOM('<main id="editor"></main><div id="field"><canvas></canvas></div><button id="outside">Outside</button>',{pretendToBeVisual:true,virtualConsole:new VirtualConsole()}),container=dom.window.document.querySelector('#editor'),state=model(mode,control,text),patches=[];
  if(layout)state.program=normalizeProgramV14({...state.program,editorLayout:layout});
  let width=900;Object.defineProperties(container,{clientWidth:{get:()=>width},clientHeight:{value:600}});
  const style=dom.window.document.createElement('style');style.textContent=readFileSync(new URL('../src/program-ui-v24.css',import.meta.url),'utf8');dom.window.document.head.append(style);
- const editor=createProgramV14(container,{state,mountScratch:false,onLoadExample,onChange:patch=>{patches.push(patch);state.program=normalizeProgramV14({...state.program,...patch.program});}});
+ const editor=createProgramV14(container,{state,mountScratch:false,onLoadExample,onChange:patch=>{if(onPatch?.(patch,state)===false)return false;patches.push(patch);state.program=normalizeProgramV14({...state.program,...patch.program});return true;}});
  const h={dom,container,state,editor,patches,$:selector=>container.querySelector(selector),click(selector){h.$(selector).click();},change(selector,value){h.$(selector).value=value;h.$(selector).dispatchEvent(new dom.window.Event('change',{bubbles:true}));},resize(value){width=value;editor.setState(state);},close(){editor.dispose();dom.window.close();}};return h;
 }
 
@@ -188,6 +189,88 @@ check('historic external hat chains survive as detached blocks and never start e
   for(let index=0;index<3;index++){const result=stepProgramV14(state,.01);assert.equal(result.error,null,result.error);state.sim.time+=.01;}
   assert.ok(state.sim.programRuntime.serial.includes('7'));assert.ok(!state.sim.programRuntime.serial.includes('999'));metrics.migratedOuterChains++;
  }
+});
+
+check('rejected aggregate draft budget keeps the visible source, selection and failed flush through view changes',()=>{
+ const h=harness();try{
+  const area=h.$('.ps-code'),key=programCodeKeyV17(h.state.program,h.state.robot),original=area.value,keys=['mobile:simple:cpp','mobile:arduino:python','mobile:arduino:cpp','arm-articulated:simple:python','arm-articulated:simple:cpp','arm-parallel:simple:python'];
+  const codeDrafts={...h.state.program.codeDrafts};
+  keys.forEach((key,index)=>{codeDrafts[key]={text:'#'.repeat(index===keys.length-1?1_000_000-original.length:1_000_000),generatedFrom:'kept-'+index};});
+  h.state.program=normalizeProgramV14({...h.state.program,codeDrafts});h.editor.setState(h.state);
+  assert.equal(Object.values(h.state.program.codeDrafts).reduce((sum,draft)=>sum+draft.text.length,0),6_000_000);
+  const accepted=h.state.program,source=original+'\n# Кириллица\tи несохранённый ввод\n',selection=[source.indexOf('Кириллица'),source.indexOf('ввод')+4,'backward'];
+  area.value=source;area.setSelectionRange(...selection);area.scrollTop=42;area.scrollLeft=18;
+  area.dispatchEvent(new h.dom.window.InputEvent('input',{bubbles:true,inputType:'insertText'}));
+  assert.equal(h.editor.flush(),false,'the rejected text must never be treated as an accepted draft');
+  assert.equal(h.patches.length,0,'validation must reject before invoking the host mutation');
+  assert.equal(h.state.program,accepted,'the accepted model remains usable');
+  assert.match(h.$('.ps-status').textContent,/размер/);
+  h.change('[data-code-font]','menlo');h.change('[data-code-font-size]',20);h.resize(390);h.editor.setState(h.state);
+  assert.equal(area.value,source);assert.equal(h.editor.getCode(),source);assert.deepEqual([area.selectionStart,area.selectionEnd,area.selectionDirection],selection);
+  assert.deepEqual([area.scrollTop,area.scrollLeft],[42,18]);
+  assert.equal(h.$('.ps-code-highlight').textContent,source+'\n','highlight follows the visible buffer even while the model rejects it');
+  assert.equal(h.$('.ps-code-lines').textContent,source.split('\n').map((_,i)=>i+1).join('\n')+'\n');
+  h.change('[data-representation]','arduino:cpp');assert.equal(h.state.program.mode,'python');assert.equal(h.state.program.control,'simple');assert.equal(area.value,source);
+  for(const [draftKey,draft]of Object.entries(accepted.codeDrafts))assert.equal(h.state.program.codeDrafts[draftKey].text,draft.text,'unrelated drafts remain exact');
+  area.value='print(1)\n';area.setSelectionRange(8,8);assert.equal(h.editor.flush(),true,'a smaller correction can be accepted without recreating the editor');
+  assert.equal(h.state.program.codeDrafts[key].text,'print(1)\n');assert.equal(h.$('.ps-status').textContent,'');
+ }finally{h.close();}
+});
+check('project view recreation and language round trips retain only the matching source selection and scroll',()=>{
+ const h=harness({text:'# Кириллица\nprint("контроль")\n'});let reopened;
+ try{
+  const area=h.$('.ps-code');area.setSelectionRange(2,11,'backward');area.scrollTop=24;area.scrollLeft=18;
+  h.change('[data-representation]','simple:cpp');h.change('[data-representation]','simple:python');
+  assert.deepEqual([area.selectionStart,area.selectionEnd,area.selectionDirection],[2,11,'backward']);assert.deepEqual([area.scrollTop,area.scrollLeft],[24,18]);
+  h.editor.dispose();reopened=createProgramV14(h.container,{state:h.state,mountScratch:false,onChange:patch=>{h.state.program=normalizeProgramV14({...h.state.program,...patch.program});}});
+  const next=h.$('.ps-code');assert.equal(next.value,'# Кириллица\nprint("контроль")\n');assert.deepEqual([next.selectionStart,next.selectionEnd,next.selectionDirection],[2,11,'backward']);assert.deepEqual([next.scrollTop,next.scrollLeft],[24,18]);
+  reopened.dispose();h.state.program.codeDrafts['mobile:simple:python']={text:'print(123)\n',generatedFrom:''};reopened=createProgramV14(h.container,{state:h.state,mountScratch:false});
+  assert.equal(h.$('.ps-code').value,'print(123)\n');assert.notDeepEqual([h.$('.ps-code').selectionStart,h.$('.ps-code').selectionEnd],[2,11]);
+ }finally{reopened?.dispose();h.close();}
+});
+
+for(const failure of ['false','throw'])check('host '+failure+' rejection preserves the pending text and retries flush after recovery',()=>{
+ let rejected=true;const h=harness({onPatch:patch=>{if(rejected&&patch.program.codeDrafts){if(failure==='throw')throw Error('Источник временно недоступен');return false;}return true;}});
+ try{
+  const area=h.$('.ps-code'),key=programCodeKeyV17(h.state.program,h.state.robot),original=area.value,source=original+'\n# Рабочий черновик\n';
+  area.value=source;area.setSelectionRange(2,8,'backward');area.scrollTop=25;
+  area.dispatchEvent(new h.dom.window.InputEvent('input',{bubbles:true,inputType:'insertFromPaste'}));
+  assert.equal(h.editor.flush(),false);assert.equal(h.state.program.codeDrafts[key].text,original);assert.ok(h.$('.ps-status').textContent);
+  h.change('[data-code-font]','courier');h.resize(620);
+  assert.equal(area.value,source);assert.deepEqual([area.selectionStart,area.selectionEnd,area.selectionDirection],[2,8,'backward']);assert.equal(area.scrollTop,25);
+  assert.equal(h.$('.ps-code-highlight').textContent,source+'\n');
+  rejected=false;assert.equal(h.editor.flush(),true);assert.equal(h.state.program.codeDrafts[key].text,source);assert.equal(h.$('.ps-status').textContent,'');
+ }finally{h.close();}
+});
+for(const failure of ['false','throw'])check('regenerate never replaces a pending visible source when the host '+failure+' rejects it',()=>{
+ const h=harness({text:'# accepted\n',onPatch(){if(failure==='throw')throw Error('host rejected');return false;}});
+ try{
+  const area=h.$('.ps-code');area.value='# pending source\n';area.setSelectionRange(2,9);h.click('[data-action="regenerate"]');
+  assert.equal(area.value,'# pending source\n');assert.deepEqual([area.selectionStart,area.selectionEnd],[2,9]);assert.equal(h.state.program.codeDrafts['mobile:simple:python'].text,'# accepted\n');assert.ok(h.$('.ps-status').textContent);assert.equal(h.editor.flush(),false);
+ }finally{h.close();}
+});
+check('rejected native block commits keep their retry signature and do not claim a successful flush',()=>{
+ const editorSource=readFileSync(new URL('../src/program-editor-v14.js',import.meta.url),'utf8'),start=editorSource.indexOf('  function commit(workspace)'),end=editorSource.indexOf('\n  function setPaletteChrome',start),original=ownerWorkspace('original'),next=ownerWorkspace('next');
+ for(const failure of ['false','throw']){
+  let reject=true,calls=0;const context=vm.createContext({lastNativeSignature:JSON.stringify(original),loadedSignature:JSON.stringify(original),keyFor:JSON.stringify,program:()=>normalizeProgramV14({workspace:original}),normalizeProgramV14,notice:'',updateTelemetry(){},emit(){calls++;if(reject){if(failure==='throw')throw Error('Rejected');return false;}return true;}});
+  vm.runInContext(editorSource.slice(start,end),context);const signature=context.lastNativeSignature;
+  assert.equal(context.commit(next),false);assert.equal(context.lastNativeSignature,signature);assert.equal(context.loadedSignature,signature);
+  assert.equal(context.commit(next),false);assert.equal(calls,2,'a rejected graph must be retried');reject=false;assert.equal(context.commit(next),true);assert.equal(calls,3);assert.notEqual(context.lastNativeSignature,signature);
+ }
+});
+check('hidden rejected source survives semantic normalization and blocks disposal until the buffer is accepted',()=>{
+ let rejected=true;const h=harness({text:'# accepted\n',onPatch:()=>!rejected});try{
+  const area=h.$('.ps-code');area.value='# pending source\n';assert.equal(h.editor.flush(),false);
+  h.state.program=normalizeProgramV14({...h.state.program,editorLayout:{codeFontSize:20}});
+  assert.equal(h.editor.flush(),false,'a new draft object is not a changed source');
+  const views=[{kind:'program',active:false,api:h.editor}];assert.equal(flushProgramEditorsV25(views,{includeHidden:true}),false);assert.equal(area.value,'# pending source\n');
+  rejected=false;assert.equal(flushProgramEditorsV25(views,{includeHidden:true}),true);assert.equal(h.state.program.codeDrafts['mobile:simple:python'].text,'# pending source\n');
+ }finally{h.close();}
+});
+check('pending native graph in a hidden editor blocks disposal even after another view selects text',()=>{
+ const editorSource=readFileSync(new URL('../src/program-editor-v14.js',import.meta.url),'utf8'),start=editorSource.indexOf('  function flush()'),end=editorSource.indexOf('\n  return {setState,flush',start),original=ownerWorkspace('accepted'),pending=ownerWorkspace('pending');
+ let commits=0;const context=vm.createContext({disposed:false,program:()=>({mode:'python'}),previousMode:'blocks',textArea:{value:''},sourceText:'',engine:{save:()=>pending},lastNativeSignature:JSON.stringify(original),loadedSignature:JSON.stringify(original),keyFor:JSON.stringify,notice:'',updateTelemetry(){},commit(){commits++;return true;}});
+ vm.runInContext(editorSource.slice(start,end),context);assert.equal(context.flush(),false);assert.equal(commits,0);assert.match(context.notice,/Блоки/);
 });
 
 check('font and 12–22px size are persisted, normalized and applied without changing source or simulation',()=>{

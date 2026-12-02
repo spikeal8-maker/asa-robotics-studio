@@ -1,7 +1,7 @@
 {
   "revision": 24,
   "suite": "program-editor-v24",
-  "passed": 20,
+  "passed": 29,
   "failed": 0,
   "checks": [
     {
@@ -42,6 +42,42 @@
     },
     {
       "name": "historic external hat chains survive as detached blocks and never start executing",
+      "passed": true
+    },
+    {
+      "name": "rejected aggregate draft budget keeps the visible source, selection and failed flush through view changes",
+      "passed": true
+    },
+    {
+      "name": "project view recreation and language round trips retain only the matching source selection and scroll",
+      "passed": true
+    },
+    {
+      "name": "host false rejection preserves the pending text and retries flush after recovery",
+      "passed": true
+    },
+    {
+      "name": "host throw rejection preserves the pending text and retries flush after recovery",
+      "passed": true
+    },
+    {
+      "name": "regenerate never replaces a pending visible source when the host false rejects it",
+      "passed": true
+    },
+    {
+      "name": "regenerate never replaces a pending visible source when the host throw rejects it",
+      "passed": true
+    },
+    {
+      "name": "rejected native block commits keep their retry signature and do not claim a successful flush",
+      "passed": true
+    },
+    {
+      "name": "hidden rejected source survives semantic normalization and blocks disposal until the buffer is accepted",
+      "passed": true
+    },
+    {
+      "name": "pending native graph in a hidden editor blocks disposal even after another view selects text",
       "passed": true
     },
     {
@@ -130,8 +166,8 @@
     }
   },
   "sourceSha256": {
-    "src/main.js": "5682acca9fb269b36c3a8cb0e0929e27f6578216433ab1b6e520fb964d983b5b",
-    "src/program-editor-v14.js": "a65b047c57fb677fe14fd97cb281715d18b4084bb8d8159e010cab723c8d312b",
+    "src/main.js": "1654d5d1dc245ca1c841a479469e3b0bd10d729aa052d6ec7af279a1ebbded9d",
+    "src/program-editor-v14.js": "e0c9d2f631a20c639fca68675171c2568804213ca64f713f6cf96998439195ef",
     "src/program-ui-v24.css": "4a7c5c1b98a74c28ccb579089f52959be5897c58b72b05731ee12c206d2289e4",
     "src/program-ui-state-v17.js": "bdc029b202f706250dbc641d8c1fba1009ab2d09873b4197cd4c2e0b700c1be6",
     "src/program-code-reference-v17.js": "e1bc21b6b1e465d07b5e12ae1cb9c58d66c216981f2ce5dcfa2c984143c66995",
@@ -159,7 +195,7 @@
     "src/layout-settings-v6.js": "aa8f399013141de203bbe6abdb1f41a7a9a3033673b24d62cc6db98d65101168",
     "src/field-image-v13.js": "cca15f4369753690495667dc1f39cc798cbb4769bd9b9f2f0c8f3f59d954614d",
     "src/field-annotations-v11.js": "223ae875ade0d6b5be6e2fb806845789e8a33489ea311924e89a7b77ffe3eb33",
-    "qa/program-editor-v24.test.mjs": "7b0d4be1ba82b15ddac8450d1e487a08d6af6cf28c39025e5ff7ce57acbc3faa"
+    "qa/program-editor-v24.test.mjs": "e4fec29977a348faad01c1656f1b564a4f127f2200f9ac9f4b30c9a1f74c01ea"
   },
   "sourceChangedDuringRun": [],
   "scope": "Real Scratch WorkspaceSvg renderer and connections under a JSDOM geometry boundary; real editor DOM events and bounded runtimes; actual main.js campus-loader, robot-bank and project handlers with production models and stubbed view/history notifications. Browser pixels, drag hit-testing, OS font installation, native undo and physical devices require separate browser/device checks."

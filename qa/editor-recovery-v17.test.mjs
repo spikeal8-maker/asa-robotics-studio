@@ -43,6 +43,22 @@ function saveHarness(){
   vm.runInContext(registration,context);
   return {dom,state,editor,container,messages,context,read:()=>JSON.parse(dom.window.localStorage.getItem('project')),dispose(){editor.dispose();dom.window.close();}};
 }
+check('rejected editor buffers block actual Save, Play, tab changes and workspace destruction',()=>{
+  for(const failure of ['false','throw']){
+    const state=makeState('python'),messages=[],storage=new Map(),view={kind:'program',active:true,api:{flush(){if(failure==='throw')throw Error('Rejected input');return false;}}};
+    const context=vm.createContext({...MAIN_DEPENDENCIES_V17,state,views:[view],labels:{field:'Поле',program:'Программа'},localStorage:{setItem:(key,value)=>storage.set(key,value)},STORE:'project',projectData:()=>structuredClone(state),dirty:true,lastSaved:'ранее',toast:message=>messages.push(message)});
+    vm.runInContext(['saveProject','play','setTab','renderWorkspace'].map(productionFunction).join('\n'),context);
+    state.tab='program';assert.equal(context.saveProject(),false);assert.equal(context.play(),false);assert.equal(context.setTab('field'),false);assert.equal(context.renderWorkspace(),false);
+    assert.equal(storage.size,0);assert.equal(state.sim.running,false);assert.equal(state.tab,'program');assert.equal(context.dirty,true);assert.equal(context.lastSaved,'ранее');assert.equal(messages.length,3);
+  }
+});
+check('actual Save reports failure without clearing dirty state and succeeds only after storage accepts it',()=>{
+  const h=saveHarness();try{
+    const original=h.context.localStorage;h.context.localStorage={setItem(){throw Error('QuotaExceededError');}};
+    assert.equal(h.context.saveProject(),false);assert.equal(h.context.dirty,true);assert.equal(h.read(),null);assert.match(h.messages.at(-1),/изменения остаются/);
+    h.context.localStorage=original;assert.equal(h.context.saveProject(),true);assert.equal(h.context.dirty,false);assert.ok(h.read());
+  }finally{h.dispose();}
+});
 check('Ctrl/Cmd+S inside the real source editor saves the complete project and prevents browser Save As',()=>{
   for(const modifier of ['ctrlKey','metaKey']){
     const h=saveHarness();try{
@@ -82,14 +98,14 @@ check('capture Save crosses a Blockly input stopPropagation boundary and retains
     const ordinary=new h.dom.window.KeyboardEvent('keydown',{key:'s',bubbles:true,cancelable:true});input.dispatchEvent(ordinary);assert.equal(ordinary.defaultPrevented,false);
   }finally{h.dispose();}
 });
-check('Save ignores hidden views and an unrefreshed source editor cannot overwrite a newer draft',()=>{
+check('Save ignores hidden views and rejects a conflicting visible buffer without overwriting a newer draft',()=>{
   const h=saveHarness();try{
     let hiddenFlushes=0;h.context.views.push({kind:'program',active:false,api:{flush(){hiddenFlushes++;h.state.program.workspace=null;}}});
     const key=programCodeKeyV17(h.state.program,h.state.robot),newer='// newer draft from another active view\n';
     h.container.querySelector('.ps-code').value='// stale pending value\n';
     h.state.program=normalizeProgramV14({...h.state.program,codeDrafts:{[key]:{text:newer,generatedFrom:'newer'}}});
     h.container.querySelector('.ps-code').dispatchEvent(new h.dom.window.KeyboardEvent('keydown',{key:'s',ctrlKey:true,bubbles:true,cancelable:true}));
-    assert.equal(hiddenFlushes,0);assert.equal(h.read().program.codeDrafts[key].text,newer);assert.ok(h.read().program.workspace);
+    assert.equal(hiddenFlushes,0);assert.equal(h.read(),null);assert.equal(h.state.program.codeDrafts[key].text,newer);assert.equal(h.container.querySelector('.ps-code').value,'// stale pending value\n');assert.ok(h.state.program.workspace);assert.equal(h.context.dirty,true);
   }finally{h.dispose();}
 });
 check('native unfinished numeric field commits through the production Scratch save without closing a different workspace',()=>{
@@ -186,6 +202,11 @@ function executionHarness(language='cpp'){
   const draft=speed=>{const text=generateProgramCodeV14({...state.program,workspace:templateProgramV17('straight','simple',{speed})},state.robot,language);return {[programCodeKeyV17(state.program,state.robot)]:{text,generatedFrom:'edited-source'}};};
   return {state,context,calls,messages,draft,step(dt=.01){const output=context.programDriveStep(dt);state.sim.time+=dt;return output;}};
 }
+check('actual text patch validation rejects an oversized draft set before changing execution or accepted state',()=>{
+  const h=executionHarness('python'),drafts={};for(const key of ['mobile:simple:cpp','mobile:simple:python','mobile:arduino:cpp','mobile:arduino:python','arm-articulated:simple:cpp','arm-articulated:simple:python','arm-parallel:simple:cpp'])drafts[key]={text:'x'.repeat(999999),generatedFrom:''};
+  const before=structuredClone(h.state.program);h.state.sim.running=true;h.state.sim.paused=true;h.state.sim.armResumeTargets={targets:[1,2,3],targetGripper:1};
+  assert.equal(h.context.mergePatch({program:{codeDrafts:drafts}}),false);assert.deepEqual(h.state.program,before);assert.equal(h.state.sim.running,true);assert.equal(h.state.sim.paused,true);assert.ok(h.state.sim.armResumeTargets);assert.equal(h.calls.length,0);assert.ok(h.messages.length);
+});
 check('actual Play and physics dispatch execute the visible text with no hidden block workspace',()=>{
   for(const language of ['cpp','python']){
     const h=executionHarness(language);h.state.program.codeDrafts=h.draft(43);h.state.program.workspace=null;h.context.play();

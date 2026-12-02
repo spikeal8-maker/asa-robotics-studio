@@ -19,3 +19,12 @@ export function commitScratchFieldEditorsV17(S,workspace){
     S.DropDownDiv.hideIfOwner(field,true);
   }
 }
+
+/** A rejected visible buffer must block saving, execution and destruction of
+ * its editor. Accept legacy void flush results, but never false or exceptions. */
+export function flushProgramEditorsV25(views,{includeHidden=false}={}){
+  try{
+    for(const view of views)if(view.kind==='program'&&(includeHidden||view.active!==false)&&view.api?.flush?.()===false)return false;
+    return true;
+  }catch{return false;}
+}

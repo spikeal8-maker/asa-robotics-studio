@@ -1,0 +1,64 @@
+{
+  "buildSha256": "02722bfbc9b31a111011bb95f4ad49664e6f12981873f8e490c631580857e2d3",
+  "desktop": [
+    1280,
+    720
+  ],
+  "narrow": {
+    "direction": "forward",
+    "end": 16,
+    "font": "",
+    "highlightFont": "",
+    "scrollWidth": 390,
+    "start": 0,
+    "value": "# Кириллица · S3\ndef setup():\n    print(\"Проверка S3\")\n    wait(0.02)\n\ndef loop():\n    stop()\n",
+    "width": 390
+  },
+  "selectionBefore": {
+    "direction": "forward",
+    "end": 16,
+    "start": 0,
+    "value": "# Кириллица · S3\ndef setup():\n    print(\"Проверка S3\")\n    wait(0.02)\n\ndef loop():\n    stop()\n"
+  },
+  "selectionAfter": {
+    "direction": "forward",
+    "end": 16,
+    "start": 0,
+    "value": "# Кириллица · S3\ndef setup():\n    print(\"Проверка S3\")\n    wait(0.02)\n\ndef loop():\n    stop()\n"
+  },
+  "error": {
+    "end": 93,
+    "selected": "    stop()",
+    "start": 83
+  },
+  "actions": [
+    "Python Cyrillic multiline input",
+    "select first line",
+    "Field/Program roundtrip",
+    "font size 20 and Menlo",
+    "resize to390",
+    "invalid stop() rejected before run",
+    "error button selects source line7",
+    "replace with wait(0.1)",
+    "Run visible text",
+    "Serial prints Проверка S3",
+    "Pause",
+    "Save"
+  ],
+  "reopened": {
+    "fontSize": "20px",
+    "lineHeight": "32px",
+    "mode": "python",
+    "value": "# Кириллица · S3\ndef setup():\n    print(\"Проверка S3\")\n    wait(0.02)\n\ndef loop():\n    wait(0.1)\n"
+  },
+  "finalSmoke": {
+    "buildSha256": "010241852b2470df6b7e9951eef8223a18e9f5705c9a9940acf2efd1b884cbd6",
+    "reopenAndTabRoundTrip": {
+      "direction": "forward",
+      "end": 16,
+      "start": 0,
+      "value": "# Кириллица · S3\ndef setup():\n    print(\"Проверка S3\")\n    wait(0.02)\n\ndef loop():\n    wait(0.1)\n"
+    },
+    "observedLatency": "One field transition exceeded the default 3-second automation deadline; final state was rendered. Performance follow-up S6."
+  }
+}
