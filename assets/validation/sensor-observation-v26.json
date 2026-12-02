@@ -1,0 +1,3989 @@
+{
+  "revision": 26,
+  "suite": "sensor-observation",
+  "passed": 12,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "wheel facts distinguish signed revolutions, degrees, impulses and rpm; unknown is not a fabricated zero",
+      "passed": true
+    },
+    {
+      "name": "default two and supported one/three line probes expose per-index AO/reflection/logic in all three interpreters",
+      "passed": true
+    },
+    {
+      "name": "digital KY-033 remains DO only; unsupported and missing line readings are explicitly unavailable",
+      "passed": true
+    },
+    {
+      "name": "HC-SR04 and three-pin distance retain the runtime geometry contract while disconnected 999 is explained as fallback",
+      "passed": true
+    },
+    {
+      "name": "both arm mechanisms and long serial arm expose installed RGB/distance with identical language semantics",
+      "passed": true
+    },
+    {
+      "name": "native keyboard/pointer events agree with the HUD and interpreters, then release on blur or unavailable pointer",
+      "passed": true
+    },
+    {
+      "name": "TT blocks: >105 turns each direction through actual Run/Pause/Stop and continuous interpreter/HUD agreement",
+      "passed": true
+    },
+    {
+      "name": "TT python: >105 turns each direction through actual Run/Pause/Stop and continuous interpreter/HUD agreement",
+      "passed": true
+    },
+    {
+      "name": "TT cpp: >105 turns each direction through actual Run/Pause/Stop and continuous interpreter/HUD agreement",
+      "passed": true
+    },
+    {
+      "name": "N20 blocks: >105 turns each direction through actual Run/Pause/Stop and continuous interpreter/HUD agreement",
+      "passed": true
+    },
+    {
+      "name": "N20 python: >105 turns each direction through actual Run/Pause/Stop and continuous interpreter/HUD agreement",
+      "passed": true
+    },
+    {
+      "name": "N20 cpp: >105 turns each direction through actual Run/Pause/Stop and continuous interpreter/HUD agreement",
+      "passed": true
+    }
+  ],
+  "sourceSha256": {
+    "src/observation-panels-v23.js": "3ffe29d6e10c3dae318159fa5280cbc9ac66d62b8544fa9a1efde5f1ff20875c",
+    "src/observation-panels-v23.css": "ce235cf82d4d88ea8630e13f1ba6e86a4673a5fd32325f90e1d8341a26a36ba3",
+    "src/program-simple-v16.js": "688660c6de8aed9a14ab0330d6c4992af8953ddc3516f611048736fe2be3ac17",
+    "src/main.js": "584c6325483de2430aa8c05e55b6edc7cadb8b5a0125ab5ade82958ff2c72f5c",
+    "src/physics.js": "29c0daec1c63ca1542d82e7356316bc35d60c020d373e5990dae6596b0935059",
+    "src/drive-model-v17.js": "96d816b71ca0caeb4c8d7dee849e8ad0e96228d4dbd27a3f3cc2166d61100d3d",
+    "src/motor-telemetry-v19.js": "361c36f7211ca3b4f723f16c92113f43566204456b5e9bad20ebf09fad9aaf17",
+    "src/encoder-pattern-v20.js": "d6cd050a708e9240288f319726862ebb2bc20cd70389e15ee93bdb1a267d832b",
+    "src/encoder-v19.js": "e4b7eb469a56fa4982d6b6cf410c74f690c029dfa63660331247b7e4a453731f",
+    "src/catalog.js": "1e83bd3cad7ddcafff495243ecc0f920e4b6321674e16bc305d4823f9b2fa9e5",
+    "src/robot-model.js": "9a9f02877c15a24eb926ccac291609b2f69aa73c7c4ae73e2980639fbf3b0410",
+    "src/robot-presets-v14.js": "7cc645041e653d6482feb172f7d8729ae085c2422c3458abf244bf6335a59b62",
+    "src/line-sensor-v18.js": "1af6218e27d054eb0d0e9b2b895863532859e26097ee990656336f71e847f8de",
+    "src/line-sensor-v19.js": "58da2ad35448849b4027db7ce8820f0315828bedb074ccc195516a930332bfc2",
+    "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
+    "src/manipulator-inputs-v20.js": "9f469f2fd3993558c55ce9b84e01cbb55bf474fea4cd2dfc51a96207bb344be3",
+    "src/manipulator-sensors-v20.js": "2f678d8ef8b2a13a4ae688fc00303f11351db3b2d456d4d7d8ec8c7f4b0f57d3",
+    "src/program-runtime-v14.js": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c",
+    "src/program-source-runtime-v17.js": "b2618d0ede89c41076ef9503bbe8b56fe14fffc92fa468871be597707acd1e5b",
+    "src/program-source-compiler-v17.js": "bdadc29ea0552e5c5eebf498181452dabcc847014c712a40a84c317d635eccda",
+    "src/program-source-bridge-v17.js": "8c3141c7135e430c2794536e15b69c7843e08e4330db984a034280a109925f6f",
+    "src/program-ui-state-v17.js": "bdc029b202f706250dbc641d8c1fba1009ab2d09873b4197cd4c2e0b700c1be6",
+    "src/project-shortcuts-v17.js": "639c473f72e7e8113d3ca954317023d6f51f9aa01b37d3f8e4aa69538d751c4b",
+    "src/asa-runtime-v17/arduino-program-runtime.js": "051ebb2d0f96cb2df88390e1bfcda3fc10cfc527577c125e464a9079fac06b1e",
+    "src/asa-runtime-v17/arduino-values.js": "98568c93b95b74e86ec06309cd2b99335389ba66f9bccb2bc2e57d59ae1337f4",
+    "qa/main-dependencies-v17.mjs": "b6322559a8811fbe7bf16e90c63ef8f1d0a2f3376332736dc3571af1c6f59585",
+    "qa/sensor-observation-v26.test.mjs": "f9268f064378d328749e52994b4f15b9f894e7772cce5206734a67a82dae8300"
+  },
+  "staleSources": [],
+  "measurements": {
+    "sensorMatrix": [
+      {
+        "sensor": "lineSensor-tcrt5000-analog",
+        "count": 1,
+        "languages": [
+          "blocks",
+          "python",
+          "cpp"
+        ],
+        "reflection": [
+          102
+        ],
+        "adc": [
+          921
+        ],
+        "line": [
+          1
+        ]
+      },
+      {
+        "sensor": "lineSensor-tcrt5000-analog",
+        "count": 2,
+        "languages": [
+          "blocks",
+          "python",
+          "cpp"
+        ],
+        "reflection": [
+          102,
+          716
+        ],
+        "adc": [
+          921,
+          307
+        ],
+        "line": [
+          1,
+          0
+        ]
+      },
+      {
+        "sensor": "lineSensor-tcrt5000-analog",
+        "count": 3,
+        "languages": [
+          "blocks",
+          "python",
+          "cpp"
+        ],
+        "reflection": [
+          102,
+          716,
+          409
+        ],
+        "adc": [
+          921,
+          307,
+          614
+        ],
+        "line": [
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "sensor": "lineSensor-qtr1a",
+        "count": 1,
+        "languages": [
+          "blocks",
+          "python",
+          "cpp"
+        ],
+        "reflection": [
+          102
+        ],
+        "adc": [
+          921
+        ],
+        "line": [
+          1
+        ]
+      },
+      {
+        "sensor": "lineSensor-qtr1a",
+        "count": 2,
+        "languages": [
+          "blocks",
+          "python",
+          "cpp"
+        ],
+        "reflection": [
+          102,
+          716
+        ],
+        "adc": [
+          921,
+          307
+        ],
+        "line": [
+          1,
+          0
+        ]
+      },
+      {
+        "sensor": "lineSensor-qtr1a",
+        "count": 3,
+        "languages": [
+          "blocks",
+          "python",
+          "cpp"
+        ],
+        "reflection": [
+          102,
+          716,
+          409
+        ],
+        "adc": [
+          921,
+          307,
+          614
+        ],
+        "line": [
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "sensor": "lineSensor-qtr",
+        "count": 1,
+        "languages": [
+          "blocks",
+          "python",
+          "cpp"
+        ],
+        "reflection": [
+          102
+        ],
+        "adc": [
+          921
+        ],
+        "line": [
+          1
+        ]
+      },
+      {
+        "sensor": "lineSensor-qtr",
+        "count": 2,
+        "languages": [
+          "blocks",
+          "python",
+          "cpp"
+        ],
+        "reflection": [
+          102,
+          716
+        ],
+        "adc": [
+          921,
+          307
+        ],
+        "line": [
+          1,
+          0
+        ]
+      },
+      {
+        "sensor": "lineSensor-qtr",
+        "count": 3,
+        "languages": [
+          "blocks",
+          "python",
+          "cpp"
+        ],
+        "reflection": [
+          102,
+          716,
+          409
+        ],
+        "adc": [
+          921,
+          307,
+          614
+        ],
+        "line": [
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "unavailable": "power",
+        "hud": "unavailable",
+        "simpleFallback": [
+          1023,
+          false
+        ],
+        "arduinoAdcFallback": 0
+      },
+      {
+        "unavailable": "connection",
+        "hud": "unavailable",
+        "simpleFallback": [
+          1023,
+          false
+        ],
+        "arduinoAdcFallback": 0
+      },
+      {
+        "unavailable": "optics",
+        "hud": "unavailable",
+        "simpleFallback": [
+          1023,
+          false
+        ],
+        "arduinoAdcFallback": 1023
+      },
+      {
+        "sensor": "sensor-hcsr04",
+        "languages": [
+          "blocks",
+          "python",
+          "cpp"
+        ],
+        "poweredGeometryCm": 42.5,
+        "unpoweredGeometryCm": 42.5,
+        "disconnectedProgramFallbackCm": 999,
+        "disconnectedHud": "unavailable"
+      },
+      {
+        "sensor": "sensor-ping3",
+        "languages": [
+          "blocks",
+          "python",
+          "cpp"
+        ],
+        "poweredGeometryCm": 42.5,
+        "unpoweredGeometryCm": 42.5,
+        "disconnectedProgramFallbackCm": 999,
+        "disconnectedHud": "unavailable"
+      },
+      {
+        "arm": "articulated",
+        "languages": [
+          "blocks",
+          "python",
+          "cpp"
+        ],
+        "installed": [
+          "distance",
+          "color"
+        ],
+        "readings": [
+          37.25,
+          32,
+          128,
+          245
+        ],
+        "physicalElectricalModel": false
+      },
+      {
+        "arm": "parallel",
+        "languages": [
+          "blocks",
+          "python",
+          "cpp"
+        ],
+        "installed": [
+          "distance",
+          "color"
+        ],
+        "readings": [
+          37.25,
+          32,
+          128,
+          245
+        ],
+        "physicalElectricalModel": false
+      },
+      {
+        "arm": "arm-articulated-long",
+        "languages": [
+          "blocks",
+          "python",
+          "cpp"
+        ],
+        "installed": [
+          "distance",
+          "color"
+        ],
+        "readings": [
+          37.25,
+          32,
+          128,
+          245
+        ],
+        "physicalElectricalModel": false
+      }
+    ],
+    "longDrive": [
+      {
+        "preset": "user",
+        "mode": "blocks",
+        "dt": 0.008333333333333333,
+        "physicsModel": {
+          "mode": "realistic",
+          "mismatchPercent": 0,
+          "responseMs": 85,
+          "deadzonePercent": 7,
+          "voltage": null
+        },
+        "directions": [
+          {
+            "sign": 1,
+            "origin": 0,
+            "samples": [
+              {
+                "target": 5,
+                "progress": 5.006391002725986,
+                "left": {
+                  "angleDeg": 1802.300760981355,
+                  "revolutions": 5.006391002725986,
+                  "pulses": 100,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": 1800,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": 19.74169473948436,
+                  "rpm": 188.51929816801214,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -1802.300760981355,
+                  "revolutions": -5.006391002725986,
+                  "pulses": -100,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": -1800,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": -19.74169473948436,
+                  "rpm": -188.51929816801214,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 5,01 об"
+              },
+              {
+                "target": 20,
+                "progress": 20.00938519668441,
+                "left": {
+                  "angleDeg": 7203.378670806387,
+                  "revolutions": 20.00938519668441,
+                  "pulses": 400,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": 7200,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": 19.74169480386081,
+                  "rpm": 188.51929878276198,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -7203.378670806387,
+                  "revolutions": -20.00938519668441,
+                  "pulses": -400,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": -7200,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": -19.74169480386081,
+                  "rpm": -188.51929878276198,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 20,01 об"
+              },
+              {
+                "target": 50,
+                "progress": 50.02076652323208,
+                "left": {
+                  "angleDeg": 18007.47594836355,
+                  "revolutions": 50.02076652323208,
+                  "pulses": 1000,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": 18000,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": 19.74169480386081,
+                  "rpm": 188.51929878276198,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -18007.47594836355,
+                  "revolutions": -50.02076652323208,
+                  "pulses": -1000,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": -18000,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": -19.74169480386081,
+                  "rpm": -188.51929878276198,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 50,02 об"
+              },
+              {
+                "target": 100,
+                "progress": 100.00995687356414,
+                "left": {
+                  "angleDeg": 36003.58447448309,
+                  "revolutions": 100.00995687356414,
+                  "pulses": 2000,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": 36000,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": 19.74169480386081,
+                  "rpm": 188.51929878276198,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -36003.58447448309,
+                  "revolutions": -100.00995687356414,
+                  "pulses": -2000,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": -36000,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": -19.74169480386081,
+                  "rpm": -188.51929878276198,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 100,01 об"
+              },
+              {
+                "target": 105,
+                "progress": 105.01095493849573,
+                "left": {
+                  "angleDeg": 37803.94377785846,
+                  "revolutions": 105.01095493849573,
+                  "pulses": 2100,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": 37800,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": 19.74169480386081,
+                  "rpm": 188.51929878276198,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -37803.94377785846,
+                  "revolutions": -105.01095493849573,
+                  "pulses": -2100,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": -37800,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": -19.74169480386081,
+                  "rpm": -188.51929878276198,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 105,01 об"
+              }
+            ]
+          },
+          {
+            "sign": -1,
+            "origin": 105.01095493849573,
+            "samples": [
+              {
+                "target": 5,
+                "progress": 5.003559469771972,
+                "left": {
+                  "angleDeg": 36002.66236874055,
+                  "revolutions": 100.00739546872376,
+                  "pulses": 2000,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": 36000,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": -19.741694746248868,
+                  "rpm": -188.51929823260846,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -36002.66236874055,
+                  "revolutions": -100.00739546872376,
+                  "pulses": -2000,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": -36000,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": 19.741694746248868,
+                  "rpm": 188.51929823260846,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 100,01 об"
+              },
+              {
+                "target": 20,
+                "progress": 20.006553663818536,
+                "left": {
+                  "angleDeg": 30601.58445888379,
+                  "revolutions": 85.00440127467719,
+                  "pulses": 1700,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": 30600,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": -19.74169480386081,
+                  "rpm": -188.51929878276198,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -30601.58445888379,
+                  "revolutions": -85.00440127467719,
+                  "pulses": -1700,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": -30600,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": 19.74169480386081,
+                  "rpm": 188.51929878276198,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 85 об"
+              },
+              {
+                "target": 50,
+                "progress": 50.01254205340816,
+                "left": {
+                  "angleDeg": 19799.428638631525,
+                  "revolutions": 54.99841288508757,
+                  "pulses": 1099,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": 19782,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": -19.74169480386081,
+                  "rpm": -188.51929878276198,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -19799.428638631525,
+                  "revolutions": -54.99841288508757,
+                  "pulses": -1099,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": -19782,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": 19.74169480386081,
+                  "rpm": 188.51929878276198,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 55 об"
+              },
+              {
+                "target": 100,
+                "progress": 100.02252270272396,
+                "left": {
+                  "angleDeg": 1795.8356048778357,
+                  "revolutions": 4.988432235771766,
+                  "pulses": 99,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": 1782,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": -19.741694803860383,
+                  "rpm": -188.51929878275794,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -1795.8356048778357,
+                  "revolutions": -4.988432235771766,
+                  "pulses": -99,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": -1782,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": 19.741694803860383,
+                  "rpm": 188.51929878275794,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 4,99 об"
+              },
+              {
+                "target": 105,
+                "progress": 105.02352076765546,
+                "left": {
+                  "angleDeg": -4.523698497500271,
+                  "revolutions": -0.012565829159722973,
+                  "pulses": 0,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": 0,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": -19.741694803860312,
+                  "rpm": -188.51929878275726,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": 4.523698497500271,
+                  "revolutions": 0.012565829159722973,
+                  "pulses": 0,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": 0,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": 19.741694803860312,
+                  "rpm": 188.51929878275726,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л -0,01 об"
+              }
+            ]
+          }
+        ],
+        "lifecycle": [
+          {
+            "action": "pause",
+            "passiveSteps": 30,
+            "turnsPreserved": [
+              20.00938519668441,
+              -20.00938519668441
+            ]
+          },
+          {
+            "action": "stop",
+            "passiveSteps": 30,
+            "turnsPreserved": [
+              50.02076652323208,
+              -50.02076652323208
+            ]
+          }
+        ],
+        "agreementSamples": 1345,
+        "activeSteps": 8066,
+        "wallMs": 3156.8851409999997,
+        "numberContract": "JavaScript finite number"
+      },
+      {
+        "preset": "user",
+        "mode": "python",
+        "dt": 0.008333333333333333,
+        "physicsModel": {
+          "mode": "realistic",
+          "mismatchPercent": 0,
+          "responseMs": 85,
+          "deadzonePercent": 7,
+          "voltage": null
+        },
+        "directions": [
+          {
+            "sign": 1,
+            "origin": 0,
+            "samples": [
+              {
+                "target": 5,
+                "progress": 5.006391002725986,
+                "left": {
+                  "angleDeg": 1802.300760981355,
+                  "revolutions": 5.006391002725986,
+                  "pulses": 100,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": 1800,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": 19.74169473948436,
+                  "rpm": 188.51929816801214,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -1802.300760981355,
+                  "revolutions": -5.006391002725986,
+                  "pulses": -100,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": -1800,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": -19.74169473948436,
+                  "rpm": -188.51929816801214,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 5,01 об"
+              },
+              {
+                "target": 20,
+                "progress": 20.00938519668441,
+                "left": {
+                  "angleDeg": 7203.378670806387,
+                  "revolutions": 20.00938519668441,
+                  "pulses": 400,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": 7200,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": 19.74169480386081,
+                  "rpm": 188.51929878276198,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -7203.378670806387,
+                  "revolutions": -20.00938519668441,
+                  "pulses": -400,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": -7200,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": -19.74169480386081,
+                  "rpm": -188.51929878276198,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 20,01 об"
+              },
+              {
+                "target": 50,
+                "progress": 50.02076652323208,
+                "left": {
+                  "angleDeg": 18007.47594836355,
+                  "revolutions": 50.02076652323208,
+                  "pulses": 1000,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": 18000,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": 19.74169480386081,
+                  "rpm": 188.51929878276198,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -18007.47594836355,
+                  "revolutions": -50.02076652323208,
+                  "pulses": -1000,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": -18000,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": -19.74169480386081,
+                  "rpm": -188.51929878276198,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 50,02 об"
+              },
+              {
+                "target": 100,
+                "progress": 100.00995687356414,
+                "left": {
+                  "angleDeg": 36003.58447448309,
+                  "revolutions": 100.00995687356414,
+                  "pulses": 2000,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": 36000,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": 19.74169480386081,
+                  "rpm": 188.51929878276198,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -36003.58447448309,
+                  "revolutions": -100.00995687356414,
+                  "pulses": -2000,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": -36000,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": -19.74169480386081,
+                  "rpm": -188.51929878276198,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 100,01 об"
+              },
+              {
+                "target": 105,
+                "progress": 105.01095493849573,
+                "left": {
+                  "angleDeg": 37803.94377785846,
+                  "revolutions": 105.01095493849573,
+                  "pulses": 2100,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": 37800,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": 19.74169480386081,
+                  "rpm": 188.51929878276198,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -37803.94377785846,
+                  "revolutions": -105.01095493849573,
+                  "pulses": -2100,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": -37800,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": -19.74169480386081,
+                  "rpm": -188.51929878276198,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 105,01 об"
+              }
+            ]
+          },
+          {
+            "sign": -1,
+            "origin": 105.01095493849573,
+            "samples": [
+              {
+                "target": 5,
+                "progress": 5.003559469771972,
+                "left": {
+                  "angleDeg": 36002.66236874055,
+                  "revolutions": 100.00739546872376,
+                  "pulses": 2000,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": 36000,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": -19.741694746248868,
+                  "rpm": -188.51929823260846,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -36002.66236874055,
+                  "revolutions": -100.00739546872376,
+                  "pulses": -2000,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": -36000,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": 19.741694746248868,
+                  "rpm": 188.51929823260846,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 100,01 об"
+              },
+              {
+                "target": 20,
+                "progress": 20.006553663818536,
+                "left": {
+                  "angleDeg": 30601.58445888379,
+                  "revolutions": 85.00440127467719,
+                  "pulses": 1700,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": 30600,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": -19.74169480386081,
+                  "rpm": -188.51929878276198,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -30601.58445888379,
+                  "revolutions": -85.00440127467719,
+                  "pulses": -1700,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": -30600,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": 19.74169480386081,
+                  "rpm": 188.51929878276198,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 85 об"
+              },
+              {
+                "target": 50,
+                "progress": 50.01254205340816,
+                "left": {
+                  "angleDeg": 19799.428638631525,
+                  "revolutions": 54.99841288508757,
+                  "pulses": 1099,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": 19782,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": -19.74169480386081,
+                  "rpm": -188.51929878276198,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -19799.428638631525,
+                  "revolutions": -54.99841288508757,
+                  "pulses": -1099,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": -19782,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": 19.74169480386081,
+                  "rpm": 188.51929878276198,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 55 об"
+              },
+              {
+                "target": 100,
+                "progress": 100.02252270272396,
+                "left": {
+                  "angleDeg": 1795.8356048778357,
+                  "revolutions": 4.988432235771766,
+                  "pulses": 99,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": 1782,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": -19.741694803860383,
+                  "rpm": -188.51929878275794,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -1795.8356048778357,
+                  "revolutions": -4.988432235771766,
+                  "pulses": -99,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": -1782,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": 19.741694803860383,
+                  "rpm": 188.51929878275794,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 4,99 об"
+              },
+              {
+                "target": 105,
+                "progress": 105.02352076765546,
+                "left": {
+                  "angleDeg": -4.523698497500271,
+                  "revolutions": -0.012565829159722973,
+                  "pulses": 0,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": 0,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": -19.741694803860312,
+                  "rpm": -188.51929878275726,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": 4.523698497500271,
+                  "revolutions": 0.012565829159722973,
+                  "pulses": 0,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": 0,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": 19.741694803860312,
+                  "rpm": 188.51929878275726,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л -0,01 об"
+              }
+            ]
+          }
+        ],
+        "lifecycle": [
+          {
+            "action": "pause",
+            "passiveSteps": 30,
+            "turnsPreserved": [
+              20.00938519668441,
+              -20.00938519668441
+            ]
+          },
+          {
+            "action": "stop",
+            "passiveSteps": 30,
+            "turnsPreserved": [
+              50.02076652323208,
+              -50.02076652323208
+            ]
+          }
+        ],
+        "agreementSamples": 1345,
+        "activeSteps": 8066,
+        "wallMs": 4037.774445000001,
+        "numberContract": "Existing ASA Arduino float32 conversion (arduino-values.js); compare the exact rounded observation, not an unexplained tolerance"
+      },
+      {
+        "preset": "user",
+        "mode": "cpp",
+        "dt": 0.008333333333333333,
+        "physicsModel": {
+          "mode": "realistic",
+          "mismatchPercent": 0,
+          "responseMs": 85,
+          "deadzonePercent": 7,
+          "voltage": null
+        },
+        "directions": [
+          {
+            "sign": 1,
+            "origin": 0,
+            "samples": [
+              {
+                "target": 5,
+                "progress": 5.006391002725986,
+                "left": {
+                  "angleDeg": 1802.300760981355,
+                  "revolutions": 5.006391002725986,
+                  "pulses": 100,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": 1800,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": 19.74169473948436,
+                  "rpm": 188.51929816801214,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -1802.300760981355,
+                  "revolutions": -5.006391002725986,
+                  "pulses": -100,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": -1800,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": -19.74169473948436,
+                  "rpm": -188.51929816801214,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 5,01 об"
+              },
+              {
+                "target": 20,
+                "progress": 20.00938519668441,
+                "left": {
+                  "angleDeg": 7203.378670806387,
+                  "revolutions": 20.00938519668441,
+                  "pulses": 400,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": 7200,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": 19.74169480386081,
+                  "rpm": 188.51929878276198,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -7203.378670806387,
+                  "revolutions": -20.00938519668441,
+                  "pulses": -400,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": -7200,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": -19.74169480386081,
+                  "rpm": -188.51929878276198,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 20,01 об"
+              },
+              {
+                "target": 50,
+                "progress": 50.02076652323208,
+                "left": {
+                  "angleDeg": 18007.47594836355,
+                  "revolutions": 50.02076652323208,
+                  "pulses": 1000,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": 18000,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": 19.74169480386081,
+                  "rpm": 188.51929878276198,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -18007.47594836355,
+                  "revolutions": -50.02076652323208,
+                  "pulses": -1000,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": -18000,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": -19.74169480386081,
+                  "rpm": -188.51929878276198,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 50,02 об"
+              },
+              {
+                "target": 100,
+                "progress": 100.00995687356414,
+                "left": {
+                  "angleDeg": 36003.58447448309,
+                  "revolutions": 100.00995687356414,
+                  "pulses": 2000,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": 36000,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": 19.74169480386081,
+                  "rpm": 188.51929878276198,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -36003.58447448309,
+                  "revolutions": -100.00995687356414,
+                  "pulses": -2000,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": -36000,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": -19.74169480386081,
+                  "rpm": -188.51929878276198,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 100,01 об"
+              },
+              {
+                "target": 105,
+                "progress": 105.01095493849573,
+                "left": {
+                  "angleDeg": 37803.94377785846,
+                  "revolutions": 105.01095493849573,
+                  "pulses": 2100,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": 37800,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": 19.74169480386081,
+                  "rpm": 188.51929878276198,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -37803.94377785846,
+                  "revolutions": -105.01095493849573,
+                  "pulses": -2100,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": -37800,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": -19.74169480386081,
+                  "rpm": -188.51929878276198,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 105,01 об"
+              }
+            ]
+          },
+          {
+            "sign": -1,
+            "origin": 105.01095493849573,
+            "samples": [
+              {
+                "target": 5,
+                "progress": 5.003559469771972,
+                "left": {
+                  "angleDeg": 36002.66236874055,
+                  "revolutions": 100.00739546872376,
+                  "pulses": 2000,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": 36000,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": -19.741694746248868,
+                  "rpm": -188.51929823260846,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -36002.66236874055,
+                  "revolutions": -100.00739546872376,
+                  "pulses": -2000,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": -36000,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": 19.741694746248868,
+                  "rpm": 188.51929823260846,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 100,01 об"
+              },
+              {
+                "target": 20,
+                "progress": 20.006553663818536,
+                "left": {
+                  "angleDeg": 30601.58445888379,
+                  "revolutions": 85.00440127467719,
+                  "pulses": 1700,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": 30600,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": -19.74169480386081,
+                  "rpm": -188.51929878276198,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -30601.58445888379,
+                  "revolutions": -85.00440127467719,
+                  "pulses": -1700,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": -30600,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": 19.74169480386081,
+                  "rpm": 188.51929878276198,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 85 об"
+              },
+              {
+                "target": 50,
+                "progress": 50.01254205340816,
+                "left": {
+                  "angleDeg": 19799.428638631525,
+                  "revolutions": 54.99841288508757,
+                  "pulses": 1099,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": 19782,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": -19.74169480386081,
+                  "rpm": -188.51929878276198,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -19799.428638631525,
+                  "revolutions": -54.99841288508757,
+                  "pulses": -1099,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": -19782,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": 19.74169480386081,
+                  "rpm": 188.51929878276198,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 55 об"
+              },
+              {
+                "target": 100,
+                "progress": 100.02252270272396,
+                "left": {
+                  "angleDeg": 1795.8356048778357,
+                  "revolutions": 4.988432235771766,
+                  "pulses": 99,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": 1782,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": -19.741694803860383,
+                  "rpm": -188.51929878275794,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -1795.8356048778357,
+                  "revolutions": -4.988432235771766,
+                  "pulses": -99,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": -1782,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": 19.741694803860383,
+                  "rpm": 188.51929878275794,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 4,99 об"
+              },
+              {
+                "target": 105,
+                "progress": 105.02352076765546,
+                "left": {
+                  "angleDeg": -4.523698497500271,
+                  "revolutions": -0.012565829159722973,
+                  "pulses": 0,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": 0,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": -19.741694803860312,
+                  "rpm": -188.51929878275726,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": 4.523698497500271,
+                  "revolutions": 0.012565829159722973,
+                  "pulses": 0,
+                  "pulsesPerRevolution": 20,
+                  "encoderAngleDeg": 0,
+                  "encoderPattern": "slotted-disk",
+                  "angularSpeedRadS": 19.741694803860312,
+                  "rpm": 188.51929878275726,
+                  "powerW": 1.3504610258012695,
+                  "currentA": 0.18249473321638776,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.15,
+                    "stallCurrentA": 1.5,
+                    "noLoadRpm": 200,
+                    "resistanceOhm": 4,
+                    "backEmfVsPerRad": 0.25783100780887047,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л -0,01 об"
+              }
+            ]
+          }
+        ],
+        "lifecycle": [
+          {
+            "action": "pause",
+            "passiveSteps": 30,
+            "turnsPreserved": [
+              20.00938519668441,
+              -20.00938519668441
+            ]
+          },
+          {
+            "action": "stop",
+            "passiveSteps": 30,
+            "turnsPreserved": [
+              50.02076652323208,
+              -50.02076652323208
+            ]
+          }
+        ],
+        "agreementSamples": 1345,
+        "activeSteps": 8066,
+        "wallMs": 3749.764739,
+        "numberContract": "Existing ASA Arduino float32 conversion (arduino-values.js); compare the exact rounded observation, not an unexplained tolerance"
+      },
+      {
+        "preset": "round",
+        "mode": "blocks",
+        "dt": 0.008333333333333333,
+        "physicsModel": {
+          "mode": "realistic",
+          "mismatchPercent": 0,
+          "responseMs": 85,
+          "deadzonePercent": 7,
+          "voltage": null
+        },
+        "directions": [
+          {
+            "sign": 1,
+            "origin": 0,
+            "samples": [
+              {
+                "target": 5,
+                "progress": 5.006893286840322,
+                "left": {
+                  "angleDeg": 1802.4815832625159,
+                  "revolutions": 5.006893286840322,
+                  "pulses": 25,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": 1800,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": 13.620796509691502,
+                  "rpm": 130.06902560197426,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -1802.4815832625159,
+                  "revolutions": -5.006893286840322,
+                  "pulses": -25,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": -1800,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": -13.620796509691502,
+                  "rpm": -130.06902560197426,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 5,01 об"
+              },
+              {
+                "target": 20,
+                "progress": 20.00096151597041,
+                "left": {
+                  "angleDeg": 7200.346145749348,
+                  "revolutions": 20.00096151597041,
+                  "pulses": 100,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": 7200,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": 13.620796509704292,
+                  "rpm": 130.0690256020964,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -7200.346145749348,
+                  "revolutions": -20.00096151597041,
+                  "pulses": -100,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": -7200,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": -13.620796509704292,
+                  "rpm": -130.0690256020964,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 20 об"
+              },
+              {
+                "target": 50,
+                "progress": 50.01001194632393,
+                "left": {
+                  "angleDeg": 18003.604300676616,
+                  "revolutions": 50.01001194632393,
+                  "pulses": 250,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": 18000,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": 13.620796509705997,
+                  "rpm": 130.06902560211267,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -18003.604300676616,
+                  "revolutions": -50.01001194632393,
+                  "pulses": -250,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": -18000,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": -13.620796509705997,
+                  "rpm": -130.06902560211267,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 50,01 об"
+              },
+              {
+                "target": 100,
+                "progress": 100.01717506299678,
+                "left": {
+                  "angleDeg": 36006.183022678844,
+                  "revolutions": 100.01717506299678,
+                  "pulses": 500,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": 36000,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": 13.620796509699176,
+                  "rpm": 130.06902560204753,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -36006.183022678844,
+                  "revolutions": -100.01717506299678,
+                  "pulses": -500,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": -36000,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": -13.620796509699176,
+                  "rpm": -130.06902560204753,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 100,02 об"
+              },
+              {
+                "target": 105,
+                "progress": 105.00315437774194,
+                "left": {
+                  "angleDeg": 37801.1355759871,
+                  "revolutions": 105.00315437774194,
+                  "pulses": 525,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": 37800,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": 13.620796509699176,
+                  "rpm": 130.06902560204753,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -37801.1355759871,
+                  "revolutions": -105.00315437774194,
+                  "pulses": -525,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": -37800,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": -13.620796509699176,
+                  "rpm": -130.06902560204753,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 105 об"
+              }
+            ]
+          },
+          {
+            "sign": -1,
+            "origin": 105.00315437774194,
+            "samples": [
+              {
+                "target": 5,
+                "progress": 5.004192444553894,
+                "left": {
+                  "angleDeg": 35999.626295947695,
+                  "revolutions": 99.99896193318804,
+                  "pulses": 499,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": 35928,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": -13.620796509699176,
+                  "rpm": -130.06902560204753,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -35999.626295947695,
+                  "revolutions": -99.99896193318804,
+                  "pulses": -499,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": -35928,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": 13.620796509699176,
+                  "rpm": 130.06902560204753,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 100 об"
+              },
+              {
+                "target": 20,
+                "progress": 20.01632581612354,
+                "left": {
+                  "angleDeg": 30595.25828218262,
+                  "revolutions": 84.9868285616184,
+                  "pulses": 424,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": 30528,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": -13.620796509699176,
+                  "rpm": -130.06902560204753,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -30595.25828218262,
+                  "revolutions": -84.9868285616184,
+                  "pulses": -424,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": -30528,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": 13.620796509699176,
+                  "rpm": 130.06902560204753,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 84,99 об"
+              },
+              {
+                "target": 50,
+                "progress": 50.00446227438666,
+                "left": {
+                  "angleDeg": 19799.5291572079,
+                  "revolutions": 54.998692103355275,
+                  "pulses": 274,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": 19728,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": -13.620796509705997,
+                  "rpm": -130.06902560211267,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -19799.5291572079,
+                  "revolutions": -54.998692103355275,
+                  "pulses": -274,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": -19728,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": 13.620796509705997,
+                  "rpm": 130.06902560211267,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 55 об"
+              },
+              {
+                "target": 100,
+                "progress": 100.00877656141374,
+                "left": {
+                  "angleDeg": 1797.9760138781496,
+                  "revolutions": 4.9943778163281936,
+                  "pulses": 24,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": 1728,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": -13.620796509703439,
+                  "rpm": -130.06902560208826,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -1797.9760138781496,
+                  "revolutions": -4.9943778163281936,
+                  "pulses": -24,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": -1728,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": 13.620796509703439,
+                  "rpm": 130.06902560208826,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 4,99 об"
+              },
+              {
+                "target": 105,
+                "progress": 105.0128210186052,
+                "left": {
+                  "angleDeg": -3.4799907107752577,
+                  "revolutions": -0.009666640863264605,
+                  "pulses": 0,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": 0,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": -13.620796509703506,
+                  "rpm": -130.0690256020889,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": 3.4799907107752577,
+                  "revolutions": 0.009666640863264605,
+                  "pulses": 0,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": 0,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": 13.620796509703506,
+                  "rpm": 130.0690256020889,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л -0,01 об"
+              }
+            ]
+          }
+        ],
+        "lifecycle": [
+          {
+            "action": "pause",
+            "passiveSteps": 30,
+            "turnsPreserved": [
+              20.00096151597041,
+              -20.00096151597041
+            ]
+          },
+          {
+            "action": "stop",
+            "passiveSteps": 30,
+            "turnsPreserved": [
+              50.01001194632393,
+              -50.01001194632393
+            ]
+          }
+        ],
+        "agreementSamples": 1946,
+        "activeSteps": 11670,
+        "wallMs": 3327.594938,
+        "numberContract": "JavaScript finite number"
+      },
+      {
+        "preset": "round",
+        "mode": "python",
+        "dt": 0.008333333333333333,
+        "physicsModel": {
+          "mode": "realistic",
+          "mismatchPercent": 0,
+          "responseMs": 85,
+          "deadzonePercent": 7,
+          "voltage": null
+        },
+        "directions": [
+          {
+            "sign": 1,
+            "origin": 0,
+            "samples": [
+              {
+                "target": 5,
+                "progress": 5.006893286840322,
+                "left": {
+                  "angleDeg": 1802.4815832625159,
+                  "revolutions": 5.006893286840322,
+                  "pulses": 25,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": 1800,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": 13.620796509691502,
+                  "rpm": 130.06902560197426,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -1802.4815832625159,
+                  "revolutions": -5.006893286840322,
+                  "pulses": -25,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": -1800,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": -13.620796509691502,
+                  "rpm": -130.06902560197426,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 5,01 об"
+              },
+              {
+                "target": 20,
+                "progress": 20.00096151597041,
+                "left": {
+                  "angleDeg": 7200.346145749348,
+                  "revolutions": 20.00096151597041,
+                  "pulses": 100,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": 7200,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": 13.620796509704292,
+                  "rpm": 130.0690256020964,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -7200.346145749348,
+                  "revolutions": -20.00096151597041,
+                  "pulses": -100,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": -7200,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": -13.620796509704292,
+                  "rpm": -130.0690256020964,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 20 об"
+              },
+              {
+                "target": 50,
+                "progress": 50.01001194632393,
+                "left": {
+                  "angleDeg": 18003.604300676616,
+                  "revolutions": 50.01001194632393,
+                  "pulses": 250,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": 18000,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": 13.620796509705997,
+                  "rpm": 130.06902560211267,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -18003.604300676616,
+                  "revolutions": -50.01001194632393,
+                  "pulses": -250,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": -18000,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": -13.620796509705997,
+                  "rpm": -130.06902560211267,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 50,01 об"
+              },
+              {
+                "target": 100,
+                "progress": 100.01717506299678,
+                "left": {
+                  "angleDeg": 36006.183022678844,
+                  "revolutions": 100.01717506299678,
+                  "pulses": 500,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": 36000,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": 13.620796509699176,
+                  "rpm": 130.06902560204753,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -36006.183022678844,
+                  "revolutions": -100.01717506299678,
+                  "pulses": -500,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": -36000,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": -13.620796509699176,
+                  "rpm": -130.06902560204753,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 100,02 об"
+              },
+              {
+                "target": 105,
+                "progress": 105.00315437774194,
+                "left": {
+                  "angleDeg": 37801.1355759871,
+                  "revolutions": 105.00315437774194,
+                  "pulses": 525,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": 37800,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": 13.620796509699176,
+                  "rpm": 130.06902560204753,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -37801.1355759871,
+                  "revolutions": -105.00315437774194,
+                  "pulses": -525,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": -37800,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": -13.620796509699176,
+                  "rpm": -130.06902560204753,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 105 об"
+              }
+            ]
+          },
+          {
+            "sign": -1,
+            "origin": 105.00315437774194,
+            "samples": [
+              {
+                "target": 5,
+                "progress": 5.004192444553894,
+                "left": {
+                  "angleDeg": 35999.626295947695,
+                  "revolutions": 99.99896193318804,
+                  "pulses": 499,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": 35928,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": -13.620796509699176,
+                  "rpm": -130.06902560204753,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -35999.626295947695,
+                  "revolutions": -99.99896193318804,
+                  "pulses": -499,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": -35928,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": 13.620796509699176,
+                  "rpm": 130.06902560204753,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 100 об"
+              },
+              {
+                "target": 20,
+                "progress": 20.01632581612354,
+                "left": {
+                  "angleDeg": 30595.25828218262,
+                  "revolutions": 84.9868285616184,
+                  "pulses": 424,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": 30528,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": -13.620796509699176,
+                  "rpm": -130.06902560204753,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -30595.25828218262,
+                  "revolutions": -84.9868285616184,
+                  "pulses": -424,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": -30528,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": 13.620796509699176,
+                  "rpm": 130.06902560204753,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 84,99 об"
+              },
+              {
+                "target": 50,
+                "progress": 50.00446227438666,
+                "left": {
+                  "angleDeg": 19799.5291572079,
+                  "revolutions": 54.998692103355275,
+                  "pulses": 274,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": 19728,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": -13.620796509705997,
+                  "rpm": -130.06902560211267,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -19799.5291572079,
+                  "revolutions": -54.998692103355275,
+                  "pulses": -274,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": -19728,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": 13.620796509705997,
+                  "rpm": 130.06902560211267,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 55 об"
+              },
+              {
+                "target": 100,
+                "progress": 100.00877656141374,
+                "left": {
+                  "angleDeg": 1797.9760138781496,
+                  "revolutions": 4.9943778163281936,
+                  "pulses": 24,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": 1728,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": -13.620796509703439,
+                  "rpm": -130.06902560208826,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -1797.9760138781496,
+                  "revolutions": -4.9943778163281936,
+                  "pulses": -24,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": -1728,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": 13.620796509703439,
+                  "rpm": 130.06902560208826,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 4,99 об"
+              },
+              {
+                "target": 105,
+                "progress": 105.0128210186052,
+                "left": {
+                  "angleDeg": -3.4799907107752577,
+                  "revolutions": -0.009666640863264605,
+                  "pulses": 0,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": 0,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": -13.620796509703506,
+                  "rpm": -130.0690256020889,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": 3.4799907107752577,
+                  "revolutions": 0.009666640863264605,
+                  "pulses": 0,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": 0,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": 13.620796509703506,
+                  "rpm": 130.0690256020889,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л -0,01 об"
+              }
+            ]
+          }
+        ],
+        "lifecycle": [
+          {
+            "action": "pause",
+            "passiveSteps": 30,
+            "turnsPreserved": [
+              20.00096151597041,
+              -20.00096151597041
+            ]
+          },
+          {
+            "action": "stop",
+            "passiveSteps": 30,
+            "turnsPreserved": [
+              50.01001194632393,
+              -50.01001194632393
+            ]
+          }
+        ],
+        "agreementSamples": 1946,
+        "activeSteps": 11670,
+        "wallMs": 4375.050754,
+        "numberContract": "Existing ASA Arduino float32 conversion (arduino-values.js); compare the exact rounded observation, not an unexplained tolerance"
+      },
+      {
+        "preset": "round",
+        "mode": "cpp",
+        "dt": 0.008333333333333333,
+        "physicsModel": {
+          "mode": "realistic",
+          "mismatchPercent": 0,
+          "responseMs": 85,
+          "deadzonePercent": 7,
+          "voltage": null
+        },
+        "directions": [
+          {
+            "sign": 1,
+            "origin": 0,
+            "samples": [
+              {
+                "target": 5,
+                "progress": 5.006893286840322,
+                "left": {
+                  "angleDeg": 1802.4815832625159,
+                  "revolutions": 5.006893286840322,
+                  "pulses": 25,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": 1800,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": 13.620796509691502,
+                  "rpm": 130.06902560197426,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -1802.4815832625159,
+                  "revolutions": -5.006893286840322,
+                  "pulses": -25,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": -1800,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": -13.620796509691502,
+                  "rpm": -130.06902560197426,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 5,01 об"
+              },
+              {
+                "target": 20,
+                "progress": 20.00096151597041,
+                "left": {
+                  "angleDeg": 7200.346145749348,
+                  "revolutions": 20.00096151597041,
+                  "pulses": 100,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": 7200,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": 13.620796509704292,
+                  "rpm": 130.0690256020964,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -7200.346145749348,
+                  "revolutions": -20.00096151597041,
+                  "pulses": -100,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": -7200,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": -13.620796509704292,
+                  "rpm": -130.0690256020964,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 20 об"
+              },
+              {
+                "target": 50,
+                "progress": 50.01001194632393,
+                "left": {
+                  "angleDeg": 18003.604300676616,
+                  "revolutions": 50.01001194632393,
+                  "pulses": 250,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": 18000,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": 13.620796509705997,
+                  "rpm": 130.06902560211267,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -18003.604300676616,
+                  "revolutions": -50.01001194632393,
+                  "pulses": -250,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": -18000,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": -13.620796509705997,
+                  "rpm": -130.06902560211267,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 50,01 об"
+              },
+              {
+                "target": 100,
+                "progress": 100.01717506299678,
+                "left": {
+                  "angleDeg": 36006.183022678844,
+                  "revolutions": 100.01717506299678,
+                  "pulses": 500,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": 36000,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": 13.620796509699176,
+                  "rpm": 130.06902560204753,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -36006.183022678844,
+                  "revolutions": -100.01717506299678,
+                  "pulses": -500,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": -36000,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": -13.620796509699176,
+                  "rpm": -130.06902560204753,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 100,02 об"
+              },
+              {
+                "target": 105,
+                "progress": 105.00315437774194,
+                "left": {
+                  "angleDeg": 37801.1355759871,
+                  "revolutions": 105.00315437774194,
+                  "pulses": 525,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": 37800,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": 13.620796509699176,
+                  "rpm": 130.06902560204753,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -37801.1355759871,
+                  "revolutions": -105.00315437774194,
+                  "pulses": -525,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": -37800,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": -13.620796509699176,
+                  "rpm": -130.06902560204753,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 105 об"
+              }
+            ]
+          },
+          {
+            "sign": -1,
+            "origin": 105.00315437774194,
+            "samples": [
+              {
+                "target": 5,
+                "progress": 5.004192444553894,
+                "left": {
+                  "angleDeg": 35999.626295947695,
+                  "revolutions": 99.99896193318804,
+                  "pulses": 499,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": 35928,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": -13.620796509699176,
+                  "rpm": -130.06902560204753,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -35999.626295947695,
+                  "revolutions": -99.99896193318804,
+                  "pulses": -499,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": -35928,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": 13.620796509699176,
+                  "rpm": 130.06902560204753,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 100 об"
+              },
+              {
+                "target": 20,
+                "progress": 20.01632581612354,
+                "left": {
+                  "angleDeg": 30595.25828218262,
+                  "revolutions": 84.9868285616184,
+                  "pulses": 424,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": 30528,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": -13.620796509699176,
+                  "rpm": -130.06902560204753,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -30595.25828218262,
+                  "revolutions": -84.9868285616184,
+                  "pulses": -424,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": -30528,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": 13.620796509699176,
+                  "rpm": 130.06902560204753,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 84,99 об"
+              },
+              {
+                "target": 50,
+                "progress": 50.00446227438666,
+                "left": {
+                  "angleDeg": 19799.5291572079,
+                  "revolutions": 54.998692103355275,
+                  "pulses": 274,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": 19728,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": -13.620796509705997,
+                  "rpm": -130.06902560211267,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -19799.5291572079,
+                  "revolutions": -54.998692103355275,
+                  "pulses": -274,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": -19728,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": 13.620796509705997,
+                  "rpm": 130.06902560211267,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 55 об"
+              },
+              {
+                "target": 100,
+                "progress": 100.00877656141374,
+                "left": {
+                  "angleDeg": 1797.9760138781496,
+                  "revolutions": 4.9943778163281936,
+                  "pulses": 24,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": 1728,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": -13.620796509703439,
+                  "rpm": -130.06902560208826,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": -1797.9760138781496,
+                  "revolutions": -4.9943778163281936,
+                  "pulses": -24,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": -1728,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": 13.620796509703439,
+                  "rpm": 130.06902560208826,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л 4,99 об"
+              },
+              {
+                "target": 105,
+                "progress": 105.0128210186052,
+                "left": {
+                  "angleDeg": -3.4799907107752577,
+                  "revolutions": -0.009666640863264605,
+                  "pulses": 0,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": 0,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": -13.620796509703506,
+                  "rpm": -130.0690256020889,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": -1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "right": {
+                  "angleDeg": 3.4799907107752577,
+                  "revolutions": 0.009666640863264605,
+                  "pulses": 0,
+                  "pulsesPerRevolution": 5,
+                  "encoderAngleDeg": 0,
+                  "encoderPattern": "wheel-apertures",
+                  "angularSpeedRadS": 13.620796509703506,
+                  "rpm": 130.0690256020889,
+                  "powerW": 0.7211270740298704,
+                  "currentA": 0.09744960459863114,
+                  "terminalVoltage": 5.800000000000001,
+                  "command": 1,
+                  "powerIsEstimate": true,
+                  "directionSource": "simulated-output-shaft",
+                  "model": {
+                    "nominalVoltage": 6,
+                    "noLoadCurrentA": 0.07,
+                    "stallCurrentA": 0.8,
+                    "noLoadRpm": 140,
+                    "resistanceOhm": 7.5,
+                    "backEmfVsPerRad": 0.37344570575491154,
+                    "parameterBasis": "educational-assumptions"
+                  }
+                },
+                "visibleTurns": "Л -0,01 об"
+              }
+            ]
+          }
+        ],
+        "lifecycle": [
+          {
+            "action": "pause",
+            "passiveSteps": 30,
+            "turnsPreserved": [
+              20.00096151597041,
+              -20.00096151597041
+            ]
+          },
+          {
+            "action": "stop",
+            "passiveSteps": 30,
+            "turnsPreserved": [
+              50.01001194632393,
+              -50.01001194632393
+            ]
+          }
+        ],
+        "agreementSamples": 1946,
+        "activeSteps": 11670,
+        "wallMs": 4631.146257,
+        "numberContract": "Existing ASA Arduino float32 conversion (arduino-values.js); compare the exact rounded observation, not an unexplained tolerance"
+      }
+    ]
+  },
+  "scope": {
+    "actualPhysics": true,
+    "fixedStepUnchanged": true,
+    "actualBlockAndAsaTextExecution": true,
+    "actualMainLifecycleFunctions": true,
+    "nativeDomEvents": true,
+    "realBrowserLayout": false,
+    "physicalSensorCalibration": false,
+    "hardwareEncoderDirectionMeasurement": false,
+    "fullElectricalSolver": false,
+    "sourceProvenance": "Main functions parsed and executed byte-exact; rendering/storage/notifications doubled. Sensor matrix uses named controlled observations; long-drive loops obtain shaft values from production physics and the active interpreter each step."
+  }
+}

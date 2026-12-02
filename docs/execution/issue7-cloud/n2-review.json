@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "independent /root/reviewer",
+  "reviewedAt": "2026-12-02T13:16:57.646031+00:00",
+  "verdict": "N2_SCOPED_SOURCE_REVIEW_PASS_HEADER_INTEGRATION_UI_AND_RELEASE_PENDING",
+  "candidateDirectory": "/workspace/scratch/1433fe7b14d1/studio-issue7-camera",
+  "diffBase": "4695dc0d20111d2f3cd7af21f48d8536991dc2bf",
+  "candidateHeadAtReview": "4695dc0d20111d2f3cd7af21f48d8536991dc2bf",
+  "integrationHeadAtReceipt": "a7a4ffeb4e31584286120597e43152562e983879",
+  "scope": [
+    "src/main.js N2 hunks only",
+    "src/scene.js N2 camera hunks",
+    "src/field-camera-v17.js preview preference and robot-relative pose helpers",
+    "qa/main-dependencies-v17.mjs imported real helpers",
+    "qa/preview-camera-v26.test.mjs behavioral coverage and source-bound result"
+  ],
+  "findings": [
+    {
+      "severity": "P2",
+      "status": "FIXED_AND_INDEPENDENTLY_REPROBED",
+      "location": "src/scene.js doubleClick",
+      "before": "Native double-click changed a follow view to perspective without notifying the host; saved preview preference and selected button stayed follow, causing unexpected follow on recreation.",
+      "beforeIndependentProbe": {
+        "before": "follow",
+        "after": "perspective",
+        "notifiedPresets": []
+      },
+      "fix": "Manual double-click now emits onCameraChange(perspective) after changing the scene camera; actual main host callback updates only its slot preference.",
+      "afterIndependentProbe": {
+        "before": "follow",
+        "after": "perspective",
+        "notifiedPresets": [
+          "perspective"
+        ]
+      },
+      "regressions": "Real scene native-event callback test plus actual main host preference/recreation assertions."
+    }
+  ],
+  "reviewConclusions": {
+    "previewIsolation": "Only an active field preview with the matching integer slot 0/1 receives header camera/home actions; main program view is not targeted. Preference normalizer restricts tab keys and camera enum, max two slots.",
+    "viewLifecycle": "Hidden field views keep existing suspension and resume at current robot pose. New follow follows translation/elevation/yaw; one-time robot preset stays fixed. Manual orbit, wheel/programmatic zoom, pan and two-touch camera gesture exit follow. Field-size changes refit top/perspective while retaining follow/robot. Existing disposal removes listeners/RAF/renderer resources.",
+    "layoutAndPersistence": "New field observer default is Program above Robot. Explicit saved field selections and ambiguous old documents without previewExplicit are retained; only known non-explicit electronics default migrates. Camera enum is included in project layout normalization and survives serialization/recreation.",
+    "robotReturn": "Preview action stops an active run before applying existing robot-start lock/placement rules. Existing resetSimulation(preserveObjectPose:true) retains displaced object poses; original authored baseline is unchanged. Completed pen-stroke array and serial are restored with a version bump, without restoring the active pen contact; global Reset still restores authored objects and clears pen history.",
+    "mechanics": "No dimensions, mass, contacts, sensors, material/resource files or physical integrator changes. Existing physics/arm/start/lock/pen modules compare byte-for-byte with released base. Camera helper is presentation-only.",
+    "sourceAndEditor": "No new source program replacement or draft mutation on camera changes; existing editor flush and saved-state guard modules remain unchanged."
+  },
+  "verification": {
+    "focusedResult": {
+      "passed": 8,
+      "failed": 0,
+      "staleBindings": 0,
+      "path": "assets/validation/preview-camera-v26.json",
+      "origin": "Author executed source-bound suite; reviewer read all test cases and independently checked every hash."
+    },
+    "independentReproduction": "Read-only Node actual createView + actual OrbitControls with existing fakeDom canvas/RAF boundary, native dblclick listeners invoked before and after repair. No report writer or product tests rerun.",
+    "priorAdjacent": "Controller reports 50/50 adjacent checks before final dblclick fix; not relabelled as a new run of the final source. Targeted scene follow-up remains controller-owned.",
+    "preservedFiles": [
+      {
+        "path": "src/physics.js",
+        "sha256": "29c0daec1c63ca1542d82e7356316bc35d60c020d373e5990dae6596b0935059"
+      },
+      {
+        "path": "src/manipulator-physics-v16.js",
+        "sha256": "f72c0feab962f235d2350c675be3e3dcf92b6b3e4902c7f1300077bedfdd316d"
+      },
+      {
+        "path": "src/field-start-v18.js",
+        "sha256": "bfeeaaa6e0d8b8337735940a769e7cebe2ac11884fb3c159b1a977c9ed72f551"
+      },
+      {
+        "path": "src/field-lock-v19.js",
+        "sha256": "ece5996de99ba003d12a1143ff34a96681c06dbf854bff9220244ca2d064081a"
+      },
+      {
+        "path": "src/program-editor-v14.js",
+        "sha256": "6399b806984ef03cd8070811aa9372c9bdd889e4e521025cd36895857b58baa8"
+      },
+      {
+        "path": "src/project-saved-state-v25.js",
+        "sha256": "a22d8165ff94ff6cfa8de01b4a1f12d7296f95b8041e75994dac3a243b059e12"
+      },
+      {
+        "path": "src/pen-strokes-v16.js",
+        "sha256": "dcf9fb9a042fef7ad43b74df2944090aeb9f8e838a3969c404b0e7ff15415b0e"
+      }
+    ]
+  },
+  "remainingIntegrationChecks": [
+    "Header controls/CSS third-argument support is intentionally implemented by another owner; actual rendered UI controls are not yet part of this source review.",
+    "Track new qa/preview-camera-v26.test.mjs explicitly: current /qa/* ignore rule otherwise hides it. Controller owns exact .gitignore/package/gates/context registration.",
+    "After integration, real wide/narrow UI must exercise all four field-preview camera choices, slot isolation, manual navigation, recreation/save/reopen and preview robot return with displaced props and pen drawing.",
+    "Required gates, exact enclosing CI, Sites parity and release remain separate. No physical touch-device or owner-GPU claim."
+  ],
+  "bindings": [
+    {
+      "path": "src/main.js",
+      "bytes": 137071,
+      "sha256": "584c6325483de2430aa8c05e55b6edc7cadb8b5a0125ab5ade82958ff2c72f5c"
+    },
+    {
+      "path": "src/scene.js",
+      "bytes": 105395,
+      "sha256": "61d6f6b5b9b9c77443e6ea26ce7ef351d7095ef7a84b6c5df08946f16d80a188"
+    },
+    {
+      "path": "src/field-camera-v17.js",
+      "bytes": 2690,
+      "sha256": "37db7328aed5af331c1120ef15320fc2f8f5869bd5de646daa244d8e3c4f375d"
+    },
+    {
+      "path": "qa/main-dependencies-v17.mjs",
+      "bytes": 5388,
+      "sha256": "b6322559a8811fbe7bf16e90c63ef8f1d0a2f3376332736dc3571af1c6f59585"
+    },
+    {
+      "path": "qa/preview-camera-v26.test.mjs",
+      "bytes": 10937,
+      "sha256": "bc8afd68c2eab287b114ad96817fcbb78ede1187bf601a9b023d09043fbfa4c1"
+    },
+    {
+      "path": "assets/validation/preview-camera-v26.json",
+      "bytes": 2124,
+      "sha256": "1537cd38e26234cae0e566bc3242a8851f58171bcc7e8cb89783c644f99bb9e2"
+    }
+  ],
+  "reviewerWrites": [
+    "/workspace/scratch/1433fe7b14d1/studio-issue7/docs/execution/issue7-cloud/n2-review.json"
+  ],
+  "productEditsByReviewer": false
+}

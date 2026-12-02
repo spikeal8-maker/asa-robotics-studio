@@ -1,0 +1,421 @@
+{
+  "revision": 26,
+  "scope": "Issue7 N3 sensors and N2 preview-header markup/CSS; controller integrates camera handlers",
+  "frozenAtUtc": "2026-12-02T13:26:51.620771+00:00",
+  "worktree": "/workspace/scratch/1433fe7b14d1/studio-issue7-telemetry",
+  "baseCommit": "4695dc0d20111d2f3cd7af21f48d8536991dc2bf",
+  "branch": "issue7/sensors-preview-header",
+  "sourceOwnership": [
+    "src/observation-panels-v23.js",
+    "src/observation-panels-v23.css",
+    "src/program-simple-v16.js",
+    "qa/observation-panels-v23.test.mjs",
+    "qa/preview-header-v26.test.mjs",
+    "qa/sensor-observation-v26.test.mjs"
+  ],
+  "controllerOwnedExcluded": [
+    {
+      "path": "docs/execution/current.yaml",
+      "bytes": 27903,
+      "sha256": "053212c3bf440ddffe5c68b045606022bf27827f4ac8a4b1e6c593f2eb39a722",
+      "baseSha256": "909ab22ff95df41e9acdbc83ab9ee6684948ea7c2cfb635390b6371b102bfd4a",
+      "changed": true
+    },
+    {
+      "path": "docs/delivery/surfaces.json",
+      "bytes": 18232,
+      "sha256": "524796278b8040244eb6cda2bffd68e1504736a32c47d0fa259add27a28d7314",
+      "baseSha256": "15e8dbeed411803a656cba5de8f58df72c0407d6cc10894dd148ffdf69f68ef6",
+      "changed": true
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "src/observation-panels-v23.js",
+      "bytes": 22930,
+      "sha256": "7331abed9cc41c594bc20d55a37395eea6a519c4cb64748149cb8ea85f72252e",
+      "baseSha256": "919c4102a487c6560c297c1116524a8a379fcda631e4b92f0ca8c386d7b3f0ac",
+      "changed": true
+    },
+    {
+      "path": "src/observation-panels-v23.css",
+      "bytes": 6957,
+      "sha256": "9462f58ee6d5ca5b1d62e9de6351192cd6f7f6bdf4a243f6f8dfb7aa1adef765",
+      "baseSha256": "c50e19a4e41e6791e74635f33de236ab7dfc770d8afbf9066f7cea057db322f0",
+      "changed": true
+    },
+    {
+      "path": "src/program-simple-v16.js",
+      "bytes": 9639,
+      "sha256": "688660c6de8aed9a14ab0330d6c4992af8953ddc3516f611048736fe2be3ac17",
+      "baseSha256": "11725522c435b252a8631013623d990986c7c00f7b2a705e5ebb35d97cda8927",
+      "changed": true
+    },
+    {
+      "path": "qa/observation-panels-v23.test.mjs",
+      "bytes": 10140,
+      "sha256": "c87fbbbaa768da0bcb4d485eb2f83c9bfd6d1bd4c9a82ec4371ff7010c3f71e5",
+      "baseSha256": "4adc34e06282ab5cc785a00c40d226edb6a54698a02d34c436d97d7e5fac1172",
+      "changed": true
+    },
+    {
+      "path": "qa/preview-header-v26.test.mjs",
+      "bytes": 6962,
+      "sha256": "4963b2fe71b4fb4b0adb81dffecca0a83f3fef52e597ca4625272a36a8ab93f9",
+      "baseSha256": null,
+      "changed": true
+    },
+    {
+      "path": "qa/sensor-observation-v26.test.mjs",
+      "bytes": 22266,
+      "sha256": "f9268f064378d328749e52994b4f15b9f894e7772cce5206734a67a82dae8300",
+      "baseSha256": null,
+      "changed": true
+    },
+    {
+      "path": "assets/validation/observation-panels-v23.json",
+      "bytes": 3304,
+      "sha256": "1870a8e922050cd268edc6cba98a777c165f84a6ba3460eee27b346ecb1b53fa",
+      "baseSha256": "b42fa8586e88968c60d2c1bc5b7e6363cb2fc93fdd5b4b1bfdc6747f0bb6d8c4",
+      "changed": true
+    },
+    {
+      "path": "assets/validation/preview-header-v26.json",
+      "bytes": 1712,
+      "sha256": "4f80695b193c1d6136e936466b17a4bfd567aa6891e85b87cbe7c11e090656bf",
+      "baseSha256": null,
+      "changed": true
+    },
+    {
+      "path": "assets/validation/sensor-observation-v26.json",
+      "bytes": 159504,
+      "sha256": "89f2b7559a341a4c03628ac99252060f6aad1b052ad84c77bd7706815393718e",
+      "baseSha256": null,
+      "changed": true
+    },
+    {
+      "path": "assets/validation/motor-telemetry-v19.json",
+      "bytes": 1518,
+      "sha256": "87a554032e8d7eb3590defcbf73ba14fed02b049c782de9a980f9768a3656b82",
+      "baseSha256": "87a554032e8d7eb3590defcbf73ba14fed02b049c782de9a980f9768a3656b82",
+      "changed": false
+    },
+    {
+      "path": "assets/validation/analog-sensor-v18.json",
+      "bytes": 7168,
+      "sha256": "f3382d48195766c3db892605dd523a555f725666e8d9187558f23a9486798e1a",
+      "baseSha256": "f3382d48195766c3db892605dd523a555f725666e8d9187558f23a9486798e1a",
+      "changed": false
+    },
+    {
+      "path": "assets/validation/program-learning-v19.json",
+      "bytes": 3630,
+      "sha256": "a96b29f3c4b9dafb8e1356d52c1a03b0d83edb273effb10b6166e87436758043",
+      "baseSha256": "a7631f91e386957c2979c1e7f399342bca635b3f64c19a1727de634ed6d8f6b0",
+      "changed": true
+    },
+    {
+      "path": "assets/validation/program-feedback-v20.json",
+      "bytes": 3458,
+      "sha256": "54ba3a6070262f47089dae4c6c12e159c8b6227870203b8fb68fe3005ff3af17",
+      "baseSha256": "ff0bec22c17b063a2f31d7db7855b061ff9186fbf32e6fd9911e5f2330ca8e4f",
+      "changed": true
+    }
+  ],
+  "patch": {
+    "path": "/workspace/scratch/1433fe7b14d1/studio-issue7-telemetry/.openai/.local/issue7-n3/n3-observation-header.patch",
+    "bytes": 237534,
+    "sha256": "83160393fe2f25e13374b80b0c52eee53f9877eed78a581e741ffa1605089c72"
+  },
+  "preflight": {
+    "actualStatus": "RECOVERY_REQUIRED",
+    "exitCode": 2,
+    "reason": "Controller-owned current.yaml and surfaces.json copied into isolated clean worktree; known changes classified. Explicit controller admission; no SAFE_TO_START claim.",
+    "remoteObserved": "4695dc0d20111d2f3cd7af21f48d8536991dc2bf",
+    "blockers": [],
+    "logs": [
+      "preflight.log",
+      "preflight-mapped.log",
+      "initial-classification.json",
+      "preflight-mapped-exit.json"
+    ]
+  },
+  "tests": {
+    "sensorFocused": {
+      "passed": 12,
+      "failed": 0,
+      "command": "node --test qa/sensor-observation-v26.test.mjs",
+      "log": "sensors-focused.log"
+    },
+    "adjacent": {
+      "passed": 64,
+      "failed": 0,
+      "command": "node --test qa/preview-header-v26.test.mjs qa/observation-panels-v23.test.mjs qa/motor-telemetry-v19.test.mjs qa/analog-sensor-v18.test.mjs qa/program-learning-v19.test.mjs qa/program-feedback-v20.test.mjs",
+      "log": "adjacent.log"
+    },
+    "staleSourceBindings": [],
+    "syntaxAndWhitespace": "PASS"
+  },
+  "longDrive": [
+    {
+      "preset": "user",
+      "mode": "blocks",
+      "dt": 0.008333333333333333,
+      "steps": 8066,
+      "agreementSamples": 1345,
+      "forwardProgress": 105.01095493849573,
+      "reverseProgress": 105.02352076765546,
+      "lifecycle": [
+        {
+          "action": "pause",
+          "passiveSteps": 30,
+          "turnsPreserved": [
+            20.00938519668441,
+            -20.00938519668441
+          ]
+        },
+        {
+          "action": "stop",
+          "passiveSteps": 30,
+          "turnsPreserved": [
+            50.02076652323208,
+            -50.02076652323208
+          ]
+        }
+      ],
+      "numericContract": "JavaScript finite number"
+    },
+    {
+      "preset": "user",
+      "mode": "python",
+      "dt": 0.008333333333333333,
+      "steps": 8066,
+      "agreementSamples": 1345,
+      "forwardProgress": 105.01095493849573,
+      "reverseProgress": 105.02352076765546,
+      "lifecycle": [
+        {
+          "action": "pause",
+          "passiveSteps": 30,
+          "turnsPreserved": [
+            20.00938519668441,
+            -20.00938519668441
+          ]
+        },
+        {
+          "action": "stop",
+          "passiveSteps": 30,
+          "turnsPreserved": [
+            50.02076652323208,
+            -50.02076652323208
+          ]
+        }
+      ],
+      "numericContract": "Existing ASA Arduino float32 conversion (arduino-values.js); compare the exact rounded observation, not an unexplained tolerance"
+    },
+    {
+      "preset": "user",
+      "mode": "cpp",
+      "dt": 0.008333333333333333,
+      "steps": 8066,
+      "agreementSamples": 1345,
+      "forwardProgress": 105.01095493849573,
+      "reverseProgress": 105.02352076765546,
+      "lifecycle": [
+        {
+          "action": "pause",
+          "passiveSteps": 30,
+          "turnsPreserved": [
+            20.00938519668441,
+            -20.00938519668441
+          ]
+        },
+        {
+          "action": "stop",
+          "passiveSteps": 30,
+          "turnsPreserved": [
+            50.02076652323208,
+            -50.02076652323208
+          ]
+        }
+      ],
+      "numericContract": "Existing ASA Arduino float32 conversion (arduino-values.js); compare the exact rounded observation, not an unexplained tolerance"
+    },
+    {
+      "preset": "round",
+      "mode": "blocks",
+      "dt": 0.008333333333333333,
+      "steps": 11670,
+      "agreementSamples": 1946,
+      "forwardProgress": 105.00315437774194,
+      "reverseProgress": 105.0128210186052,
+      "lifecycle": [
+        {
+          "action": "pause",
+          "passiveSteps": 30,
+          "turnsPreserved": [
+            20.00096151597041,
+            -20.00096151597041
+          ]
+        },
+        {
+          "action": "stop",
+          "passiveSteps": 30,
+          "turnsPreserved": [
+            50.01001194632393,
+            -50.01001194632393
+          ]
+        }
+      ],
+      "numericContract": "JavaScript finite number"
+    },
+    {
+      "preset": "round",
+      "mode": "python",
+      "dt": 0.008333333333333333,
+      "steps": 11670,
+      "agreementSamples": 1946,
+      "forwardProgress": 105.00315437774194,
+      "reverseProgress": 105.0128210186052,
+      "lifecycle": [
+        {
+          "action": "pause",
+          "passiveSteps": 30,
+          "turnsPreserved": [
+            20.00096151597041,
+            -20.00096151597041
+          ]
+        },
+        {
+          "action": "stop",
+          "passiveSteps": 30,
+          "turnsPreserved": [
+            50.01001194632393,
+            -50.01001194632393
+          ]
+        }
+      ],
+      "numericContract": "Existing ASA Arduino float32 conversion (arduino-values.js); compare the exact rounded observation, not an unexplained tolerance"
+    },
+    {
+      "preset": "round",
+      "mode": "cpp",
+      "dt": 0.008333333333333333,
+      "steps": 11670,
+      "agreementSamples": 1946,
+      "forwardProgress": 105.00315437774194,
+      "reverseProgress": 105.0128210186052,
+      "lifecycle": [
+        {
+          "action": "pause",
+          "passiveSteps": 30,
+          "turnsPreserved": [
+            20.00096151597041,
+            -20.00096151597041
+          ]
+        },
+        {
+          "action": "stop",
+          "passiveSteps": 30,
+          "turnsPreserved": [
+            50.01001194632393,
+            -50.01001194632393
+          ]
+        }
+      ],
+      "numericContract": "Existing ASA Arduino float32 conversion (arduino-values.js); compare the exact rounded observation, not an unexplained tolerance"
+    }
+  ],
+  "contracts": {
+    "cameraHeader": "observationHeaderMarkupV23(kind,index,{camera:top|perspective|robot|follow}); each camera button data-preview-camera + data-preview-index, home data-preview-home; no global data-action",
+    "defaultCamera": "top",
+    "robotTelemetry": "visible model label; each installed reading individual text, units, title and ARIA; existing nodes retained across value changes",
+    "missing": "em dash plus specific reason, never fabricated measurement",
+    "mobileDistance": "Existing geometric API remains numeric with power off, visibly model/power-off; disconnected or nonfinite emits UI unavailable with explained program fallback999",
+    "line": "1/2/3 supported, default2; normalization4→3. AO reflection and inverse ADC separate; KY033 DO-only; unavailable fallback explained",
+    "arms": "Both mechanism kinds plus long serial profile; installed distance/RGB and virtual inputs, not hardware electrical inference",
+    "encoder": "Signed shaft turns/degrees/position pulses/RPM distinct; model direction, not hardware quadrature. Pause/Stop preserve counts; reset clears. Text runtime existing float32 conversion unchanged"
+  },
+  "unchangedProductSources": [
+    {
+      "path": "src/main.js",
+      "bytes": 134859,
+      "sha256": "dbd4d30395fd49fe58a5df457a80f66e35870b20945f9877dafc86ce0e664d1d",
+      "baseSha256": "dbd4d30395fd49fe58a5df457a80f66e35870b20945f9877dafc86ce0e664d1d",
+      "changed": false
+    },
+    {
+      "path": "src/physics.js",
+      "bytes": 88326,
+      "sha256": "29c0daec1c63ca1542d82e7356316bc35d60c020d373e5990dae6596b0935059",
+      "baseSha256": "29c0daec1c63ca1542d82e7356316bc35d60c020d373e5990dae6596b0935059",
+      "changed": false
+    },
+    {
+      "path": "src/scene.js",
+      "bytes": 105116,
+      "sha256": "8bf4b4b03ec2963b577cfa1547eb53d05985e586175c86943844eac137901a10",
+      "baseSha256": "8bf4b4b03ec2963b577cfa1547eb53d05985e586175c86943844eac137901a10",
+      "changed": false
+    },
+    {
+      "path": "src/drive-model-v17.js",
+      "bytes": 4168,
+      "sha256": "96d816b71ca0caeb4c8d7dee849e8ad0e96228d4dbd27a3f3cc2166d61100d3d",
+      "baseSha256": "96d816b71ca0caeb4c8d7dee849e8ad0e96228d4dbd27a3f3cc2166d61100d3d",
+      "changed": false
+    },
+    {
+      "path": "src/motor-telemetry-v19.js",
+      "bytes": 5594,
+      "sha256": "361c36f7211ca3b4f723f16c92113f43566204456b5e9bad20ebf09fad9aaf17",
+      "baseSha256": "361c36f7211ca3b4f723f16c92113f43566204456b5e9bad20ebf09fad9aaf17",
+      "changed": false
+    },
+    {
+      "path": "src/program-runtime-v14.js",
+      "bytes": 52929,
+      "sha256": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c",
+      "baseSha256": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c",
+      "changed": false
+    },
+    {
+      "path": "src/program-source-runtime-v17.js",
+      "bytes": 11018,
+      "sha256": "b2618d0ede89c41076ef9503bbe8b56fe14fffc92fa468871be597707acd1e5b",
+      "baseSha256": "b2618d0ede89c41076ef9503bbe8b56fe14fffc92fa468871be597707acd1e5b",
+      "changed": false
+    },
+    {
+      "path": "src/manipulator-inputs-v20.js",
+      "bytes": 12054,
+      "sha256": "9f469f2fd3993558c55ce9b84e01cbb55bf474fea4cd2dfc51a96207bb344be3",
+      "baseSha256": "9f469f2fd3993558c55ce9b84e01cbb55bf474fea4cd2dfc51a96207bb344be3",
+      "changed": false
+    },
+    {
+      "path": "src/line-sensor-v18.js",
+      "bytes": 4097,
+      "sha256": "1af6218e27d054eb0d0e9b2b895863532859e26097ee990656336f71e847f8de",
+      "baseSha256": "1af6218e27d054eb0d0e9b2b895863532859e26097ee990656336f71e847f8de",
+      "changed": false
+    }
+  ],
+  "status": {
+    "implemented": true,
+    "focusedChecked": true,
+    "review": "PENDING independent reviewer",
+    "committed": false,
+    "pushed": false,
+    "ciExactCandidate": "PENDING controller integration",
+    "browser320WideLayoutAndActualCameraActions": "PENDING root CUA",
+    "published": false
+  },
+  "limits": [
+    "JSDOM contract tests are not browser geometry/touch/GPU evidence.",
+    "Long drives execute real physics/interpreters/main lifecycle; render/storage/notification boundaries are doubled, not real UI clicks.",
+    "No dt, physics, bridge, solver, saved project semantics or hardware calibration changes.",
+    "Root owns package/context/root-state/build/Git/Sites and must refresh manifests/reports after integration with changed main.js.",
+    "New v26 QA/report files are ignored in this worktree; root has prepared whitelist in integration."
+  ]
+}

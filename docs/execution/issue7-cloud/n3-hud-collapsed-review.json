@@ -1,0 +1,138 @@
+{
+  "schema": "asa-independent-scoped-review-v1",
+  "reviewer": "/root/reviewer",
+  "reviewedAtUtc": "2026-12-02T13:52:02.579681+00:00",
+  "verdict": "N3_COLLAPSED_CSS_SCOPED_CODE_REVIEW_PASS_RENDERED_RETEST_PENDING",
+  "scope": "Единственное исходное изменение: !important у scoped collapsed flex; плюс три освежённых отчёта. Предыдущие N3 reviews остаются неизменными.",
+  "worktree": "/workspace/scratch/1433fe7b14d1/studio-issue7-telemetry",
+  "authorReceipt": {
+    "path": ".openai/.local/issue7-n3/hud-collapsed-receipt.json",
+    "bytes": 6295,
+    "sha256": "de035441144c76868c870b2e7b9293874159db0fe73db82d29df612be9162a34"
+  },
+  "patch": {
+    "path": "/workspace/scratch/1433fe7b14d1/studio-issue7-telemetry/.openai/.local/issue7-n3/hud-collapsed.patch",
+    "bytes": 5988,
+    "sha256": "5b5765c43668365f56547623c129157b1b5b2500823b0c170a031218eb3ecd30"
+  },
+  "artifacts": [
+    {
+      "path": "src/observation-panels-v23.css",
+      "beforeSha256": "db7b06f246fcad4c35c3d11aaa18b73d8901fbdcf4c69b1ea57f8a114be3319c",
+      "sha256": "ce235cf82d4d88ea8630e13f1ba6e86a4673a5fd32325f90e1d8341a26a36ba3",
+      "bytes": 7892
+    },
+    {
+      "path": "assets/validation/observation-panels-v23.json",
+      "beforeSha256": "97c70348f9a9d5502968acb400d6e3b5463081971438d785e4796acfbbb263ee",
+      "sha256": "955be2d267a0666cc21289edd64aa8160d0b269a5dc047f2d1b303679f6f4fb8",
+      "bytes": 3304
+    },
+    {
+      "path": "assets/validation/preview-header-v26.json",
+      "beforeSha256": "4e86460eac8240aee0108b6b18e8b70b4a3c31e51a8e8690c87e9d8ec06bfe10",
+      "sha256": "e5d2add7b0b641131709421320d0b5a19be1107bd31dd67155186c9636dc9557",
+      "bytes": 2292
+    },
+    {
+      "path": "assets/validation/sensor-observation-v26.json",
+      "beforeSha256": "f23f4b1dcb2987fe6d97e16292f46e93396a872577951358ad94714b5351e76f",
+      "sha256": "d3f94905e2bd5cd5b3538a56f57390a27663ad3cd1919de9ccebecebd42dd1f6",
+      "bytes": 159496
+    }
+  ],
+  "independentChecks": {
+    "singleSourceReplacementInverseMatches": true,
+    "previousCssSha256": "db7b06f246fcad4c35c3d11aaa18b73d8901fbdcf4c69b1ea57f8a114be3319c",
+    "javascriptUnchanged": {
+      "path": "src/observation-panels-v23.js",
+      "bytes": 23437,
+      "sha256": "3ffe29d6e10c3dae318159fa5280cbc9ac66d62b8544fa9a1efde5f1ff20875c"
+    },
+    "headerQaUnchanged": {
+      "path": "qa/preview-header-v26.test.mjs",
+      "bytes": 11692,
+      "sha256": "951092ec3f59a501b351376da61596070ea8ce71af993a8d01767743f4948772"
+    },
+    "allArtifactsExact": true,
+    "reports": [
+      {
+        "path": "assets/validation/observation-panels-v23.json",
+        "bytes": 3304,
+        "sha256": "955be2d267a0666cc21289edd64aa8160d0b269a5dc047f2d1b303679f6f4fb8",
+        "passed": 10,
+        "failed": 0,
+        "bindings": 16,
+        "stale": []
+      },
+      {
+        "path": "assets/validation/preview-header-v26.json",
+        "bytes": 2292,
+        "sha256": "e5d2add7b0b641131709421320d0b5a19be1107bd31dd67155186c9636dc9557",
+        "passed": 7,
+        "failed": 0,
+        "bindings": 7,
+        "stale": []
+      },
+      {
+        "path": "assets/validation/sensor-observation-v26.json",
+        "bytes": 159496,
+        "sha256": "d3f94905e2bd5cd5b3538a56f57390a27663ad3cd1919de9ccebecebd42dd1f6",
+        "passed": 12,
+        "failed": 0,
+        "bindings": 27,
+        "stale": []
+      },
+      {
+        "path": "assets/validation/motor-telemetry-v19.json",
+        "bytes": 1518,
+        "sha256": "87a554032e8d7eb3590defcbf73ba14fed02b049c782de9a980f9768a3656b82",
+        "passed": 5,
+        "failed": 0,
+        "bindings": 6,
+        "stale": []
+      },
+      {
+        "path": "assets/validation/analog-sensor-v18.json",
+        "bytes": 7168,
+        "sha256": "f3382d48195766c3db892605dd523a555f725666e8d9187558f23a9486798e1a",
+        "passed": 13,
+        "failed": 0,
+        "bindings": 15,
+        "stale": []
+      },
+      {
+        "path": "assets/validation/program-learning-v19.json",
+        "bytes": 3630,
+        "sha256": "a96b29f3c4b9dafb8e1356d52c1a03b0d83edb273effb10b6166e87436758043",
+        "passed": 12,
+        "failed": 0,
+        "bindings": 18,
+        "stale": []
+      },
+      {
+        "path": "assets/validation/program-feedback-v20.json",
+        "bytes": 3458,
+        "sha256": "54ba3a6070262f47089dae4c6c12e159c8b6227870203b8fb68fe3005ff3af17",
+        "passed": 19,
+        "failed": 0,
+        "bindings": 12,
+        "stale": []
+      }
+    ],
+    "sourceBindingCount": 101,
+    "staleSourceBindings": []
+  },
+  "conclusion": "В src/styles.css реально задано .preview-card.collapsed{flex:0!important;min-height:40px;height:40px}. Новое ограниченное правило имеет более высокую специфичность, также important и flex:none (0 0 auto), поэтому flex-basis больше не удерживается в0. height:auto/max-height:none относятся только к field/robot preview; expanded container/HUD caps, JS, физика и источники программ не изменены.",
+  "evidenceOrigin": "Рецензент прочитал точное базовое и перекрывающее правила, проверил обратную замену в памяти и актуальность всех101 source bindings. 29 профильных тестов выполнены автором; рецензент их не повторял. Предыдущие expanded browser observations принадлежат контролёру и предыдущему CSS; не выданы за retest окончательной collapsed версии.",
+  "blockingSourceFindings": [],
+  "pending": "Контролёр повторяет фактическое сворачивание field/robot на конечной сборке. Нужно подтвердить, что auto card вмещает заголовок, все действия доступны, раскрытие возвращает полезную высоту canvas. До этих измерений геометрический P2 не объявляется закрытым этим receipt.",
+  "reviewActions": {
+    "sourceWrites": false,
+    "testWrites": false,
+    "build": false,
+    "browser": false,
+    "gitHistoryWrites": false,
+    "onlyWrittenArtifact": "/workspace/scratch/1433fe7b14d1/studio-issue7/docs/execution/issue7-cloud/n3-hud-collapsed-review.json"
+  }
+}

@@ -30,7 +30,9 @@ export function installStudentClipboardPolicyV17(S,workspace){
       const original=registry.getRegistry()[name];if(!original)continue;
       registry.register({...original,allowCollision:true,preconditionFn(ws,...args){return !protectedWorkspaces.has(ws)&&(original.preconditionFn?.(ws,...args)??true);},callback(ws,...args){if(protectedWorkspaces.has(ws))return false;return original.callback?.(ws,...args)??false;}},true);
     }
-    for(const id of ['blockDuplicate','workspacePaste','blockCopy','blockCut']){
+    // Issue #7 permits internal fragment duplication. Its native placement
+    // transaction is installed per workspace; external clipboard stays closed.
+    for(const id of ['workspacePaste','blockCopy','blockCut']){
       const original=S.ContextMenuRegistry.registry.getItem(id);if(!original)continue;
       S.ContextMenuRegistry.registry.unregister(id);
       S.ContextMenuRegistry.registry.register({...original,preconditionFn(scope){if(protectedWorkspaces.has(scope.workspace||scope.block?.workspace))return 'hidden';return original.preconditionFn?.(scope)??'enabled';},callback(scope,...args){if(protectedWorkspaces.has(scope.workspace||scope.block?.workspace))return;return original.callback?.(scope,...args);}});

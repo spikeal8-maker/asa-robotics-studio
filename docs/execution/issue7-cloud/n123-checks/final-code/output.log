@@ -1,0 +1,31 @@
+
+[code/whitespace-javascript-syntax] node scripts/check-code.mjs
+{"status":"PASS","whitespace":"git diff --check","parsedJavaScriptFiles":322,"typecheck":"NOT_APPLICABLE: JavaScript project; this is a syntax check, not a TypeScript check"}
+
+[code/standalone-provenance-regressions] node --test qa/standalone-v17.test.mjs
+✔ source-bound output passes, but the same HTML cannot follow a changed input (4.965931ms)
+✔ an added build input cannot escape a previously complete manifest (3.948671ms)
+✔ changed HTML and payload are rejected even when source hashes remain fresh (2.086326ms)
+✔ CI rejects a fresh rebuilt output when the committed HTML is stale (37.683233ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 131.274106
+
+[code/standalone-build] npm run build
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> asa-robotics-studio@24.0.0 build
+> node build.mjs
+
+{"built":true,"bytes":11564276,"scriptBytes":34001342,"packedBytes":8414808,"standalone":true,"compression":"gzip","fallback":"fflate"}
+
+[code/standalone-integrity] node scripts/check-standalone.mjs
+{"status":"PASS","bytes":11564276,"sha256":"3e4defaa5481b4deda66eb8dfc44d41de961e1c1c8ecf97e961a7c6b3c50d6eb","identicalCopies":["main.html","dist/index.html","dist/ASA-Robotics-Studio.html","dist/ASA-Robotics-Studio-v24.html"],"externalScripts":false,"sourceDigest":"04a7c5d2555526021b492fb9d0d7b5a0a0e8199df38bf56262a25f0aad3a8f3a","sourceCount":715,"committedArtifact":"CHECKED_BY_CI"}
+
+code: PASS
+Evidence: /workspace/scratch/1433fe7b14d1/studio-issue7/.openai/.local/gates/2026-12-02T13-50-00-020Z-code-19

@@ -1,0 +1,205 @@
+{
+  "schema": "asa-independent-scoped-review-v1",
+  "reviewer": "/root/reviewer",
+  "reviewedAtUtc": "2026-12-02T13:47:20.923651+00:00",
+  "verdict": "N3_HUD_REPAIR_SCOPED_CODE_REVIEW_PASS_REAL_GEOMETRY_RETEST_PENDING",
+  "scope": "Ровно шесть файлов incremental HUD repair поверх исходного N3 PASS; этот отчёт не перезаписывает прежний обзор.",
+  "worktree": "/workspace/scratch/1433fe7b14d1/studio-issue7-telemetry",
+  "authorReceipt": {
+    "path": ".openai/.local/issue7-n3/hud-overflow-receipt.json",
+    "bytes": 6798,
+    "sha256": "55eb863b8a4c48bc05b38de7ba0faadbdc426b99d7fa52b1ca28841e651fa35a"
+  },
+  "patch": {
+    "path": "/workspace/scratch/1433fe7b14d1/studio-issue7-telemetry/.openai/.local/issue7-n3/hud-overflow.patch",
+    "bytes": 21571,
+    "sha256": "b2983ce5b5dced47750b707ea0c58c225680e42570456935f4d6e5de3e8d2e5c"
+  },
+  "artifacts": [
+    {
+      "path": "src/observation-panels-v23.js",
+      "beforeSha256": "7331abed9cc41c594bc20d55a37395eea6a519c4cb64748149cb8ea85f72252e",
+      "sha256": "3ffe29d6e10c3dae318159fa5280cbc9ac66d62b8544fa9a1efde5f1ff20875c",
+      "bytes": 23437
+    },
+    {
+      "path": "src/observation-panels-v23.css",
+      "beforeSha256": "9462f58ee6d5ca5b1d62e9de6351192cd6f7f6bdf4a243f6f8dfb7aa1adef765",
+      "sha256": "db7b06f246fcad4c35c3d11aaa18b73d8901fbdcf4c69b1ea57f8a114be3319c",
+      "bytes": 7882
+    },
+    {
+      "path": "qa/preview-header-v26.test.mjs",
+      "beforeSha256": "4963b2fe71b4fb4b0adb81dffecca0a83f3fef52e597ca4625272a36a8ab93f9",
+      "sha256": "951092ec3f59a501b351376da61596070ea8ce71af993a8d01767743f4948772",
+      "bytes": 11692
+    },
+    {
+      "path": "assets/validation/observation-panels-v23.json",
+      "beforeSha256": "1870a8e922050cd268edc6cba98a777c165f84a6ba3460eee27b346ecb1b53fa",
+      "sha256": "97c70348f9a9d5502968acb400d6e3b5463081971438d785e4796acfbbb263ee",
+      "bytes": 3304
+    },
+    {
+      "path": "assets/validation/preview-header-v26.json",
+      "beforeSha256": "4f80695b193c1d6136e936466b17a4bfd567aa6891e85b87cbe7c11e090656bf",
+      "sha256": "4e86460eac8240aee0108b6b18e8b70b4a3c31e51a8e8690c87e9d8ec06bfe10",
+      "bytes": 2292
+    },
+    {
+      "path": "assets/validation/sensor-observation-v26.json",
+      "beforeSha256": "89f2b7559a341a4c03628ac99252060f6aad1b052ad84c77bd7706815393718e",
+      "sha256": "f23f4b1dcb2987fe6d97e16292f46e93396a872577951358ad94714b5351e76f",
+      "bytes": 159509
+    }
+  ],
+  "failure": {
+    "source": "root actual cloud browser DOM measurement",
+    "iframeViewport": [
+      1280,
+      720
+    ],
+    "observerWidth": 180,
+    "robotPaneHeight": 247.484,
+    "headerHeight": 424.5,
+    "summaryHeight": 389.5,
+    "canvasCssSize": [
+      178,
+      0
+    ],
+    "screenshot": "/workspace/shared/studio-issue7-ui/n123-narrow-observer.jpg",
+    "screenshotSha256": "6a9ab912bab09518331beef54e23784514514ff83664726386ac0cbd80765963",
+    "origin": "Фактический DOM-замер облачного браузера контролёром; рецензент проверил SHA сохранённого снимка, браузер самостоятельно не запускал.",
+    "status": "REPAIR_IMPLEMENTED_FOCUSED_PASS_REAL_GEOMETRY_CLOSURE_PENDING"
+  },
+  "independentVerification": {
+    "allSixCurrentHashesMatch": true,
+    "patchInverse": "Каждый unified hunk обращён в памяти; реконструированный полный прежний файл для всех шести paths совпал с beforeSha256 исходного проверенного N3 кандидата. Файлы не изменялись.",
+    "sourceBindings": 101,
+    "staleSourceBindings": [],
+    "focusedAuthorRerun": {
+      "passed": 29,
+      "failed": 0,
+      "scope": "7 header + 10 observation + 12 sensor/long-drive checks"
+    },
+    "reports": [
+      {
+        "path": "assets/validation/observation-panels-v23.json",
+        "bytes": 3304,
+        "sha256": "97c70348f9a9d5502968acb400d6e3b5463081971438d785e4796acfbbb263ee",
+        "passed": 10,
+        "failed": 0,
+        "bindings": 16,
+        "stale": []
+      },
+      {
+        "path": "assets/validation/preview-header-v26.json",
+        "bytes": 2292,
+        "sha256": "4e86460eac8240aee0108b6b18e8b70b4a3c31e51a8e8690c87e9d8ec06bfe10",
+        "passed": 7,
+        "failed": 0,
+        "bindings": 7,
+        "stale": []
+      },
+      {
+        "path": "assets/validation/sensor-observation-v26.json",
+        "bytes": 159509,
+        "sha256": "f23f4b1dcb2987fe6d97e16292f46e93396a872577951358ad94714b5351e76f",
+        "passed": 12,
+        "failed": 0,
+        "bindings": 27,
+        "stale": []
+      },
+      {
+        "path": "assets/validation/motor-telemetry-v19.json",
+        "bytes": 1518,
+        "sha256": "87a554032e8d7eb3590defcbf73ba14fed02b049c782de9a980f9768a3656b82",
+        "passed": 5,
+        "failed": 0,
+        "bindings": 6,
+        "stale": []
+      },
+      {
+        "path": "assets/validation/analog-sensor-v18.json",
+        "bytes": 7168,
+        "sha256": "f3382d48195766c3db892605dd523a555f725666e8d9187558f23a9486798e1a",
+        "passed": 13,
+        "failed": 0,
+        "bindings": 15,
+        "stale": []
+      },
+      {
+        "path": "assets/validation/program-learning-v19.json",
+        "bytes": 3630,
+        "sha256": "a96b29f3c4b9dafb8e1356d52c1a03b0d83edb273effb10b6166e87436758043",
+        "passed": 12,
+        "failed": 0,
+        "bindings": 18,
+        "stale": []
+      },
+      {
+        "path": "assets/validation/program-feedback-v20.json",
+        "bytes": 3458,
+        "sha256": "54ba3a6070262f47089dae4c6c12e159c8b6227870203b8fb68fe3005ff3af17",
+        "passed": 19,
+        "failed": 0,
+        "bindings": 12,
+        "stale": []
+      }
+    ],
+    "sourceAndTestsRead": true,
+    "reviewerRanWriterTests": false
+  },
+  "conclusions": [
+    {
+      "topic": "Ограничение высоты",
+      "result": "PASS_CODE_PENDING_RENDER",
+      "detail": "Robot preview задаёт собственный CSS size container. Высота области показателей ограничена min(160px,max(18px,100cqh-124px)); минимальная расширенная панель144px и min-height88px у model host оставляют место модели и толкателю. Базовый cap96px остаётся для collapsed/fallback. Контейнерные единицы не измерены JSDOM."
+    },
+    {
+      "topic": "Все показания доступны",
+      "result": "PASS_CODE_PENDING_NATIVE_SCROLL",
+      "detail": "Значения не удалены и не усечены из данных. Регион получает tabindex0/role=region, внутреннюю вертикальную прокрутку и ограничение горизонтального overflow; отдельные факты сохраняют клавиатурный фокус и подписи. Нативный scroll range и видимость последнего элемента проверяет контролёр."
+    },
+    {
+      "topic": "Клавиши прокрутки",
+      "result": "PASS",
+      "detail": "Уже существующий capture keydown picker перехватывает только немодифицированные Arrow/Page/Home/End/Space внутри robot HUD и своего root. stopPropagation предотвращает передачу оконному виртуальному датчику; preventDefault не вызывается, нативная прокрутка сохраняется. Escape/Tab/menu handlers и модифицированные сочетания сохраняются."
+    },
+    {
+      "topic": "Жизненный цикл и стоимость",
+      "result": "PASS",
+      "detail": "Дополнительных listeners, ResizeObserver, RAF, таймеров или render loops нет. Расширен прежний listener, который снимается существующим dispose. Данные и телеметрические функции не менялись."
+    },
+    {
+      "topic": "Соответствие хосту",
+      "result": "PASS",
+      "detail": "На desktop, где доступен robot HUD, main создаёт picker. Единственный compact program путь без picker принудительно показывает field-only preview; robot HUD туда не попадает. Source guards не вмешиваются в физику, команды, частоту датчиков или проект."
+    },
+    {
+      "topic": "Доказательства",
+      "result": "PASS",
+      "detail": "Два новых DOM regression проверяют сохранение узлов/фокуса/scrollTop и взаимодействие с настоящим input controller до/после dispose. CSSOM assertions прямо объявлены проверкой конфигурации, не доказательством геометрии."
+    }
+  ],
+  "blockingSourceFindings": [],
+  "requiredControllerRetest": [
+    "Тот же viewport1280×720, observer180px и robot pane около247.484px: header должен поместиться, canvas иметь ненулевую полезную высоту и оставаться доступным.",
+    "Настоящая wheel/keyboard прокрутка до последних показаний без запуска или управления роботом; сохранение scroll/focus при обновлении телеметрии.",
+    "Сворачивание/разворачивание и resize; доступность кнопок заголовка и толкателя. Проверить широкий observer и узкий экран итоговой интеграции."
+  ],
+  "reviewActions": {
+    "sourceWrites": false,
+    "testWrites": false,
+    "browser": false,
+    "build": false,
+    "gitHistoryWrites": false,
+    "onlyWrittenArtifact": "/workspace/scratch/1433fe7b14d1/studio-issue7/docs/execution/issue7-cloud/n3-hud-review.json"
+  },
+  "releaseState": {
+    "committed": "NOT_ASSERTED",
+    "exactIntegratedCi": "PENDING",
+    "published": "NOT_ASSERTED",
+    "ownerAccepted": "NOT_ASSERTED"
+  }
+}

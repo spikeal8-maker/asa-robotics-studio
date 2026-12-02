@@ -1,0 +1,61 @@
+
+[governance/policy-state-provenance] node scripts/validate-governance.mjs
+{
+  "status": "PASS",
+  "scope": "local-governance",
+  "task": "studio-issue7",
+  "upstreamSources": 13,
+  "surfaces": 7,
+  "canonicalCommands": 10,
+  "github": {
+    "status": "NOT_RUN",
+    "reason": "No GitHub credential; local governance only"
+  }
+}
+
+[governance/governance-regressions] node --test qa/governance-v17.test.mjs
+
+[proof/failure] node -e process.stdout.write(process.env.GH_TOKEN.slice(0,15)); setTimeout(()=>{console.log(process.env.GH_TOKEN.slice(15)); console.error('intentional stderr'); process.exit(7)},10)
+✔ canonical state rejects a legacy blocker and preserves action/scope semantics (2.664448ms)
+✔ source digest ignores generated files but detects source, test and dependency edits (40.801169ms)
+✔ repository paths reject traversal and external symlink evidence (47.005435ms)
+✔ Git snapshot retains spaces and exact dirty path status without mutation (44.696151ms)
+✔ offline recovery cannot claim SAFE_TO_START and CLI returns exit 2 (135.362001ms)
+✔ remote receipt verifies independent checksum, checkout, origin and freshness (35.641543ms)
+✔ live local-bare origin yields SAFE_TO_START; dirty state and stale tracking are rejected (98.968419ms)
+✔ context selects exact programming invariants and rejects unmapped paths (1.164878ms)
+✔ same gate expansion retains real ordered commands and refuses a cycle (0.480769ms)
+✔ stale or escaping source-bound reports cannot be accepted (20.63489ms)
+[REDACTED]
+intentional stderr
+
+proof: FAIL
+Evidence: /tmp/asa-governance-test-dIlfi9/.openai/.local/gates/2026-12-02T13-53-23-700Z-proof-50
+
+[proof/mutation] node -e require('node:fs').writeFileSync('src/main.js','changed during verification\n')
+✔ actual failed child command preserves full evidence and masks secrets across chunks (112.948299ms)
+
+proof: FAIL (source changed during verification)
+Evidence: /tmp/asa-governance-test-2PYrOH/.openai/.local/gates/2026-12-02T13-53-23-858Z-proof-50
+
+[proof/executes] node -e console.log('proof executed')
+✔ a command returning zero is not a PASS if source changes while it runs (142.403381ms)
+proof executed
+
+proof: PASS
+Evidence: /tmp/asa-governance-test-7kCiVA/.openai/.local/gates/2026-12-02T13-53-23-961Z-proof-50
+✔ a successful fresh execution records exact inputs and never invents a CI conclusion (91.315998ms)
+✔ remote governance fails without CI credentials and rejects stale recorded SHA/conclusion (33.278219ms)
+✔ upstream blobs, canonical scripts, surface docs and real CI entrypoint agree (4.670084ms)
+✔ log redaction removes credential URLs and known environment values (0.103613ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 928.295693
+
+governance: PASS
+Evidence: /workspace/scratch/1433fe7b14d1/studio-issue7/.openai/.local/gates/2026-12-02T13-53-22-439Z-governance-19

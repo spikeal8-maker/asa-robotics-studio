@@ -15,6 +15,7 @@ import {commitScratchFieldEditorsV17} from './project-shortcuts-v17.js';
 import {programSensorBlockAvailableV20,programSensorCapabilitiesV20,programHardwareDistanceAvailableV20} from './manipulator-inputs-v20.js';
 import {executableScratchIdsV19} from './program-learning-v19.js';
 import {installScratchPaletteInsertionV24} from './scratch-tap-insert-v24.js';
+import {installScratchDuplicationV26} from './scratch-duplicate-v26.js';
 const num=value=>({type:'asa_number',fields:{VALUE:String(value)}});
 const pin=value=>({type:'asa_pin',fields:{VALUE:String(value)}});
 const customDefaults={robot_motor:{SPEED:num(45)},robot_motors:{SPEED:num(45)},robot_turn:{SPEED:num(35)},robot_wheels:{LEFT:num(45),RIGHT:num(45)},robot_servo:{ANGLE:num(90)},robot_pin_mode:{PIN:pin(5)},asa_robot_joint_set:{ANGLE:num(35)},asa_robot_gripper:{GRIPPER:num(100)}};
@@ -71,7 +72,7 @@ function toolbox(category,workspace,control){
 }
 export function createScratchWorkspaceV15(host,options={}){
   registerRobotScratchBlocksV15();
-  let loading=false,disposed=false,changeFrame=0,resizeFrame=0,fitFrame=0,insertFrame=0,category=options.category||(options.control==='arduino'?'events':'motion'),control=options.control==='arduino'?'arduino':'simple',lastHighlight=null,paletteVisible=host.clientWidth>=440,layout=options.layout||{},paletteWidth=260,paletteScale=.675,audio=null,lastGesture=-Infinity,lastSound=-Infinity,paletteInsertion=null;
+  let loading=false,disposed=false,changeFrame=0,resizeFrame=0,fitFrame=0,insertFrame=0,category=options.category||(options.control==='arduino'?'events':'motion'),control=options.control==='arduino'?'arduino':'simple',lastHighlight=null,paletteVisible=host.clientWidth>=440,layout=options.layout||{},paletteWidth=260,paletteScale=.675,audio=null,lastGesture=-Infinity,lastSound=-Infinity,paletteInsertion=null,fragmentDuplication=null;
   host.classList.toggle('ps-simple-workspace',control==='simple');
   const workspace=ScratchBlocks.inject(host,{media:'data:,',toolbox:{kind:'flyoutToolbox',contents:[]},scratchTheme:ScratchBlocks.ScratchBlocksTheme.CLASSIC,theme:ARDUINO_SCRATCH_THEME,trashcan:true,sounds:false,plugins:ARDUINO_WORKSPACE_PLUGINS,scrollbars:true,zoom:{controls:true,wheel:true,startScale:host.clientWidth<=600?.68:.78,maxScale:1.5,minScale:.35,scaleSpeed:1.1},move:{scrollbars:true,drag:true,wheel:true}});
   configureArduinoConnections(workspace);configureArduinoPaletteScroll(workspace);
@@ -102,10 +103,10 @@ export function createScratchWorkspaceV15(host,options={}){
   workspace.registerButtonCallback('ROBOT_CREATE_VARIABLE',()=>ScratchBlocks.ScratchVariables.createVariable(workspace));
   function setCategory(next){workspace.asaToolboxReadyV20=true;category=next;workspace.updateToolbox(toolbox(category,workspace,control));workspace.getFlyout()?.setVisible(paletteVisible);configureArduinoConnections(workspace);configureArduinoPaletteScroll(workspace);applyMedia();paletteInsertion?.refresh();}
   function markActivity(snapshot){const active=executableScratchIdsV19(snapshot);for(const block of workspace.getAllBlocks(false)){const svg=block.getSvgRoot?.();if(!svg)continue;const enabled=active.has(block.id),parent=block.getParent?.();svg.classList.toggle('ps-stack-inactive',!enabled&&(!parent||active.has(parent.id)));svg.setAttribute('data-program-active',String(enabled));}}
-  function flush(){changeFrame=0;if(disposed||loading)return;try{const snapshot=ScratchBlocks.serialization.workspaces.save(workspace);markActivity(snapshot);options.onChange?.(scratchStateToProgramV15(snapshot));}catch(error){options.onError?.(error);}}
+  function flush(){changeFrame=0;if(disposed||loading||fragmentDuplication?.isPending())return;try{const snapshot=ScratchBlocks.serialization.workspaces.save(workspace);markActivity(snapshot);options.onChange?.(scratchStateToProgramV15(snapshot));}catch(error){options.onError?.(error);}}
   function onChange(event){if(loading||disposed||event.isUiEvent)return;if(event.type===ScratchBlocks.Events.BLOCK_MOVE)connectionSound(event);if(event.type===ScratchBlocks.Events.VAR_CREATE||event.type===ScratchBlocks.Events.VAR_DELETE||event.type===ScratchBlocks.Events.VAR_RENAME){if(category==='variables')setCategory(category);}cancelAnimationFrame(changeFrame);changeFrame=requestAnimationFrame(flush);}
   workspace.addChangeListener(onChange);
-  function load(program){loading=true;ScratchBlocks.Events.disable();try{ScratchBlocks.serialization.workspaces.load(programToScratchStateV15(program,control),workspace);workspace.setTheme(ARDUINO_SCRATCH_THEME);setCategory(category);if(!program.scratch)arrangeInitialHats();markActivity(ScratchBlocks.serialization.workspaces.save(workspace));}finally{ScratchBlocks.Events.enable();loading=false;}resize();cancelAnimationFrame(fitFrame);fitFrame=requestAnimationFrame(()=>{fitFrame=0;if(!disposed)fit(program.scratch?'center':'start');});}
+  function load(program){fragmentDuplication?.cancel('Неразмещённая копия отменена при смене программы.');loading=true;ScratchBlocks.Events.disable();try{ScratchBlocks.serialization.workspaces.load(programToScratchStateV15(program,control),workspace);workspace.setTheme(ARDUINO_SCRATCH_THEME);setCategory(category);if(!program.scratch)arrangeInitialHats();markActivity(ScratchBlocks.serialization.workspaces.save(workspace));}finally{ScratchBlocks.Events.enable();loading=false;}resize();cancelAnimationFrame(fitFrame);fitFrame=requestAnimationFrame(()=>{fitFrame=0;if(!disposed)fit(program.scratch?'center':'start');});}
   function resize(){cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;if(disposed||!host.isConnected||host.clientWidth<2||host.clientHeight<2)return;updatePaletteSize();ScratchBlocks.svgResize(workspace);configureArduinoPaletteScroll(workspace);});}
   function arrangeInitialHats(){
     const flyout=workspace.getFlyout(),available=host.clientWidth-(paletteVisible&&flyout?.isVisible()?flyout.getWidth():0);
@@ -139,15 +140,16 @@ export function createScratchWorkspaceV15(host,options={}){
     if(host.clientWidth<600){paletteVisible=false;workspace.getFlyout()?.setVisible(false);updatePaletteSize();}
     resize();cancelAnimationFrame(insertFrame);insertFrame=requestAnimationFrame(()=>{insertFrame=0;if(!disposed&&workspace.getBlockById(block.id))workspace.centerOnBlock(block.id,true);});
   }});
+  fragmentDuplication=installScratchDuplicationV26(ScratchBlocks,workspace,{host,onError:options.onError,beforeStart(){commitScratchFieldEditorsV17(ScratchBlocks,workspace);cancelAnimationFrame(changeFrame);flush();},afterPlace(){cancelAnimationFrame(changeFrame);changeFrame=requestAnimationFrame(flush);}});
   const observer=new ResizeObserver(resize);observer.observe(host);setCategory(category);if(options.program)load(options.program);resize();
   return {
-    workspace,load,setRobot,setCategory:openCategory,setControl(next){const mode=next==='arduino'?'arduino':'simple';if(control!==mode){control=mode;workspace.asaControlV19=control;if(flyout)flyout.getWorkspace().asaControlV19=control;host.classList.toggle('ps-simple-workspace',control==='simple');setCategory(category);}},resize,togglePalette,
+    workspace,load,setRobot,setCategory:openCategory,setControl(next){const mode=next==='arduino'?'arduino':'simple';if(control!==mode){fragmentDuplication.cancel('Неразмещённая копия отменена при смене управления.');control=mode;workspace.asaControlV19=control;if(flyout)flyout.getWorkspace().asaControlV19=control;host.classList.toggle('ps-simple-workspace',control==='simple');setCategory(category);}},resize,togglePalette,
     setLayout(next){layout=next;updatePaletteSize();resize();},
-    save(){commitScratchFieldEditorsV17(ScratchBlocks,workspace);cancelAnimationFrame(changeFrame);changeFrame=0;return scratchStateToProgramV15(ScratchBlocks.serialization.workspaces.save(workspace));},
+    save(){fragmentDuplication.cancel('Неразмещённая копия отменена перед сохранением.');commitScratchFieldEditorsV17(ScratchBlocks,workspace);cancelAnimationFrame(changeFrame);changeFrame=0;return scratchStateToProgramV15(ScratchBlocks.serialization.workspaces.save(workspace));},
     zoom(direction){workspace.zoomCenter(direction);resize();},
     fit,
     highlight(id){if(lastHighlight===id)return;workspace.highlightBlock(id&&workspace.getBlockById(id)?id:null);lastHighlight=id;},
-    undo(redo=false){workspace.undo(redo);},
-    dispose(){disposed=true;cancelAnimationFrame(changeFrame);cancelAnimationFrame(resizeFrame);cancelAnimationFrame(fitFrame);cancelAnimationFrame(insertFrame);paletteInsertion?.dispose();host.removeEventListener('pointerdown',resetZoom,true);host.removeEventListener('pointerdown',gesture,true);host.removeEventListener('keydown',gesture,true);audio?.pause();audio=null;releaseClipboardPolicy();observer.disconnect();mediaObserver.disconnect();workspace.removeChangeListener(onChange);workspace.dispose();}
+    undo(redo=false){if(!fragmentDuplication.cancel())workspace.undo(redo);},
+    dispose(){disposed=true;fragmentDuplication?.dispose();cancelAnimationFrame(changeFrame);cancelAnimationFrame(resizeFrame);cancelAnimationFrame(fitFrame);cancelAnimationFrame(insertFrame);paletteInsertion?.dispose();host.removeEventListener('pointerdown',resetZoom,true);host.removeEventListener('pointerdown',gesture,true);host.removeEventListener('keydown',gesture,true);audio?.pause();audio=null;releaseClipboardPolicy();observer.disconnect();mediaObserver.disconnect();workspace.removeChangeListener(onChange);workspace.dispose();}
   };
 }

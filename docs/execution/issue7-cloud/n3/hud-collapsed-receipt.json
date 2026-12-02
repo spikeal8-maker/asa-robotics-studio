@@ -1,0 +1,149 @@
+{
+  "revision": 26,
+  "scope": "Second incremental N3 HUD repair: collapsed field/robot CSS flex priority only",
+  "frozenAtUtc": "2026-12-02T13:51:05.859747+00:00",
+  "parentReceiptSha256": "55eb863b8a4c48bc05b38de7ba0faadbdc426b99d7fa52b1ca28841e651fa35a",
+  "rootAuthorization": "Root actual narrow retake verified expanded HUD and reproduced collapsed pane34/header131; explicitly assigned exact scoped flex:none!important correction.",
+  "artifacts": [
+    {
+      "path": "src/observation-panels-v23.css",
+      "beforeSha256": "db7b06f246fcad4c35c3d11aaa18b73d8901fbdcf4c69b1ea57f8a114be3319c",
+      "sha256": "ce235cf82d4d88ea8630e13f1ba6e86a4673a5fd32325f90e1d8341a26a36ba3",
+      "bytes": 7892
+    },
+    {
+      "path": "assets/validation/observation-panels-v23.json",
+      "beforeSha256": "97c70348f9a9d5502968acb400d6e3b5463081971438d785e4796acfbbb263ee",
+      "sha256": "955be2d267a0666cc21289edd64aa8160d0b269a5dc047f2d1b303679f6f4fb8",
+      "bytes": 3304
+    },
+    {
+      "path": "assets/validation/preview-header-v26.json",
+      "beforeSha256": "4e86460eac8240aee0108b6b18e8b70b4a3c31e51a8e8690c87e9d8ec06bfe10",
+      "sha256": "e5d2add7b0b641131709421320d0b5a19be1107bd31dd67155186c9636dc9557",
+      "bytes": 2292
+    },
+    {
+      "path": "assets/validation/sensor-observation-v26.json",
+      "beforeSha256": "f23f4b1dcb2987fe6d97e16292f46e93396a872577951358ad94714b5351e76f",
+      "sha256": "d3f94905e2bd5cd5b3538a56f57390a27663ad3cd1919de9ccebecebd42dd1f6",
+      "bytes": 159496
+    }
+  ],
+  "patch": {
+    "path": "/workspace/scratch/1433fe7b14d1/studio-issue7-telemetry/.openai/.local/issue7-n3/hud-collapsed.patch",
+    "bytes": 5988,
+    "sha256": "5b5765c43668365f56547623c129157b1b5b2500823b0c170a031218eb3ecd30"
+  },
+  "sourceChange": "One CSS declaration only: the existing collapsed field/robot :has rule uses flex:none!important to override legacy styles.css flex:0!important. Height:auto, max-height:none, HUD cap96px and all expanded sizing stay unchanged.",
+  "exactInverse": "Replacing this sole !important addition returns previous CSS db7b06f246fcad4c35c3d11aaa18b73d8901fbdcf4c69b1ea57f8a114be3319c byte-for-byte.",
+  "unchangedJsAndQa": [
+    {
+      "path": "src/observation-panels-v23.js",
+      "sha256": "3ffe29d6e10c3dae318159fa5280cbc9ac66d62b8544fa9a1efde5f1ff20875c"
+    },
+    {
+      "path": "qa/preview-header-v26.test.mjs",
+      "sha256": "951092ec3f59a501b351376da61596070ea8ce71af993a8d01767743f4948772"
+    }
+  ],
+  "tests": {
+    "command": "node --test qa/preview-header-v26.test.mjs qa/observation-panels-v23.test.mjs qa/sensor-observation-v26.test.mjs",
+    "passed": 29,
+    "failed": 0,
+    "wallMs": 24352.440781,
+    "log": "hud-collapsed-focused.log",
+    "reasonForLongRepeat": "sensor-observation report includes CSS source SHA; repeated only to regenerate a truthful complete report binding, not a claim of changed physical behavior.",
+    "sourceBindings": [
+      {
+        "path": "assets/validation/observation-panels-v23.json",
+        "sha256": "955be2d267a0666cc21289edd64aa8160d0b269a5dc047f2d1b303679f6f4fb8",
+        "sourceBindings": 16,
+        "passed": 10,
+        "failed": 0
+      },
+      {
+        "path": "assets/validation/preview-header-v26.json",
+        "sha256": "e5d2add7b0b641131709421320d0b5a19be1107bd31dd67155186c9636dc9557",
+        "sourceBindings": 7,
+        "passed": 7,
+        "failed": 0
+      },
+      {
+        "path": "assets/validation/sensor-observation-v26.json",
+        "sha256": "d3f94905e2bd5cd5b3538a56f57390a27663ad3cd1919de9ccebecebd42dd1f6",
+        "sourceBindings": 27,
+        "passed": 12,
+        "failed": 0
+      },
+      {
+        "path": "assets/validation/motor-telemetry-v19.json",
+        "sha256": "87a554032e8d7eb3590defcbf73ba14fed02b049c782de9a980f9768a3656b82",
+        "sourceBindings": 6,
+        "passed": 5,
+        "failed": 0
+      },
+      {
+        "path": "assets/validation/analog-sensor-v18.json",
+        "sha256": "f3382d48195766c3db892605dd523a555f725666e8d9187558f23a9486798e1a",
+        "sourceBindings": 15,
+        "passed": 13,
+        "failed": 0
+      },
+      {
+        "path": "assets/validation/program-learning-v19.json",
+        "sha256": "a96b29f3c4b9dafb8e1356d52c1a03b0d83edb273effb10b6166e87436758043",
+        "sourceBindings": 18,
+        "passed": 12,
+        "failed": 0
+      },
+      {
+        "path": "assets/validation/program-feedback-v20.json",
+        "sha256": "54ba3a6070262f47089dae4c6c12e159c8b6227870203b8fb68fe3005ff3af17",
+        "sourceBindings": 12,
+        "passed": 19,
+        "failed": 0
+      }
+    ],
+    "stale": [],
+    "cssSyntax": "Parsed actual stylesheet through existing header QA",
+    "whitespace": "PASS"
+  },
+  "controllerBrowserObservationBeforeThisOneLine": {
+    "origin": "Root real cloud CUA; reported in task, separate from JSDOM",
+    "expandedObserverWidth": 180,
+    "expandedPaneHeight": 247.484,
+    "expandedHeaderHeight": 156.48,
+    "summaryClientHeight": 121.48,
+    "summaryScrollHeight": 389,
+    "canvasCssSize": [
+      178,
+      89
+    ],
+    "nativeEndScrollTop": 269,
+    "lastFact": "Ук Y visible",
+    "pusherArrowRightDegrees": 1,
+    "collapsedDefect": {
+      "cardHeight": 34,
+      "headerHeight": 131,
+      "overflow": "hidden"
+    },
+    "rawSnapshot": "/workspace/scratch/1433fe7b14d1/studio-issue7-telemetry/.openai/.local/issue7-n3/controller-ui-before-collapsed-retake.json",
+    "rawSnapshotSha256": "8311b7cf8e4a836e2a8ffc59ad734f29f2c25058df870e08dbf16ba9f0294f80",
+    "scope": "Observed on previous candidate before this collapsed-priority edit; not reassigned to the new CSS hash."
+  },
+  "status": {
+    "implemented": true,
+    "focusedChecked": true,
+    "scopedReview": "PENDING one-line follow-up",
+    "actualCollapsedRobotAndFieldRetake": "PENDING root; verify auto card accommodates131px robot header and74px field header with every action reachable",
+    "committed": false,
+    "pushed": false,
+    "ciExactCandidate": "PENDING root",
+    "published": false
+  },
+  "limits": [
+    "No JS, QA, main, physics, program runtime, layout host, N5, build or Git ref changes.",
+    "Stylesheet/DOM checks do not prove browser geometry. Root owns exact expanded/collapsed browser retake and final compiled candidate binding."
+  ]
+}

@@ -1,0 +1,54 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> asa-robotics-studio@24.0.0 test:v26
+> node --test --test-concurrency=1 qa/program-duplicate-v26.test.mjs qa/preview-camera-v26.test.mjs qa/preview-header-v26.test.mjs qa/sensor-observation-v26.test.mjs
+
+✔ one-time robot perspective frames its elevated pose and stays fixed when the robot moves (136.251604ms)
+✔ follow tracks translation, elevation and heading while retaining the same robot-relative framing (39.863747ms)
+✔ hidden follow view suspends drawing and resumes at the current robot pose (54.90072ms)
+✔ manual zoom exits follow and retains normal OrbitControls instead of snapping back (31.865217ms)
+✔ native double-click reports perspective to the host so follow cannot return after recreation (19.368333ms)
+✔ new field layout is Program above Robot; explicit saved observer choices survive migration (162.512809ms)
+✔ preview camera selection addresses its field view while the main program and other slots stay intact (12.183171ms)
+✔ preview return stops an active locked robot, keeps displaced objects and completed drawing; full Reset restores them (128.90858ms)
+✔ each field preview owns four named camera choices and a separate robot-only start action (56.464372ms)
+✔ native bubbling carries the originating preview index without installing duplicate global handlers (10.307766ms)
+✔ default or unknown camera input selects top, and non-field panes do not get field controls (33.054529ms)
+✔ changing telemetry retains focused value nodes and exposes individual labels without a combined tooltip (28.000559ms)
+✔ sensor values and program diagnostics remain text, including hostile strings (6.478591ms)
+✔ context menu exposes internal fragment duplication and retains external clipboard restrictions (728.660368ms)
+✔ simple fragment keeps nested values, following stack, comments and fresh IDs without touching the original (690.781532ms)
+✔ arduino fragment keeps nested values, following stack, comments and fresh IDs without touching the original (491.257852ms)
+✔ native pointer placement respects zoom 0.5 and is one undoable transaction (813.585428ms)
+✔ native pointer placement respects zoom 1.25 and is one undoable transaction (861.372891ms)
+✔ native connection preview snaps the copied fragment and undo restores the destination chain (1008.913453ms)
+✔ cancelling preserves an existing redo history and never groups a later edit with the copy (687.152062ms)
+✔ native save and load cancel a pending copy before serializing or replacing the graph (744.207635ms)
+✔ touch menu selection release does not place; the next tap or drag places exactly once on a narrow workspace (808.903836ms)
+✔ pointercancel and outside release discard only the pending fragment (671.662277ms)
+✔ keyboard opens the actual context menu and arrows Enter and Escape control placement (812.055717ms)
+✔ hats shadows and locked blocks cannot be duplicated (483.128447ms)
+✔ cancel button, blur and undo remove pending copies without modifying authored state (1076.664032ms)
+✔ real native context menu activation starts placement after its deferred UI callback (726.237183ms)
+✔ stale deferred menu activation cannot recreate a fragment after its workspace is disposed (491.267087ms)
+✔ disposing a pending drag releases native resources and all placement listeners before another workspace opens (1021.109293ms)
+✔ wheel facts distinguish signed revolutions, degrees, impulses and rpm; unknown is not a fabricated zero (19.004206ms)
+✔ default two and supported one/three line probes expose per-index AO/reflection/logic in all three interpreters (179.011253ms)
+✔ digital KY-033 remains DO only; unsupported and missing line readings are explicitly unavailable (21.052457ms)
+✔ HC-SR04 and three-pin distance retain the runtime geometry contract while disconnected 999 is explained as fallback (23.852404ms)
+✔ both arm mechanisms and long serial arm expose installed RGB/distance with identical language semantics (20.818571ms)
+✔ native keyboard/pointer events agree with the HUD and interpreters, then release on blur or unavailable pointer (76.979496ms)
+✔ TT blocks: >105 turns each direction through actual Run/Pause/Stop and continuous interpreter/HUD agreement (3355.28508ms)
+✔ TT python: >105 turns each direction through actual Run/Pause/Stop and continuous interpreter/HUD agreement (3980.465778ms)
+✔ TT cpp: >105 turns each direction through actual Run/Pause/Stop and continuous interpreter/HUD agreement (3707.202275ms)
+✔ N20 blocks: >105 turns each direction through actual Run/Pause/Stop and continuous interpreter/HUD agreement (3647.479459ms)
+✔ N20 python: >105 turns each direction through actual Run/Pause/Stop and continuous interpreter/HUD agreement (4323.094578ms)
+✔ N20 cpp: >105 turns each direction through actual Run/Pause/Stop and continuous interpreter/HUD agreement (4201.584621ms)
+ℹ tests 41
+ℹ suites 0
+ℹ pass 41
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 39874.066361

@@ -13,3 +13,36 @@ export function selectionFootprintV17(def={},bounds){
   const w=bounds?.max.x-bounds?.min.x||Number(def.width)||.15,d=bounds?.max.z-bounds?.min.z||Number(def.depth)||.15;
   return {x:bounds?(bounds.max.x+bounds.min.x)/2:0,z:bounds?(bounds.max.z+bounds.min.z)/2:0,rx:Math.max(.006,w*scale*.5+.004),rz:Math.max(.006,d*scale*.5+.004)};
 }
+
+const cameraPresetsV26=new Set(['top','perspective','robot','follow']);
+const previewTabsV26=['field','robot','electronics','program'];
+
+/** Each observer slot owns its camera. An absent preference starts overhead. */
+export function normalizePreviewCamerasV26(value){
+  const result={};
+  for(const tab of previewTabsV26){
+    if(!Array.isArray(value?.[tab]))continue;
+    result[tab]=value[tab].slice(0,2).map(preset=>cameraPresetsV26.has(preset)?preset:'top');
+  }
+  return result;
+}
+
+export function previewCameraV26(state,index=0){
+  const preset=state?.layout?.previewCameras?.[state.tab]?.[index];
+  return cameraPresetsV26.has(preset)?preset:'top';
+}
+
+/** Third-person pose in world metres. +Z is behind a robot facing -Z.
+ * This presentation transform never edits mechanics, sensors or the robot pose. */
+export function robotFieldCameraPoseV26(state){
+  const finite=(value,fallback=0)=>Number.isFinite(value)?value:fallback;
+  const robot=state?.robot||{},sim=state?.sim||{},arm=!!robot.manipulator;
+  const size=arm?.55:Math.max(.18,finite(robot.bodyWidth,.18),finite(robot.bodyDepth,.22));
+  const distance=Math.max(arm?1.2:.78,Math.min(3,size*3.4));
+  const yaw=finite(sim.yaw),s=Math.sin(yaw),c=Math.cos(yaw);
+  const height=arm?.22:Math.max(.08,finite(robot.wheelRadius,.033)+.06);
+  const ahead=arm?0:size*.45;
+  const target=[finite(sim.x)-s*ahead,finite(sim.y)+height,finite(sim.z)-c*ahead];
+  const side=distance*.32,back=distance,up=distance*.64;
+  return {target,position:[target[0]+c*side+s*back,target[1]+up,target[2]-s*side+c*back]};
+}

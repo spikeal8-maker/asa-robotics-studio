@@ -1,4 +1,7 @@
-import {lineSensorPoweredV18} from './line-sensor-v18.js';
+import {lineSensorPoweredV18,lineSensorCountV18,simpleLineReadingV18} from './line-sensor-v18.js';
+import {isAnalogLineSensorV19} from './line-sensor-v19.js';
+import {programSensorCapabilitiesV20,manipulatorInputSnapshotV20,PROGRAM_KEYS_V20} from './manipulator-inputs-v20.js';
+import {readProgramPinV17} from './program-runtime-v14.js';
 import {icon} from './ui-kit.js';
 import {courseResultSnapshotV21} from './course-results-v21.js';
 
@@ -7,14 +10,77 @@ export const OBSERVATION_KINDS_V23 = Object.freeze([
   {id:'electronics',label:'Электроника',icon:'chip'}, {id:'program',label:'Программа',icon:'code'},
   {id:'drawing',label:'Рисунок',icon:'pencil'},
 ]);
-const escape = value => String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const finite = (value,fallback=0) => Number.isFinite(value)?value:fallback;
 const decimal = (value,digits=1) => finite(value).toFixed(digits).replace('.',',');
 const item = (key,text,detail,tone='idle') => ({key,text,detail,tone});
-function motorDirection(rpm){return Math.abs(rpm)<.5?'·':rpm>0?'↑':'↓';}
-function motorFact(side,data){
-  const rpm=finite(data?.rpm),name=side==='left'?'Левое':'Правое';
-  return item(side,(side==='left'?'Л':'П')+motorDirection(rpm)+Math.round(Math.abs(rpm)),name+' колесо: '+decimal(rpm,0)+' об/мин; угол '+decimal(data?.angleDeg,0)+'°; направление по фактическому валу модели');
+const installed=value=>typeof value==='string'&&value.length>0&&value!=='none';
+function reading(key,label,value,unit,detail,{digits=0,reason='',tone='idle'}={}){
+  const available=!reason&&typeof value==='number'&&Number.isFinite(value);
+  const rounded=available?Number(value.toFixed(digits)):null;
+  const text=label+' '+(available?String(Object.is(rounded,-0)?0:rounded).replace('.',','):'—')+(unit?' '+unit:'');
+  return {...item(key,text,detail+' Значение: '+(available?String(rounded).replace('.',',')+(unit?' '+unit:''):'недоступно')+'.'+(!available?' '+(reason||'Показание модели ещё не готово.'):''),available?tone:'attention'),value:available?value:null,unit,available};
+}
+function wheelFacts(state){
+  const facts=[],robot=state.robot||{},parts=robot.parts||{},telemetry=state.sim?.motorTelemetry||{};
+  const powered=lineSensorPoweredV18(state);
+  for(const [side,suffix,label,name] of [['left','Left','Л','Левое'],['right','Right','П','Правое']]){
+    if(!installed(parts['wheel'+suffix])||!installed(parts['motor'+suffix]))continue;
+    const data=telemetry[side],connected=state.circuit?.['motor'+suffix]!==false;
+    const stateNote=!powered?' Питание приводов выключено; это сохранённая позиция виртуального вала.':!connected?' Соединение мотора отключено; это позиция виртуального вала, а не сигнал подключённого аппаратного энкодера.':'';
+    if(!powered||!connected)facts.push(item(side+'-drive',label+' привод выкл.',name+' привод: '+(!powered?'питание выключено.':'мотор отключён от схемы.')+' Накопленная позиция модели сохраняется.','attention'));
+    facts.push(reading(side+'-turns',label,data?.revolutions,'об',name+' колесо: накопленные обороты выходного вала со знаком, от последнего сброса симуляции. Pause и Stop их не обнуляют.'+stateNote,{digits:2}));
+    facts.push(reading(side+'-angle',label,data?.angleDeg,'°',name+' колесо: накопленный угол выходного вала со знаком; 360° = 1 оборот.'+stateNote,{digits:1}));
+    facts.push(reading(side+'-pulses',label,data?.pulses,'имп',name+' виртуальный энкодер: знаковая позиция в импульсах; '+(Number.isFinite(data?.pulsesPerRevolution)?data.pulsesPerRevolution+' импульсов за оборот. ':'число импульсов за оборот ещё не известно. ')+'Направление известно симулятору, а не одноканальному оптическому датчику.'+stateNote));
+    facts.push(reading(side+'-rpm',label,data?.rpm,'об/мин',name+' колесо: текущая скорость вращения со знаком. Это скорость, а не накопленное число оборотов.'+stateNote,{digits:1}));
+    facts.push(reading(side+'-power',label,data?.powerIsEstimate===true&&data.powerW>=0?data.powerW:null,'Вт ≈',name+' мотор: оценка электрической мощности учебной DC-модели. Это не измерение физического датчика тока.',{digits:2}));
+  }
+  return facts;
+}
+
+/** Values come from the same observation/pin contracts used by the programs.
+ * Unavailable hardware fallbacks are explained, never displayed as a measured
+ * colour or range. Geometry and shaft position remain explicitly model data. */
+export function sensorObservationSnapshotV26(state={}){
+  const robot=state.robot||{},sim=state.sim||{},arm=robot.manipulator,caps=programSensorCapabilitiesV20(robot),facts=arm?[]:wheelFacts(state);
+  const powered=arm?state.circuit?.powered!==false&&robot.powerSwitchOn!==false:lineSensorPoweredV18(state);
+  if(caps.distance){
+    const disconnected=!arm&&(state.circuit?.sensorConnected===false||robot.sensor===false||sim.sensorConnected===false);
+    const distance=arm?sim.manipulatorSensors?.distanceCm:typeof sim.distance==='number'?sim.distance*100:null;
+    const valid=typeof distance==='number'&&Number.isFinite(distance)&&distance>=0;
+    const reason=disconnected?'Сигнал дальномера отключён. Программный запасной ответ 999 см не является измерением.':!valid?(arm?'Геометрическое показание ещё не готово.':'Нет конечного показания; программный запасной ответ 999 см не является измерением.'):'';
+    facts.push(reading('distance','Д',distance,'см','Дальномер: расстояние геометрической модели в сантиметрах.'+(!powered?' Питание приводов выключено; существующий программный API продолжает читать геометрию модели.':''),{digits:1,reason}));
+    if(!powered)facts.push(item('distance-model-status','Д: модель · пит. выкл.','Расстояние продолжает вычисляться геометрически при выключенном питании приводов. Это поведение виртуального API, а не работа обесточенного физического дальномера.','attention'));
+  }
+  if(caps.line){
+    const sensor=robot.parts.lineSensor,analog=isAnalogLineSensorV19(sensor)||sensor==='lineSensor-qtr';
+    const supported=analog||sensor==='lineSensor-tcrt5000';
+    for(let i=0;i<lineSensorCountV18(robot);i++){
+      const sample=simpleLineReadingV18(state,i),label='Лин'+(i+1),name='Датчик линии '+(i+1)+' (A'+i+')';
+      const reason=!supported?'Электрическая модель этого модуля не поддерживается.':!powered?'Питание датчика выключено; программные 1023 / false являются запасными ответами.':state.circuit?.lineSensorConnected===false?'Сигнал датчика отключён; программные 1023 / false являются запасными ответами.':!sample.readable?'Поверхность вне рабочего расстояния или оптика ещё не готова; запасной ответ не является измерением белого.':'';
+      if(analog){
+        facts.push(reading('line-'+i+'-reflection',label+' R',sample.reflection,'/1023',name+': отражение R для sensors.reflection — 0 тёмное, 1023 светлое. Это учебная оптическая модель.',{reason}));
+        const adc=supported?readProgramPinV17(state,'A'+i,{analog:true}):null;
+        facts.push(reading('line-'+i+'-analog',label+' AO',adc,'/1023',name+': выход AO как код 10-битного АЦП analogRead. Его полярность обратна отражению; это не измеренное напряжение.',{reason}));
+      }
+      facts.push(reading('line-'+i+'-digital',label+(analog?' линия':' DO'),sample.line?1:0,'',name+(analog?': логическое sensors.line, 1 — линия, 0 — линия не найдена.':': цифровой DO и sensors.line: 1 — линия, 0 — линия не найдена. Непрерывное отражение этот модуль не передаёт.'),{reason}));
+    }
+  }
+  if(caps.color){
+    for(const [channel,label] of [['r','R'],['g','G'],['b','B']]){
+      const value=sim.manipulatorSensors?.color?.[channel],valid=typeof value==='number'&&Number.isFinite(value)&&value>=0&&value<=255;
+      facts.push(reading('color-'+channel,label,value,'/255','Датчик цвета: канал '+label+' модели поверхности, 0–255. Нет поверхности в пределах 10 см — показание недоступно.'+(!powered?' Приводы выключены; виртуальный датчик продолжает наблюдать геометрию.':''),{reason:valid?'':'Датчик не видит поверхность или показание ещё не готово.'}));
+    }
+    if(!powered)facts.push(item('color-model-status','RGB: модель · пит. выкл.','Цвет — виртуальное наблюдение геометрии; питание приводов выключено. Физическая электрическая схема этого модуля не моделируется.','attention'));
+  }
+  if(caps.keyboard||caps.pointer){
+    const input=manipulatorInputSnapshotV20(state);
+    if(caps.keyboard){const keys=input.keys.map(index=>PROGRAM_KEYS_V20[index]?.label).filter(Boolean);facts.push(item('keyboard','Клавиши: '+(keys.length?keys.join(' + '):'нет'),'Виртуальный клавиатурный вход программы. Нажаты: '+(keys.length?keys.join(', '):'ни одной')+'. Ввод кода и сочетания браузера не передаются.'));}
+    if(caps.pointer){
+      facts.push(item('pointer-available','Указатель: '+(input.pointer?'да':'нет'),'Виртуальный sensors.pointer_available: '+(input.pointer?'указатель находится на поле.':'координаты недоступны; сначала наведите указатель или включите сенсорный ввод на поле.')));
+      for(const [axis,label] of [['x','X'],['y','Y']])facts.push(reading('pointer-'+axis,'Ук '+label,input.pointer?.[axis],'см','Виртуальный указатель: '+label+' поля в сантиметрах от центра. Мировой Z отображается как Y поля.',{digits:1,reason:input.pointer?'':'Указатель вне поля; чтение координат программой сообщит ошибку.'}));
+    }
+  }
+  return facts;
 }
 
 /** Read-only summaries: neither scoring nor pane rendering can control a motor. */
@@ -34,11 +100,10 @@ export function observationSnapshotV23(kind,state={}){
   if(kind==='robot'){
     if(robot.manipulator){
       const powered=state.circuit?.powered!==false&&robot.powerSwitchOn!==false,angles=robot.manipulator.angles||[],targets=robot.manipulator.targets||[],moving=powered&&angles.some((a,i)=>Math.abs(a-finite(targets[i],a))>.3);
-      const sensors=sim.manipulatorSensors||{};
-      return [item('arm',!powered?'Пит. —':moving?'Движение':'Поза',(!powered?'Питание приводов отключено. ':'')+'Углы суставов: '+angles.map(a=>Math.round(a)+'°').join(' · ')),item('tool',robot.manipulator.tool==='pen'?'Перо':robot.manipulator.tool==='suction'?'Вакуум':'Схват',robot.manipulator.tool==='pen'?'Рисование физическим пером':robot.manipulator.tool==='suction'?(!powered?'Присоска без питания':robot.manipulator.toolActive?'Присоска включена':'Присоска выключена'):'Открытие схвата: '+Math.round(finite(robot.manipulator.gripper)*100)+'%'),item('sensor',Number.isFinite(sensors.distanceCm)?decimal(sensors.distanceCm)+' см':sensors.colorHit?'RGB':'—',Number.isFinite(sensors.distanceCm)?'Дальномер: '+decimal(sensors.distanceCm)+' см'+(sensors.colorHit?'; цвет RGB '+[sensors.color.r,sensors.color.g,sensors.color.b].join(', '):''):sensors.colorHit?'Цвет RGB '+[sensors.color.r,sensors.color.g,sensors.color.b].join(', '):'Показания установленных датчиков пока отсутствуют')];
+      return [item('arm',!powered?'Пит. —':moving?'Движение':'Поза',(!powered?'Питание приводов отключено. ':'')+'Углы суставов: '+angles.map(a=>Math.round(a)+'°').join(' · ')),item('tool',robot.manipulator.tool==='pen'?'Перо':robot.manipulator.tool==='suction'?'Вакуум':'Схват',robot.manipulator.tool==='pen'?'Рисование физическим пером':robot.manipulator.tool==='suction'?(!powered?'Присоска без питания':robot.manipulator.toolActive?'Присоска включена':'Присоска выключена'):'Открытие схвата: '+Math.round(finite(robot.manipulator.gripper)*100)+'%'),...sensorObservationSnapshotV26(state)];
     }
-    const distance=state.circuit?.sensorConnected!==false&&robot.sensor&&Number.isFinite(sim.distance)?Math.round(sim.distance*100)+' см':'—';
-    return [motorFact('left',telemetry.left),motorFact('right',telemetry.right),item('distance',distance,'Дальномер: '+distance+(Array.isArray(sim.lineReflectance)?'; отражение: '+sim.lineReflectance.map(v=>Number.isFinite(v)?decimal(v,2):'—').join(' / '):''))];
+    const facts=sensorObservationSnapshotV26(state);
+    return facts.length?facts:[item('sensors','Датчики —','Поддерживаемые датчики и виртуальные входы не установлены.')];
   }
   if(kind==='electronics'){
     const powered=robot.manipulator?state.circuit?.powered!==false&&robot.powerSwitchOn!==false:lineSensorPoweredV18(state);
@@ -57,9 +122,12 @@ export function observationSnapshotV23(kind,state={}){
   return [item('strokes',strokes.length+' штр.','Реальных штрихов пера: '+strokes.length),item('points',points+' точ.','Точек фактического следа: '+points)];
 }
 
-export function observationHeaderMarkupV23(kind,index){
+export function observationHeaderMarkupV23(kind,index,{camera='top'}={}){
   const type=OBSERVATION_KINDS_V23.find(x=>x.id===kind)||OBSERVATION_KINDS_V23[0];
-  return '<header class="observation-header-v23"><button type="button" class="observation-picker-v23" data-preview-picker="'+index+'" aria-label="Содержимое окна: '+type.label+'" aria-haspopup="menu" aria-expanded="false" title="'+type.label+' · выбрать содержимое">'+icon(type.icon,17)+'<span aria-hidden="true">⌄</span></button><div class="observation-summary-v23" data-preview-summary="'+kind+'" aria-label="Показатели: '+type.label+'"></div><button type="button" class="icon-button" '+(kind==='drawing'?'hidden ':'')+'data-expand-view="'+kind+'" title="Сделать главным" aria-label="Сделать главным">'+icon('expand',14)+'</button><button type="button" class="icon-button" data-collapse-preview="'+index+'" aria-expanded="true" title="Свернуть окно" aria-label="Свернуть окно">'+icon('minus',14)+'</button></header>';
+  const controls=[['top','topview','Всё поле сверху'],['perspective','cube','Всё поле в перспективе'],['robot','robot','Приблизиться к роботу'],['follow','target','Следовать за роботом']];
+  const active=controls.some(([id])=>id===camera)?camera:'top';
+  const toolbar=kind==='field'?'<div class="observation-preview-tools-v26" role="group" aria-label="Камера поля и старт робота">'+controls.map(([id,glyph,label])=>'<button type="button" class="icon-button" data-preview-camera="'+id+'" data-preview-index="'+index+'" aria-label="'+label+'" title="'+label+'" aria-pressed="'+(active===id)+'">'+icon(glyph,17)+'</button>').join('')+'<button type="button" class="icon-button" data-preview-home="'+index+'" aria-label="Вернуть робота на старт" title="На старт · сохранить сдвинутые предметы">'+icon('flag',17)+'</button></div>':'';
+  return '<header class="observation-header-v23" data-observation-kind="'+kind+'"><button type="button" class="observation-picker-v23" data-preview-picker="'+index+'" aria-label="Содержимое окна: '+type.label+'" aria-haspopup="menu" aria-expanded="false" title="'+type.label+' · выбрать содержимое">'+icon(type.icon,17)+'<span aria-hidden="true">⌄</span></button>'+(kind==='robot'?'<span class="observation-model-label-v26" title="Показания симуляции; физическая калибровка и полноценная электрическая схема датчиков сюда не входят">Модель</span>':'')+'<div class="observation-summary-v23" data-preview-summary="'+kind+'"'+(kind==='robot'?' role="region" tabindex="0"':'')+' aria-label="Показатели: '+type.label+'"></div><button type="button" class="icon-button" '+(kind==='drawing'?'hidden ':'')+'data-expand-view="'+kind+'" title="Сделать главным" aria-label="Сделать главным">'+icon('expand',14)+'</button><button type="button" class="icon-button" data-collapse-preview="'+index+'" aria-expanded="true" title="Свернуть окно" aria-label="Свернуть окно">'+icon('minus',14)+'</button>'+toolbar+'</header>';
 }
 
 export function updateObservationPanelsV23(root,state){
@@ -67,8 +135,16 @@ export function updateObservationPanelsV23(root,state){
     const facts=observationSnapshotV23(element.dataset.previewSummary,state),key=JSON.stringify(facts);
     if(element.dataset.summaryKey===key)continue;
     element.dataset.summaryKey=key;
-    element.innerHTML=facts.map(f=>'<span class="observation-fact-v23" data-fact="'+f.key+'" data-tone="'+f.tone+'" title="'+escape(f.detail)+'" aria-label="'+escape(f.detail)+'">'+escape(f.text)+'</span>').join('');
-    element.title=facts.map(f=>f.detail).join(' · ');
+    const existing=new Map([...element.children].map(node=>[node.dataset.fact,node]));
+    for(const [index,fact] of facts.entries()){
+      const node=existing.get(fact.key)||element.ownerDocument.createElement('span');existing.delete(fact.key);
+      node.className='observation-fact-v23';node.dataset.fact=fact.key;node.dataset.tone=fact.tone;
+      if(node.textContent!==fact.text)node.textContent=fact.text;
+      node.title=fact.detail;node.setAttribute('aria-label',fact.detail);node.tabIndex=0;
+      if(element.children[index]!==node)element.insertBefore(node,element.children[index]||null);
+    }
+    for(const node of existing.values())node.remove();
+    element.removeAttribute('title');
   }
 }
 
@@ -90,6 +166,12 @@ export function createObservationPickerV23(root,{onSelect}={}){
     if(menu&&!menu.contains(event.target))close();
   };
   const key=event=>{
+    const hud=event.target?.closest?.('[data-preview-summary="robot"]');
+    if(hud&&root.contains(hud)&&!event.ctrlKey&&!event.altKey&&!event.metaKey&&['ArrowDown','ArrowUp','ArrowLeft','ArrowRight','PageDown','PageUp','Home','End',' '].includes(event.key)){
+      // Keep native scrolling while preventing these navigation keys from
+      // becoming robot keyboard-sensor commands in the surrounding scene.
+      event.stopPropagation();return;
+    }
     if(!menu)return;
     if(event.key==='Escape'){event.preventDefault();event.stopPropagation();close({focus:true});return;}
     if(event.key==='Tab'){close({focus:true});return;}

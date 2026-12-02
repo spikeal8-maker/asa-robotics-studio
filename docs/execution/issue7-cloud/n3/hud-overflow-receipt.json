@@ -1,0 +1,166 @@
+{
+  "revision": 26,
+  "scope": "Bounded repair of observed N3 HUD overflow in a narrow/short observer; incremental patch over original reviewed N3 candidate",
+  "frozenAtUtc": "2026-12-02T13:45:30.862097+00:00",
+  "head": "4695dc0d20111d2f3cd7af21f48d8536991dc2bf",
+  "priorReceiptSha256": "6ac0566066caa9c6ea01819caa9d5decec812419d7b74abc105a29903b9b2d43",
+  "preflight": {
+    "mode": "RECOVERY_REQUIRED",
+    "exitCode": 2,
+    "reason": "Previously frozen N3 work and controller map copies independently hash-verified and classified; root explicitly assigned live P2 correction",
+    "log": "hud-overflow-preflight.log",
+    "classification": "hud-overflow-initial.json",
+    "remoteObserved": "4695dc0d20111d2f3cd7af21f48d8536991dc2bf",
+    "observedAt": "2026-12-02T13:38:24.277Z"
+  },
+  "observedFailure": {
+    "source": "root actual cloud browser DOM measurement",
+    "iframeViewport": [
+      1280,
+      720
+    ],
+    "observerWidth": 180,
+    "robotPaneHeight": 247.484,
+    "headerHeight": 424.5,
+    "summaryHeight": 389.5,
+    "canvasCssSize": [
+      178,
+      0
+    ],
+    "screenshot": "/workspace/shared/studio-issue7-ui/n123-narrow-observer.jpg",
+    "screenshotSha256": "6a9ab912bab09518331beef54e23784514514ff83664726386ac0cbd80765963"
+  },
+  "changes": [
+    "Expanded robot preview is a CSS size container; HUD height references pane height, capped at160px and with room for at least88px model/pusher area. Minimum pane144px preserves a readable row at the smallest expanded size.",
+    "All facts stay in one keyboard-focusable region with internal overflow-y:auto; collapsed HUD uses a separate96px cap.",
+    "Existing picker key listener shields only unmodified HUD scrolling keys from surrounding robot keyboard input, without preventDefault. No new listeners, observers or loops.",
+    "Added actual DOM focus/identity/scrollTop retention and actual input-controller propagation/cleanup tests. Parsed CSS bounds are configuration assertions, not a rendered geometry substitute."
+  ],
+  "artifacts": [
+    {
+      "path": "src/observation-panels-v23.js",
+      "beforeSha256": "7331abed9cc41c594bc20d55a37395eea6a519c4cb64748149cb8ea85f72252e",
+      "sha256": "3ffe29d6e10c3dae318159fa5280cbc9ac66d62b8544fa9a1efde5f1ff20875c",
+      "bytes": 23437
+    },
+    {
+      "path": "src/observation-panels-v23.css",
+      "beforeSha256": "9462f58ee6d5ca5b1d62e9de6351192cd6f7f6bdf4a243f6f8dfb7aa1adef765",
+      "sha256": "db7b06f246fcad4c35c3d11aaa18b73d8901fbdcf4c69b1ea57f8a114be3319c",
+      "bytes": 7882
+    },
+    {
+      "path": "qa/preview-header-v26.test.mjs",
+      "beforeSha256": "4963b2fe71b4fb4b0adb81dffecca0a83f3fef52e597ca4625272a36a8ab93f9",
+      "sha256": "951092ec3f59a501b351376da61596070ea8ce71af993a8d01767743f4948772",
+      "bytes": 11692
+    },
+    {
+      "path": "assets/validation/observation-panels-v23.json",
+      "beforeSha256": "1870a8e922050cd268edc6cba98a777c165f84a6ba3460eee27b346ecb1b53fa",
+      "sha256": "97c70348f9a9d5502968acb400d6e3b5463081971438d785e4796acfbbb263ee",
+      "bytes": 3304
+    },
+    {
+      "path": "assets/validation/preview-header-v26.json",
+      "beforeSha256": "4f80695b193c1d6136e936466b17a4bfd567aa6891e85b87cbe7c11e090656bf",
+      "sha256": "4e86460eac8240aee0108b6b18e8b70b4a3c31e51a8e8690c87e9d8ec06bfe10",
+      "bytes": 2292
+    },
+    {
+      "path": "assets/validation/sensor-observation-v26.json",
+      "beforeSha256": "89f2b7559a341a4c03628ac99252060f6aad1b052ad84c77bd7706815393718e",
+      "sha256": "f23f4b1dcb2987fe6d97e16292f46e93396a872577951358ad94714b5351e76f",
+      "bytes": 159509
+    }
+  ],
+  "patch": {
+    "path": "/workspace/scratch/1433fe7b14d1/studio-issue7-telemetry/.openai/.local/issue7-n3/hud-overflow.patch",
+    "bytes": 21571,
+    "sha256": "b2983ce5b5dced47750b707ea0c58c225680e42570456935f4d6e5de3e8d2e5c"
+  },
+  "tests": {
+    "command": "node --test qa/preview-header-v26.test.mjs qa/observation-panels-v23.test.mjs qa/sensor-observation-v26.test.mjs",
+    "passed": 29,
+    "failed": 0,
+    "wallMs": 26803.427102,
+    "log": "hud-overflow-focused.log",
+    "scope": "17 actual DOM/observation checks +12 sensor/long-drive checks; same six >105-turn forward/reverse real-physics runs and3 runtimes; no physics/clock changes",
+    "syntaxAndWhitespace": "PASS",
+    "reports": [
+      {
+        "path": "assets/validation/observation-panels-v23.json",
+        "sha256": "97c70348f9a9d5502968acb400d6e3b5463081971438d785e4796acfbbb263ee",
+        "sourceBindings": 16,
+        "passed": 10,
+        "failed": 0
+      },
+      {
+        "path": "assets/validation/preview-header-v26.json",
+        "sha256": "4e86460eac8240aee0108b6b18e8b70b4a3c31e51a8e8690c87e9d8ec06bfe10",
+        "sourceBindings": 7,
+        "passed": 7,
+        "failed": 0
+      },
+      {
+        "path": "assets/validation/sensor-observation-v26.json",
+        "sha256": "f23f4b1dcb2987fe6d97e16292f46e93396a872577951358ad94714b5351e76f",
+        "sourceBindings": 27,
+        "passed": 12,
+        "failed": 0
+      },
+      {
+        "path": "assets/validation/motor-telemetry-v19.json",
+        "sha256": "87a554032e8d7eb3590defcbf73ba14fed02b049c782de9a980f9768a3656b82",
+        "sourceBindings": 6,
+        "passed": 5,
+        "failed": 0
+      },
+      {
+        "path": "assets/validation/analog-sensor-v18.json",
+        "sha256": "f3382d48195766c3db892605dd523a555f725666e8d9187558f23a9486798e1a",
+        "sourceBindings": 15,
+        "passed": 13,
+        "failed": 0
+      },
+      {
+        "path": "assets/validation/program-learning-v19.json",
+        "sha256": "a96b29f3c4b9dafb8e1356d52c1a03b0d83edb273effb10b6166e87436758043",
+        "sourceBindings": 18,
+        "passed": 12,
+        "failed": 0
+      },
+      {
+        "path": "assets/validation/program-feedback-v20.json",
+        "sha256": "54ba3a6070262f47089dae4c6c12e159c8b6227870203b8fb68fe3005ff3af17",
+        "sourceBindings": 12,
+        "passed": 19,
+        "failed": 0
+      }
+    ],
+    "sourceBindingsStale": []
+  },
+  "status": {
+    "implemented": true,
+    "focusedChecked": true,
+    "independentReview": "PENDING follow-up review",
+    "actualBrowserRetake": "PENDING root at same180px observer and247.484px pane; verify canvas >=72–100px, all facts reachable with actual scroll, collapsed state and pusher control",
+    "committed": false,
+    "pushed": false,
+    "ciExactCandidate": "PENDING controller",
+    "published": false
+  },
+  "unmodifiedScope": [
+    "src/main.js",
+    "src/scene.js",
+    "src/studio-layout-v24.js",
+    "src/studio-layout-v24.css",
+    "src/program-simple-v16.js",
+    "src/physics.js",
+    "src/motor-telemetry-v19.js",
+    "src/program-runtime-v14.js",
+    "src/program-source-runtime-v17.js",
+    "src/manipulator-inputs-v20.js",
+    "all N5 sources"
+  ]
+}

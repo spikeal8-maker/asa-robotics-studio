@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "independent /root/reviewer",
+  "reviewedAt": "2026-12-02T13:31:12.643151+00:00",
+  "verdict": "N1_SCOPED_SOURCE_REVIEW_PASS_NATIVE_BROWSER_AND_RELEASE_PENDING",
+  "candidateDirectory": "/workspace/scratch/1433fe7b14d1/studio-issue7-blocks",
+  "diffBase": "4695dc0d20111d2f3cd7af21f48d8536991dc2bf",
+  "scope": [
+    {
+      "path": "src/program-student-policy-v17.js",
+      "sha256": "dbd5e8d09f835fee4cef6e4546585aaced9eecb85e808b0ff1fab1bc2668ccac",
+      "bytes": 3095,
+      "baseSha256": "8319b5c6ee8278ec5285e1e497067607228a5f323f5623c2fe2188f44de380ac"
+    },
+    {
+      "path": "src/scratch-workspace-v15.js",
+      "sha256": "ee4d9de049f152a1d8286c545f97cb4d2fb45928157ae6ba564783040e81ee87",
+      "bytes": 21459,
+      "baseSha256": "3b47b16c0794c90bde8d3b7a8b609d682a77a2ff90af582c8087e55b4bc9786e"
+    },
+    {
+      "path": "src/scratch-duplicate-v26.js",
+      "sha256": "7bead8f5971f14e1d6ede2ad9e832885815c2ac185e5e22a730de6c3ee965339",
+      "bytes": 14504,
+      "baseSha256": null
+    },
+    {
+      "path": "qa/program-ui-v17.test.mjs",
+      "sha256": "e8a37b1cfbd1b710b431504ac22baf6d24e5213e1ed641f15dbb039699f5bdaf",
+      "bytes": 24052,
+      "baseSha256": "f87133e789d8963430659dea758bd03bcb7065a478f37af13f2dce1564f9f60c"
+    },
+    {
+      "path": "qa/program-duplicate-v26.test.mjs",
+      "sha256": "0ff2955b08ad1a5e705e8a78f5cd3cfc6d57f53baa72a36eea5e5bc4b153d304",
+      "bytes": 21529,
+      "baseSha256": null
+    }
+  ],
+  "blockingFindings": [],
+  "reviewMethod": "Read-only source/diff and complete focused test inspection; checked actual pinned Scratch/Blockly serializer, duplicate callback, dragger, drag strategy and undo implementation; independently recalculated all saved report bindings. Did not rerun writer tests, build, browser, Git or release commands.",
+  "conclusions": {
+    "authorization": "Only internal blockDuplicate is removed from the student clipboard exclusion, as explicitly requested in Issue #7. External copy/cut/paste shortcuts and workspace clipboard menu remain blocked for protected workspaces; old student transport helper remains separate and unchanged.",
+    "scopeOfCopy": "Label and help explicitly say selected block, nested blocks and following stack. Pinned native toCopyData(true) plus stripIds and serialization.blocks.append preserve values/comments/shadows and give every block/shadow a new ID. stripIds clones block/input/next subtrees rather than mutating source shadow state; variable fields are not stripped.",
+    "placementTransaction": "Pending copy is not emitted by workspace flush. Native dragger/connection preview does placement; create/move/comment events use one group. Escape, Delete/Backspace, outside pointer release, pointercancel, blur and lifecycle/save cancellation remove only the pending copy. Existing redo is preserved by cancellation.",
+    "nativeSafetyDetails": "Reviewed pinned BlockDragStrategy.revertDrag: it hides preview, clears connectionCandidate and restores original drag location before the copy is discarded. Pinned Dragger.onDragEnd focuses the placed block and restores native drag state. Public isDragging adapter delegates ordinary gestures and is restored on dispose. No private Gesture state is manufactured.",
+    "lifecycle": "Save, load, control change, Undo and disposal cancel pending placement; listeners, banners/timers and temporary icon wrappers are released. Stale menu activation checks dead/disposed workspace/controller. Deferred native context-menu activation is covered by the new test.",
+    "editorProtection": "Hats, shadows, flyout/read-only/non-movable/non-deletable blocks are excluded. Existing source flush/validation and project saved-state modules are unchanged; source language drafts and family banks are outside this diff.",
+    "qaChange": "Existing program-ui test changes only the explicitly superseded duplicate-menu expectation; external clipboard assertions remain. New tests exercise real WorkspaceSvg/serializer/connections/undo with explicit JSDOM geometry doubles."
+  },
+  "focusedResults": [
+    {
+      "path": "assets/validation/program-duplicate-v26.json",
+      "passed": 16,
+      "failed": 0,
+      "bindings": 12,
+      "stale": [],
+      "sha256": "24185fff595df49e47f155b548eb6ba1e1a722a90011dc90c7c70bf3adb8640a"
+    },
+    {
+      "path": "assets/validation/program-ui-v17.json",
+      "passed": 18,
+      "failed": 0,
+      "bindings": 17,
+      "stale": [],
+      "sha256": "b121c33da9c34dc98a5464e412ec45db320cefb035566ac3428211202c3de935"
+    },
+    {
+      "path": "assets/validation/program-input-v24.json",
+      "passed": 8,
+      "failed": 0,
+      "bindings": 14,
+      "stale": [],
+      "sha256": "b31febc1b0f3f2633e35c052ce5ca4242c7bf529933a554186768f7f33cb42f4"
+    },
+    {
+      "path": "assets/validation/program-scratch-v15.json",
+      "passed": 12,
+      "failed": 0,
+      "bindings": 19,
+      "stale": [],
+      "sha256": "8d5c9ccdaebfd016386ab74c3e48cdbf2bb8cc206892e90ffa2c2b5131b6627c"
+    }
+  ],
+  "focusedTotal": {
+    "newNativeCases": 16,
+    "adjacent": 38,
+    "failed": 0,
+    "sourceBindingMismatches": 0,
+    "origin": "Author executed; reviewer inspected assertions, exact artifacts and independently checked bound bytes."
+  },
+  "beforeCounterfactual": {
+    "path": ".openai/.local/n1/before.json",
+    "sha256": "edbf3a7bfa903d4bc4d010dacadd2ac0fb762a5d5cf2ea8173f7b0b9a7df08ca",
+    "passed": 0,
+    "failed": 1,
+    "baseline": "4695dc0d20111d2f3cd7af21f48d8536991dc2bf",
+    "baselineOverrides": {
+      "src/scratch-workspace-v15.js": "3b47b16c0794c90bde8d3b7a8b609d682a77a2ff90af582c8087e55b4bc9786e",
+      "src/program-student-policy-v17.js": "8319b5c6ee8278ec5285e1e497067607228a5f323f5623c2fe2188f44de380ac"
+    },
+    "actualFailure": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'hidden'\n- 'enabled'\n"
+  },
+  "preservedReleasedFiles": [
+    {
+      "path": "src/main.js",
+      "sha256": "dbd4d30395fd49fe58a5df457a80f66e35870b20945f9877dafc86ce0e664d1d"
+    },
+    {
+      "path": "src/program-editor-v14.js",
+      "sha256": "6399b806984ef03cd8070811aa9372c9bdd889e4e521025cd36895857b58baa8"
+    },
+    {
+      "path": "src/program-runtime-v14.js",
+      "sha256": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c"
+    },
+    {
+      "path": "src/program-scratch-adapter-v15.js",
+      "sha256": "54ba0299b76c149ec5e3a51348dbb6c7f7219894e769ed3aab849afa1fb61030"
+    },
+    {
+      "path": "src/project-shortcuts-v17.js",
+      "sha256": "639c473f72e7e8113d3ca954317023d6f51f9aa01b37d3f8e4aa69538d751c4b"
+    },
+    {
+      "path": "src/project-saved-state-v25.js",
+      "sha256": "a22d8165ff94ff6cfa8de01b4a1f12d7296f95b8041e75994dac3a243b059e12"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "5993609e1b3dda6c831fdbc53152cc808de3294bedf177fdfc88b0d5ce319db6"
+    }
+  ],
+  "nativeImplementationRead": [
+    {
+      "path": "node_modules/scratch-blocks/src/scratch_blocks_utils.ts",
+      "sha256": "fd594f7c1430a75c514a065963cd35d7082201ea394e2ac8bc244f9156c15caa"
+    },
+    {
+      "path": "node_modules/scratch-blocks/src/scratch_dragger.ts",
+      "sha256": "b471301611967b4d6884db0cc179d10885a5f106aa6615e10d353532a8847b43"
+    },
+    {
+      "path": "node_modules/scratch-blocks/src/scratch_block_paster.ts",
+      "sha256": "91a0fd96accf2587a50fe9a82825afdedfaff68f215092566b69d6f63e81f194"
+    },
+    {
+      "path": "node_modules/scratch-blocks/src/context_menu_items.ts",
+      "sha256": "6170e3a7b8219416c225dabeefb5cd35d25a04312a3024dbbed5828b170e32af"
+    },
+    {
+      "path": "node_modules/blockly/blockly_compressed.js",
+      "sha256": "2496815c27b415707c98c808489cdeddf27b45431af35d275f67e8c2c36c903a"
+    }
+  ],
+  "handoffBinding": {
+    "path": ".openai/.local/n1/handoff.json",
+    "sha256": "c5c376c238fdab8f8b997b28935c34b922aee093678ab84e848a9db7ecf0548f"
+  },
+  "remaining": [
+    "Controller must integrate exact source/QA paths, register new QA/context/gates, build source-bound HTML and refresh affected report hashes after N3 tooltip integration.",
+    "Actual browser context-menu hit testing, copied fragment following cursor, native snapping, one Undo/Redo, pending Save/cancel and narrow pointer/touch-emulated interactions remain separate root CUA acceptance.",
+    "This scope does not claim physical touch-device verification, final exact-SHA CI or publication."
+  ],
+  "reviewerWrites": [
+    "/workspace/scratch/1433fe7b14d1/studio-issue7/docs/execution/issue7-cloud/n1-review.json"
+  ],
+  "productEditsByReviewer": false
+}

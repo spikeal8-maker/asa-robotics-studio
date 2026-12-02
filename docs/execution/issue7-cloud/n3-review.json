@@ -1,0 +1,402 @@
+{
+  "schema": "asa-independent-scoped-review-v1",
+  "reviewer": "/root/reviewer",
+  "reviewedAtUtc": "2026-12-02T13:35:47.560128+00:00",
+  "verdict": "N3_SCOPED_SOURCE_REVIEW_PASS_NATIVE_BROWSER_AND_RELEASE_PENDING",
+  "baseCommit": "4695dc0d20111d2f3cd7af21f48d8536991dc2bf",
+  "reviewWorktree": "/workspace/scratch/1433fe7b14d1/studio-issue7-telemetry",
+  "scope": "N3 наблюдения датчиков и N2 разметка/CSS кнопок дополнительного вида; без интеграционных правок main.js, физики, runtime или построения сборки.",
+  "handoff": {
+    "path": ".openai/.local/issue7-n3/handoff-receipt.json",
+    "bytes": 15032,
+    "sha256": "6ac0566066caa9c6ea01819caa9d5decec812419d7b74abc105a29903b9b2d43"
+  },
+  "sourceAndTests": [
+    {
+      "path": "src/observation-panels-v23.js",
+      "bytes": 22930,
+      "sha256": "7331abed9cc41c594bc20d55a37395eea6a519c4cb64748149cb8ea85f72252e"
+    },
+    {
+      "path": "src/observation-panels-v23.css",
+      "bytes": 6957,
+      "sha256": "9462f58ee6d5ca5b1d62e9de6351192cd6f7f6bdf4a243f6f8dfb7aa1adef765"
+    },
+    {
+      "path": "src/program-simple-v16.js",
+      "bytes": 9639,
+      "sha256": "688660c6de8aed9a14ab0330d6c4992af8953ddc3516f611048736fe2be3ac17"
+    },
+    {
+      "path": "qa/observation-panels-v23.test.mjs",
+      "bytes": 10140,
+      "sha256": "c87fbbbaa768da0bcb4d485eb2f83c9bfd6d1bd4c9a82ec4371ff7010c3f71e5"
+    },
+    {
+      "path": "qa/preview-header-v26.test.mjs",
+      "bytes": 6962,
+      "sha256": "4963b2fe71b4fb4b0adb81dffecca0a83f3fef52e597ca4625272a36a8ab93f9"
+    },
+    {
+      "path": "qa/sensor-observation-v26.test.mjs",
+      "bytes": 22266,
+      "sha256": "f9268f064378d328749e52994b4f15b9f894e7772cce5206734a67a82dae8300"
+    }
+  ],
+  "evidence": {
+    "origin": "Автор выполнил профильные тесты. Рецензент прочитал реализацию, реальные контракты runtime/датчиков, тесты и записи результатов, самостоятельно перепроверил точные байты, все привязки и неизменность перечисленных модулей. Тестовые writer-скрипты повторно не запускались.",
+    "focusedTests": 76,
+    "failed": 0,
+    "reports": [
+      {
+        "path": "assets/validation/observation-panels-v23.json",
+        "bytes": 3304,
+        "sha256": "1870a8e922050cd268edc6cba98a777c165f84a6ba3460eee27b346ecb1b53fa",
+        "passed": 10,
+        "failed": 0,
+        "sourceBindingCount": 16,
+        "staleSourceBindings": []
+      },
+      {
+        "path": "assets/validation/preview-header-v26.json",
+        "bytes": 1712,
+        "sha256": "4f80695b193c1d6136e936466b17a4bfd567aa6891e85b87cbe7c11e090656bf",
+        "passed": 5,
+        "failed": 0,
+        "sourceBindingCount": 6,
+        "staleSourceBindings": []
+      },
+      {
+        "path": "assets/validation/sensor-observation-v26.json",
+        "bytes": 159504,
+        "sha256": "89f2b7559a341a4c03628ac99252060f6aad1b052ad84c77bd7706815393718e",
+        "passed": 12,
+        "failed": 0,
+        "sourceBindingCount": 27,
+        "staleSourceBindings": []
+      },
+      {
+        "path": "assets/validation/motor-telemetry-v19.json",
+        "bytes": 1518,
+        "sha256": "87a554032e8d7eb3590defcbf73ba14fed02b049c782de9a980f9768a3656b82",
+        "passed": 5,
+        "failed": 0,
+        "sourceBindingCount": 6,
+        "staleSourceBindings": []
+      },
+      {
+        "path": "assets/validation/analog-sensor-v18.json",
+        "bytes": 7168,
+        "sha256": "f3382d48195766c3db892605dd523a555f725666e8d9187558f23a9486798e1a",
+        "passed": 13,
+        "failed": 0,
+        "sourceBindingCount": 15,
+        "staleSourceBindings": []
+      },
+      {
+        "path": "assets/validation/program-learning-v19.json",
+        "bytes": 3630,
+        "sha256": "a96b29f3c4b9dafb8e1356d52c1a03b0d83edb273effb10b6166e87436758043",
+        "passed": 12,
+        "failed": 0,
+        "sourceBindingCount": 18,
+        "staleSourceBindings": []
+      },
+      {
+        "path": "assets/validation/program-feedback-v20.json",
+        "bytes": 3458,
+        "sha256": "54ba3a6070262f47089dae4c6c12e159c8b6227870203b8fb68fe3005ff3af17",
+        "passed": 19,
+        "failed": 0,
+        "sourceBindingCount": 12,
+        "staleSourceBindings": []
+      }
+    ],
+    "longDriveCases": [
+      {
+        "preset": "user",
+        "mode": "blocks",
+        "dt": 0.008333333333333333,
+        "steps": 8066,
+        "agreementSamples": 1345,
+        "forwardProgress": 105.01095493849573,
+        "reverseProgress": 105.02352076765546,
+        "lifecycle": [
+          {
+            "action": "pause",
+            "passiveSteps": 30,
+            "turnsPreserved": [
+              20.00938519668441,
+              -20.00938519668441
+            ]
+          },
+          {
+            "action": "stop",
+            "passiveSteps": 30,
+            "turnsPreserved": [
+              50.02076652323208,
+              -50.02076652323208
+            ]
+          }
+        ],
+        "numericContract": "JavaScript finite number"
+      },
+      {
+        "preset": "user",
+        "mode": "python",
+        "dt": 0.008333333333333333,
+        "steps": 8066,
+        "agreementSamples": 1345,
+        "forwardProgress": 105.01095493849573,
+        "reverseProgress": 105.02352076765546,
+        "lifecycle": [
+          {
+            "action": "pause",
+            "passiveSteps": 30,
+            "turnsPreserved": [
+              20.00938519668441,
+              -20.00938519668441
+            ]
+          },
+          {
+            "action": "stop",
+            "passiveSteps": 30,
+            "turnsPreserved": [
+              50.02076652323208,
+              -50.02076652323208
+            ]
+          }
+        ],
+        "numericContract": "Existing ASA Arduino float32 conversion (arduino-values.js); compare the exact rounded observation, not an unexplained tolerance"
+      },
+      {
+        "preset": "user",
+        "mode": "cpp",
+        "dt": 0.008333333333333333,
+        "steps": 8066,
+        "agreementSamples": 1345,
+        "forwardProgress": 105.01095493849573,
+        "reverseProgress": 105.02352076765546,
+        "lifecycle": [
+          {
+            "action": "pause",
+            "passiveSteps": 30,
+            "turnsPreserved": [
+              20.00938519668441,
+              -20.00938519668441
+            ]
+          },
+          {
+            "action": "stop",
+            "passiveSteps": 30,
+            "turnsPreserved": [
+              50.02076652323208,
+              -50.02076652323208
+            ]
+          }
+        ],
+        "numericContract": "Existing ASA Arduino float32 conversion (arduino-values.js); compare the exact rounded observation, not an unexplained tolerance"
+      },
+      {
+        "preset": "round",
+        "mode": "blocks",
+        "dt": 0.008333333333333333,
+        "steps": 11670,
+        "agreementSamples": 1946,
+        "forwardProgress": 105.00315437774194,
+        "reverseProgress": 105.0128210186052,
+        "lifecycle": [
+          {
+            "action": "pause",
+            "passiveSteps": 30,
+            "turnsPreserved": [
+              20.00096151597041,
+              -20.00096151597041
+            ]
+          },
+          {
+            "action": "stop",
+            "passiveSteps": 30,
+            "turnsPreserved": [
+              50.01001194632393,
+              -50.01001194632393
+            ]
+          }
+        ],
+        "numericContract": "JavaScript finite number"
+      },
+      {
+        "preset": "round",
+        "mode": "python",
+        "dt": 0.008333333333333333,
+        "steps": 11670,
+        "agreementSamples": 1946,
+        "forwardProgress": 105.00315437774194,
+        "reverseProgress": 105.0128210186052,
+        "lifecycle": [
+          {
+            "action": "pause",
+            "passiveSteps": 30,
+            "turnsPreserved": [
+              20.00096151597041,
+              -20.00096151597041
+            ]
+          },
+          {
+            "action": "stop",
+            "passiveSteps": 30,
+            "turnsPreserved": [
+              50.01001194632393,
+              -50.01001194632393
+            ]
+          }
+        ],
+        "numericContract": "Existing ASA Arduino float32 conversion (arduino-values.js); compare the exact rounded observation, not an unexplained tolerance"
+      },
+      {
+        "preset": "round",
+        "mode": "cpp",
+        "dt": 0.008333333333333333,
+        "steps": 11670,
+        "agreementSamples": 1946,
+        "forwardProgress": 105.00315437774194,
+        "reverseProgress": 105.0128210186052,
+        "lifecycle": [
+          {
+            "action": "pause",
+            "passiveSteps": 30,
+            "turnsPreserved": [
+              20.00096151597041,
+              -20.00096151597041
+            ]
+          },
+          {
+            "action": "stop",
+            "passiveSteps": 30,
+            "turnsPreserved": [
+              50.01001194632393,
+              -50.01001194632393
+            ]
+          }
+        ],
+        "numericContract": "Existing ASA Arduino float32 conversion (arduino-values.js); compare the exact rounded observation, not an unexplained tolerance"
+      }
+    ],
+    "longDriveLimits": "Реальные физика, интерпретаторы и извлечённые main lifecycle-функции; DOM/уведомления/хранилище частично изолированы. Это проверка вычислений и жизненного цикла, а не браузерные клики или калибровка физического оборудования."
+  },
+  "reviewConclusions": [
+    {
+      "topic": "Данные и единицы",
+      "result": "PASS",
+      "detail": "Обороты, накопленные градусы, позиционные импульсы и RPM разделены; направление явно известно модели. Pause/Stop сохраняют отсчёт, Reset очищает. Оценка мощности обозначена приблизительной учебной моделью."
+    },
+    {
+      "topic": "Датчики линии",
+      "result": "PASS",
+      "detail": "Используются реальные функции simpleLineReadingV18 и readProgramPinV17; отражение R и обратный AO АЦП не смешиваются. Число каналов 1/2/3, цифровой модуль DO, отсутствие питания/соединения/оптики обозначены недоступностью и пояснением API fallback."
+    },
+    {
+      "topic": "Дальномер и RGB",
+      "result": "PASS",
+      "detail": "Сохраняется действующий геометрический API при выключенных приводах, это отдельно обозначено в видимом статусе. Нечисловые/отключённые показания не показываются измеренными 999 или нулём. Датчики манипулятора зависят от действительной установленной конфигурации."
+    },
+    {
+      "topic": "Клавиатура и указатель",
+      "result": "PASS",
+      "detail": "Снимок поступает из действующего управляемого ввода; программа и HUD используют одинаковые возможности/координаты. Чтение UI не записывает проект, не меняет команды или механику; очистка устаревшего ввода остаётся внутри прежнего контракта."
+    },
+    {
+      "topic": "Пять кнопок поля",
+      "result": "PASS",
+      "detail": "Четыре взаимоисключающих пресета и отдельный возврат робота имеют собственный индекс превью, type=button, title и ARIA. Глобальный data-action не используется. Хостовые обработчики проверялись отдельно в N2; их интеграция сюда не включена."
+    },
+    {
+      "topic": "DOM и безопасность текста",
+      "result": "PASS",
+      "detail": "Показатели обновляются через textContent и атрибуты, узлы сохраняются по ключу, фокус не теряется при смене числа. Индивидуальные подписи доступны с клавиатуры; произвольная строка ошибки не интерпретируется HTML."
+    },
+    {
+      "topic": "Профильные проверки",
+      "result": "PASS",
+      "detail": "Шесть длительных TT/N20 случаев выполняют более 105 оборотов в каждом направлении через настоящие интерпретаторы. Для текстовых режимов сравнивается точный действующий float32 результат, а не расширенная произвольная погрешность."
+    }
+  ],
+  "unchangedProductSources": [
+    {
+      "path": "src/main.js",
+      "bytes": 134859,
+      "sha256": "dbd4d30395fd49fe58a5df457a80f66e35870b20945f9877dafc86ce0e664d1d",
+      "byteEqualToBase": true
+    },
+    {
+      "path": "src/physics.js",
+      "bytes": 88326,
+      "sha256": "29c0daec1c63ca1542d82e7356316bc35d60c020d373e5990dae6596b0935059",
+      "byteEqualToBase": true
+    },
+    {
+      "path": "src/scene.js",
+      "bytes": 105116,
+      "sha256": "8bf4b4b03ec2963b577cfa1547eb53d05985e586175c86943844eac137901a10",
+      "byteEqualToBase": true
+    },
+    {
+      "path": "src/drive-model-v17.js",
+      "bytes": 4168,
+      "sha256": "96d816b71ca0caeb4c8d7dee849e8ad0e96228d4dbd27a3f3cc2166d61100d3d",
+      "byteEqualToBase": true
+    },
+    {
+      "path": "src/motor-telemetry-v19.js",
+      "bytes": 5594,
+      "sha256": "361c36f7211ca3b4f723f16c92113f43566204456b5e9bad20ebf09fad9aaf17",
+      "byteEqualToBase": true
+    },
+    {
+      "path": "src/program-runtime-v14.js",
+      "bytes": 52929,
+      "sha256": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c",
+      "byteEqualToBase": true
+    },
+    {
+      "path": "src/program-source-runtime-v17.js",
+      "bytes": 11018,
+      "sha256": "b2618d0ede89c41076ef9503bbe8b56fe14fffc92fa468871be597707acd1e5b",
+      "byteEqualToBase": true
+    },
+    {
+      "path": "src/manipulator-inputs-v20.js",
+      "bytes": 12054,
+      "sha256": "9f469f2fd3993558c55ce9b84e01cbb55bf474fea4cd2dfc51a96207bb344be3",
+      "byteEqualToBase": true
+    },
+    {
+      "path": "src/line-sensor-v18.js",
+      "bytes": 4097,
+      "sha256": "1af6218e27d054eb0d0e9b2b895863532859e26097ee990656336f71e847f8de",
+      "byteEqualToBase": true
+    }
+  ],
+  "blockingFindings": [],
+  "integrationChecksStillRequired": [
+    "Проверить реальную геометрию обеих дополнительных панелей на широком экране и 320 px: пять камерных кнопок, раскрытие/сворачивание, регулируемая ширина, длинные значения и полный набор до трёх датчиков линии; высота многострочного HUD не должна скрывать действия и визуальный вид.",
+    "После объединения с N2 проверить реальные клики камер/возврата в нужном превью, сохранение выбора и ручной выход из Follow.",
+    "Освежить профильные source bindings и выполнить назначенные gates/CI на точном интегрированном кандидате; эти отчёты привязаны к изолированному main dbd4d303.",
+    "Настоящее физическое touch-устройство, GPU владельца и аппаратная калибровка не проверялись и не заявляются."
+  ],
+  "reviewActions": {
+    "productWrites": false,
+    "testWrites": false,
+    "build": false,
+    "browser": false,
+    "gitHistoryWrites": false,
+    "onlyWrittenArtifact": "/workspace/scratch/1433fe7b14d1/studio-issue7/docs/execution/issue7-cloud/n3-review.json"
+  },
+  "releaseState": {
+    "committed": "NOT_ASSERTED",
+    "pushed": "NOT_ASSERTED",
+    "exactIntegratedCi": "PENDING",
+    "published": "NOT_ASSERTED",
+    "ownerAccepted": "NOT_ASSERTED"
+  }
+}

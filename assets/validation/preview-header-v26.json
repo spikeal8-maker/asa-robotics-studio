@@ -1,0 +1,47 @@
+{
+  "revision": 26,
+  "suite": "preview-header",
+  "passed": 7,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "each field preview owns four named camera choices and a separate robot-only start action",
+      "passed": true
+    },
+    {
+      "name": "native bubbling carries the originating preview index without installing duplicate global handlers",
+      "passed": true
+    },
+    {
+      "name": "default or unknown camera input selects top, and non-field panes do not get field controls",
+      "passed": true
+    },
+    {
+      "name": "changing telemetry retains focused value nodes and exposes individual labels without a combined tooltip",
+      "passed": true
+    },
+    {
+      "name": "sensor values and program diagnostics remain text, including hostile strings",
+      "passed": true
+    },
+    {
+      "name": "robot HUD retains a keyboard-scrollable region and focused facts; pane bounds are a CSS contract, not JSDOM geometry",
+      "passed": true
+    },
+    {
+      "name": "HUD navigation preserves native scrolling without sending arrow/space commands to robot inputs, and disposes with the picker",
+      "passed": true
+    }
+  ],
+  "sourceSha256": {
+    "src/observation-panels-v23.js": "3ffe29d6e10c3dae318159fa5280cbc9ac66d62b8544fa9a1efde5f1ff20875c",
+    "src/observation-panels-v23.css": "ce235cf82d4d88ea8630e13f1ba6e86a4673a5fd32325f90e1d8341a26a36ba3",
+    "src/ui-kit.js": "9989c792a3b118a8085d7757096ca80f0ced98f35c7ea28c24c2afb7d4af0e9d",
+    "src/robot-presets-v14.js": "7cc645041e653d6482feb172f7d8729ae085c2422c3458abf244bf6335a59b62",
+    "src/motor-telemetry-v19.js": "361c36f7211ca3b4f723f16c92113f43566204456b5e9bad20ebf09fad9aaf17",
+    "src/manipulator-inputs-v20.js": "9f469f2fd3993558c55ce9b84e01cbb55bf474fea4cd2dfc51a96207bb344be3",
+    "qa/preview-header-v26.test.mjs": "951092ec3f59a501b351376da61596070ea8ce71af993a8d01767743f4948772"
+  },
+  "staleSources": [],
+  "scope": "Native DOM contract, explicit camera ownership, icon accessibility and stable individually labelled telemetry nodes. HUD keyboard-region and parsed CSS size/overflow guards are checked; JSDOM does not verify rendered pane geometry or scroll range. Root owns actual camera handlers and real wide/narrow browser geometry; no physical touch or camera motion claim."
+}
