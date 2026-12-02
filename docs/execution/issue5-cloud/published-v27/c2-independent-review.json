@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/reviewer",
+  "reviewedAtUtc": "2026-12-02T12:29:59.208749+00:00",
+  "verdict": "C2_COMMITTED_METADATA_SOURCE_BUILD_AND_ARCHIVE_PARITY_PASS_FINAL_CI_PUBLICATION_PENDING",
+  "scope": "One bounded read-only final C2 review after helper completion. Exact metadata delta, committed/working content, canonical source-bound reports and both archive formats checked. No product test/build repetition.",
+  "githubCommit": "4695dc0d20111d2f3cd7af21f48d8536991dc2bf",
+  "githubParent": "8ca3ff9b0f16b3b9a0b36872cb7709b762db93b0",
+  "sitesCommit": "89bdfba64c80c22d94b63a085d89a60629cec281",
+  "sitesParent": "b13dc8ce783f37eaea2154a2d0feb4c1cb5cbec0",
+  "projectId": "appgprj_6b0aed90b114819194190656ff1f8d00",
+  "artifactDirectory": "/workspace/scratch/1433fe7b14d1/sites-parity-candidate",
+  "bindings": {
+    "c2-sync-plan.json": {
+      "sha256": "29085d2e803f0d34fa0202474f44d4fc33dd8daead29e6cb5d672550a071a2df",
+      "bytes": 827323
+    },
+    "c2-sync-apply.json": {
+      "sha256": "48729b98a83dd75367a6f2429016048cd83c369415b915bae8e018952a35ebc2",
+      "bytes": 4146
+    },
+    "c2-sync-built-verification.json": {
+      "sha256": "0947a55fd9c87fafc0d944a418d20a11fb1cbdc026cffdfc7959cebbdab439b7",
+      "bytes": 14792
+    },
+    "c2-committed-parity.json": {
+      "sha256": "967903cb0eb7f8e6befac84ced4ac3a33d224fdb0d58fe5589d5756fbf50a74d",
+      "bytes": 600
+    },
+    "c2-sites.tar.gz": {
+      "sha256": "2ddacb6499d673ee5f90516978389c2f627f998ff5c8560f6c231c2c137ff2c3",
+      "bytes": 25236035
+    },
+    "c2-package/ASA-Robotics-Studio-v24-release.json": {
+      "sha256": "8ab67cf3e51f695a6538b0a40fbdfe423480c013c6708d589e53c6fb5759bd0f",
+      "bytes": 2784
+    },
+    "c2-package/ASA-Robotics-Studio-v24.html": {
+      "sha256": "8ad907cf54970f3a51bf614c8d6766543c04a78525c4066841230bbbf023ef72",
+      "bytes": 11557645
+    },
+    "c2-package/ASA-Robotics-Studio-v24-source.zip": {
+      "sha256": "346615b7a40629ba03e0a3c278dddcb227f934cafc93364122e9f7bd629da206",
+      "bytes": 80724827
+    }
+  },
+  "planMaterialSha256": "c9c35596ad3d61869211a80ae83d5c7bc8dd10d270d42be74d2a9588be842b1d",
+  "delta": {
+    "changedPaths": [
+      "assets/validation/governance-v17.json",
+      "docs/execution/current.yaml",
+      "docs/execution/issue5-cloud/final-review/c1-sites-parity-review.json",
+      "docs/execution/issue5-cloud/final-review/c1-whitespace-classification.json",
+      "docs/execution/issue5-cloud/final-review/c2-admission-review.json",
+      "docs/execution/issue5-cloud/release-candidate/evidence.json",
+      "docs/execution/issue5-cloud/release-candidate/governance-events.jsonl",
+      "docs/execution/issue5-cloud/release-candidate/governance-output.log",
+      "docs/execution/issue5-cloud/release-candidate/governance-result.json",
+      "docs/execution/issue5-cloud/release-candidate/governance-source-manifest.json",
+      "docs/execution/issue5-cloud/release-candidate/preflight-wip-classification.json",
+      "docs/execution/issue5-cloud/sites-final-parity/c1-committed-parity.json",
+      "docs/execution/issue5-cloud/sites-final-parity/c1-helper-receipt.json",
+      "docs/execution/issue5-cloud/sites-final-parity/c1-ignored-artifacts.json",
+      "docs/execution/issue5-cloud/sites-final-parity/c1-package-release.json",
+      "docs/execution/issue5-cloud/sites-final-parity/c1-plan-classified.log",
+      "docs/execution/issue5-cloud/sites-final-parity/c1-plan-initial.log",
+      "docs/execution/issue5-cloud/sites-final-parity/c1-sync-apply.json",
+      "docs/execution/issue5-cloud/sites-final-parity/c1-sync-built-verification.json",
+      "docs/execution/issue5-cloud/sites-final-parity/c1-sync-plan.json"
+    ],
+    "exactlyMatchesPlan20Writes": true,
+    "classification": "Only execution metadata, review/process receipts and governance evidence.",
+    "canonicalInputChanges": [],
+    "runtimeOrBuildSourceChanges": false,
+    "unchangedC1BuildReuse": "Justified by exact equality of all710 canonical inputs, committed HTML and decoded payload; ordinary official build had succeeded at C1."
+  },
+  "committedAndWorkingParity": {
+    "githubTreeFiles": 1491,
+    "sitesTreeFiles": 1494,
+    "synchronizedSharedPaths": 1490,
+    "preservedAdditionalHostingPath": ".openai/hosting.json",
+    "allSharedGitBlobIdsAndModesEqual": true,
+    "sourcePathsMissingFromTarget": [],
+    "targetOnlyPaths": [
+      "dist/ASA-Robotics-Studio-v24.html",
+      "dist/ASA-Robotics-Studio.html",
+      "dist/index.html"
+    ],
+    "all1494WorkingFilesMatchCommittedGitBlobsAndModes": true,
+    "workingMismatches": [],
+    "symlinks": [],
+    "targetWorkingTreeClean": true,
+    "sourceUntrackedFiles": "Only the five already classified generated dist/preview files; they are outside the committed synchronization plan and absent from Sites archives.",
+    "headsStableDuringReview": true,
+    "remotePush": "Reported verified by official helper/controller. Reviewer used local immutable objects and files; no new network request."
+  },
+  "canonicalVerification": {
+    "sourceDigest": "522784856a801d849c6ed95d033961ab6e7f9f0f1dfc5f203c78af6f899a3af2",
+    "sourceInputs": 710,
+    "sourceAndTargetManifestsExactlyEqualAndStable": true,
+    "targetExecutionStateSha256": "909ab22ff95df41e9acdbc83ab9ee6684948ea7c2cfb635390b6371b102bfd4a",
+    "requiredReportsVerifiedAgainstActualTargetSources": 51,
+    "requiredReportsPassed": 51,
+    "failedReports": [],
+    "htmlSha256": "8ad907cf54970f3a51bf614c8d6766543c04a78525c4066841230bbbf023ef72",
+    "htmlBytes": 11557645,
+    "mainAndThreeDistributedHtmlEqual": true,
+    "payloadSha256": "d3471d94e7df3bc26ad26bd47ede405b776fd09cc1e4377e4f9d2e4dc97c5383",
+    "decodedPayloadBytes": 33968485,
+    "standaloneEvidenceVerified": true,
+    "externalScriptTags": 0,
+    "hostingSha256": "bea82942e355df055c8a68b6cf46ea5a3e0b6a1ec196186b0c75d3c603b5f087",
+    "hostingBytesUnchanged": true
+  },
+  "deploymentArchive": {
+    "file": "c2-sites.tar.gz",
+    "sha256": "2ddacb6499d673ee5f90516978389c2f627f998ff5c8560f6c231c2c137ff2c3",
+    "bytes": 25236035,
+    "directories": [
+      "dist",
+      "dist/.openai"
+    ],
+    "files": [
+      "dist/.openai/hosting.json",
+      "dist/ASA-Robotics-Studio.html",
+      "dist/ASA-Robotics-Studio-v24.html",
+      "dist/index.html"
+    ],
+    "allContentsMatchReviewedHtmlAndHostingHashes": true,
+    "unexpectedPaths": [],
+    "symlinksOrSpecialEntries": [],
+    "qaFiles": []
+  },
+  "canonicalPackage": {
+    "receipt": "c2-package/ASA-Robotics-Studio-v24-release.json",
+    "receiptCommit": "89bdfba64c80c22d94b63a085d89a60629cec281",
+    "browserCases": 11,
+    "physicalDeviceTest": false,
+    "method": "Exact committed main.html and git archive of the same clean commit; no rebuild",
+    "packagedHtmlMatchesExpected": true,
+    "sourceZip": "c2-package/ASA-Robotics-Studio-v24-source.zip",
+    "sourceZipSha256": "346615b7a40629ba03e0a3c278dddcb227f934cafc93364122e9f7bd629da206",
+    "sourceZipBytes": 80724827,
+    "zipCommitComment": "89bdfba64c80c22d94b63a085d89a60629cec281",
+    "zipPathPrefix": "ASA-Robotics-Studio-v24-source/",
+    "zipFilesComparedToExactGitBlobs": 1494,
+    "missing": 0,
+    "extra": 0,
+    "duplicate": 0,
+    "blobMismatches": [],
+    "symlinks": []
+  },
+  "finalStages": {
+    "exactGithubCandidateCi": "Run46880953171 reported IN_PROGRESS by controller at assignment; success is not claimed or rechecked by this review.",
+    "mainIntegration": "NOT_PERFORMED_BY_REVIEW",
+    "publication": "NOT_PERFORMED_BY_REVIEW",
+    "ownerAcceptance": "NOT_CLAIMED"
+  },
+  "openFindings": [],
+  "writes": {
+    "reviewOnly": "/workspace/scratch/1433fe7b14d1/sites-parity-candidate/c2-independent-review.json",
+    "studioRepository": false,
+    "sitesRepository": false
+  },
+  "notPerformed": [
+    "Product/source edits",
+    "Product tests",
+    "Build",
+    "Git mutations",
+    "Browser or network actions",
+    "Publication"
+  ],
+  "durabilityHandoff": "Controller will copy this immutable external receipt into the post-release recovery checkpoint C3; no reviewer write inside either clean candidate repository."
+}

@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "independent /root/reviewer",
+  "reviewedAt": "2026-12-02T13:09:30.156798+00:00",
+  "verdict": "SCOPED_C3_RELEASE_EVIDENCE_AND_TASK_SELECTION_PASS_NATIVE_HTML_DOWNLOAD_DEFECT_RETAINED",
+  "scope": "Read-only review of published v27 UI captures, native download payload, release provenance and C3 recovery/task-selection metadata; this reviewer wrote only this receipt.",
+  "releasedGithubCommit": "4695dc0d20111d2f3cd7af21f48d8536991dc2bf",
+  "releasedSitesCommit": "89bdfba64c80c22d94b63a085d89a60629cec281",
+  "sourceDigest": "522784856a801d849c6ed95d033961ab6e7f9f0f1dfc5f203c78af6f899a3af2",
+  "sourceInputs": 710,
+  "newSourceEdits": false,
+  "evidenceOrigins": {
+    "publicationAndExactCI": "Controller-recorded official GitHub/Sites connector readbacks in release.json and c2-native-saved-version.json; no new network request by reviewer. Release records CI46880953171 successful at exact GitHub commit, PR4/6 merged, existing-site deployment succeeded at version27.",
+    "parity": "Previously performed independent C2 committed-tree/archive verification retained byte-identically as c2-independent-review.json (581b8574…); not re-run.",
+    "interactionSequence": "Controller cloud-browser actual UI actions, stored before/after editor text and four native accessibility snapshots. Reviewer inspected stored captures and screenshot, did not repeat browser actions.",
+    "download": "Native browser download copied to shared artifact; reviewer independently decoded gzip/base64 payload from actual downloaded bytes and canonical main.html.",
+    "screenshot": "Reviewer visually inspected published-wide.jpg: large populated field beside preserved OneTurn Python editor, lower robot preview and available common controls. Image alone does not establish click order, exact field dimensions or sensor/physics timing."
+  },
+  "checks": {
+    "archiveManifest": {
+      "files": 8,
+      "hashMismatches": 0,
+      "rawUiCopies": 3,
+      "initialPreflightLogByteEquality": true
+    },
+    "fieldOnly": {
+      "beforeCharacters": 675,
+      "afterCharacters": 675,
+      "exactTextEquality": true,
+      "textSha256": "bff53dfb02eda31791fdc40f73a228593379d2d532d93ba8f230bf57d6d657e8",
+      "scope": "Actual controller field-only selection to 10×10; source equality independently verified from stored UI text. Screenshot visually confirms the populated campus and source together."
+    },
+    "powerLifecycle": {
+      "actions": [
+        "run",
+        "pause",
+        "resume",
+        "stopRun"
+      ],
+      "eachSnapshotContains": [
+        "KCD11 component",
+        "Питание выключено",
+        "Питание модели отключено",
+        "Л0° П0°"
+      ],
+      "pausedStatePresent": true,
+      "scope": "Main KCD11 switch/card/model status and displayed shaft angles at recorded Run/Pause/Resume/Stop→Run states. This postpublication sample does not repeat auxiliary power or disconnected-import journeys; their prior evidence remains separately scoped."
+    },
+    "html": {
+      "downloaded": {
+        "path": "/workspace/shared/studio-c2-published/published-v27.html",
+        "htmlBytes": 11564972,
+        "htmlSha256": "81bad34b6dbf12fa4cf552fcc44fdeeea4c625a9d14cd7ab845430d27b07daeb",
+        "payloadBytes": 33968485,
+        "payloadSha256": "d3471d94e7df3bc26ad26bd47ede405b776fd09cc1e4377e4f9d2e4dc97c5383",
+        "declaredPayloadSha256": "d3471d94e7df3bc26ad26bd47ede405b776fd09cc1e4377e4f9d2e4dc97c5383",
+        "cloudCursorAttributePresent": true
+      },
+      "canonical": {
+        "path": "/workspace/scratch/1433fe7b14d1/studio-issue7/main.html",
+        "htmlBytes": 11557645,
+        "htmlSha256": "8ad907cf54970f3a51bf614c8d6766543c04a78525c4066841230bbbf023ef72",
+        "payloadBytes": 33968485,
+        "payloadSha256": "d3471d94e7df3bc26ad26bd47ede405b776fd09cc1e4377e4f9d2e4dc97c5383",
+        "declaredPayloadSha256": "d3471d94e7df3bc26ad26bd47ede405b776fd09cc1e4377e4f9d2e4dc97c5383",
+        "cloudCursorAttributePresent": false
+      }
+    },
+    "payloadMatch": true,
+    "fullDownloadedHtmlMatch": false,
+    "governance": {
+      "passed": 16,
+      "failed": 0,
+      "bindings": 23,
+      "staleBindings": 0,
+      "method": "Read existing generated result and independently hash all bound inputs; no test rerun."
+    },
+    "taskSelection": {
+      "currentYamlSha256": "053212c3bf440ddffe5c68b045606022bf27827f4ac8a4b1e6c593f2eb39a722",
+      "taskId": "studio-issue7",
+      "oldProgramPreservedAsPreviousProgram": true,
+      "developmentPolicyUnchanged": true,
+      "blockingAndResolvedBlockersUnchanged": true,
+      "allNewSlicesPending": true,
+      "scope": "New owner follow-up recorded as Issue #7 with one assigned editor for common files; native duplicate and full own-project file are explicit product requirements. No gate, CI, host permission or release relaxation."
+    },
+    "recovery": {
+      "initialPreflight": "RECOVERY_REQUIRED retained, remote exact4695 observed, sole initial dirty path node_modules dependency symlink. NOT labelled SAFE_TO_START.",
+      "classification": "Controller-known dependency path classified; root-created symlink replaced with ignored directory of package links. Old worktree generated files preserved. No reset/clean/stash claimed.",
+      "trackedChangesAtReview": [
+        "assets/validation/governance-v17.json",
+        "docs/execution/current.yaml"
+      ],
+      "scope": "Only known metadata/generated governance and new release-evidence directory; canonical source and build unchanged."
+    }
+  },
+  "knownFollowUp": [
+    {
+      "id": "N4-native-html-download",
+      "status": "OPEN_EXPLICITLY_ASSIGNED",
+      "finding": "Actual downloaded HTML is 11,564,972 bytes SHA81bad34b…, canonical HTML is 11,557,645 bytes SHA8ad907cf…. Cloud browser cursor overlay is present in the downloaded serialized startup DOM and absent canonical bytes. Both decoded runtime payloads are exactly 33,968,485 bytes SHAd3471d94…. Full HTML equality is expressly false.",
+      "scope": "Clean standalone download repair remains in N4. Payload match does not assert clean byte-identical download or offline execution of this downloaded container.",
+      "rawDownloadedHtmlLocation": "/workspace/shared/studio-c2-published/published-v27.html"
+    }
+  ],
+  "limitations": [
+    "No independent re-execution of live UI or direct network/CI poll in this review; origins are explicitly separated.",
+    "No physical touch device, owner GPU, electrical hardware or ASA Lab integration acceptance.",
+    "No general browser rendering acceleration claim; prior paired S6 limitations retained.",
+    "Owner acceptance remains NOT_RUN.",
+    "This C3 metadata review is not an exact-SHA CI result for the future enclosing checkpoint or any future Issue #7 source."
+  ],
+  "bindings": [
+    {
+      "path": "docs/execution/issue5-cloud/published-v27/c2-committed-parity.json",
+      "bytes": 600,
+      "sha256": "967903cb0eb7f8e6befac84ced4ac3a33d224fdb0d58fe5589d5756fbf50a74d"
+    },
+    {
+      "path": "docs/execution/issue5-cloud/published-v27/c2-independent-review.json",
+      "bytes": 8124,
+      "sha256": "581b8574bc1c761cdd47b1562677ed6ede5d17266594ea2e2cca9622edaa338b"
+    },
+    {
+      "path": "docs/execution/issue5-cloud/published-v27/c2-native-saved-version.json",
+      "bytes": 1641,
+      "sha256": "2951fec03b992b980a16b11f62ada8a9fa989f9dd1cbaaca39e58e0b6fc3ddda"
+    },
+    {
+      "path": "docs/execution/issue5-cloud/published-v27/issue7-initial-preflight.log",
+      "bytes": 21596,
+      "sha256": "a805655a60815fd36a753260e2dd04e344a4843ed35feedaac913bac0686d9a1"
+    },
+    {
+      "path": "docs/execution/issue5-cloud/published-v27/postpublication-ui.json",
+      "bytes": 67108,
+      "sha256": "a1b817c1fe040944e2340c9de976110697ac9c7e6a9fd90582959cc26a17160d"
+    },
+    {
+      "path": "docs/execution/issue5-cloud/published-v27/published-download-verification.json",
+      "bytes": 990,
+      "sha256": "951c6ed4a068674595d49404a868678803ea4fcec6ae8fde7c5d61a1dbdaeb00"
+    },
+    {
+      "path": "docs/execution/issue5-cloud/published-v27/published-wide.jpg",
+      "bytes": 105880,
+      "sha256": "0b77309c6a5abca9ab52d25ac31343558d2ceb804e1ec57acbe1242732058154"
+    },
+    {
+      "path": "docs/execution/issue5-cloud/published-v27/release.json",
+      "bytes": 3074,
+      "sha256": "3307596959ede189d2fff4223f7a7d78bd2397a864d182056897408e6d183656"
+    },
+    {
+      "path": "docs/execution/current.yaml",
+      "bytes": 27903,
+      "sha256": "053212c3bf440ddffe5c68b045606022bf27827f4ac8a4b1e6c593f2eb39a722"
+    },
+    {
+      "path": "assets/validation/governance-v17.json",
+      "bytes": 4752,
+      "sha256": "1faf91be11d09b7edd784537ab06ac918e08b8a61d207bfd1ea69be62d8832ce"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 18123,
+      "sha256": "e3848a2ff00de1b5e5c131392305574b7d1a9e79aca0a2cae6144910ff1738d9"
+    },
+    {
+      "path": "START_HERE_FOR_AI.md",
+      "bytes": 3770,
+      "sha256": "22ea56c257ce668c8196f5b461bdbc3ab7384c572924cce142cf3cba899e751a"
+    },
+    {
+      "path": "docs/delivery/gates.json",
+      "bytes": 5436,
+      "sha256": "ccb7191ab551154a401a211c29590fc13438636d7bbe4a3a39609ca63512215e"
+    },
+    {
+      "path": "docs/delivery/AGENT_CHANGE_WORKFLOW.md",
+      "bytes": 7868,
+      "sha256": "c4efad7f11a7406a9f6ee9ff547f2184001a02b18a9014908beeae63e956b5e3"
+    },
+    {
+      "path": "scripts/workflow-lib.mjs",
+      "bytes": 16383,
+      "sha256": "d9904577d6a0cbd3fd97136e019b3c6db71ba8e6ad147a4736eb786490a274e3"
+    },
+    {
+      "path": "src/main.js",
+      "bytes": 134859,
+      "sha256": "dbd4d30395fd49fe58a5df457a80f66e35870b20945f9877dafc86ce0e664d1d"
+    },
+    {
+      "path": "build.mjs",
+      "bytes": 5183,
+      "sha256": "6017ebb431922d3df89393b2d159a38376551e7c2ec663812374b15bcb832a97"
+    },
+    {
+      "path": "main.html",
+      "bytes": 11557645,
+      "sha256": "8ad907cf54970f3a51bf614c8d6766543c04a78525c4066841230bbbf023ef72"
+    },
+    {
+      "path": "docs/execution/issue5-cloud/published-v27/manifest.json",
+      "bytes": 1104,
+      "sha256": "b3d0def499d026d05bbe7b38a7a9331e6705fb5dae4e4c17736638bf67ac61e7"
+    },
+    {
+      "path": "docs/execution/issue5-cloud/published-v27/worktree-classification.json",
+      "bytes": 586,
+      "sha256": "8f722fe03a2cc3f22e8d6c80b4692175f2d5eb06e1b2a24b1ca57ff09789927e"
+    }
+  ]
+}
