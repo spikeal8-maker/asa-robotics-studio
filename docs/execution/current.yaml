@@ -13,7 +13,7 @@
       "summary": "Continue existing QUICK Draft PR #4 then sequential Issue #5 slices in cloud only. No user devices, no merge or deploy before required checks and fresh Sites source/parity."
     },
     "requirements": "https://github.com/spikeal8-maker/asa-robotics-studio/issues/5",
-    "checkpoint": "S3 scoped editor safety complete: rejection/hidden buffers, Save/Run/disposal guards and cursor retention. Reviewed by independent reviewer, focused regressions and gate:code pass; cloud UI evidence retained. Continue S4.1 then S4.2/S5/S6/S7; full final gate and release remain pending."
+    "checkpoint": "S4.1 implemented, reviewed and scoped verified at dfb56d8cc9adfd89983c7e4be33014374c7cbcfe. Distinct field/program/full-task actions preserve independent sources. Continue S4.2 unsaved transition protection, then S5/S6/S7 and final repository/Sites release gates."
   },
   "program": {
     "controller": "root",
@@ -40,13 +40,13 @@
       {
         "id": "S4.1",
         "owner": "root",
-        "status": "pending",
+        "status": "completed",
         "goal": "Разделить выбор поля, открытие программы и явную загрузку полного учебного задания."
       },
       {
         "id": "S4.2",
         "owner": "root",
-        "status": "pending",
+        "status": "in_progress",
         "goal": "Защитить несохранённые изменения относительно последнего успешного сохранения и сохранить независимые источники."
       },
       {
@@ -309,7 +309,24 @@
           "S4 replacement confirmations remain separate.",
           "Software renderer field transition exceeded default 3-second automation deadline once; rendered state verified, investigate in S6.",
           "Full repository gate/exact final CI/main/publication/owner acceptance pending."
-        ]
+        ],
+        "ci": {
+          "commit": "3483d128ac067d84767e5145530d079bdee6a99f",
+          "runId": 46849229939,
+          "conclusion": "success"
+        }
+      },
+      "S4.1": {
+        "status": "verified",
+        "commit": "dfb56d8cc9adfd89983c7e4be33014374c7cbcfe",
+        "buildSha256": "6733733300b186faea776b89d172b21c6feb74e9c746dcf758008b2e030c79a1",
+        "sourceDigest": "eeac379a52635d18eac41c96d6d1d9c0c085a42eda0752c34594fb7a7bd2b09e",
+        "evidence": "docs/execution/issue5-cloud/s4.1-checkpoint.json",
+        "browser": "docs/execution/issue5-cloud/s4.1-ui.json",
+        "review": "scoped PASS /root/reviewer; reviewer did not edit code",
+        "gate": "gate:code PASS; all four HTML identical",
+        "ci": "pending exact commit run",
+        "limits": "S4.2 save/discard/cancel, S5 power, S6 performance, S7 final binding and full release checks remain pending"
       }
     },
     "stateRepair": {
