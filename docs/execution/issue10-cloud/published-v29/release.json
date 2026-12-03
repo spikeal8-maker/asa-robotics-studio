@@ -1,0 +1,75 @@
+{
+  "release": "ASA Robotics Studio v29",
+  "repository": "https://github.com/spikeal8-maker/asa-robotics-studio",
+  "pullRequest": 11,
+  "main": "9d5fdcbb93c1c218506fce6fa7d40175994a6fd5",
+  "candidate": "2bfc902e878fadecd83035853e5a74de12351f4f",
+  "tree": "4ba58adcf31d0cce525a1b3ad69127a013b63cca",
+  "merged": true,
+  "ci": {
+    "candidate": {
+      "sha": "2bfc902e878fadecd83035853e5a74de12351f4f",
+      "id": 47136544024,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/actions/runs/47136544024"
+    },
+    "main": {
+      "sha": "9d5fdcbb93c1c218506fce6fa7d40175994a6fd5",
+      "id": 47141130948,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/actions/runs/47141130948"
+    }
+  },
+  "repositoryGate": {
+    "status": "PASS",
+    "sourceDigest": "44b0c96019dd850aed910bcc280253095464e2dc6eb4ca92935508705af6226c",
+    "report": "local-repository-gate.json"
+  },
+  "sites": {
+    "sourceCommit": "f893c9b3bb8f1b194b27f2a7a18c00d2e7b3c08b",
+    "previousSourceCommit": "c77fc88f1482758e21eb37fabf089f89a929a74d",
+    "site": {
+      "latest_version_number": 29,
+      "current_live_url": "https://asa-robotics-studio-a28.spikeal8.chatgpt.site",
+      "access_mode": "public",
+      "status": "active"
+    },
+    "deployment": {
+      "id": "appgdep_6b11928ba9988191b67d88ee2ea1034e",
+      "status": "succeeded",
+      "version_id": "appgprj_6b0aed90b114819194190656ff1f8d00~appgver_1a62f792a49c819183214bc6b21fa334",
+      "updated_at": "2026-12-03T16:02:37.120184+00:00",
+      "url": "https://asa-robotics-studio-a28.spikeal8.chatgpt.site",
+      "project_id": "appgprj_6b0aed90b114819194190656ff1f8d00"
+    },
+    "comparison": "final-sites-parity-review.json"
+  },
+  "publicBrowser": {
+    "url": "https://asa-robotics-studio-a28.spikeal8.chatgpt.site/",
+    "status": "PASS",
+    "actions": [
+      "После перезагрузки видны Поле, Робот, Электроника, Код.",
+      "Открыта вкладка Код. В предпросмотре выбран вид всего поля сверху. Видны четыре других ракурса и отдельная кнопка возврата на старт.",
+      "После нажатия Следовать за роботом кнопка показывает активное состояние.",
+      "В меню Файл проекта доступны открытие проекта из файла и скачивание одного HTML. Скачан файл через эту кнопку и проверен хеш полученных байтов."
+    ],
+    "downloadBytes": 12097848,
+    "downloadSha256": "c4c308fa21e1b40e486e52a34b5e011f8d0d228a03564c6dd617cb277f70beba",
+    "downloadEqualsMainHtml": true,
+    "title": "ASA Robotics Studio · v24"
+  },
+  "evidence": {
+    "userJourneys": "https://github.com/spikeal8-maker/asa-robotics-studio/tree/9d5fdcbb93c1c218506fce6fa7d40175994a6fd5/docs/execution/issue10-cloud/final-verification",
+    "performance": "https://github.com/spikeal8-maker/asa-robotics-studio/tree/9d5fdcbb93c1c218506fce6fa7d40175994a6fd5/docs/execution/issue10-cloud/final-perf",
+    "sourceMap": "https://github.com/spikeal8-maker/asa-robotics-studio/tree/9d5fdcbb93c1c218506fce6fa7d40175994a6fd5/docs/execution/issue10-cloud/asa-lab"
+  },
+  "scope": "Разработка упрощённого режима и общего интерфейса Studio. Сохранена совместимость со старыми проектами Arduino.",
+  "limitations": [
+    "Измерения в облачном Chromium на программном рендерере. Физические устройства владельца и аппаратные датчики не проверялись.",
+    "На малом поле p95 периода RAF после Run вырос. На большом поле задержки взаимодействия остаются измеримыми.",
+    "Технический выпуск самостоятельной Studio. Приёмка владельцем и интеграция в ASA Lab отдельно."
+  ],
+  "ownerAcceptance": "AWAITING_OWNER_FEEDBACK"
+}
