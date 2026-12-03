@@ -1,3440 +1,1507 @@
 {
   "revision": 24,
   "suite": "responsive-layout",
-  "recordedAtUtc": "2026-12-02T14:39:10.191358+00:00",
-  "method": "14 actual native CUA-controlled DOM geometry cases: 11 Program viewport sizes and three field-gallery sizes; no private application APIs.",
-  "scope": "Navigation/actions and page geometry, catalog count/grid; separate N1–N5 UI journeys and device limits remain in issue7-cloud.",
-  "buildSha256": "c35eaab34f22d5e8e91525e6a32016f8fada0854025b9ffb6781bbe5e7ebf629",
-  "checks": 14,
-  "passed": 14,
+  "recordedAtUtc": "2026-12-03T14:35:36.453Z",
+  "method": "Actual Chromium 158.0.8127.0, DPR1, all11 viewports and all135 cases from the unchanged canonical v24 harness. Full geometry in companion raw evidence.",
+  "scope": "Real standalone build in browser iframe viewports; visible controls, geometry, canvas presence and editor identity. This is not a physical phone, touch-input or hardware test.",
+  "buildSha256": "c4c308fa21e1b40e486e52a34b5e011f8d0d228a03564c6dd617cb277f70beba",
+  "checks": 135,
+  "passed": 135,
   "failed": 0,
   "cases": [
     {
-      "actions": [
-        {
-          "disabled": false,
-          "label": "Сохранить",
-          "rect": {
-            "bottom": 29.5,
-            "height": 26,
-            "right": 1848,
-            "width": 104.640625,
-            "x": 1743.359375,
-            "y": 3.5
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Файл проекта",
-          "rect": {
-            "bottom": 29.5,
-            "height": 26,
-            "right": 1879,
-            "width": 26,
-            "x": 1853,
-            "y": 3.5
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Настройки пользователя",
-          "rect": {
-            "bottom": 29.5,
-            "height": 26,
-            "right": 1910,
-            "width": 26,
-            "x": 1884,
-            "y": 3.5
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Запуск",
-          "rect": {
-            "bottom": 65.5,
-            "height": 28,
-            "right": 1727.109375,
-            "width": 91,
-            "x": 1636.109375,
-            "y": 37.5
-          }
-        },
-        {
-          "disabled": true,
-          "label": "Пауза",
-          "rect": {
-            "bottom": 65.5,
-            "height": 28,
-            "right": 1759.109375,
-            "width": 28,
-            "x": 1731.109375,
-            "y": 37.5
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Сброс",
-          "rect": {
-            "bottom": 65.5,
-            "height": 28,
-            "right": 1841,
-            "width": 77.890625,
-            "x": 1763.109375,
-            "y": 37.5
-          }
-        }
-      ],
-      "bodyScrollWidth": 1920,
-      "cameras": [
-        {
-          "mode": "top",
-          "pressed": "true",
-          "rect": {
-            "bottom": 143,
-            "height": 32,
-            "right": 65,
-            "width": 52,
-            "x": 13,
-            "y": 111
-          }
-        },
-        {
-          "mode": "perspective",
-          "pressed": "false",
-          "rect": {
-            "bottom": 143,
-            "height": 32,
-            "right": 230.375,
-            "width": 52,
-            "x": 178.375,
-            "y": 111
-          }
-        },
-        {
-          "mode": "robot",
-          "pressed": "false",
-          "rect": {
-            "bottom": 143,
-            "height": 32,
-            "right": 395.765625,
-            "width": 52,
-            "x": 343.765625,
-            "y": 111
-          }
-        },
-        {
-          "mode": "follow",
-          "pressed": "false",
-          "rect": {
-            "bottom": 143,
-            "height": 32,
-            "right": 561.140625,
-            "width": 52,
-            "x": 509.140625,
-            "y": 111
-          }
-        }
-      ],
-      "documentScrollWidth": 1920,
-      "kind": "program",
-      "nav": [
-        {
-          "label": "Поле",
-          "rect": {
-            "bottom": 30.5,
-            "height": 28,
-            "right": 794.71875,
-            "width": 150.5,
-            "x": 644.21875,
-            "y": 2.5
-          }
-        },
-        {
-          "label": "Робот",
-          "rect": {
-            "bottom": 30.5,
-            "height": 28,
-            "right": 947.21875,
-            "width": 150.5,
-            "x": 796.71875,
-            "y": 2.5
-          }
-        },
-        {
-          "label": "Электроника",
-          "rect": {
-            "bottom": 30.5,
-            "height": 28,
-            "right": 1099.71875,
-            "width": 150.5,
-            "x": 949.21875,
-            "y": 2.5
-          }
-        },
-        {
-          "label": "Программа",
-          "rect": {
-            "bottom": 30.5,
-            "height": 28,
-            "right": 1252.21875,
-            "width": 150.5,
-            "x": 1101.71875,
-            "y": 2.5
-          }
-        }
-      ],
-      "observedAt": "2026-12-02T14:37:25.545Z",
+      "kind": "field",
       "viewport": {
-        "height": 1080,
-        "width": 1920
-      },
-      "workspace": {
-        "bottom": 1080,
-        "height": 1010,
-        "right": 1920,
         "width": 1920,
-        "x": 0,
-        "y": 70
+        "height": 1080
       },
-      "issues": [],
-      "passed": true,
       "horizontalPageOverflow": false,
-      "withinViewport": true
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
     },
     {
-      "actions": [
-        {
-          "disabled": false,
-          "label": "Сохранить",
-          "rect": {
-            "bottom": 29.5,
-            "height": 26,
-            "right": 1368,
-            "width": 104.640625,
-            "x": 1263.359375,
-            "y": 3.5
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Файл проекта",
-          "rect": {
-            "bottom": 29.5,
-            "height": 26,
-            "right": 1399,
-            "width": 26,
-            "x": 1373,
-            "y": 3.5
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Настройки пользователя",
-          "rect": {
-            "bottom": 29.5,
-            "height": 26,
-            "right": 1430,
-            "width": 26,
-            "x": 1404,
-            "y": 3.5
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Запуск",
-          "rect": {
-            "bottom": 65.5,
-            "height": 28,
-            "right": 1247.109375,
-            "width": 91,
-            "x": 1156.109375,
-            "y": 37.5
-          }
-        },
-        {
-          "disabled": true,
-          "label": "Пауза",
-          "rect": {
-            "bottom": 65.5,
-            "height": 28,
-            "right": 1279.109375,
-            "width": 28,
-            "x": 1251.109375,
-            "y": 37.5
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Сброс",
-          "rect": {
-            "bottom": 65.5,
-            "height": 28,
-            "right": 1361,
-            "width": 77.890625,
-            "x": 1283.109375,
-            "y": 37.5
-          }
-        }
-      ],
-      "bodyScrollWidth": 1440,
-      "cameras": [
-        {
-          "mode": "top",
-          "pressed": "true",
-          "rect": {
-            "bottom": 143,
-            "height": 32,
-            "right": 65,
-            "width": 52,
-            "x": 13,
-            "y": 111
-          }
-        },
-        {
-          "mode": "perspective",
-          "pressed": "false",
-          "rect": {
-            "bottom": 143,
-            "height": 32,
-            "right": 184.78125,
-            "width": 52,
-            "x": 132.78125,
-            "y": 111
-          }
-        },
-        {
-          "mode": "robot",
-          "pressed": "false",
-          "rect": {
-            "bottom": 143,
-            "height": 32,
-            "right": 304.5625,
-            "width": 52,
-            "x": 252.5625,
-            "y": 111
-          }
-        },
-        {
-          "mode": "follow",
-          "pressed": "false",
-          "rect": {
-            "bottom": 143,
-            "height": 32,
-            "right": 424.328125,
-            "width": 52,
-            "x": 372.328125,
-            "y": 111
-          }
-        }
-      ],
-      "documentScrollWidth": 1440,
-      "kind": "program",
-      "nav": [
-        {
-          "label": "Поле",
-          "rect": {
-            "bottom": 30.5,
-            "height": 28,
-            "right": 554.71875,
-            "width": 150.5,
-            "x": 404.21875,
-            "y": 2.5
-          }
-        },
-        {
-          "label": "Робот",
-          "rect": {
-            "bottom": 30.5,
-            "height": 28,
-            "right": 707.21875,
-            "width": 150.5,
-            "x": 556.71875,
-            "y": 2.5
-          }
-        },
-        {
-          "label": "Электроника",
-          "rect": {
-            "bottom": 30.5,
-            "height": 28,
-            "right": 859.71875,
-            "width": 150.5,
-            "x": 709.21875,
-            "y": 2.5
-          }
-        },
-        {
-          "label": "Программа",
-          "rect": {
-            "bottom": 30.5,
-            "height": 28,
-            "right": 1012.21875,
-            "width": 150.5,
-            "x": 861.71875,
-            "y": 2.5
-          }
-        }
-      ],
-      "observedAt": "2026-12-02T14:37:26.150Z",
+      "kind": "robot",
       "viewport": {
-        "height": 900,
-        "width": 1440
+        "width": 1920,
+        "height": 1080
       },
-      "workspace": {
-        "bottom": 900,
-        "height": 830,
-        "right": 1440,
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "electronics",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "program",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "gallery",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "tracks",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "drawing-draw",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "drawing-line",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "drawing-erase",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "field",
+      "viewport": {
         "width": 1440,
-        "x": 0,
-        "y": 70
+        "height": 900
       },
-      "issues": [],
-      "passed": true,
       "horizontalPageOverflow": false,
-      "withinViewport": true
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
     },
     {
-      "actions": [
-        {
-          "disabled": false,
-          "label": "Сохранить",
-          "rect": {
-            "bottom": 29.5,
-            "height": 26,
-            "right": 1294,
-            "width": 104.640625,
-            "x": 1189.359375,
-            "y": 3.5
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Файл проекта",
-          "rect": {
-            "bottom": 29.5,
-            "height": 26,
-            "right": 1325,
-            "width": 26,
-            "x": 1299,
-            "y": 3.5
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Настройки пользователя",
-          "rect": {
-            "bottom": 29.5,
-            "height": 26,
-            "right": 1356,
-            "width": 26,
-            "x": 1330,
-            "y": 3.5
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Запуск",
-          "rect": {
-            "bottom": 65.5,
-            "height": 28,
-            "right": 1173.109375,
-            "width": 91,
-            "x": 1082.109375,
-            "y": 37.5
-          }
-        },
-        {
-          "disabled": true,
-          "label": "Пауза",
-          "rect": {
-            "bottom": 65.5,
-            "height": 28,
-            "right": 1205.109375,
-            "width": 28,
-            "x": 1177.109375,
-            "y": 37.5
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Сброс",
-          "rect": {
-            "bottom": 65.5,
-            "height": 28,
-            "right": 1287,
-            "width": 77.890625,
-            "x": 1209.109375,
-            "y": 37.5
-          }
-        }
-      ],
-      "bodyScrollWidth": 1366,
-      "cameras": [
-        {
-          "mode": "top",
-          "pressed": "true",
-          "rect": {
-            "bottom": 143,
-            "height": 32,
-            "right": 65,
-            "width": 52,
-            "x": 13,
-            "y": 111
-          }
-        },
-        {
-          "mode": "perspective",
-          "pressed": "false",
-          "rect": {
-            "bottom": 143,
-            "height": 32,
-            "right": 177.75,
-            "width": 52,
-            "x": 125.75,
-            "y": 111
-          }
-        },
-        {
-          "mode": "robot",
-          "pressed": "false",
-          "rect": {
-            "bottom": 143,
-            "height": 32,
-            "right": 290.5,
-            "width": 52,
-            "x": 238.5,
-            "y": 111
-          }
-        },
-        {
-          "mode": "follow",
-          "pressed": "false",
-          "rect": {
-            "bottom": 143,
-            "height": 32,
-            "right": 403.25,
-            "width": 52,
-            "x": 351.25,
-            "y": 111
-          }
-        }
-      ],
-      "documentScrollWidth": 1366,
-      "kind": "program",
-      "nav": [
-        {
-          "label": "Поле",
-          "rect": {
-            "bottom": 30.5,
-            "height": 28,
-            "right": 517.71875,
-            "width": 150.5,
-            "x": 367.21875,
-            "y": 2.5
-          }
-        },
-        {
-          "label": "Робот",
-          "rect": {
-            "bottom": 30.5,
-            "height": 28,
-            "right": 670.21875,
-            "width": 150.5,
-            "x": 519.71875,
-            "y": 2.5
-          }
-        },
-        {
-          "label": "Электроника",
-          "rect": {
-            "bottom": 30.5,
-            "height": 28,
-            "right": 822.71875,
-            "width": 150.5,
-            "x": 672.21875,
-            "y": 2.5
-          }
-        },
-        {
-          "label": "Программа",
-          "rect": {
-            "bottom": 30.5,
-            "height": 28,
-            "right": 975.21875,
-            "width": 150.5,
-            "x": 824.71875,
-            "y": 2.5
-          }
-        }
-      ],
-      "observedAt": "2026-12-02T14:37:26.786Z",
+      "kind": "robot",
       "viewport": {
-        "height": 768,
-        "width": 1366
+        "width": 1440,
+        "height": 900
       },
-      "workspace": {
-        "bottom": 768,
-        "height": 698,
-        "right": 1366,
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "electronics",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "program",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "gallery",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "tracks",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "drawing-draw",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "drawing-line",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "drawing-erase",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "field",
+      "viewport": {
         "width": 1366,
-        "x": 0,
-        "y": 70
+        "height": 768
       },
-      "issues": [],
-      "passed": true,
       "horizontalPageOverflow": false,
-      "withinViewport": true
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
     },
     {
-      "actions": [
-        {
-          "disabled": false,
-          "label": "Сохранить",
-          "rect": {
-            "bottom": 29.5,
-            "height": 26,
-            "right": 1208,
-            "width": 104.640625,
-            "x": 1103.359375,
-            "y": 3.5
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Файл проекта",
-          "rect": {
-            "bottom": 29.5,
-            "height": 26,
-            "right": 1239,
-            "width": 26,
-            "x": 1213,
-            "y": 3.5
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Настройки пользователя",
-          "rect": {
-            "bottom": 29.5,
-            "height": 26,
-            "right": 1270,
-            "width": 26,
-            "x": 1244,
-            "y": 3.5
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Запуск",
-          "rect": {
-            "bottom": 65.5,
-            "height": 28,
-            "right": 1158.109375,
-            "width": 91,
-            "x": 1067.109375,
-            "y": 37.5
-          }
-        },
-        {
-          "disabled": true,
-          "label": "Пауза",
-          "rect": {
-            "bottom": 65.5,
-            "height": 28,
-            "right": 1190.109375,
-            "width": 28,
-            "x": 1162.109375,
-            "y": 37.5
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Сброс",
-          "rect": {
-            "bottom": 65.5,
-            "height": 28,
-            "right": 1272,
-            "width": 77.890625,
-            "x": 1194.109375,
-            "y": 37.5
-          }
-        }
-      ],
-      "bodyScrollWidth": 1280,
-      "cameras": [
-        {
-          "mode": "top",
-          "pressed": "true",
-          "rect": {
-            "bottom": 143,
-            "height": 32,
-            "right": 65,
-            "width": 52,
-            "x": 13,
-            "y": 111
-          }
-        },
-        {
-          "mode": "perspective",
-          "pressed": "false",
-          "rect": {
-            "bottom": 143,
-            "height": 32,
-            "right": 169.578125,
-            "width": 52,
-            "x": 117.578125,
-            "y": 111
-          }
-        },
-        {
-          "mode": "robot",
-          "pressed": "false",
-          "rect": {
-            "bottom": 143,
-            "height": 32,
-            "right": 274.15625,
-            "width": 52,
-            "x": 222.15625,
-            "y": 111
-          }
-        },
-        {
-          "mode": "follow",
-          "pressed": "false",
-          "rect": {
-            "bottom": 143,
-            "height": 32,
-            "right": 378.734375,
-            "width": 52,
-            "x": 326.734375,
-            "y": 111
-          }
-        }
-      ],
-      "documentScrollWidth": 1280,
-      "kind": "program",
-      "nav": [
-        {
-          "label": "Поле",
-          "rect": {
-            "bottom": 30.5,
-            "height": 28,
-            "right": 436.609375,
-            "width": 150.5,
-            "x": 286.109375,
-            "y": 2.5
-          }
-        },
-        {
-          "label": "Робот",
-          "rect": {
-            "bottom": 30.5,
-            "height": 28,
-            "right": 589.109375,
-            "width": 150.5,
-            "x": 438.609375,
-            "y": 2.5
-          }
-        },
-        {
-          "label": "Электроника",
-          "rect": {
-            "bottom": 30.5,
-            "height": 28,
-            "right": 741.609375,
-            "width": 150.5,
-            "x": 591.109375,
-            "y": 2.5
-          }
-        },
-        {
-          "label": "Программа",
-          "rect": {
-            "bottom": 30.5,
-            "height": 28,
-            "right": 894.109375,
-            "width": 150.5,
-            "x": 743.609375,
-            "y": 2.5
-          }
-        }
-      ],
-      "observedAt": "2026-12-02T14:37:27.232Z",
+      "kind": "robot",
       "viewport": {
-        "height": 720,
-        "width": 1280
+        "width": 1366,
+        "height": 768
       },
-      "workspace": {
-        "bottom": 720,
-        "height": 650,
-        "right": 1280,
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "electronics",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "program",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "gallery",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "tracks",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "drawing-draw",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "drawing-line",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "drawing-erase",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "field",
+      "viewport": {
         "width": 1280,
-        "x": 0,
-        "y": 70
+        "height": 720
       },
-      "issues": [],
-      "passed": true,
       "horizontalPageOverflow": false,
-      "withinViewport": true
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
     },
     {
-      "actions": [
-        {
-          "disabled": false,
-          "label": "Сохранить",
-          "rect": {
-            "bottom": 29.5,
-            "height": 26,
-            "right": 952,
-            "width": 104.640625,
-            "x": 847.359375,
-            "y": 3.5
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Файл проекта",
-          "rect": {
-            "bottom": 29.5,
-            "height": 26,
-            "right": 983,
-            "width": 26,
-            "x": 957,
-            "y": 3.5
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Настройки пользователя",
-          "rect": {
-            "bottom": 29.5,
-            "height": 26,
-            "right": 1014,
-            "width": 26,
-            "x": 988,
-            "y": 3.5
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Запуск",
-          "rect": {
-            "bottom": 65.5,
-            "height": 28,
-            "right": 902.109375,
-            "width": 91,
-            "x": 811.109375,
-            "y": 37.5
-          }
-        },
-        {
-          "disabled": true,
-          "label": "Пауза",
-          "rect": {
-            "bottom": 65.5,
-            "height": 28,
-            "right": 934.109375,
-            "width": 28,
-            "x": 906.109375,
-            "y": 37.5
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Сброс",
-          "rect": {
-            "bottom": 65.5,
-            "height": 28,
-            "right": 1016,
-            "width": 77.890625,
-            "x": 938.109375,
-            "y": 37.5
-          }
-        }
-      ],
-      "bodyScrollWidth": 1024,
-      "cameras": [
-        {
-          "mode": "top",
-          "pressed": "true",
-          "rect": {
-            "bottom": 143,
-            "height": 32,
-            "right": 65,
-            "width": 52,
-            "x": 13,
-            "y": 111
-          }
-        },
-        {
-          "mode": "perspective",
-          "pressed": "false",
-          "rect": {
-            "bottom": 143,
-            "height": 32,
-            "right": 145.265625,
-            "width": 52,
-            "x": 93.265625,
-            "y": 111
-          }
-        },
-        {
-          "mode": "robot",
-          "pressed": "false",
-          "rect": {
-            "bottom": 143,
-            "height": 32,
-            "right": 225.515625,
-            "width": 52,
-            "x": 173.515625,
-            "y": 111
-          }
-        },
-        {
-          "mode": "follow",
-          "pressed": "false",
-          "rect": {
-            "bottom": 143,
-            "height": 32,
-            "right": 305.78125,
-            "width": 52,
-            "x": 253.78125,
-            "y": 111
-          }
-        }
-      ],
-      "documentScrollWidth": 1024,
-      "kind": "program",
-      "nav": [
-        {
-          "label": "Поле",
-          "rect": {
-            "bottom": 30.5,
-            "height": 28,
-            "right": 308.609375,
-            "width": 150.5,
-            "x": 158.109375,
-            "y": 2.5
-          }
-        },
-        {
-          "label": "Робот",
-          "rect": {
-            "bottom": 30.5,
-            "height": 28,
-            "right": 461.109375,
-            "width": 150.5,
-            "x": 310.609375,
-            "y": 2.5
-          }
-        },
-        {
-          "label": "Электроника",
-          "rect": {
-            "bottom": 30.5,
-            "height": 28,
-            "right": 613.609375,
-            "width": 150.5,
-            "x": 463.109375,
-            "y": 2.5
-          }
-        },
-        {
-          "label": "Программа",
-          "rect": {
-            "bottom": 30.5,
-            "height": 28,
-            "right": 766.109375,
-            "width": 150.5,
-            "x": 615.609375,
-            "y": 2.5
-          }
-        }
-      ],
-      "observedAt": "2026-12-02T14:37:27.701Z",
+      "kind": "robot",
       "viewport": {
-        "height": 768,
-        "width": 1024
+        "width": 1280,
+        "height": 720
       },
-      "workspace": {
-        "bottom": 768,
-        "height": 698,
-        "right": 1024,
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "electronics",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "program",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "gallery",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "tracks",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "drawing-draw",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "drawing-line",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "drawing-erase",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "field",
+      "viewport": {
         "width": 1024,
-        "x": 0,
-        "y": 70
+        "height": 768
       },
-      "issues": [],
-      "passed": true,
       "horizontalPageOverflow": false,
-      "withinViewport": true
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
     },
     {
-      "actions": [
-        {
-          "disabled": false,
-          "label": "Сохранить",
-          "rect": {
-            "bottom": 29,
-            "height": 26,
-            "right": 694,
-            "width": 32,
-            "x": 662,
-            "y": 3
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Файл проекта",
-          "rect": {
-            "bottom": 29,
-            "height": 26,
-            "right": 731,
-            "width": 32,
-            "x": 699,
-            "y": 3
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Настройки пользователя",
-          "rect": {
-            "bottom": 29,
-            "height": 26,
-            "right": 762,
-            "width": 26,
-            "x": 736,
-            "y": 3
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Запуск",
-          "rect": {
-            "bottom": 106.5,
-            "height": 40,
-            "right": 677,
-            "width": 40,
-            "x": 637,
-            "y": 66.5
-          }
-        },
-        {
-          "disabled": true,
-          "label": "Пауза",
-          "rect": {
-            "bottom": 106.5,
-            "height": 40,
-            "right": 720,
-            "width": 40,
-            "x": 680,
-            "y": 66.5
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Сброс",
-          "rect": {
-            "bottom": 106.5,
-            "height": 40,
-            "right": 763,
-            "width": 40,
-            "x": 723,
-            "y": 66.5
-          }
-        }
-      ],
-      "bodyScrollWidth": 768,
-      "cameras": [
-        {
-          "mode": "top",
-          "pressed": "true",
-          "rect": {
-            "bottom": 0,
-            "height": 0,
-            "right": 0,
-            "width": 0,
-            "x": 0,
-            "y": 0
-          }
-        },
-        {
-          "mode": "perspective",
-          "pressed": "false",
-          "rect": {
-            "bottom": 0,
-            "height": 0,
-            "right": 0,
-            "width": 0,
-            "x": 0,
-            "y": 0
-          }
-        },
-        {
-          "mode": "robot",
-          "pressed": "false",
-          "rect": {
-            "bottom": 0,
-            "height": 0,
-            "right": 0,
-            "width": 0,
-            "x": 0,
-            "y": 0
-          }
-        },
-        {
-          "mode": "follow",
-          "pressed": "false",
-          "rect": {
-            "bottom": 0,
-            "height": 0,
-            "right": 0,
-            "width": 0,
-            "x": 0,
-            "y": 0
-          }
-        }
-      ],
-      "documentScrollWidth": 768,
-      "kind": "program",
-      "nav": [
-        {
-          "label": "Поле",
-          "rect": {
-            "bottom": 61,
-            "height": 28,
-            "right": 194,
-            "width": 187,
-            "x": 7,
-            "y": 33
-          }
-        },
-        {
-          "label": "Робот",
-          "rect": {
-            "bottom": 61,
-            "height": 28,
-            "right": 383,
-            "width": 187,
-            "x": 196,
-            "y": 33
-          }
-        },
-        {
-          "label": "Электроника",
-          "rect": {
-            "bottom": 61,
-            "height": 28,
-            "right": 572,
-            "width": 187,
-            "x": 385,
-            "y": 33
-          }
-        },
-        {
-          "label": "Программа",
-          "rect": {
-            "bottom": 61,
-            "height": 28,
-            "right": 761,
-            "width": 187,
-            "x": 574,
-            "y": 33
-          }
-        }
-      ],
-      "observedAt": "2026-12-02T14:37:28.215Z",
+      "kind": "robot",
       "viewport": {
-        "height": 1024,
-        "width": 768
+        "width": 1024,
+        "height": 768
       },
-      "workspace": {
-        "bottom": 1024,
-        "height": 914,
-        "right": 768,
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "electronics",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "program",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "gallery",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "tracks",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "drawing-draw",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "drawing-line",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "drawing-erase",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "field",
+      "viewport": {
         "width": 768,
-        "x": 0,
-        "y": 110
+        "height": 1024
       },
-      "issues": [],
-      "passed": true,
       "horizontalPageOverflow": false,
-      "withinViewport": true
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
     },
     {
-      "actions": [
-        {
-          "disabled": false,
-          "label": "Сохранить",
-          "rect": {
-            "bottom": 29,
-            "height": 26,
-            "right": 356,
-            "width": 32,
-            "x": 324,
-            "y": 3
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Файл проекта",
-          "rect": {
-            "bottom": 29,
-            "height": 26,
-            "right": 393,
-            "width": 32,
-            "x": 361,
-            "y": 3
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Настройки пользователя",
-          "rect": {
-            "bottom": 29,
-            "height": 26,
-            "right": 424,
-            "width": 26,
-            "x": 398,
-            "y": 3
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Запуск",
-          "rect": {
-            "bottom": 106.5,
-            "height": 40,
-            "right": 339,
-            "width": 40,
-            "x": 299,
-            "y": 66.5
-          }
-        },
-        {
-          "disabled": true,
-          "label": "Пауза",
-          "rect": {
-            "bottom": 106.5,
-            "height": 40,
-            "right": 382,
-            "width": 40,
-            "x": 342,
-            "y": 66.5
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Сброс",
-          "rect": {
-            "bottom": 106.5,
-            "height": 40,
-            "right": 425,
-            "width": 40,
-            "x": 385,
-            "y": 66.5
-          }
-        }
-      ],
-      "bodyScrollWidth": 430,
-      "cameras": [
-        {
-          "mode": "top",
-          "pressed": "true",
-          "rect": {
-            "bottom": 0,
-            "height": 0,
-            "right": 0,
-            "width": 0,
-            "x": 0,
-            "y": 0
-          }
-        },
-        {
-          "mode": "perspective",
-          "pressed": "false",
-          "rect": {
-            "bottom": 0,
-            "height": 0,
-            "right": 0,
-            "width": 0,
-            "x": 0,
-            "y": 0
-          }
-        },
-        {
-          "mode": "robot",
-          "pressed": "false",
-          "rect": {
-            "bottom": 0,
-            "height": 0,
-            "right": 0,
-            "width": 0,
-            "x": 0,
-            "y": 0
-          }
-        },
-        {
-          "mode": "follow",
-          "pressed": "false",
-          "rect": {
-            "bottom": 0,
-            "height": 0,
-            "right": 0,
-            "width": 0,
-            "x": 0,
-            "y": 0
-          }
-        }
-      ],
-      "documentScrollWidth": 430,
-      "kind": "program",
-      "nav": [
-        {
-          "label": "Поле",
-          "rect": {
-            "bottom": 61,
-            "height": 28,
-            "right": 111,
-            "width": 104,
-            "x": 7,
-            "y": 33
-          }
-        },
-        {
-          "label": "Робот",
-          "rect": {
-            "bottom": 61,
-            "height": 28,
-            "right": 215,
-            "width": 104,
-            "x": 111,
-            "y": 33
-          }
-        },
-        {
-          "label": "Электроника",
-          "rect": {
-            "bottom": 61,
-            "height": 28,
-            "right": 319,
-            "width": 104,
-            "x": 215,
-            "y": 33
-          }
-        },
-        {
-          "label": "Программа",
-          "rect": {
-            "bottom": 61,
-            "height": 28,
-            "right": 423,
-            "width": 104,
-            "x": 319,
-            "y": 33
-          }
-        }
-      ],
-      "observedAt": "2026-12-02T14:37:37.615Z",
+      "kind": "robot",
       "viewport": {
-        "height": 932,
-        "width": 430
+        "width": 768,
+        "height": 1024
       },
-      "workspace": {
-        "bottom": 932,
-        "height": 822,
-        "right": 430,
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "electronics",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "program",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "gallery",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "field-folded",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "field-restored",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "program-drawer-open",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "program-drawer-closed",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "tracks",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "drawing-folded",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "tracks-restored",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "drawing-draw",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "drawing-line",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "drawing-erase",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "field",
+      "viewport": {
         "width": 430,
-        "x": 0,
-        "y": 110
+        "height": 932
       },
-      "issues": [],
-      "passed": true,
       "horizontalPageOverflow": false,
-      "withinViewport": true
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
     },
     {
-      "actions": [
-        {
-          "disabled": false,
-          "label": "Сохранить",
-          "rect": {
-            "bottom": 29,
-            "height": 26,
-            "right": 316,
-            "width": 32,
-            "x": 284,
-            "y": 3
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Файл проекта",
-          "rect": {
-            "bottom": 29,
-            "height": 26,
-            "right": 353,
-            "width": 32,
-            "x": 321,
-            "y": 3
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Настройки пользователя",
-          "rect": {
-            "bottom": 29,
-            "height": 26,
-            "right": 384,
-            "width": 26,
-            "x": 358,
-            "y": 3
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Запуск",
-          "rect": {
-            "bottom": 106.5,
-            "height": 40,
-            "right": 299,
-            "width": 40,
-            "x": 259,
-            "y": 66.5
-          }
-        },
-        {
-          "disabled": true,
-          "label": "Пауза",
-          "rect": {
-            "bottom": 106.5,
-            "height": 40,
-            "right": 342,
-            "width": 40,
-            "x": 302,
-            "y": 66.5
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Сброс",
-          "rect": {
-            "bottom": 106.5,
-            "height": 40,
-            "right": 385,
-            "width": 40,
-            "x": 345,
-            "y": 66.5
-          }
-        }
-      ],
-      "bodyScrollWidth": 390,
-      "cameras": [
-        {
-          "mode": "top",
-          "pressed": "true",
-          "rect": {
-            "bottom": 0,
-            "height": 0,
-            "right": 0,
-            "width": 0,
-            "x": 0,
-            "y": 0
-          }
-        },
-        {
-          "mode": "perspective",
-          "pressed": "false",
-          "rect": {
-            "bottom": 0,
-            "height": 0,
-            "right": 0,
-            "width": 0,
-            "x": 0,
-            "y": 0
-          }
-        },
-        {
-          "mode": "robot",
-          "pressed": "false",
-          "rect": {
-            "bottom": 0,
-            "height": 0,
-            "right": 0,
-            "width": 0,
-            "x": 0,
-            "y": 0
-          }
-        },
-        {
-          "mode": "follow",
-          "pressed": "false",
-          "rect": {
-            "bottom": 0,
-            "height": 0,
-            "right": 0,
-            "width": 0,
-            "x": 0,
-            "y": 0
-          }
-        }
-      ],
-      "documentScrollWidth": 390,
-      "kind": "program",
-      "nav": [
-        {
-          "label": "Поле",
-          "rect": {
-            "bottom": 61,
-            "height": 28,
-            "right": 101,
-            "width": 94,
-            "x": 7,
-            "y": 33
-          }
-        },
-        {
-          "label": "Робот",
-          "rect": {
-            "bottom": 61,
-            "height": 28,
-            "right": 195,
-            "width": 94,
-            "x": 101,
-            "y": 33
-          }
-        },
-        {
-          "label": "Электроника",
-          "rect": {
-            "bottom": 61,
-            "height": 28,
-            "right": 289,
-            "width": 94,
-            "x": 195,
-            "y": 33
-          }
-        },
-        {
-          "label": "Программа",
-          "rect": {
-            "bottom": 61,
-            "height": 28,
-            "right": 383,
-            "width": 94,
-            "x": 289,
-            "y": 33
-          }
-        }
-      ],
-      "observedAt": "2026-12-02T14:37:38.133Z",
+      "kind": "robot",
       "viewport": {
-        "height": 844,
-        "width": 390
+        "width": 430,
+        "height": 932
       },
-      "workspace": {
-        "bottom": 844,
-        "height": 734,
-        "right": 390,
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "electronics",
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "program",
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "gallery",
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "field-folded",
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "field-restored",
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "program-drawer-open",
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "program-drawer-closed",
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "tracks",
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "drawing-folded",
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "tracks-restored",
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "drawing-draw",
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "drawing-line",
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "drawing-erase",
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "field",
+      "viewport": {
         "width": 390,
-        "x": 0,
-        "y": 110
+        "height": 844
       },
-      "issues": [],
-      "passed": true,
       "horizontalPageOverflow": false,
-      "withinViewport": true
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
     },
     {
-      "actions": [
-        {
-          "disabled": false,
-          "label": "Сохранить",
-          "rect": {
-            "bottom": 29,
-            "height": 26,
-            "right": 246,
-            "width": 32,
-            "x": 214,
-            "y": 3
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Файл проекта",
-          "rect": {
-            "bottom": 29,
-            "height": 26,
-            "right": 283,
-            "width": 32,
-            "x": 251,
-            "y": 3
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Настройки пользователя",
-          "rect": {
-            "bottom": 29,
-            "height": 26,
-            "right": 314,
-            "width": 26,
-            "x": 288,
-            "y": 3
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Запуск",
-          "rect": {
-            "bottom": 106.5,
-            "height": 40,
-            "right": 229,
-            "width": 40,
-            "x": 189,
-            "y": 66.5
-          }
-        },
-        {
-          "disabled": true,
-          "label": "Пауза",
-          "rect": {
-            "bottom": 106.5,
-            "height": 40,
-            "right": 272,
-            "width": 40,
-            "x": 232,
-            "y": 66.5
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Сброс",
-          "rect": {
-            "bottom": 106.5,
-            "height": 40,
-            "right": 315,
-            "width": 40,
-            "x": 275,
-            "y": 66.5
-          }
-        }
-      ],
-      "bodyScrollWidth": 320,
-      "cameras": [
-        {
-          "mode": "top",
-          "pressed": "true",
-          "rect": {
-            "bottom": 0,
-            "height": 0,
-            "right": 0,
-            "width": 0,
-            "x": 0,
-            "y": 0
-          }
-        },
-        {
-          "mode": "perspective",
-          "pressed": "false",
-          "rect": {
-            "bottom": 0,
-            "height": 0,
-            "right": 0,
-            "width": 0,
-            "x": 0,
-            "y": 0
-          }
-        },
-        {
-          "mode": "robot",
-          "pressed": "false",
-          "rect": {
-            "bottom": 0,
-            "height": 0,
-            "right": 0,
-            "width": 0,
-            "x": 0,
-            "y": 0
-          }
-        },
-        {
-          "mode": "follow",
-          "pressed": "false",
-          "rect": {
-            "bottom": 0,
-            "height": 0,
-            "right": 0,
-            "width": 0,
-            "x": 0,
-            "y": 0
-          }
-        }
-      ],
-      "documentScrollWidth": 320,
-      "kind": "program",
-      "nav": [
-        {
-          "label": "Поле",
-          "rect": {
-            "bottom": 61,
-            "height": 28,
-            "right": 83.5,
-            "width": 76.5,
-            "x": 7,
-            "y": 33
-          }
-        },
-        {
-          "label": "Робот",
-          "rect": {
-            "bottom": 61,
-            "height": 28,
-            "right": 160,
-            "width": 76.5,
-            "x": 83.5,
-            "y": 33
-          }
-        },
-        {
-          "label": "Электроника",
-          "rect": {
-            "bottom": 61,
-            "height": 28,
-            "right": 236.5,
-            "width": 76.5,
-            "x": 160,
-            "y": 33
-          }
-        },
-        {
-          "label": "Программа",
-          "rect": {
-            "bottom": 61,
-            "height": 28,
-            "right": 313,
-            "width": 76.5,
-            "x": 236.5,
-            "y": 33
-          }
-        }
-      ],
-      "observedAt": "2026-12-02T14:37:38.544Z",
+      "kind": "robot",
       "viewport": {
-        "height": 568,
-        "width": 320
+        "width": 390,
+        "height": 844
       },
-      "workspace": {
-        "bottom": 568,
-        "height": 458,
-        "right": 320,
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "electronics",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "program",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "gallery",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "field-folded",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "field-restored",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "program-drawer-open",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "program-drawer-closed",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "tracks",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "drawing-folded",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "tracks-restored",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "drawing-draw",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "drawing-line",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "drawing-erase",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "field",
+      "viewport": {
         "width": 320,
-        "x": 0,
-        "y": 110
+        "height": 568
       },
-      "issues": [],
-      "passed": true,
       "horizontalPageOverflow": false,
-      "withinViewport": true
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
     },
     {
-      "actions": [
-        {
-          "disabled": false,
-          "label": "Сохранить",
-          "rect": {
-            "bottom": 29,
-            "height": 26,
-            "right": 826,
-            "width": 32,
-            "x": 794,
-            "y": 3
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Файл проекта",
-          "rect": {
-            "bottom": 29,
-            "height": 26,
-            "right": 863,
-            "width": 32,
-            "x": 831,
-            "y": 3
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Настройки пользователя",
-          "rect": {
-            "bottom": 29,
-            "height": 26,
-            "right": 894,
-            "width": 26,
-            "x": 868,
-            "y": 3
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Запуск",
-          "rect": {
-            "bottom": 106.5,
-            "height": 40,
-            "right": 809,
-            "width": 40,
-            "x": 769,
-            "y": 66.5
-          }
-        },
-        {
-          "disabled": true,
-          "label": "Пауза",
-          "rect": {
-            "bottom": 106.5,
-            "height": 40,
-            "right": 852,
-            "width": 40,
-            "x": 812,
-            "y": 66.5
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Сброс",
-          "rect": {
-            "bottom": 106.5,
-            "height": 40,
-            "right": 895,
-            "width": 40,
-            "x": 855,
-            "y": 66.5
-          }
-        }
-      ],
-      "bodyScrollWidth": 900,
-      "cameras": [
-        {
-          "mode": "top",
-          "pressed": "true",
-          "rect": {
-            "bottom": 0,
-            "height": 0,
-            "right": 0,
-            "width": 0,
-            "x": 0,
-            "y": 0
-          }
-        },
-        {
-          "mode": "perspective",
-          "pressed": "false",
-          "rect": {
-            "bottom": 0,
-            "height": 0,
-            "right": 0,
-            "width": 0,
-            "x": 0,
-            "y": 0
-          }
-        },
-        {
-          "mode": "robot",
-          "pressed": "false",
-          "rect": {
-            "bottom": 0,
-            "height": 0,
-            "right": 0,
-            "width": 0,
-            "x": 0,
-            "y": 0
-          }
-        },
-        {
-          "mode": "follow",
-          "pressed": "false",
-          "rect": {
-            "bottom": 0,
-            "height": 0,
-            "right": 0,
-            "width": 0,
-            "x": 0,
-            "y": 0
-          }
-        }
-      ],
-      "documentScrollWidth": 900,
-      "kind": "program",
-      "nav": [
-        {
-          "label": "Поле",
-          "rect": {
-            "bottom": 61,
-            "height": 28,
-            "right": 227,
-            "width": 220,
-            "x": 7,
-            "y": 33
-          }
-        },
-        {
-          "label": "Робот",
-          "rect": {
-            "bottom": 61,
-            "height": 28,
-            "right": 449,
-            "width": 220,
-            "x": 229,
-            "y": 33
-          }
-        },
-        {
-          "label": "Электроника",
-          "rect": {
-            "bottom": 61,
-            "height": 28,
-            "right": 671,
-            "width": 220,
-            "x": 451,
-            "y": 33
-          }
-        },
-        {
-          "label": "Программа",
-          "rect": {
-            "bottom": 61,
-            "height": 28,
-            "right": 893,
-            "width": 220,
-            "x": 673,
-            "y": 33
-          }
-        }
-      ],
-      "observedAt": "2026-12-02T14:37:39.040Z",
+      "kind": "robot",
       "viewport": {
-        "height": 700,
-        "width": 900
+        "width": 320,
+        "height": 568
       },
-      "workspace": {
-        "bottom": 700,
-        "height": 590,
-        "right": 900,
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "electronics",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "program",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "gallery",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "field-folded",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "field-restored",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "program-drawer-open",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "program-drawer-closed",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "tracks",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "drawing-folded",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "tracks-restored",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "drawing-draw",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "drawing-line",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "drawing-erase",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "field",
+      "viewport": {
         "width": 900,
-        "x": 0,
-        "y": 110
+        "height": 700
       },
-      "issues": [],
-      "passed": true,
       "horizontalPageOverflow": false,
-      "withinViewport": true
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
     },
     {
-      "actions": [
-        {
-          "disabled": false,
-          "label": "Сохранить",
-          "rect": {
-            "bottom": 29,
-            "height": 26,
-            "right": 770,
-            "width": 32,
-            "x": 738,
-            "y": 3
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Файл проекта",
-          "rect": {
-            "bottom": 29,
-            "height": 26,
-            "right": 807,
-            "width": 32,
-            "x": 775,
-            "y": 3
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Настройки пользователя",
-          "rect": {
-            "bottom": 29,
-            "height": 26,
-            "right": 838,
-            "width": 26,
-            "x": 812,
-            "y": 3
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Запуск",
-          "rect": {
-            "bottom": 106.5,
-            "height": 40,
-            "right": 753,
-            "width": 40,
-            "x": 713,
-            "y": 66.5
-          }
-        },
-        {
-          "disabled": true,
-          "label": "Пауза",
-          "rect": {
-            "bottom": 106.5,
-            "height": 40,
-            "right": 796,
-            "width": 40,
-            "x": 756,
-            "y": 66.5
-          }
-        },
-        {
-          "disabled": false,
-          "label": "Сброс",
-          "rect": {
-            "bottom": 106.5,
-            "height": 40,
-            "right": 839,
-            "width": 40,
-            "x": 799,
-            "y": 66.5
-          }
-        }
-      ],
-      "bodyScrollWidth": 844,
-      "cameras": [
-        {
-          "mode": "top",
-          "pressed": "true",
-          "rect": {
-            "bottom": 0,
-            "height": 0,
-            "right": 0,
-            "width": 0,
-            "x": 0,
-            "y": 0
-          }
-        },
-        {
-          "mode": "perspective",
-          "pressed": "false",
-          "rect": {
-            "bottom": 0,
-            "height": 0,
-            "right": 0,
-            "width": 0,
-            "x": 0,
-            "y": 0
-          }
-        },
-        {
-          "mode": "robot",
-          "pressed": "false",
-          "rect": {
-            "bottom": 0,
-            "height": 0,
-            "right": 0,
-            "width": 0,
-            "x": 0,
-            "y": 0
-          }
-        },
-        {
-          "mode": "follow",
-          "pressed": "false",
-          "rect": {
-            "bottom": 0,
-            "height": 0,
-            "right": 0,
-            "width": 0,
-            "x": 0,
-            "y": 0
-          }
-        }
-      ],
-      "documentScrollWidth": 844,
+      "kind": "robot",
+      "viewport": {
+        "width": 900,
+        "height": 700
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "electronics",
+      "viewport": {
+        "width": 900,
+        "height": 700
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
       "kind": "program",
-      "nav": [
-        {
-          "label": "Поле",
-          "rect": {
-            "bottom": 61,
-            "height": 28,
-            "right": 213,
-            "width": 206,
-            "x": 7,
-            "y": 33
-          }
-        },
-        {
-          "label": "Робот",
-          "rect": {
-            "bottom": 61,
-            "height": 28,
-            "right": 421,
-            "width": 206,
-            "x": 215,
-            "y": 33
-          }
-        },
-        {
-          "label": "Электроника",
-          "rect": {
-            "bottom": 61,
-            "height": 28,
-            "right": 629,
-            "width": 206,
-            "x": 423,
-            "y": 33
-          }
-        },
-        {
-          "label": "Программа",
-          "rect": {
-            "bottom": 61,
-            "height": 28,
-            "right": 837,
-            "width": 206,
-            "x": 631,
-            "y": 33
-          }
-        }
-      ],
-      "observedAt": "2026-12-02T14:37:39.419Z",
       "viewport": {
-        "height": 390,
-        "width": 844
+        "width": 900,
+        "height": 700
       },
-      "workspace": {
-        "bottom": 390,
-        "height": 280,
-        "right": 844,
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "gallery",
+      "viewport": {
+        "width": 900,
+        "height": 700
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "field-folded",
+      "viewport": {
+        "width": 900,
+        "height": 700
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "field-restored",
+      "viewport": {
+        "width": 900,
+        "height": 700
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "program-drawer-open",
+      "viewport": {
+        "width": 900,
+        "height": 700
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "program-drawer-closed",
+      "viewport": {
+        "width": 900,
+        "height": 700
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "tracks",
+      "viewport": {
+        "width": 900,
+        "height": 700
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "drawing-folded",
+      "viewport": {
+        "width": 900,
+        "height": 700
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "tracks-restored",
+      "viewport": {
+        "width": 900,
+        "height": 700
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "drawing-draw",
+      "viewport": {
+        "width": 900,
+        "height": 700
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "drawing-line",
+      "viewport": {
+        "width": 900,
+        "height": 700
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "drawing-erase",
+      "viewport": {
+        "width": 900,
+        "height": 700
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "field",
+      "viewport": {
         "width": 844,
-        "x": 0,
-        "y": 110
+        "height": 390
       },
-      "issues": [],
-      "passed": true,
       "horizontalPageOverflow": false,
-      "withinViewport": true
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
     },
     {
-      "cards": [
-        {
-          "label": "Большой испытательный полигон · 10 × 10A1A2B1C1D1D2E1E2E3F1F2F3F4G1H1A · ПУТЬ 5 МA2 · КВАДРАТB · ЛИНИЯC · ДАЛЬНОМЕРD · СТЕНАE · ПРЕДМЕТЫF · РЕЛЬЕФ0 м1 м2 м3 м4 м5 м7°10°15°20°G · ЛАБИРИНТH · ДВА ЯРУСА10 см20 смОБРАЗЦЫСТАРТ123ФИНИШБольшой испытательный полигон · 10 × 1010 × 10 мСоставная миссия H1: линия → ярусы 10/20 см → толкание кубика → стоп по дальномеру. Отдельно: путь 5 м, квадрат, S-линия, стенки, лабиринт, мячи, банки, книги и уклоны 7/10/15/20°.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 622.125,
-            "height": 462.1875,
-            "right": 185.5,
-            "width": 167.5,
-            "x": 18,
-            "y": 159.9375
-          }
-        },
-        {
-          "label": "Предметы и разные мячиE1E2E3E · ПРЕДМЕТЫСТАРТФИНИШПредметы и разные мячи3,6 × 2,6 мТри дорожки: кубик 5 см, мяч через ворота и пустая банка. Рядом — мячи 40/50/67/220/242 мм. Примеры сравнивают лёгкий, теннисный и футбольный мячи; все предметы реагируют на контакт.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 622.125,
-            "height": 462.1875,
-            "right": 362,
-            "width": 167.5,
-            "x": 194.5,
-            "y": 159.9375
-          }
-        },
-        {
-          "label": "Учебный лабиринт · два поворотаG1G · ЛАБИРИНТСТАРТ12ФИНИШУчебный лабиринт · два поворота2,8 × 3 мТри прямых участка, два поворота и тупик. Дальномер находит стенки, энкодеры ограничивают повороты. Маршрут полностью виден в программе.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 1110.109375,
-            "height": 478.984375,
-            "right": 185.5,
-            "width": 167.5,
-            "x": 18,
-            "y": 631.125
-          }
-        },
-        {
-          "label": "Многоуровневый маршрут · 10 и 20 смH1H · ДВА ЯРУСА10 см20 смСТАРТ123ФИНИШМногоуровневый маршрут · 10 и 20 см1,4 × 8,8 мДва последовательных яруса, четыре заезда/спуска около 7°, линия на каждой поверхности. После съезда — кубик, цель и стенка для продолжения своей программы. Нижнего проезда под настилом нет.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 1110.109375,
-            "height": 478.984375,
-            "right": 362,
-            "width": 167.5,
-            "x": 194.5,
-            "y": 631.125
-          }
-        },
-        {
-          "label": "Мастерская · угловойM1 · Один кубик · подход и перенос1Мастерская · угловойØ 1,2 мСуставы, захват, перенос и рисунок. Пример выбирает предметы и цель в досягаемости руки.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 1479.125,
-            "height": 360.015625,
-            "right": 185.5,
-            "width": 167.5,
-            "x": 18,
-            "y": 1119.109375
-          }
-        },
-        {
-          "label": "Мастерская · параллельныйM1 · Один кубик · подход и перенос1Мастерская · параллельныйØ 1,2 мПоследовательности действий, циклы, перенос трёх номинальных размеров и рисунок.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 1479.125,
-            "height": 360.015625,
-            "right": 362,
-            "width": 167.5,
-            "x": 194.5,
-            "y": 1119.109375
-          }
-        },
-        {
-          "label": "Стоп перед стенкойСТАРТФИНИШСтоп перед стенкой1,8 × 1,8 мКороткая программа: ехать по показаниям дальномера и остановиться за 15 см до стенки.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 1846.75,
-            "height": 358.625,
-            "right": 185.5,
-            "width": 167.5,
-            "x": 18,
-            "y": 1488.125
-          }
-        },
-        {
-          "label": "Кубик в зонуКУБИКСТАРТФИНИШКубик в зону1,8 × 1,8 мПодъехать к лёгкому кубику, протолкнуть его в синюю зону и остановиться. Путь ограничивают энкодеры.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 1846.75,
-            "height": 358.625,
-            "right": 362,
-            "width": 167.5,
-            "x": 194.5,
-            "y": 1488.125
-          }
-        },
-        {
-          "label": "Мяч через воротаМЯЧСТАРТФИНИШМяч через ворота1,8 × 1,8 мПрокатить мяч через широкую арку. Два энкодера выравнивают ход колёс; остановка задана программой.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 2231.1875,
-            "height": 375.4375,
-            "right": 185.5,
-            "width": 167.5,
-            "x": 18,
-            "y": 1855.75
-          }
-        },
-        {
-          "label": "Три рейсаСТАРТ1ФИНИШТри рейса1,8 × 1,8 мТри раза проехать 55 см вперёд, остановиться, вернуться и сделать паузу. Затем отъехать назад ещё на 28 см к отдельному финишу. Путь задают энкодеры.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 2231.1875,
-            "height": 375.4375,
-            "right": 362,
-            "width": 167.5,
-            "x": 194.5,
-            "y": 1855.75
-          }
-        },
-        {
-          "label": "Маршрут вокруг островаСТАРТ123ФИНИШМаршрут вокруг острова2,4 × 2,4 мДлинная программа: четыре стороны по 65 см и четыре поворота на 90° вокруг препятствия. Остановка после каждого этапа.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 2633.796875,
-            "height": 393.609375,
-            "right": 185.5,
-            "width": 167.5,
-            "x": 18,
-            "y": 2240.1875
-          }
-        },
-        {
-          "label": "ПолигонСТАРТ1234ФИНИШПолигон2,4 × 2,4 мАрка, два плавных разворота и линия через горку. Программа останавливает робота по поперечной полосе; финиш фиксирует результат.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 2633.796875,
-            "height": 393.609375,
-            "right": 362,
-            "width": 167.5,
-            "x": 194.5,
-            "y": 2240.1875
-          }
-        },
-        {
-          "label": "Три уровняСТАРТ123456ФИНИШТри уровня10 × 8 мЗамкнутая трасса: два подъёма, три яруса, спуски и проезд под мостом. Линия нанесена на каждую опорную поверхность.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 3001.4375,
-            "height": 358.640625,
-            "right": 185.5,
-            "width": 167.5,
-            "x": 18,
-            "y": 2642.796875
-          }
-        },
-        {
-          "label": "Заезд и спускСТАРТ1ФИНИШЗаезд и спуск1,8 × 1,8 мСтарт, плавный заезд, подиум, спуск и финиш. Высота каждого модуля — 3 см.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 3001.4375,
-            "height": 358.640625,
-            "right": 362,
-            "width": 167.5,
-            "x": 194.5,
-            "y": 2642.796875
-          }
-        },
-        {
-          "label": "S-линияСТАРТ1234ФИНИШS-линия3,8 × 2,4 мПо размерному чертежу: линия 50 мм, дуги R300/R450, четыре зоны и финиш после круга.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 3369.078125,
-            "height": 358.640625,
-            "right": 185.5,
-            "width": 167.5,
-            "x": 18,
-            "y": 3010.4375
-          }
-        },
-        {
-          "label": "Шорт-трекСТАРТ12345678ФИНИШШорт-трек3,6 × 1,8 мЗамкнутая петля с центральным пересечением. Выбранный масштаб; на развилке нужна своя программа.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 3369.078125,
-            "height": 358.640625,
-            "right": 362,
-            "width": 167.5,
-            "x": 194.5,
-            "y": 3010.4375
-          }
-        },
-        {
-          "label": "Модули 30 × 30СТАРТ123ФИНИШМодули 30 × 301,8 × 3 мКлетка 30 см, горка 1,2 см, проезд под аркой и три контрольные зоны. Выбранный масштаб.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 3754.890625,
-            "height": 376.8125,
-            "right": 185.5,
-            "width": 167.5,
-            "x": 18,
-            "y": 3378.078125
-          }
-        },
-        {
-          "label": "Линия с перекрёсткамиСТАРТ123ФИНИШЛиния с перекрёстками3,6 × 1,8 мПо референсу Hello Robot: волна, петля и развилки. Выбранный масштаб; выбор ветвей программируется.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 3754.890625,
-            "height": 376.8125,
-            "right": 362,
-            "width": 167.5,
-            "x": 194.5,
-            "y": 3378.078125
-          }
-        },
-        {
-          "label": "Кольцевая линияСТАРТ12ФИНИШКольцевая линия2,4 × 2,4 мКруг для настройки следования по линии. Две контрольные зоны и финиш.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 4105.734375,
-            "height": 341.84375,
-            "right": 185.5,
-            "width": 167.5,
-            "x": 18,
-            "y": 3763.890625
-          }
-        },
-        {
-          "label": "КегельрингКегельринг3 × 3 мВытолкните восемь банок за нарисованный круг. Робот может пересекать его; до внешних бортиков ещё метр.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 4105.734375,
-            "height": 341.84375,
-            "right": 362,
-            "width": 167.5,
-            "x": 194.5,
-            "y": 3763.890625
-          }
-        },
-        {
-          "label": "Мяч на чашкеМяч на чашке1,2 × 1,2 мПроверьте толкатель на низкой кофейной чашке. Управление сервоприводом — у предпросмотра робота.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 4473.359375,
-            "height": 358.625,
-            "right": 185.5,
-            "width": 167.5,
-            "x": 18,
-            "y": 4114.734375
-          }
-        },
-        {
-          "label": "ГаражСТАРТФИНИШГараж1,8 × 1,8 мЦельный тоннель и задняя стенка. Въезд отмечен линией, парковочное место — зоной.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 4473.359375,
-            "height": 358.625,
-            "right": 362,
-            "width": 167.5,
-            "x": 194.5,
-            "y": 4114.734375
-          }
-        },
-        {
-          "label": "Лабиринт · 1СТАРТФИНИШ1234Лабиринт · 12,4 × 2,4 мВариант 1: 7 × 7 клеток по 30 см, извилистый путь и тупики. Стены на линиях сетки; можно переставлять и создавать новые варианты.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 4857.78125,
-            "height": 375.421875,
-            "right": 185.5,
-            "width": 167.5,
-            "x": 18,
-            "y": 4482.359375
-          }
-        },
-        {
-          "label": "Лабиринт · 2СТАРТФИНИШ1234Лабиринт · 22,4 × 2,4 мВариант 2: 7 × 7 клеток по 30 см, извилистый путь и тупики. Стены на линиях сетки; можно переставлять и создавать новые варианты.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 4857.78125,
-            "height": 375.421875,
-            "right": 362,
-            "width": 167.5,
-            "x": 194.5,
-            "y": 4482.359375
-          }
-        },
-        {
-          "label": "Лабиринт · 3СТАРТФИНИШ1234Лабиринт · 32,4 × 2,4 мВариант 3: 7 × 7 клеток по 30 см, извилистый путь и тупики. Стены на линиях сетки; можно переставлять и создавать новые варианты.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 5242.203125,
-            "height": 375.421875,
-            "right": 185.5,
-            "width": 167.5,
-            "x": 18,
-            "y": 4866.78125
-          }
-        },
-        {
-          "label": "Лабиринт · 4СТАРТФИНИШ1234Лабиринт · 42,4 × 2,4 мВариант 4: 7 × 7 клеток по 30 см, извилистый путь и тупики. Стены на линиях сетки; можно переставлять и создавать новые варианты.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 5242.203125,
-            "height": 375.421875,
-            "right": 362,
-            "width": 167.5,
-            "x": 194.5,
-            "y": 4866.78125
-          }
-        },
-        {
-          "label": "Лабиринт · 5СТАРТФИНИШ1234Лабиринт · 52,4 × 2,4 мВариант 5: 7 × 7 клеток по 30 см, извилистый путь и тупики. Стены на линиях сетки; можно переставлять и создавать новые варианты.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 5626.625,
-            "height": 375.421875,
-            "right": 185.5,
-            "width": 167.5,
-            "x": 18,
-            "y": 5251.203125
-          }
-        },
-        {
-          "label": "Угловой · кубикиПЕРЕНОС ПРЕДМЕТОВ12Угловой · кубикиØ 1,2 мМанипулятор, кубики 2 и 5 см, два места укладки. Верх кубиков герметичный для присоски; клешня берёт пористые предметы.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 5626.625,
-            "height": 375.421875,
-            "right": 362,
-            "width": 167.5,
-            "x": 194.5,
-            "y": 5251.203125
-          }
-        },
-        {
-          "label": "Параллельный · кубикиПЕРЕНОС ПРЕДМЕТОВ12Параллельный · кубикиØ 1,2 мМанипулятор, кубики 2 и 5 см, два места укладки. Верх кубиков герметичный для присоски; клешня берёт пористые предметы.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 6011.046875,
-            "height": 375.421875,
-            "right": 185.5,
-            "width": 167.5,
-            "x": 18,
-            "y": 5635.625
-          }
-        },
-        {
-          "label": "Длиннорычажный · кубикиПЕРЕНОС ПРЕДМЕТОВ12Длиннорычажный · кубикиØ 1,4 мМанипулятор, кубики 2 и 5 см, два места укладки. Верх кубиков герметичный для присоски; клешня берёт пористые предметы.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 6011.046875,
-            "height": 375.421875,
-            "right": 362,
-            "width": 167.5,
-            "x": 194.5,
-            "y": 5635.625
-          }
-        },
-        {
-          "label": "Угловой · сортировкаСОРТИРОВКА123Угловой · сортировкаØ 1,2 мТри цветных кубика разных размеров: захват, поворот кисти и укладка в подходящие зоны.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 6361.875,
-            "height": 341.828125,
-            "right": 185.5,
-            "width": 167.5,
-            "x": 18,
-            "y": 6020.046875
-          }
-        },
-        {
-          "label": "Угловой · рисунокМАСТЕРСКАЯ РИСУНКАУгловой · рисунокØ 1,2 мКонтур домика и ручка: рисунок появляется при физическом контакте кончика с полем.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 6361.875,
-            "height": 341.828125,
-            "right": 362,
-            "width": 167.5,
-            "x": 194.5,
-            "y": 6020.046875
-          }
-        },
-        {
-          "label": "Параллельный · сортировкаСОРТИРОВКА123Параллельный · сортировкаØ 1,2 мТри цветных кубика разных размеров: захват, поворот кисти и укладка в подходящие зоны.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 6730.890625,
-            "height": 360.015625,
-            "right": 185.5,
-            "width": 167.5,
-            "x": 18,
-            "y": 6370.875
-          }
-        },
-        {
-          "label": "Параллельный · рисунокМАСТЕРСКАЯ РИСУНКАПараллельный · рисунокØ 1,2 мКонтур домика и ручка: рисунок появляется при физическом контакте кончика с полем.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 6730.890625,
-            "height": 360.015625,
-            "right": 362,
-            "width": 167.5,
-            "x": 194.5,
-            "y": 6370.875
-          }
-        },
-        {
-          "label": "Длиннорычажный · сортировкаСОРТИРОВКА123Длиннорычажный · сортировкаØ 1,4 мТри цветных кубика разных размеров: захват, поворот кисти и укладка в подходящие зоны.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 7099.90625,
-            "height": 360.015625,
-            "right": 185.5,
-            "width": 167.5,
-            "x": 18,
-            "y": 6739.890625
-          }
-        },
-        {
-          "label": "Длиннорычажный · рисунокМАСТЕРСКАЯ РИСУНКАДлиннорычажный · рисунокØ 1,4 мКонтур домика и ручка: рисунок появляется при физическом контакте кончика с полем.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 7099.90625,
-            "height": 360.015625,
-            "right": 362,
-            "width": 167.5,
-            "x": 194.5,
-            "y": 6739.890625
-          }
-        },
-        {
-          "label": "Пустое полеПустое поле1,2 × 2,4 мЧистая площадка для своей трассы.",
-          "rect": {
-            "bottom": 7323.59375,
-            "height": 214.6875,
-            "right": 185.5,
-            "width": 167.5,
-            "x": 18,
-            "y": 7108.90625
-          }
-        }
-      ],
-      "columns": 2,
-      "dialog": {
-        "bottom": 836,
-        "height": 828,
-        "right": 382,
-        "width": 374,
-        "x": 8,
-        "y": 8
-      },
-      "documentScrollWidth": 390,
-      "kind": "gallery",
-      "observedAt": "2026-12-02T14:37:52.364Z",
+      "kind": "robot",
       "viewport": {
-        "height": 844,
-        "width": 390
+        "width": 844,
+        "height": 390
       },
-      "issues": [],
-      "passed": true,
       "horizontalPageOverflow": false,
-      "withinViewport": true
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
     },
     {
-      "cards": [
-        {
-          "label": "Большой испытательный полигон · 10 × 10A1A2B1C1D1D2E1E2E3F1F2F3F4G1H1A · ПУТЬ 5 МA2 · КВАДРАТB · ЛИНИЯC · ДАЛЬНОМЕРD · СТЕНАE · ПРЕДМЕТЫF · РЕЛЬЕФ0 м1 м2 м3 м4 м5 м7°10°15°20°G · ЛАБИРИНТH · ДВА ЯРУСА10 см20 смОБРАЗЦЫСТАРТ123ФИНИШБольшой испытательный полигон · 10 × 1010 × 10 мСоставная миссия H1: линия → ярусы 10/20 см → толкание кубика → стоп по дальномеру. Отдельно: путь 5 м, квадрат, S-линия, стенки, лабиринт, мячи, банки, книги и уклоны 7/10/15/20°.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 694.890625,
-            "height": 439.703125,
-            "right": 372,
-            "width": 337,
-            "x": 35,
-            "y": 255.1875
-          }
-        },
-        {
-          "label": "Предметы и разные мячиE1E2E3E · ПРЕДМЕТЫСТАРТФИНИШПредметы и разные мячи3,6 × 2,6 мТри дорожки: кубик 5 см, мяч через ворота и пустая банка. Рядом — мячи 40/50/67/220/242 мм. Примеры сравнивают лёгкий, теннисный и футбольный мячи; все предметы реагируют на контакт.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 694.890625,
-            "height": 439.703125,
-            "right": 723,
-            "width": 337,
-            "x": 386,
-            "y": 255.1875
-          }
-        },
-        {
-          "label": "Учебный лабиринт · два поворотаG1G · ЛАБИРИНТСТАРТ12ФИНИШУчебный лабиринт · два поворота2,8 × 3 мТри прямых участка, два поворота и тупик. Дальномер находит стенки, энкодеры ограничивают повороты. Маршрут полностью виден в программе.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 1168.09375,
-            "height": 459.203125,
-            "right": 372,
-            "width": 337,
-            "x": 35,
-            "y": 708.890625
-          }
-        },
-        {
-          "label": "Многоуровневый маршрут · 10 и 20 смH1H · ДВА ЯРУСА10 см20 смСТАРТ123ФИНИШМногоуровневый маршрут · 10 и 20 см1,4 × 8,8 мДва последовательных яруса, четыре заезда/спуска около 7°, линия на каждой поверхности. После съезда — кубик, цель и стенка для продолжения своей программы. Нижнего проезда под настилом нет.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 1168.09375,
-            "height": 459.203125,
-            "right": 723,
-            "width": 337,
-            "x": 386,
-            "y": 708.890625
-          }
-        },
-        {
-          "label": "Мастерская · угловойM1 · Один кубик · подход и перенос1Мастерская · угловойØ 1,2 мСуставы, захват, перенос и рисунок. Пример выбирает предметы и цель в досягаемости руки.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 1562.203125,
-            "height": 380.109375,
-            "right": 372,
-            "width": 337,
-            "x": 35,
-            "y": 1182.09375
-          }
-        },
-        {
-          "label": "Мастерская · параллельныйM1 · Один кубик · подход и перенос1Мастерская · параллельныйØ 1,2 мПоследовательности действий, циклы, перенос трёх номинальных размеров и рисунок.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 1562.203125,
-            "height": 380.109375,
-            "right": 723,
-            "width": 337,
-            "x": 386,
-            "y": 1182.09375
-          }
-        },
-        {
-          "label": "Стоп перед стенкойСТАРТФИНИШСтоп перед стенкой1,8 × 1,8 мКороткая программа: ехать по показаниям дальномера и остановиться за 15 см до стенки.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 1975.8125,
-            "height": 399.609375,
-            "right": 372,
-            "width": 337,
-            "x": 35,
-            "y": 1576.203125
-          }
-        },
-        {
-          "label": "Кубик в зонуКУБИКСТАРТФИНИШКубик в зону1,8 × 1,8 мПодъехать к лёгкому кубику, протолкнуть его в синюю зону и остановиться. Путь ограничивают энкодеры.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 1975.8125,
-            "height": 399.609375,
-            "right": 723,
-            "width": 337,
-            "x": 386,
-            "y": 1576.203125
-          }
-        },
-        {
-          "label": "Мяч через воротаМЯЧСТАРТФИНИШМяч через ворота1,8 × 1,8 мПрокатить мяч через широкую арку. Два энкодера выравнивают ход колёс; остановка задана программой.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 2408.921875,
-            "height": 419.109375,
-            "right": 372,
-            "width": 337,
-            "x": 35,
-            "y": 1989.8125
-          }
-        },
-        {
-          "label": "Три рейсаСТАРТ1ФИНИШТри рейса1,8 × 1,8 мТри раза проехать 55 см вперёд, остановиться, вернуться и сделать паузу. Затем отъехать назад ещё на 28 см к отдельному финишу. Путь задают энкодеры.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 2408.921875,
-            "height": 419.109375,
-            "right": 723,
-            "width": 337,
-            "x": 386,
-            "y": 1989.8125
-          }
-        },
-        {
-          "label": "Маршрут вокруг островаСТАРТ123ФИНИШМаршрут вокруг острова2,4 × 2,4 мДлинная программа: четыре стороны по 65 см и четыре поворота на 90° вокруг препятствия. Остановка после каждого этапа.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 2822.53125,
-            "height": 399.609375,
-            "right": 372,
-            "width": 337,
-            "x": 35,
-            "y": 2422.921875
-          }
-        },
-        {
-          "label": "ПолигонСТАРТ1234ФИНИШПолигон2,4 × 2,4 мАрка, два плавных разворота и линия через горку. Программа останавливает робота по поперечной полосе; финиш фиксирует результат.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 2822.53125,
-            "height": 399.609375,
-            "right": 723,
-            "width": 337,
-            "x": 386,
-            "y": 2422.921875
-          }
-        },
-        {
-          "label": "Три уровняСТАРТ123456ФИНИШТри уровня10 × 8 мЗамкнутая трасса: два подъёма, три яруса, спуски и проезд под мостом. Линия нанесена на каждую опорную поверхность.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 3236.140625,
-            "height": 399.609375,
-            "right": 372,
-            "width": 337,
-            "x": 35,
-            "y": 2836.53125
-          }
-        },
-        {
-          "label": "Заезд и спускСТАРТ1ФИНИШЗаезд и спуск1,8 × 1,8 мСтарт, плавный заезд, подиум, спуск и финиш. Высота каждого модуля — 3 см.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 3236.140625,
-            "height": 399.609375,
-            "right": 723,
-            "width": 337,
-            "x": 386,
-            "y": 2836.53125
-          }
-        },
-        {
-          "label": "S-линияСТАРТ1234ФИНИШS-линия3,8 × 2,4 мПо размерному чертежу: линия 50 мм, дуги R300/R450, четыре зоны и финиш после круга.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 3649.75,
-            "height": 399.609375,
-            "right": 372,
-            "width": 337,
-            "x": 35,
-            "y": 3250.140625
-          }
-        },
-        {
-          "label": "Шорт-трекСТАРТ12345678ФИНИШШорт-трек3,6 × 1,8 мЗамкнутая петля с центральным пересечением. Выбранный масштаб; на развилке нужна своя программа.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 3649.75,
-            "height": 399.609375,
-            "right": 723,
-            "width": 337,
-            "x": 386,
-            "y": 3250.140625
-          }
-        },
-        {
-          "label": "Модули 30 × 30СТАРТ123ФИНИШМодули 30 × 301,8 × 3 мКлетка 30 см, горка 1,2 см, проезд под аркой и три контрольные зоны. Выбранный масштаб.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 4063.359375,
-            "height": 399.609375,
-            "right": 372,
-            "width": 337,
-            "x": 35,
-            "y": 3663.75
-          }
-        },
-        {
-          "label": "Линия с перекрёсткамиСТАРТ123ФИНИШЛиния с перекрёстками3,6 × 1,8 мПо референсу Hello Robot: волна, петля и развилки. Выбранный масштаб; выбор ветвей программируется.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 4063.359375,
-            "height": 399.609375,
-            "right": 723,
-            "width": 337,
-            "x": 386,
-            "y": 3663.75
-          }
-        },
-        {
-          "label": "Кольцевая линияСТАРТ12ФИНИШКольцевая линия2,4 × 2,4 мКруг для настройки следования по линии. Две контрольные зоны и финиш.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 4476.96875,
-            "height": 399.609375,
-            "right": 372,
-            "width": 337,
-            "x": 35,
-            "y": 4077.359375
-          }
-        },
-        {
-          "label": "КегельрингКегельринг3 × 3 мВытолкните восемь банок за нарисованный круг. Робот может пересекать его; до внешних бортиков ещё метр.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 4476.96875,
-            "height": 399.609375,
-            "right": 723,
-            "width": 337,
-            "x": 386,
-            "y": 4077.359375
-          }
-        },
-        {
-          "label": "Мяч на чашкеМяч на чашке1,2 × 1,2 мПроверьте толкатель на низкой кофейной чашке. Управление сервоприводом — у предпросмотра робота.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 4890.578125,
-            "height": 399.609375,
-            "right": 372,
-            "width": 337,
-            "x": 35,
-            "y": 4490.96875
-          }
-        },
-        {
-          "label": "ГаражСТАРТФИНИШГараж1,8 × 1,8 мЦельный тоннель и задняя стенка. Въезд отмечен линией, парковочное место — зоной.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 4890.578125,
-            "height": 399.609375,
-            "right": 723,
-            "width": 337,
-            "x": 386,
-            "y": 4490.96875
-          }
-        },
-        {
-          "label": "Лабиринт · 1СТАРТФИНИШ1234Лабиринт · 12,4 × 2,4 мВариант 1: 7 × 7 клеток по 30 см, извилистый путь и тупики. Стены на линиях сетки; можно переставлять и создавать новые варианты.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 5304.1875,
-            "height": 399.609375,
-            "right": 372,
-            "width": 337,
-            "x": 35,
-            "y": 4904.578125
-          }
-        },
-        {
-          "label": "Лабиринт · 2СТАРТФИНИШ1234Лабиринт · 22,4 × 2,4 мВариант 2: 7 × 7 клеток по 30 см, извилистый путь и тупики. Стены на линиях сетки; можно переставлять и создавать новые варианты.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 5304.1875,
-            "height": 399.609375,
-            "right": 723,
-            "width": 337,
-            "x": 386,
-            "y": 4904.578125
-          }
-        },
-        {
-          "label": "Лабиринт · 3СТАРТФИНИШ1234Лабиринт · 32,4 × 2,4 мВариант 3: 7 × 7 клеток по 30 см, извилистый путь и тупики. Стены на линиях сетки; можно переставлять и создавать новые варианты.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 5717.796875,
-            "height": 399.609375,
-            "right": 372,
-            "width": 337,
-            "x": 35,
-            "y": 5318.1875
-          }
-        },
-        {
-          "label": "Лабиринт · 4СТАРТФИНИШ1234Лабиринт · 42,4 × 2,4 мВариант 4: 7 × 7 клеток по 30 см, извилистый путь и тупики. Стены на линиях сетки; можно переставлять и создавать новые варианты.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 5717.796875,
-            "height": 399.609375,
-            "right": 723,
-            "width": 337,
-            "x": 386,
-            "y": 5318.1875
-          }
-        },
-        {
-          "label": "Лабиринт · 5СТАРТФИНИШ1234Лабиринт · 52,4 × 2,4 мВариант 5: 7 × 7 клеток по 30 см, извилистый путь и тупики. Стены на линиях сетки; можно переставлять и создавать новые варианты.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 6131.40625,
-            "height": 399.609375,
-            "right": 372,
-            "width": 337,
-            "x": 35,
-            "y": 5731.796875
-          }
-        },
-        {
-          "label": "Угловой · кубикиПЕРЕНОС ПРЕДМЕТОВ12Угловой · кубикиØ 1,2 мМанипулятор, кубики 2 и 5 см, два места укладки. Верх кубиков герметичный для присоски; клешня берёт пористые предметы.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 6131.40625,
-            "height": 399.609375,
-            "right": 723,
-            "width": 337,
-            "x": 386,
-            "y": 5731.796875
-          }
-        },
-        {
-          "label": "Параллельный · кубикиПЕРЕНОС ПРЕДМЕТОВ12Параллельный · кубикиØ 1,2 мМанипулятор, кубики 2 и 5 см, два места укладки. Верх кубиков герметичный для присоски; клешня берёт пористые предметы.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 6545.015625,
-            "height": 399.609375,
-            "right": 372,
-            "width": 337,
-            "x": 35,
-            "y": 6145.40625
-          }
-        },
-        {
-          "label": "Длиннорычажный · кубикиПЕРЕНОС ПРЕДМЕТОВ12Длиннорычажный · кубикиØ 1,4 мМанипулятор, кубики 2 и 5 см, два места укладки. Верх кубиков герметичный для присоски; клешня берёт пористые предметы.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 6545.015625,
-            "height": 399.609375,
-            "right": 723,
-            "width": 337,
-            "x": 386,
-            "y": 6145.40625
-          }
-        },
-        {
-          "label": "Угловой · сортировкаСОРТИРОВКА123Угловой · сортировкаØ 1,2 мТри цветных кубика разных размеров: захват, поворот кисти и укладка в подходящие зоны.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 6939.125,
-            "height": 380.109375,
-            "right": 372,
-            "width": 337,
-            "x": 35,
-            "y": 6559.015625
-          }
-        },
-        {
-          "label": "Угловой · рисунокМАСТЕРСКАЯ РИСУНКАУгловой · рисунокØ 1,2 мКонтур домика и ручка: рисунок появляется при физическом контакте кончика с полем.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 6939.125,
-            "height": 380.109375,
-            "right": 723,
-            "width": 337,
-            "x": 386,
-            "y": 6559.015625
-          }
-        },
-        {
-          "label": "Параллельный · сортировкаСОРТИРОВКА123Параллельный · сортировкаØ 1,2 мТри цветных кубика разных размеров: захват, поворот кисти и укладка в подходящие зоны.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 7333.234375,
-            "height": 380.109375,
-            "right": 372,
-            "width": 337,
-            "x": 35,
-            "y": 6953.125
-          }
-        },
-        {
-          "label": "Параллельный · рисунокМАСТЕРСКАЯ РИСУНКАПараллельный · рисунокØ 1,2 мКонтур домика и ручка: рисунок появляется при физическом контакте кончика с полем.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 7333.234375,
-            "height": 380.109375,
-            "right": 723,
-            "width": 337,
-            "x": 386,
-            "y": 6953.125
-          }
-        },
-        {
-          "label": "Длиннорычажный · сортировкаСОРТИРОВКА123Длиннорычажный · сортировкаØ 1,4 мТри цветных кубика разных размеров: захват, поворот кисти и укладка в подходящие зоны.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 7727.34375,
-            "height": 380.109375,
-            "right": 372,
-            "width": 337,
-            "x": 35,
-            "y": 7347.234375
-          }
-        },
-        {
-          "label": "Длиннорычажный · рисунокМАСТЕРСКАЯ РИСУНКАДлиннорычажный · рисунокØ 1,4 мКонтур домика и ручка: рисунок появляется при физическом контакте кончика с полем.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 7727.34375,
-            "height": 380.109375,
-            "right": 723,
-            "width": 337,
-            "x": 386,
-            "y": 7347.234375
-          }
-        },
-        {
-          "label": "Пустое полеПустое поле1,2 × 2,4 мЧистая площадка для своей трассы.",
-          "rect": {
-            "bottom": 8037.5625,
-            "height": 296.21875,
-            "right": 372,
-            "width": 337,
-            "x": 35,
-            "y": 7741.34375
-          }
-        }
-      ],
-      "columns": 2,
-      "dialog": {
-        "bottom": 932,
-        "height": 840,
-        "right": 752,
-        "width": 736,
-        "x": 16,
-        "y": 92
-      },
-      "documentScrollWidth": 768,
-      "kind": "gallery",
-      "observedAt": "2026-12-02T14:37:52.942Z",
+      "kind": "electronics",
       "viewport": {
-        "height": 1024,
-        "width": 768
+        "width": 844,
+        "height": 390
       },
-      "issues": [],
-      "passed": true,
       "horizontalPageOverflow": false,
-      "withinViewport": true
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
     },
     {
-      "cards": [
-        {
-          "label": "Большой испытательный полигон · 10 × 10A1A2B1C1D1D2E1E2E3F1F2F3F4G1H1A · ПУТЬ 5 МA2 · КВАДРАТB · ЛИНИЯC · ДАЛЬНОМЕРD · СТЕНАE · ПРЕДМЕТЫF · РЕЛЬЕФ0 м1 м2 м3 м4 м5 м7°10°15°20°G · ЛАБИРИНТH · ДВА ЯРУСА10 см20 смОБРАЗЦЫСТАРТ123ФИНИШБольшой испытательный полигон · 10 × 1010 × 10 мСоставная миссия H1: линия → ярусы 10/20 см → толкание кубика → стоп по дальномеру. Отдельно: путь 5 м, квадрат, S-линия, стенки, лабиринт, мячи, банки, книги и уклоны 7/10/15/20°.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 681.71875,
-            "height": 477.28125,
-            "right": 412,
-            "width": 279,
-            "x": 133,
-            "y": 204.4375
-          }
-        },
-        {
-          "label": "Предметы и разные мячиE1E2E3E · ПРЕДМЕТЫСТАРТФИНИШПредметы и разные мячи3,6 × 2,6 мТри дорожки: кубик 5 см, мяч через ворота и пустая банка. Рядом — мячи 40/50/67/220/242 мм. Примеры сравнивают лёгкий, теннисный и футбольный мячи; все предметы реагируют на контакт.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 681.71875,
-            "height": 477.28125,
-            "right": 707,
-            "width": 279,
-            "x": 428,
-            "y": 204.4375
-          }
-        },
-        {
-          "label": "Учебный лабиринт · два поворотаG1G · ЛАБИРИНТСТАРТ12ФИНИШУчебный лабиринт · два поворота2,8 × 3 мТри прямых участка, два поворота и тупик. Дальномер находит стенки, энкодеры ограничивают повороты. Маршрут полностью виден в программе.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 681.71875,
-            "height": 477.28125,
-            "right": 1002,
-            "width": 279,
-            "x": 723,
-            "y": 204.4375
-          }
-        },
-        {
-          "label": "Многоуровневый маршрут · 10 и 20 смH1H · ДВА ЯРУСА10 см20 смСТАРТ123ФИНИШМногоуровневый маршрут · 10 и 20 см1,4 × 8,8 мДва последовательных яруса, четыре заезда/спуска около 7°, линия на каждой поверхности. После съезда — кубик, цель и стенка для продолжения своей программы. Нижнего проезда под настилом нет.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 681.71875,
-            "height": 477.28125,
-            "right": 1297,
-            "width": 279,
-            "x": 1018,
-            "y": 204.4375
-          }
-        },
-        {
-          "label": "Мастерская · угловойM1 · Один кубик · подход и перенос1Мастерская · угловойØ 1,2 мСуставы, захват, перенос и рисунок. Пример выбирает предметы и цель в досягаемости руки.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 1115.203125,
-            "height": 417.484375,
-            "right": 412,
-            "width": 279,
-            "x": 133,
-            "y": 697.71875
-          }
-        },
-        {
-          "label": "Мастерская · параллельныйM1 · Один кубик · подход и перенос1Мастерская · параллельныйØ 1,2 мПоследовательности действий, циклы, перенос трёх номинальных размеров и рисунок.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 1115.203125,
-            "height": 417.484375,
-            "right": 707,
-            "width": 279,
-            "x": 428,
-            "y": 697.71875
-          }
-        },
-        {
-          "label": "Стоп перед стенкойСТАРТФИНИШСтоп перед стенкой1,8 × 1,8 мКороткая программа: ехать по показаниям дальномера и остановиться за 15 см до стенки.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 1115.203125,
-            "height": 417.484375,
-            "right": 1002,
-            "width": 279,
-            "x": 723,
-            "y": 697.71875
-          }
-        },
-        {
-          "label": "Кубик в зонуКУБИКСТАРТФИНИШКубик в зону1,8 × 1,8 мПодъехать к лёгкому кубику, протолкнуть его в синюю зону и остановиться. Путь ограничивают энкодеры.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 1115.203125,
-            "height": 417.484375,
-            "right": 1297,
-            "width": 279,
-            "x": 1018,
-            "y": 697.71875
-          }
-        },
-        {
-          "label": "Мяч через воротаМЯЧСТАРТФИНИШМяч через ворота1,8 × 1,8 мПрокатить мяч через широкую арку. Два энкодера выравнивают ход колёс; остановка задана программой.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 1568.1875,
-            "height": 436.984375,
-            "right": 412,
-            "width": 279,
-            "x": 133,
-            "y": 1131.203125
-          }
-        },
-        {
-          "label": "Три рейсаСТАРТ1ФИНИШТри рейса1,8 × 1,8 мТри раза проехать 55 см вперёд, остановиться, вернуться и сделать паузу. Затем отъехать назад ещё на 28 см к отдельному финишу. Путь задают энкодеры.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 1568.1875,
-            "height": 436.984375,
-            "right": 707,
-            "width": 279,
-            "x": 428,
-            "y": 1131.203125
-          }
-        },
-        {
-          "label": "Маршрут вокруг островаСТАРТ123ФИНИШМаршрут вокруг острова2,4 × 2,4 мДлинная программа: четыре стороны по 65 см и четыре поворота на 90° вокруг препятствия. Остановка после каждого этапа.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 1568.1875,
-            "height": 436.984375,
-            "right": 1002,
-            "width": 279,
-            "x": 723,
-            "y": 1131.203125
-          }
-        },
-        {
-          "label": "ПолигонСТАРТ1234ФИНИШПолигон2,4 × 2,4 мАрка, два плавных разворота и линия через горку. Программа останавливает робота по поперечной полосе; финиш фиксирует результат.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 1568.1875,
-            "height": 436.984375,
-            "right": 1297,
-            "width": 279,
-            "x": 1018,
-            "y": 1131.203125
-          }
-        },
-        {
-          "label": "Три уровняСТАРТ123456ФИНИШТри уровня10 × 8 мЗамкнутая трасса: два подъёма, три яруса, спуски и проезд под мостом. Линия нанесена на каждую опорную поверхность.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 2000.578125,
-            "height": 416.390625,
-            "right": 412,
-            "width": 279,
-            "x": 133,
-            "y": 1584.1875
-          }
-        },
-        {
-          "label": "Заезд и спускСТАРТ1ФИНИШЗаезд и спуск1,8 × 1,8 мСтарт, плавный заезд, подиум, спуск и финиш. Высота каждого модуля — 3 см.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 2000.578125,
-            "height": 416.390625,
-            "right": 707,
-            "width": 279,
-            "x": 428,
-            "y": 1584.1875
-          }
-        },
-        {
-          "label": "S-линияСТАРТ1234ФИНИШS-линия3,8 × 2,4 мПо размерному чертежу: линия 50 мм, дуги R300/R450, четыре зоны и финиш после круга.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 2000.578125,
-            "height": 416.390625,
-            "right": 1002,
-            "width": 279,
-            "x": 723,
-            "y": 1584.1875
-          }
-        },
-        {
-          "label": "Шорт-трекСТАРТ12345678ФИНИШШорт-трек3,6 × 1,8 мЗамкнутая петля с центральным пересечением. Выбранный масштаб; на развилке нужна своя программа.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 2000.578125,
-            "height": 416.390625,
-            "right": 1297,
-            "width": 279,
-            "x": 1018,
-            "y": 1584.1875
-          }
-        },
-        {
-          "label": "Модули 30 × 30СТАРТ123ФИНИШМодули 30 × 301,8 × 3 мКлетка 30 см, горка 1,2 см, проезд под аркой и три контрольные зоны. Выбранный масштаб.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 2432.96875,
-            "height": 416.390625,
-            "right": 412,
-            "width": 279,
-            "x": 133,
-            "y": 2016.578125
-          }
-        },
-        {
-          "label": "Линия с перекрёсткамиСТАРТ123ФИНИШЛиния с перекрёстками3,6 × 1,8 мПо референсу Hello Robot: волна, петля и развилки. Выбранный масштаб; выбор ветвей программируется.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 2432.96875,
-            "height": 416.390625,
-            "right": 707,
-            "width": 279,
-            "x": 428,
-            "y": 2016.578125
-          }
-        },
-        {
-          "label": "Кольцевая линияСТАРТ12ФИНИШКольцевая линия2,4 × 2,4 мКруг для настройки следования по линии. Две контрольные зоны и финиш.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 2432.96875,
-            "height": 416.390625,
-            "right": 1002,
-            "width": 279,
-            "x": 723,
-            "y": 2016.578125
-          }
-        },
-        {
-          "label": "КегельрингКегельринг3 × 3 мВытолкните восемь банок за нарисованный круг. Робот может пересекать его; до внешних бортиков ещё метр.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 2432.96875,
-            "height": 416.390625,
-            "right": 1297,
-            "width": 279,
-            "x": 1018,
-            "y": 2016.578125
-          }
-        },
-        {
-          "label": "Мяч на чашкеМяч на чашке1,2 × 1,2 мПроверьте толкатель на низкой кофейной чашке. Управление сервоприводом — у предпросмотра робота.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 2865.359375,
-            "height": 416.390625,
-            "right": 412,
-            "width": 279,
-            "x": 133,
-            "y": 2448.96875
-          }
-        },
-        {
-          "label": "ГаражСТАРТФИНИШГараж1,8 × 1,8 мЦельный тоннель и задняя стенка. Въезд отмечен линией, парковочное место — зоной.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 2865.359375,
-            "height": 416.390625,
-            "right": 707,
-            "width": 279,
-            "x": 428,
-            "y": 2448.96875
-          }
-        },
-        {
-          "label": "Лабиринт · 1СТАРТФИНИШ1234Лабиринт · 12,4 × 2,4 мВариант 1: 7 × 7 клеток по 30 см, извилистый путь и тупики. Стены на линиях сетки; можно переставлять и создавать новые варианты.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 2865.359375,
-            "height": 416.390625,
-            "right": 1002,
-            "width": 279,
-            "x": 723,
-            "y": 2448.96875
-          }
-        },
-        {
-          "label": "Лабиринт · 2СТАРТФИНИШ1234Лабиринт · 22,4 × 2,4 мВариант 2: 7 × 7 клеток по 30 см, извилистый путь и тупики. Стены на линиях сетки; можно переставлять и создавать новые варианты.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 2865.359375,
-            "height": 416.390625,
-            "right": 1297,
-            "width": 279,
-            "x": 1018,
-            "y": 2448.96875
-          }
-        },
-        {
-          "label": "Лабиринт · 3СТАРТФИНИШ1234Лабиринт · 32,4 × 2,4 мВариант 3: 7 × 7 клеток по 30 см, извилистый путь и тупики. Стены на линиях сетки; можно переставлять и создавать новые варианты.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 3297.75,
-            "height": 416.390625,
-            "right": 412,
-            "width": 279,
-            "x": 133,
-            "y": 2881.359375
-          }
-        },
-        {
-          "label": "Лабиринт · 4СТАРТФИНИШ1234Лабиринт · 42,4 × 2,4 мВариант 4: 7 × 7 клеток по 30 см, извилистый путь и тупики. Стены на линиях сетки; можно переставлять и создавать новые варианты.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 3297.75,
-            "height": 416.390625,
-            "right": 707,
-            "width": 279,
-            "x": 428,
-            "y": 2881.359375
-          }
-        },
-        {
-          "label": "Лабиринт · 5СТАРТФИНИШ1234Лабиринт · 52,4 × 2,4 мВариант 5: 7 × 7 клеток по 30 см, извилистый путь и тупики. Стены на линиях сетки; можно переставлять и создавать новые варианты.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 3297.75,
-            "height": 416.390625,
-            "right": 1002,
-            "width": 279,
-            "x": 723,
-            "y": 2881.359375
-          }
-        },
-        {
-          "label": "Угловой · кубикиПЕРЕНОС ПРЕДМЕТОВ12Угловой · кубикиØ 1,2 мМанипулятор, кубики 2 и 5 см, два места укладки. Верх кубиков герметичный для присоски; клешня берёт пористые предметы.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 3297.75,
-            "height": 416.390625,
-            "right": 1297,
-            "width": 279,
-            "x": 1018,
-            "y": 2881.359375
-          }
-        },
-        {
-          "label": "Параллельный · кубикиПЕРЕНОС ПРЕДМЕТОВ12Параллельный · кубикиØ 1,2 мМанипулятор, кубики 2 и 5 см, два места укладки. Верх кубиков герметичный для присоски; клешня берёт пористые предметы.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 3750.734375,
-            "height": 436.984375,
-            "right": 412,
-            "width": 279,
-            "x": 133,
-            "y": 3313.75
-          }
-        },
-        {
-          "label": "Длиннорычажный · кубикиПЕРЕНОС ПРЕДМЕТОВ12Длиннорычажный · кубикиØ 1,4 мМанипулятор, кубики 2 и 5 см, два места укладки. Верх кубиков герметичный для присоски; клешня берёт пористые предметы.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 3750.734375,
-            "height": 436.984375,
-            "right": 707,
-            "width": 279,
-            "x": 428,
-            "y": 3313.75
-          }
-        },
-        {
-          "label": "Угловой · сортировкаСОРТИРОВКА123Угловой · сортировкаØ 1,2 мТри цветных кубика разных размеров: захват, поворот кисти и укладка в подходящие зоны.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 3750.734375,
-            "height": 436.984375,
-            "right": 1002,
-            "width": 279,
-            "x": 723,
-            "y": 3313.75
-          }
-        },
-        {
-          "label": "Угловой · рисунокМАСТЕРСКАЯ РИСУНКАУгловой · рисунокØ 1,2 мКонтур домика и ручка: рисунок появляется при физическом контакте кончика с полем.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 3750.734375,
-            "height": 436.984375,
-            "right": 1297,
-            "width": 279,
-            "x": 1018,
-            "y": 3313.75
-          }
-        },
-        {
-          "label": "Параллельный · сортировкаСОРТИРОВКА123Параллельный · сортировкаØ 1,2 мТри цветных кубика разных размеров: захват, поворот кисти и укладка в подходящие зоны.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 4184.21875,
-            "height": 417.484375,
-            "right": 412,
-            "width": 279,
-            "x": 133,
-            "y": 3766.734375
-          }
-        },
-        {
-          "label": "Параллельный · рисунокМАСТЕРСКАЯ РИСУНКАПараллельный · рисунокØ 1,2 мКонтур домика и ручка: рисунок появляется при физическом контакте кончика с полем.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 4184.21875,
-            "height": 417.484375,
-            "right": 707,
-            "width": 279,
-            "x": 428,
-            "y": 3766.734375
-          }
-        },
-        {
-          "label": "Длиннорычажный · сортировкаСОРТИРОВКА123Длиннорычажный · сортировкаØ 1,4 мТри цветных кубика разных размеров: захват, поворот кисти и укладка в подходящие зоны.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 4184.21875,
-            "height": 417.484375,
-            "right": 1002,
-            "width": 279,
-            "x": 723,
-            "y": 3766.734375
-          }
-        },
-        {
-          "label": "Длиннорычажный · рисунокМАСТЕРСКАЯ РИСУНКАДлиннорычажный · рисунокØ 1,4 мКонтур домика и ручка: рисунок появляется при физическом контакте кончика с полем.Загрузить задание целикомПоле, сборка и программа",
-          "rect": {
-            "bottom": 4184.21875,
-            "height": 417.484375,
-            "right": 1297,
-            "width": 279,
-            "x": 1018,
-            "y": 3766.734375
-          }
-        },
-        {
-          "label": "Пустое полеПустое поле1,2 × 2,4 мЧистая площадка для своей трассы.",
-          "rect": {
-            "bottom": 4493.71875,
-            "height": 293.5,
-            "right": 412,
-            "width": 279,
-            "x": 133,
-            "y": 4200.21875
-          }
-        }
-      ],
-      "columns": 4,
-      "dialog": {
-        "bottom": 870,
-        "height": 840,
-        "right": 1330,
-        "width": 1220,
-        "x": 110,
-        "y": 30
-      },
-      "documentScrollWidth": 1440,
-      "kind": "gallery",
-      "observedAt": "2026-12-02T14:37:55.042Z",
+      "kind": "program",
       "viewport": {
-        "height": 900,
-        "width": 1440
+        "width": 844,
+        "height": 390
       },
-      "issues": [],
-      "passed": true,
       "horizontalPageOverflow": false,
-      "withinViewport": true
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "gallery",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "field-folded",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "field-restored",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "program-drawer-open",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "program-drawer-closed",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "tracks",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "drawing-folded",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "tracks-restored",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "drawing-draw",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "drawing-line",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "kind": "drawing-erase",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "horizontalPageOverflow": false,
+      "withinViewport": true,
+      "passed": true,
+      "issues": []
     }
   ],
-  "evidence": {
-    "rawCases": {
-      "file": "docs/execution/issue7-cloud/final-responsive/issue7-responsive-cases.json",
-      "sha256": "751473ad6f60843015c2bb7b20bcda00c54da45e73e0ff16ac4fab8e4b82c263"
-    },
-    "screenshots": [
-      "docs/execution/issue7-cloud/final-responsive/issue7-workspace-wide-final.jpg",
-      "docs/execution/issue7-cloud/final-responsive/issue7-workspace-phone390-final.jpg"
-    ],
-    "previous": "docs/execution/issue7-cloud/final-responsive/historical-issue5-responsive.json"
-  },
-  "physicalDeviceTest": "NOT_RUN",
-  "gpuMeasurement": "NOT_RUN",
+  "evidence": "docs/execution/issue10-cloud/evidence-native/responsive/raw.json",
+  "physicalDeviceTest": false,
+  "gpuMeasurement": false,
   "limitations": [
-    "These are real browser iframe viewports, not a physical touch phone.",
-    "Collapsed preview cameras can have zero rectangles; only visible page actions and navigation are within-viewport claims.",
-    "Gallery lower rows are intentionally vertically scrollable.",
-    "Exact product HTML is unchanged by later QA-only source migration; build/source manifest rebound after final build."
+    "Browser iframe viewport geometry and visible-control actions; no physical touch/phone or owner GPU performance claim."
   ],
-  "sourceDigest": "efa42cdc0c3601cb9f61af6cc074e2efe9727b3502ce89978d70b4defc13cc71",
+  "sourceDigest": "44b0c96019dd850aed910bcc280253095464e2dc6eb4ca92935508705af6226c",
   "sourceSha256": {
     ".github/workflows/studio-gates.yml": "b6ec8756f6489d9b25d865fece515a4a05b475dd021c16e3eddd5f58db04d712",
     "AGENTS.md": "0934d3688f6bfd5afa160ab1f271e1cb905d8ac0dde5f6b46ba6238b26ffaf22",
@@ -3580,7 +1647,7 @@
     "assets/previews/components-v7.json": "eedca67d4b91963bd3c4f9a6b923f4752166edc34a69c1c0106ccdab9735de94",
     "assets/previews/constructor-v4.jpg": "a5673e4eb2f913aa31a5971d2155f503def51523ee80f5d3f4ed231ef1756937",
     "assets/previews/manipulators-v16.png": "d864e031243d8006ef97da4ddd1c788a8802bce81cc34b29c56ea6e99b9c6680",
-    "assets/previews/robot-presets-v14.json": "a77b48f6bac4fbd50f5ee7ad4222ae93352fe71bfad07e2fc50ae2389220d982",
+    "assets/previews/robot-presets-v14.json": "f78171e84f4b9640b618f20e89836d154eb8df6932edd8c8992ebbf3b96dfc1c",
     "assets/previews/robot-round-v14.webp": "516ff1b9ed086e588a14f58918c096090ecdaa065c65446a8b7bdd594968d52d",
     "assets/previews/robot-user-v14.webp": "b97fc4c20a74ed9f35eb7782bf652c21df7013ecafd8eb4dcb90df5a026d5de4",
     "assets/previews/v8/author-desktop.jpg": "88df4466065a00126ba52e5270e7f265f01d6595b35575694af910bcf0cf20d6",
@@ -3763,17 +1830,17 @@
     "assets/wheels-v6/qa-results.json": "f620250151e494efdd91842e39127f4eda84d9cf74e2f21d4842d7440477bf84",
     "assets/wheels-v6/validate-assembly.py": "1cc31de2e64e0f074c2474b4c057aafde8e55173bf3bd51a2639aa4621c37451",
     "assets/wheels-v6/validation.json": "a23e2b387b52f8fda6335b158dc0c0d693f79f2b1997a292a249f0708f2bce69",
-    "build.mjs": "93bff4d0f2353e49df79f8d9f29758d295546940892a571355de4ba43951055a",
+    "build.mjs": "8e679377e2437f39a392a93976d3176c2896b2e66c7b8e6b1debac694dca422c",
     "docs/delivery/AGENT_CHANGE_WORKFLOW.md": "c4efad7f11a7406a9f6ee9ff547f2184001a02b18a9014908beeae63e956b5e3",
     "docs/delivery/ASA_LAB_RULES_ADAPTATION.md": "c54075a9675c3f41d5bf0ed0788c11212ca4ceddb78af21fb42f908490751886",
-    "docs/delivery/gates.json": "a2a3ed059e96fa1220dd6608aaba4bfa9ff84ed8e508a2101a39b867eae2baf2",
-    "docs/delivery/surfaces.json": "62b728400d02214ce975091079865f7d3cb7fa6aaf95cd51275f3548e2ed3c03",
+    "docs/delivery/gates.json": "ddb2b1e5abb7ba286f0106a9045b801532447ace6a66ab474262c2b5b1966654",
+    "docs/delivery/surfaces.json": "2ac603c4441f4ca7f2bdb7ba811a7f443209a67dc25c3c7a633d23697e80882a",
     "package-lock.json": "5993609e1b3dda6c831fdbc53152cc808de3294bedf177fdfc88b0d5ce319db6",
-    "package.json": "75065383564b4c7acb0a6211d47a5e83daa0edd768e771242c8e9e016f662c49",
+    "package.json": "1d1496ef45c60c3d87ab054d77f43bd9c1ace061b516314f44c3e3eb98822a57",
     "qa/actuators-v5.test.mjs": "9d17188ae239d04bafd4ceb8306fad7a3e48c75f84449f59a1f40078e0ed84f0",
     "qa/actuators-v6.test.mjs": "388cd7bb486de9dc95250eee9957a712522aead01c1f7fc4177873bff21fbeb7",
     "qa/actuators-v7.test.mjs": "8c79e6262bd0eb2cfe058fb529b76c3640d169e6da61b8ebc4ffab5554718644",
-    "qa/analog-sensor-v18.test.mjs": "172c2f529e610388f5e528380013da46b412e5c8a5b1d32ce112339d5b2e8daa",
+    "qa/analog-sensor-v18.test.mjs": "bcbae95e758793252eac2368b072ec8ebbf73e3111fc7b80e4436efa1b8c0160",
     "qa/audio-v12.test.mjs": "d7c33104d0d0cda96a7d6f62d490134fcedde58ecc4074d3581bbf258f15d7f1",
     "qa/basketball-v16.test.mjs": "e54d716f36eacd3896f79d0b4b19c987398371076739ea947e5f15737f86eaca",
     "qa/battery-mounts-v7.test.mjs": "ad7f94b8c55bd5f40a675ea63cc5f1fb6cbd53840224ce94954344caa1a7eec4",
@@ -3781,8 +1848,9 @@
     "qa/build-program-reference-v17.mjs": "6b9459d7c3b199e00e7aff5663ea93b9531edda56f1e8da1db6de1c8070b2bb2",
     "qa/build-scratch-assets-v15.mjs": "ed654cad3cf063ef24b7481f3359edaed10be199d747b4bb5f00f09f04641661",
     "qa/build-text-runtime-v17.mjs": "6d2f7aa024271588ff6258a041b987c14ae7aa77181cb1d18a3d70042629f86b",
-    "qa/catalog-render-v20.test.mjs": "b4338f0ff7bd4c0d916d1b752c0ef147a0cef72a21540cb840d433e22699bd1e",
-    "qa/catalog-v24.test.mjs": "aa122f626333884e33c5c449ce6456525c5cc756f20f04a7d31a072a2c5589a5",
+    "qa/canvas-performance-v29.test.mjs": "7b245dd809837bcc93c4149c56ac800b35b57277d055d74cddc1cd752007dcc7",
+    "qa/catalog-render-v20.test.mjs": "1b4bccc1bbf174080a185cdd3afc49012c82746a5c11a8316430c7b21cf55674",
+    "qa/catalog-v24.test.mjs": "462e200dc5e254ece83a88d58370e70f0fb60684eaff81ce5792d714645b34a3",
     "qa/collect-field-v10.mjs": "bb451fb2c2590f6f2a26dea991f9a2fc827bd00e97567d13325385f1c12c9933",
     "qa/collect-field-v11.mjs": "b93b70e95fce13638d423594688b3fe83766f01627d798397e4c8baabf955d18",
     "qa/collect-field-v12.mjs": "b565ccc39693bc4a6ef148bad26fb1bdc407f04c79b4529010c79a5ae1abc4e7",
@@ -3799,19 +1867,20 @@
     "qa/courses-v13.test.mjs": "e5a3827a6e65a9ab86743f9a4ce519326e035656583c81ad3dbf9952cd490710",
     "qa/custom-parts-v8.test.mjs": "be34e71dc7f90cac4494712c2b489857d399a6a55fa317579b70dd25098061a3",
     "qa/diagnostics-v17.test.mjs": "773a1a712e52e9d89340f15e1cfbe33fb201929821bd90e664876fcb869b8ee4",
-    "qa/dom-harness-v16.mjs": "c44acd188a8e5a1c34cacf6edd150f3a5e2cd3d388a801f90bd3dd33c96260cf",
+    "qa/dom-harness-v16.mjs": "bbb6cc305dbc5cb90fa909b0f474a6d1bf3300687cc4d5043e2eaa79acca2fe4",
     "qa/drawing-v21.test.mjs": "ff2fd2a02d5288dabd5708f22e6db4dfe5fc46545e380aa2cb80de11165551e1",
     "qa/editor-images-v13.test.mjs": "f7cb1530fb9f6f9baae68ba4c33915e4d7a45f5e6409484336c71da5b28f905d",
-    "qa/editor-recovery-v17.test.mjs": "2e136a55092653b291375055b96c3ca8097d54a54c4de6667f15eaac3e4a548f",
+    "qa/editor-recovery-v17.test.mjs": "f0d5a5a98dc8e755c5209d10047120fe10fd67b8e9650b6bc5992978e2f83c86",
     "qa/editor-v10.test.mjs": "1f89674da3eba44a02b90ef751198763d70756cd44e03b37f5b99a9990592832",
-    "qa/editor-v11.test.mjs": "8f5b4458c22149b5305e81e100707e20ed252297388f80c2f25238ee02671e35",
+    "qa/editor-v11.test.mjs": "68e9ba0180de9501dc77aaea9164b14dc7c20694d14659e1aac2459a1da22b1e",
     "qa/editor-v12.test.mjs": "9132c235b98051379802d3fcb0297e84325c584980f5545eb723bb717535f4a9",
     "qa/editors-code-v2.test.mjs": "32587ca12b8c40d6995782c7097c5b1bf209d452cdb2fbd00f969cedab41238e",
     "qa/electronics-v15.test.mjs": "f3a44a2a36cfd4e344c9bdbc4e30a0102b83a51252cd47a8483bc0f8a2ebe35c",
     "qa/empty-assembly-v8.test.mjs": "ef96dbcf45aac97ef91d8d2044c12597883856e9119f1f3d71480e7893e9f62f",
     "qa/export-ground-gpu-v16.mjs": "56efa5118b0c3d89368654724b2a5a109d2bf8b7432cbd6483fb2e0941b14722",
     "qa/export-mechanics-v7.mjs": "397635165e26ed4f0e1d8b665063094bb99f5c21a0b37709ab3300019219d805",
-    "qa/export-mechanics-v8.mjs": "b2f83795c19ede34057fe5e380096033869c5d0efca021e3fa514385c01c54ba",
+    "qa/export-mechanics-v8.mjs": "9d91f56c7598d8ba5de01e60cec6108b5cda66ea52a9b34137afea4e6f9d5008",
+    "qa/field-annotation-cache-v29.test.mjs": "9cdb04d1caf63d03558e6b00889c965224798b835349c657094de8877b9122b6",
     "qa/field-authoring-v24.test.mjs": "f16680b65f6c41d1d318289ae6be2409680858e49770012cd3a9b578fe15924b",
     "qa/field-compact-v22.test.mjs": "990e35083965cbaa87f59c2543127f959ebbedb1a9f35fa34a527cea55140a83",
     "qa/field-decals-v23.test.mjs": "bd6a4462b42acb5d720255681fc49169cd336417d990e718a6fa1c311b76d584",
@@ -3821,20 +1890,25 @@
     "qa/field-interaction-v10.test.mjs": "24dc389f1c3155efc49736671383e42251b47c96d9c4c0077bb0106affb9fb55",
     "qa/field-physics-v11.test.mjs": "70750c754ef1b7f2f2e39e745675ed181ad78427896385f2a7c20df4c4f79615",
     "qa/field-properties-v10.test.mjs": "767e0148e1ae402f6242e2a5d54c319f1cf257ba6562d4b3e17d059d1eb153be",
-    "qa/field-toolbar-v24.test.mjs": "9f81790067b8408947d20e31719ac038511a6b9bfab7013700e83a0ad1026a5a",
+    "qa/field-toolbar-v24.test.mjs": "6ffc66160cd36d3fc8c03f5e450f0668cbda6264b188b58a5ccfb14e976b78dd",
     "qa/field-transitions-v25.test.mjs": "e13ea24bb42652be94f95a9f0633cf9f186aba8f52c55edaef37bf6e3819cff9",
     "qa/field-ui-v17.test.mjs": "b3149bc42b8d64875d593cd255343e0511b37a3e6e22d6b4a5952d978d19243a",
     "qa/field-v8.test.mjs": "7663c6d52e803cfce464c3455b8b119d222e06f34768adba79f7004317bcf7d0",
     "qa/field-v9.test.mjs": "2d5abd3f18b25d9998290de711c0f467559f07deb2a3809c4bd98c912af58499",
     "qa/field-world-v14.test.mjs": "ffedb4303f20b9c8e2e21d9914a5094d4d15e60e018a0a899cc2fa31a37fc990",
     "qa/fields-v12.test.mjs": "e2cf58f2b9ac9f4a0b1ac4a036e577f27fb757823381ae7496d7d85bba62ce65",
+    "qa/fixtures/physics-v29/manifest.json": "5f70bf5a2e9b2524ab69bcbb58f320f4a22374da9c4715c6cb357df639ce55e5",
+    "qa/fixtures/physics-v29/physics.js": "d47af5746eb9f698393b138156cd3fab73b302c4c3bbd96411871dd56f4e417f",
     "qa/fixtures/render-v16/canvas-renderer.js": "c10b4d3c47a724c683e907b7b1d6a76522ad189434169b7149fa9b883fda065b",
     "qa/fixtures/render-v16/manifest.json": "28613170a1ee461a6fb5b0fdfef52617fcc400902b4ffa5f071b4c46e932bca5",
     "qa/fixtures/render-v16/model-edges.js": "00a2ee61c5b61854a37674691e2cedcd7d56ed76c0c1983c81f0063156ca9e2e",
     "qa/fixtures/render-v16/render-detail-v15.js": "b7e0b77d348a21bd96537c4a7f3691342e5a31ac0e9787e7586984bbc90a8f65",
+    "qa/fixtures/render-v28/canvas-renderer.js": "a0b7877e0a56eb828a8a749e18dd9da95a29ca450e45a5434d039b24a047c1af",
+    "qa/fixtures/render-v28/manifest.json": "49140880ee3b7639bde578264b4a471a1abef2c6c2f0319de5a3727c25c9e9f4",
     "qa/fixtures/v23-field-image.png": "8a987328c54a2dea9cd426f333e49205c0e50624dac6430751ec40b0962f4902",
     "qa/governance-v17.test.mjs": "0f5f67c36287409f0f321b9073c23843d4442b425ae5ba52bd8989262d4ef098",
     "qa/gpu-depth-v16.py": "b7b24dff764c9ea66903cd27d7102cf4876bad7fc71b29a2aa5ea58a10d31106",
+    "qa/host-sensor-inspector-v29.test.mjs": "81540a4d3b370db63964315da7ff1a91d1344b70f8df55726ce70e929dbd74a5",
     "qa/image-sensors-v13.test.mjs": "f83f1f345fd3deca4bbcb1dfe1e8acbd5b807070f6b14b8ab90d85fc96d6764a",
     "qa/input-inspector-v23.test.mjs": "bea9f1028e63065d36a78b4a2ae98d7cddc07e140e1a5abdf7e29298a81801ef",
     "qa/layout-settings-v6.test.mjs": "dbd75834be93ffbd891d6cbab5e3faf395260c0b2c3cddd8601bd58b1ec11ae7",
@@ -3842,7 +1916,7 @@
     "qa/lessons-v22.test.mjs": "3c60be1b11e3ce480ad497b5cca4652c8a1bddf3891cb1e79fcee0169d4a7fc9",
     "qa/lessons-v24.test.mjs": "af6d13ff7b1f2f8d26cb8036e99212a801fb22a26041d4472b9a4589639d43fe",
     "qa/line-follow-v17.test.mjs": "7182353a8bf47db08b2f3be7a3f718ca69edb3cb2b19b99b1d6628bb92bd8289",
-    "qa/main-dependencies-v17.mjs": "9bb2ab447582be3c55a482c39a1c568a6b07771bb7e820b036c25d37d90dcb00",
+    "qa/main-dependencies-v17.mjs": "1af3ae551f28abbec8be5c7b6aa8de3b67f58776988547b280c43effcbeacb4f",
     "qa/make-responsive-harness-v10.mjs": "c84a732ca7383f95efbf702ae1fda955e81a2e222afaf92ad78417d317ea3ca4",
     "qa/make-responsive-harness-v11.mjs": "41b01941d7ef0f56776d4ce00fb724a284d4bd4fbffced2020886d395e94089a",
     "qa/make-responsive-harness-v12.mjs": "e07308e0077be29bb1fa7df8e239acc9f68f2cd54c7e4682d12ece56fe64ed04",
@@ -3889,26 +1963,28 @@
     "qa/package-v8.py": "9681ce63f4fdeb966238f4614c200e0137a878ee6b4df473814c0e35a9e6dc67",
     "qa/package-v9.py": "176bd061e69f41e845bc4ecb9636e3686c2facdadf32cbcd1b6fae5df764107b",
     "qa/performance-v21.test.mjs": "e55a9c23a3d82ee9d03698a28d5de1b98dfa4b1c0b81a955530145ac6dd5a5ea",
+    "qa/physics-performance-v29.test.mjs": "303610a1dc9e6040eb6c675a1b38a02e0c0a390bcebd009abccae26c2775a28f",
     "qa/physics-v12.test.mjs": "131c4bfe9d3d68e79908386851dfeb83ef901b18f3e0590908947f60484e12b5",
     "qa/physics-v15.test.mjs": "2895cee757fbb8dd2307b88c1e86f709c7589b6fbe0d9bf2fe513ec86f0e1053",
     "qa/physics-v16.test.mjs": "774b5316c674367ee475b8abd3739b9e1cafef3cfc9230dc6010189a75c51e4b",
     "qa/physics-v17.test.mjs": "65429d490a83889fb7dc4ebd3660891240e134752c52f5a409a12a1e407eb734",
     "qa/physics-v2.test.mjs": "7d01e00546028951b1012584239a0fc5cf553c61eee8a9a389c5581d790ac46d",
     "qa/power-v25.test.mjs": "2f7a1816e982230f786d7409392e5b09f0015b7c2cfaaa6893a05026513bf9d1",
-    "qa/preview-camera-v26.test.mjs": "bc8afd68c2eab287b114ad96817fcbb78ede1187bf601a9b023d09043fbfa4c1",
-    "qa/preview-header-v26.test.mjs": "951092ec3f59a501b351376da61596070ea8ce71af993a8d01767743f4948772",
+    "qa/preview-camera-v26.test.mjs": "2c68c4a76c396d674866b3f1c9b81523a905466e182d6a0ce529c16fe897bd9d",
+    "qa/preview-header-v26.test.mjs": "420cb0de0ab28bf2b5470f9da1c45665a1d360a6d04bae2dd4b5c0c2680eb12b",
     "qa/previews-v14.test.mjs": "0220c5530aebb157fbfe972a52a831019e937fe03210623b6c760505be0964a9",
     "qa/program-action-ui-v25.test.mjs": "34202c79e58578a047df96ceb5f3c94c472c9523f836f463c7ef8b394fcb560b",
     "qa/program-duplicate-v26.test.mjs": "0ff2955b08ad1a5e705e8a78f5cd3cfc6d57f53baa72a36eea5e5bc4b153d304",
     "qa/program-editor-v18.test.mjs": "1e593247a153d6de069f364277d0ae6b8c20cd0ecd627c7aaedee0548adf2154",
     "qa/program-editor-v24.test.mjs": "f45c3b84c1cb1a3e2eb1fe29aacbff3fdab727d226c1c26f6de5c570920c0e64",
     "qa/program-example-details-v25.test.mjs": "9b4874266adeb3c38e25e94cd2fbf844861b0d4d7e2c5e9d65ee7e67fd498b6c",
-    "qa/program-feedback-v20.test.mjs": "4b31e131bd72400021d38ef7cc7b73ccb4f0a8f99c570ba6cdbcc4446e7b500a",
+    "qa/program-feedback-v20.test.mjs": "1ecbd8ce1ab36f3aecee7d1c0b45bf3d1805bbb85e1e028e0be267ba62bb86cc",
     "qa/program-input-v24.test.mjs": "3d2bfc77478ee78c83f61467a94026082a1c6842453a0704e3508a7a051d0d9e",
     "qa/program-lab-round-v21.test.mjs": "1c55c0ad89ae00aa24a90522703c1eaec965317b0ebac4436e7121c6c0784486",
     "qa/program-learning-v19.test.mjs": "551293fbf1102c3ccb71ae4dc3a8abbdce328f64427255ff1fbfef279421c40d",
     "qa/program-main-input-v21.test.mjs": "96a69de5060014c168a2eef963b868e407d7537bc4cb061b56a2fd038d204515",
     "qa/program-menu-v22.test.mjs": "41823b7dd808874bdba32f07dbbcafdeb5f022914bbdfe6ca92bd0bb8158f5be",
+    "qa/program-observer-v29.test.mjs": "9a1509e63ce1071081228c37e0cf752a9fb5ca4d66373117e4e3bf3f4bdd58ac",
     "qa/program-scratch-v15.test.mjs": "5a9332fb27c50fff6fdd9976b15841f4fead101e4fac6e514ce9b4208d256dfb",
     "qa/program-simple-v16.test.mjs": "18bc95146a2227171d7476bfeafe5823e2134ed9ffb8d7f87f4d046d09d321b8",
     "qa/program-source-actions-v25.test.mjs": "fa35287afcce95b039c5c4caf8582a41096d0dc86fffe2fb744d2a238e720a4f",
@@ -3948,8 +2024,14 @@
     "qa/scene-placement-v4.test.mjs": "94a5401a1380fe5b54112e52f15cf02e019380e0f55de350dbbed2671718eb7b",
     "qa/scene-v11.test.mjs": "6581f60241a8b293dbd0bd4306c21b8f710ecdb95d79f9ce1d562f750654d274",
     "qa/scratch-dom-harness-v17.mjs": "7a02e011c4daa8268e58ee416d87404da545ce0972726f1fb5fa11395c0707cb",
-    "qa/sensor-observation-v26.test.mjs": "f9268f064378d328749e52994b4f15b9f894e7772cce5206734a67a82dae8300",
+    "qa/scratch-lifecycle-v29.test.mjs": "b77317bffe2cfb579d9ad07638589eaf4fbb2f461dbdecc12392702cd368b9de",
+    "qa/sensor-layout-ui-v29.test.mjs": "c1a79f20e9e29639e3a40bc789402170141ea315bf0300ce34954c64e63b6a75",
+    "qa/sensor-observation-v26.test.mjs": "db7a0f36cfb8dd4df903c2d70e3a209faa9c89fd838fb9fdb0672bcdc3f4904f",
+    "qa/serial-v29.test.mjs": "ab855a6d28f4a9256b3fd2e0ae72d3f153afddd44c83c43abb87b862792a1a43",
     "qa/source-diagnostics-v24.test.mjs": "9110e6b622d7b44d771f4cc802fe522255be45e278fac6e901d9982a938f8f2c",
+    "qa/spatial-sensor-electronics-v29.test.mjs": "92070bab9965b72b57c71d3fecbb07494545cecc0f8a2ece4f05443cce573d0d",
+    "qa/spatial-sensor-program-v29.test.mjs": "01e09fe561bc399afe23a1a373490cd01728049a76379e67e99204124401c558",
+    "qa/spatial-sensors-v27.test.mjs": "6a92e30edd5e09eef613b2307833b5a95b9b4d445e21add7ec8f91a6f79fc71f",
     "qa/standalone-download-v26.test.mjs": "06fcc6cec09079d981514d1fcf5206833b10a7c91eb8f977ccab27b15665cbf1",
     "qa/standalone-v17.test.mjs": "161dfd52c5049c1d65ed82dc1cac2a93c1182e315ec0395266c7ccd6e9c5394d",
     "qa/studio-layout-v24.test.mjs": "2dbf6edad75b66c890cfa1314c69a1d5842c717562d8e864cd1115015cc43fe6",
@@ -3957,7 +2039,7 @@
     "qa/terrain-drive-v24.test.mjs": "9d211a263179974d2a3228cf0242f8600d34464f35a32a1faae15d7dd80d26b1",
     "qa/terrain-v19.test.mjs": "b04d269f0b21897bbe53ae4c85e43728b83d7e0169da23d5c3dfaae274b0fd83",
     "qa/terrain-v7.test.mjs": "5fc0e2f9f02730161c835c871b44c668d7def99b91765f31329af224dbb8e469",
-    "qa/text-runtime-v17.test.mjs": "36867502b5be70d3a61f4ebb89eefc66a02496c5211867a8c2f706d3990bc9e0",
+    "qa/text-runtime-v17.test.mjs": "4deadeb5e1480864216b8955c31330d8c1e7a13f9da075dc12d7a9e309b06fed",
     "qa/validate-mechanics-v7.py": "d2be5b982238cbafdffeaed7933a7d1db959cb1ee8c55eca7d61e767094f4b79",
     "qa/validate-mechanics-v8.py": "03351100f2857e5b9c4f3d533c2ffb9f81ae563de4995516715939fbeeef3fca",
     "qa/visual-components-v5.test.mjs": "fb6eec87d7dd48ea33f1576caeed59b0db0bf6ca82b683736f46c3c17dba4c68",
@@ -3993,7 +2075,7 @@
     "src/asset-data.js": "1176b4450d0606f1aafd706ca019076aa8ff06c1ac524af65d37784d23595b5c",
     "src/balance-v7.js": "4df79df606f9385380995c95662520c8b3b9a753e93da8927565e26a2f3f8075",
     "src/battery-holder-prepared-v7.js": "7f9ffd7760a48ee3fcd4ac7a445261fc5dbe5e68381c21f28971543a99a6ffdb",
-    "src/canvas-renderer.js": "a0b7877e0a56eb828a8a749e18dd9da95a29ca450e45a5434d039b24a047c1af",
+    "src/canvas-renderer.js": "ca57509966b2e2fa72350af3a445e8997789dfc29bf20bb37a3ed0384a1cd4cc",
     "src/catalog-parts-v6.js": "b46952717c9c8f6b8dd761f77e94b900968a10cd1e4eb268d3589b01b92d5702",
     "src/catalog-visual-v20.js": "9c209a6321e175098ff23179b63f724204c976fc56809503ead3c903b0b7935c",
     "src/catalog.js": "1e83bd3cad7ddcafff495243ecc0f920e4b6321674e16bc305d4823f9b2fa9e5",
@@ -4001,7 +2083,7 @@
     "src/compatibility-v8.js": "a5c5f44363aeebbe18df57898bafb0a77bc7a5bc8c6f037328edbda377960ac5",
     "src/component-assets-v4.js": "6a328d920d13aae167508ab0cc5cc1a97fe7e4543f05c63c6f93ff6e115d95af",
     "src/component-labels-v5.js": "b2c2548667a6f1fe3aaddea6f8ca3f6912521ece39757b65c8503a59436840b3",
-    "src/component-preview.js": "0ff6d1d1683dae7b0721c0bbbc1212c79f722f578402ff296d4a21909cc2f950",
+    "src/component-preview.js": "c9559f7bd559c5a4fd7e26912e2dc88bcfe88089c144642f87f858ed70b8a65a",
     "src/constructor-ui.js": "4f68b5fc322becc6319cf47076f4368ec22a4d90ebc0c1c9bcfd3645554fc84e",
     "src/constructor-v3.css": "53b7c4256dc33a942e0cbbdee75482c21f823d6da00fdf02cc5eef8dcde0ee9e",
     "src/course-lab-v21.js": "7fc1c1cc513de003f700b61b59796ac0a414ab2005ec3c7ce0a2a49439fcda9e",
@@ -4014,18 +2096,19 @@
     "src/editors.css": "5e26b8308b05b048a636eac65f746d3186eab4acc1d69959cecb7d8c1ea1ddeb",
     "src/editors.js": "ef2df2a0b6ee58c79603d4c7a9cf8ed9cd2787a1a817ac5253515deec223c339",
     "src/electronics-art-v14.js": "654ea4dcc4466b9f0e47f0a60ad29143c252060204ef6728460cdd1c60bc7853",
-    "src/electronics-view-v14.js": "16c33b540bb8a369ec32d768579ac13044e08142ad0bf7daa74c92da23473bf8",
+    "src/electronics-view-v14.js": "94386c537ebbb2d72b1369f27e108f6f4837b1e4a3ce4e8bc18ceb039f03e5b0",
     "src/encoder-pattern-v20.js": "d6cd050a708e9240288f319726862ebb2bc20cd70389e15ee93bdb1a267d832b",
     "src/encoder-v19.js": "e4b7eb469a56fa4982d6b6cf410c74f690c029dfa63660331247b7e4a453731f",
     "src/fabrication-selection-v6.js": "874b09d6a5dcfde3dd2948e5d0246f006bfb38967dba1d55597f7cee018884ef",
     "src/fabrication.js": "5919abc5297a125e21b1512f5e9d3ec618765972c75c904b469c79a4eb203d05",
+    "src/field-annotation-cache-v29.js": "26685a7121637778f8e837ee95be55906fd17f82c8b4225bb1ad84378395197d",
     "src/field-annotations-v11.js": "223ae875ade0d6b5be6e2fb806845789e8a33489ea311924e89a7b77ffe3eb33",
     "src/field-appearance-v11.js": "e211d75b67535aa3d060239a6f79c37d4954fbd09c099c7dbded4add1c1946c9",
     "src/field-audio-v12.js": "051c7e40805af5140c3525e690defd2c811fd7b19949e865a9e49d24e9c779b3",
     "src/field-authoring-v18.js": "bb47e308ad8e667ce851486686a187301254644cce46d7af9cd7b93e86b0ee33",
     "src/field-authoring-v24.css": "6fcb81f61f295cc1cdeea2659b89c841ca6f123256f9641bfea19e2b2fdcd8e9",
     "src/field-authoring-v24.js": "d332fdf098ee476957345c4f4c70c7b488f3f1515b3e9b11873bdef226fb04d9",
-    "src/field-camera-v17.js": "37db7328aed5af331c1120ef15320fc2f8f5869bd5de646daa244d8e3c4f375d",
+    "src/field-camera-v17.js": "223a9aab30e77535f3e02b3b9105927fa8e18f785a86e5b181d5c5b6ae6c7de2",
     "src/field-catalog-v9.js": "86d80780100e815d1d58c0e24185e95b7b1f01784922a7934631551fdcf9ca93",
     "src/field-compact-v22.css": "61c422d4490180a87f7c1e039167d242998441e75149965dda4dd0924b98d37d",
     "src/field-controls-v14.js": "4a82dfd61688057fa4bd5295bd034b50ea484407fb2610abcb1070ec2056548b",
@@ -4058,43 +2141,43 @@
     "src/field-v12.css": "bcd39a2bf766735088023ffbdf51ba0f48774b337006d6c7986871c8cba7f4b8",
     "src/field-v13.css": "26088053e5608efabaf473e8770d7242b78bb4eef86b3831a7634605a9abb2dc",
     "src/field-v14.css": "5d4d79e13da2fe7bc1759e9c1d6405fbefbec9bdc52c4b01fc583022aa9c7717",
-    "src/field-v9.css": "4b493242dd3481fe3f97d532539f0e67bbcf9a45be4ee077b0696081b011ee34",
+    "src/field-v9.css": "880f9981ece57dabc63f758afca5890e4050ad0aa4a036e3ba3915e42eedd7c0",
     "src/field-zones-v17.js": "debbd36f6b3f25a8dd69e824c7606b1eb9b8c85decc92996aaccc298e889c448",
     "src/imported-v4.js": "edfcca83be927427a12bbcdaa6b920473851e7949d0a0a995ff6085c3949080c",
     "src/index.html": "4fd89fe7c4073690b288e9c67654f9507a51eee48f991575f5bb98d2bb1b244a",
     "src/layout-settings-v6.js": "aa8f399013141de203bbe6abdb1f41a7a9a3033673b24d62cc6db98d65101168",
     "src/lesson-campus-v24.js": "40fc8f6b14f1697af8afb77bdff6cba065ec3d5866c5365dcd156174cd544085",
     "src/lesson-fields-v22.js": "f24d3354c74e695361ade2e76e1a6110fb36a3634eb55c5a85f59cf7c84e439a",
-    "src/line-sensor-v18.js": "1af6218e27d054eb0d0e9b2b895863532859e26097ee990656336f71e847f8de",
+    "src/line-sensor-v18.js": "9f51fbd708ba1089374e970933e78a9f28a65933a62589ad1ce897d7c7ad0e06",
     "src/line-sensor-v19.js": "58da2ad35448849b4027db7ce8820f0315828bedb074ccc195516a930332bfc2",
-    "src/main.js": "d3826114b164f404765d9dc64b6200f2b44941130e432b9a43bf9c082987da4a",
+    "src/main.js": "97109694f8b45af2c49fba6f30c8576c5da2f36a3b4a8d93c3b275de0ac202da",
     "src/manipulator-fields-v21.js": "deaf2f856f4a90ad3b889b45a31d6a9867a080b6a102cafbe85c809ce4b60743",
-    "src/manipulator-inputs-v20.js": "9f469f2fd3993558c55ce9b84e01cbb55bf474fea4cd2dfc51a96207bb344be3",
+    "src/manipulator-inputs-v20.js": "48f4603a632829685a4413753d29c1e7f2bd94621ed8d6f90c8a281ba7990f76",
     "src/manipulator-physics-v16.js": "f72c0feab962f235d2350c675be3e3dcf92b6b3e4902c7f1300077bedfdd316d",
     "src/manipulator-preset-preview-v23.js": "2e42166dfa186105f07f5d21a8ebb407b6877e893255ac51979ff3faf04b50d8",
     "src/manipulator-sensor-contract-v20.js": "ae7dd6dff4107f6208859dd4b66e7898691ddc1976933df9894614abc4795056",
     "src/manipulator-sensors-v20.js": "2f678d8ef8b2a13a4ae688fc00303f11351db3b2d456d4d7d8ec8c7f4b0f57d3",
     "src/manipulator-task-runtime-v17.js": "f8b4d69593e2e63de504df2fb16f0f2891d8f878e9c4cbfbbb0f3fe2c5109a18",
     "src/manipulator-task-v17.js": "e992dcc89e6218b77e57ccd341a4b1bde08514ca6c25ace768b9ce33de50c183",
-    "src/manipulator-ui-v15.js": "a733c2a3fe5be676b5d58f1db7051bef3f0076ecc7837b1999b5df954387d879",
+    "src/manipulator-ui-v15.js": "276f115d3423b10059eb166bb0725ef22cd38df0d17c2df6273306623c00e793",
     "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
     "src/manipulator-v16.css": "accf1a2d0a57199a58f0a6393a937dfff9e56f498c0c184187933289e311cc0f",
     "src/maze-layout-v14.js": "584c6c7414932fb529d5390c0fa999ce212dbe9f913ea77d364d86fcf753df11",
     "src/mechanics-v5.js": "8414577dd6c04eadd3bf9cce02c5dc904cc1b199fae82718048b42cf6d48089e",
     "src/model-edges.js": "c1f2af9a2d582b4e337d5e3d8047359654299eaf6ab0647a83cece4256c968d7",
     "src/motor-telemetry-v19.js": "361c36f7211ca3b4f723f16c92113f43566204456b5e9bad20ebf09fad9aaf17",
-    "src/observation-panels-v23.css": "ce235cf82d4d88ea8630e13f1ba6e86a4673a5fd32325f90e1d8341a26a36ba3",
-    "src/observation-panels-v23.js": "3ffe29d6e10c3dae318159fa5280cbc9ac66d62b8544fa9a1efde5f1ff20875c",
+    "src/observation-panels-v23.css": "bd38dca7a826cc4807051264cb5b3d0d1b7c45c6860098735cd21dc0f9539679",
+    "src/observation-panels-v23.js": "c7588b08482a251bff9658e2790527ec94f1e1b55b9118ac38c43cdaafc662fb",
     "src/parts-v6.js": "4e90f3a1d542212a78a97214b39610f08d742cfc8442c7e170dd97c477179156",
     "src/pen-strokes-v16.js": "dcf9fb9a042fef7ad43b74df2944090aeb9f8e838a3969c404b0e7ff15415b0e",
-    "src/physics.js": "29c0daec1c63ca1542d82e7356316bc35d60c020d373e5990dae6596b0935059",
+    "src/physics.js": "fe8b066f5c42e4bb94c37953a0a5eef76c2060f15660f5e52fcb6283bc944871",
     "src/program-arduino-insertion-v17.js": "0da1b8622e65227f4e0a4279a0840566753ea6c889ac8d87858ed5cab4b90836",
     "src/program-arduino-language-v17.js": "8d10c9b932b7bf484048df8e7d42f475877511bc7c6ddd6f63771134beba4ee2",
-    "src/program-code-reference-v17.js": "e1bc21b6b1e465d07b5e12ae1cb9c58d66c216981f2ce5dcfa2c984143c66995",
+    "src/program-code-reference-v17.js": "c3c1ea8015373ab30630b422b13f0e240ed1425060af36cb2c0f8559f7be2d82",
     "src/program-connect-sound-v17.js": "e0be06bffc7f7ed3d4cadb0e9e14f7006c97ad9a7d9163911125bda015cb383b",
     "src/program-definitions-v14.js": "8830d028c3159a5d3ea29f9bb7796ec603a341dd9da7fe4b530348ea029a8210",
     "src/program-definitions-v15.js": "9575d72106a0043c27ad24e76a54f16fddff24e4e7a5571f11b859f28b617960",
-    "src/program-editor-v14.js": "6399b806984ef03cd8070811aa9372c9bdd889e4e521025cd36895857b58baa8",
+    "src/program-editor-v14.js": "7d67a000fe7d6538acf06b331a0a6e119a8444c243c05e08f13e65b292aa2e8b",
     "src/program-example-details-v25.js": "1b4cf01fff470aab071eb97a5f77888b58adce50841c9591a70dd7ace83d43b7",
     "src/program-example-library-v24.css": "416d3c3a07390c27e99b3dfc02953a7ece3db20ffd617575b55185eb20f9af00",
     "src/program-example-library-v24.js": "c420add2a6388ed91db80bdb942cd006718a38a4d7442cb94dacd91f5e518502",
@@ -4102,21 +2185,23 @@
     "src/program-input-v24.css": "7162ad8f03b2c6275a6c12e5cb1dd377c79f7313b33fed041d153b03f4382442",
     "src/program-learning-v19.js": "e293ed99f7cd89218a5a0b79f14ae3f611a70d6a2adb41283b41659b6ff9f58c",
     "src/program-lessons-v24.js": "2bfb53a9fd26ad67c59538c69c66eb5e482f224751d450697a2a57ac94e6dcc8",
-    "src/program-runtime-v14.js": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c",
+    "src/program-observer-v29.css": "9e6b0264435f7561d8a518d462bddee264b9207bd3de798119ec30389a0a9f61",
+    "src/program-observer-v29.js": "d18dd6b6de7d3467dd1efb9b448560ae471378a47a02463357b7da51f71ce153",
+    "src/program-runtime-v14.js": "c751a10675ce4ab80a85eec2108b5eb149607770dc2783e68a703475af40e5ce",
     "src/program-scratch-adapter-v15.js": "54ba0299b76c149ec5e3a51348dbb6c7f7219894e769ed3aab849afa1fb61030",
     "src/program-scratch-v15.css": "dcea19fcb07764b59e70be9223b233879d2e6f538a0954272a4f166e2920f927",
     "src/program-simple-code-v16.js": "452594bf44ce9123608c4f6693c208747113c1f2f85379a4661f09d4fc9c9c5a",
-    "src/program-simple-v16.js": "688660c6de8aed9a14ab0330d6c4992af8953ddc3516f611048736fe2be3ac17",
+    "src/program-simple-v16.js": "878ca6d02fe937553386c9449fd842a918db3d76880ff9b9579d8ba8d4fb60b7",
     "src/program-source-actions-v25.js": "6daada92816915cede274a67b647f77434172bc9ac4d50916a806d0f06851436",
-    "src/program-source-bridge-v17.js": "8c3141c7135e430c2794536e15b69c7843e08e4330db984a034280a109925f6f",
-    "src/program-source-compiler-v17.js": "bdadc29ea0552e5c5eebf498181452dabcc847014c712a40a84c317d635eccda",
-    "src/program-source-runtime-v17.js": "b2618d0ede89c41076ef9503bbe8b56fe14fffc92fa468871be597707acd1e5b",
+    "src/program-source-bridge-v17.js": "b2eaeef678aa9cec2fdde87368c90bba04ce60549fa1327b860b48353987c240",
+    "src/program-source-compiler-v17.js": "51e390d833925b862cc436a499e3c8732f8a0a6109b3c953d7899c0252245e39",
+    "src/program-source-runtime-v17.js": "9c375af71afda63717d648fca052a6447da01827f8af6110341853c4bad99853",
     "src/program-student-policy-v17.js": "dbd5e8d09f835fee4cef6e4546585aaced9eecb85e808b0ff1fab1bc2668ccac",
     "src/program-text-editor-v18.js": "d5cfce4a5d57899d392b301a3c1ef6a81c984c9e813d0dca9cb78ef1b6b9173a",
     "src/program-ui-state-v17.js": "bdc029b202f706250dbc641d8c1fba1009ab2d09873b4197cd4c2e0b700c1be6",
     "src/program-ui-v23.css": "1bb5637a5193e76f77969ae51f43e8f5256df4f79dfd4fefe1878e167b4b2f04",
-    "src/program-ui-v24.css": "4a7c5c1b98a74c28ccb579089f52959be5897c58b72b05731ee12c206d2289e4",
-    "src/project-confirmation-v25.js": "4dd34ca5a828683040a55b23b6316df4393ed50796f5b5db3ab9066deab6734d",
+    "src/program-ui-v24.css": "bcdf0ea58a7f7f3bc6539d3f0a8a59fa332a2714c5dcf482cd9dafcca1e56e01",
+    "src/project-confirmation-v25.js": "8291eefa01306a78a54064fd125cb13d6a0c3e0fb9a7d281885271f5da8ce13b",
     "src/project-file-v26.js": "4d49184235d6908ca80e9605cd88e3945d977eeae6902bf93cf0c027bb7d0b6b",
     "src/project-saved-state-v25.js": "a22d8165ff94ff6cfa8de01b4a1f12d7296f95b8041e75994dac3a243b059e12",
     "src/project-shortcuts-v17.js": "639c473f72e7e8113d3ca954317023d6f51f9aa01b37d3f8e4aa69538d751c4b",
@@ -4124,20 +2209,24 @@
     "src/reference-courses-v13.js": "ddbe62c68e4981ad5c92d050e3845bb021b1befead5cd5c6f830651b9334acb4",
     "src/render-detail-v15.js": "07b13dcf4ead5fe9f749cd5631aa9d32bf4ec97b88f5be7ac1566a02a03a7e7a",
     "src/robot-choices-v23.css": "a7b5d917b456af3bc49c0471f77cc39e8f353f34e4d9bd762e9d2266d71491ec",
-    "src/robot-contact-v15.js": "359a45c55f15e2f9fa21b3d06ac6bea6d7c0756b2dfeb106a2caa2443a641a5b",
+    "src/robot-contact-v15.js": "6c53490d3f9227a95f8b84ddd7f4315d67577032e24062a123bcc1992eec4a9f",
     "src/robot-editor-contact-v16.js": "ba494f5fb1623f68a7b875e140ab6f0d522bdc6aec62ecb3dc416dcf0fa37a63",
-    "src/robot-model.js": "9a9f02877c15a24eb926ccac291609b2f69aa73c7c4ae73e2980639fbf3b0410",
+    "src/robot-model.js": "75831dccae7dae025e4d35d11892debf8f368f355e92454cc50ff799395cb528",
     "src/robot-preset-preview-v14.js": "6ff3db607cc31e5466b08c947c288cf006d4e6086730c1e918c793825eaaabe2",
     "src/robot-preset-sprites-v14.js": "0a590ffc819303cf93e48e7288688e34a910ce4fa0a756f3a54b70ba3127f16d",
     "src/robot-presets-v14.js": "7cc645041e653d6482feb172f7d8729ae085c2422c3458abf244bf6335a59b62",
     "src/round-platform-v8.js": "2e89080c02061d2eae7100b98d492370197478bfe65d74604c6667ee77f2ef90",
     "src/ruler-v7.css": "420c2fb1e52f0606f57e304ce041eb535372d46cd3133852e17a0f9b4deb5b1c",
     "src/ruler-v7.js": "b15f323bc505a58b3f0ec5d8615fd5ed9b9ed987a0298986beeda4a7bed919b6",
-    "src/scene.js": "61d6f6b5b9b9c77443e6ea26ce7ef351d7095ef7a84b6c5df08946f16d80a188",
+    "src/scene.js": "4aabcff07aa4b102ade9a5e139d18f342d5847d39704e7a072f2bb83ddb9f88a",
     "src/scratch-duplicate-v26.js": "7bead8f5971f14e1d6ede2ad9e832885815c2ac185e5e22a730de6c3ee965339",
+    "src/scratch-lifecycle-v29.js": "b313ef72553bbd60d203e7ffb627824f63f3d485ea92fffb529dc1f9813d5d4b",
     "src/scratch-media-v15.js": "48968fd2c4f37e78b471d1a0dfcfe5240d289d641c721d739ea0d57802272f8a",
     "src/scratch-tap-insert-v24.js": "07873c17113f4503a2ae46dbe8cf86291fa8a76f659c822decc9f8237ff36f18",
-    "src/scratch-workspace-v15.js": "ee4d9de049f152a1d8286c545f97cb4d2fb45928157ae6ba564783040e81ee87",
+    "src/scratch-workspace-v15.js": "b10d18fa5b493f72ca08310f3afbcecbfb1851cf34aa90d00270f9697ca91497",
+    "src/sensor-layout-ui-v29.js": "4edb41aa2b572710c13eccbb4ce715f6e64def88f712867623d3f2122b17b288",
+    "src/sensor-layout-v27.js": "68f5b7e23c83dc8091888df7f70c971c1d49ea2f9f641675f073095c08ebda86",
+    "src/sensor-program-v29.js": "1c60d4282d95ffeeeb256b09fb9ca8d5067e1f9db644455754e82d4de4439878",
     "src/standard-wheels-v5.js": "5633ea79c6cd93665518a006dc722221cce00468a7b129e9ed072d5ffdd906cc",
     "src/studio-compact-v22.css": "f3d00367068b53e3f878b4ade27bd168fa523443ba575934b8b475c455fc9c57",
     "src/studio-diagnostics-v17.js": "1a1c0780e43ce842b373823a98108978b2cf72fa05f475bf1aeed0188332d6f2",
@@ -4158,9 +2247,6 @@
     "src/wheel-fabrication-v6.js": "61e3297f90cd1699a646bf810cf576637db58a227c0ba8d4fa50e7f764a64e64",
     "src/wheel-parts-v21.js": "e170311797198d25f6f1fa7fa624243708c2ccc100af3b5a85d044116b24e357"
   },
-  "bindingMethod": "Final native-tested main.html remains byte-identical after three independently reviewed QA-only migrations. Required packaging flags are derived from the unchanged recorded DOM geometry; no new browser run is implied.",
-  "packagingSchemaDerivation": {
-    "record": "docs/execution/issue7-cloud/release-preparation/responsive-schema-derivation.json",
-    "method": "Finite DOM geometry with0.5CSSpx tolerance; no product/gate change or substituted observation"
-  }
+  "bindingMethod": "Retained actual browser evidence for byte-identical HTML and unchanged canonical harness. Current source manifest is independently recomputed; the only additional inputs changed since source262 are qa/catalog-v24.test.mjs and qa/dom-harness-v16.mjs. Metadata bridge only; no new browser execution or retagged observation time.",
+  "sourceBridge": "docs/execution/issue10-cloud/controller-qa/clock-bridge/bridge.json"
 }

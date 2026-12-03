@@ -1,0 +1,642 @@
+{
+  "requirement": "PERF04",
+  "environment": {
+    "node": "v24.22.3",
+    "v8": "13.6.233.17-node.63",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "logicalCpus": 9,
+    "renderer": "NOT_USED",
+    "viewport": "NOT_APPLICABLE",
+    "dpr": "NOT_APPLICABLE"
+  },
+  "sourceInventoryEntriesPerRun": 190,
+  "onlySourceDifference": [
+    "src/physics.js"
+  ],
+  "sequential": [
+    {
+      "field": "empty",
+      "phase": "idle",
+      "before": {
+        "samples": 120,
+        "meanMs": 0.5282876666666766,
+        "p50Ms": 0.459976000000097,
+        "p95Ms": 0.8194010000001981,
+        "p99Ms": 1.8929410000000644,
+        "maxMs": 2.3072930000000724
+      },
+      "after": {
+        "samples": 120,
+        "meanMs": 0.3066561333333406,
+        "p50Ms": 0.27530400000000554,
+        "p95Ms": 0.6941950000000361,
+        "p99Ms": 1.3166120000000774,
+        "maxMs": 1.3985049999998864
+      }
+    },
+    {
+      "field": "empty",
+      "phase": "run",
+      "before": {
+        "samples": 480,
+        "meanMs": 0.5273500479166652,
+        "p50Ms": 0.47125400000004447,
+        "p95Ms": 0.8286849999999504,
+        "p99Ms": 1.2099719999996523,
+        "maxMs": 4.6471359999998185
+      },
+      "after": {
+        "samples": 480,
+        "meanMs": 0.3409654166666646,
+        "p50Ms": 0.32549999999991996,
+        "p95Ms": 0.5494169999999485,
+        "p99Ms": 1.0646529999999075,
+        "maxMs": 4.571511999999984
+      }
+    },
+    {
+      "field": "empty",
+      "phase": "pause",
+      "before": {
+        "samples": 120,
+        "meanMs": 0.39990370833333294,
+        "p50Ms": 0.3380210000000261,
+        "p95Ms": 0.7397999999998319,
+        "p99Ms": 1.4524490000003425,
+        "maxMs": 1.5519850000000588
+      },
+      "after": {
+        "samples": 120,
+        "meanMs": 0.17354682500001292,
+        "p50Ms": 0.14097199999991972,
+        "p95Ms": 0.3080240000001595,
+        "p99Ms": 0.5819460000000163,
+        "maxMs": 0.9715369999998984
+      }
+    },
+    {
+      "field": "empty",
+      "phase": "resume",
+      "before": {
+        "samples": 240,
+        "meanMs": 0.4338034333333269,
+        "p50Ms": 0.3863349999996899,
+        "p95Ms": 0.666117999999642,
+        "p99Ms": 1.102378999999928,
+        "maxMs": 1.7479760000001079
+      },
+      "after": {
+        "samples": 240,
+        "meanMs": 0.24020085416666745,
+        "p50Ms": 0.21475299999997333,
+        "p95Ms": 0.38951700000006895,
+        "p99Ms": 0.6537240000000111,
+        "maxMs": 0.7615959999998267
+      }
+    },
+    {
+      "field": "lab",
+      "phase": "idle",
+      "before": {
+        "samples": 120,
+        "meanMs": 1.0270934500000142,
+        "p50Ms": 0.9930939999999282,
+        "p95Ms": 1.416845000000194,
+        "p99Ms": 1.7843609999999899,
+        "maxMs": 1.8474270000001525
+      },
+      "after": {
+        "samples": 120,
+        "meanMs": 0.863613675000003,
+        "p50Ms": 0.8023880000000645,
+        "p95Ms": 1.3546180000003005,
+        "p99Ms": 1.5132470000003195,
+        "maxMs": 2.012819000000036
+      }
+    },
+    {
+      "field": "lab",
+      "phase": "run",
+      "before": {
+        "samples": 480,
+        "meanMs": 2.136491231249986,
+        "p50Ms": 1.3687229999995907,
+        "p95Ms": 5.329518999999891,
+        "p99Ms": 6.532408999999916,
+        "maxMs": 156.7256400000001
+      },
+      "after": {
+        "samples": 480,
+        "meanMs": 2.1096386770833373,
+        "p50Ms": 1.5262069999998857,
+        "p95Ms": 2.9327039999998306,
+        "p99Ms": 9.13158199999998,
+        "maxMs": 183.21058200000016
+      }
+    },
+    {
+      "field": "lab",
+      "phase": "pause",
+      "before": {
+        "samples": 120,
+        "meanMs": 1.006380183333287,
+        "p50Ms": 0.9647699999995893,
+        "p95Ms": 1.4188080000003538,
+        "p99Ms": 1.5571279999994658,
+        "maxMs": 1.7683870000000752
+      },
+      "after": {
+        "samples": 120,
+        "meanMs": 0.9812673583333549,
+        "p50Ms": 0.9338450000000194,
+        "p95Ms": 1.3539479999999458,
+        "p99Ms": 2.0327280000001338,
+        "maxMs": 2.206970999999612
+      }
+    },
+    {
+      "field": "lab",
+      "phase": "resume",
+      "before": {
+        "samples": 240,
+        "meanMs": 2.2440249166666453,
+        "p50Ms": 2.170694000000367,
+        "p95Ms": 3.3930970000001253,
+        "p99Ms": 4.023645000000215,
+        "maxMs": 5.406385999999657
+      },
+      "after": {
+        "samples": 240,
+        "meanMs": 2.356393345833326,
+        "p50Ms": 2.1410220000002482,
+        "p95Ms": 3.6638530000000173,
+        "p99Ms": 7.390801999999894,
+        "maxMs": 14.045587000000069
+      }
+    },
+    {
+      "field": "campus-v24",
+      "phase": "idle",
+      "before": {
+        "samples": 120,
+        "meanMs": 2.1263828333333548,
+        "p50Ms": 1.9907610000000204,
+        "p95Ms": 2.961953999999423,
+        "p99Ms": 3.7893700000004173,
+        "maxMs": 4.508150000000569
+      },
+      "after": {
+        "samples": 120,
+        "meanMs": 2.178195483333434,
+        "p50Ms": 1.8850469999997586,
+        "p95Ms": 2.928537000000688,
+        "p99Ms": 6.486981999999443,
+        "maxMs": 8.464508000000023
+      }
+    },
+    {
+      "field": "campus-v24",
+      "phase": "run",
+      "before": {
+        "samples": 480,
+        "meanMs": 3.1858125354166815,
+        "p50Ms": 2.9937120000004143,
+        "p95Ms": 4.382560000000012,
+        "p99Ms": 4.952296000001297,
+        "maxMs": 9.23704700000053
+      },
+      "after": {
+        "samples": 480,
+        "meanMs": 3.6842304604166296,
+        "p50Ms": 3.0518130000000383,
+        "p95Ms": 5.720078000000285,
+        "p99Ms": 23.003557,
+        "maxMs": 28.29227499999979
+      }
+    },
+    {
+      "field": "campus-v24",
+      "phase": "pause",
+      "before": {
+        "samples": 120,
+        "meanMs": 2.054493716666563,
+        "p50Ms": 1.9377929999991466,
+        "p95Ms": 2.80440500000077,
+        "p99Ms": 2.9687140000005456,
+        "maxMs": 2.995554999999513
+      },
+      "after": {
+        "samples": 120,
+        "meanMs": 2.1046712583332767,
+        "p50Ms": 1.9661290000003646,
+        "p95Ms": 2.6472539999995206,
+        "p99Ms": 3.083309999999983,
+        "maxMs": 3.613607999999658
+      }
+    },
+    {
+      "field": "campus-v24",
+      "phase": "resume",
+      "before": {
+        "samples": 240,
+        "meanMs": 3.128306675000014,
+        "p50Ms": 2.764934999999241,
+        "p95Ms": 4.290525000000343,
+        "p99Ms": 10.343307999999524,
+        "maxMs": 27.92127099999925
+      },
+      "after": {
+        "samples": 240,
+        "meanMs": 2.565094558333309,
+        "p50Ms": 2.428483999998207,
+        "p95Ms": 3.521349000000555,
+        "p99Ms": 4.231387999998333,
+        "maxMs": 5.163559999999052
+      }
+    }
+  ],
+  "alternatingPairedRun": [
+    {
+      "field": "empty",
+      "samples": 480,
+      "before": {
+        "p50": 0.46788199999991775,
+        "p95": 0.8037159999998948
+      },
+      "after": {
+        "p50": 0.297266000000036,
+        "p95": 0.525148000000172
+      },
+      "rawData": "reports/physics-performance-v29.json#/measurements/trajectories",
+      "method": "Node handler CPU samples only; no timing threshold and no browser/GPU claim."
+    },
+    {
+      "field": "lab",
+      "samples": 480,
+      "before": {
+        "p50": 1.9087049999998271,
+        "p95": 2.676308999999492
+      },
+      "after": {
+        "p50": 1.6316600000000108,
+        "p95": 2.603870000000825
+      },
+      "rawData": "reports/physics-performance-v29.json#/measurements/trajectories",
+      "method": "Node handler CPU samples only; no timing threshold and no browser/GPU claim."
+    },
+    {
+      "field": "campus-v24",
+      "samples": 480,
+      "before": {
+        "p50": 3.039813999999751,
+        "p95": 4.912225000000035
+      },
+      "after": {
+        "p50": 2.8401450000001205,
+        "p95": 4.57028199999877
+      },
+      "rawData": "reports/physics-performance-v29.json#/measurements/trajectories",
+      "method": "Node handler CPU samples only; no timing threshold and no browser/GPU claim."
+    }
+  ],
+  "cpuSampledSelf": [
+    {
+      "field": "empty",
+      "function": "refreshRobotProfile",
+      "before": {
+        "selfMs": 124.559,
+        "sharePercent": 19.6367735273484
+      },
+      "after": {
+        "selfMs": 7.955,
+        "sharePercent": 2.0420893744609194
+      }
+    },
+    {
+      "field": "empty",
+      "function": "signature",
+      "before": {
+        "selfMs": 109.12,
+        "sharePercent": 17.202809329749414
+      },
+      "after": {
+        "selfMs": 4.45,
+        "sharePercent": 1.1423378650347065
+      }
+    },
+    {
+      "field": "empty",
+      "function": "robotContactKey",
+      "before": {
+        "selfMs": 131.037,
+        "sharePercent": 20.658032680923515
+      },
+      "after": {
+        "selfMs": 128.231,
+        "sharePercent": 32.91755657781246
+      }
+    },
+    {
+      "field": "empty",
+      "function": "lineSegments",
+      "before": {
+        "selfMs": 1.105,
+        "sharePercent": 0.17420366852431363
+      },
+      "after": {
+        "selfMs": 0.0,
+        "sharePercent": 0.0
+      }
+    },
+    {
+      "field": "empty",
+      "function": "getTerrainClearance",
+      "before": {
+        "selfMs": 0.0,
+        "sharePercent": 0.0
+      },
+      "after": {
+        "selfMs": 0.0,
+        "sharePercent": 0.0
+      }
+    },
+    {
+      "field": "lab",
+      "function": "refreshRobotProfile",
+      "before": {
+        "selfMs": 118.46,
+        "sharePercent": 7.722561470507129
+      },
+      "after": {
+        "selfMs": 17.601,
+        "sharePercent": 1.0434791888121673
+      }
+    },
+    {
+      "field": "lab",
+      "function": "signature",
+      "before": {
+        "selfMs": 87.926,
+        "sharePercent": 5.732010297617845
+      },
+      "after": {
+        "selfMs": 13.311,
+        "sharePercent": 0.7891455873120139
+      }
+    },
+    {
+      "field": "lab",
+      "function": "robotContactKey",
+      "before": {
+        "selfMs": 119.795,
+        "sharePercent": 7.809591856824258
+      },
+      "after": {
+        "selfMs": 137.073,
+        "sharePercent": 8.126403207093357
+      }
+    },
+    {
+      "field": "lab",
+      "function": "lineSegments",
+      "before": {
+        "selfMs": 119.578,
+        "sharePercent": 7.795445344591437
+      },
+      "after": {
+        "selfMs": 139.064,
+        "sharePercent": 8.244440083687019
+      }
+    },
+    {
+      "field": "lab",
+      "function": "getTerrainClearance",
+      "before": {
+        "selfMs": 65.113,
+        "sharePercent": 4.244801156754438
+      },
+      "after": {
+        "selfMs": 96.451,
+        "sharePercent": 5.718118927340625
+      }
+    },
+    {
+      "field": "campus-v24",
+      "function": "refreshRobotProfile",
+      "before": {
+        "selfMs": 110.429,
+        "sharePercent": 3.7745606731172825
+      },
+      "after": {
+        "selfMs": 11.075,
+        "sharePercent": 0.387684276925942
+      }
+    },
+    {
+      "field": "campus-v24",
+      "function": "signature",
+      "before": {
+        "selfMs": 142.364,
+        "sharePercent": 4.866127155617354
+      },
+      "after": {
+        "selfMs": 45.608,
+        "sharePercent": 1.5965241085361952
+      }
+    },
+    {
+      "field": "campus-v24",
+      "function": "robotContactKey",
+      "before": {
+        "selfMs": 130.375,
+        "sharePercent": 4.456332555376448
+      },
+      "after": {
+        "selfMs": 142.785,
+        "sharePercent": 4.9982392307783865
+      }
+    },
+    {
+      "field": "campus-v24",
+      "function": "lineSegments",
+      "before": {
+        "selfMs": 442.864,
+        "sharePercent": 15.13748234557419
+      },
+      "after": {
+        "selfMs": 465.479,
+        "sharePercent": 16.294256391802307
+      }
+    },
+    {
+      "field": "campus-v24",
+      "function": "getTerrainClearance",
+      "before": {
+        "selfMs": 270.522,
+        "sharePercent": 9.246680694500844
+      },
+      "after": {
+        "selfMs": 283.155,
+        "sharePercent": 9.91194053570791
+      }
+    }
+  ],
+  "semanticAndPrecisionProof": [
+    {
+      "field": "empty",
+      "fixture": {
+        "width": 1.2,
+        "depth": 2.4,
+        "objectCount": 0,
+        "lineCount": 0,
+        "linePoints": 0,
+        "robotPreset": "chassis-user-platform-wide",
+        "lineCountInstalled": 2,
+        "rangePart": "sensor-hcsr04",
+        "sensorLayout": "legacy-preserved",
+        "authoredSha256": "a5849e4c732f226bfeaa005de398626fbe02944494619bb21de9b7988761198d"
+      },
+      "semanticSha256": "795d7a49621fc80bf3bb42f38c16b0b8e3b40ab15a2f7cb0e88acf0478ca58d5",
+      "beforeAfterExact": true,
+      "profiledUnprofiledExact": true,
+      "precision": {
+        "externalDt": 0.008333333333333333,
+        "controlDtUnique": [
+          0.008333333333333333
+        ],
+        "programCalls": 720,
+        "worldCalls": 1080,
+        "worldSeconds": 9.00000000000013,
+        "worldStepHistogram": {
+          "0.008333333333333333": 1080
+        },
+        "solverConfigs": [
+          {
+            "iterations": 12,
+            "tolerance": 1e-07,
+            "broadphase": "SAPBroadphase",
+            "allowSleep": true,
+            "gravity": [
+              0,
+              -9.81,
+              0
+            ]
+          }
+        ],
+        "worlds": 1,
+        "opticalSamples": 2170,
+        "maxContacts": 0,
+        "contactObservations": 0
+      }
+    },
+    {
+      "field": "lab",
+      "fixture": {
+        "width": 5,
+        "depth": 5,
+        "objectCount": 17,
+        "lineCount": 6,
+        "linePoints": 380,
+        "robotPreset": "chassis-user-platform-wide",
+        "lineCountInstalled": 2,
+        "rangePart": "sensor-hcsr04",
+        "sensorLayout": "legacy-preserved",
+        "authoredSha256": "39f3ee56f86ba3aaebf8677b5407d451a4984ae341e73a417cea5479621b1612"
+      },
+      "semanticSha256": "3ef47cb57d5240fb907967f610f8c43b00c54c5e1ff5a0113b7113394d63fe96",
+      "beforeAfterExact": true,
+      "profiledUnprofiledExact": true,
+      "precision": {
+        "externalDt": 0.008333333333333333,
+        "controlDtUnique": [
+          0.008333333333333333
+        ],
+        "programCalls": 720,
+        "worldCalls": 1080,
+        "worldSeconds": 9.00000000000013,
+        "worldStepHistogram": {
+          "0.008333333333333333": 1080
+        },
+        "solverConfigs": [
+          {
+            "iterations": 12,
+            "tolerance": 1e-07,
+            "broadphase": "SAPBroadphase",
+            "allowSleep": true,
+            "gravity": [
+              0,
+              -9.81,
+              0
+            ]
+          }
+        ],
+        "worlds": 1,
+        "opticalSamples": 2170,
+        "maxContacts": 56,
+        "contactObservations": 37295
+      }
+    },
+    {
+      "field": "campus-v24",
+      "fixture": {
+        "width": 10,
+        "depth": 10,
+        "objectCount": 58,
+        "lineCount": 95,
+        "linePoints": 907,
+        "robotPreset": "chassis-user-platform-wide",
+        "lineCountInstalled": 2,
+        "rangePart": "sensor-hcsr04",
+        "sensorLayout": "legacy-preserved",
+        "authoredSha256": "fb9490ae84c6ba600da782c935e33643ea45f730b221aa31fee8f7b7a489d3d3"
+      },
+      "semanticSha256": "da3cc075d31c32b15b885fa647945f6346a25c22abf69e4f0a4d7f4a32d71b1a",
+      "beforeAfterExact": true,
+      "profiledUnprofiledExact": true,
+      "precision": {
+        "externalDt": 0.008333333333333333,
+        "controlDtUnique": [
+          0.008333333333333333
+        ],
+        "programCalls": 720,
+        "worldCalls": 1080,
+        "worldSeconds": 9.00000000000013,
+        "worldStepHistogram": {
+          "0.008333333333333333": 1080
+        },
+        "solverConfigs": [
+          {
+            "iterations": 12,
+            "tolerance": 1e-07,
+            "broadphase": "SAPBroadphase",
+            "allowSleep": true,
+            "gravity": [
+              0,
+              -9.81,
+              0
+            ]
+          }
+        ],
+        "worlds": 1,
+        "opticalSamples": 2170,
+        "maxContacts": 232,
+        "contactObservations": 87832
+      }
+    }
+  ],
+  "rawMetadataQualification": {
+    "affected": "raw/after/result.json",
+    "historicalStatus": "BASELINE_MEASURED_NO_PHYSICS_CHANGE",
+    "historicalLimit": "No product optimization has been applied by this measurement.",
+    "correction": "These two literal metadata strings were not parameterized in the original recorder. The unchanged script was reused after the optimization. Its exact sourceSha256 identifies the after run as fe8b066f5c42e4bb94c37953a0a5eef76c2060f15660f5e52fcb6283bc944871. Raw bytes remain untouched; this comparison gives the authoritative before/after classification. scripts/profile.mjs changes only those metadata strings for future replay."
+  },
+  "limits": [
+    "Node handler CPU samples; no renderer, viewport, DPR, browser FPS or GPU claim.",
+    "Latency pass is not profiled; the V8 CPU profile is a separate identical replay with inspector overhead retained.",
+    "All three measurement fixtures use the standard TT assembly, two front line sensors and one legacy range sensor; not a maximum-channel workload.",
+    "Sequential measurements include worse values, including campus Run p95 and lab Resume p95. No universal acceleration or confidence interval is claimed.",
+    "Existing spatial-sensor regression includes TT/N20 and rear/multiple channels; it is a behavior check, not a multisensor timing benchmark."
+  ]
+}

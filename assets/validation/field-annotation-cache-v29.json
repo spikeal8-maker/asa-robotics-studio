@@ -1,0 +1,60 @@
+{
+  "revision": 29,
+  "suite": "field-annotation-cache",
+  "passed": 7,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "unrelated passive can poses preserve actual legacy line geometry and material identities",
+      "passed": true
+    },
+    {
+      "name": "explicit ground marks ignore raised or moved terrain while keeping the exact current geometry",
+      "passed": true
+    },
+    {
+      "name": "object-bound marks follow their own can position, rotation and radius then disappear with a removed support",
+      "passed": true
+    },
+    {
+      "name": "legacy and malformed bindings still rebuild on real ground-mounted ramp changes",
+      "passed": true
+    },
+    {
+      "name": "line edits, additions, deletion and order remain visible and dispose the replaced geometry",
+      "passed": true
+    },
+    {
+      "name": "hiding defers annotation work, reactivation refreshes it, and disposal removes the scheduled frame",
+      "passed": true
+    },
+    {
+      "name": "all 95 actual campus annotations survive unrelated can drift without rebuilding or changing their source",
+      "passed": true
+    }
+  ],
+  "measurements": {
+    "unrelatedMoves": 5,
+    "campus": {
+      "annotations": 95,
+      "canCount": 4,
+      "retainedMeshes": 95
+    }
+  },
+  "sourceSha256": {
+    "src/field-annotation-cache-v29.js": "26685a7121637778f8e837ee95be55906fd17f82c8b4225bb1ad84378395197d",
+    "src/scene.js": "4aabcff07aa4b102ade9a5e139d18f342d5847d39704e7a072f2bb83ddb9f88a",
+    "src/field-surfaces-v19.js": "4211dff8a2bc61ea337c5a4f4459a2b384c4ffd1f046c5f319b38970ce1b2343",
+    "src/track-surface-v15.js": "38899a345d230057a1c3fac2f8737d0e820113ca154be7c09908248b50bfef89",
+    "src/field-geometry-v8.js": "569beb24b86669fe7ac11c7f2fbb69c405e351e97193f895bdf2081305d87c9e",
+    "src/field-properties-v10.js": "843654b7a6c7c2998bb524d2078938bc5bc1f1df4be237e76e7c766c658772f0",
+    "src/field-authoring-v24.js": "d332fdf098ee476957345c4f4c70c7b488f3f1515b3e9b11873bdef226fb04d9",
+    "src/field-decal-projection-v23.js": "90f687f6ac34e3814f2b6339808fb875434a9a8e7232489822c9305b39e988fc",
+    "src/field-catalog-v9.js": "86d80780100e815d1d58c0e24185e95b7b1f01784922a7934631551fdcf9ca93",
+    "src/canvas-renderer.js": "ca57509966b2e2fa72350af3a445e8997789dfc29bf20bb37a3ed0384a1cd4cc",
+    "qa/dom-harness-v16.mjs": "bbb6cc305dbc5cb90fa909b0f474a6d1bf3300687cc4d5043e2eaa79acca2fe4",
+    "qa/field-annotation-cache-v29.test.mjs": "9cdb04d1caf63d03558e6b00889c965224798b835349c657094de8877b9122b6"
+  },
+  "staleSources": [],
+  "scope": "Real createView, annotation builders, geometry/material identity and lifecycle. Test Canvas text boundary is doubled; real text pixels and visible application timing are covered by separate native browser A/B. Physics, contact data and sensor sampling are unchanged."
+}

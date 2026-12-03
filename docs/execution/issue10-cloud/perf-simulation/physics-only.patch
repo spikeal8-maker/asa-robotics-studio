@@ -1,0 +1,24 @@
+diff --git a/src/physics.js b/src/physics.js
+index dbc9c02..18e0d75 100644
+--- a/src/physics.js
++++ b/src/physics.js
+@@ -81,7 +81,9 @@ export function placeFieldObject(state,object,x,z,options){
+ }
+ 
+ function refreshRobotProfile(state){
+-  const r=state.robot||{},contactKey=robotContactKey(r),key=JSON.stringify([contactKey,r.manipulator?.kind,r.manipulator?.profile,r.manipulator?.tool,r.wheelRadius,r.wheelRadiusLeft,r.wheelRadiusRight,r.trackWidth,r.bodyWidth,r.bodyDepth,r.motorRPM,r.motorRPMLeft,r.motorRPMRight,r.sensorPitch]);
++  // Both components are JSON strings, so neither contains a literal NUL. Keep
++  // their exact equality while avoiding repeated escaping of the large CAD key.
++  const r=state.robot||{},contactKey=robotContactKey(r),key=contactKey+'\0'+JSON.stringify([r.manipulator?.kind,r.manipulator?.profile,r.manipulator?.tool,r.wheelRadius,r.wheelRadiusLeft,r.wheelRadiusRight,r.trackWidth,r.bodyWidth,r.bodyDepth,r.motorRPM,r.motorRPMLeft,r.motorRPMRight,r.sensorPitch]);
+   const previous=robotProfiles.get(state);if(previous?.key===key)return previous;
+   const mechanics=!r.manipulator&&r.parts?.chassis?getRobotMechanics(r):null,contactGeometry=!r.manipulator&&r.parts?.chassis?getRobotContactGeometry(r,contactKey):null;
+   const dims={
+@@ -190,7 +192,7 @@ export function getTerrainClearance(state, pose=state.sim,{fixedOnly=false}={})
+ 
+ function signature(state) {
+   const r = robotDims(state), f = fieldSize(state);
+-  return JSON.stringify([f.width, f.depth, f.circle,fieldHasBorders(state.field),r.width, r.depth, r.track, r.radiusL, r.radiusR,(robotProfiles.get(state)||refreshRobotProfile(state)).contactKey,state.robot.manipulator?.kind,state.robot.manipulator?.profile,state.robot.manipulator?.tool,state.robot.manipulator?.sensors?.distance,state.robot.manipulator?.sensors?.color, state.robot.parts?.servo, state.robot.parts?.chassis, state.robot.placements?.servo, state.robot.servoLevel, state.robot.parts?.topPlate, state.robot.parts?.standoffs, (state.objects || []).filter(o => !trackTypes.has(o.type)&&o.type!=='zone').map(o => [o.id, o.type, o.width, o.depth, o.height, o.radius, o.scale, o.mass,o.locked,o.material, ...(isMovableFieldObject(o) ? [] : [o.x, o.z, o.y, o.rotation,o.quaternion])])]);
++  return (robotProfiles.get(state)||refreshRobotProfile(state)).contactKey+'\0'+JSON.stringify([f.width, f.depth, f.circle,fieldHasBorders(state.field),r.width, r.depth, r.track, r.radiusL, r.radiusR,state.robot.manipulator?.kind,state.robot.manipulator?.profile,state.robot.manipulator?.tool,state.robot.manipulator?.sensors?.distance,state.robot.manipulator?.sensors?.color, state.robot.parts?.servo, state.robot.parts?.chassis, state.robot.placements?.servo, state.robot.servoLevel, state.robot.parts?.topPlate, state.robot.parts?.standoffs, (state.objects || []).filter(o => !trackTypes.has(o.type)&&o.type!=='zone').map(o => [o.id, o.type, o.width, o.depth, o.height, o.radius, o.scale, o.mass,o.locked,o.material, ...(isMovableFieldObject(o) ? [] : [o.x, o.z, o.y, o.rotation,o.quaternion])])]);
+ }
+ 
+ function addBox(ctx, size, position, yaw = 0, material = ctx.staticMaterial,object=null) {

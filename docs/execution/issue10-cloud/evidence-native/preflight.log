@@ -1,0 +1,96 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> asa-robotics-studio@24.0.0 agent:preflight
+> node scripts/agent-preflight.mjs --path docs/execution/issue10-cloud/evidence-native/receipt.json --planned-path docs/execution/issue10-cloud/evidence-native/receipt.json --check
+
+{
+  "schemaVersion": 1,
+  "mode": "SAFE_TO_START",
+  "scope": "governance",
+  "action": "edit",
+  "task": {
+    "id": "studio-v29-issue10",
+    "status": "in_progress",
+    "goal": "Develop the simplified Studio simulation mode and shared Studio UI. Preserve the published Arduino programming implementation and its project data. The Arduino implementation comes from a separate owner project.",
+    "requirements": "https://github.com/spikeal8-maker/asa-robotics-studio/issues/10",
+    "owner_authorization": {
+      "source": "Direct owner follow-up 2026-12-03, attached v29 requirements and Issue #10",
+      "summary": "Owner clarification 2026-12-03: implement programming features only for simplified mode. Preserve existing Arduino support and drafts. No Arduino firmware, generator or upstream project development."
+    },
+    "checkpoint": "Simple simulation source shared by editor, observation and Run. 129 focused checks, 29 text-runtime checks, 13 spatial checks and 17 serial/lifecycle checks passed (suites overlap). Third-person camera QA repaired and verified. For six four-tab cycles Scratch listeners now remain at 522. Autonomous HTML c4c308fa…; next: gate:repository, final native results, GitHub CI and existing Sites parity."
+  },
+  "git": {
+    "head": "7dfb84163d2822e83e573729babe1a11630e0802",
+    "branch": "evidence/v29-c4c308fa-native",
+    "originMain": "bc944c4827e3ddc0b57444752cc4628d5f1a9dc2",
+    "divergence": {
+      "localOnly": 15,
+      "remoteOnly": 0
+    },
+    "dirtyPaths": []
+  },
+  "remote": {
+    "status": "OBSERVED",
+    "head": "bc944c4827e3ddc0b57444752cc4628d5f1a9dc2",
+    "observedAt": "2026-12-03T14:29:27.647Z"
+  },
+  "blockers": [],
+  "reasons": [],
+  "safeAction": "Begin only the selected bounded slice; this is not release or deployment authorization.",
+  "ci": {
+    "status": "RECORDED_REQUIRES_REMOTE_VERIFICATION",
+    "lastKnown": {
+      "gate:repository": {
+        "commit": "bc944c4827e3ddc0b57444752cc4628d5f1a9dc2",
+        "conclusion": "success",
+        "runId": 46919037508
+      }
+    }
+  },
+  "context": {
+    "scope": "governance",
+    "surfaces": [
+      {
+        "id": "governance",
+        "paths": [
+          "AGENTS.md",
+          "CONTRIBUTING.md",
+          "START_HERE_FOR_AI.md",
+          "scripts/",
+          "docs/execution/",
+          "docs/delivery/",
+          ".github/workflows/",
+          "assets/asa-lab-v17/governance/",
+          "qa/governance-v17.test.mjs",
+          ".gitignore"
+        ],
+        "read": [
+          "docs/delivery/ASA_LAB_RULES_ADAPTATION.md",
+          "docs/delivery/AGENT_CHANGE_WORKFLOW.md"
+        ],
+        "tests": [
+          "npm run gate:governance"
+        ],
+        "invariants": [
+          "single-current-state",
+          "read-only-recovery",
+          "exact-source-evidence",
+          "identical-local-ci-gate",
+          "no-secret-logs"
+        ]
+      }
+    ],
+    "readFirst": [
+      "AGENTS.md",
+      "START_HERE_FOR_AI.md",
+      "docs/execution/current.yaml"
+    ]
+  },
+  "github": {
+    "status": "NOT_RUN",
+    "reason": "No GitHub credential; local governance only"
+  },
+  "plannedPaths": [
+    "docs/execution/issue10-cloud/evidence-native/receipt.json"
+  ]
+}

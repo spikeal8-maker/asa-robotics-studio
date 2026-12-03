@@ -1,6 +1,6 @@
 {
   "revision": 26,
-  "passed": 8,
+  "passed": 9,
   "failed": 0,
   "checks": [
     {
@@ -16,7 +16,11 @@
       "passed": true
     },
     {
-      "name": "manual zoom exits follow and retains normal OrbitControls instead of snapping back",
+      "name": "manual zoom retains follow, distance and user orbit while the robot moves",
+      "passed": true
+    },
+    {
+      "name": "first-person view moves from the robot nose and looks along its heading",
       "passed": true
     },
     {
@@ -37,13 +41,13 @@
     }
   ],
   "sourceSha256": {
-    "src/main.js": "d3826114b164f404765d9dc64b6200f2b44941130e432b9a43bf9c082987da4a",
-    "src/scene.js": "61d6f6b5b9b9c77443e6ea26ce7ef351d7095ef7a84b6c5df08946f16d80a188",
-    "src/field-camera-v17.js": "37db7328aed5af331c1120ef15320fc2f8f5869bd5de646daa244d8e3c4f375d",
-    "src/physics.js": "29c0daec1c63ca1542d82e7356316bc35d60c020d373e5990dae6596b0935059",
+    "src/main.js": "97109694f8b45af2c49fba6f30c8576c5da2f36a3b4a8d93c3b275de0ac202da",
+    "src/scene.js": "4aabcff07aa4b102ade9a5e139d18f342d5847d39704e7a072f2bb83ddb9f88a",
+    "src/field-camera-v17.js": "223a9aab30e77535f3e02b3b9105927fa8e18f785a86e5b181d5c5b6ae6c7de2",
+    "src/physics.js": "fe8b066f5c42e4bb94c37953a0a5eef76c2060f15660f5e52fcb6283bc944871",
     "src/field-start-v18.js": "bfeeaaa6e0d8b8337735940a769e7cebe2ac11884fb3c159b1a977c9ed72f551",
-    "qa/main-dependencies-v17.mjs": "9bb2ab447582be3c55a482c39a1c568a6b07771bb7e820b036c25d37d90dcb00",
-    "qa/preview-camera-v26.test.mjs": "bc8afd68c2eab287b114ad96817fcbb78ede1187bf601a9b023d09043fbfa4c1"
+    "qa/main-dependencies-v17.mjs": "1af3ae551f28abbec8be5c7b6aa8de3b67f58776988547b280c43effcbeacb4f",
+    "qa/preview-camera-v26.test.mjs": "2c68c4a76c396d674866b3f1c9b81523a905466e182d6a0ce529c16fe897bd9d"
   },
   "staleSources": [],
   "scope": "Real Three.js scene/OrbitControls with canvas boundary; actual main preview camera/return/save handlers with UI/storage boundaries. Native browser journeys are separate."

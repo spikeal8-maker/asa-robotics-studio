@@ -16,7 +16,7 @@ const sourceFiles=[
  'src/assembly-layout-v6.js','src/asset-data.js','src/battery-holder-prepared-v7.js',
  'src/catalog-parts-v6.js','src/catalog.js','src/component-assets-v4.js','src/component-labels-v5.js',
  'src/custom-parts-v8.js','src/encoder-pattern-v20.js','src/encoder-v19.js','src/fabrication.js','src/imported-v4.js',
- 'src/layout-settings-v6.js','src/line-sensor-v18.js','src/line-sensor-v19.js','src/mechanics-v5.js',
+ 'src/layout-settings-v6.js','src/line-sensor-v18.js','src/line-sensor-v19.js','src/sensor-layout-v27.js','src/mechanics-v5.js',
  'src/motor-telemetry-v19.js','src/parts-v6.js','src/robot-model.js','src/round-platform-v8.js',
  'src/standard-wheels-v5.js','src/user-chassis.js','src/wheel-parts-v21.js',
  'package-lock.json','requirements-qa.txt','qa/export-mechanics-v8.mjs','qa/validate-mechanics-v8.py',

@@ -43,3 +43,9 @@ body[data-active-tab="field"] #inspector{padding:0;overflow:hidden}
 @media(min-width:901px){.fu-card-grid{grid-auto-rows:minmax(145px,max-content)}.fu-card-name,.fu-card small{flex-shrink:0}}
 
 @media(min-width:901px){.fu-card{touch-action:pan-y}}
+
+.fu-sidebar[data-fu-mode="objects"] { container-type:inline-size }
+.fu-sidebar[data-fu-mode="objects"] .fu-card-grid { grid-template-columns:repeat(3,minmax(0,1fr)) }
+@container (max-width:225px) {
+  .fu-sidebar[data-fu-mode="objects"] .fu-card-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}

@@ -204,11 +204,11 @@ check('A0–A2 and Uno numeric aliases respect the installed count; KY-033 stays
 check('sensor changes invalidate prepared generated source while retaining an explicit saved draft',()=>{
   const s=project();s.robot.parts.lineSensor='lineSensor-tcrt5000';s.sim.lineSignals=[false,true,false];s.program=normalizeProgramV14({mode:'cpp',control:'simple',workspace:{setup:[],loop:[print({type:'robot_line',fields:{INDEX:0}}),wait]}});
   const legacy=prepareSourceProgramV17(s);assert.equal(legacy.ok,true);s.sim.running=true;assert.equal(stepSourceProgramV17(s,1/120).error,null);assert.deepEqual(s.sim.programRuntime.serial,['0']);
-  s.robot.parts.lineSensor=Q.id;s.sim.lineReflectance[0]=.1;s.sim.lineAnalog[0]=102;assert.equal(getPreparedSourceProgramV17(s),null);const analog=prepareSourceProgramV17(s);assert.equal(analog.ok,true);assert.notEqual(analog.source,legacy.source);assert.equal(stepSourceProgramV17(s,1/120).error,null);assert.deepEqual(s.sim.programRuntime.serial,['1']);
+  s.robot.parts.lineSensor=Q.id;s.sim.lineReflectance[0]=.1;s.sim.lineAnalog[0]=102;assert.equal(getPreparedSourceProgramV17(s),null);const analog=prepareSourceProgramV17(s);assert.equal(analog.ok,true);assert.notEqual(analog,legacy);assert.equal(analog.source,legacy.source);assert.match(analog.source,/sensors\.line\(LineSensor::Left\)/);assert.equal(stepSourceProgramV17(s,1/120).error,null);assert.deepEqual(s.sim.programRuntime.serial,['1']);
   s.robot.lineSensorCount=1;assert.equal(getPreparedSourceProgramV17(s),null);assert.notEqual(prepareSourceProgramV17(s),analog);
   const key=programCodeKeyV17(s.program,s.robot);s.program.codeDrafts[key]={text:legacy.source,generatedFrom:''};assert.equal(prepareSourceProgramV17(s).source,legacy.source);
   assert.equal(compileSourceProgramV17(legacy.source,'cpp',{robot:s.robot}).ok,true);assert.equal(stepSourceProgramV17(s,1/120).error,null);assert.deepEqual(s.sim.programRuntime.serial,['1']);
-  assert.equal(compileSourceProgramV17(analog.source.replace('>= 512','>= 613'),'cpp',{robot:s.robot}).ok,false,'unrecognized edits to support helpers remain fail-closed');
+  assert.equal(compileSourceProgramV17(analog.source.replace('sensors.line(', 'sensors.unknownLine('),'cpp',{robot:s.robot}).ok,false,'an unsupported sensor command must fail closed');
 
   const numeric=project();numeric.program=normalizeProgramV14({mode:'cpp',control:'simple',workspace:workspace('simple')});numeric.sim.lineReflectance[0]=.25;numeric.sim.lineAnalog[0]=256;numeric.sim.running=true;
   const reflection=prepareSourceProgramV17(numeric);assert.equal(reflection.ok,true);assert.equal(stepSourceProgramV17(numeric,1/120).error,null);assert.equal(numeric.sim.programRuntime.serial[0],'256');

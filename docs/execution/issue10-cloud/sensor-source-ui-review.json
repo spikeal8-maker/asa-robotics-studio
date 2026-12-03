@@ -1,0 +1,144 @@
+{
+  "review": "Issue10 SENSOR source/constructor proposal",
+  "reviewer": "independent /root/reviewer",
+  "verdict": "SCOPED_CODE_AND_EVIDENCE_PASS",
+  "baseCommit": "2b065f5b2f684e87136f0a763139ceacf243c992",
+  "handoff": {
+    "path": "/workspace/scratch/1433fe7b14d1/studio-next-sensors/.openai/.local/spatial-sensor-program-v29/handoff.json",
+    "sha256": "fc56676bb71ff7753aa138b59af82d477322f2dc0c5de6ec375e1d705daaab77"
+  },
+  "sourceAndQaBindings": [
+    {
+      "path": "src/program-simple-code-v16.js",
+      "bytes": 4374,
+      "sha256": "2ab8fa0d4395a7fc657bde42f73f2a81a642cd9feeba09d4354ebf51cf0a551f"
+    },
+    {
+      "path": "src/program-source-bridge-v17.js",
+      "bytes": 7856,
+      "sha256": "ce9578d37847bc771256cd1db4aaf4f350a17896cb6520803c49f9eac8bc5f4f"
+    },
+    {
+      "path": "src/program-source-compiler-v17.js",
+      "bytes": 32455,
+      "sha256": "6cfef3905730b52bd9c6d789d09f992acd2115ec2ed3056b2158b209d68ecd46"
+    },
+    {
+      "path": "src/sensor-layout-v27.js",
+      "bytes": 13460,
+      "sha256": "68f5b7e23c83dc8091888df7f70c971c1d49ea2f9f641675f073095c08ebda86"
+    },
+    {
+      "path": "src/sensor-program-v29.js",
+      "bytes": 10320,
+      "sha256": "82414328ab152d5486b5fa22e357d929b5721d51e5f915f2a326e4f8ea17b332"
+    },
+    {
+      "path": "src/sensor-layout-ui-v29.js",
+      "bytes": 7347,
+      "sha256": "4edb41aa2b572710c13eccbb4ce715f6e64def88f712867623d3f2122b17b288"
+    },
+    {
+      "path": "qa/spatial-sensor-program-v29.test.mjs",
+      "bytes": 18372,
+      "sha256": "071100964c3af238331d8e2ed7b72fba783845ef557792d07fdedc82f8d142f9"
+    },
+    {
+      "path": "qa/sensor-layout-ui-v29.test.mjs",
+      "bytes": 9842,
+      "sha256": "c1a79f20e9e29639e3a40bc789402170141ea315bf0300ce34954c64e63b6a75"
+    },
+    {
+      "path": "assets/validation/spatial-sensors-v27.json",
+      "bytes": 10872,
+      "sha256": "a19b76d330bcc383778ab25135f48e5854ec044275d59242234957b477c0cb53"
+    },
+    {
+      "path": "assets/validation/spatial-sensor-program-v29.json",
+      "bytes": 9639,
+      "sha256": "d27ab9857f773cd227feacb7b591d562bb42a427a2de3b15a206148b57a1414c"
+    },
+    {
+      "path": "assets/validation/sensor-layout-ui-v29.json",
+      "bytes": 5324,
+      "sha256": "3d2711058ad2dbead9f1770cd39c0f6f9e6d68f239663323db4eaf70da97e9a5"
+    },
+    {
+      "path": "assets/validation/text-runtime-v17.json",
+      "bytes": 14663,
+      "sha256": "3967dbbf6a59e6e81c957a7912c6b5033618af0ce4e8db42738cb3b7c5f4b5bb"
+    },
+    {
+      "path": "assets/validation/analog-sensor-v18.json",
+      "bytes": 7168,
+      "sha256": "3d6b8239e596bad081f320b290c1ad3021256106b5db33ede3e0e0caa59eb0e5"
+    }
+  ],
+  "verification": {
+    "artifactMismatches": [],
+    "reports": [
+      {
+        "path": "assets/validation/spatial-sensors-v27.json",
+        "passed": 15,
+        "failed": 0,
+        "bindings": 11,
+        "stale": []
+      },
+      {
+        "path": "assets/validation/spatial-sensor-program-v29.json",
+        "passed": 11,
+        "failed": 0,
+        "bindings": 12,
+        "stale": []
+      },
+      {
+        "path": "assets/validation/sensor-layout-ui-v29.json",
+        "passed": 8,
+        "failed": 0,
+        "bindings": 6,
+        "stale": []
+      },
+      {
+        "path": "assets/validation/text-runtime-v17.json",
+        "passed": 29,
+        "failed": 0,
+        "bindings": 50,
+        "stale": []
+      },
+      {
+        "path": "assets/validation/analog-sensor-v18.json",
+        "passed": 13,
+        "failed": 0,
+        "bindings": 15,
+        "stale": []
+      }
+    ],
+    "reportedChecks": 76,
+    "reportBindings": 94,
+    "preservedPaths": 36,
+    "preservationMismatches": [],
+    "legacyCompleteCppVariantsByteEqual": 16,
+    "reviewerReranSuites": false
+  },
+  "assessment": [
+    "Stable 0–7 range IDs and explicit primary index8 do not depend on install order. Rear line slots3/4 retain the uninstalled front-index2 gap.",
+    "Compiler argument mapping and allowlist cover exact generated spatial helpers; unknown or tampered hardware helper bodies fail closed. Cache key includes normalized layout dependencies and is bounded to32 entries.",
+    "Bridge retains scalar legacy no-argument and front aliases, HC9/10 and PING SIG9. Explicit empty channel maps do not fall back to another sensor. Missing selected channels and unrelated pulse/pin pairs are rejected.",
+    "Spatial observations read sampled model values, preserve original manipulator path and do not query or step scene physics. Fallback999 remains a program fallback rather than a measurement.",
+    "Portable C++ defines complete actual per-channel pin dispatch and guards absent line indices; PING uses one bidirectional pin and actual rear pinsA3/A4. Existing16 no-layout support variants remain byte-identical to base outputs.",
+    "Staged constructor helper never mutates robot; native selects preserve focus, refresh only proposal result, and explicit Apply is disabled for pin exhaustion, collision or unsupported mount. Imported strings are escaped.",
+    "Proposal preserves surviving stable IDs, mixed types, connected=false and still-free authored pins before assigning new pins; changes requiring reassignment are displayed as proposal before explicit Apply.",
+    "Source/core evidence invokes real interpreters and actual observations, generated C++ g++ harness, native DOM controls and real model-envelope guard. Original upstream runtime, controller/main, shared Blocks runtime, physical model and fabrication inputs are unchanged in this slice."
+  ],
+  "findings": [],
+  "integrationNotes": [
+    "The integration contract calls the future block selector SENSOR; current controller used CHANNEL. Treat field naming as the controller-owned adapter contract and verify exact actual generator/evaluator path.",
+    "The constructor/import/Run guard and Electronics display findings at11486eb remain independent open P2s until their respective fixes are reviewed.",
+    "Root owns source-runtime signatures/observations, Blocks selector/pin aliases, full-project transport, HUD, and actual user journeys."
+  ],
+  "limits": [
+    "No full repository gate, exact integration CI, browser/touch geometry, final release or owner acceptance assertion.",
+    "No physical mounting/manufacturing/calibration/multi-ultrasonic-crosstalk verification.",
+    "g++ and interpreter tests do not establish physical firmware performance or measured voltages."
+  ]
+}

@@ -12,5 +12,5 @@ export function fakeDom(){
   }
   doc=new Node();doc.hidden=false;doc.createElement=()=>new Node();const window=new Node();window.devicePixelRatio=1;
   Object.assign(globalThis,{document:doc,window,requestAnimationFrame:fn=>{const id=++serial;frames.set(id,fn);return id;},cancelAnimationFrame:id=>frames.delete(id),ResizeObserver:class{constructor(fn){this.fn=fn;resizes.push(this);}observe(){}disconnect(){this.disconnected=true;}},IntersectionObserver:class{constructor(fn){this.fn=fn;intersections.push(this);}observe(){}disconnect(){this.disconnected=true;}}});
-  return{Node,frames,resizes,intersections,doc,step(){now+=160;const work=[...frames.values()];frames.clear();work.forEach(fn=>fn(now));},restore(){for(const[k,v]of before){if(v.own)globalThis[k]=v.value;else delete globalThis[k];}}};
+  return{Node,frames,resizes,intersections,doc,now:()=>now,step(){now+=160;const work=[...frames.values()];frames.clear();work.forEach(fn=>fn(now));},restore(){for(const[k,v]of before){if(v.own)globalThis[k]=v.value;else delete globalThis[k];}}};
 }

@@ -61,7 +61,7 @@ check('explicit code generation fills a new editor and preserves its text after 
 check('legacy source fallback and saved drafts, including deliberately empty drafts, remain intact',()=>{
  for(const mode of ['cpp','python'])for(const blank of [false,true]){
   const s=state({mode,robot:mobile(),blank,workspace:templateProgramV19('square')});s.sim.running=false;
-  if(!blank){const legacy=sourceEditor(s);try{assert.equal(legacy.area.value,generateProgramCodeV14(s.program,s.robot,mode));}finally{legacy.dispose();}}
+  if(!blank){const legacy=sourceEditor(s);try{assert.equal(legacy.area.value,generateProgramCodeV14(s.program,s.robot,mode,{runtimeOnly:true}));}finally{legacy.dispose();}}
   for(const text of ['',mode==='cpp'?'void setup(){Serial.println(731);}':'print(731)']){s.program.codeDrafts[programCodeKeyV17(s.program,s.robot)]={text,generatedFrom:'owner'};const h=sourceEditor(s);try{assert.equal(h.area.value,text);assert.equal(prepareSourceProgramV17(s).source,text);h.editor.flush();assert.equal(s.program.codeDrafts[programCodeKeyV17(s.program,s.robot)].text,text);}finally{h.dispose();}}
  }
 });
@@ -70,8 +70,8 @@ check('installed capabilities select only actual sensor commands and both refere
  const none=arm(),all=arm({distance:true,color:true,keyboard:true,pointer:true}),distance=arm({distance:true});
  assert.deepEqual(programSensorCapabilitiesV20(none),{distance:false,color:false,keyboard:false,pointer:false,reflection:false,line:false,motor:false});
  assert.ok(!programCategoriesV16('simple',none).includes('sensors'));assert.ok(programCategoriesV16('simple',all).includes('sensors'));
- assert.deepEqual(native.scratchCategoryTypesV16('sensors','simple',none),['asa_millis','asa_serial_print']);
- assert.deepEqual(native.scratchCategoryTypesV16('sensors','simple',distance),['robot_distance','asa_millis','asa_serial_print']);
+ assert.deepEqual(native.scratchCategoryTypesV16('sensors','simple',none),['asa_millis','asa_serial_print','asa_serial_available','asa_serial_read']);
+ assert.deepEqual(native.scratchCategoryTypesV16('sensors','simple',distance),['robot_distance','asa_millis','asa_serial_print','asa_serial_available','asa_serial_read']);
  for(const mode of ['cpp','python']){
   const installed=programCommandReferenceV17('simple',mode,all),absent=programCommandReferenceV17('simple',mode,none);
   for(const id of ['distance','color','key_pressed','pointer_x','pointer_y']){assert.ok(installed.some(entry=>entry.id===id),id);assert.ok(!absent.some(entry=>entry.id===id),id);}

@@ -133,11 +133,14 @@ test('all four camera buttons frame or follow the real scene without changing au
   for(const action of ['camera-top','camera-perspective','camera-follow','fit']){
    h.action(action);const stats=h.view.getRenderStats();cameraStates[action]={position:stats.cameraPosition,target:stats.cameraTarget};
    if(action==='camera-follow'){
-    const expected=robotFieldCameraPoseV26(h.state),previousSim={...h.state.sim};assert.equal(stats.cameraPreset,'follow');
+    const expected=robotFieldCameraPoseV26(h.state,'follow'),previousSim={...h.state.sim};assert.equal(stats.cameraPreset,'follow');
     stats.cameraTarget.forEach((value,i)=>near(value,expected.target[i]));stats.cameraPosition.forEach((value,i)=>near(value,expected.position[i]));
     // N2 explicitly frames from behind and above, looking ahead of the robot.
     // The old exact-centre target was superseded; geometry and yaw invariants
     // below remain independent of the production pose helper.
+    // The chase camera looks along the centreline at a shallow downward angle.
+    near(stats.cameraPosition[0],h.state.sim.x);
+    assert.ok(stats.cameraPosition[1]-stats.cameraTarget[1]<(stats.cameraPosition[2]-stats.cameraTarget[2])*.5);
     near(stats.cameraTarget[0],h.state.sim.x);assert.ok(stats.cameraTarget[2]<h.state.sim.z);assert.ok(stats.cameraTarget[1]>h.state.sim.y);assert.ok(stats.cameraPosition[2]>h.state.sim.z);assert.ok(stats.cameraPosition[1]>stats.cameraTarget[1]);
     Object.assign(h.state.sim,{x:previousSim.x+.4,y:previousSim.y+.2,z:previousSim.z-.3,yaw:Math.PI/2});h.view.setState(h.state);h.step();const moved=h.view.getRenderStats();
     for(const key of ['cameraTarget','cameraPosition']){

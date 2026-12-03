@@ -25,6 +25,9 @@ export class CanvasSceneRenderer {
     this.renderWidth = 1; this.renderHeight = 1; this.scale = 1;
     this.cache = new WeakMap(); this.lightingCache = new WeakMap(); this.textureCache = new WeakMap(); this.paletteCache = new Map();
     this.transparent = []; this.lines = []; this.linePool = []; this.lineJobs = []; this.overlay = [];
+    // Opaque faces are rasterized immediately. Reuse their one synchronous
+    // submission record; queued transparent and overlay faces keep owned data.
+    this.opaqueTriangle = {};
     this.projected = new Float64Array(256);
     this.vp = new THREE.Matrix4(); this.mvp = new THREE.Matrix4();
     this.normalMatrix = new THREE.Matrix3();
@@ -251,10 +254,11 @@ export class CanvasSceneRenderer {
           }
         }
         const uv = data.uv;
-        const f = { x0: ax, y0: ay, z0: p[a + 2], q0: p[a + 5], l0: la, u0: texture ? uv?.getX(ia) || 0 : 0, v0: texture ? uv?.getY(ia) || 0 : 0,
-          x1: bx, y1: by, z1: p[b0 + 2], q1: p[b0 + 5], l1: lb, u1: texture ? uv?.getX(ib) || 0 : 0, v1: texture ? uv?.getY(ib) || 0 : 0,
-          x2: cx, y2: cy, z2: p[c + 2], q2: p[c + 5], l2: lc, u2: texture ? uv?.getX(ic) || 0 : 0, v2: texture ? uv?.getY(ic) || 0 : 0,
-          depth: (p[a + 3] + p[b0 + 3] + p[c + 3]) / 3, state };
+        const f = transparency || !state.depthTest ? {} : this.opaqueTriangle;
+        f.x0 = ax; f.y0 = ay; f.z0 = p[a + 2]; f.q0 = p[a + 5]; f.l0 = la; f.u0 = texture ? uv?.getX(ia) || 0 : 0; f.v0 = texture ? uv?.getY(ia) || 0 : 0;
+        f.x1 = bx; f.y1 = by; f.z1 = p[b0 + 2]; f.q1 = p[b0 + 5]; f.l1 = lb; f.u1 = texture ? uv?.getX(ib) || 0 : 0; f.v1 = texture ? uv?.getY(ib) || 0 : 0;
+        f.x2 = cx; f.y2 = cy; f.z2 = p[c + 2]; f.q2 = p[c + 5]; f.l2 = lc; f.u2 = texture ? uv?.getX(ic) || 0 : 0; f.v2 = texture ? uv?.getY(ic) || 0 : 0;
+        f.depth = (p[a + 3] + p[b0 + 3] + p[c + 3]) / 3; f.state = state;
         if (nearA < 0 || nearB < 0 || nearC < 0) this.clipNear(f, [ia, ib, ic], data, transparency);
         else this.submitTriangle(f, transparency);
       }
@@ -418,13 +422,17 @@ export class CanvasSceneRenderer {
     // Clip screen-space lines before stepping, so a close camera never produces
     // millions of DDA samples for a single off-screen grid segment.
     let t0 = 0, t1 = 1;
-    for (const [p, q] of [[-dx, line.x0], [dx, w - 1 - line.x0], [-dy, line.y0], [dy, h - 1 - line.y0]]) {
+    // Keep the identical Liang–Barsky tests and order without allocating five
+    // short arrays for each of the tens of thousands of CAD outline segments.
+    for (let edge = 0; edge < 4; edge++) {
+      const p = edge < 2 ? (edge === 0 ? -dx : dx) : (edge === 2 ? -dy : dy);
+      const q = edge === 0 ? line.x0 : edge === 1 ? w - 1 - line.x0 : edge === 2 ? line.y0 : h - 1 - line.y0;
       if (p === 0) { if (q < 0) return; continue; }
       const t = q / p; if (p < 0) t0 = Math.max(t0, t); else t1 = Math.min(t1, t);
     }
     if (t0 > t1) return;
     const sx = line.x0 + dx * t0, sy = line.y0 + dy * t0, ex = line.x0 + dx * t1, ey = line.y0 + dy * t1;
-    const samples = Math.max(1, Math.ceil(Math.max(Math.abs(ex - sx), Math.abs(ey - sy)))), radius = Math.max(.55, line.width / 2);
+    const samples = Math.max(1, Math.ceil(Math.max(Math.abs(ex - sx), Math.abs(ey - sy)))), radius = Math.max(.55, line.width / 2), coverageRadius = radius + .5;
     for (let i = 0; i <= samples; i++) {
       const f = i / samples, x = sx + (ex - sx) * f, y = sy + (ey - sy) * f, t = t0 + (t1 - t0) * f;
       const z = line.z0 + (line.z1 - line.z0) * t - line.bias;
@@ -435,7 +443,12 @@ export class CanvasSceneRenderer {
         // reusing the centreline z can paint a ring over a low object's edge.
         const plane=line.depthPlane,pixelZ=plane?plane.dx*(px+.5)+plane.dy*(py+.5)+plane.offset-line.bias:z;
         const pi = py * w + px; if (line.depthTest && pixelZ > this.depth[pi] + line.tolerance) continue;
-        const cover = Math.max(0, Math.min(1, radius + .5 - Math.hypot(px + .5 - x, py + .5 - y))), alpha = cover * line.opacity;
+        const offsetX = px + .5 - x, offsetY = py + .5 - y;
+        // Points outside this square have exactly zero circular AA coverage.
+        // The covered pixels still use the same hypot and byte blending, so
+        // neither the physical width nor a visible edge pixel is discarded.
+        if (Math.abs(offsetX) >= coverageRadius || Math.abs(offsetY) >= coverageRadius) continue;
+        const cover = Math.max(0, Math.min(1, coverageRadius - Math.hypot(offsetX, offsetY))), alpha = cover * line.opacity;
         if (!alpha) continue; const pp = pi * 4, inv = 1 - alpha;
         this.pixels[pp] = line.r * alpha + this.pixels[pp] * inv; this.pixels[pp + 1] = line.g * alpha + this.pixels[pp + 1] * inv; this.pixels[pp + 2] = line.b * alpha + this.pixels[pp + 2] * inv;
       }
@@ -471,6 +484,6 @@ export class CanvasSceneRenderer {
     this.context.putImageData(this.imageData, 0, 0);
   }
 
-  dispose() { this.transparent.length = 0; this.lines.length = 0; this.linePool.length = 0; this.lineJobs.length = 0; this.overlay.length = 0; this.cache = new WeakMap(); this.lightingCache = new WeakMap(); this.textureCache = new WeakMap(); this.paletteCache.clear(); }
+  dispose() { this.transparent.length = 0; this.lines.length = 0; this.linePool.length = 0; this.lineJobs.length = 0; this.overlay.length = 0; this.opaqueTriangle = {}; this.cache = new WeakMap(); this.lightingCache = new WeakMap(); this.textureCache = new WeakMap(); this.paletteCache.clear(); }
   forceContextLoss() {}
 }

@@ -1,0 +1,387 @@
+{
+  "schemaVersion": 1,
+  "task": "Issue10 SENSOR source and constructor proposal v29",
+  "capturedAt": "2026-12-03T10:10:15.465889+00:00",
+  "status": "FROZEN_FOR_INDEPENDENT_REVIEW",
+  "baseCommit": "2b065f5b2f684e87136f0a763139ceacf243c992",
+  "branch": "issue10/spatial-sensors",
+  "worktree": "/workspace/scratch/1433fe7b14d1/studio-next-sensors",
+  "ownedPaths": [
+    "src/program-simple-code-v16.js",
+    "src/program-source-bridge-v17.js",
+    "src/program-source-compiler-v17.js",
+    "src/sensor-layout-v27.js",
+    "src/sensor-program-v29.js",
+    "src/sensor-layout-ui-v29.js",
+    "qa/spatial-sensor-program-v29.test.mjs",
+    "qa/sensor-layout-ui-v29.test.mjs",
+    "assets/validation/spatial-sensors-v27.json",
+    "assets/validation/spatial-sensor-program-v29.json",
+    "assets/validation/sensor-layout-ui-v29.json",
+    "assets/validation/text-runtime-v17.json",
+    "assets/validation/analog-sensor-v18.json"
+  ],
+  "artifacts": [
+    {
+      "path": "src/program-simple-code-v16.js",
+      "bytes": 4374,
+      "sha256": "2ab8fa0d4395a7fc657bde42f73f2a81a642cd9feeba09d4354ebf51cf0a551f"
+    },
+    {
+      "path": "src/program-source-bridge-v17.js",
+      "bytes": 7856,
+      "sha256": "ce9578d37847bc771256cd1db4aaf4f350a17896cb6520803c49f9eac8bc5f4f"
+    },
+    {
+      "path": "src/program-source-compiler-v17.js",
+      "bytes": 32455,
+      "sha256": "6cfef3905730b52bd9c6d789d09f992acd2115ec2ed3056b2158b209d68ecd46"
+    },
+    {
+      "path": "src/sensor-layout-v27.js",
+      "bytes": 13460,
+      "sha256": "68f5b7e23c83dc8091888df7f70c971c1d49ea2f9f641675f073095c08ebda86"
+    },
+    {
+      "path": "src/sensor-program-v29.js",
+      "bytes": 10320,
+      "sha256": "82414328ab152d5486b5fa22e357d929b5721d51e5f915f2a326e4f8ea17b332"
+    },
+    {
+      "path": "src/sensor-layout-ui-v29.js",
+      "bytes": 7347,
+      "sha256": "4edb41aa2b572710c13eccbb4ce715f6e64def88f712867623d3f2122b17b288"
+    },
+    {
+      "path": "qa/spatial-sensor-program-v29.test.mjs",
+      "bytes": 18372,
+      "sha256": "071100964c3af238331d8e2ed7b72fba783845ef557792d07fdedc82f8d142f9"
+    },
+    {
+      "path": "qa/sensor-layout-ui-v29.test.mjs",
+      "bytes": 9842,
+      "sha256": "c1a79f20e9e29639e3a40bc789402170141ea315bf0300ce34954c64e63b6a75"
+    },
+    {
+      "path": "assets/validation/spatial-sensors-v27.json",
+      "bytes": 10872,
+      "sha256": "a19b76d330bcc383778ab25135f48e5854ec044275d59242234957b477c0cb53"
+    },
+    {
+      "path": "assets/validation/spatial-sensor-program-v29.json",
+      "bytes": 9639,
+      "sha256": "d27ab9857f773cd227feacb7b591d562bb42a427a2de3b15a206148b57a1414c"
+    },
+    {
+      "path": "assets/validation/sensor-layout-ui-v29.json",
+      "bytes": 5324,
+      "sha256": "3d2711058ad2dbead9f1770cd39c0f6f9e6d68f239663323db4eaf70da97e9a5"
+    },
+    {
+      "path": "assets/validation/text-runtime-v17.json",
+      "bytes": 14663,
+      "sha256": "3967dbbf6a59e6e81c957a7912c6b5033618af0ce4e8db42738cb3b7c5f4b5bb"
+    },
+    {
+      "path": "assets/validation/analog-sensor-v18.json",
+      "bytes": 7168,
+      "sha256": "3d6b8239e596bad081f320b290c1ad3021256106b5db33ede3e0e0caa59eb0e5"
+    }
+  ],
+  "artifactBytes": 151692,
+  "patch": {
+    "path": "source.patch",
+    "sha256": "ff677b8bd5de42ee4af33c77bf04f4ff511afd3888d10b299d6050347c1aac04",
+    "bytes": 84724
+  },
+  "reports": [
+    {
+      "path": "assets/validation/spatial-sensors-v27.json",
+      "passed": 15,
+      "failed": 0,
+      "sourceBindings": 11,
+      "stale": []
+    },
+    {
+      "path": "assets/validation/spatial-sensor-program-v29.json",
+      "passed": 11,
+      "failed": 0,
+      "sourceBindings": 12,
+      "stale": []
+    },
+    {
+      "path": "assets/validation/sensor-layout-ui-v29.json",
+      "passed": 8,
+      "failed": 0,
+      "sourceBindings": 6,
+      "stale": []
+    },
+    {
+      "path": "assets/validation/text-runtime-v17.json",
+      "passed": 29,
+      "failed": 0,
+      "sourceBindings": 50,
+      "stale": []
+    },
+    {
+      "path": "assets/validation/analog-sensor-v18.json",
+      "passed": 13,
+      "failed": 0,
+      "sourceBindings": 15,
+      "stale": []
+    }
+  ],
+  "checksPassed": 76,
+  "checksFailed": 0,
+  "sourceBindingMismatches": [],
+  "preserved": [
+    {
+      "path": "src/main.js",
+      "sha256": "d3826114b164f404765d9dc64b6200f2b44941130e432b9a43bf9c082987da4a",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "src/program-runtime-v14.js",
+      "sha256": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "src/program-source-runtime-v17.js",
+      "sha256": "b2618d0ede89c41076ef9503bbe8b56fe14fffc92fa468871be597707acd1e5b",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "src/manipulator-inputs-v20.js",
+      "sha256": "9f469f2fd3993558c55ce9b84e01cbb55bf474fea4cd2dfc51a96207bb344be3",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "src/robot-model.js",
+      "sha256": "75831dccae7dae025e4d35d11892debf8f368f355e92454cc50ff799395cb528",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "src/physics.js",
+      "sha256": "d47af5746eb9f698393b138156cd3fab73b302c4c3bbd96411871dd56f4e417f",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "src/line-sensor-v18.js",
+      "sha256": "9f51fbd708ba1089374e970933e78a9f28a65933a62589ad1ce897d7c7ad0e06",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "src/robot-contact-v15.js",
+      "sha256": "6c53490d3f9227a95f8b84ddd7f4315d67577032e24062a123bcc1992eec4a9f",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "src/project-file-v26.js",
+      "sha256": "4d49184235d6908ca80e9605cd88e3945d977eeae6902bf93cf0c027bb7d0b6b",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "qa/build-text-runtime-v17.mjs",
+      "sha256": "6d2f7aa024271588ff6258a041b987c14ae7aa77181cb1d18a3d70042629f86b",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "assets/asa-lab-v17/text-runtime/source/arduino-adc-observation.ts",
+      "sha256": "c7481b5a9e86295e6d745f3addf56184fe123a1ecec6917af87f7cb9141e801c",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "assets/asa-lab-v17/text-runtime/source/arduino-program-runtime.ts",
+      "sha256": "9b65e95294b0840042675f36acbe333d1230e521ba032fe856f6c94ba3c153ca",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "assets/asa-lab-v17/text-runtime/source/arduino-pulse-runtime.ts",
+      "sha256": "70b08fe57a0b680e0d807eb3bfbe532465a88819e7c707e81e3ae711884138bd",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "assets/asa-lab-v17/text-runtime/source/arduino-random.ts",
+      "sha256": "603c8e1ffcf9b9464e9308830bd213a6b94999f9816cc9939dbe159f008cc160",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "assets/asa-lab-v17/text-runtime/source/arduino-runtime-history.ts",
+      "sha256": "6e007309045cb6618296885baa2484f14d2e2c66ea56f2a13f3f8af10ea44a35",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "assets/asa-lab-v17/text-runtime/source/arduino-serial-runtime.ts",
+      "sha256": "51667aed3794ba5466d8e9a6cf2e821502b7e983ae9eab25f2a7f05b9709dcdf",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "assets/asa-lab-v17/text-runtime/source/arduino-servo-runtime.ts",
+      "sha256": "72b474371d5ddd40957ad99fdb0a2beb7a24c4d580b0f488f1d53870dba27db0",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "assets/asa-lab-v17/text-runtime/source/arduino-stable-loop.ts",
+      "sha256": "95756c370067d347c52a9798b0e9def1511dfb972b6f9e8c26a13d35701c36d0",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "assets/asa-lab-v17/text-runtime/source/arduino-switch-syntax.ts",
+      "sha256": "d11bf27e95337116e0e1e84760a2e2b826e294c24356b37a73e8696a864fd590",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "assets/asa-lab-v17/text-runtime/source/arduino-user-functions.ts",
+      "sha256": "67cc890dfdb7cb25f4f0c89b2475fddc0c5906801f025fdda6b2358d9ae82fbd",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "assets/asa-lab-v17/text-runtime/source/arduino-values.ts",
+      "sha256": "a6524621d99a99802e990ff28f26bce151d4e824e063a843af06fa0e6357dcff",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "assets/asa-lab-v17/text-runtime/source/arduino-waveform-runtime.ts",
+      "sha256": "8ec020f9b1dbd8eb24d94e397ccdd50953be96e7ba43b7883592ad09ada40ae0",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "assets/asa-lab-v17/text-runtime/source/models/device-model.ts",
+      "sha256": "4047a80a18cd0faae675825ce63eaa5902c7bef44fe75ff7c20a7e76b83e3884",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "src/asa-runtime-v17/arduino-adc-observation.js",
+      "sha256": "60b5c4a51c6bf7b3c183fdddff798fafac06761fb0789e49882a25c9b77aca82",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "src/asa-runtime-v17/arduino-program-runtime.js",
+      "sha256": "051ebb2d0f96cb2df88390e1bfcda3fc10cfc527577c125e464a9079fac06b1e",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "src/asa-runtime-v17/arduino-pulse-runtime.js",
+      "sha256": "86455820c172a5f368004cc19c57e0a49df7f55070984300d1bf905ca3cac2f9",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "src/asa-runtime-v17/arduino-random.js",
+      "sha256": "9dae7b14a92b2fe4bc339fd99c4f240586997a44b75c2d400b2e5ac90b4d32d4",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "src/asa-runtime-v17/arduino-runtime-history.js",
+      "sha256": "1d701cc3eb996052bb5246d0242400ddb5247737a79ef419b9392b90d240c173",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "src/asa-runtime-v17/arduino-serial-runtime.js",
+      "sha256": "5eebdef1a2b725d6f154e315b585ce737d36ee776bcf08455589b8245be8a845",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "src/asa-runtime-v17/arduino-servo-runtime.js",
+      "sha256": "661ae6a66d95b67f78cce7b9047d998a40c3956b534312eb696d72d05e513abf",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "src/asa-runtime-v17/arduino-stable-loop.js",
+      "sha256": "286ec2bf0aaf6f80961d69d6317b90784cfec7a3c54a1fa7a40edf5433af834e",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "src/asa-runtime-v17/arduino-switch-syntax.js",
+      "sha256": "de461d5c40b2c469ae22e9320c919a22bd376c8a7f781356dab756d4cf5b739d",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "src/asa-runtime-v17/arduino-user-functions.js",
+      "sha256": "7fa12ff41cc6d53db0e71c8bdd22fba0b8e77de7c2d8599d003eadd74abde090",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "src/asa-runtime-v17/arduino-values.js",
+      "sha256": "98568c93b95b74e86ec06309cd2b99335389ba66f9bccb2bc2e57d59ae1337f4",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "src/asa-runtime-v17/arduino-waveform-runtime.js",
+      "sha256": "671f960633e0acd155330dbf88e3e27a13cc2d816fd7e94a4570d474dac7efc8",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "src/asa-runtime-v17/models/device-model.js",
+      "sha256": "2536207dbb9af9bef80d91e4009f2ca1383d3e80e4f77eed11c57579f018834c",
+      "byteIdenticalToBase": true
+    }
+  ],
+  "evidence": [
+    {
+      "path": "preflight-classification.json",
+      "bytes": 648,
+      "sha256": "2f6636c6b9c859f4b29a802675fa68e7d84922222ebe574a477d319856b95c71"
+    },
+    {
+      "path": "plan-verification.log",
+      "bytes": 6569,
+      "sha256": "6026999e91b054dfbe59cbda3c0937c3b492286da29f9ae0b4baae3fc8afc392"
+    },
+    {
+      "path": "staged-diff-check.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "final-focused.log",
+      "bytes": 3660,
+      "sha256": "5e12bb673446ea41c65a971b624db734bfd459fc13efc6a0a715908df343e29f"
+    },
+    {
+      "path": "final-source-runtime.log",
+      "bytes": 4402,
+      "sha256": "000d1d9114224d66282eefb8cd7bf29ea1c69ef61af4c230800c31fdaa78f49f"
+    },
+    {
+      "path": "final-analog.log",
+      "bytes": 1473,
+      "sha256": "b31b231ed113280ac5d5992c107c6ceee99297afd48b1452db13e82b750fee9d"
+    },
+    {
+      "path": "final-upstream-check.log",
+      "bytes": 50,
+      "sha256": "614d34985240c18eee638cd64eb44ad8bc51f00dbd912ea7b15784501d4e72b6"
+    },
+    {
+      "path": "integration-contract.md",
+      "bytes": 4780,
+      "sha256": "07b3ace0e75a23fb636e90dd90ae4a113805337fa9471c75983a93b162f12f56"
+    },
+    {
+      "path": "source.patch",
+      "bytes": 84724,
+      "sha256": "ff677b8bd5de42ee4af33c77bf04f4ff511afd3888d10b299d6050347c1aac04"
+    }
+  ],
+  "contextOnly": {
+    "path": "docs/delivery/surfaces.json",
+    "sha256": "dfdc17ab688e90a5577879d4ff0e46f92d9765326fbb47750986eeb87975b8aa",
+    "classified": "known root-owned copy for registration/preflight; not staged/not part of source commit",
+    "preservedBefore": "surfaces-before-controller-copy.json"
+  },
+  "plan": "PLAN_VALID including the separately classified controller map copy; no release admission",
+  "testDetails": {
+    "final-focused.log": "33 PASS before the final legacy bridge addition; current core15 and UI8 source bindings unchanged, source10 superseded by final-source-runtime.log",
+    "final-source-runtime.log": "40 PASS: source11 + adjacent text29, including actual old scalar host, both language engines and eight manipulator physical task combinations",
+    "final-analog.log": "13 PASS existing AO/DO/read pin/source and generated C++",
+    "final-upstream-check.log": "13 original TS and generated port files verified, no upstream mutation"
+  },
+  "priorHarnessCorrections": "Initial new QA used result.runtime instead of actual engine result.state and omitted Serial.begin in its C++ fixtures; corrected to the real runtime contract, not product changes. Early failed results are superseded by final logs.",
+  "remaining": [
+    "Independent review and local commit/push",
+    "Root Blocks/source-runtime/capability/constructor/import/HUD integration",
+    "Actual native browser actions and 320px geometry",
+    "Physical sensor mount fabrication, calibration and multi-transducer crosstalk",
+    "Full final gate, exact-SHA CI, main/Sites publication and owner acceptance"
+  ]
+}

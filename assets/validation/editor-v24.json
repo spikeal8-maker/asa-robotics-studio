@@ -1,8 +1,8 @@
 {
   "revision": 24,
   "suite": "editor-v24",
-  "passed": 34,
-  "failed": 8,
+  "passed": 42,
+  "failed": 0,
   "reports": [
     "assets/validation/program-editor-v24.json",
     "assets/validation/source-diagnostics-v24.json"
@@ -10,28 +10,23 @@
   "checks": [
     {
       "name": "actual campus loader preserves independent drafts when selecting a blocks example",
-      "passed": false,
-      "error": "normalizePreviewCamerasV26 is not defined"
+      "passed": true
     },
     {
       "name": "actual campus loader preserves independent drafts when selecting a python example",
-      "passed": false,
-      "error": "normalizePreviewCamerasV26 is not defined"
+      "passed": true
     },
     {
       "name": "actual campus loader preserves independent drafts when selecting a cpp example",
-      "passed": false,
-      "error": "normalizePreviewCamerasV26 is not defined"
+      "passed": true
     },
     {
       "name": "actual campus loader preserves the active Arduino graph before opening a simple field lesson",
-      "passed": false,
-      "error": "normalizePreviewCamerasV26 is not defined"
+      "passed": true
     },
     {
       "name": "actual campus loader restores the target robot bank and loadKit returns both families without draft loss",
-      "passed": false,
-      "error": "normalizePreviewCamerasV26 is not defined"
+      "passed": true
     },
     {
       "name": "actual campus loader creates an independent program for a robot family with no saved bank",
@@ -39,13 +34,11 @@
     },
     {
       "name": "actual campus loader rejects an oversized generated draft atomically for same-family",
-      "passed": false,
-      "error": "Got unwanted exception: the owner project can be reopened before the attempted replacement\nActual message: \"normalizePreviewCamerasV26 is not defined\""
+      "passed": true
     },
     {
       "name": "actual campus loader rejects an oversized generated draft atomically for saved-arm-family",
-      "passed": false,
-      "error": "Got unwanted exception: the owner project can be reopened before the attempted replacement\nActual message: \"normalizePreviewCamerasV26 is not defined\""
+      "passed": true
     },
     {
       "name": "actual full-task action covers every catalog example and selected source while preserving the other family banks",
@@ -53,8 +46,7 @@
     },
     {
       "name": "all nine historical arm field tasks preserve the target bank and load the selected source without replacing other graphs",
-      "passed": false,
-      "error": "normalizePreviewCamerasV26 is not defined"
+      "passed": true
     },
     {
       "name": "actual full-task repairs missing mandatory mobile parts before accepting the prepared assembly",
@@ -186,27 +178,27 @@
     }
   ],
   "sourceSha256": {
-    "src/main.js": "d3826114b164f404765d9dc64b6200f2b44941130e432b9a43bf9c082987da4a",
-    "src/program-editor-v14.js": "6399b806984ef03cd8070811aa9372c9bdd889e4e521025cd36895857b58baa8",
-    "src/program-ui-v24.css": "4a7c5c1b98a74c28ccb579089f52959be5897c58b72b05731ee12c206d2289e4",
+    "src/main.js": "97109694f8b45af2c49fba6f30c8576c5da2f36a3b4a8d93c3b275de0ac202da",
+    "src/program-editor-v14.js": "7d67a000fe7d6538acf06b331a0a6e119a8444c243c05e08f13e65b292aa2e8b",
+    "src/program-ui-v24.css": "bcdf0ea58a7f7f3bc6539d3f0a8a59fa332a2714c5dcf482cd9dafcca1e56e01",
     "src/program-ui-state-v17.js": "bdc029b202f706250dbc641d8c1fba1009ab2d09873b4197cd4c2e0b700c1be6",
-    "src/program-code-reference-v17.js": "e1bc21b6b1e465d07b5e12ae1cb9c58d66c216981f2ce5dcfa2c984143c66995",
+    "src/program-code-reference-v17.js": "c3c1ea8015373ab30630b422b13f0e240ed1425060af36cb2c0f8559f7be2d82",
     "src/program-text-editor-v18.js": "d5cfce4a5d57899d392b301a3c1ef6a81c984c9e813d0dca9cb78ef1b6b9173a",
     "src/program-scratch-adapter-v15.js": "54ba0299b76c149ec5e3a51348dbb6c7f7219894e769ed3aab849afa1fb61030",
-    "src/scratch-workspace-v15.js": "ee4d9de049f152a1d8286c545f97cb4d2fb45928157ae6ba564783040e81ee87",
-    "src/program-source-compiler-v17.js": "bdadc29ea0552e5c5eebf498181452dabcc847014c712a40a84c317d635eccda",
-    "src/program-source-runtime-v17.js": "b2618d0ede89c41076ef9503bbe8b56fe14fffc92fa468871be597707acd1e5b",
+    "src/scratch-workspace-v15.js": "b10d18fa5b493f72ca08310f3afbcecbfb1851cf34aa90d00270f9697ca91497",
+    "src/program-source-compiler-v17.js": "51e390d833925b862cc436a499e3c8732f8a0a6109b3c953d7899c0252245e39",
+    "src/program-source-runtime-v17.js": "9c375af71afda63717d648fca052a6447da01827f8af6110341853c4bad99853",
     "src/program-example-library-v24.js": "c420add2a6388ed91db80bdb942cd006718a38a4d7442cb94dacd91f5e518502",
-    "src/program-runtime-v14.js": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c",
+    "src/program-runtime-v14.js": "c751a10675ce4ab80a85eec2108b5eb149607770dc2783e68a703475af40e5ce",
     "src/program-examples-v21.js": "715f6d442ded9a8193bf75acb951c32969976ae7e7f7ae785fea9a1ee2c299a1",
     "src/program-lessons-v24.js": "2bfb53a9fd26ad67c59538c69c66eb5e482f224751d450697a2a57ac94e6dcc8",
     "src/lesson-campus-v24.js": "40fc8f6b14f1697af8afb77bdff6cba065ec3d5866c5365dcd156174cd544085",
     "src/robot-presets-v14.js": "7cc645041e653d6482feb172f7d8729ae085c2422c3458abf244bf6335a59b62",
     "src/catalog.js": "1e83bd3cad7ddcafff495243ecc0f920e4b6321674e16bc305d4823f9b2fa9e5",
     "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
-    "src/manipulator-inputs-v20.js": "9f469f2fd3993558c55ce9b84e01cbb55bf474fea4cd2dfc51a96207bb344be3",
+    "src/manipulator-inputs-v20.js": "48f4603a632829685a4413753d29c1e7f2bd94621ed8d6f90c8a281ba7990f76",
     "src/drive-model-v17.js": "96d816b71ca0caeb4c8d7dee849e8ad0e96228d4dbd27a3f3cc2166d61100d3d",
-    "src/robot-model.js": "9a9f02877c15a24eb926ccac291609b2f69aa73c7c4ae73e2980639fbf3b0410",
+    "src/robot-model.js": "75831dccae7dae025e4d35d11892debf8f368f355e92454cc50ff799395cb528",
     "src/custom-parts-v8.js": "4021becd350b2368d8d94dd3b9a7e956751cdb6bb724394ace023d96bfc31be5",
     "src/compatibility-v8.js": "a5c5f44363aeebbe18df57898bafb0a77bc7a5bc8c6f037328edbda377960ac5",
     "src/manipulator-fields-v21.js": "deaf2f856f4a90ad3b889b45a31d6a9867a080b6a102cafbe85c809ce4b60743",
@@ -219,13 +211,14 @@
     "src/pusher-experiment-v6.js": "162689a7fcb366eb9c93b1bf545b0320af88d256f089873404381ed70f3647b5",
     "src/line-sensor-v19.js": "58da2ad35448849b4027db7ce8820f0315828bedb074ccc195516a930332bfc2",
     "src/motor-telemetry-v19.js": "361c36f7211ca3b4f723f16c92113f43566204456b5e9bad20ebf09fad9aaf17",
-    "src/physics.js": "29c0daec1c63ca1542d82e7356316bc35d60c020d373e5990dae6596b0935059",
+    "src/physics.js": "fe8b066f5c42e4bb94c37953a0a5eef76c2060f15660f5e52fcb6283bc944871",
     "src/layout-settings-v6.js": "aa8f399013141de203bbe6abdb1f41a7a9a3033673b24d62cc6db98d65101168",
     "src/field-image-v13.js": "cca15f4369753690495667dc1f39cc798cbb4769bd9b9f2f0c8f3f59d954614d",
     "src/field-annotations-v11.js": "223ae875ade0d6b5be6e2fb806845789e8a33489ea311924e89a7b77ffe3eb33",
     "src/project-shortcuts-v17.js": "639c473f72e7e8113d3ca954317023d6f51f9aa01b37d3f8e4aa69538d751c4b",
     "src/project-saved-state-v25.js": "a22d8165ff94ff6cfa8de01b4a1f12d7296f95b8041e75994dac3a243b059e12",
-    "qa/program-editor-v24.test.mjs": "78b6bbac09915c32f028beea8979bfca3a7e083184cc66fbb6abb18d4823a4ce",
+    "src/field-camera-v17.js": "223a9aab30e77535f3e02b3b9105927fa8e18f785a86e5b181d5c5b6ae6c7de2",
+    "qa/program-editor-v24.test.mjs": "f45c3b84c1cb1a3e2eb1fe29aacbff3fdab727d226c1c26f6de5c570920c0e64",
     "src/asa-runtime-v17/arduino-program-runtime.js": "051ebb2d0f96cb2df88390e1bfcda3fc10cfc527577c125e464a9079fac06b1e",
     "qa/source-diagnostics-v24.test.mjs": "9110e6b622d7b44d771f4cc802fe522255be45e278fac6e901d9982a938f8f2c"
   },
@@ -258,14 +251,21 @@
     "insertedAndExecuted": 8,
     "keyRuns": 4,
     "campusDraftIsolation": {
-      "representations": [],
+      "representations": [
+        "blocks",
+        "python",
+        "cpp"
+      ],
       "executed": [
         "python",
         "cpp"
       ],
-      "familyRoundTrips": 1,
-      "projectRoundTrips": 0,
-      "atomicRejections": []
+      "familyRoundTrips": 2,
+      "projectRoundTrips": 7,
+      "atomicRejections": [
+        "same-family",
+        "saved-arm-family"
+      ]
     },
     "fullTaskCatalog": [
       {
@@ -1697,6 +1697,143 @@
         "preset": "campus-arm-articulated-v24"
       }
     ],
+    "historicalFullTasks": [
+      {
+        "name": "arm-articulated",
+        "mode": "blocks",
+        "family": "arm-articulated"
+      },
+      {
+        "name": "arm-articulated",
+        "mode": "python",
+        "family": "arm-articulated"
+      },
+      {
+        "name": "arm-articulated",
+        "mode": "cpp",
+        "family": "arm-articulated"
+      },
+      {
+        "name": "arm-articulated-sort",
+        "mode": "blocks",
+        "family": "arm-articulated"
+      },
+      {
+        "name": "arm-articulated-sort",
+        "mode": "python",
+        "family": "arm-articulated"
+      },
+      {
+        "name": "arm-articulated-sort",
+        "mode": "cpp",
+        "family": "arm-articulated"
+      },
+      {
+        "name": "arm-articulated-draw",
+        "mode": "blocks",
+        "family": "arm-articulated"
+      },
+      {
+        "name": "arm-articulated-draw",
+        "mode": "python",
+        "family": "arm-articulated"
+      },
+      {
+        "name": "arm-articulated-draw",
+        "mode": "cpp",
+        "family": "arm-articulated"
+      },
+      {
+        "name": "arm-parallel",
+        "mode": "blocks",
+        "family": "arm-parallel"
+      },
+      {
+        "name": "arm-parallel",
+        "mode": "python",
+        "family": "arm-parallel"
+      },
+      {
+        "name": "arm-parallel",
+        "mode": "cpp",
+        "family": "arm-parallel"
+      },
+      {
+        "name": "arm-parallel-sort",
+        "mode": "blocks",
+        "family": "arm-parallel"
+      },
+      {
+        "name": "arm-parallel-sort",
+        "mode": "python",
+        "family": "arm-parallel"
+      },
+      {
+        "name": "arm-parallel-sort",
+        "mode": "cpp",
+        "family": "arm-parallel"
+      },
+      {
+        "name": "arm-parallel-draw",
+        "mode": "blocks",
+        "family": "arm-parallel"
+      },
+      {
+        "name": "arm-parallel-draw",
+        "mode": "python",
+        "family": "arm-parallel"
+      },
+      {
+        "name": "arm-parallel-draw",
+        "mode": "cpp",
+        "family": "arm-parallel"
+      },
+      {
+        "name": "arm-articulated-long",
+        "mode": "blocks",
+        "family": "arm-articulated-long"
+      },
+      {
+        "name": "arm-articulated-long",
+        "mode": "python",
+        "family": "arm-articulated-long"
+      },
+      {
+        "name": "arm-articulated-long",
+        "mode": "cpp",
+        "family": "arm-articulated-long"
+      },
+      {
+        "name": "arm-articulated-long-sort",
+        "mode": "blocks",
+        "family": "arm-articulated-long"
+      },
+      {
+        "name": "arm-articulated-long-sort",
+        "mode": "python",
+        "family": "arm-articulated-long"
+      },
+      {
+        "name": "arm-articulated-long-sort",
+        "mode": "cpp",
+        "family": "arm-articulated-long"
+      },
+      {
+        "name": "arm-articulated-long-draw",
+        "mode": "blocks",
+        "family": "arm-articulated-long"
+      },
+      {
+        "name": "arm-articulated-long-draw",
+        "mode": "python",
+        "family": "arm-articulated-long"
+      },
+      {
+        "name": "arm-articulated-long-draw",
+        "mode": "cpp",
+        "family": "arm-articulated-long"
+      }
+    ],
     "fullTaskAssemblyRepairs": [
       {
         "id": "v24-forward-time",
@@ -1883,22 +2020,22 @@
         "runtime": true
       }
     ],
-    "referenceExecutions": 832,
+    "referenceExecutions": 848,
     "referenceByProfile": {
-      "user:simple:cpp": 60,
-      "user:simple:python": 51,
+      "user:simple:cpp": 62,
+      "user:simple:python": 53,
       "user:arduino:cpp": 59,
       "user:arduino:python": 45,
-      "round:simple:cpp": 60,
-      "round:simple:python": 51,
+      "round:simple:cpp": 62,
+      "round:simple:python": 53,
       "round:arduino:cpp": 59,
       "round:arduino:python": 45,
-      "parallel:simple:cpp": 53,
-      "parallel:simple:python": 44,
+      "parallel:simple:cpp": 55,
+      "parallel:simple:python": 46,
       "parallel:arduino:cpp": 59,
       "parallel:arduino:python": 45,
-      "articulated:simple:cpp": 53,
-      "articulated:simple:python": 44,
+      "articulated:simple:cpp": 55,
+      "articulated:simple:python": 46,
       "articulated:arduino:cpp": 59,
       "articulated:arduino:python": 45
     },
@@ -1906,28 +2043,28 @@
       {
         "language": "cpp",
         "body": "empty",
-        "milliseconds": 1.0543350000000373,
+        "milliseconds": 1.6480450000000246,
         "code": "statement_budget_exceeded",
         "message": "Программа превысила лимит 512 операций за один проход Arduino. Проверьте условие цикла и добавьте wait(0.02) или delay(20), чтобы дать симуляции продолжить работу."
       },
       {
         "language": "cpp",
         "body": "assignment",
-        "milliseconds": 1.6993960000000925,
+        "milliseconds": 2.4089179999999715,
         "code": "statement_budget_exceeded",
         "message": "Программа превысила лимит 512 операций за один проход Arduino. Проверьте условие цикла и добавьте wait(0.02) или delay(20), чтобы дать симуляции продолжить работу."
       },
       {
         "language": "python",
         "body": "empty",
-        "milliseconds": 0.809413999999947,
+        "milliseconds": 1.5155389999999898,
         "code": "statement_budget_exceeded",
         "message": "Программа превысила лимит 512 операций за один проход Arduino. Проверьте условие цикла и добавьте wait(0.02) или delay(20), чтобы дать симуляции продолжить работу."
       },
       {
         "language": "python",
         "body": "assignment",
-        "milliseconds": 1.2235740000000987,
+        "milliseconds": 1.626893999999993,
         "code": "statement_budget_exceeded",
         "message": "Программа превысила лимит 512 операций за один проход Arduino. Проверьте условие цикла и добавьте wait(0.02) или delay(20), чтобы дать симуляции продолжить работу."
       }

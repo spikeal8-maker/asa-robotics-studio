@@ -1,0 +1,133 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> asa-robotics-studio@24.0.0 agent:preflight
+> node scripts/agent-preflight.mjs --path src/scene.js --check --planned-path src/scene.js --planned-path src/field-annotation-cache-v29.js --planned-path qa/field-annotation-cache-v29.test.mjs
+
+{
+  "schemaVersion": 1,
+  "mode": "RECOVERY_REQUIRED",
+  "scope": "render",
+  "action": "edit",
+  "task": {
+    "id": "studio-v29-issue10",
+    "status": "in_progress",
+    "goal": "Implement compact code and observation UI, cameras, spatial sensors and measured performance improvements.",
+    "requirements": "https://github.com/spikeal8-maker/asa-robotics-studio/issues/10",
+    "owner_authorization": {
+      "source": "Direct owner follow-up 2026-12-03, attached v29 requirements and Issue #10",
+      "summary": "Direct owner request 2026-12-03 and attached v29 requirements; existing Studio only."
+    },
+    "checkpoint": "Prior remote 35f99fb162e4ef1558b403a9ac332e8fd81881b7. Integrated actual sensor net wiring, mechanical guard and exact-step physics optimisation. Native Chromium: five PING, rear lines A3/A4, conflicting third front rejected, complete device-file data preserved, power-off HUD and electronics open. Exact candidate bundle built, release and hardware acceptance pending."
+  },
+  "git": {
+    "head": "d9fb17359346f1d61b6f3db1ae4684393ca9fe79",
+    "branch": "v29/visible-perf",
+    "originMain": "bc944c4827e3ddc0b57444752cc4628d5f1a9dc2",
+    "divergence": {
+      "localOnly": 10,
+      "remoteOnly": 0
+    },
+    "dirtyPaths": [
+      {
+        "status": " M",
+        "path": "docs/delivery/surfaces.json"
+      }
+    ]
+  },
+  "remote": {
+    "status": "OBSERVED",
+    "head": "bc944c4827e3ddc0b57444752cc4628d5f1a9dc2",
+    "observedAt": "2026-12-03T10:41:08.079Z"
+  },
+  "blockers": [],
+  "reasons": [
+    "Existing changes must be classified and preserved before a new bounded slice"
+  ],
+  "safeAction": "Read the listed diff/remote/blocker evidence, restore the snapshot, and preserve existing work. Do not blindly repeat an interrupted mutation.",
+  "ci": {
+    "status": "RECORDED_REQUIRES_REMOTE_VERIFICATION",
+    "lastKnown": {
+      "gate:repository": {
+        "commit": "bc944c4827e3ddc0b57444752cc4628d5f1a9dc2",
+        "conclusion": "success",
+        "runId": 46919037508
+      }
+    }
+  },
+  "context": {
+    "scope": "render",
+    "surfaces": [
+      {
+        "id": "render",
+        "paths": [
+          "src/scene.js",
+          "src/render-detail-v15.js",
+          "src/canvas-renderer.js",
+          "src/model-edges.js",
+          "src/robot-preset-sprites-v14.js",
+          "assets/previews/",
+          "qa/render-robot-presets-v14.mjs",
+          "qa/previews-v14.test.mjs",
+          "src/catalog-visual-v20.js",
+          "src/component-preview.js",
+          "qa/catalog-render-v20.test.mjs",
+          "src/drawing-view-v21.js",
+          "src/drawing-view-v21.css",
+          "qa/drawing-v21.test.mjs",
+          "qa/rendering-v15.test.mjs",
+          "qa/robot-camera-v22.test.mjs",
+          "src/observation-panels-v23.js",
+          "src/observation-panels-v23.css",
+          "qa/observation-panels-v23.test.mjs",
+          "src/manipulator-preset-preview-v23.js",
+          "src/robot-choices-v23.css",
+          "qa/robot-choices-v23.test.mjs",
+          "qa/catalog-v24.test.mjs",
+          "qa/preview-camera-v26.test.mjs",
+          "qa/preview-header-v26.test.mjs",
+          "qa/sensor-observation-v26.test.mjs",
+          "src/studio-settings-v26.js",
+          "src/studio-settings-v26.css",
+          "qa/studio-settings-v26.test.mjs",
+          "qa/canvas-performance-v29.test.mjs",
+          "qa/fixtures/render-v28/",
+          "src/field-annotation-cache-v29.js",
+          "qa/field-annotation-cache-v29.test.mjs"
+        ],
+        "read": [
+          "docs/requirements-v24.md",
+          "docs/requirements-v23.md",
+          "docs/requirements-v22.md",
+          "docs/requirements-v21.md",
+          "docs/requirements-v20.md",
+          "docs/render-quality-v17.md",
+          "docs/requirements-v17.md"
+        ],
+        "tests": [
+          "node --test qa/render-quality-v17.test.mjs",
+          "node qa/render-benchmark-v17.mjs"
+        ],
+        "invariants": [
+          "visual-lod-does-not-change-physics",
+          "preserve-holes-and-silhouettes",
+          "hidden-view-suspension",
+          "measured-performance-scope"
+        ]
+      }
+    ],
+    "readFirst": [
+      "AGENTS.md",
+      "START_HERE_FOR_AI.md",
+      "docs/execution/current.yaml"
+    ]
+  },
+  "github": {
+    "status": "NOT_RUN",
+    "reason": "No GitHub credential; local governance only"
+  },
+  "plannedPaths": [
+    "src/scene.js",
+    "src/field-annotation-cache-v29.js",
+    "qa/field-annotation-cache-v29.test.mjs"
+  ]
+}

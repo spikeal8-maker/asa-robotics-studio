@@ -8,7 +8,7 @@ export function programSensorCapabilitiesV20(robot={}){
   if(robot.manipulator){const sensors=robot.manipulator.sensors||{};return Object.freeze({distance:sensors.distance===true,color:sensors.color===true,keyboard:sensors.keyboard===true,pointer:sensors.pointer===true,reflection:false,line:false,motor:false});}
   const line=installed(robot.parts?.lineSensor)&&robot.lineSensorCount!==0;
   const reflection=line&&(isAnalogLineSensorV19(robot.parts.lineSensor)||robot.parts.lineSensor==='lineSensor-qtr');
-  return Object.freeze({distance:installed(robot.parts?.sensor),reflection,line,color:false,keyboard:robot.inputs?.keyboard!==false,pointer:robot.inputs?.pointer!==false,motor:true});
+  return Object.freeze({distance:robot.sensorLayoutV27!==undefined?!!robot.sensorLayoutV27?.ranges?.length:installed(robot.parts?.sensor),reflection,line,color:false,keyboard:robot.inputs?.keyboard!==false,pointer:robot.inputs?.pointer!==false,motor:true});
 }
 export function requireProgramSensorV20(capabilities,name){if(!capabilities?.[name])throw new Error('Не установлен '+(labels[name]||name));}
 export function programHardwareDistanceAvailableV20(robot={}){return !robot.manipulator&&programSensorCapabilitiesV20(robot).distance;}

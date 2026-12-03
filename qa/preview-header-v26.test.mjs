@@ -13,14 +13,14 @@ const sha=path=>createHash('sha256').update(readFileSync(path)).digest('hex');
 const sourceSha256=Object.fromEntries(files.map(path=>[path,sha(path)])),checks=[];
 const check=(name,fn)=>test(name,()=>{try{fn();checks.push({name,passed:true});}catch(error){checks.push({name,passed:false,error:error.message});throw error;}});
 
-check('each field preview owns four named camera choices and a separate robot-only start action',()=>{
+check('each field preview owns five named camera choices and a separate robot-only start action',()=>{
   const dom=new JSDOM('<main>'+[0,1].map(index=>'<section data-preview-index="'+index+'">'+observationHeaderMarkupV23('field',index,{camera:index?'follow':'top'})+'</section>').join('')+'</main>');
   try{
     for(const [index,section] of [...dom.window.document.querySelectorAll('section')].entries()){
       const tools=section.querySelector('[role=group]'),buttons=[...tools.querySelectorAll('button')];
-      assert.equal(buttons.length,5);assert.deepEqual(buttons.slice(0,4).map(button=>button.dataset.previewCamera),['top','perspective','robot','follow']);
-      assert.ok(buttons.slice(0,4).every(button=>button.dataset.previewIndex===String(index)));
-      assert.equal(buttons[4].dataset.previewHome,String(index));assert.match(buttons[4].title,/сохранить сдвинутые предметы/);
+      assert.equal(buttons.length,6);assert.deepEqual(buttons.slice(0,5).map(button=>button.dataset.previewCamera),['top','perspective','robot','follow','first-person']);
+      assert.ok(buttons.slice(0,5).every(button=>button.dataset.previewIndex===String(index)));
+      assert.equal(buttons[5].dataset.previewHome,String(index));assert.match(buttons[5].title,/сохранить сдвинутые предметы/);
       assert.equal(buttons.filter(button=>button.getAttribute('aria-pressed')==='true').length,1);
       assert.equal(buttons.find(button=>button.getAttribute('aria-pressed')==='true').dataset.previewCamera,index?'follow':'top');
       for(const button of buttons){assert.equal(button.type,'button');assert.ok(button.getAttribute('aria-label'));assert.ok(button.title);assert.ok(button.querySelector('svg'));assert.equal(button.textContent.trim(),'');assert.equal(button.hasAttribute('data-action'),false);}
@@ -35,7 +35,7 @@ check('native bubbling carries the originating preview index without installing 
     const root=dom.window.document.querySelector('main');
     root.addEventListener('click',event=>{const camera=event.target.closest('[data-preview-camera]'),home=event.target.closest('[data-preview-home]');if(camera)events.push({action:camera.dataset.previewCamera,index:Number(camera.dataset.previewIndex)});else if(home)events.push({action:'home',index:Number(home.dataset.previewHome)});});
     for(const button of root.querySelectorAll('.observation-preview-tools-v26 button'))button.click();
-    assert.deepEqual(events,[{action:'top',index:7},{action:'perspective',index:7},{action:'robot',index:7},{action:'follow',index:7},{action:'home',index:7}]);
+    assert.deepEqual(events,[{action:'top',index:7},{action:'perspective',index:7},{action:'robot',index:7},{action:'follow',index:7},{action:'first-person',index:7},{action:'home',index:7}]);
   }finally{dom.window.close();}
 });
 
@@ -51,7 +51,7 @@ check('default or unknown camera input selects top, and non-field panes do not g
 check('changing telemetry retains focused value nodes and exposes individual labels without a combined tooltip',()=>{
   const dom=new JSDOM('<main>'+observationHeaderMarkupV23('robot',0)+'</main>',{pretendToBeVisual:true});
   try{
-    const root=dom.window.document.querySelector('main'),robot=robotPresetConfig('user'),state={robot,circuit:{powered:true},sim:{wheelAngleL:0,wheelAngleR:0}};resetMotorTelemetryV19(robot,state.sim);
+    const root=dom.window.document.querySelector('main'),robot=robotPresetConfig('user'),state={layout:{sensorDetailsExpanded:true},robot,circuit:{powered:true},sim:{wheelAngleL:0,wheelAngleR:0}};resetMotorTelemetryV19(robot,state.sim);
     updateObservationPanelsV23(root,state);const original=root.querySelector('[data-fact="left-turns"]');original.focus();
     state.sim.wheelAngleL=105.25*Math.PI*2;finalizeMotorTelemetryV19(robot,state.sim,.01);updateObservationPanelsV23(root,state);
     assert.equal(root.querySelector('[data-fact="left-turns"]'),original);assert.equal(dom.window.document.activeElement,original);assert.equal(original.textContent,'Л 105,25 об');assert.match(original.getAttribute('aria-label'),/105,25 об/);
@@ -73,7 +73,7 @@ check('sensor values and program diagnostics remain text, including hostile stri
 check('robot HUD retains a keyboard-scrollable region and focused facts; pane bounds are a CSS contract, not JSDOM geometry',()=>{
   const css=readFileSync('src/observation-panels-v23.css','utf8'),dom=new JSDOM('<style>'+css+'</style><section class="preview-card">'+observationHeaderMarkupV23('robot',0)+'<div class="preview-host"><canvas></canvas></div></section>',{pretendToBeVisual:true});
   try{
-    const root=dom.window.document.querySelector('section'),state={robot:robotPresetConfig('user'),circuit:{powered:true,sensorConnected:true},sim:{wheelAngleL:0,wheelAngleR:0,distance:.35,lineReflectance:[.1,.8]}};resetMotorTelemetryV19(state.robot,state.sim);updateObservationPanelsV23(root,state);
+    const root=dom.window.document.querySelector('section'),state={layout:{sensorDetailsExpanded:true},robot:robotPresetConfig('user'),circuit:{powered:true,sensorConnected:true},sim:{wheelAngleL:0,wheelAngleR:0,distance:.35,lineReflectance:[.1,.8]}};resetMotorTelemetryV19(state.robot,state.sim);updateObservationPanelsV23(root,state);
     const summary=root.querySelector('[data-preview-summary="robot"]'),nodes=[...summary.children],last=nodes.at(-1);
     assert.ok(nodes.length>=21,'all default robot readings remain present');assert.equal(summary.getAttribute('role'),'region');assert.equal(summary.tabIndex,0);assert.equal(summary.getAttribute('aria-label'),'Показатели: Робот');
     summary.focus();assert.equal(dom.window.document.activeElement,summary);for(const node of nodes){assert.equal(node.tabIndex,0);node.focus();assert.equal(dom.window.document.activeElement,node);}

@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "scope": "Issue10 PERF/VIS renderer, shared field pixel quality only",
+  "worktree": "/workspace/scratch/1433fe7b14d1/studio-next-perf",
+  "branch": "v29/perf-render",
+  "head": "b1d6e6bb5b1045589f1d90794481e5a36695cc93",
+  "sourceBaseline": "bc944c4827e3ddc0b57444752cc4628d5f1a9dc2",
+  "sourceChanged": [
+    "src/canvas-renderer.js",
+    "src/scene.js"
+  ],
+  "sceneIntegration": "Only init renderer/maxPixels/pixelRatio and applyViewport pixelRatio/size comparison hunks; do not copy this scene.js over the controller camera changes. Use source/perf-render.patch.",
+  "files": {
+    "src/canvas-renderer.js": {
+      "sha256": "ca57509966b2e2fa72350af3a445e8997789dfc29bf20bb37a3ed0384a1cd4cc",
+      "bytes": 34070
+    },
+    "src/scene.js": {
+      "sha256": "ad876f096b1329508f20ef9483748250148478c9fe40b16d4f4cb8fc736c6a45",
+      "bytes": 105869
+    },
+    "qa/canvas-performance-v29.test.mjs": {
+      "sha256": "7b245dd809837bcc93c4149c56ac800b35b57277d055d74cddc1cd752007dcc7",
+      "bytes": 12669
+    },
+    "qa/fixtures/render-v28/canvas-renderer.js": {
+      "sha256": "a0b7877e0a56eb828a8a749e18dd9da95a29ca450e45a5434d039b24a047c1af",
+      "bytes": 33024
+    },
+    "qa/fixtures/render-v28/manifest.json": {
+      "sha256": "49140880ee3b7639bde578264b4a471a1abef2c6c2f0319de5a3727c25c9e9f4",
+      "bytes": 683
+    },
+    "assets/validation/canvas-performance-v29.json": {
+      "sha256": "89d090c758377384437b3908a3630aec88e24ea093aa140d467b303b79670ffe",
+      "bytes": 6014
+    },
+    "assets/previews/robot-presets-v14.json": {
+      "sha256": "aaf15dca382e0ccf76330b2840f1af0b7615bc8f7d4d7c95fc2dd425a1b87b0e",
+      "bytes": 3452
+    },
+    "assets/validation/catalog-render-v20.json": {
+      "sha256": "75c004774f14ab14898528ba9319e78ab8cc1daa72133f778236c9a01f032b99",
+      "bytes": 12449
+    },
+    "assets/validation/preview-camera-v26.json": {
+      "sha256": "8b654cffb93350b815742be0aa61ca70a770701a908ede4c0a88104307b1c702",
+      "bytes": 2124
+    },
+    "assets/validation/previews-v14.json": {
+      "sha256": "b60f511b9a8c2d2d55a5a76e4a183364b53bd06914b177377bed848cc6dbeb1f",
+      "bytes": 2632
+    },
+    "assets/validation/render-benchmark-v17.json": {
+      "sha256": "8c3b72fe7a6d9b3eed46ffa8d83d789a3e887721fa3e82ca09d03d70fe00656f",
+      "bytes": 2915
+    },
+    "assets/validation/render-quality-v17.json": {
+      "sha256": "f68445df75c355352c4fcc1e8ea7d498f7967569c3fe45204e28229c3406c101",
+      "bytes": 3876
+    },
+    "assets/validation/rendering-v15.json": {
+      "sha256": "c4b68fc95e3102d663d87b36e657bfd611d44e9019aa2451e046d6949465258d",
+      "bytes": 2922
+    }
+  },
+  "preservedGeneratedAtlases": {
+    "assets/previews/robot-user-v14.webp": {
+      "sha256": "b97fc4c20a74ed9f35eb7782bf652c21df7013ecafd8eb4dcb90df5a026d5de4",
+      "bytes": 50280,
+      "byteIdenticalToBc944": true
+    },
+    "assets/previews/robot-round-v14.webp": {
+      "sha256": "516ff1b9ed086e588a14f58918c096090ecdaa065c65446a8b7bdd594968d52d",
+      "bytes": 38092,
+      "byteIdenticalToBc944": true
+    },
+    "src/robot-preset-sprites-v14.js": {
+      "sha256": "0a590ffc819303cf93e48e7288688e34a910ce4fa0a756f3a54b70ba3127f16d",
+      "bytes": 118109,
+      "byteIdenticalToBc944": true
+    }
+  },
+  "evidenceManifest": {
+    "path": "docs/execution/issue10-cloud/perf-render/package-manifest.json",
+    "sha256": "b392b149f91fb154affc863648a96f17c107ba727179d76c2c4ad2600a2533a9"
+  },
+  "checks": {
+    "focused": {
+      "passed": 9,
+      "failed": 0,
+      "raw": "raw/focused.log"
+    },
+    "adjacentInitial": {
+      "passed": 43,
+      "failed": 1,
+      "classification": "Generated turntable provenance stale after actual renderer source change, not image mismatch.",
+      "raw": "raw/adjacent.log"
+    },
+    "regeneration": {
+      "command": "node qa/render-robot-presets-v14.mjs",
+      "exitCode": 0,
+      "raw": "raw/atlas-regenerate.log"
+    },
+    "adjacentAffectedRerun": {
+      "command": "node --test qa/previews-v14.test.mjs",
+      "passed": 7,
+      "failed": 0,
+      "raw": "raw/previews-rerun.log"
+    },
+    "adjacentUniqueUnion": {
+      "passed": 44,
+      "failedRemaining": 0
+    },
+    "benchmarkV17": {
+      "passed": true,
+      "medianRatio": 0.9203727679236782,
+      "p95Ratio": 0.6650364719880586,
+      "raw": "raw/v17-benchmark.log"
+    },
+    "syntaxAndWhitespace": "PASS",
+    "reproductionScriptSmoke": "PASS before-regressions actual immutable baseline; exact three expected counterfactual failures, no archived data rewritten."
+  },
+  "limitations": [
+    "CPU renderer microbenchmarks do not assert browser/GPU FPS or input latency.",
+    "Improved field pixel density has measured extra cost at high DPR; 60/30 FPS targets remain unverified.",
+    "No physics, collision, sensor cadence, model geometry, dimensions, mass or manufacturing changes.",
+    "Full integrated CI/repository gate and browser review remain controller stages.",
+    "Physical touch and owner acceptance NOT_RUN."
+  ],
+  "independentReview": "PENDING separate reviewer receipt",
+  "commit": "NOT_CREATED_BY_THIS_EXECUTOR",
+  "push": "NOT_RUN_BY_THIS_EXECUTOR",
+  "newPathsForControllerRegistration": [
+    "qa/canvas-performance-v29.test.mjs",
+    "qa/fixtures/render-v28/",
+    "assets/validation/canvas-performance-v29.json",
+    "docs/execution/issue10-cloud/perf-render/"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "base": "cabc80d55a409aade8e894f4f630c38437f4290d",
+  "sourcePath": "src/electronics-view-v14.js",
+  "baseSourceSha256": "16c33b540bb8a369ec32d768579ac13044e08142ad0bf7daa74c92da23473bf8",
+  "currentSourceSha256": "94386c537ebbb2d72b1369f27e108f6f4837b1e4a3ce4e8bc18ceb039f03e5b0",
+  "method": "Import exact Git base with relative dependencies resolved to the unchanged isolated checkout; JSON roundtrip excludes the point closure; compare every actual component/wire/net/routing field.",
+  "cases": [
+    {
+      "kit": "user",
+      "front": 2,
+      "result": "byte-equivalent-JSON"
+    },
+    {
+      "kit": "user",
+      "front": 3,
+      "result": "byte-equivalent-JSON"
+    },
+    {
+      "kit": "round",
+      "front": 2,
+      "result": "byte-equivalent-JSON"
+    },
+    {
+      "kit": "round",
+      "front": 3,
+      "result": "byte-equivalent-JSON"
+    },
+    {
+      "kit": "oval",
+      "front": 2,
+      "result": "byte-equivalent-JSON"
+    },
+    {
+      "kit": "oval",
+      "front": 3,
+      "result": "byte-equivalent-JSON"
+    },
+    {
+      "kit": "rect",
+      "front": 2,
+      "result": "byte-equivalent-JSON"
+    },
+    {
+      "kit": "rect",
+      "front": 3,
+      "result": "byte-equivalent-JSON"
+    },
+    {
+      "kind": "parallel",
+      "result": "byte-equivalent-JSON"
+    },
+    {
+      "kind": "articulated",
+      "result": "byte-equivalent-JSON"
+    }
+  ],
+  "passed": 10,
+  "scope": "Layout equivalence, not HTML caption equality; captions deliberately list actual installed pins."
+}

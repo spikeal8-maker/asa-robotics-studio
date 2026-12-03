@@ -1,0 +1,1236 @@
+{
+  "task": "studio-v29-issue10",
+  "requirement": "PERF04",
+  "status": "BASELINE_MEASURED_NO_PHYSICS_CHANGE",
+  "baseCommit": "11486eb7c330e024f7f1529a28f70ba8bc7d23bf",
+  "environment": {
+    "node": "v24.22.3",
+    "v8": "13.6.233.17-node.63",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "logicalCpus": 9,
+    "renderer": "NOT_USED",
+    "viewport": "NOT_APPLICABLE",
+    "dpr": "NOT_APPLICABLE"
+  },
+  "method": "Actual stepSimulation and Cannon world through real exact-main commands/programDriveStep/play/pause/stop, using the existing canonical project initializer and preset factory. Only DOM/render/notification boundaries are unrendered. Real fixed 120Hz input, no skipped contacts/sensors or simplified objects. One second passive warm-up, then idle1s/run4s/pause1s/resume2s. CPU profiler is a separate identical replay; full semantic trace/events/contact counts/sensors/clocks must match exactly. Latency is step-handler CPU wall time in Node, not browser RAF/FPS or GPU speed.",
+  "sourceSha256": {
+    "package-lock.json": "5993609e1b3dda6c831fdbc53152cc808de3294bedf177fdfc88b0d5ce319db6",
+    "qa/main-dependencies-v17.mjs": "9bb2ab447582be3c55a482c39a1c568a6b07771bb7e820b036c25d37d90dcb00",
+    "qa/project-dirty-harness-v25.mjs": "e3cf477fe6dc91cd071613ae051031139789f7fe0599e200efb5e422560c1130",
+    "src/asa-runtime-v17/arduino-adc-observation.js": "60b5c4a51c6bf7b3c183fdddff798fafac06761fb0789e49882a25c9b77aca82",
+    "src/asa-runtime-v17/arduino-program-runtime.js": "051ebb2d0f96cb2df88390e1bfcda3fc10cfc527577c125e464a9079fac06b1e",
+    "src/asa-runtime-v17/arduino-pulse-runtime.js": "86455820c172a5f368004cc19c57e0a49df7f55070984300d1bf905ca3cac2f9",
+    "src/asa-runtime-v17/arduino-random.js": "9dae7b14a92b2fe4bc339fd99c4f240586997a44b75c2d400b2e5ac90b4d32d4",
+    "src/asa-runtime-v17/arduino-runtime-history.js": "1d701cc3eb996052bb5246d0242400ddb5247737a79ef419b9392b90d240c173",
+    "src/asa-runtime-v17/arduino-serial-runtime.js": "5eebdef1a2b725d6f154e315b585ce737d36ee776bcf08455589b8245be8a845",
+    "src/asa-runtime-v17/arduino-servo-runtime.js": "661ae6a66d95b67f78cce7b9047d998a40c3956b534312eb696d72d05e513abf",
+    "src/asa-runtime-v17/arduino-stable-loop.js": "286ec2bf0aaf6f80961d69d6317b90784cfec7a3c54a1fa7a40edf5433af834e",
+    "src/asa-runtime-v17/arduino-switch-syntax.js": "de461d5c40b2c469ae22e9320c919a22bd376c8a7f781356dab756d4cf5b739d",
+    "src/asa-runtime-v17/arduino-user-functions.js": "7fa12ff41cc6d53db0e71c8bdd22fba0b8e77de7c2d8599d003eadd74abde090",
+    "src/asa-runtime-v17/arduino-values.js": "98568c93b95b74e86ec06309cd2b99335389ba66f9bccb2bc2e57d59ae1337f4",
+    "src/asa-runtime-v17/arduino-waveform-runtime.js": "671f960633e0acd155330dbf88e3e27a13cc2d816fd7e94a4570d474dac7efc8",
+    "src/asa-runtime-v17/models/device-model.js": "2536207dbb9af9bef80d91e4009f2ca1383d3e80e4f77eed11c57579f018834c",
+    "src/asa-scratch-definitions-v15.js": "c23b96c8acbe7992d70e47c9786ec30292c4983741b928164832d71b74915fa4",
+    "src/assembly-layout-v6.js": "6aeab429fe3307d788115d5280b84ed9a14d6ca499fe58f0423abc590995ed01",
+    "src/asset-data.js": "1176b4450d0606f1aafd706ca019076aa8ff06c1ac524af65d37784d23595b5c",
+    "src/balance-v7.js": "4df79df606f9385380995c95662520c8b3b9a753e93da8927565e26a2f3f8075",
+    "src/battery-holder-prepared-v7.js": "7f9ffd7760a48ee3fcd4ac7a445261fc5dbe5e68381c21f28971543a99a6ffdb",
+    "src/canvas-renderer.js": "ca57509966b2e2fa72350af3a445e8997789dfc29bf20bb37a3ed0384a1cd4cc",
+    "src/catalog-parts-v6.js": "b46952717c9c8f6b8dd761f77e94b900968a10cd1e4eb268d3589b01b92d5702",
+    "src/catalog-visual-v20.js": "9c209a6321e175098ff23179b63f724204c976fc56809503ead3c903b0b7935c",
+    "src/catalog.js": "1e83bd3cad7ddcafff495243ecc0f920e4b6321674e16bc305d4823f9b2fa9e5",
+    "src/circuit-routing-v15.js": "c699d020cd4c053c33920fe80254942b82bfbe720e18cf16e21b848d1d936c9c",
+    "src/compatibility-v8.js": "a5c5f44363aeebbe18df57898bafb0a77bc7a5bc8c6f037328edbda377960ac5",
+    "src/component-assets-v4.js": "6a328d920d13aae167508ab0cc5cc1a97fe7e4543f05c63c6f93ff6e115d95af",
+    "src/component-labels-v5.js": "b2c2548667a6f1fe3aaddea6f8ca3f6912521ece39757b65c8503a59436840b3",
+    "src/component-preview.js": "c9559f7bd559c5a4fd7e26912e2dc88bcfe88089c144642f87f858ed70b8a65a",
+    "src/constructor-ui.js": "4f68b5fc322becc6319cf47076f4368ec22a4d90ebc0c1c9bcfd3645554fc84e",
+    "src/constructor-v3.css": "53b7c4256dc33a942e0cbbdee75482c21f823d6da00fdf02cc5eef8dcde0ee9e",
+    "src/course-lab-v21.js": "7fc1c1cc513de003f700b61b59796ac0a414ab2005ec3c7ce0a2a49439fcda9e",
+    "src/course-results-v21.css": "5d7e60984d19d1514d8558d3cd3759a8105bfb3fdeb1a14d2664e4c759c7bc0b",
+    "src/course-results-v21.js": "3f99d77b125d91fdbac3d91e97f54103429f793aac1b8413ba52f361931463d7",
+    "src/custom-parts-v8.js": "4021becd350b2368d8d94dd3b9a7e956751cdb6bb724394ace023d96bfc31be5",
+    "src/drawing-view-v21.css": "b1f6bdd426926b2ac3fa684f21e33f2127b390844a054d45631bb66b6e175a67",
+    "src/drawing-view-v21.js": "d7e355737bfa95363c6efcf3f4b5698282b64404b55b0a5110255c77cd7485f3",
+    "src/drive-model-v17.js": "96d816b71ca0caeb4c8d7dee849e8ad0e96228d4dbd27a3f3cc2166d61100d3d",
+    "src/editors.css": "5e26b8308b05b048a636eac65f746d3186eab4acc1d69959cecb7d8c1ea1ddeb",
+    "src/editors.js": "ef2df2a0b6ee58c79603d4c7a9cf8ed9cd2787a1a817ac5253515deec223c339",
+    "src/electronics-art-v14.js": "654ea4dcc4466b9f0e47f0a60ad29143c252060204ef6728460cdd1c60bc7853",
+    "src/electronics-view-v14.js": "16c33b540bb8a369ec32d768579ac13044e08142ad0bf7daa74c92da23473bf8",
+    "src/encoder-pattern-v20.js": "d6cd050a708e9240288f319726862ebb2bc20cd70389e15ee93bdb1a267d832b",
+    "src/encoder-v19.js": "e4b7eb469a56fa4982d6b6cf410c74f690c029dfa63660331247b7e4a453731f",
+    "src/fabrication-selection-v6.js": "874b09d6a5dcfde3dd2948e5d0246f006bfb38967dba1d55597f7cee018884ef",
+    "src/fabrication.js": "5919abc5297a125e21b1512f5e9d3ec618765972c75c904b469c79a4eb203d05",
+    "src/field-annotations-v11.js": "223ae875ade0d6b5be6e2fb806845789e8a33489ea311924e89a7b77ffe3eb33",
+    "src/field-appearance-v11.js": "e211d75b67535aa3d060239a6f79c37d4954fbd09c099c7dbded4add1c1946c9",
+    "src/field-audio-v12.js": "051c7e40805af5140c3525e690defd2c811fd7b19949e865a9e49d24e9c779b3",
+    "src/field-authoring-v18.js": "bb47e308ad8e667ce851486686a187301254644cce46d7af9cd7b93e86b0ee33",
+    "src/field-authoring-v24.css": "6fcb81f61f295cc1cdeea2659b89c841ca6f123256f9641bfea19e2b2fdcd8e9",
+    "src/field-authoring-v24.js": "d332fdf098ee476957345c4f4c70c7b488f3f1515b3e9b11873bdef226fb04d9",
+    "src/field-camera-v17.js": "223a9aab30e77535f3e02b3b9105927fa8e18f785a86e5b181d5c5b6ae6c7de2",
+    "src/field-catalog-v9.js": "86d80780100e815d1d58c0e24185e95b7b1f01784922a7934631551fdcf9ca93",
+    "src/field-compact-v22.css": "61c422d4490180a87f7c1e039167d242998441e75149965dda4dd0924b98d37d",
+    "src/field-controls-v14.js": "4a82dfd61688057fa4bd5295bd034b50ea484407fb2610abcb1070ec2056548b",
+    "src/field-decal-projection-v23.js": "90f687f6ac34e3814f2b6339808fb875434a9a8e7232489822c9305b39e988fc",
+    "src/field-decals-v16.js": "83d76918a03e8903810288936269d7d9114af52bbdd9e10305958e9801a8bc7d",
+    "src/field-decals-v23.css": "b6f355f44d658ea1d3619e269284bb91c5cde8fba67e9a2fd6ad077c189dc794",
+    "src/field-experience-v12.js": "7d727de36991ea748b80b3ff74b08c27b1da09152fbb074c9b727e8877f10360",
+    "src/field-feedback-v12.js": "e87ccd5cec15e64262c2871eb571bfdd7b965d6391deb14cdbef5731f9bb9a26",
+    "src/field-geometry-v8.js": "569beb24b86669fe7ac11c7f2fbb69c405e351e97193f895bdf2081305d87c9e",
+    "src/field-image-controls-v13.js": "8454d781ea742195e49207ebce15b2d5c471ed4627676bff1dd85f73a1fc0cc7",
+    "src/field-image-object-v23.js": "009b4674233bf8013cf5fa4519656b6941c9537b735050cade3004366c693abd",
+    "src/field-image-surface-v13.js": "1d9f8c52b3754909c16da36feb1ba5f1d5b8795b4a6e327f0f0b1d3786dda46d",
+    "src/field-image-v13.js": "cca15f4369753690495667dc1f39cc798cbb4769bd9b9f2f0c8f3f59d954614d",
+    "src/field-inspector-compact-v23.css": "0948982e1c046dedae0acdaddf9617bba08d2ffc2fe8915cd74f75f4356abb4c",
+    "src/field-inspector-v19.css": "e952656586f1ff3070827987b0ef325ae5007383a38712a3dee784097a133f04",
+    "src/field-inspector-v19.js": "1ffea7f447004a69b5830e1d8b03be49e22e0f3e93c2dcfd3971c48360550a1c",
+    "src/field-interaction-v10.js": "534df448ff54f0e875c2660fceefb747f4ba2a71b01ae5d160679f4196740b0f",
+    "src/field-library-v12.js": "f03721a4f8bd87d84dd040e1c67afe402b07d7b1166ae7bee24c5905de62c061",
+    "src/field-lock-v19.js": "ece5996de99ba003d12a1143ff34a96681c06dbf854bff9220244ca2d064081a",
+    "src/field-manager-ui-v12.js": "f5e74c16935f57b86c0bc3e828197cf2492725fe7f9c4d48803f051e445534fd",
+    "src/field-multilevel-v19.js": "9676d7db943415518c6d643c04acabb570566a38ca389242cceb57f1cdd31f3d",
+    "src/field-palette-v12.js": "b6eec2d417d928859ca22213c7d1e9aef5e821b2a24554e27a2ac884572750c7",
+    "src/field-properties-v10.js": "843654b7a6c7c2998bb524d2078938bc5bc1f1df4be237e76e7c766c658772f0",
+    "src/field-runtime-v9.js": "55613741a80d1b408a653b345274b3ca63ea3487216f78960b9fdff26a95c703",
+    "src/field-start-v18.js": "bfeeaaa6e0d8b8337735940a769e7cebe2ac11884fb3c159b1a977c9ed72f551",
+    "src/field-surfaces-v19.js": "4211dff8a2bc61ea337c5a4f4459a2b384c4ffd1f046c5f319b38970ce1b2343",
+    "src/field-ui-v9.js": "5524ee0bb329ba485f82ec237fa46285b9f97a8efd0a6197eba3c122f0a06cee",
+    "src/field-v10.css": "25bd12b105c81b8cb046ed08ea3bd8b3fc42861591e6194344edf9407f8fc8bf",
+    "src/field-v11.css": "ed6a54d67b0c7e0dc30d0af371b6941405bc66bcab07a6bf4182c0b8ec087d79",
+    "src/field-v12.css": "bcd39a2bf766735088023ffbdf51ba0f48774b337006d6c7986871c8cba7f4b8",
+    "src/field-v13.css": "26088053e5608efabaf473e8770d7242b78bb4eef86b3831a7634605a9abb2dc",
+    "src/field-v14.css": "5d4d79e13da2fe7bc1759e9c1d6405fbefbec9bdc52c4b01fc583022aa9c7717",
+    "src/field-v9.css": "880f9981ece57dabc63f758afca5890e4050ad0aa4a036e3ba3915e42eedd7c0",
+    "src/field-zones-v17.js": "debbd36f6b3f25a8dd69e824c7606b1eb9b8c85decc92996aaccc298e889c448",
+    "src/imported-v4.js": "edfcca83be927427a12bbcdaa6b920473851e7949d0a0a995ff6085c3949080c",
+    "src/index.html": "4fd89fe7c4073690b288e9c67654f9507a51eee48f991575f5bb98d2bb1b244a",
+    "src/layout-settings-v6.js": "aa8f399013141de203bbe6abdb1f41a7a9a3033673b24d62cc6db98d65101168",
+    "src/lesson-campus-v24.js": "40fc8f6b14f1697af8afb77bdff6cba065ec3d5866c5365dcd156174cd544085",
+    "src/lesson-fields-v22.js": "f24d3354c74e695361ade2e76e1a6110fb36a3634eb55c5a85f59cf7c84e439a",
+    "src/line-sensor-v18.js": "9f51fbd708ba1089374e970933e78a9f28a65933a62589ad1ce897d7c7ad0e06",
+    "src/line-sensor-v19.js": "58da2ad35448849b4027db7ce8820f0315828bedb074ccc195516a930332bfc2",
+    "src/main.js": "13c07fa692067ec2a9b8ade135ed29f5115208453a0d9bceca8c4f88ec07a2e0",
+    "src/manipulator-fields-v21.js": "deaf2f856f4a90ad3b889b45a31d6a9867a080b6a102cafbe85c809ce4b60743",
+    "src/manipulator-inputs-v20.js": "48f4603a632829685a4413753d29c1e7f2bd94621ed8d6f90c8a281ba7990f76",
+    "src/manipulator-physics-v16.js": "f72c0feab962f235d2350c675be3e3dcf92b6b3e4902c7f1300077bedfdd316d",
+    "src/manipulator-preset-preview-v23.js": "2e42166dfa186105f07f5d21a8ebb407b6877e893255ac51979ff3faf04b50d8",
+    "src/manipulator-sensor-contract-v20.js": "ae7dd6dff4107f6208859dd4b66e7898691ddc1976933df9894614abc4795056",
+    "src/manipulator-sensors-v20.js": "2f678d8ef8b2a13a4ae688fc00303f11351db3b2d456d4d7d8ec8c7f4b0f57d3",
+    "src/manipulator-task-runtime-v17.js": "f8b4d69593e2e63de504df2fb16f0f2891d8f878e9c4cbfbbb0f3fe2c5109a18",
+    "src/manipulator-task-v17.js": "e992dcc89e6218b77e57ccd341a4b1bde08514ca6c25ace768b9ce33de50c183",
+    "src/manipulator-ui-v15.js": "276f115d3423b10059eb166bb0725ef22cd38df0d17c2df6273306623c00e793",
+    "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
+    "src/manipulator-v16.css": "accf1a2d0a57199a58f0a6393a937dfff9e56f498c0c184187933289e311cc0f",
+    "src/maze-layout-v14.js": "584c6c7414932fb529d5390c0fa999ce212dbe9f913ea77d364d86fcf753df11",
+    "src/mechanics-v5.js": "8414577dd6c04eadd3bf9cce02c5dc904cc1b199fae82718048b42cf6d48089e",
+    "src/model-edges.js": "c1f2af9a2d582b4e337d5e3d8047359654299eaf6ab0647a83cece4256c968d7",
+    "src/motor-telemetry-v19.js": "361c36f7211ca3b4f723f16c92113f43566204456b5e9bad20ebf09fad9aaf17",
+    "src/observation-panels-v23.css": "bd38dca7a826cc4807051264cb5b3d0d1b7c45c6860098735cd21dc0f9539679",
+    "src/observation-panels-v23.js": "6b09d9a0aaa797425eb552972085b133e34c41dffe160a74006138b5df89973f",
+    "src/parts-v6.js": "4e90f3a1d542212a78a97214b39610f08d742cfc8442c7e170dd97c477179156",
+    "src/pen-strokes-v16.js": "dcf9fb9a042fef7ad43b74df2944090aeb9f8e838a3969c404b0e7ff15415b0e",
+    "src/physics.js": "d47af5746eb9f698393b138156cd3fab73b302c4c3bbd96411871dd56f4e417f",
+    "src/program-arduino-insertion-v17.js": "0da1b8622e65227f4e0a4279a0840566753ea6c889ac8d87858ed5cab4b90836",
+    "src/program-arduino-language-v17.js": "8d10c9b932b7bf484048df8e7d42f475877511bc7c6ddd6f63771134beba4ee2",
+    "src/program-code-reference-v17.js": "520442f9691219cd5bce0284a981a0605d6c1c3456394f14488e34bc8e9b08b6",
+    "src/program-connect-sound-v17.js": "e0be06bffc7f7ed3d4cadb0e9e14f7006c97ad9a7d9163911125bda015cb383b",
+    "src/program-definitions-v14.js": "8830d028c3159a5d3ea29f9bb7796ec603a341dd9da7fe4b530348ea029a8210",
+    "src/program-definitions-v15.js": "9575d72106a0043c27ad24e76a54f16fddff24e4e7a5571f11b859f28b617960",
+    "src/program-editor-v14.js": "48f84e0b1eb53a3b405d54b945aa0155eb4cb8f995b11d2c6c34b214dcdce678",
+    "src/program-example-details-v25.js": "1b4cf01fff470aab071eb97a5f77888b58adce50841c9591a70dd7ace83d43b7",
+    "src/program-example-library-v24.css": "416d3c3a07390c27e99b3dfc02953a7ece3db20ffd617575b55185eb20f9af00",
+    "src/program-example-library-v24.js": "c420add2a6388ed91db80bdb942cd006718a38a4d7442cb94dacd91f5e518502",
+    "src/program-examples-v21.js": "715f6d442ded9a8193bf75acb951c32969976ae7e7f7ae785fea9a1ee2c299a1",
+    "src/program-input-v24.css": "7162ad8f03b2c6275a6c12e5cb1dd377c79f7313b33fed041d153b03f4382442",
+    "src/program-learning-v19.js": "e293ed99f7cd89218a5a0b79f14ae3f611a70d6a2adb41283b41659b6ff9f58c",
+    "src/program-lessons-v24.js": "2bfb53a9fd26ad67c59538c69c66eb5e482f224751d450697a2a57ac94e6dcc8",
+    "src/program-observer-v29.css": "9e6b0264435f7561d8a518d462bddee264b9207bd3de798119ec30389a0a9f61",
+    "src/program-observer-v29.js": "59bf7768422ed35876c39ee4a274d9cd7a7f05ba323dd83f69652ba2f829f6dd",
+    "src/program-runtime-v14.js": "e04afc71f24e0faa91ca550a69958916acd85cbbd9b7885bb797b6681e240436",
+    "src/program-scratch-adapter-v15.js": "54ba0299b76c149ec5e3a51348dbb6c7f7219894e769ed3aab849afa1fb61030",
+    "src/program-scratch-v15.css": "dcea19fcb07764b59e70be9223b233879d2e6f538a0954272a4f166e2920f927",
+    "src/program-simple-code-v16.js": "2ab8fa0d4395a7fc657bde42f73f2a81a642cd9feeba09d4354ebf51cf0a551f",
+    "src/program-simple-v16.js": "878ca6d02fe937553386c9449fd842a918db3d76880ff9b9579d8ba8d4fb60b7",
+    "src/program-source-actions-v25.js": "6daada92816915cede274a67b647f77434172bc9ac4d50916a806d0f06851436",
+    "src/program-source-bridge-v17.js": "b40c2f32427cea9e152d397f0e181c3edda3d219c711a497da13efb6fd49f0ee",
+    "src/program-source-compiler-v17.js": "6cfef3905730b52bd9c6d789d09f992acd2115ec2ed3056b2158b209d68ecd46",
+    "src/program-source-runtime-v17.js": "0ad4511d329c66b4ff009469a8d993a7116f16d25b328b78bf767e017643ac79",
+    "src/program-student-policy-v17.js": "dbd5e8d09f835fee4cef6e4546585aaced9eecb85e808b0ff1fab1bc2668ccac",
+    "src/program-text-editor-v18.js": "d5cfce4a5d57899d392b301a3c1ef6a81c984c9e813d0dca9cb78ef1b6b9173a",
+    "src/program-ui-state-v17.js": "bdc029b202f706250dbc641d8c1fba1009ab2d09873b4197cd4c2e0b700c1be6",
+    "src/program-ui-v23.css": "1bb5637a5193e76f77969ae51f43e8f5256df4f79dfd4fefe1878e167b4b2f04",
+    "src/program-ui-v24.css": "f4028ef5ec5c42eda6e81204fbe068fe873e02e70de4fbe74d451fa1c9b52407",
+    "src/project-confirmation-v25.js": "8291eefa01306a78a54064fd125cb13d6a0c3e0fb9a7d281885271f5da8ce13b",
+    "src/project-file-v26.js": "4d49184235d6908ca80e9605cd88e3945d977eeae6902bf93cf0c027bb7d0b6b",
+    "src/project-saved-state-v25.js": "a22d8165ff94ff6cfa8de01b4a1f12d7296f95b8041e75994dac3a243b059e12",
+    "src/project-shortcuts-v17.js": "639c473f72e7e8113d3ca954317023d6f51f9aa01b37d3f8e4aa69538d751c4b",
+    "src/pusher-experiment-v6.js": "162689a7fcb366eb9c93b1bf545b0320af88d256f089873404381ed70f3647b5",
+    "src/reference-courses-v13.js": "ddbe62c68e4981ad5c92d050e3845bb021b1befead5cd5c6f830651b9334acb4",
+    "src/render-detail-v15.js": "07b13dcf4ead5fe9f749cd5631aa9d32bf4ec97b88f5be7ac1566a02a03a7e7a",
+    "src/robot-choices-v23.css": "a7b5d917b456af3bc49c0471f77cc39e8f353f34e4d9bd762e9d2266d71491ec",
+    "src/robot-contact-v15.js": "6c53490d3f9227a95f8b84ddd7f4315d67577032e24062a123bcc1992eec4a9f",
+    "src/robot-editor-contact-v16.js": "ba494f5fb1623f68a7b875e140ab6f0d522bdc6aec62ecb3dc416dcf0fa37a63",
+    "src/robot-model.js": "75831dccae7dae025e4d35d11892debf8f368f355e92454cc50ff799395cb528",
+    "src/robot-preset-preview-v14.js": "6ff3db607cc31e5466b08c947c288cf006d4e6086730c1e918c793825eaaabe2",
+    "src/robot-preset-sprites-v14.js": "0a590ffc819303cf93e48e7288688e34a910ce4fa0a756f3a54b70ba3127f16d",
+    "src/robot-presets-v14.js": "7cc645041e653d6482feb172f7d8729ae085c2422c3458abf244bf6335a59b62",
+    "src/round-platform-v8.js": "2e89080c02061d2eae7100b98d492370197478bfe65d74604c6667ee77f2ef90",
+    "src/ruler-v7.css": "420c2fb1e52f0606f57e304ce041eb535372d46cd3133852e17a0f9b4deb5b1c",
+    "src/ruler-v7.js": "b15f323bc505a58b3f0ec5d8615fd5ed9b9ed987a0298986beeda4a7bed919b6",
+    "src/scene.js": "3c76b4c245c9870fba8baa6fbdceaf6637cd3f0a64c39944fcd8fa7834926e4c",
+    "src/scratch-duplicate-v26.js": "7bead8f5971f14e1d6ede2ad9e832885815c2ac185e5e22a730de6c3ee965339",
+    "src/scratch-media-v15.js": "48968fd2c4f37e78b471d1a0dfcfe5240d289d641c721d739ea0d57802272f8a",
+    "src/scratch-tap-insert-v24.js": "07873c17113f4503a2ae46dbe8cf86291fa8a76f659c822decc9f8237ff36f18",
+    "src/scratch-workspace-v15.js": "e0df6d16c9b9b6afea739a91af4e1d90a3038dc4f55bc5b6b9a6a88eb2917ba8",
+    "src/sensor-layout-ui-v29.js": "ee23f8b638761e4c9c81244854a6f5d464338604d35e556409dc88bacc15272a",
+    "src/sensor-layout-v27.js": "792f596a2c0f0781f96932591dd7191a2219b8656f3497ec34de2295966264ad",
+    "src/sensor-program-v29.js": "82414328ab152d5486b5fa22e357d929b5721d51e5f915f2a326e4f8ea17b332",
+    "src/standard-wheels-v5.js": "5633ea79c6cd93665518a006dc722221cce00468a7b129e9ed072d5ffdd906cc",
+    "src/studio-compact-v22.css": "f3d00367068b53e3f878b4ade27bd168fa523443ba575934b8b475c455fc9c57",
+    "src/studio-diagnostics-v17.js": "1a1c0780e43ce842b373823a98108978b2cf72fa05f475bf1aeed0188332d6f2",
+    "src/studio-help-v23.js": "ea9850327dd57301907be14ebf52d6b43ecf9bb80f6f5abbbd7500f166045ba5",
+    "src/studio-input-controls-v21.css": "f55269eec0521444bc9d5af983ec64ea4f5c45021c495b44006a52933a4cee88",
+    "src/studio-input-controls-v21.js": "9ac9d6598f181bf032cb4ad23cca6f377432c098ec8730c887935ccdb9a71aac",
+    "src/studio-layout-v24.css": "8149a60da81c13685775a04972f2708e6fe53259c32c0939dca01cccfea5294c",
+    "src/studio-layout-v24.js": "0d0c08b2ac486c6136f87b61528edb05d4d517e5c2ff3df22aa47efe9802d23b",
+    "src/studio-settings-v26.css": "d31f64282a6569028dfec37a1fcd5900afa90295e39952885995786911ff7585",
+    "src/studio-settings-v26.js": "b1380d2cd8f75e80f9beb1248f819e5644ad701f8c84230d820c2e51d656373f",
+    "src/studio-v15.css": "6d444646b228024c245f6a04c2572bdccb2454a6213cc422d4ad78392e705620",
+    "src/studio-v17.css": "6c0117003f41ed404bbd14d55e38920d5f45e1a1ec92f23a17292495004c8aaa",
+    "src/studio-v2.css": "4a774bc5d9cd34e8a044cf2eca6fb2c22fc2024c740ce408908f4ac7fca4c047",
+    "src/styles.css": "233e05ec0cc7b08ddb272d125a4f607dffaab4584583a36c97fad5f5e7222bb2",
+    "src/track-surface-v15.js": "38899a345d230057a1c3fac2f8737d0e820113ca154be7c09908248b50bfef89",
+    "src/ui-kit.js": "9989c792a3b118a8085d7757096ca80f0ced98f35c7ea28c24c2afb7d4af0e9d",
+    "src/user-chassis.js": "f4f9f5ecb1bf5b191f541b35067c0dbb105d279277c085efb9da69898bfce12e",
+    "src/wheel-fabrication-v6.js": "61e3297f90cd1699a646bf810cf576637db58a227c0ba8d4fa50e7f764a64e64",
+    "src/wheel-parts-v21.js": "e170311797198d25f6f1fa7fa624243708c2ccc100af3b5a85d044116b24e357"
+  },
+  "staleSources": [],
+  "mainFunctionSha256": {
+    "play": "754c3e9d9480ff87ce088df371a2b4441eab78eea37a3bb5fbc25e0370c865eb",
+    "stop": "663cc421447d1f0d12728734280995396027f30a89e0b90cc334cfe08968d68f",
+    "programDriveStep": "d217a1e4ed3f02d4be1fe1042c8daf571337774de1dbdeed22edddc169a1ceeb",
+    "commands": "9e314ccb197ef67ac5fa86824909105cebee62a3f06cd61a18d52583097a238d"
+  },
+  "scriptSha256": "2290bb8d21e3d70bc2312db717b78d4a6f087cb9c67cdabca3e5a0cba68d3bc6",
+  "records": [
+    {
+      "field": "empty",
+      "fixture": {
+        "width": 1.2,
+        "depth": 2.4,
+        "objectCount": 0,
+        "lineCount": 0,
+        "linePoints": 0,
+        "robotPreset": "chassis-user-platform-wide",
+        "lineCountInstalled": 2,
+        "rangePart": "sensor-hcsr04",
+        "sensorLayout": "legacy-preserved",
+        "authoredSha256": "a5849e4c732f226bfeaa005de398626fbe02944494619bb21de9b7988761198d"
+      },
+      "phases": [
+        {
+          "name": "idle",
+          "externalCalls": 120,
+          "externalDt": 0.008333333333333333,
+          "programCalls": 0,
+          "worldCalls": 120,
+          "worldSeconds": 0.9999999999999964,
+          "opticalSamples": 240,
+          "simulationSeconds": 0,
+          "latency": {
+            "samples": 120,
+            "meanMs": 0.5282876666666766,
+            "p50Ms": 0.459976000000097,
+            "p95Ms": 0.8194010000001981,
+            "p99Ms": 1.8929410000000644,
+            "maxMs": 2.3072930000000724
+          }
+        },
+        {
+          "name": "run",
+          "externalCalls": 480,
+          "externalDt": 0.008333333333333333,
+          "programCalls": 480,
+          "worldCalls": 480,
+          "worldSeconds": 4.000000000000092,
+          "opticalSamples": 960,
+          "simulationSeconds": 3.9999999999999885,
+          "latency": {
+            "samples": 480,
+            "meanMs": 0.5273500479166652,
+            "p50Ms": 0.47125400000004447,
+            "p95Ms": 0.8286849999999504,
+            "p99Ms": 1.2099719999996523,
+            "maxMs": 4.6471359999998185
+          }
+        },
+        {
+          "name": "pause",
+          "externalCalls": 120,
+          "externalDt": 0.008333333333333333,
+          "programCalls": 0,
+          "worldCalls": 120,
+          "worldSeconds": 1.0000000000000497,
+          "opticalSamples": 240,
+          "simulationSeconds": 0,
+          "latency": {
+            "samples": 120,
+            "meanMs": 0.39990370833333294,
+            "p50Ms": 0.3380210000000261,
+            "p95Ms": 0.7397999999998319,
+            "p99Ms": 1.4524490000003425,
+            "maxMs": 1.5519850000000588
+          }
+        },
+        {
+          "name": "resume",
+          "externalCalls": 240,
+          "externalDt": 0.008333333333333333,
+          "programCalls": 240,
+          "worldCalls": 240,
+          "worldSeconds": 1.999999999999992,
+          "opticalSamples": 480,
+          "simulationSeconds": 2.0000000000000995,
+          "latency": {
+            "samples": 240,
+            "meanMs": 0.4338034333333269,
+            "p50Ms": 0.3863349999996899,
+            "p95Ms": 0.666117999999642,
+            "p99Ms": 1.102378999999928,
+            "maxMs": 1.7479760000001079
+          }
+        }
+      ],
+      "precision": {
+        "externalDt": 0.008333333333333333,
+        "controlDtUnique": [
+          0.008333333333333333
+        ],
+        "programCalls": 720,
+        "worldCalls": 1080,
+        "worldSeconds": 9.00000000000013,
+        "worldStepHistogram": {
+          "0.008333333333333333": 1080
+        },
+        "solverConfigs": [
+          {
+            "iterations": 12,
+            "tolerance": 1e-7,
+            "broadphase": "SAPBroadphase",
+            "allowSleep": true,
+            "gravity": [
+              0,
+              -9.81,
+              0
+            ]
+          }
+        ],
+        "worlds": 1,
+        "opticalSamples": 2170,
+        "maxContacts": 0,
+        "contactObservations": 0
+      },
+      "semanticSha256": "795d7a49621fc80bf3bb42f38c16b0b8e3b40ab15a2f7cb0e88acf0478ca58d5",
+      "profileSemanticsEqual": true,
+      "cpu": {
+        "sampleCount": 476,
+        "sampledDurationMs": 634.315,
+        "samplingIntervalUs": 1000,
+        "topSelf": [
+          {
+            "function": "robotContactKey",
+            "source": "src/robot-contact-v15.js",
+            "line": 16,
+            "selfMs": 131.037,
+            "sharePercent": 20.658032680923515
+          },
+          {
+            "function": "refreshRobotProfile",
+            "source": "src/physics.js",
+            "line": 83,
+            "selfMs": 124.559,
+            "sharePercent": 19.6367735273484
+          },
+          {
+            "function": "signature",
+            "source": "src/physics.js",
+            "line": 191,
+            "selfMs": 109.12,
+            "sharePercent": 17.202809329749414
+          },
+          {
+            "function": "post",
+            "source": "node:inspector",
+            "line": 115,
+            "selfMs": 99.475,
+            "sharePercent": 15.682271426657103
+          },
+          {
+            "function": "driveStep",
+            "source": "src/physics.js",
+            "line": 945,
+            "selfMs": 14.285,
+            "sharePercent": 2.2520356605156744
+          },
+          {
+            "function": "stepSimulation",
+            "source": "src/physics.js",
+            "line": 1097,
+            "selfMs": 12.775,
+            "sharePercent": 2.0139835885955715
+          },
+          {
+            "function": "senseDistanceChannel",
+            "source": "src/physics.js",
+            "line": 711,
+            "selfMs": 8.258,
+            "sharePercent": 1.3018768277590786
+          },
+          {
+            "function": "lineProbeReading",
+            "source": "src/physics.js",
+            "line": 834,
+            "selfMs": 7.479,
+            "sharePercent": 1.1790671827089065
+          },
+          {
+            "function": "(garbage collector)",
+            "source": "",
+            "line": 0,
+            "selfMs": 6.145,
+            "sharePercent": 0.9687615774496899
+          },
+          {
+            "function": "_intersectConvex",
+            "source": "file:///workspace/scratch/1433fe7b14d1/studio-next/node_modules/cannon-es/dist/cannon-es.cjs.js",
+            "line": 5035,
+            "selfMs": 5.458,
+            "sharePercent": 0.8604557672449809
+          },
+          {
+            "function": "(anonymous)",
+            "source": "src/physics.js",
+            "line": 861,
+            "selfMs": 4.476,
+            "sharePercent": 0.7056430953075365
+          },
+          {
+            "function": "colorReflectance",
+            "source": "src/field-runtime-v9.js",
+            "line": 166,
+            "selfMs": 4.363,
+            "sharePercent": 0.6878286025082175
+          },
+          {
+            "function": "clamp",
+            "source": "src/physics.js",
+            "line": 42,
+            "selfMs": 4.346,
+            "sharePercent": 0.6851485460693819
+          },
+          {
+            "function": "finalizeMotorTelemetryV19",
+            "source": "src/motor-telemetry-v19.js",
+            "line": 56,
+            "selfMs": 4.317,
+            "sharePercent": 0.680576685085486
+          },
+          {
+            "function": "(anonymous)",
+            "source": "src/field-runtime-v9.js",
+            "line": 169,
+            "selfMs": 4.301,
+            "sharePercent": 0.6780542790254054
+          },
+          {
+            "function": "intersectShape",
+            "source": "file:///workspace/scratch/1433fe7b14d1/studio-next/node_modules/cannon-es/dist/cannon-es.cjs.js",
+            "line": 4853,
+            "selfMs": 3.36,
+            "sharePercent": 0.5297052726169175
+          },
+          {
+            "function": "programDriveStep",
+            "source": "perf04-actual-main-functions.js",
+            "line": 3,
+            "selfMs": 3.298,
+            "sharePercent": 0.5199309491341053
+          },
+          {
+            "function": "lineProbePoints",
+            "source": "src/physics.js",
+            "line": 877,
+            "selfMs": 3.262,
+            "sharePercent": 0.514255535498924
+          },
+          {
+            "function": "getComponent",
+            "source": "src/catalog.js",
+            "line": 126,
+            "selfMs": 3.249,
+            "sharePercent": 0.5122060805751086
+          },
+          {
+            "function": "supportAt",
+            "source": "src/physics.js",
+            "line": 103,
+            "selfMs": 3.24,
+            "sharePercent": 0.5107872271663132
+          },
+          {
+            "function": "sampleLineSensors",
+            "source": "src/physics.js",
+            "line": 852,
+            "selfMs": 3.238,
+            "sharePercent": 0.5104719264088031
+          },
+          {
+            "function": "aabbQuery",
+            "source": "file:///workspace/scratch/1433fe7b14d1/studio-next/node_modules/cannon-es/dist/cannon-es.cjs.js",
+            "line": 5576,
+            "selfMs": 2.474,
+            "sharePercent": 0.39002703703995645
+          },
+          {
+            "function": "stepProgramV14",
+            "source": "src/program-runtime-v14.js",
+            "line": 330,
+            "selfMs": 2.299,
+            "sharePercent": 0.3624382207578254
+          },
+          {
+            "function": "vmult",
+            "source": "file:///workspace/scratch/1433fe7b14d1/studio-next/node_modules/cannon-es/dist/cannon-es.cjs.js",
+            "line": 1710,
+            "selfMs": 2.231,
+            "sharePercent": 0.351717995002483
+          },
+          {
+            "function": "stepDriveModelV17",
+            "source": "src/drive-model-v17.js",
+            "line": 18,
+            "selfMs": 2.223,
+            "sharePercent": 0.35045679197244267
+          },
+          {
+            "function": "commands",
+            "source": "perf04-actual-main-functions.js",
+            "line": 4,
+            "selfMs": 2.204,
+            "sharePercent": 0.3474614347760971
+          },
+          {
+            "function": "(anonymous)",
+            "source": "src/physics.js",
+            "line": 123,
+            "selfMs": 2.196,
+            "sharePercent": 0.3462002317460568
+          },
+          {
+            "function": "raycastClosest",
+            "source": "file:///workspace/scratch/1433fe7b14d1/studio-next/node_modules/cannon-es/dist/cannon-es.cjs.js",
+            "line": 12347,
+            "selfMs": 2.195,
+            "sharePercent": 0.34604258136730176
+          },
+          {
+            "function": "raycastAll",
+            "source": "file:///workspace/scratch/1433fe7b14d1/studio-next/node_modules/cannon-es/dist/cannon-es.cjs.js",
+            "line": 12313,
+            "selfMs": 2.189,
+            "sharePercent": 0.3450966790947715
+          },
+          {
+            "function": "updateCourse",
+            "source": "src/field-runtime-v9.js",
+            "line": 125,
+            "selfMs": 2.183,
+            "sharePercent": 0.3441507768222413
+          }
+        ]
+      }
+    },
+    {
+      "field": "lab",
+      "fixture": {
+        "width": 5,
+        "depth": 5,
+        "objectCount": 17,
+        "lineCount": 6,
+        "linePoints": 380,
+        "robotPreset": "chassis-user-platform-wide",
+        "lineCountInstalled": 2,
+        "rangePart": "sensor-hcsr04",
+        "sensorLayout": "legacy-preserved",
+        "authoredSha256": "39f3ee56f86ba3aaebf8677b5407d451a4984ae341e73a417cea5479621b1612"
+      },
+      "phases": [
+        {
+          "name": "idle",
+          "externalCalls": 120,
+          "externalDt": 0.008333333333333333,
+          "programCalls": 0,
+          "worldCalls": 120,
+          "worldSeconds": 0.9999999999999964,
+          "opticalSamples": 240,
+          "simulationSeconds": 0,
+          "latency": {
+            "samples": 120,
+            "meanMs": 1.0270934500000142,
+            "p50Ms": 0.9930939999999282,
+            "p95Ms": 1.416845000000194,
+            "p99Ms": 1.7843609999999899,
+            "maxMs": 1.8474270000001525
+          }
+        },
+        {
+          "name": "run",
+          "externalCalls": 480,
+          "externalDt": 0.008333333333333333,
+          "programCalls": 480,
+          "worldCalls": 480,
+          "worldSeconds": 4.000000000000092,
+          "opticalSamples": 960,
+          "simulationSeconds": 3.9999999999999885,
+          "latency": {
+            "samples": 480,
+            "meanMs": 2.136491231249986,
+            "p50Ms": 1.3687229999995907,
+            "p95Ms": 5.329518999999891,
+            "p99Ms": 6.532408999999916,
+            "maxMs": 156.7256400000001
+          }
+        },
+        {
+          "name": "pause",
+          "externalCalls": 120,
+          "externalDt": 0.008333333333333333,
+          "programCalls": 0,
+          "worldCalls": 120,
+          "worldSeconds": 1.0000000000000497,
+          "opticalSamples": 240,
+          "simulationSeconds": 0,
+          "latency": {
+            "samples": 120,
+            "meanMs": 1.006380183333287,
+            "p50Ms": 0.9647699999995893,
+            "p95Ms": 1.4188080000003538,
+            "p99Ms": 1.5571279999994658,
+            "maxMs": 1.7683870000000752
+          }
+        },
+        {
+          "name": "resume",
+          "externalCalls": 240,
+          "externalDt": 0.008333333333333333,
+          "programCalls": 240,
+          "worldCalls": 240,
+          "worldSeconds": 1.999999999999992,
+          "opticalSamples": 480,
+          "simulationSeconds": 2.0000000000000995,
+          "latency": {
+            "samples": 240,
+            "meanMs": 2.2440249166666453,
+            "p50Ms": 2.170694000000367,
+            "p95Ms": 3.3930970000001253,
+            "p99Ms": 4.023645000000215,
+            "maxMs": 5.406385999999657
+          }
+        }
+      ],
+      "precision": {
+        "externalDt": 0.008333333333333333,
+        "controlDtUnique": [
+          0.008333333333333333
+        ],
+        "programCalls": 720,
+        "worldCalls": 1080,
+        "worldSeconds": 9.00000000000013,
+        "worldStepHistogram": {
+          "0.008333333333333333": 1080
+        },
+        "solverConfigs": [
+          {
+            "iterations": 12,
+            "tolerance": 1e-7,
+            "broadphase": "SAPBroadphase",
+            "allowSleep": true,
+            "gravity": [
+              0,
+              -9.81,
+              0
+            ]
+          }
+        ],
+        "worlds": 1,
+        "opticalSamples": 2170,
+        "maxContacts": 56,
+        "contactObservations": 37295
+      },
+      "semanticSha256": "3ef47cb57d5240fb907967f610f8c43b00c54c5e1ff5a0113b7113394d63fe96",
+      "profileSemanticsEqual": true,
+      "cpu": {
+        "sampleCount": 1273,
+        "sampledDurationMs": 1533.947,
+        "samplingIntervalUs": 1000,
+        "topSelf": [
+          {
+            "function": "robotContactKey",
+            "source": "src/robot-contact-v15.js",
+            "line": 16,
+            "selfMs": 119.795,
+            "sharePercent": 7.809591856824258
+          },
+          {
+            "function": "lineSegments",
+            "source": "src/physics.js",
+            "line": 778,
+            "selfMs": 119.578,
+            "sharePercent": 7.795445344591437
+          },
+          {
+            "function": "post",
+            "source": "node:inspector",
+            "line": 115,
+            "selfMs": 119.519,
+            "sharePercent": 7.791599057855324
+          },
+          {
+            "function": "refreshRobotProfile",
+            "source": "src/physics.js",
+            "line": 83,
+            "selfMs": 118.46,
+            "sharePercent": 7.722561470507129
+          },
+          {
+            "function": "signature",
+            "source": "src/physics.js",
+            "line": 191,
+            "selfMs": 87.926,
+            "sharePercent": 5.732010297617845
+          },
+          {
+            "function": "fieldSupportSurfaceAt",
+            "source": "src/field-properties-v10.js",
+            "line": 111,
+            "selfMs": 76.037,
+            "sharePercent": 4.956950924640812
+          },
+          {
+            "function": "rotateFieldVector",
+            "source": "src/field-properties-v10.js",
+            "line": 32,
+            "selfMs": 69.038,
+            "sharePercent": 4.500677011656856
+          },
+          {
+            "function": "getTerrainClearance",
+            "source": "src/physics.js",
+            "line": 177,
+            "selfMs": 65.113,
+            "sharePercent": 4.244801156754438
+          },
+          {
+            "function": "project",
+            "source": "file:///workspace/scratch/1433fe7b14d1/studio-next/node_modules/cannon-es/dist/cannon-es.cjs.js",
+            "line": 3009,
+            "selfMs": 63.532,
+            "sharePercent": 4.141733710486737
+          },
+          {
+            "function": "solve",
+            "source": "file:///workspace/scratch/1433fe7b14d1/studio-next/node_modules/cannon-es/dist/cannon-es.cjs.js",
+            "line": 9891,
+            "selfMs": 46.124,
+            "sharePercent": 3.0068835494316293
+          },
+          {
+            "function": "(anonymous)",
+            "source": "src/field-surfaces-v19.js",
+            "line": 23,
+            "selfMs": 45.878,
+            "sharePercent": 2.9908464894810574
+          },
+          {
+            "function": "fieldObjectDimensions",
+            "source": "src/field-geometry-v8.js",
+            "line": 27,
+            "selfMs": 36.911,
+            "sharePercent": 2.406276096892526
+          },
+          {
+            "function": "(garbage collector)",
+            "source": "",
+            "line": 0,
+            "selfMs": 25.264,
+            "sharePercent": 1.6469930186636177
+          },
+          {
+            "function": "driveStep",
+            "source": "src/physics.js",
+            "line": 945,
+            "selfMs": 24.988,
+            "sharePercent": 1.6290002196946831
+          },
+          {
+            "function": "stepSimulation",
+            "source": "src/physics.js",
+            "line": 1097,
+            "selfMs": 24.124,
+            "sharePercent": 1.572674935965845
+          },
+          {
+            "function": "fieldSurfaceAtV19",
+            "source": "src/field-surfaces-v19.js",
+            "line": 11,
+            "selfMs": 24.071,
+            "sharePercent": 1.5692197970334048
+          },
+          {
+            "function": "senseDistanceChannel",
+            "source": "src/physics.js",
+            "line": 711,
+            "selfMs": 21.874,
+            "sharePercent": 1.4259945095886624
+          },
+          {
+            "function": "opticalSurfaceReflectance",
+            "source": "src/physics.js",
+            "line": 809,
+            "selfMs": 18.771,
+            "sharePercent": 1.2237059037893747
+          },
+          {
+            "function": "addToWlambda",
+            "source": "file:///workspace/scratch/1433fe7b14d1/studio-next/node_modules/cannon-es/dist/cannon-es.cjs.js",
+            "line": 5934,
+            "selfMs": 18.623,
+            "sharePercent": 1.2140575912987868
+          },
+          {
+            "function": "findSeparatingAxis",
+            "source": "file:///workspace/scratch/1433fe7b14d1/studio-next/node_modules/cannon-es/dist/cannon-es.cjs.js",
+            "line": 2418,
+            "selfMs": 16.049,
+            "sharePercent": 1.0462551835232898
+          },
+          {
+            "function": "append",
+            "source": "src/physics.js",
+            "line": 785,
+            "selfMs": 15.382,
+            "sharePercent": 1.0027725860150318
+          },
+          {
+            "function": "terrainSurfaceAt",
+            "source": "src/field-geometry-v8.js",
+            "line": 43,
+            "selfMs": 15.33,
+            "sharePercent": 0.9993826383832036
+          },
+          {
+            "function": "colorReflectance",
+            "source": "src/field-runtime-v9.js",
+            "line": 166,
+            "selfMs": 15.316,
+            "sharePercent": 0.9984699601746345
+          },
+          {
+            "function": "terrainPose",
+            "source": "src/field-geometry-v8.js",
+            "line": 36,
+            "selfMs": 14.117,
+            "sharePercent": 0.9203055907407491
+          },
+          {
+            "function": "isTerrainType",
+            "source": "src/field-geometry-v8.js",
+            "line": 4,
+            "selfMs": 13.222,
+            "sharePercent": 0.8619593766929365
+          },
+          {
+            "function": "vmult",
+            "source": "file:///workspace/scratch/1433fe7b14d1/studio-next/node_modules/cannon-es/dist/cannon-es.cjs.js",
+            "line": 1710,
+            "selfMs": 12.65,
+            "sharePercent": 0.8246699527428262
+          },
+          {
+            "function": "clipFaceAgainstHull",
+            "source": "file:///workspace/scratch/1433fe7b14d1/studio-next/node_modules/cannon-es/dist/cannon-es.cjs.js",
+            "line": 2597,
+            "selfMs": 11.885,
+            "sharePercent": 0.7747986077745841
+          },
+          {
+            "function": "fieldQuaternion",
+            "source": "src/field-properties-v10.js",
+            "line": 26,
+            "selfMs": 10.938,
+            "sharePercent": 0.7130624460949433
+          },
+          {
+            "function": "ticks",
+            "source": ".openai/.local/v29-simulation/run.mjs",
+            "line": 48,
+            "selfMs": 9.857,
+            "sharePercent": 0.6425906501332835
+          },
+          {
+            "function": "_intersectConvex",
+            "source": "file:///workspace/scratch/1433fe7b14d1/studio-next/node_modules/cannon-es/dist/cannon-es.cjs.js",
+            "line": 5035,
+            "selfMs": 9.83,
+            "sharePercent": 0.6408304850167574
+          }
+        ]
+      }
+    },
+    {
+      "field": "campus-v24",
+      "fixture": {
+        "width": 10,
+        "depth": 10,
+        "objectCount": 58,
+        "lineCount": 95,
+        "linePoints": 907,
+        "robotPreset": "chassis-user-platform-wide",
+        "lineCountInstalled": 2,
+        "rangePart": "sensor-hcsr04",
+        "sensorLayout": "legacy-preserved",
+        "authoredSha256": "fb9490ae84c6ba600da782c935e33643ea45f730b221aa31fee8f7b7a489d3d3"
+      },
+      "phases": [
+        {
+          "name": "idle",
+          "externalCalls": 120,
+          "externalDt": 0.008333333333333333,
+          "programCalls": 0,
+          "worldCalls": 120,
+          "worldSeconds": 0.9999999999999964,
+          "opticalSamples": 240,
+          "simulationSeconds": 0,
+          "latency": {
+            "samples": 120,
+            "meanMs": 2.1263828333333548,
+            "p50Ms": 1.9907610000000204,
+            "p95Ms": 2.961953999999423,
+            "p99Ms": 3.7893700000004173,
+            "maxMs": 4.508150000000569
+          }
+        },
+        {
+          "name": "run",
+          "externalCalls": 480,
+          "externalDt": 0.008333333333333333,
+          "programCalls": 480,
+          "worldCalls": 480,
+          "worldSeconds": 4.000000000000092,
+          "opticalSamples": 960,
+          "simulationSeconds": 3.9999999999999885,
+          "latency": {
+            "samples": 480,
+            "meanMs": 3.1858125354166815,
+            "p50Ms": 2.9937120000004143,
+            "p95Ms": 4.382560000000012,
+            "p99Ms": 4.952296000001297,
+            "maxMs": 9.23704700000053
+          }
+        },
+        {
+          "name": "pause",
+          "externalCalls": 120,
+          "externalDt": 0.008333333333333333,
+          "programCalls": 0,
+          "worldCalls": 120,
+          "worldSeconds": 1.0000000000000497,
+          "opticalSamples": 240,
+          "simulationSeconds": 0,
+          "latency": {
+            "samples": 120,
+            "meanMs": 2.054493716666563,
+            "p50Ms": 1.9377929999991466,
+            "p95Ms": 2.80440500000077,
+            "p99Ms": 2.9687140000005456,
+            "maxMs": 2.995554999999513
+          }
+        },
+        {
+          "name": "resume",
+          "externalCalls": 240,
+          "externalDt": 0.008333333333333333,
+          "programCalls": 240,
+          "worldCalls": 240,
+          "worldSeconds": 1.999999999999992,
+          "opticalSamples": 480,
+          "simulationSeconds": 2.0000000000000995,
+          "latency": {
+            "samples": 240,
+            "meanMs": 3.128306675000014,
+            "p50Ms": 2.764934999999241,
+            "p95Ms": 4.290525000000343,
+            "p99Ms": 10.343307999999524,
+            "maxMs": 27.92127099999925
+          }
+        }
+      ],
+      "precision": {
+        "externalDt": 0.008333333333333333,
+        "controlDtUnique": [
+          0.008333333333333333
+        ],
+        "programCalls": 720,
+        "worldCalls": 1080,
+        "worldSeconds": 9.00000000000013,
+        "worldStepHistogram": {
+          "0.008333333333333333": 1080
+        },
+        "solverConfigs": [
+          {
+            "iterations": 12,
+            "tolerance": 1e-7,
+            "broadphase": "SAPBroadphase",
+            "allowSleep": true,
+            "gravity": [
+              0,
+              -9.81,
+              0
+            ]
+          }
+        ],
+        "worlds": 1,
+        "opticalSamples": 2170,
+        "maxContacts": 232,
+        "contactObservations": 87832
+      },
+      "semanticSha256": "da3cc075d31c32b15b885fa647945f6346a25c22abf69e4f0a4d7f4a32d71b1a",
+      "profileSemanticsEqual": true,
+      "cpu": {
+        "sampleCount": 2520,
+        "sampledDurationMs": 2925.612,
+        "samplingIntervalUs": 1000,
+        "topSelf": [
+          {
+            "function": "lineSegments",
+            "source": "src/physics.js",
+            "line": 778,
+            "selfMs": 442.864,
+            "sharePercent": 15.13748234557419
+          },
+          {
+            "function": "(anonymous)",
+            "source": "src/field-surfaces-v19.js",
+            "line": 23,
+            "selfMs": 303.576,
+            "sharePercent": 10.376495584513599
+          },
+          {
+            "function": "getTerrainClearance",
+            "source": "src/physics.js",
+            "line": 177,
+            "selfMs": 270.522,
+            "sharePercent": 9.246680694500844
+          },
+          {
+            "function": "signature",
+            "source": "src/physics.js",
+            "line": 191,
+            "selfMs": 142.364,
+            "sharePercent": 4.866127155617354
+          },
+          {
+            "function": "robotContactKey",
+            "source": "src/robot-contact-v15.js",
+            "line": 16,
+            "selfMs": 130.375,
+            "sharePercent": 4.456332555376448
+          },
+          {
+            "function": "terrainSurfaceAt",
+            "source": "src/field-geometry-v8.js",
+            "line": 43,
+            "selfMs": 122.225,
+            "sharePercent": 4.177758363036521
+          },
+          {
+            "function": "refreshRobotProfile",
+            "source": "src/physics.js",
+            "line": 83,
+            "selfMs": 110.429,
+            "sharePercent": 3.7745606731172825
+          },
+          {
+            "function": "project",
+            "source": "file:///workspace/scratch/1433fe7b14d1/studio-next/node_modules/cannon-es/dist/cannon-es.cjs.js",
+            "line": 3009,
+            "selfMs": 109.035,
+            "sharePercent": 3.726912522918282
+          },
+          {
+            "function": "post",
+            "source": "node:inspector",
+            "line": 115,
+            "selfMs": 104.728,
+            "sharePercent": 3.579695462009316
+          },
+          {
+            "function": "solve",
+            "source": "file:///workspace/scratch/1433fe7b14d1/studio-next/node_modules/cannon-es/dist/cannon-es.cjs.js",
+            "line": 9891,
+            "selfMs": 91.374,
+            "sharePercent": 3.1232439571617836
+          },
+          {
+            "function": "fieldObjectDimensions",
+            "source": "src/field-geometry-v8.js",
+            "line": 27,
+            "selfMs": 60.431,
+            "sharePercent": 2.0655849100974426
+          },
+          {
+            "function": "append",
+            "source": "src/physics.js",
+            "line": 785,
+            "selfMs": 53.742,
+            "sharePercent": 1.8369489870837281
+          },
+          {
+            "function": "(anonymous)",
+            "source": "src/track-surface-v15.js",
+            "line": 9,
+            "selfMs": 41.809,
+            "sharePercent": 1.4290685162625802
+          },
+          {
+            "function": "(garbage collector)",
+            "source": "",
+            "line": 0,
+            "selfMs": 41.74,
+            "sharePercent": 1.4267100353703772
+          },
+          {
+            "function": "findSeparatingAxis",
+            "source": "file:///workspace/scratch/1433fe7b14d1/studio-next/node_modules/cannon-es/dist/cannon-es.cjs.js",
+            "line": 2418,
+            "selfMs": 38.245,
+            "sharePercent": 1.3072478510479175
+          },
+          {
+            "function": "addToWlambda",
+            "source": "file:///workspace/scratch/1433fe7b14d1/studio-next/node_modules/cannon-es/dist/cannon-es.cjs.js",
+            "line": 5934,
+            "selfMs": 33.968,
+            "sharePercent": 1.161056216613823
+          },
+          {
+            "function": "internalStep",
+            "source": "file:///workspace/scratch/1433fe7b14d1/studio-next/node_modules/cannon-es/dist/cannon-es.cjs.js",
+            "line": 12557,
+            "selfMs": 33.505,
+            "sharePercent": 1.1452304680183154
+          },
+          {
+            "function": "opticalSurfaceReflectance",
+            "source": "src/physics.js",
+            "line": 809,
+            "selfMs": 32.952,
+            "sharePercent": 1.1263284399981952
+          },
+          {
+            "function": "vmult",
+            "source": "file:///workspace/scratch/1433fe7b14d1/studio-next/node_modules/cannon-es/dist/cannon-es.cjs.js",
+            "line": 1710,
+            "selfMs": 29.985,
+            "sharePercent": 1.0249137616334634
+          },
+          {
+            "function": "selectedSupports",
+            "source": "src/field-decal-projection-v23.js",
+            "line": 36,
+            "selfMs": 29.252,
+            "sharePercent": 0.9998591747641178
+          },
+          {
+            "function": "colorReflectance",
+            "source": "src/field-runtime-v9.js",
+            "line": 166,
+            "selfMs": 26.263,
+            "sharePercent": 0.8976925169844805
+          },
+          {
+            "function": "finite",
+            "source": "src/field-surfaces-v19.js",
+            "line": 5,
+            "selfMs": 26.147,
+            "sharePercent": 0.8937275346149798
+          },
+          {
+            "function": "rotateFieldVector",
+            "source": "src/field-properties-v10.js",
+            "line": 32,
+            "selfMs": 25.57,
+            "sharePercent": 0.8740051654149628
+          },
+          {
+            "function": "terrainPose",
+            "source": "src/field-geometry-v8.js",
+            "line": 36,
+            "selfMs": 25.193,
+            "sharePercent": 0.8611189727140851
+          },
+          {
+            "function": "stepSimulation",
+            "source": "src/physics.js",
+            "line": 1097,
+            "selfMs": 24.293,
+            "sharePercent": 0.8303561784679581
+          },
+          {
+            "function": "sampleLineSensors",
+            "source": "src/physics.js",
+            "line": 852,
+            "selfMs": 24.071,
+            "sharePercent": 0.8227680225539136
+          },
+          {
+            "function": "fieldSupportSurfaceAt",
+            "source": "src/field-properties-v10.js",
+            "line": 111,
+            "selfMs": 23.228,
+            "sharePercent": 0.7939535386100414
+          },
+          {
+            "function": "clipFaceAgainstHull",
+            "source": "file:///workspace/scratch/1433fe7b14d1/studio-next/node_modules/cannon-es/dist/cannon-es.cjs.js",
+            "line": 2597,
+            "selfMs": 19.454,
+            "sharePercent": 0.6649548880712822
+          },
+          {
+            "function": "driveStep",
+            "source": "src/physics.js",
+            "line": 945,
+            "selfMs": 18.626,
+            "sharePercent": 0.6366531173648454
+          },
+          {
+            "function": "aabbQuery",
+            "source": "file:///workspace/scratch/1433fe7b14d1/studio-next/node_modules/cannon-es/dist/cannon-es.cjs.js",
+            "line": 5576,
+            "selfMs": 17.558,
+            "sharePercent": 0.6001479348594413
+          }
+        ]
+      }
+    }
+  ],
+  "limits": [
+    "Three default TT fixtures, two preserved front line sensors and one preserved range sensor; this is not a multi-sensor worst-case benchmark.",
+    "Renderer/browser/GPU and physical hardware are not measured here.",
+    "No product optimization has been applied by this measurement."
+  ]
+}

@@ -1,3 +1,5 @@
+import {distanceProgramCodeV29,lineProgramCodeV29,legacyProgramRobotV29} from './sensor-program-v29.js';
+import {sensorRangeChannelV27,sensorRangeReadingV27,sensorLinePinChannelV27} from './sensor-layout-v27.js';
 import {qtr1aReadingV18,simpleLineReadingV18,lineSensorAvailableV18,lineSensorPoweredV18} from './line-sensor-v18.js';
 import {isAnalogLineSensorV19} from './line-sensor-v19.js';
 /* Bounded robotics adapter for ASA Lab block definitions. No eval, worker or network.
@@ -189,11 +191,20 @@ export function templateArmProgramV15(robotOrKind='articulated') {
 
 export function programBlockCountV14(workspace){let total=0;function visit(list){for(const n of list||[]){total++;visit(n.body);visit(n.elseBody);}}visit(workspace?.setup);visit(workspace?.loop);return total;}
 export function resetProgramV14(state){contexts.delete(state);if(state?.sim)delete state.sim.programRuntime;}
-function initialContext(p){return {program:p,workspace:p.workspace,control:p.control,stack:[{list:p.workspace.setup,index:0,repeats:1}],phase:'setup',pins:{},pinModes:{},left:0,right:0,servoAngle:null,clock:0,wait:0,activeId:null,error:null,serial:[],done:false,variables:{},randomSeed:0x61c88647,armTargets:null,armGripper:null,armTool:null,armToolActive:null};}
+export function sendBlockSerialV29(state,text){
+  const ctx=contexts.get(state);
+  if(ctx?.control!=='simple'||!ctx.rx||ctx.done||ctx.error)return false;
+  const bytes=new TextEncoder().encode(text);
+  if(ctx.rx.length+bytes.length>256)return false;
+  ctx.rx.push(...bytes);return true;
+}
+export function clearBlockSerialV29(state){const ctx=contexts.get(state);if(ctx)ctx.serial.length=0;}
+function initialContext(p){return {program:p,workspace:p.workspace,control:p.control,stack:[{list:p.workspace.setup,index:0,repeats:1}],phase:'setup',pins:{},pinModes:{},left:0,right:0,servoAngle:null,clock:0,wait:0,activeId:null,error:null,rx:[],serial:[],done:false,variables:{},randomSeed:0x61c88647,armTargets:null,armGripper:null,armTool:null,armToolActive:null};}
 /** Fixed Uno wiring shared by block and source executors. Reading a comparator
  * DO with the ADC measures a digital voltage: it cannot reveal hidden optics.
  * QTR-1A has its own inverse-polarity AO model; QTR-3A stays a legacy ID. */
-export function readProgramPinV17(state,p,{analog=false,pinModes={},pins={}}={}){
+export function readProgramPinV17(state,p,{analog=false,pinModes={},pins={},spatialSensors=false}={}){
+  if(!spatialSensors){const robot=legacyProgramRobotV29(state.robot);if(robot!==state.robot)state={...state,robot};}
   let name=String(p);
   if(/^\d+$/.test(name)){
     const n=Number(name);
@@ -203,8 +214,8 @@ export function readProgramPinV17(state,p,{analog=false,pinModes={},pins={}}={})
   if(!digitalPins.has(name))throw Error('Неизвестный вывод '+name);
   const pullup=pinModes[name]==='INPUT_PULLUP';
   const m=/^A([0-2])$/.exec(name);
-  if(m){
-    const i=Number(m[1]),sensor=state.robot?.parts?.lineSensor,present=lineSensorAvailableV18(state,i);
+  if(m||(spatialSensors&&state.robot?.sensorLayoutV27&&sensorLinePinChannelV27(state.robot,name))){
+    const i=Number(name.slice(1)),sensor=state.robot?.parts?.lineSensor,present=lineSensorAvailableV18(state,i);
     if(!lineSensorPoweredV18(state))return 0;
     if(!present)return pullup?(analog?1023:1):0;
     if(isAnalogLineSensorV19(sensor)){const reading=qtr1aReadingV18(state,i);return analog?reading.adc:reading.digital;}
@@ -234,14 +245,24 @@ function evaluate(expr,ctx,state){
     case 'robot_pointer_x':return readManipulatorInputV20(state,'pointerX');
     case 'robot_pointer_y':return readManipulatorInputV20(state,'pointerY');
     case 'robot_distance':case 'asa_ultrasonic':{
-      if(expr.type==='robot_distance'&&state.robot?.manipulator)return readManipulatorInputV20(state,'distance');
+      if(expr.type==='robot_distance'&&state.robot?.manipulator){
+        if(f.CHANNEL&&f.CHANNEL!=='primary')throw Error('Для манипулятора выберите штатный дальномер.');
+        return readManipulatorInputV20(state,'distance');
+      }
+      if(expr.type==='robot_distance'&&!state.robot?.sensorLayoutV27&&f.CHANNEL&&f.CHANNEL!=='primary'&&f.CHANNEL!=='range-front-1')throw Error('Выбранный дальномер не установлен.');
+      if(expr.type==='robot_distance'&&ctx.control==='simple'&&state.robot?.sensorLayoutV27){
+        const id=f.CHANNEL==='primary'?undefined:f.CHANNEL;
+        const channel=sensorRangeChannelV27(state.robot,id);
+        if(!channel)throw Error('Выбранный дальномер отсутствует в сборке.');
+        return sensorRangeReadingV27(state,channel.id).distanceCm;
+      }
       if(expr.type==='asa_ultrasonic')requireProgramHardwareDistanceV20(programHardwareDistanceAvailableV20(state.robot));
       if(expr.type==='asa_ultrasonic'&&(String(get('TRIG'))!=='9'||(!/ping/i.test(state.robot?.parts?.sensor||'')&&String(get('ECHO'))!=='10')))throw Error('Дальномер стандартной схемы: TRIG D9, ECHO D10');
       if(state.circuit?.sensorConnected===false||!state.robot?.parts?.sensor)return 999;
       return Number.isFinite(state.sim?.distance)?Math.max(0,state.sim.distance*100):999;
     }
-    case 'robot_reflectance':return simpleLineReadingV18(state,Math.round(number(f.INDEX,0,2))).reflection;
-    case 'robot_line':return simpleLineReadingV18(state,Math.round(number(f.INDEX,0,2))).line;
+    case 'robot_reflectance':return simpleLineReadingV18(state,Math.round(number(f.INDEX,0,4))).reflection;
+    case 'robot_line':return simpleLineReadingV18(state,Math.round(number(f.INDEX,0,4))).line;
     case 'robot_motor_angle':return readMotorTelemetryV19(state.sim?.motorTelemetry,f.MOTOR,'angleDeg');
     case 'robot_motor_turns':return readMotorTelemetryV19(state.sim?.motorTelemetry,f.MOTOR,'revolutions');
     case 'robot_motor_power':return readMotorTelemetryV19(state.sim?.motorTelemetry,f.MOTOR,'powerW');
@@ -258,8 +279,8 @@ function evaluate(expr,ctx,state){
     case 'asa_abs':return Math.abs(number(get('VALUE')));
     case 'asa_servo_read':if(String(get('PIN'))!=='3')throw Error('В этой сборке сервопривод подключён к D3');return ctx.servoAngle??state.robot.servoAngle??0;
     case 'asa_pulse_in':requireProgramHardwareDistanceV20(programHardwareDistanceAvailableV20(state.robot));if(String(get('PIN'))!=='10')throw Error('В стандартной схеме импульс дальномера считывается с D10');return get('LEVEL')?Math.round((state.sim.distance||0)*5800):0;
-    case 'asa_serial_available':return 0;
-    case 'asa_serial_read':return -1;
+    case 'asa_serial_available':return ctx.control==='simple'?ctx.rx.length:0;
+    case 'asa_serial_read':return ctx.control==='simple'?ctx.rx.shift()??-1:-1;
     case 'asa_temperature':throw Error('Датчик температуры не установлен в стандартной сборке');
     case 'asa_ir_read':throw Error('ИК-приёмник не установлен в стандартной сборке');
     case 'asa_compare_lt':return get('A')<get('B');
@@ -309,6 +330,7 @@ export function stepProgramV14(state,dt=0) {
   const p=state?.program;if(!p?.workspace){if(contexts.has(state))resetProgramV14(state);return null;}
   let ctx=contexts.get(state);if(!ctx||ctx.workspace!==p.workspace||ctx.control!==p.control||state.sim.time<ctx.lastSimTime){try{const clean=normalizeProgramV14(p);ctx=initialContext({...p,workspace:clean.workspace});ctx.workspace=p.workspace;contexts.set(state,ctx);}catch(error){ctx={workspace:p.workspace,control:p.control,left:0,right:0,error:error.message,serial:[],clock:0,stack:[],lastSimTime:state.sim.time};contexts.set(state,ctx);}}
   ctx.lastSimTime=state.sim?.time||0;
+  const runtimeRobot=p.control==='arduino'?legacyProgramRobotV29(state.robot):state.robot,runtimeState=runtimeRobot===state.robot?state:{...state,robot:runtimeRobot};
   if(state.sim?.running&&!ctx.error){let remaining=number(dt,0,.25);ctx.clock+=remaining;let budget=PROGRAM_LIMITS.instructionsPerStep;
     try{
       while(budget-->0){
@@ -316,11 +338,11 @@ export function stepProgramV14(state,dt=0) {
         if(!ctx.stack.length){ctx.phase='loop';if(!ctx.program.workspace.loop.length){ctx.left=ctx.right=0;ctx.done=true;break;}ctx.stack.push({list:ctx.program.workspace.loop,index:0,repeats:1});}
         const frame=ctx.stack.at(-1);
         if(frame.index>=frame.list.length){
-          if(frame.whileNode){if(evaluate(frame.whileNode.inputs.CONDITION,ctx,state))frame.index=0;else ctx.stack.pop();}
-          else if(frame.forNode){const n=frame.forNode,step=Math.abs(number(evaluate(n.inputs.STEP,ctx,state)));if(!step)throw Error('Шаг цикла не может быть нулевым');ctx.variables[frame.variable]+=step*frame.direction;const bound=number(evaluate(n.inputs.TO,ctx,state));if(frame.direction>0?ctx.variables[frame.variable]<=bound:ctx.variables[frame.variable]>=bound)frame.index=0;else ctx.stack.pop();}
+          if(frame.whileNode){if(evaluate(frame.whileNode.inputs.CONDITION,ctx,runtimeState))frame.index=0;else ctx.stack.pop();}
+          else if(frame.forNode){const n=frame.forNode,step=Math.abs(number(evaluate(n.inputs.STEP,ctx,runtimeState)));if(!step)throw Error('Шаг цикла не может быть нулевым');ctx.variables[frame.variable]+=step*frame.direction;const bound=number(evaluate(n.inputs.TO,ctx,runtimeState));if(frame.direction>0?ctx.variables[frame.variable]<=bound:ctx.variables[frame.variable]>=bound)frame.index=0;else ctx.stack.pop();}
           else if(--frame.repeats>0){frame.index=0;}else ctx.stack.pop();continue;}
 
-        execute(frame.list[frame.index++],ctx,state);
+        execute(frame.list[frame.index++],ctx,runtimeState);
       }
     }catch(error){ctx.error=error.message;ctx.left=ctx.right=0;}
   }
@@ -330,7 +352,7 @@ export function stepProgramV14(state,dt=0) {
 }
 
 function codeVariable(name,python=false){const text=String(name||'variable');if(python)return `_vars[${JSON.stringify(text)}]`;let hash=2166136261;for(const char of text){hash^=char.codePointAt(0);hash=Math.imul(hash,16777619);}return 'asa_'+text.replace(/[^a-zA-Z0-9_]/g,'_').slice(0,30)+'_'+(hash>>>0).toString(36);}
-function codeExpression(expr,python=false,simple=false){if(!expr)return '0';const f=expr.fields||{},i=expr.inputs||{},get=k=>codeExpression(i[k],python,simple);
+function codeExpression(expr,python=false,simple=false,spatial=false){if(!expr)return '0';const f=expr.fields||{},i=expr.inputs||{},get=k=>codeExpression(i[k],python,simple,spatial);
   switch(expr.type){
     case 'asa_number':return String(number(f.VALUE));
     case 'asa_text':return JSON.stringify(String(f.VALUE||''));
@@ -345,9 +367,9 @@ function codeExpression(expr,python=false,simple=false){if(!expr)return '0';cons
     case 'robot_pointer_available':return python?'input.pointer_available()':'input.pointerAvailable()';
     case 'robot_pointer_x':return python?'input.pointer_x()':'input.pointerX()';
     case 'robot_pointer_y':return python?'input.pointer_y()':'input.pointerY()';
-    case 'robot_distance':return python?'sensors.distance_cm()':'sensors.distanceCm()';
-    case 'robot_reflectance':{const side=['left','right','third'][Math.round(number(f.INDEX,0,2))];return python?'sensors.reflection('+JSON.stringify(side)+')':'sensors.reflection(LineSensor::'+side[0].toUpperCase()+side.slice(1)+')';}
-    case 'robot_line':{const side=['left','right','third'][Math.round(number(f.INDEX,0,2))];return python?'sensors.line('+JSON.stringify(side)+')':'sensors.line(LineSensor::'+side[0].toUpperCase()+side.slice(1)+')';}
+    case 'robot_distance':return spatial?distanceProgramCodeV29(f.CHANNEL,python):python?'sensors.distance_cm()':'sensors.distanceCm()';
+    case 'robot_reflectance':{if(spatial)return lineProgramCodeV29(f.INDEX??0,'reflection',python);const side=['left','right','third'][Math.round(number(f.INDEX,0,2))];return python?'sensors.reflection('+JSON.stringify(side)+')':'sensors.reflection(LineSensor::'+side[0].toUpperCase()+side.slice(1)+')';}
+    case 'robot_line':{if(spatial)return lineProgramCodeV29(f.INDEX??0,'line',python);const side=['left','right','third'][Math.round(number(f.INDEX,0,2))];return python?'sensors.line('+JSON.stringify(side)+')':'sensors.line(LineSensor::'+side[0].toUpperCase()+side.slice(1)+')';}
     case 'robot_motor_angle':case 'robot_motor_turns':case 'robot_motor_power':{const side=String(f.MOTOR||'').toLowerCase();if(!['left','right'].includes(side))throw Error('Выберите левый или правый мотор');const name={robot_motor_angle:['motor_angle','motorAngle'],robot_motor_turns:['motor_turns','motorTurns'],robot_motor_power:['motor_power','motorPower']}[expr.type];return 'sensors.'+name[python?0:1]+'('+(python?JSON.stringify(side):'Motor::'+side[0].toUpperCase()+side.slice(1))+')';}
     case 'asa_millis':return 'millis()';
     case 'asa_math_divide':return `(${python?'':'1.0 * '}${get('A')} / ${get('B')})`;
@@ -370,9 +392,9 @@ function codeExpression(expr,python=false,simple=false){if(!expr)return '0';cons
     default:return python?`unsupportedModule(${JSON.stringify(expr.type)})`:`unsupportedModule_${expr.type}()`;
   }
 }
-function generatedBody(list,python=false,depth=1,simple=false){const space='  '.repeat(depth),ending=python?'':';';let result='';
-  const emit=line=>{result+=space+line+'\n';};const nested=n=>generatedBody(n.body||[],python,depth+1,simple)||(python?space+'  pass\n':'');
-  for(const n of list){const get=name=>codeExpression(n.inputs?.[name],python,simple);switch(n.type){
+function generatedBody(list,python=false,depth=1,simple=false,spatial=false){const space='  '.repeat(depth),ending=python?'':';';let result='';
+  const emit=line=>{result+=space+line+'\n';};const nested=n=>generatedBody(n.body||[],python,depth+1,simple,spatial)||(python?space+'  pass\n':'');
+  for(const n of list){const get=name=>codeExpression(n.inputs?.[name],python,simple,spatial);switch(n.type){
     case 'robot_motor':{const side=n.fields.MOTOR==='RIGHT'?'right':'left',direction=n.fields.DIRECTION==='BACKWARD'?'backward':'forward';emit('motors.set('+(python?JSON.stringify(side):'Motor::'+side[0].toUpperCase()+side.slice(1))+', '+(python?JSON.stringify(direction):'Direction::'+direction[0].toUpperCase()+direction.slice(1))+', '+get('SPEED')+')'+ending);break;}
     case 'robot_motors':{const direction=n.fields.DIRECTION==='BACKWARD'?'backward':'forward';emit('motors.set('+(python?'"all"':'Motor::All')+', '+(python?JSON.stringify(direction):'Direction::'+direction[0].toUpperCase()+direction.slice(1))+', '+get('SPEED')+')'+ending);break;}
     case 'robot_turn':{const direction=n.fields.DIRECTION==='RIGHT'?'right':'left';emit('motors.turn('+(python?JSON.stringify(direction):'Turn::'+direction[0].toUpperCase()+direction.slice(1))+', '+get('SPEED')+')'+ending);break;}
@@ -390,7 +412,7 @@ function generatedBody(list,python=false,depth=1,simple=false){const space='  '.
     case 'asa_var_set':emit(`${codeVariable(n.fields.NAME,python)} = ${get('VALUE')}${ending}`);break;
     case 'asa_var_change':emit(`${codeVariable(n.fields.NAME,python)} += ${get('VALUE')}${ending}`);break;
     case 'asa_wait':{const t=get('TIME');if(simple){const time=n.fields.UNIT==='MICROSECONDS'?'('+t+') / 1000000.0':n.fields.UNIT==='MILLISECONDS'?'('+t+') / 1000.0':t;emit('wait('+time+')'+ending);break;}if(n.fields.UNIT==='MICROSECONDS')emit(`delayMicroseconds(${t})${ending}`);else emit(`delay(${n.fields.UNIT==='MILLISECONDS'?t:`(${t}) * 1000`})${ending}`);break;}
-    case 'asa_if':case 'asa_if_else':emit(`if ${python?get('CONDITION'):`(${get('CONDITION')})`}${python?':':' {'}`);result+=nested(n);if(!python)emit('}');if(n.elseBody?.length){emit(python?'else:':'else {');result+=generatedBody(n.elseBody,python,depth+1,simple);if(!python)emit('}');}break;
+    case 'asa_if':case 'asa_if_else':emit(`if ${python?get('CONDITION'):`(${get('CONDITION')})`}${python?':':' {'}`);result+=nested(n);if(!python)emit('}');if(n.elseBody?.length){emit(python?'else:':'else {');result+=generatedBody(n.elseBody,python,depth+1,simple,spatial);if(!python)emit('}');}break;
     case 'asa_repeat':emit(python?`for repeat_${depth} in range(max(0, min(1000, int(${get('COUNT')})))):`:`for (int repeat_${depth} = 0; repeat_${depth} < constrain((int)(${get('COUNT')}), 0, 1000); ++repeat_${depth}) {`);result+=nested(n);if(!python)emit('}');break;
     case 'asa_forever':emit(python?'while True:':'while (true) {');result+=nested(n);if(!python)emit('}');break;
     case 'asa_while':emit(python?`while ${get('CONDITION')}:`:`while (${get('CONDITION')}) {`);result+=nested(n);if(!python)emit('}');break;
@@ -413,14 +435,14 @@ export function generateProgramCodeV14(program,robot={},language='cpp',{runtimeO
   const usesInputs=SIMPLE_INPUT_TYPES_V20.some(type=>types.has(type));
   const pythonExtra=[...(types.has('asa_pulse_in')?['pulseIn']:[]),...(types.has('asa_servo_read')?['servoRead']:[]),...(types.has('asa_serial_available')?['serialAvailable']:[]),...(types.has('asa_serial_read')?['serialRead']:[]),...(usesArm?['robot']:[])];
   if(python){
-    const imports=simple?['motors','sensors','wait','millis',...(!usesArm?['pusher']:[]),...(usesArm?['robot']:[]),...(usesInputs?['input']:[])].join(', '):'pinMode, digitalWrite, analogWrite, digitalRead, analogRead, servoWrite, distanceCm, delay, delayMicroseconds, millis, INPUT, OUTPUT, INPUT_PULLUP, HIGH, LOW, A0, A1, A2, A3, A4, A5'+(pythonExtra.length?', '+pythonExtra.join(', '):'');
-    return '# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import ('+imports+')\n'+([...types].some(t=>['asa_tone','asa_play_note','asa_no_tone'].includes(t))?'from asa_robot import tone, noTone\n':'')+'_vars = defaultdict(float)\n\ndef setup():\n'+(generatedBody(workspace.setup,true,1,simple)||'  pass\n')+'\ndef loop():\n'+(generatedBody(workspace.loop,true,1,simple)||'  pass\n')+'\nsetup()\nwhile True:\n  loop()\n';
+    const imports=simple?['motors','sensors','wait','millis',...(!usesArm?['pusher']:[]),...(usesArm?['robot']:[]),...(usesInputs?['input']:[]),...pythonExtra.filter(name=>['serialAvailable','serialRead'].includes(name))].join(', '):'pinMode, digitalWrite, analogWrite, digitalRead, analogRead, servoWrite, distanceCm, delay, delayMicroseconds, millis, INPUT, OUTPUT, INPUT_PULLUP, HIGH, LOW, A0, A1, A2, A3, A4, A5'+(pythonExtra.length?', '+pythonExtra.join(', '):'');
+    return '# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import ('+imports+')\n'+([...types].some(t=>['asa_tone','asa_play_note','asa_no_tone'].includes(t))?'from asa_robot import tone, noTone\n':'')+'_vars = defaultdict(float)\n\ndef setup():\n'+(generatedBody(workspace.setup,true,1,simple,simple)||'  pass\n')+'\ndef loop():\n'+(generatedBody(workspace.loop,true,1,simple,simple)||'  pass\n')+'\nsetup()\nwhile True:\n  loop()\n';
   }
   if(simple&&(runtimeOnly||fifthJoint||usesInputs||(arm&&types.has('robot_distance'))||SIMPLE_MOTOR_SENSOR_TYPES_V19.some(type=>types.has(type)))){
     const declarations=[...vars].map(([name,type])=>`${type} ${codeVariable(name)} = ${type==='String'?'""':'0'};\n`).join('');
     const notice=fifthJoint?'// Сустав 5 — вращение кисти виртуального манипулятора; аппаратная распиновка не назначена.\n':'';
     const telemetryNotice=SIMPLE_MOTOR_SENSOR_TYPES_V19.some(type=>types.has(type))?'// Энкодер и расчётная мощность доступны из физической модели; для Arduino нужны реальные датчики.\n':'';
-    return '// ASA Robotics Studio · C++ / API симулятора\n// Учебный код выполняется в Studio.\n'+telemetryNotice+notice+declarations+'\nvoid setup() {\n  Serial.begin(9600);\n'+generatedBody(workspace.setup,false,1,true)+'}\nvoid loop() {\n'+generatedBody(workspace.loop,false,1,true)+'}\n';
+    return '// ASA Robotics Studio · C++ / API симулятора\n// Учебный код выполняется в Studio.\n'+telemetryNotice+notice+declarations+'\nvoid setup() {\n  Serial.begin(9600);\n'+generatedBody(workspace.setup,false,1,true,true)+'}\nvoid loop() {\n'+generatedBody(workspace.loop,false,1,true,true)+'}\n';
   }
   const usesServo=(simple&&!usesArm)||[...types].some(type=>type.includes('servo'));
   let header=`// ASA Robotics Studio · Arduino Uno R3${usesArm?' / учебный манипулятор':' / L298N'}\n`;

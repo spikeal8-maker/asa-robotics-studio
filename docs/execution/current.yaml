@@ -5,55 +5,37 @@
     "mode": "direct_main"
   },
   "task": {
-    "id": "studio-issue7",
-    "status": "in_progress",
-    "goal": "Finish owner-requested native block duplication and placement, preview cameras and robot-only start, complete installed sensor telemetry, full project-file Save/Open, avatar settings and truthful developer/project/support pages.",
+    "id": "studio-v29-issue10",
+    "status": "ready_for_review",
+    "goal": "Develop the simplified Studio simulation mode and shared Studio UI. Preserve the published Arduino programming implementation and its project data. The Arduino implementation comes from a separate owner project.",
+    "requirements": "https://github.com/spikeal8-maker/asa-robotics-studio/issues/10",
     "owner_authorization": {
-      "source": "Direct owner follow-up 2026-12-02 Europe/Moscow; Issue #7",
-      "summary": "Finish existing delivery then implement new Studio UX without personal devices. Full own-project file and internal block duplication are explicitly requested product behavior; all gates, Git and release controls stay unchanged."
+      "source": "Direct owner follow-up 2026-12-03, attached v29 requirements and Issue #10",
+      "summary": "Owner clarification 2026-12-03: implement programming features only for simplified mode. Preserve existing Arduino support and drafts. No Arduino firmware, generator or upstream project development."
     },
-    "requirements": "https://github.com/spikeal8-maker/asa-robotics-studio/issues/7",
-    "checkpoint": "N1–N5 integrated and independently reviewed; native full-project files preserve sixteen text contexts and eight graphs; final wide/320+ responsive UI, Home vs Reset, cameras, diagnostics/settings and exact clean HTML download checked. N6 bounded resources and N7 preservation map are frozen. Three extracted legacy QA dependency failures were preserved and repaired with unchanged assertions: editor-v10 22/22, robot-start-v18 29/29, program-editor-v24 34/34. Additional profiles v19–v23 passed; v24 retained 342 PASS plus the eight subsequently repaired cases, including all 246 physical example executions; v25 100/100 and v26 91/91 PASS. Fresh code gate PASS on source efa42cdc and unchanged c35 HTML. This is the implementation checkpoint; mandatory complete repository gate, exact checkpoint CI and existing-Sites publication still follow. Existing public Site remains version27."
+    "checkpoint": "Runtime verified at e9dfa14d9812a5a33a498988d7653f0ee243a6f5. Native tests passed for visible code, Serial, field-only selection, program file download/reopen, the power switches and disconnected circuit through Run/Pause/Stop, Scratch duplication with Undo/Redo, five camera presets, sensors and settings. The responsive matrix passed 135/135. Current public release is v28. Complete repository gate and independent packaging/CI before updating the existing public site. Catalog animation now uses a single test clock for both frame timestamps and the start of hover. All five catalog checks passed on unchanged built HTML. Native performance and review artifacts were stored at 8f6069aa25a86dc8d81661b4387495b57a1d5ffc. All 67 required validation reports pass the source hash check. The single-clock canonical run and exact PR CI are required before merge."
   },
   "program": {
     "controller": "root",
     "sharedFilesEditor": "root",
     "slices": [
       {
-        "id": "N1",
-        "owner": "recover_cloud",
-        "status": "completed",
-        "goal": "Native fragment duplication with pointer placement, one Undo group and touch/keyboard cancellation."
-      },
-      {
-        "id": "N2",
+        "id": "UI",
         "owner": "root",
-        "status": "completed",
-        "goal": "Independent preview top/perspective/robot/follow cameras, robot-only return to start and field default Program above Robot."
+        "status": "ready_for_review",
+        "goal": "Compact native programming and preview interface"
       },
       {
-        "id": "N3",
+        "id": "SENSOR",
         "owner": "asa_lab_status",
-        "status": "completed",
-        "goal": "All installed supported sensors with individual units/tooltips; prove continuous wheel turns and UI/code agreement."
+        "status": "ready_for_review",
+        "goal": "Physical mount and channel support"
       },
       {
-        "id": "N4",
-        "owner": "root",
-        "status": "completed",
-        "goal": "Complete own-project file Save/Open with preserved source banks, guarded async restore and clean standalone HTML download."
-      },
-      {
-        "id": "N5",
-        "owner": "root",
-        "status": "completed",
-        "goal": "Avatar settings, accurate developer page and verified project/support destinations."
-      },
-      {
-        "id": "N6",
-        "owner": "root",
-        "status": "in_progress",
-        "goal": "Integrated focused/full gates, independent review, real UI wide/narrow journeys, exact CI and existing-site release."
+        "id": "PERF",
+        "owner": "recover_cloud",
+        "status": "ready_for_review",
+        "goal": "Profile and repair measured rendering and simulation costs"
       }
     ]
   },
@@ -62,17 +44,17 @@
       "kind": "Sites",
       "baselineCommit": "b6bb095c19bd9cc7b2c55ac81292a2ce1804c45e",
       "projectId": "appgprj_6b0aed90b114819194190656ff1f8d00",
-      "lastObservedCommit": "89bdfba64c80c22d94b63a085d89a60629cec281",
-      "lastObservedAt": "2026-12-02T13:04:34.684Z",
-      "observationMethod": "Official Sites helper and native version/deploy readback; independently verified 1490 common GitHub blobs and preserved hosting. Histories remain independent."
+      "lastObservedCommit": "c77fc88f1482758e21eb37fabf089f89a929a74d",
+      "lastObservedAt": "2026-12-03T09:32:21.352598Z",
+      "observationMethod": "V28 public deployment receipt and independent tree parity in docs/execution/issue10-cloud/v28-release.json"
     },
     "githubMirror": {
       "repository": "spikeal8-maker/asa-robotics-studio",
       "baselineCommit": "b01342941aec3d30585884f94079f47814a071c6",
-      "lastObservedCommit": "4695dc0d20111d2f3cd7af21f48d8536991dc2bf",
+      "lastObservedCommit": "bc944c4827e3ddc0b57444752cc4628d5f1a9dc2",
       "policy": "Independent history; synchronize exact source blobs and main.html. dist is generated only in the Sites source checkout. Never rebase these histories onto each other.",
-      "observationMethod": "Fresh direct GitHub ref readback; PR4 and PR6 merged true. Clean new issue7 worktree at the exact released commit; old generated preview files preserved in previous worktree.",
-      "lastObservedAt": "2026-12-02T14:27:27.550Z"
+      "observationMethod": "V28 main, PR8 merged and exact-head CI successful, see v28-release.json.",
+      "lastObservedAt": "2026-12-03T09:32:21.352598Z"
     },
     "upstreamRules": {
       "repository": "spikeal8-maker/asa-lab",
@@ -86,9 +68,9 @@
     ],
     "last_known": {
       "gate:repository": {
-        "commit": "4ef4e22d3fefab80624755f4c9ef3e59c8f52217",
-        "conclusion": "failure",
-        "runId": 46896816233
+        "commit": "bc944c4827e3ddc0b57444752cc4628d5f1a9dc2",
+        "conclusion": "success",
+        "runId": 46919037508
       }
     }
   },
@@ -190,12 +172,12 @@
     "ownerAcceptance": "NOT_RUN",
     "site": {
       "status": "PUBLISHED",
-      "sourceCommit": "89bdfba64c80c22d94b63a085d89a60629cec281",
-      "version": 27,
-      "deploymentId": "appgdep_6b10159696848191b431ac485221c92f",
-      "url": "https://asa-robotics-studio-a28.spikeal8.chatgpt.site",
+      "sourceCommit": "c77fc88f1482758e21eb37fabf089f89a929a74d",
+      "version": 28,
+      "deploymentId": "appgdep_6b113716181081918e37919a9b5c3cbb",
+      "url": "https://asa-robotics-studio-a28.spikeal8.chatgpt.site/",
       "audience": "unchanged public",
-      "evidence": "docs/execution/issue5-cloud/published-v27/"
+      "evidence": "docs/execution/issue10-cloud/v28-release.json"
     },
     "slices": {
       "S1": {
@@ -455,7 +437,7 @@
       "completedBy": "docs/execution/issue5-cloud/published-v27/release.json"
     },
     "issue7": {
-      "stage": "N1–N5 integrated, reviewed implementation checkpoint; N6 exact full gate/CI/release pending",
+      "stage": "Published version 28 on the existing public site after source and archive verification.",
       "parentCommit": "4ef4e22d3fefab80624755f4c9ef3e59c8f52217",
       "buildSha256": "c35eaab34f22d5e8e91525e6a32016f8fada0854025b9ffb6781bbe5e7ebf629",
       "sourceDigest": "efa42cdc0c3601cb9f61af6cc074e2efe9727b3502ce89978d70b4defc13cc71",
@@ -464,9 +446,60 @@
       "browserEvidence": "docs/execution/issue7-cloud/n45-final-ui/receipt.json",
       "responsiveEvidence": "qa/responsive-layout-v24.json",
       "preservationMap": "docs/execution/issue7-cloud/preservation-addendum.json",
-      "canonicalFinalGate": "Two repository attempts and one remaining-profile run exposed three obsolete extracted QA dependencies. Focused repairs22/22,29/29,34/34 PASS; old assertions retained. v19–v23 PASS; v24 other342 PASS including246 physical executions; v25 100/100 and v26 91/91 PASS. Final complete repository rerun and exact checkpoint CI remain pending.",
-      "published": false,
-      "ownerAccepted": "NOT_RUN"
+      "canonicalFinalGate": "PASS in GitHub CI on main",
+      "published": true,
+      "ownerAccepted": "NOT_RUN",
+      "historicalCheckpoint": "N1–N5 integrated and independently reviewed; native full-project files preserve sixteen text contexts and eight graphs; final wide/320+ responsive UI, Home vs Reset, cameras, diagnostics/settings and exact clean HTML download checked. N6 bounded resources and N7 preservation map are frozen. Three extracted legacy QA dependency failures were preserved and repaired with unchanged assertions: editor-v10 22/22, robot-start-v18 29/29, program-editor-v24 34/34. Additional profiles v19–v23 passed; v24 retained 342 PASS plus the eight subsequently repaired cases, including all 246 physical example executions; v25 100/100 and v26 91/91 PASS. Fresh code gate PASS on source efa42cdc and unchanged c35 HTML. This is the implementation checkpoint; mandatory complete repository gate, exact checkpoint CI and existing-Sites publication still follow. Existing public Site remains version27.",
+      "commit": "bc944c4827e3ddc0b57444752cc4628d5f1a9dc2",
+      "ciRuns": [
+        46914101781,
+        46919037508
+      ],
+      "sitesSource": "c77fc88f1482758e21eb37fabf089f89a929a74d",
+      "program": {
+        "controller": "root",
+        "sharedFilesEditor": "root",
+        "slices": [
+          {
+            "id": "N1",
+            "owner": "recover_cloud",
+            "status": "completed",
+            "goal": "Native fragment duplication with pointer placement, one Undo group and touch/keyboard cancellation."
+          },
+          {
+            "id": "N2",
+            "owner": "root",
+            "status": "completed",
+            "goal": "Independent preview top/perspective/robot/follow cameras, robot-only return to start and field default Program above Robot."
+          },
+          {
+            "id": "N3",
+            "owner": "asa_lab_status",
+            "status": "completed",
+            "goal": "All installed supported sensors with individual units/tooltips; prove continuous wheel turns and UI/code agreement."
+          },
+          {
+            "id": "N4",
+            "owner": "root",
+            "status": "completed",
+            "goal": "Complete own-project file Save/Open with preserved source banks, guarded async restore and clean standalone HTML download."
+          },
+          {
+            "id": "N5",
+            "owner": "root",
+            "status": "completed",
+            "goal": "Avatar settings, accurate developer page and verified project/support destinations."
+          },
+          {
+            "id": "N6",
+            "owner": "root",
+            "status": "completed",
+            "goal": "Integrated focused/full gates, independent review, real UI wide/narrow journeys, exact CI and existing-site release."
+          }
+        ]
+      },
+      "authorizationSource": "Direct owner follow-up 2026-12-02 Europe/Moscow; Issue #7",
+      "publicRelease": "docs/execution/issue10-cloud/v28-release.json"
     },
     "issue7PreviousCheckpoint": {
       "stage": "N1–N3 candidate checkpoint; N4/N5 integration next",
@@ -479,11 +512,36 @@
       "canonicalFinalGate": "NOT_RUN for Issue7 final candidate; selected bounded tests and gate:code PASS",
       "published": false,
       "ownerAccepted": "NOT_RUN"
+    },
+    "issue10": {
+      "stage": "implemented and reviewed; native journeys, responsive matrix and performance measurements saved. Final release gated on exact candidate CI, Sites source parity and packaging.",
+      "sourceDigest": "44b0c96019dd850aed910bcc280253095464e2dc6eb4ca92935508705af6226c",
+      "buildSha256": "c4c308fa21e1b40e486e52a34b5e011f8d0d228a03564c6dd617cb277f70beba",
+      "publication": "pending",
+      "ownerAcceptance": "NOT_RUN",
+      "browser": "docs/execution/issue10-cloud/evidence-native/receipt.json",
+      "assets": "docs/execution/issue10-cloud/final-verification/preservation.json",
+      "earlierCI": {
+        "runId": 47089473836,
+        "conclusion": "failure",
+        "path": "qa/field-toolbar-v24.test.mjs",
+        "classification": "old camera oracle expected near preset for follow"
+      },
+      "preservedEvidence": "https://github.com/spikeal8-maker/asa-robotics-studio/commit/a4dc35ac03d1adac21b43f4b8802aa7ba27d333b",
+      "supersededCodeCommit": "d63eb28be21691029721546cf8607393cd8582b1",
+      "evidence": "docs/execution/issue10-cloud/final-verification/",
+      "programmingScope": "simple Blocks/Python/C++ simulation; the published Arduino implementation is preserved.",
+      "verifiedRuntimeCommit": "e9dfa14d9812a5a33a498988d7653f0ee243a6f5",
+      "nativeEvidenceCommit": "3132f50aadf0607a6e5837f6d906419b587f397c",
+      "clockRepairCommit": "7d154e83d0f3c476f62330a816b5ff6487684733",
+      "performance": "docs/execution/issue10-cloud/final-perf/README.md",
+      "verificationCommit": "8f6069aa25a86dc8d81661b4387495b57a1d5ffc",
+      "releaseReceiptLocation": "https://github.com/spikeal8-maker/asa-robotics-studio/pull/11 — post-deployment record for the exact merged SHA, Sites commit, CI and public version."
     }
   },
   "nextAllowedTask": {
     "scope": "studio",
-    "task": "Finish frozen combined repository gate and independent final evidence review, commit/push exact candidate and verify CI, synchronize exact blobs with independent existing Sites history, then publish to unchanged public audience and verify live. ASA Lab dependency-admission blocker stays separate.",
+    "task": "Finish the canonical gate, compare exact GitHub and Sites inputs, package the standalone files, merge the verified candidate and publish to the existing public Studio.",
     "entrypoint": "START_HERE_FOR_AI.md",
     "currentState": "docs/execution/current.yaml"
   },

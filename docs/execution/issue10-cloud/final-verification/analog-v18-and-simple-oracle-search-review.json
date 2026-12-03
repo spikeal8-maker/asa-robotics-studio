@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent-qa-review-and-bounded-search",
+  "reviewer": "/root/reviewer",
+  "createdAtUtc": "2026-12-03T14:38:00.166439+00:00",
+  "observedHead": "86701193d9b45c0576a1e698624696c93603298d",
+  "analogReview": {
+    "verdict": "PASS",
+    "findings": [],
+    "path": "qa/analog-sensor-v18.test.mjs",
+    "sha256": "bcbae95e758793252eac2368b072ec8ebbf73e3111fc7b80e4436efa1b8c0160",
+    "reportSha256": "22c030a356ac554c7c83ca3d0e5c2c555ead24f29c6caddec9a8309dd55e1a75",
+    "reportedFocused": {
+      "passed": 13,
+      "failed": 0
+    },
+    "sourceBindings": 15,
+    "stale": [],
+    "assessment": [
+      "Switching a DO board to AO invalidates prepared compilation, verified by null lookup and distinct compilation object; the virtual sensors.line source appropriately remains identical.",
+      "Actual execution still verifies logical output 0→1, count-change invalidation, explicit saved draft priority, continuous AO 256, safe rejection on loss of required AO and successful recovery when restored.",
+      "The negative edited source now changes the actual virtual sensor call into an unsupported call; it tests fail-closed behavior on text that is present in this UI.",
+      "Independent legacy hardware-helper editing rejection remains in qa/text-runtime-v17.test.mjs:118–127; preserved physical QTR helper generation/compilation remains a separate existing case. No gate policy or product change requested."
+    ]
+  },
+  "search": {
+    "scope": "Read-only bounded source search and contextual inspection across current qa/*-v19 through qa/*-v29 .mjs; no test execution or source edits.",
+    "fileCount": 69,
+    "fileHashes": {
+      "qa/canvas-performance-v29.test.mjs": "7b245dd809837bcc93c4149c56ac800b35b57277d055d74cddc1cd752007dcc7",
+      "qa/catalog-render-v20.test.mjs": "1b4bccc1bbf174080a185cdd3afc49012c82746a5c11a8316430c7b21cf55674",
+      "qa/catalog-v24.test.mjs": "aa122f626333884e33c5c449ce6456525c5cc756f20f04a7d31a072a2c5589a5",
+      "qa/collect-v19.mjs": "3c39db677e12bab54910d243899d6b9088415d40c9b8586abb69ab60f3640b46",
+      "qa/course-v21.test.mjs": "6f82d4304b6fb85b83ec4911f831c60954da211e00f855fe85da53358f2e90b1",
+      "qa/drawing-v21.test.mjs": "ff2fd2a02d5288dabd5708f22e6db4dfe5fc46545e380aa2cb80de11165551e1",
+      "qa/field-annotation-cache-v29.test.mjs": "9cdb04d1caf63d03558e6b00889c965224798b835349c657094de8877b9122b6",
+      "qa/field-authoring-v24.test.mjs": "f16680b65f6c41d1d318289ae6be2409680858e49770012cd3a9b578fe15924b",
+      "qa/field-compact-v22.test.mjs": "990e35083965cbaa87f59c2543127f959ebbedb1a9f35fa34a527cea55140a83",
+      "qa/field-decals-v23.test.mjs": "bd6a4462b42acb5d720255681fc49169cd336417d990e718a6fa1c311b76d584",
+      "qa/field-inspector-v19.test.mjs": "914f6e10235e6b92ee1413b053530613f323573cdfb2af24d919e2ba504f58f7",
+      "qa/field-toolbar-v24.test.mjs": "6ffc66160cd36d3fc8c03f5e450f0668cbda6264b188b58a5ccfb14e976b78dd",
+      "qa/field-transitions-v25.test.mjs": "e13ea24bb42652be94f95a9f0633cf9f186aba8f52c55edaef37bf6e3819cff9",
+      "qa/host-sensor-inspector-v29.test.mjs": "81540a4d3b370db63964315da7ff1a91d1344b70f8df55726ce70e929dbd74a5",
+      "qa/input-inspector-v23.test.mjs": "bea9f1028e63065d36a78b4a2ae98d7cddc07e140e1a5abdf7e29298a81801ef",
+      "qa/lessons-v22.test.mjs": "3c60be1b11e3ce480ad497b5cca4652c8a1bddf3891cb1e79fcee0169d4a7fc9",
+      "qa/lessons-v24.test.mjs": "af6d13ff7b1f2f8d26cb8036e99212a801fb22a26041d4472b9a4589639d43fe",
+      "qa/make-responsive-harness-v19.mjs": "141790628889634cc3a19f1e0dac15a0d243ca8326b146ed5d5807e85fda8668",
+      "qa/make-responsive-harness-v20.mjs": "b69c092a0736d09cdd503a1566e15d57b2e74d1df9c21edad2d71860f3b35714",
+      "qa/make-responsive-harness-v21.mjs": "a0ea07fe528941ecdebacd2fed4117f45a96feabff4d88ac06b78d2ab61ae712",
+      "qa/make-responsive-harness-v22.mjs": "98634ffb19cb32a907974f23879297ce56cecd491340b58568621b0ea2b45b10",
+      "qa/make-responsive-harness-v23.mjs": "d9faffa5041ab4a54e4fc04b0775db7fad7461a71ebcd32c21f1009de4011f5c",
+      "qa/make-responsive-harness-v24.mjs": "30e4f5bddddeef378618d38c2d29e37b40e0615e8231d7c758ae6af2555d3643",
+      "qa/manipulator-v19.test.mjs": "b794d79f5595cf835fb33811c41a2a0a8806fdf801ca23107cd50072b9eaac8c",
+      "qa/manipulator-v21.test.mjs": "15ba3529bdfd20a3d1aa33a6e2cd4a3b0ba6647e696d2d7274511a3768a262ac",
+      "qa/motor-telemetry-v19.test.mjs": "6ab78fe4bf18a41c2d5f6d2b40b8eb6ceeb8ffdcd2807ff8b37aed81092ba395",
+      "qa/observation-panels-v23.test.mjs": "c87fbbbaa768da0bcb4d485eb2f83c9bfd6d1bd4c9a82ec4371ff7010c3f71e5",
+      "qa/performance-v21.test.mjs": "e55a9c23a3d82ee9d03698a28d5de1b98dfa4b1c0b81a955530145ac6dd5a5ea",
+      "qa/physics-performance-v29.test.mjs": "303610a1dc9e6040eb6c675a1b38a02e0c0a390bcebd009abccae26c2775a28f",
+      "qa/power-v25.test.mjs": "2f7a1816e982230f786d7409392e5b09f0015b7c2cfaaa6893a05026513bf9d1",
+      "qa/preview-camera-v26.test.mjs": "2c68c4a76c396d674866b3f1c9b81523a905466e182d6a0ce529c16fe897bd9d",
+      "qa/preview-header-v26.test.mjs": "420cb0de0ab28bf2b5470f9da1c45665a1d360a6d04bae2dd4b5c0c2680eb12b",
+      "qa/program-action-ui-v25.test.mjs": "34202c79e58578a047df96ceb5f3c94c472c9523f836f463c7ef8b394fcb560b",
+      "qa/program-duplicate-v26.test.mjs": "0ff2955b08ad1a5e705e8a78f5cd3cfc6d57f53baa72a36eea5e5bc4b153d304",
+      "qa/program-editor-v24.test.mjs": "f45c3b84c1cb1a3e2eb1fe29aacbff3fdab727d226c1c26f6de5c570920c0e64",
+      "qa/program-example-details-v25.test.mjs": "9b4874266adeb3c38e25e94cd2fbf844861b0d4d7e2c5e9d65ee7e67fd498b6c",
+      "qa/program-feedback-v20.test.mjs": "1ecbd8ce1ab36f3aecee7d1c0b45bf3d1805bbb85e1e028e0be267ba62bb86cc",
+      "qa/program-input-v24.test.mjs": "3d2bfc77478ee78c83f61467a94026082a1c6842453a0704e3508a7a051d0d9e",
+      "qa/program-lab-round-v21.test.mjs": "1c55c0ad89ae00aa24a90522703c1eaec965317b0ebac4436e7121c6c0784486",
+      "qa/program-learning-v19.test.mjs": "551293fbf1102c3ccb71ae4dc3a8abbdce328f64427255ff1fbfef279421c40d",
+      "qa/program-main-input-v21.test.mjs": "96a69de5060014c168a2eef963b868e407d7537bc4cb061b56a2fd038d204515",
+      "qa/program-menu-v22.test.mjs": "41823b7dd808874bdba32f07dbbcafdeb5f022914bbdfe6ca92bd0bb8158f5be",
+      "qa/program-observer-v29.test.mjs": "9a1509e63ce1071081228c37e0cf752a9fb5ca4d66373117e4e3bf3f4bdd58ac",
+      "qa/program-source-actions-v25.test.mjs": "fa35287afcce95b039c5c4caf8582a41096d0dc86fffe2fb744d2a238e720a4f",
+      "qa/program-ui-v23.test.mjs": "b84b8dfe7deacbdc092cc7f594b295c545ceaaa8231c20e98aed7bdf53ae0cb3",
+      "qa/program-v21.test.mjs": "67a3960af21afaa66d02ac8482c8be3ce7882993cf7a9edd2de56b826ee2ae97",
+      "qa/project-dirty-harness-v25.mjs": "e3cf477fe6dc91cd071613ae051031139789f7fe0599e200efb5e422560c1130",
+      "qa/project-dirty-performance-v25.test.mjs": "059c8d76441e0c11f1e9f4cbea72e8fe90be10157fa386dfaadebc4160b718f2",
+      "qa/project-file-v26.test.mjs": "509b1e4b3a96bc838c67f8263c8bab5ba44fbc186cdee129b4d603f61ba36ce3",
+      "qa/project-saved-state-v25.test.mjs": "1b7c5a0e2f467443fe88c515b6e4c3338cd7698a773e7531fe6fc95da7f994d2",
+      "qa/project-transitions-v25.test.mjs": "52c71fbb368c2ae540ed70b700b54d89c93260db22459f15c203571825f7d66d",
+      "qa/robot-camera-v22.test.mjs": "e89725fe19c50774efba38596bc8e428b13feb98ca89ae193168f336cba47763",
+      "qa/robot-choices-v23.test.mjs": "51d1c1c037fa522cfe71e3ab4f96f868f361baf1906fda83846d6bfbd9b024c3",
+      "qa/robot-feedback-v20.test.mjs": "bd85891de7e55737ee486d7ca7a076a8d35607924f7daed5d19f8d5152100602",
+      "qa/robot-sensors-v19.test.mjs": "1d9c028c74fe94a5f3cd893f79f2d60816e91d258f4c4dd1bd851907f6909c00",
+      "qa/scratch-lifecycle-v29.test.mjs": "b77317bffe2cfb579d9ad07638589eaf4fbb2f461dbdecc12392702cd368b9de",
+      "qa/sensor-layout-ui-v29.test.mjs": "c1a79f20e9e29639e3a40bc789402170141ea315bf0300ce34954c64e63b6a75",
+      "qa/sensor-observation-v26.test.mjs": "db7a0f36cfb8dd4df903c2d70e3a209faa9c89fd838fb9fdb0672bcdc3f4904f",
+      "qa/serial-v29.test.mjs": "ab855a6d28f4a9256b3fd2e0ae72d3f153afddd44c83c43abb87b862792a1a43",
+      "qa/source-diagnostics-v24.test.mjs": "9110e6b622d7b44d771f4cc802fe522255be45e278fac6e901d9982a938f8f2c",
+      "qa/spatial-sensor-electronics-v29.test.mjs": "92070bab9965b72b57c71d3fecbb07494545cecc0f8a2ece4f05443cce573d0d",
+      "qa/spatial-sensor-program-v29.test.mjs": "01e09fe561bc399afe23a1a373490cd01728049a76379e67e99204124401c558",
+      "qa/spatial-sensors-v27.test.mjs": "6a92e30edd5e09eef613b2307833b5a95b9b4d445e21add7ec8f91a6f79fc71f",
+      "qa/standalone-download-v26.test.mjs": "06fcc6cec09079d981514d1fcf5206833b10a7c91eb8f977ccab27b15665cbf1",
+      "qa/studio-layout-v24.test.mjs": "2dbf6edad75b66c890cfa1314c69a1d5842c717562d8e864cd1115015cc43fe6",
+      "qa/studio-settings-v26.test.mjs": "1ebf1b2a4497fd564c63beecd732e46e6d5ed5d1e1ecf2382f077f7be3a28596",
+      "qa/terrain-drive-v24.test.mjs": "9d211a263179974d2a3228cf0242f8600d34464f35a32a1faae15d7dd80d26b1",
+      "qa/terrain-v19.test.mjs": "b04d269f0b21897bbe53ae4c85e43728b83d7e0169da23d5c3dfaae274b0fd83",
+      "qa/wheel-v21.test.mjs": "eb44405e4cecf869120e62da4037e2f2e47494193eb320d4558af30b663a77ba"
+    },
+    "finding": {
+      "path": "qa/program-feedback-v20.test.mjs",
+      "line": 64,
+      "sha256": "1ecbd8ce1ab36f3aecee7d1c0b45bf3d1805bbb85e1e028e0be267ba62bb86cc",
+      "classification": "STALE_SIMPLE_UI_CPP_EXPECTATION",
+      "evidence": "The real textarea in a simple mobile square fixture is compared to generateProgramCodeV14 without runtimeOnly. The current editor intentionally uses runtimeOnly:true, so the C++ arm of this case expects the retired hardware representation.",
+      "repair": "Set the independent expected generator option runtimeOnly:true; keep all existing empty/explicit draft and persistence assertions.",
+      "reportedToController": true
+    },
+    "nonFindings": [
+      {
+        "path": "qa/program-observer-v29.test.mjs",
+        "line": 127,
+        "reason": "Comparison is Python only; runtimeOnly does not alter this generator branch, so it is not a demonstrated failure."
+      },
+      {
+        "paths": [
+          "qa/program-editor-v24.test.mjs",
+          "qa/program-main-input-v21.test.mjs"
+        ],
+        "reason": "Default generator hashes identify the original Blocks source separately from the explicit runtime-only text. Those generatedFrom fingerprint checks remain intentional."
+      },
+      {
+        "paths": [
+          "qa/program-learning-v19.test.mjs",
+          "qa/source-diagnostics-v24.test.mjs",
+          "qa/power-v25.test.mjs",
+          "qa/serial-v29.test.mjs",
+          "qa/spatial-sensor-program-v29.test.mjs"
+        ],
+        "reason": "These call preserved physical generators explicitly or install explicit saved drafts; they are legacy compatibility tests rather than assertions that a new simple editor must display hardware helpers."
+      }
+    ],
+    "limits": [
+      "A contextual search is not full-suite success and cannot guarantee absence of all future test failures.",
+      "No Arduino program, hardware sketch, test source, source module or validation report was written by reviewer.",
+      "The controller may repair the identified v20 expectation after this snapshot; this receipt preserves the observed pre-repair finding."
+    ]
+  }
+}

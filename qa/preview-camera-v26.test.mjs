@@ -51,12 +51,20 @@ test('hidden follow view suspends drawing and resumes at the current robot pose'
   h.view.setActive(true);h.dom.step();assert.ok(h.view.getRenderStats().cameraTarget[0]>2.5);assert.ok(h.view.getRenderStats().cameraTarget[1]>2);
  }finally{h.dispose();}
 });
-test('manual zoom exits follow and retains normal OrbitControls instead of snapping back',()=>{
+test('manual zoom retains follow, distance and user orbit while the robot moves',()=>{
  const h=fixture();try{
   h.view.setCamera('follow');h.dom.step();const canvas=h.host.children[0];
   for(const listener of canvas.events.get('wheel')||[])listener({type:'wheel',deltaY:-100,deltaMode:0,clientX:140,clientY:100,preventDefault(){},stopPropagation(){}});
-  h.dom.step();assert.equal(h.view.getRenderStats().cameraPreset,'robot');assert.deepEqual(h.changes,['robot']);
-  const before=h.view.getRenderStats();h.state.sim.z=2;h.view.setState(h.state);h.dom.step();vector(h.view.getRenderStats().cameraPosition,before.cameraPosition);
+  h.dom.step();assert.equal(h.view.getRenderStats().cameraPreset,'follow');assert.deepEqual(h.changes,[]);
+  const before=h.view.getRenderStats();h.state.sim.z=2;h.view.setState(h.state);h.dom.step();vector(h.view.getRenderStats().cameraPosition,before.cameraPosition.map((n,i)=>i===2?n+1.7:n));
+ }finally{h.dispose();}
+});
+test('first-person view moves from the robot nose and looks along its heading',()=>{
+ const h=fixture();try{
+  h.view.setCamera('first-person');h.dom.step();const first=h.view.getRenderStats();
+  assert.ok(first.cameraPosition[2]<h.state.sim.z);assert.ok(first.cameraTarget[2]<first.cameraPosition[2]);
+  h.state.sim.yaw=Math.PI/2;h.view.setState(h.state);h.dom.step();const next=h.view.getRenderStats();
+  assert.ok(next.cameraPosition[0]<h.state.sim.x);assert.ok(next.cameraTarget[0]<next.cameraPosition[0]);near(next.cameraPosition[2],h.state.sim.z);
  }finally{h.dispose();}
 });
 test('native double-click reports perspective to the host so follow cannot return after recreation',()=>{

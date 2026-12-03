@@ -117,22 +117,22 @@
         "runtime": true
       }
     ],
-    "referenceExecutions": 832,
+    "referenceExecutions": 848,
     "referenceByProfile": {
-      "user:simple:cpp": 60,
-      "user:simple:python": 51,
+      "user:simple:cpp": 62,
+      "user:simple:python": 53,
       "user:arduino:cpp": 59,
       "user:arduino:python": 45,
-      "round:simple:cpp": 60,
-      "round:simple:python": 51,
+      "round:simple:cpp": 62,
+      "round:simple:python": 53,
       "round:arduino:cpp": 59,
       "round:arduino:python": 45,
-      "parallel:simple:cpp": 53,
-      "parallel:simple:python": 44,
+      "parallel:simple:cpp": 55,
+      "parallel:simple:python": 46,
       "parallel:arduino:cpp": 59,
       "parallel:arduino:python": 45,
-      "articulated:simple:cpp": 53,
-      "articulated:simple:python": 44,
+      "articulated:simple:cpp": 55,
+      "articulated:simple:python": 46,
       "articulated:arduino:cpp": 59,
       "articulated:arduino:python": 45
     },
@@ -140,28 +140,28 @@
       {
         "language": "cpp",
         "body": "empty",
-        "milliseconds": 1.0543350000000373,
+        "milliseconds": 1.6480450000000246,
         "code": "statement_budget_exceeded",
         "message": "Программа превысила лимит 512 операций за один проход Arduino. Проверьте условие цикла и добавьте wait(0.02) или delay(20), чтобы дать симуляции продолжить работу."
       },
       {
         "language": "cpp",
         "body": "assignment",
-        "milliseconds": 1.6993960000000925,
+        "milliseconds": 2.4089179999999715,
         "code": "statement_budget_exceeded",
         "message": "Программа превысила лимит 512 операций за один проход Arduino. Проверьте условие цикла и добавьте wait(0.02) или delay(20), чтобы дать симуляции продолжить работу."
       },
       {
         "language": "python",
         "body": "empty",
-        "milliseconds": 0.809413999999947,
+        "milliseconds": 1.5155389999999898,
         "code": "statement_budget_exceeded",
         "message": "Программа превысила лимит 512 операций за один проход Arduino. Проверьте условие цикла и добавьте wait(0.02) или delay(20), чтобы дать симуляции продолжить работу."
       },
       {
         "language": "python",
         "body": "assignment",
-        "milliseconds": 1.2235740000000987,
+        "milliseconds": 1.626893999999993,
         "code": "statement_budget_exceeded",
         "message": "Программа превысила лимит 512 операций за один проход Arduino. Проверьте условие цикла и добавьте wait(0.02) или delay(20), чтобы дать симуляции продолжить работу."
       }
@@ -169,12 +169,12 @@
     "generatorRuns": 8
   },
   "sourceSha256": {
-    "src/program-source-compiler-v17.js": "bdadc29ea0552e5c5eebf498181452dabcc847014c712a40a84c317d635eccda",
-    "src/program-source-runtime-v17.js": "b2618d0ede89c41076ef9503bbe8b56fe14fffc92fa468871be597707acd1e5b",
+    "src/program-source-compiler-v17.js": "51e390d833925b862cc436a499e3c8732f8a0a6109b3c953d7899c0252245e39",
+    "src/program-source-runtime-v17.js": "9c375af71afda63717d648fca052a6447da01827f8af6110341853c4bad99853",
     "src/program-ui-state-v17.js": "bdc029b202f706250dbc641d8c1fba1009ab2d09873b4197cd4c2e0b700c1be6",
-    "src/program-code-reference-v17.js": "e1bc21b6b1e465d07b5e12ae1cb9c58d66c216981f2ce5dcfa2c984143c66995",
-    "src/program-runtime-v14.js": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c",
-    "src/manipulator-inputs-v20.js": "9f469f2fd3993558c55ce9b84e01cbb55bf474fea4cd2dfc51a96207bb344be3",
+    "src/program-code-reference-v17.js": "c3c1ea8015373ab30630b422b13f0e240ed1425060af36cb2c0f8559f7be2d82",
+    "src/program-runtime-v14.js": "c751a10675ce4ab80a85eec2108b5eb149607770dc2783e68a703475af40e5ce",
+    "src/manipulator-inputs-v20.js": "48f4603a632829685a4413753d29c1e7f2bd94621ed8d6f90c8a281ba7990f76",
     "src/asa-runtime-v17/arduino-program-runtime.js": "051ebb2d0f96cb2df88390e1bfcda3fc10cfc527577c125e464a9079fac06b1e",
     "qa/source-diagnostics-v24.test.mjs": "9110e6b622d7b44d771f4cc802fe522255be45e278fac6e901d9982a938f8f2c"
   },

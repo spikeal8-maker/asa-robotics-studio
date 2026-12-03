@@ -1,0 +1,231 @@
+{
+  "observedAt": "2026-12-03T10:47:15.923Z",
+  "repository": "https://github.com/spikeal8-maker/asa-lab",
+  "main": {
+    "sha": "50ba580652d08ef442408571dee607d2ad886aa5",
+    "protected": true,
+    "requiredStatusChecks": {
+      "enforcement_level": "everyone",
+      "contexts": [
+        "ASA / required"
+      ],
+      "checks": [
+        {
+          "context": "ASA / required",
+          "app_id": 15368
+        }
+      ]
+    }
+  },
+  "pullRequests": [
+    {
+      "number": 1383,
+      "url": "https://github.com/spikeal8-maker/asa-lab/pull/1383",
+      "state": "closed",
+      "draft": false,
+      "merged": true,
+      "headRef": "codex/robotics-ramp-native-static-1071",
+      "headSha": "d0f4abc2479c593cb8482c775940f01fbb81a679",
+      "baseSnapshot": "c0cd2e819d3b3dbe3958d34a45495eafc8bbff4c",
+      "mergedCommit": "c63d19de69e63bcc9cb51e64ea35f3cabe600679",
+      "updatedAt": "2026-11-28T14:02:30Z"
+    },
+    {
+      "number": 1384,
+      "url": "https://github.com/spikeal8-maker/asa-lab/pull/1384",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "headRef": "codex/robotics-ramp-dynamic-registry-1071",
+      "headSha": "b6db0d35e4b3878d93524c84d3adf948db5da589",
+      "baseSnapshot": "c63d19de69e63bcc9cb51e64ea35f3cabe600679",
+      "mergedCommit": null,
+      "updatedAt": "2026-11-28T14:13:37Z"
+    },
+    {
+      "number": 1396,
+      "url": "https://github.com/spikeal8-maker/asa-lab/pull/1396",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "headRef": "docs/rob-01-comparative-audit-20261201",
+      "headSha": "dec2cb45def8a129e4583d9c76e3a83b6adf9b9e",
+      "baseSnapshot": "50ba580652d08ef442408571dee607d2ad886aa5",
+      "mergedCommit": null,
+      "updatedAt": "2026-12-01T19:52:43Z"
+    },
+    {
+      "number": 1398,
+      "url": "https://github.com/spikeal8-maker/asa-lab/pull/1398",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "headRef": "codex/robotics-studio-a01-selection",
+      "headSha": "ee0d995adec56955923916e7da455b8171b8e65d",
+      "baseSnapshot": "50ba580652d08ef442408571dee607d2ad886aa5",
+      "mergedCommit": null,
+      "updatedAt": "2026-12-02T07:52:01Z"
+    },
+    {
+      "number": 1401,
+      "url": "https://github.com/spikeal8-maker/asa-lab/pull/1401",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "headRef": "codex/robotics-a01-source-registration-1395",
+      "headSha": "96a27f89e06e3ba2fb0939a502d22bab805a25c5",
+      "baseSnapshot": "50ba580652d08ef442408571dee607d2ad886aa5",
+      "mergedCommit": null,
+      "updatedAt": "2026-12-02T09:20:43Z"
+    },
+    {
+      "number": 1403,
+      "url": "https://github.com/spikeal8-maker/asa-lab/pull/1403",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "headRef": "codex/dependency-security-1400-registration",
+      "headSha": "809a05bf991853deab93f58dbba19830b5ce2b0c",
+      "baseSnapshot": "50ba580652d08ef442408571dee607d2ad886aa5",
+      "mergedCommit": null,
+      "updatedAt": "2026-12-02T09:49:15Z"
+    },
+    {
+      "number": 1404,
+      "url": "https://github.com/spikeal8-maker/asa-lab/pull/1404",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "headRef": "codex/shared-deps-1400",
+      "headSha": "c0bdd3795a7fa0695621b77a0fce3f82eb5836e7",
+      "baseSnapshot": "50ba580652d08ef442408571dee607d2ad886aa5",
+      "mergedCommit": null,
+      "updatedAt": "2026-12-03T10:38:45Z"
+    }
+  ],
+  "errors": [],
+  "role": "READ_ONLY_ASA_LAB_HANDOFF_STATUS",
+  "mutationPerformed": false,
+  "canonical": {
+    "roboticsTask": "TASK-ELECTRONICS-ROBOTICS-EDITABLE-RAMP-NATIVE-STATIC-001",
+    "checkpoint": "e1_test_only_editable_ramp_native_static_selected",
+    "status": "ready",
+    "profile": "TEST_ONLY",
+    "static1383AlreadyMerged": true,
+    "registryStillSelectsHistoricalStaticTask": true,
+    "A01SelectedOnMain": false,
+    "D01D02": {
+      "kind": "acceptance_blocker",
+      "blocks": [
+        "spatial_product_integration",
+        "full_physics_acceptance",
+        "release_claim",
+        "deployment"
+      ]
+    }
+  },
+  "sourceAvailability": {
+    "v3": "AVAILABLE_AND_BYTES_VERIFIED",
+    "packageFiles": 65,
+    "checksums": 64,
+    "matchingOwnerTextFiles": 65,
+    "zipSha256": "70c1bd98b9b2c45737a72c7ae19e5f64c03716814e1e86461c7becf63cef131b",
+    "A01PreparedOutsideLab": true,
+    "missingV3IsCurrentBlocker": false
+  },
+  "workflowEvidence": [
+    {
+      "pr": 1384,
+      "headSha": "b6db0d35e4b3878d93524c84d3adf948db5da589",
+      "run": 46153550535,
+      "conclusion": "success",
+      "kind": "General"
+    },
+    {
+      "pr": 1396,
+      "headSha": "dec2cb45def8a129e4583d9c76e3a83b6adf9b9e",
+      "run": 46731334068,
+      "conclusion": "failure",
+      "kind": "General",
+      "failedJob": 142945900062,
+      "failure": "security:dependencies: cross-spawn7.0.6 critical GHSA-ghv9-86vm-4v8m; ws8.21.3 high GHSA-37g9-w4hg-h9qr",
+      "classification": "AGENTS_2_1_CLASS_C_UNCHANGED_SHARED_BASELINE",
+      "governance": "success"
+    },
+    {
+      "pr": 1404,
+      "headSha": "c0bdd3795a7fa0695621b77a0fce3f82eb5836e7",
+      "run": 47077882682,
+      "conclusion": "success",
+      "kind": "General",
+      "requiredJob": 144174133468
+    },
+    {
+      "pr": 1404,
+      "checkoutSha": "c0bdd3795a7fa0695621b77a0fce3f82eb5836e7",
+      "workflowHeadSha": "76832e227a3500cbf370bb2851c635978a22ad3f",
+      "run": 47080932328,
+      "job": 144164359119,
+      "conclusion": "success",
+      "kind": "dedicated GitHub-hosted Windows",
+      "checkoutVerifiedInLog": true,
+      "packages": 810,
+      "critical": 0,
+      "high": 0,
+      "licenseTestsPassed": 2
+    },
+    {
+      "pr": 1404,
+      "headSha": "c0bdd3795a7fa0695621b77a0fce3f82eb5836e7",
+      "run": 47077882576,
+      "conclusion": "failure",
+      "kind": "Electronics strict real-time",
+      "failedJob": 144158054994,
+      "failedStep": 18,
+      "aggregateJob": 144186847288,
+      "aggregateObserved": "252/252 universal and25/25 strict reference covered; s2 reference qualification failed.",
+      "authorReportedDetail": {
+        "origin": "PR1404 body updated2026-12-03T10:38:45Z",
+        "case": "short20",
+        "runner": "s2",
+        "displayedHighPercent": 44.21995,
+        "expectedHighPercent": 49.99875,
+        "tolerancePercentagePoints": 5,
+        "electricalAndDisplayedEdgesPresent": 21,
+        "otherRunners": {
+          "s1": 49.51262,
+          "s4": 49.69849
+        },
+        "thresholdOrTestChange": false
+      },
+      "causalityToDependencyChange": "NOT_CLASSIFIED_BY_THIS_READER",
+      "mergeStateReportedByAuthor": "BLOCKED"
+    }
+  ],
+  "currentDependencyCandidate": {
+    "pr": 1404,
+    "crossSpawn": "7.1.2",
+    "ws": "8.23.0",
+    "changedPaths": [
+      "docs/execution/current.yaml",
+      "package.json",
+      "pnpm-lock.yaml",
+      "tools/blocks/dependency-license-choice.test.mjs",
+      "tools/dependency-inventory.mjs"
+    ],
+    "independentCodeReview": "COMPLETED_NO_FINDINGS_AT_EXACT_HEAD",
+    "acceptedInMain": false,
+    "allCIIsGreen": false
+  },
+  "nextAllowedSteps": [
+    "ASA Lab controller handles the preserved strict-clock #682 failure on #1404 under current rules; no weakening of required evidence and no repair inside research #1396.",
+    "After an ordinarily accepted repaired baseline, converge #1396 and run its exact-candidate checks/review; historical research stays distinct from migration acceptance.",
+    "Reconcile the A01 proposals #1398 and alternative-held #1401 through canonical selection. This transfer packet supplies source evidence but does not self-admit target authoring.",
+    "#1384 is still a separate dynamic TEST_ONLY selection proposal; recording #1383 does not itself admit that experiment."
+  ],
+  "limitations": [
+    "Read-only source/provenance task. No Studio product changes, Lab changes, Git ref changes, new CI triggers, native experiments, server or database actions.",
+    "Existing source/target tests are indexed, not rerun. Actual catalog exports only were enumerated.",
+    "PR1404 detailed strict-clock values are attributed to its author; this reader directly checked failing job/step and aggregate, not a new experiment."
+  ]
+}

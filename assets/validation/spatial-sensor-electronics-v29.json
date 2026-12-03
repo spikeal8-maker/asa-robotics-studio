@@ -1,0 +1,167 @@
+{
+  "revision": 29,
+  "suite": "spatial-sensor-electronics",
+  "passed": 10,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "rear line channels retain indices3/4 and do not invent a third front sensor or A2 wire",
+      "passed": true
+    },
+    {
+      "name": "the real third front channel remains visible together with two rear channels",
+      "passed": true
+    },
+    {
+      "name": "eight PING modules have independent SIG nets and no fabricated ECHO pins",
+      "passed": true
+    },
+    {
+      "name": "mixed HC-SR04 and PING wiring follows every actual assigned digital or analog pin",
+      "passed": true
+    },
+    {
+      "name": "new Uno signal endpoints coincide with the unmodified embedded SVG header pad centres",
+      "passed": true
+    },
+    {
+      "name": "disconnection hides only the matching fixed signal and power nets; global flags remain independent",
+      "passed": true
+    },
+    {
+      "name": "same-object pin edits reroute once while live telemetry preserves SVG identity and keyboard focus",
+      "passed": true
+    },
+    {
+      "name": "native selection carries a stable channel ID and line index through the existing keyboard/click delegation",
+      "passed": true
+    },
+    {
+      "name": "invalid imported wiring is explained without NaN endpoints or a live fabricated connection",
+      "passed": true
+    },
+    {
+      "name": "empty explicit sensors expose no phantom range or line modules and captions list only installed pins",
+      "passed": true
+    }
+  ],
+  "measurements": {
+    "layouts": [
+      {
+        "kit": "user",
+        "ranges": 4,
+        "rear": 2,
+        "components": 14,
+        "wires": 42,
+        "indices": [
+          0,
+          1,
+          3,
+          4
+        ]
+      },
+      {
+        "kit": "round",
+        "ranges": 4,
+        "rear": 2,
+        "components": 14,
+        "wires": 42,
+        "indices": [
+          0,
+          1,
+          3,
+          4
+        ]
+      },
+      {
+        "ranges": 8,
+        "rear": 0,
+        "components": 16,
+        "wires": 48,
+        "pins": [
+          "9",
+          "10",
+          "2",
+          "11",
+          "A2",
+          "A3",
+          "A4",
+          "A5"
+        ],
+        "scope": "maximum pin/netlist stress; physical mount admission is separately checked by the constructor"
+      }
+    ],
+    "assetPads": [
+      {
+        "pin": "2",
+        "svgRect": "rect54",
+        "svgPixels": [
+          835,
+          64
+        ],
+        "diagramPoint": [
+          581.4767272034544,
+          497.7058029689609
+        ]
+      },
+      {
+        "pin": "11",
+        "svgRect": "rect26",
+        "svgPixels": [
+          529,
+          64
+        ],
+        "diagramPoint": [
+          496.6482727965456,
+          497.7058029689609
+        ]
+      },
+      {
+        "pin": "A3",
+        "svgRect": "rect247",
+        "svgPixels": [
+          835,
+          671
+        ],
+        "diagramPoint": [
+          581.4767272034544,
+          665.6341908678419
+        ]
+      },
+      {
+        "pin": "A4",
+        "svgRect": "rect250",
+        "svgPixels": [
+          867,
+          671
+        ],
+        "diagramPoint": [
+          590.3476949453899,
+          665.6341908678419
+        ]
+      },
+      {
+        "pin": "A5",
+        "svgRect": "rect253",
+        "svgPixels": [
+          899,
+          671
+        ],
+        "diagramPoint": [
+          599.2186626873254,
+          665.6341908678419
+        ]
+      }
+    ]
+  },
+  "sourceSha256": {
+    "src/electronics-view-v14.js": "94386c537ebbb2d72b1369f27e108f6f4837b1e4a3ce4e8bc18ceb039f03e5b0",
+    "src/circuit-routing-v15.js": "c699d020cd4c053c33920fe80254942b82bfbe720e18cf16e21b848d1d936c9c",
+    "src/electronics-art-v14.js": "654ea4dcc4466b9f0e47f0a60ad29143c252060204ef6728460cdd1c60bc7853",
+    "src/sensor-layout-v27.js": "68f5b7e23c83dc8091888df7f70c971c1d49ea2f9f641675f073095c08ebda86",
+    "src/catalog.js": "1e83bd3cad7ddcafff495243ecc0f920e4b6321674e16bc305d4823f9b2fa9e5",
+    "qa/spatial-sensor-electronics-v29.test.mjs": "92070bab9965b72b57c71d3fecbb07494545cecc0f8a2ece4f05443cce573d0d"
+  },
+  "staleSources": [],
+  "scope": "Actual fixed-layout netlist/routing, visible SVG pad coordinates, native DOM selection/disconnection/cache invalidation. Existing arms/legacy routing are separately exercised by electronics-v15. No free-form electrical solver, calibrated device behaviour, physical mount admission, touch or real browser readability claim."
+}

@@ -19,7 +19,7 @@ export function manipulatorSelectionPresetsV23(robot){
 
 export function manipulatorCardsHTML(robot){
  const arm=normalizeManipulator(robot?.manipulator),selected=p=>arm?.kind===p.kind&&arm?.profile===p.profile;
- return `<div class="arm-ready-cards" role="group" aria-label="Стационарные манипуляторы">${MANIPULATOR_READY_PRESETS_V23.map(p=>`<button type="button" class="arm-ready-card${selected(p)?' selected':''}" data-cu-action="kit-${p.id}" aria-pressed="${selected(p)}" title="${p.label} · ${p.description}" aria-label="Загрузить манипулятор: ${p.label}"><span class="arm-ready-preview" data-cu-arm-preview="${p.id}" aria-hidden="true"></span><strong>${p.label}</strong><small>${p.description}</small></button>`).join('')}</div>`;
+ return `<div class="arm-ready-cards" role="group" aria-label="Стационарные манипуляторы">${MANIPULATOR_READY_PRESETS_V23.map(p=>`<button type="button" class="arm-ready-card${selected(p)?' selected':''}" data-cu-action="kit-${p.id}" aria-pressed="${selected(p)}" title="${p.label} · ${p.description}" aria-label="Загрузить манипулятор: ${p.label}"><span class="arm-ready-preview" data-cu-arm-preview="${p.id}" aria-hidden="true"></span><strong>${p.label}</strong><small>${p.description}</small>${selected(p)?'<span class="cu-ready-selected" aria-hidden="true">✓</span>':''}</button>`).join('')}</div>`;
 }
 export function manipulatorControlsHTML(robot){
  const a=normalizeManipulator(robot.manipulator);if(!a)return '';

@@ -1,0 +1,95 @@
+{
+  "task": "studio-v29-issue10",
+  "slice": "UI07",
+  "status": "IMPLEMENTED_FOCUSED_PASS_INTEGRATION_PENDING",
+  "baseCommit": "b1d6e6bb5b1045589f1d90794481e5a36695cc93",
+  "branch": "v29/code-observer",
+  "copyPaths": [
+    {
+      "path": "src/program-observer-v29.js",
+      "sha256": "df8f07d85ecb1a8a056e40c19e6b2b75920498298b736d8605be8602c28b29bc",
+      "bytes": 14373
+    },
+    {
+      "path": "src/program-observer-v29.css",
+      "sha256": "9e6b0264435f7561d8a518d462bddee264b9207bd3de798119ec30389a0a9f61",
+      "bytes": 2130
+    },
+    {
+      "path": "qa/program-observer-v29.test.mjs",
+      "sha256": "9a1509e63ce1071081228c37e0cf752a9fb5ca4d66373117e4e3bf3f4bdd58ac",
+      "bytes": 26105
+    },
+    {
+      "path": "assets/validation/program-observer-v29.json",
+      "sha256": "a201b6c5510bf1cfeec95fd997ed3b6f6d9d90c27c68e02434473eac6e64ab2e",
+      "bytes": 8564
+    }
+  ],
+  "newPathsToRegister": [
+    "src/program-observer-v29.js",
+    "src/program-observer-v29.css",
+    "qa/program-observer-v29.test.mjs",
+    "assets/validation/program-observer-v29.json"
+  ],
+  "controllerResponsibilities": [
+    "Import src/program-observer-v29.css from the application bundle",
+    "Wire createProgramObserverV29 only for the read-only code observer; retain the existing editor on the program tab",
+    "Register new source/QA/report with existing context/gate/package/allowlist rules",
+    "Combined source build, browser journeys, commit/push, exact CI and release"
+  ],
+  "api": {
+    "constructor": "createProgramObserverV29(container, state, {active?, onError?})",
+    "methods": [
+      "setState(state)",
+      "setActive(boolean)",
+      "resize()",
+      "fit()",
+      "flush(): true",
+      "getRenderStats()",
+      "dispose()"
+    ],
+    "readOnly": true,
+    "pureSourceSelector": "programObserverSourceV29(state)"
+  },
+  "tests": {
+    "observer": {
+      "passed": 18,
+      "failed": 0,
+      "sourceBindings": 49,
+      "stale": [],
+      "command": "node --test qa/program-observer-v29.test.mjs",
+      "log": "development/final-observer.log"
+    },
+    "adjacent": {
+      "uniquePassed": 50,
+      "failed": 0,
+      "suites": {
+        "program-scratch-v15": 12,
+        "program-editor-v18": 22,
+        "program-duplicate-v26": 16
+      },
+      "log": "development/final-focused.log",
+      "note": "That earlier combined run passed all 50 adjacent checks and failed two newly added observer comment assertions. Only the new observer module/QA changed afterward; all 18 final observer checks pass. This is not a retag of the combined 66/68 run."
+    },
+    "syntax": "PASS",
+    "whitespace": "PASS"
+  },
+  "boundaries": {
+    "browser": "NOT_RUN",
+    "physicalTouch": "NOT_RUN",
+    "ownerAcceptance": "NOT_RUN",
+    "commit": "NOT_CREATED_BY_THIS_AGENT",
+    "fullRepositoryGate": "NOT_RUN",
+    "sharedFilesChanged": [],
+    "authoredProgramMutation": false
+  },
+  "design": [
+    "Independent real native readonly WorkspaceSvg; source snapshot preserves ID/positions/detached/nested blocks and comments. No palette, editing tools, onchange, compiler or saved-draft writes.",
+    "Fit uses native block/bubble geometry and a presentation-only scale/translation. Native setScale closes a page-global unfinished numeric field; the observer deliberately avoids that action. Main workspace pointer is restored after inject.",
+    "Native Scratch comment bubbles require their own readonly/movable settings. Only this view copy is constrained. Authored model is untouched.",
+    "Text chooses independent codeDraft by family/control/language and existing blank/legacy/prepared-source rules, with the existing tokenizer and fonts. Known source errors highlight only their recorded line.",
+    "No recurring observer RAF loop. Hidden/inactive state defers snapshot/DOM/native work; telemetry-only updates do not rebuild. Late loader completions cannot remount disposed content."
+  ],
+  "historyNote": "Development logs describe unfinished prototypes of this new module, not regression failures of a previously released observer. Raw FAIL logs are retained, never retagged PASS."
+}

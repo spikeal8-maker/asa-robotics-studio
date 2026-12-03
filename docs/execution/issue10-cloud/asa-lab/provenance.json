@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "role": "A01_DISCLOSURE_SAFE_PROVENANCE",
+  "verifiedAt": "2026-12-03T10:46:29.432098+00:00",
+  "inputs": {
+    "v3Archive": {
+      "name": "ASA_Robotics_Integration_v3.0_tasks.zip",
+      "bytes": 352524,
+      "sha256": "70c1bd98b9b2c45737a72c7ae19e5f64c03716814e1e86461c7becf63cef131b"
+    },
+    "ownerUploadedText": {
+      "name": "ASA_Robotics_FULL_TEXT_v3.0.txt",
+      "bytes": 1255507,
+      "sha256": "86d5d5c44cfd1c16e84fa02fbd497346a7721de7711f722fa6f228cd61de0f42"
+    },
+    "historicalA01Archive": {
+      "name": "ASA_Robotics_A01_document_candidate_20261202.zip",
+      "bytes": 722533,
+      "sha256": "95cfec1b6b28a341530302e48fff99cc019191ac2d489a284760c3c1e840368d"
+    }
+  },
+  "bindingTo1401": {
+    "url": "https://github.com/spikeal8-maker/asa-lab/pull/1401",
+    "sha": "96a27f89e06e3ba2fb0939a502d22bab805a25c5",
+    "zipPinMatched": true
+  },
+  "preservedHistoricalCandidate": {
+    "files": {
+      "docs/product/electronics/tasks/TASK-ELECTRONICS-ROBOTICS-STUDIO-A01-SOURCE-MAP-001.md": {
+        "bytes": 8611,
+        "sha256": "611d52bc78b9dfa27c11bbd9185e430f88a7927dbe4d178dfd8bf1ae264ab458"
+      },
+      "docs/product/robotics/integration-v3/FIELD_CORE_INDEX.json": {
+        "bytes": 118829,
+        "sha256": "882b44068f545ace2b257a921f4ce4452c2c26460bbf3f21e6f4241ee5fb1c2e"
+      },
+      "docs/product/robotics/integration-v3/PRODUCT_REQUIREMENTS.json": {
+        "bytes": 267701,
+        "sha256": "fe19540f8f714f2161ebf012229677bbaa0f5c9ac331d0e542527e3cbd0a8f48"
+      },
+      "docs/product/robotics/integration-v3/PROVENANCE.json": {
+        "bytes": 270169,
+        "sha256": "4d62a2c0e5bc7ca17a6ef308a77bfdf676d48a522e9b8ec86e4593c87193e7e9"
+      },
+      "docs/product/robotics/integration-v3/README.md": {
+        "bytes": 26141,
+        "sha256": "c7c20141389018ab91b85f582056206d5f49a438a510b4fabb35b1014303ae07"
+      },
+      "docs/product/robotics/integration-v3/SOURCE_MIGRATION_MAP.json": {
+        "bytes": 132901,
+        "sha256": "447296ab355b30bd7e17450ab04db8ababb52afbe06a252c7d427994c5ca242e"
+      },
+      "docs/product/robotics/integration-v3/STUDIO_CONTENT.json": {
+        "bytes": 16657,
+        "sha256": "0e183a3bc0cd6b766358fb7bc8c41aeaa2eeb896b27c8ae696e3892129546135"
+      }
+    },
+    "patch": {
+      "file": "asa-a01-document-draft.patch",
+      "bytes": 855511,
+      "sha256": "00e45230b8b2de16ef1d28037fa5a2da003197565742179a1d8982e6582a0820"
+    },
+    "review": {
+      "verdict": "PASS",
+      "origin": "PRESERVED_2026_12_02_REVIEW_RECEIPT",
+      "receiptSha256": "285df6f99344376e01d8602bc4da9eed451bfb4d900aa6d8bd3a3ff7061d01d6",
+      "scope": "Original seven-file document candidate only; not a new independent review of this recovery."
+    },
+    "publication": "EXCLUDED_PRIVATE_SOURCE_CONTENT",
+    "labFilesCreated": false
+  },
+  "checks": {
+    "zipCrc65": "PASS",
+    "sha256Sums64": "PASS",
+    "ownerTextContainsExact65Files": "PASS",
+    "historicalSevenFiles": "PASS",
+    "historicalThreeByteCopies": "PASS",
+    "sourceMapInverse": "PASS",
+    "fourReferenceCrosswalks": "PASS",
+    "twoAcceptanceTexts": "PASS",
+    "sourceGitReferences57": "PASS",
+    "targetGitReferences62": "PASS",
+    "normativeGitSources3": "PASS",
+    "fieldRequirementRows171": "PASS",
+    "realHistoricalCatalogExports37_61_41": "PASS",
+    "staticPackageValidator": "PASS"
+  },
+  "normativeGitSources": [
+    {
+      "repository": "spikeal8-maker/asa-lab",
+      "commitSha": "50ba580652d08ef442408571dee607d2ad886aa5",
+      "path": "docs/product/robotics/FIELD_CORE_SPEC.md",
+      "blobSha": "da8790e6f1eee0d4885d38ec4ea07f4e916e824f",
+      "bytes": 167334,
+      "sha256": "0724664b31fd6ae6934aab31ce531fbfac06e2aaa08e0661dd2fb2daaf728cc3",
+      "url": "https://github.com/spikeal8-maker/asa-lab/blob/50ba580652d08ef442408571dee607d2ad886aa5/docs/product/robotics/FIELD_CORE_SPEC.md",
+      "authority": "ACCEPTED_DOCUMENT_NOT_PRODUCT_ACCEPTANCE"
+    },
+    {
+      "repository": "spikeal8-maker/asa-lab",
+      "commitSha": "50ba580652d08ef442408571dee607d2ad886aa5",
+      "path": "docs/product/robotics/FIELD_CORE_TRACEABILITY.json",
+      "blobSha": "322f73d1b047d7343da138e9fdf9fe7c6ed93d2a",
+      "bytes": 90687,
+      "sha256": "aa7b8ff63e267a9e9a38c880051ace709c0791e13c8239591bcfc1ba5bf19524",
+      "url": "https://github.com/spikeal8-maker/asa-lab/blob/50ba580652d08ef442408571dee607d2ad886aa5/docs/product/robotics/FIELD_CORE_TRACEABILITY.json",
+      "authority": "ACCEPTED_DOCUMENT_NOT_PRODUCT_ACCEPTANCE"
+    },
+    {
+      "repository": "spikeal8-maker/asa-lab",
+      "commitSha": "bcec4de8c6090585d4432a4581c58a07308c15c1",
+      "path": "docs/product/robotics/ASA_ROBOTICS_INTEGRATION_SPEC_v1.md",
+      "blobSha": "08956f1e98be3593a8f828d1f303cccdcf35b8d3",
+      "sha256": "239633f57abc4b3f0fbec5400be81e986b828cbdb146b76ca18b4840a2653389",
+      "bytes": 79962,
+      "url": "https://github.com/spikeal8-maker/asa-lab/blob/bcec4de8c6090585d4432a4581c58a07308c15c1/docs/product/robotics/ASA_ROBOTICS_INTEGRATION_SPEC_v1.md",
+      "authority": "DRAFT_SPECIFICATION"
+    }
+  ],
+  "privacyBoundary": "Only hashes, public Git references, inventory IDs and a newly written bounded summary are transferable. Original ZIP/TXT, full requirements/protocols/plan, and restored seven-file candidate remain excluded.",
+  "authorityBoundary": "Source availability is verified. Availability and document verification do not select a Lab task, close D01/D02, complete ROB-01 or authorize migration."
+}

@@ -1,0 +1,76 @@
+{
+  "review": "UI07 read-only program observer",
+  "reviewer": "independent /root/reviewer",
+  "verdict": "SCOPED_CODE_AND_EVIDENCE_PASS",
+  "handoff": {
+    "path": "/workspace/scratch/1433fe7b14d1/studio-next-observer/docs/execution/issue10-cloud/program-observer/handoff.json",
+    "sha256": "e8dde5dd7fd0487d2dfedcd204efabbc1307752ad6a21ec20677529ea5693d63"
+  },
+  "manifest": {
+    "sha256": "e77ee6fca19fe91e3efbc102fad0a0c889c25bf0e20863dcb34ed25a11b92ea9",
+    "entries": 16,
+    "mismatches": []
+  },
+  "productAndQa": [
+    {
+      "path": "src/program-observer-v29.js",
+      "sha256": "df8f07d85ecb1a8a056e40c19e6b2b75920498298b736d8605be8602c28b29bc",
+      "bytes": 14373
+    },
+    {
+      "path": "src/program-observer-v29.css",
+      "sha256": "9e6b0264435f7561d8a518d462bddee264b9207bd3de798119ec30389a0a9f61",
+      "bytes": 2130
+    },
+    {
+      "path": "qa/program-observer-v29.test.mjs",
+      "sha256": "9a1509e63ce1071081228c37e0cf752a9fb5ca4d66373117e4e3bf3f4bdd58ac",
+      "bytes": 26105
+    },
+    {
+      "path": "assets/validation/program-observer-v29.json",
+      "sha256": "a201b6c5510bf1cfeec95fd997ed3b6f6d9d90c27c68e02434473eac6e64ab2e",
+      "bytes": 8564
+    }
+  ],
+  "profileEvidence": {
+    "passed": 18,
+    "failed": 0,
+    "bindings": 49,
+    "stale": [],
+    "sourcesChangedDuringRun": [],
+    "reviewerReranSuite": false,
+    "adjacent": {
+      "uniquePassed": 50,
+      "failed": 0,
+      "suites": {
+        "program-scratch-v15": 12,
+        "program-editor-v18": 22,
+        "program-duplicate-v26": 16
+      },
+      "log": "development/final-focused.log",
+      "note": "That earlier combined run passed all 50 adjacent checks and failed two newly added observer comment assertions. Only the new observer module/QA changed afterward; all 18 final observer checks pass. This is not a retag of the combined 66/68 run."
+    }
+  },
+  "reviewed": [
+    "Source selection normalizes a copy, selects independent family/control/language text and retains blank versus legacy fallback semantics; an explicit erroneous draft wins over prior compiled source. No authoring callback or project writes.",
+    "Separate native WorkspaceSvg is readOnly with no flyout, trash or zoom widgets. Conversion keeps graph IDs, authored positions, detached blocks, nested structures and comment text. Native bubbles receive their own immutable flags.",
+    "Observer fitting modifies only its own scale/grid/translation; it neither moves authored blocks nor calls native setScale which would dismiss another workspace field editor. Bounding box includes open comment bubbles.",
+    "Main workspace pointer is restored after native inject. Per-workspace clipboard policy is released on dispose, no duplicate-controller installation or editing commands are exposed.",
+    "Text is escaped and tokenized using the existing tokenizer; existing font settings, exact lines and tabs are preserved. Telemetry-only refresh does not rebuild text DOM or clear selection/scroll.",
+    "State/visibility/active changes schedule bounded presentation work; there is no recurring frame loop. Native highlights are updated without graph reload on every telemetry sample.",
+    "Dispose cancels scheduled frame, releases native workspace/policy, disconnects observers, removes listeners and guards late native imports.",
+    "Native tests exercise pinned Scratch fields, serialization, undo/redo, focus and unfinished input with explicit DOM/SVG geometry doubles. Historical prototype failures and final 18/18 are distinguished."
+  ],
+  "findings": [],
+  "integrationRequirements": [
+    "Use only in mini/read-only program views; retain main editor and exact active-source selection.",
+    "Copy the four frozen paths and register QA/report/build CSS through existing gates.",
+    "Controller must verify real browser fit/scroll/readonly interaction and combined source-dependent behavior after all integrations."
+  ],
+  "limits": [
+    "No new browser, physical touch, rendered pixel, full gate, CI or release claim by reviewer.",
+    "This verdict does not close the three independent host integration P2 findings at 11486eb.",
+    "Native source modules shared with the evolving controller require final combined evidence, not relabelled isolated receipts."
+  ]
+}

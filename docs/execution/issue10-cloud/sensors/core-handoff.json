@@ -1,0 +1,116 @@
+{
+  "task": "Issue10 SENSOR-01–04 core model and pin contract",
+  "baseCommit": "b1d6e6bb5b1045589f1d90794481e5a36695cc93",
+  "branch": "issue10/spatial-sensors",
+  "files": [
+    {
+      "path": "assets/validation/analog-sensor-v18.json",
+      "bytes": 7168,
+      "sha256": "5df1b44657bef6f38f270cec22aac42d0e53cf922925dc4430399c7c9b39af35"
+    },
+    {
+      "path": "assets/validation/line-follow-v17.json",
+      "bytes": 9377,
+      "sha256": "a6c152a56d4a9e9bafb2dcb9f956f6838c742bb441df350690521979a181dc54"
+    },
+    {
+      "path": "assets/validation/physics-v17.json",
+      "bytes": 7399,
+      "sha256": "dd1c68e897d85cd8c586821ede0810d451484b9f8129851ee43419084d911a4d"
+    },
+    {
+      "path": "assets/validation/robot-sensors-v19.json",
+      "bytes": 2819,
+      "sha256": "15bada84220fc0209bdaa229ae16f943f842aaeddc50dde707ad417059d7bff1"
+    },
+    {
+      "path": "assets/validation/spatial-sensors-v27.json",
+      "bytes": 10872,
+      "sha256": "774827c64df97706dc95802367a7d0f40aef160fb574d329297183357d416154"
+    },
+    {
+      "path": "qa/spatial-sensors-v27.test.mjs",
+      "bytes": 20008,
+      "sha256": "6a92e30edd5e09eef613b2307833b5a95b9b4d445e21add7ec8f91a6f79fc71f"
+    },
+    {
+      "path": "src/line-sensor-v18.js",
+      "bytes": 4541,
+      "sha256": "9f51fbd708ba1089374e970933e78a9f28a65933a62589ad1ce897d7c7ad0e06"
+    },
+    {
+      "path": "src/physics.js",
+      "bytes": 91005,
+      "sha256": "d47af5746eb9f698393b138156cd3fab73b302c4c3bbd96411871dd56f4e417f"
+    },
+    {
+      "path": "src/robot-contact-v15.js",
+      "bytes": 3846,
+      "sha256": "6c53490d3f9227a95f8b84ddd7f4315d67577032e24062a123bcc1992eec4a9f"
+    },
+    {
+      "path": "src/robot-model.js",
+      "bytes": 83367,
+      "sha256": "75831dccae7dae025e4d35d11892debf8f368f355e92454cc50ff799395cb528"
+    },
+    {
+      "path": "src/sensor-layout-v27.js",
+      "bytes": 12895,
+      "sha256": "792f596a2c0f0781f96932591dd7191a2219b8656f3497ec34de2295966264ad"
+    }
+  ],
+  "reports": [
+    {
+      "path": "assets/validation/analog-sensor-v18.json",
+      "passed": 13,
+      "failed": 0
+    },
+    {
+      "path": "assets/validation/line-follow-v17.json",
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "path": "assets/validation/physics-v17.json",
+      "passed": 16,
+      "failed": 0
+    },
+    {
+      "path": "assets/validation/robot-sensors-v19.json",
+      "passed": 7,
+      "failed": 0
+    },
+    {
+      "path": "assets/validation/spatial-sensors-v27.json",
+      "passed": 15,
+      "failed": 0
+    }
+  ],
+  "sourceBindingMismatches": [],
+  "checks": {
+    "preflight": "SAFE_TO_START",
+    "plan": "PLAN_VALID",
+    "newFocused": "15/15 PASS",
+    "adjacentOptical": "20/20 PASS",
+    "adjacentPhysicsLineFollow": "19/19 PASS (20 report checks including unchanged-source guard)"
+  },
+  "limits": [
+    "Browser, new source/Blocks/HUD/circuit/editor/import integration pending controller/next slice.",
+    "Reference edge adapters not manufactured or physically validated.",
+    "Actual current TT/N20 placements have no tested envelope clash; historical Romi/Rover/Jetbot mount collisions return errors, not readiness.",
+    "Original fixed physics step 1/120 s and range sample cadence .06 s retained.",
+    "One initial adjacent run was invalidated by concurrent own robot-model update; final frozen repeat passed."
+  ],
+  "ignoredNewTest": "qa/spatial-sensors-v27.test.mjs force-staged; controller owns .gitignore whitelist",
+  "git": {
+    "committed": false,
+    "pushed": false,
+    "ci": "NOT_RUN",
+    "published": false
+  },
+  "reviewRepair": {
+    "finding": "in-place layout dimension/family mutation reused cached validity",
+    "resolution": "complete scalar validation dependency key + mount check key + actual same-object regression",
+    "sourceFrozen": true
+  }
+}

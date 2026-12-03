@@ -1,0 +1,923 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900,
+    "dpr": 1
+  },
+  "pageWidth": 1440,
+  "text": "ASA\nLAB\nМой первый робот\nПоле\nРобот\nЭлектроника\nКод\nПроект открыт\nСохранить\nБлоки · простое\nPython · простое\nC++ · простое\nБлоки · Arduino\nPython · Arduino\nC++ · Arduino\nЗапуск\nСброс\n00:00.0\n⌄\n0 предм.\nГотово\n0,0 с\n⌄\nМодель\nЛ 0 об\nП 0 об\nД 210,8 см\nЛин1 линия 0\nЛин2 линия 0\nТолкатель\n0°\nДвижение\nДатчики\nУправление\nОператоры\nПеременные\nКомментарии\nв начале\nповторять всегда\nв начале\nповторять всегда\n1\nожидать\nс\n10\nповторить\nраз\nповторять всегда\nВЫСОКИЙ\nесли\nто\nВЫСОКИЙ\nесли\nто\nиначе\nВЫСОКИЙ\nпока\n1\n1\n10\nсчитать\nвверх\nпо\nдля\ni\nс\nдо\nделать\n−\n100%\n+",
+  "buttons": [
+    {
+      "label": "Поле",
+      "action": null,
+      "rect": {
+        "x": 384.078125,
+        "y": 2.5,
+        "width": 150.5,
+        "height": 28,
+        "right": 534.578125,
+        "bottom": 30.5
+      }
+    },
+    {
+      "label": "Робот",
+      "action": null,
+      "rect": {
+        "x": 536.578125,
+        "y": 2.5,
+        "width": 150.5,
+        "height": 28,
+        "right": 687.078125,
+        "bottom": 30.5
+      }
+    },
+    {
+      "label": "Электроника",
+      "action": null,
+      "rect": {
+        "x": 689.078125,
+        "y": 2.5,
+        "width": 150.5,
+        "height": 28,
+        "right": 839.578125,
+        "bottom": 30.5
+      }
+    },
+    {
+      "label": "Код",
+      "action": null,
+      "rect": {
+        "x": 841.578125,
+        "y": 2.5,
+        "width": 150.5,
+        "height": 28,
+        "right": 992.078125,
+        "bottom": 30.5
+      }
+    },
+    {
+      "label": "Как пользоваться",
+      "action": "help",
+      "rect": {
+        "x": 1232.359375,
+        "y": 3.5,
+        "width": 26,
+        "height": 26,
+        "right": 1258.359375,
+        "bottom": 29.5
+      }
+    },
+    {
+      "label": "Сохранить",
+      "action": "save",
+      "rect": {
+        "x": 1263.359375,
+        "y": 3.5,
+        "width": 104.640625,
+        "height": 26,
+        "right": 1368,
+        "bottom": 29.5
+      }
+    },
+    {
+      "label": "Файл проекта",
+      "action": "menu",
+      "rect": {
+        "x": 1373,
+        "y": 3.5,
+        "width": 26,
+        "height": 26,
+        "right": 1399,
+        "bottom": 29.5
+      }
+    },
+    {
+      "label": "Настройки пользователя",
+      "action": "settings",
+      "rect": {
+        "x": 1404,
+        "y": 3.5,
+        "width": 26,
+        "height": 26,
+        "right": 1430,
+        "bottom": 29.5
+      }
+    },
+    {
+      "label": "Показать или скрыть связанные виды",
+      "action": "toggle-observer",
+      "rect": {
+        "x": 8,
+        "y": 37.5,
+        "width": 28,
+        "height": 28,
+        "right": 36,
+        "bottom": 65.5
+      }
+    },
+    {
+      "label": "Отменить действие",
+      "action": "undo",
+      "rect": {
+        "x": 169,
+        "y": 41.34375,
+        "width": 30,
+        "height": 20.296875,
+        "right": 199,
+        "bottom": 61.640625
+      }
+    },
+    {
+      "label": "Вернуть действие",
+      "action": "redo",
+      "rect": {
+        "x": 199,
+        "y": 41.34375,
+        "width": 30,
+        "height": 20.296875,
+        "right": 229,
+        "bottom": 61.640625
+      }
+    },
+    {
+      "label": "Блоки и код рядом",
+      "action": "learning",
+      "rect": {
+        "x": 229,
+        "y": 41.34375,
+        "width": 30,
+        "height": 20.296875,
+        "right": 259,
+        "bottom": 61.640625
+      }
+    },
+    {
+      "label": "Вид кода",
+      "action": "code-settings",
+      "rect": {
+        "x": 263,
+        "y": 41.34375,
+        "width": 30,
+        "height": 20.296875,
+        "right": 293,
+        "bottom": 61.640625
+      }
+    },
+    {
+      "label": "Примеры программ",
+      "action": "examples",
+      "rect": {
+        "x": 297,
+        "y": 41.34375,
+        "width": 30,
+        "height": 20.296875,
+        "right": 327,
+        "bottom": 61.640625
+      }
+    },
+    {
+      "label": "Монитор порта",
+      "action": "serial",
+      "rect": {
+        "x": 331,
+        "y": 41.34375,
+        "width": 30,
+        "height": 20.296875,
+        "right": 361,
+        "bottom": 61.640625
+      }
+    },
+    {
+      "label": "Справка к программе",
+      "action": "help",
+      "rect": {
+        "x": 365,
+        "y": 41.34375,
+        "width": 30,
+        "height": 20.296875,
+        "right": 395,
+        "bottom": 61.640625
+      }
+    },
+    {
+      "label": "Запуск",
+      "action": "play",
+      "rect": {
+        "x": 1156.109375,
+        "y": 37.5,
+        "width": 91,
+        "height": 28,
+        "right": 1247.109375,
+        "bottom": 65.5
+      }
+    },
+    {
+      "label": "Пауза",
+      "action": "pause",
+      "rect": {
+        "x": 1251.109375,
+        "y": 37.5,
+        "width": 28,
+        "height": 28,
+        "right": 1279.109375,
+        "bottom": 65.5
+      }
+    },
+    {
+      "label": "Сброс",
+      "action": "reset",
+      "rect": {
+        "x": 1283.109375,
+        "y": 37.5,
+        "width": 77.890625,
+        "height": 28,
+        "right": 1361,
+        "bottom": 65.5
+      }
+    },
+    {
+      "label": "Содержимое окна: Поле",
+      "action": null,
+      "rect": {
+        "x": 13,
+        "y": 79,
+        "width": 30,
+        "height": 27,
+        "right": 43,
+        "bottom": 106
+      }
+    },
+    {
+      "label": "Сделать главным",
+      "action": null,
+      "rect": {
+        "x": 498.109375,
+        "y": 79.5,
+        "width": 22,
+        "height": 26,
+        "right": 520.109375,
+        "bottom": 105.5
+      }
+    },
+    {
+      "label": "Свернуть окно",
+      "action": null,
+      "rect": {
+        "x": 522.109375,
+        "y": 79.5,
+        "width": 22,
+        "height": 26,
+        "right": 544.109375,
+        "bottom": 105.5
+      }
+    },
+    {
+      "label": "Всё поле сверху",
+      "action": null,
+      "rect": {
+        "x": 13,
+        "y": 113,
+        "width": 28,
+        "height": 28,
+        "right": 41,
+        "bottom": 141
+      }
+    },
+    {
+      "label": "Всё поле в перспективе",
+      "action": null,
+      "rect": {
+        "x": 13,
+        "y": 144,
+        "width": 28,
+        "height": 28,
+        "right": 41,
+        "bottom": 172
+      }
+    },
+    {
+      "label": "Приблизиться к роботу",
+      "action": null,
+      "rect": {
+        "x": 13,
+        "y": 175,
+        "width": 28,
+        "height": 28,
+        "right": 41,
+        "bottom": 203
+      }
+    },
+    {
+      "label": "Следовать за роботом",
+      "action": null,
+      "rect": {
+        "x": 13,
+        "y": 206,
+        "width": 28,
+        "height": 28,
+        "right": 41,
+        "bottom": 234
+      }
+    },
+    {
+      "label": "От первого лица",
+      "action": null,
+      "rect": {
+        "x": 13,
+        "y": 237,
+        "width": 28,
+        "height": 28,
+        "right": 41,
+        "bottom": 265
+      }
+    },
+    {
+      "label": "Вернуть робота на старт",
+      "action": null,
+      "rect": {
+        "x": 13,
+        "y": 268,
+        "width": 28,
+        "height": 28,
+        "right": 41,
+        "bottom": 296
+      }
+    },
+    {
+      "label": "Содержимое окна: Робот",
+      "action": null,
+      "rect": {
+        "x": 13,
+        "y": 580.921875,
+        "width": 30,
+        "height": 27,
+        "right": 43,
+        "bottom": 607.921875
+      }
+    },
+    {
+      "label": "Все показания датчиков",
+      "action": null,
+      "rect": {
+        "x": 93.71875,
+        "y": 581.421875,
+        "width": 22,
+        "height": 26,
+        "right": 115.71875,
+        "bottom": 607.421875
+      }
+    },
+    {
+      "label": "Сделать главным",
+      "action": null,
+      "rect": {
+        "x": 498.109375,
+        "y": 581.421875,
+        "width": 22,
+        "height": 26,
+        "right": 520.109375,
+        "bottom": 607.421875
+      }
+    },
+    {
+      "label": "Свернуть окно",
+      "action": null,
+      "rect": {
+        "x": 522.109375,
+        "y": 581.421875,
+        "width": 22,
+        "height": 26,
+        "right": 544.109375,
+        "bottom": 607.421875
+      }
+    },
+    {
+      "label": "Открыть или скрыть набор блоков",
+      "action": "palette",
+      "rect": {
+        "x": 559.109375,
+        "y": 79,
+        "width": 83.875,
+        "height": 26,
+        "right": 642.984375,
+        "bottom": 105
+      }
+    },
+    {
+      "label": "Движение",
+      "action": null,
+      "rect": {
+        "x": 644.984375,
+        "y": 79,
+        "width": 122.484375,
+        "height": 26,
+        "right": 767.46875,
+        "bottom": 105
+      }
+    },
+    {
+      "label": "Датчики",
+      "action": null,
+      "rect": {
+        "x": 769.46875,
+        "y": 79,
+        "width": 113.328125,
+        "height": 26,
+        "right": 882.796875,
+        "bottom": 105
+      }
+    },
+    {
+      "label": "Управление",
+      "action": null,
+      "rect": {
+        "x": 884.796875,
+        "y": 79,
+        "width": 135,
+        "height": 26,
+        "right": 1019.796875,
+        "bottom": 105
+      }
+    },
+    {
+      "label": "Операторы",
+      "action": null,
+      "rect": {
+        "x": 1021.796875,
+        "y": 79,
+        "width": 128.328125,
+        "height": 26,
+        "right": 1150.125,
+        "bottom": 105
+      }
+    },
+    {
+      "label": "Переменные",
+      "action": null,
+      "rect": {
+        "x": 1152.125,
+        "y": 79,
+        "width": 136,
+        "height": 26,
+        "right": 1288.125,
+        "bottom": 105
+      }
+    },
+    {
+      "label": "Комментарии",
+      "action": null,
+      "rect": {
+        "x": 1290.125,
+        "y": 79,
+        "width": 138.875,
+        "height": 26,
+        "right": 1429,
+        "bottom": 105
+      }
+    },
+    {
+      "label": "Добавить блок: в начале ?",
+      "action": null,
+      "rect": {
+        "x": 565.086669921875,
+        "y": 114.9772720336914,
+        "width": 106.3636474609375,
+        "height": 80.1051254272461,
+        "right": 671.4503173828125,
+        "bottom": 195.0823974609375
+      }
+    },
+    {
+      "label": "Добавить блок: повторять всегда ?",
+      "action": null,
+      "rect": {
+        "x": 565.086669921875,
+        "y": 203.05966186523438,
+        "width": 106.3636474609375,
+        "height": 80.10513305664062,
+        "right": 671.4503173828125,
+        "bottom": 283.164794921875
+      }
+    },
+    {
+      "label": "Добавить блок: ожидать 1 с",
+      "action": null,
+      "rect": {
+        "x": 565.086669921875,
+        "y": 291.14202880859375,
+        "width": 118.2672119140625,
+        "height": 37.227294921875,
+        "right": 683.3538818359375,
+        "bottom": 328.36932373046875
+      }
+    },
+    {
+      "label": "Добавить блок: повторить 10 раз ?",
+      "action": null,
+      "rect": {
+        "x": 565.086669921875,
+        "y": 336.34661865234375,
+        "width": 114.48114013671875,
+        "height": 74.45452880859375,
+        "right": 679.5678100585938,
+        "bottom": 410.8011474609375
+      }
+    },
+    {
+      "label": "Добавить блок: повторять всегда ?",
+      "action": null,
+      "rect": {
+        "x": 565.086669921875,
+        "y": 418.7784118652344,
+        "width": 106.3636474609375,
+        "height": 69.13638305664062,
+        "right": 671.4503173828125,
+        "bottom": 487.914794921875
+      }
+    },
+    {
+      "label": "Добавить блок: если ВЫСОКИЙ то ?",
+      "action": null,
+      "rect": {
+        "x": 565.086669921875,
+        "y": 495.8920593261719,
+        "width": 148.9246826171875,
+        "height": 74.45455932617188,
+        "right": 714.0113525390625,
+        "bottom": 570.3466186523438
+      }
+    },
+    {
+      "label": "Добавить блок: если ВЫСОКИЙ то ? иначе ?",
+      "action": null,
+      "rect": {
+        "x": 565.086669921875,
+        "y": 578.3238525390625,
+        "width": 148.9246826171875,
+        "height": 111.68182373046875,
+        "right": 714.0113525390625,
+        "bottom": 690.0056762695312
+      }
+    },
+    {
+      "label": "Добавить блок: пока ВЫСОКИЙ ?",
+      "action": null,
+      "rect": {
+        "x": 565.086669921875,
+        "y": 697.9829711914062,
+        "width": 132.0352783203125,
+        "height": 74.45452880859375,
+        "right": 697.1219482421875,
+        "bottom": 772.4375
+      }
+    },
+    {
+      "label": "Добавить блок: считать вверх по 1 для i с 1 до 10 делать ?",
+      "action": null,
+      "rect": {
+        "x": 565.086669921875,
+        "y": 780.414794921875,
+        "width": 327.61865234375,
+        "height": 74.45452880859375,
+        "right": 892.705322265625,
+        "bottom": 854.8693237304688
+      }
+    },
+    {
+      "label": "Уменьшить блоки в наборе",
+      "action": "palette-smaller",
+      "rect": {
+        "x": 619.609375,
+        "y": 866,
+        "width": 27,
+        "height": 27,
+        "right": 646.609375,
+        "bottom": 893
+      }
+    },
+    {
+      "label": "Исходный размер блоков",
+      "action": "palette-reset",
+      "rect": {
+        "x": 649.609375,
+        "y": 866,
+        "width": 40,
+        "height": 27,
+        "right": 689.609375,
+        "bottom": 893
+      }
+    },
+    {
+      "label": "Увеличить блоки в наборе",
+      "action": "palette-larger",
+      "rect": {
+        "x": 692.609375,
+        "y": 866,
+        "width": 27,
+        "height": 27,
+        "right": 719.609375,
+        "bottom": 893
+      }
+    },
+    {
+      "label": "Звук соединения блоков",
+      "action": "sound",
+      "rect": {
+        "x": 727.609375,
+        "y": 866,
+        "width": 27,
+        "height": 27,
+        "right": 754.609375,
+        "bottom": 893
+      }
+    }
+  ],
+  "blocks": [
+    {
+      "id": "robot-v15-3-csfu27",
+      "tag": "g",
+      "cls": "robot_start blocklyBlock blocklyDraggable auto_#ed9824",
+      "text": "в начале",
+      "inFlyout": false,
+      "rect": {
+        "x": 581.109375,
+        "y": 131,
+        "width": 131.20001220703125,
+        "height": 98.80999755859375,
+        "right": 712.3093872070312,
+        "bottom": 229.80999755859375
+      }
+    },
+    {
+      "id": "robot-v15-4-kyw2l3",
+      "tag": "g",
+      "cls": "robot_forever blocklyBlock blocklyDraggable auto_#ed9824",
+      "text": "повторять всегда",
+      "inFlyout": false,
+      "rect": {
+        "x": 748.389404296875,
+        "y": 131,
+        "width": 131.199951171875,
+        "height": 98.80999755859375,
+        "right": 879.58935546875,
+        "bottom": 229.80999755859375
+      }
+    },
+    {
+      "id": "N#[_Gsuu:j2DHfKX`eR:",
+      "tag": "g",
+      "cls": "robot_start blocklyBlock blocklyDraggable",
+      "text": "в начале",
+      "inFlyout": true,
+      "rect": {
+        "x": 565.086669921875,
+        "y": 114.9772720336914,
+        "width": 106.3636474609375,
+        "height": 80.1051254272461,
+        "right": 671.4503173828125,
+        "bottom": 195.0823974609375
+      }
+    },
+    {
+      "id": "UWL=bN}7:34(5{v{S61u",
+      "tag": "g",
+      "cls": "robot_forever blocklyBlock blocklyDraggable",
+      "text": "повторять всегда",
+      "inFlyout": true,
+      "rect": {
+        "x": 565.086669921875,
+        "y": 203.05966186523438,
+        "width": 106.3636474609375,
+        "height": 80.10513305664062,
+        "right": 671.4503173828125,
+        "bottom": 283.164794921875
+      }
+    },
+    {
+      "id": "!q^{9#,06Vrg+IHRX*jk",
+      "tag": "g",
+      "cls": "asa_wait blocklyBlock blocklyDraggable",
+      "text": "1ожидатьс",
+      "inFlyout": true,
+      "rect": {
+        "x": 565.086669921875,
+        "y": 291.14202880859375,
+        "width": 118.2672119140625,
+        "height": 37.227294921875,
+        "right": 683.3538818359375,
+        "bottom": 328.36932373046875
+      }
+    },
+    {
+      "id": "Rb-D0M|NZuvX)fwTDUD}",
+      "tag": "g",
+      "cls": "asa_number blocklyBlock blocklyShadow blocklyDraggable",
+      "text": "1",
+      "inFlyout": true,
+      "rect": {
+        "x": 616.8765869140625,
+        "y": 296.4602355957031,
+        "width": 26.5909423828125,
+        "height": 21.272735595703125,
+        "right": 643.467529296875,
+        "bottom": 317.73297119140625
+      }
+    },
+    {
+      "id": "Wro0%zNSMoD}PMk4D_ew",
+      "tag": "g",
+      "cls": "asa_repeat blocklyBlock blocklyDraggable",
+      "text": "10повторитьраз",
+      "inFlyout": true,
+      "rect": {
+        "x": 565.086669921875,
+        "y": 336.34661865234375,
+        "width": 114.48114013671875,
+        "height": 74.45452880859375,
+        "right": 679.5678100585938,
+        "bottom": 410.8011474609375
+      }
+    },
+    {
+      "id": "XdQ]S(2xv(TtKd3Wq9JS",
+      "tag": "g",
+      "cls": "asa_number blocklyBlock blocklyShadow blocklyDraggable",
+      "text": "10",
+      "inFlyout": true,
+      "rect": {
+        "x": 625.7523803710938,
+        "y": 341.664794921875,
+        "width": 26.59088134765625,
+        "height": 21.272705078125,
+        "right": 652.34326171875,
+        "bottom": 362.9375
+      }
+    },
+    {
+      "id": "00+`Vgzu;D(H5McW+#X8",
+      "tag": "g",
+      "cls": "asa_forever blocklyBlock blocklyDraggable",
+      "text": "повторять всегда",
+      "inFlyout": true,
+      "rect": {
+        "x": 565.086669921875,
+        "y": 418.7784118652344,
+        "width": 106.3636474609375,
+        "height": 69.13638305664062,
+        "right": 671.4503173828125,
+        "bottom": 487.914794921875
+      }
+    },
+    {
+      "id": "5;nRETS/3-fex$n,t__=",
+      "tag": "g",
+      "cls": "asa_if blocklyBlock blocklyDraggable",
+      "text": "ВЫСОКИЙеслито",
+      "inFlyout": true,
+      "rect": {
+        "x": 565.086669921875,
+        "y": 495.8920593261719,
+        "width": 148.9246826171875,
+        "height": 74.45455932617188,
+        "right": 714.0113525390625,
+        "bottom": 570.3466186523438
+      }
+    },
+    {
+      "id": "OW!UG!5w-ny2ERK4BGBe",
+      "tag": "g",
+      "cls": "asa_level blocklyBlock operators blocklyShadow blocklyDraggable",
+      "text": "ВЫСОКИЙ",
+      "inFlyout": true,
+      "rect": {
+        "x": 599.1043090820312,
+        "y": 501.2102355957031,
+        "width": 93.60308837890625,
+        "height": 21.272735595703125,
+        "right": 692.7073974609375,
+        "bottom": 522.4829711914062
+      }
+    },
+    {
+      "id": "}oWTJ|Zgjx!jbOYG+c/k",
+      "tag": "g",
+      "cls": "asa_if_else blocklyBlock blocklyDraggable",
+      "text": "ВЫСОКИЙеслитоиначе",
+      "inFlyout": true,
+      "rect": {
+        "x": 565.086669921875,
+        "y": 578.3238525390625,
+        "width": 148.9246826171875,
+        "height": 111.68182373046875,
+        "right": 714.0113525390625,
+        "bottom": 690.0056762695312
+      }
+    },
+    {
+      "id": "}-[vzw`F39u}gDtl`Q|s",
+      "tag": "g",
+      "cls": "asa_level blocklyBlock operators blocklyShadow blocklyDraggable",
+      "text": "ВЫСОКИЙ",
+      "inFlyout": true,
+      "rect": {
+        "x": 599.1043090820312,
+        "y": 583.64208984375,
+        "width": 93.60308837890625,
+        "height": 21.272705078125,
+        "right": 692.7073974609375,
+        "bottom": 604.914794921875
+      }
+    },
+    {
+      "id": "Ma,8UPwwg/Gk=Js2exZ7",
+      "tag": "g",
+      "cls": "asa_while blocklyBlock blocklyDraggable",
+      "text": "ВЫСОКИЙпока",
+      "inFlyout": true,
+      "rect": {
+        "x": 565.086669921875,
+        "y": 697.9829711914062,
+        "width": 132.0352783203125,
+        "height": 74.45452880859375,
+        "right": 697.1219482421875,
+        "bottom": 772.4375
+      }
+    },
+    {
+      "id": "XOoYf:ep(itwmy]%q(|h",
+      "tag": "g",
+      "cls": "asa_level blocklyBlock operators blocklyShadow blocklyDraggable",
+      "text": "ВЫСОКИЙ",
+      "inFlyout": true,
+      "rect": {
+        "x": 598.2006225585938,
+        "y": 703.3011474609375,
+        "width": 93.6031494140625,
+        "height": 21.27276611328125,
+        "right": 691.8037719726562,
+        "bottom": 724.5739135742188
+      }
+    },
+    {
+      "id": "Hsoj[E#){GcPsg5+x-Yv",
+      "tag": "g",
+      "cls": "asa_for blocklyBlock blocklyDraggable",
+      "text": "1110считатьвверхподляiсдоделать",
+      "inFlyout": true,
+      "rect": {
+        "x": 565.086669921875,
+        "y": 780.414794921875,
+        "width": 327.61865234375,
+        "height": 74.45452880859375,
+        "right": 892.705322265625,
+        "bottom": 854.8693237304688
+      }
+    },
+    {
+      "id": "K!QJ;#C^ZJt3zH!N=$WQ",
+      "tag": "g",
+      "cls": "asa_number blocklyBlock blocklyShadow blocklyDraggable",
+      "text": "1",
+      "inFlyout": true,
+      "rect": {
+        "x": 687.7060546875,
+        "y": 785.7329711914062,
+        "width": 26.5909423828125,
+        "height": 21.272705078125,
+        "right": 714.2969970703125,
+        "bottom": 807.0056762695312
+      }
+    },
+    {
+      "id": ",JDcglLBdD{$2Nv!zhAX",
+      "tag": "g",
+      "cls": "asa_number blocklyBlock blocklyShadow blocklyDraggable",
+      "text": "1",
+      "inFlyout": true,
+      "rect": {
+        "x": 772.0595092773438,
+        "y": 785.7329711914062,
+        "width": 26.59088134765625,
+        "height": 21.272705078125,
+        "right": 798.650390625,
+        "bottom": 807.0056762695312
+      }
+    },
+    {
+      "id": "[7.6}JBUqi@8sAqCV(RW",
+      "tag": "g",
+      "cls": "asa_number blocklyBlock blocklyShadow blocklyDraggable",
+      "text": "10",
+      "inFlyout": true,
+      "rect": {
+        "x": 821.408447265625,
+        "y": 785.7329711914062,
+        "width": 26.5909423828125,
+        "height": 21.272705078125,
+        "right": 847.9993896484375,
+        "bottom": 807.0056762695312
+      }
+    }
+  ],
+  "placement": []
+}

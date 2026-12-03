@@ -1,0 +1,60 @@
+{
+  "task": "studio-v29-issue10",
+  "requirement": "UI12",
+  "baseCommit": "11486eb7c330e024f7f1529a28f70ba8bc7d23bf",
+  "status": "FOCUSED_PASS_BROWSER_INTEGRATION_PENDING",
+  "copyPaths": [
+    {
+      "path": "src/component-preview.js",
+      "sha256": "c9559f7bd559c5a4fd7e26912e2dc88bcfe88089c144642f87f858ed70b8a65a",
+      "bytes": 14458
+    },
+    {
+      "path": "qa/catalog-render-v20.test.mjs",
+      "sha256": "1b4bccc1bbf174080a185cdd3afc49012c82746a5c11a8316430c7b21cf55674",
+      "bytes": 16883
+    },
+    {
+      "path": "assets/validation/catalog-render-v20.json",
+      "sha256": "83c0500c319f6bf772a52f8346eff2170aa0fa22d99045923822f221e37781fb",
+      "bytes": 13925
+    }
+  ],
+  "change": "Only the isolated track-card background becomes white. Tile material/line colours, geometry, optics and physics are unchanged. Other catalog object background stays #f6f8fc.",
+  "before": {
+    "actualCornerRGBA": [
+      82,
+      96,
+      116,
+      255
+    ],
+    "expected": [
+      255,
+      255,
+      255,
+      255
+    ],
+    "log": "before.log",
+    "source": "before-component-preview.js"
+  },
+  "after": {
+    "catalog": {
+      "passed": 9,
+      "failed": 0,
+      "sourceBindings": 17,
+      "log": "final.log"
+    },
+    "adjacentRenderQuality": {
+      "passed": 12,
+      "failed": 0,
+      "log": "after.log",
+      "note": "The mixed 20/21 run retained one failed new rotation assertion; its fixture mistakenly used the transparent placed-field model rather than actual buildFieldCatalogObjectV24. All twelve adjacent checks passed. Corrected actual catalog fixture then passes in final 9/9. Logs not retagged."
+    }
+  },
+  "unchangedSourceBeyondComponent": true,
+  "browser": "NOT_RUN",
+  "physicalTouch": "NOT_RUN",
+  "ownerAcceptance": "NOT_RUN",
+  "fullGate": "NOT_RUN",
+  "gitWritesByAgent": false
+}

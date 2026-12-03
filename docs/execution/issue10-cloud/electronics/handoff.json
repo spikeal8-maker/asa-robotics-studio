@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "task": "Issue10 SENSOR Electronics integration v29",
+  "capturedAt": "2026-12-03T10:27:15.788792+00:00",
+  "status": "FROZEN_FOR_INDEPENDENT_REVIEW",
+  "baseCommit": "cabc80d55a409aade8e894f4f630c38437f4290d",
+  "branch": "issue10/spatial-electronics",
+  "worktree": "/workspace/scratch/1433fe7b14d1/studio-next-sensor-electronics",
+  "ownedPaths": [
+    "src/electronics-view-v14.js",
+    "qa/spatial-sensor-electronics-v29.test.mjs",
+    "assets/validation/spatial-sensor-electronics-v29.json",
+    "assets/validation/electronics-v15.json",
+    "assets/validation/analog-sensor-v18.json",
+    "assets/validation/power-v25.json",
+    "assets/validation/program-v14.json",
+    "assets/validation/robot-sensors-v19.json"
+  ],
+  "artifacts": [
+    {
+      "path": "src/electronics-view-v14.js",
+      "bytes": 31654,
+      "sha256": "94386c537ebbb2d72b1369f27e108f6f4837b1e4a3ce4e8bc18ceb039f03e5b0"
+    },
+    {
+      "path": "qa/spatial-sensor-electronics-v29.test.mjs",
+      "bytes": 14112,
+      "sha256": "92070bab9965b72b57c71d3fecbb07494545cecc0f8a2ece4f05443cce573d0d"
+    },
+    {
+      "path": "assets/validation/spatial-sensor-electronics-v29.json",
+      "bytes": 4497,
+      "sha256": "0c854a7ae358740d10b1d62e9fa8f3000797393fdd337083ca13431c4811ee77"
+    },
+    {
+      "path": "assets/validation/electronics-v15.json",
+      "bytes": 985,
+      "sha256": "8b4af8f861ded669aa263dec19bac49c419930c553c84ca788655bb28fddf9f2"
+    },
+    {
+      "path": "assets/validation/analog-sensor-v18.json",
+      "bytes": 7168,
+      "sha256": "d70530e590167a5569216122885af2fe3fce8252974048015bf5cc8131520c77"
+    },
+    {
+      "path": "assets/validation/power-v25.json",
+      "bytes": 13674,
+      "sha256": "8acc4c8953e2b060369907603286158e115d00f16c19daaee679c6df39c8508d"
+    },
+    {
+      "path": "assets/validation/program-v14.json",
+      "bytes": 5202,
+      "sha256": "787ddbe8f791f8061ed9e9e8404dd310a6447e1c774fcbcd69be5fd43d655659"
+    },
+    {
+      "path": "assets/validation/robot-sensors-v19.json",
+      "bytes": 2819,
+      "sha256": "eee2ab156f511c0b7a469a4601cc8ba157cf9a3054792cd1b00041beab8ace6e"
+    }
+  ],
+  "artifactBytes": 80111,
+  "patch": {
+    "path": "source.patch",
+    "sha256": "816408cf07c3054f603d0e095d273d0769b0d0c40a8e6ec53783062a74cf6c0e",
+    "bytes": 53347
+  },
+  "reports": [
+    {
+      "path": "assets/validation/spatial-sensor-electronics-v29.json",
+      "passed": 10,
+      "failed": 0,
+      "sourceBindings": 6,
+      "stale": []
+    },
+    {
+      "path": "assets/validation/electronics-v15.json",
+      "passed": 4,
+      "failed": 0,
+      "sourceBindings": 3,
+      "stale": []
+    },
+    {
+      "path": "assets/validation/analog-sensor-v18.json",
+      "passed": 13,
+      "failed": 0,
+      "sourceBindings": 15,
+      "stale": []
+    },
+    {
+      "path": "assets/validation/power-v25.json",
+      "passed": 20,
+      "failed": 0,
+      "sourceBindings": 5,
+      "stale": []
+    },
+    {
+      "path": "assets/validation/program-v14.json",
+      "passed": 24,
+      "failed": 0,
+      "sourceBindings": 29,
+      "stale": []
+    },
+    {
+      "path": "assets/validation/robot-sensors-v19.json",
+      "passed": 7,
+      "failed": 0,
+      "sourceBindings": 16,
+      "stale": []
+    }
+  ],
+  "nodeCasesPassed": 59,
+  "nodeCasesFailed": 0,
+  "canonicalReportChecksPassed": 78,
+  "reportSourceBindings": 74,
+  "reportBindingMismatches": [],
+  "preserved": [
+    {
+      "path": "src/circuit-routing-v15.js",
+      "sha256": "c699d020cd4c053c33920fe80254942b82bfbe720e18cf16e21b848d1d936c9c",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "src/electronics-art-v14.js",
+      "sha256": "654ea4dcc4466b9f0e47f0a60ad29143c252060204ef6728460cdd1c60bc7853",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "src/robot-model.js",
+      "sha256": "75831dccae7dae025e4d35d11892debf8f368f355e92454cc50ff799395cb528",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "src/physics.js",
+      "sha256": "d47af5746eb9f698393b138156cd3fab73b302c4c3bbd96411871dd56f4e417f",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "src/robot-contact-v15.js",
+      "sha256": "6c53490d3f9227a95f8b84ddd7f4315d67577032e24062a123bcc1992eec4a9f",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "src/sensor-layout-v27.js",
+      "sha256": "68f5b7e23c83dc8091888df7f70c971c1d49ea2f9f641675f073095c08ebda86",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "src/line-sensor-v18.js",
+      "sha256": "9f51fbd708ba1089374e970933e78a9f28a65933a62589ad1ce897d7c7ad0e06",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "src/sensor-program-v29.js",
+      "sha256": "82414328ab152d5486b5fa22e357d929b5721d51e5f915f2a326e4f8ea17b332",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "src/sensor-layout-ui-v29.js",
+      "sha256": "4edb41aa2b572710c13eccbb4ce715f6e64def88f712867623d3f2122b17b288",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "src/program-source-compiler-v17.js",
+      "sha256": "6cfef3905730b52bd9c6d789d09f992acd2115ec2ed3056b2158b209d68ecd46",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "src/program-source-bridge-v17.js",
+      "sha256": "ce9578d37847bc771256cd1db4aaf4f350a17896cb6520803c49f9eac8bc5f4f",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "src/program-simple-code-v16.js",
+      "sha256": "2ab8fa0d4395a7fc657bde42f73f2a81a642cd9feeba09d4354ebf51cf0a551f",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "src/program-runtime-v14.js",
+      "sha256": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "src/program-source-runtime-v17.js",
+      "sha256": "b2618d0ede89c41076ef9503bbe8b56fe14fffc92fa468871be597707acd1e5b",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "src/main.js",
+      "sha256": "d3826114b164f404765d9dc64b6200f2b44941130e432b9a43bf9c082987da4a",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "src/manipulator-inputs-v20.js",
+      "sha256": "9f469f2fd3993558c55ce9b84e01cbb55bf474fea4cd2dfc51a96207bb344be3",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "src/project-file-v26.js",
+      "sha256": "4d49184235d6908ca80e9605cd88e3945d977eeae6902bf93cf0c027bb7d0b6b",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "src/scene.js",
+      "sha256": "61d6f6b5b9b9c77443e6ea26ce7ef351d7095ef7a84b6c5df08946f16d80a188",
+      "byteIdenticalToBase": true
+    }
+  ],
+  "legacyEquivalenceFixtures": 10,
+  "evidence": [
+    {
+      "path": "preflight.log",
+      "bytes": 5500,
+      "sha256": "a5e7046bd55eaa0aa922f123799a23b37200f264d036dffa4e7b4707bc993b0e"
+    },
+    {
+      "path": "preflight-classification.json",
+      "bytes": 723,
+      "sha256": "d0e5bda4d09596a7f79484c354176fcdab575e166501766f8447ea55377ab4ae"
+    },
+    {
+      "path": "plan-verification.log",
+      "bytes": 4787,
+      "sha256": "98be09e7869a8ecfe59ade67aad808b4c10bc7a3651cf8852260fbcdcd691a53"
+    },
+    {
+      "path": "staged-diff-check.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "focused.log",
+      "bytes": 1645,
+      "sha256": "431c62198dda9c579e3e096ac610b672998851e44d7f2d0e99a469bd45f0f9d8"
+    },
+    {
+      "path": "adjacent.log",
+      "bytes": 6649,
+      "sha256": "a22d6bfe9fecc65f77a79a5869f8b0e66a7c1d6c08e619a30a918d8864e57aa4"
+    },
+    {
+      "path": "legacy-equivalence.json",
+      "bytes": 1527,
+      "sha256": "aef5ca23f8084510f0bdf674b3aed7f47cbe5b79a029392326b7290e316d6ce7"
+    },
+    {
+      "path": "source.patch",
+      "bytes": 53347,
+      "sha256": "816408cf07c3054f603d0e095d273d0769b0d0c40a8e6ec53783062a74cf6c0e"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3416,
+      "sha256": "9bd4117b031ef5639ff307bf4b5cce9aaf3209d8a39e3b699c367c602c28673f"
+    }
+  ],
+  "contextOnly": {
+    "path": "docs/delivery/surfaces.json",
+    "sha256": "171542b8c89869c35257e269a8772b1dceff4b165958e868dbb6e0af2b2eb681",
+    "classification": "root-owned registration copy, preserved before and excluded from staged source commit"
+  },
+  "integrationContract": {
+    "productPaths": [
+      "src/electronics-view-v14.js"
+    ],
+    "newNodeTest": "qa/spatial-sensor-electronics-v29.test.mjs",
+    "newCanonicalReport": "assets/validation/spatial-sensor-electronics-v29.json",
+    "selection": "existing kind/id plus sensorChannelId and line sensorIndex; root main owns addressable highlighting",
+    "explicitDiagram": "only actual layout.ranges/lines and pins; logical fixed 5V/GND; no free solver",
+    "buildInputsFrozen": true
+  },
+  "remaining": [
+    "Independent review and local commit / root push",
+    "Native integrated browser readability, mini/mobile view and controller selection",
+    "Exact final combined source report freshness and CI",
+    "Physical mount, manufacturing and calibration approval",
+    "Main/Sites delivery and owner acceptance"
+  ]
+}

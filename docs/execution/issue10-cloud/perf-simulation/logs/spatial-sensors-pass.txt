@@ -1,0 +1,23 @@
+✔ reading a legacy robot never writes a layout or changes its old channels (16.855707ms)
+✔ explicit legacy-equivalent layout retains the same optics, mass and actual primary geometry (1095.941337ms)
+✔ Uno aliases allocate only real nonconflicting pins and preserve Serial, motors and LED (1.266151ms)
+✔ pin exhaustion, duplicates, unknown pins and unsupported controllers fail closed (1.222405ms)
+✔ in-place chassis dimensions and robot-family changes invalidate both validation caches (378.509115ms)
+✔ stable channel IDs survive JSON transport and removal of another side (5.654089ms)
+✔ TT and N20 have independent front/left/right/rear 3D readings from their actual mounting poses (264.355569ms)
+✔ two sensors on one side measure distinct nearby obstacles and have separate caches (444.975331ms)
+✔ yaw, pitch and roll rotate every beam in the same full 3D frame (93.698098ms)
+✔ a disconnected or invalid channel never substitutes another sensor; unpowered distance is labelled geometric (263.942058ms)
+✔ all three existing line types retain front polarity and expose independent rear channels (276.427003ms)
+✔ single rear channel, disconnected rail and invalid round QTR holder retain honest availability (88.149183ms)
+✔ actual reverse motion samples the rear line without changing the fixed physical clock (319.353666ms)
+✔ visible optical origins, mounted boards, contact envelopes and increased mass agree on TT/N20 (783.805696ms)
+✔ legacy wheel chassis get explicit mount constraints rather than invented pair fit or free pins (729.672317ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5594.341129

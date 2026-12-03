@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent-native-ui-review",
+  "reviewer": "/root/reviewer",
+  "createdAtUtc": "2026-12-03T14:33:58.169706+00:00",
+  "verdict": "PASS",
+  "findings": [],
+  "htmlSha256": "c4c308fa21e1b40e486e52a34b5e011f8d0d228a03564c6dd617cb277f70beba",
+  "htmlBytes": 12097848,
+  "browser": "158.0.8127.0",
+  "sourceUnchangedThroughRun": true,
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 900,
+      "dpr": 1
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 1
+    }
+  ],
+  "scope": "Existing simple Blocks only: palette insertion into Start, native context-menu duplication, attached-copy pointer movement, placement, toolbar Undo/Redo and actual top-Save downloads at both sizes. All mutations use native browser UI. DOM/download bytes are the sole authored-state evidence.",
+  "results": {
+    "nativeSteps": 42,
+    "automatedChecks": 28,
+    "additionalDecodedProjectChecks": [
+      {
+        "before": "04-before-duplicate.asa-project.json",
+        "after": "09-after-duplicate.asa-project.json",
+        "newNodeTypes": [
+          "asa_wait",
+          "asa_number"
+        ],
+        "newIDs": [
+          "qF_IdOa~z!{-+:%qt5X#",
+          ")N{HO~KABdbiH]yD3o8X"
+        ],
+        "numberValue": "1",
+        "passed": true
+      },
+      {
+        "before": "14-narrow-before.asa-project.json",
+        "after": "17-narrow-placed.asa-project.json",
+        "newNodeTypes": [
+          "asa_wait",
+          "asa_number"
+        ],
+        "newIDs": [
+          "7E|ZJw%g}{e7;kk0wkDY",
+          "y#xvOl6/|69x)5xDle8$"
+        ],
+        "numberValue": "1",
+        "passed": true
+      }
+    ],
+    "downloadedProjects": 8,
+    "pageErrors": [],
+    "fullProjectEquality": [
+      "wide before == UI Undo",
+      "wide placed == UI Redo",
+      "narrow before == UI Undo",
+      "narrow placed == UI Redo"
+    ],
+    "nonProgramSectionsUnchanged": true,
+    "freshDuplicateAndNumberShadowIDs": true,
+    "waitNumberPreserved": 1,
+    "horizontalPageOverflow": false
+  },
+  "visualRead": [
+    "Reviewer opened 05-wide-followed.png and 15-narrow-followed.png. Both show the original authored wait in Start and a separate highlighted copy, with native placement guidance.",
+    "Narrow viewport retains the workspace and visible placement; its palette strip scrolls independently. The tested pointer interaction is not a physical touch-device test."
+  ],
+  "limits": [
+    "Copies were placed as standalone fragments; connection snapping, nested fragment duplication and long-press were not re-tested in this bounded run. Their existing scoped tests are separate.",
+    "No physical touch, owner GPU, general performance, external devices, publication or exact CI acceptance is claimed.",
+    "An earlier interactive attempt was interrupted by cloud environment restoration. A restored /usr/bin/chromium wrapper also failed before startup because its binary was absent; the separate attempt-installed-wrapper-failure.json retains that infrastructure outcome. The complete successful attempt used restored /tmp/asa29-chromium.",
+    "Historical b5a4 native evidence is not relabeled; this packet is independently bound to c4c308fa."
+  ],
+  "artifacts": {
+    "01-initial.json": {
+      "sha256": "65c624546f438024be9e56c137c145e7f407e30b98a46b6888df5f222512008d",
+      "bytes": 11156
+    },
+    "02-control-palette.json": {
+      "sha256": "f32b531edb1a592ff3ddf513722ed4647a701e19a6afa2e81befd28c10649722",
+      "bytes": 22847
+    },
+    "03-used-block.json": {
+      "sha256": "5e4375603f92deefb603730ff6821bfc4dc3beb73af6c28529e3ac795758c5b5",
+      "bytes": 12118
+    },
+    "04-before-duplicate.asa-project.json": {
+      "sha256": "ef46dae2e5f4730e5205ad431b1b2b0a8b858d5ccb46cfcd2952dcc16e931ba4",
+      "bytes": 6045
+    },
+    "05-wide-attached.json": {
+      "sha256": "9234e225dda4a95f17b8c7c3e2bd96f680b3a4b66ff89681a8bbf3bd317574a8",
+      "bytes": 14034
+    },
+    "05-wide-followed.json": {
+      "sha256": "84c76627fbb68bc1f59768f9f7c6fb2a015eaac88f0a1045ee69258b3e0c9acf",
+      "bytes": 14007
+    },
+    "05-wide-followed.png": {
+      "sha256": "702b866c848491837c51a9809d365cf149bb5d38970ab2f1a1ea78cc45a7c8f2",
+      "bytes": 136411
+    },
+    "05-wide-menu.json": {
+      "sha256": "f4dc39afb04f2a1e11ab217045e65cbbee0d4e97772d504e3a80f7908dc73927",
+      "bytes": 12847
+    },
+    "05-wide-placed.json": {
+      "sha256": "7df7b2d7739ef68d5ce3bb0e00b450e9102637976d63e020b5f2c9e32af8a1fd",
+      "bytes": 13083
+    },
+    "09-after-duplicate.asa-project.json": {
+      "sha256": "11f33205ed5649c0ea25f7cf6fc2b6bb773641eb9ac82ade4220e44824fc1fd0",
+      "bytes": 6635
+    },
+    "10-after-undo.json": {
+      "sha256": "8d8d27823542cb29b076bb4eff9cfe139e9a1521a0de0fcbf15b1feac52b1296",
+      "bytes": 12245
+    },
+    "11-after-undo.asa-project.json": {
+      "sha256": "ef46dae2e5f4730e5205ad431b1b2b0a8b858d5ccb46cfcd2952dcc16e931ba4",
+      "bytes": 6045
+    },
+    "12-after-redo.json": {
+      "sha256": "3685840206ea5547b7b29b93350d2c5eef97cf03a000d8b73a86b5cff2ab326c",
+      "bytes": 13067
+    },
+    "13-after-redo.asa-project.json": {
+      "sha256": "11f33205ed5649c0ea25f7cf6fc2b6bb773641eb9ac82ade4220e44824fc1fd0",
+      "bytes": 6635
+    },
+    "14-narrow-before.asa-project.json": {
+      "sha256": "11f33205ed5649c0ea25f7cf6fc2b6bb773641eb9ac82ade4220e44824fc1fd0",
+      "bytes": 6635
+    },
+    "14-narrow-initial.json": {
+      "sha256": "7269561d714b91b02976fba1d9a7e017d4658eb2820252cb6c8a89c17ddf94d1",
+      "bytes": 9260
+    },
+    "14-narrow-initial.png": {
+      "sha256": "fdf09b49b71cc5371d1c2ff67bd8d58893f67c2c52eef37115ac240eded1ea90",
+      "bytes": 38163
+    },
+    "15-narrow-attached.json": {
+      "sha256": "123ea82909915ccc0fde083847eda74c23d442df5aa91be4e7ccb29a363cc6da",
+      "bytes": 11025
+    },
+    "15-narrow-followed.json": {
+      "sha256": "35cc769fe0da2917418efb3d0d3e601f432d9b8c8bf84b417e4e5f18e6f76428",
+      "bytes": 11010
+    },
+    "15-narrow-followed.png": {
+      "sha256": "b8fce7db2dba91cdd7dcb22d602a160c8a28002b875d1eb5727277fd6ba7ed8d",
+      "bytes": 46315
+    },
+    "15-narrow-menu.json": {
+      "sha256": "19cfed59521f6b1a9f2a135a1bc3f0df3963c69d5075ffeb6c8714d8879e3db9",
+      "bytes": 9848
+    },
+    "15-narrow-placed.json": {
+      "sha256": "0a721afcbe401a964057ebca6d9ac096a90faa2c1daf4337977407a86198a5c2",
+      "bytes": 10115
+    },
+    "17-narrow-placed.asa-project.json": {
+      "sha256": "d4786e47d4ad56d1afbe491a4638fe1c2ad05074f4dc129c4cb775134dc1e36e",
+      "bytes": 7224
+    },
+    "18-narrow-undo.asa-project.json": {
+      "sha256": "11f33205ed5649c0ea25f7cf6fc2b6bb773641eb9ac82ade4220e44824fc1fd0",
+      "bytes": 6635
+    },
+    "19-narrow-redo.asa-project.json": {
+      "sha256": "d4786e47d4ad56d1afbe491a4638fe1c2ad05074f4dc129c4cb775134dc1e36e",
+      "bytes": 7224
+    },
+    "20-narrow-final.json": {
+      "sha256": "996069a7daafc7bb5f75adc9a0e22c3c9bea8a1fa250d7bb4e58ce20ef856575",
+      "bytes": 10117
+    },
+    "20-narrow-final.png": {
+      "sha256": "e752bf7c7a22929112850fd85754722af0e7ea3f80f7361e38b49082d7b73217",
+      "bytes": 40396
+    },
+    "attempt-installed-wrapper-failure.json": {
+      "sha256": "b19534fda26c5c1fa21857e680d8635965d4f8546f8ed3394308d1fe951570af",
+      "bytes": 5665
+    },
+    "journey.json": {
+      "sha256": "9f6aa1822089e8e7866ee3b796c23d3886d2476f7117b9d891c05209bbab66cd",
+      "bytes": 14617
+    },
+    "run.cjs": {
+      "sha256": "b5a7af24146615491c8344a3a7e39f5c0381f28235e7e3232be6ab6ea97755ef",
+      "bytes": 10052
+    }
+  }
+}

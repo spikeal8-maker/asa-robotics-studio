@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/reviewer",
+  "verdict": "PASS_SCOPED_QA_CLOCK_REPAIR",
+  "originalDiagnosis": "independent-review.json",
+  "originalDiagnosisSha256": "54651f964160b88e091c14ca1d6cc9fb9f8f4782667d5c817c37bff232c56d36",
+  "bindings": {
+    "qa/catalog-v24.test.mjs": "462e200dc5e254ece83a88d58370e70f0fb60684eaff81ce5792d714645b34a3",
+    "qa/dom-harness-v16.mjs": "bbb6cc305dbc5cb90fa909b0f474a6d1bf3300687cc4d5043e2eaa79acca2fe4",
+    "assets/validation/catalog-v24.json": "ebe2f54128acb43b933a82a81d41860cdbbf28caa82565d7ea727450eb5e7028",
+    "src/component-preview.js": "c9559f7bd559c5a4fd7e26912e2dc88bcfe88089c144642f87f858ed70b8a65a",
+    "src/canvas-renderer.js": "ca57509966b2e2fa72350af3a445e8997789dfc29bf20bb37a3ed0384a1cd4cc",
+    "src/scene.js": "4aabcff07aa4b102ade9a5e139d18f342d5847d39704e7a072f2bb83ddb9f88a"
+  },
+  "reviewedChange": [
+    "fakeDom adds only now:()=>now; existing frame step and restoration behavior remain unchanged for all callers.",
+    "The test wrapper forwards node:test context. Only the can-hover test mocks performance.now with p.dom.now, so setAutoRotate and RAF use the same monotonic time coordinate.",
+    "context.mock owns automatic restoration on test completion/error; preview disposal remains finally-protected. The initial preview has already rendered at its clock160 before hover starts.",
+    "The same32 steps and magnitude thresholds are kept. Requiring positive tilt/yaw is stronger than the old absolute-value comparison and rejects the reproduced reverse-rotation false pass.",
+    "Image-change, unclipped geometry,10 suspended frames and exact stopped rotation assertions are retained. The test clock helper is added to saved source bindings."
+  ],
+  "savedFocusedEvidence": {
+    "passed": 5,
+    "failed": 0,
+    "sourceBindings": 6,
+    "staleBindings": [],
+    "rotation": [
+      1.4399999999999997,
+      2.560000000000002,
+      0.1792187425831931
+    ],
+    "canvas": [
+      256,
+      192
+    ],
+    "bounds": {
+      "x0": 54,
+      "y0": 44,
+      "x1": 188,
+      "y1": 158
+    }
+  },
+  "reviewerAdditionalTestRerun": false,
+  "productUnchanged": true,
+  "limits": [
+    "The earlier canonical gate failure remains historical. This review closes the bounded QA cause; it does not mark the full gate or exact final CI passed.",
+    "Final manifest/source digest must include the two QA input changes, and required reports must be refreshed by the normal controller gate."
+  ],
+  "findings": []
+}

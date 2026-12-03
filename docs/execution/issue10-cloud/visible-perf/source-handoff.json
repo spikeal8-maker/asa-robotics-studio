@@ -1,0 +1,41 @@
+{
+  "baseCommit": "d9fb17359346f1d61b6f3db1ae4684393ca9fe79",
+  "copyPaths": [
+    {
+      "path": "src/scene.js",
+      "sha256": "4aabcff07aa4b102ade9a5e139d18f342d5847d39704e7a072f2bb83ddb9f88a",
+      "bytes": 106340
+    },
+    {
+      "path": "src/field-annotation-cache-v29.js",
+      "sha256": "26685a7121637778f8e837ee95be55906fd17f82c8b4225bb1ad84378395197d",
+      "bytes": 1047
+    },
+    {
+      "path": "qa/field-annotation-cache-v29.test.mjs",
+      "sha256": "9cdb04d1caf63d03558e6b00889c965224798b835349c657094de8877b9122b6",
+      "bytes": 9658
+    },
+    {
+      "path": "assets/validation/field-annotation-cache-v29.json",
+      "sha256": "b2772aa7d3726046e20435ce374230669e8ded545e8fb58210bc3673328e2b87",
+      "bytes": 2822
+    }
+  ],
+  "scenePatchSha256": "c86dc4be9f35e96de5fe548a41f9bc1cb7da2b597ea2aba702050a13ffc9bbdb",
+  "scenePatchApplyPolicy": "Import plus nextLinesKey only; do not overwrite concurrent camera/main work. Helper and QA are new files. Controller-owned surfaces/package/gates/current are excluded.",
+  "build": {
+    "sha256": "8fa13ad9faccc9d03bd8a32660376e32410077649ddda3b6097d49b9bea332ef",
+    "bytes": 12096758,
+    "sourceInputCount": 740,
+    "staleSourceBindings": []
+  },
+  "sourceDigest": "8d6987e36d630ead61955bff02353a94738941680fd3d437a091e0970eca88da",
+  "sourceReview": {
+    "status": "PASS",
+    "receipt": "evidence/source-qa-independent-review.json",
+    "sha256": "dc7122cd604d46dd0376b4e35e134bcd4dc990c25decf4acb8ca1c8aa9bf2cac"
+  },
+  "nativeMeasurementReview": "PENDING_SEPARATE_DOCUMENTARY_REVIEW",
+  "commitAndRelease": "Controller owns combined commit, CI and release; no prospective SHA or PASS is claimed."
+}

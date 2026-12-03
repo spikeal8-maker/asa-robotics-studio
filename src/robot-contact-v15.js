@@ -14,7 +14,7 @@ function measuredBounds(node,{excludeHinge=false}={}){
  });return box;
 }
 export function robotContactKey(config={}){
- return JSON.stringify([config.parts,config.specs,config.placements,config.lineSensorCount,config.lineSensorLayout,config.servoLevel,config.builderMode,config.customRevision,config.customBaseId,(config.customParts||[]).map(p=>[p.id,p.size,p.position,p.rotation])]);
+ return JSON.stringify([config.parts,config.specs,config.placements,config.lineSensorCount,config.lineSensorLayout,config.servoLevel,config.builderMode,config.customRevision,config.customBaseId,(config.customParts||[]).map(p=>[p.id,p.size,p.position,p.rotation]),config.sensorLayoutV27]);
 }
 export function getRobotContactGeometry(config={},key=robotContactKey(config)){
  if(cache.has(key))return cache.get(key);

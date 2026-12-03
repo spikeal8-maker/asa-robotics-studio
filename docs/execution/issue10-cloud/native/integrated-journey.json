@@ -1,0 +1,44 @@
+{
+  "html": "b5a42e2db6f7405d83aea6f372fa2498b4d101193be69739d49cf9f60597297b",
+  "browser": "158.0.8127.0",
+  "scenarios": [
+    {
+      "name": "sensor placement through constructor",
+      "passed": true,
+      "result": "Размещение проверено в модели\n\nСпереди 1 · PING))) · SIG D9\nСлева 1 · PING))) · SIG D10\nСзади 1 · PING))) · SIG D2\nЗадняя линия: A3 / A4. Передние каналы сохраняют свои номера.\nДополнительный краевой адаптер — размерная модель Studio. Посадка, зазоры, прочность и изготовление на реальном роботе не подтверждены; новые отверстия штатной пластине не приписываются.\n\n5 В и общая земля — фиксированная логическая схема Studio. Проверка габаритов не подтверждает изготовление, прочность крепления или калибровку настоящего датчика."
+    },
+    {
+      "name": "read-only code observer and detailed HUD",
+      "passed": true,
+      "result": "Л 0 об\nЛ 0 °\nЛ 0 имп\nЛ 0 об/мин\nЛ 0 Вт ≈\nП 0 об\nП 0 °\nП 0 имп\nП 0 об/мин\nП 0 Вт ≈\nД Спереди · 1 210,8 см\nД Слева · 1 50,9 см\nД Сзади · 1 8,4 см\nЛин1 R 1023 /1023\nЛин1 AO 0 /1023\nЛин1 линия 0\nЛин2 R 1023 /1023\nЛин2 AO 0 /1023\nЛин2 линия 0\nЛин4 R 1023 /1023\nЛин4 AO 0 /1023\nЛин4 линия 0\nЛин5 R 1023 /1023\nЛин5 AO 0 /1023\nЛин5 линия 0\nКлавиши: нет\nУказатель: нет\nУк X — см\nУк Y — см"
+    },
+    {
+      "name": "native Python serial RX/TX",
+      "passed": true,
+      "result": "42\n209\n143\n10"
+    },
+    {
+      "name": "vehicle cameras and home",
+      "passed": true,
+      "result": "five buttons and robot-only Home"
+    },
+    {
+      "name": "save complete project file",
+      "passed": true,
+      "result": {
+        "name": "Мой первый робот.asa-project.json",
+        "bytes": 5481,
+        "keys": [
+          "format",
+          "version",
+          "project"
+        ]
+      }
+    },
+    {
+      "name": "open project from device file",
+      "passed": true,
+      "result": "from asa_robot import serialAvailable, serialRead, wait\n\ndef setup():\n    print(42)\n\ndef loop():\n    if serialAvailable() > 0:\n        print(serialRead())\n    wait(0.02)\n"
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "review": "HOST-P2-1/HOST-P2-2 closure and numeric Uno read aliases",
+  "reviewer": "independent /root/reviewer",
+  "commit": "dc14d28978dc00618d3ede9b7a4ab6e3ba196c27",
+  "verdict": "SCOPED_CODE_AND_ACTUAL_FUNCTION_CLOSURE_PASS_NATIVE_PENDING",
+  "sourceBindings": [
+    {
+      "path": "src/main.js",
+      "sha256": "ea62eec850b1f8c1521ea0336b516a7d096aa1b9c9803eddd80d1a25ab2c564f",
+      "bytes": 143651
+    },
+    {
+      "path": "src/observation-panels-v23.js",
+      "sha256": "787cbd800f514bbc17b86daaa4df5babe5d5b8adc3be0ad07d359433e5069799",
+      "bytes": 25545
+    },
+    {
+      "path": "src/program-runtime-v14.js",
+      "sha256": "f5c7d386c943171ab2e0a4b7d31bd6cbdfb3dd4101eb18d0191a6ef294d24287",
+      "bytes": 55516
+    },
+    {
+      "path": "src/sensor-layout-v27.js",
+      "sha256": "68f5b7e23c83dc8091888df7f70c971c1d49ea2f9f641675f073095c08ebda86",
+      "bytes": 13460
+    },
+    {
+      "path": "src/robot-model.js",
+      "sha256": "75831dccae7dae025e4d35d11892debf8f368f355e92454cc50ff799395cb528",
+      "bytes": 83367
+    },
+    {
+      "path": "src/catalog.js",
+      "sha256": "1e83bd3cad7ddcafff495243ecc0f920e4b6321674e16bc305d4823f9b2fa9e5",
+      "bytes": 60528
+    },
+    {
+      "path": "src/project-file-v26.js",
+      "sha256": "4d49184235d6908ca80e9605cd88e3945d977eeae6902bf93cf0c027bb7d0b6b",
+      "bytes": 9430
+    },
+    {
+      "path": "src/line-sensor-v18.js",
+      "sha256": "9f51fbd708ba1089374e970933e78a9f28a65933a62589ad1ce897d7c7ad0e06",
+      "bytes": 4541
+    },
+    {
+      "path": "src/line-sensor-v19.js",
+      "sha256": "58da2ad35448849b4027db7ce8820f0315828bedb074ccc195516a930332bfc2",
+      "bytes": 1285
+    }
+  ],
+  "previousReview": {
+    "path": "host-integration-11486eb-review.json",
+    "sha256": "4e1483fad785bd9073527bde8dc1eaaedfe9e0b04e5c46d3a7f42eaf2f64a7f4"
+  },
+  "method": [
+    "Read exact Git source dc14d28. Worktree main changed concurrently, so a first freshness check stopped before assertions; subsequent reproduction extracted all tested main functions and initializer from git show dc14d28.",
+    "Real helper modules used in the reproduction were verified byte-equal to dc14d28 before execution. No QA writer hooks, product edits, browser or heavy suite.",
+    "UI render/notification/history-display boundaries were observed with no-op callbacks. Actual normalization, layout/mount guard, constructor callback, projectData, serializer, play and sensor facts/read-pin functions executed."
+  ],
+  "results": {
+    "HOST-P2-1": {
+      "status": "CLOSED_IN_REVIEWED_CODE",
+      "compactAndExpanded": {
+        "distanceModelStatusPresent": true,
+        "statusText": "Д: модель · пит. выкл.",
+        "rangeDetailsExplainGeometricReading": true
+      },
+      "modelSemanticsChanged": false
+    },
+    "HOST-P2-2": {
+      "status": "ORIGINAL_REPRODUCTION_CLOSED",
+      "fixture": "Stock TT, PING front2/left1/right1/rear1, two rear line probes, two front line probes",
+      "action": "Exact onLineSensorCount callback(3)",
+      "result": {
+        "frontCountRemains": 2,
+        "layoutValid": true,
+        "fullProjectSerializedBytesEqual": true,
+        "historyUnchanged": true,
+        "runningUnchanged": true,
+        "message": "Вывод A2 уже занят: line-front-3."
+      },
+      "forcedInvalidRun": {
+        "running": false,
+        "driveReady": false,
+        "message": "Вывод A2 уже занят: line-front-3.. Откройте «Робот → Сборка»."
+      },
+      "adjacentSourceReview": [
+        "Install/remove of scalar range module is redirected to explicit spatial placement UI.",
+        "Line count, placement/reset, assembly setting and component install/remove check proposed robot before their authoring mutation.",
+        "normalizeRobot promotes spatial layout/mount errors into normal assembly issues, so existing Run admission rejects them."
+      ]
+    },
+    "numericAliases": {
+      "status": "PASS_READ_BOUNDARY",
+      "rows": [
+        {
+          "analogPins": [
+            "A0",
+            0,
+            14
+          ],
+          "analogResults": [
+            921,
+            921,
+            921
+          ],
+          "digitalPins": [
+            "A0",
+            14
+          ],
+          "digitalResults": [
+            1,
+            1
+          ]
+        },
+        {
+          "analogPins": [
+            "A1",
+            1,
+            15
+          ],
+          "analogResults": [
+            818,
+            818,
+            818
+          ],
+          "digitalPins": [
+            "A1",
+            15
+          ],
+          "digitalResults": [
+            1,
+            1
+          ]
+        },
+        {
+          "analogPins": [
+            "A3",
+            3,
+            17
+          ],
+          "analogResults": [
+            716,
+            716,
+            716
+          ],
+          "digitalPins": [
+            "A3",
+            17
+          ],
+          "digitalResults": [
+            1,
+            1
+          ]
+        },
+        {
+          "analogPins": [
+            "A4",
+            4,
+            18
+          ],
+          "analogResults": [
+            614,
+            614,
+            614
+          ],
+          "digitalPins": [
+            "A4",
+            18
+          ],
+          "digitalResults": [
+            1,
+            1
+          ]
+        }
+      ],
+      "interpretation": "analogRead channel numbers0..5 map to A0..A5; digital read numeric14..19 maps to analog-capable Uno pins. Digital3 remains D3, not A3. This is readProgramPin boundary verification, not a claim about all commandPin write-mode aliases."
+    }
+  },
+  "nativeEvidence": {
+    "status": "PENDING_CONTROLLER",
+    "reason": "Existing integrated-journey source51cde does not contain these exact power-off/rejected-edit scenarios; root is preparing them on the final build."
+  },
+  "remaining": [
+    "HOST-P2-3 Electronics is still a separate pending review.",
+    "PERF04 and final combined code/QA changes require their own source-bound review.",
+    "No whole repository gate, CI, physical hardware or release claim."
+  ]
+}

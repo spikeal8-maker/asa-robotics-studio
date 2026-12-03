@@ -1,0 +1,182 @@
+{
+  "review": "Issue10 host integration",
+  "commit": "11486eb7c330e024f7f1529a28f70ba8bc7d23bf",
+  "reviewer": "independent /root/reviewer",
+  "verdict": "CHANGES_REQUESTED_THREE_P2",
+  "sourceBindings": [
+    {
+      "path": "src/main.js",
+      "commitSha256": "13c07fa692067ec2a9b8ade135ed29f5115208453a0d9bceca8c4f88ec07a2e0",
+      "bytes": 141618,
+      "worktreeEqualsCommit": true,
+      "observedWorktreeSha256": "13c07fa692067ec2a9b8ade135ed29f5115208453a0d9bceca8c4f88ec07a2e0"
+    },
+    {
+      "path": "src/scene.js",
+      "commitSha256": "3c76b4c245c9870fba8baa6fbdceaf6637cd3f0a64c39944fcd8fa7834926e4c",
+      "bytes": 106401,
+      "worktreeEqualsCommit": true,
+      "observedWorktreeSha256": "3c76b4c245c9870fba8baa6fbdceaf6637cd3f0a64c39944fcd8fa7834926e4c"
+    },
+    {
+      "path": "src/field-camera-v17.js",
+      "commitSha256": "223a9aab30e77535f3e02b3b9105927fa8e18f785a86e5b181d5c5b6ae6c7de2",
+      "bytes": 2975,
+      "worktreeEqualsCommit": true,
+      "observedWorktreeSha256": "223a9aab30e77535f3e02b3b9105927fa8e18f785a86e5b181d5c5b6ae6c7de2"
+    },
+    {
+      "path": "src/observation-panels-v23.js",
+      "commitSha256": "6b09d9a0aaa797425eb552972085b133e34c41dffe160a74006138b5df89973f",
+      "bytes": 25164,
+      "worktreeEqualsCommit": true,
+      "observedWorktreeSha256": "6b09d9a0aaa797425eb552972085b133e34c41dffe160a74006138b5df89973f"
+    },
+    {
+      "path": "src/catalog.js",
+      "commitSha256": "1e83bd3cad7ddcafff495243ecc0f920e4b6321674e16bc305d4823f9b2fa9e5",
+      "bytes": 60528,
+      "worktreeEqualsCommit": true,
+      "observedWorktreeSha256": "1e83bd3cad7ddcafff495243ecc0f920e4b6321674e16bc305d4823f9b2fa9e5"
+    },
+    {
+      "path": "src/robot-model.js",
+      "commitSha256": "75831dccae7dae025e4d35d11892debf8f368f355e92454cc50ff799395cb528",
+      "bytes": 83367,
+      "worktreeEqualsCommit": true,
+      "observedWorktreeSha256": "75831dccae7dae025e4d35d11892debf8f368f355e92454cc50ff799395cb528"
+    },
+    {
+      "path": "src/sensor-layout-v27.js",
+      "commitSha256": "792f596a2c0f0781f96932591dd7191a2219b8656f3497ec34de2295966264ad",
+      "bytes": 12895,
+      "worktreeEqualsCommit": false,
+      "observedWorktreeSha256": "68f5b7e23c83dc8091888df7f70c971c1d49ea2f9f641675f073095c08ebda86"
+    },
+    {
+      "path": "src/sensor-layout-ui-v29.js",
+      "commitSha256": "ee23f8b638761e4c9c81244854a6f5d464338604d35e556409dc88bacc15272a",
+      "bytes": 6845,
+      "worktreeEqualsCommit": false,
+      "observedWorktreeSha256": "4edb41aa2b572710c13eccbb4ce715f6e64def88f712867623d3f2122b17b288"
+    },
+    {
+      "path": "src/sensor-program-v29.js",
+      "commitSha256": "82414328ab152d5486b5fa22e357d929b5721d51e5f915f2a326e4f8ea17b332",
+      "bytes": 10320,
+      "worktreeEqualsCommit": true,
+      "observedWorktreeSha256": "82414328ab152d5486b5fa22e357d929b5721d51e5f915f2a326e4f8ea17b332"
+    },
+    {
+      "path": "src/electronics-view-v14.js",
+      "commitSha256": "16c33b540bb8a369ec32d768579ac13044e08142ad0bf7daa74c92da23473bf8",
+      "bytes": 23694,
+      "worktreeEqualsCommit": true,
+      "observedWorktreeSha256": "16c33b540bb8a369ec32d768579ac13044e08142ad0bf7daa74c92da23473bf8"
+    },
+    {
+      "path": "src/project-file-v26.js",
+      "commitSha256": "4d49184235d6908ca80e9605cd88e3945d977eeae6902bf93cf0c027bb7d0b6b",
+      "bytes": 9430,
+      "worktreeEqualsCommit": true,
+      "observedWorktreeSha256": "4d49184235d6908ca80e9605cd88e3945d977eeae6902bf93cf0c027bb7d0b6b"
+    },
+    {
+      "path": "src/program-runtime-v14.js",
+      "commitSha256": "e04afc71f24e0faa91ca550a69958916acd85cbbd9b7885bb797b6681e240436",
+      "bytes": 55093,
+      "worktreeEqualsCommit": false,
+      "observedWorktreeSha256": "b20354fb0d81ae9d7d1f944c59cf0e91b45406f281e5f74ed5e33990f52f85a5"
+    }
+  ],
+  "method": [
+    "Read exact Git source 11486eb; no product/QA/state modifications.",
+    "Small in-memory Node/VM reproductions of actual host callbacks, full-project serializer and native electronics model builder. No browser, test writer hooks or full suite.",
+    "The VM host reproduction imported current repository dependencies. All direct finding sources matched exact 11486eb; program-runtime worktree was independently under integration. No runtime execution or generated program result is claimed by this reproduction."
+  ],
+  "findings": [
+    {
+      "id": "HOST-P2-1",
+      "paths": [
+        "src/observation-panels-v23.js:48-54"
+      ],
+      "summary": "Explicit spatial distance facts omit the geometric/unpowered qualification retained by legacy distance facts.",
+      "reproduction": {
+        "conditions": "circuit.powered=false; robot with explicit equivalent front PING; range-front-1 distance .425m",
+        "sensorReading": {
+          "available": true,
+          "powered": false,
+          "reason": "geometric-without-power",
+          "distanceCm": 42.5
+        },
+        "legacyKeys": [
+          "distance",
+          "distance-model-status"
+        ],
+        "spatialKeys": [
+          "range-front-1"
+        ],
+        "spatialDetail": "Спереди · 1 · range-front-1 · sensor-ping3 · signal 9 Значение: 42,5 см."
+      },
+      "requiredClosure": "Preserve explicit model/power-off explanation/status without changing inherited geometric API."
+    },
+    {
+      "id": "HOST-P2-2",
+      "paths": [
+        "src/main.js:onLineSensorCount",
+        "src/main.js:normalizeRobot",
+        "src/main.js:play",
+        "src/main.js:validateProject"
+      ],
+      "summary": "An ordinary line-count edit can create conflicting saved wiring, make full Save fail and still permit Run.",
+      "reproduction": {
+        "robot": "stock TT, PING front2/left1/right1/rear1, rearLineCount2, frontLineCount2",
+        "before": {
+          "layoutValid": true,
+          "mountValid": true,
+          "fullSerializerAccepted": true,
+          "serializedCharacters": 5457
+        },
+        "action": "Invoke exact production onLineSensorCount callback with 3",
+        "after": {
+          "layoutValid": false,
+          "mountValid": false,
+          "conflict": "range-rear-1 SIG A2 vs line-front-3 A2",
+          "fullSerializerAccepted": false,
+          "driveReady": true,
+          "playEmptyBlocksSetsRunning": true
+        }
+      },
+      "requiredClosure": "Validate relevant assembly edits before committing them, preserve prior authored state on refusal, do not silently reassign pins; reject execution with invalid accepted layout. Cover adjacent install/remove/placement mutation boundaries."
+    },
+    {
+      "id": "HOST-P2-3",
+      "paths": [
+        "src/electronics-view-v14.js:25",
+        "src/electronics-view-v14.js:36"
+      ],
+      "summary": "Electronics layout crashes on rear line channels and depicts only the old single range module.",
+      "reproduction": {
+        "robot": "valid TT explicit layout front+left HC-SR04 with rearLineCount1 or2",
+        "error": "TypeError: Cannot read properties of undefined (reading 0)",
+        "cause": "point(board,A3) uses absent UNO pin coordinates; count-based line loop also invents index2 when front count is2",
+        "noRearObservedRangeLabels": [
+          "HC-SR04 · D9 / D10"
+        ]
+      },
+      "requiredClosure": "Use actual installed channel IDs/pins for fixed-wiring display and expose scope honestly; no nonexistent front line channel or fabricated solver claim."
+    }
+  ],
+  "positiveScope": [
+    "compactRobot explicitly retains sensorLayoutV27, loadKit removes it only with explicit robot replacement.",
+    "Main editor remains separate from mini read-only observer; pending final UI07 helper review.",
+    "Camera follow rotates saved camera/target offsets with robot yaw and translates by actual pose; first-person is a presentation pose; Top zoom avoids pivot retarget. No physics/authoring writes in reviewed camera hunks.",
+    "Scene robot structure key includes sensor layout.",
+    "Existing independent PERF/core/Serial review verdicts remain scoped and unchanged."
+  ],
+  "limits": [
+    "No current combined gate, CI, browser journey, physical hardware fit or release verdict.",
+    "Frozen compiler/helper final handoff is a separate review.",
+    "Later source fixes require separate closure with source-bound evidence."
+  ]
+}

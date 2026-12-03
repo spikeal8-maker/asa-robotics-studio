@@ -1,9 +1,10 @@
-import {lineSensorMaxDistanceV18,lineSensorPoweredV18} from './line-sensor-v18.js';
+import {lineSensorMaxDistanceV18,lineSensorPoweredV18,lineSensorAvailableV18} from './line-sensor-v18.js';
+import {getSensorLayoutV27} from './sensor-layout-v27.js';
 import * as CANNON from 'cannon-es';
 import {isAnalogLineSensorV19} from './line-sensor-v19.js';
 import { fieldObjectDimensions, isTerrainType, terrainSurfaceAt, getTerrainPolyhedron } from './field-geometry-v8.js';
 import { SERVO_RANGE } from './layout-settings-v6.js';
-import { getRobotPlacementOptions, getRobotMechanics, getRobotPusherPose, getRobotLineSensorPoints, getRobotRangeSensorPose, getRobotSupportPolygon, getRobotGroundProbes } from './robot-model.js';
+import { getRobotPlacementOptions, getRobotMechanics, getRobotPusherPose, getRobotLineSensorPoints, getRobotRangeSensorPose, getRobotRangeSensorPosesV27, getRobotSupportPolygon, getRobotGroundProbes } from './robot-model.js';
 import {fieldQuaternion,cupCollisionParts,getFieldObjectExtents,FIELD_MATERIAL_PROFILES,FIELD_MASS_LIMIT} from './field-properties-v10.js';
 import { isMovableFieldObject, fieldHasBorders, fieldBounds, insideField, supportHeightForObject, seatedObjectPosition, resetCourse, updateCourse, getCourseSummary, colorReflectance } from './field-runtime-v9.js';
 import {resetFieldExperience,stepFieldExperience,emitFieldExperienceEvent} from './field-experience-v12.js';
@@ -80,7 +81,9 @@ export function placeFieldObject(state,object,x,z,options){
 }
 
 function refreshRobotProfile(state){
-  const r=state.robot||{},contactKey=robotContactKey(r),key=JSON.stringify([contactKey,r.manipulator?.kind,r.manipulator?.profile,r.manipulator?.tool,r.wheelRadius,r.wheelRadiusLeft,r.wheelRadiusRight,r.trackWidth,r.bodyWidth,r.bodyDepth,r.motorRPM,r.motorRPMLeft,r.motorRPMRight,r.sensorPitch]);
+  // Both components are JSON strings, so neither contains a literal NUL. Keep
+  // their exact equality while avoiding repeated escaping of the large CAD key.
+  const r=state.robot||{},contactKey=robotContactKey(r),key=contactKey+'\0'+JSON.stringify([r.manipulator?.kind,r.manipulator?.profile,r.manipulator?.tool,r.wheelRadius,r.wheelRadiusLeft,r.wheelRadiusRight,r.trackWidth,r.bodyWidth,r.bodyDepth,r.motorRPM,r.motorRPMLeft,r.motorRPMRight,r.sensorPitch]);
   const previous=robotProfiles.get(state);if(previous?.key===key)return previous;
   const mechanics=!r.manipulator&&r.parts?.chassis?getRobotMechanics(r):null,contactGeometry=!r.manipulator&&r.parts?.chassis?getRobotContactGeometry(r,contactKey):null;
   const dims={
@@ -95,7 +98,7 @@ function refreshRobotProfile(state){
     envelope: contactGeometry?.envelope,
     contactGeometry,
   };
-  const profile={key,contactKey,dims,rangePose:r.parts?.chassis?getRobotRangeSensorPose(r):null,linePoints:r.parts?.chassis?getRobotLineSensorPoints(r):null,builds:(previous?.builds||0)+1};robotProfiles.set(state,profile);return profile;
+  const profile={key,contactKey,dims,rangePose:r.parts?.chassis?getRobotRangeSensorPose(r):null,rangePoses:r.sensorLayoutV27!==undefined&&r.parts?.chassis?getRobotRangeSensorPosesV27(r):null,linePoints:r.parts?.chassis?getRobotLineSensorPoints(r):null,builds:(previous?.builds||0)+1};robotProfiles.set(state,profile);return profile;
 }
 function robotDims(state){return (robotProfiles.get(state)||refreshRobotProfile(state)).dims;}
 
@@ -189,7 +192,7 @@ export function getTerrainClearance(state, pose=state.sim,{fixedOnly=false}={}) 
 
 function signature(state) {
   const r = robotDims(state), f = fieldSize(state);
-  return JSON.stringify([f.width, f.depth, f.circle,fieldHasBorders(state.field),r.width, r.depth, r.track, r.radiusL, r.radiusR,(robotProfiles.get(state)||refreshRobotProfile(state)).contactKey,state.robot.manipulator?.kind,state.robot.manipulator?.profile,state.robot.manipulator?.tool,state.robot.manipulator?.sensors?.distance,state.robot.manipulator?.sensors?.color, state.robot.parts?.servo, state.robot.parts?.chassis, state.robot.placements?.servo, state.robot.servoLevel, state.robot.parts?.topPlate, state.robot.parts?.standoffs, (state.objects || []).filter(o => !trackTypes.has(o.type)&&o.type!=='zone').map(o => [o.id, o.type, o.width, o.depth, o.height, o.radius, o.scale, o.mass,o.locked,o.material, ...(isMovableFieldObject(o) ? [] : [o.x, o.z, o.y, o.rotation,o.quaternion])])]);
+  return (robotProfiles.get(state)||refreshRobotProfile(state)).contactKey+'\0'+JSON.stringify([f.width, f.depth, f.circle,fieldHasBorders(state.field),r.width, r.depth, r.track, r.radiusL, r.radiusR,state.robot.manipulator?.kind,state.robot.manipulator?.profile,state.robot.manipulator?.tool,state.robot.manipulator?.sensors?.distance,state.robot.manipulator?.sensors?.color, state.robot.parts?.servo, state.robot.parts?.chassis, state.robot.placements?.servo, state.robot.servoLevel, state.robot.parts?.topPlate, state.robot.parts?.standoffs, (state.objects || []).filter(o => !trackTypes.has(o.type)&&o.type!=='zone').map(o => [o.id, o.type, o.width, o.depth, o.height, o.radius, o.scale, o.mass,o.locked,o.material, ...(isMovableFieldObject(o) ? [] : [o.x, o.z, o.y, o.rotation,o.quaternion])])]);
 }
 
 function addBox(ctx, size, position, yaw = 0, material = ctx.staticMaterial,object=null) {
@@ -694,23 +697,37 @@ function robotPoint(state, local) {
   return point;
 }
 function senseDistance(ctx,state,commands) {
+  if(state.robot?.sensorLayoutV27===undefined){delete state.sim.rangeSensorsV27;return senseDistanceChannel(ctx,state,commands);}
+  const layout=getSensorLayoutV27(state.robot),poses=(robotProfiles.get(state)||refreshRobotProfile(state)).rangePoses||[],samples={};
+  const caches=ctx.rangeCachesV27||(ctx.rangeCachesV27=new Map());
+  for(const channel of layout.ranges){
+    const channelContext={world:ctx.world,robotBody:ctx.robotBody,worldEpoch:ctx.worldEpoch,rangeCache:caches.get(channel.id)};
+    const mounted=poses.find(p=>p.id===channel.id),distance=senseDistanceChannel(channelContext,state,commands,mounted||channel);
+    if(channelContext.rangeCache)caches.set(channel.id,channelContext.rangeCache);
+    samples[channel.id]={id:channel.id,distance,ray:state.sim.sensorRay,tooClose:!!state.sim.sensorTooClose,model:'bounded-3d-cone',usable:channel.usable};
+  }
+  for(const id of caches.keys())if(!layout.ranges.some(c=>c.id===id))caches.delete(id);
+  state.sim.rangeSensorsV27=samples;const primary=samples[layout.primaryRangeId];state.sim.sensorRay=primary?.ray||null;state.sim.sensorTooClose=primary?.tooClose||false;
+  return primary?.distance??Infinity;
+}
+function senseDistanceChannel(ctx,state,commands,channel=null) {
   const sim=state.sim,sensorPresent=state.robot?.parts?!!state.robot.parts.sensor:state.robot?.sensor!==false;
-  if(!sensorPresent||commands.sensorConnected===false||state.robot?.sensor===false){sim.sensorRay=null;return Infinity;}
-  const mounted=state.robot?.parts?.chassis?(robotProfiles.get(state)||refreshRobotProfile(state)).rangePose:null;
+  if(channel?(!channel.usable||!channel.origin||channel.connected===false||state.circuit?.sensorConnected===false||commands.sensorConnected===false):(!sensorPresent||commands.sensorConnected===false||state.robot?.sensor===false)){sim.sensorRay=null;sim.sensorTooClose=false;return Infinity;}
+  const mounted=channel||(state.robot?.parts?.chassis?(robotProfiles.get(state)||refreshRobotProfile(state)).rangePose:null);
   const p=mounted?null:sensorMount(state,'sensor'),spec=state.robot?.specs?.sensor,rot=n(mounted?.yaw??p?.rotation),face=n(spec?.depth)/2;
   const origin=mounted?.origin||{x:n(p.x)-Math.sin(rot)*face,y:n(p.y)+(p.deck==='underside'?-1:1)*n(spec?.height)/2,z:n(p.z)-Math.cos(rot)*face};
   const from=robotPoint(state,[origin.x,origin.y,origin.z]),q=new CANNON.Quaternion();q.setFromEuler(n(sim.pitch),n(sim.yaw),n(sim.roll),'YXZ');
   const pitch=n(mounted?.pitch,state.robot.sensorPitch?state.robot.sensorPitch*Math.PI/180:0),cp=Math.cos(pitch);
   const forward=q.vmult(new CANNON.Vec3(-Math.sin(rot)*cp,Math.sin(pitch),-Math.cos(rot)*cp));
   const right=q.vmult(new CANNON.Vec3(Math.cos(rot),0,-Math.sin(rot))),up=right.cross(forward);up.normalize();
-  const isPing=state.robot.parts?.sensor==='sensor-ping3';
+  const isPing=(channel?.part||state.robot.parts?.sensor)==='sensor-ping3';
   const horizontal=clamp(n(state.robot.sensorHorizontalFov,15),1,90),vertical=clamp(n(state.robot.sensorVerticalFov,15),1,90),maxDistance=clamp(n(state.robot.sensorMaxRange,isPing?3:4),.1,8),minimumDistance=isPing?.03:.02;
   const key=[origin.x,origin.y,origin.z,rot,pitch,horizontal,vertical,maxDistance,minimumDistance].map(v=>Math.round(v*1e5)).join(',');
   const poseKey=[from.x,from.y,from.z,q.x,q.y,q.z,q.w].join(',');
   // A bounded update cadence prevents a 3D beam model multiplying physics work
   // at 120 Hz. Editing (dt=0 / paused) remains immediately inspectable.
-  if(sim.running&&ctx.rangeCache&&ctx.rangeCache.key===key&&ctx.world.time-ctx.rangeCache.time<.06){sim.sensorRay={...ctx.rangeCache.ray,origin:from.toArray(),direction:forward.toArray(),right:right.toArray(),up:up.toArray()};return ctx.rangeCache.distance;}
-  if(!sim.running&&ctx.rangeCache?.key===key&&ctx.rangeCache.poseKey===poseKey&&ctx.rangeCache.worldEpoch===n(ctx.worldEpoch)){sim.sensorRay=ctx.rangeCache.ray;return ctx.rangeCache.distance;}
+  if(sim.running&&ctx.rangeCache&&ctx.rangeCache.key===key&&ctx.world.time-ctx.rangeCache.time<.06){sim.sensorRay={...ctx.rangeCache.ray,origin:from.toArray(),direction:forward.toArray(),right:right.toArray(),up:up.toArray()};sim.sensorTooClose=!!ctx.rangeCache.tooClose;return ctx.rangeCache.distance;}
+  if(!sim.running&&ctx.rangeCache?.key===key&&ctx.rangeCache.poseKey===poseKey&&ctx.rangeCache.worldEpoch===n(ctx.worldEpoch)){sim.sensorRay=ctx.rangeCache.ray;sim.sensorTooClose=!!ctx.rangeCache.tooClose;return ctx.rangeCache.distance;}
   const tanH=Math.tan(horizontal*Math.PI/360),tanV=Math.tan(vertical*Math.PI/360),directions=[],seen=new Set();
   function addDirection(h,v){
     const ellipse=Math.hypot(h/tanH,v/tanV);if(ellipse>1){h/=ellipse;v/=ellipse;}
@@ -743,7 +760,7 @@ function senseDistance(ctx,state,commands) {
   }
   sim.sensorTooClose=distance<minimumDistance;distance=Math.max(distance,minimumDistance);
   const ray={origin:from.toArray(),direction:forward.toArray(),right:right.toArray(),up:up.toArray(),hitDirection:hitDirection.toArray(),length:distance,horizontalFov:horizontal,verticalFov:vertical,minimumDistance,maxDistance,hitObjectId,model:'bounded-3d-cone'};
-  sim.sensorRay=ray;ctx.rangeCache={key,poseKey,worldEpoch:n(ctx.worldEpoch),time:ctx.world.time,distance,ray};return distance;
+  sim.sensorRay=ray;ctx.rangeCache={key,poseKey,worldEpoch:n(ctx.worldEpoch),time:ctx.world.time,distance,ray,tooClose:sim.sensorTooClose};return distance;
 }
 
 /** Local X/Z centre lines used by both tile rendering and the line sensor. */
@@ -838,15 +855,23 @@ function sampleLineSensors(ctx, state, commands) {
   ctx.opticalSamples=n(ctx.opticalSamples)+1;
   const count = clamp(Math.round(n(state.robot?.lineSensorCount, 3)), 1, 3);
   state.sim.lineSensorRays=[];
+  if(state.robot?.sensorLayoutV27!==undefined)state.sim.lineSensorsV27={};else delete state.sim.lineSensorsV27;
   if ((state.robot?.parts && !state.robot.parts.lineSensor) || commands.lineSensorConnected === false || state.circuit?.lineSensorConnected === false || !lineSensorPoweredV18(state,commands)) { state.sim.lineSignals = [];state.sim.lineReflectance=[];state.sim.lineAnalog=[]; return; }
   const points=lineProbePoints(state,count), segments = lineSegments(ctx, state),oldSignals=state.sim.lineSignals||[];
-  state.sim.lineReflectance = points.map(local => {
+  const spatial=state.robot?.sensorLayoutV27!==undefined,layout=spatial?getSensorLayoutV27(state.robot):null;
+  if(spatial){state.sim.lineReflectance=Array(layout.lineArrayLength).fill(null);state.sim.lineSensorsV27={};}else delete state.sim.lineSensorsV27;
+  const readings=points.map((local,ordinal) => {
+    const index=spatial?local.index:ordinal;
+    if(spatial&&!lineSensorAvailableV18(state,index,commands)){state.sim.lineSensorsV27[local.id]={id:local.id,index,readable:false,reflectance:null,reason:'invalid-or-disconnected'};return null;}
     const point = robotPoint(state, [local.x,local.y,local.z]);
     const limit=lineSensorMaxDistanceV18(state.robot?.parts?.lineSensor);
     const {reflectance,surface,readable,surfaceId,spotDiameter}=lineProbeReading(ctx,state,point,limit,segments);
-    if(state.view?.lineSensors===true)state.sim.lineSensorRays.push({origin:[point.x,point.y,point.z],end:[point.x,clamp(surface,point.y-limit,point.y),point.z],signal:readable&&reflectance<.5,readable,surfaceId,spotDiameter,reflectance});
+    const ray={origin:[point.x,point.y,point.z],end:[point.x,clamp(surface,point.y-limit,point.y),point.z],signal:readable&&reflectance<.5,readable,surfaceId,spotDiameter,reflectance};
+    if(spatial){ray.id=local.id;ray.index=index;state.sim.lineReflectance[index]=readable?reflectance:null;state.sim.lineSensorsV27[local.id]={id:local.id,index,readable,reflectance:readable?reflectance:null,ray};}
+    if(state.view?.lineSensors===true)state.sim.lineSensorRays.push(ray);
     return readable?reflectance:null;
   });
+  if(!spatial)state.sim.lineReflectance=readings;
   state.sim.lineAnalog=state.sim.lineReflectance.map(value=>value===null?null:Math.round(value*1023));
   const analog=isAnalogLineSensorV19(state.robot?.parts?.lineSensor),threshold=clamp(n(state.robot.lineThreshold,512),0,1023)/1023,hysteresis=clamp(n(state.robot.lineHysteresis,0),0,64)/1023;
   state.sim.lineSignals=state.sim.lineReflectance.map((value,i)=>value!==null&&(analog?1023-Math.round(value*1023)>=512:value<(oldSignals[i]?threshold+hysteresis:threshold-hysteresis)));
@@ -887,7 +912,7 @@ function followImageLine(ctx,state,commands,baseSpeed,points,dt){
 function followLine(ctx, state, commands, baseSpeed,dt=FIXED_DT) {
   const s = state.sim, parts = state.robot?.parts;
   if ((parts && !parts.lineSensor) || commands.lineSensorConnected === false) return { speed: 0, turn: 0, status: 'Установите и подключите датчик линии' };
-  const fx = -Math.sin(n(s.yaw)), fz = -Math.cos(n(s.yaw)),points=lineProbePoints(state,clamp(Math.round(n(state.robot?.lineSensorCount,3)),1,3));
+  const fx = -Math.sin(n(s.yaw)), fz = -Math.cos(n(s.yaw)),points=lineProbePoints(state,clamp(Math.round(n(state.robot?.lineSensorCount,3)),1,3)).filter(p=>p.side!=='rear');
   if(!points.length)return {speed:0,turn:0,status:'Установите датчик линии'};
   if(state.field?.image?.sensors===true)return followImageLine(ctx,state,commands,baseSpeed,points,dt);
   s.lineControl='vector-guide';

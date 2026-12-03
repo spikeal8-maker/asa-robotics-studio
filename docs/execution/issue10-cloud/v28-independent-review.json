@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/reviewer",
+  "reviewedAtUtc": "2026-12-03T09:31:58.150171+00:00",
+  "status": "PASS_COMMITTED_SOURCE_BUILD_PACKAGE_ARCHIVE_PARITY",
+  "readOnlyProductAndGit": true,
+  "github": {
+    "commit": "bc944c4827e3ddc0b57444752cc4628d5f1a9dc2",
+    "tree": "a297f8cccc2d90d57ca48b4d4cd98535f1848dea",
+    "checkout": "/workspace/scratch/1433fe7b14d1/studio-next",
+    "comparisonUses": "Immutable commit blobs, not later working-tree HEAD b1d6e6b"
+  },
+  "sites": {
+    "commit": "c77fc88f1482758e21eb37fabf089f89a929a74d",
+    "tree": "9b9aa07407bb5986673bb579140ea7ed3d07bb73",
+    "parent": "16dc7bc0520a2071713d34644f91009d543c755f",
+    "checkout": "/workspace/scratch/1433fe7b14d1/existing-v28/.sites-checkout",
+    "cleanBeforeAndAfter": true,
+    "configuredGitRemotes": [],
+    "provenance": "Official helper checkout; independently observed native saved Site version28 source=C77. No network Git fetch by reviewer.",
+    "savedVersionId": "appgprj_6b0aed90b114819194190656ff1f8d00~appgver_1f853ee5156481918baf22fef1d5a523"
+  },
+  "separateGitHistories": {
+    "githubCommonDirectory": "/workspace/scratch/1433fe7b14d1/studio-next/.git",
+    "sitesCommonDirectory": "/workspace/scratch/1433fe7b14d1/existing-v28/.sites-checkout/.git",
+    "noCrossHistoryMergeOrRebase": true
+  },
+  "commonBlobs": {
+    "paths": 1740,
+    "bytes": 142045352,
+    "allBytesAndGitModesEqual": true,
+    "method": "Read each committed blob independently through git cat-file --batch in both repositories; compare mode/type/object identity and bytes",
+    "pathModeBytesSha256Manifest": "022b8b9ac8a8850a7775647e1c5c7e59a2c2a78cf9ef878a6f191e795c62f9d5",
+    "manifestEncoding": "JSON of path to mode/bytes/sha256; recursively sorted keys, compact separators, UTF-8",
+    "sitesOnlyPaths": [
+      "dist/ASA-Robotics-Studio-v24.html",
+      "dist/ASA-Robotics-Studio.html",
+      "dist/index.html"
+    ]
+  },
+  "sourceManifest": {
+    "count": 721,
+    "digest": "efa42cdc0c3601cb9f61af6cc074e2efe9727b3502ce89978d70b4defc13cc71",
+    "method": "Actual sourceManifest helper on exact clean Sites tree; equality with committed standalone report, with every input hash independently checked against committed blob bytes"
+  },
+  "evidence": {
+    "requiredReports": 58,
+    "requiredReportBindings": 1736,
+    "allCheckedBindings": 2747,
+    "uniqueBoundPaths": 737,
+    "countsIncludeRepeatedReferences": true,
+    "staleBindings": 0,
+    "failedRequiredReports": 0,
+    "responsiveCases": 14,
+    "responsiveRequiredBooleansVerified": true,
+    "narrowWidths320And390Present": true,
+    "browserChecksWereNotRerun": true
+  },
+  "build": {
+    "htmlCopies": 4,
+    "htmlBytes": 12042648,
+    "htmlSha256": "c35eaab34f22d5e8e91525e6a32016f8fada0854025b9ffb6781bbe5e7ebf629",
+    "payloadSha256": "599f5c25f7a69b8c7e547fab8258909c775cb124b446567042ab832ab2d8599c",
+    "payloadMethod": "Unique embedded payload; strict base64 decode and gzip; checksum and standalone manifest equality",
+    "externalScripts": false,
+    "temporaryQaFilesInDistribution": false
+  },
+  "package": {
+    "stdoutPath": "/workspace/scratch/1433fe7b14d1/existing-v28/package-final.json",
+    "stdoutSha256": "fe342b1f684090517b83d4e97fb3355a89a704d3ebf2df793150f4fd6c4f6343",
+    "releasePath": "/workspace/scratch/1433fe7b14d1/existing-v28/verified-distribution/ASA-Robotics-Studio-v24-release.json",
+    "releaseSha256": "5b609529dde559f5b73d7fae0a3faf63f5e7bd3d4e9411d6de11cfb2cc0de0fe",
+    "stdoutAndReleaseSameParsedContent": true,
+    "scopedChecks": 194,
+    "checkScope": "Existing package v17 aggregate and required revision24 suites; not a new whole-product test run",
+    "physicalDeviceTest": false,
+    "gpuRenderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "browserWebGL": false
+  },
+  "sourceArchive": {
+    "path": "/workspace/scratch/1433fe7b14d1/existing-v28/verified-distribution/ASA-Robotics-Studio-v24-source.zip",
+    "bytes": 83906595,
+    "sha256": "0a3694714db730caddf56d2b3ff76383e759c4672cb50dfbb651f5cc3a702e03",
+    "files": 1743,
+    "uncompressedBytes": 178173296,
+    "allFileBytesEqualCommittedSites": true,
+    "archiveCommitComment": "c77fc88f1482758e21eb37fabf089f89a929a74d",
+    "independentReadOnlyGitArchiveStdoutExactMatch": true,
+    "regularEntriesWithoutUnixMode": 1743,
+    "gitExecutableEntries": 0,
+    "modeNote": "Native git archive writes regular ZIP entries without Unix mode metadata. Initial reviewer assertion expecting Unix mode bits was inapplicable; exact native git archive bytes and all committed file bytes were verified instead. No product or gate modification."
+  },
+  "deployArchive": {
+    "path": "/workspace/scratch/1433fe7b14d1/existing-v28/v28.tar.gz",
+    "bytes": 25621289,
+    "sha256": "865ebaea1cbec18233a88666ba379f969485fb2e2ce2bb37780c1728650d602e",
+    "members": 6,
+    "regularFiles": 4,
+    "directories": 2,
+    "unsafePathsOrLinks": false,
+    "htmlFiles": 3,
+    "eachHtmlSha256": "c35eaab34f22d5e8e91525e6a32016f8fada0854025b9ffb6781bbe5e7ebf629",
+    "hosting": {
+      "sourcePath": ".openai/hosting.json",
+      "archivePath": "dist/.openai/hosting.json",
+      "bytes": 106,
+      "sha256": "bea82942e355df055c8a68b6cf46ea5a3e0b6a1ec196186b0c75d3c603b5f087",
+      "projectId": "appgprj_6b0aed90b114819194190656ff1f8d00",
+      "staticDirectory": "dist",
+      "allBytesEqual": true
+    },
+    "allRegularFileModes": "0644"
+  },
+  "historicalResultsPreserved": [
+    "The previous C77 review was interrupted and remained unconfirmed; this is a new successful independent check.",
+    "The first exact16dc package failed for missing responsive case flags; its failure and subsequent schema repair remain historical records.",
+    "No success is inferred for the local full run interrupted after f889; both exact bc944 GitHub CI runs were separately observed successful."
+  ],
+  "separateMetadataReview": {
+    "commit": "b1d6e6bb5b1045589f1d90794481e5a36695cc93",
+    "paths": [
+      "docs/execution/current.yaml",
+      "docs/delivery/surfaces.json"
+    ],
+    "status": "P2_AUTHOR_CORRECTION_REQUIRED",
+    "finding": "Active task is Issue10 but task.owner_authorization.source still names Issue7. Correct active provenance; preserve old authorization in historical Issue7 record.",
+    "historyPreserved": true,
+    "requiredGatesAndActiveBlockingUnchanged": true,
+    "surfacesOnlyChange": "Three specific new sensor source/test/report paths appended to existing physics surface; all prior paths, tests and invariants identical",
+    "canonicalSourceBoundary": "surfaces.json is a canonical input; metadata successor is not the unchanged efa42 release snapshot. C77 release was compared only with immutable bc944."
+  },
+  "limits": {
+    "productTestsRerun": false,
+    "publicationByReviewer": false,
+    "newPublishedUiVerified": false,
+    "ownerAcceptance": "NOT_RUN",
+    "v29ImplementationApproval": "NOT_IN_SCOPE"
+  }
+}

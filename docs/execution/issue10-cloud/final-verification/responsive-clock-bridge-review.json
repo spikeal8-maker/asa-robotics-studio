@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/reviewer",
+  "verdict": "PASS_SCOPED_METADATA_RETENTION",
+  "scope": "Independent read-only verification of the two frozen metadata files following the bounded QA virtual-clock repair. No tests, browser runs, product/report mutations or new gate claims.",
+  "bindings": {
+    "bridge.json": {
+      "sha256": "de2c33478cd629f9291e28c3bec9c33e3b6cb62cac4bc4a0cac55bc503ba6e87",
+      "bytes": 4929
+    },
+    "responsive-layout-v24.json": {
+      "sha256": "fa6f8d897897d717e5b7943a6b4e1fdf9b931f09c1eb905c1292ad2945304e03",
+      "bytes": 113193
+    }
+  },
+  "verified": {
+    "actualCanonicalFunction": "scripts/workflow-lib.mjs sourceManifest()",
+    "sourceCount": 743,
+    "sourceDigest": "44b0c96019dd850aed910bcc280253095464e2dc6eb4ca92935508705af6226c",
+    "manifestEqualsReport": true,
+    "changedInputsExactly": [
+      "qa/catalog-v24.test.mjs",
+      "qa/dom-harness-v16.mjs"
+    ],
+    "other741InputHashesUnchanged": true,
+    "changedTopLevelReportFieldsExactly": [
+      "sourceDigest",
+      "sourceSha256",
+      "bindingMethod",
+      "sourceBridge"
+    ],
+    "inverseRestoresPriorReportBytes": true,
+    "priorReportSha256": "e663ad39e99d559605a5d6e941f469ca86c95c155243637f060a101048daf73f",
+    "all135CasesUnchanged": true,
+    "originalRecordedAtUtc": "2026-12-03T14:35:36.453Z",
+    "rawSha256": "7f39e02862cb70972b39e1493892a1a23d36797afd30ec3b4236de3e0f4ae78f",
+    "rawUnchanged": true,
+    "allFourHtmlSha256": "c4c308fa21e1b40e486e52a34b5e011f8d0d228a03564c6dd617cb277f70beba",
+    "allFourHtmlBytes": 12097848,
+    "generatorAndHarnessUnchanged": true,
+    "exactCurrentStandaloneReceiptSha256": "1b6fa429902e60ca46222f4dab006462ce982fee5b8f368180c7db7ccdbb292a"
+  },
+  "limits": [
+    "135 PASS remains the original observed canonical browser capture, not a new run at the current Git commit.",
+    "The bridge proves unchanged executable HTML and canonical source inputs except the two QA files; it does not itself claim their test outcome.",
+    "Full gate, exact final CI, Sites committed parity/package/archive/publication and owner acceptance remain separate."
+  ],
+  "findings": []
+}

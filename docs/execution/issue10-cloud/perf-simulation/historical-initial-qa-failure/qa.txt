@@ -1,0 +1,43 @@
+✔ baseline physics fixture is the exact recorded production source and only two private key functions differ (3.957176ms)
+✖ profile key has an exact inverse for embedded NUL, escaped text, missing values and every mutable robot field (347.604831ms)
+✔ world key has an exact inverse for field, fixed/movable objects, dimensions and embedded key-like text (323.935744ms)
+✔ empty preserves every 120 Hz pose, prop, contact, sensor value and event through idle Run Pause Resume Stop (958.658184ms)
+✔ lab preserves every 120 Hz pose, prop, contact, sensor value and event through idle Run Pause Resume Stop (3446.958818ms)
+✔ campus-v24 preserves every 120 Hz pose, prop, contact, sensor value and event through idle Run Pause Resume Stop (6950.69606ms)
+✖ in-place dimensions, fixed poses and mass edits retain exact world invalidation and contact behaviour (150.562233ms)
+✔ spatial sensor pin/connection/layout changes remain part of the full robot and world keys (467.983035ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 6
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13366.676337
+
+✖ failing tests:
+
+test at qa/physics-performance-v29.test.mjs:25:92
+✖ profile key has an exact inverse for embedded NUL, escaped text, missing values and every mutable robot field (347.604831ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'sensor')
+      at file:///workspace/scratch/1433fe7b14d1/studio-next-simperf/qa/physics-performance-v29.test.mjs:52:165
+      at TestContext.<anonymous> (file:///workspace/scratch/1433fe7b14d1/studio-next-simperf/qa/physics-performance-v29.test.mjs:25:122)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at qa/physics-performance-v29.test.mjs:25:92
+✖ in-place dimensions, fixed poses and mass edits retain exact world invalidation and contact behaviour (150.562233ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'sensor')
+      at changes (file:///workspace/scratch/1433fe7b14d1/studio-next-simperf/qa/physics-performance-v29.test.mjs:86:341)
+      at file:///workspace/scratch/1433fe7b14d1/studio-next-simperf/qa/physics-performance-v29.test.mjs:88:102
+      at TestContext.<anonymous> (file:///workspace/scratch/1433fe7b14d1/studio-next-simperf/qa/physics-performance-v29.test.mjs:25:122)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

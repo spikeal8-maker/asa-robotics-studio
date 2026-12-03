@@ -24,7 +24,7 @@ const item=(id,title,signature,example,limits,category='robot',extra={})=>({id,c
 const lineAdcLimits=robot=>isAnalogLineSensorV19(robot.parts?.lineSensor)?'АЦП 0–1023. Аналоговый выход AO: больше отражение — меньше напряжение.':'АЦП 0–1023. Цифровой DO KY-033 даёт только 0 или 1023; промежуточные значения требуют AO.';
 const cppLanguage=new Set(['comment','statement','type-int','type-long','type-float','type-bool','type-byte','constant','assignment','if','if-else','for','while','switch','do-while','comparison','equality','logical-and','logical-or','logical-not','arithmetic']);
 const cppCommands=new Set(['pinMode','digitalWrite','digitalRead','analogRead','analogWrite','delay','delayMicroseconds','map','constrain','abs','min','max','millis','micros','pulseIn','random','randomSeed','Serial.begin','Serial.print','Serial.println','Serial.available','Serial.read','HIGH','LOW','INPUT','INPUT_PULLUP','OUTPUT']);
-const cppCommon=new Set(['map','constrain','abs','min','max','random','randomSeed','millis','micros','Serial.begin','Serial.print','Serial.println']);
+const cppCommon=new Set(['map','constrain','abs','min','max','random','randomSeed','millis','micros','Serial.begin','Serial.print','Serial.println','Serial.available','Serial.read']);
 function cppReference(control,robot){
   const read=control==='arduino'?'analogRead(A0)':programSensorCapabilitiesV20(robot).reflection?'sensors.reflection(LineSensor::Left)':'millis()',signal=control==='arduino'?'lowSignal':'dark',wait=control==='arduino'?'delay(20);':'wait(0.02);',echo=/ping/i.test(robot.parts?.sensor||'')?9:10;
   const samples={
@@ -161,6 +161,7 @@ export function programCommandReferenceV17(control,language,robot={parts:{sensor
   const sensorRequirement={distance:'distance',distanceCm:'distance',reflection:'reflection',line:'line','command:pulseIn':'distance'};
   const extra=py?[
     ...(control==='simple'?[item('micros','Время в микросекундах','micros()','elapsed = micros()','Микросекунды симуляции.','time',{completion:'micros()'})]:[]),
+    ...(control==='simple'?[item('serialAvailable','Байты на входе порта','serialAvailable()','available = serialAvailable()','Количество доступных байтов. Введите строку в мониторе порта и нажмите «Отправить».','serial'),item('serialRead','Прочитать байт порта','serialRead()','incoming = serialRead()','Нет входящего байта — возвращается −1.','serial')]:[]),
     ...(control==='arduino'?[item('serialAvailable','Байты на входе порта','serialAvailable()','available = serialAvailable()','Количество доступных байтов. В этой Studio внешние входящие данные порта не подключены, поэтому 0.','serial'),item('serialRead','Прочитать байт порта','serialRead()','incoming = serialRead()','Нет входящего байта — возвращается −1.','serial'),...(programHardwareDistanceAvailableV20(robot)?[item('pulseIn','Длительность эха','pulseIn(pin, level, timeout)','width = pulseIn('+(/ping/i.test(robot.parts?.sensor||'')?9:10)+', HIGH, 30000)','Микросекунды, вычисленные по дальномеру; форма электрического импульса не моделируется.','time')]:[])]:[]),
   ]:[
     item('language:break','Прервать цикл','break;','for (int i = 0; i < 5; i++) {\n  if (i == 2) { break; }\n  wait(0.02);\n}','Внутри цикла или switch.','control'),
@@ -172,3 +173,13 @@ export function programCommandReferenceV17(control,language,robot={parts:{sensor
   return [...drive,...pins,...servo,...virtual,item('wait','Подождать','wait(seconds)',py?'wait(0.02)':'wait(0.02);','Длительность в секундах.','time'),...common,...extra].map(entry=>entry.id.startsWith('pointer_')?{...entry,category:'input'}:entry).filter(entry=>entry.id==='command:pulseIn'?programHardwareDistanceAvailableV20(robot):!sensorRequirement[entry.id]||capabilities[sensorRequirement[entry.id]]);
 }
 export function filterProgramReferenceV17(entries,query){const q=String(query||'').trim().toLocaleLowerCase('ru');return q?entries.filter(e=>[e.title,e.signature,e.limits,e.example].join(' ').toLocaleLowerCase('ru').includes(q)):entries;}
+
+export function serialEchoExampleV29(language){
+  if(language==='python')return [
+    'from asa_robot import serialAvailable, serialRead, wait', '',
+    'def setup():', '    print(42)', '', 'def loop():',
+    '    if serialAvailable() > 0:', '        print(serialRead())', '    wait(0.02)'
+  ].join('\n');
+  return ['void setup() {', '  Serial.begin(9600);', '  Serial.println(42);', '}', '',
+    'void loop() {', '  if (Serial.available() > 0) {', '    Serial.println(Serial.read());', '  }', '  delay(20);', '}'].join('\n');
+}

@@ -5,6 +5,7 @@ import {readProgramSensorValueV20,requireProgramSensorV20,requireProgramHardware
 import {readMotorTelemetryV19} from './program-simple-v16.js';
 export const STUDIO_VALUE_CALLS_V17=Object.freeze({
   _asaColor:[1,1],_asaKeyPressed:[1,1],_asaPointerAvailable:[0,0],_asaPointerX:[0,0],_asaPointerY:[0,0],
+  _asaSimpleDistance:[0,1],_asaSimpleReflection:[1,1],_asaSimpleLine:[1,1],
   _asaDistance:[0,0],_asaReflection:[1,1],_asaLine:[1,1],_asaPulse:[2,3],
   _asaMotorAngle:[1,1],_asaMotorTurns:[1,1],_asaMotorPower:[1,1],
   _asaServoRead:[1,1],_asaFmod:[2,2],_asaInt:[1,1],_asaFloorDiv:[2,2],
@@ -24,11 +25,29 @@ export function studioValueV17(name,args,inputs,validateOnly=false){
   if(validateOnly)return 0;
   args.forEach(finite);
   const observation=inputs?.__studio||{};
-  const capability={_asaDistance:'distance',_asaReflection:'reflection',_asaLine:'line',_asaMotorAngle:'motor',_asaMotorTurns:'motor',_asaMotorPower:'motor'}[name];if(capability)requireProgramSensorV20(observation.capabilities,capability);
+  const capability={_asaSimpleDistance:'distance',_asaSimpleReflection:'reflection',_asaSimpleLine:'line',_asaDistance:'distance',_asaReflection:'reflection',_asaLine:'line',_asaMotorAngle:'motor',_asaMotorTurns:'motor',_asaMotorPower:'motor'}[name];if(capability)requireProgramSensorV20(observation.capabilities,capability);
   if(name==='_asaColor')return readProgramSensorValueV20(observation,'color',args[0]);
   if(name==='_asaKeyPressed')return readProgramSensorValueV20(observation,'keyboard',args[0]);
   if(name==='_asaPointerAvailable')return readProgramSensorValueV20(observation,'pointerAvailable');
   if(name==='_asaPointerX'||name==='_asaPointerY')return readProgramSensorValueV20(observation,name==='_asaPointerX'?'pointerX':'pointerY');
+  if(name==='_asaSimpleDistance'){
+    if(observation.isManipulator){
+      if(args.length)throw new SyntaxError('У манипулятора используется штатный дальномер без номера стороны.');
+      return readProgramSensorValueV20(observation,'distance');
+    }
+    const channel=args[0];
+    if(channel===undefined||channel===8)return finite(observation.distanceCm??999);
+    if(!Number.isInteger(channel)||channel<0||channel>7)throw new SyntaxError('Номер дальномера должен быть от 0 до 7.');
+    if(channel===0&&!observation.rangeInstalledV29)return finite(observation.distanceCm??999);
+    if(!observation.rangeInstalledV29?.[channel])throw new SyntaxError('Выбранный дальномер не установлен.');
+    return finite(observation.rangeDistancesCmV29?.[channel]??999);
+  }
+  if(name==='_asaSimpleReflection'||name==='_asaSimpleLine'){
+    const channel=args[0];
+    if(!Number.isInteger(channel)||channel<0||channel>4)throw new SyntaxError('Датчик линии: left, right, third, rear_left или rear_right');
+    if(name==='_asaSimpleLine')return observation.line?.[channel]?1:0;
+    return finite(observation.reflection?.[channel]??1023);
+  }
   if(name==='_asaDistance')return observation.isManipulator?readProgramSensorValueV20(observation,'distance'):finite(observation.distanceCm??999);
   if(name==='_asaReflection')return finite(observation.reflection?.[index(args[0])]??1023);
   if(name==='_asaLine')return observation.line?.[index(args[0])]?1:0;

@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/reviewer",
+  "verdict": "PASS_SCOPED_EVIDENCE_AND_PROVENANCE",
+  "scope": "Independent read-only review of the frozen native browser evidence packet. No product edits, browser replay or test-suite reruns. This is not release admission or publication verification.",
+  "observedAtUtc": "2026-12-03T14:49:36.950275+00:00",
+  "head": "44eceb5cf6cc19a838af5b51a99e3c6f6c9ed4d4",
+  "bindings": [
+    {
+      "path": "/workspace/scratch/1433fe7b14d1/studio-native-evidence/docs/execution/issue10-cloud/evidence-native/manifest.json",
+      "sha256": "7d806cb30a004a48756c7b35fc24e2f662e291413d21590669e71b42c2f933d6",
+      "bytes": 5113
+    },
+    {
+      "path": "/workspace/scratch/1433fe7b14d1/studio-native-evidence/docs/execution/issue10-cloud/evidence-native/receipt.json",
+      "sha256": "ae55522839b1f4ca721952ed4205f55eedc08d44e79fb29d8c1dfc49beba9469",
+      "bytes": 5153
+    },
+    {
+      "path": "/workspace/scratch/1433fe7b14d1/studio-native-evidence/docs/execution/issue10-cloud/evidence-native/README.md",
+      "sha256": "ba59ec2a3cf97995a140f95aa0fdd54d1d3b0ac0e8b96fa5403ecf3ff06dcaee",
+      "bytes": 6408
+    },
+    {
+      "path": "/workspace/scratch/1433fe7b14d1/studio-native-evidence/docs/execution/issue10-cloud/evidence-native/source-build-binding.json",
+      "sha256": "0e25a0d50cb928ea9b372b33e9626d638539ce0057cd89980d8442cdf1374371",
+      "bytes": 81857
+    },
+    {
+      "path": "/workspace/scratch/1433fe7b14d1/studio-native-evidence/docs/execution/issue10-cloud/evidence-native/responsive/raw.json",
+      "sha256": "7f39e02862cb70972b39e1493892a1a23d36797afd30ec3b4236de3e0f4ae78f",
+      "bytes": 661276
+    },
+    {
+      "path": "/workspace/scratch/1433fe7b14d1/studio-native-evidence/docs/execution/issue10-cloud/evidence-native/responsive/prepared-responsive-layout-v24.json",
+      "sha256": "e663ad39e99d559605a5d6e941f469ca86c95c155243637f060a101048daf73f",
+      "bytes": 113072
+    },
+    {
+      "path": "/workspace/scratch/1433fe7b14d1/studio-native-evidence/docs/execution/issue10-cloud/evidence-native/responsive/source-bridge.json",
+      "sha256": "210e0e9c43d1d559e4d4bf9a2edcb2f9de305d7720bcee040ce5b556dd2f0a42",
+      "bytes": 991
+    },
+    {
+      "path": "/workspace/scratch/1433fe7b14d1/studio-native-evidence/docs/execution/issue10-cloud/evidence-native/responsive/environment.json",
+      "sha256": "0378ee206d34547293bee9245a3d9e9479cc778a685654e0d74fb709d58fe0a9",
+      "bytes": 1031
+    },
+    {
+      "path": "/workspace/scratch/1433fe7b14d1/studio-native-evidence/docs/execution/issue10-cloud/evidence-native/responsive/canonical-harness.html",
+      "sha256": "40b3b6aa9f7c7cf20efea92b1e99197070d672714483c987ea1432ee1248dc19",
+      "bytes": 11167
+    },
+    {
+      "path": "/workspace/scratch/1433fe7b14d1/studio-native-evidence/docs/execution/issue10-cloud/evidence-native/scripts/responsive.cjs",
+      "sha256": "579242edceaf0b39d7d508bde27b121a26be7273481fdbac63aa42781dfb4976",
+      "bytes": 3842
+    },
+    {
+      "path": "/workspace/scratch/1433fe7b14d1/studio-native-evidence/docs/execution/issue10-cloud/evidence-native/scripts/journeys.cjs",
+      "sha256": "f10fc48788f3ec06d1bc3cfefeac63830a7fffd530f515681d20ef3feb36da13",
+      "bytes": 9232
+    },
+    {
+      "path": "/workspace/scratch/1433fe7b14d1/studio-native-evidence/docs/execution/issue10-cloud/evidence-native/journeys.json",
+      "sha256": "1d1efef3ea518f2d0d295f7eb38ebe342108e0dd4b83f2efd7df709989f739eb",
+      "bytes": 4053
+    },
+    {
+      "path": "/workspace/scratch/1433fe7b14d1/studio-native-evidence/docs/execution/issue10-cloud/evidence-native/own-project.asa-project.json",
+      "sha256": "bf7fdbcfee92a548d27fa5f37da5852d9ca5580e1a245825cd31fc996e5e9afc",
+      "bytes": 4678
+    }
+  ],
+  "verified": {
+    "manifestPayloadFiles": 29,
+    "manifestPayloadBytes": 1794423,
+    "manifestHashMismatches": [],
+    "stagedFiles": 30,
+    "stagedPathsExactManifestPlusManifest": true,
+    "canonicalSourceInputs": 743,
+    "canonicalSourceDigest": "262c43a9b31ae0a9e38c296b8e7af6cebb73923afdeddfa5f0cbdd025be13e63",
+    "canonicalManifestExact": true,
+    "staleSourceBindings": [],
+    "htmlSha256": "c4c308fa21e1b40e486e52a34b5e011f8d0d228a03564c6dd617cb277f70beba",
+    "htmlBytes": 12097848,
+    "sourceBridge": {
+      "from": "7dfb84163d2822e83e573729babe1a11630e0802",
+      "to": "44eceb5cf6cc19a838af5b51a99e3c6f6c9ed4d4",
+      "actualGitInputDiff": [
+        "qa/analog-sensor-v18.test.mjs",
+        "qa/editor-recovery-v17.test.mjs",
+        "qa/program-feedback-v20.test.mjs"
+      ],
+      "productBuildPackageHtmlChanged": false
+    },
+    "canonicalHarnessByteEquality": true,
+    "responsiveRecords": 135,
+    "responsiveViewports": 11,
+    "responsivePassed": 135,
+    "rawToPreparedKindViewportIssuesPassedExact": true,
+    "responsiveDerivedOverflowMatchesRaw": true,
+    "nativeScenarios": 6,
+    "nativePassed": 6,
+    "nativeCapturedPageErrors": 0,
+    "savedProjectSha256": "bf7fdbcfee92a548d27fa5f37da5852d9ca5580e1a245825cd31fc996e5e9afc",
+    "savedProjectEnvelope": "ASA-Robotics-Studio-Project version 1",
+    "savedProjectHasFieldRobotProgramBankCircuitLayout": true,
+    "initialAttemptPreserved": "4 passed, 2 runner expectation failures; repair only existing Stop action selector/assertion and case-sensitive project format name",
+    "independentDuplicateReceipt": "44f3892221a36d6a94e9e20357e54ecbb953d76951a07417a02de9223874cf1a",
+    "duplicatePacketNotRestaged": true
+  },
+  "visualInspection": [
+    {
+      "path": "screenshots/campus-wide-1440.jpg",
+      "observation": "Visible 10 x 10 catalog field, Python source observer and model/object panels. The screenshot confirms displayed content, not internal program identity by itself."
+    },
+    {
+      "path": "screenshots/program-narrow-390.jpg",
+      "observation": "Visible Python editor at 390 x 844; source extends through its own scrollable editor. This is not proof every toolbar label is fully shown or a physical touch test."
+    }
+  ],
+  "limits": [
+    "The raw native journeys prove the scripted visible routes and captured values. Full project-bank matrices are not rerun by these six scenarios.",
+    "The prepared withinViewport field projects the canonical harness verdict for required visible panels, not universal containment of every raw DOM box; scrollable catalog content may extend beyond the viewport.",
+    "The recorded HTML-download hash comes from actual native browser download readback in the runner. The downloaded full HTML is not duplicated inside this evidence packet.",
+    "No claim of physical touch, owner GPU performance, new firmware, full gate, CI, Sites parity, publication or owner acceptance.",
+    "No missing historical packet is recreated or reclassified by this new browser evidence."
+  ],
+  "findings": []
+}

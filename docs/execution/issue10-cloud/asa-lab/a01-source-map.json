@@ -1,0 +1,2175 @@
+{
+  "schemaVersion": 1,
+  "role": "A01_DERIVED_SOURCE_MAP_OUTSIDE_ASA_LAB",
+  "status": "PREPARED_DOCUMENTARY_DELIVERABLE_NOT_CANONICALLY_ADMITTED",
+  "sourceBaseline": {
+    "repository": "spikeal8-maker/asa-robotics-studio",
+    "sha": "a78241b344da053aeee7b893f5c2ac236753a653"
+  },
+  "targetObserved": {
+    "repository": "spikeal8-maker/asa-lab",
+    "sha": "50ba580652d08ef442408571dee607d2ad886aa5"
+  },
+  "basis": "Verified complete v3 package and exact public Git objects. This is a new bounded summary; private specification text is not reproduced.",
+  "scopeBoundary": "The pinned v3 source is a78241b3. Later Studio releases and current Issue10 work are separate preserved history and require an explicit delta map before any transfer; this document does not silently rebase the v3 specification.",
+  "counts": {
+    "sourceUnits": 24,
+    "sourceReferences": 57,
+    "uniqueSourceFiles": 43,
+    "targetReferences": 62,
+    "uniqueTargetFiles": 8,
+    "fields": 37,
+    "programs": 61,
+    "objects": 41,
+    "fieldRequirements": 171,
+    "acceptanceObligations": 67,
+    "productFamilies": 16,
+    "productRequirements": 68
+  },
+  "catalogIds": {
+    "fields": [
+      "campus-v24",
+      "campus-objects-v24",
+      "campus-maze-v24",
+      "campus-levels-v24",
+      "campus-arm-articulated-v24",
+      "campus-arm-parallel-v24",
+      "lesson-distance",
+      "lesson-push-block",
+      "lesson-ball-gate",
+      "lesson-shuttle",
+      "lesson-square",
+      "lab",
+      "multilevel",
+      "ramp",
+      "s-line",
+      "short-track",
+      "modular-course",
+      "line-network",
+      "line",
+      "kegelring",
+      "pusher",
+      "garage",
+      "maze",
+      "maze-2",
+      "maze-3",
+      "maze-4",
+      "maze-5",
+      "arm-articulated",
+      "arm-parallel",
+      "arm-articulated-long",
+      "arm-articulated-sort",
+      "arm-articulated-draw",
+      "arm-parallel-sort",
+      "arm-parallel-draw",
+      "arm-articulated-long-sort",
+      "arm-articulated-long-draw",
+      "empty"
+    ],
+    "programs": [
+      "avoid",
+      "line",
+      "line-analog-one",
+      "line-digital",
+      "square",
+      "keyboard-drive",
+      "pointer-drive",
+      "distance-stop",
+      "encoder-one-turn",
+      "drive-ramp",
+      "line-stop",
+      "led-blink",
+      "lesson-distance",
+      "lesson-push-block",
+      "lesson-ball-gate",
+      "lesson-shuttle",
+      "lesson-square",
+      "arm",
+      "arm-wave",
+      "arm-grip",
+      "arm-keyboard",
+      "arm-pointer",
+      "arm-distance",
+      "v24-forward-time",
+      "v24-reverse-time",
+      "v24-pivot-time",
+      "v24-pivot-encoder",
+      "v24-square-sequence",
+      "v24-square-loop",
+      "v24-straight-encoder",
+      "v24-straight-sync",
+      "v24-line-single",
+      "v24-line-digital",
+      "v24-line-threshold",
+      "v24-line-p",
+      "v24-line-pd",
+      "v24-line-stripe",
+      "v24-range-stop",
+      "v24-range-slow",
+      "v24-wall-if",
+      "v24-wall-p",
+      "v24-obstacle-bypass",
+      "v24-push-cube",
+      "v24-ball-gate",
+      "v24-push-can",
+      "v24-ball-tennis",
+      "v24-ball-football",
+      "v24-maze-range",
+      "v24-levels-encoder",
+      "v24-levels-line",
+      "v24-campus-mission",
+      "v24-slope-7",
+      "v24-slope-10",
+      "v24-slope-15",
+      "v24-slope-20",
+      "v24-arm-joints",
+      "v24-arm-grip",
+      "v24-arm-one",
+      "v24-arm-two",
+      "v24-arm-sort",
+      "v24-arm-draw"
+    ],
+    "field_objects": [
+      "ball-pool-50",
+      "ball-pool-70",
+      "ball-table-tennis",
+      "ball-tennis",
+      "ball-basketball-7",
+      "ball-football-5",
+      "foam-20",
+      "foam-30",
+      "foam-50",
+      "block-wood",
+      "wall-board",
+      "can-330-empty",
+      "can-330-full",
+      "can-500-empty",
+      "can-500-full",
+      "ramp-30",
+      "platform-30",
+      "pedestal-10",
+      "hill-30",
+      "arch-garage",
+      "brick-solid",
+      "cup-inverted",
+      "book-a4",
+      "book-pocket",
+      "book-ozhegov",
+      "book-a5",
+      "tile-straight",
+      "tile-straight-inverse",
+      "tile-curve",
+      "tile-curve-inverse",
+      "tile-cross",
+      "tile-cross-inverse",
+      "tile-tjunction",
+      "tile-tjunction-inverse",
+      "tile-diagonal",
+      "tile-diagonal-inverse",
+      "tile-edge-corner",
+      "tile-edge-corner-inverse",
+      "zone-start",
+      "zone-checkpoint",
+      "zone-finish"
+    ],
+    "robot_presets": [
+      "user",
+      "round"
+    ],
+    "manipulator_profiles": [
+      "arm-articulated",
+      "arm-parallel",
+      "arm-articulated-long"
+    ],
+    "manipulator_tools": [
+      "gripper",
+      "suction",
+      "pen"
+    ]
+  },
+  "obligationHashes": {
+    "FIELD_CORE": {
+      "FIELD_CORE:REQ:REQ-CORE-01": "e81558d8a5b3eff065824264aafcfd16d47a12316c9293dadaad071a82f8a153",
+      "FIELD_CORE:REQ:REQ-CORE-02": "c1e424c55acb6be6fd4f1c1ca593adebf7fe8e5b77cc438bda10f782045f606f",
+      "FIELD_CORE:REQ:REQ-CORE-03": "93e6e10a730ad2d142a6c3fb7998abebed54308f9ec45edbac09b6c87dd61b39",
+      "FIELD_CORE:REQ:REQ-CORE-04": "394d86dc0426f137872d09adb055e65763af1eb9c06eab9a39ee5ca1130a1244",
+      "FIELD_CORE:REQ:REQ-CORE-05": "b4d55a94a457cf9fd191f67380d69162e3c25b0b862eb931e9be65eb800e9262",
+      "FIELD_CORE:REQ:REQ-SAFE-01": "df262d9e8ce106c5f49335d551180d1fc4e9dc58b07f78b83a01619a63f916a8",
+      "FIELD_CORE:REQ:REQ-SAFE-02": "aff28174e9ccb22c4870feff62e7d546aff608c483c2fe067ac23dc719412765",
+      "FIELD_CORE:REQ:REQ-SAFE-03": "ad7f107e509848ecf517a31c00ccfe68681c05d846dc818302a67d9311975908",
+      "FIELD_CORE:REQ:REQ-SAFE-04": "c9f74cce3f04a923885b2f4d3eb1126c7bfdf8e536a2ce8b50dba783b3b64692",
+      "FIELD_CORE:REQ:REQ-SAFE-05": "6f9de6b1b4f5aed5777807e08c1c4ede2e9f1f5f318c44250cafb102232245c5",
+      "FIELD_CORE:REQ:REQ-ENG-01": "39af95c83605a1d92c284766122efedfdfca27f37a81fbb903e099005bcb21be",
+      "FIELD_CORE:REQ:REQ-ENG-02": "5d364ee868444f84b8ac400d5e261c77d251c11559be498927f3da8211310753",
+      "FIELD_CORE:REQ:REQ-ENG-03": "55ac1b5319c14c1086d8eacc67e365ec7f5e3f1a497f17803a6a9181f2c41c36",
+      "FIELD_CORE:REQ:REQ-ENG-04": "8b2f1ed7d3658d59688abccfda0c46e38e4ec74a6df4f1cac1694c6cb6a1cafb",
+      "FIELD_CORE:REQ:REQ-ARCH-01": "f7fe950fdb4c1e86382139302c131ea95a01d104f1129c9d9b15b175edbfaf68",
+      "FIELD_CORE:REQ:REQ-ARCH-02": "4f0697a37916f5ec68eb097c4b0f09873bfb276e91520fcce1074fcfd3ff7c36",
+      "FIELD_CORE:REQ:REQ-ARCH-03": "a0e35e211ee4771a16088b868ab976c940dee5d42e139b899f26075a756c5f90",
+      "FIELD_CORE:REQ:REQ-ARCH-04": "8ca0b272015a7b8f1b306ffe32d52ac5722749fb4630f238e65adb3a45310114",
+      "FIELD_CORE:REQ:REQ-GEO-01": "5576729264bfa80da5f46893df5433075f7a0e1c77c5ccf49db8fb06621512e8",
+      "FIELD_CORE:REQ:REQ-GEO-02": "d374dbcf3f41f1a9ae1ebdf7b1b9f8d8d3b4b79f984b042b34af5e5170b51bca",
+      "FIELD_CORE:REQ:REQ-GEO-03": "5b56bd4237cdb8f0ca544c84cf5f48f05f750a79a4c62b690887c23acf885998",
+      "FIELD_CORE:REQ:REQ-GEO-04": "888f51fabc4ee9f60e32e7dc46e1dc20ce21ff14d0ea3229955f81d70187e5fe",
+      "FIELD_CORE:REQ:REQ-UI-01": "003cbc2741e733e2ef4a60dbe518213f38e045b096ff9cf7e12ec498b1ab3078",
+      "FIELD_CORE:REQ:REQ-UI-02": "91db6ed81e56ecafa85538b82ed8bafa63e2038ddbfd0df71eefd833b914a2ee",
+      "FIELD_CORE:REQ:REQ-UI-03": "8f426c92548afa6673d5712600b93729a4ade9066aa474ec1173bad58d63fabd",
+      "FIELD_CORE:REQ:REQ-UI-04": "41595d3b929e98e69df73c8b6ba750172d51c434b35e14aa6c8d38c538b45cb5",
+      "FIELD_CORE:REQ:REQ-UI-05": "aae64514245cec4f4d201a9402d0d6bd6fb0fc1647fab14475e0d4331c1eba4f",
+      "FIELD_CORE:REQ:REQ-UI-06": "f7f6536021c12c4a0db28cff00417d81a145a6c13a606c68f78d20cd7a2ed68d",
+      "FIELD_CORE:REQ:REQ-UI-07": "189c49d1bff92fe777f8510d01b2a982617217f3679779ce0458f7a01a2a6812",
+      "FIELD_CORE:REQ:REQ-UI-08": "98bdbae19e33c14b9b477eaea2ff1f9ef957428337bdddfedfda989d8dff676b",
+      "FIELD_CORE:REQ:REQ-UI-09": "67cb9ea5f931b03f6b932851052000769cc40306484a6ab96b99b40c6e72247f",
+      "FIELD_CORE:REQ:REQ-CAM-01": "a39835dca5a63fd90fa6646c2a12cad8868603bccb91cbb1dcec5ff7a7f2afcc",
+      "FIELD_CORE:REQ:REQ-CAM-02": "9eb161ed9ec41672094ee56e864bfae1c07bc9a857e4cc70d8019f493e4b8786",
+      "FIELD_CORE:REQ:REQ-CAM-03": "24291d529c4c3d396f625464beff59a5f2b4d3ffabdf24912bbd420cde49e4e9",
+      "FIELD_CORE:REQ:REQ-CAM-04": "a919cfb221a35f4da2d5d275e8902c7d3e04e08244bb3cd1fe5e7f8fe342011d",
+      "FIELD_CORE:REQ:REQ-CAM-05": "64caa1a7cbfd2b8be8511179f085d02bf50ae93c1a09add9cbab5d717dd4bb31",
+      "FIELD_CORE:REQ:REQ-EDIT-01": "3b0b7e4d628ce17130f491f9219e1e8806e9811337104d69c67bf2fc8f796842",
+      "FIELD_CORE:REQ:REQ-EDIT-02": "ae7a810f954e2d4e96f787c02946ab983b6c26c93b057f00b45e4b0675a0152e",
+      "FIELD_CORE:REQ:REQ-EDIT-03": "2a16fc34c9a1879be12db9d73f158e1878f17d3fe0aa108f98176d379777cefd",
+      "FIELD_CORE:REQ:REQ-EDIT-04": "007201fa5a0262cb2f8710ce4a100b9a592f52906e89f7be5f780d1bc5f259ce",
+      "FIELD_CORE:REQ:REQ-CAT-01": "ae5f69f947b3f73af0b8991ea64e700a3acf43336dbd5fbb20b1a3e4826fc811",
+      "FIELD_CORE:REQ:REQ-CAT-02": "c35b1063aac3d2274c9c07e7552c62240830c0ee482cffd6cab2398184ba2c6c",
+      "FIELD_CORE:REQ:REQ-CAT-03": "37ce2b3fb618ab5619f69bbae4d2ffda47700c28f1e3c70ed0535a4a0b280873",
+      "FIELD_CORE:REQ:REQ-CAT-04": "dfba14a1248ede425e7f77bd4fd55f61eaf39c3769ba365f9675fa084f26e4e5",
+      "FIELD_CORE:REQ:REQ-CAT-05": "e22ee6e8728cdc6fe62377cdade5db59d17a0e279c1bc22948a8622d4763e191",
+      "FIELD_CORE:REQ:REQ-FLD-01": "612b11022caf72c6c1e958a38707e82c5d688965a573e9aa1b913edba49f4277",
+      "FIELD_CORE:REQ:REQ-FLD-02": "35a6f871c95eb92f33813bb7660e592a2c539ece72414a40fe819c06f9e963a9",
+      "FIELD_CORE:REQ:REQ-FLD-03": "1b5e2115bde0a6e60819a096ab8654c0a2d353bf35f0effd1e1f3e5843370422",
+      "FIELD_CORE:REQ:REQ-START-01": "7dab9e13c9c53fca4371241ee20b1adfdc3598e795d5791d1bda50c013990257",
+      "FIELD_CORE:REQ:REQ-START-02": "0d11af34931e4afe4fb07e28a3c867094c99cd8223c79ba935b3b68e4f2d884e",
+      "FIELD_CORE:REQ:REQ-START-03": "e3fbca48926702e716948d0441327977b91c5a0e4af072d1efd58a75e72f72e0",
+      "FIELD_CORE:REQ:REQ-TERR-01": "c0dda13af7a87e3eebc1eb3931ee9a1e859dbff7a543b754eee561d55c005303",
+      "FIELD_CORE:REQ:REQ-TERR-02": "a6df27d317b4e452ed4253258486116533327132084ed36c735d4da793565100",
+      "FIELD_CORE:REQ:REQ-TERR-03": "0096e39aa08188a5cff37efa70ec8fb75fe6ab80e306c8b0a63ffa3507f9af95",
+      "FIELD_CORE:REQ:REQ-TERR-04": "8ecf591d2fe093fc1de251b45c0f01f7bb1c665dfedc6fb7a05463dd9770e183",
+      "FIELD_CORE:REQ:REQ-ROB-01": "1b4e4dc799bb374f8e1cdc1b4d33bc6c78df0e877cb47da786614446d54e6a37",
+      "FIELD_CORE:REQ:REQ-ROB-02": "d2bcf0c9b3402e50f9ea88ad5bb06078e5958fcedcfc4882e233e390708d0478",
+      "FIELD_CORE:REQ:REQ-ROB-03": "facb0b9dabd1e9a932fac293190a7c44889baa066fbcad4d53d60e496a6c0700",
+      "FIELD_CORE:REQ:REQ-ROB-04": "b96d5c9adb3ad6ab89ccb423e8624bdf2476ee1f58a012f3296989ec08df87ff",
+      "FIELD_CORE:REQ:REQ-SVG-01": "6f69ab2fe835c64f82936bfa3f2ddb09132b5481257420efcce111cd03b8127e",
+      "FIELD_CORE:REQ:REQ-SVG-02": "a6f16c13220c76d02283207066cd27197eacc4ffa83a2dfa74e0e67114d71449",
+      "FIELD_CORE:REQ:REQ-SVG-03": "515e3c036dc0f4ff56a6c25a92651c739e0f0a6e1447d812505d0bb7db87d2bc",
+      "FIELD_CORE:REQ:REQ-SVG-04": "97af83b9787826a90fd00850d43062e90bb24424c3a5b96f94d4f042d8088b90",
+      "FIELD_CORE:REQ:REQ-SVG-05": "3a924ee7fb287b745f8d1aaf5aeff505a8c9180f73a2aea8cf48c23c623694cc",
+      "FIELD_CORE:REQ:REQ-PHY-01": "d7eb54a1dd36d77b8a335b198567683e8218cf4e8db9af9b94c55d92e97278dd",
+      "FIELD_CORE:REQ:REQ-PHY-02": "a3a4c7b31c1918282a4dc56b01b69d7dedb628dd780f9c1c6d40de1c00e15c3a",
+      "FIELD_CORE:REQ:REQ-PHY-03": "50a434a4a632651ac1dbb72edd4c85195e6853bd9310a740a043ba43b8e6b775",
+      "FIELD_CORE:REQ:REQ-PHY-04": "1376ed76e57c04169faf6f54588b628456312f4918fc8ec0e58b5f8568cb97a9",
+      "FIELD_CORE:REQ:REQ-MAT-01": "7e51386bdca0833d7d6634dcf4d02e1d909c92416d5336473aeca309855e9f42",
+      "FIELD_CORE:REQ:REQ-MAT-02": "71b8f633889d8e5b36350648b27038e398914deebea57475179189fd572a5a81",
+      "FIELD_CORE:REQ:REQ-MAT-03": "69b0ec535ea7d3a1ad9bbcdf51a726bdf5150897b6726a59c796d5ec6d0a06ce",
+      "FIELD_CORE:REQ:REQ-CAN-01": "1f6d100730530969e1152bc9e828fd04fd770901cfc239831344f94491036357",
+      "FIELD_CORE:REQ:REQ-CAN-02": "37952c57c15046cba5cb2346c311680172c7e970d8308120e3c2c0cced04daff",
+      "FIELD_CORE:REQ:REQ-CAN-03": "7c1aebda04f2883928a46aaa0df9044af2cee69254efaed794f984b502f80100",
+      "FIELD_CORE:REQ:REQ-DRV-01": "a26d73b08006a90e56864483c23ba1d7418cb39461be9867906752a8b34c53bc",
+      "FIELD_CORE:REQ:REQ-DRV-02": "2ca959b4ab8f3d61e8bea93e9815421869dff26ba79a6443b9e567c5070657e6",
+      "FIELD_CORE:REQ:REQ-DRV-03": "3b2b733e14c63247544b1b3c587a76666ef1f0ecd2924bc8c10f0ecc05f06bbc",
+      "FIELD_CORE:REQ:REQ-DRV-04": "1d6b0cc2a3a781c33633a89bb2be1598424fe67dfb98db2722451847eda52a7a",
+      "FIELD_CORE:REQ:REQ-DRV-05": "a604484af8ed0d4298c0fc7a3a0efb2db31a33b3f442d154c42be4958fbb02e9",
+      "FIELD_CORE:REQ:REQ-TIME-01": "3f563e08237904241bdc61564157034cf1632dcd7276036d4325209454fa9b2d",
+      "FIELD_CORE:REQ:REQ-TIME-02": "97471586d52969aaa83f248a8147ab7fa9814e332ceff1f99d851133db601e67",
+      "FIELD_CORE:REQ:REQ-TIME-03": "ee69dcff97d8331fda43d286656e09ee29ae507a5dc2e93ca573aabde937635a",
+      "FIELD_CORE:REQ:REQ-SENS-01": "5f8b879b5f3b7eb3145837828cd0a67b04450b7a1ebaca4d2108601bd6538a2a",
+      "FIELD_CORE:REQ:REQ-SENS-02": "7809c62ab6640360857ff90e02eb2304355988b7f626b0e49fb19f423a38fead",
+      "FIELD_CORE:REQ:REQ-SENS-03": "049e68aefdcdf7c6bdbac26c9265a963b2bead3d96f93f3c86d69aa6987bd1c8",
+      "FIELD_CORE:REQ:REQ-SENS-04": "be1bfe29f227e21017297bac33c0495cd9f1d133fe425f097d8c6dc427a3546d",
+      "FIELD_CORE:REQ:REQ-VIEW-01": "5eae288a8547402547f3b05555d669e8480defe3ce15baa1e22acfeaee71e359",
+      "FIELD_CORE:REQ:REQ-VIEW-02": "42fa1e2dda83afd05e14ae7280b4d33c724680354db6a0e7827691ce8e1da551",
+      "FIELD_CORE:REQ:REQ-VIEW-03": "42a1dd8b694cf9df8bbaa05f48a6090c914980e91e496ca148e86100c2c18388",
+      "FIELD_CORE:REQ:REQ-RUN-01": "f3282c5e7cd50bcdbb9af6dd155371566e5845751466441168c753a237fe317c",
+      "FIELD_CORE:REQ:REQ-RUN-02": "191c71a12c4081dadc05e4b40c68a4b2d1236dbbbfa179f77ab9bec4723e8e8b",
+      "FIELD_CORE:REQ:REQ-RUN-03": "f1312fd318b158e5007e0014a14054e78fcb8a1eb7b3180a63ef660df7f726fb",
+      "FIELD_CORE:REQ:REQ-RUN-04": "b584db086868e74aec473a00e3afeda227b5867dfc8b58390f49939b2a49bff2",
+      "FIELD_CORE:REQ:REQ-PATH-01": "0a9b4375a6bdd32d2d0e9fe4033b9618cbddbddc1acf2b5e8e549650965615c3",
+      "FIELD_CORE:REQ:REQ-PATH-02": "d12876fa40f9193e1823e3e0a5036ebbfe98520642d62588cf9a143f3dc83d67",
+      "FIELD_CORE:REQ:REQ-PATH-03": "6e10c4a4807ac18d6a6f7c761a10e5f2368f4cec52fc047ea14974cdfeaaffa7",
+      "FIELD_CORE:REQ:REQ-PATH-04": "f5dc70b9068a106de9e9837229e0166ff08d2960864ea3b427950e52f9b3a410",
+      "FIELD_CORE:REQ:REQ-COMP-01": "73739ac2911e0bfb59ce20e345c4cd6a5ab2f360d29b0fe19d5933bff52c3278",
+      "FIELD_CORE:REQ:REQ-COMP-02": "38f95b673bdb73055eb3b1d66b884a55a35b0b813ac8c7b162a3283b9d5a8c7d",
+      "FIELD_CORE:REQ:REQ-COMP-03": "bd4a130645ae2c0f52adee25d027cf18fd554390f3a64b454a9c2046f1023ae7",
+      "FIELD_CORE:REQ:REQ-DATA-01": "58a6632b253fdd8d429165201c708b2357032dd1082993222cc343f461cda921",
+      "FIELD_CORE:REQ:REQ-DATA-02": "dcd9a56f3bbfb1a3775d54a178b124a690cff8f1495f77f4908d78bbfec5c42f",
+      "FIELD_CORE:REQ:REQ-DATA-03": "01873737e26280dbc63b0d502b24e610bee78aed3d35ea81e7cc181cf3972401",
+      "FIELD_CORE:REQ:REQ-DATA-04": "24b1664f7d4ce93c284a5d845e3052668c8d6918c6eced170d79f96235799c6a",
+      "FIELD_CORE:REQ:REQ-DATA-05": "454609ef770baf09de92e7dc87cc915ccbf4e164e1992424bee5ea784b51a8a0",
+      "FIELD_CORE:REQ:REQ-SEC-01": "442d20415495e9681af9eff9e100461b4771520ab11111dca996071577bd2ccf",
+      "FIELD_CORE:REQ:REQ-SEC-02": "856d2a32e2db2beadbc1846b90216aa648bcde49950446e7f14f59e2a02d11b8",
+      "FIELD_CORE:REQ:REQ-SEC-03": "ee8fe81009fcace54c302924ac84170eff5be3cf546929ace231206babc5a630",
+      "FIELD_CORE:REQ:REQ-SEC-04": "cd25940dbe690db8e515994966d1ae709602ac684d98f0f3e3f9f0220cfa61bd",
+      "FIELD_CORE:REQ:REQ-PERF-01": "167d0b51432e36cd5c282e514f61dabd5f4ee481e5e812854412cf7d867a8bda",
+      "FIELD_CORE:REQ:REQ-PERF-02": "4345797e9c662bd9af521b3c252497acf382c8e93ad3c51588b282e15d7ff495",
+      "FIELD_CORE:REQ:REQ-PERF-03": "2912ae920d33aaa8f57544a550dc74b680185f58d152ee05ec2c4585fb1fa7fd",
+      "FIELD_CORE:REQ:REQ-PERF-04": "b0bb9ce2a830a2a8bef162700a482d98966036b7d8172cf1f596af81a361b379",
+      "FIELD_CORE:REQ:REQ-PERF-05": "be58bf4ddca72e016898d675583513a11eaabb4dc0946792395e308c967296dd",
+      "FIELD_CORE:REQ:REQ-DEL-01": "86fec90769d73299ca9cce2b882c598a6949d2179f15f996294605544a13219d",
+      "FIELD_CORE:REQ:REQ-DEL-02": "92de6ee47f92b8bc4d22351768e4f2edda46324b002b30b373405a164131cba2",
+      "FIELD_CORE:REQ:REQ-DEL-03": "fecc8cf9ffd1d8439baebee2d982a1465324c1a5e122a9c7dd364b2eae5f83c8",
+      "FIELD_CORE:REQ:REQ-DEL-04": "9bd964a20a633f667bfc21d8463d08555b4ff76ab0c2dc120eced9d1ab0a1d5a",
+      "FIELD_CORE:REQ:REQ-TIME-04": "add2bfb58ce64d6509c8eb96c99ed5c8f492cfa3d2d8a478c08a52136b0551ac",
+      "FIELD_CORE:REQ:REQ-TIME-05": "247640bfb2483027e4901ff9c18a798079d2fca5bca1533a83b4e21c62754478",
+      "FIELD_CORE:REQ:REQ-TIME-06": "c02a9c2306b26ae715c2c47e92d9c16431954293c2b88eb676cff0cf52254473",
+      "FIELD_CORE:REQ:REQ-DRV-06": "83de9a8d71ba25c4d7d0929847033bb9f9a432f291e94fd2b7446a853ae7cfa7",
+      "FIELD_CORE:REQ:REQ-DRV-07": "75aeac707ef5481fc4697d68373c906022b96e0a7465fa8f14d747eb4b890e0c",
+      "FIELD_CORE:REQ:REQ-STATE-01": "af546d9c5ce9309c3bdcf60c2e12b9377b2bef6554b0c36af2a9de21d248849e",
+      "FIELD_CORE:REQ:REQ-STATE-02": "5ca3fa9ec797ae2aa840e302e1f9715cf0bcb74c610c397f8295639ff32e0a27",
+      "FIELD_CORE:REQ:REQ-STATE-03": "fd19916b2097e7032ed51eab42fbb2d7578776c64b2e2b034d3b206b9d0cc519",
+      "FIELD_CORE:REQ:REQ-PLACE-01": "89bb3799fc0f46872728a8293b06bd194e8c695de0a376938b190e7b5ad65c22",
+      "FIELD_CORE:REQ:REQ-PLACE-02": "44ad7083d31a6594d9abea48a1253203eaccd6ba538e99c5cd75ed8285093cad",
+      "FIELD_CORE:REQ:REQ-MODEL-01": "4819ad95eba2c936ded7a7d16a0330c6d393865e41c0a57b236f8183ebc224c6",
+      "FIELD_CORE:REQ:REQ-MODEL-02": "bcfd8bb98cb3e63c0834a9c07c5f6b245407d05d0e1d4c02e04bc49116cd8718",
+      "FIELD_CORE:REQ:REQ-ROB-05": "62025ac9549f61d07e52adcc80b068b5bec49f14759e2db6ba2c665e33ebf612",
+      "FIELD_CORE:REQ:REQ-PUB-01": "01eb3c564c57d59c2bc3a34d0af48bf41b324374e9763268d36e8847ac5ffd42",
+      "FIELD_CORE:REQ:REQ-PUB-02": "2c434212c8d042dbef237b09a9eef19cc58e979bcd1bf935c892f6eae7194fcc",
+      "FIELD_CORE:REQ:REQ-IMPORT-01": "cecfd688fc0cba07cb0cb9bb658ad5a5cd0c3d5926191264072a4544578b208f",
+      "FIELD_CORE:REQ:REQ-IMPORT-02": "e6592a75f7329b0a31773ceedde7c30b1abff3ea1e933b2924ec1d323ba7e77b",
+      "FIELD_CORE:REQ:REQ-CONTRACT-01": "a9e2e0ea9cb6c00c3d51a38a21f32003922b6ae7cdd75f7c317d5cdba4beccc7",
+      "FIELD_CORE:REQ:REQ-CONTRACT-02": "f9a1e43fcec2dde9a2cc5cc16a1c7e4b8c35dcfbbf8471b877f3356b9628583a",
+      "FIELD_CORE:REQ:REQ-LAYOUT-01": "93e4099227f02c3df526be1dccb7ce84bcd5631ac8eac5c7ed859ce502c79e68",
+      "FIELD_CORE:REQ:REQ-MEASURE-01": "b6af66e09ca5ba2e109d4976fd11698f7a46841ae6db9e7c54cc808d7116c99e",
+      "FIELD_CORE:REQ:REQ-MEASURE-02": "e3ac9c81228a9b471ba6c3fc7b8c1b391674261b2a538a90f5d038d864139ddd",
+      "FIELD_CORE:REQ:REQ-MEASURE-03": "edc98606c881871e62920af0bac819d185d56803a8f788da15a525535529e322",
+      "FIELD_CORE:REQ:REQ-MEASURE-04": "4825b0a826e9406f8474dbc8d5e0d369e060943f9f9baac1d1ab31e378c24b8a",
+      "FIELD_CORE:REQ:REQ-VERIFY-01": "4e24fee2a4e8d4581ce8a9d1132577a1d3843613ed38a78f7659400b566db402",
+      "FIELD_CORE:REQ:REQ-VERIFY-02": "91b9de71344813ed3f7e8d722588cc7d9241d1ae8104c670fd94654853f0b558",
+      "FIELD_CORE:REQ:REQ-VERIFY-03": "dc782ab9a37a9bd95de2b23acf62653836aae8a3758beb61859ede2c096adddd",
+      "FIELD_CORE:REQ:REQ-VERIFY-04": "6b4625ab3c63736f214673067c80b09586d300e8acfcea0cff64109d5301ffe7",
+      "FIELD_CORE:REQ:REQ-VERIFY-05": "60081c48e86f15d111e6d25a5875ec3c0257a922de244dae1900571332f9c4ff",
+      "FIELD_CORE:REQ:REQ-DEL-05": "48597a88e9101e6dce2aeaab3c87192ab4bca85052185abdb1f354b7c88d37c6",
+      "FIELD_CORE:REQ:REQ-TRACE-01": "29a356f8e567da54bb2ca9d7e7acb6e3cc27e0d47c6263a67a5d6d13662d5e6e",
+      "FIELD_CORE:REQ:REQ-MODE-01": "1d464106315dd19b9bb08aaa2041654aa665cbec027458366b50afb6878dc507",
+      "FIELD_CORE:REQ:REQ-MODE-02": "3a32cb243b9b56d12b2c5ded0f6e453ff3cad8e8080dc13905c92822ddb0936c",
+      "FIELD_CORE:REQ:REQ-MODE-03": "9d54bca095a6bb1f48daf9055f1d4cf6c29ec62188daa344021b59d62adecfe8",
+      "FIELD_CORE:REQ:REQ-MODE-04": "fee608c9f26cd009d5242873f7eed3e563424266dc9dd8d2d096f188d851fbca",
+      "FIELD_CORE:REQ:REQ-MODE-05": "24d5ea6f53b4807b7ed56f80e128ebea79d8d3d8b9c06eb85db9409a02b45a63",
+      "FIELD_CORE:REQ:REQ-MODE-06": "40557aca956020de51fc9a164d3fb1861d06230d9ee53aba3c45d2ae04c27260",
+      "FIELD_CORE:REQ:REQ-MODE-07": "2f1918b87a13864cebb64ddec6449857b6fbb58cb7e972ecc3fbdf5a7605ceb4",
+      "FIELD_CORE:REQ:REQ-MODE-08": "6e04eefb89d005fe4b5680a9fd3c2f40c7c342fd9fee1ea5ef42808e1811c5a0",
+      "FIELD_CORE:REQ:REQ-KIT-01": "6dc7554e0ddfff2f632c7bfc276fe62edc2798a048dd4f841d7081633cd8f19f",
+      "FIELD_CORE:REQ:REQ-KIT-02": "11d48807092adab2c3b959cbaa5166ff52b730dd5f4e3206b55e78bbffcba730",
+      "FIELD_CORE:REQ:REQ-KIT-03": "1b294af463e2f7deac4fa8168e70b242b57131c0afc4245e00c87ad86b9f5c94",
+      "FIELD_CORE:REQ:REQ-KIT-04": "8d5b8adb55388beb2e470ecc582e09ee0b60bf467484ee732449b4315f348bf0",
+      "FIELD_CORE:REQ:REQ-KIT-05": "442ec9645ec2bf7b543328dea44732f33ca4ffb93cd16354be02471a9153f0a5",
+      "FIELD_CORE:REQ:REQ-KIT-06": "ad609e5f145cc29a771b33e19d8a0e5b4d3c961a2cff8756505521213870d58a",
+      "FIELD_CORE:REQ:REQ-CMD-01": "9cba27a2e6b2f1c4fc1197574adac09835d4e5e940d1756000be817722ece425",
+      "FIELD_CORE:REQ:REQ-CMD-02": "7ce1cf70de267622cfe78e6e36f9fb0d078b68d434c30717baa66a29d98c1a4f",
+      "FIELD_CORE:REQ:REQ-CMD-03": "3f7cfd0ebe5fee260850d82c4761bfbe569912761b6be91b5ac062e0d77e8f63",
+      "FIELD_CORE:REQ:REQ-CMD-04": "0f20f9db05c4ce012e61efb304935d19a5bb1bc7791e0e4be13ed776b06564f3",
+      "FIELD_CORE:REQ:REQ-CMD-05": "142f9c167b214d88808f3cea806da41f9dc27d41086be5b39e9aa004714f1ec4",
+      "FIELD_CORE:REQ:REQ-CMD-06": "e92bdb40cdcf76ac1fc53e9fddf299292eb40c46c6463621145cac4685a40175",
+      "FIELD_CORE:REQ:REQ-CMD-07": "a94abcababecdeed4fd6f39c3d0b8dd6f518a05658cfd055e7613047edea641c",
+      "FIELD_CORE:REQ:REQ-CMD-08": "5dc7f682569f22b36a892eee8dbc673bf0e3a6e9e8d3fe73a79c7e083df8fc9b"
+    },
+    "PRODUCT": {
+      "PRODUCT:REQ:R-01": "7adebbf71a603422b6c22d685c9df1cce601f6b08e4f6a69584d8b4a2f4e1ce8",
+      "PRODUCT:REQ:R-02": "de1a6acdbeab3f6c78492f3be3bf4ba12f331aaaede1554b326acfe8d9386601",
+      "PRODUCT:REQ:R-03": "678c584ec58b0c24f19a1a28ee7194bb8a3730cfe60b5d863b0460e0ee3b61bd",
+      "PRODUCT:REQ:R-04": "5267ac0bc06d53166e45b44c31e4c9a7fd1e36c9acc4b8d17dfac68cf0d978fd",
+      "PRODUCT:REQ:R-05": "19ec0586da7322df3d05eb2f4bc1f4c105d2bacfd4415b34223c44ebac843d37",
+      "PRODUCT:REQ:R-06": "c5c3e2a77c5ec42a33c1d65daf87b44b1ed99fb51ef25bb194c0c59536e63c87",
+      "PRODUCT:REQ:R-07": "d72fe2230b8ebd5ceb5fc4df53bad4720155d28a5871ce74f5cb6863f2a07b27",
+      "PRODUCT:REQ:FIELD-01": "c31c0dc44c13504133843c9b358a374fb160870d4304a72ffb4578f463bdcf1b",
+      "PRODUCT:REQ:FIELD-02": "0474532cf633a45b09455f415816f1a227918268518c7b62cb2f3242fe9b426e",
+      "PRODUCT:REQ:FIELD-03": "47a662d7b4c651d791e679167edcb6ffb8184eaa058799e537a6b5098e3a35b7",
+      "PRODUCT:REQ:FIELD-04": "f1b26e4d7836a659b10e316ac41ae34d0d726a5d4e53451be00c0f8d4ad67776",
+      "PRODUCT:REQ:FIELD-05": "dc542348872465f08a27d95628bef26389105beabbf165794169de6cc514a5e1",
+      "PRODUCT:REQ:SEP-01": "47093d3cc06b644012b045009c464db8b8a610033e44e00ee30b0c325aa4ceb0",
+      "PRODUCT:REQ:SEP-02": "6e76959311c1a2dab5641a9e20a8f7b789cd287e2c1763c348680ee8c6c216c4",
+      "PRODUCT:REQ:SEP-03": "a0b757a114f532e3aa3a73d321074ca628be570de19c5117dd78c33b4defeab0",
+      "PRODUCT:REQ:PERF-01": "ec601b33fb8d7577a7034cd90ebe8907d7ec365454efa69a65ee62d13d200baf",
+      "PRODUCT:REQ:PERF-02": "3c3bb9ffba97085dc7062336129d49791bf82f67c36fa37f7fd85b4c0fe5e238",
+      "PRODUCT:REQ:PERF-03": "3eb943d6db37d1656137faf0b82445fb3336634f90c439e4bcd139b2a1cbd13a",
+      "PRODUCT:REQ:PERF-04": "dd3823ab528fbc209f6f8e50613b7d54f6d47ebd50e8258ffc8cc54d93e2048a",
+      "PRODUCT:REQ:PERF-05": "5e77afed0edba85feb6089ede34967f6db43c30c6debbb27e1f685cfbb6786e7",
+      "PRODUCT:REQ:PERF-06": "a6827ef312f809b80dc6d590639fc2da2bf874f5b0d2354c7d886398b71f23b2",
+      "PRODUCT:REQ:PERF-07": "981c07d0723f92c7b7543cb9bcd8267b63368309d6267122f19cae435cd7a3e9",
+      "PRODUCT:REQ:VIS-01": "6ed8a5479979d6ad1e52fee4b5a75b9bdc7bf261d69f51bb165e5e9c9edfdc8c",
+      "PRODUCT:REQ:VIS-02": "d56ac0ae0b62176b37ee3dcd7b6265a4e6cc6aeacfee7af8a0d4b6b20a02fe91",
+      "PRODUCT:REQ:VIS-03": "916142c26f81e61f27c481993ec47381e2466f5169c57cac3e40dfebd0938443",
+      "PRODUCT:REQ:VIS-04": "f9f88fff477bc5d98dd86a90277036eeb67d56844f1ae6a9337bc72bd24aa010",
+      "PRODUCT:REQ:ASM-01": "1f5b4bda498a9b728ffc0b461b022ec0d5fa3f144894ffd8e93eaa589bd4f99e",
+      "PRODUCT:REQ:ASM-02": "ed5215ee1dc5686ee682e55783abcde77d6bdfeb69cb104a622bbaf7cc7c1536",
+      "PRODUCT:REQ:ASM-03": "03ec4cd3979932eb9b290f6ffce0de9d75d6b103d053b9005b3c04b5a66391a1",
+      "PRODUCT:REQ:ASM-04": "87e50fab94ab8fdad96e1d627830712dddcbf8736ec0f0189a9496ec756280ef",
+      "PRODUCT:REQ:ASM-05": "7532f105889a44bd348dccc335ed7aa429fe301a9e5c3ca4aa4e7a0923944765",
+      "PRODUCT:REQ:CAD-01": "0695c6b1ad5e144e5b0570c8382c3845983897dae113d616f27f121ae9509bfd",
+      "PRODUCT:REQ:MOT-01": "1f1225030109885e77aa3a496081a0851db148989acc01d12cba73f014b917a5",
+      "PRODUCT:REQ:MOT-02": "2c984ee0c9d3aea69d4b28de660ab384694f8f652fbc40c97e4b3b7c25a3f903",
+      "PRODUCT:REQ:MOT-03": "458d9a5a619cf6d5618bc7aa9966b554b8e8b0a35afd9ba173eeffa55821a601",
+      "PRODUCT:REQ:MOT-04": "28c788e5d17cdfc64183c1ad78ef4340ea6d56aa6a279716d5be2174fededa5a",
+      "PRODUCT:REQ:MOT-05": "76d620c038b00e8c9ef487ba14bee24bdcebc40d7ee473f45779e3986cb81734",
+      "PRODUCT:REQ:ARM-01": "236c05aa4faa9245b3fb6abda6dbef1445e9102056609e247c429f23c32f58df",
+      "PRODUCT:REQ:ARM-02": "9e3559c6356b8f4cffeab09ddbd701b76eab0dd73ae9f253782c536f26ce259f",
+      "PRODUCT:REQ:ARM-03": "d0b36350eccc874592aaa477633ed35e154746715d795b86b7f55545e530f898",
+      "PRODUCT:REQ:ARM-04": "c9c21036d4c24428637d7e6d9ad45d23a5ea38ecf2bd8b38d1cc1157323150a0",
+      "PRODUCT:REQ:EL-01": "5e020bcfbd48a0c0c85ed8715489c9194a7cd9f3cd482ec9d69f54986ccb667d",
+      "PRODUCT:REQ:EL-02": "f7b70d101bd46ac44799f9503c52d9a0762a952852a11edd7779d69a680e2ce5",
+      "PRODUCT:REQ:EL-03": "9d194fc01811335146aea8d61583c6dd4d2d7ebed4e755f5fec5cf2b374e6eb9",
+      "PRODUCT:REQ:EL-04": "b08ed7506dc5b79b70df13a3367ee363273ea7248f5a4cefc0037f1021fddd90",
+      "PRODUCT:REQ:EL-05": "92ddf6ceac3f04c4050f0f5d2370f89d63b5103730ff07034bb93cac872df1ca",
+      "PRODUCT:REQ:CODE-01": "4dc113cd889be75a5b09b0466f988ab64092504e0cad7d6d8999e5437c8d95c8",
+      "PRODUCT:REQ:CODE-02": "477121ba655a537a2c762f17e2c9223949079338730e573b866ce6fdf980d4f0",
+      "PRODUCT:REQ:CODE-03": "80563e707801853d268387882c8ff6e1c57a6b82fd73916d48e96095e2f76ded",
+      "PRODUCT:REQ:CODE-04": "97d5e1f633d2cae642889d8baa61802810e5f4d5b1ff1cd5b542429bbd782aab",
+      "PRODUCT:REQ:CODE-05": "6f6e543926645ac8850a384092b5397422e82455e675b751566a8bbc45002354",
+      "PRODUCT:REQ:LANG-01": "94f33faa3b0059b99794f69220f75c7eadb6b72ce49c48d507edb90451a5c12d",
+      "PRODUCT:REQ:LANG-02": "febadf6c4b5227611aee26c09d2dad0c37bf4cc1d6825b5349f5583520ad4892",
+      "PRODUCT:REQ:LANG-03": "6cdf0db1234d85a0cd2eb87bd2cfdb4557eacd374d67531b2f42f907df9b8f10",
+      "PRODUCT:REQ:ACL-01": "570f16a35ae19ead123712cf7a8c9eaa7bb6ce91c5c29a30d9ccd9108ad32eba",
+      "PRODUCT:REQ:ACL-02": "d1d6fe9dda561d8397aad24d12a7045160fe9427a3289b4723c753eedb74ea52",
+      "PRODUCT:REQ:ACL-03": "76dbc7271d014db9b74700fb60a9dd1e8664e5a320e074581d0f5b146f5baa22",
+      "PRODUCT:REQ:ACL-04": "6130fecc2aaaf2bcc9ec9d2616fba6c5b228721c5361bbf3a9e6eef72244487e",
+      "PRODUCT:REQ:HOST-01": "45352e72068d88997bf567933db81206707cad49f6c451c06ee3f544a20a83c8",
+      "PRODUCT:REQ:HOST-02": "bab3a3430fc35083f04736c3459fa1f521bc9c102fea6b3a04d63152a3f7777f",
+      "PRODUCT:REQ:HOST-03": "84004ea0d44aba04022abee3ce39c9459b174ea6e8a9e518db6b879c71a2a4af",
+      "PRODUCT:REQ:LOG-01": "796dae0e00e683564ac454ea598cbfa551c6fa1d5416d6728393c24e2ec78e22",
+      "PRODUCT:REQ:LOG-02": "aa52f7e120cbd9ee2830182eda15ab81404d7ea69faf460a130bf6e3a8e50425",
+      "PRODUCT:REQ:LOG-03": "5f46c44d762709f8c0cba321948f6f4de4603c28216d8dee79159c81103ca4e5",
+      "PRODUCT:REQ:LOG-04": "4400c7742e02f30f50f800c321b74cc616f76dacbf945bc41ad3f74df9ec60bc",
+      "PRODUCT:REQ:INT-01": "61a47a558102ddb83529053e04d4ee8168df7afaf4468070360d37509a9a57ed",
+      "PRODUCT:REQ:INT-02": "27a4f009ae5eb4bdea019f72281c05773576f2f76205fcef1a9b5311e3a8a635",
+      "PRODUCT:REQ:INT-03": "2f65ee20c8a17c8cbbf700cecd0e2a799a622b1fe8853ad5498549d2476bbda2"
+    },
+    "PRODUCT_FAMILIES": {
+      "PRODUCT:FAMILY:ROB-01": "7135b174e760b6a5a5c33f0b7e7274760942b4da0939e132ab8ed1836073eced",
+      "PRODUCT:FAMILY:ROB-02": "5e4dfe283aaf2379d0e3459e2c1e5b8beba0f8e34b1232117a0be923b893c95d",
+      "PRODUCT:FAMILY:ROB-03": "a3c8d2f00335b561654e3b683b35ff91d4aed0e963dd2761f024f52310575c97",
+      "PRODUCT:FAMILY:ROB-04": "de7101a5cb8c68a19b14c656f5e73e3cd4640c9399bbb4970e5e2654636a7007",
+      "PRODUCT:FAMILY:ROB-05": "591e8b6d15c58fa1fb892a6576ffd6d576cd1ac5dc224ae9505f9d59ef570614",
+      "PRODUCT:FAMILY:ROB-06": "0cb0c6a5ac1a5a37b38af6bc524095d812c91cd5904943c3a250868d06f70400",
+      "PRODUCT:FAMILY:ROB-07": "2378967f02d9838dfce0939d0beb4b36337c11a46cea8c4e3794e78cc43d60fa",
+      "PRODUCT:FAMILY:ROB-08": "eaf2042c3ce1ed4e34a60e5f21ac3e486c993405533f729ca18f33a653635b98",
+      "PRODUCT:FAMILY:ROB-09": "0694b7f4e58d96d6b3fc1509851b17d5be7ef3949a906b68d55610f568732305",
+      "PRODUCT:FAMILY:ROB-10": "a2dfd6739fa4f0615bee919a8efe6cc3cab840b2781808ef41073547fc8907d0",
+      "PRODUCT:FAMILY:ROB-11": "24c71ed226b1ce6d0b2b2b7a92183054e230198731fbb33a8a86888fcf7896d3",
+      "PRODUCT:FAMILY:ROB-12": "47d6f1d4cda39899c8581de17b0d371a97d5d0599196fba9eefd2a3b903dfc84",
+      "PRODUCT:FAMILY:ROB-13": "9f347221c4b2571b16e444af804e8d0484b3ce1c830b166c047909ba08067df9",
+      "PRODUCT:FAMILY:ROB-14": "2843eda758b187ab4def063527defda4b2e58af6ffaee17086d981cdaa6e6241",
+      "PRODUCT:FAMILY:ROB-15": "cc86d89ce8a4dcb56a6367def3134285e66a4ba81a4a498f2ca8af027e84057c",
+      "PRODUCT:FAMILY:ROB-16": "010b1639fb6d442bc443e91584507a726e69460ae1722dffb36c4da46e503a81"
+    }
+  },
+  "acceptanceObligationIds": [
+    "UI-01",
+    "UI-02",
+    "UI-03",
+    "UI-04",
+    "UI-05",
+    "UI-06",
+    "UI-07",
+    "UI-08",
+    "UI-09",
+    "UI-10",
+    "PHY-01",
+    "PHY-02",
+    "PHY-03",
+    "PHY-04",
+    "PHY-05",
+    "PHY-06",
+    "PHY-07",
+    "PHY-08",
+    "PHY-09",
+    "PHY-10",
+    "PHY-11",
+    "PHY-12",
+    "PHY-13",
+    "PHY-14",
+    "PHY-15",
+    "CT-01",
+    "CT-02",
+    "CT-03",
+    "CT-04",
+    "TIME-01",
+    "TIME-02",
+    "TIME-03",
+    "STATE-01",
+    "STATE-02",
+    "PLACE-01",
+    "ROB-01",
+    "DATA-01",
+    "DATA-02",
+    "DATA-03",
+    "DATA-04",
+    "DATA-05",
+    "DATA-06",
+    "DATA-07",
+    "DATA-08",
+    "PERF-01",
+    "PERF-02",
+    "PERF-03",
+    "ART-01",
+    "COMP-01",
+    "DOC-01",
+    "SAFE-01",
+    "DEL-01",
+    "CAL-01",
+    "CAL-02",
+    "CAL-03",
+    "MODE-01",
+    "MODE-02",
+    "MODE-03",
+    "MODE-04",
+    "MODE-05",
+    "MODE-06",
+    "MODE-07",
+    "MODE-08",
+    "MODE-09",
+    "MODE-10",
+    "MODE-11",
+    "MODE-12"
+  ],
+  "units": [
+    {
+      "id": "SRC-01",
+      "title": "Размеры и координаты",
+      "strategy": "EXTRACT",
+      "sources": [
+        "src/field-geometry-v8.js",
+        "src/field-properties-v10.js"
+      ],
+      "targetConsumers": [
+        "contexts/robotics/domain/world-document.ts",
+        "contexts/robotics/domain/world-authoring.ts",
+        "apps/web/src/robotics/RobotFieldSpatialView.tsx"
+      ],
+      "preserve": "Сохранить размеры в метрах и массу в килограммах. Один адаптер базиса должен обслуживать геометрию, выбор объектов и будущие датчики.",
+      "futureHostScenario": "Проверить преобразование точки, вектора, поворота и якоря в обе стороны; сравнить знак yaw.",
+      "hostScenarioStatus": "NOT_RUN_NOT_ADMITTED",
+      "existingSourceTests": [
+        "spikeal8-maker/asa-robotics-studio:qa/field-properties-v10.test.mjs",
+        "spikeal8-maker/asa-robotics-studio:qa/field-v9.test.mjs"
+      ],
+      "v3TaskIds": [
+        "B01",
+        "E01",
+        "C02",
+        "C06",
+        "R02"
+      ],
+      "sourceVerification": "PINNED_GIT_REFERENCES_PASS",
+      "targetImplementation": "NOT_CLAIMED"
+    },
+    {
+      "id": "SRC-02",
+      "title": "Каталог предметов",
+      "strategy": "REUSE",
+      "sources": [
+        "src/field-catalog-v9.js",
+        "src/field-properties-v10.js"
+      ],
+      "targetConsumers": [
+        "contexts/robotics/domain/world-document.ts",
+        "contexts/robotics/domain/world-authoring.ts",
+        "apps/web/src/robotics/RoboticsLab.tsx"
+      ],
+      "preserve": "Сохранить все 41 ID, размеры, массу, материал и происхождение параметров.",
+      "futureHostScenario": "Создать, изменить и повторно открыть каждый ID в целевом документе; недопустимые значения отклонять целиком.",
+      "hostScenarioStatus": "NOT_RUN_NOT_ADMITTED",
+      "existingSourceTests": [
+        "spikeal8-maker/asa-robotics-studio:qa/catalog-v24.test.mjs",
+        "spikeal8-maker/asa-robotics-studio:qa/field-properties-v10.test.mjs"
+      ],
+      "v3TaskIds": [
+        "B01",
+        "C01"
+      ],
+      "sourceVerification": "PINNED_GIT_REFERENCES_PASS",
+      "targetImplementation": "NOT_CLAIMED"
+    },
+    {
+      "id": "SRC-03",
+      "title": "Фабрики сцены",
+      "strategy": "EXTRACT",
+      "sources": [
+        "src/scene.js",
+        "src/field-authoring-v24.js"
+      ],
+      "targetConsumers": [
+        "apps/web/src/robotics/RobotFieldSpatialView.tsx"
+      ],
+      "preserve": "Перенести реальные фабрики геометрии и материалов; сохранить зазоры, разметку и контуры.",
+      "futureHostScenario": "Сравнить сцены при одинаковой камере и DPR; подтвердить вызов фабрики внутри настоящего Lab viewport.",
+      "hostScenarioStatus": "NOT_RUN_NOT_ADMITTED",
+      "existingSourceTests": [
+        "spikeal8-maker/asa-robotics-studio:qa/catalog-render-v20.test.mjs",
+        "spikeal8-maker/asa-robotics-studio:qa/field-authoring-v24.test.mjs"
+      ],
+      "v3TaskIds": [
+        "E01",
+        "C01",
+        "C02"
+      ],
+      "sourceVerification": "PINNED_GIT_REFERENCES_PASS",
+      "targetImplementation": "NOT_CLAIMED"
+    },
+    {
+      "id": "SRC-04",
+      "title": "Камеры и жизненный цикл вида",
+      "strategy": "ADAPT",
+      "sources": [
+        "src/scene.js",
+        "src/field-interaction-v10.js",
+        "src/canvas-renderer.js"
+      ],
+      "targetConsumers": [
+        "apps/web/src/robotics/RobotFieldSpatialView.tsx",
+        "apps/web/src/robotics/RoboticsLab.tsx"
+      ],
+      "preserve": "Сохранить управление камерой, выбор, ввод и приостановку скрытых видов.",
+      "futureHostScenario": "Проверить mount/unmount, смену проекта, resize, отмену жеста и освобождение ресурсов; отдельно проверить fallback.",
+      "hostScenarioStatus": "NOT_RUN_NOT_ADMITTED",
+      "existingSourceTests": [
+        "spikeal8-maker/asa-robotics-studio:qa/field-interaction-v10.test.mjs",
+        "spikeal8-maker/asa-robotics-studio:qa/robot-camera-v22.test.mjs"
+      ],
+      "v3TaskIds": [
+        "E05",
+        "E06",
+        "R01"
+      ],
+      "sourceVerification": "PINNED_GIT_REFERENCES_PASS",
+      "targetImplementation": "NOT_CLAIMED"
+    },
+    {
+      "id": "SRC-05",
+      "title": "Модель робота",
+      "strategy": "EXTRACT",
+      "sources": [
+        "src/robot-model.js",
+        "src/robot-presets-v14.js"
+      ],
+      "targetConsumers": [
+        "apps/web/src/robotics/RobotFieldSpatialView.tsx",
+        "apps/web/src/robotics/RoboticsLab.tsx"
+      ],
+      "preserve": "Сохранить TT/N20, геометрию деталей, материалы, крепления, якоря и исходные изготовительные ресурсы.",
+      "futureHostScenario": "Сравнить размеры и вид модели; проверить transforms датчиков и сохранность исходных файлов при оптимизации.",
+      "hostScenarioStatus": "NOT_RUN_NOT_ADMITTED",
+      "existingSourceTests": [
+        "spikeal8-maker/asa-robotics-studio:qa/program-lab-round-v21.test.mjs",
+        "spikeal8-maker/asa-robotics-studio:qa/catalog-render-v20.test.mjs"
+      ],
+      "v3TaskIds": [
+        "E02",
+        "C06",
+        "E06"
+      ],
+      "sourceVerification": "PINNED_GIT_REFERENCES_PASS",
+      "targetImplementation": "NOT_CLAIMED"
+    },
+    {
+      "id": "SRC-06",
+      "title": "Сборки и совместимость",
+      "strategy": "ADAPT",
+      "sources": [
+        "src/catalog.js",
+        "src/compatibility-v8.js",
+        "src/constructor-ui.js"
+      ],
+      "targetConsumers": [
+        "apps/web/src/robotics/RoboticsLab.tsx",
+        "contexts/robotics/domain/world-authoring.ts",
+        "contexts/robotics/domain/world-document.ts"
+      ],
+      "preserve": "Сохранить user/round, правила посадки деталей и независимые программные банки.",
+      "futureHostScenario": "Заменить одну деталь и сборку, отменить действие, сохранить и открыть; явно показать неподдержанную электрическую часть.",
+      "hostScenarioStatus": "NOT_RUN_NOT_ADMITTED",
+      "existingSourceTests": [
+        "spikeal8-maker/asa-robotics-studio:qa/robot-choices-v23.test.mjs",
+        "spikeal8-maker/asa-robotics-studio:qa/layout-settings-v7.test.mjs"
+      ],
+      "v3TaskIds": [
+        "C06",
+        "R03",
+        "R05",
+        "R06"
+      ],
+      "sourceVerification": "PINNED_GIT_REFERENCES_PASS",
+      "targetImplementation": "NOT_CLAIMED"
+    },
+    {
+      "id": "SRC-07",
+      "title": "Импорт деталей",
+      "strategy": "ADAPT",
+      "sources": [
+        "src/custom-parts-v8.js"
+      ],
+      "targetConsumers": [
+        "apps/web/src/robotics/RoboticsLab.tsx",
+        "contexts/robotics/domain/world-authoring.ts",
+        "contexts/robotics/domain/world-document.ts"
+      ],
+      "preserve": "Сохранить поддержанные STL/OBJ, единицы и действующие лимиты импорта.",
+      "futureHostScenario": "Валидный импорт проходит round-trip; слишком большой или некорректный отклоняется без частичного изменения.",
+      "hostScenarioStatus": "NOT_RUN_NOT_ADMITTED",
+      "existingSourceTests": [
+        "spikeal8-maker/asa-robotics-studio:qa/custom-parts-v8.test.mjs"
+      ],
+      "v3TaskIds": [
+        "X01",
+        "X02",
+        "H01"
+      ],
+      "sourceVerification": "PINNED_GIT_REFERENCES_PASS",
+      "targetImplementation": "NOT_CLAIMED"
+    },
+    {
+      "id": "SRC-08",
+      "title": "Авторское состояние и Undo",
+      "strategy": "ADAPT",
+      "sources": [
+        "src/field-authoring-v18.js",
+        "src/main.js"
+      ],
+      "targetConsumers": [
+        "apps/web/src/robotics/use-robotics-project.ts",
+        "contexts/robotics/domain/world-authoring.ts",
+        "apps/web/src/robotics/RoboticsLab.tsx"
+      ],
+      "preserve": "Разделять начальную сцену и runtime-позы; законченный жест сохранять одной операцией истории.",
+      "futureHostScenario": "Пройти drag/rotate/resize/Undo/Redo и Save после Run/Pause; сохранить исходную сцену и программу.",
+      "hostScenarioStatus": "NOT_RUN_NOT_ADMITTED",
+      "existingSourceTests": [
+        "spikeal8-maker/asa-robotics-studio:qa/field-authoring-v24.test.mjs",
+        "spikeal8-maker/asa-robotics-studio:qa/field-interaction-v10.test.mjs"
+      ],
+      "v3TaskIds": [
+        "E03",
+        "E04",
+        "C01",
+        "B01",
+        "H01"
+      ],
+      "sourceVerification": "PINNED_GIT_REFERENCES_PASS",
+      "targetImplementation": "NOT_CLAIMED"
+    },
+    {
+      "id": "SRC-09",
+      "title": "Файл отдельного поля",
+      "strategy": "ADAPT",
+      "sources": [
+        "src/field-library-v12.js"
+      ],
+      "targetConsumers": [
+        "contexts/robotics/domain/document.ts",
+        "apps/web/src/robotics/robotics-project.ts",
+        "contexts/robotics/domain/world-authoring.ts"
+      ],
+      "preserve": "Сохранить формат поля v1, ID, размеры, старт и разметку без изменения других частей проекта.",
+      "futureHostScenario": "Проверить source→host→export, ошибочную и будущую версию; поле не заменяет робота, схему и код.",
+      "hostScenarioStatus": "NOT_RUN_NOT_ADMITTED",
+      "existingSourceTests": [
+        "spikeal8-maker/asa-robotics-studio:qa/fields-v12.test.mjs"
+      ],
+      "v3TaskIds": [
+        "H01",
+        "C03",
+        "B01"
+      ],
+      "sourceVerification": "PINNED_GIT_REFERENCES_PASS",
+      "targetImplementation": "NOT_CLAIMED"
+    },
+    {
+      "id": "SRC-10",
+      "title": "Галерея полей",
+      "strategy": "REUSE",
+      "sources": [
+        "src/field-catalog-v9.js",
+        "src/lesson-fields-v22.js",
+        "src/lesson-campus-v24.js",
+        "src/field-manager-ui-v12.js"
+      ],
+      "targetConsumers": [
+        "apps/web/src/robotics/RoboticsLab.tsx",
+        "contexts/robotics/domain/world-authoring.ts",
+        "contexts/robotics/domain/default-project.ts"
+      ],
+      "preserve": "Сохранить 37 ID, seed и содержимое каждого поля; загрузку полного задания оставить отдельной операцией.",
+      "futureHostScenario": "Сверить полный каталог и повторяемость генерации; обычный выбор поля сохраняет текущую программу.",
+      "hostScenarioStatus": "NOT_RUN_NOT_ADMITTED",
+      "existingSourceTests": [
+        "spikeal8-maker/asa-robotics-studio:qa/catalog-v24.test.mjs",
+        "spikeal8-maker/asa-robotics-studio:qa/field-v9.test.mjs"
+      ],
+      "v3TaskIds": [
+        "C03",
+        "C05"
+      ],
+      "sourceVerification": "PINNED_GIT_REFERENCES_PASS",
+      "targetImplementation": "NOT_CLAIMED"
+    },
+    {
+      "id": "SRC-11",
+      "title": "Изображения и поверхности",
+      "strategy": "ADAPT",
+      "sources": [
+        "src/field-image-v13.js",
+        "src/field-decal-projection-v23.js",
+        "src/field-surfaces-v19.js"
+      ],
+      "targetConsumers": [
+        "apps/web/src/robotics/RobotFieldSpatialView.tsx",
+        "contexts/robotics/domain/world-document.ts",
+        "contexts/robotics/domain/world-authoring.ts"
+      ],
+      "preserve": "Сохранить исходные pixels и transforms изображения, привязку разметки к поверхностям.",
+      "futureHostScenario": "Поворот и масштаб должны одинаково менять видимую поверхность и координаты сенсорной выборки.",
+      "hostScenarioStatus": "NOT_RUN_NOT_ADMITTED",
+      "existingSourceTests": [
+        "spikeal8-maker/asa-robotics-studio:qa/field-image-v13.test.mjs",
+        "spikeal8-maker/asa-robotics-studio:qa/field-decals-v23.test.mjs"
+      ],
+      "v3TaskIds": [
+        "C02",
+        "R05",
+        "Q04"
+      ],
+      "sourceVerification": "PINNED_GIT_REFERENCES_PASS",
+      "targetImplementation": "NOT_CLAIMED"
+    },
+    {
+      "id": "SRC-12",
+      "title": "Геометрия манипуляторов",
+      "strategy": "EXTRACT",
+      "sources": [
+        "src/manipulator-v15.js",
+        "src/manipulator-ui-v15.js"
+      ],
+      "targetConsumers": [
+        "apps/web/src/robotics/RobotFieldSpatialView.tsx",
+        "apps/web/src/robotics/RoboticsLab.tsx",
+        "contexts/robotics/domain/world-document.ts"
+      ],
+      "preserve": "Сохранить articulated, parallel, legacy articulated-long и три инструмента.",
+      "futureHostScenario": "Открыть poses и ограничения каждого профиля; смена семейства восстанавливает его программу.",
+      "hostScenarioStatus": "NOT_RUN_NOT_ADMITTED",
+      "existingSourceTests": [
+        "spikeal8-maker/asa-robotics-studio:qa/manipulator-v15.test.mjs",
+        "spikeal8-maker/asa-robotics-studio:qa/manipulator-v21.test.mjs"
+      ],
+      "v3TaskIds": [
+        "C06",
+        "R06",
+        "H01"
+      ],
+      "sourceVerification": "PINNED_GIT_REFERENCES_PASS",
+      "targetImplementation": "NOT_CLAIMED"
+    },
+    {
+      "id": "SRC-13",
+      "title": "Инструменты манипуляторов",
+      "strategy": "ADAPT",
+      "sources": [
+        "src/manipulator-physics-v16.js",
+        "src/manipulator-v15.js"
+      ],
+      "targetConsumers": [
+        "apps/web/src/robotics/RoboticsLab.tsx",
+        "contexts/robotics/domain/world-document.ts"
+      ],
+      "preserve": "Сохранить отдельные модели контакта захвата, присоски и пера, их якоря и пределы.",
+      "futureHostScenario": "Проверить контакт, удержание, отпускание и след пера; runtime-состояние не подменяет начальную сцену.",
+      "hostScenarioStatus": "NOT_RUN_NOT_ADMITTED",
+      "existingSourceTests": [
+        "spikeal8-maker/asa-robotics-studio:qa/manipulator-v16.test.mjs",
+        "spikeal8-maker/asa-robotics-studio:qa/manipulator-v19.test.mjs"
+      ],
+      "v3TaskIds": [
+        "R06",
+        "Q01",
+        "Q04"
+      ],
+      "sourceVerification": "PINNED_GIT_REFERENCES_PASS",
+      "targetImplementation": "NOT_CLAIMED"
+    },
+    {
+      "id": "SRC-14",
+      "title": "Источники и программные банки",
+      "strategy": "ADAPT",
+      "sources": [
+        "src/program-runtime-v14.js",
+        "src/program-ui-state-v17.js",
+        "src/main.js"
+      ],
+      "targetConsumers": [
+        "contexts/robotics/domain/document.ts",
+        "apps/web/src/robotics/robotics-project.ts",
+        "apps/web/src/robotics/use-robotics-project.ts",
+        "apps/web/src/robotics/RoboticsLab.tsx"
+      ],
+      "preserve": "Сохранить Blocks/Python/C++, simple/Arduino, семейства и последний ещё не переданный ввод.",
+      "futureHostScenario": "Переключать язык, режим и семейство с разными контрольными данными; исполнять только выбранный источник.",
+      "hostScenarioStatus": "NOT_RUN_NOT_ADMITTED",
+      "existingSourceTests": [
+        "spikeal8-maker/asa-robotics-studio:qa/program-editor-v24.test.mjs",
+        "spikeal8-maker/asa-robotics-studio:qa/program-ui-v23.test.mjs"
+      ],
+      "v3TaskIds": [
+        "C04",
+        "B01",
+        "C05",
+        "H01",
+        "N02"
+      ],
+      "sourceVerification": "PINNED_GIT_REFERENCES_PASS",
+      "targetImplementation": "NOT_CLAIMED"
+    },
+    {
+      "id": "SRC-15",
+      "title": "Редактор и ввод",
+      "strategy": "ADAPT",
+      "sources": [
+        "src/program-editor-v14.js",
+        "src/program-text-editor-v18.js",
+        "src/project-shortcuts-v17.js"
+      ],
+      "targetConsumers": [
+        "apps/web/src/robotics/RoboticsLab.tsx",
+        "apps/web/src/robotics/use-robotics-project.ts"
+      ],
+      "preserve": "Сохранить выделение, Undo, незавершённое поле и сохранение последнего символа.",
+      "futureHostScenario": "Проверить фокус, resize, смену вкладки и Ctrl/Cmd+S, в том числе русскую раскладку.",
+      "hostScenarioStatus": "NOT_RUN_NOT_ADMITTED",
+      "existingSourceTests": [
+        "spikeal8-maker/asa-robotics-studio:qa/program-editor-v18.test.mjs",
+        "spikeal8-maker/asa-robotics-studio:qa/program-input-v24.test.mjs"
+      ],
+      "v3TaskIds": [
+        "C04",
+        "E05",
+        "R07"
+      ],
+      "sourceVerification": "PINNED_GIT_REFERENCES_PASS",
+      "targetImplementation": "NOT_CLAIMED"
+    },
+    {
+      "id": "SRC-16",
+      "title": "Компиляция и ошибки",
+      "strategy": "ADAPT",
+      "sources": [
+        "src/program-source-compiler-v17.js",
+        "src/program-source-bridge-v17.js"
+      ],
+      "targetConsumers": [
+        "apps/web/src/robotics/RoboticsLab.tsx",
+        "contexts/robotics/domain/document.ts"
+      ],
+      "preserve": "Сохранить поддержанный API, ограничения выполнения и связь ошибки с исходной строкой.",
+      "futureHostScenario": "Неверный исходник не запускает старую программу; ошибка останавливает выходы и оставляет текст доступным.",
+      "hostScenarioStatus": "NOT_RUN_NOT_ADMITTED",
+      "existingSourceTests": [
+        "spikeal8-maker/asa-robotics-studio:qa/source-diagnostics-v24.test.mjs",
+        "spikeal8-maker/asa-robotics-studio:qa/text-runtime-v17.test.mjs"
+      ],
+      "v3TaskIds": [
+        "R07",
+        "C04",
+        "C05",
+        "H04"
+      ],
+      "sourceVerification": "PINNED_GIT_REFERENCES_PASS",
+      "targetImplementation": "NOT_CLAIMED"
+    },
+    {
+      "id": "SRC-17",
+      "title": "Учебные программы",
+      "strategy": "REUSE",
+      "sources": [
+        "src/program-examples-v21.js",
+        "src/program-lessons-v24.js",
+        "src/lesson-campus-v24.js"
+      ],
+      "targetConsumers": [
+        "apps/web/src/robotics/RoboticsLab.tsx",
+        "contexts/robotics/domain/document.ts",
+        "contexts/robotics/domain/default-project.ts"
+      ],
+      "preserve": "Сохранить 61 ID, совместимость и отличия самостоятельной программы от полного задания.",
+      "futureHostScenario": "Сверить весь список и representative compile/run; пользовательское изменение кода должно менять результат.",
+      "hostScenarioStatus": "NOT_RUN_NOT_ADMITTED",
+      "existingSourceTests": [
+        "spikeal8-maker/asa-robotics-studio:qa/catalog-v24.test.mjs",
+        "spikeal8-maker/asa-robotics-studio:qa/program-editor-v24.test.mjs"
+      ],
+      "v3TaskIds": [
+        "C05",
+        "C03",
+        "R07"
+      ],
+      "sourceVerification": "PINNED_GIT_REFERENCES_PASS",
+      "targetImplementation": "NOT_CLAIMED"
+    },
+    {
+      "id": "SRC-18",
+      "title": "Электрическая схема",
+      "strategy": "REPLACE_WITH_LAB",
+      "sources": [
+        "src/electronics-view-v14.js",
+        "src/main.js"
+      ],
+      "targetConsumers": [
+        "apps/web/src/robotics/RoboticsLab.tsx",
+        "apps/web/src/robotics/robotics-project.ts",
+        "contexts/robotics/domain/document.ts"
+      ],
+      "preserve": "Сохранить понятные подписи и распиновку, а электрическое состояние передать штатной системе Lab.",
+      "futureHostScenario": "Проверить component-ID mapping и питание/землю/пины; неподдержанная топология не получает учебный обход.",
+      "hostScenarioStatus": "NOT_RUN_NOT_ADMITTED",
+      "existingSourceTests": [
+        "spikeal8-maker/asa-robotics-studio:qa/electronics-v15.test.mjs"
+      ],
+      "v3TaskIds": [
+        "R03",
+        "R05",
+        "B01"
+      ],
+      "sourceVerification": "PINNED_GIT_REFERENCES_PASS",
+      "targetImplementation": "NOT_CLAIMED"
+    },
+    {
+      "id": "SRC-19",
+      "title": "Исполнение и время",
+      "strategy": "REPLACE_WITH_LAB",
+      "sources": [
+        "src/program-source-runtime-v17.js",
+        "src/main.js"
+      ],
+      "targetConsumers": [
+        "apps/web/src/robotics/RoboticsLab.tsx",
+        "apps/web/src/robotics/use-robotics-project.ts"
+      ],
+      "preserve": "Сохранить выбранную программу и команды, используя единственного владельца времени и состояния Lab.",
+      "futureHostScenario": "Проверить путь от программы через GPIO/схему к механике, паузу, ошибку и отклонение устаревших ответов.",
+      "hostScenarioStatus": "NOT_RUN_NOT_ADMITTED",
+      "existingSourceTests": [
+        "spikeal8-maker/asa-robotics-studio:qa/program-main-input-v21.test.mjs",
+        "spikeal8-maker/asa-robotics-studio:qa/program-v21.test.mjs"
+      ],
+      "v3TaskIds": [
+        "R01",
+        "R03",
+        "R07",
+        "Q04"
+      ],
+      "sourceVerification": "PINNED_GIT_REFERENCES_PASS",
+      "targetImplementation": "NOT_CLAIMED"
+    },
+    {
+      "id": "SRC-20",
+      "title": "Механика и квалификация",
+      "strategy": "ADAPT",
+      "sources": [
+        "src/physics.js",
+        "src/drive-model-v17.js",
+        "src/robot-model.js"
+      ],
+      "targetConsumers": [
+        "apps/web/src/robotics/RoboticsLab.tsx",
+        "contexts/robotics/domain/world-document.ts"
+      ],
+      "preserve": "Сохранить размеры и материалы; физическую модель переносить только через отдельную квалификацию.",
+      "futureHostScenario": "Проверить контакты, нагрузку и электрическую обратную связь на точных engine/model SHA; D01/D02 остаются открыты.",
+      "hostScenarioStatus": "NOT_RUN_NOT_ADMITTED",
+      "existingSourceTests": [
+        "spikeal8-maker/asa-robotics-studio:qa/field-physics-v11.test.mjs"
+      ],
+      "v3TaskIds": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q04",
+        "Q05",
+        "R02",
+        "R03",
+        "R06"
+      ],
+      "sourceVerification": "PINNED_GIT_REFERENCES_PASS",
+      "targetImplementation": "NOT_CLAIMED"
+    },
+    {
+      "id": "SRC-21",
+      "title": "Датчики и наблюдения",
+      "strategy": "ADAPT",
+      "sources": [
+        "src/line-sensor-v18.js",
+        "src/program-source-bridge-v17.js",
+        "src/program-source-runtime-v17.js",
+        "src/robot-model.js"
+      ],
+      "targetConsumers": [
+        "apps/web/src/robotics/RoboticsLab.tsx",
+        "contexts/robotics/domain/world-document.ts",
+        "apps/web/src/robotics/RobotFieldSpatialView.tsx"
+      ],
+      "preserve": "Сохранить положения датчиков, AO/DO и различие доступного API и отсутствующего измерения.",
+      "futureHostScenario": "Проверить общий transform сцены и сенсора, питание, пины, no-echo и временной контракт Trig/Echo.",
+      "hostScenarioStatus": "NOT_RUN_NOT_ADMITTED",
+      "existingSourceTests": [
+        "spikeal8-maker/asa-robotics-studio:qa/robot-sensors-v19.test.mjs"
+      ],
+      "v3TaskIds": [
+        "R04",
+        "R05",
+        "Q04"
+      ],
+      "sourceVerification": "PINNED_GIT_REFERENCES_PASS",
+      "targetImplementation": "NOT_CLAIMED"
+    },
+    {
+      "id": "SRC-22",
+      "title": "Проекты и сохранение",
+      "strategy": "REPLACE_WITH_LAB",
+      "sources": [
+        "src/main.js",
+        "src/program-student-policy-v17.js"
+      ],
+      "targetConsumers": [
+        "contexts/robotics/domain/document.ts",
+        "apps/web/src/robotics/robotics-project.ts",
+        "apps/web/src/robotics/use-robotics-project.ts"
+      ],
+      "preserve": "Сохранить входные форматы Studio и авторские данные, используя настоящий Project Core Lab.",
+      "futureHostScenario": "Пройти host/API Save→fresh reopen, конфликт, потерю ack и смену проекта; приватные банки не попадают в публичную проекцию.",
+      "hostScenarioStatus": "NOT_RUN_NOT_ADMITTED",
+      "existingSourceTests": [
+        "spikeal8-maker/asa-robotics-studio:qa/project-v9.test.mjs",
+        "spikeal8-maker/asa-robotics-studio:qa/program-ui-v17.test.mjs"
+      ],
+      "v3TaskIds": [
+        "E04",
+        "B01",
+        "H01",
+        "H02",
+        "H03",
+        "V03"
+      ],
+      "sourceVerification": "PINNED_GIT_REFERENCES_PASS",
+      "targetImplementation": "NOT_CLAIMED"
+    },
+    {
+      "id": "SRC-23",
+      "title": "Компоновка",
+      "strategy": "ADAPT",
+      "sources": [
+        "src/studio-layout-v24.js",
+        "src/main.js",
+        "build.mjs"
+      ],
+      "targetConsumers": [
+        "apps/web/src/robotics/RoboticsLab.tsx",
+        "apps/web/src/robotics/RobotFieldSpatialView.tsx"
+      ],
+      "preserve": "Сохранить доступные действия, сцены и галерею на широких и узких экранах.",
+      "futureHostScenario": "Проверить настоящий host на закреплённых viewport/DPR; физический touch проверять отдельно.",
+      "hostScenarioStatus": "NOT_RUN_NOT_ADMITTED",
+      "existingSourceTests": [
+        "spikeal8-maker/asa-robotics-studio:qa/studio-layout-v24.test.mjs"
+      ],
+      "v3TaskIds": [
+        "E05",
+        "C01",
+        "C02",
+        "C03"
+      ],
+      "sourceVerification": "PINNED_GIT_REFERENCES_PASS",
+      "targetImplementation": "NOT_CLAIMED"
+    },
+    {
+      "id": "SRC-24",
+      "title": "Диагностика",
+      "strategy": "ADAPT",
+      "sources": [
+        "src/studio-diagnostics-v17.js"
+      ],
+      "targetConsumers": [
+        "apps/web/src/robotics/RoboticsLab.tsx",
+        "apps/web/src/robotics/use-robotics-project.ts"
+      ],
+      "preserve": "Сохранить ограниченный буфер событий и видимые ошибки без содержимого программ и персональных данных.",
+      "futureHostScenario": "Проверить корреляцию runtime/save ошибок и отсутствие дублирования обработчиков при повторном открытии.",
+      "hostScenarioStatus": "NOT_RUN_NOT_ADMITTED",
+      "existingSourceTests": [
+        "spikeal8-maker/asa-robotics-studio:qa/diagnostics-v17.test.mjs"
+      ],
+      "v3TaskIds": [
+        "H04"
+      ],
+      "sourceVerification": "PINNED_GIT_REFERENCES_PASS",
+      "targetImplementation": "NOT_CLAIMED"
+    }
+  ],
+  "sourceFiles": {
+    "src/field-geometry-v8.js": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "src/field-geometry-v8.js",
+      "blobSha": "9b87f8b154edf4876119b13ad0fcd212851dfb4f",
+      "bytes": 7382,
+      "sha256": "569beb24b86669fe7ac11c7f2fbb69c405e351e97193f895bdf2081305d87c9e",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/src/field-geometry-v8.js"
+    },
+    "src/field-properties-v10.js": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "src/field-properties-v10.js",
+      "blobSha": "9afc5e7b91b504602bd56001470a216a79fcf242",
+      "bytes": 21958,
+      "sha256": "843654b7a6c7c2998bb524d2078938bc5bc1f1df4be237e76e7c766c658772f0",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/src/field-properties-v10.js"
+    },
+    "src/field-catalog-v9.js": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "src/field-catalog-v9.js",
+      "blobSha": "dd9a5e468576bb9cf5afa94d2390842abf21f13a",
+      "bytes": 30110,
+      "sha256": "d73d018195af0d651af52c505adf8f1f97462aa9d2746d0fae942364687eec4c",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/src/field-catalog-v9.js"
+    },
+    "src/scene.js": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "src/scene.js",
+      "blobSha": "16a7660dea962d84628f39dc94bac1deb84ef59d",
+      "bytes": 104296,
+      "sha256": "061390fbbf617d3d444505aa7ed5b1167103fda86cc3172eef21699603e87477",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/src/scene.js"
+    },
+    "src/field-authoring-v24.js": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "src/field-authoring-v24.js",
+      "blobSha": "77413cf1e3a15fec02d6d36b402b20c67ac9a01e",
+      "bytes": 3241,
+      "sha256": "d332fdf098ee476957345c4f4c70c7b488f3f1515b3e9b11873bdef226fb04d9",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/src/field-authoring-v24.js"
+    },
+    "src/field-interaction-v10.js": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "src/field-interaction-v10.js",
+      "blobSha": "8202ceb46cd84a1a70cf792cb6856fc4ecae77bd",
+      "bytes": 10578,
+      "sha256": "534df448ff54f0e875c2660fceefb747f4ba2a71b01ae5d160679f4196740b0f",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/src/field-interaction-v10.js"
+    },
+    "src/canvas-renderer.js": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "src/canvas-renderer.js",
+      "blobSha": "a82af90f8bb3ff206b272b2e9377051431b2bf13",
+      "bytes": 33024,
+      "sha256": "a0b7877e0a56eb828a8a749e18dd9da95a29ca450e45a5434d039b24a047c1af",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/src/canvas-renderer.js"
+    },
+    "src/robot-model.js": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "src/robot-model.js",
+      "blobSha": "a0321e190d01067843c9fd50e753ef887e5c916a",
+      "bytes": 71418,
+      "sha256": "9a9f02877c15a24eb926ccac291609b2f69aa73c7c4ae73e2980639fbf3b0410",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/src/robot-model.js"
+    },
+    "src/robot-presets-v14.js": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "src/robot-presets-v14.js",
+      "blobSha": "50a66556addda206fcc214a9003e9a7897a1bf66",
+      "bytes": 2402,
+      "sha256": "7cc645041e653d6482feb172f7d8729ae085c2422c3458abf244bf6335a59b62",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/src/robot-presets-v14.js"
+    },
+    "src/catalog.js": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "src/catalog.js",
+      "blobSha": "b49b496a1f7e6663ec44e3b6789483708f373ce7",
+      "bytes": 60528,
+      "sha256": "1e83bd3cad7ddcafff495243ecc0f920e4b6321674e16bc305d4823f9b2fa9e5",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/src/catalog.js"
+    },
+    "src/compatibility-v8.js": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "src/compatibility-v8.js",
+      "blobSha": "33cd05395134c3412d2588e6a209fe29f4a0dced",
+      "bytes": 6208,
+      "sha256": "a5c5f44363aeebbe18df57898bafb0a77bc7a5bc8c6f037328edbda377960ac5",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/src/compatibility-v8.js"
+    },
+    "src/constructor-ui.js": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "src/constructor-ui.js",
+      "blobSha": "0ff2f45a49e75b2b60668386df1d47d5518d5496",
+      "bytes": 44308,
+      "sha256": "4f68b5fc322becc6319cf47076f4368ec22a4d90ebc0c1c9bcfd3645554fc84e",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/src/constructor-ui.js"
+    },
+    "src/custom-parts-v8.js": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "src/custom-parts-v8.js",
+      "blobSha": "1496d9b55cbad8fa71f01356afe24620cd64497e",
+      "bytes": 11552,
+      "sha256": "4021becd350b2368d8d94dd3b9a7e956751cdb6bb724394ace023d96bfc31be5",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/src/custom-parts-v8.js"
+    },
+    "src/field-authoring-v18.js": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "src/field-authoring-v18.js",
+      "blobSha": "d1e521b1c68a26451f7d37ecbe90ed8fbf4879ea",
+      "bytes": 2994,
+      "sha256": "bb47e308ad8e667ce851486686a187301254644cce46d7af9cd7b93e86b0ee33",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/src/field-authoring-v18.js"
+    },
+    "src/main.js": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "src/main.js",
+      "blobSha": "d78ba802d866e8c03b029c0f19ad40405fa0c0ac",
+      "bytes": 121801,
+      "sha256": "ffec9db7ef29688c4ddf3cd38df5654726d8cffbf19b9965757954b4397fe918",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/src/main.js"
+    },
+    "src/field-library-v12.js": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "src/field-library-v12.js",
+      "blobSha": "26ffccc68209824c9343fe4a5d738d94a066269f",
+      "bytes": 33301,
+      "sha256": "0799d160078314281bd35e1871ecd55a1516cf6ed74038e59dc02275dfc360ac",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/src/field-library-v12.js"
+    },
+    "src/lesson-fields-v22.js": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "src/lesson-fields-v22.js",
+      "blobSha": "93f8af56eda39d99e7c04d296b1fdd4ddd32ebba",
+      "bytes": 8413,
+      "sha256": "f24d3354c74e695361ade2e76e1a6110fb36a3634eb55c5a85f59cf7c84e439a",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/src/lesson-fields-v22.js"
+    },
+    "src/lesson-campus-v24.js": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "src/lesson-campus-v24.js",
+      "blobSha": "c532b3acafae0c198a343f19a31d6c85c74aa0f7",
+      "bytes": 33292,
+      "sha256": "40fc8f6b14f1697af8afb77bdff6cba065ec3d5866c5365dcd156174cd544085",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/src/lesson-campus-v24.js"
+    },
+    "src/field-manager-ui-v12.js": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "src/field-manager-ui-v12.js",
+      "blobSha": "5256637163b62d0eb1ce561cb5e7291bfa39d777",
+      "bytes": 16183,
+      "sha256": "564b87d2f50a40ec52ccfa460a02c295c118b80a6aa84cdbf27cf185a6a5b173",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/src/field-manager-ui-v12.js"
+    },
+    "src/field-image-v13.js": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "src/field-image-v13.js",
+      "blobSha": "2164aef4f0133f0dc14bd0032f20ec457e9b56af",
+      "bytes": 20420,
+      "sha256": "cca15f4369753690495667dc1f39cc798cbb4769bd9b9f2f0c8f3f59d954614d",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/src/field-image-v13.js"
+    },
+    "src/field-decal-projection-v23.js": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "src/field-decal-projection-v23.js",
+      "blobSha": "c4594bff7e96aa0888bb890b28f4dedb52e601cc",
+      "bytes": 9912,
+      "sha256": "90f687f6ac34e3814f2b6339808fb875434a9a8e7232489822c9305b39e988fc",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/src/field-decal-projection-v23.js"
+    },
+    "src/field-surfaces-v19.js": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "src/field-surfaces-v19.js",
+      "blobSha": "1754377602fe07beae563e614dbc108d128626bf",
+      "bytes": 6190,
+      "sha256": "4211dff8a2bc61ea337c5a4f4459a2b384c4ffd1f046c5f319b38970ce1b2343",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/src/field-surfaces-v19.js"
+    },
+    "src/manipulator-v15.js": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "src/manipulator-v15.js",
+      "blobSha": "7f4f8cc5bfa3579922d290b3d613eba97de70919",
+      "bytes": 39138,
+      "sha256": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/src/manipulator-v15.js"
+    },
+    "src/manipulator-ui-v15.js": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "src/manipulator-ui-v15.js",
+      "blobSha": "4b84b13409e1ed1237376f7f8864d2d4be2f58b8",
+      "bytes": 12730,
+      "sha256": "a733c2a3fe5be676b5d58f1db7051bef3f0076ecc7837b1999b5df954387d879",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/src/manipulator-ui-v15.js"
+    },
+    "src/manipulator-physics-v16.js": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "src/manipulator-physics-v16.js",
+      "blobSha": "6e8b36fafe26359c846e6ce0be284480347895e3",
+      "bytes": 22080,
+      "sha256": "0576cd03268c3520fea016045a5c69ab3afa1d8c81cb7c11b9563eb95e1de191",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/src/manipulator-physics-v16.js"
+    },
+    "src/program-runtime-v14.js": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "src/program-runtime-v14.js",
+      "blobSha": "f695eeb7b64f367daf70359d36914b1f51a7a6ed",
+      "bytes": 52929,
+      "sha256": "cf40a01e3f3ed7f6ef105b31365fb9ba7f52921e31a8dc296eaefd6c2cccb33c",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/src/program-runtime-v14.js"
+    },
+    "src/program-ui-state-v17.js": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "src/program-ui-state-v17.js",
+      "blobSha": "9312facd78b7cce02981b09c8b670b9725e42631",
+      "bytes": 4633,
+      "sha256": "bdc029b202f706250dbc641d8c1fba1009ab2d09873b4197cd4c2e0b700c1be6",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/src/program-ui-state-v17.js"
+    },
+    "src/program-editor-v14.js": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "src/program-editor-v14.js",
+      "blobSha": "9f756d6045202f0920e0ebea0e88e633376b2107",
+      "bytes": 60513,
+      "sha256": "a65b047c57fb677fe14fd97cb281715d18b4084bb8d8159e010cab723c8d312b",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/src/program-editor-v14.js"
+    },
+    "src/program-text-editor-v18.js": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "src/program-text-editor-v18.js",
+      "blobSha": "d64b55032a6a59dac98446822a793a8cf7178101",
+      "bytes": 13648,
+      "sha256": "d5cfce4a5d57899d392b301a3c1ef6a81c984c9e813d0dca9cb78ef1b6b9173a",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/src/program-text-editor-v18.js"
+    },
+    "src/project-shortcuts-v17.js": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "src/project-shortcuts-v17.js",
+      "blobSha": "16e5ecbed95bb705ace57cecf9f34ee2e1d842d2",
+      "bytes": 1032,
+      "sha256": "52d3ce0be6b2fdabc11274d2a15d25b5e2ddefc1f8aa899f2e6b502c27375639",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/src/project-shortcuts-v17.js"
+    },
+    "src/program-source-compiler-v17.js": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "src/program-source-compiler-v17.js",
+      "blobSha": "dba7a7c1e6658edde2f3059344339a49c948e6a3",
+      "bytes": 30809,
+      "sha256": "bdadc29ea0552e5c5eebf498181452dabcc847014c712a40a84c317d635eccda",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/src/program-source-compiler-v17.js"
+    },
+    "src/program-source-bridge-v17.js": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "src/program-source-bridge-v17.js",
+      "blobSha": "5890e1cc5aeb08577b8226c58870d6ed4ef6f73d",
+      "bytes": 5785,
+      "sha256": "8c3141c7135e430c2794536e15b69c7843e08e4330db984a034280a109925f6f",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/src/program-source-bridge-v17.js"
+    },
+    "src/program-examples-v21.js": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "src/program-examples-v21.js",
+      "blobSha": "dd786bfeef738a4d26e510e8fbf289955fb73caf",
+      "bytes": 18550,
+      "sha256": "f8501dc0f7073a031c4ac14946d7ec4497c2b9b4a0ff5f1da9930882976a576d",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/src/program-examples-v21.js"
+    },
+    "src/program-lessons-v24.js": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "src/program-lessons-v24.js",
+      "blobSha": "108b5e268c9cf9b764e7413723ba243579b78859",
+      "bytes": 12418,
+      "sha256": "2bfb53a9fd26ad67c59538c69c66eb5e482f224751d450697a2a57ac94e6dcc8",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/src/program-lessons-v24.js"
+    },
+    "src/electronics-view-v14.js": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "src/electronics-view-v14.js",
+      "blobSha": "86d7fe5090c2bc4c614787a25cbda927c8f49b07",
+      "bytes": 22999,
+      "sha256": "fe90869a4a07490d37763b34b3d2d5eea669e28c2d9f62902ef501b192a4fb1d",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/src/electronics-view-v14.js"
+    },
+    "src/program-source-runtime-v17.js": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "src/program-source-runtime-v17.js",
+      "blobSha": "f045d745225246fe336e6dde5b3e4d084b025722",
+      "bytes": 11018,
+      "sha256": "b2618d0ede89c41076ef9503bbe8b56fe14fffc92fa468871be597707acd1e5b",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/src/program-source-runtime-v17.js"
+    },
+    "src/physics.js": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "src/physics.js",
+      "blobSha": "ea0fb254de128696848dd2a2ef6d84b1e3ef7109",
+      "bytes": 88144,
+      "sha256": "d3fdc5654e360c304fe0e9012cd0ecfabe50f78ecc44d7787af4761956272ea3",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/src/physics.js"
+    },
+    "src/drive-model-v17.js": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "src/drive-model-v17.js",
+      "blobSha": "d3deeb6751b2addcddaf5ad5a1ed855831a0948a",
+      "bytes": 4168,
+      "sha256": "96d816b71ca0caeb4c8d7dee849e8ad0e96228d4dbd27a3f3cc2166d61100d3d",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/src/drive-model-v17.js"
+    },
+    "src/line-sensor-v18.js": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "src/line-sensor-v18.js",
+      "blobSha": "b2b28369b96d4eaceea4cf6f281c93d18af20cef",
+      "bytes": 4097,
+      "sha256": "1af6218e27d054eb0d0e9b2b895863532859e26097ee990656336f71e847f8de",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/src/line-sensor-v18.js"
+    },
+    "src/program-student-policy-v17.js": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "src/program-student-policy-v17.js",
+      "blobSha": "e168de9076fd45ffc2269d616c1747519e5ce003",
+      "bytes": 2956,
+      "sha256": "8319b5c6ee8278ec5285e1e497067607228a5f323f5623c2fe2188f44de380ac",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/src/program-student-policy-v17.js"
+    },
+    "src/studio-layout-v24.js": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "src/studio-layout-v24.js",
+      "blobSha": "f777fe2b8f269016819855cc3edbf18597e17342",
+      "bytes": 4525,
+      "sha256": "0d0c08b2ac486c6136f87b61528edb05d4d517e5c2ff3df22aa47efe9802d23b",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/src/studio-layout-v24.js"
+    },
+    "build.mjs": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "build.mjs",
+      "blobSha": "9a8d78b7c3eb16d40c31dd74c997aa21c5fec0f5",
+      "bytes": 5183,
+      "sha256": "6017ebb431922d3df89393b2d159a38376551e7c2ec663812374b15bcb832a97",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/build.mjs"
+    },
+    "src/studio-diagnostics-v17.js": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "src/studio-diagnostics-v17.js",
+      "blobSha": "8a124180d5e2003fa450a207dd3a62869b2062f5",
+      "bytes": 6767,
+      "sha256": "1a1c0780e43ce842b373823a98108978b2cf72fa05f475bf1aeed0188332d6f2",
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/src/studio-diagnostics-v17.js"
+    }
+  },
+  "targetFiles": {
+    "contexts/robotics/domain/world-document.ts": {
+      "repository": "spikeal8-maker/asa-lab",
+      "commitSha": "50ba580652d08ef442408571dee607d2ad886aa5",
+      "path": "contexts/robotics/domain/world-document.ts",
+      "blobSha": "4fee969e7da3c3ead2a09a25a848c46ee53f9449",
+      "bytes": 33688,
+      "sha256": "e3f6d0c1c22f542dec99cb3d8789a9800b2fd329a042315511a0ab6bd081da5b",
+      "url": "https://github.com/spikeal8-maker/asa-lab/blob/50ba580652d08ef442408571dee607d2ad886aa5/contexts/robotics/domain/world-document.ts"
+    },
+    "contexts/robotics/domain/world-authoring.ts": {
+      "repository": "spikeal8-maker/asa-lab",
+      "commitSha": "50ba580652d08ef442408571dee607d2ad886aa5",
+      "path": "contexts/robotics/domain/world-authoring.ts",
+      "blobSha": "ff28ef6ba52f3f18b76d13f65cba2cf33a22a657",
+      "bytes": 13196,
+      "sha256": "f582014245bbf74d426b6c4d89bd4ca45f2cc7b8ebaf5cd523db932c8870d340",
+      "url": "https://github.com/spikeal8-maker/asa-lab/blob/50ba580652d08ef442408571dee607d2ad886aa5/contexts/robotics/domain/world-authoring.ts"
+    },
+    "apps/web/src/robotics/RobotFieldSpatialView.tsx": {
+      "repository": "spikeal8-maker/asa-lab",
+      "commitSha": "50ba580652d08ef442408571dee607d2ad886aa5",
+      "path": "apps/web/src/robotics/RobotFieldSpatialView.tsx",
+      "blobSha": "cf0c6f595b9426cbc9a6abf22a93dfe2b4f6ee73",
+      "bytes": 40912,
+      "sha256": "b9d517281660993ac3ca695aa4983b04fd8e88009b3050444b4beb3bb389ad00",
+      "url": "https://github.com/spikeal8-maker/asa-lab/blob/50ba580652d08ef442408571dee607d2ad886aa5/apps/web/src/robotics/RobotFieldSpatialView.tsx"
+    },
+    "apps/web/src/robotics/RoboticsLab.tsx": {
+      "repository": "spikeal8-maker/asa-lab",
+      "commitSha": "50ba580652d08ef442408571dee607d2ad886aa5",
+      "path": "apps/web/src/robotics/RoboticsLab.tsx",
+      "blobSha": "40d1d049f19efb19d19414353a8337922239c787",
+      "bytes": 60583,
+      "sha256": "10bcce40203c9958366b3d308632398b3838fd01413b8c031fc0efa3f99cbbf8",
+      "url": "https://github.com/spikeal8-maker/asa-lab/blob/50ba580652d08ef442408571dee607d2ad886aa5/apps/web/src/robotics/RoboticsLab.tsx"
+    },
+    "apps/web/src/robotics/use-robotics-project.ts": {
+      "repository": "spikeal8-maker/asa-lab",
+      "commitSha": "50ba580652d08ef442408571dee607d2ad886aa5",
+      "path": "apps/web/src/robotics/use-robotics-project.ts",
+      "blobSha": "86324c47ef383ca7224f5f59762d71b1ec95840d",
+      "bytes": 33138,
+      "sha256": "4d3f98f8f23ec8c469fd35c2a78a538f8b6577a674fe2ff88385badc0b527d17",
+      "url": "https://github.com/spikeal8-maker/asa-lab/blob/50ba580652d08ef442408571dee607d2ad886aa5/apps/web/src/robotics/use-robotics-project.ts"
+    },
+    "contexts/robotics/domain/document.ts": {
+      "repository": "spikeal8-maker/asa-lab",
+      "commitSha": "50ba580652d08ef442408571dee607d2ad886aa5",
+      "path": "contexts/robotics/domain/document.ts",
+      "blobSha": "97f9f532d0420ba93d2a5a28c9c3045b956ef089",
+      "bytes": 3857,
+      "sha256": "165b98ae793eeb7b6215314e70390a123fdaf4d7b0003dc51478f89c10138b9f",
+      "url": "https://github.com/spikeal8-maker/asa-lab/blob/50ba580652d08ef442408571dee607d2ad886aa5/contexts/robotics/domain/document.ts"
+    },
+    "apps/web/src/robotics/robotics-project.ts": {
+      "repository": "spikeal8-maker/asa-lab",
+      "commitSha": "50ba580652d08ef442408571dee607d2ad886aa5",
+      "path": "apps/web/src/robotics/robotics-project.ts",
+      "blobSha": "47a33907274ca4318e7e8c7b4163c71cea7889e8",
+      "bytes": 9471,
+      "sha256": "872c5ed8fa8d9cd40a96c3082575771b77103c82fb12e1267742abd22edea5db",
+      "url": "https://github.com/spikeal8-maker/asa-lab/blob/50ba580652d08ef442408571dee607d2ad886aa5/apps/web/src/robotics/robotics-project.ts"
+    },
+    "contexts/robotics/domain/default-project.ts": {
+      "repository": "spikeal8-maker/asa-lab",
+      "commitSha": "50ba580652d08ef442408571dee607d2ad886aa5",
+      "path": "contexts/robotics/domain/default-project.ts",
+      "blobSha": "158de43cae68187255af320a07308bfa61a251c7",
+      "bytes": 23222,
+      "sha256": "88f060b5a141df90a1c0f6f3eb26b0a12163bce8c88cb97d9e426d42b7c3515d",
+      "url": "https://github.com/spikeal8-maker/asa-lab/blob/50ba580652d08ef442408571dee607d2ad886aa5/contexts/robotics/domain/default-project.ts"
+    }
+  },
+  "additionalExistingReferences": {
+    "spikeal8-maker/asa-robotics-studio:qa/field-properties-v10.test.mjs": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "qa/field-properties-v10.test.mjs",
+      "blobSha": "fe2a6d1161f022382c0f1e75d116379bc3dc8daa",
+      "sha256": "767e0148e1ae402f6242e2a5d54c319f1cf257ba6562d4b3e17d059d1eb153be",
+      "bytes": 10204,
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/qa/field-properties-v10.test.mjs",
+      "purpose": "EXISTING_SOURCE_TEST_REFERENCE",
+      "execution": "NOT_RUN"
+    },
+    "spikeal8-maker/asa-robotics-studio:qa/field-v9.test.mjs": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "qa/field-v9.test.mjs",
+      "blobSha": "c3bb1c2fb117d4c1d361eedb871048caab513499",
+      "sha256": "2d5abd3f18b25d9998290de711c0f467559f07deb2a3809c4bd98c912af58499",
+      "bytes": 17505,
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/qa/field-v9.test.mjs",
+      "purpose": "EXISTING_SOURCE_TEST_REFERENCE",
+      "execution": "NOT_RUN"
+    },
+    "spikeal8-maker/asa-robotics-studio:qa/catalog-v24.test.mjs": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "qa/catalog-v24.test.mjs",
+      "blobSha": "68878893012b46828d9573c981c2e9e0deeaf14b",
+      "sha256": "9ae54143630014affc5cf24bb5159dfaa26bf3dc472ecc978bec9c876b2e8ba5",
+      "bytes": 5154,
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/qa/catalog-v24.test.mjs",
+      "purpose": "EXISTING_SOURCE_TEST_REFERENCE",
+      "execution": "NOT_RUN"
+    },
+    "spikeal8-maker/asa-robotics-studio:qa/catalog-render-v20.test.mjs": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "qa/catalog-render-v20.test.mjs",
+      "blobSha": "7dab02a33e12d29b94dbe0ec0218684398644ead",
+      "sha256": "b4338f0ff7bd4c0d916d1b752c0ef147a0cef72a21540cb840d433e22699bd1e",
+      "bytes": 14669,
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/qa/catalog-render-v20.test.mjs",
+      "purpose": "EXISTING_SOURCE_TEST_REFERENCE",
+      "execution": "NOT_RUN"
+    },
+    "spikeal8-maker/asa-robotics-studio:qa/field-authoring-v24.test.mjs": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "qa/field-authoring-v24.test.mjs",
+      "blobSha": "860cf023dd13d237e3a8ac321c31edad02bcdea6",
+      "sha256": "f16680b65f6c41d1d318289ae6be2409680858e49770012cd3a9b578fe15924b",
+      "bytes": 9324,
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/qa/field-authoring-v24.test.mjs",
+      "purpose": "EXISTING_SOURCE_TEST_REFERENCE",
+      "execution": "NOT_RUN"
+    },
+    "spikeal8-maker/asa-robotics-studio:qa/field-interaction-v10.test.mjs": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "qa/field-interaction-v10.test.mjs",
+      "blobSha": "f34df1ccda7dc2d4aa37f9551fb9330f441c329d",
+      "sha256": "24dc389f1c3155efc49736671383e42251b47c96d9c4c0077bb0106affb9fb55",
+      "bytes": 8165,
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/qa/field-interaction-v10.test.mjs",
+      "purpose": "EXISTING_SOURCE_TEST_REFERENCE",
+      "execution": "NOT_RUN"
+    },
+    "spikeal8-maker/asa-robotics-studio:qa/robot-camera-v22.test.mjs": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "qa/robot-camera-v22.test.mjs",
+      "blobSha": "ef0ebce39b04be2dc33b6fb6a8ceba7bceca0189",
+      "sha256": "e89725fe19c50774efba38596bc8e428b13feb98ca89ae193168f336cba47763",
+      "bytes": 8169,
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/qa/robot-camera-v22.test.mjs",
+      "purpose": "EXISTING_SOURCE_TEST_REFERENCE",
+      "execution": "NOT_RUN"
+    },
+    "spikeal8-maker/asa-robotics-studio:qa/program-lab-round-v21.test.mjs": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "qa/program-lab-round-v21.test.mjs",
+      "blobSha": "ff7c85f8b0c287a0d0d09cb0fbf4fa61883ba128",
+      "sha256": "1c55c0ad89ae00aa24a90522703c1eaec965317b0ebac4436e7121c6c0784486",
+      "bytes": 4504,
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/qa/program-lab-round-v21.test.mjs",
+      "purpose": "EXISTING_SOURCE_TEST_REFERENCE",
+      "execution": "NOT_RUN"
+    },
+    "spikeal8-maker/asa-robotics-studio:qa/robot-choices-v23.test.mjs": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "qa/robot-choices-v23.test.mjs",
+      "blobSha": "29d0d5e759096ea68a6f20de9facf9d810cfcb00",
+      "sha256": "51d1c1c037fa522cfe71e3ab4f96f868f361baf1906fda83846d6bfbd9b024c3",
+      "bytes": 15837,
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/qa/robot-choices-v23.test.mjs",
+      "purpose": "EXISTING_SOURCE_TEST_REFERENCE",
+      "execution": "NOT_RUN"
+    },
+    "spikeal8-maker/asa-robotics-studio:qa/layout-settings-v7.test.mjs": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "qa/layout-settings-v7.test.mjs",
+      "blobSha": "96f511309f09d85cf1b517031cff5cbc353b5f63",
+      "sha256": "e1973839579a28e2c317d7ce575147946b63fdf6a69d01bf513c68fb46f72dd4",
+      "bytes": 2556,
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/qa/layout-settings-v7.test.mjs",
+      "purpose": "EXISTING_SOURCE_TEST_REFERENCE",
+      "execution": "NOT_RUN"
+    },
+    "spikeal8-maker/asa-robotics-studio:qa/fields-v12.test.mjs": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "qa/fields-v12.test.mjs",
+      "blobSha": "7828af0671604518cf4abc89b7b3f61b6c2e76a8",
+      "sha256": "a871330f669a4bd622dbf71040ccf9223e0a6128fc8b6d5b35af84f840bbbb6d",
+      "bytes": 18410,
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/qa/fields-v12.test.mjs",
+      "purpose": "EXISTING_SOURCE_TEST_REFERENCE",
+      "execution": "NOT_RUN"
+    },
+    "spikeal8-maker/asa-robotics-studio:qa/field-image-v13.test.mjs": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "qa/field-image-v13.test.mjs",
+      "blobSha": "eb39041549b8c712b871dd37299b4f0d04e02897",
+      "sha256": "da75f7fd030643c9db946464f7bd698c172e96a859767a38f4d78ffdbd851b55",
+      "bytes": 19138,
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/qa/field-image-v13.test.mjs",
+      "purpose": "EXISTING_SOURCE_TEST_REFERENCE",
+      "execution": "NOT_RUN"
+    },
+    "spikeal8-maker/asa-robotics-studio:qa/field-decals-v23.test.mjs": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "qa/field-decals-v23.test.mjs",
+      "blobSha": "889005c8fe4d1d569ec8b7678cfc531a5d661068",
+      "sha256": "bd6a4462b42acb5d720255681fc49169cd336417d990e718a6fa1c311b76d584",
+      "bytes": 23676,
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/qa/field-decals-v23.test.mjs",
+      "purpose": "EXISTING_SOURCE_TEST_REFERENCE",
+      "execution": "NOT_RUN"
+    },
+    "spikeal8-maker/asa-robotics-studio:qa/manipulator-v15.test.mjs": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "qa/manipulator-v15.test.mjs",
+      "blobSha": "c086e3abc332be2245f8a3ba7fb9367207c23b76",
+      "sha256": "3d0fbfe070b87c2d4cd9c48484709bfae23646d331cbcbbf689b92092121a1f3",
+      "bytes": 13407,
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/qa/manipulator-v15.test.mjs",
+      "purpose": "EXISTING_SOURCE_TEST_REFERENCE",
+      "execution": "NOT_RUN"
+    },
+    "spikeal8-maker/asa-robotics-studio:qa/manipulator-v21.test.mjs": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "qa/manipulator-v21.test.mjs",
+      "blobSha": "56e982ab030274c78a51ff9938d194f43f5a4ae7",
+      "sha256": "15ba3529bdfd20a3d1aa33a6e2cd4a3b0ba6647e696d2d7274511a3768a262ac",
+      "bytes": 24402,
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/qa/manipulator-v21.test.mjs",
+      "purpose": "EXISTING_SOURCE_TEST_REFERENCE",
+      "execution": "NOT_RUN"
+    },
+    "spikeal8-maker/asa-robotics-studio:qa/manipulator-v16.test.mjs": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "qa/manipulator-v16.test.mjs",
+      "blobSha": "c64c8419b83c51fda9d1505f6e6f946f1fdce76c",
+      "sha256": "8ea8d4cedeccdadae11a287817d4e1744ce7fc98c45f2b1fa0839511904a8aa3",
+      "bytes": 15058,
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/qa/manipulator-v16.test.mjs",
+      "purpose": "EXISTING_SOURCE_TEST_REFERENCE",
+      "execution": "NOT_RUN"
+    },
+    "spikeal8-maker/asa-robotics-studio:qa/manipulator-v19.test.mjs": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "qa/manipulator-v19.test.mjs",
+      "blobSha": "c06c2be7867f9056861521e5618a39384fe16001",
+      "sha256": "e4bb6cbb8fc584d80f90c42e791a3c79d48d5da3820abd2df701015b2b34bf9e",
+      "bytes": 28144,
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/qa/manipulator-v19.test.mjs",
+      "purpose": "EXISTING_SOURCE_TEST_REFERENCE",
+      "execution": "NOT_RUN"
+    },
+    "spikeal8-maker/asa-robotics-studio:qa/program-editor-v24.test.mjs": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "qa/program-editor-v24.test.mjs",
+      "blobSha": "8ef2693931e2aca0e37879d4d1237e82059e5d70",
+      "sha256": "cb8539f952004c274c9217fd034e58714566c71338db2823fd8194110dc98183",
+      "bytes": 36882,
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/qa/program-editor-v24.test.mjs",
+      "purpose": "EXISTING_SOURCE_TEST_REFERENCE",
+      "execution": "NOT_RUN"
+    },
+    "spikeal8-maker/asa-robotics-studio:qa/program-ui-v23.test.mjs": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "qa/program-ui-v23.test.mjs",
+      "blobSha": "29ac25993342aecba75b0631293d843af4f1a084",
+      "sha256": "9a182f3b22f4c3971cea5d123bc90b414c384a25b9caaa15e4ff5e7da3db8fb9",
+      "bytes": 21345,
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/qa/program-ui-v23.test.mjs",
+      "purpose": "EXISTING_SOURCE_TEST_REFERENCE",
+      "execution": "NOT_RUN"
+    },
+    "spikeal8-maker/asa-robotics-studio:qa/program-editor-v18.test.mjs": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "qa/program-editor-v18.test.mjs",
+      "blobSha": "4ae49df3e7d0170fe3d5190d8c0e07bb97269d28",
+      "sha256": "1e593247a153d6de069f364277d0ae6b8c20cd0ecd627c7aaedee0548adf2154",
+      "bytes": 22843,
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/qa/program-editor-v18.test.mjs",
+      "purpose": "EXISTING_SOURCE_TEST_REFERENCE",
+      "execution": "NOT_RUN"
+    },
+    "spikeal8-maker/asa-robotics-studio:qa/program-input-v24.test.mjs": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "qa/program-input-v24.test.mjs",
+      "blobSha": "4a380d5bf6105460b7fdfe97c336b79164a39f04",
+      "sha256": "3d2bfc77478ee78c83f61467a94026082a1c6842453a0704e3508a7a051d0d9e",
+      "bytes": 20872,
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/qa/program-input-v24.test.mjs",
+      "purpose": "EXISTING_SOURCE_TEST_REFERENCE",
+      "execution": "NOT_RUN"
+    },
+    "spikeal8-maker/asa-robotics-studio:qa/source-diagnostics-v24.test.mjs": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "qa/source-diagnostics-v24.test.mjs",
+      "blobSha": "314a100f8006ddeb95c92e530a85556e4d586dae",
+      "sha256": "9110e6b622d7b44d771f4cc802fe522255be45e278fac6e901d9982a938f8f2c",
+      "bytes": 14071,
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/qa/source-diagnostics-v24.test.mjs",
+      "purpose": "EXISTING_SOURCE_TEST_REFERENCE",
+      "execution": "NOT_RUN"
+    },
+    "spikeal8-maker/asa-robotics-studio:qa/program-main-input-v21.test.mjs": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "qa/program-main-input-v21.test.mjs",
+      "blobSha": "87b9ebf6f50b41b58171ab9615808640ba30ba0a",
+      "sha256": "a761dfacbb184072d256c4b50b997f86e9f86c9e490fd08d4fc950cc045849c1",
+      "bytes": 22845,
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/qa/program-main-input-v21.test.mjs",
+      "purpose": "EXISTING_SOURCE_TEST_REFERENCE",
+      "execution": "NOT_RUN"
+    },
+    "spikeal8-maker/asa-robotics-studio:qa/program-v21.test.mjs": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "qa/program-v21.test.mjs",
+      "blobSha": "f502480ecda0f870bc26af69cdff565c84297320",
+      "sha256": "0326bddd5d728fa605e97b38cc85397ddb5af5dd0951cdc77b332d4ae5ab351a",
+      "bytes": 25589,
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/qa/program-v21.test.mjs",
+      "purpose": "EXISTING_SOURCE_TEST_REFERENCE",
+      "execution": "NOT_RUN"
+    },
+    "spikeal8-maker/asa-robotics-studio:qa/field-physics-v11.test.mjs": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "qa/field-physics-v11.test.mjs",
+      "blobSha": "8c65efdd5046c20a9a21f5e3789b63d637b5c264",
+      "sha256": "70750c754ef1b7f2f2e39e745675ed181ad78427896385f2a7c20df4c4f79615",
+      "bytes": 10029,
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/qa/field-physics-v11.test.mjs",
+      "purpose": "EXISTING_SOURCE_TEST_REFERENCE",
+      "execution": "NOT_RUN"
+    },
+    "spikeal8-maker/asa-robotics-studio:qa/robot-sensors-v19.test.mjs": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "qa/robot-sensors-v19.test.mjs",
+      "blobSha": "baec8fe7afc356419f8dbff4b8816752db367d5c",
+      "sha256": "1d9c028c74fe94a5f3cd893f79f2d60816e91d258f4c4dd1bd851907f6909c00",
+      "bytes": 9071,
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/qa/robot-sensors-v19.test.mjs",
+      "purpose": "EXISTING_SOURCE_TEST_REFERENCE",
+      "execution": "NOT_RUN"
+    },
+    "spikeal8-maker/asa-robotics-studio:qa/program-ui-v17.test.mjs": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "qa/program-ui-v17.test.mjs",
+      "blobSha": "4fdad39916885cb6ae37d21ce7f0ea89c7004335",
+      "sha256": "cdcbefe4d05e71bb4aa73655a85ef560559d4823b19a124ec7a50942b6d31b2b",
+      "bytes": 23934,
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/qa/program-ui-v17.test.mjs",
+      "purpose": "EXISTING_SOURCE_TEST_REFERENCE",
+      "execution": "NOT_RUN"
+    },
+    "spikeal8-maker/asa-robotics-studio:qa/studio-layout-v24.test.mjs": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "qa/studio-layout-v24.test.mjs",
+      "blobSha": "bd43d37fd2e07a642a25cbcf9f50a24bc2b2e1f1",
+      "sha256": "2dbf6edad75b66c890cfa1314c69a1d5842c717562d8e864cd1115015cc43fe6",
+      "bytes": 16136,
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/qa/studio-layout-v24.test.mjs",
+      "purpose": "EXISTING_SOURCE_TEST_REFERENCE",
+      "execution": "NOT_RUN"
+    },
+    "spikeal8-maker/asa-lab:apps/web/src/robotics/testing/robotics-field-spatial.spec.ts": {
+      "repository": "spikeal8-maker/asa-lab",
+      "commitSha": "50ba580652d08ef442408571dee607d2ad886aa5",
+      "path": "apps/web/src/robotics/testing/robotics-field-spatial.spec.ts",
+      "blobSha": "25bc05c59e3b2254c1832c1ac838aba3964f75bf",
+      "sha256": "7939dbe9c29bd5b242a3666410e7daf22fa0de9d428bd915d27527f34feb2358",
+      "bytes": 51842,
+      "url": "https://github.com/spikeal8-maker/asa-lab/blob/50ba580652d08ef442408571dee607d2ad886aa5/apps/web/src/robotics/testing/robotics-field-spatial.spec.ts",
+      "purpose": "EXISTING_TARGET_TEST_REFERENCE",
+      "execution": "NOT_RUN"
+    },
+    "spikeal8-maker/asa-lab:apps/web/src/robotics/testing/robotics-field-camera.spec.ts": {
+      "repository": "spikeal8-maker/asa-lab",
+      "commitSha": "50ba580652d08ef442408571dee607d2ad886aa5",
+      "path": "apps/web/src/robotics/testing/robotics-field-camera.spec.ts",
+      "blobSha": "c70bfbc1326a58fa207ebecd134939d55108cf44",
+      "sha256": "739bfbb67757d265b4b1c4c9a5be416d4c1cac3a198012b52be4e92427993f3a",
+      "bytes": 24850,
+      "url": "https://github.com/spikeal8-maker/asa-lab/blob/50ba580652d08ef442408571dee607d2ad886aa5/apps/web/src/robotics/testing/robotics-field-camera.spec.ts",
+      "purpose": "EXISTING_TARGET_TEST_REFERENCE",
+      "execution": "NOT_RUN"
+    },
+    "spikeal8-maker/asa-lab:contexts/robotics/testing/world-authoring.spec.ts": {
+      "repository": "spikeal8-maker/asa-lab",
+      "commitSha": "50ba580652d08ef442408571dee607d2ad886aa5",
+      "path": "contexts/robotics/testing/world-authoring.spec.ts",
+      "blobSha": "7b0143606654aa5125f91b2df72f0eee322139cd",
+      "sha256": "9c27bab3bc9fcfc7c9f72cfdb98f02fc2a2b8ed7f1b7f8d47045ab28ade67006",
+      "bytes": 4662,
+      "url": "https://github.com/spikeal8-maker/asa-lab/blob/50ba580652d08ef442408571dee607d2ad886aa5/contexts/robotics/testing/world-authoring.spec.ts",
+      "purpose": "EXISTING_TARGET_TEST_REFERENCE",
+      "execution": "NOT_RUN"
+    },
+    "spikeal8-maker/asa-lab:apps/web/src/robotics/testing/robotics-world-document.spec.ts": {
+      "repository": "spikeal8-maker/asa-lab",
+      "commitSha": "50ba580652d08ef442408571dee607d2ad886aa5",
+      "path": "apps/web/src/robotics/testing/robotics-world-document.spec.ts",
+      "blobSha": "628a4461941e66ef7f3800d60feb1528ef2bc614",
+      "sha256": "782e98fa4c0c6a738c6aba59103ca1557d9bc2113b8f47e68b7c09c8a47274f8",
+      "bytes": 10769,
+      "url": "https://github.com/spikeal8-maker/asa-lab/blob/50ba580652d08ef442408571dee607d2ad886aa5/apps/web/src/robotics/testing/robotics-world-document.spec.ts",
+      "purpose": "EXISTING_TARGET_TEST_REFERENCE",
+      "execution": "NOT_RUN"
+    },
+    "spikeal8-maker/asa-lab:apps/web/src/robotics/testing/robotics-project-host.spec.ts": {
+      "repository": "spikeal8-maker/asa-lab",
+      "commitSha": "50ba580652d08ef442408571dee607d2ad886aa5",
+      "path": "apps/web/src/robotics/testing/robotics-project-host.spec.ts",
+      "blobSha": "5456b0f13feabaa7d56d2b11ae3406ad56463e6a",
+      "sha256": "24edf33995654ef9f623c058f0e8d23ffbd5dab588d032f3e9bd6d9ebca7e0e6",
+      "bytes": 21371,
+      "url": "https://github.com/spikeal8-maker/asa-lab/blob/50ba580652d08ef442408571dee607d2ad886aa5/apps/web/src/robotics/testing/robotics-project-host.spec.ts",
+      "purpose": "EXISTING_TARGET_TEST_REFERENCE",
+      "execution": "NOT_RUN"
+    },
+    "spikeal8-maker/asa-lab:e2e/robotics-projects.spec.ts": {
+      "repository": "spikeal8-maker/asa-lab",
+      "commitSha": "50ba580652d08ef442408571dee607d2ad886aa5",
+      "path": "e2e/robotics-projects.spec.ts",
+      "blobSha": "6c11c2d4c8f8b4cfa3fb5e3d43a5b08d7f0f33f9",
+      "sha256": "167b9603ba052228fa6f7f1733836d3180374dfd113a53918efbd95d283e8b9c",
+      "bytes": 191329,
+      "url": "https://github.com/spikeal8-maker/asa-lab/blob/50ba580652d08ef442408571dee607d2ad886aa5/e2e/robotics-projects.spec.ts",
+      "purpose": "EXISTING_TARGET_TEST_REFERENCE",
+      "execution": "NOT_RUN"
+    },
+    "spikeal8-maker/asa-lab:apps/web/src/robotics/field-spatial-scene.ts": {
+      "repository": "spikeal8-maker/asa-lab",
+      "commitSha": "50ba580652d08ef442408571dee607d2ad886aa5",
+      "path": "apps/web/src/robotics/field-spatial-scene.ts",
+      "blobSha": "d1c1ac9e4587ff4f6e16fb0845d5b5b13efd5146",
+      "sha256": "af0edbfc37a3b58d794fd51d8ba2a2fc6229b31fea7c370bdf78f4b337b2a94e",
+      "bytes": 33359,
+      "url": "https://github.com/spikeal8-maker/asa-lab/blob/50ba580652d08ef442408571dee607d2ad886aa5/apps/web/src/robotics/field-spatial-scene.ts",
+      "purpose": "NEAREST_INTEGRATION_CONSUMER",
+      "execution": "NOT_RUN"
+    },
+    "spikeal8-maker/asa-lab:apps/web/src/robotics/RobotAssemblyPanel.tsx": {
+      "repository": "spikeal8-maker/asa-lab",
+      "commitSha": "50ba580652d08ef442408571dee607d2ad886aa5",
+      "path": "apps/web/src/robotics/RobotAssemblyPanel.tsx",
+      "blobSha": "ba5e407cea1678b8d7c359216ca3485a39fad031",
+      "sha256": "2be06976cd08d4ff1a00200d386ba2c947ede2ef5fc3ca71cf97b006435923a6",
+      "bytes": 13640,
+      "url": "https://github.com/spikeal8-maker/asa-lab/blob/50ba580652d08ef442408571dee607d2ad886aa5/apps/web/src/robotics/RobotAssemblyPanel.tsx",
+      "purpose": "NEAREST_INTEGRATION_CONSUMER",
+      "execution": "NOT_RUN"
+    },
+    "spikeal8-maker/asa-robotics-studio:qa/custom-parts-v8.test.mjs": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "qa/custom-parts-v8.test.mjs",
+      "blobSha": "3877f337caf7804778807555511d540891b121ff",
+      "sha256": "be34e71dc7f90cac4494712c2b489857d399a6a55fa317579b70dd25098061a3",
+      "bytes": 5592,
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/qa/custom-parts-v8.test.mjs",
+      "purpose": "EXISTING_SOURCE_TEST_REFERENCE",
+      "execution": "NOT_RUN"
+    },
+    "spikeal8-maker/asa-robotics-studio:qa/text-runtime-v17.test.mjs": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "qa/text-runtime-v17.test.mjs",
+      "blobSha": "f35ad65131c7ab85c066b1788ba3be7adebbc13a",
+      "sha256": "36867502b5be70d3a61f4ebb89eefc66a02496c5211867a8c2f706d3990bc9e0",
+      "bytes": 27977,
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/qa/text-runtime-v17.test.mjs",
+      "purpose": "EXISTING_SOURCE_TEST_REFERENCE",
+      "execution": "NOT_RUN"
+    },
+    "spikeal8-maker/asa-robotics-studio:qa/electronics-v15.test.mjs": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "qa/electronics-v15.test.mjs",
+      "blobSha": "6ebf4622524607958510381c45a7662b576458d4",
+      "sha256": "f3a44a2a36cfd4e344c9bdbc4e30a0102b83a51252cd47a8483bc0f8a2ebe35c",
+      "bytes": 6409,
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/qa/electronics-v15.test.mjs",
+      "purpose": "EXISTING_SOURCE_TEST_REFERENCE",
+      "execution": "NOT_RUN"
+    },
+    "spikeal8-maker/asa-robotics-studio:qa/project-v9.test.mjs": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "qa/project-v9.test.mjs",
+      "blobSha": "b0c0fa97d7c5bcd08b939f2fe7c7015364a53d6c",
+      "sha256": "2d76d1aebd3526ad99447c6a9ce120a62ca564b0824371f37572b77e91e301cd",
+      "bytes": 4355,
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/qa/project-v9.test.mjs",
+      "purpose": "EXISTING_SOURCE_TEST_REFERENCE",
+      "execution": "NOT_RUN"
+    },
+    "spikeal8-maker/asa-robotics-studio:qa/diagnostics-v17.test.mjs": {
+      "repository": "spikeal8-maker/asa-robotics-studio",
+      "commitSha": "a78241b344da053aeee7b893f5c2ac236753a653",
+      "path": "qa/diagnostics-v17.test.mjs",
+      "blobSha": "24d6177eed7f5807864abeb94fc6f0a2aa5a0452",
+      "sha256": "4c978a13aa8a1f1299d3d86724d1b73f5df532a0944aa80f4f692b1ff7068d4b",
+      "bytes": 17413,
+      "url": "https://github.com/spikeal8-maker/asa-robotics-studio/blob/a78241b344da053aeee7b893f5c2ac236753a653/qa/diagnostics-v17.test.mjs",
+      "purpose": "EXISTING_SOURCE_TEST_REFERENCE",
+      "execution": "NOT_RUN"
+    }
+  },
+  "nearestBoundaries": [
+    {
+      "id": "wall-board",
+      "source": "src/field-catalog-v9.js",
+      "sourceGeometryM": {
+        "width": 0.3,
+        "depth": 0.018,
+        "height": 0.12
+      },
+      "sourceMassKg": 0.4,
+      "targetConsumer": "apps/web/src/robotics/field-spatial-scene.ts",
+      "difference": "Legacy RoboticsRectObstacle widthMeters/heightMeters are XY footprint dimensions. createWall uses a presentation bodyHeight0.083 + capHeight0.004; these do not preserve Studio vertical height0.12.",
+      "proposedAction": "First separately admit a compatible legacy wall presentation and basis/picking checks. Full wall-board requires a selected authored descriptor/schema slice preserving height, mass, material, locked and identity.",
+      "requiredEvidence": [
+        "basis round-trip and handedness",
+        "actual viewport/picking/lifecycle",
+        "real authoring Undo/Save/server reopen"
+      ],
+      "status": "PROPOSAL_ONLY_NO_TARGET_CHANGE"
+    },
+    {
+      "id": "user",
+      "source": "src/robot-presets-v14.js",
+      "sourceParts": [
+        "motor-tt",
+        "wheel-tt65",
+        "chassis-user-platform-wide",
+        "driver-l298n",
+        "battery-2x18650"
+      ],
+      "targetConsumer": "contexts/robotics/domain/default-project.ts",
+      "difference": "Lab default electrical project uses battery-holder-aa-4, left-fet/right-fet, left-motor/right-motor, sonar and uno. Its circuit is not the Studio L298N/18650 assembly.",
+      "proposedAction": "A separately selected visual/assembly extraction may preserve the TT model. Executable equivalence needs explicit BOM/port mapping and the canonical electrical/runtime path, without a second solver.",
+      "requiredEvidence": [
+        "source meshes/manufacturing resources retained",
+        "BOM and sensor anchor comparison",
+        "actual canonical circuit/program/mechanical feedback"
+      ],
+      "status": "PROPOSAL_ONLY_NO_TARGET_CHANGE"
+    }
+  ],
+  "verification": {
+    "receipt": "source-verification.json",
+    "documentSourceChecks": "PASS",
+    "hostTests": "NOT_RUN",
+    "targetRepositoryGate": "NOT_RUN",
+    "nativeQualification": "NOT_RUN",
+    "ownerAcceptance": false
+  },
+  "admission": {
+    "labSourceWritten": false,
+    "canonicalA01SelectedOnMain": false,
+    "D01D02Unchanged": true,
+    "fullResearch1395Complete": false,
+    "integrationAccepted": false,
+    "deploymentAuthorized": false
+  }
+}

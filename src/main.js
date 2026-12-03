@@ -1,3 +1,6 @@
+import {MANIPULATOR_PIN_MAP_V15} from './electronics-view-v14.js';
+import {createProgramObserverV29} from './program-observer-v29.js';
+import {sensorLayoutMarkupV29,readSensorLayoutProposalV29,refreshSensorLayoutProposalV29} from './sensor-layout-ui-v29.js';
 import {previewCameraV26,normalizePreviewCamerasV26} from './field-camera-v17.js';
 import {manipulatorTaskLayoutV19,manipulatorTaskProgramV19} from './manipulator-task-v17.js';
 import {isRobotPoseLockedV19} from './field-lock-v19.js';
@@ -39,7 +42,8 @@ import {updateManipulatorControls,manipulatorSelectionPresetsV23} from './manipu
 import {SERVO_RANGE,readAssemblySettings,migrateStarterLayoutV8} from './layout-settings-v6.js';
 import {createPusherExperiment} from './pusher-experiment-v6.js';
 import {createConstructorUI} from './constructor-ui.js';
-import {getRobotPlacementOptions,getRobotMechanics,getRobotPusherPose,getRobotMassProperties} from './robot-model.js';
+import {getSensorLayoutV27} from './sensor-layout-v27.js';
+import {getRobotSensorMountCheckV27,getRobotPlacementOptions,getRobotMechanics,getRobotPusherPose,getRobotMassProperties} from './robot-model.js';
 import {validateCustomParts,importCustomPart,makeCustomPrimitive,getCustomComponent,customPartPose,customGeometryWarnings,CUSTOM_LIMITS} from './custom-parts-v8.js';
 import {getInstallationCompatibility,getStandardCompatibilityIssues,getRobotPresetId} from './compatibility-v8.js';
 import {modularRampCourse,isTerrainType} from './field-geometry-v8.js';
@@ -60,11 +64,11 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.quer
 const clone=x=>structuredClone(x), clamp=(v,a,b)=>Math.min(b,Math.max(a,Number(v)||0));
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=prefix=>prefix+'-'+Date.now().toString(36)+'-'+(++idCounter).toString(36);let idCounter=0;
-const labels={field:'Поле',robot:'Робот',electronics:'Электроника',program:'Программа'},tabIcons={field:'field',robot:'robot',electronics:'chip',program:'code'};
+const labels={field:'Поле',robot:'Робот',electronics:'Электроника',program:'Код'},tabIcons={field:'field',robot:'robot',electronics:'chip',program:'code'};
 const previewLabels={...labels,drawing:'Рисунок'};tabIcons.drawing='pencil';
 const objectNames={wall:'Стена',ball:'Мяч',block:'Брусок',can:'Банка',ramp:'Заезд / съезд',platform:'Подиум',hill:'Подъём и спуск',arch:'Арка',book:'Книга',zone:'Контрольная зона','track-straight':'Прямая','track-curve':'Поворот 90°','track-cross':'Перекрёсток','track-tjunction':'Т-развилка'};
 const fieldTools=[['select','select','Перенос предметов'],['camera','hand','Вращение камеры'],['rotate','rotate','Повернуть предмет'],['draw','pencil','Рисовать линию'],['line','line','Прямой отрезок'],['erase','eraser','Стереть линию'],['start','flag','Поставить робота']];
-const defaultLayout=()=>({observerWidth:264,inspectorWidth:304,programObserverWidth:0,programSecondaryAuto:true,previewExplicit:{},previewCameras:{},ratio:1.55,observerHidden:false,inspectorHidden:false,mobileFieldDockCollapsed:false,mobileProgramPreviewOpen:false,previews:{field:['program','robot'],robot:['field','electronics'],electronics:['field','robot'],program:['field','robot']}});
+const defaultLayout=()=>({observerWidth:264,inspectorWidth:304,programObserverWidth:0,programSecondaryAuto:true,previewExplicit:{},previewCameras:{},sensorDetailsExpanded:false,ratio:1.55,observerHidden:false,inspectorHidden:false,mobileFieldDockCollapsed:false,mobileProgramPreviewOpen:false,previews:{field:['program','robot'],robot:['field','electronics'],electronics:['field','robot'],program:['field','robot']}});
 const defaultField=()=>({width:5,depth:5,tileSize:.3,gridStep:.3,snapStep:.01,snapDistance:.015,snapEnabled:true,surface:'white',robotEditLocked:true,border:true,shape:'rectangle',color:'#f1f0e9',checkpointOrder:true,stopAtFinish:false,lineWidth:.02,lineColor:'#252d3d',start:{x:-.55,z:.65,yaw:0},preset:'lab'});
 const defaultSim=()=>{const sim={x:-1.45,z:1.3,y:0,yaw:0,pitch:0,roll:0,time:0,running:false,left:0,right:0,distance:0,wheelAngleL:0,wheelAngleR:0,servoAngle:0};resetMotorTelemetryV19({},sim);return sim;};
 const starterRobot=normalizeRobot({parts:{...defaultRobotParts(),lineSensor:SMART_TCRT_AO_V19.id},lineSensorCount:2,lineSensorLayout:'terrain',roundLineLayout:'terrain',color:'#4263ed',explode:0});
@@ -92,6 +96,10 @@ function normalizeRobot(robot){
  if(Number.isFinite(mechanics.baseY))robot.baseY=mechanics.baseY;
  robot.mechanicalIssues=(mechanics.issues||[]).map(issue=>({severity:issue.severity==='error'?'error':'info',text:issue.message,code:issue.code}));
  robot.mechanicalIssues.push(...getStandardCompatibilityIssues(robot),...customGeometryWarnings(robot));robot.mass=getRobotMassProperties(robot).totalMass;
+ if(robot.sensorLayoutV27){
+  const check=getRobotSensorMountCheckV27(robot);
+  robot.mechanicalIssues.push(...check.issues.filter(i=>i.severity==='error').map(i=>({severity:'error',text:i.message,code:i.code})));
+ }
  robot.driveReady=!getAssemblyIssues(robot).some(issue=>issue.severity==='error');
  return robot;
 }
@@ -103,15 +111,24 @@ function adaptRearSupport(robot){
 }
 function setServoAngle(value){state.robot.servoAngle=clamp(value,SERVO_RANGE.min,SERVO_RANGE.max);refreshViews();markDirty();}
 function togglePowerSwitch(slot='powerSwitch'){checkpoint();const key=slot==='auxSwitch'?'accessoryPowerOn':'powerSwitchOn';state.robot[key]=state.robot[key]===false;refreshViews();renderToolbar();if(state.tab==='robot')constructorUI?.refreshPanel();else renderInspector();markDirty();}
+function spatialAssemblyChangeAllowedV29(change){
+ if(!state.robot.sensorLayoutV27)return true;
+ const proposed=clone(state.robot);change(proposed);normalizeCatalogRobot(proposed);
+ const check=getRobotSensorMountCheckV27(proposed);
+ if(check.valid)return true;
+ toast(check.issues.filter(issue=>issue.severity==='error').map(issue=>issue.message).join(' · '));
+ renderInspector();return false;
+}
 function setAssemblySetting(key,value){
  const allowed={servoLevel:['lower','upper'],lineSensorLayout:['terrain','front','inset','narrow','wide'],rangeMount:['bracket'],roundRangeMount:['upper','under'],roundLineLayout:['terrain','front','wide','near']};
  if(!allowed[key]?.includes(value)||state.robot[key]===value)return;
+ if(state.robot.sensorLayoutV27&&!spatialAssemblyChangeAllowedV29(r=>{r[key]=value;for(const slot of key==='servoLevel'?['servo','sensor']:['rangeMount','roundRangeMount'].includes(key)?['sensor','breadboard']:['lineSensor'])delete r.placements?.[slot];}))return;
  checkpoint();pause();state.robot[key]=value;state.robot.placements||={};
  const resetSlots=key==='servoLevel'?['servo','sensor']:['rangeMount','roundRangeMount'].includes(key)?['sensor','breadboard']:['lineSensor'];
  for(const slot of resetSlots)delete state.robot.placements[slot];
  normalizeRobot(state.robot);invalidateSimulation(state);refreshViews();renderInspector();markDirty();
 }
-function compactRobot(robot,{authored=false}={}){const arm=authored&&robot.manipulator&&state.sim.armStartPose?.kind===robot.manipulator.kind?state.sim.armStartPose:robot.manipulator;return {inputs:clone(robot.inputs),driveModel:normalizeDriveModelV17(robot.driveModel),manipulator:arm?clone(arm):null,builderMode:robot.builderMode,customParts:clone(robot.customParts||[]),customBaseId:robot.customBaseId||null,customRevision:robot.customRevision||0,parts:clone(robot.parts),color:robot.color,explode:robot.explode,placements:clone(robot.placements||{}),lineSensorCount:robot.lineSensorCount||2,snapMounts:robot.snapMounts!==false,...readAssemblySettings(robot)};}
+function compactRobot(robot,{authored=false}={}){const arm=authored&&robot.manipulator&&state.sim.armStartPose?.kind===robot.manipulator.kind?state.sim.armStartPose:robot.manipulator;return {...(robot.sensorLayoutV27===undefined?{}:{sensorLayoutV27:clone(robot.sensorLayoutV27)}),inputs:clone(robot.inputs),driveModel:normalizeDriveModelV17(robot.driveModel),manipulator:arm?clone(arm):null,builderMode:robot.builderMode,customParts:clone(robot.customParts||[]),customBaseId:robot.customBaseId||null,customRevision:robot.customRevision||0,parts:clone(robot.parts),color:robot.color,explode:robot.explode,placements:clone(robot.placements||{}),lineSensorCount:robot.lineSensorCount||2,snapMounts:robot.snapMounts!==false,...readAssemblySettings(robot)};}
 // Authored placement is independent of running/paused/stopped runtime flags.
 // Saving a paused experiment must not replace its original blocks or arm pose.
 function projectData(){return {format:'ASA-Robotics-Studio',version:19,name:state.name,tab:state.tab,robot:compactRobot(state.robot,{authored:true}),robotProgramBank:clone(state.robotProgramBank||{}),field:clone(state.field),lines:clone(state.lines),objects:clone(baselineObjects),circuit:clone(state.circuit),program:clone(state.program),view:clone(state.view),layout:clone(state.layout)};}
@@ -194,6 +211,11 @@ function validateProject(d,{preserveAuthored=false}={}){
  const customParts=validateCustomParts(d.robot?.customParts||[]);
  const robot=normalizeRobot({inputs:d.robot?.inputs,driveModel:normalizeDriveModelV17(d.robot?.driveModel),manipulator:normalizeManipulator(d.robot?.manipulator),builderMode:d.robot?.builderMode==='custom'?'custom':'standard',customParts,customBaseId:customParts.some(p=>p.id===d.robot?.customBaseId)?d.robot.customBaseId:null,customRevision:Number(d.robot?.customRevision)||0,parts:incomingParts,placements:{},lineSensorCount:clamp(Math.round(d.robot?.lineSensorCount||(d.version>=6?2:3)),1,3),snapMounts:d.robot?.snapMounts!==false,...readAssemblySettings(d.robot,d.version),color:/^#[0-9a-f]{6}$/i.test(d.robot?.color)?d.robot.color:'#4263ed',explode:0});
  if(d.version>=4&&d.robot?.placements&&typeof d.robot.placements==='object'){for(const [slot,raw] of Object.entries(d.robot.placements)){if((!SLOT_LABELS[slot]&&!getCustomComponent(robot,slot))||!raw||typeof raw!=='object')continue;robot.placements[slot]={x:clamp(raw.x,-1,1),z:clamp(raw.z,-1,1),rotation:clamp(raw.rotation,-Math.PI*2,Math.PI*2),deck:['base','upper','underUpper','underside','mount','ground'].includes(raw.deck)?raw.deck:'base'};if(Number.isFinite(raw.y))robot.placements[slot].y=getCustomComponent(robot,slot)?clamp(raw.y,-1,1):clamp(raw.y,-.2,.3);}}
+ if(d.robot?.sensorLayoutV27!==undefined){
+   robot.sensorLayoutV27=clone(d.robot.sensorLayoutV27);
+   const layout=getSensorLayoutV27(robot),mount=getRobotSensorMountCheckV27(robot);
+   if(!layout.valid||!mount.valid)throw Error([...layout.issues,...mount.issues].map(issue=>issue.message).join(' · '));
+ }
  if(d.version===1&&d.robot?.sensor===false)robot.parts.sensor=null;
  if(d.version===1&&d.robot?.topPlate===false)robot.parts.topPlate=null;normalizeRobot(robot);if(!preserveAuthored)adaptRearSupport(robot);
  if(!Array.isArray(d.objects)||d.objects.length>100)throw Error('В проекте недопустимое число предметов');
@@ -204,7 +226,7 @@ function validateProject(d,{preserveAuthored=false}={}){
  const c={powered:true,motorLeft:true,motorRight:true,sensorConnected:true,lineSensorConnected:true};for(const k of Object.keys(c))c[k]=d.circuit?.[k]!==false;
  const program=normalizeProgramV14(d.program||{});
  const robotProgramBank={};for(const family of ['mobile',...MANIPULATOR_PRESETS.map(p=>p.id)])if(d.robotProgramBank?.[family])robotProgramBank[family]=normalizeProgramV14(d.robotProgramBank[family]);
- const layout=defaultLayout();if(d.layout){layout.previewCameras=normalizePreviewCamerasV26(d.layout.previewCameras);for(const k of ['observerWidth','inspectorWidth','programObserverWidth'])if(d.layout[k])layout[k]=clamp(d.layout[k],180,1800);layout.programSecondaryAuto=d.layout.programSecondaryAuto!==false;for(const k of Object.keys(labels))if(Array.isArray(d.layout.previewExplicit?.[k]))layout.previewExplicit[k]=d.layout.previewExplicit[k].slice(0,2).map(v=>v===true);layout.ratio=clamp(d.layout.ratio||1.55,.18,5.5);layout.observerHidden=!!d.layout.observerHidden;layout.inspectorHidden=!!d.layout.inspectorHidden;layout.mobileFieldDockCollapsed=d.layout.mobileFieldDockCollapsed===true;layout.mobileProgramPreviewOpen=d.layout.mobileProgramPreviewOpen===true;for(const k of Object.keys(labels))if(Array.isArray(d.layout.previews?.[k]))layout.previews[k]=d.layout.previews[k].slice(0,2).map(x=>previewLabels[x]?x:'field');if(d.layout.previewExplicit&&!d.layout.previewExplicit.field?.[0]&&layout.previews.field[0]==='electronics')layout.previews.field[0]='program';}
+ const layout=defaultLayout();if(d.layout){layout.sensorDetailsExpanded=d.layout.sensorDetailsExpanded===true;layout.previewCameras=normalizePreviewCamerasV26(d.layout.previewCameras);for(const k of ['observerWidth','inspectorWidth','programObserverWidth'])if(d.layout[k])layout[k]=clamp(d.layout[k],180,1800);layout.programSecondaryAuto=d.layout.programSecondaryAuto!==false;for(const k of Object.keys(labels))if(Array.isArray(d.layout.previewExplicit?.[k]))layout.previewExplicit[k]=d.layout.previewExplicit[k].slice(0,2).map(v=>v===true);layout.ratio=clamp(d.layout.ratio||1.55,.18,5.5);layout.observerHidden=!!d.layout.observerHidden;layout.inspectorHidden=!!d.layout.inspectorHidden;layout.mobileFieldDockCollapsed=d.layout.mobileFieldDockCollapsed===true;layout.mobileProgramPreviewOpen=d.layout.mobileProgramPreviewOpen===true;for(const k of Object.keys(labels))if(Array.isArray(d.layout.previews?.[k]))layout.previews[k]=d.layout.previews[k].slice(0,2).map(x=>previewLabels[x]?x:'field');if(d.layout.previewExplicit&&!d.layout.previewExplicit.field?.[0]&&layout.previews.field[0]==='electronics')layout.previews.field[0]='program';}
  if(layout.previews.program.length<2)layout.previews.program.push(program.control==='arduino'?'electronics':'robot');
  return {name:String(d.name||'Мой робот').slice(0,60),tab:'field',robot,robotProgramBank,field:f,lines,objects,circuit:c,program,layout,view:{grid:d.view?.grid!==false,checkpoints:d.view?.checkpoints!==false,checkpointNumbers:d.view?.checkpointNumbers!==false,rays:d.version>=12&&d.view?.rays===true,lineSensors:d.view?.lineSensors===true,trail:d.view?.trail!==false,sound:d.view?.sound===true,finishEffects:d.view?.finishEffects!==false,centerMass:!!d.view?.centerMass}};
 }
@@ -242,13 +264,15 @@ function fieldToolButton(tool,ico,name){return ['select','camera'].includes(tool
 function renderToolbar(){
  if(!$('#toolbar'))return;const tab=state.tab;
  let left=tab==='program'&&compactViewport.matches?programPreviewToggleMarkupV24(state.layout.mobileProgramPreviewOpen):ib('toggle-observer','panel','Показать или скрыть связанные виды',!state.layout.observerHidden?'active':'');
+ if(tab==='program')left+='<div data-program-toolbar-slot></div>';
  if(tab!=='program')left+='<div class="tool-separator"></div><div class="history-actions">'+ib('undo','undo','Отменить (Ctrl+Z)')+ib('redo','redo','Вернуть (Ctrl+Shift+Z)')+'</div><div class="tool-separator"></div>';
- if(tab==='field')left+='<div class="tool-group field-tools">'+fieldTools.map(([tool,ico,name])=>fieldToolButton(tool,ico,name)).join('')+'<div class="tool-separator"></div>'+ib('duplicate','duplicate','Дублировать выбранное (Ctrl+D)')+ib('paste','clipboard','Вставить из буфера (Ctrl+V)')+ib('delete','trash','Удалить выбранное')+ib('snap-field','magnet','Мягкая привязка · Alt временно отключает',state.field.snapEnabled?'active':'')+'<div class="tool-separator"></div>'+ib('camera-perspective','cube','Перспектива поля',fieldCamera==='perspective'?'active':'')+ib('camera-top','topview','Вид поля сверху',fieldCamera==='top'?'active':'')+ib('camera-follow','robot','Следовать за роботом',fieldCamera==='follow'?'active':'')+ib('fit','fit','Показать поле целиком')+'</div>';
+ if(tab==='field')left+='<div class="tool-group field-tools">'+fieldTools.map(([tool,ico,name])=>fieldToolButton(tool,ico,name)).join('')+'<div class="tool-separator"></div>'+ib('duplicate','duplicate','Дублировать выбранное (Ctrl+D)')+ib('paste','clipboard','Вставить из буфера (Ctrl+V)')+ib('delete','trash','Удалить выбранное')+ib('snap-field','magnet','Мягкая привязка · Alt временно отключает',state.field.snapEnabled?'active':'')+'<div class="tool-separator"></div>'+ib('camera-perspective','cube','Перспектива поля',fieldCamera==='perspective'?'active':'')+ib('camera-top','topview','Вид поля сверху',fieldCamera==='top'?'active':'')+ib('camera-follow','robot','Следовать за роботом',fieldCamera==='follow'?'active':'')+ib('camera-first-person','frontview','От первого лица',fieldCamera==='first-person'?'active':'')+ib('fit','fit','Показать поле целиком')+'</div>';
  if(tab==='robot')left+=robotPresetSelect()+'<div class="robot-tool-group">'+ib('robot-select','select','Выбрать деталь',state.tool==='select'?'active':'')+(state.robot.manipulator?'':ib('robot-move','move','Переместить деталь',state.tool==='move-part'?'active':''))+ib('robot-camera','hand','Вращать камеру',state.tool==='camera'?'active':'')+'<div class="tool-separator"></div>'+button('camera-perspective','','3D',robotCamera==='perspective'?'active':'','Перспектива')+ib('camera-top','topview','Вид сверху',robotCamera==='top'?'active':'')+ib('camera-front','frontview','Вид спереди',robotCamera==='front'?'active':'')+ib('fit','fit','Показать сборку целиком')+ib('robot-measure','ruler','Линейка',state.tool==='measure'?'active':'')+'<div class="tool-separator"></div>'+(state.robot.manipulator?'':ib('explode','layers','Разнести сборку',state.robot.explode>0?'active':'')+ib('center-mass','target','Показать центр масс',state.view.centerMass?'active':''))+'</div>';
 
  if(tab==='electronics')left+='<div class="tool-group"><span class="catalog-toolbar-label">'+icon('chip',16)+'Готовая схема</span>'+ib('fit','fit','Вся схема')+'</div>';
 
  $('#toolbar').innerHTML='<div class="toolbar-left" role="toolbar" aria-label="Инструменты рабочего пространства">'+left+'</div><div class="sim-controls">'+courseResultsMarkupV21()+button('play',state.sim.running?'stop':'play',state.sim.running?'Стоп':state.sim.paused?'Продолжить':'Запуск','run-control '+(state.sim.running?'stop-control':'green'))+ib('pause','pause',state.sim.paused?'Продолжить после паузы':'Пауза',state.sim.paused?'active paused-control':'pause-control')+button('reset','reset','Сброс','outlined')+'<span class="sim-time" id="sim-time">'+formatTime(state.sim.time)+'</span>'+(tab==='program'?'':ib('toggle-inspector','panel','Показать или скрыть компоненты',!state.layout.inspectorHidden?'active':''))+'</div>';
+ if(tab==='program')mainView?.attachToolbar?.($('[data-program-toolbar-slot]'));
  $('[data-action="pause"]').disabled=!state.sim.running&&!state.sim.paused;$('[data-action="pause"]').setAttribute('aria-pressed',String(!!state.sim.paused));const paste=$('[data-action="paste"]');if(paste)paste.disabled=!fieldClipboard;const snap=$('[data-action="snap-field"]');snap?.setAttribute('aria-pressed',String(!!state.field.snapEnabled));updateHistory();updateCourseResultsV21($('[data-course-results]'),state);
 }
 function setTab(tab){if(!labels[tab]||tab===state.tab)return;if(!flushProgramEditorsV25(views,{includeHidden:true})){toast('Переход отменён: исправьте ошибку в редакторе программы. Текст остаётся в открытом редакторе.');return false;}state.tab=tab;document.body.dataset.activeTab=tab;state.tool='select';searchQuery='';$$('.nav-tab').forEach(b=>{b.classList.toggle('active',b.dataset.tab===tab);b.setAttribute('aria-selected',String(b.dataset.tab===tab));});renderToolbar();renderWorkspace();}
@@ -260,14 +284,16 @@ function makeView(container,kind,mini=false,previewIndex=0){
  const opts={state,mini,onCameraChange:preset=>{if(kind==='field'&&mini){state.layout.previewCameras??={};(state.layout.previewCameras[state.tab]??=[])[previewIndex]=preset;for(const button of container.closest?.('.preview-card')?.querySelectorAll('[data-preview-camera]')||[])button.setAttribute('aria-pressed',String(button.dataset.previewCamera===preset));markDirty();}else if(kind==='field'){fieldCamera=preset;renderToolbar();}},onMeasurementClose:()=>setRobotTool('select'),onSelect:select,onPartMove:handlePartMove,onEditStart:editStart,onEditEnd:editEnd,onImageMove:image=>{if(!state.field.image)return;const next=normalizeFieldImage(image);createFieldDocument({...state,field:{...state.field,image:next}},{objects:baselineObjects});state.field.image=next;markDirty();refreshViews();},onMove:(id,coords)=>{const o=state.objects.find(x=>x.id===id);if(!o||o.editLocked)return;fieldObjectEdit?.ids.add(id);Object.assign(o,applyFieldPropertyPatch(o,coords));if(['width','depth','height','radius','quaternion'].some(k=>k in coords))invalidateSimulation(state);markDirty();},onLineCreate:line=>{if(state.lines.length>=120){toast('Сначала удалите лишние линии: предел 120 штрихов.');return;}if(line.surface?.kind==='object'&&!state.objects.some(object=>object.id===line.surface.objectId)){toast('Предмет под линией больше не существует');return;}state.lines.push({...line,id:line.id||uid('line')});markDirty();},onLineMove:(id,patch)=>{const line=state.lines.find(l=>l.id===id);if(line){Object.assign(line,patch);markDirty();}},onLineDelete:id=>{state.lines=state.lines.filter(x=>x.id!==id);state.selected=null;markDirty();},onStartChange:(start,{preserveSim=false}={})=>{if(isRobotPoseLockedV19(state))return;state.field.start={...state.field.start,...start};if(!preserveSim){state.sim.x=start.x;state.sim.z=start.z;state.sim.yaw=start.yaw??state.sim.yaw;for(const key of ['y','pitch','roll'])if(Number.isFinite(start[key]))state.sim[key]=start[key];if(!Number.isFinite(start.y))placeRobotOnSurface(state,start.x,start.z,start.yaw??state.sim.yaw);}markDirty();},onAddObject:(type,coords)=>addObject(type,coords),onChange:(patch,options={})=>mergePatch(patch,{...options,inspector:state.tab!=='program'})};
  if(kind==='field'||kind==='robot')api=window.Robotics3D.createView(container,{...opts,kind});
  if(kind==='electronics')api=window.RoboticsEditors.createCircuit(container,opts);
- if(kind==='program')api=window.RoboticsEditors.createProgram(container,{...opts,onProgramTransition:programTransitionV25,onLoadExample:(id,{mode,control,intent})=>intent==='lesson'?loadProgramTaskV25(id,{mode,control}):false});
+ if(kind==='program'&&mini)api=createProgramObserverV29(container,state);
+ if(kind==='program'&&!mini)api=window.RoboticsEditors.createProgram(container,{...opts,onProgramTransition:programTransitionV25,onLoadExample:(id,{mode,control,intent})=>intent==='lesson'?loadProgramTaskV25(id,{mode,control}):false});
+ if(kind==='program'&&!mini)api?.attachToolbar?.($('[data-program-toolbar-slot]'));
  if(kind==='drawing')api=createDrawingViewV21(container,opts);
  if(api){const view={api,kind,container,mini,previewIndex};views.push(view);api.setTool?.(mini?'select':state.tool);if(kind==='field')api.setCamera?.(mini?previewCameraV26(state,previewIndex):fieldCamera);else if(!mini&&kind==='robot')api.setCamera?.(robotCamera);if(kind==='field'&&typeof api.screenToField==='function'&&container?.addEventListener){const isActive=()=>view.active!==false&&['field','program'].includes(state.tab)&&!$('#modal-root').children.length;view.inputs=installManipulatorInputsV20({target:container,getState:()=>state,toField:(x,y)=>api.screenToField(x,y),isActive});view.inputControls=createStudioInputControlsV21({container,input:view.inputs,getState:()=>state,isActive,primary:!mini});}}
  }catch(e){console.error(e);container.innerHTML='<div class="empty-error"><strong>Не удалось открыть представление</strong><p>'+esc(e.message)+'</p></div>';}
  return api;
 }
 function previewCard(kind,index,program=false){
- return '<section class="preview-card" data-preview-kind="'+kind+'" data-preview-index="'+index+'">'+observationHeaderMarkupV23(kind,index,{camera:previewCameraV26(state,index)})+'<div class="preview-host" id="preview-'+index+'"></div>'+(kind==='robot'&&!state.robot.manipulator&&state.robot.parts.servo?servoControlHTML('preview'):'')+'</section>';
+ return '<section class="preview-card" data-preview-kind="'+kind+'" data-preview-index="'+index+'">'+observationHeaderMarkupV23(kind,index,{camera:previewCameraV26(state,index),sensorDetailsExpanded:state.layout.sensorDetailsExpanded})+'<div class="preview-host" id="preview-'+index+'"></div>'+(kind==='robot'&&!state.robot.manipulator&&state.robot.parts.servo?servoControlHTML('preview'):'')+'</section>';
 }
 let observerKindsV21='';
 function renderWorkspace(){
@@ -283,7 +309,7 @@ function renderWorkspace(){
  if(['field','robot'].includes(state.tab))addViewportChrome();if(state.tab==='electronics')addCircuitChrome();renderInspector();bindResizers();if(w.ownerDocument?.createElement&&!(compactViewport.matches&&program))observationPickerV23=createObservationPickerV23(w,{onSelect:(index,kind)=>{if(!previewLabels[kind])return;state.layout.previews[state.tab][index]=kind;(state.layout.previewExplicit[state.tab]??=[])[index]=true;if(state.tab==='program'&&index===1)state.layout.programSecondaryAuto=false;renderWorkspace();markDirty();}});syncViewVisibility();updateMetrics();updateSelectionChip();
 }
 function setPreviewCameraV26(index,preset){
- if(!Number.isInteger(index)||index<0||index>1||!['top','perspective','robot','follow'].includes(preset))return false;
+ if(!Number.isInteger(index)||index<0||index>1||!['top','perspective','robot','follow','first-person'].includes(preset))return false;
  const view=views.find(view=>view.mini&&view.kind==='field'&&view.previewIndex===index);
  if(!view||view.active===false)return false;
  state.layout.previewCameras??={};(state.layout.previewCameras[state.tab]??=[])[index]=preset;
@@ -355,8 +381,30 @@ function num(key,label,value,step=1,min=-10000,max=10000){return '<div class="pr
 function range(key,label,value,min,max,unit=''){return '<div class="range-row"><label>'+label+'<output id="out-'+key+'">'+value+unit+'</output></label><input type="range" aria-label="'+label+'" data-setting="'+key+'" data-unit="'+unit+'" min="'+min+'" max="'+max+'" step="1" value="'+value+'"></div>';}
 function assemblyIssuesHTML(){const issues=getAssemblyIssues(state.robot);if(!issues.length)return '<div class="assembly-ready">'+icon('check',16)+'Сборка готова к опыту</div>';return '<div class="assembly-issues">'+issues.map(x=>'<div class="assembly-issue '+x.severity+'">'+icon(x.severity==='error'?'close':'tune',13)+esc(x.text)+'</div>').join('')+'</div>';}
 function renderElectronicsInspector(){
- const arduino=state.program.control==='arduino';
- return '<header class="inspector-heading"><h2>Схема робота</h2>'+ib('tab-robot','robot','Открыть конструктор')+'</header><section class="section"><div class="electronics-mode-note">'+(arduino?'Команды программы обращаются к выводам Arduino. Соединения схемы фиксированы.':'Колёса и датчики доступны через простые блоки. Готовая схема работает автоматически.')+'</div></section><section class="section"><h3>Подключения Arduino</h3><dl class="electronics-pin-list"><dt>Скорость колёс · PWM</dt><dd>D5 · D6</dd><dt>Направление слева</dt><dd>D4 · D7</dd><dt>Направление справа</dt><dd>D8 · D12</dd><dt>Дальномер</dt><dd>'+((state.robot.parts.sensor==='sensor-ping3')?'SIG D9':'TRIG D9 · ECHO D10')+'</dd><dt>Датчики линии</dt><dd>A0 · A1'+((state.robot.lineSensorCount||2)>2?' · A2':'')+'</dd><dt>Сервопривод</dt><dd>D3</dd></dl></section><section class="section"><h3>Установленные модули</h3><ul class="part-list">'+['controller','driver','battery','sensor','lineSensor'].map(k=>'<li><span>'+SLOT_LABELS[k]+'</span><b>'+esc(getComponent(state.robot.parts[k])?.label||'Не установлен')+'</b></li>').join('')+'</ul>'+button('tab-program','code','Открыть программу','soft full')+'</section>'+assemblyIssuesHTML();
+ const {robot,circuit}=state;
+ const connection=(label,value)=>'<dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd>';
+ const module=(label,value)=>'<li><span>'+esc(label)+'</span><b>'+esc(value)+'</b></li>';
+ const moduleName=id=>getComponent(id)?.label||'Не установлен';
+ let pins='',modules='';
+ if(robot.manipulator){
+  MANIPULATOR_PIN_MAP_V15.joints.forEach((pin,index)=>{pins+=connection('Сустав J'+(index+1),'D'+pin);});
+  pins+=connection('Захват','D'+MANIPULATOR_PIN_MAP_V15.gripper);
+  modules=module('Контроллер','Arduino Uno')+module('Манипулятор',robot.manipulator.kind==='parallel'?'Параллельный':'Шарнирный');
+ }else{
+  pins=connection('Скорость колёс · PWM','D5 · D6')+connection('Направление слева','D4 · D7')+connection('Направление справа','D8 · D12');
+  modules=['controller','driver','battery'].map(slot=>module(SLOT_LABELS[slot],moduleName(robot.parts[slot]))).join('');
+  const layout=getSensorLayoutV27(robot);
+  for(const channel of [...layout.ranges,...layout.lines]){
+   const range=channel.id.startsWith('range-'),label=(range?'Дальномер':'Датчик линии')+' · '+channel.label;
+   const signals=range?Object.entries(channel.pins).map(([role,pin])=>(role==='signal'?'SIG':role.toUpperCase())+' '+(pin==null?'—':/^\d+$/.test(pin)?'D'+pin:pin)).join(' · '):channel.pin;
+   const connected=channel.connected!==false&&circuit?.[range?'sensorConnected':'lineSensorConnected']!==false;
+   pins+=connection(label,signals+(channel.usable===false?' · конфликт выводов':connected?'':' · отключён'));
+   modules+=module(label,moduleName(channel.part));
+  }
+  if(robot.parts.servo)pins+=connection('Сервопривод','D3');
+ }
+ const note=state.program.control==='arduino'?'Команды программы обращаются к выводам Arduino. Соединения схемы фиксированы.':'Готовая схема связывает команды программы с установленными модулями.';
+ return '<header class="inspector-heading"><h2>Схема робота</h2>'+ib('tab-robot','robot','Открыть конструктор')+'</header><section class="section"><div class="electronics-mode-note">'+note+'</div></section><section class="section"><h3>Подключения Arduino</h3><dl class="electronics-pin-list">'+pins+'</dl></section><section class="section"><h3>Установленные модули</h3><ul class="part-list">'+modules+'</ul>'+button('tab-program','code','Открыть программу','soft full')+'</section>'+assemblyIssuesHTML();
 }
 function virtualInputsHTMLV21(){return '<section class="section virtual-inputs-v21"><h3>Виртуальные датчики</h3><label><input type="checkbox" data-virtual-input="keyboard" '+(state.robot.inputs.keyboard?'checked':'')+'> Клавиатура и экранные клавиши</label><label><input type="checkbox" data-virtual-input="pointer" '+(state.robot.inputs.pointer?'checked':'')+'> Указатель на поле</label><p>Программа получает только включённые входы. Экранные клавиши доступны на поле, в том числе на телефоне.</p></section>';}
 function renderInspector(){const el=$('#inspector');if(!el)return;if(state.tab==='robot'&&constructorUI){constructorUI.render(el,$('.main-panel'));return;}if(state.tab==='field'&&fieldUI){fieldUI.render(el,$('.main-panel'));return;}el.innerHTML=state.tab==='electronics'?renderElectronicsInspector():'';}
@@ -454,9 +502,14 @@ function editRobotFieldPose(patch,{record=true,refreshPanel=true}={}){
 function deleteSelected(){const s=state.selected;if(!s)return;if(s.kind==='part'){removeSlot(s.id);return;}if(s.kind==='image'){fieldImageAction('remove');return;}if(!['object','line'].includes(s.kind))return;if(s.kind==='object'&&state.objects.find(o=>o.id===s.id)?.editLocked){toast('Сначала откройте замок предмета');return;}checkpoint();pause();if(s.kind==='line')state.lines=state.lines.filter(x=>x.id!==s.id);else{state.objects=state.objects.filter(x=>x.id!==s.id);baselineObjects=baselineObjects.filter(x=>x.id!==s.id);state.lines=state.lines.filter(line=>line.surface?.kind!=='object'||line.surface.objectId!==s.id);}state.selected=null;editEnd();}
 function duplicateSelected(){const s=state.selected;if((s?.kind==='object'&&state.objects.length>=100)||(s?.kind==='line'&&state.lines.length>=120)){toast('Достигнут предел предметов или разметки на поле');return;}if(s?.kind==='object'){const o=state.objects.find(x=>x.id===s.id);if(!o)return;checkpoint();pause();const n={...clone(o),id:uid('obj'),x:clamp(o.x+.3,-state.field.width/2+.15,state.field.width/2-.15),z:clamp(o.z+.3,-state.field.depth/2+.15,state.field.depth/2-.15)};n.editLocked=false;window.Robotics3D.placeFieldObject(state,n,n.x,n.z,{preserveElevation:true});state.objects.push(n);baselineObjects=addAuthoredFieldObjectV18(baselineObjects,n);state.selected={kind:'object',id:n.id};editEnd();}else if(s?.kind==='line'){const l=state.lines.find(x=>x.id===s.id);if(!l)return;if(l.surface?.kind==='object'&&!state.objects.some(object=>object.id===l.surface.objectId)){toast('Предмет под линией больше не существует');return;}checkpoint();const n={...translatedFieldMark(clone(l),.15,.15,state.field,state.objects),id:uid('line')};state.lines.push(n);state.selected={kind:'line',id:n.id};editEnd();}else toast('Сначала выберите предмет или линию.');}
 function installComponent(id,target){
- const part=getComponent(id);if(!part)return;const fit=getInstallationCompatibility(state.robot,part,target);if(!fit.allowed){toast(fit.reason);return;}if(part.slots.includes('chassis')&&state.robot.builderMode!=='custom'){toast(state.robot.parts.chassis===id?'Это основание уже установлено':'Выберите готового робота в карточках над каталогом: у другого основания свой комплект моторов и креплений');return;}checkpoint();pause();
+ const part=getComponent(id);if(!part)return;const fit=getInstallationCompatibility(state.robot,part,target);if(!fit.allowed){toast(fit.reason);return;}if(part.slots.includes('chassis')&&state.robot.builderMode!=='custom'){toast(state.robot.parts.chassis===id?'Это основание уже установлено':'Выберите готового робота в карточках над каталогом: у другого основания свой комплект моторов и креплений');return;}
  const paired=part.slots.every(slot=>/^(motor|wheel)(Left|Right)$/.test(slot));
  const slots=part.slots.length===1?part.slots:target&&target!=='pair'&&part.slots.includes(target)?[target]:paired?part.slots:[part.slots[0]];
+ if(state.robot.sensorLayoutV27){
+  if(slots.includes('sensor')){toast('Тип и размещение дальномеров выбираются в разделе «Размещение датчиков».');return;}
+  if(!spatialAssemblyChangeAllowedV29(r=>{for(const slot of slots){r.parts[slot]=id;delete r.placements?.[slot];}}))return;
+ }
+ checkpoint();pause();
  for(const slot of slots){state.robot.parts[slot]=id;if(state.robot.placements)delete state.robot.placements[slot];}
  // A new plate selects its own drill pattern; old manual offsets belong to the old plate.
  if(slots.includes('chassis')){state.robot.placements={};if(['topPlate-user-copy','topPlate-user-wide-copy','topPlate-oval-copy'].includes(state.robot.parts.topPlate))state.robot.parts.topPlate=({'chassis-user-platform':'topPlate-user-copy','chassis-user-platform-wide':'topPlate-user-wide-copy','chassis-user-oval':'topPlate-oval-copy'})[id]||'topPlate-asa';}
@@ -464,15 +517,15 @@ function installComponent(id,target){
  invalidateSimulation(state);state.selected={kind:'part',id:slots[0]};selectedSlot=slots[0];refreshViews();renderInspector();markDirty();
  toast('Установлено: '+part.label+(slots.length===2?' · парой':'')+(adaptation?'. '+adaptation:''));mainView?.fit?.();
 }
-function removeSlot(slot){if(getCustomComponent(state.robot,slot)){removeCustomPart(slot);return;}if(!(slot in SLOT_LABELS)||!state.robot.parts[slot])return;checkpoint();pause();state.robot.parts[slot]=null;normalizeRobot(state.robot);invalidateSimulation(state);selectedSlot=slot;state.selected={kind:'part',id:slot};refreshViews();renderInspector();markDirty();toast(SLOT_LABELS[slot]+': деталь снята');}
+function removeSlot(slot){if(getCustomComponent(state.robot,slot)){removeCustomPart(slot);return;}if(!(slot in SLOT_LABELS)||!state.robot.parts[slot])return;if(state.robot.sensorLayoutV27){if(slot==='sensor'){toast('Установите нужное количество дальномеров в разделе «Размещение датчиков».');return;}if(!spatialAssemblyChangeAllowedV29(r=>{r.parts[slot]=null;}))return;}checkpoint();pause();state.robot.parts[slot]=null;normalizeRobot(state.robot);invalidateSimulation(state);selectedSlot=slot;state.selected={kind:'part',id:slot};refreshViews();renderInspector();markDirty();toast(SLOT_LABELS[slot]+': деталь снята');}
 function showSlotCatalog(slot){if(constructorUI&&state.tab==='robot'){constructorUI.showCatalogForSlot(slot);return;}selectedSlot=slot;const type=Object.values(PART_CATALOG).find(p=>p.slots.includes(slot));partCategory=type?.category||'chassis';selectedCatalogId=state.robot.parts[slot]||type?.id;robotPane='catalog';renderInspector();$('#inspector')?.scrollTo({top:0});}
 function loadKit(name,{confirmed=false,discardProgram=null}={}){
  if(!confirmed&&savedProjectGuardV25){
   const currentFamily=robotProgramFamilyV21(state.robot),nextFamily=MANIPULATOR_PRESETS.find(p=>p.id===name)?.id||'mobile',source=programSourceSelectionV25(projectData()),changesFamily=currentFamily!==nextFamily;
-  const result=savedProjectGuardV25.run({robot:true,sources:changesFamily?[source]:[]},({choice,saved})=>loadKit(name,{confirmed:true,discardProgram:choice==='discard'&&changesFamily?restoreProgramSourceV25(state.program,saved,source):null}));renderToolbar();return result;
+  const result=savedProjectGuardV25.run({robot:true,title:'Сохранить работу перед сменой робота?',description:'Будет открыта выбранная сборка. '+(changesFamily?'Программа текущего семейства останется в его банке.':'Программа колёсного робота останется открытой.'),sources:changesFamily?[source]:[]},({choice,saved})=>loadKit(name,{confirmed:true,discardProgram:choice==='discard'&&changesFamily?restoreProgramSourceV25(state.program,saved,source):null}));renderToolbar();return result;
  }
  const acceptedDiscard=discardProgram?normalizeProgramV14(discardProgram):null;
- constructorUI?.close();checkpoint();pause();if(acceptedDiscard)state.program=acceptedDiscard;
+ constructorUI?.close();checkpoint();pause();delete state.robot.sensorLayoutV27;if(acceptedDiscard)state.program=acceptedDiscard;
  const armPreset=MANIPULATOR_PRESETS.find(p=>p.id===name),oldFamily=robotProgramFamilyV21(state.robot),nextFamily=armPreset?armPreset.id:'mobile';
  let restoredProgram=false;if(oldFamily!==nextFamily){state.robotProgramBank||={};state.robotProgramBank[oldFamily]=clone(state.program);const saved=state.robotProgramBank[nextFamily];restoredProgram=!!saved;state.program=normalizeProgramV14(saved||{...state.program,workspace:{version:1,setup:[],loop:[]},workspaces:{},cppCustom:null,pythonCustom:null,codeDrafts:{},textStartMode:'blank',speed:35,pattern:'empty',avoid:false});}
  if(armPreset){state.robot.manipulator=createManipulatorConfig(armPreset.config);state.robot.builderMode='standard';state.robot.explode=0;if(!restoredProgram&&oldFamily!==nextFamily){state.program.workspace=templateProgramV19('empty',state.program.control,state.program);state.program.pattern='empty';state.program.speed=0;}resetProgramV14(state);resetSourceProgramV17(state);}
@@ -623,7 +676,7 @@ function reset(){const armStart=state.sim.armStartPose;stop();if(state.robot.man
 function programDriveStep(dt){const powered=state.circuit?.powered!==false&&state.robot.powerSwitchOn!==false;const drive=state.program.mode==='cpp'||state.program.mode==='python'?stepSourceProgramV17(state,dt):stepProgramV14(state,dt);if(powered&&state.sim.running&&drive&&!drive.error&&state.robot.manipulator){if(Array.isArray(drive.armTargets)){const arm=state.robot.manipulator;arm.targets=arm.angles.map((angle,i)=>Number.isFinite(drive.armTargets[i])?clamp(drive.armTargets[i],...MANIPULATOR_LIMITS[i]):arm.targets[i]??angle);}if(drive.armTool&&drive.armTool!==state.robot.manipulator.tool)setManipulatorTool(state.robot,drive.armTool);if(typeof drive.armToolActive==='boolean')setManipulatorToolActive(state.robot,drive.armToolActive);if(Number.isFinite(drive.armGripper))state.robot.manipulator.targetGripper=clamp(drive.armGripper,0,1);}if(powered&&state.robot.accessoryPowerOn!==false&&state.sim.running&&drive&&!drive.error&&Number.isFinite(drive.servoAngle))state.robot.servoAngle=clamp(drive.servoAngle,0,180);if(drive?.error&&state.sim.running){diagnostics?.record('program.runtime_error',{error:drive.error});stop('error');state.sim.status=drive.status;toast(drive.error);}else if(drive?.done&&state.sim.running){stop('program');state.sim.status='Программа завершена';}return drive;}
 function commands(){return {programStep:state.program.workspace||state.program.mode==='cpp'||state.program.mode==='python'?programDriveStep:null,speed:state.program.speed/100,avoid:state.program.avoid&&state.program.pattern!=='straight'&&state.robot.sensor&&state.circuit.sensorConnected,threshold:state.program.threshold/100,turnAngle:state.program.turn,pattern:state.program.pattern,powered:state.circuit.powered&&state.robot.powerSwitchOn!==false,motorLeft:state.circuit.motorLeft,motorRight:state.circuit.motorRight,sensorConnected:state.circuit.sensorConnected&&state.robot.sensor,lineSensorConnected:state.circuit.lineSensorConnected&&!!state.robot.parts.lineSensor,manual:manual.forward||manual.turn?manual:null};}
 function updateMetrics(){
- updateObservationPanelsV23(document,state);
+ if(!document.hidden&&studioObserverVisibleV24(state,compactViewport.matches))updateObservationPanelsV23(document,state);
  updateCourseResultsV21($('[data-course-results]'),state);
  updateManipulatorControls(document,state);
  fieldUI?.updateRuntime();$$('[data-field-servo-output]').forEach(e=>{e.textContent=Math.round(state.sim.servoAngle??state.robot.servoAngle??0)+'°'+(state.sim.servoBlocked?' · Упор':'');e.title=state.sim.servoBlocked?'Толкатель упёрся в препятствие. Задано '+Math.round(state.robot.servoAngle||0)+'°, достигнуто '+Math.round(state.sim.servoAngle||0)+'°.':'Фактический угол толкателя';e.classList.toggle('servo-blocked',!!state.sim.servoBlocked);});$$('[data-field-servo-angle]').forEach(e=>{if(e!==document.activeElement)e.value=Math.round(state.robot.servoAngle||0);});const scale=mainView?.getScaleBar?.(96);if(scale&&$('[data-field-scale-bar]')){$('[data-field-scale-bar]').style.width=scale.pixels+'px';$('[data-field-scale-label]').textContent=(scale.meters>=1?Number(scale.meters.toFixed(2))+' м':Number((scale.meters*100).toFixed(1))+' см');}
@@ -643,14 +696,14 @@ function bindResizers(){
 }
 function setTool(tool){if(state.tab!=='field')setTab('field');state.tool=tool;mainView?.setTool?.(tool);if(['draw','line','erase','start'].includes(tool)){state.selected=null;fieldUI?.close();pause();fieldCamera='top';mainView?.setCamera?.('top');$$('.camera-controls .button').forEach(b=>b.classList.toggle('active',b.dataset.action==='camera-top'));if(['draw','line','erase'].includes(tool))fieldCategory='tracks';}renderToolbar();renderInspector();updateSelectionChip();$('#inspector')?.scrollTo({top:0});}
 function setRobotTool(tool){if(state.tab!=='robot')setTab('robot');state.tool=tool;mainView?.setTool?.(tool);renderToolbar();}
-function constrainedPlacement(slot,patch,allowSnap=false,altKey=false){
- const options=getRobotPlacementOptions(state.robot,slot);if(!options)return null;
- const current={...options.default,...state.robot.placements?.[slot]},next={...current,...patch};
+function constrainedPlacement(slot,patch,allowSnap=false,altKey=false,robot=state.robot){
+ const options=getRobotPlacementOptions(robot,slot);if(!options)return null;
+ const current={...options.default,...robot.placements?.[slot]},next={...current,...patch};
  next.rotation=clamp(next.rotation,-Math.PI*2,Math.PI*2);
  if(options.decks?.length&&!options.decks.some(d=>d.id===next.deck))next.deck=options.default.deck;
- const nextOptions=getRobotPlacementOptions({...state.robot,placements:{...state.robot.placements,[slot]:next}},slot)||options,bounds=nextOptions.bounds||{};
+ const nextOptions=getRobotPlacementOptions({...robot,placements:{...robot.placements,[slot]:next}},slot)||options,bounds=nextOptions.bounds||{};
  next.x=clamp(next.x,bounds.minX??-.3,bounds.maxX??.3);next.z=clamp(next.z,bounds.minZ??-.3,bounds.maxZ??.3);next.y=clamp(next.y,bounds.minY??-.2,bounds.maxY??.3);
- if(allowSnap&&state.robot.snapMounts!==false&&!altKey){
+ if(allowSnap&&robot.snapMounts!==false&&!altKey){
   const candidates=(nextOptions.mountPoints||[]).filter(p=>!p.deck||p.deck===next.deck);let best=null,dist=.008;
   for(const point of candidates){const d=Math.hypot(point.x-next.x,point.z-next.z);if(d<dist){dist=d;best=point;}}
   if(best){next.x=best.x;next.z=best.z;}else{const step=nextOptions.gridStep||.005;next.x=Math.round(next.x/step)*step;next.z=Math.round(next.z/step)*step;}
@@ -659,26 +712,31 @@ function constrainedPlacement(slot,patch,allowSnap=false,altKey=false){
  return next;
 }
 function setPartPlacement(slot,patch,presetId=null){
- if(!constrainedPlacement(slot,patch))return;
- checkpoint();pause();state.robot.placements||={};
+ if(!getRobotPlacementOptions(state.robot,slot))return;
  const upperLayout=state.robot.builderMode==='custom'&&slot==='battery'&&presetId==='upper';
- if(upperLayout){
-  const stand=getComponent(state.robot.parts.standoffs);
-  if(state.robot.parts.topPlate&&(!stand||Number(stand.height)<.05))state.robot.parts.standoffs='standoffs-hex-50';
-  for(const boardSlot of ['controller','driver'])if(state.robot.parts[boardSlot]){
-   delete state.robot.placements[boardSlot];
-   const defaults=getRobotPlacementOptions(state.robot,boardSlot)?.default;
-   if(defaults)state.robot.placements[boardSlot]={...defaults,deck:'base',y:0};
+ function applyPlacement(robot){
+  robot.placements||={};
+  if(upperLayout){
+   const stand=getComponent(robot.parts.standoffs);
+   if(robot.parts.topPlate&&(!stand||Number(stand.height)<.05))robot.parts.standoffs='standoffs-hex-50';
+   for(const boardSlot of ['controller','driver'])if(robot.parts[boardSlot]){
+    delete robot.placements[boardSlot];
+    const defaults=getRobotPlacementOptions(robot,boardSlot)?.default;
+    if(defaults)robot.placements[boardSlot]={...defaults,deck:'base',y:0};
+   }
   }
+  robot.placements[slot]=constrainedPlacement(slot,patch,false,false,robot);
  }
- state.robot.placements[slot]=constrainedPlacement(slot,patch);normalizeRobot(state.robot);invalidateSimulation(state);refreshViews();renderInspector();markDirty();
+ if(state.robot.sensorLayoutV27&&!spatialAssemblyChangeAllowedV29(applyPlacement))return;
+ checkpoint();pause();applyPlacement(state.robot);
+ normalizeRobot(state.robot);invalidateSimulation(state);refreshViews();renderInspector();markDirty();
  if(upperLayout){mainView?.fit?.();toast('Батарея сверху, платы снизу. Межъярусный зазор увеличен.');}
 }
 function handlePartMove(change){
  const {phase,slot}=change;if(!state.robot.parts[slot]&&!getCustomComponent(state.robot,slot))return;
  if(phase==='start'){checkpoint();pause();partDragActive=true;state.selected={kind:'part',id:slot};state.robot.explode=0;return;}
  const pos=constrainedPlacement(slot,{x:change.x,z:change.z,...(change.rotation===undefined?{}:{rotation:change.rotation}),...(change.deck===undefined?{}:{deck:change.deck})},true,!!change.altKey);if(!pos)return;
- state.robot.placements||={};state.robot.placements[slot]=pos;normalizeRobot(state.robot);refreshViews();constructorUI?.updatePlacement();markDirty();
+ state.robot.placements||={};if(state.robot.sensorLayoutV27&&!spatialAssemblyChangeAllowedV29(r=>{r.placements[slot]=pos;})){if(phase==='end')partDragActive=false;return;}state.robot.placements[slot]=pos;normalizeRobot(state.robot);refreshViews();constructorUI?.updatePlacement();markDirty();
  if(phase==='end'){partDragActive=false;invalidateSimulation(state);renderInspector();}
 }
 function settingChange(el){
@@ -724,6 +782,13 @@ function showModal(mode){
  $('#modal-root').innerHTML='<div class="modal-backdrop"><section class="modal" role="dialog" aria-modal="true" aria-label="'+title+'"><header><h2>'+title+'</h2>'+ib('close-modal','close','Закрыть')+'</header>'+body+'<div style="text-align:right">'+button('close-modal','','Продолжить работу','primary')+'</div></section></div>';$('#modal-root button').focus();
 }
 function handleAction(action){
+ if(action==='sensor-layout-apply'){
+   const proposal=readSensorLayoutProposalV29($('#inspector'),state.robot);
+   if(!proposal.valid){toast(proposal.issues.map(issue=>issue.message).join(' · '));return;}
+   checkpoint();pause();state.robot.sensorLayoutV27=clone(proposal.layout);
+   state.robot.parts.sensor=proposal.layout.ranges[0]?.part||null;
+   normalizeRobot(state.robot);invalidateSimulation(state);refreshViews();renderInspector();markDirty();return;
+ }
  if(action==='menu'){openMenu();return;}closeMenu();if(action==='settings'){
   $('#modal-root').innerHTML='';studioSettingsV26??=createStudioSettingsV26({document,onAction:handleAction});studioSettingsV26.open({returnFocus:$('.header [data-action="settings"]')});return;
  }if(action==='download-diagnostics'){downloadDiagnostics();return;}
@@ -733,6 +798,7 @@ function handleAction(action){
  const actions={'arm-home':()=>{const arm=state.robot.manipulator;if(!arm)return;checkpoint();pause();arm.targets=createManipulatorConfig(arm).angles;arm.targetGripper=.65;state.sim.armStartPose=clone({...arm,angles:arm.targets,gripper:arm.targetGripper});delete state.sim.armResumeTargets;markDirty();},'arm-hold':()=>{const arm=state.robot.manipulator;if(!arm)return;checkpoint();pause();arm.targets=[...arm.angles];arm.targetGripper=arm.gripper;state.sim.armStartPose=clone(arm);delete state.sim.armResumeTargets;markDirty();},'power-switch':togglePowerSwitch,'robot-select':()=>setRobotTool('select'),'robot-move':()=>setRobotTool('move-part'),'robot-camera':()=>setRobotTool('camera'),'robot-measure':()=>{constructorUI?.close();setRobotTool(state.tool==='measure'?'select':'measure');},'center-mass':()=>{state.view.centerMass=!state.view.centerMass;refreshViews();renderToolbar();markDirty();},play,pause:togglePause,stop,reset,save:downloadProjectFileV26,undo,redo,copy:copySelected,paste:pasteSelection,delete:deleteSelected,duplicate:duplicateSelected,fit:()=>{mainView?.fit?.();if(state.tab==='field')fieldCamera='perspective';if(state.tab==='robot')robotCamera='perspective';renderToolbar();},'zoom-in':()=>mainView?.zoom?.(1),'zoom-out':()=>mainView?.zoom?.(-1),'clear-selection':()=>select(null),'toggle-program-preview':()=>toggleProgramPreview(),'toggle-field-dock':()=>toggleFieldDock(),'toggle-observer':()=>togglePanels('observer'),'toggle-inspector':()=>togglePanels('inspector'),explode:()=>{mergePatch({robot:{explode:state.robot.explode?0:1}});mainView?.fit?.();},'circuit-power':()=>mergePatch({circuit:{powered:!state.circuit.powered}}),'snap-field':()=>changeFieldSetting('snapEnabled',!state.field.snapEnabled),'field-settings':()=>{fieldUI?.setMode('settings');},'empty-assembly':()=>loadKit('empty'),help:()=>showModal('help'),models:()=>showModal('models'),'close-modal':()=>$('#modal-root').innerHTML='','download-html':downloadStandaloneV26,export:downloadProjectFileV26,import:()=>$('#import-file').click(),'layout-reset':()=>{state.layout=defaultLayout();renderWorkspace();renderToolbar();markDirty();}};actions[action]?.();
 }
 document.addEventListener('click',e=>{
+ const details=e.target.closest('[data-sensor-details]');if(details){state.layout.sensorDetailsExpanded=!state.layout.sensorDetailsExpanded;markDirty();updateObservationPanelsV23(document,state);return;}
  const camera=e.target.closest('[data-preview-camera]');if(camera){setPreviewCameraV26(Number(camera.dataset.previewIndex),camera.dataset.previewCamera);return;}
  const home=e.target.closest('[data-preview-home]');if(home){returnRobotFromPreviewV26(Number(home.dataset.previewHome));return;}
  const t=e.target.closest('[data-tab]');if(t){setTab(t.dataset.tab);return;}const a=e.target.closest('[data-action]');if(a){handleAction(a.dataset.action);return;}
@@ -744,7 +810,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('dragstart',e=>{const el=e.target.closest('[data-object]');if(el){e.dataTransfer.setData('application/x-asa-object',el.dataset.object);e.dataTransfer.setData('text/plain',el.dataset.object);e.dataTransfer.effectAllowed='copy';}});
 document.addEventListener('input',e=>{if(e.target.matches('[data-field-servo-angle]')){setServoAngle(e.target.value);return;}if(e.target.matches('input[type=range][data-setting]'))settingChange(e.target);});
 document.addEventListener('pointerdown',e=>{if(e.target.matches('[data-field-servo-angle]'))checkpoint();if(e.target.matches('input[type=range][data-setting]')){checkpoint();pause();}});
-document.addEventListener('change',e=>{const key=e.target.dataset.virtualInput;if(!['keyboard','pointer'].includes(key)||state.robot.manipulator)return;checkpoint();pause();state.robot.inputs[key]=e.target.checked;clearManipulatorInputsV20(state);refreshViews();renderInspector();markDirty();});
+document.addEventListener('change',e=>{if(e.target.matches('[data-sensor-layout] select')){refreshSensorLayoutProposalV29(e.target.closest('[data-sensor-layout]'),state.robot);return;}const key=e.target.dataset.virtualInput;if(!['keyboard','pointer'].includes(key)||state.robot.manipulator)return;checkpoint();pause();state.robot.inputs[key]=e.target.checked;clearManipulatorInputsV20(state);refreshViews();renderInspector();markDirty();});
 document.addEventListener('change',e=>{if(e.target.matches('[data-robot-preset]')){loadKit(e.target.value);return;}if(e.target.dataset.previewSelect!==undefined){const i=Number(e.target.dataset.previewSelect);state.layout.previews[state.tab][i]=e.target.value;(state.layout.previewExplicit[state.tab]??=[])[i]=true;if(state.tab==='program'&&i===1)state.layout.programSecondaryAuto=false;renderWorkspace();markDirty();return;}if(e.target.matches('[data-field-preset]')){loadFieldPreset(e.target.value);return;}if(e.target.matches('[data-setting]')&&e.target.type!=='range')settingChange(e.target);});
 let importProjectSequenceV26=0;
 async function importProjectFileV26(file){
@@ -808,13 +874,13 @@ function updateManual(){manual.forward=0;manual.turn=0;}
 installProjectSaveShortcutV17(document,()=>{if(!document.querySelector('.project-transition-v25,.studio-settings-backdrop-v26'))downloadProjectFileV26();});
 document.addEventListener('keydown',e=>{if(studioSettingsV26?.isOpen)return;if(e.target.closest('.program-editor-v15,.blocklyWidgetDiv,.blocklyDropDownDiv,.blocklyContextMenu'))return;if(state.sim.running&&['field','program'].includes(state.tab)&&views.some(view=>view.inputs&&view.active!==false)&&programSensorCapabilitiesV20(state.robot).keyboard&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest('input,textarea,select,button,summary,a[href],[role=button],[role=tab],[contenteditable],[role=separator]')&&!$('#modal-root').children.length){if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();return;}if(e.key==='Escape'){fieldUI?.cancelDrag();closeMenu();$('#modal-root').innerHTML='';if(state.tab==='robot'&&state.tool==='measure')setRobotTool('select');select(null);return;}if(e.target.closest('input,textarea,select,button,summary,a[href],[role=button],[role=tab],[contenteditable],[role=separator]')||$('#modal-root').children.length)return;if(e.code==='Space'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();if(!e.repeat)play();return;}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo();return;}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='c'){e.preventDefault();copySelected();return;}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='v'){e.preventDefault();pasteSelection();return;}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='d'){e.preventDefault();duplicateSelected();return;}if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();deleteSelected();return;}if(e.key.toLowerCase()==='r'&&state.selected?.kind==='object'){const o=state.objects.find(x=>x.id===state.selected.id);if(o)quarterTurnFieldObject(o.id,e.shiftKey?'x':'y');return;}});
 document.addEventListener('keyup',e=>{pressed.delete(e.key.length===1?e.key.toLowerCase():e.key);updateManual();});window.addEventListener('blur',()=>{pressed.clear();updateManual();});window.addEventListener('resize',()=>{syncViewVisibility();for(const v of views)if(v.active!==false)v.api?.resize?.();});compactViewport.addEventListener('change',()=>{renderWorkspace();renderToolbar();});document.addEventListener('visibilitychange',()=>{if(document.hidden&&state.sim.running)pause();syncViewVisibility();});
-constructorUI=createConstructorUI({getState:()=>state,virtualInputsHTML:virtualInputsHTMLV21,onInstall:installComponent,onCustomImport:chooseCustomFile,onCustomPrimitive:addCustomPrimitive,onCustomChange:changeCustomPart,onCustomRemove:removeCustomPart,onCustomDuplicate:duplicateCustomPart,onRemoveSlot:removeSlot,onSelectSlot:slot=>select({kind:'part',id:slot}),onHighlight:slot=>{state.selected=slot?{kind:'part',id:slot}:null;refreshViews();},onKit:loadKit,onEmpty:()=>handleAction('empty-assembly'),onBeginEdit:editStart,onBeginServoEdit:checkpoint,onServoAngle:setServoAngle,onAssemblySetting:setAssemblySetting,onPowerSwitch:togglePowerSwitch,onExplode:value=>{state.robot.explode=clamp(value,0,1);refreshViews();markDirty();},onPlacement:setPartPlacement,onResetPlacement:slot=>{checkpoint();pause();delete state.robot.placements?.[slot];normalizeRobot(state.robot);refreshViews();renderInspector();markDirty();},onMovePart:slot=>{state.selected={kind:'part',id:slot};setRobotTool('move-part');},onSnapMounts:value=>{state.robot.snapMounts=value;markDirty();},onCenterMass:()=>handleAction('center-mass'),onLineSensorCount:value=>{checkpoint();pause();state.robot.lineSensorCount=clamp(value,1,3);delete state.robot.placements?.lineSensor;normalizeRobot(state.robot);invalidateSimulation(state);refreshViews();renderInspector();markDirty();},toast});
+constructorUI=createConstructorUI({getState:()=>state,virtualInputsHTML:()=>virtualInputsHTMLV21()+sensorLayoutMarkupV29(state.robot),onInstall:installComponent,onCustomImport:chooseCustomFile,onCustomPrimitive:addCustomPrimitive,onCustomChange:changeCustomPart,onCustomRemove:removeCustomPart,onCustomDuplicate:duplicateCustomPart,onRemoveSlot:removeSlot,onSelectSlot:slot=>select({kind:'part',id:slot}),onHighlight:slot=>{state.selected=slot?{kind:'part',id:slot}:null;refreshViews();},onKit:loadKit,onEmpty:()=>handleAction('empty-assembly'),onBeginEdit:editStart,onBeginServoEdit:checkpoint,onServoAngle:setServoAngle,onAssemblySetting:setAssemblySetting,onPowerSwitch:togglePowerSwitch,onExplode:value=>{state.robot.explode=clamp(value,0,1);refreshViews();markDirty();},onPlacement:setPartPlacement,onResetPlacement:slot=>{if(state.robot.sensorLayoutV27&&!spatialAssemblyChangeAllowedV29(r=>{delete r.placements?.[slot];}))return;checkpoint();pause();delete state.robot.placements?.[slot];normalizeRobot(state.robot);refreshViews();renderInspector();markDirty();},onMovePart:slot=>{state.selected={kind:'part',id:slot};setRobotTool('move-part');},onSnapMounts:value=>{state.robot.snapMounts=value;markDirty();},onCenterMass:()=>handleAction('center-mass'),onLineSensorCount:value=>{if(state.robot.sensorLayoutV27&&!spatialAssemblyChangeAllowedV29(r=>{r.lineSensorCount=clamp(value,1,3);delete r.placements?.lineSensor;}))return;checkpoint();pause();state.robot.lineSensorCount=clamp(value,1,3);delete state.robot.placements?.lineSensor;normalizeRobot(state.robot);invalidateSimulation(state);refreshViews();renderInspector();markDirty();},toast});
 fieldManager=createFieldWorkspaceManager({getState:()=>state,getAuthoringObjects:()=>baselineObjects,onBeforeReplace:fieldTransitionV25,onApplyPreset:loadFieldPreset,onApplyDocument:applyFieldDocument,onPrepareDocument:doc=>doc.field.image?ensureFieldImage(doc.field.image):undefined,onChanged:()=>{savedProjectGuardV25?.invalidateComparison();fieldUI?.refreshHeader();},onMetadataChanged:markDirty,notify:toast,download:downloadBlob});
 fieldManager.initialize({restored:!!lastSaved});
 fieldAudio=createFieldAudio({onUnavailable:toast});
 fieldUI=createFieldUI({getState:()=>state,isSidebarVisible:()=>compactViewport.matches?!state.layout.mobileFieldDockCollapsed:!state.layout.inspectorHidden,getFieldImageStatus:()=>state.field.image?fieldImageStatus(state.field.image).status:'ready',onFieldImageAction:fieldImageAction,onFieldImageChange:changeFieldImage,getFieldSummary:()=>fieldManager.getSummary(),onReloadField:()=>fieldManager.reloadCurrent(),onOpenFields:()=>fieldManager.openGallery(),onSaveField:opts=>fieldManager.saveCurrent(opts),onExportField:()=>fieldManager.exportCurrent(),onImportField:()=>fieldManager.importField(),onAddObject:addObject,onBeginObjectEdit:id=>editStart({kind:'object',id}),onEndObjectEdit:id=>editEnd({kind:'object',id}),onBeginLineEdit:id=>editStart({kind:'line',id}),onEndLineEdit:id=>editEnd({kind:'line',id}),onEditObject:editFieldObject,onReplaceObject:editFieldObject,onFieldSetting:changeFieldSetting,onPreset:loadFieldPreset,onAddText:addTextMark,onCopy:sel=>{state.selected=sel;copySelected();},onPaste:pasteSelection,hasClipboard:()=>!!fieldClipboard,onTool:tool=>{setTool(tool);renderInspector();},getDropPoint:(x,y,spec)=>mainView?.getFieldPoint?.(x,y,spec),onCatalogPreview:(spec,x,y)=>mainView?.setCatalogPreview?.(spec,x,y),onRobotInspect:()=>setTab('robot'),onRobotStart:returnRobotToStartV18,onRobotPose:editRobotFieldPose,onBeginRobotPose:editStart,onServo:setServoAngle,onBeginServoEdit:checkpoint,onDelete:sel=>{state.selected=sel;deleteSelected();},onDuplicate:sel=>{state.selected=sel;duplicateSelected();fieldUI.select(state.selected);},onLineEdit:editLineMark});
 window.Robotics3D.resetSimulation(state,{preserveObjectPose:true});renderShell();if(state.field.image)warmFieldImage();
-savedProjectGuardV25=createSavedProjectGuardV25({snapshot:projectData,flush:flushProjectEditorsV25,save:saveProject,choose:({changes})=>confirmProjectTransitionV25({document,changes}),context:()=>[robotProgramFamilyV21(state.robot),state.program.control,state.program.mode].join('|'),onError:error=>toast(error.message||'Переход отменён. Изменения остаются в проекте.')});
+savedProjectGuardV25=createSavedProjectGuardV25({snapshot:projectData,flush:flushProjectEditorsV25,save:saveProject,choose:({changes,scope})=>confirmProjectTransitionV25({document,changes,title:scope.title,description:scope.description}),context:()=>[robotProgramFamilyV21(state.robot),state.program.control,state.program.mode].join('|'),onError:error=>toast(error.message||'Переход отменён. Изменения остаются в проекте.')});
 let last=performance.now(),lastUi=0;function frame(now){const dt=Math.min((now-last)/1000,.25);last=now;const wasRunning=state.sim.running;try{if(!document.hidden)window.Robotics3D.stepSimulation(state,dt,commands());}catch(e){diagnostics?.record('simulation.error',{error:e});console.error(e);state.sim.running=false;}fieldAudio?.update(state);if(wasRunning!==state.sim.running)renderToolbar();if(now-lastUi>80){refreshViews();lastUi=now;}frameCount++;requestAnimationFrame(frame);}requestAnimationFrame(frame);
 diagnostics.record('app.ready');window.addEventListener('pagehide',event=>{clearManipulatorInputsV20(state);if(!event.persisted){studioSettingsV26?.dispose();for(const view of views){view.inputControls?.dispose();view.inputs?.dispose();}diagnostics?.dispose();}});
 window.ASAStudio={getState:()=>clone(state),setTab,loadKit,reset,play,pause:togglePause,stop,addObject,save:saveProject,loadFieldPreset,stats:()=>({views:views.length,frames:frameCount})};

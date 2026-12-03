@@ -1,0 +1,644 @@
+{
+  "schemaVersion": 1,
+  "status": "DESCRIPTIVE_NATIVE_OBSERVATION_COMPLETE",
+  "baselineHtmlSha256": "c35eaab34f22d5e8e91525e6a32016f8fada0854025b9ffb6781bbe5e7ebf629",
+  "candidateHtmlSha256": "c4c308fa21e1b40e486e52a34b5e011f8d0d228a03564c6dd617cb277f70beba",
+  "environment": {
+    "browser": "158.0.8127.0",
+    "viewport": [
+      1280,
+      800
+    ],
+    "dpr": 1,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "hardwareGpuClaim": false
+  },
+  "pairedRafCadenceWindows": [
+    {
+      "field": "2.4x1.2",
+      "state": "idle",
+      "samplesEach": 25,
+      "p50": {
+        "beforeMs": 16.7,
+        "afterMs": 16.7,
+        "differenceMs": 0.0,
+        "changePercent": 0.0
+      },
+      "p95": {
+        "beforeMs": 16.8,
+        "afterMs": 16.7,
+        "differenceMs": -0.1,
+        "changePercent": -0.595
+      }
+    },
+    {
+      "field": "2.4x1.2",
+      "state": "idleClosed",
+      "samplesEach": 25,
+      "p50": {
+        "beforeMs": 216.6,
+        "afterMs": 300,
+        "differenceMs": 83.4,
+        "changePercent": 38.504
+      },
+      "p95": {
+        "beforeMs": 316.7,
+        "afterMs": 566.7,
+        "differenceMs": 250.0,
+        "changePercent": 78.939
+      }
+    },
+    {
+      "field": "2.4x1.2",
+      "state": "running",
+      "samplesEach": 25,
+      "p50": {
+        "beforeMs": 350,
+        "afterMs": 283.4,
+        "differenceMs": -66.6,
+        "changePercent": -19.029
+      },
+      "p95": {
+        "beforeMs": 466.7,
+        "afterMs": 616.6,
+        "differenceMs": 149.9,
+        "changePercent": 32.119
+      }
+    },
+    {
+      "field": "5x5",
+      "state": "idle",
+      "samplesEach": 25,
+      "p50": {
+        "beforeMs": 16.7,
+        "afterMs": 16.7,
+        "differenceMs": 0.0,
+        "changePercent": 0.0
+      },
+      "p95": {
+        "beforeMs": 16.7,
+        "afterMs": 16.8,
+        "differenceMs": 0.1,
+        "changePercent": 0.599
+      }
+    },
+    {
+      "field": "5x5",
+      "state": "idleClosed",
+      "samplesEach": 25,
+      "p50": {
+        "beforeMs": 233.4,
+        "afterMs": 166.6,
+        "differenceMs": -66.8,
+        "changePercent": -28.62
+      },
+      "p95": {
+        "beforeMs": 300.1,
+        "afterMs": 266.7,
+        "differenceMs": -33.4,
+        "changePercent": -11.13
+      }
+    },
+    {
+      "field": "5x5",
+      "state": "running",
+      "samplesEach": 25,
+      "p50": {
+        "beforeMs": 300,
+        "afterMs": 200,
+        "differenceMs": -100,
+        "changePercent": -33.333
+      },
+      "p95": {
+        "beforeMs": 433.4,
+        "afterMs": 250,
+        "differenceMs": -183.4,
+        "changePercent": -42.317
+      }
+    },
+    {
+      "field": "10x10",
+      "state": "idle",
+      "samplesEach": 25,
+      "p50": {
+        "beforeMs": 583.3,
+        "afterMs": 383.3,
+        "differenceMs": -200.0,
+        "changePercent": -34.288
+      },
+      "p95": {
+        "beforeMs": 733.4,
+        "afterMs": 533.3,
+        "differenceMs": -200.1,
+        "changePercent": -27.284
+      }
+    },
+    {
+      "field": "10x10",
+      "state": "idleClosed",
+      "samplesEach": 25,
+      "p50": {
+        "beforeMs": 599.9,
+        "afterMs": 516.7,
+        "differenceMs": -83.2,
+        "changePercent": -13.869
+      },
+      "p95": {
+        "beforeMs": 716.6,
+        "afterMs": 666.7,
+        "differenceMs": -49.9,
+        "changePercent": -6.963
+      }
+    },
+    {
+      "field": "10x10",
+      "state": "running",
+      "samplesEach": 25,
+      "p50": {
+        "beforeMs": 550,
+        "afterMs": 433.4,
+        "differenceMs": -116.6,
+        "changePercent": -21.2
+      },
+      "p95": {
+        "beforeMs": 666.6,
+        "afterMs": 616.7,
+        "differenceMs": -49.9,
+        "changePercent": -7.486
+      }
+    }
+  ],
+  "pairedActionLatencies": [
+    {
+      "field": "2.4x1.2",
+      "action": "orbit",
+      "beforeMs": 2055,
+      "afterMs": 4710,
+      "differenceMs": 2655,
+      "changePercent": 129.197
+    },
+    {
+      "field": "2.4x1.2",
+      "action": "hideObservers",
+      "beforeMs": 2265,
+      "afterMs": 6661,
+      "differenceMs": 4396,
+      "changePercent": 194.084
+    },
+    {
+      "field": "2.4x1.2",
+      "action": "openObservers",
+      "beforeMs": 2017,
+      "afterMs": 1652,
+      "differenceMs": -365,
+      "changePercent": -18.096
+    },
+    {
+      "field": "2.4x1.2",
+      "action": "code",
+      "beforeMs": 3568,
+      "afterMs": 5734,
+      "differenceMs": 2166,
+      "changePercent": 60.706
+    },
+    {
+      "field": "2.4x1.2",
+      "action": "input",
+      "beforeMs": 70,
+      "afterMs": 103,
+      "differenceMs": 33,
+      "changePercent": 47.143
+    },
+    {
+      "field": "2.4x1.2",
+      "action": "run",
+      "beforeMs": 1585,
+      "afterMs": 2286,
+      "differenceMs": 701,
+      "changePercent": 44.227
+    },
+    {
+      "field": "2.4x1.2",
+      "action": "pause",
+      "beforeMs": 3477,
+      "afterMs": 3199,
+      "differenceMs": -278,
+      "changePercent": -7.995
+    },
+    {
+      "field": "2.4x1.2",
+      "action": "twice",
+      "beforeMs": 16238,
+      "afterMs": 11966,
+      "differenceMs": -4272,
+      "changePercent": -26.309
+    },
+    {
+      "field": "5x5",
+      "action": "orbit",
+      "beforeMs": 1709,
+      "afterMs": 1205,
+      "differenceMs": -504,
+      "changePercent": -29.491
+    },
+    {
+      "field": "5x5",
+      "action": "hideObservers",
+      "beforeMs": 2497,
+      "afterMs": 2241,
+      "differenceMs": -256,
+      "changePercent": -10.252
+    },
+    {
+      "field": "5x5",
+      "action": "openObservers",
+      "beforeMs": 1837,
+      "afterMs": 956,
+      "differenceMs": -881,
+      "changePercent": -47.959
+    },
+    {
+      "field": "5x5",
+      "action": "code",
+      "beforeMs": 3223,
+      "afterMs": 2856,
+      "differenceMs": -367,
+      "changePercent": -11.387
+    },
+    {
+      "field": "5x5",
+      "action": "input",
+      "beforeMs": 56,
+      "afterMs": 127,
+      "differenceMs": 71,
+      "changePercent": 126.786
+    },
+    {
+      "field": "5x5",
+      "action": "run",
+      "beforeMs": 1451,
+      "afterMs": 968,
+      "differenceMs": -483,
+      "changePercent": -33.287
+    },
+    {
+      "field": "5x5",
+      "action": "pause",
+      "beforeMs": 2587,
+      "afterMs": 2076,
+      "differenceMs": -511,
+      "changePercent": -19.753
+    },
+    {
+      "field": "5x5",
+      "action": "twice",
+      "beforeMs": 15770,
+      "afterMs": 13334,
+      "differenceMs": -2436,
+      "changePercent": -15.447
+    },
+    {
+      "field": "10x10",
+      "action": "orbit",
+      "beforeMs": 6617,
+      "afterMs": 3575,
+      "differenceMs": -3042,
+      "changePercent": -45.972
+    },
+    {
+      "field": "10x10",
+      "action": "hideObservers",
+      "beforeMs": 7419,
+      "afterMs": 5231,
+      "differenceMs": -2188,
+      "changePercent": -29.492
+    },
+    {
+      "field": "10x10",
+      "action": "openObservers",
+      "beforeMs": 7497,
+      "afterMs": 7002,
+      "differenceMs": -495,
+      "changePercent": -6.603
+    },
+    {
+      "field": "10x10",
+      "action": "code",
+      "beforeMs": 9496,
+      "afterMs": 10132,
+      "differenceMs": 636,
+      "changePercent": 6.698
+    },
+    {
+      "field": "10x10",
+      "action": "input",
+      "beforeMs": 3249,
+      "afterMs": 2988,
+      "differenceMs": -261,
+      "changePercent": -8.033
+    },
+    {
+      "field": "10x10",
+      "action": "run",
+      "beforeMs": 7024,
+      "afterMs": 6254,
+      "differenceMs": -770,
+      "changePercent": -10.962
+    },
+    {
+      "field": "10x10",
+      "action": "pause",
+      "beforeMs": 7940,
+      "afterMs": 4422,
+      "differenceMs": -3518,
+      "changePercent": -44.307
+    },
+    {
+      "field": "10x10",
+      "action": "twice",
+      "beforeMs": 38257,
+      "afterMs": 27736,
+      "differenceMs": -10521,
+      "changePercent": -27.501
+    }
+  ],
+  "startupCandidate": {
+    "millisecondsToCanvas": 8982,
+    "snapshots": [
+      {
+        "label": "first field",
+        "heap": {
+          "usedSize": 73439420,
+          "totalSize": 75907072,
+          "embedderHeapUsedSize": 4009304,
+          "backingStorageSize": 64105586
+        },
+        "dom": {
+          "documents": 2,
+          "nodes": 1034,
+          "jsEventListeners": 338
+        },
+        "visibleCanvases": 14
+      },
+      {
+        "label": "return to field 1",
+        "heap": {
+          "usedSize": 78546472,
+          "totalSize": 79839232,
+          "embedderHeapUsedSize": 7911088,
+          "backingStorageSize": 64121302
+        },
+        "dom": {
+          "documents": 8,
+          "nodes": 3415,
+          "jsEventListeners": 522
+        },
+        "visibleCanvases": 14
+      },
+      {
+        "label": "return to field 5",
+        "heap": {
+          "usedSize": 82092364,
+          "totalSize": 83509248,
+          "embedderHeapUsedSize": 8143776,
+          "backingStorageSize": 64121306
+        },
+        "dom": {
+          "documents": 8,
+          "nodes": 3447,
+          "jsEventListeners": 522
+        },
+        "visibleCanvases": 14
+      }
+    ],
+    "cycle1To5Delta": {
+      "listeners": 0,
+      "documents": 0,
+      "nodes": 32,
+      "usedHeapBytes": 3545892,
+      "visibleCanvases": 0
+    },
+    "listenerGrowthNotObservedInThisWindow": true,
+    "allResourceLeaksRuledOut": false
+  },
+  "freshCandidateDrag": {
+    "cases": [
+      {
+        "size": "empty",
+        "id": "ball-pool-50",
+        "errors": [],
+        "passed": true,
+        "before": {
+          "path": "drag-empty-before.asa-field.json",
+          "bytes": 910,
+          "sha256": "c1ff811f076daece69e18c8306005206a97dd269b1c1e0e521d4505f918e20e0"
+        },
+        "initialObjects": 0,
+        "field": [
+          1.2,
+          2.4
+        ],
+        "pointer": {
+          "source": {
+            "x": 1021,
+            "y": 292.5
+          },
+          "target": {
+            "x": 674.4,
+            "y": 457.54
+          },
+          "holdMs": 400,
+          "moveSteps": 12,
+          "canvas": {
+            "x": 280,
+            "y": 77,
+            "width": 680,
+            "height": 718
+          }
+        },
+        "transferMs": 3619,
+        "after": {
+          "path": "drag-empty-after.asa-field.json",
+          "bytes": 1671,
+          "sha256": "f5aefb8406f03884e7ed8f0625855232bdf301c6e78767fe03a4dd214f1af64f"
+        },
+        "finalObjects": 1,
+        "objectId": "obj-mx7o6nlj-1",
+        "variantId": "ball-pool-50",
+        "objectType": "ball",
+        "pose": [
+          0.25000792619792067,
+          0,
+          -0.09605500374629683
+        ],
+        "radius": 0.025
+      },
+      {
+        "size": "5m",
+        "id": "ball-pool-50",
+        "errors": [],
+        "passed": true,
+        "before": {
+          "path": "drag-5m-before.asa-field.json",
+          "bytes": 904,
+          "sha256": "6cbc29bdfda82b9c79a370d12580139009fd20c7905a4fa152731a07d6e01fa6"
+        },
+        "initialObjects": 0,
+        "field": [
+          5,
+          5
+        ],
+        "pointer": {
+          "source": {
+            "x": 1021,
+            "y": 292.5
+          },
+          "target": {
+            "x": 674.4,
+            "y": 457.54
+          },
+          "holdMs": 400,
+          "moveSteps": 12,
+          "canvas": {
+            "x": 280,
+            "y": 77,
+            "width": 680,
+            "height": 718
+          }
+        },
+        "transferMs": 3628,
+        "after": {
+          "path": "drag-5m-after.asa-field.json",
+          "bytes": 1664,
+          "sha256": "84ae1d93f3e8e3985f4b71576cfdc50576fea2dd12d8cde2b8b7f3a6f4ac213f"
+        },
+        "finalObjects": 1,
+        "objectId": "obj-mx7o6xdp-1",
+        "variantId": "ball-pool-50",
+        "objectType": "ball",
+        "pose": [
+          0.7590480186960544,
+          0,
+          -0.08466756579058377
+        ],
+        "radius": 0.025
+      },
+      {
+        "size": "campus",
+        "id": "ball-pool-50",
+        "errors": [],
+        "passed": true,
+        "before": {
+          "path": "drag-campus-before.asa-field.json",
+          "bytes": 127665,
+          "sha256": "ea18219299960e33d69292bd4f3f535e9a64a146bd26ed7ddbf2c20765e7a534"
+        },
+        "initialObjects": 58,
+        "field": [
+          10,
+          10
+        ],
+        "pointer": {
+          "source": {
+            "x": 1021,
+            "y": 292.5
+          },
+          "target": {
+            "x": 674.4,
+            "y": 457.54
+          },
+          "holdMs": 400,
+          "moveSteps": 12,
+          "canvas": {
+            "x": 280,
+            "y": 77,
+            "width": 680,
+            "height": 718
+          }
+        },
+        "transferMs": 14957,
+        "after": {
+          "path": "drag-campus-after.asa-field.json",
+          "bytes": 128423,
+          "sha256": "e274e37e74d93415160805fd5a7f16830099b0475e40c564c4fac8a79e62c039"
+        },
+        "finalObjects": 59,
+        "objectId": "obj-mx7o7u4j-1",
+        "variantId": "ball-pool-50",
+        "objectType": "ball",
+        "pose": [
+          1.5270547151076332,
+          0,
+          -0.13962407506675945
+        ],
+        "radius": 0.025
+      }
+    ],
+    "exportsVerified": [
+      {
+        "path": "drag-empty-before.asa-field.json",
+        "bytes": 910,
+        "sha256": "c1ff811f076daece69e18c8306005206a97dd269b1c1e0e521d4505f918e20e0"
+      },
+      {
+        "path": "drag-empty-after.asa-field.json",
+        "bytes": 1671,
+        "sha256": "f5aefb8406f03884e7ed8f0625855232bdf301c6e78767fe03a4dd214f1af64f"
+      },
+      {
+        "path": "drag-5m-before.asa-field.json",
+        "bytes": 904,
+        "sha256": "6cbc29bdfda82b9c79a370d12580139009fd20c7905a4fa152731a07d6e01fa6"
+      },
+      {
+        "path": "drag-5m-after.asa-field.json",
+        "bytes": 1664,
+        "sha256": "84ae1d93f3e8e3985f4b71576cfdc50576fea2dd12d8cde2b8b7f3a6f4ac213f"
+      },
+      {
+        "path": "drag-campus-before.asa-field.json",
+        "bytes": 127665,
+        "sha256": "ea18219299960e33d69292bd4f3f535e9a64a146bd26ed7ddbf2c20765e7a534"
+      },
+      {
+        "path": "drag-campus-after.asa-field.json",
+        "bytes": 128423,
+        "sha256": "e274e37e74d93415160805fd5a7f16830099b0475e40c564c4fac8a79e62c039"
+      }
+    ],
+    "directRatioToHistoricalDragValid": false
+  },
+  "historicalStartup": {
+    "source": "startup-v28-historical.json",
+    "sameRestoredEnvironment": false,
+    "timingSpeedupComparisonValid": false,
+    "cycle1Listeners": 567,
+    "cycle5Listeners": 703
+  },
+  "historicalDrag": {
+    "sources": [
+      "historical-drag-v28.json",
+      "historical-drag-v29.json"
+    ],
+    "bridge": "historical-drag-source-bridge.json",
+    "equalSelectedSourceFiles": 18,
+    "retaggedAsFinalCandidate": false
+  },
+  "completed": [
+    "Nine 25-sample RAF windows per version and 24 timed UI actions per version on all three requested fields",
+    "Exact final HTML startup and five complete Program/Robot/Electronics/Field cycles",
+    "Exact final HTML native catalog drag on all three fields, with six actual UI-exported field documents"
+  ],
+  "limitations": [
+    "One sequential A then B observation per field/state; canonical gate shares the cloud CPU and no statistical confidence interval is available",
+    "RAF cadence is not callback CPU work, GPU completion or measured presentation throughput; no general FPS or hardware claim",
+    "Quantiles are the original runner's 25-sample summaries; individual timestamps were not retained and are not reconstructed",
+    "Each action is one elapsed automation operation plus two RAFs; no p95 action latency is available; input uses whole-text fill",
+    "Idle is measured without added warm-up; initial view layouts and scene/camera geometry are not separately normalized",
+    "Some candidate timings are worse, including small-field closed-view RAF cadence and small-field orbit/hide/code/run",
+    "Native startup historical baseline predates restored environment; startup timing comparison is not paired",
+    "DOM counters include browser internals; stable listeners do not rule out other retained nodes, heap or GPU resources",
+    "Fresh final drag records its exact gesture; old drag trajectory/hold were unavailable, so old/new drag timing ratios are not claimed",
+    "No physical touch, owner's GPU, stable 30/60 FPS target or broad speedup is established"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "format": "ASA-Robotics-Field",
+  "version": 1,
+  "name": "Пустое поле",
+  "field": {
+    "width": 1.2,
+    "depth": 2.4,
+    "shape": "rectangle",
+    "diameter": 1.2,
+    "border": true,
+    "color": "#ffffff",
+    "surface": "white",
+    "tileSize": 0.3,
+    "gridStep": 0.3,
+    "snapStep": 0.01,
+    "snapDistance": 0.015,
+    "snapEnabled": true,
+    "lineWidth": 0.02,
+    "lineColor": "#252d3d",
+    "start": {
+      "x": 0,
+      "z": 0.9999999985098837,
+      "yaw": 0
+    },
+    "checkpointOrder": true,
+    "stopAtFinish": false,
+    "robotEditLocked": true,
+    "preset": "empty",
+    "gridAlignment": "edge",
+    "seed": 1,
+    "presetSeed": 1
+  },
+  "objects": [
+    {
+      "type": "ball",
+      "category": "balls",
+      "label": "Мяч для бассейна · 50 мм",
+      "radius": 0.025,
+      "mass": 0.006,
+      "color": "#f48d7c",
+      "material": "plastic",
+      "locked": false,
+      "massEstimated": true,
+      "note": "Размерный учебный образец полого мяча; массу уточните взвешиванием.",
+      "variantId": "ball-pool-50",
+      "id": "obj-mx7o6nlj-1",
+      "x": 0.25000792619792067,
+      "z": -0.09605500374629683,
+      "y": 0,
+      "rotation": 0,
+      "editLocked": false,
+      "massMode": "auto",
+      "infillPercent": 20,
+      "shellThickness": 0.002,
+      "referenceMass": 0.006,
+      "referenceMaterial": "plastic"
+    }
+  ],
+  "lines": [],
+  "view": {
+    "grid": true,
+    "checkpoints": true,
+    "checkpointNumbers": true,
+    "rays": false,
+    "lineSensors": false,
+    "trail": true,
+    "sound": false,
+    "finishEffects": true
+  }
+}

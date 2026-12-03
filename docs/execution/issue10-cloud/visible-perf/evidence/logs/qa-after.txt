@@ -1,0 +1,15 @@
+✔ unrelated passive can poses preserve actual legacy line geometry and material identities (188.753671ms)
+✔ explicit ground marks ignore raised or moved terrain while keeping the exact current geometry (33.7807ms)
+✔ object-bound marks follow their own can position, rotation and radius then disappear with a removed support (130.281609ms)
+✔ legacy and malformed bindings still rebuild on real ground-mounted ramp changes (99.528636ms)
+✔ line edits, additions, deletion and order remain visible and dispose the replaced geometry (13.922142ms)
+✔ hiding defers annotation work, reactivation refreshes it, and disposal removes the scheduled frame (11.39495ms)
+✔ all 95 actual campus annotations survive unrelated can drift without rebuilding or changing their source (988.819557ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2238.304065

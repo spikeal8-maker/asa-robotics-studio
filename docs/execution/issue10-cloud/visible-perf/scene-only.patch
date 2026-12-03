@@ -1,0 +1,21 @@
+diff --git a/src/scene.js b/src/scene.js
+index 51bbb51..bb4a75d 100644
+--- a/src/scene.js
++++ b/src/scene.js
+@@ -7,6 +7,7 @@ import { createManipulatorModel } from './manipulator-v15.js';
+ import { optimizeRobotViewV15 } from './render-detail-v15.js';
+ import { createTrackSurfaceSamplerV15 } from './track-surface-v15.js';
+ import {createInkSurfaceSamplerV19,inkWorldPointsV19,objectInkSurfaceV19,fieldSelectionContourV19,isFieldSupportV19} from './field-surfaces-v19.js';
++import {fieldAnnotationKeyV29} from './field-annotation-cache-v29.js';
+ import {isRobotPoseLockedV19} from './field-lock-v19.js';
+ import { fieldInkDepthV16, viewFrameIntervalV16 } from './field-decals-v16.js';
+ import {createPenStrokeLayerV16} from './pen-strokes-v16.js';
+@@ -618,7 +619,7 @@ export function createView(container, options = {}) {
+       if(nextFieldKey!==fieldKey){rebuildField();fieldKey=nextFieldKey;}
+       updateFieldImage();
+       const nextSizeKey=JSON.stringify(fieldDimensions(state));if(fieldSizeKey&&fieldSizeKey!==nextSizeKey)requestAnimationFrame(()=>{if(!disposed&&['top','perspective'].includes(preset))setCamera(preset,true);});fieldSizeKey=nextSizeKey;
+-      const nextLinesKey=JSON.stringify([state.lines||[],(state.objects||[]).filter(isFieldSupportV19).map(o=>[o.id,o.type,o.x,o.z,o.y,o.rotation,o.width,o.depth,o.height,o.scale,o.physicsPosition,o.quaternion])]);
++      const nextLinesKey=fieldAnnotationKeyV29(state.lines||[],state.objects||[]);
+       if(nextLinesKey!==linesKey){for(const line of lineGroups.values()){scene.remove(line);disposeObject(line);}lineGroups=new Map();for(const def of state.lines||[]){const mesh=buildFieldAnnotation(def,state);lineGroups.set(def.id,mesh);scene.add(mesh);}linesKey=nextLinesKey;}
+       const supportKey=supportGeometryKey();
+       const modelKey=o=>JSON.stringify([o.type==='zone'||o.type.startsWith('track-')?[o.x,o.y,o.z,o.rotation,o.scale,supportKey,o.type==='zone'?linesKey:null]:null,o.type,o.width,o.height,o.depth,o.radius,o.color,o.material,o.lineWidth,o.lineColor,o.locked,o.inverted,o.variantId,o.zoneType,o.sequence,o.direction,o.bookTitle,o.surfacePattern,o.suctionSurface,o.inkEnabled]);

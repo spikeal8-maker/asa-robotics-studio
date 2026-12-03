@@ -1,0 +1,26 @@
+{
+  "baselineCommit": "bc944c4827e3ddc0b57444752cc4628d5f1a9dc2",
+  "baselineRendererSha256": "a0b7877e0a56eb828a8a749e18dd9da95a29ca450e45a5434d039b24a047c1af",
+  "baselineSceneSha256": "61d6f6b5b9b9c77443e6ea26ce7ef351d7095ef7a84b6c5df08946f16d80a188",
+  "cases": [
+    {
+      "name": "field preview >=1 backing pixel per CSS pixel at DPR1",
+      "passed": false,
+      "observed": [
+        260,
+        384
+      ]
+    },
+    {
+      "name": "DPR-only resize updates backing pixel ratio",
+      "passed": false,
+      "observed": 260
+    },
+    {
+      "name": "avoid zero-coverage hypot work",
+      "passed": false,
+      "observed": 519
+    }
+  ],
+  "qualification": "Actual immutable source versions and current shared dependencies; no product files were reverted. These are expected counterfactual failures, not an earlier release gate FAIL."
+}
