@@ -1,4 +1,5 @@
 import {SMART_TCRT_AO_V19,isAnalogLineSensorV19,isSmartAnalogLineSensorV19} from './line-sensor-v19.js';
+import {getSensorLayoutV27,sensorLineChannelV27} from './sensor-layout-v27.js';
 /** Standalone optical/pin contract, not an electrical solver.
  * QTR-1A dimensions: Pololu product 2458 and drawing 0J1287. SI units.
  * Original Studio geometry/holder/schematic; no owner or manufacturer CAD.
@@ -16,6 +17,7 @@ export const QTR_1A_V18 = Object.freeze({
 export const isQtr1aV18 = id => id === QTR_1A_V18.id;
 const clamp = (value,min,max) => Math.max(min,Math.min(max,value));
 export function lineSensorCountV18(robot={}) {
+  if(robot.sensorLayoutV27!==undefined)return getSensorLayoutV27(robot).lineArrayLength;
   const value=Number(robot.lineSensorCount);
   return clamp(Number.isFinite(value)&&value>0?Math.round(value):2,1,3);
 }
@@ -30,6 +32,7 @@ export function lineSensorPoweredV18(state={},commands={}) {
   return true;
 }
 export function lineSensorAvailableV18(state={},index=0,commands={}) {
+  if(state.robot?.sensorLayoutV27!==undefined){const channel=sensorLineChannelV27(state.robot,index);return !!channel&&channel.usable&&channel.connected&&state.circuit?.lineSensorConnected!==false&&commands.lineSensorConnected!==false&&lineSensorPoweredV18(state,commands);}
   return !!state.robot?.parts?.lineSensor&&index>=0&&index<lineSensorCountV18(state.robot)
     &&state.circuit?.lineSensorConnected!==false&&commands.lineSensorConnected!==false
     &&lineSensorPoweredV18(state,commands);

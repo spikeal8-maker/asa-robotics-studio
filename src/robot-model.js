@@ -14,6 +14,7 @@ import { buildDetailedComponent, applyReadableComponentMaterials, addComponentDe
 import { buildStandardTTWheel } from './standard-wheels-v5.js';
 import { getRobotMechanics, getMechanicalPlacementOptions, MECHANICAL_MOVABLE_SLOTS } from './mechanics-v5.js';
 import { ASSEMBLY_V6, componentPlacementDefaultsV6, lineSensorPlacementsV6 } from './assembly-layout-v6.js';
+import {getSensorLayoutV27,sensorLayoutKeyV27,SENSOR_MOUNT_NOTICE_V27} from './sensor-layout-v27.js';
 import * as partsV7 from './parts-v6.js';
 export { getRobotMechanics } from './mechanics-v5.js';
 
@@ -455,18 +456,54 @@ export function getRobotLineSensorPoints(config) {
   if (!config.parts?.lineSensor) return [];
   const p = resolvedPlacement(config, 'lineSensor'); if (!p) return [];
   const count=clamp(Math.round(number(config.lineSensorCount,1)),1,3),c=Math.cos(p.rotation),s=Math.sin(p.rotation),orientation=isUnderside(p.deck)?-1:1;
-  return linePlacements(config,count).map(a=>{
+  const points=linePlacements(config,count).map(a=>{
     const analog=isQtr1aV18(config.parts.lineSensor),smart=isSmartAnalogLineSensorV19(config.parts.lineSensor),offset=analog?QTR_1A_V18.opticalZ:smart?SMART_TCRT_AO_V19.opticalZ:-.017,height=analog?QTR_1A_V18.height:smart?SMART_TCRT_AO_V19.opticalHeight:.00805;
     const x=(a.x+Math.sin(a.rotation)*offset)*orientation,z=a.z+Math.cos(a.rotation)*offset;
     return {x:p.x+x*c+z*s,y:p.y-height*orientation,z:p.z-x*s+z*c};
   });
+  if(config.sensorLayoutV27===undefined)return points;
+  const layout=getSensorLayoutV27(config),rear=getRobotRearLineMountsV27(config);
+  return [...points.map((point,index)=>({...point,...layout.lines.find(c=>c.index===index)})),...rear.map(mount=>({...mount.optical,...mount.channel}))];
 }
 
 export function getRobotRangeSensorPose(config) {
+  if(config.sensorLayoutV27!==undefined){const layout=getSensorLayoutV27(config);return getRobotRangeSensorPosesV27(config).find(p=>p.id===layout.primaryRangeId)||null;}
+  return legacyRangeSensorPose(config);
+}
+function legacyRangeSensorPose(config){
   const p=resolvedPlacement(config,'sensor'); if(!p || !config.parts?.sensor)return null;
   const ping=config.parts.sensor==='sensor-ping3',z=-.0125;
   const y=(ping?.0106:.010)+ASSEMBLY_V6.range.rawSensorY;
   return {origin:{x:p.x+Math.sin(p.rotation)*z,y:p.y+y*(isUnderside(p.deck)?-1:1),z:p.z+Math.cos(p.rotation)*z},yaw:p.rotation};
+}
+
+/** Additional assemblies use dimensioned edge adapters, not invented bores in
+ * the supplied plate. Their own measured nodes participate in contacts/mass.
+ * Fit/manufacturing remains explicitly unconfirmed, including custom chassis. */
+export function getRobotRangeSensorPosesV27(config){
+  const channels=getSensorLayoutV27(config).ranges,l=robotLayout(config),top=componentSpec(config,'topPlate');
+  const width=number(top?.width,l.width),depth=number(top?.depth,l.depth),round=config.parts?.chassis==='chassis-round-160';
+  return channels.map(channel=>{
+    const siblings=channels.filter(c=>c.side===channel.side),singleFront=channel.id==='range-front-1'&&siblings.length===1;
+    if(singleFront&&config.parts?.sensor){const placement=resolvedPlacement(config,'sensor');if(placement){const z=-.0125,y=(channel.part==='sensor-ping3'?.0106:.010)+ASSEMBLY_V6.range.rawSensorY;return {...channel,origin:{x:placement.x+Math.sin(placement.rotation)*z,y:placement.y+y*(isUnderside(placement.deck)?-1:1),z:placement.z+Math.cos(placement.rotation)*z},yaw:placement.rotation,placement,mountKind:'existing-front'};}}
+    const lateral=channel.ordinal===1?-1:1,offset=siblings.length>1?lateral*.029:0;
+    const side=channel.side,yaw={front:0,left:Math.PI/2,right:-Math.PI/2,rear:Math.PI}[side];
+    const along=side==='front'||side==='rear'?width:depth,cross=side==='front'||side==='rear'?depth:width;
+    const edge=round?Math.sqrt(Math.max(.001,(cross/2)**2-offset**2)):cross/2;
+    const radial=edge+.004,placement={x:side==='left'?-radial:side==='right'?radial:offset,z:side==='front'?-radial:side==='rear'?radial:offset,y:(top?l.topY+l.topThickness:l.baseY+l.thickness)+.006,rotation:yaw,deck:top?'upper':'base'};
+    const z=-.0125,y=(channel.part==='sensor-ping3'?.0106:.010)+ASSEMBLY_V6.range.rawSensorY;
+    return {...channel,origin:{x:placement.x+Math.sin(yaw)*z,y:placement.y+y,z:placement.z+Math.cos(yaw)*z},yaw,placement,mountKind:'reference-edge-adapter',mountVerified:false,manufacturable:false,notice:SENSOR_MOUNT_NOTICE_V27,clearanceAlongEdge:along-(siblings.length>1?.058:0)-.048};
+  });
+}
+
+export function getRobotRearLineMountsV27(config){
+  const channels=getSensorLayoutV27(config).lines.filter(c=>c.side==='rear');if(!channels.length)return [];
+  const l=robotLayout(config),p=resolvedPlacement(config,'lineSensor');if(!p)return [];
+  const part=config.parts.lineSensor,analog=isQtr1aV18(part),smart=isSmartAnalogLineSensorV19(part),offset=analog?QTR_1A_V18.opticalZ:smart?SMART_TCRT_AO_V19.opticalZ:-.017,height=analog?QTR_1A_V18.height:smart?SMART_TCRT_AO_V19.opticalHeight:.00805;
+  return channels.map(channel=>{
+    const x=channels.length>1?(channel.ordinal===1?-.028:.028):0,z=l.depth/2+.012;
+    return {channel,placement:{x,y:p.y,z,rotation:Math.PI,deck:'base'},optical:{x,y:p.y-height,z:z-offset},supportTop:l.baseY+l.thickness,plateThickness:l.thickness,mountKind:'reference-rear-edge-adapter',manufacturable:false,mountVerified:false,notice:SENSOR_MOUNT_NOTICE_V27};
+  });
 }
 
 function servoPusherAssembly(config, colors) {
@@ -516,6 +553,7 @@ export function getRobotMassProperties(config) {
   const l = robotLayout(config), parts = [];
   for (const [slot, id] of Object.entries(l.p)) {
     if (!id || (slot==='chassis'&&config.builderMode==='custom'&&config.customBaseId)) continue;
+    if(slot==='sensor'&&config.sensorLayoutV27!==undefined)continue;
     const spec = slot === 'caster' ? { ...componentSpec(config, slot), ...getComponent(l.caster.effectiveId) } : componentSpec(config, slot); if (!spec) continue;
     const quantity = slot === 'lineSensor' ? clamp(Math.round(number(config.lineSensorCount, 3)), 1, 3) : number(spec.quantity, ['standoffs', 'motorMounts', 'casterRiser'].includes(slot) ? 4 : 1);
     const mass = number(spec.mass) * quantity; if (mass <= 0) continue;
@@ -553,10 +591,17 @@ export function getRobotMassProperties(config) {
   // the robot too. Reference catalogue masses remain estimates; screws are
   // already represented by the existing fastener-kit mass, not counted twice.
   const sensorPlacement = resolvedPlacement(config, 'sensor');
-  if (sensorPlacement) {
+  if (sensorPlacement&&config.sensorLayoutV27===undefined) {
     const data = userChassisModels[l.p.sensor === 'sensor-ping3' ? 'range-eye-holder-ping-v7' : 'range-eye-holder-hcsr04-v7'];
     const mass = number(data?.massEstimateKg, .005);
     parts.push({slot:'rangeHolder',mass,quantity:1,x:sensorPlacement.x,y:sensorPlacement.y+(isUnderside(sensorPlacement.deck)?-1:1)*.010,z:sensorPlacement.z+.005});
+  }
+  if(config.sensorLayoutV27!==undefined)for(const range of getRobotRangeSensorPosesV27(config)){
+    const p=range.placement,spec=range.part===l.p.sensor?componentSpec(config,'sensor'):getComponent(range.part);if(!spec)continue;
+    const sign=isUnderside(p.deck)?-1:1,data=userChassisModels[range.part==='sensor-ping3'?'range-eye-holder-ping-v7':'range-eye-holder-hcsr04-v7'];
+    parts.push({slot:'sensor:'+range.id,mass:number(spec.mass),quantity:1,x:p.x,y:p.y+sign*(number(spec.height,.026)/2+ASSEMBLY_V6.range.rawSensorY-.006),z:p.z});
+    parts.push({slot:'rangeHolder:'+range.id,mass:number(data?.massEstimateKg,.005),quantity:1,x:p.x+(range.mountKind==='existing-front'?0:Math.sin(p.rotation)*.005),y:p.y+sign*.010,z:p.z+(range.mountKind==='existing-front'?.005:Math.cos(p.rotation)*.005)});
+    if(range.mountKind!=='existing-front')parts.push({slot:'rangeEdgeAdapter:'+range.id,mass:.0046,quantity:1,x:p.x,y:p.y-.003,z:p.z,estimated:true});
   }
   if (l.p.servo === 'servo-sg90') {
     const arm = getRobotPusherPose(config).arm, data = userChassisModels['pusher-arm-v6'];
@@ -571,6 +616,11 @@ export function getRobotMassProperties(config) {
       if(isSmartAnalogLineSensorV19(l.p.lineSensor))parts.push({slot:`analogHolder${i+1}`,mass:SMART_TCRT_AO_V19.holderMass,quantity:1,x,y:p.y+.001,z});
       if(isQtr1aV18(l.p.lineSensor))parts.push({slot:`qtr1aHolder${i+1}`,mass:QTR_1A_V18.holderMass,quantity:1,x:p.x+(a.hole[0]+a.boardHole[0])/2*c+(a.hole[1]+a.boardHole[1])/2*s,y:p.y+.001,z:p.z-(a.hole[0]+a.boardHole[0])/2*s+(a.hole[1]+a.boardHole[1])/2*c});
     }
+  }
+  for(const mount of getRobotRearLineMountsV27(config)){
+    const p=mount.placement,spec=componentSpec(config,'lineSensor'),height=Math.max(0,mount.supportTop-p.y);
+    parts.push({slot:'lineSensor:'+mount.channel.id,mass:number(spec?.mass),quantity:1,x:p.x,y:p.y-number(spec?.height,.01)/2,z:p.z});
+    parts.push({slot:'rearLineAdapter:'+mount.channel.id,mass:.002+.0066*height/.030,quantity:1,x:p.x,y:p.y+height/2,z:p.z,estimated:true});
   }
   if (l.p.controller) {const p=resolvedPlacement(config,'controller');parts.push({slot:'unoSpacers',mass:.00528,quantity:4,x:p.x,y:p.y+.003,z:p.z});}
   if (l.p.driver) {const p=resolvedPlacement(config,'driver');parts.push({slot:'driverInsulators',mass:4*number(userChassisModels['board-spacer-4-v7']?.massEstimateKg,.0001156),quantity:4,x:p.x,y:p.y-.002,z:p.z});}
@@ -627,7 +677,7 @@ export function getRobotStability(config) {
 
 const groundProbeCache = new Map();
 function groundProbeKey(config) {
-  return JSON.stringify([config.parts,config.specs,config.placements,config.lineSensorCount,config.lineSensorLayout,config.roundLineLayout,config.roundRangeMount,config.servoLevel,config.servoAngle,config.builderMode,config.customRevision,config.customBaseId,(config.customParts||[]).map(p=>[p.id,p.size,p.position,p.rotation])]);
+  return JSON.stringify([config.parts,config.specs,config.placements,config.lineSensorCount,config.lineSensorLayout,config.roundLineLayout,config.roundRangeMount,config.servoLevel,config.servoAngle,config.builderMode,config.customRevision,config.customBaseId,(config.customParts||[]).map(p=>[p.id,p.size,p.position,p.rotation]),config.sensorLayoutV27]);
 }
 /** Real mesh vertices reduced in 6 mm X/Z columns, preserving the lowest
  * and directional extremes for 15-degree and 45-degree terrain planes.
@@ -638,7 +688,7 @@ export function getRobotGroundProbes(config) {
   const clean={...config,explode:0},model=createRobotModel(clean);
   model.update({robot:clean,sim:{servoAngle:clean.servoAngle}},false);model.group.updateMatrixWorld(true);
   const probes=[];
-  for (const slot of ['chassis','driver','lineSensor','servo','motorLeft','motorRight','motorMounts','sensor','wheelLeft','wheelRight',...(config.builderMode==='custom'?(config.customParts||[]).map(p=>p.id):[])]) {
+  for (const slot of ['chassis','driver','lineSensor','servo','motorLeft','motorRight','motorMounts','sensor','wheelLeft','wheelRight',...[...model.parts.keys()].filter(slot=>slot.startsWith('sensor:')||slot.startsWith('lineSensor:')),...(config.builderMode==='custom'?(config.customParts||[]).map(p=>p.id):[])]) {
     // Fixed encoder carriers can touch terrain; rolling tyres remain excluded.
     const part=model.parts.get(slot),node=slot.startsWith('wheel')?part?.getObjectByName('optical-encoder-reader-v19'):part;if(!node)continue;
     const columns=new Map(),directions=[[0,0],[.27,0],[-.27,0],[0,.27],[0,-.27],[1,0],[-1,0],[0,1],[0,-1]];
@@ -674,8 +724,8 @@ export function createRobotModel(config, onField = false) {
   const { baseY, topY, track, wheelZ } = l;
   const motorFollowers = [], mountingFollowers = [];
   const spec = slot => componentSpec(config, slot);
-  function addPart(slot, at, spread, content) {
-    if (!p[slot]) return null;
+  function addPart(slot, at, spread, content, spatialSensor=false) {
+    if (!p[slot]&&!spatialSensor) return null;
     const node = new THREE.Group(); node.name = slot; node.position.fromArray(at);
     node.userData.base = new THREE.Vector3(...at); node.userData.explode = new THREE.Vector3(...spread); node.userData.slot = slot;
     if (content) node.add(content);
@@ -810,8 +860,9 @@ export function createRobotModel(config, onField = false) {
     const model=buildComponentModel(spec(slot));model.position.y=-number(model.userData.mountingPlaneY,slot==='powerSwitch'?.0151:.019);
     addMovable(slot,model,[slot==='powerSwitch'?-.055:.055,.095,.060]);
   }
-  if(p.sensor){
-    const holder=new THREE.Group(),model=buildComponentModel(spec('sensor')),ping=p.sensor==='sensor-ping3';
+  for(const range of getRobotRangeSensorPosesV27(config)){
+    if(!getComponent(range.part))continue;
+    const holder=new THREE.Group(),sensorSpec=range.part===p.sensor?spec('sensor'):getComponent(range.part),model=buildComponentModel(sensorSpec),ping=range.part==='sensor-ping3';model.userData.rangeSensorIdV27=range.id;
     const bracketId=ping?'range-eye-holder-ping-v7':'range-eye-holder-hcsr04-v7';
     const bracket=manufactured(bracketId,true);if(bracket)holder.add(bracket);
     const rawPosition=new THREE.Vector3(0,ASSEMBLY_V6.range.rawSensorY,0);
@@ -823,12 +874,22 @@ export function createRobotModel(config, onField = false) {
         const bolt=lowHeadScrew(length,colors,.002,true,-.0033-headPlane+length);bolt.rotation.x=Math.PI/2;bolt.position.set(point.x,point.y,headPlane-length);bolt.name='range-board-bolt';holder.add(bolt);
       }
       for(const x of[-.015,.015]){
-        const placement=resolvedPlacement(config,'sensor'),thick=placement.deck==='upper'||placement.deck==='underUpper'?l.topThickness:l.thickness;
-        const bolt=lowHeadScrew(.010,colors,.003,true,.010-.003-thick);bolt.position.set(x,.003-.010,.015);bolt.name='range-direct-base-bolt';holder.add(bolt);
+        const placement=range.placement,thick=placement.deck==='upper'||placement.deck==='underUpper'?l.topThickness:l.thickness;
+        const length=range.mountKind==='existing-front'?.010:.006,bolt=lowHeadScrew(length,colors,.003,true,length-.003-(range.mountKind==='existing-front'?thick:.003));bolt.position.set(x,.003-length,.015);bolt.name=range.mountKind==='existing-front'?'range-direct-base-bolt':'range-reference-adapter-bolt';holder.add(bolt);
       }
     }
-    holder.userData.mountingMode='single-eye-holder-direct';
-    addMovable('sensor',holder,[0,.065,-.135]);
+    holder.userData.mountingMode=range.mountKind==='existing-front'?'single-eye-holder-direct':'unconfirmed-edge-adapter';
+    if(range.mountKind!=='existing-front'){
+      const thickness=range.placement.deck==='upper'?l.topThickness:l.thickness,adapter=new THREE.Group();adapter.name='range-edge-adapter-v27';
+      const shape=roundedOutline(.038,.034,.002);for(const x of[-.015,.015])hole(shape,x,0,.00165);
+      const upper=extrudeXZ(shape,.003,colors.ivory);upper.position.set(0,-.003,.015);adapter.add(upper);
+      adapter.add(box(.038,.002,.025,colors.ivory,0,-.006-thickness-.001,.015));
+      adapter.add(box(.038,thickness+.006,.003,colors.ivory,0,-.003-thickness/2,-.001));
+      adapter.userData={sourceRole:'studio-authored-reference',manufacturable:false,mountVerified:false,notice:SENSOR_MOUNT_NOTICE_V27};holder.add(adapter);
+    }
+    const primary=getSensorLayoutV27(config).primaryRangeId,slot=range.id===primary?'sensor':'sensor:'+range.id;
+    if(range.mountKind==='existing-front'&&slot==='sensor')addMovable(slot,holder,[0,.065,-.135]);
+    else {const placement=range.placement,node=addPart(slot,[placement.x,placement.y,placement.z],[Math.sin(placement.rotation)*.11,.065,-Math.cos(placement.rotation)*.11],holder,true);node.rotation.y=placement.rotation;node.userData.sensorChannelV27=range.id;node.userData.placement=placement;}
   }
   if(p.lineSensor){
     const sensors=new THREE.Group(),count=clamp(Math.round(number(config.lineSensorCount,2)),1,3),placement=resolvedPlacement(config,'lineSensor');
@@ -869,6 +930,20 @@ export function createRobotModel(config, onField = false) {
       }
     }
     addMovable('lineSensor',sensors,[0,.040,-.100]);
+  }
+  for(const mount of getRobotRearLineMountsV27(config)){
+    const holder=new THREE.Group(),placement=mount.placement,model=buildComponentModel(spec('lineSensor'));
+    model.rotation.set(0,Math.PI,Math.PI);model.userData.lineSensorIndex=mount.channel.index;model.userData.sensorChannelV27=mount.channel.id;holder.add(model);
+    // A reference edge clip and cantilever support the board behind the caster.
+    // The PCB is not drilled and no existing plate hole is claimed here.
+    const height=mount.supportTop-placement.y,adapter=new THREE.Group();adapter.name='rear-line-edge-adapter-v27';
+    adapter.add(box(.014,.002,.030,colors.ivory,0,height+.001,-.003));
+    adapter.add(box(.014,.002,.014,colors.ivory,0,height-mount.plateThickness-.001,-.011));
+    adapter.add(box(.014,mount.plateThickness+.002,.002,colors.ivory,0,height-mount.plateThickness/2,-.004));
+    adapter.add(box(.004,Math.max(.002,height),.004,colors.ivory,0,height/2,.006));
+    adapter.add(box(.014,.0012,.012,colors.ivory,0,.0006,.006));
+    adapter.userData={sourceRole:'studio-authored-reference',manufacturable:false,mountVerified:false,notice:SENSOR_MOUNT_NOTICE_V27};holder.add(adapter);
+    const slot='lineSensor:'+mount.channel.id,node=addPart(slot,[placement.x,placement.y,placement.z],[placement.x,.040,.100],holder,true);node.userData.rearLineChannelV27=mount.channel.id;
   }
   if(p.caster&&l.roundV8){const holder=new THREE.Group();holder.add(buildComponentModel(l.caster.effectiveId));if(p.fasteners){const bolts=buildRoundSupports(config,'casterFasteners',l);if(bolts)holder.add(bolts);}addMovable('caster',holder,[0,.035,.14]);}
   if (p.caster&&!l.roundV8) {
@@ -914,6 +989,7 @@ export function createRobotModel(config, onField = false) {
   for (const node of parts.values()) node.userData.minimumLocalY = new THREE.Box3().setFromObject(node).min.y - node.position.y;
   function update(state, assembly) {
     const next = state.robot || config, nextLayout = robotLayout(next), spread = assembly ? clamp(number(next.explode), 0, 1) : 0;
+    const rangePlacements=next.sensorLayoutV27!==undefined?new Map(getRobotRangeSensorPosesV27(next).map(p=>[p.id,p.placement])):null,rearLinePlacements=next.sensorLayoutV27!==undefined?new Map(getRobotRearLineMountsV27(next).map(p=>[p.channel.id,p.placement])):null;
     for (const { node, slot } of motorFollowers) {
       const pose = nextLayout.motors[slot]; node.position.set(pose.x, pose.y, pose.z); node.rotation.y = pose.rotation;
     }
@@ -924,7 +1000,9 @@ export function createRobotModel(config, onField = false) {
     updateCustomPartNodes(parts,next,spread);
     for (const [slot, node] of parts) {
       if(node.userData.customPart)continue;
-      if (MOVABLE_SLOTS.has(slot)) {
+      if(node.userData.sensorChannelV27){const placement=rangePlacements?.get(node.userData.sensorChannelV27);if(placement){node.userData.base.set(placement.x,placement.y,placement.z);node.rotation.y=placement.rotation;}}
+      else if(node.userData.rearLineChannelV27){const placement=rearLinePlacements?.get(node.userData.rearLineChannelV27);if(placement)node.userData.base.set(placement.x,placement.y,placement.z);}
+      else if (MOVABLE_SLOTS.has(slot)) {
         const placement = resolvedPlacement(next, slot);
         if (placement) {
           node.userData.base.set(placement.x, placement.y, placement.z); node.userData.placement = placement; node.rotation.y = placement.rotation;
@@ -955,6 +1033,27 @@ export function createRobotModel(config, onField = false) {
 }
 
 const collisionEnvelopeCache=new Map();
+const sensorMountCheckCacheV27=new Map();
+/** Slow constructor/import check, never a per-frame sensor loop. Measured AABB
+ * intersections reject an obvious clash; an empty list is not manufacturing
+ * approval and cannot prove cable clearance, strength or every concave gap. */
+export function getRobotSensorMountCheckV27(config){
+ const layout=getSensorLayoutV27(config);if(!layout.explicit)return {valid:true,issues:[],method:'unchanged-legacy-mounts',manufacturingVerified:false};
+ const key=groundProbeKey(config)+'|'+sensorLayoutKeyV27(config);if(sensorMountCheckCacheV27.has(key))return sensorMountCheckCacheV27.get(key);
+ const model=createRobotModel({...config,explode:0}),issues=[...layout.issues],sensors=[];
+ model.update({robot:{...config,explode:0},sim:{servoAngle:0}},false);model.group.updateMatrixWorld(true);
+ const rangePoses=getRobotRangeSensorPosesV27(config),obstacleSlots=['controller','driver','battery','breadboard','servo','motorLeft','motorRight','wheelLeft','wheelRight','caster'];
+ const obstacles=obstacleSlots.filter(slot=>model.parts.has(slot)).map(slot=>({slot,box:new THREE.Box3().setFromObject(model.parts.get(slot))}));
+ model.group.traverse(node=>{const id=node.userData.rangeSensorIdV27||node.userData.sensorChannelV27;if(!id||!node.userData.componentId)return;const range=rangePoses.find(p=>p.id===id);sensors.push({id,added:!range||range.mountKind!=='existing-front',box:new THREE.Box3().setFromObject(node)});});
+ const overlap=(a,b)=>{if(!a.intersectsBox(b))return false;const intersection=a.clone().intersect(b),size=intersection.getSize(new THREE.Vector3());return Math.min(size.x,size.y,size.z)>.0001;};
+ for(const sensor of sensors){
+   if(sensor.added)for(const obstacle of obstacles)if(overlap(sensor.box,obstacle.box))issues.push({severity:'error',code:'mount-collision',ids:[sensor.id],message:`Датчик ${sensor.id} пересекает габарит детали ${obstacle.slot}. Измените сборку или размещение; готовая посадка не подтверждена.`,obstacle:obstacle.slot});
+   for(const other of sensors)if(sensor.id<other.id&&(sensor.added||other.added)&&overlap(sensor.box,other.box))issues.push({severity:'error',code:'sensor-collision',ids:[sensor.id,other.id],message:`Габариты датчиков ${sensor.id} и ${other.id} пересекаются.`});
+ }
+ const geometries=new Set(),materials=new Set();model.group.traverse(node=>{if(node.geometry)geometries.add(node.geometry);for(const material of[].concat(node.material||[]))materials.add(material);});geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());
+ const result={valid:!issues.some(i=>i.severity==='error'),issues,method:'measured-sensor-and-component-envelopes',manufacturingVerified:false};
+ if(sensorMountCheckCacheV27.size>=16)sensorMountCheckCacheV27.delete(sensorMountCheckCacheV27.keys().next().value);sensorMountCheckCacheV27.set(key,result);return result;
+}
 export function getRobotCollisionEnvelope(config){
  const key=groundProbeKey(config);if(collisionEnvelopeCache.has(key))return collisionEnvelopeCache.get(key);
  const clean={...config,explode:0},model=createRobotModel(clean);model.update({robot:clean,sim:{servoAngle:clean.servoAngle}},false);model.group.updateMatrixWorld(true);
