@@ -1,0 +1,8 @@
+{
+  "scope": "Reviewer validation-script expectation only; no source/archive/package edits",
+  "initialVerifierSha256": "bd2062a7edecbcec5c7f58f9fee58e07ab5b385d3c78ef0e26ec51accab0fa88",
+  "initialFailure": "Expected explicit Unix regular-file type bits in every Git ZIP member.",
+  "actualObserved": "All2128 ordinary file members use standard Git ZIP DOS create_system0/external_attr0. Exact committed tree has2128 mode100644 files; there are no executable or symlink members to lose.",
+  "repair": "Accept regular ZIP entries with absent Unix mode metadata and record the boundary; continue comparing all bytes and executable bits against the committed tree. Do not claim POSIX permission bits are explicitly encoded in this ZIP.",
+  "afterVerifierSha256": "c00d7f5d0bd42acefb724b51316d5915cd099dd23bdb988fbcce8927f5202660"
+}

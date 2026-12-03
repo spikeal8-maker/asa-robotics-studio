@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/reviewer",
+  "verdict": "PASS_SCOPED_CLOSING_SOURCE_REVIEW_FINAL_GATES_PENDING",
+  "observedAtUtc": "2026-12-03T15:15:25.661024+00:00",
+  "scope": "Independent closing read-only review of the12-source-file product delta from saved a4dc35a to7dfb841, with preservation checks against v28 and retained native c4 evidence. No new firmware, browser run, test-suite rerun or source/QA mutation.",
+  "commits": {
+    "base": "a4dc35ac03d1adac21b43f4b8802aa7ba27d333b",
+    "baseTree": "26ceaeea17e6536fbc0c67dadb5142a4c828ec71",
+    "product": "7dfb84163d2822e83e573729babe1a11630e0802",
+    "productTree": "d318428f1ebe9d1e4786d1be834a1871d2f3362c",
+    "observedLaterHead": "fee16e910f4c5bbada1281f0b2c9ff8229360a98",
+    "observedLaterTree": "4ba58adcf31d0cce525a1b3ad69127a013b63cca",
+    "v28CompatibilityBaseline": "bc944c4827e3ddc0b57444752cc4628d5f1a9dc2"
+  },
+  "html": {
+    "sha256": "c4c308fa21e1b40e486e52a34b5e011f8d0d228a03564c6dd617cb277f70beba",
+    "bytes": 12097848,
+    "exactWorkingCopy": true
+  },
+  "reviewedSourceDelta": [
+    {
+      "path": "src/observation-panels-v23.js",
+      "blob": "c590c5c5c788c526475204ac9aa692a217782181",
+      "sha256": "c7588b08482a251bff9658e2790527ec94f1e1b55b9118ac38c43cdaafc662fb",
+      "bytes": 25503,
+      "baseSha256": "da06be927238717521ac5c301c71e53fab0c346233bf664390f63f1acef9ea7a",
+      "workingBytesMatch": true
+    },
+    {
+      "path": "src/program-code-reference-v17.js",
+      "blob": "0599f791a33940955f48c4c1a9af962aeecf61ff",
+      "sha256": "c3c1ea8015373ab30630b422b13f0e240ed1425060af36cb2c0f8559f7be2d82",
+      "bytes": 31632,
+      "baseSha256": "251ad23a88d2739356a3209795a457168115b53eb64ad20b30044d977cf85cea",
+      "workingBytesMatch": true
+    },
+    {
+      "path": "src/program-editor-v14.js",
+      "blob": "866af7944263bdaf00358891ba02b275096ecd1c",
+      "sha256": "7d67a000fe7d6538acf06b331a0a6e119a8444c243c05e08f13e65b292aa2e8b",
+      "bytes": 74559,
+      "baseSha256": "cebdbfb63bc55fcb4a00151668db1aa11945968dd203c2d26623218a0ea8d3d1",
+      "workingBytesMatch": true
+    },
+    {
+      "path": "src/program-observer-v29.js",
+      "blob": "d5bdd8ecee5f984ae6ed7bf1ae9fffe8401365b0",
+      "sha256": "d18dd6b6de7d3467dd1efb9b448560ae471378a47a02463357b7da51f71ce153",
+      "bytes": 14542,
+      "baseSha256": "df8f07d85ecb1a8a056e40c19e6b2b75920498298b736d8605be8602c28b29bc",
+      "workingBytesMatch": true
+    },
+    {
+      "path": "src/program-runtime-v14.js",
+      "blob": "ca1f419db63b11a78c81dc62df0548cc3e8494a9",
+      "sha256": "c751a10675ce4ab80a85eec2108b5eb149607770dc2783e68a703475af40e5ce",
+      "bytes": 55172,
+      "baseSha256": "f5c7d386c943171ab2e0a4b7d31bd6cbdfb3dd4101eb18d0191a6ef294d24287",
+      "workingBytesMatch": true
+    },
+    {
+      "path": "src/program-simple-code-v16.js",
+      "blob": "df25167efe1988579251e9d02e5355e55b34b709",
+      "sha256": "452594bf44ce9123608c4f6693c208747113c1f2f85379a4661f09d4fc9c9c5a",
+      "bytes": 4261,
+      "baseSha256": "2ab8fa0d4395a7fc657bde42f73f2a81a642cd9feeba09d4354ebf51cf0a551f",
+      "workingBytesMatch": true
+    },
+    {
+      "path": "src/program-source-bridge-v17.js",
+      "blob": "34d16deb82535f28d516466b688951d9eca7ba6a",
+      "sha256": "b2eaeef678aa9cec2fdde87368c90bba04ce60549fa1327b860b48353987c240",
+      "bytes": 7205,
+      "baseSha256": "ce9578d37847bc771256cd1db4aaf4f350a17896cb6520803c49f9eac8bc5f4f",
+      "workingBytesMatch": true
+    },
+    {
+      "path": "src/program-source-compiler-v17.js",
+      "blob": "a0ac5bde97f31bc2bf7842706e9eebbcab2d6b0e",
+      "sha256": "51e390d833925b862cc436a499e3c8732f8a0a6109b3c953d7899c0252245e39",
+      "bytes": 31995,
+      "baseSha256": "6cfef3905730b52bd9c6d789d09f992acd2115ec2ed3056b2158b209d68ecd46",
+      "workingBytesMatch": true
+    },
+    {
+      "path": "src/program-source-runtime-v17.js",
+      "blob": "214b644d357238cdd1a70c7877a77936ca4ff8bd",
+      "sha256": "9c375af71afda63717d648fca052a6447da01827f8af6110341853c4bad99853",
+      "bytes": 12392,
+      "baseSha256": "0ad4511d329c66b4ff009469a8d993a7116f16d25b328b78bf767e017643ac79",
+      "workingBytesMatch": true
+    },
+    {
+      "path": "src/scratch-lifecycle-v29.js",
+      "blob": "68c6065fb11c46b43a2a5edfb80962bc82660310",
+      "sha256": "b313ef72553bbd60d203e7ffb627824f63f3d485ea92fffb529dc1f9813d5d4b",
+      "bytes": 2504,
+      "baseSha256": null,
+      "workingBytesMatch": true
+    },
+    {
+      "path": "src/scratch-workspace-v15.js",
+      "blob": "24c6330e96a194877004514ed3ba8a2e348bde2f",
+      "sha256": "b10d18fa5b493f72ca08310f3afbcecbfb1851cf34aa90d00270f9697ca91497",
+      "bytes": 23068,
+      "baseSha256": "731c2f6502ac0e5a0209dfb605c00b849062f7db8b0386153fef8c22ce16ed0f",
+      "workingBytesMatch": true
+    },
+    {
+      "path": "src/sensor-program-v29.js",
+      "blob": "19c70c7eedc32befa587142918eb68cac95b80f5",
+      "sha256": "1c60d4282d95ffeeeb256b09fb9ca8d5067e1f9db644455754e82d4de4439878",
+      "bytes": 5002,
+      "baseSha256": "82414328ab152d5486b5fa22e357d929b5721d51e5f915f2a326e4f8ea17b332",
+      "workingBytesMatch": true
+    }
+  ],
+  "unchangedCriticalBoundaries": [
+    {
+      "path": "src/main.js",
+      "a4dcTo7dfbBytesEqual": true,
+      "sha256": "97109694f8b45af2c49fba6f30c8576c5da2f36a3b4a8d93c3b275de0ac202da"
+    },
+    {
+      "path": "src/project-file-v26.js",
+      "a4dcTo7dfbBytesEqual": true,
+      "sha256": "4d49184235d6908ca80e9605cd88e3945d977eeae6902bf93cf0c027bb7d0b6b"
+    },
+    {
+      "path": "src/project-saved-state-v25.js",
+      "a4dcTo7dfbBytesEqual": true,
+      "sha256": "a22d8165ff94ff6cfa8de01b4a1f12d7296f95b8041e75994dac3a243b059e12"
+    },
+    {
+      "path": "src/program-ui-state-v17.js",
+      "a4dcTo7dfbBytesEqual": true,
+      "sha256": "bdc029b202f706250dbc641d8c1fba1009ab2d09873b4197cd4c2e0b700c1be6"
+    },
+    {
+      "path": "src/scratch-duplicate-v26.js",
+      "a4dcTo7dfbBytesEqual": true,
+      "sha256": "7bead8f5971f14e1d6ede2ad9e832885815c2ac185e5e22a730de6c3ee965339"
+    },
+    {
+      "path": "src/program-student-policy-v17.js",
+      "a4dcTo7dfbBytesEqual": true,
+      "sha256": "dbd5e8d09f835fee4cef6e4546585aaced9eecb85e808b0ff1fab1bc2668ccac"
+    },
+    {
+      "path": "src/physics.js",
+      "a4dcTo7dfbBytesEqual": true,
+      "sha256": "fe8b066f5c42e4bb94c37953a0a5eef76c2060f15660f5e52fcb6283bc944871"
+    },
+    {
+      "path": "src/field-catalog-v9.js",
+      "a4dcTo7dfbBytesEqual": true,
+      "sha256": "86d80780100e815d1d58c0e24185e95b7b1f01784922a7934631551fdcf9ca93"
+    }
+  ],
+  "laterChanges": {
+    "productPathsChanged": [],
+    "canonicalInputChanges": [
+      "qa/analog-sensor-v18.test.mjs",
+      "qa/catalog-v24.test.mjs",
+      "qa/dom-harness-v16.mjs",
+      "qa/editor-recovery-v17.test.mjs",
+      "qa/program-feedback-v20.test.mjs"
+    ],
+    "sourceCount": 743,
+    "observedSourceDigest": "44b0c96019dd850aed910bcc280253095464e2dc6eb4ca92935508705af6226c"
+  },
+  "findings": [],
+  "reasoning": {
+    "activeVisibleSource": [
+      "Editor fallback, Run source preparation and readonly source observer share generateStudioEditorSourceV29. runtimeOnly applies to exact simple control; low-level source retains legacy generation.",
+      "Authored draft text is selected with nullish priority, including deliberately empty text. Prepared-source lookup verifies active key, signature, workspace and draft; it does not silently reuse the previous graph for erroneous source.",
+      "Existing main Run flush/compile fail-closed boundary and text-vs-block dispatcher are unchanged in this delta. Full project serializer, successful-save baseline, family/control/language keys and Undo/Redo storage boundaries are also unchanged.",
+      "Serial send and clear behavior is restricted to simple; input/clear/copy controls are hidden for other control modes. Existing output view/close remains; pending clipboard completion still checks disposed."
+    ],
+    "v28Compatibility": [
+      "Actual knownCalls, enums, enumArguments, supportNames and helperDefinition in the low-level compiler match bc944 exactly; simple-only call mappings and enums are selected only for control===simple. Reserved internal names remain rejected.",
+      "src/program-simple-code-v16.js is byte-identical to bc944 SHA452594bf44ce9123608c4f6693c208747113c1f2f85379a4661f09d4fc9c9c5a. The new spatial helper no longer exports firmware/pin generation functions.",
+      "legacyProgramRobotV29 is a read-only shallow cached projection which removes spatial layout only for mobile legacy execution; ordinary robots/manipulators are unchanged. Added/deleted/replaced top-level fields invalidate it while shared nested edits remain visible.",
+      "Default GPIO and low-level source/block observations use the legacy projection. Rear HUD reading requires the explicit spatialSensors option. New named range/line observations are selected only by the simplified path.",
+      "Frozen13/13 spatial evidence includes240 generation hashes,128 pin values,60 existing low-level block trace observations and6 simple Blocks/Python/C++ actual-host cases on TT/N20. This is simulator compatibility evidence, not physical board acceptance.",
+      "Upstream ASA runtime and Arduino UI source directory have no changes from bc944 to7dfb."
+    ],
+    "observationAndScratch": [
+      "Readonly observation uses the same source-selection rule and common generator; it does not own authored drafts or replace the active main workspace. New lifecycle calls preserve its existing hidden/disposed scheduling boundaries.",
+      "The lifetime adapter disposes the actual owned trash flyout and the registered replacement Scratch zoom component through native APIs before the normal parent disposal. It checks registry ownership and tolerates repeated calls.",
+      "Injection cleanup intercepts only the already-connected canonical WidgetDiv instance during synchronous native injection, removes only the duplicate keydown registrations observed in that call and restores the exact own-property descriptor in finally, including failed injection. No global prototype or upstream method is replaced.",
+      "The reviewed lifecycle QA contains actual native two-editor preservation, unfinished field, exact descriptor, unrelated listener, failed injection, repeated disposal and registry checks. These are not substituted by regex-only tests.",
+      "Current c4 native Duplicate evidence covers placement and Undo/Redo at1440/390; separate six native journeys cover visible Python/Serial, file reopen, ordinary field selection and observer. Five native cycles retain522 listeners; +32 nodes/+3545892heap bytes are disclosed and not called complete leak freedom."
+    ]
+  },
+  "savedQaEvidence": [
+    {
+      "path": "assets/validation/spatial-sensor-program-v29.json",
+      "commit": "7dfb84163d2822e83e573729babe1a11630e0802",
+      "sha256": "7443a7dc3515d4f90970c5c37dfc2e27c7ed14794f5cf1b9379fcb7735e591d0",
+      "passed": 13,
+      "failed": 0,
+      "sourceBindingCount": 12,
+      "staleBindingsAgainst7dfb": [],
+      "status": "SAVED_FRESH_SCOPED_EVIDENCE"
+    },
+    {
+      "path": "assets/validation/scratch-lifecycle-v29.json",
+      "commit": "7dfb84163d2822e83e573729babe1a11630e0802",
+      "sha256": "8a76e9ef6e8a3341761a66e0372e63c4c9bfdd2a1abcbab6614ac85e8d4e0053",
+      "passed": 10,
+      "failed": 0,
+      "sourceBindingCount": 51,
+      "staleBindingsAgainst7dfb": [
+        "src/sensor-program-v29.js"
+      ],
+      "status": "HISTORICAL_ONLY_REQUIRES_CANONICAL_REFRESH_FOR_FINAL_GATE"
+    },
+    {
+      "path": "assets/validation/program-observer-v29.json",
+      "commit": "7dfb84163d2822e83e573729babe1a11630e0802",
+      "sha256": "b937e79e55424cb91aaf5bbb076091e21357d66d5f1eaea076f9aeb183c3aeb8",
+      "passed": 18,
+      "failed": 0,
+      "sourceBindingCount": 51,
+      "staleBindingsAgainst7dfb": [
+        "src/program-observer-v29.js",
+        "src/program-runtime-v14.js",
+        "src/program-simple-code-v16.js",
+        "src/program-source-bridge-v17.js",
+        "src/program-source-compiler-v17.js",
+        "src/program-source-runtime-v17.js",
+        "src/scratch-workspace-v15.js",
+        "src/sensor-layout-v27.js",
+        "src/sensor-program-v29.js"
+      ],
+      "status": "HISTORICAL_ONLY_REQUIRES_CANONICAL_REFRESH_FOR_FINAL_GATE"
+    }
+  ],
+  "retainedIndependentReviews": [
+    {
+      "path": "docs/execution/issue10-cloud/program-observer-review.json",
+      "sha256": "8c8f18eb5727c6ba33193ca81ecbbfc328933140576e8cadd01ddd2041a78f7d"
+    },
+    {
+      "path": "docs/execution/issue10-cloud/editor-serial-closure-review.json",
+      "sha256": "9428ff59ae38c90aa527f09dfd42999ea336b27d3a1db47ffed0ea732e9f2093"
+    },
+    {
+      "path": "docs/execution/issue10-cloud/final-verification/duplicate-native-c4c308fa/independent-review.json",
+      "sha256": "44f3892221a36d6a94e9e20357e54ecbb953d76951a07417a02de9223874cf1a"
+    },
+    {
+      "path": "docs/execution/issue10-cloud/final-verification/native-evidence-c4-review.json",
+      "sha256": "c7c8f60aa7c9f1a66dae309027651b6a1a80255918c4ca47ca55b7761f2000be"
+    },
+    {
+      "path": "docs/execution/issue10-cloud/final-verification/final-native-perf-review.json",
+      "sha256": "7d621387a3909d5bad6685c25f7fc1923c4c9161f7478dc5646647e557ccc3c4"
+    },
+    {
+      "path": "docs/execution/issue10-cloud/final-verification/editor-recovery-a888-review.json",
+      "sha256": "e573ba7f62a78b97e9c61eb4c747dd98489ca35cc9b0a724bff61ec7a447b7d6"
+    }
+  ],
+  "historicalReviewHandling": "Previously delivered simple/lifecycle reviewer conclusions are not used as a substitute for missing files after cloud recovery. The present conclusion is tied to actual saved Git sources and explicitly listed available receipts. Historical observer/serial verdicts remain limited to their own hashes; changed source is read again here.",
+  "remainingReleaseConditions": [
+    "Complete the current full canonical gate and verify all mandatory reports against the exact final source manifest. The historical7dfb lifecycle/observer reports listed above must not be called freshly bound final reports.",
+    "Successful exact final GitHub CI, immutable GitHub-to-Sites source/build/mode parity, final archive/package review and publication verification remain separate controller stages.",
+    "No physical touch device, owner GPU, hardware Arduino deployment or owner acceptance is asserted."
+  ],
+  "reviewerProductWrites": false,
+  "reviewerFullTestsOrBrowserRerun": false
+}

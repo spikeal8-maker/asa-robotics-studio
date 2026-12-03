@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/reviewer",
+  "createdAtUtc": "2026-12-03T15:25:46.303993+00:00",
+  "verdict": "PASS_SCOPED_FINAL_COMMITTED_SITES_PARITY_ARCHIVES_AND_CANONICAL_PACKAGE",
+  "scope": "Independent read-only verification of the exact committed GitHub candidate, independent Sites history, immutable source/HTML/evidence, official deployment tar and canonical source ZIP. No product tests, browser actions, builds or publication were performed for this review.",
+  "candidate": {
+    "githubCommit": "2bfc902e878fadecd83035853e5a74de12351f4f",
+    "localEquivalentCommit": "fee16e910f4c5bbada1281f0b2c9ff8229360a98",
+    "githubTree": "4ba58adcf31d0cce525a1b3ad69127a013b63cca",
+    "sitesCommit": "f893c9b3bb8f1b194b27f2a7a18c00d2e7b3c08b",
+    "sitesTree": "a46565114697cf23991423898d1f15a7d31a9ebe",
+    "sitesParent": "c77fc88f1482758e21eb37fabf089f89a929a74d"
+  },
+  "findings": [],
+  "verification": {
+    "commonTrackedPaths": 2125,
+    "sitesTrackedPaths": 2128,
+    "allCommonGitModesBlobOidsAndActualBytesEqual": true,
+    "commonBlobBytesCompared": 156051577,
+    "sourceOnlyPaths": [],
+    "sitesOnlyPaths": [
+      "dist/ASA-Robotics-Studio-v24.html",
+      "dist/ASA-Robotics-Studio.html",
+      "dist/index.html"
+    ],
+    "separateGitDirectories": [
+      "/workspace/scratch/1433fe7b14d1/studio-next/.git",
+      "/workspace/scratch/1433fe7b14d1/sites-open-root/.sites-checkout/.git"
+    ],
+    "sitesOwnParentVerified": true,
+    "cleanSitesBeforeAndAfter": true,
+    "hosting": {
+      "sha256": "bea82942e355df055c8a68b6cf46ea5a3e0b6a1ec196186b0c75d3c603b5f087",
+      "bytes": 106,
+      "unchangedFromParent": true,
+      "projectId": "appgprj_6b0aed90b114819194190656ff1f8d00"
+    },
+    "sourceManifest": {
+      "count": 743,
+      "digest": "44b0c96019dd850aed910bcc280253095464e2dc6eb4ca92935508705af6226c",
+      "allCommittedSourceBindingsFresh": true
+    },
+    "html": {
+      "sha256": "c4c308fa21e1b40e486e52a34b5e011f8d0d228a03564c6dd617cb277f70beba",
+      "bytes": 12097848,
+      "payloadSha256": "aab802869b42af3c4a880b7211ae52845e1aedf3c13804a0ae42fc4b4e2a3189",
+      "payloadBytes": 34104539,
+      "copiesEqual": 4,
+      "temporaryQaFiles": 0
+    },
+    "requiredEvidence": {
+      "reports": 67,
+      "sourceBindings": 1951,
+      "staleBindings": [],
+      "allRequiredSuccessCriteriaVerified": true
+    },
+    "responsive": {
+      "cases": 135,
+      "passed": 135,
+      "failed": 0,
+      "sourceBindings": 743
+    },
+    "deploymentArchive": {
+      "path": "/workspace/scratch/1433fe7b14d1/sites-open-root/v29.tar.gz",
+      "sha256": "4f0e5debe2db7ae12a763b35db1c70f8f0eeefd66923eb62e9e80b8046936890",
+      "bytes": 25716472,
+      "regularFiles": [
+        {
+          "archivePath": "dist/.openai/hosting.json",
+          "committedPath": ".openai/hosting.json",
+          "sha256": "bea82942e355df055c8a68b6cf46ea5a3e0b6a1ec196186b0c75d3c603b5f087",
+          "bytes": 106,
+          "mode": "0o644"
+        },
+        {
+          "archivePath": "dist/ASA-Robotics-Studio.html",
+          "committedPath": "dist/ASA-Robotics-Studio.html",
+          "sha256": "c4c308fa21e1b40e486e52a34b5e011f8d0d228a03564c6dd617cb277f70beba",
+          "bytes": 12097848,
+          "mode": "0o644"
+        },
+        {
+          "archivePath": "dist/ASA-Robotics-Studio-v24.html",
+          "committedPath": "dist/ASA-Robotics-Studio-v24.html",
+          "sha256": "c4c308fa21e1b40e486e52a34b5e011f8d0d228a03564c6dd617cb277f70beba",
+          "bytes": 12097848,
+          "mode": "0o644"
+        },
+        {
+          "archivePath": "dist/index.html",
+          "committedPath": "dist/index.html",
+          "sha256": "c4c308fa21e1b40e486e52a34b5e011f8d0d228a03564c6dd617cb277f70beba",
+          "bytes": 12097848,
+          "mode": "0o644"
+        }
+      ],
+      "unsafeOrUnexpectedMembers": []
+    },
+    "canonicalPackage": {
+      "manifest": "/workspace/scratch/1433fe7b14d1/issue10-final-sites/release-v29/ASA-Robotics-Studio-v24-release.json",
+      "manifestSha256": "0e75342c69ff50dcc6263d148cf72c9e126dd84d808b82b42266734bc7e75177",
+      "commit": "f893c9b3bb8f1b194b27f2a7a18c00d2e7b3c08b",
+      "legacyRevision": 24,
+      "aggregateChecks": 194,
+      "checkScope": "v17 field aggregate and required revision-specific suites; full historical gate is recorded separately",
+      "sourceZip": {
+        "path": "/workspace/scratch/1433fe7b14d1/issue10-final-sites/release-v29/ASA-Robotics-Studio-v24-source.zip",
+        "sha256": "98edbb86b785617190a34010ec3a32d56be8337a127888d1fe5a25a07ae6391d",
+        "bytes": 93693902,
+        "files": 2128,
+        "uncompressedBytes": 192345121,
+        "exactTrackedFilesAndExecutableModes": true,
+        "gitCommentCommit": "f893c9b3bb8f1b194b27f2a7a18c00d2e7b3c08b"
+      },
+      "htmlExact": true
+    },
+    "handoffIndex": {
+      "binding": {
+        "path": "/workspace/scratch/1433fe7b14d1/issue10-final-sites/handoff-manifest.json",
+        "bytes": 3797,
+        "sha256": "7a4fe5a37a09a01e238cf2fba09962298d82da42d235bb3f2fdbc4194e512cce"
+      },
+      "artifactCount": 19,
+      "artifactBytes": 853700,
+      "allIndexedFilesByteHashesMatch": true
+    }
+  },
+  "zipPermissionQualification": "All 2128 committed Sites files have Git mode 100644. Git archive ZIP entries use create_system=0 and external_attr=0, omitting explicit Unix type/permission attributes. Their exact byte contents, complete path set, non-executable flags and Git commit comment were independently verified. This receipt does not claim that the ZIP preserves explicit POSIX metadata.",
+  "reviewerVerifierCorrection": {
+    "classification": {
+      "path": "/workspace/scratch/1433fe7b14d1/issue10-review/zip-metadata-classification.json",
+      "bytes": 830,
+      "sha256": "58714453b318a6d1474303442f6444149ee10acb1ccc2b2d41d52631d35df62b"
+    },
+    "originalVerifier": {
+      "path": "/workspace/scratch/1433fe7b14d1/issue10-review/verify-final-parity-initial.py",
+      "bytes": 10063,
+      "sha256": "bd2062a7edecbcec5c7f58f9fee58e07ab5b385d3c78ef0e26ec51accab0fa88"
+    },
+    "finalVerifier": {
+      "path": "/workspace/scratch/1433fe7b14d1/issue10-review/verify-final-parity.py",
+      "bytes": 10156,
+      "sha256": "c00d7f5d0bd42acefb724b51316d5915cd099dd23bdb988fbcce8927f5202660"
+    },
+    "summary": "Initial reviewer-only assertion incorrectly required explicit Unix regular-file type bits in Git ZIP. The actual ordinary DOS ZIP metadata was inspected, the assertion was narrowed to the observed valid encoding and the independent verifier then completed successfully. No checked source, package, archive or gate was edited."
+  },
+  "bindings": [
+    {
+      "path": "/workspace/scratch/1433fe7b14d1/issue10-review/final-sites-parity-observation.json",
+      "bytes": 18487,
+      "sha256": "4333663e13cff53cd503dab087a3f129805e5b2d4b0fe87c58f380314a616cb5"
+    },
+    {
+      "path": "/workspace/scratch/1433fe7b14d1/issue10-review/final-github-ci-observation.json",
+      "bytes": 834,
+      "sha256": "df5af3f21e339ab14a6be88b1f7d3b05bd012626d1994be90f4f45602554b9c2"
+    },
+    {
+      "path": "/workspace/scratch/1433fe7b14d1/issue10-final-sites/committed-parity-and-packaging.json",
+      "bytes": 4715,
+      "sha256": "2da056b8e2cefc12a0556f11130bd11f373c370886539211365591cf25755b36"
+    },
+    {
+      "path": "/workspace/scratch/1433fe7b14d1/issue10-final-sites/canonical-package.log",
+      "bytes": 2111,
+      "sha256": "9b837c1f8cbdcad9eeaf77cbfaf749dab0a3d60381d6466577ae90817206675a"
+    }
+  ],
+  "releaseStages": {
+    "committedContentAndPackage": "INDEPENDENT_PASS",
+    "exactGitHubCi": {
+      "workflow_runs": [
+        {
+          "id": 47136544024,
+          "name": "ASA Robotics Studio Gates",
+          "status": "in_progress",
+          "conclusion": null,
+          "run_number": 64,
+          "jobs_url": "https://api.github.com/repos/spikeal8-maker/asa-robotics-studio/actions/runs/47136544024/jobs",
+          "logs_url": "https://api.github.com/repos/spikeal8-maker/asa-robotics-studio/actions/runs/47136544024/logs",
+          "workflow_id": 435017812
+        }
+      ]
+    },
+    "ciConclusionAtThisObservation": "PENDING_IN_PROGRESS",
+    "publishedVersion": "NOT_CHECKED_BY_THIS_REVIEW",
+    "postPublicationNativeUi": "NOT_RUN_BY_THIS_REVIEW",
+    "ownerAcceptance": "NOT_ASSERTED"
+  },
+  "limits": [
+    "Canonical package revision24, filename v24 and aggregate194 checks are retained legacy packaging labels; they are not the current release version or the full CI test count.",
+    "Saved responsive135 cases and source bindings were checked without rerunning browser scenarios. Physical touch devices were not tested.",
+    "The package render report names llvmpipe EGL; native Chromium performance evidence separately names SwiftShader. Neither proves owner hardware performance.",
+    "Exact CI success, integration status, existing audience preservation during deployment and native post-publication checks remain controller release-stage decisions and observations.",
+    "No checked repository, Sites checkout, source, QA, gate, package or archive was modified. Only reviewer-owned scripts and receipts were written."
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-03T15:21:31.878843+00:00",
+  "status": "COMMITTED_SOURCE_AND_PACKAGE_PARITY_PASS",
+  "gitHubCommit": "2bfc902e878fadecd83035853e5a74de12351f4f",
+  "localSourceCommit": "fee16e910f4c5bbada1281f0b2c9ff8229360a98",
+  "gitHubTree": "4ba58adcf31d0cce525a1b3ad69127a013b63cca",
+  "sitesCommit": "f893c9b3bb8f1b194b27f2a7a18c00d2e7b3c08b",
+  "sitesTree": "a46565114697cf23991423898d1f15a7d31a9ebe",
+  "sitesParents": [
+    "c77fc88f1482758e21eb37fabf089f89a929a74d"
+  ],
+  "independentHistoryPreserved": true,
+  "sourceTrackedFiles": 2125,
+  "sitesTrackedFiles": 2128,
+  "commonCommittedBlobAndModeMatches": 2125,
+  "commonMismatches": [],
+  "sourceOnlyPaths": [],
+  "sitesOnlyPaths": [
+    "dist/ASA-Robotics-Studio-v24.html",
+    "dist/ASA-Robotics-Studio.html",
+    "dist/index.html"
+  ],
+  "syncedSourceFiles": 2124,
+  "siteClean": true,
+  "hosting": {
+    "path": ".openai/hosting.json",
+    "sha256": "bea82942e355df055c8a68b6cf46ea5a3e0b6a1ec196186b0c75d3c603b5f087",
+    "sameAsOpening": true
+  },
+  "htmlCopies": [
+    {
+      "path": "main.html",
+      "bytes": 12097848,
+      "sha256": "c4c308fa21e1b40e486e52a34b5e011f8d0d228a03564c6dd617cb277f70beba",
+      "gitBlob": "6d2f26e47e01a6f42c31990512cc038bec7bb409",
+      "mode": "100644"
+    },
+    {
+      "path": "dist/ASA-Robotics-Studio-v24.html",
+      "bytes": 12097848,
+      "sha256": "c4c308fa21e1b40e486e52a34b5e011f8d0d228a03564c6dd617cb277f70beba",
+      "gitBlob": "6d2f26e47e01a6f42c31990512cc038bec7bb409",
+      "mode": "100644"
+    },
+    {
+      "path": "dist/ASA-Robotics-Studio.html",
+      "bytes": 12097848,
+      "sha256": "c4c308fa21e1b40e486e52a34b5e011f8d0d228a03564c6dd617cb277f70beba",
+      "gitBlob": "6d2f26e47e01a6f42c31990512cc038bec7bb409",
+      "mode": "100644"
+    },
+    {
+      "path": "dist/index.html",
+      "bytes": 12097848,
+      "sha256": "c4c308fa21e1b40e486e52a34b5e011f8d0d228a03564c6dd617cb277f70beba",
+      "gitBlob": "6d2f26e47e01a6f42c31990512cc038bec7bb409",
+      "mode": "100644"
+    }
+  ],
+  "officialArchive": {
+    "path": "/workspace/scratch/1433fe7b14d1/sites-open-root/v29.tar.gz",
+    "bytes": 25716472,
+    "sha256": "4f0e5debe2db7ae12a763b35db1c70f8f0eeefd66923eb62e9e80b8046936890",
+    "members": [
+      {
+        "path": "dist/.openai/hosting.json",
+        "bytes": 106,
+        "sha256": "bea82942e355df055c8a68b6cf46ea5a3e0b6a1ec196186b0c75d3c603b5f087"
+      },
+      {
+        "path": "dist/ASA-Robotics-Studio.html",
+        "bytes": 12097848,
+        "sha256": "c4c308fa21e1b40e486e52a34b5e011f8d0d228a03564c6dd617cb277f70beba"
+      },
+      {
+        "path": "dist/ASA-Robotics-Studio-v24.html",
+        "bytes": 12097848,
+        "sha256": "c4c308fa21e1b40e486e52a34b5e011f8d0d228a03564c6dd617cb277f70beba"
+      },
+      {
+        "path": "dist/index.html",
+        "bytes": 12097848,
+        "sha256": "c4c308fa21e1b40e486e52a34b5e011f8d0d228a03564c6dd617cb277f70beba"
+      }
+    ],
+    "layoutNote": "Official archive includes three dist HTML files plus dist/.openai/hosting.json. An initial supplementary assertion expecting only three regular files was corrected after reading the official archive layout; no target or archive changes were made."
+  },
+  "canonicalPackager": {
+    "command": [
+      "python",
+      "qa/package-v24.py",
+      "--repo",
+      "/workspace/scratch/1433fe7b14d1/sites-open-root/.sites-checkout",
+      "--output-dir",
+      "/workspace/scratch/1433fe7b14d1/issue10-final-sites/release-v29",
+      "--expected-commit",
+      "f893c9b3bb8f1b194b27f2a7a18c00d2e7b3c08b"
+    ],
+    "exitCode": 0,
+    "manifest": "release-v29/ASA-Robotics-Studio-v24-release.json",
+    "manifestSha256": "0e75342c69ff50dcc6263d148cf72c9e126dd84d808b82b42266734bc7e75177",
+    "files": [
+      {
+        "name": "ASA-Robotics-Studio-v24.html",
+        "bytes": 12097848,
+        "sha256": "c4c308fa21e1b40e486e52a34b5e011f8d0d228a03564c6dd617cb277f70beba"
+      },
+      {
+        "name": "ASA-Robotics-Studio-v24-source.zip",
+        "bytes": 93693902,
+        "sha256": "98edbb86b785617190a34010ec3a32d56be8337a127888d1fe5a25a07ae6391d"
+      }
+    ],
+    "checks": 194,
+    "checkScope": "v17 field aggregate and required revision-specific suites; full historical gate is recorded separately",
+    "browserCases": 135,
+    "fullCIClaim": false
+  },
+  "sourceDigest": "44b0c96019dd850aed910bcc280253095464e2dc6eb4ca92935508705af6226c",
+  "sourceInputs": 743,
+  "officialPushVerificationOrigin": "Controller supplied successful official site-workflow.mjs result; helper verifies remote ls-remote equals saved commit",
+  "saveVersionOrDeployPerformedByThisAgent": false,
+  "publicationStatus": "PENDING_CONTROLLER"
+}
