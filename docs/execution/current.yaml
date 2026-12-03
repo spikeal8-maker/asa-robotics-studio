@@ -5,55 +5,37 @@
     "mode": "direct_main"
   },
   "task": {
-    "id": "studio-issue7",
+    "id": "studio-v29-issue10",
     "status": "in_progress",
-    "goal": "Finish owner-requested native block duplication and placement, preview cameras and robot-only start, complete installed sensor telemetry, full project-file Save/Open, avatar settings and truthful developer/project/support pages.",
+    "goal": "Implement compact code and observation UI, cameras, spatial sensors and measured performance improvements.",
+    "requirements": "https://github.com/spikeal8-maker/asa-robotics-studio/issues/10",
     "owner_authorization": {
-      "source": "Direct owner follow-up 2026-12-02 Europe/Moscow; Issue #7",
-      "summary": "Finish existing delivery then implement new Studio UX without personal devices. Full own-project file and internal block duplication are explicitly requested product behavior; all gates, Git and release controls stay unchanged."
+      "source": "Direct owner follow-up 2026-12-03, attached v29 requirements and Issue #10",
+      "summary": "Direct owner request 2026-12-03 and attached v29 requirements; existing Studio only."
     },
-    "requirements": "https://github.com/spikeal8-maker/asa-robotics-studio/issues/7",
-    "checkpoint": "N1–N5 integrated and independently reviewed; native full-project files preserve sixteen text contexts and eight graphs; final wide/320+ responsive UI, Home vs Reset, cameras, diagnostics/settings and exact clean HTML download checked. N6 bounded resources and N7 preservation map are frozen. Three extracted legacy QA dependency failures were preserved and repaired with unchanged assertions: editor-v10 22/22, robot-start-v18 29/29, program-editor-v24 34/34. Additional profiles v19–v23 passed; v24 retained 342 PASS plus the eight subsequently repaired cases, including all 246 physical example executions; v25 100/100 and v26 91/91 PASS. Fresh code gate PASS on source efa42cdc and unchanged c35 HTML. This is the implementation checkpoint; mandatory complete repository gate, exact checkpoint CI and existing-Sites publication still follow. Existing public Site remains version27."
+    "checkpoint": "Verified clean GitHub baseline and both successful checks. Working on scoped v29 changes."
   },
   "program": {
     "controller": "root",
     "sharedFilesEditor": "root",
     "slices": [
       {
-        "id": "N1",
-        "owner": "recover_cloud",
-        "status": "completed",
-        "goal": "Native fragment duplication with pointer placement, one Undo group and touch/keyboard cancellation."
-      },
-      {
-        "id": "N2",
-        "owner": "root",
-        "status": "completed",
-        "goal": "Independent preview top/perspective/robot/follow cameras, robot-only return to start and field default Program above Robot."
-      },
-      {
-        "id": "N3",
-        "owner": "asa_lab_status",
-        "status": "completed",
-        "goal": "All installed supported sensors with individual units/tooltips; prove continuous wheel turns and UI/code agreement."
-      },
-      {
-        "id": "N4",
-        "owner": "root",
-        "status": "completed",
-        "goal": "Complete own-project file Save/Open with preserved source banks, guarded async restore and clean standalone HTML download."
-      },
-      {
-        "id": "N5",
-        "owner": "root",
-        "status": "completed",
-        "goal": "Avatar settings, accurate developer page and verified project/support destinations."
-      },
-      {
-        "id": "N6",
+        "id": "UI",
         "owner": "root",
         "status": "in_progress",
-        "goal": "Integrated focused/full gates, independent review, real UI wide/narrow journeys, exact CI and existing-site release."
+        "goal": "Compact native programming and preview interface"
+      },
+      {
+        "id": "SENSOR",
+        "owner": "asa_lab_status",
+        "status": "in_progress",
+        "goal": "Physical mount and channel support"
+      },
+      {
+        "id": "PERF",
+        "owner": "recover_cloud",
+        "status": "in_progress",
+        "goal": "Profile and repair measured rendering and simulation costs"
       }
     ]
   },
@@ -86,9 +68,9 @@
     ],
     "last_known": {
       "gate:repository": {
-        "commit": "4ef4e22d3fefab80624755f4c9ef3e59c8f52217",
-        "conclusion": "failure",
-        "runId": 46896816233
+        "commit": "bc944c4827e3ddc0b57444752cc4628d5f1a9dc2",
+        "conclusion": "success",
+        "runId": 46919037508
       }
     }
   },
@@ -455,7 +437,7 @@
       "completedBy": "docs/execution/issue5-cloud/published-v27/release.json"
     },
     "issue7": {
-      "stage": "N1–N5 integrated, reviewed implementation checkpoint; N6 exact full gate/CI/release pending",
+      "stage": "Merged into main; exact PR and push CI passed. Sites archive-backed publication is being verified separately.",
       "parentCommit": "4ef4e22d3fefab80624755f4c9ef3e59c8f52217",
       "buildSha256": "c35eaab34f22d5e8e91525e6a32016f8fada0854025b9ffb6781bbe5e7ebf629",
       "sourceDigest": "efa42cdc0c3601cb9f61af6cc074e2efe9727b3502ce89978d70b4defc13cc71",
@@ -464,9 +446,59 @@
       "browserEvidence": "docs/execution/issue7-cloud/n45-final-ui/receipt.json",
       "responsiveEvidence": "qa/responsive-layout-v24.json",
       "preservationMap": "docs/execution/issue7-cloud/preservation-addendum.json",
-      "canonicalFinalGate": "Two repository attempts and one remaining-profile run exposed three obsolete extracted QA dependencies. Focused repairs22/22,29/29,34/34 PASS; old assertions retained. v19–v23 PASS; v24 other342 PASS including246 physical executions; v25 100/100 and v26 91/91 PASS. Final complete repository rerun and exact checkpoint CI remain pending.",
+      "canonicalFinalGate": "PASS in GitHub CI on main",
       "published": false,
-      "ownerAccepted": "NOT_RUN"
+      "ownerAccepted": "NOT_RUN",
+      "historicalCheckpoint": "N1–N5 integrated and independently reviewed; native full-project files preserve sixteen text contexts and eight graphs; final wide/320+ responsive UI, Home vs Reset, cameras, diagnostics/settings and exact clean HTML download checked. N6 bounded resources and N7 preservation map are frozen. Three extracted legacy QA dependency failures were preserved and repaired with unchanged assertions: editor-v10 22/22, robot-start-v18 29/29, program-editor-v24 34/34. Additional profiles v19–v23 passed; v24 retained 342 PASS plus the eight subsequently repaired cases, including all 246 physical example executions; v25 100/100 and v26 91/91 PASS. Fresh code gate PASS on source efa42cdc and unchanged c35 HTML. This is the implementation checkpoint; mandatory complete repository gate, exact checkpoint CI and existing-Sites publication still follow. Existing public Site remains version27.",
+      "commit": "bc944c4827e3ddc0b57444752cc4628d5f1a9dc2",
+      "ciRuns": [
+        46914101781,
+        46919037508
+      ],
+      "sitesSource": "c77fc88f1482758e21eb37fabf089f89a929a74d",
+      "program": {
+        "controller": "root",
+        "sharedFilesEditor": "root",
+        "slices": [
+          {
+            "id": "N1",
+            "owner": "recover_cloud",
+            "status": "completed",
+            "goal": "Native fragment duplication with pointer placement, one Undo group and touch/keyboard cancellation."
+          },
+          {
+            "id": "N2",
+            "owner": "root",
+            "status": "completed",
+            "goal": "Independent preview top/perspective/robot/follow cameras, robot-only return to start and field default Program above Robot."
+          },
+          {
+            "id": "N3",
+            "owner": "asa_lab_status",
+            "status": "completed",
+            "goal": "All installed supported sensors with individual units/tooltips; prove continuous wheel turns and UI/code agreement."
+          },
+          {
+            "id": "N4",
+            "owner": "root",
+            "status": "completed",
+            "goal": "Complete own-project file Save/Open with preserved source banks, guarded async restore and clean standalone HTML download."
+          },
+          {
+            "id": "N5",
+            "owner": "root",
+            "status": "completed",
+            "goal": "Avatar settings, accurate developer page and verified project/support destinations."
+          },
+          {
+            "id": "N6",
+            "owner": "root",
+            "status": "in_progress",
+            "goal": "Integrated focused/full gates, independent review, real UI wide/narrow journeys, exact CI and existing-site release."
+          }
+        ]
+      },
+      "authorizationSource": "Direct owner follow-up 2026-12-02 Europe/Moscow; Issue #7"
     },
     "issue7PreviousCheckpoint": {
       "stage": "N1–N3 candidate checkpoint; N4/N5 integration next",
@@ -483,7 +515,7 @@
   },
   "nextAllowedTask": {
     "scope": "studio",
-    "task": "Finish frozen combined repository gate and independent final evidence review, commit/push exact candidate and verify CI, synchronize exact blobs with independent existing Sites history, then publish to unchanged public audience and verify live. ASA Lab dependency-admission blocker stays separate.",
+    "task": "Implement and verify Issue 10 in bounded slices. Retain the completed v28 source and all accepted content.",
     "entrypoint": "START_HERE_FOR_AI.md",
     "currentState": "docs/execution/current.yaml"
   },
