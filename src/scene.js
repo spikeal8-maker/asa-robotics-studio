@@ -377,6 +377,8 @@ export function createView(container, options = {}) {
   let disposed=false,active=true,visible=true,contextLost=false,needsResize=true,tool='select',preset='perspective',pointer=null,frame=0,dirty=true,needsStateUpdate=true,lastVisualKey='';
   let robotKey='',objectsKey='',fieldKey='',fieldSizeKey='',linesKey='',robot,objectGroups=new Map(),objectModelKeys=new Map(),lineGroups=new Map(),fieldGroup=null,draftMesh=null,catalogGhost=null,catalogGhostKey='',catalogGuide=null;
   let fieldImageSurface=null,fieldImageGeometryKey='',pendingFieldImage=null;
+  let chaseFrame=null;
+  const verticalAxis=new THREE.Vector3(0,1,0);
   let focusKey='',lastPivot=null,panGesture=false,highlightedRoot=null,interactionUntil=0,lastRobotPoseKey='',renderCount=0,poseUpdateCount=0;
   if (!state) throw new Error('Robotics3D requires a shared state');
   let renderer;
@@ -484,7 +486,7 @@ export function createView(container, options = {}) {
   }
   function retargetFieldCamera(){
     if(kind!=='field')return;
-    if(preset==='follow'){preset='robot';options.onCameraChange?.('robot');return;}
+    if(preset==='follow'||preset==='first-person')return;
     if(preset==='robot'&&!state.selected)return;
     // Begin an aim transition without changing the eye or target on pointerdown.
     const goal=currentPivot();focusGoal=new THREE.Vector3(goal.x,goal.y,goal.z);
@@ -648,10 +650,18 @@ export function createView(container, options = {}) {
       robot.group.position.set(number(state.sim.x, -1.45), number(state.sim.y), number(state.sim.z, 1.3));
       robot.group.rotation.set(number(state.sim.pitch), number(state.sim.yaw), number(state.sim.roll), 'YXZ');
       for (const def of state.objects || []) { const g = objectGroups.get(def.id); if (g) {poseObject(g,def,state);if(def.type==='zone')updateFieldZonePresentationV17(g,def,state,linesKey);} }
-      if (preset === 'follow' && !pointer && !panGesture) {
-        const pose=robotFieldCameraPoseV26(state);
-        controls.target.fromArray(pose.target);camera.position.fromArray(pose.position);
-        controls.update();
+      if(preset==='follow'){
+        const yaw=number(state.sim.yaw),origin=robot.group.position;
+        if(chaseFrame){
+          for(const point of [camera.position,controls.target]){
+            point.sub(chaseFrame.origin).applyAxisAngle(verticalAxis,yaw-chaseFrame.yaw).add(origin);
+          }
+          controls.update();
+        }
+        chaseFrame={origin:origin.clone(),yaw};
+      }else if(preset==='first-person'){
+        const pose=robotFieldCameraPoseV26(state,preset);
+        controls.target.fromArray(pose.target);camera.position.fromArray(pose.position);controls.update();
       }
       if (sensorRay) {
         sensorRay.visible = state.robot.sensor !== false && state.sim.sensorConnected !== false && state.view?.rays === true;
@@ -690,7 +700,7 @@ export function createView(container, options = {}) {
 
   function setCamera(name = 'perspective', fitAll = false) {
     if(needsStateUpdate){updateStructures();updatePoses();needsStateUpdate=false;}
-    dirty=true;preset=name;focusTransition=false;focusAttached=false;
+    dirty=true;preset=name;chaseFrame=null;focusTransition=false;focusAttached=false;
     // Consume any pending orbit damping before placing the new camera. Otherwise
     // a preset can inherit the last drag's azimuth and drift into a diagonal view.
     const damping = controls.enableDamping; controls.enableDamping = false; controls.update();
@@ -702,8 +712,9 @@ export function createView(container, options = {}) {
       const bounds = measureAssemblyBounds(robot);
       const direction = name === 'top' ? new THREE.Vector3(0, 1, 0.000001) : name === 'bottom' ? new THREE.Vector3(0,-1,.000001) : name === 'front' ? new THREE.Vector3(0, 0.12, -1) : new THREE.Vector3(0.8, 0.62, -1);
       fitBounds(bounds, direction, mini ? 1.16 : 1.25);
-    } else if (name === 'follow' || name === 'robot') {
-      const pose=robotFieldCameraPoseV26(state);
+    } else if (['follow','robot','first-person'].includes(name)) {
+      if(name==='follow')chaseFrame={origin:robot.group.position.clone(),yaw:number(state.sim.yaw)};
+      const pose=robotFieldCameraPoseV26(state,name);
       controls.target.fromArray(pose.target);camera.position.fromArray(pose.position);
     } else if (name === 'top' || name === 'perspective' || fitAll) {
       // x=0, z>0 gives screen-right +X and screen-up -Z, with no 45-degree azimuth.
@@ -931,7 +942,7 @@ export function createView(container, options = {}) {
   function pointerDown(event){
     if(disposed||!active)return;
     if(kind==='field'&&event.pointerType!=='touch'&&event.button!==0){
-      const action=fieldMouseAction(event.button,tool);if(action==='orbit'){panGesture=false;retargetFieldCamera();}else if(action==='pan'){if(preset==='follow'){preset='robot';options.onCameraChange?.('robot');}panGesture=true;focusAttached=false;focusTransition=false;}
+      const action=fieldMouseAction(event.button,tool);if(action==='orbit'){panGesture=false;retargetFieldCamera();}else if(action==='pan'){panGesture=true;focusAttached=false;focusTransition=false;}
       controls.enabled=true;controls.enableRotate=true;controls.enablePan=true;return;
     }
     if(event.button!==0)return;
@@ -1074,7 +1085,7 @@ export function createView(container, options = {}) {
   }
   function doubleClick(event){event.preventDefault();if(!['draw','line','erase','start','measure'].includes(tool)){setCamera('perspective');options.onCameraChange?.('perspective');}}
   const noContext=event=>event.preventDefault();
-  const wheelFocus=()=>{if(kind==='field')retargetFieldCamera();};
+  const wheelFocus=()=>{if(kind==='field'&&preset!=='top')retargetFieldCamera();};
   const cancelPointer=()=>{if(pointer)pointerUp({pointerId:pointer.id,pointerType:activeTouches.size?'touch':'mouse',type:'pointercancel',stopPropagation(){}});activeTouches.clear();panGesture=false;controls.enabled=true;controls.enableRotate=true;controls.enablePan=true;};
   const cancelOnEscape=event=>{if(event.key==='Escape')cancelPointer();};
   const lostCapture=event=>{if(pointer?.id===event.pointerId)pointerUp({pointerId:event.pointerId,pointerType:event.pointerType,type:'pointercancel',clientX:event.clientX,clientY:event.clientY,stopPropagation(){}});};
@@ -1130,7 +1141,7 @@ export function createView(container, options = {}) {
     setCatalogPreview,
     getScaleBar:scaleBar,
     setTool(next){tool=['select','move','move-part','rotate','camera','draw','line','erase','start','measure'].includes(next)?next:'select';controls.mouseButtons.LEFT=tool==='camera'?THREE.MOUSE.ROTATE:null;ruler?.setEnabled(tool==='measure');canvas.style.cursor=['draw','line','erase','start','rotate','measure'].includes(tool)?'crosshair':['camera','move','move-part'].includes(tool)?'grab':'default';dirty=true;},
-    zoom(amount) { if(kind==='field')retargetFieldCamera();const offset = camera.position.clone().sub(controls.target); offset.multiplyScalar(amount > 0 ? 0.85 : 1.17); const len = clamp(offset.length(), controls.minDistance, controls.maxDistance); offset.setLength(len); camera.position.copy(controls.target).add(offset); controls.update(); },
+    zoom(amount) { if(kind==='field'&&preset!=='top')retargetFieldCamera();const offset = camera.position.clone().sub(controls.target); offset.multiplyScalar(amount > 0 ? 0.85 : 1.17); const len = clamp(offset.length(), controls.minDistance, controls.maxDistance); offset.setLength(len); camera.position.copy(controls.target).add(offset); controls.update(); },
     fit() { setCamera('perspective', true); },
     resize,
     dispose() {

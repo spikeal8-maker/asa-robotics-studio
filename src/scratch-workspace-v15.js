@@ -61,7 +61,10 @@ function toolboxBlock(type,fields){const defaults={...TOOLBOX_INPUT_DEFAULTS[typ
 export function scratchCategoryTypesV16(category,control='simple',robot){
   if(control==='simple'&&['output','input'].includes(category))category='motion';
   if(control==='simple'&&category==='control')return ['robot_start','robot_forever',...SCRATCH_CATEGORY_TYPES_V15.control];
-  const types=SCRATCH_CATEGORY_TYPES_V15[category]||SCRATCH_CATEGORY_TYPES_V15.events;
+  let types=SCRATCH_CATEGORY_TYPES_V15[category]||SCRATCH_CATEGORY_TYPES_V15.events;
+  if(control==='arduino'&&category==='control')types=[...SCRATCH_CATEGORY_TYPES_V15.events,...types];
+  if(control==='arduino'&&category==='output'&&robot?.manipulator)types=[...SCRATCH_CATEGORY_TYPES_V15.arm,...types];
+  if(control==='simple'&&category==='sensors')types=[...types,'asa_serial_available','asa_serial_read'];
   const available=robot?types.filter(type=>programSensorBlockAvailableV20(type,robot)&&(!['asa_ultrasonic','asa_pulse_in'].includes(type)||programHardwareDistanceAvailableV20(robot))&&!['asa_temperature','asa_ir_read'].includes(type)):types;
   if(control!=='simple')return available;
   return available.map(type=>type==='asa_setup'?'robot_start':type==='asa_loop'?'robot_forever':type==='asa_level'?'robot_boolean':type);
@@ -72,7 +75,7 @@ function toolbox(category,workspace,control){
 }
 export function createScratchWorkspaceV15(host,options={}){
   registerRobotScratchBlocksV15();
-  let loading=false,disposed=false,changeFrame=0,resizeFrame=0,fitFrame=0,insertFrame=0,category=options.category||(options.control==='arduino'?'events':'motion'),control=options.control==='arduino'?'arduino':'simple',lastHighlight=null,paletteVisible=host.clientWidth>=440,layout=options.layout||{},paletteWidth=260,paletteScale=.675,audio=null,lastGesture=-Infinity,lastSound=-Infinity,paletteInsertion=null,fragmentDuplication=null;
+  let loading=false,disposed=false,changeFrame=0,resizeFrame=0,fitFrame=0,insertFrame=0,category=options.category||(options.control==='arduino'?'events':'motion'),control=options.control==='arduino'?'arduino':'simple',lastHighlight=null,paletteVisible=false,layout=options.layout||{},paletteWidth=260,paletteScale=.675,audio=null,lastGesture=-Infinity,lastSound=-Infinity,paletteInsertion=null,fragmentDuplication=null;
   host.classList.toggle('ps-simple-workspace',control==='simple');
   const workspace=ScratchBlocks.inject(host,{media:'data:,',toolbox:{kind:'flyoutToolbox',contents:[]},scratchTheme:ScratchBlocks.ScratchBlocksTheme.CLASSIC,theme:ARDUINO_SCRATCH_THEME,trashcan:true,sounds:false,plugins:ARDUINO_WORKSPACE_PLUGINS,scrollbars:true,zoom:{controls:true,wheel:true,startScale:host.clientWidth<=600?.68:.78,maxScale:1.5,minScale:.35,scaleSpeed:1.1},move:{scrollbars:true,drag:true,wheel:true}});
   configureArduinoConnections(workspace);configureArduinoPaletteScroll(workspace);

@@ -10,6 +10,17 @@ import {compileSourceProgramV17,sourceDiagnosticV17} from './program-source-comp
 import {programCodeKeyV17,programSourceFingerprintV17} from './program-ui-state-v17.js';
 import {generateProgramCodeV14,templateProgramV19,readProgramPinV17,armJointLimitsV19} from './program-runtime-v14.js';
 
+import {enqueueArduinoSerialRx} from './asa-runtime-v17/arduino-serial-runtime.js';
+export function sendSourceSerialV29(state,text){
+  const ctx=contexts.get(state),serial=ctx?.runtime?.serial;
+  if(!serial?.begun||ctx.done||ctx.error||serial.rx.length+new TextEncoder().encode(text).length>256)return false;
+  ctx.runtime.serial=enqueueArduinoSerialRx(serial,Math.round(ctx.clock*1e6),text);
+  return true;
+}
+export function clearSourceSerialV29(state){
+  const ctx=contexts.get(state);
+  if(ctx?.runtime?.serial)ctx.runtime.serial={...ctx.runtime.serial,tx:[]};
+}
 const prepared=new WeakMap(),contexts=new WeakMap();
 const clamp=(value,min,max)=>Math.max(min,Math.min(max,Number.isFinite(Number(value))?Number(value):0));
 const canonicalPin=terminal=>/^a[0-5]$/.test(terminal)?terminal.toUpperCase():/^d\d+$/.test(terminal)?terminal.slice(1):null;

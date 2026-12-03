@@ -7,7 +7,7 @@ import {courseResultSnapshotV21} from './course-results-v21.js';
 
 export const OBSERVATION_KINDS_V23 = Object.freeze([
   {id:'field',label:'Поле',icon:'field'}, {id:'robot',label:'Робот',icon:'robot'},
-  {id:'electronics',label:'Электроника',icon:'chip'}, {id:'program',label:'Программа',icon:'code'},
+  {id:'electronics',label:'Электроника',icon:'chip'}, {id:'program',label:'Код',icon:'code'},
   {id:'drawing',label:'Рисунок',icon:'pencil'},
 ]);
 const finite = (value,fallback=0) => Number.isFinite(value)?value:fallback;
@@ -122,17 +122,29 @@ export function observationSnapshotV23(kind,state={}){
   return [item('strokes',strokes.length+' штр.','Реальных штрихов пера: '+strokes.length),item('points',points+' точ.','Точек фактического следа: '+points)];
 }
 
-export function observationHeaderMarkupV23(kind,index,{camera='top'}={}){
+export function observationHeaderMarkupV23(kind,index,{camera='top',sensorDetailsExpanded=false}={}){
   const type=OBSERVATION_KINDS_V23.find(x=>x.id===kind)||OBSERVATION_KINDS_V23[0];
-  const controls=[['top','topview','Всё поле сверху'],['perspective','cube','Всё поле в перспективе'],['robot','robot','Приблизиться к роботу'],['follow','target','Следовать за роботом']];
+  const controls=[['top','topview','Всё поле сверху'],['perspective','cube','Всё поле в перспективе'],['robot','robot','Приблизиться к роботу'],['follow','target','Следовать за роботом'],['first-person','frontview','От первого лица']];
   const active=controls.some(([id])=>id===camera)?camera:'top';
   const toolbar=kind==='field'?'<div class="observation-preview-tools-v26" role="group" aria-label="Камера поля и старт робота">'+controls.map(([id,glyph,label])=>'<button type="button" class="icon-button" data-preview-camera="'+id+'" data-preview-index="'+index+'" aria-label="'+label+'" title="'+label+'" aria-pressed="'+(active===id)+'">'+icon(glyph,17)+'</button>').join('')+'<button type="button" class="icon-button" data-preview-home="'+index+'" aria-label="Вернуть робота на старт" title="На старт · сохранить сдвинутые предметы">'+icon('flag',17)+'</button></div>':'';
-  return '<header class="observation-header-v23" data-observation-kind="'+kind+'"><button type="button" class="observation-picker-v23" data-preview-picker="'+index+'" aria-label="Содержимое окна: '+type.label+'" aria-haspopup="menu" aria-expanded="false" title="'+type.label+' · выбрать содержимое">'+icon(type.icon,17)+'<span aria-hidden="true">⌄</span></button>'+(kind==='robot'?'<span class="observation-model-label-v26" title="Показания симуляции; физическая калибровка и полноценная электрическая схема датчиков сюда не входят">Модель</span>':'')+'<div class="observation-summary-v23" data-preview-summary="'+kind+'"'+(kind==='robot'?' role="region" tabindex="0"':'')+' aria-label="Показатели: '+type.label+'"></div><button type="button" class="icon-button" '+(kind==='drawing'?'hidden ':'')+'data-expand-view="'+kind+'" title="Сделать главным" aria-label="Сделать главным">'+icon('expand',14)+'</button><button type="button" class="icon-button" data-collapse-preview="'+index+'" aria-expanded="true" title="Свернуть окно" aria-label="Свернуть окно">'+icon('minus',14)+'</button>'+toolbar+'</header>';
+  return '<header class="observation-header-v23" data-observation-kind="'+kind+'"><button type="button" class="observation-picker-v23" data-preview-picker="'+index+'" aria-label="Содержимое окна: '+type.label+'" aria-haspopup="menu" aria-expanded="false" title="'+type.label+' · выбрать содержимое">'+icon(type.icon,17)+'<span aria-hidden="true">⌄</span></button>'+(kind==='robot'?'<span class="observation-model-label-v26" title="Показания симуляции; физическая калибровка и полноценная электрическая схема датчиков сюда не входят">Модель</span><button type="button" class="icon-button" data-sensor-details aria-expanded="'+sensorDetailsExpanded+'" title="Все показания датчиков" aria-label="Все показания датчиков">'+icon('sensor',15)+'</button>':'')+'<div class="observation-summary-v23" data-preview-summary="'+kind+'"'+(kind==='robot'?' role="region" tabindex="0"':'')+' aria-label="Показатели: '+type.label+'"></div><button type="button" class="icon-button" '+(kind==='drawing'?'hidden ':'')+'data-expand-view="'+kind+'" title="Сделать главным" aria-label="Сделать главным">'+icon('expand',14)+'</button><button type="button" class="icon-button" data-collapse-preview="'+index+'" aria-expanded="true" title="Свернуть окно" aria-label="Свернуть окно">'+icon('minus',14)+'</button>'+toolbar+'</header>';
 }
 
 export function updateObservationPanelsV23(root,state){
   for(const element of root?.querySelectorAll?.('[data-preview-summary]')||[]){
-    const facts=observationSnapshotV23(element.dataset.previewSummary,state),key=JSON.stringify(facts);
+    const card=element.closest?.('.preview-card');
+    if(card?.classList.contains('collapsed')||card?.closest('.hide-observer')||card?.hidden)continue;
+    const kind=element.dataset.previewSummary,expanded=state.layout?.sensorDetailsExpanded===true;
+    let facts=observationSnapshotV23(kind,state);
+    if(kind==='robot'){
+      card?.querySelector('[data-sensor-details]')?.setAttribute('aria-expanded',String(expanded));
+      element.dataset.expanded=String(expanded);
+      if(!expanded){
+        const compact=new Set(['distance','line-0-digital','left-turns','right-turns','arm','tool','sensors']);
+        facts=facts.filter(fact=>compact.has(fact.key));
+      }
+    }
+    const key=JSON.stringify(facts);
     if(element.dataset.summaryKey===key)continue;
     element.dataset.summaryKey=key;
     const existing=new Map([...element.children].map(node=>[node.dataset.fact,node]));

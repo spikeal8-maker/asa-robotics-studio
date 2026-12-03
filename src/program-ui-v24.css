@@ -63,3 +63,24 @@
 .program-editor-v24 .ps-footer{gap:6px;padding:4px 8px;min-height:28px}
 .program-editor-v24 .ps-status.is-error{white-space:normal;max-height:4.4em;overflow:auto;line-height:1.4;font-size:12px;overflow-wrap:anywhere}
 .program-editor-v24 [data-action="error-line"]{align-self:flex-start;min-height:25px;background:#fff0f3;color:#a32b43}
+
+/* Keep category navigation out of the native Scratch drawing surface. */
+.program-editor-v24 .ps-block-space { flex-direction:column; min-width:0 }
+.program-editor-v24 .ps-block-space .ps-categories {
+  display:flex; flex:0 0 auto; flex-direction:row; width:100%; min-width:0;
+  overflow-x:auto; overflow-y:hidden; padding:2px; gap:2px;
+}
+.program-editor-v24 .ps-block-space .ps-categories button {
+  flex:1 0 auto; display:inline-flex; flex-direction:row; width:auto; gap:3px;
+  min-height:26px; height:26px; padding:2px 5px;
+}
+.program-editor-v24 .ps-block-space .ps-categories button span { display:inline }
+.program-editor-v24 .ps-block-space .ps-categories button i { width:7px; height:7px }
+.program-editor-v24 .ps-block-space .ps-palette-resizer { left:var(--ps-palette-width); top:30px }
+.program-editor-v24 .ps-block-space .ps-palette-scale { left:0 }
+.program-editor-v24 .ps-block-space .ps-scratch { width:100%; min-height:0 }
+
+.program-editor-v24 .ps-monitor { position:relative; inset:auto; width:100%; flex:0 1 165px; max-height:40%; border-radius:0 }
+.ps-serial-input { display:flex; gap:4px; padding:2px 6px }
+.ps-serial-input input { min-width:0; flex:1 }
+[data-serial-feedback] { font-size:11px; padding-inline:6px }

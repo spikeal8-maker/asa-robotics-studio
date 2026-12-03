@@ -189,7 +189,15 @@ export function templateArmProgramV15(robotOrKind='articulated') {
 
 export function programBlockCountV14(workspace){let total=0;function visit(list){for(const n of list||[]){total++;visit(n.body);visit(n.elseBody);}}visit(workspace?.setup);visit(workspace?.loop);return total;}
 export function resetProgramV14(state){contexts.delete(state);if(state?.sim)delete state.sim.programRuntime;}
-function initialContext(p){return {program:p,workspace:p.workspace,control:p.control,stack:[{list:p.workspace.setup,index:0,repeats:1}],phase:'setup',pins:{},pinModes:{},left:0,right:0,servoAngle:null,clock:0,wait:0,activeId:null,error:null,serial:[],done:false,variables:{},randomSeed:0x61c88647,armTargets:null,armGripper:null,armTool:null,armToolActive:null};}
+export function sendBlockSerialV29(state,text){
+  const ctx=contexts.get(state);
+  if(!ctx?.rx||ctx.done||ctx.error)return false;
+  const bytes=new TextEncoder().encode(text);
+  if(ctx.rx.length+bytes.length>256)return false;
+  ctx.rx.push(...bytes);return true;
+}
+export function clearBlockSerialV29(state){const ctx=contexts.get(state);if(ctx)ctx.serial.length=0;}
+function initialContext(p){return {program:p,workspace:p.workspace,control:p.control,stack:[{list:p.workspace.setup,index:0,repeats:1}],phase:'setup',pins:{},pinModes:{},left:0,right:0,servoAngle:null,clock:0,wait:0,activeId:null,error:null,rx:[],serial:[],done:false,variables:{},randomSeed:0x61c88647,armTargets:null,armGripper:null,armTool:null,armToolActive:null};}
 /** Fixed Uno wiring shared by block and source executors. Reading a comparator
  * DO with the ADC measures a digital voltage: it cannot reveal hidden optics.
  * QTR-1A has its own inverse-polarity AO model; QTR-3A stays a legacy ID. */
@@ -258,8 +266,8 @@ function evaluate(expr,ctx,state){
     case 'asa_abs':return Math.abs(number(get('VALUE')));
     case 'asa_servo_read':if(String(get('PIN'))!=='3')throw Error('В этой сборке сервопривод подключён к D3');return ctx.servoAngle??state.robot.servoAngle??0;
     case 'asa_pulse_in':requireProgramHardwareDistanceV20(programHardwareDistanceAvailableV20(state.robot));if(String(get('PIN'))!=='10')throw Error('В стандартной схеме импульс дальномера считывается с D10');return get('LEVEL')?Math.round((state.sim.distance||0)*5800):0;
-    case 'asa_serial_available':return 0;
-    case 'asa_serial_read':return -1;
+    case 'asa_serial_available':return ctx.rx.length;
+    case 'asa_serial_read':return ctx.rx.shift()??-1;
     case 'asa_temperature':throw Error('Датчик температуры не установлен в стандартной сборке');
     case 'asa_ir_read':throw Error('ИК-приёмник не установлен в стандартной сборке');
     case 'asa_compare_lt':return get('A')<get('B');
