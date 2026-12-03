@@ -653,7 +653,7 @@ function reset(){const armStart=state.sim.armStartPose;stop();if(state.robot.man
 function programDriveStep(dt){const powered=state.circuit?.powered!==false&&state.robot.powerSwitchOn!==false;const drive=state.program.mode==='cpp'||state.program.mode==='python'?stepSourceProgramV17(state,dt):stepProgramV14(state,dt);if(powered&&state.sim.running&&drive&&!drive.error&&state.robot.manipulator){if(Array.isArray(drive.armTargets)){const arm=state.robot.manipulator;arm.targets=arm.angles.map((angle,i)=>Number.isFinite(drive.armTargets[i])?clamp(drive.armTargets[i],...MANIPULATOR_LIMITS[i]):arm.targets[i]??angle);}if(drive.armTool&&drive.armTool!==state.robot.manipulator.tool)setManipulatorTool(state.robot,drive.armTool);if(typeof drive.armToolActive==='boolean')setManipulatorToolActive(state.robot,drive.armToolActive);if(Number.isFinite(drive.armGripper))state.robot.manipulator.targetGripper=clamp(drive.armGripper,0,1);}if(powered&&state.robot.accessoryPowerOn!==false&&state.sim.running&&drive&&!drive.error&&Number.isFinite(drive.servoAngle))state.robot.servoAngle=clamp(drive.servoAngle,0,180);if(drive?.error&&state.sim.running){diagnostics?.record('program.runtime_error',{error:drive.error});stop('error');state.sim.status=drive.status;toast(drive.error);}else if(drive?.done&&state.sim.running){stop('program');state.sim.status='Программа завершена';}return drive;}
 function commands(){return {programStep:state.program.workspace||state.program.mode==='cpp'||state.program.mode==='python'?programDriveStep:null,speed:state.program.speed/100,avoid:state.program.avoid&&state.program.pattern!=='straight'&&state.robot.sensor&&state.circuit.sensorConnected,threshold:state.program.threshold/100,turnAngle:state.program.turn,pattern:state.program.pattern,powered:state.circuit.powered&&state.robot.powerSwitchOn!==false,motorLeft:state.circuit.motorLeft,motorRight:state.circuit.motorRight,sensorConnected:state.circuit.sensorConnected&&state.robot.sensor,lineSensorConnected:state.circuit.lineSensorConnected&&!!state.robot.parts.lineSensor,manual:manual.forward||manual.turn?manual:null};}
 function updateMetrics(){
- updateObservationPanelsV23(document,state);
+ if(!document.hidden&&studioObserverVisibleV24(state,compactViewport.matches))updateObservationPanelsV23(document,state);
  updateCourseResultsV21($('[data-course-results]'),state);
  updateManipulatorControls(document,state);
  fieldUI?.updateRuntime();$$('[data-field-servo-output]').forEach(e=>{e.textContent=Math.round(state.sim.servoAngle??state.robot.servoAngle??0)+'°'+(state.sim.servoBlocked?' · Упор':'');e.title=state.sim.servoBlocked?'Толкатель упёрся в препятствие. Задано '+Math.round(state.robot.servoAngle||0)+'°, достигнуто '+Math.round(state.sim.servoAngle||0)+'°.':'Фактический угол толкателя';e.classList.toggle('servo-blocked',!!state.sim.servoBlocked);});$$('[data-field-servo-angle]').forEach(e=>{if(e!==document.activeElement)e.value=Math.round(state.robot.servoAngle||0);});const scale=mainView?.getScaleBar?.(96);if(scale&&$('[data-field-scale-bar]')){$('[data-field-scale-bar]').style.width=scale.pixels+'px';$('[data-field-scale-label]').textContent=(scale.meters>=1?Number(scale.meters.toFixed(2))+' м':Number((scale.meters*100).toFixed(1))+' см');}
@@ -673,14 +673,14 @@ function bindResizers(){
 }
 function setTool(tool){if(state.tab!=='field')setTab('field');state.tool=tool;mainView?.setTool?.(tool);if(['draw','line','erase','start'].includes(tool)){state.selected=null;fieldUI?.close();pause();fieldCamera='top';mainView?.setCamera?.('top');$$('.camera-controls .button').forEach(b=>b.classList.toggle('active',b.dataset.action==='camera-top'));if(['draw','line','erase'].includes(tool))fieldCategory='tracks';}renderToolbar();renderInspector();updateSelectionChip();$('#inspector')?.scrollTo({top:0});}
 function setRobotTool(tool){if(state.tab!=='robot')setTab('robot');state.tool=tool;mainView?.setTool?.(tool);renderToolbar();}
-function constrainedPlacement(slot,patch,allowSnap=false,altKey=false){
- const options=getRobotPlacementOptions(state.robot,slot);if(!options)return null;
- const current={...options.default,...state.robot.placements?.[slot]},next={...current,...patch};
+function constrainedPlacement(slot,patch,allowSnap=false,altKey=false,robot=state.robot){
+ const options=getRobotPlacementOptions(robot,slot);if(!options)return null;
+ const current={...options.default,...robot.placements?.[slot]},next={...current,...patch};
  next.rotation=clamp(next.rotation,-Math.PI*2,Math.PI*2);
  if(options.decks?.length&&!options.decks.some(d=>d.id===next.deck))next.deck=options.default.deck;
- const nextOptions=getRobotPlacementOptions({...state.robot,placements:{...state.robot.placements,[slot]:next}},slot)||options,bounds=nextOptions.bounds||{};
+ const nextOptions=getRobotPlacementOptions({...robot,placements:{...robot.placements,[slot]:next}},slot)||options,bounds=nextOptions.bounds||{};
  next.x=clamp(next.x,bounds.minX??-.3,bounds.maxX??.3);next.z=clamp(next.z,bounds.minZ??-.3,bounds.maxZ??.3);next.y=clamp(next.y,bounds.minY??-.2,bounds.maxY??.3);
- if(allowSnap&&state.robot.snapMounts!==false&&!altKey){
+ if(allowSnap&&robot.snapMounts!==false&&!altKey){
   const candidates=(nextOptions.mountPoints||[]).filter(p=>!p.deck||p.deck===next.deck);let best=null,dist=.008;
   for(const point of candidates){const d=Math.hypot(point.x-next.x,point.z-next.z);if(d<dist){dist=d;best=point;}}
   if(best){next.x=best.x;next.z=best.z;}else{const step=nextOptions.gridStep||.005;next.x=Math.round(next.x/step)*step;next.z=Math.round(next.z/step)*step;}
@@ -689,20 +689,24 @@ function constrainedPlacement(slot,patch,allowSnap=false,altKey=false){
  return next;
 }
 function setPartPlacement(slot,patch,presetId=null){
- const proposal=constrainedPlacement(slot,patch);if(!proposal)return;
- if(state.robot.sensorLayoutV27&&!spatialAssemblyChangeAllowedV29(r=>{r.placements[slot]=proposal;}))return;
- checkpoint();pause();state.robot.placements||={};
+ if(!getRobotPlacementOptions(state.robot,slot))return;
  const upperLayout=state.robot.builderMode==='custom'&&slot==='battery'&&presetId==='upper';
- if(upperLayout){
-  const stand=getComponent(state.robot.parts.standoffs);
-  if(state.robot.parts.topPlate&&(!stand||Number(stand.height)<.05))state.robot.parts.standoffs='standoffs-hex-50';
-  for(const boardSlot of ['controller','driver'])if(state.robot.parts[boardSlot]){
-   delete state.robot.placements[boardSlot];
-   const defaults=getRobotPlacementOptions(state.robot,boardSlot)?.default;
-   if(defaults)state.robot.placements[boardSlot]={...defaults,deck:'base',y:0};
+ function applyPlacement(robot){
+  robot.placements||={};
+  if(upperLayout){
+   const stand=getComponent(robot.parts.standoffs);
+   if(robot.parts.topPlate&&(!stand||Number(stand.height)<.05))robot.parts.standoffs='standoffs-hex-50';
+   for(const boardSlot of ['controller','driver'])if(robot.parts[boardSlot]){
+    delete robot.placements[boardSlot];
+    const defaults=getRobotPlacementOptions(robot,boardSlot)?.default;
+    if(defaults)robot.placements[boardSlot]={...defaults,deck:'base',y:0};
+   }
   }
+  robot.placements[slot]=constrainedPlacement(slot,patch,false,false,robot);
  }
- state.robot.placements[slot]=constrainedPlacement(slot,patch);normalizeRobot(state.robot);invalidateSimulation(state);refreshViews();renderInspector();markDirty();
+ if(state.robot.sensorLayoutV27&&!spatialAssemblyChangeAllowedV29(applyPlacement))return;
+ checkpoint();pause();applyPlacement(state.robot);
+ normalizeRobot(state.robot);invalidateSimulation(state);refreshViews();renderInspector();markDirty();
  if(upperLayout){mainView?.fit?.();toast('Батарея сверху, платы снизу. Межъярусный зазор увеличен.');}
 }
 function handlePartMove(change){
