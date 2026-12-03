@@ -54,11 +54,11 @@
     }
   ],
   "sourceSha256": {
-    "src/observation-panels-v23.js": "6b09d9a0aaa797425eb552972085b133e34c41dffe160a74006138b5df89973f",
+    "src/observation-panels-v23.js": "c7588b08482a251bff9658e2790527ec94f1e1b55b9118ac38c43cdaafc662fb",
     "src/observation-panels-v23.css": "bd38dca7a826cc4807051264cb5b3d0d1b7c45c6860098735cd21dc0f9539679",
     "src/program-simple-v16.js": "878ca6d02fe937553386c9449fd842a918db3d76880ff9b9579d8ba8d4fb60b7",
-    "src/main.js": "13c07fa692067ec2a9b8ade135ed29f5115208453a0d9bceca8c4f88ec07a2e0",
-    "src/physics.js": "d47af5746eb9f698393b138156cd3fab73b302c4c3bbd96411871dd56f4e417f",
+    "src/main.js": "97109694f8b45af2c49fba6f30c8576c5da2f36a3b4a8d93c3b275de0ac202da",
+    "src/physics.js": "fe8b066f5c42e4bb94c37953a0a5eef76c2060f15660f5e52fcb6283bc944871",
     "src/drive-model-v17.js": "96d816b71ca0caeb4c8d7dee849e8ad0e96228d4dbd27a3f3cc2166d61100d3d",
     "src/motor-telemetry-v19.js": "361c36f7211ca3b4f723f16c92113f43566204456b5e9bad20ebf09fad9aaf17",
     "src/encoder-pattern-v20.js": "d6cd050a708e9240288f319726862ebb2bc20cd70389e15ee93bdb1a267d832b",
@@ -71,15 +71,15 @@
     "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
     "src/manipulator-inputs-v20.js": "48f4603a632829685a4413753d29c1e7f2bd94621ed8d6f90c8a281ba7990f76",
     "src/manipulator-sensors-v20.js": "2f678d8ef8b2a13a4ae688fc00303f11351db3b2d456d4d7d8ec8c7f4b0f57d3",
-    "src/program-runtime-v14.js": "e04afc71f24e0faa91ca550a69958916acd85cbbd9b7885bb797b6681e240436",
-    "src/program-source-runtime-v17.js": "0ad4511d329c66b4ff009469a8d993a7116f16d25b328b78bf767e017643ac79",
-    "src/program-source-compiler-v17.js": "6cfef3905730b52bd9c6d789d09f992acd2115ec2ed3056b2158b209d68ecd46",
-    "src/program-source-bridge-v17.js": "b40c2f32427cea9e152d397f0e181c3edda3d219c711a497da13efb6fd49f0ee",
+    "src/program-runtime-v14.js": "c751a10675ce4ab80a85eec2108b5eb149607770dc2783e68a703475af40e5ce",
+    "src/program-source-runtime-v17.js": "9c375af71afda63717d648fca052a6447da01827f8af6110341853c4bad99853",
+    "src/program-source-compiler-v17.js": "51e390d833925b862cc436a499e3c8732f8a0a6109b3c953d7899c0252245e39",
+    "src/program-source-bridge-v17.js": "b2eaeef678aa9cec2fdde87368c90bba04ce60549fa1327b860b48353987c240",
     "src/program-ui-state-v17.js": "bdc029b202f706250dbc641d8c1fba1009ab2d09873b4197cd4c2e0b700c1be6",
     "src/project-shortcuts-v17.js": "639c473f72e7e8113d3ca954317023d6f51f9aa01b37d3f8e4aa69538d751c4b",
     "src/asa-runtime-v17/arduino-program-runtime.js": "051ebb2d0f96cb2df88390e1bfcda3fc10cfc527577c125e464a9079fac06b1e",
     "src/asa-runtime-v17/arduino-values.js": "98568c93b95b74e86ec06309cd2b99335389ba66f9bccb2bc2e57d59ae1337f4",
-    "qa/main-dependencies-v17.mjs": "9bb2ab447582be3c55a482c39a1c568a6b07771bb7e820b036c25d37d90dcb00",
+    "qa/main-dependencies-v17.mjs": "1af3ae551f28abbec8be5c7b6aa8de3b67f58776988547b280c43effcbeacb4f",
     "qa/sensor-observation-v26.test.mjs": "db7a0f36cfb8dd4df903c2d70e3a209faa9c89fd838fb9fdb0672bcdc3f4904f"
   },
   "staleSources": [],
@@ -979,7 +979,7 @@
         ],
         "agreementSamples": 1345,
         "activeSteps": 8066,
-        "wallMs": 3603.8576879999996,
+        "wallMs": 5512.772518,
         "numberContract": "JavaScript finite number"
       },
       {
@@ -1577,7 +1577,7 @@
         ],
         "agreementSamples": 1345,
         "activeSteps": 8066,
-        "wallMs": 4106.556586,
+        "wallMs": 6607.502465,
         "numberContract": "Existing ASA Arduino float32 conversion (arduino-values.js); compare the exact rounded observation, not an unexplained tolerance"
       },
       {
@@ -2175,7 +2175,7 @@
         ],
         "agreementSamples": 1345,
         "activeSteps": 8066,
-        "wallMs": 3964.5337759999984,
+        "wallMs": 4501.5074749999985,
         "numberContract": "Existing ASA Arduino float32 conversion (arduino-values.js); compare the exact rounded observation, not an unexplained tolerance"
       },
       {
@@ -2773,7 +2773,7 @@
         ],
         "agreementSamples": 1946,
         "activeSteps": 11670,
-        "wallMs": 3675.8279649999986,
+        "wallMs": 2171.377169000003,
         "numberContract": "JavaScript finite number"
       },
       {
@@ -3371,7 +3371,7 @@
         ],
         "agreementSamples": 1946,
         "activeSteps": 11670,
-        "wallMs": 4465.845344000001,
+        "wallMs": 6423.806873000001,
         "numberContract": "Existing ASA Arduino float32 conversion (arduino-values.js); compare the exact rounded observation, not an unexplained tolerance"
       },
       {
@@ -3969,7 +3969,7 @@
         ],
         "agreementSamples": 1946,
         "activeSteps": 11670,
-        "wallMs": 4880.028822,
+        "wallMs": 4454.2219430000005,
         "numberContract": "Existing ASA Arduino float32 conversion (arduino-values.js); compare the exact rounded observation, not an unexplained tolerance"
       }
     ]

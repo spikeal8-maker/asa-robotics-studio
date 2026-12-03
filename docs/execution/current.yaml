@@ -6,14 +6,14 @@
   },
   "task": {
     "id": "studio-v29-issue10",
-    "status": "in_progress",
+    "status": "ready_for_review",
     "goal": "Develop the simplified Studio simulation mode and shared Studio UI. Preserve the published Arduino programming implementation and its project data. The Arduino implementation comes from a separate owner project.",
     "requirements": "https://github.com/spikeal8-maker/asa-robotics-studio/issues/10",
     "owner_authorization": {
       "source": "Direct owner follow-up 2026-12-03, attached v29 requirements and Issue #10",
       "summary": "Owner clarification 2026-12-03: implement programming features only for simplified mode. Preserve existing Arduino support and drafts. No Arduino firmware, generator or upstream project development."
     },
-    "checkpoint": "Runtime verified at e9dfa14d9812a5a33a498988d7653f0ee243a6f5. Native tests passed for visible code, Serial, field-only selection, program file download/reopen, the power switches and disconnected circuit through Run/Pause/Stop, Scratch duplication with Undo/Redo, five camera presets, sensors and settings. The responsive matrix passed 135/135. Current public release is v28. Complete repository gate and independent packaging/CI before updating the existing public site. Catalog animation now uses a single test clock for both frame timestamps and the start of hover. All five catalog checks passed on unchanged built HTML."
+    "checkpoint": "Runtime verified at e9dfa14d9812a5a33a498988d7653f0ee243a6f5. Native tests passed for visible code, Serial, field-only selection, program file download/reopen, the power switches and disconnected circuit through Run/Pause/Stop, Scratch duplication with Undo/Redo, five camera presets, sensors and settings. The responsive matrix passed 135/135. Current public release is v28. Complete repository gate and independent packaging/CI before updating the existing public site. Catalog animation now uses a single test clock for both frame timestamps and the start of hover. All five catalog checks passed on unchanged built HTML. Native performance and review artifacts were stored at 8f6069aa25a86dc8d81661b4387495b57a1d5ffc. All 67 required validation reports pass the source hash check. The single-clock canonical run and exact PR CI are required before merge."
   },
   "program": {
     "controller": "root",
@@ -514,7 +514,7 @@
       "ownerAccepted": "NOT_RUN"
     },
     "issue10": {
-      "stage": "native browser and source verification completed; candidate gate in progress",
+      "stage": "implemented and reviewed; native journeys, responsive matrix and performance measurements saved. Final release gated on exact candidate CI, Sites source parity and packaging.",
       "sourceDigest": "44b0c96019dd850aed910bcc280253095464e2dc6eb4ca92935508705af6226c",
       "buildSha256": "c4c308fa21e1b40e486e52a34b5e011f8d0d228a03564c6dd617cb277f70beba",
       "publication": "pending",
@@ -534,7 +534,9 @@
       "verifiedRuntimeCommit": "e9dfa14d9812a5a33a498988d7653f0ee243a6f5",
       "nativeEvidenceCommit": "3132f50aadf0607a6e5837f6d906419b587f397c",
       "clockRepairCommit": "7d154e83d0f3c476f62330a816b5ff6487684733",
-      "performance": "docs/execution/issue10-cloud/final-perf/README.md"
+      "performance": "docs/execution/issue10-cloud/final-perf/README.md",
+      "verificationCommit": "8f6069aa25a86dc8d81661b4387495b57a1d5ffc",
+      "releaseReceiptLocation": "https://github.com/spikeal8-maker/asa-robotics-studio/pull/11 — post-deployment record for the exact merged SHA, Sites commit, CI and public version."
     }
   },
   "nextAllowedTask": {
