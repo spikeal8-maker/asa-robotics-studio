@@ -1,0 +1,154 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> asa-robotics-studio@24.0.0 agent:preflight
+> node scripts/agent-preflight.mjs --path src/physics.js --check --planned-path src/physics.js
+
+{
+  "schemaVersion": 1,
+  "mode": "SAFE_TO_START",
+  "scope": "physics",
+  "action": "edit",
+  "task": {
+    "id": "studio-v29-issue10",
+    "status": "in_progress",
+    "goal": "Implement compact code and observation UI, cameras, spatial sensors and measured performance improvements.",
+    "requirements": "https://github.com/spikeal8-maker/asa-robotics-studio/issues/10",
+    "owner_authorization": {
+      "source": "Direct owner follow-up 2026-12-03, attached v29 requirements and Issue #10",
+      "summary": "Direct owner request 2026-12-03 and attached v29 requirements; existing Studio only."
+    },
+    "checkpoint": "Draft PR 11. Native Chromium 1440/390: six category buttons in one row, second click closes, toolbar opens Serial and gives closed-port feedback. Six real runtime UTF-8/overflow tests pass. UI and camera verification continues. PERF/VIS scope independently reviewed. Same-buffer benchmarks and higher-DPR cost are in docs/execution/issue10-cloud/perf-render. Integrated camera and raster 18/18. SENSOR core reviewed and preserved with 55 recorded checks. Host integration, runnable final build and CI are pending. Integrated constructor, spatial sensor data, file round-trip and read-only code observer. Native Chromium passed six integrated journeys on HTML 51cdebf8. Legacy runtime/HUD 31 tests passed after integration adjustments. Further UI07/source review and full gate pending."
+  },
+  "git": {
+    "head": "11486eb7c330e024f7f1529a28f70ba8bc7d23bf",
+    "branch": "v29/simulation-perf",
+    "originMain": "bc944c4827e3ddc0b57444752cc4628d5f1a9dc2",
+    "divergence": {
+      "localOnly": 7,
+      "remoteOnly": 0
+    },
+    "dirtyPaths": []
+  },
+  "remote": {
+    "status": "OBSERVED",
+    "head": "bc944c4827e3ddc0b57444752cc4628d5f1a9dc2",
+    "observedAt": "2026-12-03T10:17:05.890Z"
+  },
+  "blockers": [],
+  "reasons": [],
+  "safeAction": "Begin only the selected bounded slice; this is not release or deployment authorization.",
+  "ci": {
+    "status": "RECORDED_REQUIRES_REMOTE_VERIFICATION",
+    "lastKnown": {
+      "gate:repository": {
+        "commit": "bc944c4827e3ddc0b57444752cc4628d5f1a9dc2",
+        "conclusion": "success",
+        "runId": 46919037508
+      }
+    }
+  },
+  "context": {
+    "scope": "physics",
+    "surfaces": [
+      {
+        "id": "physics",
+        "paths": [
+          "src/catalog.js",
+          "src/drive-model-v17.js",
+          "src/manipulator-physics-v16.js",
+          "src/manipulator-task-runtime-v17.js",
+          "src/manipulator-task-v17.js",
+          "src/manipulator-v15.js",
+          "src/physics.js",
+          "src/compatibility-v8.js",
+          "src/assembly-layout-v6.js",
+          "src/robot-model.js",
+          "src/electronics-view-v14.js",
+          "src/line-sensor-v18.js",
+          "qa/analog-sensor-v18.test.mjs",
+          "docs/analog-sensor-v18.md",
+          "qa/mechanics-v8-report.json",
+          "qa/export-mechanics-v8.mjs",
+          "qa/validate-mechanics-v8.py",
+          "qa/mechanics-v8.test.mjs",
+          "src/motor-telemetry-v19.js",
+          "src/encoder-v19.js",
+          "src/line-sensor-v19.js",
+          "src/robot-presets-v14.js",
+          "src/layout-settings-v6.js",
+          "src/round-platform-v8.js",
+          "src/constructor-ui.js",
+          "src/manipulator-ui-v15.js",
+          "src/manipulator-v16.css",
+          "qa/robot-sensors-v19.test.mjs",
+          "qa/motor-telemetry-v19.test.mjs",
+          "qa/manipulator-v19.test.mjs",
+          "qa/manipulator-v15.test.mjs",
+          "qa/manipulator-v16.test.mjs",
+          "qa/round-v9.test.mjs",
+          "src/field-authoring-v18.js",
+          "qa/render-quality-v17.test.mjs",
+          "qa/physics-v17.test.mjs",
+          "assets/validation/physics-v17.json",
+          "src/encoder-pattern-v20.js",
+          "src/manipulator-sensor-contract-v20.js",
+          "src/manipulator-sensors-v20.js",
+          "src/pen-strokes-v16.js",
+          "qa/robot-feedback-v20.test.mjs",
+          "src/wheel-parts-v21.js",
+          "assets/wheel-v21/",
+          "qa/wheel-v21.test.mjs",
+          "qa/manipulator-v21.test.mjs",
+          "docs/wheel-v21.md",
+          "src/fabrication-selection-v6.js",
+          "qa/physics-v12.test.mjs",
+          "qa/line-follow-v17.test.mjs",
+          "qa/reference-drive-v13.test.mjs",
+          "assets/validation/physics-v12.json",
+          "assets/validation/reference-drive-v13.json",
+          "src/robot-terrain-v24.js",
+          "qa/terrain-drive-v24.test.mjs",
+          "qa/power-v25.test.mjs",
+          "src/sensor-layout-v27.js",
+          "qa/spatial-sensors-v27.test.mjs",
+          "assets/validation/spatial-sensors-v27.json"
+        ],
+        "read": [
+          "docs/requirements-v24.md",
+          "docs/requirements-v23.md",
+          "docs/requirements-v22.md",
+          "docs/requirements-v21.md",
+          "docs/requirements-v20.md",
+          "docs/requirements-v19.md",
+          "docs/analog-sensor-v18.md",
+          "docs/requirements-v18.md",
+          "docs/physics-v17.md",
+          "docs/requirements-v17.md"
+        ],
+        "tests": [
+          "node --test qa/analog-sensor-v18.test.mjs",
+          "node --test qa/physics-v17.test.mjs qa/line-follow-v17.test.mjs"
+        ],
+        "invariants": [
+          "finite-values",
+          "deterministic-fixed-step",
+          "si-units",
+          "actual-sensor-program",
+          "contact-based-pick-place"
+        ]
+      }
+    ],
+    "readFirst": [
+      "AGENTS.md",
+      "START_HERE_FOR_AI.md",
+      "docs/execution/current.yaml"
+    ]
+  },
+  "github": {
+    "status": "NOT_RUN",
+    "reason": "No GitHub credential; local governance only"
+  },
+  "plannedPaths": [
+    "src/physics.js"
+  ]
+}

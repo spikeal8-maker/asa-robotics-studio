@@ -1,0 +1,219 @@
+{
+  "reviewer": "/root/reviewer",
+  "reviewedAtUtc": "2026-12-03T10:33:18.346241+00:00",
+  "requirement": "Issue 10 PERF04",
+  "verdict": "SCOPED_CODE_QA_AND_MEASUREMENT_EVIDENCE_PASS_FINAL_INTEGRATION_PENDING",
+  "baseCommit": "11486eb7c330e024f7f1529a28f70ba8bc7d23bf",
+  "candidateWorktree": "/workspace/scratch/1433fe7b14d1/studio-next-simperf",
+  "scope": {
+    "product": [
+      "src/physics.js: refreshRobotProfile key encoding",
+      "src/physics.js: signature key encoding"
+    ],
+    "qa": [
+      "qa/physics-performance-v29.test.mjs",
+      "qa/fixtures/physics-v29/physics.js",
+      "qa/fixtures/physics-v29/manifest.json"
+    ],
+    "evidenceDirectory": "docs/execution/issue10-cloud/perf-simulation",
+    "excludedKnownChange": {
+      "path": "src/component-preview.js",
+      "sha256": "c9559f7bd559c5a4fd7e26912e2dc88bcfe88089c144642f87f858ed70b8a65a",
+      "reason": "Previously reviewed UI12 white tile surround; held identical in both measurements and delivered separately. Not part of this physics patch."
+    },
+    "reviewerProductEdits": false,
+    "reviewerTestWriterRuns": false,
+    "reviewerBrowserRuns": false
+  },
+  "bindings": [
+    {
+      "path": "src/physics.js",
+      "sha256": "fe8b066f5c42e4bb94c37953a0a5eef76c2060f15660f5e52fcb6283bc944871",
+      "bytes": 91175
+    },
+    {
+      "path": "qa/physics-performance-v29.test.mjs",
+      "sha256": "303610a1dc9e6040eb6c675a1b38a02e0c0a390bcebd009abccae26c2775a28f",
+      "bytes": 13711
+    },
+    {
+      "path": "qa/fixtures/physics-v29/physics.js",
+      "sha256": "d47af5746eb9f698393b138156cd3fab73b302c4c3bbd96411871dd56f4e417f",
+      "bytes": 91005
+    },
+    {
+      "path": "qa/fixtures/physics-v29/manifest.json",
+      "sha256": "5f70bf5a2e9b2524ab69bcbb58f320f4a22374da9c4715c6cb357df639ce55e5",
+      "bytes": 545
+    },
+    {
+      "path": "assets/validation/physics-performance-v29.json",
+      "sha256": "110579d3cecd0b97c4e0182d1a60861f0383e62e3571635631cdc0a45151c8a8",
+      "bytes": 106817
+    },
+    {
+      "path": "assets/validation/spatial-sensors-v27.json",
+      "bytes": 10872,
+      "sha256": "20b2109068b0539b1a925ceb7d2e229ea49b73c8b6e2f2865d772831fbda6421"
+    },
+    {
+      "path": "docs/execution/issue10-cloud/perf-simulation/manifest.json",
+      "bytes": 5326,
+      "sha256": "3d64883fbffa41596ab802f4a9ee42470b8f6bc5f90f2dfd5764df2d77902a80"
+    },
+    {
+      "path": "docs/execution/issue10-cloud/perf-simulation/source-handoff.json",
+      "bytes": 2698,
+      "sha256": "fbe2cda3c756f915de44fd5558e8c53738b13acd74e80c0485b7ef0b79d2f4fe"
+    },
+    {
+      "path": "docs/execution/issue10-cloud/perf-simulation/README.md",
+      "bytes": 14769,
+      "sha256": "d94e14f7c243946b715fe65f3e243463694d52a845be21587c59041a0b2d4923"
+    },
+    {
+      "path": "docs/execution/issue10-cloud/perf-simulation/comparison.json",
+      "bytes": 17436,
+      "sha256": "73a918f0b1f66a3e4f35eb9c7e0955e77a7576ca27f07532cc3aca5ebd4a2936"
+    },
+    {
+      "path": "docs/execution/issue10-cloud/perf-simulation/scripts/verify-packet.mjs",
+      "bytes": 1837,
+      "sha256": "e4774a0d18e444fe99936bd9f722380848b65f9dd5cbba89ee269a75d5e65059"
+    },
+    {
+      "path": "docs/execution/issue10-cloud/perf-simulation/scripts/historical-recording-script.mjs",
+      "bytes": 12986,
+      "sha256": "2290bb8d21e3d70bc2312db717b78d4a6f087cb9c67cdabca3e5a0cba68d3bc6"
+    },
+    {
+      "path": "docs/execution/issue10-cloud/perf-simulation/scripts/profile.mjs",
+      "bytes": 13048,
+      "sha256": "08f557f0643691d9f065e4a293313f49e89a50a37dafe49ffd81be805b1535a3"
+    }
+  ],
+  "codeReasoning": [
+    "robotContactKey returns JSON.stringify of an array. JSON escaping excludes literal NUL from that string and from the remaining JSON array; the single literal NUL separator is therefore unambiguous. Embedded NUL in authored strings remains escaped.",
+    "The old profile key is exactly reconstructed as JSON.stringify([contactKey,...remainingValues]); the old world key is reconstructed by inserting contactKey at array index 9. Equality classes, including missing/null/non-finite JSON values, are retained.",
+    "All prior mutable inputs remain in the keys. No object-reference-only cache or stale-identity shortcut is introduced. Existing in-place edits still participate in every profile refresh and world signature.",
+    "Independent textual inverse replacing exactly the two changed functions yields the complete baseline physics.js byte-for-byte; the fixture also equals the recorded Git blob. No solver, contact, mass, geometry, optics, simulation cadence, actuator, or persistence operation changes.",
+    "The new keys are private WeakMap/context comparison data. getPhysicsDiagnostics does not expose them and the project file format is unchanged."
+  ],
+  "qaReview": {
+    "reportedDifferentialCases": {
+      "passed": 8,
+      "failed": 0,
+      "freshSourceBindings": 29
+    },
+    "reportedAdjacentCases": {
+      "passed": 15,
+      "failed": 0,
+      "freshSourceBindings": 11
+    },
+    "method": "Read actual test source and source-bound receipts without invoking either test suite or writer after hooks. Baseline/candidate physics run as distinct genuine modules with the same actual dependencies; only import URLs and private test exports differ. Actual main command functions are extracted; DOM/render/notification boundaries remain unrendered.",
+    "coverage": [
+      "540 exact key inverse cases, including raw/escaped NUL and Unicode",
+      "Three fields, 1090 external calls each at 1/120 positive dt, idle/run/pause/resume/stop",
+      "Exact selected pose/objects/source-command output/sensors/events/results/diagnostics per step and actual Cannon contacts/friction/solver/time comparison",
+      "World rebuild on wall pose/width, mass, field size and sensor placement edits",
+      "Spatial sensor pins/connected state/rear count remain in keys"
+    ],
+    "qualifiedClaim": "Snapshots enumerate selected output and diagnostic fields; this is not serialization of every internal Cannon object. Paired trajectories use TT fixtures and do not alone prove every robot configuration.",
+    "historicalFailure": "Original new-QA 6 PASS / 2 FAIL preserved; optional placements setup was fixed in the test fixture, with no product change. No historical failure was re-labelled as a pass."
+  },
+  "independentReadOnlyVerification": {
+    "sourceInverse": "BYTE_EXACT",
+    "baselineGitBlob": "dbc9c02a4473119153a468da632633d646063c7e",
+    "baselineSha256": "d47af5746eb9f698393b138156cd3fab73b302c4c3bbd96411871dd56f4e417f",
+    "copyPathHashes": 5,
+    "freshQaBindings": 40,
+    "manifestFiles": 32,
+    "manifestBytes": 816747,
+    "transportAndDecodedRawCopies": 14,
+    "eachMeasuredSourceInventory": 190,
+    "onlyMeasuredSourceDifference": "src/physics.js",
+    "afterInventoryAllMatchesFrozenWorktree": true,
+    "unprofiledProfiledSemanticMatches": 6,
+    "latencyAggregateArithmeticChecks": 156,
+    "cpuProfileAggregateChecks": 30,
+    "readOnlyVerifier": "scripts/verify-packet.mjs inspected for absence of writes, then executed successfully; separate in-memory Python checks recomputed quantiles, means and sampled self-time from raw.",
+    "noProductExecutionRepeated": true
+  },
+  "measurementInterpretation": {
+    "environment": {
+      "node": "v24.22.3",
+      "v8": "13.6.233.17-node.63",
+      "platform": "linux",
+      "arch": "x64",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "logicalCpus": 9,
+      "renderer": "NOT_USED",
+      "viewport": "NOT_APPLICABLE",
+      "dpr": "NOT_APPLICABLE"
+    },
+    "pairedRun": [
+      {
+        "field": "empty",
+        "samples": 480,
+        "before": {
+          "p50": 0.46788199999991775,
+          "p95": 0.8037159999998948
+        },
+        "after": {
+          "p50": 0.297266000000036,
+          "p95": 0.525148000000172
+        },
+        "rawData": "reports/physics-performance-v29.json#/measurements/trajectories",
+        "method": "Node handler CPU samples only; no timing threshold and no browser/GPU claim."
+      },
+      {
+        "field": "lab",
+        "samples": 480,
+        "before": {
+          "p50": 1.9087049999998271,
+          "p95": 2.676308999999492
+        },
+        "after": {
+          "p50": 1.6316600000000108,
+          "p95": 2.603870000000825
+        },
+        "rawData": "reports/physics-performance-v29.json#/measurements/trajectories",
+        "method": "Node handler CPU samples only; no timing threshold and no browser/GPU claim."
+      },
+      {
+        "field": "campus-v24",
+        "samples": 480,
+        "before": {
+          "p50": 3.039813999999751,
+          "p95": 4.912225000000035
+        },
+        "after": {
+          "p50": 2.8401450000001205,
+          "p95": 4.57028199999877
+        },
+        "rawData": "reports/physics-performance-v29.json#/measurements/trajectories",
+        "method": "Node handler CPU samples only; no timing threshold and no browser/GPU claim."
+      }
+    ],
+    "limits": [
+      "performance.now measures synchronous elapsed wall time surrounding commands() plus stepSimulation, including scheduler/GC effects. This is not process CPU accounting, browser frame time, GPU throughput, or owner hardware performance.",
+      "Sequential measurements include equal observational wrappers around real Cannon world steps and program calls. V8 CPU profiles are separate replays, with inspector overhead retained; sampled self-time is not exact per-call cost.",
+      "Sequential results are mixed, including increased campus Run p95 and lab Resume p95. The retained alternating 480-step-per-side experience has lower p50/p95 in all three fixtures, but does not establish a universal speedup or a confidence interval.",
+      "Fixtures are the actual empty 1.2 by 2.4, authored 5 by 5 laboratory and existing saturated 10 by 10 campus, with unchanged objects/lines/precision. They use default TT and legacy sensors, not maximum-sensor worst case.",
+      "Original raw after-status strings incorrectly say baseline/no optimization. They remain immutable and are explicitly qualified by the exact physics SHA and 190-source comparison. The reproduction script changes only those two metadata strings; no measurements are attributed to its new hash."
+    ]
+  },
+  "findings": {
+    "P1": [],
+    "P2": []
+  },
+  "deliveryLimits": {
+    "combinedBrowser": "CONTROLLER_SEPARATE_PENDING",
+    "combinedFullRepositoryGate": "NOT_RUN_BY_REVIEWER",
+    "exactFinalCI": "NOT_VERIFIED_BY_THIS_REVIEW",
+    "merge": "NOT_PERFORMED",
+    "publication": "NOT_PERFORMED",
+    "physicalTouch": "NOT_RUN",
+    "ownerAcceptance": "NOT_RUN"
+  }
+}

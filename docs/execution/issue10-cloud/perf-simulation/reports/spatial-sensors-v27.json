@@ -1,0 +1,402 @@
+{
+  "revision": 27,
+  "suite": "spatial-sensors",
+  "passed": 15,
+  "failed": 0,
+  "scope": "Actual model/Three.js envelopes, Cannon sensor queries, fixed-step reverse motion and pure channel/pin validation. Browser UI, new Blocks/Python/C++ bindings and full-project validator integration are separate controller work; no physical mount/calibration approval.",
+  "checks": [
+    {
+      "name": "reading a legacy robot never writes a layout or changes its old channels",
+      "passed": true
+    },
+    {
+      "name": "explicit legacy-equivalent layout retains the same optics, mass and actual primary geometry",
+      "passed": true
+    },
+    {
+      "name": "Uno aliases allocate only real nonconflicting pins and preserve Serial, motors and LED",
+      "passed": true
+    },
+    {
+      "name": "pin exhaustion, duplicates, unknown pins and unsupported controllers fail closed",
+      "passed": true
+    },
+    {
+      "name": "in-place chassis dimensions and robot-family changes invalidate both validation caches",
+      "passed": true
+    },
+    {
+      "name": "stable channel IDs survive JSON transport and removal of another side",
+      "passed": true
+    },
+    {
+      "name": "TT and N20 have independent front/left/right/rear 3D readings from their actual mounting poses",
+      "passed": true
+    },
+    {
+      "name": "two sensors on one side measure distinct nearby obstacles and have separate caches",
+      "passed": true
+    },
+    {
+      "name": "yaw, pitch and roll rotate every beam in the same full 3D frame",
+      "passed": true
+    },
+    {
+      "name": "a disconnected or invalid channel never substitutes another sensor; unpowered distance is labelled geometric",
+      "passed": true
+    },
+    {
+      "name": "all three existing line types retain front polarity and expose independent rear channels",
+      "passed": true
+    },
+    {
+      "name": "single rear channel, disconnected rail and invalid round QTR holder retain honest availability",
+      "passed": true
+    },
+    {
+      "name": "actual reverse motion samples the rear line without changing the fixed physical clock",
+      "passed": true
+    },
+    {
+      "name": "visible optical origins, mounted boards, contact envelopes and increased mass agree on TT/N20",
+      "passed": true
+    },
+    {
+      "name": "legacy wheel chassis get explicit mount constraints rather than invented pair fit or free pins",
+      "passed": true
+    }
+  ],
+  "measurements": {
+    "fourDirections": [
+      {
+        "kit": "user",
+        "readings": {
+          "range-front-1": {
+            "metres": 0.4584999999999999,
+            "hit": "front",
+            "origin": [
+              0,
+              0.09860000000000001,
+              -0.0915
+            ]
+          },
+          "range-left-1": {
+            "metres": 0.65944462,
+            "hit": "left",
+            "origin": [
+              -0.09055538,
+              0.10460000000000001,
+              -7.654042494670958e-19
+            ]
+          },
+          "range-right-1": {
+            "metres": 0.85944462,
+            "hit": "right",
+            "origin": [
+              0.09055538,
+              0.10460000000000001,
+              -7.654042494670958e-19
+            ]
+          },
+          "range-rear-1": {
+            "metres": 1.0334999999999999,
+            "hit": "rear",
+            "origin": [
+              -1.5308084989341916e-18,
+              0.10460000000000001,
+              0.1165
+            ]
+          }
+        }
+      },
+      {
+        "kit": "round",
+        "readings": {
+          "range-front-1": {
+            "metres": 0.4724999999999999,
+            "hit": "front",
+            "origin": [
+              0,
+              0.0476,
+              -0.0775
+            ]
+          },
+          "range-left-1": {
+            "metres": 0.6535,
+            "hit": "left",
+            "origin": [
+              -0.0965,
+              0.09280000000000002,
+              -7.654042494670958e-19
+            ]
+          },
+          "range-right-1": {
+            "metres": 0.8534999999999999,
+            "hit": "right",
+            "origin": [
+              0.0965,
+              0.09280000000000002,
+              -7.654042494670958e-19
+            ]
+          },
+          "range-rear-1": {
+            "metres": 1.0534999999999999,
+            "hit": "rear",
+            "origin": [
+              -1.5308084989341916e-18,
+              0.09280000000000002,
+              0.0965
+            ]
+          }
+        }
+      }
+    ],
+    "pairChannels": [
+      {
+        "kit": "user",
+        "before": {
+          "range-left-1": 0.14944461999999997,
+          "range-left-2": 0.21944461999999998
+        },
+        "after": {
+          "range-left-1": 0.29944462,
+          "range-left-2": 0.21944461999999998
+        }
+      },
+      {
+        "kit": "round",
+        "before": {
+          "range-left-1": 0.14894129829456523,
+          "range-left-2": 0.21894129829456524
+        },
+        "after": {
+          "range-left-1": 0.2989412982945653,
+          "range-left-2": 0.21894129829456524
+        }
+      }
+    ],
+    "reverse": [
+      {
+        "kit": "user",
+        "seconds": 1.9999999999999953,
+        "deltaZ": 0.2149867840217856,
+        "leftAngle": -6.614977969901099,
+        "rightAngle": -6.614977969901099,
+        "rear": [
+          0,
+          1023
+        ],
+        "diagnostics": {
+          "editor": {
+            "queries": 0,
+            "candidates": 0,
+            "touched": 0,
+            "distance": 0
+          },
+          "profileBuilds": 1,
+          "worldEpoch": 0,
+          "opticalSamples": 481,
+          "manipulatorColliders": [],
+          "activeConstraints": 0
+        }
+      },
+      {
+        "kit": "round",
+        "seconds": 1.9999999999999953,
+        "deltaZ": 0.08936443870754082,
+        "leftAngle": -4.255449462263853,
+        "rightAngle": -4.255449462263853,
+        "rear": [
+          0,
+          1023
+        ],
+        "diagnostics": {
+          "editor": {
+            "queries": 0,
+            "candidates": 0,
+            "touched": 0,
+            "distance": 0
+          },
+          "profileBuilds": 1,
+          "worldEpoch": 0,
+          "opticalSamples": 481,
+          "manipulatorColliders": [],
+          "activeConstraints": 0
+        }
+      }
+    ],
+    "mounts": [
+      {
+        "kit": "user",
+        "method": "measured-sensor-and-component-envelopes",
+        "massBefore": 0.603972028614565,
+        "massAfter": 0.6898185784508454,
+        "contactParts": [
+          "sensor",
+          "sensor:range-left-1",
+          "sensor:range-right-1",
+          "sensor:range-rear-1",
+          "lineSensor",
+          "lineSensor:line-rear-1",
+          "lineSensor:line-rear-2"
+        ],
+        "warnings": [
+          "reference-mount"
+        ]
+      },
+      {
+        "kit": "round",
+        "method": "measured-sensor-and-component-envelopes",
+        "massBefore": 0.5110730286145652,
+        "massAfter": 0.5895275784508452,
+        "contactParts": [
+          "sensor",
+          "sensor:range-left-1",
+          "sensor:range-right-1",
+          "sensor:range-rear-1",
+          "lineSensor",
+          "lineSensor:line-rear-1",
+          "lineSensor:line-rear-2"
+        ],
+        "warnings": [
+          "reference-mount"
+        ]
+      },
+      {
+        "kit": "user",
+        "valid": true,
+        "issues": [
+          {
+            "code": "reference-mount",
+            "ids": []
+          }
+        ]
+      },
+      {
+        "kit": "user-original",
+        "valid": true,
+        "issues": [
+          {
+            "code": "reference-mount",
+            "ids": []
+          }
+        ]
+      },
+      {
+        "kit": "oval",
+        "valid": true,
+        "issues": [
+          {
+            "code": "reference-mount",
+            "ids": []
+          }
+        ]
+      },
+      {
+        "kit": "rect",
+        "valid": true,
+        "issues": [
+          {
+            "code": "reference-mount",
+            "ids": []
+          }
+        ]
+      },
+      {
+        "kit": "romi",
+        "valid": false,
+        "issues": [
+          {
+            "code": "reference-mount",
+            "ids": []
+          },
+          {
+            "code": "mount-collision",
+            "ids": [
+              "range-rear-1"
+            ],
+            "obstacle": "controller"
+          }
+        ]
+      },
+      {
+        "kit": "rover",
+        "valid": false,
+        "issues": [
+          {
+            "code": "reference-mount",
+            "ids": []
+          },
+          {
+            "code": "mount-collision",
+            "ids": [
+              "range-left-1"
+            ],
+            "obstacle": "controller"
+          },
+          {
+            "code": "mount-collision",
+            "ids": [
+              "range-right-1"
+            ],
+            "obstacle": "controller"
+          },
+          {
+            "code": "mount-collision",
+            "ids": [
+              "range-rear-1"
+            ],
+            "obstacle": "controller"
+          }
+        ]
+      },
+      {
+        "kit": "jetbot",
+        "valid": false,
+        "issues": [
+          {
+            "code": "reference-mount",
+            "ids": []
+          },
+          {
+            "code": "mount-collision",
+            "ids": [
+              "range-left-1"
+            ],
+            "obstacle": "wheelLeft"
+          },
+          {
+            "code": "mount-collision",
+            "ids": [
+              "range-right-1"
+            ],
+            "obstacle": "wheelRight"
+          }
+        ]
+      },
+      {
+        "kit": "round",
+        "valid": true,
+        "issues": [
+          {
+            "code": "reference-mount",
+            "ids": []
+          }
+        ]
+      }
+    ]
+  },
+  "sourceSha256": {
+    "src/sensor-layout-v27.js": "792f596a2c0f0781f96932591dd7191a2219b8656f3497ec34de2295966264ad",
+    "src/robot-model.js": "75831dccae7dae025e4d35d11892debf8f368f355e92454cc50ff799395cb528",
+    "src/robot-contact-v15.js": "6c53490d3f9227a95f8b84ddd7f4315d67577032e24062a123bcc1992eec4a9f",
+    "src/line-sensor-v18.js": "9f51fbd708ba1089374e970933e78a9f28a65933a62589ad1ce897d7c7ad0e06",
+    "src/physics.js": "fe8b066f5c42e4bb94c37953a0a5eef76c2060f15660f5e52fcb6283bc944871",
+    "src/catalog.js": "1e83bd3cad7ddcafff495243ecc0f920e4b6321674e16bc305d4823f9b2fa9e5",
+    "src/round-platform-v8.js": "2e89080c02061d2eae7100b98d492370197478bfe65d74604c6667ee77f2ef90",
+    "src/line-sensor-v19.js": "58da2ad35448849b4027db7ce8820f0315828bedb074ccc195516a930332bfc2",
+    "src/assembly-layout-v6.js": "6aeab429fe3307d788115d5280b84ed9a14d6ca499fe58f0423abc590995ed01",
+    "src/mechanics-v5.js": "8414577dd6c04eadd3bf9cce02c5dc904cc1b199fae82718048b42cf6d48089e",
+    "qa/spatial-sensors-v27.test.mjs": "6a92e30edd5e09eef613b2307833b5a95b9b4d445e21add7ec8f91a6f79fc71f"
+  }
+}

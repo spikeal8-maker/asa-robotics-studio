@@ -1,0 +1,174 @@
+{
+  "reviewer": "/root/reviewer",
+  "reviewedAtUtc": "2026-12-03T10:36:01.183792+00:00",
+  "verdict": "SCOPED_INTEGRATION_CHANGES_REQUESTED_ONE_HOST_P2",
+  "candidate": {
+    "controllerReportedGitHubCommit": "0a5f4315",
+    "reviewedLocalCommit": "d9fb17359346f1d61b6f3db1ae4684393ca9fe79",
+    "reviewedTree": "548afa77bb4829134de3ee4a71cb9049b2233a44",
+    "gitHubCommitIndependentlyFetched": false,
+    "canonicalSourceDigest": "e9b3cd44b368f63f0f2e1908ad499c7727e7fe79f2ca60a9a7d9237ee1c19783",
+    "sourceInputs": 738,
+    "htmlSha256": "b3bfda8b66ef87a0798ca4446ef1d10a4b6352c6c38e4584d4b170ac10c93642",
+    "htmlBytes": 12096714,
+    "payloadSha256": "a6259cfb839ea882121f7e7b0a03aedfc7e7b15670e739dbd3786dbaaeecc0b0"
+  },
+  "method": "Bounded independent final reading of the exact committed source delta from dc14d28, prior reviewed modules, final-build native receipts and three actual screenshots. No new browser actions, tests, build, source edits or mutable report regeneration.",
+  "bindings": [
+    {
+      "path": "src/main.js",
+      "bytes": 143726,
+      "sha256": "21454ed579aae80e4be115571d0ec1bb71e5d6e2cd5b29e376e087bfb98c7a68"
+    },
+    {
+      "path": "src/program-ui-v24.css",
+      "bytes": 6904,
+      "sha256": "8400bbb6b17031b414dfdb9952d25084941829b5ef8bcb00a22b3c99565991ad"
+    },
+    {
+      "path": "src/program-observer-v29.js",
+      "bytes": 14373,
+      "sha256": "df8f07d85ecb1a8a056e40c19e6b2b75920498298b736d8605be8602c28b29bc"
+    },
+    {
+      "path": "src/program-editor-v14.js",
+      "bytes": 73913,
+      "sha256": "a3ac1d1fea25b6b1e5c21d0ce15c9f6c93f2d15c6f44513901d041e6905dadc2"
+    },
+    {
+      "path": "src/scene.js",
+      "bytes": 106401,
+      "sha256": "3c76b4c245c9870fba8baa6fbdceaf6637cd3f0a64c39944fcd8fa7834926e4c"
+    },
+    {
+      "path": "src/field-camera-v17.js",
+      "bytes": 2975,
+      "sha256": "223a9aab30e77535f3e02b3b9105927fa8e18f785a86e5b181d5c5b6ae6c7de2"
+    },
+    {
+      "path": "src/electronics-view-v14.js",
+      "bytes": 31654,
+      "sha256": "94386c537ebbb2d72b1369f27e108f6f4837b1e4a3ce4e8bc18ceb039f03e5b0"
+    },
+    {
+      "path": "src/physics.js",
+      "bytes": 91175,
+      "sha256": "fe8b066f5c42e4bb94c37953a0a5eef76c2060f15660f5e52fcb6283bc944871"
+    },
+    {
+      "path": "assets/validation/standalone-v17.json",
+      "bytes": 81308,
+      "sha256": "b7fbc695523896861195ff13525d94d1bc68dccfe6930f84bfcc88b9e266b853"
+    },
+    {
+      "path": "qa/responsive-layout-v24.json",
+      "bytes": 112177,
+      "sha256": "2c44904a53a364a2dfc672c2d26961a252a68651b3de70726e2143a999fdeb0f"
+    },
+    {
+      "path": "docs/execution/issue10-cloud/native/editor-smoke.json",
+      "bytes": 2013,
+      "sha256": "7529a0af96f16002d48afc2a73437ba019fd510e1d2928221855ed3892fa2963"
+    },
+    {
+      "path": "docs/execution/issue10-cloud/native/guard-journey.json",
+      "bytes": 2288,
+      "sha256": "e55f09540d77b37415fcab7301f3e85f24b643db166a77e9d868fc2f72c38cce"
+    },
+    {
+      "path": "docs/execution/issue10-cloud/native/integrated-journey.json",
+      "bytes": 2638,
+      "sha256": "513faac8fd6c1048b8e32ca3ed3c443f5d760408c1c109b110f7ec5eb210adcf"
+    },
+    {
+      "path": "docs/execution/issue10-cloud/native/responsive-135.json",
+      "bytes": 661082,
+      "sha256": "4516ab33bc7c8fa021c6cbfa26367c48e37f1baea7f8402d9098029a3118ab98"
+    },
+    {
+      "path": "docs/execution/issue10-cloud/native/code-390.jpg",
+      "bytes": 19844,
+      "sha256": "bd553b184db45068b461824775a6d25d0ab40f7d714701a1e43500fb8036bd5c"
+    },
+    {
+      "path": "docs/execution/issue10-cloud/native/sensor-hud-1440.jpg",
+      "bytes": 109127,
+      "sha256": "4b1558f9e746b2a6d5bf55c895fda2a62232306d0d138a81061b2d70c1f4b0e6"
+    },
+    {
+      "path": "docs/execution/issue10-cloud/native/spatial-electronics-1440.jpg",
+      "bytes": 185572,
+      "sha256": "89ff690d5ad1aef5424794f3886816c37d356b399ad0e0e058ad02de0fc66726"
+    }
+  ],
+  "provenanceChecks": {
+    "all738CanonicalInputHashesMatch": true,
+    "all738InputsMatchExactReviewedGitTree": true,
+    "mainHtmlMatchesRecordedShaAndCommittedBlob": true,
+    "reviewedSourceFilesMatchCommit": true,
+    "nativeReceiptsAreControllerObserved": true,
+    "nativeReceiptsCurrentlyUncommittedOrModified": true,
+    "nativeReceiptsCommitOrPublicationNotClaimed": true
+  },
+  "positiveFindings": [
+    {
+      "scope": "Host placement validation",
+      "finding": "setPartPlacement now executes the full upper-battery coupled change on the proposal (standoffs and controller/driver placements included) before checkpoint/pause/mutation. constrainedPlacement accepts the proposed robot and applies the same operation to the live robot only after synchronous validation."
+    },
+    {
+      "scope": "Host observer lifetime",
+      "finding": "Main creates read-only program observer only for miniature program views, retains the actual editable program for main view, flushes editable buffers before disposal, disposes each view and optional inputs, and disables hidden/collapsed view APIs. The new updateMetrics gate avoids updating hidden observer HUDs."
+    },
+    {
+      "scope": "Native rejected pin edit",
+      "finding": "Final-build guard receipt reports actual constructor five-PING layout with SIG A2 reserved and rear A3/A4. Attempting third front line leaves lineCount=2, rear=2 and preserves robot bytes. No native errors recorded. Prior exact-function rejection/Save checks remain separate evidence."
+    },
+    {
+      "scope": "Native electronics and off detail",
+      "finding": "Final-build screenshot and receipt show five actual range channels plus front A0/A1 and rear A3/A4 in the SVG; geometric off-power distance explanation is explicit. Diagram/core scoped PASS retained. Sidebar inconsistency is the separate P2 below."
+    },
+    {
+      "scope": "Native observer and Serial",
+      "finding": "Controller final-build journey records read-only code observer and detailed channel HUD, and actual Python Serial RX/TX output 42/209/143/10. Screenshot shows distinct miniature blocks observer. The standalone smoke only tests closed-port refusal and is not misrepresented as successful RX."
+    },
+    {
+      "scope": "Native cameras and file round trip",
+      "finding": "Controller journey records five vehicle camera buttons and robot-only Home, plus 5481-byte full project download and reopening the shown Python source. These compact native summaries do not independently establish detailed follow geometry or every authored project field; earlier scoped source/QA proofs retain that boundary."
+    },
+    {
+      "scope": "Responsive layout",
+      "finding": "135 controller-observed records on 11 widths (320,390,430,768,844,900,1024,1280,1366,1440,1920) have passed=true and no issues. Independent arithmetic scan finds no pageWidth above viewport+1. Three images inspected visually; narrow code page fits, and hidden field-camera controls at 390 have zero geometry intentionally. Raw explicitly excludes real touch-device and hardware claims."
+    }
+  ],
+  "findings": [
+    {
+      "id": "HOST-P2-4",
+      "priority": "P2",
+      "path": "src/main.js",
+      "function": "electronicsInspectorHTML",
+      "lineAtReviewedCommit": 384,
+      "summary": "The Arduino connection sidebar still describes only legacy scalar/front sensors while the accepted explicit spatial diagram has more installed channels.",
+      "reproduction": "On final spatial-electronics-1440.jpg: SVG shows five PING sensors on D9/D10/D2/D11/A2 and rear line A3/A4. Sidebar Подключения Arduino says only Дальномер SIG D9 and Датчики линии A0 · A1; Установленные модули lists only scalar sensor. Actual source hardcodes these rows independently of sensorLayoutV27.",
+      "impact": "A user reads an incomplete connection map as the current complete robot wiring. The SVG is correct, so this is a host inspector consistency issue, not a sensor-model or solver defect.",
+      "requestedClosure": "Render actual validated layout ranges and lines (and corresponding installed module/channel information) for explicit spatial layouts, preserving the old scalar rows for genuine legacy projects. Add a focused actual-inspector check and retake the affected native inspector view."
+    }
+  ],
+  "unchangedPriorReviews": [
+    "sensor core",
+    "sensor source/compiler/proposal UI",
+    "code observer",
+    "Serial disposal closure",
+    "canvas renderer PERF/VIS",
+    "catalogue white tile",
+    "Electronics SVG",
+    "PERF04 exact-step physics keys"
+  ],
+  "remainingBoundaries": [
+    "HOST-P2-4 closure pending",
+    "Exact final CI/full repository gate not asserted here",
+    "Native receipt final Git persistence pending controller checkpoint",
+    "Exact final Sites committed tree/archive/package parity is a later separate review",
+    "Publication and owner acceptance not asserted",
+    "No physical touch device or owner GPU measurement"
+  ]
+}

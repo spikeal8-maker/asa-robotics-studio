@@ -1,0 +1,79 @@
+{
+  "task": "studio-v29-issue10",
+  "requirement": "PERF04",
+  "status": "FROZEN_FOCUSED_PASS_REVIEW_PENDING",
+  "baseCommit": "11486eb7c330e024f7f1529a28f70ba8bc7d23bf",
+  "copyPaths": [
+    {
+      "path": "src/physics.js",
+      "sha256": "fe8b066f5c42e4bb94c37953a0a5eef76c2060f15660f5e52fcb6283bc944871",
+      "bytes": 91175
+    },
+    {
+      "path": "qa/physics-performance-v29.test.mjs",
+      "sha256": "303610a1dc9e6040eb6c675a1b38a02e0c0a390bcebd009abccae26c2775a28f",
+      "bytes": 13711
+    },
+    {
+      "path": "qa/fixtures/physics-v29/physics.js",
+      "sha256": "d47af5746eb9f698393b138156cd3fab73b302c4c3bbd96411871dd56f4e417f",
+      "bytes": 91005
+    },
+    {
+      "path": "qa/fixtures/physics-v29/manifest.json",
+      "sha256": "5f70bf5a2e9b2524ab69bcbb58f320f4a22374da9c4715c6cb357df639ce55e5",
+      "bytes": 545
+    },
+    {
+      "path": "assets/validation/physics-performance-v29.json",
+      "sha256": "110579d3cecd0b97c4e0182d1a60861f0383e62e3571635631cdc0a45151c8a8",
+      "bytes": 106817
+    }
+  ],
+  "adjacentReport": {
+    "path": "assets/validation/spatial-sensors-v27.json",
+    "sha256": "20b2109068b0539b1a925ceb7d2e229ea49b73c8b6e2f2865d772831fbda6421",
+    "passed": 15,
+    "failed": 0
+  },
+  "productScope": [
+    "src/physics.js: refreshRobotProfile key encoding only",
+    "src/physics.js: signature key encoding only"
+  ],
+  "excludedKnownChange": {
+    "path": "src/component-preview.js",
+    "sha256": "c9559f7bd559c5a4fd7e26912e2dc88bcfe88089c144642f87f858ed70b8a65a",
+    "reason": "Previously reviewed UI12 white tile surround; held identical in both measurements and delivered separately. Not part of this physics patch."
+  },
+  "tests": {
+    "differential": {
+      "passed": 8,
+      "failed": 0,
+      "bindings": 29,
+      "stale": [],
+      "command": "node --test qa/physics-performance-v29.test.mjs"
+    },
+    "spatialSensors": {
+      "passed": 15,
+      "failed": 0,
+      "command": "node --test qa/spatial-sensors-v27.test.mjs"
+    },
+    "gitDiffCheck": "PASS"
+  },
+  "gatesAndDelivery": {
+    "fullRepository": "NOT_RUN_BY_THIS_SLICE",
+    "combinedBrowser": "CONTROLLER_SEPARATE",
+    "commit": "NOT_CREATED_BY_THIS_AGENT",
+    "push": "NOT_RUN_BY_THIS_AGENT",
+    "ci": "NOT_RUN_BY_THIS_SLICE",
+    "publication": "NOT_RUN_BY_THIS_SLICE",
+    "physicalTouch": "NOT_RUN",
+    "ownerAcceptance": "NOT_RUN"
+  },
+  "initialFailureClassification": {
+    "status": "HISTORICAL_FAIL_PRESERVED",
+    "pass": 6,
+    "fail": 2,
+    "reason": "New test fixture accessed optional robot.placements.sensor before creating placements. Product code was unchanged for the fix; test now constructs the real optional placements object."
+  }
+}
