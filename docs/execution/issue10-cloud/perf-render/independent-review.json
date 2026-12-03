@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/reviewer",
+  "observedAtUtc": "2026-12-03T09:46:00.255246+00:00",
+  "verdict": "SCOPED_CODE_AND_EVIDENCE_PASS",
+  "scope": "Issue10 PERF/VIS renderer and field backing-store quality; not complete Issue10 delivery",
+  "readOnlyProduct": true,
+  "reviewerExecutedProductTests": false,
+  "baseCommit": "b1d6e6bb5b1045589f1d90794481e5a36695cc93",
+  "acceptedOracleCommit": "bc944c4827e3ddc0b57444752cc4628d5f1a9dc2",
+  "reviewedFiles": {
+    "src/canvas-renderer.js": {
+      "sha256": "ca57509966b2e2fa72350af3a445e8997789dfc29bf20bb37a3ed0384a1cd4cc",
+      "bytes": 34070
+    },
+    "src/scene.js": {
+      "sha256": "ad876f096b1329508f20ef9483748250148478c9fe40b16d4f4cb8fc736c6a45",
+      "bytes": 105869
+    },
+    "qa/canvas-performance-v29.test.mjs": {
+      "sha256": "7b245dd809837bcc93c4149c56ac800b35b57277d055d74cddc1cd752007dcc7",
+      "bytes": 12669
+    },
+    "qa/fixtures/render-v28/canvas-renderer.js": {
+      "sha256": "a0b7877e0a56eb828a8a749e18dd9da95a29ca450e45a5434d039b24a047c1af",
+      "bytes": 33024
+    },
+    "qa/fixtures/render-v28/manifest.json": {
+      "sha256": "49140880ee3b7639bde578264b4a471a1abef2c6c2f0319de5a3727c25c9e9f4",
+      "bytes": 683
+    },
+    "assets/validation/canvas-performance-v29.json": {
+      "sha256": "89d090c758377384437b3908a3630aec88e24ea093aa140d467b303b79670ffe",
+      "bytes": 6014
+    },
+    "assets/previews/robot-presets-v14.json": {
+      "sha256": "aaf15dca382e0ccf76330b2840f1af0b7615bc8f7d4d7c95fc2dd425a1b87b0e",
+      "bytes": 3452
+    },
+    "assets/validation/catalog-render-v20.json": {
+      "sha256": "75c004774f14ab14898528ba9319e78ab8cc1daa72133f778236c9a01f032b99",
+      "bytes": 12449
+    },
+    "assets/validation/preview-camera-v26.json": {
+      "sha256": "8b654cffb93350b815742be0aa61ca70a770701a908ede4c0a88104307b1c702",
+      "bytes": 2124
+    },
+    "assets/validation/previews-v14.json": {
+      "sha256": "b60f511b9a8c2d2d55a5a76e4a183364b53bd06914b177377bed848cc6dbeb1f",
+      "bytes": 2632
+    },
+    "assets/validation/render-benchmark-v17.json": {
+      "sha256": "8c3b72fe7a6d9b3eed46ffa8d83d789a3e887721fa3e82ca09d03d70fe00656f",
+      "bytes": 2915
+    },
+    "assets/validation/render-quality-v17.json": {
+      "sha256": "f68445df75c355352c4fcc1e8ea7d498f7967569c3fe45204e28229c3406c101",
+      "bytes": 3876
+    },
+    "assets/validation/rendering-v15.json": {
+      "sha256": "c4b68fc95e3102d663d87b36e657bfd611d44e9019aa2451e046d6949465258d",
+      "bytes": 2922
+    }
+  },
+  "frozenPacket": {
+    "handoff.json": {
+      "path": "/workspace/scratch/1433fe7b14d1/studio-next-perf/docs/execution/issue10-cloud/perf-render/handoff.json",
+      "sha256": "8af7859deabb6e54b5e6ab82901f9998ed3f28fa36627ee29eaad733234b945a",
+      "bytes": 5379
+    },
+    "package-manifest.json": {
+      "path": "/workspace/scratch/1433fe7b14d1/studio-next-perf/docs/execution/issue10-cloud/perf-render/package-manifest.json",
+      "sha256": "b392b149f91fb154affc863648a96f17c107ba727179d76c2c4ad2600a2533a9",
+      "bytes": 12858
+    },
+    "README.md": {
+      "path": "/workspace/scratch/1433fe7b14d1/studio-next-perf/docs/execution/issue10-cloud/perf-render/README.md",
+      "sha256": "7d2928c2ab17d635b63361168d45ab212c6ef2c0659a153838750fd7c13f9c45",
+      "bytes": 15162
+    },
+    "source-bindings.json": {
+      "path": "/workspace/scratch/1433fe7b14d1/studio-next-perf/docs/execution/issue10-cloud/perf-render/source-bindings.json",
+      "sha256": "5d08c5855c0cd2cb301111a04caeabc8d308a11cf8e3eb9a1d4e3077fb296273",
+      "bytes": 53515
+    },
+    "summary.json": {
+      "path": "/workspace/scratch/1433fe7b14d1/studio-next-perf/docs/execution/issue10-cloud/perf-render/summary.json",
+      "sha256": "e43f9f7a41f8ba66a260c678e197e5e2552eaeb4efaf95b0917d48737c728af3",
+      "bytes": 12739
+    }
+  },
+  "independentVerification": {
+    "productBindingsComparedToDisk": 182,
+    "staleProductBindings": [],
+    "productPathsDifferingFromBc944": [
+      "src/canvas-renderer.js",
+      "src/scene.js"
+    ],
+    "oracleExactGitBlob": "a82af90f8bb3ff206b272b2e9377051431b2bf13",
+    "packetEntriesChecked": 65,
+    "packetBytes": 3060288,
+    "packetMismatches": [],
+    "handoffBindingsChecked": 13,
+    "validationSourceBindingsChecked": 69,
+    "staleValidationBindings": [],
+    "losslessGzipProfilesComparedToOriginal": 5,
+    "preservedGeneratedAtlasesExactBc944": [
+      "assets/previews/robot-user-v14.webp",
+      "assets/previews/robot-round-v14.webp",
+      "src/robot-preset-sprites-v14.js"
+    ],
+    "actualRasterImagesViewed": [
+      {
+        "path": "/workspace/scratch/1433fe7b14d1/studio-next-perf/docs/execution/issue10-cloud/perf-render/screens/quality-campus-v24-perspective-dpr1.5-before.png",
+        "sha256": "73f1c65ddeae94a778b698efc7c51738ccff10088e48dbe23f8173ff42cfe76f",
+        "bytes": 28092
+      },
+      {
+        "path": "/workspace/scratch/1433fe7b14d1/studio-next-perf/docs/execution/issue10-cloud/perf-render/screens/quality-campus-v24-perspective-dpr1.5-after.png",
+        "sha256": "d88085c196f69e2afe572537b9a3fc03753027db9f7005459b99bba3cbb32866",
+        "bytes": 137218
+      }
+    ]
+  },
+  "codeAssessment": [
+    "Four scalar Liang-Barsky constraints preserve prior order and endpoint arithmetic; no clipping expansion or geometry reduction.",
+    "AA square rejection skips only zero-coverage samples; covered samples retain prior hypot, coverage, depth and blending operations.",
+    "One opaque record is consumed synchronously. Deferred transparent/overlay records and near-clipped output are independently owned; no retained reused record found.",
+    "Field mini quality changes only construction/maxPixels/pixelRatio and applyViewport invalidation, including DPR-only resize. No camera, model, physics, contacts or sensor cadence changed in this slice.",
+    "Hidden/disposed rendering lifecycle remains intact; focused QA meaningfully checks zero hidden frames and callback release."
+  ],
+  "qaAssessment": {
+    "focusedRecorded": {
+      "passed": 9,
+      "failed": 0,
+      "reviewedMethod": "immutable baseline differential RGBA/depth, seeded and boundary strokes, real TT/N20, deferred ownership, density and hidden lifecycle"
+    },
+    "adjacentInitialRecorded": {
+      "passed": 43,
+      "failed": 1,
+      "failure": "stale generated renderer provenance"
+    },
+    "actualAtlasGeneratorRecorded": {
+      "exitCode": 0,
+      "result": "all three generated image/sprite resources byte-identical to bc944"
+    },
+    "affectedRerunRecorded": {
+      "passed": 7,
+      "failed": 0
+    },
+    "uniqueAdjacentUnion": 44,
+    "legacyRenderBenchmarkRecorded": "PASS unchanged thresholds; v16 reference, not v28 speedup proof"
+  },
+  "measurementAssessment": {
+    "origin": "Node v24.22.3 cloud Linux x64 software CanvasSceneRenderer, native CPU canvas texture/presentation, harness DOM/RAF",
+    "sameResolution": "6 field/view combinations, 48 alternating samples per renderer, 12 warmups, equal 359x279 backing, GC only outside samples between cases; RGBA precheck before timed series.",
+    "campusTopConfirmation": {
+      "field": "campus-v24",
+      "preset": "top",
+      "pixelEqual": true,
+      "before": {
+        "meanMs": 73.63348183333316,
+        "p50Ms": 69.9702529999995,
+        "p95Ms": 92.53936800000156,
+        "frames": 48
+      },
+      "after": {
+        "meanMs": 57.20850029166703,
+        "p50Ms": 55.43224000000191,
+        "p95Ms": 69.04018300000098,
+        "frames": 48
+      },
+      "medianRatio": 0.7922258048717118
+    },
+    "higherQuality": "12 combinations compare actual old/new createView with 420x620 CSS; old backing260x384, new420x620 at DPR1 or630x930 at DPR1.5. Cameras/targets matched. Extra pixel cost explicitly reported.",
+    "qualityCostExampleMs": {
+      "field": "campus-v24",
+      "preset": "top",
+      "dpr": 1.5,
+      "beforeP50": 73.3014389999953,
+      "afterP50": 88.77774499999941,
+      "interpretation": "higher backing resolution costs more; no overall acceleration claim"
+    },
+    "quantileQualification": "p50 uses upper-middle observed order statistic for even sample counts; no uncertainty interval or general hardware claim.",
+    "allocationQualification": "ABBA V8 sampled allocations include collected objects. Not retained heap, RSS, VRAM or leak proof.",
+    "negativeExploratoryResultRetained": "campus Top exploratory p95 231.8 to405.7 ms retained; confirmatory run separate.",
+    "imageQualification": "Viewed images are generated actual CPU raster at different backing sizes, not browser screenshots or equal-resolution visual evidence."
+  },
+  "resolvedDocumentationFinding": {
+    "finding": "Paired README incorrectly attributed depth equality to timing probes.",
+    "resolution": "Final README explicitly states RGBA precheck only; RGBA+depth belongs to separate differential QA. No raw or tests changed."
+  },
+  "openCodeFindings": [],
+  "pendingControllerStages": [
+    "Integrate only scene quality hunks with concurrently authored camera changes; rebind combined-source checks.",
+    "Register and commit newly ignored QA/oracle/report paths through existing project policy.",
+    "Real browser quality and responsive interaction acceptance; simultaneous panels, typing and long-running simulation.",
+    "Exact combined repository gate and CI, release parity/publication and owner acceptance.",
+    "60/30 FPS targets, GPU performance and physical-device touch remain unverified."
+  ]
+}

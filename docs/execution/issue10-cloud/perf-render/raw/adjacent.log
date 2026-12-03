@@ -1,0 +1,79 @@
+✔ subpixel surface grain is minified instead of turning into moving black and white pixels (8.66897ms)
+✔ catalogue balls receive a bounded supersampled image even on a 1x display and stop when hidden (243.147968ms)
+✔ basketball channels remain continuous over the differently triangulated shell (272.567453ms)
+✔ book fore edges are a continuous paper block without five raised dark ribs (34.686575ms)
+✔ the 3 cm foam cube sits between the 2 and 5 cm cubes with its own colour and exact physical mass (6.306655ms)
+✔ foam miniatures preserve the visible 2, 3 and 5 cm size progression in their actual raster images (44.791129ms)
+✔ closer field miniatures remain inside their cards in every standard orientation (292.945194ms)
+✔ pointer sensors project continuously to the floor without editor grid snapping or prop support height (73.939913ms)
+✔ one-time robot perspective frames its elevated pose and stays fixed when the robot moves (125.856646ms)
+✔ follow tracks translation, elevation and heading while retaining the same robot-relative framing (51.839958ms)
+✔ hidden follow view suspends drawing and resumes at the current robot pose (29.364047ms)
+✔ manual zoom exits follow and retains normal OrbitControls instead of snapping back (44.85814ms)
+✔ native double-click reports perspective to the host so follow cannot return after recreation (29.890527ms)
+✔ new field layout is Program above Robot; explicit saved observer choices survive migration (262.15774ms)
+✔ preview camera selection addresses its field view while the main program and other slots stay intact (14.996216ms)
+✔ preview return stops an active locked robot, keeps displaced objects and completed drawing; full Reset restores them (174.869615ms)
+✔ two ready cards represent complete compatible real assemblies, while chassis are single parts (413.906289ms)
+✔ ready preset creation never shares mutable placements or part choices (0.761313ms)
+✖ cached turntables are byte-identical to checked-in images rendered from the actual model sources (22.013557ms)
+✔ ball thumbnails give every ball enough area to recognize its texture and seam (0.424457ms)
+✔ only one visible hovered robot turntable animates; leaving, hiding and disposal cancel all work (1.190015ms)
+✔ real 3D card activation never overrides clipping or continuously resets and redraws the camera (14.178077ms)
+✔ constructor exposes two ready robots ahead of separate chassis cards and selects through explicit kit actions (3.240222ms)
+✔ smooth cup-sized tubes keep only real end boundaries, while boxes and cylinder rims keep creases (12.432648ms)
+✔ safe reduction preserves a thin plate plane and separates opposite faces (19.607926ms)
+✔ observer reduces tiny stock fasteners without closing edited bores or changing field CAD (9.296271ms)
+✔ yellow wheel keeps its five open windows and no triangulation crosses the spoke interiors (249.26619ms)
+✔ robot view stays below 30% of the source CAD and preserves dimensions and wheel motion (2362.580187ms)
+✔ world-space lighting is reused across static camera frames, then invalidated by a real mesh rotation (6.202488ms)
+✔ CPU line preparation uses only the active drawRange, and conservative hidden-edge culling preserves every pixel (659.996727ms)
+✔ manipulator base inlays and open link plates stay separated inside the physical envelope (46.288766ms)
+✔ 16 mm suction seal and visible bellows fit a 20 mm cube without changing TCP height (10.486829ms)
+✔ tennis has one flat continuous white seam between two felt panels, not a sinusoidal rope (21.172894ms)
+✔ foam has deterministic bounded pores and retains its material colour (11.744796ms)
+✔ actual raster shows the tennis seam from three orientations, the smooth cup handle and the arm at bounded resolution (310.104496ms)
+{"passed":10,"checks":["intersecting surfaces use pixel depth","mirrored front-face winding","through-hole remains open","transparent signal depth and blending","near-plane ground keeps upward lighting","shadow catcher stays transparent","feature edges exclude triangulation","round surface silhouette excludes tessellation","hidden edges and dynamic drawRange","offset CAD fit bounds and pivot outline update"]}
+✔ qa/renderer-v3.test.mjs (195.909295ms)
+✔ field resize preserves the completed image until a new frame, and recovers from a zero-sized pane (133.29217ms)
+✔ interactive component preview resumes after collapse without exposing a cleared backing store (32.423569ms)
+✔ a fast robot drag immediately follows its cursor and preserves swept contacts (1163.602589ms)
+✔ software renderer rejects non-finite and zero dimensions without destroying its previous frame (3.837469ms)
+✔ checkpoint digits are actual visible transparent glyphs and remain behind a robot (93.889067ms)
+✔ ground tape follows a ground ramp but never jumps onto a ramp raised over an arch (22.681219ms)
+✔ field CAD reduction keeps bounds and actuators, with substantially fewer triangles and draw objects (2078.42214ms)
+✔ basketball channels are wider dark geometry that stays visible in a small real render (113.752972ms)
+ℹ tests 44
+ℹ suites 0
+ℹ pass 43
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4714.313066
+
+✖ failing tests:
+
+test at qa/previews-v14.test.mjs:15:27
+✖ cached turntables are byte-identical to checked-in images rendered from the actual model sources (22.013557ms)
+  AssertionError [ERR_ASSERTION]: src/canvas-renderer.js
+  + actual - expected
+  
+  + 'ca57509966b2e2fa72350af3a445e8997789dfc29bf20bb37a3ed0384a1cd4cc'
+  - 'a0b7877e0a56eb828a8a749e18dd9da95a29ca450e45a5434d039b24a047c1af'
+  
+      at file:///workspace/scratch/1433fe7b14d1/studio-next-perf/qa/previews-v14.test.mjs:50:69
+      at TestContext.<anonymous> (file:///workspace/scratch/1433fe7b14d1/studio-next-perf/qa/previews-v14.test.mjs:15:46)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'ca57509966b2e2fa72350af3a445e8997789dfc29bf20bb37a3ed0384a1cd4cc',
+    expected: 'a0b7877e0a56eb828a8a749e18dd9da95a29ca450e45a5434d039b24a047c1af',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

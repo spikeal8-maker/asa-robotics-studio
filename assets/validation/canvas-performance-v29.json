@@ -1,0 +1,187 @@
+{
+  "revision": 29,
+  "suite": "canvas-performance-v29",
+  "passed": 9,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "accepted v28 renderer oracle is the exact preserved Git source",
+      "passed": true
+    },
+    {
+      "name": "seeded AA strokes preserve every RGBA/depth byte across clipping, occlusion, width and planar depth",
+      "passed": true
+    },
+    {
+      "name": "zero-length, axis-aligned and distant clipped lines preserve endpoint coverage",
+      "passed": true
+    },
+    {
+      "name": "work avoided is zero-coverage hypot work, while covered pixels retain the native computation",
+      "passed": true
+    },
+    {
+      "name": "opaque records are reused but deferred transparent and overlay faces remain independent",
+      "passed": true
+    },
+    {
+      "name": "near clipping, texture alpha, mirrored transforms and a changed pose retain exact images",
+      "passed": true
+    },
+    {
+      "name": "real stock TT and N20 geometry and contours keep every rendered pixel at two camera angles",
+      "passed": true
+    },
+    {
+      "name": "field main and program preview share pixel density at DPR 1/1.5/2, then respond to DPR-only resize",
+      "passed": true
+    },
+    {
+      "name": "higher quality hidden fields still render zero frames and release all own scheduled callbacks",
+      "passed": true
+    }
+  ],
+  "measurements": {
+    "exactLineCases": 800,
+    "endpointCases": 28,
+    "hypotCalls": {
+      "before": 519,
+      "after": 234
+    },
+    "triangleRecords": {
+      "opaqueTriangles": 18,
+      "opaqueRecordCount": 1,
+      "deferredCount": 18
+    },
+    "complexImageCases": 6,
+    "stockModels": [
+      {
+        "id": "user",
+        "angle": 0.45,
+        "rgbaSha256": "de8898f47dfe78713fe5b396ebf04250e02c86625e37d8692a728ca1926295b5",
+        "triangles": 39891
+      },
+      {
+        "id": "user",
+        "angle": 1.9,
+        "rgbaSha256": "3643826ad0e1a0ba66c43a7d4522958eaf06aa5ba646b9ce817e1aa5db4ec473",
+        "triangles": 39845
+      },
+      {
+        "id": "round",
+        "angle": 0.45,
+        "rgbaSha256": "3c05c99e5a7f9cae2017901c424dd1885bdb94b30d7e135d9aa1e731c6f38093",
+        "triangles": 29086
+      },
+      {
+        "id": "round",
+        "angle": 1.9,
+        "rgbaSha256": "61f73df0529f26cc97dee9b70028148d705b6fd64df0fe81cd1cfb70d6466091",
+        "triangles": 29075
+      }
+    ],
+    "fieldPixelDensity": [
+      {
+        "mini": false,
+        "dpr": 1,
+        "width": 420,
+        "height": 620,
+        "scale": 1,
+        "resizedDpr": 2,
+        "resizedBuffer": [
+          630,
+          930
+        ]
+      },
+      {
+        "mini": false,
+        "dpr": 1.5,
+        "width": 630,
+        "height": 930,
+        "scale": 1.5,
+        "resizedDpr": 1,
+        "resizedBuffer": [
+          420,
+          620
+        ]
+      },
+      {
+        "mini": false,
+        "dpr": 2,
+        "width": 630,
+        "height": 930,
+        "scale": 1.5,
+        "resizedDpr": 1,
+        "resizedBuffer": [
+          420,
+          620
+        ]
+      },
+      {
+        "mini": true,
+        "dpr": 1,
+        "width": 420,
+        "height": 620,
+        "scale": 1,
+        "resizedDpr": 2,
+        "resizedBuffer": [
+          630,
+          930
+        ]
+      },
+      {
+        "mini": true,
+        "dpr": 1.5,
+        "width": 630,
+        "height": 930,
+        "scale": 1.5,
+        "resizedDpr": 1,
+        "resizedBuffer": [
+          420,
+          620
+        ]
+      },
+      {
+        "mini": true,
+        "dpr": 2,
+        "width": 630,
+        "height": 930,
+        "scale": 1.5,
+        "resizedDpr": 1,
+        "resizedBuffer": [
+          420,
+          620
+        ]
+      }
+    ]
+  },
+  "reference": {
+    "revision": 28,
+    "purpose": "Immutable renderer oracle for v29 exact pixel/depth comparisons and measured CPU allocation changes. Existing accepted source, not a second production renderer.",
+    "repository": "https://github.com/spikeal8-maker/asa-robotics-studio",
+    "commit": "bc944c4827e3ddc0b57444752cc4628d5f1a9dc2",
+    "sourcePath": "src/canvas-renderer.js",
+    "file": "canvas-renderer.js",
+    "gitBlob": "a82af90f8bb3ff206b272b2e9377051431b2bf13",
+    "sha256": "a0b7877e0a56eb828a8a749e18dd9da95a29ca450e45a5434d039b24a047c1af",
+    "bytes": 33024,
+    "license": "Same-repository first-party source preserved byte-for-byte; no new license grant or third-party source import."
+  },
+  "sourceSha256": {
+    "src/canvas-renderer.js": "ca57509966b2e2fa72350af3a445e8997789dfc29bf20bb37a3ed0384a1cd4cc",
+    "src/scene.js": "f19c175c2d6a53ee57c87ad4c1d52380d8368fb61da6bd8255f91b218d4edc3f",
+    "src/robot-model.js": "9a9f02877c15a24eb926ccac291609b2f69aa73c7c4ae73e2980639fbf3b0410",
+    "src/robot-presets-v14.js": "7cc645041e653d6482feb172f7d8729ae085c2422c3458abf244bf6335a59b62",
+    "src/model-edges.js": "c1f2af9a2d582b4e337d5e3d8047359654299eaf6ab0647a83cece4256c968d7",
+    "src/render-detail-v15.js": "07b13dcf4ead5fe9f749cd5631aa9d32bf4ec97b88f5be7ac1566a02a03a7e7a",
+    "src/field-catalog-v9.js": "86d80780100e815d1d58c0e24185e95b7b1f01784922a7934631551fdcf9ca93",
+    "src/physics.js": "29c0daec1c63ca1542d82e7356316bc35d60c020d373e5990dae6596b0935059",
+    "src/catalog-visual-v20.js": "9c209a6321e175098ff23179b63f724204c976fc56809503ead3c903b0b7935c",
+    "qa/dom-harness-v16.mjs": "c44acd188a8e5a1c34cacf6edd150f3a5e2cd3d388a801f90bd3dd33c96260cf",
+    "qa/canvas-performance-v29.test.mjs": "7b245dd809837bcc93c4149c56ac800b35b57277d055d74cddc1cd752007dcc7",
+    "qa/fixtures/render-v28/canvas-renderer.js": "a0b7877e0a56eb828a8a749e18dd9da95a29ca450e45a5434d039b24a047c1af",
+    "qa/fixtures/render-v28/manifest.json": "49140880ee3b7639bde578264b4a471a1abef2c6c2f0319de5a3727c25c9e9f4"
+  },
+  "scope": "Actual Canvas renderer and native createView with DOM/canvas presentation boundary. Exact RGBA/depth differential and deterministic work counts; not browser, GPU, physical-device FPS or timing acceptance.",
+  "physicalDeviceTest": false
+}

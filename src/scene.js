@@ -389,10 +389,13 @@ export function createView(container, options = {}) {
     renderer = new THREE.WebGLRenderer({ canvas: probe, context, antialias: true, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: false });
     container.dataset.renderer = 'webgl2';
   } catch (_) {
-    renderer = new CanvasSceneRenderer({ mini });
+    // A field remains a field when placed in the program's side panel. Give
+    // both field views the same bounded backing-store budget; catalogue and
+    // robot miniatures keep their separate, smaller policy.
+    renderer = new CanvasSceneRenderer({ mini, maxPixels: kind === 'field' ? 900000 : undefined });
     container.dataset.renderer = 'canvas3d';
   }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mini ? 1 : 1.5));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, kind === 'field' || !mini ? 1.5 : 1));
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   renderer.shadowMap.enabled = !mini; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   const canvas = renderer.domElement; canvas.style.cssText = 'display:block;width:100%;height:100%;touch-action:none;outline:none;'; canvas.tabIndex = 0;
@@ -741,11 +744,13 @@ export function createView(container, options = {}) {
     const rect=container.getBoundingClientRect();
     if(!active||rect.width<2||rect.height<2)return false;
     const width=rect.width,height=rect.height;
-    const changed=!previousSize||Math.abs(width-previousSize.width)>.1||Math.abs(height-previousSize.height)>.1;
+    const ratioLimit=kind==='field'||!mini?1.5:1;
+    const ratio=Math.min(window.devicePixelRatio||1,ratioLimit,renderer.isSoftwareRenderer?Infinity:Math.sqrt((kind==='field'||!mini?2200000:240000)/(width*height)));
+    const pixelRatio=renderer.isSoftwareRenderer?ratio:Math.max(.4,ratio);
+    const changed=!previousSize||Math.abs(width-previousSize.width)>.1||Math.abs(height-previousSize.height)>.1||previousSize.pixelRatio!==pixelRatio;
     needsResize=false;
     if(!changed)return false;
-    const ratio=Math.min(window.devicePixelRatio||1,mini?1:1.5,Math.sqrt((mini?240000:2200000)/(width*height)));
-    if(!renderer.isSoftwareRenderer)renderer.setPixelRatio(Math.max(.4,ratio));
+    renderer.setPixelRatio(pixelRatio);
     renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix();dirty=true;
     if(!previousSize)setCamera(preset,true);
     else if(kind==='robot'&&robot&&!pointer){
@@ -753,7 +758,7 @@ export function createView(container, options = {}) {
     }
     // Field resizing keeps the selected pivot and zoom, while the dedicated
     // Fit action remains the way to frame the entire course.
-    previousSize={width,height};return true;
+    previousSize={width,height,pixelRatio};return true;
   }
 
   function setRay(event){
