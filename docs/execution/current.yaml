@@ -13,7 +13,7 @@
       "source": "Direct owner follow-up 2026-12-03, attached v29 requirements and Issue #10",
       "summary": "Direct owner request 2026-12-03 and attached v29 requirements; existing Studio only."
     },
-    "checkpoint": "Remote 0146b13f6d4413e73650742abbac759040c0414d preserves 135/135 layout checks, 3-field physics/raster and complete native journeys. Repository gate on previous source stopped at v23 help signature regression. This slice restores signatures alongside examples (25 focused pass), uses real sensor pins in both Arduino inspector and diagram (native 5 PING plus rear A3/A4). 10x10 browser profile found avoidable line/label rebuilds when cans move. Final optimisation and release checks pending."
+    "checkpoint": "Remote d63eb28be21691029721546cf8607393cd8582b1. Ground annotations retain geometry for unrelated can movement. Native final standalone passed 135/135 layout checks, 6 integrated journeys, conflicting sensor setting, all five actual pins in both electronics views, HUD and file. Preserved 37 fields, 61 programs, 41 objects, 317 resource files, all 36 fabrication download paths. Release pending exact CI, retained-site package and parity."
   },
   "program": {
     "controller": "root",
@@ -172,12 +172,12 @@
     "ownerAcceptance": "NOT_RUN",
     "site": {
       "status": "PUBLISHED",
-      "sourceCommit": "89bdfba64c80c22d94b63a085d89a60629cec281",
-      "version": 27,
-      "deploymentId": "appgdep_6b10159696848191b431ac485221c92f",
-      "url": "https://asa-robotics-studio-a28.spikeal8.chatgpt.site",
+      "sourceCommit": "c77fc88f1482758e21eb37fabf089f89a929a74d",
+      "version": 28,
+      "deploymentId": "appgdep_6b113716181081918e37919a9b5c3cbb",
+      "url": "https://asa-robotics-studio-a28.spikeal8.chatgpt.site/",
       "audience": "unchanged public",
-      "evidence": "docs/execution/issue5-cloud/published-v27/"
+      "evidence": "docs/execution/issue10-cloud/v28-release.json"
     },
     "slices": {
       "S1": {
@@ -512,6 +512,16 @@
       "canonicalFinalGate": "NOT_RUN for Issue7 final candidate; selected bounded tests and gate:code PASS",
       "published": false,
       "ownerAccepted": "NOT_RUN"
+    },
+    "issue10": {
+      "stage": "validated in cloud browser, full gate and release pending",
+      "codeCommit": "d63eb28be21691029721546cf8607393cd8582b1",
+      "sourceDigest": "5274d02bf1e9853a1921a0f74a13dfda8ae8957684fd20eb38f252dc75111b67",
+      "buildSha256": "b5a42e2db6f7405d83aea6f372fa2498b4d101193be69739d49cf9f60597297b",
+      "publication": "pending",
+      "ownerAcceptance": "NOT_RUN",
+      "browser": "docs/execution/issue10-cloud/native/",
+      "assets": "docs/execution/issue10-cloud/preserved-assets.json"
     }
   },
   "nextAllowedTask": {

@@ -1,0 +1,128 @@
+{
+  "reviewer": "/root/reviewer",
+  "reviewedAtUtc": "2026-12-03T10:54:11.666667+00:00",
+  "verdict": "SCOPED_DOCUMENTARY_PROVENANCE_AND_PUBLIC_ALLOWLIST_PASS",
+  "scope": "A01 recovery handoff only; no Lab source change, task selection, host migration or release admission.",
+  "handoffDirectory": "/workspace/scratch/1433fe7b14d1/asa-lab-a01-recovery-20261203/handoff",
+  "publicationAllowlist": [
+    {
+      "path": "README.md",
+      "bytes": 1344,
+      "sha256": "3becf5226a8015f80c20ca72ac8519b52fb69da5e747aa8b631536ec87112fcf"
+    },
+    {
+      "path": "a01-source-map.md",
+      "bytes": 16535,
+      "sha256": "55626edb2f4be7a1df4690df4ec4662c23e66395a36654e65de97368304f44d3"
+    },
+    {
+      "path": "a01-source-map.json",
+      "bytes": 115554,
+      "sha256": "0fcd7e168ff763f59358571d2a176832c27b19a3d95f72d94208359539f571e9"
+    },
+    {
+      "path": "provenance.json",
+      "bytes": 5529,
+      "sha256": "8dd4b633814b5e28ff319599f72f61bce8f08045874e3090897e438ad8f047a3"
+    },
+    {
+      "path": "source-verification.json",
+      "bytes": 100560,
+      "sha256": "0bb06876410ca296f3d8182d34baff66fc8dedfc59988f9980eab2d8a346c37e"
+    },
+    {
+      "path": "asa-lab-status.json",
+      "bytes": 8253,
+      "sha256": "8b6a4401f7c5f87aa30e565dbb95d11679c514d01278655408f281e9d3f691d6"
+    },
+    {
+      "path": "verify_a01_recovery.py",
+      "bytes": 11712,
+      "sha256": "b6dd85186aca847d52d53c407afcca73bab90010ab611ad16b8c345ae5551197"
+    },
+    {
+      "path": "TRANSFER_MANIFEST.json",
+      "bytes": 1556,
+      "sha256": "5d13ea7e8e9d058c6beea7decf97f4473ba7b885c4abc76e7138778ccf65de0d"
+    }
+  ],
+  "allowlistExactDirectory": true,
+  "publicContentBytesExcludingManifest": 259487,
+  "provenanceVerification": {
+    "threePrivateInputs": "All three input names, byte lengths and SHA256 match the frozen provenance: supplied v3 ZIP, owner full text, historical A01 archive.",
+    "zip": "CRC PASS, 65 unique files and 64 SHA256SUMS entries match; all 65 embedded owner-text file payloads are byte-exact.",
+    "historical": "Seven restored candidate files, full historical patch and historical independent review receipt match their pinned hashes. The historical review remains explicitly scoped to its earlier candidate.",
+    "publicGitReferences": {
+      "source": 57,
+      "target": 62,
+      "normative": 3,
+      "totalRecords": 122,
+      "uniqueBlobs": 54,
+      "exactBytesSha256GitBlobAndSymbols": "PASS",
+      "draftV1Source": "Existing captured public-source bytes checked against its exact normative Git blob/SHA, not a new network acquisition."
+    },
+    "inventory": "37 unique field IDs, 61 program IDs, 41 object IDs plus 2 robot preset IDs, 3 manipulator profiles and 3 tools match the verified historical source inventory. Catalog execution was not repeated by reviewer.",
+    "requirements": "171 qualified FIELD_CORE ID/hash pairs, 67 acceptance obligation IDs, 68 product requirement ID/hash pairs and 16 family ID/hash pairs match the private pinned index. Public handoff carries the indexes and a bounded new summary, not the private requirement/protocol bodies."
+  },
+  "privacyReview": {
+    "exactFiles": 8,
+    "originalZipOrTxtIncluded": false,
+    "restoredFullSevenFileCandidateIncluded": false,
+    "basis": "Inspected the complete transfer manifest, README, provenance, status, newly written map and verifier; inspected JSON schema/string values. None of the complete private archive files above 1KB is embedded in the public handoff; JSON maps contain bounded strings, IDs, hashes, symbols and public Git paths. No full private specification/protocol/plan text or opaque archive/base64 payload is included.",
+    "boundary": "Only these seven files plus TRANSFER_MANIFEST.json may be copied. Parent/sibling private source archives, original owner text, historical candidate and local closure are explicitly excluded. Do not copy the parent directory recursively."
+  },
+  "admissionReview": {
+    "sourceBaseline": "a78241b344da053aeee7b893f5c2ac236753a653",
+    "targetObserved": "50ba580652d08ef442408571dee607d2ad886aa5",
+    "all24HostScenarios": "NOT_RUN_NOT_ADMITTED",
+    "all24TargetImplementationStates": "NOT_CLAIMED",
+    "currentV29PreservationNotSubstitutedForV3": true,
+    "A01SelectedOnAcceptedMain": false,
+    "D01D02Closed": false,
+    "fullResearch1395Complete": false,
+    "integrationAccepted": false,
+    "deploymentAuthorized": false,
+    "registrationBoundary": "PR1398 and alternative-held PR1401 still need controller reconciliation and canonical acceptance. This outside-Lab recovery does not modify current.yaml or grant target authoring. Accepted static result PR1383 is not reopened; PR1384 dynamic TEST_ONLY selection remains separate."
+  },
+  "freshGitHubChecks": {
+    "PR1404": {
+      "url": "https://github.com/spikeal8-maker/asa-lab/pull/1404",
+      "head": "c0bdd3795a7fa0695621b77a0fce3f82eb5836e7",
+      "base": "50ba580652d08ef442408571dee607d2ad886aa5",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "generalRun": 47077882682,
+      "generalConclusion": "success",
+      "strictElectronicsRun": 47077882576,
+      "strictElectronicsConclusion": "failure",
+      "dedicatedWindowsJob": 144164359119,
+      "windowsSteps": "All returned steps completed/success, including PR revision verification, exact lockfile, dependency/license audit and actual consumer tests. Exact checkout details remain attributed to the preserved log/PR evidence.",
+      "mergeHold": "Current PR body explicitly says Merge is blocked. GitHub structural mergeable=true is not interpreted as acceptance.",
+      "strictFailureDetail": "The s2 short20 percentages and causal explanation remain attributed to the PR author; reviewer independently checked the exact-head failing workflow status, not a new clock experiment.",
+      "advisoryFailureAndClockFailureSeparated": true
+    },
+    "PR1401": {
+      "url": "https://github.com/spikeal8-maker/asa-lab/pull/1401",
+      "head": "96a27f89e06e3ba2fb0939a502d22bab805a25c5",
+      "base": "50ba580652d08ef442408571dee607d2ad886aa5",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "scope": "One-path registry alternative; current body confirms canonical integration/preflight prerequisite and alternative-held coordination with PR1398."
+    },
+    "otherPrStates": "Read as timestamped source-bound packet observations; not all re-fetched in this bounded review."
+  },
+  "findings": {
+    "P1": [],
+    "P2": []
+  },
+  "remainingConditions": [
+    "Do not declare all PR1404 CI green or merge accepted. Its controller must resolve the preserved strict qualification condition without suppressing gates.",
+    "Refresh exact-candidate #1396 checks after ordinary baseline acceptance.",
+    "Canonical A01 selection and fresh applicable preflight are required before target authoring.",
+    "Later Studio changes need their separate preservation addendum; this A01 remains pinned to the v3 baseline.",
+    "No product migration, database/server deployment, native experiment or owner acceptance is asserted."
+  ],
+  "reviewerActions": "Read files, hash/CRC/in-memory comparisons, local read-only Git blob comparisons and GitHub read APIs. No product tests, imports, server access, new CI triggers, source changes, private-input copies or mutations. Only this review receipt was written."
+}

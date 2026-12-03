@@ -1,0 +1,85 @@
+{
+  "revision": 23,
+  "suite": "field-decals",
+  "passed": 12,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "image object transforms preserve source bytes, independent dimensions, legacy defaults and strict file round trips",
+      "passed": true
+    },
+    {
+      "name": "all four rotated corner handles retain the opposite corner; Shift keeps the current aspect ratio",
+      "passed": true
+    },
+    {
+      "name": "transparent route modules paint only their lines in geometry, CPU pixels, mobile optics and gallery previews",
+      "passed": true
+    },
+    {
+      "name": "image and route geometry follow exact ramp and platform faces without spanning an artificial diagonal across steps",
+      "passed": true
+    },
+    {
+      "name": "opaque and transparent image pixels read from the actual raised surface; legacy floor images remain occluded",
+      "passed": true
+    },
+    {
+      "name": "overlapping coplanar supports composite image opacity and PNG alpha once, matching a single support and optical sampling",
+      "passed": true
+    },
+    {
+      "name": "start, finish and checkpoint labels remain above opaque imagery and track ink while disabled semantic ink stays invisible to sensors",
+      "passed": true
+    },
+    {
+      "name": "opted-in zone rim is the final sensor paint above vector and ready lines, while its label adds no signal",
+      "passed": true
+    },
+    {
+      "name": "a sloped finish uses surface altitude for a crossing and records the result without stopping the VM",
+      "passed": true
+    },
+    {
+      "name": "real scene clicks and moves select the image, produce one undo transaction, preserve camera/bytes and round trip through a field file",
+      "passed": true
+    },
+    {
+      "name": "real corner drag resizes independently, a second finger ends one edit, and right drag only orbits",
+      "passed": true
+    },
+    {
+      "name": "actual image rotation and pointer cancellation commit once and leave an undoable image transform",
+      "passed": true
+    }
+  ],
+  "measurements": {
+    "projectedImageTriangles": 10,
+    "raisedPixelReflectance": {
+      "opaque": 0,
+      "transparent": 0.6549043137254902,
+      "halfOpacity": 0.3274521568627451,
+      "legacyFloor": 0.6549043137254902
+    },
+    "finishOverlayPixels": 1158
+  },
+  "sourceSha256": {
+    "src/field-decal-projection-v23.js": "90f687f6ac34e3814f2b6339808fb875434a9a8e7232489822c9305b39e988fc",
+    "src/field-image-object-v23.js": "009b4674233bf8013cf5fa4519656b6941c9537b735050cade3004366c693abd",
+    "src/field-image-v13.js": "cca15f4369753690495667dc1f39cc798cbb4769bd9b9f2f0c8f3f59d954614d",
+    "src/field-image-surface-v13.js": "1d9f8c52b3754909c16da36feb1ba5f1d5b8795b4a6e327f0f0b1d3786dda46d",
+    "src/field-image-controls-v13.js": "8454d781ea742195e49207ebce15b2d5c471ed4627676bff1dd85f73a1fc0cc7",
+    "src/field-ui-v9.js": "5524ee0bb329ba485f82ec237fa46285b9f97a8efd0a6197eba3c122f0a06cee",
+    "src/field-decals-v23.css": "b6f355f44d658ea1d3619e269284bb91c5cde8fba67e9a2fd6ad077c189dc794",
+    "src/scene.js": "4aabcff07aa4b102ade9a5e139d18f342d5847d39704e7a072f2bb83ddb9f88a",
+    "src/physics.js": "fe8b066f5c42e4bb94c37953a0a5eef76c2060f15660f5e52fcb6283bc944871",
+    "src/field-runtime-v9.js": "55613741a80d1b408a653b345274b3ca63ea3487216f78960b9fdff26a95c703",
+    "src/field-zones-v17.js": "debbd36f6b3f25a8dd69e824c7606b1eb9b8c85decc92996aaccc298e889c448",
+    "src/field-feedback-v12.js": "e87ccd5cec15e64262c2871eb571bfdd7b965d6391deb14cdbef5731f9bb9a26",
+    "src/field-library-v12.js": "f03721a4f8bd87d84dd040e1c67afe402b07d7b1166ae7bee24c5905de62c061",
+    "src/manipulator-sensors-v20.js": "2f678d8ef8b2a13a4ae688fc00303f11351db3b2d456d4d7d8ec8c7f4b0f57d3",
+    "qa/field-decals-v23.test.mjs": "bd6a4462b42acb5d720255681fc49169cd336417d990e718a6fa1c311b76d584"
+  },
+  "sourceChangedDuringRun": [],
+  "scope": "Real Three.js geometry/raycast/scene gestures, CPU pixels, physical mobile optical probes, colour sampling, route triggers and strict field serialization. Browser decode and DOM boundaries use deterministic doubles. No physical-device or GPU-layout claim."
+}

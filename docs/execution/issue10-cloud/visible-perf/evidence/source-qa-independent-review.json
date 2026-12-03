@@ -1,0 +1,171 @@
+{
+  "reviewer": "/root/reviewer",
+  "reviewedAtUtc": "2026-12-03T10:46:56.088752+00:00",
+  "verdict": "SCOPED_SOURCE_AND_QA_PASS_NATIVE_PERFORMANCE_REVIEW_PENDING",
+  "task": "Issue 10 targeted field annotation render invalidation",
+  "baseCommit": "d9fb17359346f1d61b6f3db1ae4684393ca9fe79",
+  "worktree": "/workspace/scratch/1433fe7b14d1/studio-next-visible-perf",
+  "bindings": [
+    {
+      "path": "src/scene.js",
+      "bytes": 106340,
+      "sha256": "4aabcff07aa4b102ade9a5e139d18f342d5847d39704e7a072f2bb83ddb9f88a"
+    },
+    {
+      "path": "src/field-annotation-cache-v29.js",
+      "bytes": 1047,
+      "sha256": "26685a7121637778f8e837ee95be55906fd17f82c8b4225bb1ad84378395197d"
+    },
+    {
+      "path": "qa/field-annotation-cache-v29.test.mjs",
+      "bytes": 9658,
+      "sha256": "9cdb04d1caf63d03558e6b00889c965224798b835349c657094de8877b9122b6"
+    },
+    {
+      "path": "assets/validation/field-annotation-cache-v29.json",
+      "bytes": 2822,
+      "sha256": "b2772aa7d3726046e20435ce374230669e8ded545e8fb58210bc3673328e2b87"
+    },
+    {
+      "path": "assets/validation/field-authoring-v24.json",
+      "bytes": 5406,
+      "sha256": "ba57ae340d57f8def829e54248bbe55faae537b640a154c612fbf2799d12296b"
+    },
+    {
+      "path": "assets/validation/field-decals-v23.json",
+      "bytes": 4145,
+      "sha256": "b30b74e58a9e4dd640fe778b110db47884107c4c5d3acef5336c57a4a0d2e399"
+    },
+    {
+      "path": "src/field-surfaces-v19.js",
+      "bytes": 6190,
+      "sha256": "4211dff8a2bc61ea337c5a4f4459a2b384c4ffd1f046c5f319b38970ce1b2343"
+    },
+    {
+      "path": "src/track-surface-v15.js",
+      "bytes": 761,
+      "sha256": "38899a345d230057a1c3fac2f8737d0e820113ca154be7c09908248b50bfef89"
+    },
+    {
+      "path": "src/field-geometry-v8.js",
+      "bytes": 7382,
+      "sha256": "569beb24b86669fe7ac11c7f2fbb69c405e351e97193f895bdf2081305d87c9e"
+    },
+    {
+      "path": "src/field-properties-v10.js",
+      "bytes": 21958,
+      "sha256": "843654b7a6c7c2998bb524d2078938bc5bc1f1df4be237e76e7c766c658772f0"
+    },
+    {
+      "path": "src/field-decal-projection-v23.js",
+      "bytes": 9912,
+      "sha256": "90f687f6ac34e3814f2b6339808fb875434a9a8e7232489822c9305b39e988fc"
+    },
+    {
+      "path": "src/field-feedback-v12.js",
+      "bytes": 17181,
+      "sha256": "e87ccd5cec15e64262c2871eb571bfdd7b965d6391deb14cdbef5731f9bb9a26"
+    },
+    {
+      "path": "src/physics.js",
+      "bytes": 91175,
+      "sha256": "fe8b066f5c42e4bb94c37953a0a5eef76c2060f15660f5e52fcb6283bc944871"
+    },
+    {
+      "path": "src/line-sensor-v18.js",
+      "bytes": 4541,
+      "sha256": "9f51fbd708ba1089374e970933e78a9f28a65933a62589ad1ce897d7c7ad0e06"
+    },
+    {
+      "path": "src/line-sensor-v19.js",
+      "bytes": 1285,
+      "sha256": "58da2ad35448849b4027db7ce8820f0315828bedb074ccc195516a930332bfc2"
+    }
+  ],
+  "scope": {
+    "source": [
+      "src/scene.js: import and nextLinesKey only",
+      "src/field-annotation-cache-v29.js"
+    ],
+    "qa": [
+      "qa/field-annotation-cache-v29.test.mjs"
+    ],
+    "excluded": [
+      "Controller surfaces registration",
+      "Root host inspector/HUD closure",
+      "Unfinished native before/after performance package",
+      "Standalone build or final publication parity"
+    ],
+    "reviewerProductWrites": false,
+    "reviewerTestWriterRuns": false,
+    "reviewerBrowserRuns": false
+  },
+  "codeReview": [
+    "Independent textual inverse removes the new helper import and restores the original nextLinesKey expression; the entire scene.js then equals exact d9fb173 baseline bytes. All other render lifecycle, object posing, view visibility, camera, disposal and scheduling code remains unchanged.",
+    "normalizeInkSurfaceV19 is used by both the new dependency key and actual annotation builders, so explicit ground, named-object and legacy/malformed bindings have identical classification and objectId truncation semantics.",
+    "Explicit ground sampling is constant zero and inkWorldPoints returns its authored points; no object geometry is a dependency. Named-object sampling and anchored world-point transforms use only the named object, whose existence/order and actual geometry values remain in the key.",
+    "Legacy and malformed bindings use createTrackSurfaceSamplerV15, which reads only isTerrainType objects. The new fallback records all such terrain including raised/rotated cases, preserving ground-mounted threshold behavior and entry/exit when a type changes.",
+    "The key includes each support id/type/x/z/y/rotation/width/depth/height/radius/scale/physicsPosition/quaternion. These cover the actual fieldObjectDimensions, fieldQuaternion, terrainSurfaceAt, fieldSupportSurfaceAt and anchor transformations. Values are read on every call; in-place object edits are detected. Radius is additionally captured relative to the old key.",
+    "All full line definitions remain JSON-encoded in order. Points, text, anchors, style, insertion/deletion/order and bindings therefore invalidate. Adding/removing/restoring a named support invalidates; unrelated solid motion does not.",
+    "Downstream zone object models retain the independent supportGeometryKey for decal support changes. Their lineVersion now changes only for real annotation dependencies, which is sufficient for checkpoint line-layout updates. No optical sampler or contact code consumes the changed render key.",
+    "The helper is pure and adds no timers, listeners, renderer contexts or persistent resource ownership. Existing replacement/disposal and inactive-view deferral paths remain in force. This is a whole-annotation-collection key, not a claim that every relevant single-line edit now rebuilds only one mesh."
+  ],
+  "reportsRead": [
+    {
+      "path": "assets/validation/field-annotation-cache-v29.json",
+      "passed": 7,
+      "failed": 0,
+      "bindings": 12,
+      "stale": []
+    },
+    {
+      "path": "assets/validation/field-authoring-v24.json",
+      "passed": 7,
+      "failed": 0,
+      "bindings": 7,
+      "stale": []
+    },
+    {
+      "path": "assets/validation/field-decals-v23.json",
+      "passed": 12,
+      "failed": 0,
+      "bindings": 15,
+      "stale": []
+    }
+  ],
+  "qaCoverage": [
+    "Five passive movements of an unrelated can preserve actual scene mesh, geometry and material identity and do not dispose them.",
+    "Explicit-ground geometry stays equal to fresh annotation output while terrain moves, rotates or changes height.",
+    "Object-bound can marks rebuild for own position/quaternion/radius, ignore another can, and disappear/reappear with their support.",
+    "Legacy, unsupported and malformed empty-object bindings still rebuild on real ramp and raised-terrain changes.",
+    "Authored line changes/add/delete/reorder remain visible and dispose replaced geometry.",
+    "Hidden views defer the change; reactivation refreshes it; dispose removes the scheduled frame.",
+    "All 95 actual campus annotations retain mesh identity during movement of all four cans and each matches fresh actual geometry/material output; authored line JSON remains unchanged."
+  ],
+  "preservedModules": {
+    "count": 9,
+    "allByteEqualBaseline": true,
+    "paths": [
+      "src/field-surfaces-v19.js",
+      "src/track-surface-v15.js",
+      "src/field-geometry-v8.js",
+      "src/field-properties-v10.js",
+      "src/field-decal-projection-v23.js",
+      "src/field-feedback-v12.js",
+      "src/physics.js",
+      "src/line-sensor-v18.js",
+      "src/line-sensor-v19.js"
+    ]
+  },
+  "limits": [
+    "Reviewer read source, tests, reports and independently verified hashes/inverse only; existing tests were not rerun and their report writers were not invoked.",
+    "The QA harness uses real createView/annotation builders and a Canvas scene renderer, while text fillText is a boundary double. Geometry/material identity and lifecycle are covered; actual text pixel equality requires the separate native evidence.",
+    "No frame-time, browser FPS, GPU or owner hardware improvement is asserted by this source review. Native before/after package is being prepared separately.",
+    "Whole final repository gate, exact CI, source/build distribution parity, publication and owner acceptance remain controller stages."
+  ],
+  "findings": {
+    "P1": [],
+    "P2": []
+  },
+  "reviewerEdits": "This separate review receipt only."
+}

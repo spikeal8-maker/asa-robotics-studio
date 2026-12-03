@@ -1,0 +1,118 @@
+{
+  "reviewer": "/root/reviewer",
+  "reviewedAtUtc": "2026-12-03T10:41:36.860039+00:00",
+  "verdict": "HOST_P2_4_CLOSED_SCOPED_PASS",
+  "closedFinding": "HOST-P2-4",
+  "originalReview": {
+    "path": "/workspace/scratch/1433fe7b14d1/issue10-review/integrated-v29-review.json",
+    "sha256": "29c2d9a76a2aa232b351c279cce3f76f62b6401898a14dc0bba7001a2b24fb21",
+    "retainedUnchanged": true
+  },
+  "commit": "5aa19115eac51a79d34be89fd41b913075467b80",
+  "worktree": "/workspace/scratch/1433fe7b14d1/studio-final-host",
+  "bindings": [
+    {
+      "path": "src/main.js",
+      "bytes": 144934,
+      "sha256": "97109694f8b45af2c49fba6f30c8576c5da2f36a3b4a8d93c3b275de0ac202da"
+    },
+    {
+      "path": "src/observation-panels-v23.js",
+      "bytes": 25483,
+      "sha256": "da06be927238717521ac5c301c71e53fab0c346233bf664390f63f1acef9ea7a"
+    },
+    {
+      "path": "src/program-ui-v24.css",
+      "bytes": 7130,
+      "sha256": "bcdf0ea58a7f7f3bc6539d3f0a8a59fa332a2714c5dcf482cd9dafcca1e56e01"
+    },
+    {
+      "path": "qa/host-sensor-inspector-v29.test.mjs",
+      "bytes": 2591,
+      "sha256": "81540a4d3b370db63964315da7ff1a91d1344b70f8df55726ce70e929dbd74a5"
+    },
+    {
+      "path": "src/electronics-view-v14.js",
+      "bytes": 31654,
+      "sha256": "94386c537ebbb2d72b1369f27e108f6f4837b1e4a3ce4e8bc18ceb039f03e5b0"
+    },
+    {
+      "path": "src/sensor-layout-v27.js",
+      "bytes": 13460,
+      "sha256": "68f5b7e23c83dc8091888df7f70c971c1d49ea2f9f641675f073095c08ebda86"
+    },
+    {
+      "path": "src/observation-panels-v23.css",
+      "bytes": 9535,
+      "sha256": "bd38dca7a826cc4807051264cb5b3d0d1b7c45c6860098735cd21dc0f9539679"
+    },
+    {
+      "path": "assets/validation/standalone-v17.json",
+      "bytes": 81421,
+      "sha256": "5620cef05754a9b0dcf5c73f135fccf9e05b60c4f9e21c317b0f79bdffd7282a"
+    },
+    {
+      "path": "docs/execution/issue10-cloud/native/guard-journey.json",
+      "bytes": 3027,
+      "sha256": "36693590a8a4a51af5edf55be1bbd01d1ade34cfdaf6627ce29e79f1f9bf2aab"
+    },
+    {
+      "path": "docs/execution/issue10-cloud/native/spatial-electronics-1440.jpg",
+      "bytes": 199923,
+      "sha256": "6ec77f50d9212bbfdef9005bc08252a4d797757b3c0598d1c0094cde8b4ef984"
+    },
+    {
+      "path": "docs/execution/issue10-cloud/native/sensor-hud-1440.jpg",
+      "bytes": 109033,
+      "sha256": "5522bdb3697fae88b236a8b096d742162e2d7e8ae6cf7e11e465a819ad4dfb48"
+    }
+  ],
+  "codeReview": [
+    "Actual production function is renderElectronicsInspector. It now enumerates normalized layout ranges and lines, preserving their labels, exact signal roles/pins and installed part names. All displayed values use the existing production escape helper.",
+    "Per-channel connected=false and the corresponding circuit sensorConnected/lineSensorConnected flag are reflected as disconnected. Unusable layouts are marked and retain the independent assembly-issues explanation. Explicit rear channels remain A3/A4, without inventing front channel A2.",
+    "Legacy robot without explicit layout uses the same canonical getter, so the real legacy front sensor and installed front-line count are preserved. Missing sensor modules no longer produce invented connections.",
+    "Manipulator branch bypasses wheel channels and uses MANIPULATOR_PIN_MAP_V15 imported from the existing diagram: joints D3/D5/D6/D9 and gripper D10. Existing angular/parallel diagram branches share that same map; no servo/runtime mechanics changed.",
+    "Compact spatial HUD no longer suppresses every non-primary range ID. Existing compact CSS keeps these facts in a horizontal scrolling, focusable region. Expanded HUD retains its existing vertical scrolling and bounded height. Arrow icon direction follows aria-expanded; no new loop, handler or disposal resource is introduced.",
+    "New test is registered by the existing test:v29 qa/*v29.test.mjs glob and the committed surfaces entry. No gate change or gate weakening was needed."
+  ],
+  "reviewerVerification": {
+    "command": "node --test qa/host-sensor-inspector-v29.test.mjs",
+    "passed": 2,
+    "failed": 0,
+    "durationMs": 1313.804102,
+    "writerAfterHooks": false,
+    "cases": [
+      "Real actual-main inspector with five mounted PING channels, disconnection state, all line/module rows, no front-three row, all compact HUD range keys",
+      "Actual arm inspector matches shared pin mapping and excludes wheel/range rows"
+    ],
+    "sourceFilesEqualCommit": true,
+    "buildManifest": {
+      "canonicalInputs": 739,
+      "allInputsEqualExactCommit": true,
+      "sourceDigest": "0c068cae897888903c202cc4def31fd8de0ba95ffbe5892ce42760c0b000a288",
+      "htmlSha256": "5b7282b5ca02b36ed76cc5f4e2c087e6d000c0759ae8ed943ad46e3622d8af5a",
+      "htmlBytes": 12098634,
+      "payloadSha256": "5e3306583a339f0f32b2e7d07dcedfa8719754f66b70dd3b58301859cadf4ea1"
+    },
+    "currentUncommittedManifestDifference": "docs/delivery/surfaces.json adds the separate upcoming annotation-cache module/test. Frozen build source manifest matches all committed 5aa1911 inputs, rather than that later working metadata."
+  },
+  "nativeEvidence": {
+    "origin": "Controller-operated native Chromium 158.0.8127.0; reviewer read the saved JSON and independently viewed the two actual screenshots. Reviewer did not drive the browser.",
+    "guard": "Native rejected third-front-line edit still records lineCount=2, rear=2 and preservedRobot=true, errors=[].",
+    "inspector": "Native inspector records SIG D9/D10/D2/D11/A2 and line A0/A1/A3/A4; screenshot visibly agrees with the SVG and shows distinct installed range-module rows.",
+    "hud": "Native screenshot visibly shows expanded channel HUD with off-power geometric status and updated chevron. Compact completeness is proven by actual module/DOM checks, not by claiming every compact fact is simultaneously visible in the screenshot.",
+    "arm": "Reviewed actual source/shared diagram map plus actual DOM test; no fresh native manipulator journey is asserted by this closure.",
+    "persistence": "Updated build/native artifacts currently differ from commit and await controller checkpoint. This review does not assert their Git push, final CI or publication."
+  },
+  "findings": {
+    "P1": [],
+    "P2": []
+  },
+  "remainingBoundaries": [
+    "Separate upcoming render/cache fix not reviewed here",
+    "Full repository gate and exact final CI belong to the controller",
+    "Final committed Sites/archive/package parity pending",
+    "No physical touch-device, owner GPU or owner acceptance assertion"
+  ],
+  "reviewerEdits": "This separate review receipt only; no source, QA, build, state or supplied native evidence modified."
+}

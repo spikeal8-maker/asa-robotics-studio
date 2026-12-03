@@ -1,0 +1,509 @@
+{
+  "schemaVersion": 1,
+  "scope": "Bounded annotation invalidation repair; native cloud application evidence, not owner-GPU or full-release acceptance",
+  "baselineCommit": "d9fb17359346f1d61b6f3db1ae4684393ca9fe79",
+  "candidateCommit": null,
+  "candidateSourceDigest": "8d6987e36d630ead61955bff02353a94738941680fd3d437a091e0970eca88da",
+  "candidateBuild": "isolated helper+scene/QA/map build; controller combined build is separate",
+  "beforeHtml": {
+    "sha256": "b3bfda8b66ef87a0798ca4446ef1d10a4b6352c6c38e4584d4b170ac10c93642",
+    "bytes": 12096714,
+    "exactGitMainHtml": "d9fb17359346f1d61b6f3db1ae4684393ca9fe79"
+  },
+  "afterHtml": {
+    "sha256": "8fa13ad9faccc9d03bd8a32660376e32410077649ddda3b6097d49b9bea332ef",
+    "bytes": 12096758,
+    "sourceInputCount": 740,
+    "staleSourceBindings": []
+  },
+  "defect": "Changes to any solid support pose invalidated all field annotation geometry/textures. Four passive cans move in the actual 10x10 stopped scene; the 95 annotations were unnecessarily recreated although actual ink samplers do not depend on these cans.",
+  "fix": "Cache key uses exact line data plus only explicitly bound support objects and terrain required by legacy/malformed bindings. No identity caching; in-place geometry changes remain visible.",
+  "preserved": {
+    "unchangedTrackedSrcCount": 186,
+    "physicsDtSensorRatesContactsMaterialsModelsUnchanged": true,
+    "physicalStateReplayExact": true,
+    "nativeImagesExact": true,
+    "drawCountAndTriangleCountUnchanged": true
+  },
+  "qa": [
+    {
+      "path": "assets/validation/field-annotation-cache-v29.json",
+      "passed": 7,
+      "failed": 0,
+      "bindings": 12,
+      "stale": []
+    },
+    {
+      "path": "assets/validation/field-authoring-v24.json",
+      "passed": 7,
+      "failed": 0,
+      "bindings": 7,
+      "stale": []
+    },
+    {
+      "path": "assets/validation/field-decals-v23.json",
+      "passed": 12,
+      "failed": 0,
+      "bindings": 15,
+      "stale": []
+    }
+  ],
+  "counterfactual": {
+    "passed": 0,
+    "failed": 1,
+    "path": "evidence/history/before-fix/log.txt",
+    "meaningfulFailure": "unrelated motion must retain the real annotation mesh"
+  },
+  "environment": {
+    "browser": "158.0.8127.0",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "viewport": [
+      1280,
+      800
+    ],
+    "dpr": 1,
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "logicalCpus": 9,
+    "node": "v24.22.3",
+    "playwright": "1.62.1",
+    "sparticuzChromium": "158.0.0",
+    "load": [
+      {
+        "variant": "before",
+        "hostLoadStart": [
+          10.45,
+          10.83,
+          7.44
+        ],
+        "hostLoadEnd": [
+          16.33,
+          13.34,
+          9.04
+        ]
+      },
+      {
+        "variant": "after",
+        "hostLoadStart": [
+          16.33,
+          13.34,
+          9.04
+        ],
+        "hostLoadEnd": [
+          12.52,
+          12.94,
+          9.36
+        ]
+      }
+    ]
+  },
+  "livePaired": {
+    "sequence": "before then after, fresh context each, one browser; no deliberate physics/time/render substitutions",
+    "initialAuthoredExact": true,
+    "initialAuthoredSha256": "06fb4260e5a503b364303211963cf3ab240f064dc52b080e6c4c0e9d105bf29d",
+    "fullInitialIncludingProgramBankSupplement": {
+      "exact": true,
+      "programBanksExact": true,
+      "initialSha256": "1c987024664d59bc2fd72a16161f94911f8ee64c602bbab056809170b6af6593",
+      "programSha256": "8a2a67067bf848a27bbc334ccbaecd52bfc239d8e089016088b602366d7cddfb",
+      "bank": {},
+      "activeMode": "blocks"
+    },
+    "raf": [
+      {
+        "phase": "field-idle-open",
+        "before": {
+          "p50Ms": 600,
+          "p95Ms": 1350,
+          "sampleCount": 25
+        },
+        "after": {
+          "p50Ms": 250,
+          "p95Ms": 700,
+          "sampleCount": 25
+        },
+        "matchedVisibilitySizeCallsTriangles": true,
+        "cameraSnapshotsExact": true,
+        "cameraDifferences": []
+      },
+      {
+        "phase": "field-idle-closed",
+        "before": {
+          "p50Ms": 633.3000000000029,
+          "p95Ms": 783.2999999999956,
+          "sampleCount": 25
+        },
+        "after": {
+          "p50Ms": 283.40000000000146,
+          "p95Ms": 466.59999999999854,
+          "sampleCount": 25
+        },
+        "matchedVisibilitySizeCallsTriangles": true,
+        "cameraSnapshotsExact": false,
+        "cameraDifferences": [
+          {
+            "side": "before",
+            "host": "main-host",
+            "property": "cameraPosition",
+            "before": [
+              6.342830734605948,
+              15.151315819920255,
+              16.532852523775677
+            ],
+            "after": [
+              6.399374958422719,
+              15.121490458422173,
+              16.54044374169279
+            ]
+          },
+          {
+            "side": "before",
+            "host": "main-host",
+            "property": "cameraTarget",
+            "before": [
+              0,
+              0.0006862074791042029,
+              0
+            ],
+            "after": [
+              0,
+              0.001161532832508797,
+              0
+            ]
+          },
+          {
+            "side": "after",
+            "host": "main-host",
+            "property": "cameraPosition",
+            "before": [
+              5.947827967709281,
+              15.363223499822311,
+              16.484048376172836
+            ],
+            "after": [
+              5.950184208347281,
+              15.362500587842142,
+              16.485957001795086
+            ]
+          }
+        ]
+      },
+      {
+        "phase": "field-running-open",
+        "before": {
+          "p50Ms": 750,
+          "p95Ms": 1550,
+          "sampleCount": 25
+        },
+        "after": {
+          "p50Ms": 316.6000000000058,
+          "p95Ms": 516.5999999999913,
+          "sampleCount": 25
+        },
+        "matchedVisibilitySizeCallsTriangles": true,
+        "cameraSnapshotsExact": true,
+        "cameraDifferences": []
+      }
+    ],
+    "actions": [
+      {
+        "action": "orbit",
+        "beforeMs": 4110.667731000001,
+        "afterMs": 2480.244679000025
+      },
+      {
+        "action": "hideObservers",
+        "beforeMs": 6031.678739000003,
+        "afterMs": 3530.443746999983
+      },
+      {
+        "action": "openObservers",
+        "beforeMs": 8367.812055999995,
+        "afterMs": 4578.101786000014
+      },
+      {
+        "action": "code",
+        "beforeMs": 12094.275890999998,
+        "afterMs": 7333.322497999994
+      },
+      {
+        "action": "input",
+        "beforeMs": 3306.8901599999954,
+        "afterMs": 1494.1821359999885
+      },
+      {
+        "action": "field",
+        "beforeMs": 11074.757628000007,
+        "afterMs": 6804.373024
+      },
+      {
+        "action": "run",
+        "beforeMs": 8136.419594000006,
+        "afterMs": 3906.0626470000134
+      },
+      {
+        "action": "pause",
+        "beforeMs": 8232.923922999995,
+        "afterMs": 4616.331591000024
+      },
+      {
+        "action": "twice",
+        "beforeMs": 39643.24459799999,
+        "afterMs": 22037.60576300003
+      }
+    ],
+    "actionTimingBoundary": "Playwright action plus two real requestAnimationFrame acknowledgments, not isolated event handler or key latency",
+    "errors": [
+      [],
+      []
+    ]
+  },
+  "instrumentedProbe": {
+    "method": "Separate earlier native run with draw/timing wrappers; all raw results retained, including worse after values; cannot pool with uninstrumented live pair",
+    "raf": [
+      {
+        "variant": "before",
+        "phase": "idle-open",
+        "p50Ms": 333.2999999999993,
+        "p95Ms": 383.2999999999993,
+        "sampleCount": 25,
+        "objectsWithChangedPose": [
+          "campus-can",
+          "campus-sample-can-330-full",
+          "campus-sample-can-500-empty",
+          "campus-sample-can-500-full"
+        ],
+        "robotPreviewFrameDelta": 0,
+        "mainFrameDelta": 27
+      },
+      {
+        "variant": "before",
+        "phase": "idle-closed",
+        "p50Ms": 350,
+        "p95Ms": 500,
+        "sampleCount": 25,
+        "objectsWithChangedPose": [
+          "campus-can",
+          "campus-sample-can-330-full",
+          "campus-sample-can-500-empty",
+          "campus-sample-can-500-full"
+        ],
+        "robotPreviewFrameDelta": 0,
+        "mainFrameDelta": 27
+      },
+      {
+        "variant": "before",
+        "phase": "profiled-idle-closed",
+        "p50Ms": 366.6999999999971,
+        "p95Ms": 533.3000000000029,
+        "sampleCount": 25,
+        "objectsWithChangedPose": [
+          "campus-can",
+          "campus-sample-can-330-full",
+          "campus-sample-can-500-empty",
+          "campus-sample-can-500-full"
+        ],
+        "robotPreviewFrameDelta": 0,
+        "mainFrameDelta": 27
+      },
+      {
+        "variant": "before",
+        "phase": "after-orbit-closed",
+        "p50Ms": 416.70000000000437,
+        "p95Ms": 549.9000000000087,
+        "sampleCount": 25,
+        "objectsWithChangedPose": [
+          "campus-can",
+          "campus-sample-can-330-full",
+          "campus-sample-can-500-empty",
+          "campus-sample-can-500-full"
+        ],
+        "robotPreviewFrameDelta": 0,
+        "mainFrameDelta": 27
+      },
+      {
+        "variant": "after",
+        "phase": "idle-open",
+        "p50Ms": 533.2999999999956,
+        "p95Ms": 1116.5999999999985,
+        "sampleCount": 25,
+        "objectsWithChangedPose": [
+          "campus-can",
+          "campus-sample-can-330-full",
+          "campus-sample-can-500-empty",
+          "campus-sample-can-500-full"
+        ],
+        "robotPreviewFrameDelta": 0,
+        "mainFrameDelta": 27
+      },
+      {
+        "variant": "after",
+        "phase": "idle-closed",
+        "p50Ms": 416.70000000000437,
+        "p95Ms": 750,
+        "sampleCount": 25,
+        "objectsWithChangedPose": [
+          "campus-can",
+          "campus-sample-can-330-full",
+          "campus-sample-can-500-empty",
+          "campus-sample-can-500-full"
+        ],
+        "robotPreviewFrameDelta": 0,
+        "mainFrameDelta": 27
+      },
+      {
+        "variant": "after",
+        "phase": "profiled-idle-closed",
+        "p50Ms": 349.8999999999942,
+        "p95Ms": 616.6000000000058,
+        "sampleCount": 25,
+        "objectsWithChangedPose": [
+          "campus-can",
+          "campus-sample-can-330-full",
+          "campus-sample-can-500-empty",
+          "campus-sample-can-500-full"
+        ],
+        "robotPreviewFrameDelta": 0,
+        "mainFrameDelta": 27
+      },
+      {
+        "variant": "after",
+        "phase": "after-orbit-closed",
+        "p50Ms": 266.6000000000058,
+        "p95Ms": 516.6999999999971,
+        "sampleCount": 25,
+        "objectsWithChangedPose": [
+          "campus-can",
+          "campus-sample-can-330-full",
+          "campus-sample-can-500-empty",
+          "campus-sample-can-500-full"
+        ],
+        "robotPreviewFrameDelta": 0,
+        "mainFrameDelta": 27
+      }
+    ],
+    "selectedCpuSelfSamples": [
+      {
+        "functionName": "getProgramInfoLog",
+        "beforeSampledSelfMs": 334.2030000000002,
+        "afterSampledSelfMs": 0
+      },
+      {
+        "functionName": "getShaderInfoLog",
+        "beforeSampledSelfMs": 61.961,
+        "afterSampledSelfMs": 0
+      },
+      {
+        "functionName": "texSubImage2D",
+        "beforeSampledSelfMs": 251.90700000000007,
+        "afterSampledSelfMs": 0
+      },
+      {
+        "functionName": "clearRect",
+        "beforeSampledSelfMs": 149.68099999999995,
+        "afterSampledSelfMs": 0
+      },
+      {
+        "functionName": "fillText",
+        "beforeSampledSelfMs": 34.230000000000004,
+        "afterSampledSelfMs": 0
+      },
+      {
+        "functionName": "computeVertexNormals",
+        "beforeSampledSelfMs": 27.341999999999995,
+        "afterSampledSelfMs": 0
+      },
+      {
+        "functionName": "(garbage collector)",
+        "beforeSampledSelfMs": 156.15900000000002,
+        "afterSampledSelfMs": 25.424999999999994
+      },
+      {
+        "functionName": "(program)",
+        "beforeSampledSelfMs": 8509.242000000022,
+        "afterSampledSelfMs": 8792.347000000023
+      }
+    ],
+    "profileScope": "V8 1ms requested sampling interval. Sampled self time is not GPU duration; (program) cannot be attributed to GPU or JavaScript from this profile."
+  },
+  "controlledVisual": {
+    "method": "Controlled visual parity replay inside the real built application. Native gallery/language/input/Run UI is used. Automatic physics dt is held at zero only for image equality, and moving snapshots explicitly execute 120 actual fixed 1/120 steps with the active compiled UI program. This is not a performance or live-physics acceptance measurement; the separate native-pair keeps unmodified time and physics.",
+    "clarification": "120 actual physics steps receive the commands produced by the real active Python UI program; this does not assert 120 independently clocked interpreter dispatches. Automatic dt=0 holds the image snapshots only in this separate diagnostic replay. Live A/B did not hold dt.",
+    "rows": [
+      {
+        "name": "static",
+        "physicalExact": true,
+        "physicalSha256": "8778e6f3a30a71b4c214ee5e6143ab3e497795cee584f25010bd976b85136672",
+        "images": {
+          "canvas": {
+            "exactBytes": true,
+            "sha256": "9b47707bd38a355599b269f57b4a3dc0aa9d1a29a71493cdea05696dc687cbc1",
+            "bytes": 103685,
+            "before": "evidence/matched-visual/before-static-canvas.png",
+            "after": "evidence/matched-visual/after-static-canvas.png"
+          },
+          "page": {
+            "exactBytes": true,
+            "sha256": "0de30073531822758dcda1805e9f5b1f271cfdbbf677fa3ae78839796a71ef71",
+            "bytes": 275122,
+            "before": "evidence/matched-visual/before-static-page.png",
+            "after": "evidence/matched-visual/after-static-page.png"
+          }
+        },
+        "snapshotViewsEqual": true
+      },
+      {
+        "name": "moving-120-steps",
+        "physicalExact": true,
+        "physicalSha256": "347addb55187db9d1d2c95ae87772912d91e90bebbe7b2d4b1960307ead2601e",
+        "images": {
+          "canvas": {
+            "exactBytes": true,
+            "sha256": "dba1320a47aabb356660d6999b67882d6d901ded9d4b5e5db76074a7a983e128",
+            "bytes": 96498,
+            "before": "evidence/matched-visual/before-moving-120-steps-canvas.png",
+            "after": "evidence/matched-visual/after-moving-120-steps-canvas.png"
+          },
+          "page": {
+            "exactBytes": true,
+            "sha256": "7d7c68c1e74b67c0ac6aed269f8945ad760cbc19cc3e49db474f6ba51fbcccce",
+            "bytes": 273065,
+            "before": "evidence/matched-visual/before-moving-120-steps-page.png",
+            "after": "evidence/matched-visual/after-moving-120-steps-page.png"
+          }
+        },
+        "snapshotViewsEqual": true
+      }
+    ],
+    "nativeCounterDeltaAcross120StepsAndCapture": [
+      {
+        "variant": "before",
+        "delta": {
+          "fillText": 42,
+          "createShader": 6,
+          "texSubImage2D": 42
+        }
+      },
+      {
+        "variant": "after",
+        "delta": {
+          "fillText": 5,
+          "createShader": 2,
+          "texSubImage2D": 5
+        }
+      }
+    ],
+    "errors": [
+      [],
+      []
+    ]
+  },
+  "remainingLimits": [
+    "One live A/B pair and earlier instrumented pair under uncontrolled shared cloud load; no stable universal speedup or owner GPU target claimed.",
+    "Live idle-closed follows an orbit: residual camera damping differs between snapshots, despite identical native mouse input, viewport, DPR and visibility. This phase is retained and explicitly not called a strict camera-endpoint match; initial idle-open and running-open camera snapshots match exactly.",
+    "Actual stopped campus scene has passive moving cans, so it legitimately keeps main rendering; this fix does not freeze physics or suppress visible motion.",
+    "DPR1 and one perspective camera/viewport only in this extra native experiment; earlier DPR1.5/top measurements remain separate parent evidence.",
+    "Dynamic live screenshots have different elapsed physics poses; exact pixel equality belongs only to the explicitly controlled static/120-step replay.",
+    "Physical touch, owner acceptance, combined host gate/CI and publication are outside this isolated slice."
+  ],
+  "interpretation": "The unnecessary annotation/text/texture work is causally reproduced and removed with identical native images and physics state. One live sequence improved all captured frame/action medians; the earlier instrumented sequence is mixed. The retained evidence supports the bounded waste fix, not a general GPU acceleration promise."
+}
