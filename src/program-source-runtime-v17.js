@@ -13,7 +13,7 @@ import {generateProgramCodeV14,templateProgramV19,readProgramPinV17,armJointLimi
 import {enqueueArduinoSerialRx} from './asa-runtime-v17/arduino-serial-runtime.js';
 export function sendSourceSerialV29(state,text){
   const ctx=contexts.get(state),serial=ctx?.runtime?.serial;
-  if(!serial?.begun||ctx.done||ctx.error||serial.rx.length+new TextEncoder().encode(text).length>256)return false;
+  if(!serial?.begun||ctx.done||ctx.error||(serial.rx?.length||0)+new TextEncoder().encode(text).length>256)return false;
   ctx.runtime.serial=enqueueArduinoSerialRx(serial,Math.round(ctx.clock*1e6),text);
   return true;
 }

@@ -134,8 +134,8 @@ export function createScratchWorkspaceV15(host,options={}){
     const top=align==='start'?24-bounds.top*workspace.scale:blockHeight*workspace.scale>height-62?24-bounds.top*workspace.scale:height/2-(bounds.top+bounds.bottom)*workspace.scale/2;
     workspace.scroll(left,top);
   }
-  function togglePalette(){paletteVisible=!paletteVisible;workspace.getFlyout()?.setVisible(paletteVisible);resize();return paletteVisible;}
-  function openCategory(next){const changed=category!==next;paletteVisible=true;if(changed)setCategory(next);else workspace.getFlyout()?.setVisible(true);resize();}
+  function togglePalette(){paletteVisible=!paletteVisible;workspace.getFlyout()?.setVisible(paletteVisible);options.onPaletteState?.({visible:paletteVisible,width:paletteWidth,scale:paletteScale});resize();return paletteVisible;}
+  function openCategory(next){const changed=category!==next;paletteVisible=true;if(changed)setCategory(next);else workspace.getFlyout()?.setVisible(true);options.onPaletteState?.({visible:true,width:paletteWidth,scale:paletteScale});resize();}
   function resetZoom(event){if(event.target instanceof Element&&event.target.closest('.blocklyZoomReset')){event.preventDefault();event.stopPropagation();fit();}}
   host.addEventListener('pointerdown',resetZoom,true);
   host.addEventListener('pointerdown',gesture,true);host.addEventListener('keydown',gesture,true);

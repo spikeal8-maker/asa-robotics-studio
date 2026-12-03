@@ -84,3 +84,9 @@
 .ps-serial-input { display:flex; gap:4px; padding:2px 6px }
 .ps-serial-input input { min-width:0; flex:1 }
 [data-serial-feedback] { font-size:11px; padding-inline:6px }
+
+body[data-active-tab=program] .toolbar-left:has([data-program-toolbar-slot]) { flex:1 1 0; min-width:0; overflow-x:auto; }
+[data-program-toolbar-slot] { display:flex; align-items:center; flex:0 0 auto; }
+[data-program-toolbar-slot] .ps-toolbar { display:flex; align-items:center; justify-content:flex-start; gap:4px; background:transparent; padding:0; border:0 }
+[data-program-toolbar-slot] .ps-toolbar-spacer { display:none }
+[data-program-toolbar-slot] .ps-toolbar [hidden] { display:none }
