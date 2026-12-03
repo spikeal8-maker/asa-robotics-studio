@@ -50,8 +50,9 @@ export function sensorObservationSnapshotV26(state={},compact=false){
     for(const channel of layout.ranges){
       if(compact&&channel.id!==layout.primaryRangeId)continue;
       const sample=sensorRangeReadingV27(state,channel.id);
-      facts.push(reading(channel.id,'Д '+channel.label,sample.distanceCm,'см',channel.label+' · '+channel.id+' · '+channel.part+' · '+Object.entries(channel.pins).map(([name,pin])=>name+' '+pin).join(', '),{digits:1,reason:sample.available?'':'Нет показания модели ('+sample.reason+').'}));
+      facts.push(reading(channel.id,'Д '+channel.label,sample.distanceCm,'см',(sample.powered?'':'Питание выключено; расстояние вычислено геометрически. ')+channel.label+' · '+channel.id+' · '+channel.part+' · '+Object.entries(channel.pins).map(([name,pin])=>name+' '+pin).join(', '),{digits:1,reason:sample.available?'':'Нет показания модели ('+sample.reason+').'}));
     }
+    if(!powered)facts.push(item('distance-model-status','Д: модель · пит. выкл.','Питание приводов выключено. Расстояния вычисляет геометрическая модель Studio.','attention'));
   }else if(caps.distance){
     const disconnected=!arm&&(state.circuit?.sensorConnected===false||robot.sensor===false||sim.sensorConnected===false);
     const distance=arm?sim.manipulatorSensors?.distanceCm:typeof sim.distance==='number'?sim.distance*100:null;

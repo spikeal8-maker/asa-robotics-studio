@@ -1,4 +1,4 @@
-import {getSensorLayoutV27} from './sensor-layout-v27.js';
+import {SENSOR_SIDE_LABELS_V27,SENSOR_SIDES_V27,getSensorLayoutV27} from './sensor-layout-v27.js';
 /* Native Scratch Blocks 2.1.19, the exact engine used by ASA Lab. Theme,
  * definitions, shadows and Arduino connection semantics are copied unchanged
  * from the owner-authored source identified in assets/asa-lab-v15/provenance. */
@@ -38,8 +38,17 @@ export function registerRobotScratchBlocksV15(){
   function fieldRobot(field){
     const w=field.getSourceBlock()?.workspace;return w?.asaRobotV20||w?.targetWorkspace?.asaRobotV20;
   }
-  function rangeChoices(){const robot=fieldRobot(this);return [['Основной','primary'],...(robot?.sensorLayoutV27?getSensorLayoutV27(robot).ranges.map(c=>[c.label,c.id]):[])];}
-  function lineChoices(){const robot=fieldRobot(this);return robot?.sensorLayoutV27&&getSensorLayoutV27(robot).lines.length?getSensorLayoutV27(robot).lines.map(c=>[c.label,String(c.index)]):[['слева','0'],['справа','1'],['третий','2']];}
+  function rangeChoices(){
+    const robot=fieldRobot(this),active=new Set(getSensorLayoutV27(robot||{}).ranges.map(c=>c.id));
+    return [['Основной','primary'],...SENSOR_SIDES_V27.flatMap(side=>[1,2].map(n=>{
+      const id='range-'+side+'-'+n;
+      return [SENSOR_SIDE_LABELS_V27[side]+' '+n+(active.has(id)?'':' · не установлен'),id];
+    }))];
+  }
+  function lineChoices(){
+    const robot=fieldRobot(this),active=new Set(getSensorLayoutV27(robot||{}).lines.map(c=>c.index));
+    return ['спереди слева','спереди справа','спереди третий','сзади слева','сзади справа'].map((name,i)=>[name+(active.has(i)?'':' · не установлен'),String(i)]);
+  }
   const slot=name=>({type:'input_value',name,check:'Number'});
   const statement=(type,message0,args0=[],style='motion',tooltip='')=>({type,message0,args0,previousStatement:null,nextStatement:null,inputsInline:true,style,tooltip});
   ScratchBlocks.common.defineBlocksWithJsonArray([

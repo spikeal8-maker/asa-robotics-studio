@@ -1,7 +1,7 @@
 {
   "revision": 20,
   "suite": "catalog-render",
-  "passed": 8,
+  "passed": 9,
   "failed": 0,
   "checks": [
     {
@@ -10,6 +10,10 @@
     },
     {
       "name": "catalogue balls receive a bounded supersampled image even on a 1x display and stop when hidden",
+      "passed": true
+    },
+    {
+      "name": "ordinary and inverted track tiles keep a white surround while only their model rotates",
       "passed": true
     },
     {
@@ -72,6 +76,72 @@
           200
         ],
         "maximumPixels": 80000
+      }
+    ],
+    "tileSurround": [
+      {
+        "id": "tile-straight-inverse",
+        "mini": true,
+        "backgroundRgba": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "tileColor": "#27323d",
+        "lineColor": "#ffffff",
+        "width": 0.3,
+        "depth": 0.3,
+        "height": 0.001,
+        "mass": 0.025
+      },
+      {
+        "id": "tile-straight",
+        "mini": true,
+        "backgroundRgba": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "tileColor": "#fafaf6",
+        "lineColor": "#252d3d",
+        "width": 0.3,
+        "depth": 0.3,
+        "height": 0.001,
+        "mass": 0.025
+      },
+      {
+        "id": "tile-straight-inverse",
+        "mini": false,
+        "backgroundRgba": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "tileColor": "#27323d",
+        "lineColor": "#ffffff",
+        "width": 0.3,
+        "depth": 0.3,
+        "height": 0.001,
+        "mass": 0.025
+      },
+      {
+        "id": "tile-straight",
+        "mini": false,
+        "backgroundRgba": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "tileColor": "#fafaf6",
+        "lineColor": "#252d3d",
+        "width": 0.3,
+        "depth": 0.3,
+        "height": 0.001,
+        "mass": 0.025
       }
     ],
     "channelContinuity": [
@@ -478,7 +548,7 @@
     }
   },
   "sourceSha256": {
-    "src/component-preview.js": "0ff6d1d1683dae7b0721c0bbbc1212c79f722f578402ff296d4a21909cc2f950",
+    "src/component-preview.js": "c9559f7bd559c5a4fd7e26912e2dc88bcfe88089c144642f87f858ed70b8a65a",
     "src/canvas-renderer.js": "ca57509966b2e2fa72350af3a445e8997789dfc29bf20bb37a3ed0384a1cd4cc",
     "src/catalog-visual-v20.js": "9c209a6321e175098ff23179b63f724204c976fc56809503ead3c903b0b7935c",
     "src/field-appearance-v11.js": "e211d75b67535aa3d060239a6f79c37d4954fbd09c099c7dbded4add1c1946c9",
@@ -488,13 +558,13 @@
     "src/field-geometry-v8.js": "569beb24b86669fe7ac11c7f2fbb69c405e351e97193f895bdf2081305d87c9e",
     "src/field-runtime-v9.js": "55613741a80d1b408a653b345274b3ca63ea3487216f78960b9fdff26a95c703",
     "src/field-interaction-v10.js": "534df448ff54f0e875c2660fceefb747f4ba2a71b01ae5d160679f4196740b0f",
-    "src/scene.js": "ad876f096b1329508f20ef9483748250148478c9fe40b16d4f4cb8fc736c6a45",
+    "src/scene.js": "3c76b4c245c9870fba8baa6fbdceaf6637cd3f0a64c39944fcd8fa7834926e4c",
     "src/model-edges.js": "c1f2af9a2d582b4e337d5e3d8047359654299eaf6ab0647a83cece4256c968d7",
     "src/render-detail-v15.js": "07b13dcf4ead5fe9f749cd5631aa9d32bf4ec97b88f5be7ac1566a02a03a7e7a",
-    "src/robot-model.js": "9a9f02877c15a24eb926ccac291609b2f69aa73c7c4ae73e2980639fbf3b0410",
+    "src/robot-model.js": "75831dccae7dae025e4d35d11892debf8f368f355e92454cc50ff799395cb528",
     "src/robot-presets-v14.js": "7cc645041e653d6482feb172f7d8729ae085c2422c3458abf244bf6335a59b62",
     "qa/dom-harness-v16.mjs": "c44acd188a8e5a1c34cacf6edd150f3a5e2cd3d388a801f90bd3dd33c96260cf",
-    "qa/catalog-render-v20.test.mjs": "b4338f0ff7bd4c0d916d1b752c0ef147a0cef72a21540cb840d433e22699bd1e"
+    "qa/catalog-render-v20.test.mjs": "1b4bccc1bbf174080a185cdd3afc49012c82746a5c11a8316430c7b21cf55674"
   },
   "staleSources": [],
   "scope": "Actual software texture minification, bounded catalogue supersampling/lifecycle, basketball seam continuity at three orientations, book solids, physical foam cube dimensions/mass and normalization, and unsnapped floor projection through the production view. Native browser visual acceptance, WebGL depth behaviour and physical-device performance are separate checks.",

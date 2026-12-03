@@ -1,0 +1,46 @@
+{
+  "review": "Issue10 UI12 track catalogue surround",
+  "reviewer": "independent /root/reviewer",
+  "verdict": "SCOPED_PASS",
+  "baseCommit": "11486eb7c330e024f7f1529a28f70ba8bc7d23bf",
+  "handoffSha256": "f3ff400e9f5363702083abbebfe20578df37cb72ed4805baa28cc0eab95ba7ba",
+  "manifestSha256": "106bad03fb97fbd3e4e77710325d169b72ec2a4f04b782a344f9db048f5b0a03",
+  "bindings": [
+    {
+      "path": "src/component-preview.js",
+      "sha256": "c9559f7bd559c5a4fd7e26912e2dc88bcfe88089c144642f87f858ed70b8a65a",
+      "bytes": 14458
+    },
+    {
+      "path": "qa/catalog-render-v20.test.mjs",
+      "sha256": "1b4bccc1bbf174080a185cdd3afc49012c82746a5c11a8316430c7b21cf55674",
+      "bytes": 16883
+    },
+    {
+      "path": "assets/validation/catalog-render-v20.json",
+      "sha256": "83c0500c319f6bf772a52f8346eff2170aa0fa22d99045923822f221e37781fb",
+      "bytes": 13925
+    }
+  ],
+  "checks": {
+    "singleSourceHunkInverseMatchesBase": true,
+    "report": {
+      "passed": 9,
+      "failed": 0,
+      "bindings": 17
+    },
+    "evidenceFiles": 10,
+    "artifactMismatches": [],
+    "reviewerReranTests": false
+  },
+  "assessment": [
+    "White background applies only to track preview scenes; catalog material/line color, robot/field mechanics, scale, dimensions, mass and optical behavior remain untouched.",
+    "Added QA uses actual catalog-specific tile factory, reads four real software-rendered corner pixels for normal/inverted tiles across mini/full and iso/top/side, verifies model rotation while background stays white, retains all prior assertions and tests non-track/hidden/dispose behavior.",
+    "Historical wrong-factory assertion failure is retained, distinguished from adjacent 12 PASS and final catalog 9/9."
+  ],
+  "findings": [],
+  "limits": [
+    "CPU canvas deterministic test is not real browser/native touch.",
+    "Combined catalogue UI journey, final exact-source gates/CI and release remain controller work."
+  ]
+}

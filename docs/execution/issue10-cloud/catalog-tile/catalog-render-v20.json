@@ -1,0 +1,573 @@
+{
+  "revision": 20,
+  "suite": "catalog-render",
+  "passed": 9,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "subpixel surface grain is minified instead of turning into moving black and white pixels",
+      "passed": true
+    },
+    {
+      "name": "catalogue balls receive a bounded supersampled image even on a 1x display and stop when hidden",
+      "passed": true
+    },
+    {
+      "name": "ordinary and inverted track tiles keep a white surround while only their model rotates",
+      "passed": true
+    },
+    {
+      "name": "basketball channels remain continuous over the differently triangulated shell",
+      "passed": true
+    },
+    {
+      "name": "book fore edges are a continuous paper block without five raised dark ribs",
+      "passed": true
+    },
+    {
+      "name": "the 3 cm foam cube sits between the 2 and 5 cm cubes with its own colour and exact physical mass",
+      "passed": true
+    },
+    {
+      "name": "foam miniatures preserve the visible 2, 3 and 5 cm size progression in their actual raster images",
+      "passed": true
+    },
+    {
+      "name": "closer field miniatures remain inside their cards in every standard orientation",
+      "passed": true
+    },
+    {
+      "name": "pointer sensors project continuously to the floor without editor grid snapping or prop support height",
+      "passed": true
+    }
+  ],
+  "measurements": {
+    "textureMinification": {
+      "unfilteredRange": [
+        0,
+        255
+      ],
+      "filteredRange": [
+        188,
+        188
+      ]
+    },
+    "previewBacking": [
+      {
+        "id": "ball-basketball-7",
+        "css": [
+          144,
+          100
+        ],
+        "backing": [
+          288,
+          200
+        ],
+        "maximumPixels": 80000
+      },
+      {
+        "id": "ball-football-5",
+        "css": [
+          144,
+          100
+        ],
+        "backing": [
+          288,
+          200
+        ],
+        "maximumPixels": 80000
+      }
+    ],
+    "tileSurround": [
+      {
+        "id": "tile-straight-inverse",
+        "mini": true,
+        "backgroundRgba": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "tileColor": "#27323d",
+        "lineColor": "#ffffff",
+        "width": 0.3,
+        "depth": 0.3,
+        "height": 0.001,
+        "mass": 0.025
+      },
+      {
+        "id": "tile-straight",
+        "mini": true,
+        "backgroundRgba": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "tileColor": "#fafaf6",
+        "lineColor": "#252d3d",
+        "width": 0.3,
+        "depth": 0.3,
+        "height": 0.001,
+        "mass": 0.025
+      },
+      {
+        "id": "tile-straight-inverse",
+        "mini": false,
+        "backgroundRgba": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "tileColor": "#27323d",
+        "lineColor": "#ffffff",
+        "width": 0.3,
+        "depth": 0.3,
+        "height": 0.001,
+        "mass": 0.025
+      },
+      {
+        "id": "tile-straight",
+        "mini": false,
+        "backgroundRgba": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "tileColor": "#fafaf6",
+        "lineColor": "#252d3d",
+        "width": 0.3,
+        "depth": 0.3,
+        "height": 0.001,
+        "mass": 0.025
+      }
+    ],
+    "channelContinuity": [
+      {
+        "rotation": 0,
+        "missing": 0
+      },
+      {
+        "rotation": 0.65,
+        "missing": 0
+      },
+      {
+        "rotation": 1.5707963267948966,
+        "missing": 0
+      }
+    ],
+    "channelNegativeControlMissing": 17,
+    "books": [
+      {
+        "id": "book-a4",
+        "raisedPageRibs": 0,
+        "coverSize": [
+          0.20999999344348907,
+          0.296999990940094
+        ],
+        "physicalSize": [
+          0.21,
+          0.297,
+          0.012
+        ]
+      },
+      {
+        "id": "book-pocket",
+        "raisedPageRibs": 0,
+        "coverSize": [
+          0.10499999672174454,
+          0.16500000655651093
+        ],
+        "physicalSize": [
+          0.105,
+          0.165,
+          0.026
+        ]
+      },
+      {
+        "id": "book-ozhegov",
+        "raisedPageRibs": 0,
+        "coverSize": [
+          0.12999999523162842,
+          0.20499999821186066
+        ],
+        "physicalSize": [
+          0.13,
+          0.205,
+          0.06
+        ]
+      },
+      {
+        "id": "book-a5",
+        "raisedPageRibs": 0,
+        "coverSize": [
+          0.14800000190734863,
+          0.20999999344348907
+        ],
+        "physicalSize": [
+          0.148,
+          0.21,
+          0.018
+        ]
+      }
+    ],
+    "cubes": [
+      {
+        "id": "foam-20",
+        "width": 0.02,
+        "depth": 0.02,
+        "height": 0.02,
+        "mass": 0.00028000000000000003,
+        "material": "foam",
+        "color": "#e4ad98"
+      },
+      {
+        "id": "foam-30",
+        "width": 0.03,
+        "depth": 0.03,
+        "height": 0.03,
+        "mass": 0.000945,
+        "material": "foam",
+        "color": "#8cbcd9"
+      },
+      {
+        "id": "foam-50",
+        "width": 0.05,
+        "depth": 0.05,
+        "height": 0.05,
+        "mass": 0.004375000000000001,
+        "material": "foam",
+        "color": "#abd8cf"
+      }
+    ],
+    "cubeMiniatureBounds": {
+      "css": [
+        144,
+        100
+      ],
+      "backing": [
+        288,
+        200
+      ],
+      "rendered": [
+        {
+          "id": "foam-20",
+          "left": 113,
+          "top": 69,
+          "right": 174,
+          "bottom": 133,
+          "width": 62,
+          "height": 65
+        },
+        {
+          "id": "foam-30",
+          "left": 97,
+          "top": 55,
+          "right": 189,
+          "bottom": 151,
+          "width": 93,
+          "height": 97
+        },
+        {
+          "id": "foam-50",
+          "left": 64,
+          "top": 29,
+          "right": 221,
+          "bottom": 189,
+          "width": 158,
+          "height": 161
+        }
+      ]
+    },
+    "fieldMiniatureBounds": {
+      "css": [
+        144,
+        100
+      ],
+      "backing": [
+        288,
+        200
+      ],
+      "rendered": [
+        {
+          "id": "block-wood",
+          "orientation": "iso",
+          "left": 76,
+          "top": 24,
+          "right": 219,
+          "bottom": 190,
+          "width": 144,
+          "height": 167
+        },
+        {
+          "id": "block-wood",
+          "orientation": "front",
+          "left": 76,
+          "top": 34,
+          "right": 211,
+          "bottom": 168,
+          "width": 136,
+          "height": 135
+        },
+        {
+          "id": "block-wood",
+          "orientation": "top",
+          "left": 69,
+          "top": 62,
+          "right": 218,
+          "bottom": 137,
+          "width": 150,
+          "height": 76
+        },
+        {
+          "id": "block-wood",
+          "orientation": "side",
+          "left": 106,
+          "top": 29,
+          "right": 181,
+          "bottom": 176,
+          "width": 76,
+          "height": 148
+        },
+        {
+          "id": "wall-board",
+          "orientation": "iso",
+          "left": 82,
+          "top": 48,
+          "right": 225,
+          "bottom": 164,
+          "width": 144,
+          "height": 117
+        },
+        {
+          "id": "wall-board",
+          "orientation": "front",
+          "left": 57,
+          "top": 65,
+          "right": 230,
+          "bottom": 134,
+          "width": 174,
+          "height": 70
+        },
+        {
+          "id": "wall-board",
+          "orientation": "top",
+          "left": 50,
+          "top": 93,
+          "right": 237,
+          "bottom": 106,
+          "width": 188,
+          "height": 14
+        },
+        {
+          "id": "wall-board",
+          "orientation": "side",
+          "left": 136,
+          "top": 60,
+          "right": 151,
+          "bottom": 150,
+          "width": 16,
+          "height": 91
+        },
+        {
+          "id": "book-ozhegov",
+          "orientation": "iso",
+          "left": 50,
+          "top": 51,
+          "right": 226,
+          "bottom": 172,
+          "width": 177,
+          "height": 122
+        },
+        {
+          "id": "book-ozhegov",
+          "orientation": "front",
+          "left": 83,
+          "top": 76,
+          "right": 204,
+          "bottom": 133,
+          "width": 122,
+          "height": 58
+        },
+        {
+          "id": "book-ozhegov",
+          "orientation": "top",
+          "left": 92,
+          "top": 19,
+          "right": 195,
+          "bottom": 180,
+          "width": 104,
+          "height": 162
+        },
+        {
+          "id": "book-ozhegov",
+          "orientation": "side",
+          "left": 56,
+          "top": 76,
+          "right": 231,
+          "bottom": 128,
+          "width": 176,
+          "height": 53
+        },
+        {
+          "id": "book-a4",
+          "orientation": "iso",
+          "left": 49,
+          "top": 65,
+          "right": 229,
+          "bottom": 154,
+          "width": 181,
+          "height": 90
+        },
+        {
+          "id": "book-a4",
+          "orientation": "front",
+          "left": 76,
+          "top": 93,
+          "right": 211,
+          "bottom": 109,
+          "width": 136,
+          "height": 17
+        },
+        {
+          "id": "book-a4",
+          "orientation": "top",
+          "left": 90,
+          "top": 24,
+          "right": 197,
+          "bottom": 175,
+          "width": 108,
+          "height": 152
+        },
+        {
+          "id": "book-a4",
+          "orientation": "side",
+          "left": 56,
+          "top": 94,
+          "right": 231,
+          "bottom": 107,
+          "width": 176,
+          "height": 14
+        },
+        {
+          "id": "arch-garage",
+          "orientation": "iso",
+          "left": 71,
+          "top": 34,
+          "right": 227,
+          "bottom": 183,
+          "width": 157,
+          "height": 150
+        },
+        {
+          "id": "arch-garage",
+          "orientation": "front",
+          "left": 64,
+          "top": 48,
+          "right": 223,
+          "bottom": 153,
+          "width": 160,
+          "height": 106
+        },
+        {
+          "id": "arch-garage",
+          "orientation": "top",
+          "left": 60,
+          "top": 65,
+          "right": 227,
+          "bottom": 134,
+          "width": 168,
+          "height": 70
+        },
+        {
+          "id": "arch-garage",
+          "orientation": "side",
+          "left": 106,
+          "top": 43,
+          "right": 181,
+          "bottom": 164,
+          "width": 76,
+          "height": 122
+        },
+        {
+          "id": "ramp-30",
+          "orientation": "iso",
+          "left": 52,
+          "top": 62,
+          "right": 234,
+          "bottom": 158,
+          "width": 183,
+          "height": 97
+        },
+        {
+          "id": "ramp-30",
+          "orientation": "front",
+          "left": 64,
+          "top": 91,
+          "right": 223,
+          "bottom": 112,
+          "width": 160,
+          "height": 22
+        },
+        {
+          "id": "ramp-30",
+          "orientation": "top",
+          "left": 78,
+          "top": 33,
+          "right": 209,
+          "bottom": 163,
+          "width": 132,
+          "height": 131
+        },
+        {
+          "id": "ramp-30",
+          "orientation": "side",
+          "left": 64,
+          "top": 91,
+          "right": 223,
+          "bottom": 112,
+          "width": 160,
+          "height": 22
+        }
+      ]
+    },
+    "pointerProjection": {
+      "floor": [
+        0.1907521620599157,
+        0,
+        0.15733557740425563
+      ],
+      "placement": [
+        0.17640960583744464,
+        0.3,
+        0.14550588578884294
+      ],
+      "subpixelDistance": 0.0013923515478829196
+    }
+  },
+  "sourceSha256": {
+    "src/component-preview.js": "c9559f7bd559c5a4fd7e26912e2dc88bcfe88089c144642f87f858ed70b8a65a",
+    "src/canvas-renderer.js": "ca57509966b2e2fa72350af3a445e8997789dfc29bf20bb37a3ed0384a1cd4cc",
+    "src/catalog-visual-v20.js": "9c209a6321e175098ff23179b63f724204c976fc56809503ead3c903b0b7935c",
+    "src/field-appearance-v11.js": "e211d75b67535aa3d060239a6f79c37d4954fbd09c099c7dbded4add1c1946c9",
+    "src/field-palette-v12.js": "b6eec2d417d928859ca22213c7d1e9aef5e821b2a24554e27a2ac884572750c7",
+    "src/field-catalog-v9.js": "86d80780100e815d1d58c0e24185e95b7b1f01784922a7934631551fdcf9ca93",
+    "src/field-properties-v10.js": "843654b7a6c7c2998bb524d2078938bc5bc1f1df4be237e76e7c766c658772f0",
+    "src/field-geometry-v8.js": "569beb24b86669fe7ac11c7f2fbb69c405e351e97193f895bdf2081305d87c9e",
+    "src/field-runtime-v9.js": "55613741a80d1b408a653b345274b3ca63ea3487216f78960b9fdff26a95c703",
+    "src/field-interaction-v10.js": "534df448ff54f0e875c2660fceefb747f4ba2a71b01ae5d160679f4196740b0f",
+    "src/scene.js": "3c76b4c245c9870fba8baa6fbdceaf6637cd3f0a64c39944fcd8fa7834926e4c",
+    "src/model-edges.js": "c1f2af9a2d582b4e337d5e3d8047359654299eaf6ab0647a83cece4256c968d7",
+    "src/render-detail-v15.js": "07b13dcf4ead5fe9f749cd5631aa9d32bf4ec97b88f5be7ac1566a02a03a7e7a",
+    "src/robot-model.js": "75831dccae7dae025e4d35d11892debf8f368f355e92454cc50ff799395cb528",
+    "src/robot-presets-v14.js": "7cc645041e653d6482feb172f7d8729ae085c2422c3458abf244bf6335a59b62",
+    "qa/dom-harness-v16.mjs": "c44acd188a8e5a1c34cacf6edd150f3a5e2cd3d388a801f90bd3dd33c96260cf",
+    "qa/catalog-render-v20.test.mjs": "1b4bccc1bbf174080a185cdd3afc49012c82746a5c11a8316430c7b21cf55674"
+  },
+  "staleSources": [],
+  "scope": "Actual software texture minification, bounded catalogue supersampling/lifecycle, basketball seam continuity at three orientations, book solids, physical foam cube dimensions/mass and normalization, and unsnapped floor projection through the production view. Native browser visual acceptance, WebGL depth behaviour and physical-device performance are separate checks.",
+  "browserLayoutTest": false,
+  "physicalDeviceTest": false
+}

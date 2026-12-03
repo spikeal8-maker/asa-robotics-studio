@@ -40,3 +40,15 @@ test('closing the editor while a clipboard write resolves or rejects is safe',as
   finally{if(previous)Object.defineProperty(navigator,'clipboard',previous);else delete navigator.clipboard;dom.window.close();}
  }
 });
+
+for(const control of ['simple','arduino'])for(const mode of ['python','cpp']){
+ test('help example executes in '+control+' '+mode,async()=>{
+  const {serialEchoExampleV29}=await import('../src/program-code-reference-v17.js');
+  const robot={parts:{}},program=normalizeProgramV14({mode,control}),state={robot,program,circuit:{},sim:{time:0,running:true}};
+  program.codeDrafts[programCodeKeyV17(program,robot)]={text:serialEchoExampleV29(mode),generatedFrom:''};
+  const tick=()=>{state.sim.time+=.01;assert.equal(stepSourceProgramV17(state,.01).error,null);};
+  tick();assert.equal(sendSourceSerialV29(state,'A\n'),true);
+  for(let n=0;n<15;n++)tick();
+  assert.deepEqual(state.sim.programRuntime.serial,['42','65','10']);
+ });
+}

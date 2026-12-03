@@ -13,7 +13,7 @@ function inspectProposal(robot,proposal){
 }
 function previewMarkup(proposal){
   const ranges=proposal.layout?.ranges||[],rear=proposal.layout?.rearLineCount||0;
-  const rows=ranges.map(channel=>`<li><b>${esc(SENSOR_SIDE_LABELS_V27[channel.id.split('-')[1]]||channel.id)} ${esc(channel.id.split('-').at(-1))}</b> · ${channel.part==='sensor-ping3'?'PING)))':'HC-SR04'} · ${Object.entries(channel.pins).map(([role,pin])=>`${esc(role.toUpperCase())} ${esc(pinLabel(pin))}`).join(' / ')}</li>`).join('');
+  const rows=ranges.map(channel=>`<li><b>${esc(SENSOR_SIDE_LABELS_V27[channel.id.split('-')[1]]||channel.id)} ${esc(channel.id.split('-').at(-1))}</b> · ${channel.part==='sensor-ping3'?'PING)))':'HC-SR04'} · ${Object.entries(channel.pins).map(([role,pin])=>`${esc(role==='signal'?'SIG':role.toUpperCase())} ${esc(pinLabel(pin))}`).join(' / ')}${channel.connected===false?' · отключён':''}</li>`).join('');
   const issues=proposal.issues.map(issue=>`<li class="${issue.severity==='error'?'sensor-layout-error':'sensor-layout-warning'}">${esc(issue.message)}</li>`).join('');
   return `<p><b>${proposal.valid?'Размещение проверено в модели':'Размещение требует исправления'}</b></p><ul>${rows||'<li>Дальномеры не установлены.</li>'}${rear?`<li>Задняя линия: ${rear===1?'A3':'A3 / A4'}. Передние каналы сохраняют свои номера.</li>`:''}</ul>${issues?`<ul aria-label="Результат проверки размещения">${issues}</ul>`:''}<p class="muted">5 В и общая земля — фиксированная логическая схема Studio. Проверка габаритов не подтверждает изготовление, прочность крепления или калибровку настоящего датчика.</p>`;
 }
@@ -32,7 +32,9 @@ export function readSensorLayoutProposalV29(container,robot={}){
   if(!host)return {layout:null,valid:false,issues:[{code:'missing-controls',severity:'error',ids:[],message:'Панель размещения датчиков закрыта.'}],mountCheck:null};
   const selectors=[...SENSOR_SIDES_V27.map(side=>`[data-sensor-range-count="${side}"]`),'[data-sensor-range-part]','[data-sensor-rear-line-count]'];
   if(selectors.some(selector=>!host.querySelector(selector)))return {layout:null,valid:false,issues:[{code:'missing-controls',severity:'error',ids:[],message:'Панель размещения датчиков неполна. Откройте её заново.'}],mountCheck:null};
-  const rangeCounts=Object.fromEntries(SENSOR_SIDES_V27.map(side=>[side,Number(host.querySelector(`[data-sensor-range-count="${side}"]`).value)])),part=host.querySelector('[data-sensor-range-part]').value,rearLineCount=Number(host.querySelector('[data-sensor-rear-line-count]').value);
+  const countValues=SENSOR_SIDES_V27.map(side=>host.querySelector(`[data-sensor-range-count="${side}"]`).value),part=host.querySelector('[data-sensor-range-part]').value,rearValue=host.querySelector('[data-sensor-rear-line-count]').value;
+  if([...countValues,rearValue].some(value=>!['0','1','2'].includes(value))||!['mixed','sensor-hcsr04','sensor-ping3'].includes(part))return {layout:null,valid:false,issues:[{code:'invalid-controls',severity:'error',ids:[],message:'Выберите допустимое число и тип датчиков.'}],mountCheck:null};
+  const rangeCounts=Object.fromEntries(SENSOR_SIDES_V27.map((side,index)=>[side,Number(countValues[index])])),rearLineCount=Number(rearValue);
   return inspectProposal(robot,makeSensorLayoutV27(robot,{rangeCounts,...(part==='mixed'?{}:{rangePart:part}),rearLineCount}));
 }
 export function refreshSensorLayoutProposalV29(container,robot={}){

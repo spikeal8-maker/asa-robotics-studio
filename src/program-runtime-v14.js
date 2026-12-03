@@ -244,7 +244,11 @@ function evaluate(expr,ctx,state){
     case 'robot_pointer_x':return readManipulatorInputV20(state,'pointerX');
     case 'robot_pointer_y':return readManipulatorInputV20(state,'pointerY');
     case 'robot_distance':case 'asa_ultrasonic':{
-      if(expr.type==='robot_distance'&&state.robot?.manipulator)return readManipulatorInputV20(state,'distance');
+      if(expr.type==='robot_distance'&&state.robot?.manipulator){
+        if(f.CHANNEL&&f.CHANNEL!=='primary')throw Error('Для манипулятора выберите штатный дальномер.');
+        return readManipulatorInputV20(state,'distance');
+      }
+      if(expr.type==='robot_distance'&&!state.robot?.sensorLayoutV27&&f.CHANNEL&&f.CHANNEL!=='primary'&&f.CHANNEL!=='range-front-1')throw Error('Выбранный дальномер не установлен.');
       if(state.robot?.sensorLayoutV27){
         const trig=expr.type==='asa_ultrasonic'?normalizeSensorPinV27(get('TRIG')):null;
         const signal=trig&&sensorRangePinChannelV27(state.robot,trig);
@@ -367,7 +371,7 @@ function codeExpression(expr,python=false,simple=false,spatial=false){if(!expr)r
     case 'robot_pointer_available':return python?'input.pointer_available()':'input.pointerAvailable()';
     case 'robot_pointer_x':return python?'input.pointer_x()':'input.pointerX()';
     case 'robot_pointer_y':return python?'input.pointer_y()':'input.pointerY()';
-    case 'robot_distance':return distanceProgramCodeV29(f.CHANNEL,python);
+    case 'robot_distance':return distanceProgramCodeV29(!spatial&&f.CHANNEL==='range-front-1'?undefined:f.CHANNEL,python);
     case 'robot_reflectance':return lineProgramCodeV29(f.INDEX??0,'reflection',python);
     case 'robot_line':return lineProgramCodeV29(f.INDEX??0,'line',python);
     case 'robot_motor_angle':case 'robot_motor_turns':case 'robot_motor_power':{const side=String(f.MOTOR||'').toLowerCase();if(!['left','right'].includes(side))throw Error('Выберите левый или правый мотор');const name={robot_motor_angle:['motor_angle','motorAngle'],robot_motor_turns:['motor_turns','motorTurns'],robot_motor_power:['motor_power','motorPower']}[expr.type];return 'sensors.'+name[python?0:1]+'('+(python?JSON.stringify(side):'Motor::'+side[0].toUpperCase()+side.slice(1))+')';}

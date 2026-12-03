@@ -1,0 +1,110 @@
+{
+  "revision": 17,
+  "suite": "render-quality",
+  "passed": 12,
+  "failed": 0,
+  "checks": [
+    "smooth cup-sized tubes keep only real end boundaries, while boxes and cylinder rims keep creases",
+    "safe reduction preserves a thin plate plane and separates opposite faces",
+    "observer reduces tiny stock fasteners without closing edited bores or changing field CAD",
+    "yellow wheel keeps its five open windows and no triangulation crosses the spoke interiors",
+    "robot view stays below 30% of the source CAD and preserves dimensions and wheel motion",
+    "world-space lighting is reused across static camera frames, then invalidated by a real mesh rotation",
+    "CPU line preparation uses only the active drawRange, and conservative hidden-edge culling preserves every pixel",
+    "manipulator base inlays and open link plates stay separated inside the physical envelope",
+    "16 mm suction seal and visible bellows fit a 20 mm cube without changing TCP height",
+    "tennis has one flat continuous white seam between two felt panels, not a sinusoidal rope",
+    "foam has deterministic bounded pores and retains its material colour",
+    "actual raster shows the tennis seam from three orientations, the smooth cup handle and the arm at bounded resolution"
+  ],
+  "failures": [],
+  "measurements": {
+    "tubeStaticEdges": 20,
+    "miniatureFasteners": {
+      "sourceTriangles": 96,
+      "observerTriangles": 48,
+      "maximumRadialErrorMillimetres": 0.1022225712279598,
+      "excludedCases": 6
+    },
+    "wheelInterior": {
+      "referencePixels": 9418,
+      "falseDarkPixels": 19,
+      "maximumFraction": 0.01
+    },
+    "robotDetail": [
+      {
+        "id": "user",
+        "mode": "observer",
+        "tolerance": 0.002,
+        "triangles": 54695,
+        "meshes": 146,
+        "sourceTriangles": 253285,
+        "sourceMeshes": 703
+      },
+      {
+        "id": "user",
+        "mode": "field",
+        "tolerance": 0.00124,
+        "triangles": 73470,
+        "meshes": 146,
+        "sourceTriangles": 253285,
+        "sourceMeshes": 703
+      },
+      {
+        "id": "round",
+        "mode": "observer",
+        "tolerance": 0.002,
+        "triangles": 42033,
+        "meshes": 117,
+        "sourceTriangles": 270038,
+        "sourceMeshes": 644
+      },
+      {
+        "id": "round",
+        "mode": "field",
+        "tolerance": 0.00124,
+        "triangles": 58646,
+        "meshes": 117,
+        "sourceTriangles": 270038,
+        "sourceMeshes": 644
+      }
+    ],
+    "lightSamples": {
+      "first": 202,
+      "unchanged": 0,
+      "rotated": 195
+    },
+    "cpuLineWork": {
+      "reservedVertices": 10000,
+      "projectedVertices": 2,
+      "views": [
+        {
+          "angle": 0.45,
+          "candidates": 37068,
+          "culled": 24106
+        },
+        {
+          "angle": 1.9,
+          "candidates": 37115,
+          "culled": 21891
+        }
+      ]
+    },
+    "tennis": {
+      "diameterMillimetres": 67,
+      "seamMillimetres": 2.412,
+      "triangles": 3360
+    }
+  },
+  "physicalDeviceTest": false,
+  "sourceSha256": {
+    "src/model-edges.js": "c1f2af9a2d582b4e337d5e3d8047359654299eaf6ab0647a83cece4256c968d7",
+    "src/canvas-renderer.js": "ca57509966b2e2fa72350af3a445e8997789dfc29bf20bb37a3ed0384a1cd4cc",
+    "src/render-detail-v15.js": "07b13dcf4ead5fe9f749cd5631aa9d32bf4ec97b88f5be7ac1566a02a03a7e7a",
+    "src/field-appearance-v11.js": "e211d75b67535aa3d060239a6f79c37d4954fbd09c099c7dbded4add1c1946c9",
+    "src/manipulator-v15.js": "b3ead8ac1b08c029c9a1f92e7263dcd0282c1d604d608da5d31092559eadad5e",
+    "src/scene.js": "3c76b4c245c9870fba8baa6fbdceaf6637cd3f0a64c39944fcd8fa7834926e4c",
+    "src/field-catalog-v9.js": "86d80780100e815d1d58c0e24185e95b7b1f01784922a7934631551fdcf9ca93",
+    "qa/render-quality-v17.test.mjs": "a493a2ad75a7033c94ead5d3deaffa6c0336fa349ae63422395bf547ba2fdd08"
+  }
+}

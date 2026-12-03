@@ -1,0 +1,90 @@
+{
+  "revision": 26,
+  "suite": "program-duplicate-v26",
+  "passed": 16,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "context menu exposes internal fragment duplication and retains external clipboard restrictions",
+      "passed": true
+    },
+    {
+      "name": "simple fragment keeps nested values, following stack, comments and fresh IDs without touching the original",
+      "passed": true
+    },
+    {
+      "name": "arduino fragment keeps nested values, following stack, comments and fresh IDs without touching the original",
+      "passed": true
+    },
+    {
+      "name": "native pointer placement respects zoom 0.5 and is one undoable transaction",
+      "passed": true
+    },
+    {
+      "name": "native pointer placement respects zoom 1.25 and is one undoable transaction",
+      "passed": true
+    },
+    {
+      "name": "native connection preview snaps the copied fragment and undo restores the destination chain",
+      "passed": true
+    },
+    {
+      "name": "cancelling preserves an existing redo history and never groups a later edit with the copy",
+      "passed": true
+    },
+    {
+      "name": "native save and load cancel a pending copy before serializing or replacing the graph",
+      "passed": true
+    },
+    {
+      "name": "touch menu selection release does not place; the next tap or drag places exactly once on a narrow workspace",
+      "passed": true
+    },
+    {
+      "name": "pointercancel and outside release discard only the pending fragment",
+      "passed": true
+    },
+    {
+      "name": "keyboard opens the actual context menu and arrows Enter and Escape control placement",
+      "passed": true
+    },
+    {
+      "name": "hats shadows and locked blocks cannot be duplicated",
+      "passed": true
+    },
+    {
+      "name": "cancel button, blur and undo remove pending copies without modifying authored state",
+      "passed": true
+    },
+    {
+      "name": "real native context menu activation starts placement after its deferred UI callback",
+      "passed": true
+    },
+    {
+      "name": "stale deferred menu activation cannot recreate a fragment after its workspace is disposed",
+      "passed": true
+    },
+    {
+      "name": "disposing a pending drag releases native resources and all placement listeners before another workspace opens",
+      "passed": true
+    }
+  ],
+  "sourceSha256": {
+    "src/scratch-duplicate-v26.js": "7bead8f5971f14e1d6ede2ad9e832885815c2ac185e5e22a730de6c3ee965339",
+    "src/scratch-workspace-v15.js": "ee4d9de049f152a1d8286c545f97cb4d2fb45928157ae6ba564783040e81ee87",
+    "src/program-student-policy-v17.js": "dbd5e8d09f835fee4cef6e4546585aaced9eecb85e808b0ff1fab1bc2668ccac",
+    "src/program-simple-v16.js": "688660c6de8aed9a14ab0330d6c4992af8953ddc3516f611048736fe2be3ac17",
+    "src/program-scratch-adapter-v15.js": "54ba0299b76c149ec5e3a51348dbb6c7f7219894e769ed3aab849afa1fb61030",
+    "src/asa-scratch-definitions-v15.js": "c23b96c8acbe7992d70e47c9786ec30292c4983741b928164832d71b74915fa4",
+    "src/project-shortcuts-v17.js": "639c473f72e7e8113d3ca954317023d6f51f9aa01b37d3f8e4aa69538d751c4b",
+    "src/scratch-tap-insert-v24.js": "07873c17113f4503a2ae46dbe8cf86291fa8a76f659c822decc9f8237ff36f18",
+    "assets/asa-lab-v15/source/arduino-block-ui.ts": "e57d7eb2c566e5cc3b9638188d02c7d7e061dc3cbb0cce57e8dc0a9186f9b450",
+    "qa/scratch-dom-harness-v17.mjs": "7a02e011c4daa8268e58ee416d87404da545ce0972726f1fb5fa11395c0707cb",
+    "qa/program-duplicate-v26.test.mjs": "0ff2955b08ad1a5e705e8a78f5cd3cfc6d57f53baa72a36eea5e5bc4b153d304",
+    "package-lock.json": "5993609e1b3dda6c831fdbc53152cc808de3294bedf177fdfc88b0d5ce319db6"
+  },
+  "sourceChangedDuringRun": [],
+  "baseline": null,
+  "baselineOverrides": {},
+  "scope": "Real pinned Scratch WorkspaceSvg, context menu, serializer and Scratch ID utility, connection checker/preview, native dragger and native undo/redo. DOM pointer and keyboard events under explicit JSDOM layout/geometry doubles. Browser painting/hit testing and physical touch hardware are NOT_RUN here."
+}

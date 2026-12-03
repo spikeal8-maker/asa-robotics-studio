@@ -53,11 +53,25 @@ export function createProgramObserverV29(container,initialState,options={}){
   if(id!==lastHighlight||errorLine!==lastErrorLine)highlightDirty=true;
   if(documentDirty||fitDirty||highlightDirty)schedule();
  }
+ function comments(){
+  if(!workspace)return [];
+  return [...workspace.getTopComments(false),...workspace.getAllBlocks(false).flatMap(block=>block.getIcons().map(icon=>icon.getBubble?.()).filter(Boolean))];
+ }
+ function protectComments(){
+  // Pinned Scratch comments are separate native bubble widgets; unlike fields
+  // they do not inherit workspace.readOnly. Configure only this view's copies.
+  for(const comment of comments()){comment.setEditable?.(false);comment.setMovable?.(false);comment.setDeletable?.(false);if(comment.isMovable)comment.isMovable=()=>false;}
+ }
  function fitBlocks(){
   if(!workspace||!canPresent()||blocksHost.hidden)return;
   const width=blocksHost.clientWidth,height=blocksHost.clientHeight;if(width<2||height<2)return;
   const {S}=native;S.svgResize(workspace);
-  const bounds=workspace.getBlocksBoundingBox(),blockWidth=Math.max(1,bounds.right-bounds.left),blockHeight=Math.max(1,bounds.bottom-bounds.top);
+  const bounds=workspace.getBlocksBoundingBox();
+  for(const comment of comments()){
+   const point=comment.getRelativeToSurfaceXY?.(),size=comment.getSize?.();
+   if(point&&size&&[point.x,point.y,size.width,size.height].every(Number.isFinite)){bounds.left=Math.min(bounds.left,point.x);bounds.right=Math.max(bounds.right,point.x+size.width);bounds.top=Math.min(bounds.top,point.y);bounds.bottom=Math.max(bounds.bottom,point.y+size.height);}
+  }
+  const blockWidth=Math.max(1,bounds.right-bounds.left),blockHeight=Math.max(1,bounds.bottom-bounds.top);
   const scale=Math.max(.0001,Math.min(.85,Math.max(1,width-24)/blockWidth,Math.max(1,height-24)/blockHeight));
   // There are no flyout/zoom controls in this workspace. Native setScale()
   // hides the page-global field widget, including an unfinished edit in a
@@ -93,7 +107,7 @@ export function createProgramObserverV29(container,initialState,options={}){
   const key=JSON.stringify([snapshot.control,robotPresentationKey(robot),snapshot.workspace.scratch||snapshot.workspace]);
   if(key!==lastNativeKey){
    const stateCopy=programToScratchStateV15(snapshot.workspace,snapshot.control);
-   S.Events.disable();try{S.serialization.workspaces.load(stateCopy,workspace);workspace.clearUndo();}finally{S.Events.enable();}
+   S.Events.disable();try{S.serialization.workspaces.load(stateCopy,workspace);protectComments();workspace.clearUndo();}finally{S.Events.enable();}
    lastNativeKey=key;nativeLoads++;lastHighlight=null;fitDirty=true;highlightDirty=true;replaceMedia();
    // Native queued SVG measurements finish independently of the source model.
    Promise.resolve(S.renderManagement.finishQueuedRenders()).then(()=>{if(canPresent()&&workspace){fitDirty=true;schedule();}}).catch(showError);

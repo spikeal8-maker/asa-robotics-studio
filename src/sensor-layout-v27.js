@@ -84,13 +84,22 @@ export function makeSensorLayoutV27(robot={},options={}){
   const current=getSensorLayoutV27(robot),rangePart=options.rangePart||robot.parts?.sensor||'sensor-hcsr04';
   const counts=options.rangeCounts||Object.fromEntries(SENSOR_SIDES_V27.map(side=>[side,current.ranges.filter(r=>r.side===side).length]));
   const rearLineCount=options.rearLineCount??current.rearLineCount,ranges=[];
-  for(const side of SENSOR_SIDES_V27)for(let i=1;i<=count(counts[side],2);i++)ranges.push({id:`range-${side}-${i}`,part:rangePart,pins:{},connected:current.ranges.find(r=>r.id===`range-${side}-${i}`)?.connected!==false});
+  for(const side of SENSOR_SIDES_V27)for(let i=1;i<=count(counts[side],2);i++){
+    const id=`range-${side}-${i}`,previous=current.ranges.find(r=>r.id===id);
+    ranges.push({id,part:options.rangePart||previous?.part||rangePart,pins:{},connected:previous?.connected!==false});
+  }
   const draft={version:1,ranges:[],rearLineCount},reserved=getSensorLayoutV27({...robot,sensorLayoutV27:draft}).pinUse;
   const used=new Set(Object.keys(reserved)),pool=['9','10','2','11','A2','A3','A4','A5','A1','A0','3'];
   const allocate=()=>{const p=pool.find(p=>!used.has(p));if(p!==undefined)used.add(p);return p??null;};
+  // Keep still-free pins of surviving IDs before allocating new channels.
+  // Inserting a front channel must not take a side channel's existing pins.
+  for(const channel of ranges){
+    const previous=current.ranges.find(c=>c.id===channel.id&&c.part===channel.part),names=channel.part==='sensor-ping3'?['signal']:['trig','echo'];
+    for(const name of names){const pin=previous?.pins?.[name];if(pin!==null&&pin!==undefined&&!used.has(pin)){channel.pins[name]=pin;used.add(pin);}}
+  }
   for(const channel of ranges){
     const names=channel.part==='sensor-ping3'?['signal']:['trig','echo'];
-    channel.pins=Object.fromEntries(names.map(name=>[name,allocate()]));
+    channel.pins=Object.fromEntries(names.map(name=>[name,channel.pins[name]??allocate()]));
   }
   const layout={version:1,ranges,rearLineCount},result=getSensorLayoutV27({...robot,sensorLayoutV27:layout});
   const requestErrors=SENSOR_SIDES_V27.filter(side=>counts[side]!==undefined&&(!Number.isInteger(counts[side])||counts[side]<0||counts[side]>2)).map(side=>({code:'range-count',severity:'error',ids:[],message:'На стороне «'+SENSOR_SIDE_LABELS_V27[side]+'» допускается 0, 1 или 2 дальномера.'}));

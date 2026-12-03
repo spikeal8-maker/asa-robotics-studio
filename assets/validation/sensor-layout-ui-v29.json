@@ -1,0 +1,160 @@
+{
+  "revision": 29,
+  "suite": "sensor-layout-ui",
+  "passed": 8,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "legacy markup exposes labelled native controls without writing a project layout",
+      "passed": true
+    },
+    {
+      "name": "staged four-way PING and rear line selection reports real free pins and measured mount limits on TT/N20",
+      "passed": true
+    },
+    {
+      "name": "pin exhaustion disables Apply without dropping any requested channel or modifying the project",
+      "passed": true
+    },
+    {
+      "name": "real chassis collision and unsupported line holder are visible admission errors",
+      "passed": true
+    },
+    {
+      "name": "mixed types, custom pins and disconnection are preserved when editing only rear line count",
+      "passed": true
+    },
+    {
+      "name": "refresh preserves native controls, focus and delegated events without a private listener lifecycle",
+      "passed": true
+    },
+    {
+      "name": "missing, incomplete and invalid controls fail closed and remain safe to refresh",
+      "passed": true
+    },
+    {
+      "name": "invalid imported strings stay inert text and manipulator configuration has no wheel-sensor controls",
+      "passed": true
+    }
+  ],
+  "measurements": [
+    {
+      "kit": "user",
+      "layout": {
+        "version": 1,
+        "ranges": [
+          {
+            "id": "range-front-1",
+            "part": "sensor-ping3",
+            "pins": {
+              "signal": "9"
+            },
+            "connected": true
+          },
+          {
+            "id": "range-left-1",
+            "part": "sensor-ping3",
+            "pins": {
+              "signal": "10"
+            },
+            "connected": true
+          },
+          {
+            "id": "range-right-1",
+            "part": "sensor-ping3",
+            "pins": {
+              "signal": "2"
+            },
+            "connected": true
+          },
+          {
+            "id": "range-rear-1",
+            "part": "sensor-ping3",
+            "pins": {
+              "signal": "11"
+            },
+            "connected": true
+          }
+        ],
+        "rearLineCount": 2
+      },
+      "mountCheck": {
+        "valid": true,
+        "issues": [
+          {
+            "code": "reference-mount",
+            "message": "Дополнительный краевой адаптер — размерная модель Studio. Посадка, зазоры, прочность и изготовление на реальном роботе не подтверждены; новые отверстия штатной пластине не приписываются.",
+            "ids": [],
+            "severity": "warning"
+          }
+        ],
+        "method": "measured-sensor-and-component-envelopes",
+        "manufacturingVerified": false
+      }
+    },
+    {
+      "kit": "round",
+      "layout": {
+        "version": 1,
+        "ranges": [
+          {
+            "id": "range-front-1",
+            "part": "sensor-ping3",
+            "pins": {
+              "signal": "9"
+            },
+            "connected": true
+          },
+          {
+            "id": "range-left-1",
+            "part": "sensor-ping3",
+            "pins": {
+              "signal": "10"
+            },
+            "connected": true
+          },
+          {
+            "id": "range-right-1",
+            "part": "sensor-ping3",
+            "pins": {
+              "signal": "2"
+            },
+            "connected": true
+          },
+          {
+            "id": "range-rear-1",
+            "part": "sensor-ping3",
+            "pins": {
+              "signal": "11"
+            },
+            "connected": true
+          }
+        ],
+        "rearLineCount": 2
+      },
+      "mountCheck": {
+        "valid": true,
+        "issues": [
+          {
+            "code": "reference-mount",
+            "message": "Дополнительный краевой адаптер — размерная модель Studio. Посадка, зазоры, прочность и изготовление на реальном роботе не подтверждены; новые отверстия штатной пластине не приписываются.",
+            "ids": [],
+            "severity": "warning"
+          }
+        ],
+        "method": "measured-sensor-and-component-envelopes",
+        "manufacturingVerified": false
+      }
+    }
+  ],
+  "sourceSha256": {
+    "src/sensor-layout-ui-v29.js": "4edb41aa2b572710c13eccbb4ce715f6e64def88f712867623d3f2122b17b288",
+    "src/sensor-layout-v27.js": "68f5b7e23c83dc8091888df7f70c971c1d49ea2f9f641675f073095c08ebda86",
+    "src/robot-model.js": "75831dccae7dae025e4d35d11892debf8f368f355e92454cc50ff799395cb528",
+    "src/robot-contact-v15.js": "6c53490d3f9227a95f8b84ddd7f4315d67577032e24062a123bcc1992eec4a9f",
+    "src/catalog.js": "1e83bd3cad7ddcafff495243ecc0f920e4b6321674e16bc305d4823f9b2fa9e5",
+    "qa/sensor-layout-ui-v29.test.mjs": "c1a79f20e9e29639e3a40bc789402170141ea315bf0300ce34954c64e63b6a75"
+  },
+  "staleSources": [],
+  "scope": "Native DOM controls, pure staged proposal, real pin allocation and measured model mount guard. JSDOM does not prove 320px geometry, physical touch, actual application undo/save/import or manufacturing fit; controller integration/browser checks are separate."
+}

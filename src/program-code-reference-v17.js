@@ -172,3 +172,13 @@ export function programCommandReferenceV17(control,language,robot={parts:{sensor
   return [...drive,...pins,...servo,...virtual,item('wait','Подождать','wait(seconds)',py?'wait(0.02)':'wait(0.02);','Длительность в секундах.','time'),...common,...extra].map(entry=>entry.id.startsWith('pointer_')?{...entry,category:'input'}:entry).filter(entry=>entry.id==='command:pulseIn'?programHardwareDistanceAvailableV20(robot):!sensorRequirement[entry.id]||capabilities[sensorRequirement[entry.id]]);
 }
 export function filterProgramReferenceV17(entries,query){const q=String(query||'').trim().toLocaleLowerCase('ru');return q?entries.filter(e=>[e.title,e.signature,e.limits,e.example].join(' ').toLocaleLowerCase('ru').includes(q)):entries;}
+
+export function serialEchoExampleV29(language){
+  if(language==='python')return [
+    'from asa_robot import serialAvailable, serialRead, wait', '',
+    'def setup():', '    print(42)', '', 'def loop():',
+    '    if serialAvailable() > 0:', '        print(serialRead())', '    wait(0.02)'
+  ].join('\n');
+  return ['void setup() {', '  Serial.begin(9600);', '  Serial.println(42);', '}', '',
+    'void loop() {', '  if (Serial.available() > 0) {', '    Serial.println(Serial.read());', '  }', '  delay(20);', '}'].join('\n');
+}

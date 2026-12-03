@@ -8,7 +8,7 @@ import {CanvasSceneRenderer} from '../src/canvas-renderer.js';
 import {createComponentPreview} from '../src/component-preview.js';
 import {createFieldBallModel,fieldSurfaceMaterialV11} from '../src/field-appearance-v11.js';
 import {FIELD_OBJECT_CATALOG,getFieldVariant,makeFieldObject,normalizeFieldObject} from '../src/field-catalog-v9.js';
-import {buildFieldObject,createView} from '../src/scene.js';
+import {buildFieldObject,buildFieldCatalogObjectV24,createView} from '../src/scene.js';
 import {robotPresetConfig} from '../src/robot-presets-v14.js';
 
 const checks=[],measurements={};
@@ -67,6 +67,29 @@ test('catalogue balls receive a bounded supersampled image even on a 1x display 
       (measurements.previewBacking??=[]).push({id,css:[144,100],backing:[canvas.width,canvas.height],maximumPixels:80000});
       const before=canvas.putCount;view.setAutoRotate(true);dom.step();assert.ok(canvas.putCount>before);
       view.setActive(false);assert.equal(dom.frames.size,0);view.dispose();assert.equal(host.children.length,0);
+    }
+  }finally{dom.restore();}
+});
+
+test('ordinary and inverted track tiles keep a white surround while only their model rotates',()=>{
+  const dom=fakeDom();
+  try{
+    for(const mini of [true,false]){
+      const host=new dom.Node();host.clientWidth=144;host.clientHeight=100;
+      const specs=['tile-straight-inverse','tile-straight'].map(id=>getFieldVariant(id)),before=structuredClone(specs);
+      const view=createComponentPreview(host,{component:specs[0],mini,modelFactory:buildFieldCatalogObjectV24});
+      const cornerPixels=()=>{const canvas=host.children[0];return [0,canvas.width-1,(canvas.height-1)*canvas.width,canvas.height*canvas.width-1].map(pixel=>[...canvas.image.subarray(pixel*4,pixel*4+4)]);};
+      try{
+        for(const spec of specs){
+          view.setComponent(spec);
+          for(const direction of ['iso','top','side']){view.setView(direction);dom.step();assert.deepEqual(cornerPixels(),Array.from({length:4},()=>[255,255,255,255]),spec.id+' '+direction+' keeps its surround white');}
+          view.setView('iso');dom.step();const first=Buffer.from(host.children[0].image);view.setAutoRotate(true);dom.step();dom.step();view.setAutoRotate(false);dom.step();assert.notDeepEqual(Buffer.from(host.children[0].image),first,'the actual tile image rotates');assert.deepEqual(cornerPixels(),Array.from({length:4},()=>[255,255,255,255]));
+          (measurements.tileSurround??=[]).push({id:spec.id,mini,backgroundRgba:cornerPixels()[0],tileColor:spec.color,lineColor:spec.lineColor,width:spec.width,depth:spec.depth,height:spec.height,mass:spec.mass});
+        }
+        assert.deepEqual(specs,before,'preview framing must not change catalog geometry, materials, optical colours or mass');
+        const wood=getFieldVariant('block-wood');view.setComponent(wood);dom.step();assert.deepEqual(cornerPixels()[0],[246,248,252,255],'the surrounding colour of other catalog objects is preserved');
+        view.setAutoRotate(true);dom.step();view.setActive(false);const frames=host.children[0].putCount;dom.step();assert.equal(host.children[0].putCount,frames);assert.equal(dom.frames.size,0);
+      }finally{view.dispose();assert.equal(host.children.length,0);}
     }
   }finally{dom.restore();}
 });

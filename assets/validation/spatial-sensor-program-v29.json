@@ -1,0 +1,367 @@
+{
+  "revision": 29,
+  "suite": "spatial-sensor-program",
+  "passed": 11,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "stable program names and enum indices retain the old API and identify all eight range positions",
+      "passed": true
+    },
+    {
+      "name": "host observations read the actual model once without mutating state or inventing a missing channel",
+      "passed": true
+    },
+    {
+      "name": "real C++ and Python source engines read four distinct directions and both rear line channels on TT/N20",
+      "passed": true
+    },
+    {
+      "name": "source pulseIn and explicit Arduino pin pairs select their own HC-SR04 channel",
+      "passed": true
+    },
+    {
+      "name": "all eight position enums and a non-front primary alias execute in both source languages",
+      "passed": true
+    },
+    {
+      "name": "missing sensors, wrong pins and manipulator side requests fail without returning a different range",
+      "passed": true
+    },
+    {
+      "name": "actual legacy source host accepts only its real front alias and fixed HC/PING pins without spatial observations",
+      "passed": true
+    },
+    {
+      "name": "source recognition accepts exact spatial helpers and rejects edited hardware bodies",
+      "passed": true
+    },
+    {
+      "name": "a source helper cache cannot authorize a different in-place pin assignment",
+      "passed": true
+    },
+    {
+      "name": "updating rear count preserves mixed sensor types, surviving IDs and still-free custom wiring",
+      "passed": true
+    },
+    {
+      "name": "complete generated C++ actually uses each assigned pin and protects uninstalled line indices",
+      "passed": true
+    }
+  ],
+  "measurements": {
+    "languageRuns": [
+      {
+        "kit": "user",
+        "language": "cpp",
+        "actual": [
+          45.849998474121094,
+          65.94446563720703,
+          85.94446563720703,
+          103.3499984741211,
+          0,
+          1023,
+          1
+        ],
+        "expected": [
+          45.849999999999994,
+          65.944462,
+          85.944462,
+          103.34999999999998,
+          0,
+          1023,
+          1
+        ]
+      },
+      {
+        "kit": "user",
+        "language": "python",
+        "actual": [
+          45.849998474121094,
+          65.94446563720703,
+          85.94446563720703,
+          103.3499984741211,
+          0,
+          1023,
+          1
+        ],
+        "expected": [
+          45.849999999999994,
+          65.944462,
+          85.944462,
+          103.34999999999998,
+          0,
+          1023,
+          1
+        ]
+      },
+      {
+        "kit": "round",
+        "language": "cpp",
+        "actual": [
+          47.25,
+          65.3499984741211,
+          85.3499984741211,
+          105.3499984741211,
+          0,
+          1023,
+          1
+        ],
+        "expected": [
+          47.24999999999999,
+          65.35,
+          85.35,
+          105.35,
+          0,
+          1023,
+          1
+        ]
+      },
+      {
+        "kit": "round",
+        "language": "python",
+        "actual": [
+          47.25,
+          65.3499984741211,
+          85.3499984741211,
+          105.3499984741211,
+          0,
+          1023,
+          1
+        ],
+        "expected": [
+          47.24999999999999,
+          65.35,
+          85.35,
+          105.35,
+          0,
+          1023,
+          1
+        ]
+      },
+      {
+        "language": "cpp",
+        "control": "arduino",
+        "actual": [
+          45.849998474121094,
+          65.94446563720703,
+          85.94446563720703,
+          103.3499984741211,
+          2659,
+          3825,
+          4985,
+          5994
+        ],
+        "expected": [
+          45.849999999999994,
+          65.944462,
+          85.944462,
+          103.34999999999998,
+          2659,
+          3825,
+          4985,
+          5994
+        ]
+      },
+      {
+        "language": "python",
+        "control": "arduino",
+        "actual": [
+          45.849998474121094,
+          65.94446563720703,
+          85.94446563720703,
+          103.3499984741211,
+          2659,
+          3825,
+          4985,
+          5994
+        ],
+        "expected": [
+          45.849999999999994,
+          65.944462,
+          85.944462,
+          103.34999999999998,
+          2659,
+          3825,
+          4985,
+          5994
+        ]
+      },
+      {
+        "language": "cpp",
+        "positions": "all-eight",
+        "actual": [
+          43.349998474121094,
+          43.349998474121094,
+          65.94446563720703,
+          65.94446563720703,
+          85.94446563720703,
+          85.94446563720703,
+          103.3499984741211,
+          103.3499984741211
+        ],
+        "expected": [
+          43.349999999999994,
+          43.349999999999994,
+          65.944462,
+          65.944462,
+          85.944462,
+          85.944462,
+          103.34999999999998,
+          103.34999999999998
+        ]
+      },
+      {
+        "language": "python",
+        "positions": "all-eight",
+        "actual": [
+          43.349998474121094,
+          43.349998474121094,
+          65.94446563720703,
+          65.94446563720703,
+          85.94446563720703,
+          85.94446563720703,
+          103.3499984741211,
+          103.3499984741211
+        ],
+        "expected": [
+          43.349999999999994,
+          43.349999999999994,
+          65.944462,
+          65.944462,
+          85.944462,
+          85.944462,
+          103.34999999999998,
+          103.34999999999998
+        ]
+      }
+    ],
+    "cpp": [
+      {
+        "compiler": "g++ -std=c++17 -O0",
+        "channels": [
+          {
+            "id": "range-front-1",
+            "pin": 9,
+            "index": 0
+          },
+          {
+            "id": "range-left-1",
+            "pin": 10,
+            "index": 2
+          },
+          {
+            "id": "range-right-1",
+            "pin": 2,
+            "index": 4
+          },
+          {
+            "id": "range-rear-1",
+            "pin": 11,
+            "index": 6
+          }
+        ],
+        "missingLineFallback": 1023,
+        "result": "PASS"
+      }
+    ],
+    "preservation": [
+      {
+        "before": {
+          "version": 1,
+          "rearLineCount": 0,
+          "ranges": [
+            {
+              "id": "range-left-1",
+              "part": "sensor-ping3",
+              "pins": {
+                "signal": "9"
+              },
+              "connected": true
+            },
+            {
+              "id": "range-right-1",
+              "part": "sensor-hcsr04",
+              "pins": {
+                "trig": "2",
+                "echo": "11"
+              },
+              "connected": false
+            }
+          ]
+        },
+        "after": {
+          "version": 1,
+          "ranges": [
+            {
+              "id": "range-left-1",
+              "part": "sensor-ping3",
+              "pins": {
+                "signal": "9"
+              },
+              "connected": true
+            },
+            {
+              "id": "range-right-1",
+              "part": "sensor-hcsr04",
+              "pins": {
+                "trig": "2",
+                "echo": "11"
+              },
+              "connected": false
+            }
+          ],
+          "rearLineCount": 2
+        },
+        "insertedFront": {
+          "version": 1,
+          "ranges": [
+            {
+              "id": "range-front-1",
+              "part": "sensor-hcsr04",
+              "pins": {
+                "trig": "10",
+                "echo": "A2"
+              },
+              "connected": true
+            },
+            {
+              "id": "range-left-1",
+              "part": "sensor-ping3",
+              "pins": {
+                "signal": "9"
+              },
+              "connected": true
+            },
+            {
+              "id": "range-right-1",
+              "part": "sensor-hcsr04",
+              "pins": {
+                "trig": "2",
+                "echo": "11"
+              },
+              "connected": false
+            }
+          ],
+          "rearLineCount": 0
+        }
+      }
+    ]
+  },
+  "scope": "Real bounded C++/Python interpreter with actual production sensor observations and portable generated C++ compiled by g++; root Blocks/source-runtime/UI wiring is separately integrated and tested. Original upstream runtime is not edited.",
+  "sourceSha256": {
+    "src/sensor-program-v29.js": "82414328ab152d5486b5fa22e357d929b5721d51e5f915f2a326e4f8ea17b332",
+    "src/sensor-layout-v27.js": "68f5b7e23c83dc8091888df7f70c971c1d49ea2f9f641675f073095c08ebda86",
+    "src/program-simple-code-v16.js": "2ab8fa0d4395a7fc657bde42f73f2a81a642cd9feeba09d4354ebf51cf0a551f",
+    "src/program-source-compiler-v17.js": "6cfef3905730b52bd9c6d789d09f992acd2115ec2ed3056b2158b209d68ecd46",
+    "src/program-source-bridge-v17.js": "ce9578d37847bc771256cd1db4aaf4f350a17896cb6520803c49f9eac8bc5f4f",
+    "src/program-runtime-v14.js": "b20354fb0d81ae9d7d1f944c59cf0e91b45406f281e5f74ed5e33990f52f85a5",
+    "src/program-source-runtime-v17.js": "0ad4511d329c66b4ff009469a8d993a7116f16d25b328b78bf767e017643ac79",
+    "src/line-sensor-v18.js": "9f51fbd708ba1089374e970933e78a9f28a65933a62589ad1ce897d7c7ad0e06",
+    "src/robot-model.js": "75831dccae7dae025e4d35d11892debf8f368f355e92454cc50ff799395cb528",
+    "src/physics.js": "d47af5746eb9f698393b138156cd3fab73b302c4c3bbd96411871dd56f4e417f",
+    "src/asa-runtime-v17/arduino-program-runtime.js": "051ebb2d0f96cb2df88390e1bfcda3fc10cfc527577c125e464a9079fac06b1e",
+    "qa/spatial-sensor-program-v29.test.mjs": "071100964c3af238331d8e2ed7b72fba783845ef557792d07fdedc82f8d142f9"
+  },
+  "staleSources": []
+}

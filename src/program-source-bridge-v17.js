@@ -33,12 +33,16 @@ export function studioValueV17(name,args,inputs,validateOnly=false){
     if(observation.isManipulator){if(args.length)throw new SyntaxError('У манипулятора используется один штатный датчик расстояния без номера стороны.');return readProgramSensorValueV20(observation,'distance');}
     if(!args.length||args[0]===8)return finite(observation.distanceCm??999);
     const channel=args[0];if(!Number.isInteger(channel)||channel<0||channel>7)throw new SyntaxError('Номер дальномера должен быть от 0 до 7.');
+    // Legacy hosts keep their single scalar observation. Only its real front
+    // channel is addressable; an absent side never aliases that reading.
+    if(channel===0&&observation.rangeInstalledV29===undefined)return finite(observation.distanceCm??999);
     if(!observation.rangeInstalledV29?.[channel])throw new SyntaxError('Выбранный дальномер не установлен.');
     return finite(observation.rangeDistancesCmV29?.[channel]??999);
   }
   if(name==='_asaDistancePins'){
     requireProgramHardwareDistanceV20(observation.hardwareDistance);
     const [trig,echo]=args;if(!Number.isInteger(trig)||!Number.isInteger(echo))throw new SyntaxError('Выводы дальномера должны быть целыми номерами Uno.');
+    if(observation.rangeWiringV29===undefined&&trig===9&&(observation.echoPin===9||observation.echoPin===10&&echo===10))return finite(observation.distanceCm??999);
     const channel=observation.rangeWiringV29?.find(c=>c.trig===trig&&(c.single||c.echo===echo));
     if(!channel)throw new SyntaxError('Эта пара выводов не назначена установленному дальномеру.');
     return finite(channel.distanceCm??999);
