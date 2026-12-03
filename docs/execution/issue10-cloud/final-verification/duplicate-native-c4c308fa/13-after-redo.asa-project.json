@@ -1,0 +1,254 @@
+{
+  "format": "ASA-Robotics-Studio-Project",
+  "version": 1,
+  "project": {
+    "format": "ASA-Robotics-Studio",
+    "version": 19,
+    "name": "Мой первый робот",
+    "tab": "program",
+    "robot": {
+      "inputs": {
+        "keyboard": true,
+        "pointer": true
+      },
+      "driveModel": {
+        "mode": "realistic",
+        "mismatchPercent": 0,
+        "responseMs": 85,
+        "deadzonePercent": 7,
+        "voltage": null
+      },
+      "manipulator": null,
+      "builderMode": "standard",
+      "customParts": [],
+      "customBaseId": null,
+      "customRevision": 0,
+      "parts": {
+        "chassis": "chassis-user-platform-wide",
+        "controller": "controller-uno",
+        "driver": "driver-l298n",
+        "motorLeft": "motor-tt",
+        "motorRight": "motor-tt",
+        "wheelLeft": "wheel-tt65",
+        "wheelRight": "wheel-tt65",
+        "battery": "battery-2x18650",
+        "caster": "caster-swivel-21",
+        "sensor": "sensor-hcsr04",
+        "lineSensor": "lineSensor-tcrt5000-analog",
+        "topPlate": "topPlate-user-wide-copy",
+        "motorMounts": "mount-user-tt",
+        "standoffs": "standoffs-hex-30",
+        "casterRiser": "caster-riser-user",
+        "fasteners": "fasteners-m3-kit",
+        "servo": "servo-sg90",
+        "auxServo": null,
+        "powerSwitch": "power-switch",
+        "auxSwitch": "power-switch-kcd1",
+        "breadboard": "breadboard-mini170"
+      },
+      "color": "#4263ed",
+      "explode": 0,
+      "placements": {},
+      "lineSensorCount": 2,
+      "snapMounts": true,
+      "servoAngle": 0,
+      "servoLevel": "lower",
+      "lineSensorLayout": "terrain",
+      "rangeMount": "bracket",
+      "roundRangeMount": "under",
+      "roundLineLayout": "terrain",
+      "powerSwitchOn": true,
+      "accessoryPowerOn": true
+    },
+    "robotProgramBank": {},
+    "field": {
+      "width": 1.2,
+      "depth": 2.4,
+      "tileSize": 0.3,
+      "gridStep": 0.3,
+      "snapStep": 0.01,
+      "snapDistance": 0.015,
+      "snapEnabled": true,
+      "surface": "white",
+      "robotEditLocked": true,
+      "border": true,
+      "shape": "rectangle",
+      "color": "#ffffff",
+      "checkpointOrder": true,
+      "stopAtFinish": false,
+      "lineWidth": 0.02,
+      "lineColor": "#252d3d",
+      "start": {
+        "x": 0,
+        "z": 0.9999999985098837,
+        "yaw": 0
+      },
+      "preset": "empty",
+      "seed": 1,
+      "presetSeed": 1,
+      "gridAlignment": "edge",
+      "libraryName": "Пустое поле"
+    },
+    "lines": [],
+    "objects": [],
+    "circuit": {
+      "powered": true,
+      "motorLeft": true,
+      "motorRight": true,
+      "sensorConnected": true,
+      "lineSensorConnected": true
+    },
+    "program": {
+      "editorLayout": {
+        "categoryWidth": 64,
+        "paletteWidth": 260,
+        "paletteScale": 1,
+        "referenceWidth": 250,
+        "sound": false,
+        "learning": false,
+        "learningLanguage": "python",
+        "codeFontSize": 14,
+        "codeFont": "system",
+        "referenceExpanded": []
+      },
+      "codeDrafts": {},
+      "textStartMode": "blank",
+      "mode": "blocks",
+      "control": "simple",
+      "speed": 30,
+      "threshold": 20,
+      "turn": 90,
+      "avoid": false,
+      "pattern": "empty",
+      "cppCustom": null,
+      "workspace": {
+        "version": 2,
+        "setup": [
+          {
+            "type": "asa_wait",
+            "fields": {
+              "UNIT": "SECONDS"
+            },
+            "inputs": {
+              "TIME": {
+                "type": "asa_number",
+                "fields": {
+                  "VALUE": "1"
+                },
+                "inputs": {}
+              }
+            },
+            "id": "HB_ohvvShGj4pkT+`7m5",
+            "body": [],
+            "elseBody": []
+          }
+        ],
+        "loop": [],
+        "scratch": {
+          "blocks": {
+            "languageVersion": 0,
+            "blocks": [
+              {
+                "type": "robot_start",
+                "id": "robot-v15-3-csfu27",
+                "x": 24,
+                "y": 24,
+                "inputs": {
+                  "DO": {
+                    "block": {
+                      "type": "asa_wait",
+                      "id": "HB_ohvvShGj4pkT+`7m5",
+                      "fields": {
+                        "UNIT": "SECONDS"
+                      },
+                      "inputs": {
+                        "TIME": {
+                          "shadow": {
+                            "type": "asa_number",
+                            "id": "Rb-D0M|NZuvX)fwTDUD}",
+                            "fields": {
+                              "VALUE": "1"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "robot_forever",
+                "id": "robot-v15-4-kyw2l3",
+                "x": 228,
+                "y": 24
+              },
+              {
+                "type": "asa_wait",
+                "id": "qF_IdOa~z!{-+:%qt5X#",
+                "x": -118,
+                "y": 288,
+                "fields": {
+                  "UNIT": "SECONDS"
+                },
+                "inputs": {
+                  "TIME": {
+                    "shadow": {
+                      "type": "asa_number",
+                      "id": ")N{HO~KABdbiH]yD3o8X",
+                      "fields": {
+                        "VALUE": "1"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "workspaces": {}
+    },
+    "view": {
+      "grid": true,
+      "checkpoints": true,
+      "checkpointNumbers": true,
+      "rays": false,
+      "lineSensors": false,
+      "trail": true,
+      "sound": false,
+      "finishEffects": true
+    },
+    "layout": {
+      "observerWidth": 264,
+      "inspectorWidth": 304,
+      "programObserverWidth": 0,
+      "programSecondaryAuto": true,
+      "previewExplicit": {},
+      "previewCameras": {},
+      "sensorDetailsExpanded": false,
+      "ratio": 1.55,
+      "observerHidden": false,
+      "inspectorHidden": false,
+      "mobileFieldDockCollapsed": false,
+      "mobileProgramPreviewOpen": false,
+      "previews": {
+        "field": [
+          "program",
+          "robot"
+        ],
+        "robot": [
+          "field",
+          "electronics"
+        ],
+        "electronics": [
+          "field",
+          "robot"
+        ],
+        "program": [
+          "field",
+          "robot"
+        ]
+      }
+    }
+  }
+}

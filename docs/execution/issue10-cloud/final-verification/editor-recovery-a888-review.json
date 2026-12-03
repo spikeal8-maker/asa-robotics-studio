@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent-qa-oracle-review",
+  "reviewer": "/root/reviewer",
+  "verdict": "PASS",
+  "findings": [],
+  "origin": "Exact GitHub connector fetch_commit and fetch_file; no mutations or writer test rerun.",
+  "beforeCommit": "7dfb84163d2822e83e573729babe1a11630e0802",
+  "reviewedCommit": "a88880168fc0fe264813f35ef1b81f6e2d10b219",
+  "changedFiles": [
+    "assets/validation/editor-recovery-v17.json",
+    "assets/validation/standalone-v17.json",
+    "qa/editor-recovery-v17.test.mjs"
+  ],
+  "authoredChangedLines": 2,
+  "qaGitBlob": "9acad88c443a22b1794db2b13f111bc4c1dab95a",
+  "beforeQaGitBlob": "2d940841a0d5d47e777b37b7ff2bd5a3d1548ad0",
+  "reportedQaSha256": "f0d5a5a98dc8e755c5209d10047120fe10fd67b8e9650b6bc5992978e2f83c86",
+  "reportGitBlob": "c3918bc65f327599a1248f3a09bb89158a5188a0",
+  "reportedFocused": {
+    "passed": 21,
+    "failed": 0
+  },
+  "assessment": [
+    "The test requires the actual authored armTool(Suction) call and absence of the retired physical activeTool declaration in simplified virtual source.",
+    "Stop and a manual Pen selection keep the authored tool command unchanged; Pen state is checked independently.",
+    "All execution authority, running/paused editor recreation, fingerprint, resume time, edit-triggered stop, reset and restart-clock assertions are preserved.",
+    "No product/src or gate policy change is included in this commit."
+  ],
+  "limits": [
+    "Focused results read from saved author report, not rerun by reviewer.",
+    "Full gate, exact CI, final native UI and Sites parity remain separate.",
+    "Local checkout in the restored environment is incomplete as a historical Git object source; connector data is authoritative for this review."
+  ]
+}
