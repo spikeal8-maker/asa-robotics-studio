@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "scope": "Scoped recovery of actual native browser evidence; no source, QA, build or execution-state edits.",
+  "status": "SCOPED_BROWSER_EVIDENCE_COMPLETE",
+  "testedGitSnapshotAtBrowserStart": "7dfb84163d2822e83e573729babe1a11630e0802",
+  "evidenceBranchParent": "44eceb5cf6cc19a838af5b51a99e3c6f6c9ed4d4",
+  "build": {
+    "sha256": "c4c308fa21e1b40e486e52a34b5e011f8d0d228a03564c6dd617cb277f70beba",
+    "bytes": 12097848,
+    "sourceDigest": "262c43a9b31ae0a9e38c296b8e7af6cebb73923afdeddfa5f0cbdd025be13e63",
+    "inputBindings": 743,
+    "staleBindings": [],
+    "sourceBuildReceipt": "source-build-binding.json",
+    "productDiffToParent": [],
+    "bridge": "responsive/source-bridge.json"
+  },
+  "responsive": {
+    "status": "PASS",
+    "checks": 135,
+    "passed": 135,
+    "failed": 0,
+    "raw": "responsive/raw.json",
+    "preparedControllerReport": "responsive/prepared-responsive-layout-v24.json",
+    "viewportCount": 11,
+    "viewports": [
+      {
+        "width": 320,
+        "height": 568
+      },
+      {
+        "width": 390,
+        "height": 844
+      },
+      {
+        "width": 430,
+        "height": 932
+      },
+      {
+        "width": 768,
+        "height": 1024
+      },
+      {
+        "width": 844,
+        "height": 390
+      },
+      {
+        "width": 900,
+        "height": 700
+      },
+      {
+        "width": 1024,
+        "height": 768
+      },
+      {
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "width": 1366,
+        "height": 768
+      },
+      {
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "harness": "responsive/canonical-harness.html",
+    "method": "Unmodified canonical v24 harness. The actual standalone is served only by Playwright response fulfillment, with its exact bytes. The harness clicks public controls and reads DOM geometry; no private application state is used."
+  },
+  "nativeJourneys": {
+    "status": "PASS",
+    "scenarios": 6,
+    "passed": 6,
+    "failed": 0,
+    "pageErrors": [],
+    "raw": "journeys.json",
+    "method": "Unmodified standalone file URL; visible controls and native browser input/downloads, DOM-only observations; no internal app state hooks.",
+    "viewports": [
+      {
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "downloadedProject": "own-project.asa-project.json",
+    "downloadedHtml": {
+      "fileName": "main.html",
+      "sha256": "c4c308fa21e1b40e486e52a34b5e011f8d0d228a03564c6dd617cb277f70beba",
+      "bytes": 12097848
+    }
+  },
+  "environment": {
+    "browser": "158.0.8127.0",
+    "package": "@sparticuz/chromium@158.0.0",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "dpr": 1,
+    "details": "responsive/environment.json"
+  },
+  "independentDuplicate": {
+    "implementationAlreadySaved": true,
+    "commit": "0f4fe343b9d7b913f43ac0cefc119aa83a3d9b10",
+    "path": "docs/execution/issue10-cloud/final-verification/duplicate-native-c4c308fa",
+    "receiptSha256": "44f3892221a36d6a94e9e20357e54ecbb953d76951a07417a02de9223874cf1a",
+    "scopedChecks": 28,
+    "includedAgain": false,
+    "scope": "Separate reviewer-owned native simple-Blocks pointer duplication and Undo/Redo evidence. This packet links it and does not duplicate its 31 files."
+  },
+  "preservedAttempts": [
+    {
+      "path": "responsive/runner-path-failure.log",
+      "classification": "Runner bootstrap path error before application assertions; corrected repository-relative path."
+    },
+    {
+      "path": "responsive/runner-binary-failure.log",
+      "classification": "Installed Chromium wrapper had no binary. A pinned standalone Chromium package was used; no product change."
+    },
+    {
+      "path": "attempts/runner-expectation-repair",
+      "classification": "First native journey attempt: four scenarios passed, two runner expectations failed. Stop is the existing play button with changed text, and the actual project format constant uses ASA-Robotics-Studio-Project capitalization. Corrected only these runner expectations. Previous runner/report/log retained."
+    }
+  ],
+  "boundaries": {
+    "physicalTouch": "NOT_RUN",
+    "ownerGpu": "NOT_RUN",
+    "ownerAcceptance": "NOT_RUN",
+    "newPublication": "NOT_RUN",
+    "fullRepositoryGate": "NOT_RUN_IN_THIS_SLICE",
+    "ci": "NOT_RUN_IN_THIS_SLICE",
+    "asaLabIntegration": "NOT_RUN",
+    "historicalEvidence": "No historical capture is retagged. This is a new c4 browser run after cloud recovery. A chat account of earlier source packages is not proof of recovered files."
+  },
+  "visualReview": {
+    "inspected": [
+      "screenshots/campus-wide-1440.jpg",
+      "screenshots/program-narrow-390.jpg"
+    ],
+    "observation": "The 10 × 10 catalog field and existing Python source observer are visible at 1440 × 900. At 390 × 844 the code input fills the page without document horizontal overflow; this is mouse/keyboard emulation, not a physical touch test."
+  },
+  "finishedAtUtc": "2026-12-03T14:41:05.028Z"
+}

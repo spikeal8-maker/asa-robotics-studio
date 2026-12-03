@@ -1,0 +1,162 @@
+{
+  "html": "c4c308fa21e1b40e486e52a34b5e011f8d0d228a03564c6dd617cb277f70beba",
+  "browser": "158.0.8127.0",
+  "viewport": [
+    1280,
+    800
+  ],
+  "dpr": 1,
+  "cases": [
+    {
+      "size": "empty",
+      "id": "ball-pool-50",
+      "errors": [],
+      "passed": true,
+      "before": {
+        "path": "drag-empty-before.asa-field.json",
+        "bytes": 910,
+        "sha256": "c1ff811f076daece69e18c8306005206a97dd269b1c1e0e521d4505f918e20e0"
+      },
+      "initialObjects": 0,
+      "field": [
+        1.2,
+        2.4
+      ],
+      "pointer": {
+        "source": {
+          "x": 1021,
+          "y": 292.5
+        },
+        "target": {
+          "x": 674.4,
+          "y": 457.54
+        },
+        "holdMs": 400,
+        "moveSteps": 12,
+        "canvas": {
+          "x": 280,
+          "y": 77,
+          "width": 680,
+          "height": 718
+        }
+      },
+      "transferMs": 3619,
+      "after": {
+        "path": "drag-empty-after.asa-field.json",
+        "bytes": 1671,
+        "sha256": "f5aefb8406f03884e7ed8f0625855232bdf301c6e78767fe03a4dd214f1af64f"
+      },
+      "finalObjects": 1,
+      "objectId": "obj-mx7o6nlj-1",
+      "variantId": "ball-pool-50",
+      "objectType": "ball",
+      "pose": [
+        0.25000792619792067,
+        0,
+        -0.09605500374629683
+      ],
+      "radius": 0.025
+    },
+    {
+      "size": "5m",
+      "id": "ball-pool-50",
+      "errors": [],
+      "passed": true,
+      "before": {
+        "path": "drag-5m-before.asa-field.json",
+        "bytes": 904,
+        "sha256": "6cbc29bdfda82b9c79a370d12580139009fd20c7905a4fa152731a07d6e01fa6"
+      },
+      "initialObjects": 0,
+      "field": [
+        5,
+        5
+      ],
+      "pointer": {
+        "source": {
+          "x": 1021,
+          "y": 292.5
+        },
+        "target": {
+          "x": 674.4,
+          "y": 457.54
+        },
+        "holdMs": 400,
+        "moveSteps": 12,
+        "canvas": {
+          "x": 280,
+          "y": 77,
+          "width": 680,
+          "height": 718
+        }
+      },
+      "transferMs": 3628,
+      "after": {
+        "path": "drag-5m-after.asa-field.json",
+        "bytes": 1664,
+        "sha256": "84ae1d93f3e8e3985f4b71576cfdc50576fea2dd12d8cde2b8b7f3a6f4ac213f"
+      },
+      "finalObjects": 1,
+      "objectId": "obj-mx7o6xdp-1",
+      "variantId": "ball-pool-50",
+      "objectType": "ball",
+      "pose": [
+        0.7590480186960544,
+        0,
+        -0.08466756579058377
+      ],
+      "radius": 0.025
+    },
+    {
+      "size": "campus",
+      "id": "ball-pool-50",
+      "errors": [],
+      "passed": true,
+      "before": {
+        "path": "drag-campus-before.asa-field.json",
+        "bytes": 127665,
+        "sha256": "ea18219299960e33d69292bd4f3f535e9a64a146bd26ed7ddbf2c20765e7a534"
+      },
+      "initialObjects": 58,
+      "field": [
+        10,
+        10
+      ],
+      "pointer": {
+        "source": {
+          "x": 1021,
+          "y": 292.5
+        },
+        "target": {
+          "x": 674.4,
+          "y": 457.54
+        },
+        "holdMs": 400,
+        "moveSteps": 12,
+        "canvas": {
+          "x": 280,
+          "y": 77,
+          "width": 680,
+          "height": 718
+        }
+      },
+      "transferMs": 14957,
+      "after": {
+        "path": "drag-campus-after.asa-field.json",
+        "bytes": 128423,
+        "sha256": "e274e37e74d93415160805fd5a7f16830099b0475e40c564c4fac8a79e62c039"
+      },
+      "finalObjects": 59,
+      "objectId": "obj-mx7o7u4j-1",
+      "variantId": "ball-pool-50",
+      "objectType": "ball",
+      "pose": [
+        1.5270547151076332,
+        0,
+        -0.13962407506675945
+      ],
+      "radius": 0.025
+    }
+  ],
+  "method": "Fresh incognito page per field. Real catalog pointer hold400ms and12 mouse moves to main field; mouse up then2RAF. Timing includes gesture/settle, excludes field export. Before and after downloaded by the actual Download field button; no app/model/storage function calls. Same gesture class as historical catalog transfer, exact old path/hold timing unavailable after environment replacement; no direct timing ratio claim."
+}

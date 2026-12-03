@@ -13,7 +13,7 @@
       "source": "Direct owner follow-up 2026-12-03, attached v29 requirements and Issue #10",
       "summary": "Owner clarification 2026-12-03: implement programming features only for simplified mode. Preserve existing Arduino support and drafts. No Arduino firmware, generator or upstream project development."
     },
-    "checkpoint": "Simple simulation source shared by editor, observation and Run. 129 focused checks, 29 text-runtime checks, 13 spatial checks and 17 serial/lifecycle checks passed (suites overlap). Third-person camera QA repaired and verified. For six four-tab cycles Scratch listeners now remain at 522. Autonomous HTML c4c308fa…; next: gate:repository, final native results, GitHub CI and existing Sites parity."
+    "checkpoint": "Runtime verified at e9dfa14d9812a5a33a498988d7653f0ee243a6f5. Native tests passed for visible code, Serial, field-only selection, program file download/reopen, the power switches and disconnected circuit through Run/Pause/Stop, Scratch duplication with Undo/Redo, five camera presets, sensors and settings. The responsive matrix passed 135/135. Current public release is v28. Complete repository gate and independent packaging/CI before updating the existing public site. Catalog animation now uses a single test clock for both frame timestamps and the start of hover. All five catalog checks passed on unchanged built HTML."
   },
   "program": {
     "controller": "root",
@@ -22,19 +22,19 @@
       {
         "id": "UI",
         "owner": "root",
-        "status": "in_progress",
+        "status": "ready_for_review",
         "goal": "Compact native programming and preview interface"
       },
       {
         "id": "SENSOR",
         "owner": "asa_lab_status",
-        "status": "in_progress",
+        "status": "ready_for_review",
         "goal": "Physical mount and channel support"
       },
       {
         "id": "PERF",
         "owner": "recover_cloud",
-        "status": "in_progress",
+        "status": "ready_for_review",
         "goal": "Profile and repair measured rendering and simulation costs"
       }
     ]
@@ -514,13 +514,13 @@
       "ownerAccepted": "NOT_RUN"
     },
     "issue10": {
-      "stage": "simplified mode rebuilt and focused tests passed, final repository gate pending",
-      "sourceDigest": "d11d469663b30869cb7c686599eadf426b0b257d03adec24decb9fcb682023c8",
+      "stage": "native browser and source verification completed; candidate gate in progress",
+      "sourceDigest": "44b0c96019dd850aed910bcc280253095464e2dc6eb4ca92935508705af6226c",
       "buildSha256": "c4c308fa21e1b40e486e52a34b5e011f8d0d228a03564c6dd617cb277f70beba",
       "publication": "pending",
       "ownerAcceptance": "NOT_RUN",
-      "browser": "docs/execution/issue10-cloud/simple-scope/native/",
-      "assets": "docs/execution/issue10-cloud/preserved-assets.json",
+      "browser": "docs/execution/issue10-cloud/evidence-native/receipt.json",
+      "assets": "docs/execution/issue10-cloud/final-verification/preservation.json",
       "earlierCI": {
         "runId": 47089473836,
         "conclusion": "failure",
@@ -529,13 +529,17 @@
       },
       "preservedEvidence": "https://github.com/spikeal8-maker/asa-robotics-studio/commit/a4dc35ac03d1adac21b43f4b8802aa7ba27d333b",
       "supersededCodeCommit": "d63eb28be21691029721546cf8607393cd8582b1",
-      "evidence": "docs/execution/issue10-cloud/simple-scope/",
-      "programmingScope": "simple Blocks/Python/C++ simulation; the published Arduino implementation is preserved."
+      "evidence": "docs/execution/issue10-cloud/final-verification/",
+      "programmingScope": "simple Blocks/Python/C++ simulation; the published Arduino implementation is preserved.",
+      "verifiedRuntimeCommit": "e9dfa14d9812a5a33a498988d7653f0ee243a6f5",
+      "nativeEvidenceCommit": "3132f50aadf0607a6e5837f6d906419b587f397c",
+      "clockRepairCommit": "7d154e83d0f3c476f62330a816b5ff6487684733",
+      "performance": "docs/execution/issue10-cloud/final-perf/README.md"
     }
   },
   "nextAllowedTask": {
     "scope": "studio",
-    "task": "Finish and verify the simplified-mode candidate. Retain the published baseline for Arduino programming, all projects and existing separate drafts.",
+    "task": "Finish the canonical gate, compare exact GitHub and Sites inputs, package the standalone files, merge the verified candidate and publish to the existing public Studio.",
     "entrypoint": "START_HERE_FOR_AI.md",
     "currentState": "docs/execution/current.yaml"
   },

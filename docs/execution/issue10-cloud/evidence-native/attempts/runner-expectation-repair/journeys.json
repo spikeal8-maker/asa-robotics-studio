@@ -1,0 +1,109 @@
+{
+  "htmlSha256": "c4c308fa21e1b40e486e52a34b5e011f8d0d228a03564c6dd617cb277f70beba",
+  "htmlBytes": 12097848,
+  "browser": "158.0.8127.0",
+  "browserPackage": "@sparticuz/chromium@158.0.0",
+  "dpr": 1,
+  "transport": "Unmodified standalone file URL; visible controls and native browser input/downloads, DOM-only observations; no internal app state hooks.",
+  "startedAt": "2026-12-03T14:36:43.436Z",
+  "scenarios": [
+    {
+      "name": "fresh standalone startup and four equal navigation tabs",
+      "startedAt": "2026-12-03T14:36:52.328Z",
+      "observed": [
+        {
+          "label": "Поле",
+          "width": 150.5,
+          "selected": "true"
+        },
+        {
+          "label": "Робот",
+          "width": 150.5,
+          "selected": "false"
+        },
+        {
+          "label": "Электроника",
+          "width": 150.5,
+          "selected": "false"
+        },
+        {
+          "label": "Код",
+          "width": 150.5,
+          "selected": "false"
+        }
+      ],
+      "passed": true,
+      "completedAt": "2026-12-03T14:36:53.050Z"
+    },
+    {
+      "name": "simplified Python visible source, Serial UTF-8 input and Pause/Resume",
+      "startedAt": "2026-12-03T14:36:55.360Z",
+      "passed": false,
+      "error": "locator.click: Timeout 45000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#toolbar [data-action=\"stop\"]')\u001b[22m\n",
+      "visibleText": "ASA\nLAB\nМой первый робот\nПоле\nРобот\nЭлектроника\nКод\nЕсть изменения\nСохранить\nБлоки · простое\nPython · простое\nC++ · простое\nБлоки · Arduino\nPython · Arduino\nC++ · Arduino\nСтоп\nСброс\n00:37.0\n⌄\n0 предм.\nИдёт\n37,0 с\n⌄\nМодель\nЛ 0 об\nП 0 об\nД 210,8 см\nЛин1 линия 0\nЛин2 линия 0\nТолкатель\n0°\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n\nfrom asa_robot import serialAvailable, serialRead, wait\n\ndef setup():\n    print(42)\n\ndef loop():\n    if serialAvailable() > 0:\n        print(serialRead())\n    wait(0.02)\n\n\nМонитор порта\n4\nКопировать\nОчистить\n42\n209\n143\n10\nОтправить\nОтправлено",
+      "completedAt": "2026-12-03T14:37:44.771Z"
+    },
+    {
+      "name": "complete own-project download and actual file chooser reopen preserve the visible source",
+      "startedAt": "2026-12-03T14:37:44.775Z",
+      "passed": false,
+      "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'ASA-Robotics-Studio-Project'\n- 'asa-robotics-studio-project'\n",
+      "visibleText": "ASA\nLAB\nМой первый робот\nПоле\nРобот\nЭлектроника\nКод\nСохранено 08:37\nСохранить\nБлоки · простое\nPython · простое\nC++ · простое\nБлоки · Arduino\nPython · Arduino\nC++ · Arduino\nСтоп\nСброс\n00:40.2\n⌄\n0 предм.\nИдёт\n40,3 с\n⌄\nМодель\nЛ 0 об\nП 0 об\nД 210,8 см\nЛин1 линия 0\nЛин2 линия 0\nТолкатель\n0°\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n\nfrom asa_robot import serialAvailable, serialRead, wait\n\ndef setup():\n    print(42)\n\ndef loop():\n    if serialAvailable() > 0:\n        print(serialRead())\n    wait(0.02)\n\n\nМонитор порта\n4\nКопировать\nОчистить\n42\n209\n143\n10\nОтправить\nОтправлено\nФайл проекта передан браузеру для сохранения. Копия сохранена в этом браузере.",
+      "completedAt": "2026-12-03T14:37:48.419Z"
+    },
+    {
+      "name": "ordinary 10 × 10 field selection preserves the independent Python source and shows its readonly observer",
+      "startedAt": "2026-12-03T14:37:48.421Z",
+      "observed": {
+        "sourcePreserved": true,
+        "observerText": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\nfrom asa_robot import serialAvailable, serialRead, wait\n\ndef setup():\n    print(42)\n\ndef loop():\n    if serialAvailable() > 0:\n        print(serialRead())\n    wait(0.02)\n"
+      },
+      "passed": true,
+      "completedAt": "2026-12-03T14:38:40.406Z"
+    },
+    {
+      "name": "narrow program layout and visible controls retain the source",
+      "startedAt": "2026-12-03T14:38:40.407Z",
+      "observed": {
+        "width": 390,
+        "page": 390,
+        "run": true,
+        "textArea": {
+          "x": 0,
+          "y": 110,
+          "width": 390,
+          "height": 734,
+          "top": 110,
+          "right": 390,
+          "bottom": 844,
+          "left": 0
+        }
+      },
+      "passed": true,
+      "completedAt": "2026-12-03T14:38:44.213Z"
+    },
+    {
+      "name": "autonomous HTML download is byte-identical to the tested standalone",
+      "startedAt": "2026-12-03T14:38:44.215Z",
+      "observed": {
+        "fileName": "main.html",
+        "sha256": "c4c308fa21e1b40e486e52a34b5e011f8d0d228a03564c6dd617cb277f70beba",
+        "bytes": 12097848
+      },
+      "passed": true,
+      "completedAt": "2026-12-03T14:38:44.755Z"
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "screenshots/startup-wide-1440.jpg",
+    "screenshots/failure-2.jpg",
+    "screenshots/failure-3.jpg",
+    "screenshots/campus-wide-1440.jpg",
+    "screenshots/program-narrow-390.jpg"
+  ],
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "completedAt": "2026-12-03T14:38:44.756Z",
+  "passed": 4,
+  "failed": 2
+}

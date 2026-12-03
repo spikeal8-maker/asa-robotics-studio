@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/reviewer",
+  "verdict": "PASS_SCOPED_DESCRIPTIVE_NATIVE_EVIDENCE",
+  "observedAtUtc": "2026-12-03T15:00:59.792085+00:00",
+  "scope": "Read-only review of final native performance observations, runner methods, numeric derivation, artifact hashes and historical/current source boundaries. No new browser, performance or product-test runs.",
+  "bindings": [
+    {
+      "path": "/workspace/scratch/1433fe7b14d1/issue10-final-perf/artifact-manifest.json",
+      "sha256": "85a781527c79a7b3ab86dec6d1dd9e138c2652fbed8cd4dbf28c0f7644606765",
+      "bytes": 4657
+    },
+    {
+      "path": "/workspace/scratch/1433fe7b14d1/issue10-final-perf/README.md",
+      "sha256": "b286e0702154383d6ceb03354924071e63c4c2ed444e8b462f6d9a7f1f9b0da7",
+      "bytes": 12777
+    },
+    {
+      "path": "/workspace/scratch/1433fe7b14d1/issue10-final-perf/comparison.json",
+      "sha256": "8d2823934c0ea495a5c941fa6e44ad0f8634ddb7fc08ab4c24aa5428e7e56112",
+      "bytes": 16417
+    },
+    {
+      "path": "/workspace/scratch/1433fe7b14d1/issue10-final-perf/analyze.py",
+      "sha256": "0f0b8a39b5c0eddab9fbb2c1bb089b47bac5cfbf7fcc3092fab0737d961c50fe",
+      "bytes": 9521
+    },
+    {
+      "path": "/workspace/scratch/1433fe7b14d1/issue10-final-perf/capture-environment.json",
+      "sha256": "31c1121e4ea092b9edccc48226ffefc2acbe984eade6d6fddcea55281a5182bb",
+      "bytes": 1375
+    },
+    {
+      "path": "/workspace/scratch/1433fe7b14d1/issue10-final-perf/perf-runner.cjs",
+      "sha256": "edb8e1c58e20b0decb4f38e42b9c7dd637a2f0fa2edb4841ea5890ce5425ace4",
+      "bytes": 3300
+    },
+    {
+      "path": "/workspace/scratch/1433fe7b14d1/issue10-final-perf/perf-runner-original-recovered.cjs",
+      "sha256": "4d1e55fe9559132299f6171e1d8de0eae1995f3b7e553ba65e4b759798ce8194",
+      "bytes": 3300
+    },
+    {
+      "path": "/workspace/scratch/1433fe7b14d1/issue10-final-perf/perf-v28-final-env.json",
+      "sha256": "5bc07910041293fd068fc2c07c8f8cbb0e351b40618506388c44a088d85087f9",
+      "bytes": 2360
+    },
+    {
+      "path": "/workspace/scratch/1433fe7b14d1/issue10-final-perf/perf-v29-exact-final.json",
+      "sha256": "9176ea7aabc9573b0aa72c6bb6354a0fa21ed6212c0300f1a807abc0406ea3c8",
+      "bytes": 2361
+    },
+    {
+      "path": "/workspace/scratch/1433fe7b14d1/issue10-final-perf/startup-runner.cjs",
+      "sha256": "b2c1af1467fa40e116662231a0c6a18db17e9efac132b60418348514fdde6cdb",
+      "bytes": 2327
+    },
+    {
+      "path": "/workspace/scratch/1433fe7b14d1/issue10-final-perf/startup-v29-exact-final.json",
+      "sha256": "bcff569773c55ea9842f028baf954d7e49f5f55d29a8217fda5bc64cbf2ec3d2",
+      "bytes": 1588
+    },
+    {
+      "path": "/workspace/scratch/1433fe7b14d1/issue10-final-perf/drag-runner.cjs",
+      "sha256": "9deed85d863579ddef06e509140ef51d20d6e650fd4865347de71374fd7dff27",
+      "bytes": 4767
+    },
+    {
+      "path": "/workspace/scratch/1433fe7b14d1/issue10-final-perf/drag-v29-exact-final.json",
+      "sha256": "681a6207b631c638ede3f19e0c4a58dd3242079712be4a4398bb121e1a10cca0",
+      "bytes": 4096
+    },
+    {
+      "path": "/workspace/scratch/1433fe7b14d1/issue10-final-perf/historical-drag-source-bridge.json",
+      "sha256": "c7a77c6e18a588d9e813de0db333fd70ec1e27b3efbacf18a2836c0f098fefc9",
+      "bytes": 7282
+    }
+  ],
+  "verified": {
+    "artifactCount": 26,
+    "artifactBytes": 336674,
+    "manifestMismatches": [],
+    "readOnlyAnalyzer": "python3 -B analyze.py --check: PASS; exact deterministic comparison bytes and all artifact hashes",
+    "rafPairs": 9,
+    "samplesPerWindow": 25,
+    "actionPairs": 24,
+    "freshDragCases": 3,
+    "downloadedFieldFiles": 6,
+    "baselineGit": "bc944c4827e3ddc0b57444752cc4628d5f1a9dc2",
+    "candidateGitAtEnd": "44eceb5cf6cc19a838af5b51a99e3c6f6c9ed4d4",
+    "baselineGitHtmlExact": "c35eaab34f22d5e8e91525e6a32016f8fada0854025b9ffb6781bbe5e7ebf629",
+    "candidateGitHtmlExact": "c4c308fa21e1b40e486e52a34b5e011f8d0d228a03564c6dd617cb277f70beba",
+    "historicalDragSourcePairs": 18,
+    "historicalSourceBlobByteChecks": 36,
+    "historicalSourceMismatch": [],
+    "onlyRecoveredRunnerChange": "Action timeout15000 to45000; sample count, operation ordering and timing method unchanged.",
+    "startupCycle1To5": {
+      "listeners": 0,
+      "documents": 0,
+      "nodes": 32,
+      "usedHeapBytes": 3545892,
+      "visibleCanvases": 0
+    },
+    "freshDragMilliseconds": [
+      3619,
+      3628,
+      14957
+    ],
+    "fields": [
+      [
+        1.2,
+        2.4
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        10,
+        10
+      ]
+    ],
+    "freshAddedObject": "Exactly one ball-pool-50, physical radius0.025m, finite pose, correct field dimensions; native downloaded before/after fields validated."
+  },
+  "interpretation": [
+    "RAF summaries describe callback cadence, not CPU work, GPU completion or presentation FPS. The raw stores medians and p95 summaries only; individual timestamps are neither retained nor reconstructed.",
+    "The final README correctly calls running rows windows after the actual Run click. The runner does not independently assert model running state. It records action exceptions but does not subscribe to pageerror; only startup and drag series subscribe explicitly.",
+    "Each action elapsed duration includes automation plus two RAFs. Whole-text fill is not per-keystroke latency, and there is no action percentile sample.",
+    "A then B runs share cloud CPU with the controller gate, without interleaving/randomization or normalized camera/canvas layout. The initial idle windows are not warmed. Ratios remain descriptive observations.",
+    "All recorded regressions remain visible: small-field closed-view cadence p50+38.5%, p95 increase after Run, and slower individual actions. No general acceleration is established.",
+    "Startup listeners remain522 between cycles1 and5; the+32nodes and+3545892heap bytes are disclosed. This does not prove complete resource-leak freedom.",
+    "Campus drag takes14957ms in this environment. It proves completed native transfer at this measured cost, not acceptable hardware-independent latency.",
+    "Historical startup runs are explicitly not paired with the restored environment. Historical drag times are not retagged or compared as exact ratios despite18 selected source paths being identical.",
+    "The old baseline HTML can be reconstructed from its precise committed Git blob and is correctly excluded from the portable26-file payload."
+  ],
+  "openLimits": [
+    "Final canonical digest after later QA-only repair, final CI and source/committed Sites/archive/package parity are controller stages outside this packet.",
+    "No physical touch, owner hardware performance, broad30/60FPS, complete leak freedom, publication or owner acceptance claim."
+  ],
+  "findings": []
+}

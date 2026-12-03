@@ -1,0 +1,208 @@
+{
+  "method": "Actual immutable production imports and real rasterizer. Reviewer-only in-memory clock seams reproduce mismatch or use one monotonic virtual timebase; no source/QA/report/build writes.",
+  "sources": {
+    "src/component-preview.js": "c9559f7bd559c5a4fd7e26912e2dc88bcfe88089c144642f87f858ed70b8a65a",
+    "src/canvas-renderer.js": "ca57509966b2e2fa72350af3a445e8997789dfc29bf20bb37a3ed0384a1cd4cc",
+    "src/scene.js": "4aabcff07aa4b102ade9a5e139d18f342d5847d39704e7a072f2bb83ddb9f88a",
+    "qa/catalog-v24.test.mjs": "aa122f626333884e33c5c449ce6456525c5cc756f20f04a7d31a072a2c5589a5",
+    "qa/dom-harness-v16.mjs": "c44acd188a8e5a1c34cacf6edd150f3a5e2cd3d388a801f90bd3dd33c96260cf"
+  },
+  "results": [
+    {
+      "base": 1000,
+      "consistent": false,
+      "first": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.07426711806428309,
+        "framingRadius": 0.07426711806428309,
+        "distance": 0.28560404998372524
+      },
+      "firstHover": {
+        "rotation": [
+          -0.30600000000000005,
+          -0.544,
+          -0.06232991758951534
+        ],
+        "radius": 0.07426711806428309,
+        "framingRadius": 0.07426711806428309,
+        "distance": 0.28560404998372524
+      },
+      "current": {
+        "rotation": [
+          1.0890000000000004,
+          1.9360000000000013,
+          0.1712879668926908
+        ],
+        "radius": 0.07426711806428309,
+        "framingRadius": 0.07426711806428309,
+        "distance": 0.28560404998372524
+      },
+      "box": {
+        "x0": 52,
+        "y0": 52,
+        "x1": 189,
+        "y1": 143,
+        "width": 256,
+        "height": 192
+      },
+      "assertions": {
+        "tilt": true,
+        "yaw": true,
+        "changed": true,
+        "unclipped": true,
+        "suspended": true
+      }
+    },
+    {
+      "base": 3000,
+      "consistent": false,
+      "first": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.07426711806428309,
+        "framingRadius": 0.07426711806428309,
+        "distance": 0.28560404998372524
+      },
+      "firstHover": {
+        "rotation": [
+          -1.2060000000000002,
+          -2.144,
+          -0.1771815178364902
+        ],
+        "radius": 0.07426711806428309,
+        "framingRadius": 0.07426711806428309,
+        "distance": 0.28560404998372524
+      },
+      "current": {
+        "rotation": [
+          0.18899999999999997,
+          0.33600000000000146,
+          0.03900022352897326
+        ],
+        "radius": 0.07426711806428309,
+        "framingRadius": 0.07426711806428309,
+        "distance": 0.28560404998372524
+      },
+      "box": {
+        "x0": 75,
+        "y0": 18,
+        "x1": 172,
+        "y1": 169,
+        "width": 256,
+        "height": 192
+      },
+      "assertions": {
+        "tilt": false,
+        "yaw": false,
+        "changed": true,
+        "unclipped": true,
+        "suspended": true
+      }
+    },
+    {
+      "base": 4500,
+      "consistent": false,
+      "first": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.07426711806428309,
+        "framingRadius": 0.07426711806428309,
+        "distance": 0.28560404998372524
+      },
+      "firstHover": {
+        "rotation": [
+          -1.881,
+          -3.344,
+          -0.14827487403652687
+        ],
+        "radius": 0.07426711806428309,
+        "framingRadius": 0.07426711806428309,
+        "distance": 0.28560404998372524
+      },
+      "current": {
+        "rotation": [
+          -0.48600000000000093,
+          -0.8639999999999977,
+          -0.09585740260834606
+        ],
+        "radius": 0.07426711806428309,
+        "framingRadius": 0.07426711806428309,
+        "distance": 0.28560404998372524
+      },
+      "box": {
+        "x0": 73,
+        "y0": 18,
+        "x1": 184,
+        "y1": 174,
+        "width": 256,
+        "height": 192
+      },
+      "assertions": {
+        "tilt": true,
+        "yaw": true,
+        "changed": true,
+        "unclipped": true,
+        "suspended": true
+      }
+    },
+    {
+      "base": 3000,
+      "consistent": true,
+      "first": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "radius": 0.07426711806428309,
+        "framingRadius": 0.07426711806428309,
+        "distance": 0.28560404998372524
+      },
+      "firstHover": {
+        "rotation": [
+          0.045000000000000005,
+          0.08000000000000002,
+          0.009355782330269334
+        ],
+        "radius": 0.07426711806428309,
+        "framingRadius": 0.07426711806428309,
+        "distance": 0.28560404998372524
+      },
+      "current": {
+        "rotation": [
+          1.4399999999999997,
+          2.560000000000002,
+          0.1792187425831931
+        ],
+        "radius": 0.07426711806428309,
+        "framingRadius": 0.07426711806428309,
+        "distance": 0.28560404998372524
+      },
+      "box": {
+        "x0": 54,
+        "y0": 44,
+        "x1": 188,
+        "y1": 158,
+        "width": 256,
+        "height": 192
+      },
+      "assertions": {
+        "tilt": true,
+        "yaw": true,
+        "changed": true,
+        "unclipped": true,
+        "suspended": true
+      }
+    }
+  ]
+}

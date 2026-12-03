@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/reviewer",
+  "verdict": "PASS_SCOPED_SYNC_HELPER_BEFORE_REAL_APPLY",
+  "observedAtUtc": "2026-12-03T14:51:03.755379+00:00",
+  "scope": "Read-only review of the blob-sync helper and seven disposable-repository fixture tests. No real Studio/Sites file writes, Git history operations or publication. Final committed content/archive/package parity remains separate.",
+  "bindings": [
+    {
+      "path": "/workspace/scratch/1433fe7b14d1/issue10-final-sites/sync-git-blobs.py",
+      "bytes": 9691,
+      "sha256": "196835f2332582dc9c295f1b95ee47a224e071252ba3d57384312d5fec5597da"
+    },
+    {
+      "path": "/workspace/scratch/1433fe7b14d1/issue10-final-sites/check-sync-fixtures.py",
+      "bytes": 4716,
+      "sha256": "9e1207e1e9e0cd9d5ed51ea63c0a1c310513d639b9f688bb747483756d2f43c8"
+    }
+  ],
+  "reviewedGuards": [
+    "Exact 40-character lowercase source and Sites commit pins. Source bytes are read from immutable Git blobs, not a dirty source worktree.",
+    "Disjoint resolved source/target paths and different Git common directories.",
+    "Fresh target HEAD equality and clean porcelain status before plan construction; Site project_id and static dist directory are pinned.",
+    "Only regular blob modes 100644/100755. Unsafe absolute/traversal/NUL/backslash paths and source symlinks are rejected.",
+    "Every target component is checked for symlinks. Existing unknown destination paths refuse overwrite, including ignored untracked collisions.",
+    "Protected .git/.openai/dist/node_modules are excluded from source writes/removals. Hosting bytes are bound and checked.",
+    "CLI apply/verify require exact plan SHA and unchanged tool SHA. Apply rebuilds and compares the entire plan before mutation.",
+    "Writes obtain exact source blobs, validate SHA-256, set intended executable mode. Planned obsolete tracked paths only are removed.",
+    "Final helper verify compares all planned bytes and required removals, and checks unchanged hosting.json. It explicitly does not claim committed metadata/build/evidence parity."
+  ],
+  "fixtureExecution": {
+    "command": "python3 -B check-sync-fixtures.py",
+    "testCount": 7,
+    "passed": 7,
+    "reportedSeconds": 0.538,
+    "scope": "New independent temporary repositories; never real source or target. Cleanup performed by TemporaryDirectory.",
+    "cases": [
+      "exact binary/text writes and planned deletion; hosting/dist/base HEAD preserved",
+      "dirty later source ignored in favor of exact committed blob",
+      "dirty target rejected before mutation",
+      "ignored untracked collision rejected",
+      "source symlink rejected",
+      "target symbolic parent rejected",
+      "same repository and abbreviated pin rejected"
+    ]
+  },
+  "operatorLimits": [
+    "The preliminary plan is NOT FOR APPLY. Create and review a new exact source-commit/target-base plan after final candidate selection and use its checksum.",
+    "The helper performs only working-file synchronization. Official Sites commit/archive/build, exact executable-mode parity, canonical source/build manifest, required evidence, package, final CI and release remain independent steps.",
+    "The process is not transactional. If an I/O failure interrupts writes, inspect/classify the dirty destination against immutable Sites base and frozen plan; do not blindly repeat apply, reset or clean. The current helper does not persist an incremental completed-operations journal.",
+    "Keep target single-writer/frozen during apply; this bounded operator script is not a concurrency lock against another process editing files between inspection and write.",
+    "Use external plan/output paths as prepared. No credentials or histories are transferred."
+  ],
+  "findings": [],
+  "actualSitesApply": "NOT_RUN_BY_REVIEWER",
+  "releaseAdmission": "NOT_DETERMINED"
+}

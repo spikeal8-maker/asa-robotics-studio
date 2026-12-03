@@ -1,0 +1,64 @@
+{
+  "html": "c35eaab34f22d5e8e91525e6a32016f8fada0854025b9ffb6781bbe5e7ebf629",
+  "browser": "158.0.8127.0",
+  "viewport": [
+    1280,
+    800
+  ],
+  "dpr": 1,
+  "errors": [],
+  "snapshots": [
+    {
+      "label": "first field",
+      "heap": {
+        "usedSize": 73904744,
+        "totalSize": 75288576,
+        "embedderHeapUsedSize": 5479808,
+        "backingStorageSize": 62662167
+      },
+      "dom": {
+        "documents": 6,
+        "nodes": 2570,
+        "jsEventListeners": 533
+      },
+      "visibleCanvases": 10
+    },
+    {
+      "label": "return to field 1",
+      "heap": {
+        "usedSize": 77537956,
+        "totalSize": 79220736,
+        "embedderHeapUsedSize": 8436048,
+        "backingStorageSize": 62660400
+      },
+      "dom": {
+        "documents": 11,
+        "nodes": 4658,
+        "jsEventListeners": 567
+      },
+      "visibleCanvases": 10
+    },
+    {
+      "label": "return to field 5",
+      "heap": {
+        "usedSize": 82820360,
+        "totalSize": 84463616,
+        "embedderHeapUsedSize": 9709224,
+        "backingStorageSize": 62663166
+      },
+      "dom": {
+        "documents": 11,
+        "nodes": 5642,
+        "jsEventListeners": 703
+      },
+      "visibleCanvases": 10
+    }
+  ],
+  "method": "Fresh incognito desktop context. Local standalone navigation to visible main canvas and four tabs. Samples after explicit GC, at same Field tab; DOM counters include browser internals. No physical GPU timing.",
+  "millisecondsToCanvas": 7633,
+  "navigation": {
+    "domContentLoaded": 1605.7999999998137,
+    "load": 1609.2000000001863
+  },
+  "passed": true
+}

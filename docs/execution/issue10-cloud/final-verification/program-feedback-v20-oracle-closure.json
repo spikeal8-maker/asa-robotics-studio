@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/reviewer",
+  "verdict": "PASS_SCOPED_QA_ORACLE_CLOSURE",
+  "reviewedAtCommit": "44eceb5cf6cc19a838af5b51a99e3c6f6c9ed4d4",
+  "compareBase": "7dfb84163d2822e83e573729babe1a11630e0802",
+  "finding": "qa/program-feedback-v20.test.mjs: legacy simple-source fallback expected the old physical generator output.",
+  "repair": "Only add {runtimeOnly:true} to the independent expected generator for the existing C++/Python nonempty fallback matrix. All empty and 731 authored draft, prepare source, flush, and disposal assertions are unchanged.",
+  "reason": "This matches the owner-authorized simplified-source representation while still independently deriving expected source from the production generator. No assertion is removed and no product file is changed by this repair.",
+  "qaSha256": "1ecbd8ce1ab36f3aecee7d1c0b45bf3d1805bbb85e1e028e0be267ba62bb86cc",
+  "reportSha256": "31671d8ed71101a95e51d53f28dba5db0eed5b01c188622669b7bb4990f53f55",
+  "savedReport": {
+    "passed": 19,
+    "failed": 0,
+    "sourceBindings": 12,
+    "staleBindings": []
+  },
+  "reviewerTestRerun": false,
+  "scope": "Closure of the concrete oracle finding from analog-v18-and-simple-oracle-search-review.json; not a new full gate, CI or release verdict."
+}
