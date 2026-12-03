@@ -1,0 +1,16 @@
+Error: ENOENT: no such file or directory, open '/workspace/scratch/1433fe7b14d1/main.html'
+    at Object.openSync (node:fs:621:18)
+    at Object.readFileSync (node:fs:487:35)
+    at /workspace/scratch/1433fe7b14d1/studio-native-evidence/docs/execution/issue10-cloud/evidence-native/scripts/responsive.cjs:5:15
+    at Object.<anonymous> (/workspace/scratch/1433fe7b14d1/studio-native-evidence/docs/execution/issue10-cloud/evidence-native/scripts/responsive.cjs:22:3)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/workspace/scratch/1433fe7b14d1/main.html'
+}
