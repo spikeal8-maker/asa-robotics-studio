@@ -61,7 +61,7 @@ check('explicit code generation fills a new editor and preserves its text after 
 check('legacy source fallback and saved drafts, including deliberately empty drafts, remain intact',()=>{
  for(const mode of ['cpp','python'])for(const blank of [false,true]){
   const s=state({mode,robot:mobile(),blank,workspace:templateProgramV19('square')});s.sim.running=false;
-  if(!blank){const legacy=sourceEditor(s);try{assert.equal(legacy.area.value,generateProgramCodeV14(s.program,s.robot,mode));}finally{legacy.dispose();}}
+  if(!blank){const legacy=sourceEditor(s);try{assert.equal(legacy.area.value,generateProgramCodeV14(s.program,s.robot,mode,{runtimeOnly:true}));}finally{legacy.dispose();}}
   for(const text of ['',mode==='cpp'?'void setup(){Serial.println(731);}':'print(731)']){s.program.codeDrafts[programCodeKeyV17(s.program,s.robot)]={text,generatedFrom:'owner'};const h=sourceEditor(s);try{assert.equal(h.area.value,text);assert.equal(prepareSourceProgramV17(s).source,text);h.editor.flush();assert.equal(s.program.codeDrafts[programCodeKeyV17(s.program,s.robot)].text,text);}finally{h.dispose();}}
  }
 });
