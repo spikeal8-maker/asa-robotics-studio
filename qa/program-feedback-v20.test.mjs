@@ -70,8 +70,8 @@ check('installed capabilities select only actual sensor commands and both refere
  const none=arm(),all=arm({distance:true,color:true,keyboard:true,pointer:true}),distance=arm({distance:true});
  assert.deepEqual(programSensorCapabilitiesV20(none),{distance:false,color:false,keyboard:false,pointer:false,reflection:false,line:false,motor:false});
  assert.ok(!programCategoriesV16('simple',none).includes('sensors'));assert.ok(programCategoriesV16('simple',all).includes('sensors'));
- assert.deepEqual(native.scratchCategoryTypesV16('sensors','simple',none),['asa_millis','asa_serial_print']);
- assert.deepEqual(native.scratchCategoryTypesV16('sensors','simple',distance),['robot_distance','asa_millis','asa_serial_print']);
+ assert.deepEqual(native.scratchCategoryTypesV16('sensors','simple',none),['asa_millis','asa_serial_print','asa_serial_available','asa_serial_read']);
+ assert.deepEqual(native.scratchCategoryTypesV16('sensors','simple',distance),['robot_distance','asa_millis','asa_serial_print','asa_serial_available','asa_serial_read']);
  for(const mode of ['cpp','python']){
   const installed=programCommandReferenceV17('simple',mode,all),absent=programCommandReferenceV17('simple',mode,none);
   for(const id of ['distance','color','key_pressed','pointer_x','pointer_y']){assert.ok(installed.some(entry=>entry.id===id),id);assert.ok(!absent.some(entry=>entry.id===id),id);}

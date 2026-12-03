@@ -62,3 +62,7 @@
 .observation-summary-v23[data-expanded=false] > .observation-fact-v23 { flex:none; white-space:nowrap }
 .mobile-program-preview-open .preview-card[data-preview-kind=field] > header.observation-header-v23 { min-height:32px; height:32px; flex-wrap:nowrap }
 
+
+.observation-header-v23[data-observation-kind=robot]:has([data-expanded=false]) { flex-wrap:nowrap }
+.observation-header-v23[data-observation-kind=robot]:has([data-expanded=false]) .observation-model-label-v26 { flex:none }
+.observation-header-v23[data-observation-kind=robot] > .observation-summary-v23[data-expanded=false] { order:0; flex:1 1 0; align-items:center; min-width:0 }

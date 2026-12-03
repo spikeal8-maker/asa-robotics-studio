@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/reviewer",
+  "observedAtUtc": "2026-12-03T09:59:12.244495+00:00",
+  "verdict": "SCOPED_EDITOR_SERIAL_PASS_P2_CLOSED",
+  "scope": "Closure of deferred Serial clipboard completion after dispose; all previous category/toolbar/Serial conclusions and integration limits retained.",
+  "initialReview": {
+    "path": "/workspace/scratch/1433fe7b14d1/issue10-review/editor-serial-initial-review.json",
+    "sha256": "30abe7578a10d50629fcb99c346ecf7e982e4edf919d289b646b3f53a42e96ba"
+  },
+  "files": {
+    "src/program-editor-v14.js": {
+      "sha256": "48f84e0b1eb53a3b405d54b945aa0155eb4cb8f995b11d2c6c34b214dcdce678",
+      "bytes": 73104,
+      "baseSha256": "779e32dd49867e9bc7741bd489b9920b614042e9d2c33c808e15caef20a700fa"
+    },
+    "qa/serial-v29.test.mjs": {
+      "sha256": "14f29f15eb6d024c1ff8f559d2ff6a2f7d2cd1b3c7dd66e19b2b826579febb80",
+      "bytes": 2845,
+      "baseSha256": "9dae97a65c1ac3bfba5ee33f241595fea6d9f3a24a5d2e17895251f60fb2d199"
+    }
+  },
+  "independentChecks": {
+    "sourceChangeInverseEquals0849069": true,
+    "previousSixQaCasesBytePreserved": true,
+    "newRegression": "Actual createProgramV14 and real button click, delayed clipboard resolve and rejection after dispose. Node test runner observes unhandled rejection boundary.",
+    "reviewerReproduction": [
+      {
+        "rejected": false,
+        "unhandled": [],
+        "editorEmpty": true,
+        "dockEmpty": true
+      },
+      {
+        "rejected": true,
+        "unhandled": [],
+        "editorEmpty": true,
+        "dockEmpty": true
+      }
+    ],
+    "origin": "JSDOM actual editor, external toolbar lifecycle and Promise completion; no browser/device performance claim.",
+    "fullSuite": "7/7 PASS reported by controller; reviewer did not repeat full suite."
+  },
+  "openFindingsInScopedCode": [],
+  "unchangedPending": [
+    "Native running Serial end-to-end beyond closed-port smoke.",
+    "Simple source receive commands in reference/help are a separate UI08 completion item.",
+    "Combined sensor/camera/readonly-observer integration, mandatory gates, CI and release acceptance."
+  ],
+  "reviewerEdits": "Own external receipt only; no source, QA, build, state or checked evidence changed."
+}

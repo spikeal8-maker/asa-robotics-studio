@@ -1,3 +1,4 @@
+import {getSensorLayoutV27} from './sensor-layout-v27.js';
 /* Native Scratch Blocks 2.1.19, the exact engine used by ASA Lab. Theme,
  * definitions, shadows and Arduino connection semantics are copied unchanged
  * from the owner-authored source identified in assets/asa-lab-v15/provenance. */
@@ -34,6 +35,11 @@ export const SCRATCH_CATEGORY_TYPES_V15={
 let extrasRegistered=false;
 export function registerRobotScratchBlocksV15(){
   registerArduinoConnectionChecker();registerArduinoBlockDefinitions();if(extrasRegistered)return;extrasRegistered=true;
+  function fieldRobot(field){
+    const w=field.getSourceBlock()?.workspace;return w?.asaRobotV20||w?.targetWorkspace?.asaRobotV20;
+  }
+  function rangeChoices(){const robot=fieldRobot(this);return [['Основной','primary'],...(robot?.sensorLayoutV27?getSensorLayoutV27(robot).ranges.map(c=>[c.label,c.id]):[])];}
+  function lineChoices(){const robot=fieldRobot(this);return robot?.sensorLayoutV27&&getSensorLayoutV27(robot).lines.length?getSensorLayoutV27(robot).lines.map(c=>[c.label,String(c.index)]):[['слева','0'],['справа','1'],['третий','2']];}
   const slot=name=>({type:'input_value',name,check:'Number'});
   const statement=(type,message0,args0=[],style='motion',tooltip='')=>({type,message0,args0,previousStatement:null,nextStatement:null,inputsInline:true,style,tooltip});
   ScratchBlocks.common.defineBlocksWithJsonArray([
@@ -42,9 +48,9 @@ export function registerRobotScratchBlocksV15(){
     statement('robot_stop','остановить колёса'),
     statement('robot_servo','сервопривод толкателя: %1 °',[slot('ANGLE')],'motion','Задать угол сервопривода толкателя от 0 до 180°. Это поворот рычага, а не направление движения робота.'),
     statement('robot_pin_mode','режим вывода %1 %2',[slot('PIN'),{type:'field_dropdown',name:'MODE',options:[['выход','OUTPUT'],['вход','INPUT'],['вход с подтяжкой','INPUT_PULLUP']]}],'motion','Перед digitalWrite / analogWrite настройте выход. Режимы сохраняются до остановки.'),
-    {type:'robot_distance',message0:'расстояние, см',output:'Number',style:'sensing',tooltip:'Расстояние текущего дальномера с учётом его высоты и направления.'},
-    {type:'robot_line',message0:'линия %1',args0:[{type:'field_dropdown',name:'INDEX',options:[['слева','0'],['справа','1'],['третий','2']]}],output:'Boolean',style:'sensing',tooltip:'Истина над тёмной линией. Для аналогового датчика это сравнение его АЦП с порогом 512; для цифрового — сигнал DO.'},
-    {type:'robot_reflectance',message0:'отражённый свет %1',args0:[{type:'field_dropdown',name:'INDEX',options:[['слева','0'],['справа','1'],['третий','2']]}],output:'Number',style:'sensing',tooltip:'Показание установленного аналогового датчика AO: от 0 (тёмная поверхность) до 1023 (светлая). Цифровой KY-033 не поддерживает эту команду.'},
+    {type:'robot_distance',message0:'расстояние %1, см',args0:[{type:'field_dropdown',name:'CHANNEL',options:rangeChoices}],output:'Number',style:'sensing',tooltip:'Расстояние текущего дальномера с учётом его высоты и направления.'},
+    {type:'robot_line',message0:'линия %1',args0:[{type:'field_dropdown',name:'INDEX',options:lineChoices}],output:'Boolean',style:'sensing',tooltip:'Истина над тёмной линией. Для аналогового датчика это сравнение его АЦП с порогом 512; для цифрового — сигнал DO.'},
+    {type:'robot_reflectance',message0:'отражённый свет %1',args0:[{type:'field_dropdown',name:'INDEX',options:lineChoices}],output:'Number',style:'sensing',tooltip:'Показание установленного аналогового датчика AO: от 0 (тёмная поверхность) до 1023 (светлая). Цифровой KY-033 не поддерживает эту команду.'},
     statement('asa_robot_joint_set','сустав %1: угол %2 °',[{type:'field_dropdown',name:'JOINT',options:function(){const workspace=this.getSourceBlock()?.workspace,kind=workspace?.asaControlV19==='arduino'?null:workspace?.asaRobotKindV19||workspace?.targetWorkspace?.asaRobotKindV19;return [['1 · основание','1'],['2 · плечо','2'],['3 · локоть','3'],[kind==='articulated'?'4 · наклон кисти':'4 · кисть','4'],...(kind==='articulated'?[['5 · вращение кисти','5']]:[])];}},slot('ANGLE')],'motion','Целевая позиция сустава стационарного манипулятора. Движение плавное; предел зависит от сустава.'),
     statement('asa_robot_gripper','раскрыть захват на %1 %',[slot('GRIPPER')],'motion','0% — закрыт; 100% — открыт. После команды можно добавить ожидание.')
   ]);
@@ -81,7 +87,7 @@ export function createScratchWorkspaceV15(host,options={}){
   configureArduinoConnections(workspace);configureArduinoPaletteScroll(workspace);
   const releaseClipboardPolicy=installStudentClipboardPolicyV17(ScratchBlocks,workspace);
   const flyout=workspace.getFlyout();
-  function setRobot(robot){const changed=JSON.stringify(workspace.asaCapabilitiesV20)!==JSON.stringify(programSensorCapabilitiesV20(robot));workspace.asaRobotV20=robot;workspace.asaCapabilitiesV20=programSensorCapabilitiesV20(robot);const kind=robot?.manipulator?.kind||'';workspace.asaRobotKindV19=kind;workspace.asaControlV19=control;if(flyout){flyout.getWorkspace().asaRobotKindV19=kind;flyout.getWorkspace().asaControlV19=control;}if(changed&&workspace.asaToolboxReadyV20)setCategory(category);}
+  function setRobot(robot){const changed=JSON.stringify(workspace.asaCapabilitiesV20)!==JSON.stringify(programSensorCapabilitiesV20(robot));workspace.asaRobotV20=robot;workspace.asaCapabilitiesV20=programSensorCapabilitiesV20(robot);const kind=robot?.manipulator?.kind||'';workspace.asaRobotKindV19=kind;workspace.asaControlV19=control;if(flyout){flyout.getWorkspace().asaRobotV20=robot;flyout.getWorkspace().asaRobotKindV19=kind;flyout.getWorkspace().asaControlV19=control;}if(changed&&workspace.asaToolboxReadyV20)setCategory(category);}
   setRobot(options.robot);
   if(flyout){
     // The same per-workspace hooks used by ASA Lab ArduinoCodePanel. Native

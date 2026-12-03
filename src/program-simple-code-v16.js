@@ -1,6 +1,7 @@
 /* Complete Arduino helpers for the simple algorithm. Definitions are placed
  * after setup/loop so users first see the same motors/sensors API as in blocks. */
-export function simpleCppSupportV16({single=false,servo=false,lineAnalog=false,turn=false}={}){
+import {spatialCppSensorSupportV29} from './sensor-program-v29.js';
+export function simpleCppSupportV16({single=false,servo=false,lineAnalog=false,turn=false,robot=null}={}){
   const declarations=`enum class Motor { Left, Right, All };
 enum class Direction { Forward, Backward };
 ${turn?'enum class Turn { Left, Right };\n':''}enum class LineSensor { Left, Right, Third };
@@ -82,6 +83,6 @@ int AsaSensors::reflection(LineSensor sensor) {
 }
 void wait(float seconds) { delay((unsigned long)(constrain(seconds, 0.0f, 600.0f) * 1000.0f)); }
 ${servo?'void AsaPusher::angle(int degrees) { servoWrite(3, constrain(degrees, 0, 180)); }\n':''}`;
-  return {declarations,implementation};
+  return spatialCppSensorSupportV29({declarations,implementation},robot);
 }
 

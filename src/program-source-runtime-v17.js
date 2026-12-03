@@ -1,3 +1,4 @@
+import {spatialSensorObservationV29} from './sensor-program-v29.js';
 import {programSensorObservationV20} from './manipulator-inputs-v20.js';
 import {simpleLineReadingV18} from './line-sensor-v18.js';
 /** Simulation-time adapter for edited C++/Python, using the ASA Lab interpreter.
@@ -30,7 +31,7 @@ export function prepareSourceProgramV17(state){
  const p=state?.program;
  if(!textMode(p))return {ok:true,language:'blocks',source:null};
  const language=p.mode,key=programCodeKeyV17(p,state.robot,language),draft=p.codeDrafts?.[key]?.text;
- const signature=JSON.stringify([key,p.pattern,p.speed,p.threshold,p.turn,p.avoid,p.textStartMode,state.robot?.inputs,state.robot?.manipulator?.sensors,state.robot?.parts?.sensor,state.robot?.parts?.lineSensor,state.robot?.lineSensorCount]);
+ const signature=JSON.stringify([key,p.pattern,p.speed,p.threshold,p.turn,p.avoid,p.textStartMode,state.robot?.inputs,state.robot?.manipulator?.sensors,state.robot?.parts?.sensor,state.robot?.parts?.lineSensor,state.robot?.lineSensorCount,state.robot?.sensorLayoutV27]);
  let prior=prepared.get(state);
  if(prior&&prior.signature===signature&&prior.workspace===p.workspace&&prior.draft===draft)return prior.compilation;
  let source;
@@ -48,7 +49,7 @@ export function getPreparedSourceProgramV17(state){
  const p=state?.program,record=prepared.get(state);
  if(!textMode(p)||!record?.compilation?.ok)return null;
  const language=p.mode,key=programCodeKeyV17(p,state.robot,language);
- const signature=JSON.stringify([key,p.pattern,p.speed,p.threshold,p.turn,p.avoid,p.textStartMode,state.robot?.inputs,state.robot?.manipulator?.sensors,state.robot?.parts?.sensor,state.robot?.parts?.lineSensor,state.robot?.lineSensorCount]);
+ const signature=JSON.stringify([key,p.pattern,p.speed,p.threshold,p.turn,p.avoid,p.textStartMode,state.robot?.inputs,state.robot?.manipulator?.sensors,state.robot?.parts?.sensor,state.robot?.parts?.lineSensor,state.robot?.lineSensorCount,state.robot?.sensorLayoutV27]);
  if(record.signature!==signature||record.workspace!==p.workspace||record.draft!==p.codeDrafts?.[key]?.text)return null;
  return Object.freeze({language:record.compilation.language,source:record.compilation.source});
 }
@@ -56,7 +57,7 @@ export function resetSourceProgramV17(state){contexts.delete(state);prepared.del
 function initial(compilation,state){return {compilation,source:compilation.source,clock:0,lastSimTime:state.sim?.time||0,runtime:null,left:0,right:0,pins:{},servoAngle:null,armTargets:null,armGripper:null,armTool:null,armToolActive:null,error:null,diagnostics:[],done:false,trace:[]};}
 function observations(state,ctx){
  const readings=[0,1,2].map(i=>simpleLineReadingV18(state,i)),reflection=readings.map(reading=>reading.reflection);
- return {...programSensorObservationV20(state),isManipulator:!!state.robot?.manipulator,distanceCm:state.circuit?.sensorConnected!==false&&state.robot?.parts?.sensor&&Number.isFinite(state.sim?.distance)?Math.max(0,state.sim.distance*100):999,reflection,line:readings.map(reading=>reading.line),motorTelemetry:state.sim?.motorTelemetry,echoPin:/ping/i.test(state.robot?.parts?.sensor||'')?9:10,servoAngle:ctx.servoAngle??state.robot?.servoAngle??0};
+ return {...programSensorObservationV20(state),isManipulator:!!state.robot?.manipulator,distanceCm:state.circuit?.sensorConnected!==false&&state.robot?.parts?.sensor&&Number.isFinite(state.sim?.distance)?Math.max(0,state.sim.distance*100):999,reflection,line:readings.map(reading=>reading.line),motorTelemetry:state.sim?.motorTelemetry,echoPin:/ping/i.test(state.robot?.parts?.sensor||'')?9:10,servoAngle:ctx.servoAngle??state.robot?.servoAngle??0,...(state.robot?.sensorLayoutV27?spatialSensorObservationV29(state):{})};
 }
 function inputReader(state,observation){
  return electrical=>{

@@ -605,7 +605,7 @@ export function createView(container, options = {}) {
   }
 
   function updateStructures() {
-    const cfgKey=JSON.stringify([state.robot.parts,state.robot.wheelRadius,state.robot.wheelStyle,state.robot.sensor,state.robot.topPlate,state.robot.color,state.robot.bodyWidth,state.robot.bodyDepth,state.robot.specs,state.robot.lineSensorCount,state.robot.lineSensorLayout,state.robot.roundLineLayout,state.robot.roundRangeMount,state.robot.rangeMount,state.robot.servoLevel,state.robot.builderMode,state.robot.customRevision,state.robot.customBaseId,state.robot.manipulator?.kind,state.robot.manipulator?.profile,state.robot.manipulator?.tool]);
+    const cfgKey=JSON.stringify([state.robot.parts,state.robot.sensorLayoutV27,state.robot.wheelRadius,state.robot.wheelStyle,state.robot.sensor,state.robot.topPlate,state.robot.color,state.robot.bodyWidth,state.robot.bodyDepth,state.robot.specs,state.robot.lineSensorCount,state.robot.lineSensorLayout,state.robot.roundLineLayout,state.robot.roundRangeMount,state.robot.rangeMount,state.robot.servoLevel,state.robot.builderMode,state.robot.customRevision,state.robot.customBaseId,state.robot.manipulator?.kind,state.robot.manipulator?.profile,state.robot.manipulator?.tool]);
     if (cfgKey !== robotKey) {
       if (robot) { scene.remove(robot.group); disposeObject(robot.group); }
       robot = createRobot(state.robot, kind === 'field');

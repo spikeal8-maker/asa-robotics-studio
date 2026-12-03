@@ -153,6 +153,7 @@ function spinProgram(sign){return {version:1,setup:[node('robot_wheels',{LEFT:nu
 
 for(const preset of ['user','round'])for(const mode of modes)check(`${preset==='user'?'TT':'N20'} ${mode}: >105 turns each direction through actual Run/Pause/Stop and continuous interpreter/HUD agreement`,()=>{
   const state=project(preset),h=application(state),dom=new JSDOM('<main>'+observationHeaderMarkupV23('robot',0)+'</main>'),host=dom.window.document.querySelector('main'),started=performance.now(),dt=1/120;
+  state.layout={...state.layout,sensorDetailsExpanded:true};
   const report={preset,mode,dt,physicsModel:structuredClone(state.robot.driveModel),directions:[],lifecycle:[],agreementSamples:0,activeSteps:0,wallMs:null,numberContract:mode==='blocks'?'JavaScript finite number':'Existing ASA Arduino float32 conversion (arduino-values.js); compare the exact rounded observation, not an unexplained tolerance'};
   const circuitBefore=JSON.stringify(state.circuit),switchesBefore=[state.robot.powerSwitchOn,state.robot.accessoryPowerOn];
   try{

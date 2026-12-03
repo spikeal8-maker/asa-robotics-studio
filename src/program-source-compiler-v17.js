@@ -5,6 +5,9 @@
 import {generateProgramCodeV14,templateArmProgramV15,templateProgramV17,createProgramBlockV14} from './program-runtime-v14.js';
 import {PROGRAM_KEYS_V20,programSensorCapabilitiesV20,requireProgramSensorV20,programHardwareDistanceAvailableV20,requireProgramHardwareDistanceV20} from './manipulator-inputs-v20.js';
 import {analyseArduinoProgramSyntax} from './asa-runtime-v17/arduino-program-runtime.js';
+import {RANGE_PROGRAM_CHANNELS_V29,LINE_PROGRAM_CHANNELS_V29,RANGE_PROGRAM_ARGUMENTS_V29,LINE_PROGRAM_ARGUMENTS_V29,spatialArduinoDistanceSupportV29} from './sensor-program-v29.js';
+import {simpleCppSupportV16} from './program-simple-code-v16.js';
+import {getSensorLayoutV27,sensorLayoutKeyV27} from './sensor-layout-v27.js';
 
 export const SOURCE_LIMITS_V17=Object.freeze({characters:100000,tokens:18000,nesting:48,continuousStatements:512,statementsPerAdvance:16384});
 const knownCalls=Object.freeze({
@@ -30,6 +33,9 @@ const enums=Object.freeze({
  'Motor::Left':'0','Motor::Right':'1','Motor::All':'2','Direction::Forward':'0','Direction::Backward':'1',
  'Turn::Left':'0','Turn::Right':'1',
  'LineSensor::Left':'0','LineSensor::Right':'1','LineSensor::Third':'2',
+ ...Object.fromEntries(LINE_PROGRAM_CHANNELS_V29.map(c=>['LineSensor::'+c.cpp,String(c.index)])),
+ ...Object.fromEntries(RANGE_PROGRAM_CHANNELS_V29.map(c=>['RangeSensor::'+c.cpp,String(c.index)])),
+ 'RangeSensor::Primary':'8',
  'ArmTool::Gripper':'0','ArmTool::Suction':'1','ArmTool::Pen':'2',
 });
 const enumArguments=Object.freeze({
@@ -39,7 +45,7 @@ const enumArguments=Object.freeze({
  _asaTurn:[{left:0,right:1}],
  _asaStop:[{left:0,right:1,all:2}],
  _asaMotorAngle:[{left:0,right:1}],_asaMotorTurns:[{left:0,right:1}],_asaMotorPower:[{left:0,right:1}],
- _asaReflection:[{left:0,right:1,third:2}],_asaLine:[{left:0,right:1,third:2}],
+ _asaDistance:[RANGE_PROGRAM_ARGUMENTS_V29],_asaReflection:[LINE_PROGRAM_ARGUMENTS_V29],_asaLine:[LINE_PROGRAM_ARGUMENTS_V29],
  _asaTool:[{gripper:0,suction:1,pen:2}],
 });
 const reservedBindings=new Set(['motors','sensors','robot','input','pusher','math','random','Serial','robotServo','wait','print','range','int','float','True','False','None','true','false','and','or','not','if','elif','else','for','while','def','return','pass','break','continue','in','is','lambda','class','global','nonlocal','yield','await','async',...Object.keys(knownCalls).filter(name=>!name.includes('.'))]);
@@ -88,11 +94,11 @@ function topUnits(source){
  if(source.slice(start).trim())out.push({text:source.slice(start),start,end:source.length});
  return out;
 }
-const supportNames=/\b(?:AsaMotors|AsaSensors|AsaPusher|Motor|Direction|Turn|LineSensor|ArmTool|Servo|armPins|armOffsets|armMinimum|armMaximum|activeTool)\b/;
+const supportNames=/\b(?:AsaMotors|AsaSensors|AsaPusher|Motor|Direction|Turn|LineSensor|RangeSensor|ArmTool|Servo|armPins|armOffsets|armMinimum|armMaximum|activeTool)\b/;
 const helperDefinition=/\b(?:void|float|int|bool)\s+(?:servoWrite|armJoint|armGripper|armTool|armToolActive|wait|wheels|distanceCm|AsaMotors::\w+|AsaSensors::\w+|AsaPusher::\w+)\s*\(/;
 const supportCache=new Map();
 function supportUnits(robot={}){
- const sensor=robot.parts?.sensor||'sensor-hcsr04',kind=robot.manipulator?.kind||'mobile',tool=robot.manipulator?.tool||'gripper',lineSensor=robot.parts?.lineSensor||'lineSensor-tcrt5000',lineSensorCount=robot.lineSensorCount||2,key=JSON.stringify([sensor,kind,tool,lineSensor,lineSensorCount]);
+ const sensor=robot.parts?.sensor||'sensor-hcsr04',kind=robot.manipulator?.kind||'mobile',tool=robot.manipulator?.tool||'gripper',lineSensor=robot.parts?.lineSensor||'lineSensor-tcrt5000',lineSensorCount=robot.lineSensorCount||2,key=JSON.stringify([sensor,kind,tool,lineSensor,lineSensorCount,sensorLayoutKeyV27(robot)]);
  if(supportCache.has(key))return supportCache.get(key);
  const allowed=new Set();
  // Both known helper forms remain valid when a saved draft changes sensor.
@@ -104,7 +110,14 @@ function supportUnits(robot={}){
   const generated=stripComments(generateProgramCodeV14({control,workspace},fixture,'cpp')).replace(/^\s*#include\s*<[^>]+>\s*$/gm,'');
   for(const unit of topUnits(generated))if(!/\bvoid\s+(?:setup|loop)\s*\(/.test(unit.text))allowed.add(canonical(unit.text));
  }
- supportCache.set(key,allowed);return allowed;
+ if(robot.sensorLayoutV27!==undefined&&!robot.manipulator){
+  for(const lineId of new Set([lineSensor,'lineSensor-tcrt5000','lineSensor-qtr1a','lineSensor-tcrt5000-analog']))for(const turn of [false,true]){
+   const fixture={...robot,parts:{...robot.parts,lineSensor:lineId}};if(!getSensorLayoutV27(fixture).valid)continue;
+   const api=simpleCppSupportV16({single:sensor==='sensor-ping3',servo:true,lineAnalog:lineId!=='lineSensor-tcrt5000',turn,robot:fixture});
+   for(const unit of topUnits(stripComments(api.declarations+'\n'+api.implementation+'\n'+spatialArduinoDistanceSupportV29(fixture))))allowed.add(canonical(unit.text));
+  }
+ }
+ if(supportCache.size>=32)supportCache.delete(supportCache.keys().next().value);supportCache.set(key,allowed);return allowed;
 }
 function removeSupport(source,robot){
  let clean=stripComments(source);
@@ -158,7 +171,9 @@ function stringValue(text){
  return out;
 }
 function renderCall(name,args,python=false,callSpace=''){
- const mapped=(python?{min:'_asaMinimum',max:'_asaMaximum',abs:'_asaAbsolute'}[name]:null)||knownCalls[name]||({print:'Serial.println',serialAvailable:'Serial.available',serialRead:'Serial.read'}[name])||name;
+ const argumentCount=args.filter(value=>value.trim()).length;
+ if(name==='distanceCm'&&argumentCount!==0&&argumentCount!==2)fail('distanceCm принимает либо 0 аргументов, либо TRIG и ECHO/SIG.');
+ const mapped=(name==='distanceCm'&&argumentCount===2?'_asaDistancePins':null)||(python?{min:'_asaMinimum',max:'_asaMaximum',abs:'_asaAbsolute'}[name]:null)||knownCalls[name]||({print:'Serial.println',serialAvailable:'Serial.available',serialRead:'Serial.read'}[name])||name;
  const values=args.map((arg,i)=>{
   const table=enumArguments[mapped]?.[i];
   if(table&&/^["']/.test(arg.trim())){const trimmed=arg.trim(),value=stringValue(trimmed);if(!Object.hasOwn(table,value))fail('Неверный аргумент '+name+': '+value);const start=arg.indexOf(trimmed);return arg.slice(0,start)+String(table[value])+arg.slice(start+trimmed.length);}

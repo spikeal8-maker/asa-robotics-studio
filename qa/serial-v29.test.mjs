@@ -25,3 +25,18 @@ for(const control of ['simple','arduino']){
   });
  }
 }
+
+test('closing the editor while a clipboard write resolves or rejects is safe',async()=>{
+ const {JSDOM}=await import('jsdom');
+ const {createProgramV14}=await import('../src/program-editor-v14.js');
+ for(const rejected of [false,true]){
+  const dom=new JSDOM('<main></main>'),host=dom.window.document.querySelector('main');
+  const state={robot:{parts:{}},program:normalizeProgramV14({mode:'blocks'}),sim:{}};
+  const editor=createProgramV14(host,{state,mountScratch:false});
+  let finish;
+  const previous=Object.getOwnPropertyDescriptor(navigator,'clipboard');
+  Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:()=>new Promise((resolve,reject)=>{finish=rejected?()=>reject(Error('Clipboard denied')):resolve;})}});
+  try{host.querySelector('[data-action="serial-copy"]').click();assert.ok(finish);editor.dispose();finish();await new Promise(resolve=>setImmediate(resolve));}
+  finally{if(previous)Object.defineProperty(navigator,'clipboard',previous);else delete navigator.clipboard;dom.window.close();}
+ }
+});

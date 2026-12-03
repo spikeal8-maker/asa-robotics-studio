@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/reviewer",
+  "observedAtUtc": "2026-12-03T09:57:35.965732+00:00",
+  "verdict": "CHANGES_REQUESTED_ONE_P2",
+  "scope": "Issue10 six block categories, palette behavior, docked code toolbar and Serial monitor; excludes later HUD/sensor/compiler/observer integration",
+  "commit": "08490692d2808667d228e2fffb701dfd2763e0d9",
+  "sourceBindings": {
+    "src/program-editor-v14.js": {
+      "sha256": "779e32dd49867e9bc7741bd489b9920b614042e9d2c33c808e15caef20a700fa",
+      "bytes": 73066
+    },
+    "src/program-runtime-v14.js": {
+      "sha256": "5052d75512a4a827a7f196b3ea43693dee367b7983c07fbe5d2a5bce8252257e",
+      "bytes": 53407
+    },
+    "src/program-source-runtime-v17.js": {
+      "sha256": "7b379429654a6514a9ce27d133eccfbddcb51c06a951ce314411fb8fa44bc149",
+      "bytes": 11590
+    },
+    "src/program-simple-v16.js": {
+      "sha256": "878ca6d02fe937553386c9449fd842a918db3d76880ff9b9579d8ba8d4fb60b7",
+      "bytes": 9680
+    },
+    "src/program-ui-v24.css": {
+      "sha256": "f4028ef5ec5c42eda6e81204fbe068fe873e02e70de4fbe74d451fa1c9b52407",
+      "bytes": 6890
+    },
+    "src/scratch-workspace-v15.js": {
+      "sha256": "0aec66519a88468d22472c069fc5eefe9296aa4635254aad7d8d1eb5046e4602",
+      "bytes": 21934
+    },
+    "src/program-code-reference-v17.js": {
+      "sha256": "ee9a9bf295ea8369fcb4556e07c2deb42b0247ca8b77c53a6cb207d21adef5bb",
+      "bytes": 30550
+    },
+    "src/project-confirmation-v25.js": {
+      "sha256": "8291eefa01306a78a54064fd125cb13d6a0c3e0fb9a7d281885271f5da8ce13b",
+      "bytes": 2910
+    },
+    "qa/serial-v29.test.mjs": {
+      "sha256": "9dae97a65c1ac3bfba5ee33f241595fea6d9f3a24a5d2e17895251f60fb2d199",
+      "bytes": 1799
+    },
+    "src/main.js": {
+      "sha256": "cc7318d693bb7b361887d265968e4bbca611e03bd6893687c40284495a3acbca",
+      "bytes": 140174
+    },
+    "package.json": {
+      "sha256": "c0c46957eeb82061d712fe1b687b115275b178ef8ea58fdf31f94cafb977f612",
+      "bytes": 5971
+    },
+    ".gitignore": {
+      "sha256": "cc2f6238a817e7ce397cf9e572a07696a6ed4c81e7680cfca46fb29ec3963eaf",
+      "bytes": 3153
+    }
+  },
+  "reviewerSourceEdits": false,
+  "reviewerFullTestRun": false,
+  "findings": [
+    {
+      "priority": "P2",
+      "path": "src/program-editor-v14.js",
+      "symbol": "click / serial-copy",
+      "summary": "Clipboard promise can resolve or reject after editor disposal; both success and catch branches dereference removed feedback node, causing an unhandled rejection.",
+      "reproduction": "Actual createProgramV14 with JSDOM, delayed navigator.clipboard.writeText promise, native serial-copy button.click(), editor.dispose(), resolve promise.",
+      "observed": "TypeError: Cannot set properties of null (setting textContent)",
+      "requiredBoundary": "Guard both async continuations against disposed editor/removed feedback; regression for delayed resolve and rejection."
+    }
+  ],
+  "passedAssessment": [
+    "Six compact categories retain native block types and original lifecycle IDs; Arduino lifecycle moved into Control, arm into Outputs.",
+    "Single native editable workspace retained; duplicate/drag/connection/Undo implementation is not replaced. Palette open/close delegates to native flyout and updates its actual metrics.",
+    "Docking moves the existing toolbar node with owned click/change listeners and removes it during disposal.",
+    "Serial RX is bounded at256 UTF-8 bytes and delivered to actual Blocks and source runtimes; RX state stays outside saved project.",
+    "Output uses existing bounded runtime/history; hidden monitor skips content DOM updates.",
+    "Project guard change is only explicit title/description text; success/failure/discard logic unchanged."
+  ],
+  "independentDomChecks": [
+    {
+      "mode": "blocks",
+      "origin": "JSDOM plus actual createProgramV14 and stepProgramV14; actual Enter event and button clicks",
+      "firstTxOpenedMonitor": true,
+      "entered": "A",
+      "receivedBytes": [
+        65,
+        10
+      ],
+      "emptyRead": -1,
+      "inputCleared": true,
+      "clearWorked": true,
+      "manualCloseRetained": true,
+      "hiddenPreUnchangedWhileTxContinued": true
+    },
+    {
+      "mode": "python",
+      "origin": "JSDOM plus actual createProgramV14 and stepSourceProgramV17; actual Enter event and button clicks",
+      "firstTxOpenedMonitor": true,
+      "entered": "A",
+      "receivedBytes": [
+        65,
+        10
+      ],
+      "emptyRead": -1,
+      "inputCleared": true,
+      "clearWorked": true,
+      "manualCloseRetained": true,
+      "hiddenPreUnchangedWhileTxContinued": true
+    }
+  ],
+  "nativeEvidence": {
+    "committedArtifacts": {
+      "docs/execution/issue10-cloud/native/code-1440.jpg": {
+        "sha256": "b84b11ab6681017528a752544430b75fb0ce023efb9a6ddb3af2a4023ce64aa1",
+        "bytes": 66247
+      },
+      "docs/execution/issue10-cloud/native/code-390.jpg": {
+        "sha256": "c459ef027c1fdb5b7be0297557e5434bf9927a1133e7e2eac4654dd62ae2a029",
+        "bytes": 19714
+      },
+      "docs/execution/issue10-cloud/native/editor-smoke.json": {
+        "sha256": "4b1de99a6c33789aad276564cd2cdfebc44077493c42cf98fd58cc43ebe9d175",
+        "bytes": 1701
+      }
+    },
+    "visualReview": "Viewed both actual controller screenshots: six categories in one horizontal strip, empty native hats visible, docked code controls and field pane on desktop. Narrow capture has internal horizontal overflow in tool/category strips; body bounds in raw receipt show390/390.",
+    "receiptOrigin": "Controller native browser observation, not reviewer browser interaction. Native smoke shows closed-port feedback, not a running native echo program.",
+    "controllerReportedLoadedHtml": "e77eb7957599759bb7184948e357937e699ca77a9f02399fb0319daf4d1755c9",
+    "loadedHtmlBindingStatus": "Reported by controller; expanded receipt binding pending."
+  },
+  "futureCompletionGaps": [
+    "Native real-program send/receive/copy/clear/autoscroll and final combined build still need controller acceptance beyond closed-port smoke.",
+    "Simple source reference omits newly supported Serial receive commands; UI08 help/reference completion remains separate.",
+    "New sensor core QA v27 is outside current qa/*v29.test.mjs glob and must be explicitly registered when integrated.",
+    "Combined repository gate, exactCI, source/Sites parity and release not claimed."
+  ],
+  "fixStatus": "Controller accepted P2 and is preparing bounded fix/regression; final re-review pending."
+}
