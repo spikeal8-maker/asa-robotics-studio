@@ -1,3 +1,4 @@
+import {MANIPULATOR_PIN_MAP_V15} from './electronics-view-v14.js';
 import {createProgramObserverV29} from './program-observer-v29.js';
 import {sensorLayoutMarkupV29,readSensorLayoutProposalV29,refreshSensorLayoutProposalV29} from './sensor-layout-ui-v29.js';
 import {previewCameraV26,normalizePreviewCamerasV26} from './field-camera-v17.js';
@@ -380,8 +381,30 @@ function num(key,label,value,step=1,min=-10000,max=10000){return '<div class="pr
 function range(key,label,value,min,max,unit=''){return '<div class="range-row"><label>'+label+'<output id="out-'+key+'">'+value+unit+'</output></label><input type="range" aria-label="'+label+'" data-setting="'+key+'" data-unit="'+unit+'" min="'+min+'" max="'+max+'" step="1" value="'+value+'"></div>';}
 function assemblyIssuesHTML(){const issues=getAssemblyIssues(state.robot);if(!issues.length)return '<div class="assembly-ready">'+icon('check',16)+'Сборка готова к опыту</div>';return '<div class="assembly-issues">'+issues.map(x=>'<div class="assembly-issue '+x.severity+'">'+icon(x.severity==='error'?'close':'tune',13)+esc(x.text)+'</div>').join('')+'</div>';}
 function renderElectronicsInspector(){
- const arduino=state.program.control==='arduino';
- return '<header class="inspector-heading"><h2>Схема робота</h2>'+ib('tab-robot','robot','Открыть конструктор')+'</header><section class="section"><div class="electronics-mode-note">'+(arduino?'Команды программы обращаются к выводам Arduino. Соединения схемы фиксированы.':'Колёса и датчики доступны через простые блоки. Готовая схема работает автоматически.')+'</div></section><section class="section"><h3>Подключения Arduino</h3><dl class="electronics-pin-list"><dt>Скорость колёс · PWM</dt><dd>D5 · D6</dd><dt>Направление слева</dt><dd>D4 · D7</dd><dt>Направление справа</dt><dd>D8 · D12</dd><dt>Дальномер</dt><dd>'+((state.robot.parts.sensor==='sensor-ping3')?'SIG D9':'TRIG D9 · ECHO D10')+'</dd><dt>Датчики линии</dt><dd>A0 · A1'+((state.robot.lineSensorCount||2)>2?' · A2':'')+'</dd><dt>Сервопривод</dt><dd>D3</dd></dl></section><section class="section"><h3>Установленные модули</h3><ul class="part-list">'+['controller','driver','battery','sensor','lineSensor'].map(k=>'<li><span>'+SLOT_LABELS[k]+'</span><b>'+esc(getComponent(state.robot.parts[k])?.label||'Не установлен')+'</b></li>').join('')+'</ul>'+button('tab-program','code','Открыть программу','soft full')+'</section>'+assemblyIssuesHTML();
+ const {robot,circuit}=state;
+ const connection=(label,value)=>'<dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd>';
+ const module=(label,value)=>'<li><span>'+esc(label)+'</span><b>'+esc(value)+'</b></li>';
+ const moduleName=id=>getComponent(id)?.label||'Не установлен';
+ let pins='',modules='';
+ if(robot.manipulator){
+  MANIPULATOR_PIN_MAP_V15.joints.forEach((pin,index)=>{pins+=connection('Сустав J'+(index+1),'D'+pin);});
+  pins+=connection('Захват','D'+MANIPULATOR_PIN_MAP_V15.gripper);
+  modules=module('Контроллер','Arduino Uno')+module('Манипулятор',robot.manipulator.kind==='parallel'?'Параллельный':'Шарнирный');
+ }else{
+  pins=connection('Скорость колёс · PWM','D5 · D6')+connection('Направление слева','D4 · D7')+connection('Направление справа','D8 · D12');
+  modules=['controller','driver','battery'].map(slot=>module(SLOT_LABELS[slot],moduleName(robot.parts[slot]))).join('');
+  const layout=getSensorLayoutV27(robot);
+  for(const channel of [...layout.ranges,...layout.lines]){
+   const range=channel.id.startsWith('range-'),label=(range?'Дальномер':'Датчик линии')+' · '+channel.label;
+   const signals=range?Object.entries(channel.pins).map(([role,pin])=>(role==='signal'?'SIG':role.toUpperCase())+' '+(pin==null?'—':/^\d+$/.test(pin)?'D'+pin:pin)).join(' · '):channel.pin;
+   const connected=channel.connected!==false&&circuit?.[range?'sensorConnected':'lineSensorConnected']!==false;
+   pins+=connection(label,signals+(channel.usable===false?' · конфликт выводов':connected?'':' · отключён'));
+   modules+=module(label,moduleName(channel.part));
+  }
+  if(robot.parts.servo)pins+=connection('Сервопривод','D3');
+ }
+ const note=state.program.control==='arduino'?'Команды программы обращаются к выводам Arduino. Соединения схемы фиксированы.':'Готовая схема связывает команды программы с установленными модулями.';
+ return '<header class="inspector-heading"><h2>Схема робота</h2>'+ib('tab-robot','robot','Открыть конструктор')+'</header><section class="section"><div class="electronics-mode-note">'+note+'</div></section><section class="section"><h3>Подключения Arduino</h3><dl class="electronics-pin-list">'+pins+'</dl></section><section class="section"><h3>Установленные модули</h3><ul class="part-list">'+modules+'</ul>'+button('tab-program','code','Открыть программу','soft full')+'</section>'+assemblyIssuesHTML();
 }
 function virtualInputsHTMLV21(){return '<section class="section virtual-inputs-v21"><h3>Виртуальные датчики</h3><label><input type="checkbox" data-virtual-input="keyboard" '+(state.robot.inputs.keyboard?'checked':'')+'> Клавиатура и экранные клавиши</label><label><input type="checkbox" data-virtual-input="pointer" '+(state.robot.inputs.pointer?'checked':'')+'> Указатель на поле</label><p>Программа получает только включённые входы. Экранные клавиши доступны на поле, в том числе на телефоне.</p></section>';}
 function renderInspector(){const el=$('#inspector');if(!el)return;if(state.tab==='robot'&&constructorUI){constructorUI.render(el,$('.main-panel'));return;}if(state.tab==='field'&&fieldUI){fieldUI.render(el,$('.main-panel'));return;}el.innerHTML=state.tab==='electronics'?renderElectronicsInspector():'';}

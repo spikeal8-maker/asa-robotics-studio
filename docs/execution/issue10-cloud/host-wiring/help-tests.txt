@@ -1,0 +1,33 @@
+✔ example descriptions float outside the menu flow and remain near pointer inside a narrow editor (403.433846ms)
+✔ example tooltip supports keyboard focus, scroll dismissal and Escape focus return (127.187785ms)
+✔ resizing example tooltip from an 80 px editor to 150 px measures its expanded height before placement (108.671004ms)
+✔ learning pane shows highlighted numbered code, preserves draft ownership and keeps its gutter aligned (106.779563ms)
+✔ long generated source and its line numbers share one scroll range even with horizontal overflow (139.396118ms)
+✔ help is a bounded dialog and closes without changing program or source (132.17594ms)
+✔ help reflects installed sensors, control mode and active text language (200.773161ms)
+✔ Arduino help includes installed line inputs plus PWM and direction commands in C++ and Python (1099.633791ms)
+✔ help opens the command reference explicitly and leaves the source draft intact (105.656091ms)
+✔ an empty monitor is hidden by default and opens as a named overlay on demand (66.878065ms)
+✔ real output opens the monitor, respects manual close, and reopens on a new execution without clearing runtime history (407.804747ms)
+✔ short and near-limit long visible programs execute for both kits in blocks, C++ and Python (2396.554939ms)
+✔ the program assigns arbitrary keyboard inputs to motors across both kits and all representations (837.057735ms)
+✔ unchanged telemetry does not rebuild the new idle chrome and disposal removes floating controls (77.249546ms)
+✔ simple blocks receives UTF-8 bytes once, handles empty reads and bounds the queue (9.98318ms)
+✔ simple python receives UTF-8 bytes once, handles empty reads and bounds the queue (27.387976ms)
+✔ simple cpp receives UTF-8 bytes once, handles empty reads and bounds the queue (43.544904ms)
+✔ arduino blocks receives UTF-8 bytes once, handles empty reads and bounds the queue (0.481423ms)
+✔ arduino python receives UTF-8 bytes once, handles empty reads and bounds the queue (4.690535ms)
+✔ arduino cpp receives UTF-8 bytes once, handles empty reads and bounds the queue (3.850733ms)
+✔ closing the editor while a clipboard write resolves or rejects is safe (1766.170826ms)
+✔ help example executes in simple python (5.226843ms)
+✔ help example executes in simple cpp (3.153108ms)
+✔ help example executes in arduino python (1.417169ms)
+✔ help example executes in arduino cpp (1.182647ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7811.765711

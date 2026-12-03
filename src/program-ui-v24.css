@@ -90,3 +90,8 @@ body[data-active-tab=program] .toolbar-left:has([data-program-toolbar-slot]) { f
 [data-program-toolbar-slot] .ps-toolbar { min-height:0; display:flex; align-items:center; justify-content:flex-start; gap:4px; background:transparent; padding:0; border:0 }
 [data-program-toolbar-slot] .ps-toolbar-spacer { display:none }
 [data-program-toolbar-slot] .ps-toolbar [hidden] { display:none }
+
+[data-sensor-details] svg { transform:rotate(0deg) }
+[data-sensor-details][aria-expanded=true] svg { transform:rotate(90deg) }
+
+.ps-help-sample { margin:4px 0; overflow-x:auto; white-space:pre-wrap; overflow-wrap:anywhere; }
