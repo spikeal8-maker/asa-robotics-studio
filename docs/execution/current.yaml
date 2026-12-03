@@ -7,13 +7,13 @@
   "task": {
     "id": "studio-v29-issue10",
     "status": "in_progress",
-    "goal": "Implement compact code and observation UI, cameras, spatial sensors and measured performance improvements.",
+    "goal": "Develop the simplified Studio simulation mode and shared Studio UI. Preserve the published Arduino programming implementation and its project data. The Arduino implementation comes from a separate owner project.",
     "requirements": "https://github.com/spikeal8-maker/asa-robotics-studio/issues/10",
     "owner_authorization": {
       "source": "Direct owner follow-up 2026-12-03, attached v29 requirements and Issue #10",
-      "summary": "Direct owner request 2026-12-03 and attached v29 requirements; existing Studio only."
+      "summary": "Owner clarification 2026-12-03: implement programming features only for simplified mode. Preserve existing Arduino support and drafts. No Arduino firmware, generator or upstream project development."
     },
-    "checkpoint": "Remote d63eb28be21691029721546cf8607393cd8582b1. Ground annotations retain geometry for unrelated can movement. Native final standalone passed 135/135 layout checks, 6 integrated journeys, conflicting sensor setting, all five actual pins in both electronics views, HUD and file. Preserved 37 fields, 61 programs, 41 objects, 317 resource files, all 36 fabrication download paths. Release pending exact CI, retained-site package and parity."
+    "checkpoint": "Simple simulation source shared by editor, observation and Run. 129 focused checks, 29 text-runtime checks, 13 spatial checks and 17 serial/lifecycle checks passed (suites overlap). Third-person camera QA repaired and verified. For six four-tab cycles Scratch listeners now remain at 522. Autonomous HTML c4c308fa…; next: gate:repository, final native results, GitHub CI and existing Sites parity."
   },
   "program": {
     "controller": "root",
@@ -514,19 +514,28 @@
       "ownerAccepted": "NOT_RUN"
     },
     "issue10": {
-      "stage": "validated in cloud browser, full gate and release pending",
-      "codeCommit": "d63eb28be21691029721546cf8607393cd8582b1",
-      "sourceDigest": "5274d02bf1e9853a1921a0f74a13dfda8ae8957684fd20eb38f252dc75111b67",
-      "buildSha256": "b5a42e2db6f7405d83aea6f372fa2498b4d101193be69739d49cf9f60597297b",
+      "stage": "simplified mode rebuilt and focused tests passed, final repository gate pending",
+      "sourceDigest": "d11d469663b30869cb7c686599eadf426b0b257d03adec24decb9fcb682023c8",
+      "buildSha256": "c4c308fa21e1b40e486e52a34b5e011f8d0d228a03564c6dd617cb277f70beba",
       "publication": "pending",
       "ownerAcceptance": "NOT_RUN",
-      "browser": "docs/execution/issue10-cloud/native/",
-      "assets": "docs/execution/issue10-cloud/preserved-assets.json"
+      "browser": "docs/execution/issue10-cloud/simple-scope/native/",
+      "assets": "docs/execution/issue10-cloud/preserved-assets.json",
+      "earlierCI": {
+        "runId": 47089473836,
+        "conclusion": "failure",
+        "path": "qa/field-toolbar-v24.test.mjs",
+        "classification": "old camera oracle expected near preset for follow"
+      },
+      "preservedEvidence": "https://github.com/spikeal8-maker/asa-robotics-studio/commit/a4dc35ac03d1adac21b43f4b8802aa7ba27d333b",
+      "supersededCodeCommit": "d63eb28be21691029721546cf8607393cd8582b1",
+      "evidence": "docs/execution/issue10-cloud/simple-scope/",
+      "programmingScope": "simple Blocks/Python/C++ simulation; the published Arduino implementation is preserved."
     }
   },
   "nextAllowedTask": {
     "scope": "studio",
-    "task": "Implement and verify Issue 10 in bounded slices. Retain the completed v28 source and all accepted content.",
+    "task": "Finish and verify the simplified-mode candidate. Retain the published baseline for Arduino programming, all projects and existing separate drafts.",
     "entrypoint": "START_HERE_FOR_AI.md",
     "currentState": "docs/execution/current.yaml"
   },

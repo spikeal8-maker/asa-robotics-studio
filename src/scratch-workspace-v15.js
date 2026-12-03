@@ -3,6 +3,7 @@ import {SENSOR_SIDE_LABELS_V27,SENSOR_SIDES_V27,getSensorLayoutV27} from './sens
  * definitions, shadows and Arduino connection semantics are copied unchanged
  * from the owner-authored source identified in assets/asa-lab-v15/provenance. */
 import * as ScratchBlocks from 'scratch-blocks';
+import {injectScratchWorkspaceV29,disposeScratchWorkspaceV29} from './scratch-lifecycle-v29.js';
 import {registerArduinoBlockDefinitions} from './asa-scratch-definitions-v15.js';
 import {ARDUINO_SCRATCH_THEME,ARDUINO_WORKSPACE_PLUGINS,configureArduinoConnections,configureArduinoPaletteScroll,registerArduinoConnectionChecker} from '../assets/asa-lab-v15/source/arduino-block-ui.ts';
 import {TOOLBOX_INPUT_DEFAULTS,TOOLBOX_FIELD_DEFAULTS} from '../assets/asa-lab-v15/source/arduino-block-schema.ts';
@@ -92,7 +93,7 @@ export function createScratchWorkspaceV15(host,options={}){
   registerRobotScratchBlocksV15();
   let loading=false,disposed=false,changeFrame=0,resizeFrame=0,fitFrame=0,insertFrame=0,category=options.category||(options.control==='arduino'?'events':'motion'),control=options.control==='arduino'?'arduino':'simple',lastHighlight=null,paletteVisible=false,layout=options.layout||{},paletteWidth=260,paletteScale=.675,audio=null,lastGesture=-Infinity,lastSound=-Infinity,paletteInsertion=null,fragmentDuplication=null;
   host.classList.toggle('ps-simple-workspace',control==='simple');
-  const workspace=ScratchBlocks.inject(host,{media:'data:,',toolbox:{kind:'flyoutToolbox',contents:[]},scratchTheme:ScratchBlocks.ScratchBlocksTheme.CLASSIC,theme:ARDUINO_SCRATCH_THEME,trashcan:true,sounds:false,plugins:ARDUINO_WORKSPACE_PLUGINS,scrollbars:true,zoom:{controls:true,wheel:true,startScale:host.clientWidth<=600?.68:.78,maxScale:1.5,minScale:.35,scaleSpeed:1.1},move:{scrollbars:true,drag:true,wheel:true}});
+  const workspace=injectScratchWorkspaceV29(ScratchBlocks,host,{media:'data:,',toolbox:{kind:'flyoutToolbox',contents:[]},scratchTheme:ScratchBlocks.ScratchBlocksTheme.CLASSIC,theme:ARDUINO_SCRATCH_THEME,trashcan:true,sounds:false,plugins:ARDUINO_WORKSPACE_PLUGINS,scrollbars:true,zoom:{controls:true,wheel:true,startScale:host.clientWidth<=600?.68:.78,maxScale:1.5,minScale:.35,scaleSpeed:1.1},move:{scrollbars:true,drag:true,wheel:true}});
   configureArduinoConnections(workspace);configureArduinoPaletteScroll(workspace);
   const releaseClipboardPolicy=installStudentClipboardPolicyV17(ScratchBlocks,workspace);
   const flyout=workspace.getFlyout();
@@ -168,6 +169,6 @@ export function createScratchWorkspaceV15(host,options={}){
     fit,
     highlight(id){if(lastHighlight===id)return;workspace.highlightBlock(id&&workspace.getBlockById(id)?id:null);lastHighlight=id;},
     undo(redo=false){if(!fragmentDuplication.cancel())workspace.undo(redo);},
-    dispose(){disposed=true;fragmentDuplication?.dispose();cancelAnimationFrame(changeFrame);cancelAnimationFrame(resizeFrame);cancelAnimationFrame(fitFrame);cancelAnimationFrame(insertFrame);paletteInsertion?.dispose();host.removeEventListener('pointerdown',resetZoom,true);host.removeEventListener('pointerdown',gesture,true);host.removeEventListener('keydown',gesture,true);audio?.pause();audio=null;releaseClipboardPolicy();observer.disconnect();mediaObserver.disconnect();workspace.removeChangeListener(onChange);workspace.dispose();}
+    dispose(){disposed=true;fragmentDuplication?.dispose();cancelAnimationFrame(changeFrame);cancelAnimationFrame(resizeFrame);cancelAnimationFrame(fitFrame);cancelAnimationFrame(insertFrame);paletteInsertion?.dispose();host.removeEventListener('pointerdown',resetZoom,true);host.removeEventListener('pointerdown',gesture,true);host.removeEventListener('keydown',gesture,true);audio?.pause();audio=null;releaseClipboardPolicy();observer.disconnect();mediaObserver.disconnect();workspace.removeChangeListener(onChange);disposeScratchWorkspaceV29(ScratchBlocks,workspace);}
   };
 }

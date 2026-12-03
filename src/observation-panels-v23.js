@@ -70,7 +70,7 @@ export function sensorObservationSnapshotV26(state={},compact=false){
       const reason=!supported?'Электрическая модель этого модуля не поддерживается.':!powered?'Питание датчика выключено; программные 1023 / false являются запасными ответами.':state.circuit?.lineSensorConnected===false?'Сигнал датчика отключён; программные 1023 / false являются запасными ответами.':!sample.readable?'Поверхность вне рабочего расстояния или оптика ещё не готова; запасной ответ не является измерением белого.':'';
       if(analog&&!compact){
         facts.push(reading('line-'+i+'-reflection',label+' R',sample.reflection,'/1023',name+': отражение R для sensors.reflection — 0 тёмное, 1023 светлое. Это учебная оптическая модель.',{reason}));
-        const adc=supported?readProgramPinV17(state,'A'+i,{analog:true}):null;
+        const adc=supported?readProgramPinV17(state,'A'+i,{analog:true,spatialSensors:true}):null;
         facts.push(reading('line-'+i+'-analog',label+' AO',adc,'/1023',name+': выход AO как код 10-битного АЦП analogRead. Его полярность обратна отражению; это не измеренное напряжение.',{reason}));
       }
       facts.push(reading('line-'+i+'-digital',label+(analog?' линия':' DO'),sample.line?1:0,'',name+(analog?': логическое sensors.line, 1 — линия, 0 — линия не найдена.':': цифровой DO и sensors.line: 1 — линия, 0 — линия не найдена. Непрерывное отражение этот модуль не передаёт.'),{reason}));

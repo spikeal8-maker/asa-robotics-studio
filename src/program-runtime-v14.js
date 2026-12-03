@@ -1,5 +1,5 @@
-import {distanceProgramCodeV29,lineProgramCodeV29,spatialArduinoDistanceSupportV29} from './sensor-program-v29.js';
-import {sensorRangeChannelV27,sensorRangeReadingV27,sensorRangePinChannelV27,normalizeSensorPinV27,sensorLinePinChannelV27} from './sensor-layout-v27.js';
+import {distanceProgramCodeV29,lineProgramCodeV29,legacyProgramRobotV29} from './sensor-program-v29.js';
+import {sensorRangeChannelV27,sensorRangeReadingV27,sensorLinePinChannelV27} from './sensor-layout-v27.js';
 import {qtr1aReadingV18,simpleLineReadingV18,lineSensorAvailableV18,lineSensorPoweredV18} from './line-sensor-v18.js';
 import {isAnalogLineSensorV19} from './line-sensor-v19.js';
 /* Bounded robotics adapter for ASA Lab block definitions. No eval, worker or network.
@@ -193,7 +193,7 @@ export function programBlockCountV14(workspace){let total=0;function visit(list)
 export function resetProgramV14(state){contexts.delete(state);if(state?.sim)delete state.sim.programRuntime;}
 export function sendBlockSerialV29(state,text){
   const ctx=contexts.get(state);
-  if(!ctx?.rx||ctx.done||ctx.error)return false;
+  if(ctx?.control!=='simple'||!ctx.rx||ctx.done||ctx.error)return false;
   const bytes=new TextEncoder().encode(text);
   if(ctx.rx.length+bytes.length>256)return false;
   ctx.rx.push(...bytes);return true;
@@ -203,7 +203,8 @@ function initialContext(p){return {program:p,workspace:p.workspace,control:p.con
 /** Fixed Uno wiring shared by block and source executors. Reading a comparator
  * DO with the ADC measures a digital voltage: it cannot reveal hidden optics.
  * QTR-1A has its own inverse-polarity AO model; QTR-3A stays a legacy ID. */
-export function readProgramPinV17(state,p,{analog=false,pinModes={},pins={}}={}){
+export function readProgramPinV17(state,p,{analog=false,pinModes={},pins={},spatialSensors=false}={}){
+  if(!spatialSensors){const robot=legacyProgramRobotV29(state.robot);if(robot!==state.robot)state={...state,robot};}
   let name=String(p);
   if(/^\d+$/.test(name)){
     const n=Number(name);
@@ -213,7 +214,7 @@ export function readProgramPinV17(state,p,{analog=false,pinModes={},pins={}}={})
   if(!digitalPins.has(name))throw Error('Неизвестный вывод '+name);
   const pullup=pinModes[name]==='INPUT_PULLUP';
   const m=/^A([0-2])$/.exec(name);
-  if(m||(state.robot?.sensorLayoutV27&&sensorLinePinChannelV27(state.robot,name))){
+  if(m||(spatialSensors&&state.robot?.sensorLayoutV27&&sensorLinePinChannelV27(state.robot,name))){
     const i=Number(name.slice(1)),sensor=state.robot?.parts?.lineSensor,present=lineSensorAvailableV18(state,i);
     if(!lineSensorPoweredV18(state))return 0;
     if(!present)return pullup?(analog?1023:1):0;
@@ -249,12 +250,9 @@ function evaluate(expr,ctx,state){
         return readManipulatorInputV20(state,'distance');
       }
       if(expr.type==='robot_distance'&&!state.robot?.sensorLayoutV27&&f.CHANNEL&&f.CHANNEL!=='primary'&&f.CHANNEL!=='range-front-1')throw Error('Выбранный дальномер не установлен.');
-      if(state.robot?.sensorLayoutV27){
-        const trig=expr.type==='asa_ultrasonic'?normalizeSensorPinV27(get('TRIG')):null;
-        const signal=trig&&sensorRangePinChannelV27(state.robot,trig);
-        const id=expr.type==='robot_distance'?(f.CHANNEL==='primary'?undefined:f.CHANNEL):signal?.part==='sensor-ping3'?signal.id:sensorRangePinChannelV27(state.robot,get('ECHO'),{echoOnly:true})?.id;
+      if(expr.type==='robot_distance'&&ctx.control==='simple'&&state.robot?.sensorLayoutV27){
+        const id=f.CHANNEL==='primary'?undefined:f.CHANNEL;
         const channel=sensorRangeChannelV27(state.robot,id);
-        if(expr.type==='asa_ultrasonic'&&(!id||normalizeSensorPinV27(get('TRIG'))!==(channel.pins.signal??channel.pins.trig)))throw Error('Выберите выводы одного установленного дальномера.');
         if(!channel)throw Error('Выбранный дальномер отсутствует в сборке.');
         return sensorRangeReadingV27(state,channel.id).distanceCm;
       }
@@ -280,12 +278,9 @@ function evaluate(expr,ctx,state){
     case 'asa_constrain':return number(get('VALUE'),Math.min(get('MIN'),get('MAX')),Math.max(get('MIN'),get('MAX')));
     case 'asa_abs':return Math.abs(number(get('VALUE')));
     case 'asa_servo_read':if(String(get('PIN'))!=='3')throw Error('В этой сборке сервопривод подключён к D3');return ctx.servoAngle??state.robot.servoAngle??0;
-    case 'asa_pulse_in':if(state.robot?.sensorLayoutV27){
-      const ch=sensorRangePinChannelV27(state.robot,get('PIN'),{echoOnly:true});if(!ch)throw Error('К этому выводу не подключён эхо-сигнал дальномера.');
-      const reading=sensorRangeReadingV27(state,ch.id);return get('LEVEL')&&reading.available?Math.round(reading.distanceCm*58):0;
-    }requireProgramHardwareDistanceV20(programHardwareDistanceAvailableV20(state.robot));if(String(get('PIN'))!=='10')throw Error('В стандартной схеме импульс дальномера считывается с D10');return get('LEVEL')?Math.round((state.sim.distance||0)*5800):0;
-    case 'asa_serial_available':return ctx.rx.length;
-    case 'asa_serial_read':return ctx.rx.shift()??-1;
+    case 'asa_pulse_in':requireProgramHardwareDistanceV20(programHardwareDistanceAvailableV20(state.robot));if(String(get('PIN'))!=='10')throw Error('В стандартной схеме импульс дальномера считывается с D10');return get('LEVEL')?Math.round((state.sim.distance||0)*5800):0;
+    case 'asa_serial_available':return ctx.control==='simple'?ctx.rx.length:0;
+    case 'asa_serial_read':return ctx.control==='simple'?ctx.rx.shift()??-1:-1;
     case 'asa_temperature':throw Error('Датчик температуры не установлен в стандартной сборке');
     case 'asa_ir_read':throw Error('ИК-приёмник не установлен в стандартной сборке');
     case 'asa_compare_lt':return get('A')<get('B');
@@ -335,6 +330,7 @@ export function stepProgramV14(state,dt=0) {
   const p=state?.program;if(!p?.workspace){if(contexts.has(state))resetProgramV14(state);return null;}
   let ctx=contexts.get(state);if(!ctx||ctx.workspace!==p.workspace||ctx.control!==p.control||state.sim.time<ctx.lastSimTime){try{const clean=normalizeProgramV14(p);ctx=initialContext({...p,workspace:clean.workspace});ctx.workspace=p.workspace;contexts.set(state,ctx);}catch(error){ctx={workspace:p.workspace,control:p.control,left:0,right:0,error:error.message,serial:[],clock:0,stack:[],lastSimTime:state.sim.time};contexts.set(state,ctx);}}
   ctx.lastSimTime=state.sim?.time||0;
+  const runtimeRobot=p.control==='arduino'?legacyProgramRobotV29(state.robot):state.robot,runtimeState=runtimeRobot===state.robot?state:{...state,robot:runtimeRobot};
   if(state.sim?.running&&!ctx.error){let remaining=number(dt,0,.25);ctx.clock+=remaining;let budget=PROGRAM_LIMITS.instructionsPerStep;
     try{
       while(budget-->0){
@@ -342,11 +338,11 @@ export function stepProgramV14(state,dt=0) {
         if(!ctx.stack.length){ctx.phase='loop';if(!ctx.program.workspace.loop.length){ctx.left=ctx.right=0;ctx.done=true;break;}ctx.stack.push({list:ctx.program.workspace.loop,index:0,repeats:1});}
         const frame=ctx.stack.at(-1);
         if(frame.index>=frame.list.length){
-          if(frame.whileNode){if(evaluate(frame.whileNode.inputs.CONDITION,ctx,state))frame.index=0;else ctx.stack.pop();}
-          else if(frame.forNode){const n=frame.forNode,step=Math.abs(number(evaluate(n.inputs.STEP,ctx,state)));if(!step)throw Error('Шаг цикла не может быть нулевым');ctx.variables[frame.variable]+=step*frame.direction;const bound=number(evaluate(n.inputs.TO,ctx,state));if(frame.direction>0?ctx.variables[frame.variable]<=bound:ctx.variables[frame.variable]>=bound)frame.index=0;else ctx.stack.pop();}
+          if(frame.whileNode){if(evaluate(frame.whileNode.inputs.CONDITION,ctx,runtimeState))frame.index=0;else ctx.stack.pop();}
+          else if(frame.forNode){const n=frame.forNode,step=Math.abs(number(evaluate(n.inputs.STEP,ctx,runtimeState)));if(!step)throw Error('Шаг цикла не может быть нулевым');ctx.variables[frame.variable]+=step*frame.direction;const bound=number(evaluate(n.inputs.TO,ctx,runtimeState));if(frame.direction>0?ctx.variables[frame.variable]<=bound:ctx.variables[frame.variable]>=bound)frame.index=0;else ctx.stack.pop();}
           else if(--frame.repeats>0){frame.index=0;}else ctx.stack.pop();continue;}
 
-        execute(frame.list[frame.index++],ctx,state);
+        execute(frame.list[frame.index++],ctx,runtimeState);
       }
     }catch(error){ctx.error=error.message;ctx.left=ctx.right=0;}
   }
@@ -365,15 +361,15 @@ function codeExpression(expr,python=false,simple=false,spatial=false){if(!expr)r
     case 'asa_pin':case 'asa_pwm_pin':case 'asa_analog_pin':return /^A[0-5]$/.test(String(f.VALUE))||/^\d{1,2}$/.test(String(f.VALUE))?String(f.VALUE):'0';
     case 'asa_digital_read':return `digitalRead(${get('PIN')})`;
     case 'asa_analog_read':return `analogRead(${get('PIN')})`;
-    case 'asa_ultrasonic':return !spatial?'distanceCm()':'distanceCm('+get('TRIG')+', '+get('ECHO')+')';
+    case 'asa_ultrasonic':return 'distanceCm()';
     case 'robot_color':{const channel=String(f.CHANNEL||'r').toLowerCase();if(!['r','g','b'].includes(channel))throw Error('Канал цвета: r, g или b');return 'sensors.color('+(python?JSON.stringify(channel):'ColorChannel::'+({r:'Red',g:'Green',b:'Blue'}[channel]))+')';}
     case 'robot_key_pressed':{const key=PROGRAM_KEYS_V20[programKeyIndexV20(f.KEY)];return python?'input.key_pressed('+JSON.stringify(key.name)+')':'input.keyPressed('+key.index+')';}
     case 'robot_pointer_available':return python?'input.pointer_available()':'input.pointerAvailable()';
     case 'robot_pointer_x':return python?'input.pointer_x()':'input.pointerX()';
     case 'robot_pointer_y':return python?'input.pointer_y()':'input.pointerY()';
-    case 'robot_distance':return distanceProgramCodeV29(!spatial&&f.CHANNEL==='range-front-1'?undefined:f.CHANNEL,python);
-    case 'robot_reflectance':return lineProgramCodeV29(f.INDEX??0,'reflection',python);
-    case 'robot_line':return lineProgramCodeV29(f.INDEX??0,'line',python);
+    case 'robot_distance':return spatial?distanceProgramCodeV29(f.CHANNEL,python):python?'sensors.distance_cm()':'sensors.distanceCm()';
+    case 'robot_reflectance':{if(spatial)return lineProgramCodeV29(f.INDEX??0,'reflection',python);const side=['left','right','third'][Math.round(number(f.INDEX,0,2))];return python?'sensors.reflection('+JSON.stringify(side)+')':'sensors.reflection(LineSensor::'+side[0].toUpperCase()+side.slice(1)+')';}
+    case 'robot_line':{if(spatial)return lineProgramCodeV29(f.INDEX??0,'line',python);const side=['left','right','third'][Math.round(number(f.INDEX,0,2))];return python?'sensors.line('+JSON.stringify(side)+')':'sensors.line(LineSensor::'+side[0].toUpperCase()+side.slice(1)+')';}
     case 'robot_motor_angle':case 'robot_motor_turns':case 'robot_motor_power':{const side=String(f.MOTOR||'').toLowerCase();if(!['left','right'].includes(side))throw Error('Выберите левый или правый мотор');const name={robot_motor_angle:['motor_angle','motorAngle'],robot_motor_turns:['motor_turns','motorTurns'],robot_motor_power:['motor_power','motorPower']}[expr.type];return 'sensors.'+name[python?0:1]+'('+(python?JSON.stringify(side):'Motor::'+side[0].toUpperCase()+side.slice(1))+')';}
     case 'asa_millis':return 'millis()';
     case 'asa_math_divide':return `(${python?'':'1.0 * '}${get('A')} / ${get('B')})`;
@@ -440,13 +436,13 @@ export function generateProgramCodeV14(program,robot={},language='cpp',{runtimeO
   const pythonExtra=[...(types.has('asa_pulse_in')?['pulseIn']:[]),...(types.has('asa_servo_read')?['servoRead']:[]),...(types.has('asa_serial_available')?['serialAvailable']:[]),...(types.has('asa_serial_read')?['serialRead']:[]),...(usesArm?['robot']:[])];
   if(python){
     const imports=simple?['motors','sensors','wait','millis',...(!usesArm?['pusher']:[]),...(usesArm?['robot']:[]),...(usesInputs?['input']:[]),...pythonExtra.filter(name=>['serialAvailable','serialRead'].includes(name))].join(', '):'pinMode, digitalWrite, analogWrite, digitalRead, analogRead, servoWrite, distanceCm, delay, delayMicroseconds, millis, INPUT, OUTPUT, INPUT_PULLUP, HIGH, LOW, A0, A1, A2, A3, A4, A5'+(pythonExtra.length?', '+pythonExtra.join(', '):'');
-    return '# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import ('+imports+')\n'+([...types].some(t=>['asa_tone','asa_play_note','asa_no_tone'].includes(t))?'from asa_robot import tone, noTone\n':'')+'_vars = defaultdict(float)\n\ndef setup():\n'+(generatedBody(workspace.setup,true,1,simple,!!robot.sensorLayoutV27)||'  pass\n')+'\ndef loop():\n'+(generatedBody(workspace.loop,true,1,simple,!!robot.sensorLayoutV27)||'  pass\n')+'\nsetup()\nwhile True:\n  loop()\n';
+    return '# ASA Robotics Studio — Python, виртуальный API симулятора.\n# Программа выполняется в учебном интерпретаторе Studio; для Arduino Uno используйте C++.\nimport math\nimport random\nfrom collections import defaultdict\nfrom asa_robot import ('+imports+')\n'+([...types].some(t=>['asa_tone','asa_play_note','asa_no_tone'].includes(t))?'from asa_robot import tone, noTone\n':'')+'_vars = defaultdict(float)\n\ndef setup():\n'+(generatedBody(workspace.setup,true,1,simple,simple)||'  pass\n')+'\ndef loop():\n'+(generatedBody(workspace.loop,true,1,simple,simple)||'  pass\n')+'\nsetup()\nwhile True:\n  loop()\n';
   }
   if(simple&&(runtimeOnly||fifthJoint||usesInputs||(arm&&types.has('robot_distance'))||SIMPLE_MOTOR_SENSOR_TYPES_V19.some(type=>types.has(type)))){
     const declarations=[...vars].map(([name,type])=>`${type} ${codeVariable(name)} = ${type==='String'?'""':'0'};\n`).join('');
     const notice=fifthJoint?'// Сустав 5 — вращение кисти виртуального манипулятора; аппаратная распиновка не назначена.\n':'';
     const telemetryNotice=SIMPLE_MOTOR_SENSOR_TYPES_V19.some(type=>types.has(type))?'// Энкодер и расчётная мощность доступны из физической модели; для Arduino нужны реальные датчики.\n':'';
-    return '// ASA Robotics Studio · C++ / API симулятора\n// Учебный код выполняется в Studio.\n'+telemetryNotice+notice+declarations+'\nvoid setup() {\n  Serial.begin(9600);\n'+generatedBody(workspace.setup,false,1,true,!!robot.sensorLayoutV27)+'}\nvoid loop() {\n'+generatedBody(workspace.loop,false,1,true,!!robot.sensorLayoutV27)+'}\n';
+    return '// ASA Robotics Studio · C++ / API симулятора\n// Учебный код выполняется в Studio.\n'+telemetryNotice+notice+declarations+'\nvoid setup() {\n  Serial.begin(9600);\n'+generatedBody(workspace.setup,false,1,true,true)+'}\nvoid loop() {\n'+generatedBody(workspace.loop,false,1,true,true)+'}\n';
   }
   const usesServo=(simple&&!usesArm)||[...types].some(type=>type.includes('servo'));
   let header=`// ASA Robotics Studio · Arduino Uno R3${usesArm?' / учебный манипулятор':' / L298N'}\n`;
@@ -457,8 +453,8 @@ export function generateProgramCodeV14(program,robot={},language='cpp',{runtimeO
   if(usesArm)header+=`Servo armJoints[4];\nServo gripperServo;\nconst byte armPins[4] = {3, 5, 6, 9};\nconst int armOffsets[4] = {90, 0, 90, 90};\nconst int armMinimum[4] = {-90, 0, -60, -90};\nconst int armMaximum[4] = {90, 85, 85, 90};\nvoid armJoint(int index, int angle) {\n  if (index < 1 || index > 4) return;\n  int i = index - 1;\n  if (!armJoints[i].attached()) armJoints[i].attach(armPins[i]);\n  armJoints[i].write(constrain(constrain(angle, armMinimum[i], armMaximum[i]) + armOffsets[i], 0, 180));\n}\nvoid armGripper(int percent) {\n  if (!gripperServo.attached()) gripperServo.attach(10);\n  gripperServo.write(20 + constrain(percent, 0, 100) * 80 / 100);\n}\n`;
   for(const [name,type]of vars)header+=`${type} ${codeVariable(name)} = ${type==='String'?'""':'0'};\n`;
   if(simple&&!usesArm){
-    const api=simpleCppSupportV16({robot,single,servo:usesServo,lineAnalog:isAnalogLineSensorV19(robot?.parts?.lineSensor),turn:types.has('robot_turn')});
-    return header+'// Простое управление: направление и скорость каждого мотора.\n'+api.declarations+'\n// Алгоритм из блоков.\nvoid setup() {\n  Serial.begin(9600);\n  motors.begin(); sensors.begin();\n'+generatedBody(workspace.setup,false,1,true,!!robot.sensorLayoutV27)+'}\nvoid loop() {\n'+generatedBody(workspace.loop,false,1,true,!!robot.sensorLayoutV27)+'}\n\n'+api.implementation;
+    const api=simpleCppSupportV16({single,servo:usesServo,lineAnalog:isAnalogLineSensorV19(robot?.parts?.lineSensor),turn:types.has('robot_turn')});
+    return header+'// Простое управление: направление и скорость каждого мотора.\n'+api.declarations+'\n// Алгоритм из блоков.\nvoid setup() {\n  Serial.begin(9600);\n  motors.begin(); sensors.begin();\n'+generatedBody(workspace.setup,false,1,true)+'}\nvoid loop() {\n'+generatedBody(workspace.loop,false,1,true)+'}\n\n'+api.implementation;
   }
   if(simple&&usesArm)header+='void wait(float seconds) { delay((unsigned long)(constrain(seconds, 0.0f, 600.0f) * 1000.0f)); }\n';
   if(usesArm){
@@ -473,14 +469,14 @@ export function generateProgramCodeV14(program,robot={},language='cpp',{runtimeO
   analogWrite(5, constrain(abs(left), 0, 100) * 255L / 100);
   analogWrite(6, constrain(abs(right), 0, 100) * 255L / 100);
 }
-${robot.sensorLayoutV27?spatialArduinoDistanceSupportV29(robot):`float distanceCm() {
+float distanceCm() {
   ${single?'pinMode(9, OUTPUT); ':''}digitalWrite(9, LOW); delayMicroseconds(2);
   digitalWrite(9, HIGH); delayMicroseconds(10); digitalWrite(9, LOW);
   ${single?'pinMode(9, INPUT);\n  ':''}unsigned long duration = pulseIn(${single?'9':'10'}, HIGH, 30000);
   return duration ? duration / 58.0f : 999.0f;
-}`}
+}
 `;
-  return header+`void setup() {\n  Serial.begin(9600);\n${simple&&!usesArm?'  const byte outputs[] = {3, 4, 5, 6, 7, 8, 9, 12};\n  for (byte pin : outputs) pinMode(pin, OUTPUT);\n  pinMode(10, INPUT); pinMode(A0, INPUT); pinMode(A1, INPUT);\n':''}${generatedBody(workspace.setup,false,1,simple,!!robot.sensorLayoutV27)}}\nvoid loop() {\n${generatedBody(workspace.loop,false,1,simple,!!robot.sensorLayoutV27)}}\n`;
+  return header+`void setup() {\n  Serial.begin(9600);\n${simple&&!usesArm?'  const byte outputs[] = {3, 4, 5, 6, 7, 8, 9, 12};\n  for (byte pin : outputs) pinMode(pin, OUTPUT);\n  pinMode(10, INPUT); pinMode(A0, INPUT); pinMode(A1, INPUT);\n':''}${generatedBody(workspace.setup,false,1,simple)}}\nvoid loop() {\n${generatedBody(workspace.loop,false,1,simple)}}\n`;
 }
 
 export const PROGRAM_BLOCK_HELP = Object.freeze(Object.fromEntries(Object.entries(ASA_ALL_BLOCK_DEFINITIONS).map(([type,definition])=>[type,definition.tooltip])));

@@ -1,3 +1,4 @@
+import {legacyProgramRobotV29,RANGE_PROGRAM_CHANNELS_V29,LINE_PROGRAM_CHANNELS_V29,RANGE_PROGRAM_ARGUMENTS_V29,LINE_PROGRAM_ARGUMENTS_V29} from './sensor-program-v29.js';
 /** Checked source adapters into the ASA Lab bounded Arduino interpreter.
  * This is a documented educational subset, with no eval or access to the DOM.
  * The source algorithm is authoritative. Exact generated hardware support is
@@ -5,9 +6,6 @@
 import {generateProgramCodeV14,templateArmProgramV15,templateProgramV17,createProgramBlockV14} from './program-runtime-v14.js';
 import {PROGRAM_KEYS_V20,programSensorCapabilitiesV20,requireProgramSensorV20,programHardwareDistanceAvailableV20,requireProgramHardwareDistanceV20} from './manipulator-inputs-v20.js';
 import {analyseArduinoProgramSyntax} from './asa-runtime-v17/arduino-program-runtime.js';
-import {RANGE_PROGRAM_CHANNELS_V29,LINE_PROGRAM_CHANNELS_V29,RANGE_PROGRAM_ARGUMENTS_V29,LINE_PROGRAM_ARGUMENTS_V29,spatialArduinoDistanceSupportV29} from './sensor-program-v29.js';
-import {simpleCppSupportV16} from './program-simple-code-v16.js';
-import {getSensorLayoutV27,sensorLayoutKeyV27} from './sensor-layout-v27.js';
 
 export const SOURCE_LIMITS_V17=Object.freeze({characters:100000,tokens:18000,nesting:48,continuousStatements:512,statementsPerAdvance:16384});
 const knownCalls=Object.freeze({
@@ -33,9 +31,6 @@ const enums=Object.freeze({
  'Motor::Left':'0','Motor::Right':'1','Motor::All':'2','Direction::Forward':'0','Direction::Backward':'1',
  'Turn::Left':'0','Turn::Right':'1',
  'LineSensor::Left':'0','LineSensor::Right':'1','LineSensor::Third':'2',
- ...Object.fromEntries(LINE_PROGRAM_CHANNELS_V29.map(c=>['LineSensor::'+c.cpp,String(c.index)])),
- ...Object.fromEntries(RANGE_PROGRAM_CHANNELS_V29.map(c=>['RangeSensor::'+c.cpp,String(c.index)])),
- 'RangeSensor::Primary':'8',
  'ArmTool::Gripper':'0','ArmTool::Suction':'1','ArmTool::Pen':'2',
 });
 const enumArguments=Object.freeze({
@@ -45,8 +40,22 @@ const enumArguments=Object.freeze({
  _asaTurn:[{left:0,right:1}],
  _asaStop:[{left:0,right:1,all:2}],
  _asaMotorAngle:[{left:0,right:1}],_asaMotorTurns:[{left:0,right:1}],_asaMotorPower:[{left:0,right:1}],
- _asaDistance:[RANGE_PROGRAM_ARGUMENTS_V29],_asaReflection:[LINE_PROGRAM_ARGUMENTS_V29],_asaLine:[LINE_PROGRAM_ARGUMENTS_V29],
+ _asaReflection:[{left:0,right:1,third:2}],_asaLine:[{left:0,right:1,third:2}],
  _asaTool:[{gripper:0,suction:1,pen:2}],
+});
+// These named channels belong to the Studio simulator's simplified API.
+const simpleSensorCalls=Object.freeze({
+ 'sensors.distanceCm':'_asaSimpleDistance','sensors.distance_cm':'_asaSimpleDistance',
+ 'sensors.reflection':'_asaSimpleReflection','sensors.line':'_asaSimpleLine',
+});
+const simpleEnums=Object.freeze({...enums,
+ ...Object.fromEntries(LINE_PROGRAM_CHANNELS_V29.map(c=>['LineSensor::'+c.cpp,String(c.index)])),
+ ...Object.fromEntries(RANGE_PROGRAM_CHANNELS_V29.map(c=>['RangeSensor::'+c.cpp,String(c.index)])),
+ 'RangeSensor::Primary':'8',
+});
+const simpleEnumArguments=Object.freeze({...enumArguments,
+ _asaSimpleDistance:[RANGE_PROGRAM_ARGUMENTS_V29],
+ _asaSimpleReflection:[LINE_PROGRAM_ARGUMENTS_V29],_asaSimpleLine:[LINE_PROGRAM_ARGUMENTS_V29],
 });
 const reservedBindings=new Set(['motors','sensors','robot','input','pusher','math','random','Serial','robotServo','wait','print','range','int','float','True','False','None','true','false','and','or','not','if','elif','else','for','while','def','return','pass','break','continue','in','is','lambda','class','global','nonlocal','yield','await','async',...Object.keys(knownCalls).filter(name=>!name.includes('.'))]);
 const lineAt=(source,offset)=>1+(source.slice(0,Math.max(0,offset)).match(/\n/g)?.length||0);
@@ -94,11 +103,11 @@ function topUnits(source){
  if(source.slice(start).trim())out.push({text:source.slice(start),start,end:source.length});
  return out;
 }
-const supportNames=/\b(?:AsaMotors|AsaSensors|AsaPusher|Motor|Direction|Turn|LineSensor|RangeSensor|ArmTool|Servo|armPins|armOffsets|armMinimum|armMaximum|activeTool)\b/;
+const supportNames=/\b(?:AsaMotors|AsaSensors|AsaPusher|Motor|Direction|Turn|LineSensor|ArmTool|Servo|armPins|armOffsets|armMinimum|armMaximum|activeTool)\b/;
 const helperDefinition=/\b(?:void|float|int|bool)\s+(?:servoWrite|armJoint|armGripper|armTool|armToolActive|wait|wheels|distanceCm|AsaMotors::\w+|AsaSensors::\w+|AsaPusher::\w+)\s*\(/;
 const supportCache=new Map();
 function supportUnits(robot={}){
- const sensor=robot.parts?.sensor||'sensor-hcsr04',kind=robot.manipulator?.kind||'mobile',tool=robot.manipulator?.tool||'gripper',lineSensor=robot.parts?.lineSensor||'lineSensor-tcrt5000',lineSensorCount=robot.lineSensorCount||2,key=JSON.stringify([sensor,kind,tool,lineSensor,lineSensorCount,sensorLayoutKeyV27(robot)]);
+ const sensor=robot.parts?.sensor||'sensor-hcsr04',kind=robot.manipulator?.kind||'mobile',tool=robot.manipulator?.tool||'gripper',lineSensor=robot.parts?.lineSensor||'lineSensor-tcrt5000',lineSensorCount=robot.lineSensorCount||2,key=JSON.stringify([sensor,kind,tool,lineSensor,lineSensorCount]);
  if(supportCache.has(key))return supportCache.get(key);
  const allowed=new Set();
  // Both known helper forms remain valid when a saved draft changes sensor.
@@ -110,14 +119,7 @@ function supportUnits(robot={}){
   const generated=stripComments(generateProgramCodeV14({control,workspace},fixture,'cpp')).replace(/^\s*#include\s*<[^>]+>\s*$/gm,'');
   for(const unit of topUnits(generated))if(!/\bvoid\s+(?:setup|loop)\s*\(/.test(unit.text))allowed.add(canonical(unit.text));
  }
- if(robot.sensorLayoutV27!==undefined&&!robot.manipulator){
-  for(const lineId of new Set([lineSensor,'lineSensor-tcrt5000','lineSensor-qtr1a','lineSensor-tcrt5000-analog']))for(const turn of [false,true]){
-   const fixture={...robot,parts:{...robot.parts,lineSensor:lineId}};if(!getSensorLayoutV27(fixture).valid)continue;
-   const api=simpleCppSupportV16({single:sensor==='sensor-ping3',servo:true,lineAnalog:lineId!=='lineSensor-tcrt5000',turn,robot:fixture});
-   for(const unit of topUnits(stripComments(api.declarations+'\n'+api.implementation+'\n'+spatialArduinoDistanceSupportV29(fixture))))allowed.add(canonical(unit.text));
-  }
- }
- if(supportCache.size>=32)supportCache.delete(supportCache.keys().next().value);supportCache.set(key,allowed);return allowed;
+ supportCache.set(key,allowed);return allowed;
 }
 function removeSupport(source,robot){
  let clean=stripComments(source);
@@ -170,12 +172,10 @@ function stringValue(text){
  }
  return out;
 }
-function renderCall(name,args,python=false,callSpace=''){
- const argumentCount=args.filter(value=>value.trim()).length;
- if(name==='distanceCm'&&argumentCount!==0&&argumentCount!==2)fail('distanceCm принимает либо 0 аргументов, либо TRIG и ECHO/SIG.');
- const mapped=(name==='distanceCm'&&argumentCount===2?'_asaDistancePins':null)||(python?{min:'_asaMinimum',max:'_asaMaximum',abs:'_asaAbsolute'}[name]:null)||knownCalls[name]||({print:'Serial.println',serialAvailable:'Serial.available',serialRead:'Serial.read'}[name])||name;
+function renderCall(name,args,python=false,callSpace='',simple=false){
+ const mapped=(simple&&simpleSensorCalls[name])||(python?{min:'_asaMinimum',max:'_asaMaximum',abs:'_asaAbsolute'}[name]:null)||knownCalls[name]||({print:'Serial.println',serialAvailable:'Serial.available',serialRead:'Serial.read'}[name])||name;
  const values=args.map((arg,i)=>{
-  const table=enumArguments[mapped]?.[i];
+  const table=(simple?simpleEnumArguments:enumArguments)[mapped]?.[i];
   if(table&&/^["']/.test(arg.trim())){const trimmed=arg.trim(),value=stringValue(trimmed);if(!Object.hasOwn(table,value))fail('Неверный аргумент '+name+': '+value);const start=arg.indexOf(trimmed);return arg.slice(0,start)+String(table[value])+arg.slice(start+trimmed.length);}
   return arg;
  });
@@ -186,7 +186,7 @@ function renderCall(name,args,python=false,callSpace=''){
  if(!python&&['int','long','double','float','bool','boolean','byte'].includes(name)){if(values.length!==1)fail('Приведение типа принимает один аргумент');return '('+(name==='boolean'?'bool':name)+')'+callSpace+'('+values[0]+')';}
  return mapped+callSpace+'('+values.join(python?', ':',')+')';
 }
-function rewriteCpp(source,depth=0,offset=0,original=source){
+function rewriteCpp(source,simple,depth=0,offset=0,original=source){
  if(depth>SOURCE_LIMITS_V17.nesting)fail('Превышена вложенность выражения');
  const ts=tokens(source);let out='',cursor=0;
  for(let i=0;i<ts.length;i++){
@@ -203,15 +203,15 @@ function rewriteCpp(source,depth=0,offset=0,original=source){
    if(!closed)fail('Не закрыт вызов '+token.text,lineAt(original,offset+token.start),offset+token.start);
    // Keep every original newline, including multiline arguments. The native
    // runtime's statement locations then still refer to the author's C++ lines.
-   try{out+=renderCall(token.text,args.map(arg=>rewriteCpp(arg.text,depth+1,offset+arg.start,original)),false,source.slice(token.end,opening.start));}
+   try{out+=renderCall(token.text,args.map(arg=>rewriteCpp(arg.text,simple,depth+1,offset+arg.start,original)),false,source.slice(token.end,opening.start),simple);}
    catch(error){if(!error.line)fail(error.message,lineAt(original,offset+token.start),offset+token.start);throw error;}
    cursor=ts[i].end;
-  }else{out+=enums[token.text]??token.text;cursor=token.end;}
+  }else{out+=(simple?simpleEnums:enums)[token.text]??token.text;cursor=token.end;}
  }
  return out+source.slice(cursor);
 }
 const pyPrecedence={or:1,and:2,'==':4,'!=':4,'<':4,'<=':4,'>':4,'>=':4,'+':5,'-':5,'*':6,'/':6,'//':6,'%':6};
-function pyExpression(source,varMap){
+function pyExpression(source,varMap,simple){
  const ts=tokens(source);let i=0,depth=0;
  const take=value=>ts[i]?.text===value?(i++,true):false;
  function expr(min=0){
@@ -225,7 +225,7 @@ function pyExpression(source,varMap){
   }else if(t.kind==='string')left=JSON.stringify(stringValue(t.text));
   else if(t.kind==='word'){
    if(t.text==='_vars'&&take('[')){const key=ts[i++];if(key?.kind!=='string'||!take(']'))fail('_vars принимает только строковое имя');const value=stringValue(key.text),name='_pyvar_'+Array.from(value).map(c=>c.codePointAt(0).toString(16)).join('_');varMap.set(value,name);left=name;}
-   else if(take('(')){const args=[];if(!take(')')){do{args.push(expr(0));}while(take(','));if(!take(')'))fail('Не закрыт вызов '+t.text);}left=renderCall(t.text,args,true);}
+   else if(take('(')){const args=[];if(!take(')')){do{args.push(expr(0));}while(take(','));if(!take(')'))fail('Не закрыт вызов '+t.text);}left=renderCall(t.text,args,true,'',simple);}
    else left={True:'true',False:'false'}[t.text]||t.text;
   }else fail('Не поддерживается Python-выражение «'+t.text+'»');
   while(i<ts.length){const op=ts[i].text,p=pyPrecedence[op];if(p===undefined||p<min)break;i++;const right=expr(p+1);
@@ -262,7 +262,7 @@ function pythonAssignment(source){
  for(const t of ts){if(t.text==='('||t.text==='[')depth++;if(t.text===')'||t.text===']')depth--;if(!depth&&['=','+=','-=','*=','/=','%='].includes(t.text))return [source.slice(0,t.start).trim(),t.text,source.slice(t.end).trim()];}
  return null;
 }
-function pythonToCpp(source){
+function pythonToCpp(source,simple){
  const nodes=pythonNodes(source),vars=new Map(),functions=[],top=[],functionNames=new Set();let rangeSequence=0;
  const allowedImports=/^(?:import (?:math|random)|from collections import defaultdict|from asa_robot import (?:\([A-Za-z0-9_, ]+\)|[A-Za-z0-9_, ]+))$/;
  const asaExports=new Set(['motors','sensors','input','wait','millis','micros','pusher','robot','pinMode','digitalWrite','analogWrite','digitalRead','analogRead','servoWrite','distanceCm','delay','delayMicroseconds','INPUT','OUTPUT','INPUT_PULLUP','HIGH','LOW','A0','A1','A2','A3','A4','A5','pulseIn','servoRead','serialAvailable','serialRead']);
@@ -290,7 +290,7 @@ function pythonToCpp(source){
  const output=[];
  for(const fn of functions){
   const locals=new Set(),params=new Set(fn.params);
-  function expression(s){return pyExpression(s,vars);}
+  function expression(s){return pyExpression(s,vars,simple);}
   function target(s,line){const out=expression(s);if(!/^[A-Za-z_]\w*$/.test(out))fail('Присваивать можно числовой переменной',line);if(reservedBindings.has(out))fail('Имя занято API Studio: '+out,line);if(!out.startsWith('_pyvar_')&&!params.has(out))locals.add(out);return out;}
   function body(list,depth=1){
    let out='';const pad='  '.repeat(depth);
@@ -344,6 +344,7 @@ export function sourceDiagnosticV17(compilation,diagnostic){
 }
 export function compileSourceProgramV17(source,language='cpp',{robot={},control='simple'}={}){
  try{
+  if(control==='arduino')robot=legacyProgramRobotV29(robot);
   if(typeof source!=='string'||source.length>SOURCE_LIMITS_V17.characters)fail('Текст программы должен содержать не более '+SOURCE_LIMITS_V17.characters+' символов');
   if(!source.trim())fail('Программа пуста');
   const plain=stripComments(source,language==='python');
@@ -368,7 +369,7 @@ export function compileSourceProgramV17(source,language='cpp',{robot={},control=
    try{if(mapped==='_asaPulse')requireProgramHardwareDistanceV20(programHardwareDistanceAvailableV20(robot));if(!capability)continue;if(control==='arduino'&&(simpleOnly.has(mapped)||robot.manipulator))fail('Виртуальные датчики манипулятора и ввод доступны только в простом управлении; аппаратная распиновка не назначена');requireProgramSensorV20(capabilities,capability);}
    catch(error){fail(error.message,lineAt(source,token.start),token.start);}
   }
-  const converted=language==='python'?pythonToCpp(source):{code:rewriteCpp(clean),finite:false},code=converted.code;
+  const converted=language==='python'?pythonToCpp(source,control==='simple'):{code:rewriteCpp(clean,control==='simple'),finite:false},code=converted.code;
   const diagnostics=analyseArduinoProgramSyntax(code).map(d=>sourceDiagnosticV17({...converted,source},d));
   if(diagnostics.length)return {ok:false,error:diagnostics[0].message,diagnostics,language,source,code};
   return {ok:true,source,code,language,finite:converted.finite,lineMap:converted.lineMap};

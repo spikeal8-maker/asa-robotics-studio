@@ -100,7 +100,8 @@ check('edited source is authoritative even when the hidden blocks command anothe
 check('workspace-null execution uses the displayed lesson source and keeps new arms empty',()=>{
  for(const kind of ['mobile','parallel','articulated'])for(const mode of ['cpp','python']){
   const s=state({kind,mode,pattern:'line',workspace:null}),workspace=templateProgramV19(kind==='mobile'?'line':'empty','simple',s.program);
-  const expected=generateProgramCodeV14({...s.program,workspace},s.robot,mode),compiled=prepareSourceProgramV17(s);
+  const expected=generateProgramCodeV14({...s.program,workspace},s.robot,mode,{runtimeOnly:true}),compiled=prepareSourceProgramV17(s);
+  if(mode==='cpp')assert.doesNotMatch(compiled.source,/Arduino Uno R3|void AsaMotors::apply/);
   assert.equal(compiled.ok,true,compiled.error);assert.equal(compiled.source,expected);assert.equal(run(s).error,null);
  }
 });

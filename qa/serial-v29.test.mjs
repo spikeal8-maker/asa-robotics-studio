@@ -4,8 +4,8 @@ import {normalizeProgramV14,stepProgramV14,sendBlockSerialV29,clearBlockSerialV2
 import {sendSourceSerialV29,clearSourceSerialV29,stepSourceProgramV17} from '../src/program-source-runtime-v17.js';
 import {programCodeKeyV17} from '../src/program-ui-state-v17.js';
 
-for(const control of ['simple','arduino']){
- for(const mode of ['blocks','python','cpp']){
+const control='simple';
+for(const mode of ['blocks','python','cpp']){
   test(control+' '+mode+' receives UTF-8 bytes once, handles empty reads and bounds the queue',()=>{
    const expr=type=>({type}), echo=type=>({type:'asa_serial_print',inputs:{TEXT:expr(type)}});
    const workspace={version:1,setup:[],loop:[echo('asa_serial_available'),echo('asa_serial_read'),{type:'asa_wait',fields:{UNIT:'SECONDS'},inputs:{TIME:{type:'asa_number',fields:{VALUE:0.02}}}}]};
@@ -23,7 +23,6 @@ for(const control of ['simple','arduino']){
    for(let i=0;i<12;i++)tick();
    assert.deepEqual(state.sim.programRuntime.serial.slice(0,4),['2','209','1','143']);
   });
- }
 }
 
 test('closing the editor while a clipboard write resolves or rejects is safe',async()=>{
@@ -41,7 +40,7 @@ test('closing the editor while a clipboard write resolves or rejects is safe',as
  }
 });
 
-for(const control of ['simple','arduino'])for(const mode of ['python','cpp']){
+for(const mode of ['python','cpp']){
  test('help example executes in '+control+' '+mode,async()=>{
   const {serialEchoExampleV29}=await import('../src/program-code-reference-v17.js');
   const robot={parts:{}},program=normalizeProgramV14({mode,control}),state={robot,program,circuit:{},sim:{time:0,running:true}};
@@ -52,3 +51,20 @@ for(const control of ['simple','arduino'])for(const mode of ['python','cpp']){
   assert.deepEqual(state.sim.programRuntime.serial,['42','65','10']);
  });
 }
+
+test('only the simplified editor offers input and changes to the serial log',async()=>{
+ const {JSDOM}=await import('jsdom');
+ const {createProgramV14}=await import('../src/program-editor-v14.js');
+ const dom=new JSDOM('<main></main>'),host=dom.window.document.querySelector('main');
+ const state={robot:{parts:{}},program:normalizeProgramV14({mode:'blocks',control:'simple'}),sim:{}};
+ const editor=createProgramV14(host,{state,mountScratch:false});
+ const selectors=['.ps-serial-input','[data-serial-feedback]','[data-action="serial-clear"]','[data-action="serial-copy"]'];
+ try{
+  for(const selection of ['simple','arduino','simple']){
+   state.program=normalizeProgramV14({...state.program,control:selection});
+   editor.setState(state);
+   for(const selector of selectors)assert.equal(host.querySelector(selector).hidden,selection!=='simple',selector);
+   assert.equal(host.querySelector('[data-action="serial-close"]').hidden,false);
+  }
+ }finally{editor.dispose();dom.window.close();}
+});

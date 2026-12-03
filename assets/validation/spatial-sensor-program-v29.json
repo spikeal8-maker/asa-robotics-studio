@@ -1,7 +1,7 @@
 {
   "revision": 29,
   "suite": "spatial-sensor-program",
-  "passed": 11,
+  "passed": 13,
   "failed": 0,
   "checks": [
     {
@@ -17,27 +17,7 @@
       "passed": true
     },
     {
-      "name": "source pulseIn and explicit Arduino pin pairs select their own HC-SR04 channel",
-      "passed": true
-    },
-    {
       "name": "all eight position enums and a non-front primary alias execute in both source languages",
-      "passed": true
-    },
-    {
-      "name": "missing sensors, wrong pins and manipulator side requests fail without returning a different range",
-      "passed": true
-    },
-    {
-      "name": "actual legacy source host accepts only its real front alias and fixed HC/PING pins without spatial observations",
-      "passed": true
-    },
-    {
-      "name": "source recognition accepts exact spatial helpers and rejects edited hardware bodies",
-      "passed": true
-    },
-    {
-      "name": "a source helper cache cannot authorize a different in-place pin assignment",
       "passed": true
     },
     {
@@ -45,7 +25,35 @@
       "passed": true
     },
     {
-      "name": "complete generated C++ actually uses each assigned pin and protects uninstalled line indices",
+      "name": "the physical C++ support module is the exact v28 blob and the spatial module exposes no firmware helpers",
+      "passed": true
+    },
+    {
+      "name": "legacy projection is read-only, cached without stale identities and leaves ordinary robots and manipulators unchanged",
+      "passed": true
+    },
+    {
+      "name": "existing hardware C++ and low-level Arduino/Python output remain byte-identical to frozen v28 for every layout variant",
+      "passed": true
+    },
+    {
+      "name": "fixed Arduino pin observations preserve v28 values and rear HUD reads require explicit spatial opt-in",
+      "passed": true
+    },
+    {
+      "name": "existing low-level block template traces retain exact v28 commands, pins, timing and status with new layouts",
+      "passed": true
+    },
+    {
+      "name": "actual Blocks and auto-generated simple Python/C++ hosts agree on side ranges and rear lines without changing the saved graph",
+      "passed": true
+    },
+    {
+      "name": "simple editor source stays virtual for an ordinary robot and independent saved drafts remain authoritative",
+      "passed": true
+    },
+    {
+      "name": "simple missing channels fail closed and disconnected channels keep the established 999/white fallback",
       "passed": true
     }
   ],
@@ -141,54 +149,6 @@
       },
       {
         "language": "cpp",
-        "control": "arduino",
-        "actual": [
-          45.849998474121094,
-          65.94446563720703,
-          85.94446563720703,
-          103.3499984741211,
-          2659,
-          3825,
-          4985,
-          5994
-        ],
-        "expected": [
-          45.849999999999994,
-          65.944462,
-          85.944462,
-          103.34999999999998,
-          2659,
-          3825,
-          4985,
-          5994
-        ]
-      },
-      {
-        "language": "python",
-        "control": "arduino",
-        "actual": [
-          45.849998474121094,
-          65.94446563720703,
-          85.94446563720703,
-          103.3499984741211,
-          2659,
-          3825,
-          4985,
-          5994
-        ],
-        "expected": [
-          45.849999999999994,
-          65.944462,
-          85.944462,
-          103.34999999999998,
-          2659,
-          3825,
-          4985,
-          5994
-        ]
-      },
-      {
-        "language": "cpp",
         "positions": "all-eight",
         "actual": [
           43.349998474121094,
@@ -236,33 +196,198 @@
         ]
       }
     ],
-    "cpp": [
+    "blocks": [
       {
-        "compiler": "g++ -std=c++17 -O0",
-        "channels": [
-          {
-            "id": "range-front-1",
-            "pin": 9,
-            "index": 0
-          },
-          {
-            "id": "range-left-1",
-            "pin": 10,
-            "index": 2
-          },
-          {
-            "id": "range-right-1",
-            "pin": 2,
-            "index": 4
-          },
-          {
-            "id": "range-rear-1",
-            "pin": 11,
-            "index": 6
-          }
+        "kit": "user",
+        "mode": "blocks",
+        "serial": [
+          "45.849999999999994",
+          "65.944462",
+          "85.944462",
+          "103.34999999999998",
+          "0",
+          "1023",
+          "true"
         ],
-        "missingLineFallback": 1023,
-        "result": "PASS"
+        "values": [
+          45.849999999999994,
+          65.944462,
+          85.944462,
+          103.34999999999998,
+          0,
+          1023,
+          1
+        ],
+        "expected": [
+          45.849999999999994,
+          65.944462,
+          85.944462,
+          103.34999999999998,
+          0,
+          1023,
+          1
+        ],
+        "authoredStateUnchanged": true
+      },
+      {
+        "kit": "user",
+        "mode": "python",
+        "serial": [
+          "45.849998474121094",
+          "65.94446563720703",
+          "85.94446563720703",
+          "103.3499984741211",
+          "0",
+          "1023",
+          "1"
+        ],
+        "values": [
+          45.849998474121094,
+          65.94446563720703,
+          85.94446563720703,
+          103.3499984741211,
+          0,
+          1023,
+          1
+        ],
+        "expected": [
+          45.849999999999994,
+          65.944462,
+          85.944462,
+          103.34999999999998,
+          0,
+          1023,
+          1
+        ],
+        "authoredStateUnchanged": true
+      },
+      {
+        "kit": "user",
+        "mode": "cpp",
+        "serial": [
+          "45.849998474121094",
+          "65.94446563720703",
+          "85.94446563720703",
+          "103.3499984741211",
+          "0",
+          "1023",
+          "1"
+        ],
+        "values": [
+          45.849998474121094,
+          65.94446563720703,
+          85.94446563720703,
+          103.3499984741211,
+          0,
+          1023,
+          1
+        ],
+        "expected": [
+          45.849999999999994,
+          65.944462,
+          85.944462,
+          103.34999999999998,
+          0,
+          1023,
+          1
+        ],
+        "authoredStateUnchanged": true
+      },
+      {
+        "kit": "round",
+        "mode": "blocks",
+        "serial": [
+          "47.24999999999999",
+          "65.35",
+          "85.35",
+          "105.35",
+          "0",
+          "1023",
+          "true"
+        ],
+        "values": [
+          47.24999999999999,
+          65.35,
+          85.35,
+          105.35,
+          0,
+          1023,
+          1
+        ],
+        "expected": [
+          47.24999999999999,
+          65.35,
+          85.35,
+          105.35,
+          0,
+          1023,
+          1
+        ],
+        "authoredStateUnchanged": true
+      },
+      {
+        "kit": "round",
+        "mode": "python",
+        "serial": [
+          "47.25",
+          "65.3499984741211",
+          "85.3499984741211",
+          "105.3499984741211",
+          "0",
+          "1023",
+          "1"
+        ],
+        "values": [
+          47.25,
+          65.3499984741211,
+          85.3499984741211,
+          105.3499984741211,
+          0,
+          1023,
+          1
+        ],
+        "expected": [
+          47.24999999999999,
+          65.35,
+          85.35,
+          105.35,
+          0,
+          1023,
+          1
+        ],
+        "authoredStateUnchanged": true
+      },
+      {
+        "kit": "round",
+        "mode": "cpp",
+        "serial": [
+          "47.25",
+          "65.3499984741211",
+          "85.3499984741211",
+          "105.3499984741211",
+          "0",
+          "1023",
+          "1"
+        ],
+        "values": [
+          47.25,
+          65.3499984741211,
+          85.3499984741211,
+          105.3499984741211,
+          0,
+          1023,
+          1
+        ],
+        "expected": [
+          47.24999999999999,
+          65.35,
+          85.35,
+          105.35,
+          0,
+          1023,
+          1
+        ],
+        "authoredStateUnchanged": true
       }
     ],
     "preservation": [
@@ -346,22 +471,2457 @@
           "rearLineCount": 0
         }
       }
+    ],
+    "legacyParity": [
+      {
+        "kind": "physical-support-module",
+        "baselineCommit": "bc944c4827e3ddc0b57444752cc4628d5f1a9dc2",
+        "sha256": "452594bf44ce9123608c4f6693c208747113c1f2f85379a4661f09d4fc9c9c5a",
+        "exact": true
+      },
+      {
+        "kind": "generator-output-fingerprints",
+        "baselineCommit": "bc944c4827e3ddc0b57444752cc4628d5f1a9dc2",
+        "count": 240,
+        "records": [
+          {
+            "layout": "absent",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "simple",
+            "pattern": "empty",
+            "language": "cpp",
+            "sha256": "c88a87ab464b95307d6270462001968e0b7a119e97c1edddc395eac54b474a26",
+            "bytes": 3735,
+            "actualSha256": "c88a87ab464b95307d6270462001968e0b7a119e97c1edddc395eac54b474a26"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "simple",
+            "pattern": "avoid",
+            "language": "cpp",
+            "sha256": "0566f58ecb1da64c0081e82777e91e3800477abdfc890c4635b0adbd597717b2",
+            "bytes": 4262,
+            "actualSha256": "0566f58ecb1da64c0081e82777e91e3800477abdfc890c4635b0adbd597717b2"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "simple",
+            "pattern": "line",
+            "language": "cpp",
+            "sha256": "342c841beca48477f67a2b5780994836bc2b01a50e574f11efc83cd29ad92fb8",
+            "bytes": 4838,
+            "actualSha256": "342c841beca48477f67a2b5780994836bc2b01a50e574f11efc83cd29ad92fb8"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "simple",
+            "pattern": "line-analog-one",
+            "language": "cpp",
+            "sha256": "00635b3dd07b2b2a32c7779b25827456064a740a9ad512520c2a2ca28dd4c8a8",
+            "bytes": 4181,
+            "actualSha256": "00635b3dd07b2b2a32c7779b25827456064a740a9ad512520c2a2ca28dd4c8a8"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "simple",
+            "pattern": "line-analog-two",
+            "language": "cpp",
+            "sha256": "a6e61d1e90468140db01aa7d80d663040b3e051389756c5fc1838ce5359976c2",
+            "bytes": 4079,
+            "actualSha256": "a6e61d1e90468140db01aa7d80d663040b3e051389756c5fc1838ce5359976c2"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "empty",
+            "language": "cpp",
+            "sha256": "73f0bbd15cf97a6d661e824280699028c8870a6e80f4f0a7690f3b999dee62b8",
+            "bytes": 895,
+            "actualSha256": "73f0bbd15cf97a6d661e824280699028c8870a6e80f4f0a7690f3b999dee62b8"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "empty",
+            "language": "python",
+            "sha256": "e48d47f3fe506c9802cc0d0736a6bfbc87bf4452a1b52052c90262589c431c00",
+            "bytes": 595,
+            "actualSha256": "e48d47f3fe506c9802cc0d0736a6bfbc87bf4452a1b52052c90262589c431c00"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "avoid",
+            "language": "cpp",
+            "sha256": "25a110184d47cbb5516757075ed616cd4dfb693e82cee8a9315e55fb458c1826",
+            "bytes": 1642,
+            "actualSha256": "25a110184d47cbb5516757075ed616cd4dfb693e82cee8a9315e55fb458c1826"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "avoid",
+            "language": "python",
+            "sha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e",
+            "bytes": 1287,
+            "actualSha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line",
+            "language": "cpp",
+            "sha256": "087f496657315792740e4a6e36d7665d8e5932089fbcc5b896b7dde8e70677d5",
+            "bytes": 1769,
+            "actualSha256": "087f496657315792740e4a6e36d7665d8e5932089fbcc5b896b7dde8e70677d5"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line",
+            "language": "python",
+            "sha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0",
+            "bytes": 1396,
+            "actualSha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line-analog-one",
+            "language": "cpp",
+            "sha256": "087f496657315792740e4a6e36d7665d8e5932089fbcc5b896b7dde8e70677d5",
+            "bytes": 1769,
+            "actualSha256": "087f496657315792740e4a6e36d7665d8e5932089fbcc5b896b7dde8e70677d5"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line-analog-one",
+            "language": "python",
+            "sha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0",
+            "bytes": 1396,
+            "actualSha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line-analog-two",
+            "language": "cpp",
+            "sha256": "25a110184d47cbb5516757075ed616cd4dfb693e82cee8a9315e55fb458c1826",
+            "bytes": 1642,
+            "actualSha256": "25a110184d47cbb5516757075ed616cd4dfb693e82cee8a9315e55fb458c1826"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line-analog-two",
+            "language": "python",
+            "sha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e",
+            "bytes": 1287,
+            "actualSha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "simple",
+            "pattern": "empty",
+            "language": "cpp",
+            "sha256": "ae4cc34a5891dcca8f42598a7ff41fa6120394c94d94fbd30f9cb8df42db1485",
+            "bytes": 3860,
+            "actualSha256": "ae4cc34a5891dcca8f42598a7ff41fa6120394c94d94fbd30f9cb8df42db1485"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "simple",
+            "pattern": "avoid",
+            "language": "cpp",
+            "sha256": "54f041e533fc050595e59a08aa9aa452c7d4f4f9fabfb04f13c4ced08666bd61",
+            "bytes": 4387,
+            "actualSha256": "54f041e533fc050595e59a08aa9aa452c7d4f4f9fabfb04f13c4ced08666bd61"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "simple",
+            "pattern": "line",
+            "language": "cpp",
+            "sha256": "844ff98f50249cef2be23af1f7d0f2bd6b9a67710438ccd90e7318e2cbcc8a6f",
+            "bytes": 4963,
+            "actualSha256": "844ff98f50249cef2be23af1f7d0f2bd6b9a67710438ccd90e7318e2cbcc8a6f"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "simple",
+            "pattern": "line-analog-one",
+            "language": "cpp",
+            "sha256": "c801208e0f3ae565659b362be046b2d3d704784aee6921c9071b135f3266607d",
+            "bytes": 4306,
+            "actualSha256": "c801208e0f3ae565659b362be046b2d3d704784aee6921c9071b135f3266607d"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "simple",
+            "pattern": "line-analog-two",
+            "language": "cpp",
+            "sha256": "11a4a4e0c6457646d78f7f5b79dd8f109a8e70a0172b8eaae8bc8c6a338457f0",
+            "bytes": 4204,
+            "actualSha256": "11a4a4e0c6457646d78f7f5b79dd8f109a8e70a0172b8eaae8bc8c6a338457f0"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "empty",
+            "language": "cpp",
+            "sha256": "73f0bbd15cf97a6d661e824280699028c8870a6e80f4f0a7690f3b999dee62b8",
+            "bytes": 895,
+            "actualSha256": "73f0bbd15cf97a6d661e824280699028c8870a6e80f4f0a7690f3b999dee62b8"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "empty",
+            "language": "python",
+            "sha256": "e48d47f3fe506c9802cc0d0736a6bfbc87bf4452a1b52052c90262589c431c00",
+            "bytes": 595,
+            "actualSha256": "e48d47f3fe506c9802cc0d0736a6bfbc87bf4452a1b52052c90262589c431c00"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "avoid",
+            "language": "cpp",
+            "sha256": "25a110184d47cbb5516757075ed616cd4dfb693e82cee8a9315e55fb458c1826",
+            "bytes": 1642,
+            "actualSha256": "25a110184d47cbb5516757075ed616cd4dfb693e82cee8a9315e55fb458c1826"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "avoid",
+            "language": "python",
+            "sha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e",
+            "bytes": 1287,
+            "actualSha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line",
+            "language": "cpp",
+            "sha256": "087f496657315792740e4a6e36d7665d8e5932089fbcc5b896b7dde8e70677d5",
+            "bytes": 1769,
+            "actualSha256": "087f496657315792740e4a6e36d7665d8e5932089fbcc5b896b7dde8e70677d5"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line",
+            "language": "python",
+            "sha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0",
+            "bytes": 1396,
+            "actualSha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line-analog-one",
+            "language": "cpp",
+            "sha256": "087f496657315792740e4a6e36d7665d8e5932089fbcc5b896b7dde8e70677d5",
+            "bytes": 1769,
+            "actualSha256": "087f496657315792740e4a6e36d7665d8e5932089fbcc5b896b7dde8e70677d5"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line-analog-one",
+            "language": "python",
+            "sha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0",
+            "bytes": 1396,
+            "actualSha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line-analog-two",
+            "language": "cpp",
+            "sha256": "25a110184d47cbb5516757075ed616cd4dfb693e82cee8a9315e55fb458c1826",
+            "bytes": 1642,
+            "actualSha256": "25a110184d47cbb5516757075ed616cd4dfb693e82cee8a9315e55fb458c1826"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line-analog-two",
+            "language": "python",
+            "sha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e",
+            "bytes": 1287,
+            "actualSha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "simple",
+            "pattern": "empty",
+            "language": "cpp",
+            "sha256": "795a6461df705d979009c0b0feea41673b1109816cbbc5dadd9f3837028af8b3",
+            "bytes": 3740,
+            "actualSha256": "795a6461df705d979009c0b0feea41673b1109816cbbc5dadd9f3837028af8b3"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "simple",
+            "pattern": "avoid",
+            "language": "cpp",
+            "sha256": "88e5fa31ab26fd706b07179dd55980a5e93c388d9ed3dce4f5f8ef046b6d0c10",
+            "bytes": 4267,
+            "actualSha256": "88e5fa31ab26fd706b07179dd55980a5e93c388d9ed3dce4f5f8ef046b6d0c10"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "simple",
+            "pattern": "line",
+            "language": "cpp",
+            "sha256": "2828ad523c4bcb8d5445582cee3069f3095281e98770f0f8bd8c60e92ab8d890",
+            "bytes": 4843,
+            "actualSha256": "2828ad523c4bcb8d5445582cee3069f3095281e98770f0f8bd8c60e92ab8d890"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "simple",
+            "pattern": "line-analog-one",
+            "language": "cpp",
+            "sha256": "b2069e2c1a5b79c5eadee6ff306b957dabe428293bbdab6054b6030345622e23",
+            "bytes": 4186,
+            "actualSha256": "b2069e2c1a5b79c5eadee6ff306b957dabe428293bbdab6054b6030345622e23"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "simple",
+            "pattern": "line-analog-two",
+            "language": "cpp",
+            "sha256": "7cd661b153708f84886c6fce598e93891378e839ad29ef6f7030752bd51c06d1",
+            "bytes": 4084,
+            "actualSha256": "7cd661b153708f84886c6fce598e93891378e839ad29ef6f7030752bd51c06d1"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "empty",
+            "language": "cpp",
+            "sha256": "f004ebff1644fac443c60661b8bdfffaad6663172962557d03ba0ed4904b87ff",
+            "bytes": 921,
+            "actualSha256": "f004ebff1644fac443c60661b8bdfffaad6663172962557d03ba0ed4904b87ff"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "empty",
+            "language": "python",
+            "sha256": "e48d47f3fe506c9802cc0d0736a6bfbc87bf4452a1b52052c90262589c431c00",
+            "bytes": 595,
+            "actualSha256": "e48d47f3fe506c9802cc0d0736a6bfbc87bf4452a1b52052c90262589c431c00"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "avoid",
+            "language": "cpp",
+            "sha256": "6fd8f8b7a9bdd06120919be3aa257f3f7daaae086af1c43b819347a00e8995f4",
+            "bytes": 1668,
+            "actualSha256": "6fd8f8b7a9bdd06120919be3aa257f3f7daaae086af1c43b819347a00e8995f4"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "avoid",
+            "language": "python",
+            "sha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e",
+            "bytes": 1287,
+            "actualSha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line",
+            "language": "cpp",
+            "sha256": "f909d4c22d87f6dfaa8b5dbe4effa8073320118882f1404e6d6f28b61e27fc75",
+            "bytes": 1795,
+            "actualSha256": "f909d4c22d87f6dfaa8b5dbe4effa8073320118882f1404e6d6f28b61e27fc75"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line",
+            "language": "python",
+            "sha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0",
+            "bytes": 1396,
+            "actualSha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line-analog-one",
+            "language": "cpp",
+            "sha256": "f909d4c22d87f6dfaa8b5dbe4effa8073320118882f1404e6d6f28b61e27fc75",
+            "bytes": 1795,
+            "actualSha256": "f909d4c22d87f6dfaa8b5dbe4effa8073320118882f1404e6d6f28b61e27fc75"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line-analog-one",
+            "language": "python",
+            "sha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0",
+            "bytes": 1396,
+            "actualSha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line-analog-two",
+            "language": "cpp",
+            "sha256": "6fd8f8b7a9bdd06120919be3aa257f3f7daaae086af1c43b819347a00e8995f4",
+            "bytes": 1668,
+            "actualSha256": "6fd8f8b7a9bdd06120919be3aa257f3f7daaae086af1c43b819347a00e8995f4"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line-analog-two",
+            "language": "python",
+            "sha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e",
+            "bytes": 1287,
+            "actualSha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "simple",
+            "pattern": "empty",
+            "language": "cpp",
+            "sha256": "16004f9d605fe7948ff5c13c4d9fd3e480c52aae78df37de1dd6df0c9ef9f47d",
+            "bytes": 3865,
+            "actualSha256": "16004f9d605fe7948ff5c13c4d9fd3e480c52aae78df37de1dd6df0c9ef9f47d"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "simple",
+            "pattern": "avoid",
+            "language": "cpp",
+            "sha256": "6c4cde58643d2ab08ee3d9ca05dc1088e1d531f58a9196eeaa5be9ab8c58c3a8",
+            "bytes": 4392,
+            "actualSha256": "6c4cde58643d2ab08ee3d9ca05dc1088e1d531f58a9196eeaa5be9ab8c58c3a8"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "simple",
+            "pattern": "line",
+            "language": "cpp",
+            "sha256": "f59e0773cf0bb2d1d5ad30c946c594e5622bf390071353a3ae75c4a368edc57f",
+            "bytes": 4968,
+            "actualSha256": "f59e0773cf0bb2d1d5ad30c946c594e5622bf390071353a3ae75c4a368edc57f"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "simple",
+            "pattern": "line-analog-one",
+            "language": "cpp",
+            "sha256": "f8cd103a77d5175d5ddbead41d5b486c3ca4fed93161202601358f1910c08312",
+            "bytes": 4311,
+            "actualSha256": "f8cd103a77d5175d5ddbead41d5b486c3ca4fed93161202601358f1910c08312"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "simple",
+            "pattern": "line-analog-two",
+            "language": "cpp",
+            "sha256": "3cf0e3d197f25942e737fcb0a10158be96b17e728893bf929b3b5aa3f70c0aad",
+            "bytes": 4209,
+            "actualSha256": "3cf0e3d197f25942e737fcb0a10158be96b17e728893bf929b3b5aa3f70c0aad"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "empty",
+            "language": "cpp",
+            "sha256": "f004ebff1644fac443c60661b8bdfffaad6663172962557d03ba0ed4904b87ff",
+            "bytes": 921,
+            "actualSha256": "f004ebff1644fac443c60661b8bdfffaad6663172962557d03ba0ed4904b87ff"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "empty",
+            "language": "python",
+            "sha256": "e48d47f3fe506c9802cc0d0736a6bfbc87bf4452a1b52052c90262589c431c00",
+            "bytes": 595,
+            "actualSha256": "e48d47f3fe506c9802cc0d0736a6bfbc87bf4452a1b52052c90262589c431c00"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "avoid",
+            "language": "cpp",
+            "sha256": "6fd8f8b7a9bdd06120919be3aa257f3f7daaae086af1c43b819347a00e8995f4",
+            "bytes": 1668,
+            "actualSha256": "6fd8f8b7a9bdd06120919be3aa257f3f7daaae086af1c43b819347a00e8995f4"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "avoid",
+            "language": "python",
+            "sha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e",
+            "bytes": 1287,
+            "actualSha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line",
+            "language": "cpp",
+            "sha256": "f909d4c22d87f6dfaa8b5dbe4effa8073320118882f1404e6d6f28b61e27fc75",
+            "bytes": 1795,
+            "actualSha256": "f909d4c22d87f6dfaa8b5dbe4effa8073320118882f1404e6d6f28b61e27fc75"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line",
+            "language": "python",
+            "sha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0",
+            "bytes": 1396,
+            "actualSha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line-analog-one",
+            "language": "cpp",
+            "sha256": "f909d4c22d87f6dfaa8b5dbe4effa8073320118882f1404e6d6f28b61e27fc75",
+            "bytes": 1795,
+            "actualSha256": "f909d4c22d87f6dfaa8b5dbe4effa8073320118882f1404e6d6f28b61e27fc75"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line-analog-one",
+            "language": "python",
+            "sha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0",
+            "bytes": 1396,
+            "actualSha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line-analog-two",
+            "language": "cpp",
+            "sha256": "6fd8f8b7a9bdd06120919be3aa257f3f7daaae086af1c43b819347a00e8995f4",
+            "bytes": 1668,
+            "actualSha256": "6fd8f8b7a9bdd06120919be3aa257f3f7daaae086af1c43b819347a00e8995f4"
+          },
+          {
+            "layout": "absent",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line-analog-two",
+            "language": "python",
+            "sha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e",
+            "bytes": 1287,
+            "actualSha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "simple",
+            "pattern": "empty",
+            "language": "cpp",
+            "sha256": "c88a87ab464b95307d6270462001968e0b7a119e97c1edddc395eac54b474a26",
+            "bytes": 3735,
+            "actualSha256": "c88a87ab464b95307d6270462001968e0b7a119e97c1edddc395eac54b474a26"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "simple",
+            "pattern": "avoid",
+            "language": "cpp",
+            "sha256": "0566f58ecb1da64c0081e82777e91e3800477abdfc890c4635b0adbd597717b2",
+            "bytes": 4262,
+            "actualSha256": "0566f58ecb1da64c0081e82777e91e3800477abdfc890c4635b0adbd597717b2"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "simple",
+            "pattern": "line",
+            "language": "cpp",
+            "sha256": "342c841beca48477f67a2b5780994836bc2b01a50e574f11efc83cd29ad92fb8",
+            "bytes": 4838,
+            "actualSha256": "342c841beca48477f67a2b5780994836bc2b01a50e574f11efc83cd29ad92fb8"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "simple",
+            "pattern": "line-analog-one",
+            "language": "cpp",
+            "sha256": "00635b3dd07b2b2a32c7779b25827456064a740a9ad512520c2a2ca28dd4c8a8",
+            "bytes": 4181,
+            "actualSha256": "00635b3dd07b2b2a32c7779b25827456064a740a9ad512520c2a2ca28dd4c8a8"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "simple",
+            "pattern": "line-analog-two",
+            "language": "cpp",
+            "sha256": "a6e61d1e90468140db01aa7d80d663040b3e051389756c5fc1838ce5359976c2",
+            "bytes": 4079,
+            "actualSha256": "a6e61d1e90468140db01aa7d80d663040b3e051389756c5fc1838ce5359976c2"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "empty",
+            "language": "cpp",
+            "sha256": "73f0bbd15cf97a6d661e824280699028c8870a6e80f4f0a7690f3b999dee62b8",
+            "bytes": 895,
+            "actualSha256": "73f0bbd15cf97a6d661e824280699028c8870a6e80f4f0a7690f3b999dee62b8"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "empty",
+            "language": "python",
+            "sha256": "e48d47f3fe506c9802cc0d0736a6bfbc87bf4452a1b52052c90262589c431c00",
+            "bytes": 595,
+            "actualSha256": "e48d47f3fe506c9802cc0d0736a6bfbc87bf4452a1b52052c90262589c431c00"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "avoid",
+            "language": "cpp",
+            "sha256": "25a110184d47cbb5516757075ed616cd4dfb693e82cee8a9315e55fb458c1826",
+            "bytes": 1642,
+            "actualSha256": "25a110184d47cbb5516757075ed616cd4dfb693e82cee8a9315e55fb458c1826"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "avoid",
+            "language": "python",
+            "sha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e",
+            "bytes": 1287,
+            "actualSha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line",
+            "language": "cpp",
+            "sha256": "087f496657315792740e4a6e36d7665d8e5932089fbcc5b896b7dde8e70677d5",
+            "bytes": 1769,
+            "actualSha256": "087f496657315792740e4a6e36d7665d8e5932089fbcc5b896b7dde8e70677d5"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line",
+            "language": "python",
+            "sha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0",
+            "bytes": 1396,
+            "actualSha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line-analog-one",
+            "language": "cpp",
+            "sha256": "087f496657315792740e4a6e36d7665d8e5932089fbcc5b896b7dde8e70677d5",
+            "bytes": 1769,
+            "actualSha256": "087f496657315792740e4a6e36d7665d8e5932089fbcc5b896b7dde8e70677d5"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line-analog-one",
+            "language": "python",
+            "sha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0",
+            "bytes": 1396,
+            "actualSha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line-analog-two",
+            "language": "cpp",
+            "sha256": "25a110184d47cbb5516757075ed616cd4dfb693e82cee8a9315e55fb458c1826",
+            "bytes": 1642,
+            "actualSha256": "25a110184d47cbb5516757075ed616cd4dfb693e82cee8a9315e55fb458c1826"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line-analog-two",
+            "language": "python",
+            "sha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e",
+            "bytes": 1287,
+            "actualSha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "simple",
+            "pattern": "empty",
+            "language": "cpp",
+            "sha256": "ae4cc34a5891dcca8f42598a7ff41fa6120394c94d94fbd30f9cb8df42db1485",
+            "bytes": 3860,
+            "actualSha256": "ae4cc34a5891dcca8f42598a7ff41fa6120394c94d94fbd30f9cb8df42db1485"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "simple",
+            "pattern": "avoid",
+            "language": "cpp",
+            "sha256": "54f041e533fc050595e59a08aa9aa452c7d4f4f9fabfb04f13c4ced08666bd61",
+            "bytes": 4387,
+            "actualSha256": "54f041e533fc050595e59a08aa9aa452c7d4f4f9fabfb04f13c4ced08666bd61"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "simple",
+            "pattern": "line",
+            "language": "cpp",
+            "sha256": "844ff98f50249cef2be23af1f7d0f2bd6b9a67710438ccd90e7318e2cbcc8a6f",
+            "bytes": 4963,
+            "actualSha256": "844ff98f50249cef2be23af1f7d0f2bd6b9a67710438ccd90e7318e2cbcc8a6f"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "simple",
+            "pattern": "line-analog-one",
+            "language": "cpp",
+            "sha256": "c801208e0f3ae565659b362be046b2d3d704784aee6921c9071b135f3266607d",
+            "bytes": 4306,
+            "actualSha256": "c801208e0f3ae565659b362be046b2d3d704784aee6921c9071b135f3266607d"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "simple",
+            "pattern": "line-analog-two",
+            "language": "cpp",
+            "sha256": "11a4a4e0c6457646d78f7f5b79dd8f109a8e70a0172b8eaae8bc8c6a338457f0",
+            "bytes": 4204,
+            "actualSha256": "11a4a4e0c6457646d78f7f5b79dd8f109a8e70a0172b8eaae8bc8c6a338457f0"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "empty",
+            "language": "cpp",
+            "sha256": "73f0bbd15cf97a6d661e824280699028c8870a6e80f4f0a7690f3b999dee62b8",
+            "bytes": 895,
+            "actualSha256": "73f0bbd15cf97a6d661e824280699028c8870a6e80f4f0a7690f3b999dee62b8"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "empty",
+            "language": "python",
+            "sha256": "e48d47f3fe506c9802cc0d0736a6bfbc87bf4452a1b52052c90262589c431c00",
+            "bytes": 595,
+            "actualSha256": "e48d47f3fe506c9802cc0d0736a6bfbc87bf4452a1b52052c90262589c431c00"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "avoid",
+            "language": "cpp",
+            "sha256": "25a110184d47cbb5516757075ed616cd4dfb693e82cee8a9315e55fb458c1826",
+            "bytes": 1642,
+            "actualSha256": "25a110184d47cbb5516757075ed616cd4dfb693e82cee8a9315e55fb458c1826"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "avoid",
+            "language": "python",
+            "sha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e",
+            "bytes": 1287,
+            "actualSha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line",
+            "language": "cpp",
+            "sha256": "087f496657315792740e4a6e36d7665d8e5932089fbcc5b896b7dde8e70677d5",
+            "bytes": 1769,
+            "actualSha256": "087f496657315792740e4a6e36d7665d8e5932089fbcc5b896b7dde8e70677d5"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line",
+            "language": "python",
+            "sha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0",
+            "bytes": 1396,
+            "actualSha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line-analog-one",
+            "language": "cpp",
+            "sha256": "087f496657315792740e4a6e36d7665d8e5932089fbcc5b896b7dde8e70677d5",
+            "bytes": 1769,
+            "actualSha256": "087f496657315792740e4a6e36d7665d8e5932089fbcc5b896b7dde8e70677d5"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line-analog-one",
+            "language": "python",
+            "sha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0",
+            "bytes": 1396,
+            "actualSha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line-analog-two",
+            "language": "cpp",
+            "sha256": "25a110184d47cbb5516757075ed616cd4dfb693e82cee8a9315e55fb458c1826",
+            "bytes": 1642,
+            "actualSha256": "25a110184d47cbb5516757075ed616cd4dfb693e82cee8a9315e55fb458c1826"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line-analog-two",
+            "language": "python",
+            "sha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e",
+            "bytes": 1287,
+            "actualSha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "simple",
+            "pattern": "empty",
+            "language": "cpp",
+            "sha256": "795a6461df705d979009c0b0feea41673b1109816cbbc5dadd9f3837028af8b3",
+            "bytes": 3740,
+            "actualSha256": "795a6461df705d979009c0b0feea41673b1109816cbbc5dadd9f3837028af8b3"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "simple",
+            "pattern": "avoid",
+            "language": "cpp",
+            "sha256": "88e5fa31ab26fd706b07179dd55980a5e93c388d9ed3dce4f5f8ef046b6d0c10",
+            "bytes": 4267,
+            "actualSha256": "88e5fa31ab26fd706b07179dd55980a5e93c388d9ed3dce4f5f8ef046b6d0c10"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "simple",
+            "pattern": "line",
+            "language": "cpp",
+            "sha256": "2828ad523c4bcb8d5445582cee3069f3095281e98770f0f8bd8c60e92ab8d890",
+            "bytes": 4843,
+            "actualSha256": "2828ad523c4bcb8d5445582cee3069f3095281e98770f0f8bd8c60e92ab8d890"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "simple",
+            "pattern": "line-analog-one",
+            "language": "cpp",
+            "sha256": "b2069e2c1a5b79c5eadee6ff306b957dabe428293bbdab6054b6030345622e23",
+            "bytes": 4186,
+            "actualSha256": "b2069e2c1a5b79c5eadee6ff306b957dabe428293bbdab6054b6030345622e23"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "simple",
+            "pattern": "line-analog-two",
+            "language": "cpp",
+            "sha256": "7cd661b153708f84886c6fce598e93891378e839ad29ef6f7030752bd51c06d1",
+            "bytes": 4084,
+            "actualSha256": "7cd661b153708f84886c6fce598e93891378e839ad29ef6f7030752bd51c06d1"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "empty",
+            "language": "cpp",
+            "sha256": "f004ebff1644fac443c60661b8bdfffaad6663172962557d03ba0ed4904b87ff",
+            "bytes": 921,
+            "actualSha256": "f004ebff1644fac443c60661b8bdfffaad6663172962557d03ba0ed4904b87ff"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "empty",
+            "language": "python",
+            "sha256": "e48d47f3fe506c9802cc0d0736a6bfbc87bf4452a1b52052c90262589c431c00",
+            "bytes": 595,
+            "actualSha256": "e48d47f3fe506c9802cc0d0736a6bfbc87bf4452a1b52052c90262589c431c00"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "avoid",
+            "language": "cpp",
+            "sha256": "6fd8f8b7a9bdd06120919be3aa257f3f7daaae086af1c43b819347a00e8995f4",
+            "bytes": 1668,
+            "actualSha256": "6fd8f8b7a9bdd06120919be3aa257f3f7daaae086af1c43b819347a00e8995f4"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "avoid",
+            "language": "python",
+            "sha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e",
+            "bytes": 1287,
+            "actualSha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line",
+            "language": "cpp",
+            "sha256": "f909d4c22d87f6dfaa8b5dbe4effa8073320118882f1404e6d6f28b61e27fc75",
+            "bytes": 1795,
+            "actualSha256": "f909d4c22d87f6dfaa8b5dbe4effa8073320118882f1404e6d6f28b61e27fc75"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line",
+            "language": "python",
+            "sha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0",
+            "bytes": 1396,
+            "actualSha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line-analog-one",
+            "language": "cpp",
+            "sha256": "f909d4c22d87f6dfaa8b5dbe4effa8073320118882f1404e6d6f28b61e27fc75",
+            "bytes": 1795,
+            "actualSha256": "f909d4c22d87f6dfaa8b5dbe4effa8073320118882f1404e6d6f28b61e27fc75"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line-analog-one",
+            "language": "python",
+            "sha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0",
+            "bytes": 1396,
+            "actualSha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line-analog-two",
+            "language": "cpp",
+            "sha256": "6fd8f8b7a9bdd06120919be3aa257f3f7daaae086af1c43b819347a00e8995f4",
+            "bytes": 1668,
+            "actualSha256": "6fd8f8b7a9bdd06120919be3aa257f3f7daaae086af1c43b819347a00e8995f4"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line-analog-two",
+            "language": "python",
+            "sha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e",
+            "bytes": 1287,
+            "actualSha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "simple",
+            "pattern": "empty",
+            "language": "cpp",
+            "sha256": "16004f9d605fe7948ff5c13c4d9fd3e480c52aae78df37de1dd6df0c9ef9f47d",
+            "bytes": 3865,
+            "actualSha256": "16004f9d605fe7948ff5c13c4d9fd3e480c52aae78df37de1dd6df0c9ef9f47d"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "simple",
+            "pattern": "avoid",
+            "language": "cpp",
+            "sha256": "6c4cde58643d2ab08ee3d9ca05dc1088e1d531f58a9196eeaa5be9ab8c58c3a8",
+            "bytes": 4392,
+            "actualSha256": "6c4cde58643d2ab08ee3d9ca05dc1088e1d531f58a9196eeaa5be9ab8c58c3a8"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "simple",
+            "pattern": "line",
+            "language": "cpp",
+            "sha256": "f59e0773cf0bb2d1d5ad30c946c594e5622bf390071353a3ae75c4a368edc57f",
+            "bytes": 4968,
+            "actualSha256": "f59e0773cf0bb2d1d5ad30c946c594e5622bf390071353a3ae75c4a368edc57f"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "simple",
+            "pattern": "line-analog-one",
+            "language": "cpp",
+            "sha256": "f8cd103a77d5175d5ddbead41d5b486c3ca4fed93161202601358f1910c08312",
+            "bytes": 4311,
+            "actualSha256": "f8cd103a77d5175d5ddbead41d5b486c3ca4fed93161202601358f1910c08312"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "simple",
+            "pattern": "line-analog-two",
+            "language": "cpp",
+            "sha256": "3cf0e3d197f25942e737fcb0a10158be96b17e728893bf929b3b5aa3f70c0aad",
+            "bytes": 4209,
+            "actualSha256": "3cf0e3d197f25942e737fcb0a10158be96b17e728893bf929b3b5aa3f70c0aad"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "empty",
+            "language": "cpp",
+            "sha256": "f004ebff1644fac443c60661b8bdfffaad6663172962557d03ba0ed4904b87ff",
+            "bytes": 921,
+            "actualSha256": "f004ebff1644fac443c60661b8bdfffaad6663172962557d03ba0ed4904b87ff"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "empty",
+            "language": "python",
+            "sha256": "e48d47f3fe506c9802cc0d0736a6bfbc87bf4452a1b52052c90262589c431c00",
+            "bytes": 595,
+            "actualSha256": "e48d47f3fe506c9802cc0d0736a6bfbc87bf4452a1b52052c90262589c431c00"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "avoid",
+            "language": "cpp",
+            "sha256": "6fd8f8b7a9bdd06120919be3aa257f3f7daaae086af1c43b819347a00e8995f4",
+            "bytes": 1668,
+            "actualSha256": "6fd8f8b7a9bdd06120919be3aa257f3f7daaae086af1c43b819347a00e8995f4"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "avoid",
+            "language": "python",
+            "sha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e",
+            "bytes": 1287,
+            "actualSha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line",
+            "language": "cpp",
+            "sha256": "f909d4c22d87f6dfaa8b5dbe4effa8073320118882f1404e6d6f28b61e27fc75",
+            "bytes": 1795,
+            "actualSha256": "f909d4c22d87f6dfaa8b5dbe4effa8073320118882f1404e6d6f28b61e27fc75"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line",
+            "language": "python",
+            "sha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0",
+            "bytes": 1396,
+            "actualSha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line-analog-one",
+            "language": "cpp",
+            "sha256": "f909d4c22d87f6dfaa8b5dbe4effa8073320118882f1404e6d6f28b61e27fc75",
+            "bytes": 1795,
+            "actualSha256": "f909d4c22d87f6dfaa8b5dbe4effa8073320118882f1404e6d6f28b61e27fc75"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line-analog-one",
+            "language": "python",
+            "sha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0",
+            "bytes": 1396,
+            "actualSha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line-analog-two",
+            "language": "cpp",
+            "sha256": "6fd8f8b7a9bdd06120919be3aa257f3f7daaae086af1c43b819347a00e8995f4",
+            "bytes": 1668,
+            "actualSha256": "6fd8f8b7a9bdd06120919be3aa257f3f7daaae086af1c43b819347a00e8995f4"
+          },
+          {
+            "layout": "null",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line-analog-two",
+            "language": "python",
+            "sha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e",
+            "bytes": 1287,
+            "actualSha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "simple",
+            "pattern": "empty",
+            "language": "cpp",
+            "sha256": "c88a87ab464b95307d6270462001968e0b7a119e97c1edddc395eac54b474a26",
+            "bytes": 3735,
+            "actualSha256": "c88a87ab464b95307d6270462001968e0b7a119e97c1edddc395eac54b474a26"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "simple",
+            "pattern": "avoid",
+            "language": "cpp",
+            "sha256": "0566f58ecb1da64c0081e82777e91e3800477abdfc890c4635b0adbd597717b2",
+            "bytes": 4262,
+            "actualSha256": "0566f58ecb1da64c0081e82777e91e3800477abdfc890c4635b0adbd597717b2"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "simple",
+            "pattern": "line",
+            "language": "cpp",
+            "sha256": "342c841beca48477f67a2b5780994836bc2b01a50e574f11efc83cd29ad92fb8",
+            "bytes": 4838,
+            "actualSha256": "342c841beca48477f67a2b5780994836bc2b01a50e574f11efc83cd29ad92fb8"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "simple",
+            "pattern": "line-analog-one",
+            "language": "cpp",
+            "sha256": "00635b3dd07b2b2a32c7779b25827456064a740a9ad512520c2a2ca28dd4c8a8",
+            "bytes": 4181,
+            "actualSha256": "00635b3dd07b2b2a32c7779b25827456064a740a9ad512520c2a2ca28dd4c8a8"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "simple",
+            "pattern": "line-analog-two",
+            "language": "cpp",
+            "sha256": "a6e61d1e90468140db01aa7d80d663040b3e051389756c5fc1838ce5359976c2",
+            "bytes": 4079,
+            "actualSha256": "a6e61d1e90468140db01aa7d80d663040b3e051389756c5fc1838ce5359976c2"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "empty",
+            "language": "cpp",
+            "sha256": "73f0bbd15cf97a6d661e824280699028c8870a6e80f4f0a7690f3b999dee62b8",
+            "bytes": 895,
+            "actualSha256": "73f0bbd15cf97a6d661e824280699028c8870a6e80f4f0a7690f3b999dee62b8"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "empty",
+            "language": "python",
+            "sha256": "e48d47f3fe506c9802cc0d0736a6bfbc87bf4452a1b52052c90262589c431c00",
+            "bytes": 595,
+            "actualSha256": "e48d47f3fe506c9802cc0d0736a6bfbc87bf4452a1b52052c90262589c431c00"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "avoid",
+            "language": "cpp",
+            "sha256": "25a110184d47cbb5516757075ed616cd4dfb693e82cee8a9315e55fb458c1826",
+            "bytes": 1642,
+            "actualSha256": "25a110184d47cbb5516757075ed616cd4dfb693e82cee8a9315e55fb458c1826"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "avoid",
+            "language": "python",
+            "sha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e",
+            "bytes": 1287,
+            "actualSha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line",
+            "language": "cpp",
+            "sha256": "087f496657315792740e4a6e36d7665d8e5932089fbcc5b896b7dde8e70677d5",
+            "bytes": 1769,
+            "actualSha256": "087f496657315792740e4a6e36d7665d8e5932089fbcc5b896b7dde8e70677d5"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line",
+            "language": "python",
+            "sha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0",
+            "bytes": 1396,
+            "actualSha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line-analog-one",
+            "language": "cpp",
+            "sha256": "087f496657315792740e4a6e36d7665d8e5932089fbcc5b896b7dde8e70677d5",
+            "bytes": 1769,
+            "actualSha256": "087f496657315792740e4a6e36d7665d8e5932089fbcc5b896b7dde8e70677d5"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line-analog-one",
+            "language": "python",
+            "sha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0",
+            "bytes": 1396,
+            "actualSha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line-analog-two",
+            "language": "cpp",
+            "sha256": "25a110184d47cbb5516757075ed616cd4dfb693e82cee8a9315e55fb458c1826",
+            "bytes": 1642,
+            "actualSha256": "25a110184d47cbb5516757075ed616cd4dfb693e82cee8a9315e55fb458c1826"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line-analog-two",
+            "language": "python",
+            "sha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e",
+            "bytes": 1287,
+            "actualSha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "simple",
+            "pattern": "empty",
+            "language": "cpp",
+            "sha256": "ae4cc34a5891dcca8f42598a7ff41fa6120394c94d94fbd30f9cb8df42db1485",
+            "bytes": 3860,
+            "actualSha256": "ae4cc34a5891dcca8f42598a7ff41fa6120394c94d94fbd30f9cb8df42db1485"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "simple",
+            "pattern": "avoid",
+            "language": "cpp",
+            "sha256": "54f041e533fc050595e59a08aa9aa452c7d4f4f9fabfb04f13c4ced08666bd61",
+            "bytes": 4387,
+            "actualSha256": "54f041e533fc050595e59a08aa9aa452c7d4f4f9fabfb04f13c4ced08666bd61"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "simple",
+            "pattern": "line",
+            "language": "cpp",
+            "sha256": "844ff98f50249cef2be23af1f7d0f2bd6b9a67710438ccd90e7318e2cbcc8a6f",
+            "bytes": 4963,
+            "actualSha256": "844ff98f50249cef2be23af1f7d0f2bd6b9a67710438ccd90e7318e2cbcc8a6f"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "simple",
+            "pattern": "line-analog-one",
+            "language": "cpp",
+            "sha256": "c801208e0f3ae565659b362be046b2d3d704784aee6921c9071b135f3266607d",
+            "bytes": 4306,
+            "actualSha256": "c801208e0f3ae565659b362be046b2d3d704784aee6921c9071b135f3266607d"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "simple",
+            "pattern": "line-analog-two",
+            "language": "cpp",
+            "sha256": "11a4a4e0c6457646d78f7f5b79dd8f109a8e70a0172b8eaae8bc8c6a338457f0",
+            "bytes": 4204,
+            "actualSha256": "11a4a4e0c6457646d78f7f5b79dd8f109a8e70a0172b8eaae8bc8c6a338457f0"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "empty",
+            "language": "cpp",
+            "sha256": "73f0bbd15cf97a6d661e824280699028c8870a6e80f4f0a7690f3b999dee62b8",
+            "bytes": 895,
+            "actualSha256": "73f0bbd15cf97a6d661e824280699028c8870a6e80f4f0a7690f3b999dee62b8"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "empty",
+            "language": "python",
+            "sha256": "e48d47f3fe506c9802cc0d0736a6bfbc87bf4452a1b52052c90262589c431c00",
+            "bytes": 595,
+            "actualSha256": "e48d47f3fe506c9802cc0d0736a6bfbc87bf4452a1b52052c90262589c431c00"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "avoid",
+            "language": "cpp",
+            "sha256": "25a110184d47cbb5516757075ed616cd4dfb693e82cee8a9315e55fb458c1826",
+            "bytes": 1642,
+            "actualSha256": "25a110184d47cbb5516757075ed616cd4dfb693e82cee8a9315e55fb458c1826"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "avoid",
+            "language": "python",
+            "sha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e",
+            "bytes": 1287,
+            "actualSha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line",
+            "language": "cpp",
+            "sha256": "087f496657315792740e4a6e36d7665d8e5932089fbcc5b896b7dde8e70677d5",
+            "bytes": 1769,
+            "actualSha256": "087f496657315792740e4a6e36d7665d8e5932089fbcc5b896b7dde8e70677d5"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line",
+            "language": "python",
+            "sha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0",
+            "bytes": 1396,
+            "actualSha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line-analog-one",
+            "language": "cpp",
+            "sha256": "087f496657315792740e4a6e36d7665d8e5932089fbcc5b896b7dde8e70677d5",
+            "bytes": 1769,
+            "actualSha256": "087f496657315792740e4a6e36d7665d8e5932089fbcc5b896b7dde8e70677d5"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line-analog-one",
+            "language": "python",
+            "sha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0",
+            "bytes": 1396,
+            "actualSha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line-analog-two",
+            "language": "cpp",
+            "sha256": "25a110184d47cbb5516757075ed616cd4dfb693e82cee8a9315e55fb458c1826",
+            "bytes": 1642,
+            "actualSha256": "25a110184d47cbb5516757075ed616cd4dfb693e82cee8a9315e55fb458c1826"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line-analog-two",
+            "language": "python",
+            "sha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e",
+            "bytes": 1287,
+            "actualSha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "simple",
+            "pattern": "empty",
+            "language": "cpp",
+            "sha256": "795a6461df705d979009c0b0feea41673b1109816cbbc5dadd9f3837028af8b3",
+            "bytes": 3740,
+            "actualSha256": "795a6461df705d979009c0b0feea41673b1109816cbbc5dadd9f3837028af8b3"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "simple",
+            "pattern": "avoid",
+            "language": "cpp",
+            "sha256": "88e5fa31ab26fd706b07179dd55980a5e93c388d9ed3dce4f5f8ef046b6d0c10",
+            "bytes": 4267,
+            "actualSha256": "88e5fa31ab26fd706b07179dd55980a5e93c388d9ed3dce4f5f8ef046b6d0c10"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "simple",
+            "pattern": "line",
+            "language": "cpp",
+            "sha256": "2828ad523c4bcb8d5445582cee3069f3095281e98770f0f8bd8c60e92ab8d890",
+            "bytes": 4843,
+            "actualSha256": "2828ad523c4bcb8d5445582cee3069f3095281e98770f0f8bd8c60e92ab8d890"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "simple",
+            "pattern": "line-analog-one",
+            "language": "cpp",
+            "sha256": "b2069e2c1a5b79c5eadee6ff306b957dabe428293bbdab6054b6030345622e23",
+            "bytes": 4186,
+            "actualSha256": "b2069e2c1a5b79c5eadee6ff306b957dabe428293bbdab6054b6030345622e23"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "simple",
+            "pattern": "line-analog-two",
+            "language": "cpp",
+            "sha256": "7cd661b153708f84886c6fce598e93891378e839ad29ef6f7030752bd51c06d1",
+            "bytes": 4084,
+            "actualSha256": "7cd661b153708f84886c6fce598e93891378e839ad29ef6f7030752bd51c06d1"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "empty",
+            "language": "cpp",
+            "sha256": "f004ebff1644fac443c60661b8bdfffaad6663172962557d03ba0ed4904b87ff",
+            "bytes": 921,
+            "actualSha256": "f004ebff1644fac443c60661b8bdfffaad6663172962557d03ba0ed4904b87ff"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "empty",
+            "language": "python",
+            "sha256": "e48d47f3fe506c9802cc0d0736a6bfbc87bf4452a1b52052c90262589c431c00",
+            "bytes": 595,
+            "actualSha256": "e48d47f3fe506c9802cc0d0736a6bfbc87bf4452a1b52052c90262589c431c00"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "avoid",
+            "language": "cpp",
+            "sha256": "6fd8f8b7a9bdd06120919be3aa257f3f7daaae086af1c43b819347a00e8995f4",
+            "bytes": 1668,
+            "actualSha256": "6fd8f8b7a9bdd06120919be3aa257f3f7daaae086af1c43b819347a00e8995f4"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "avoid",
+            "language": "python",
+            "sha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e",
+            "bytes": 1287,
+            "actualSha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line",
+            "language": "cpp",
+            "sha256": "f909d4c22d87f6dfaa8b5dbe4effa8073320118882f1404e6d6f28b61e27fc75",
+            "bytes": 1795,
+            "actualSha256": "f909d4c22d87f6dfaa8b5dbe4effa8073320118882f1404e6d6f28b61e27fc75"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line",
+            "language": "python",
+            "sha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0",
+            "bytes": 1396,
+            "actualSha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line-analog-one",
+            "language": "cpp",
+            "sha256": "f909d4c22d87f6dfaa8b5dbe4effa8073320118882f1404e6d6f28b61e27fc75",
+            "bytes": 1795,
+            "actualSha256": "f909d4c22d87f6dfaa8b5dbe4effa8073320118882f1404e6d6f28b61e27fc75"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line-analog-one",
+            "language": "python",
+            "sha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0",
+            "bytes": 1396,
+            "actualSha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line-analog-two",
+            "language": "cpp",
+            "sha256": "6fd8f8b7a9bdd06120919be3aa257f3f7daaae086af1c43b819347a00e8995f4",
+            "bytes": 1668,
+            "actualSha256": "6fd8f8b7a9bdd06120919be3aa257f3f7daaae086af1c43b819347a00e8995f4"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line-analog-two",
+            "language": "python",
+            "sha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e",
+            "bytes": 1287,
+            "actualSha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "simple",
+            "pattern": "empty",
+            "language": "cpp",
+            "sha256": "16004f9d605fe7948ff5c13c4d9fd3e480c52aae78df37de1dd6df0c9ef9f47d",
+            "bytes": 3865,
+            "actualSha256": "16004f9d605fe7948ff5c13c4d9fd3e480c52aae78df37de1dd6df0c9ef9f47d"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "simple",
+            "pattern": "avoid",
+            "language": "cpp",
+            "sha256": "6c4cde58643d2ab08ee3d9ca05dc1088e1d531f58a9196eeaa5be9ab8c58c3a8",
+            "bytes": 4392,
+            "actualSha256": "6c4cde58643d2ab08ee3d9ca05dc1088e1d531f58a9196eeaa5be9ab8c58c3a8"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "simple",
+            "pattern": "line",
+            "language": "cpp",
+            "sha256": "f59e0773cf0bb2d1d5ad30c946c594e5622bf390071353a3ae75c4a368edc57f",
+            "bytes": 4968,
+            "actualSha256": "f59e0773cf0bb2d1d5ad30c946c594e5622bf390071353a3ae75c4a368edc57f"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "simple",
+            "pattern": "line-analog-one",
+            "language": "cpp",
+            "sha256": "f8cd103a77d5175d5ddbead41d5b486c3ca4fed93161202601358f1910c08312",
+            "bytes": 4311,
+            "actualSha256": "f8cd103a77d5175d5ddbead41d5b486c3ca4fed93161202601358f1910c08312"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "simple",
+            "pattern": "line-analog-two",
+            "language": "cpp",
+            "sha256": "3cf0e3d197f25942e737fcb0a10158be96b17e728893bf929b3b5aa3f70c0aad",
+            "bytes": 4209,
+            "actualSha256": "3cf0e3d197f25942e737fcb0a10158be96b17e728893bf929b3b5aa3f70c0aad"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "empty",
+            "language": "cpp",
+            "sha256": "f004ebff1644fac443c60661b8bdfffaad6663172962557d03ba0ed4904b87ff",
+            "bytes": 921,
+            "actualSha256": "f004ebff1644fac443c60661b8bdfffaad6663172962557d03ba0ed4904b87ff"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "empty",
+            "language": "python",
+            "sha256": "e48d47f3fe506c9802cc0d0736a6bfbc87bf4452a1b52052c90262589c431c00",
+            "bytes": 595,
+            "actualSha256": "e48d47f3fe506c9802cc0d0736a6bfbc87bf4452a1b52052c90262589c431c00"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "avoid",
+            "language": "cpp",
+            "sha256": "6fd8f8b7a9bdd06120919be3aa257f3f7daaae086af1c43b819347a00e8995f4",
+            "bytes": 1668,
+            "actualSha256": "6fd8f8b7a9bdd06120919be3aa257f3f7daaae086af1c43b819347a00e8995f4"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "avoid",
+            "language": "python",
+            "sha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e",
+            "bytes": 1287,
+            "actualSha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line",
+            "language": "cpp",
+            "sha256": "f909d4c22d87f6dfaa8b5dbe4effa8073320118882f1404e6d6f28b61e27fc75",
+            "bytes": 1795,
+            "actualSha256": "f909d4c22d87f6dfaa8b5dbe4effa8073320118882f1404e6d6f28b61e27fc75"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line",
+            "language": "python",
+            "sha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0",
+            "bytes": 1396,
+            "actualSha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line-analog-one",
+            "language": "cpp",
+            "sha256": "f909d4c22d87f6dfaa8b5dbe4effa8073320118882f1404e6d6f28b61e27fc75",
+            "bytes": 1795,
+            "actualSha256": "f909d4c22d87f6dfaa8b5dbe4effa8073320118882f1404e6d6f28b61e27fc75"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line-analog-one",
+            "language": "python",
+            "sha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0",
+            "bytes": 1396,
+            "actualSha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line-analog-two",
+            "language": "cpp",
+            "sha256": "6fd8f8b7a9bdd06120919be3aa257f3f7daaae086af1c43b819347a00e8995f4",
+            "bytes": 1668,
+            "actualSha256": "6fd8f8b7a9bdd06120919be3aa257f3f7daaae086af1c43b819347a00e8995f4"
+          },
+          {
+            "layout": "invalid",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line-analog-two",
+            "language": "python",
+            "sha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e",
+            "bytes": 1287,
+            "actualSha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "simple",
+            "pattern": "empty",
+            "language": "cpp",
+            "sha256": "c88a87ab464b95307d6270462001968e0b7a119e97c1edddc395eac54b474a26",
+            "bytes": 3735,
+            "actualSha256": "c88a87ab464b95307d6270462001968e0b7a119e97c1edddc395eac54b474a26"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "simple",
+            "pattern": "avoid",
+            "language": "cpp",
+            "sha256": "0566f58ecb1da64c0081e82777e91e3800477abdfc890c4635b0adbd597717b2",
+            "bytes": 4262,
+            "actualSha256": "0566f58ecb1da64c0081e82777e91e3800477abdfc890c4635b0adbd597717b2"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "simple",
+            "pattern": "line",
+            "language": "cpp",
+            "sha256": "342c841beca48477f67a2b5780994836bc2b01a50e574f11efc83cd29ad92fb8",
+            "bytes": 4838,
+            "actualSha256": "342c841beca48477f67a2b5780994836bc2b01a50e574f11efc83cd29ad92fb8"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "simple",
+            "pattern": "line-analog-one",
+            "language": "cpp",
+            "sha256": "00635b3dd07b2b2a32c7779b25827456064a740a9ad512520c2a2ca28dd4c8a8",
+            "bytes": 4181,
+            "actualSha256": "00635b3dd07b2b2a32c7779b25827456064a740a9ad512520c2a2ca28dd4c8a8"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "simple",
+            "pattern": "line-analog-two",
+            "language": "cpp",
+            "sha256": "a6e61d1e90468140db01aa7d80d663040b3e051389756c5fc1838ce5359976c2",
+            "bytes": 4079,
+            "actualSha256": "a6e61d1e90468140db01aa7d80d663040b3e051389756c5fc1838ce5359976c2"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "empty",
+            "language": "cpp",
+            "sha256": "73f0bbd15cf97a6d661e824280699028c8870a6e80f4f0a7690f3b999dee62b8",
+            "bytes": 895,
+            "actualSha256": "73f0bbd15cf97a6d661e824280699028c8870a6e80f4f0a7690f3b999dee62b8"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "empty",
+            "language": "python",
+            "sha256": "e48d47f3fe506c9802cc0d0736a6bfbc87bf4452a1b52052c90262589c431c00",
+            "bytes": 595,
+            "actualSha256": "e48d47f3fe506c9802cc0d0736a6bfbc87bf4452a1b52052c90262589c431c00"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "avoid",
+            "language": "cpp",
+            "sha256": "25a110184d47cbb5516757075ed616cd4dfb693e82cee8a9315e55fb458c1826",
+            "bytes": 1642,
+            "actualSha256": "25a110184d47cbb5516757075ed616cd4dfb693e82cee8a9315e55fb458c1826"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "avoid",
+            "language": "python",
+            "sha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e",
+            "bytes": 1287,
+            "actualSha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line",
+            "language": "cpp",
+            "sha256": "087f496657315792740e4a6e36d7665d8e5932089fbcc5b896b7dde8e70677d5",
+            "bytes": 1769,
+            "actualSha256": "087f496657315792740e4a6e36d7665d8e5932089fbcc5b896b7dde8e70677d5"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line",
+            "language": "python",
+            "sha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0",
+            "bytes": 1396,
+            "actualSha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line-analog-one",
+            "language": "cpp",
+            "sha256": "087f496657315792740e4a6e36d7665d8e5932089fbcc5b896b7dde8e70677d5",
+            "bytes": 1769,
+            "actualSha256": "087f496657315792740e4a6e36d7665d8e5932089fbcc5b896b7dde8e70677d5"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line-analog-one",
+            "language": "python",
+            "sha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0",
+            "bytes": 1396,
+            "actualSha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line-analog-two",
+            "language": "cpp",
+            "sha256": "25a110184d47cbb5516757075ed616cd4dfb693e82cee8a9315e55fb458c1826",
+            "bytes": 1642,
+            "actualSha256": "25a110184d47cbb5516757075ed616cd4dfb693e82cee8a9315e55fb458c1826"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line-analog-two",
+            "language": "python",
+            "sha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e",
+            "bytes": 1287,
+            "actualSha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "simple",
+            "pattern": "empty",
+            "language": "cpp",
+            "sha256": "ae4cc34a5891dcca8f42598a7ff41fa6120394c94d94fbd30f9cb8df42db1485",
+            "bytes": 3860,
+            "actualSha256": "ae4cc34a5891dcca8f42598a7ff41fa6120394c94d94fbd30f9cb8df42db1485"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "simple",
+            "pattern": "avoid",
+            "language": "cpp",
+            "sha256": "54f041e533fc050595e59a08aa9aa452c7d4f4f9fabfb04f13c4ced08666bd61",
+            "bytes": 4387,
+            "actualSha256": "54f041e533fc050595e59a08aa9aa452c7d4f4f9fabfb04f13c4ced08666bd61"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "simple",
+            "pattern": "line",
+            "language": "cpp",
+            "sha256": "844ff98f50249cef2be23af1f7d0f2bd6b9a67710438ccd90e7318e2cbcc8a6f",
+            "bytes": 4963,
+            "actualSha256": "844ff98f50249cef2be23af1f7d0f2bd6b9a67710438ccd90e7318e2cbcc8a6f"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "simple",
+            "pattern": "line-analog-one",
+            "language": "cpp",
+            "sha256": "c801208e0f3ae565659b362be046b2d3d704784aee6921c9071b135f3266607d",
+            "bytes": 4306,
+            "actualSha256": "c801208e0f3ae565659b362be046b2d3d704784aee6921c9071b135f3266607d"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "simple",
+            "pattern": "line-analog-two",
+            "language": "cpp",
+            "sha256": "11a4a4e0c6457646d78f7f5b79dd8f109a8e70a0172b8eaae8bc8c6a338457f0",
+            "bytes": 4204,
+            "actualSha256": "11a4a4e0c6457646d78f7f5b79dd8f109a8e70a0172b8eaae8bc8c6a338457f0"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "empty",
+            "language": "cpp",
+            "sha256": "73f0bbd15cf97a6d661e824280699028c8870a6e80f4f0a7690f3b999dee62b8",
+            "bytes": 895,
+            "actualSha256": "73f0bbd15cf97a6d661e824280699028c8870a6e80f4f0a7690f3b999dee62b8"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "empty",
+            "language": "python",
+            "sha256": "e48d47f3fe506c9802cc0d0736a6bfbc87bf4452a1b52052c90262589c431c00",
+            "bytes": 595,
+            "actualSha256": "e48d47f3fe506c9802cc0d0736a6bfbc87bf4452a1b52052c90262589c431c00"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "avoid",
+            "language": "cpp",
+            "sha256": "25a110184d47cbb5516757075ed616cd4dfb693e82cee8a9315e55fb458c1826",
+            "bytes": 1642,
+            "actualSha256": "25a110184d47cbb5516757075ed616cd4dfb693e82cee8a9315e55fb458c1826"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "avoid",
+            "language": "python",
+            "sha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e",
+            "bytes": 1287,
+            "actualSha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line",
+            "language": "cpp",
+            "sha256": "087f496657315792740e4a6e36d7665d8e5932089fbcc5b896b7dde8e70677d5",
+            "bytes": 1769,
+            "actualSha256": "087f496657315792740e4a6e36d7665d8e5932089fbcc5b896b7dde8e70677d5"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line",
+            "language": "python",
+            "sha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0",
+            "bytes": 1396,
+            "actualSha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line-analog-one",
+            "language": "cpp",
+            "sha256": "087f496657315792740e4a6e36d7665d8e5932089fbcc5b896b7dde8e70677d5",
+            "bytes": 1769,
+            "actualSha256": "087f496657315792740e4a6e36d7665d8e5932089fbcc5b896b7dde8e70677d5"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line-analog-one",
+            "language": "python",
+            "sha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0",
+            "bytes": 1396,
+            "actualSha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line-analog-two",
+            "language": "cpp",
+            "sha256": "25a110184d47cbb5516757075ed616cd4dfb693e82cee8a9315e55fb458c1826",
+            "bytes": 1642,
+            "actualSha256": "25a110184d47cbb5516757075ed616cd4dfb693e82cee8a9315e55fb458c1826"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-hcsr04/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line-analog-two",
+            "language": "python",
+            "sha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e",
+            "bytes": 1287,
+            "actualSha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "simple",
+            "pattern": "empty",
+            "language": "cpp",
+            "sha256": "795a6461df705d979009c0b0feea41673b1109816cbbc5dadd9f3837028af8b3",
+            "bytes": 3740,
+            "actualSha256": "795a6461df705d979009c0b0feea41673b1109816cbbc5dadd9f3837028af8b3"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "simple",
+            "pattern": "avoid",
+            "language": "cpp",
+            "sha256": "88e5fa31ab26fd706b07179dd55980a5e93c388d9ed3dce4f5f8ef046b6d0c10",
+            "bytes": 4267,
+            "actualSha256": "88e5fa31ab26fd706b07179dd55980a5e93c388d9ed3dce4f5f8ef046b6d0c10"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "simple",
+            "pattern": "line",
+            "language": "cpp",
+            "sha256": "2828ad523c4bcb8d5445582cee3069f3095281e98770f0f8bd8c60e92ab8d890",
+            "bytes": 4843,
+            "actualSha256": "2828ad523c4bcb8d5445582cee3069f3095281e98770f0f8bd8c60e92ab8d890"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "simple",
+            "pattern": "line-analog-one",
+            "language": "cpp",
+            "sha256": "b2069e2c1a5b79c5eadee6ff306b957dabe428293bbdab6054b6030345622e23",
+            "bytes": 4186,
+            "actualSha256": "b2069e2c1a5b79c5eadee6ff306b957dabe428293bbdab6054b6030345622e23"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "simple",
+            "pattern": "line-analog-two",
+            "language": "cpp",
+            "sha256": "7cd661b153708f84886c6fce598e93891378e839ad29ef6f7030752bd51c06d1",
+            "bytes": 4084,
+            "actualSha256": "7cd661b153708f84886c6fce598e93891378e839ad29ef6f7030752bd51c06d1"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "empty",
+            "language": "cpp",
+            "sha256": "f004ebff1644fac443c60661b8bdfffaad6663172962557d03ba0ed4904b87ff",
+            "bytes": 921,
+            "actualSha256": "f004ebff1644fac443c60661b8bdfffaad6663172962557d03ba0ed4904b87ff"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "empty",
+            "language": "python",
+            "sha256": "e48d47f3fe506c9802cc0d0736a6bfbc87bf4452a1b52052c90262589c431c00",
+            "bytes": 595,
+            "actualSha256": "e48d47f3fe506c9802cc0d0736a6bfbc87bf4452a1b52052c90262589c431c00"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "avoid",
+            "language": "cpp",
+            "sha256": "6fd8f8b7a9bdd06120919be3aa257f3f7daaae086af1c43b819347a00e8995f4",
+            "bytes": 1668,
+            "actualSha256": "6fd8f8b7a9bdd06120919be3aa257f3f7daaae086af1c43b819347a00e8995f4"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "avoid",
+            "language": "python",
+            "sha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e",
+            "bytes": 1287,
+            "actualSha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line",
+            "language": "cpp",
+            "sha256": "f909d4c22d87f6dfaa8b5dbe4effa8073320118882f1404e6d6f28b61e27fc75",
+            "bytes": 1795,
+            "actualSha256": "f909d4c22d87f6dfaa8b5dbe4effa8073320118882f1404e6d6f28b61e27fc75"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line",
+            "language": "python",
+            "sha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0",
+            "bytes": 1396,
+            "actualSha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line-analog-one",
+            "language": "cpp",
+            "sha256": "f909d4c22d87f6dfaa8b5dbe4effa8073320118882f1404e6d6f28b61e27fc75",
+            "bytes": 1795,
+            "actualSha256": "f909d4c22d87f6dfaa8b5dbe4effa8073320118882f1404e6d6f28b61e27fc75"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line-analog-one",
+            "language": "python",
+            "sha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0",
+            "bytes": 1396,
+            "actualSha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line-analog-two",
+            "language": "cpp",
+            "sha256": "6fd8f8b7a9bdd06120919be3aa257f3f7daaae086af1c43b819347a00e8995f4",
+            "bytes": 1668,
+            "actualSha256": "6fd8f8b7a9bdd06120919be3aa257f3f7daaae086af1c43b819347a00e8995f4"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-ping3/lineSensor-tcrt5000",
+            "control": "arduino",
+            "pattern": "line-analog-two",
+            "language": "python",
+            "sha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e",
+            "bytes": 1287,
+            "actualSha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "simple",
+            "pattern": "empty",
+            "language": "cpp",
+            "sha256": "16004f9d605fe7948ff5c13c4d9fd3e480c52aae78df37de1dd6df0c9ef9f47d",
+            "bytes": 3865,
+            "actualSha256": "16004f9d605fe7948ff5c13c4d9fd3e480c52aae78df37de1dd6df0c9ef9f47d"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "simple",
+            "pattern": "avoid",
+            "language": "cpp",
+            "sha256": "6c4cde58643d2ab08ee3d9ca05dc1088e1d531f58a9196eeaa5be9ab8c58c3a8",
+            "bytes": 4392,
+            "actualSha256": "6c4cde58643d2ab08ee3d9ca05dc1088e1d531f58a9196eeaa5be9ab8c58c3a8"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "simple",
+            "pattern": "line",
+            "language": "cpp",
+            "sha256": "f59e0773cf0bb2d1d5ad30c946c594e5622bf390071353a3ae75c4a368edc57f",
+            "bytes": 4968,
+            "actualSha256": "f59e0773cf0bb2d1d5ad30c946c594e5622bf390071353a3ae75c4a368edc57f"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "simple",
+            "pattern": "line-analog-one",
+            "language": "cpp",
+            "sha256": "f8cd103a77d5175d5ddbead41d5b486c3ca4fed93161202601358f1910c08312",
+            "bytes": 4311,
+            "actualSha256": "f8cd103a77d5175d5ddbead41d5b486c3ca4fed93161202601358f1910c08312"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "simple",
+            "pattern": "line-analog-two",
+            "language": "cpp",
+            "sha256": "3cf0e3d197f25942e737fcb0a10158be96b17e728893bf929b3b5aa3f70c0aad",
+            "bytes": 4209,
+            "actualSha256": "3cf0e3d197f25942e737fcb0a10158be96b17e728893bf929b3b5aa3f70c0aad"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "empty",
+            "language": "cpp",
+            "sha256": "f004ebff1644fac443c60661b8bdfffaad6663172962557d03ba0ed4904b87ff",
+            "bytes": 921,
+            "actualSha256": "f004ebff1644fac443c60661b8bdfffaad6663172962557d03ba0ed4904b87ff"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "empty",
+            "language": "python",
+            "sha256": "e48d47f3fe506c9802cc0d0736a6bfbc87bf4452a1b52052c90262589c431c00",
+            "bytes": 595,
+            "actualSha256": "e48d47f3fe506c9802cc0d0736a6bfbc87bf4452a1b52052c90262589c431c00"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "avoid",
+            "language": "cpp",
+            "sha256": "6fd8f8b7a9bdd06120919be3aa257f3f7daaae086af1c43b819347a00e8995f4",
+            "bytes": 1668,
+            "actualSha256": "6fd8f8b7a9bdd06120919be3aa257f3f7daaae086af1c43b819347a00e8995f4"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "avoid",
+            "language": "python",
+            "sha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e",
+            "bytes": 1287,
+            "actualSha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line",
+            "language": "cpp",
+            "sha256": "f909d4c22d87f6dfaa8b5dbe4effa8073320118882f1404e6d6f28b61e27fc75",
+            "bytes": 1795,
+            "actualSha256": "f909d4c22d87f6dfaa8b5dbe4effa8073320118882f1404e6d6f28b61e27fc75"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line",
+            "language": "python",
+            "sha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0",
+            "bytes": 1396,
+            "actualSha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line-analog-one",
+            "language": "cpp",
+            "sha256": "f909d4c22d87f6dfaa8b5dbe4effa8073320118882f1404e6d6f28b61e27fc75",
+            "bytes": 1795,
+            "actualSha256": "f909d4c22d87f6dfaa8b5dbe4effa8073320118882f1404e6d6f28b61e27fc75"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line-analog-one",
+            "language": "python",
+            "sha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0",
+            "bytes": 1396,
+            "actualSha256": "559a674dcd4825046a70d6efaab977de4c65c7eaa85b72981e1da5b6a459a4c0"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line-analog-two",
+            "language": "cpp",
+            "sha256": "6fd8f8b7a9bdd06120919be3aa257f3f7daaae086af1c43b819347a00e8995f4",
+            "bytes": 1668,
+            "actualSha256": "6fd8f8b7a9bdd06120919be3aa257f3f7daaae086af1c43b819347a00e8995f4"
+          },
+          {
+            "layout": "spatial",
+            "id": "sensor-ping3/lineSensor-tcrt5000-analog",
+            "control": "arduino",
+            "pattern": "line-analog-two",
+            "language": "python",
+            "sha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e",
+            "bytes": 1287,
+            "actualSha256": "dcde0fab28f1229d8f47f7b1e5c990a0d6d4fab0d457fba5c9400fd59178db0e"
+          }
+        ],
+        "firmwareFilesWritten": false
+      },
+      {
+        "kind": "fixed-pin-observations",
+        "baselineCommit": "bc944c4827e3ddc0b57444752cc4628d5f1a9dc2",
+        "count": 128,
+        "defaultRear": 0,
+        "optInRear": 1023
+      },
+      {
+        "kind": "low-level-block-template-traces",
+        "baselineCommit": "bc944c4827e3ddc0b57444752cc4628d5f1a9dc2",
+        "count": 60,
+        "patterns": [
+          "empty",
+          "avoid",
+          "line"
+        ],
+        "authoredStateUnchanged": true
+      }
     ]
   },
-  "scope": "Real bounded C++/Python interpreter with actual production sensor observations and portable generated C++ compiled by g++; root Blocks/source-runtime/UI wiring is separately integrated and tested. Original upstream runtime is not edited.",
+  "scope": "Spatial channels are exercised only in simplified Blocks/Python/C++ using actual sensor physics and source hosts. Frozen v28 hardware output is compared as in-memory hashes; legacy pins and existing low-level block templates use captured v28 observations. No firmware files, external compiler, board deployment or browser UI is exercised. Upstream runtime is not edited.",
+  "baselineCommit": "bc944c4827e3ddc0b57444752cc4628d5f1a9dc2",
   "sourceSha256": {
-    "src/sensor-program-v29.js": "82414328ab152d5486b5fa22e357d929b5721d51e5f915f2a326e4f8ea17b332",
+    "src/sensor-program-v29.js": "1c60d4282d95ffeeeb256b09fb9ca8d5067e1f9db644455754e82d4de4439878",
     "src/sensor-layout-v27.js": "68f5b7e23c83dc8091888df7f70c971c1d49ea2f9f641675f073095c08ebda86",
-    "src/program-simple-code-v16.js": "2ab8fa0d4395a7fc657bde42f73f2a81a642cd9feeba09d4354ebf51cf0a551f",
-    "src/program-source-compiler-v17.js": "6cfef3905730b52bd9c6d789d09f992acd2115ec2ed3056b2158b209d68ecd46",
-    "src/program-source-bridge-v17.js": "ce9578d37847bc771256cd1db4aaf4f350a17896cb6520803c49f9eac8bc5f4f",
-    "src/program-runtime-v14.js": "b20354fb0d81ae9d7d1f944c59cf0e91b45406f281e5f74ed5e33990f52f85a5",
-    "src/program-source-runtime-v17.js": "0ad4511d329c66b4ff009469a8d993a7116f16d25b328b78bf767e017643ac79",
+    "src/program-simple-code-v16.js": "452594bf44ce9123608c4f6693c208747113c1f2f85379a4661f09d4fc9c9c5a",
+    "src/program-source-compiler-v17.js": "51e390d833925b862cc436a499e3c8732f8a0a6109b3c953d7899c0252245e39",
+    "src/program-source-bridge-v17.js": "b2eaeef678aa9cec2fdde87368c90bba04ce60549fa1327b860b48353987c240",
+    "src/program-runtime-v14.js": "c751a10675ce4ab80a85eec2108b5eb149607770dc2783e68a703475af40e5ce",
+    "src/program-source-runtime-v17.js": "9c375af71afda63717d648fca052a6447da01827f8af6110341853c4bad99853",
     "src/line-sensor-v18.js": "9f51fbd708ba1089374e970933e78a9f28a65933a62589ad1ce897d7c7ad0e06",
     "src/robot-model.js": "75831dccae7dae025e4d35d11892debf8f368f355e92454cc50ff799395cb528",
-    "src/physics.js": "d47af5746eb9f698393b138156cd3fab73b302c4c3bbd96411871dd56f4e417f",
+    "src/physics.js": "fe8b066f5c42e4bb94c37953a0a5eef76c2060f15660f5e52fcb6283bc944871",
     "src/asa-runtime-v17/arduino-program-runtime.js": "051ebb2d0f96cb2df88390e1bfcda3fc10cfc527577c125e464a9079fac06b1e",
-    "qa/spatial-sensor-program-v29.test.mjs": "071100964c3af238331d8e2ed7b72fba783845ef557792d07fdedc82f8d142f9"
+    "qa/spatial-sensor-program-v29.test.mjs": "01e09fe561bc399afe23a1a373490cd01728049a76379e67e99204124401c558"
   },
   "staleSources": []
 }

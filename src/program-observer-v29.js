@@ -1,10 +1,11 @@
 /** A presentation of the active source, never an editor or a saved draft. */
-import {normalizeProgramV14,templateProgramV19,generateProgramCodeV14} from './program-runtime-v14.js';
+import {normalizeProgramV14,templateProgramV19} from './program-runtime-v14.js';
 import {programCodeKeyV17,PROGRAM_CODE_FONTS_V24} from './program-ui-state-v17.js';
 import {tokenizeProgramSourceV18} from './program-text-editor-v18.js';
-import {getPreparedSourceProgramV17} from './program-source-runtime-v17.js';
+import {generateStudioEditorSourceV29,getPreparedSourceProgramV17} from './program-source-runtime-v17.js';
 import {programToScratchStateV15} from './program-scratch-adapter-v15.js';
 import {programSensorCapabilitiesV20} from './manipulator-inputs-v20.js';
+import {injectScratchWorkspaceV29,disposeScratchWorkspaceV29} from './scratch-lifecycle-v29.js';
 
 let nativePromise;
 function nativeLibrary(){
@@ -23,7 +24,7 @@ export function programObserverSourceV29(state){
  if(program.mode==='blocks')return {mode:'blocks',control:program.control,workspace,layout:program.editorLayout};
  const key=programCodeKeyV17(program,robot),draft=program.codeDrafts[key];
  const prepared=state.sim?.running||state.sim?.paused?getPreparedSourceProgramV17(state):null;
- const source=draft?.text??(program.textStartMode==='blank'?'':prepared?.language===program.mode?prepared.source:generateProgramCodeV14({...program,workspace},robot,program.mode));
+ const source=draft?.text??(program.textStartMode==='blank'?'':prepared?.language===program.mode?prepared.source:generateStudioEditorSourceV29({...program,workspace},robot,program.mode));
  return {mode:program.mode,control:program.control,key,source,layout:program.editorLayout};
 }
 
@@ -39,7 +40,7 @@ export function createProgramObserverV29(container,initialState,options={}){
  const canPresent=()=>!disposed&&active&&visible&&!document.hidden;
  function cancelFrame(){if(frame)cancelAnimationFrame(frame);frame=0;}
  function schedule(){if(canPresent()&&!frame)frame=requestAnimationFrame(present);}
- function releaseNative(){releaseClipboard?.();releaseClipboard=null;workspace?.dispose();workspace=null;lastNativeKey='';lastHighlight=null;}
+ function releaseNative(){releaseClipboard?.();releaseClipboard=null;if(workspace)disposeScratchWorkspaceV29(native.S,workspace);workspace=null;lastNativeKey='';lastHighlight=null;}
  function showError(error){if(disposed)return;releaseNative();blocksHost.hidden=true;sourceHost.hidden=true;errorHost.hidden=false;errorHost.textContent='Не удалось показать программу: '+(error?.message||String(error));options.onError?.(error);}
  function inputSignature(){
   const p=state?.program||{},r=state?.robot||{},draft=p.codeDrafts?.[programCodeKeyV17(p,r)];
@@ -96,7 +97,7 @@ export function createProgramObserverV29(container,initialState,options={}){
   const {S,registerRobotScratchBlocksV15,ARDUINO_SCRATCH_THEME,ARDUINO_WORKSPACE_PLUGINS}=native;
   registerRobotScratchBlocksV15();blocksHost.replaceChildren();
   const previousMain=S.getMainWorkspace();
-  try{workspace=S.inject(blocksHost,{readOnly:true,media:'data:,',toolbox:null,trashcan:false,sounds:false,scratchTheme:S.ScratchBlocksTheme.CLASSIC,theme:ARDUINO_SCRATCH_THEME,plugins:ARDUINO_WORKSPACE_PLUGINS,
+  try{workspace=injectScratchWorkspaceV29(S,blocksHost,{readOnly:true,media:'data:,',toolbox:null,trashcan:false,sounds:false,scratchTheme:S.ScratchBlocksTheme.CLASSIC,theme:ARDUINO_SCRATCH_THEME,plugins:ARDUINO_WORKSPACE_PLUGINS,
    scrollbars:false,zoom:{controls:false,wheel:false,startScale:.7,minScale:.0001,maxScale:1.5},move:{scrollbars:false,drag:false,wheel:false}});}
   finally{if(previousMain&&S.Workspace.getById(previousMain.id))S.common.setMainWorkspace(previousMain);}
   releaseClipboard=native.installStudentClipboardPolicyV17(S,workspace);
