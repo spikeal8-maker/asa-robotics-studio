@@ -1,3 +1,4 @@
+import {filename} from '../scripts/studio-version.mjs';
 import nodeTest,{after} from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
@@ -9,8 +10,8 @@ import {actual,mainSource} from './project-dirty-harness-v25.mjs';
 import {verifyStandaloneEvidence} from '../scripts/standalone-evidence.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url)),sha=value=>createHash('sha256').update(value).digest('hex');
-const paths=['main.html','dist/index.html','dist/ASA-Robotics-Studio.html','dist/ASA-Robotics-Studio-v24.html'];
-const sources=['build.mjs','src/index.html','src/main.js','scripts/standalone-evidence.mjs','scripts/workflow-lib.mjs','qa/project-dirty-harness-v25.mjs','qa/standalone-download-v26.test.mjs'];
+const paths=['main.html','dist/index.html','dist/ASA-Robotics-Studio.html','dist/'+filename];
+const sources=['package.json','scripts/studio-version.mjs','build.mjs','src/index.html','src/main.js','scripts/standalone-evidence.mjs','scripts/workflow-lib.mjs','qa/project-dirty-harness-v25.mjs','qa/standalone-download-v26.test.mjs'];
 const bytes=path=>readFileSync(new URL('../'+path,import.meta.url)),html=bytes('main.html'),sourceSha256=Object.fromEntries(sources.map(path=>[path,sha(bytes(path))]));
 const artifacts=Object.fromEntries(paths.map(path=>{const data=bytes(path);return [path,{sha256:sha(data),bytes:data.length}];}));
 const checks=[],executions=[];let buildBinding=null;
@@ -19,6 +20,16 @@ after(()=>{
  const staleSources=sources.filter(path=>sha(bytes(path))!==sourceSha256[path]),staleArtifacts=paths.filter(path=>sha(bytes(path))!==artifacts[path].sha256);
  writeFileSync(new URL('../assets/validation/standalone-download-v26.json',import.meta.url),JSON.stringify({revision:26,passed:checks.filter(c=>c.passed).length,failed:checks.filter(c=>!c.passed).length,checks,sourceSha256,staleSources,artifacts,staleArtifacts,buildBinding,executions,scope:'Actual generated bootstrap executed in JSDOM with currentScript and mutated runtime DOM, followed by the actual standalone download handler. Runtime entry insertion and browser download are observed boundaries: the bundled application is not executed. Exact byte equality covers main.html and all three distributed HTML copies; browser native download completion remains a separate UI check.'},null,2)+'\n');
  assert.deepEqual(staleSources,[]);assert.deepEqual(staleArtifacts,[]);
+});
+
+test('Studio version matches the package in the title, metadata and download name',()=>{
+ const pkg=JSON.parse(bytes('package.json'));
+ const label='v'+(pkg.version.endsWith('.0.0') && pkg.version.split('.').length===3 ? pkg.version.split('.')[0] : pkg.version);
+ assert.equal(filename,'ASA-Robotics-Studio-'+label+'.html');
+ const dom=new JSDOM(html.toString('utf8'));
+ assert.equal(dom.window.document.title,'ASA Robotics Studio · '+label);
+ assert.equal(dom.window.document.querySelector('meta[name="application-version"]').content,pkg.version);
+ dom.window.close();
 });
 
 async function bootstrapSnapshot({stream=false,liveReload=false}={}){

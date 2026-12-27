@@ -1,8 +1,12 @@
 {
   "revision": 26,
-  "passed": 5,
+  "passed": 6,
   "failed": 0,
   "checks": [
+    {
+      "name": "Studio version matches the package in the title, metadata and download name",
+      "passed": true
+    },
     {
       "name": "all four distributed HTML files are identical and bound to the complete current source manifest",
       "passed": true
@@ -25,45 +29,47 @@
     }
   ],
   "sourceSha256": {
-    "build.mjs": "8e679377e2437f39a392a93976d3176c2896b2e66c7b8e6b1debac694dca422c",
-    "src/index.html": "4fd89fe7c4073690b288e9c67654f9507a51eee48f991575f5bb98d2bb1b244a",
+    "package.json": "1bc023adedb016e69c9769816bf897c3000d807100ec020d3258db36bb5d76d2",
+    "scripts/studio-version.mjs": "5acad3358e163b865ee21a744c2a5d512a410c237e9a7e7517587481a161a7d1",
+    "build.mjs": "47fca3a69cffc45cf4f203b07985ffbf0d29f770197a34f30f364a4c252b17c4",
+    "src/index.html": "af4973b20d13fbb01b58a19b1b006c198ae750cbbe9b473186bb149e1e88fb83",
     "src/main.js": "97109694f8b45af2c49fba6f30c8576c5da2f36a3b4a8d93c3b275de0ac202da",
-    "scripts/standalone-evidence.mjs": "3074789f739fdb4221908dc6ce3bc58feeabb0a10df48d907c7d918b101be524",
+    "scripts/standalone-evidence.mjs": "772afa06df95a6c839f7d83b1b0c419b15239083a3f373e61ee63687422c755b",
     "scripts/workflow-lib.mjs": "d9904577d6a0cbd3fd97136e019b3c6db71ba8e6ad147a4736eb786490a274e3",
     "qa/project-dirty-harness-v25.mjs": "e3cf477fe6dc91cd071613ae051031139789f7fe0599e200efb5e422560c1130",
-    "qa/standalone-download-v26.test.mjs": "06fcc6cec09079d981514d1fcf5206833b10a7c91eb8f977ccab27b15665cbf1"
+    "qa/standalone-download-v26.test.mjs": "18bae707e249048faf3ffa0e27590efe24709f63571dc0c009d8a2c2a82b254a"
   },
   "staleSources": [],
   "artifacts": {
     "main.html": {
-      "sha256": "c4c308fa21e1b40e486e52a34b5e011f8d0d228a03564c6dd617cb277f70beba",
-      "bytes": 12097848
+      "sha256": "5167da6a55a49a8c6e8346a37b435ca917e65e015ac9253747e777d743a02fd8",
+      "bytes": 12097967
     },
     "dist/index.html": {
-      "sha256": "c4c308fa21e1b40e486e52a34b5e011f8d0d228a03564c6dd617cb277f70beba",
-      "bytes": 12097848
+      "sha256": "5167da6a55a49a8c6e8346a37b435ca917e65e015ac9253747e777d743a02fd8",
+      "bytes": 12097967
     },
     "dist/ASA-Robotics-Studio.html": {
-      "sha256": "c4c308fa21e1b40e486e52a34b5e011f8d0d228a03564c6dd617cb277f70beba",
-      "bytes": 12097848
+      "sha256": "5167da6a55a49a8c6e8346a37b435ca917e65e015ac9253747e777d743a02fd8",
+      "bytes": 12097967
     },
-    "dist/ASA-Robotics-Studio-v24.html": {
-      "sha256": "c4c308fa21e1b40e486e52a34b5e011f8d0d228a03564c6dd617cb277f70beba",
-      "bytes": 12097848
+    "dist/ASA-Robotics-Studio-v29.html": {
+      "sha256": "5167da6a55a49a8c6e8346a37b435ca917e65e015ac9253747e777d743a02fd8",
+      "bytes": 12097967
     }
   },
   "staleArtifacts": [],
   "buildBinding": {
-    "sourceDigest": "44b0c96019dd850aed910bcc280253095464e2dc6eb4ca92935508705af6226c",
-    "sourceCount": 743,
+    "sourceDigest": "3707e2e381e994ed4d1e6d2d08a247a7e9d9dcfd9e8ee1b76633c6f4d3d916fa",
+    "sourceCount": 744,
     "committedArtifact": "CHECKED_BY_CI"
   },
   "executions": [
     {
       "mode": "fflate gzip fallback",
-      "htmlSha256": "c4c308fa21e1b40e486e52a34b5e011f8d0d228a03564c6dd617cb277f70beba",
-      "snapshotSha256": "c4c308fa21e1b40e486e52a34b5e011f8d0d228a03564c6dd617cb277f70beba",
-      "snapshotBytes": 12097848,
+      "htmlSha256": "5167da6a55a49a8c6e8346a37b435ca917e65e015ac9253747e777d743a02fd8",
+      "snapshotSha256": "5167da6a55a49a8c6e8346a37b435ca917e65e015ac9253747e777d743a02fd8",
+      "snapshotBytes": 12097967,
       "payloadSha256": "aab802869b42af3c4a880b7211ae52845e1aedf3c13804a0ae42fc4b4e2a3189",
       "blockedRuntimeEntries": 1,
       "injectedDomRetained": true,
@@ -71,9 +77,9 @@
     },
     {
       "mode": "native DecompressionStream",
-      "htmlSha256": "c4c308fa21e1b40e486e52a34b5e011f8d0d228a03564c6dd617cb277f70beba",
-      "snapshotSha256": "c4c308fa21e1b40e486e52a34b5e011f8d0d228a03564c6dd617cb277f70beba",
-      "snapshotBytes": 12097848,
+      "htmlSha256": "5167da6a55a49a8c6e8346a37b435ca917e65e015ac9253747e777d743a02fd8",
+      "snapshotSha256": "5167da6a55a49a8c6e8346a37b435ca917e65e015ac9253747e777d743a02fd8",
+      "snapshotBytes": 12097967,
       "payloadSha256": "aab802869b42af3c4a880b7211ae52845e1aedf3c13804a0ae42fc4b4e2a3189",
       "blockedRuntimeEntries": 1,
       "injectedDomRetained": true,
@@ -81,9 +87,9 @@
     },
     {
       "mode": "managed live-reload injection",
-      "htmlSha256": "c4c308fa21e1b40e486e52a34b5e011f8d0d228a03564c6dd617cb277f70beba",
-      "snapshotSha256": "c4c308fa21e1b40e486e52a34b5e011f8d0d228a03564c6dd617cb277f70beba",
-      "snapshotBytes": 12097848,
+      "htmlSha256": "5167da6a55a49a8c6e8346a37b435ca917e65e015ac9253747e777d743a02fd8",
+      "snapshotSha256": "5167da6a55a49a8c6e8346a37b435ca917e65e015ac9253747e777d743a02fd8",
+      "snapshotBytes": 12097967,
       "payloadSha256": "aab802869b42af3c4a880b7211ae52845e1aedf3c13804a0ae42fc4b4e2a3189",
       "blockedRuntimeEntries": 1,
       "injectedDomRetained": true,
