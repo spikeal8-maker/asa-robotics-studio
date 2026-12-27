@@ -13,6 +13,8 @@ import {manipulatorInputSnapshotV20,programKeyIndexV20} from '../src/manipulator
 import {MAIN_DEPENDENCIES_V17} from './main-dependencies-v17.mjs';
 import {icon} from '../src/ui-kit.js';
 
+const studioVersion=JSON.parse(fs.readFileSync(new URL('../package.json',import.meta.url))).version;
+const versionMeta='<meta name="application-version" content="'+studioVersion+'">';
 const checks=[],failures=[];
 const check=(name,fn)=>test(name,async()=>{try{await fn();checks.push(name);}catch(error){failures.push({name,error:error.message});throw error;}});
 const source=fs.readFileSync(new URL('../src/main.js',import.meta.url),'utf8');
@@ -40,8 +42,8 @@ check('exports contain only approved metadata and no project, student source, er
   assert.deepEqual(log.snapshot().environment,{browserFamily:'chromium',viewport:'narrow',pixelRatio:'2x',secureContext:true,webAssembly:true});assert.equal(log.snapshot().events[0].code,'type_error');assert.equal(log.snapshot().events[0].family,'parallel');
 });
 check('export snapshots are detached and cannot mutate retained events or build identity',()=>{
-  const hash='a'.repeat(64),dom=new JSDOM('<script id="asa-payload-v15" data-sha256="'+hash+'"></script>');
-  try{const log=createStudioDiagnosticsV17({document:dom.window.document});log.record('app.ready');const a=log.snapshot();a.events[0].event='private';a.build.version='private';a.environment.browserFamily='private';assert.equal(log.snapshot().events[0].event,'app.ready');assert.equal(log.snapshot().build.version,'17.0.0');assert.equal(log.snapshot().build.payloadSha256,hash);assert.equal(log.serialize().includes('private'),false);}finally{dom.window.close();}
+  const hash='a'.repeat(64),dom=new JSDOM(versionMeta+'<script id="asa-payload-v15" data-sha256="'+hash+'"></script>');
+  try{const log=createStudioDiagnosticsV17({document:dom.window.document});log.record('app.ready');const a=log.snapshot();a.events[0].event='private';a.build.version='private';a.environment.browserFamily='private';assert.equal(log.snapshot().events[0].event,'app.ready');assert.equal(log.snapshot().build.version,studioVersion);assert.equal(log.snapshot().build.payloadSha256,hash);assert.equal(log.serialize().includes('private'),false);}finally{dom.window.close();}
 });
 check('malformed values, non-finite clocks and hostile getters never create invalid JSON or leak arbitrary strings',()=>{
   const state={sim:{time:Infinity},program:{mode:'secret',control:'secret'},robot:{manipulator:{kind:'secret'}}};
@@ -89,7 +91,7 @@ check('production pagehide teardown keeps back-forward cache history and release
   }finally{inputs.dispose();log.dispose();dom.window.close();}
 });
 check('actual avatar settings exports diagnostics JSON and exposes the fixed Studio source link',async()=>{
-  const dom=new JSDOM('<div id="app"><header class="header">'+MAIN_DEPENDENCIES_V17.studioUserAvatarMarkupV26()+'</header></div><div id="modal-root"></div>',{url:'https://studio.invalid/'}),downloads=[],timers=[],errors=[],log=createStudioDiagnosticsV17();
+  const dom=new JSDOM(versionMeta+'<div id="app"><header class="header">'+MAIN_DEPENDENCIES_V17.studioUserAvatarMarkupV26()+'</header></div><div id="modal-root"></div>',{url:'https://studio.invalid/'}),downloads=[],timers=[],errors=[],log=createStudioDiagnosticsV17({document:dom.window.document});
   dom.window.addEventListener('error',event=>{errors.push(event.error);event.preventDefault();});
   const context=vm.createContext({...MAIN_DEPENDENCIES_V17,document:dom.window.document,menuOpen:false,$:selector=>dom.window.document.querySelector(selector),diagnostics:log,Blob,icon,esc:value=>String(value),
     URL:{createObjectURL(blob){const url='blob:diagnostics-'+downloads.length;downloads.push({blob,url});return url;},revokeObjectURL(url){const item=downloads.find(download=>download.url===url);if(item)item.revoked=true;}},setTimeout(callback){timers.push(callback);return timers.length;}
@@ -106,7 +108,7 @@ check('actual avatar settings exports diagnostics JSON and exposes the fixed Stu
     dom.window.document.querySelector('[data-settings-tab="developer"]').click();
     const link=dom.window.document.querySelector('[data-settings-panel="developer"] a[href="https://github.com/spikeal8-maker/asa-robotics-studio"]');assert.ok(link);assert.equal(link.getAttribute('href'),'https://github.com/spikeal8-maker/asa-robotics-studio');assert.equal(link.textContent,'Исходный код ASA Robotics Studio');assert.ok(link.rel.includes('noreferrer'));assert.equal(downloads.length,0);
     dom.window.document.querySelector('[data-settings-tab="settings"]').click();assert.equal(button.closest('[role="tabpanel"]').hidden,false);log.record('simulation.start');button.dispatchEvent(new dom.window.MouseEvent('click',{bubbles:true}));
-    assert.equal(downloads.length,1);assert.equal(downloads[0].name,'ASA-Robotics-Studio-diagnostics-v17.json');assert.match(downloads[0].blob.type,/application\/json/);assert.equal(JSON.parse(await downloads[0].blob.text()).events[0].event,'simulation.start');assert.equal(dom.window.document.querySelector('.menu-popover'),null);
+    assert.equal(downloads.length,1);assert.equal(downloads[0].name,'ASA-Robotics-Studio-diagnostics-v'+studioVersion+'.json');assert.equal(JSON.parse(await downloads[0].blob.text()).build.version,studioVersion);assert.match(downloads[0].blob.type,/application\/json/);assert.equal(JSON.parse(await downloads[0].blob.text()).events[0].event,'simulation.start');assert.equal(dom.window.document.querySelector('.menu-popover'),null);
     assert.deepEqual(errors,[]);assert.equal(context.studioSettingsV26.isOpen,false);assert.equal(dom.window.document.querySelector('.studio-settings-backdrop-v26'),null);assert.equal(dom.window.document.querySelector('[inert]'),null);assert.equal(dom.window.document.querySelector('a[download]'),null);assert.equal(dom.window.document.activeElement,avatar);
   }finally{context.studioSettingsV26?.dispose();for(const timer of timers)timer();log.dispose();dom.window.close();}
 });

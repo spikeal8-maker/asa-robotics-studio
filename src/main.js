@@ -230,7 +230,7 @@ function validateProject(d,{preserveAuthored=false}={}){
  if(layout.previews.program.length<2)layout.previews.program.push(program.control==='arduino'?'electronics':'robot');
  return {name:String(d.name||'Мой робот').slice(0,60),tab:'field',robot,robotProgramBank,field:f,lines,objects,circuit:c,program,layout,view:{grid:d.view?.grid!==false,checkpoints:d.view?.checkpoints!==false,checkpointNumbers:d.view?.checkpointNumbers!==false,rays:d.version>=12&&d.view?.rays===true,lineSensors:d.view?.lineSensors===true,trail:d.view?.trail!==false,sound:d.view?.sound===true,finishEffects:d.view?.finishEffects!==false,centerMass:!!d.view?.centerMass}};
 }
-diagnostics=createStudioDiagnosticsV17({getState:()=>state,document,environment:window,version:'22.0.0'});diagnostics.attach(window);
+diagnostics=createStudioDiagnosticsV17({getState:()=>state,document,environment:window});diagnostics.attach(window);
 try{const raw=localStorage.getItem(STORE)||localStorage.getItem('asa-robotics-studio-v16')||localStorage.getItem('asa-robotics-studio-v15')||localStorage.getItem('asa-robotics-studio-v14')||localStorage.getItem('asa-robotics-studio-v13')||localStorage.getItem('asa-robotics-studio-v12')||localStorage.getItem('asa-robotics-studio-v11')||localStorage.getItem('asa-robotics-studio-v10')||localStorage.getItem('asa-robotics-studio-v9')||localStorage.getItem('asa-robotics-studio-v8')||localStorage.getItem('asa-robotics-studio-v7')||localStorage.getItem('asa-robotics-studio-v6')||localStorage.getItem('asa-robotics-studio-v5')||localStorage.getItem('asa-robotics-studio-v4')||localStorage.getItem('asa-robotics-studio-v3')||localStorage.getItem('asa-robotics-studio-v2')||localStorage.getItem('asa-robotics-studio-v1');if(raw){const saved=JSON.parse(raw);Object.assign(state,validateProject(saved));state.tab='field';baselineObjects=clone(state.objects);lastSaved='ранее';}}catch(e){diagnostics?.record('storage.failure',{error:e,operation:'project_restore'});console.info('Saved project skipped:',e.message);}
 function mergePatch(patch,{record=true,inspector=true,sourceReplacement=false}={}){
  // Editor layout and text are local drafts, not changes to the simulated circuit.
@@ -755,7 +755,7 @@ function settingChange(el){
 }
 function closeMenu(){$('.menu-popover')?.remove();menuOpen=false;}
 function openMenu(){if(menuOpen){closeMenu();return;}menuOpen=true;document.body.insertAdjacentHTML('beforeend','<div class="menu-popover" role="menu" aria-label="Файл проекта">'+button('export','save','Сохранить проект в файл')+button('import','upload','Открыть проект из файла')+'<hr>'+button('download-html','download','Скачать один HTML-файл')+'</div>');}
-function downloadDiagnostics(){if(diagnostics)downloadBlob(new Blob([diagnostics.serialize()],{type:'application/json;charset=utf-8'}),'ASA-Robotics-Studio-diagnostics-v17.json');}
+function downloadDiagnostics(){if(diagnostics)downloadBlob(new Blob([diagnostics.serialize()],{type:'application/json;charset=utf-8'}),'ASA-Robotics-Studio-diagnostics-v'+diagnostics.snapshot().build.version+'.json');}
 function downloadBlob(blob,name){
  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.hidden=true;document.body.appendChild(a);
  try{a.click();return true;}finally{a.remove();setTimeout(()=>URL.revokeObjectURL(url),2500);}

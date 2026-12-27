@@ -36,11 +36,14 @@ export function diagnosticEnvironmentV17(environment={}){
   return {browserFamily,viewport:width===null?'unknown':width<540?'narrow':width<1000?'medium':'wide',pixelRatio:ratio===null?'unknown':ratio<1.5?'1x':ratio<2.5?'2x':'3x+',secureContext:safeGet(environment,'isSecureContext')===true,webAssembly:typeof safeGet(environment,'WebAssembly')==='object'};
 }
 
-export function createStudioDiagnosticsV17({getState=()=>null,document=null,environment={},now=()=>globalThis.performance?.now?.()??0,capacity=128,version='17.0.0'}={}){
+export function createStudioDiagnosticsV17({getState=()=>null,document=null,environment={},now=()=>globalThis.performance?.now?.()??0,capacity=128,version}={}){
   const readClock=fallback=>{try{return finite(now(),0,Number.MAX_SAFE_INTEGER,fallback);}catch{return fallback;}};
   const limit=Math.round(finite(capacity,1,256,128)),events=new Array(limit),started=readClock(0);
   let payloadSha256=null;
   try{const candidate=document?.getElementById?.('asa-payload-v15')?.getAttribute?.('data-sha256');if(typeof candidate==='string'&&/^[a-f\d]{64}$/i.test(candidate))payloadSha256=candidate.toLowerCase();}catch{}
+  if (version === undefined) {
+    try { version = document?.querySelector?.('meta[name="application-version"]')?.content; } catch {}
+  }
   const build={version:typeof version==='string'&&/^\d{1,4}\.\d{1,4}\.\d{1,4}$/.test(version)?version:'unknown',payloadSha256};
   const context=diagnosticEnvironmentV17(environment);
   let count=0,total=0,lastElapsed=0,disposed=false,release=null;
