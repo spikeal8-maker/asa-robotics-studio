@@ -1,10 +1,11 @@
 {
   "revision": 14,
-  "passed": 7,
+  "passed": 8,
   "failed": 0,
   "checks": [
     "two ready cards represent complete compatible real assemblies, while chassis are single parts",
     "ready preset creation never shares mutable placements or part choices",
+    "turntable provenance rejects a changed dependency even after a Studio version bump",
     "cached turntables are byte-identical to checked-in images rendered from the actual model sources",
     "ball thumbnails give every ball enough area to recognize its texture and seam",
     "only one visible hovered robot turntable animates; leaving, hiding and disposal cancel all work",
@@ -51,6 +52,6 @@
     "assets/previews/robot-presets-v14.json": "f78171e84f4b9640b618f20e89836d154eb8df6932edd8c8992ebbf3b96dfc1c",
     "assets/previews/robot-user-v14.webp": "b97fc4c20a74ed9f35eb7782bf652c21df7013ecafd8eb4dcb90df5a026d5de4",
     "assets/previews/robot-round-v14.webp": "516ff1b9ed086e588a14f58918c096090ecdaa065c65446a8b7bdd594968d52d",
-    "qa/previews-v14.test.mjs": "0220c5530aebb157fbfe972a52a831019e937fe03210623b6c760505be0964a9"
+    "qa/previews-v14.test.mjs": "3149a4000a9c3a3dca7f3efb5c5ffe15bc840556e9112c5acac8e4c52f9a3c5f"
   }
 }

@@ -1,7 +1,7 @@
+import {assetInputSha256} from '../scripts/asset-input.mjs';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import {readFileSync} from 'node:fs';
-import {createHash} from 'node:crypto';
 import {defaultRobotParts,normalizeRobot} from '../src/catalog.js';
 import {userChassisModels} from '../src/user-chassis.js';
 import {ASSEMBLY_V6,lineSensorPlacementsV6,assemblyMountPointsV6,lineSupportHeightV7} from '../src/assembly-layout-v6.js';
@@ -71,7 +71,7 @@ checks.push('Exploded views keep both servo-level assemblies above the ground.')
 const report=JSON.parse(readFileSync(new URL('./mechanics-v8-report.json',import.meta.url)));assert.equal(report.revision,8);assert.ok(report.cases>=40);assert.equal(report.failed.length,0);assert.equal(report.unclosedBodies.length,0);assert.ok(report.booleanPairs>100);
 assert.deepEqual(report.staleSources,[]);
 for(const file of ['src/wheel-parts-v21.js','assets/wheel-v21/generated.js','src/encoder-pattern-v20.js','src/encoder-v19.js','qa/export-mechanics-v8.mjs','qa/validate-mechanics-v8.py'])assert.ok(report.sourceSha256[file],'Boolean provenance must include '+file);
-for(const [file,hash]of Object.entries(report.sourceSha256))assert.equal(createHash('sha256').update(readFileSync(new URL('../'+file,import.meta.url))).digest('hex'),hash,'Stale Boolean report: '+file);
+for(const [file,hash]of Object.entries(report.sourceSha256))assert.equal(assetInputSha256(file,readFileSync(new URL('../'+file,import.meta.url)),hash),hash,'Stale Boolean report: '+file);
 for(const name of ['wide18650lower','wide18650upper','wideAA6','wideAA8','wideAA6Upper','wideAA8Upper','lowerContinuousSweep','upperContinuousSweep','upperPingContinuousSweep','wideLine3'])assert.ok(report.checks.some(q=>q.case===name),name);
 checks.push('Fresh actual-mesh Boolean report covers the wide author assembly, every approved battery, both sensors, both levels, front counts 1/2/3, discrete poses and continuous 180-degree arm sweeps. Source hashes match this test run.');
 console.log(JSON.stringify({passed:checks.length,checks,summary:{clearance,stability:{mass:stability.totalMass,center:stability.center,margin:stability.minimumMargin,criticalSlope:stability.criticalSlope}}},null,2));

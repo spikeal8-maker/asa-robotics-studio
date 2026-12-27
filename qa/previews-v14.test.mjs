@@ -1,3 +1,4 @@
+import {assetInputSha256} from '../scripts/asset-input.mjs';
 import test,{after} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
@@ -37,6 +38,13 @@ checked('ready preset creation never shares mutable placements or part choices',
  assert.equal(b.parts.motorLeft,'motor-tt');assert.deepEqual(b.placements,{});assert.equal(b.lineSensorCount,2);assert.equal(b.explode,0);
  assert.equal(robotPresetConfig('round').parts.wheelLeft,'wheel-n20-42');
 });
+checked('turntable provenance rejects a changed dependency even after a Studio version bump',()=>{
+ const path='package-lock.json';
+ const expected=JSON.parse(readFileSync('assets/previews/robot-presets-v14.json')).sourceSha256[path];
+ const lock=JSON.parse(readFileSync(path));
+ lock.packages['node_modules/three'].version='0.0.0-test';
+ assert.notEqual(assetInputSha256(path,Buffer.from(JSON.stringify(lock,null,2)+'\n'),expected),expected);
+});
 checked('cached turntables are byte-identical to checked-in images rendered from the actual model sources',()=>{
  const proof=JSON.parse(readFileSync('assets/previews/robot-presets-v14.json','utf8'));
  assert.equal(proof.frameCount,24);assert.deepEqual(ROBOT_PRESET_SPRITE_GEOMETRY_V14,{count:24,width:160,height:108});
@@ -47,7 +55,7 @@ checked('cached turntables are byte-identical to checked-in images rendered from
   assert.equal(Buffer.from(ROBOT_PRESET_SPRITES_V14[id].split(',')[1],'base64').equals(bytes),true);
   assert.equal(proof.models[id].bytes,bytes.length);assert.ok(bytes.length<60000);
  }
- for(const[path,digest]of Object.entries(proof.sourceSha256))assert.equal(createHash('sha256').update(readFileSync(path)).digest('hex'),digest,path);
+ for(const[path,digest]of Object.entries(proof.sourceSha256))assert.equal(assetInputSha256(path,readFileSync(path),digest),digest,path);
  measurements.atlasBytes=proof.models.user.bytes+proof.models.round.bytes;
 });
 checked('ball thumbnails give every ball enough area to recognize its texture and seam',()=>{
